@@ -73,11 +73,11 @@
   (severity exclusion)
   (condition "(A.Reference == 'J17' || A.Reference == 'J18' || A.Reference == 'J19' || A.Reference == 'J20' || A.Reference == 'J22' || A.Reference == 'J23' || A.Reference == 'J31' || A.Reference == 'J32' || A.Reference == 'J33' || A.Reference == 'J34') && (B.Reference == 'J17' || B.Reference == 'J18' || B.Reference == 'J19' || B.Reference == 'J20' || B.Reference == 'J22' || B.Reference == 'J23' || B.Reference == 'J31' || B.Reference == 'J32' || B.Reference == 'J33' || B.Reference == 'J34')"))
 
-
 # Fori NPTH di posizionamento degli header Hanxia: 0,25 mm dai pad dell'header vicino per costruzione del passo 2,54 (limite JLC NPTH 0,254)
 (rule "Hanxia NPTH to neighbour pads"
   (condition "(A.Pad_Type == 'NPTH, mechanical' && (A.Reference == 'J17' || A.Reference == 'J18' || A.Reference == 'J19' || A.Reference == 'J20' || A.Reference == 'J22' || A.Reference == 'J23' || A.Reference == 'J31' || A.Reference == 'J32' || A.Reference == 'J33' || A.Reference == 'J34')) || (B.Pad_Type == 'NPTH, mechanical' && (B.Reference == 'J17' || B.Reference == 'J18' || B.Reference == 'J19' || B.Reference == 'J20' || B.Reference == 'J22' || B.Reference == 'J23' || B.Reference == 'J31' || B.Reference == 'J32' || B.Reference == 'J33' || B.Reference == 'J34'))")
   (constraint hole_clearance (min 0.24mm)))
+
 # Connettori di bordo (pogo magnetici J2/J9, JST GH J30/J35, Qwiic J4): rame al bordo per costruzione
 (rule "Edge connectors"
   (severity exclusion)
@@ -87,7 +87,7 @@
 # Pad GND piccoli (0402, pin di IC, USB): una sola razza termica basta, la corrente e trascurabile
 (rule "Small GND pads single spoke"
   (condition "A.Type == 'Pad' && A.NetName == 'GND' && A.Pad_Type == 'SMD'")
-  (constraint min_resolved_spokes (min 1)))
+  (constraint min_resolved_spokes 1))
 
 # U76 pin 23 e NC (non collegato): a 0,27 mm dalla rientranza del connettore magnetico.
 # Accettato sopra il minimo JLC 0,2 mm (decisione 02/12/2026).
