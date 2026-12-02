@@ -88,3 +88,9 @@
 (rule "Small GND pads single spoke"
   (condition "A.Type == 'Pad' && A.NetName == 'GND' && A.Pad_Type == 'SMD'")
   (constraint min_resolved_spokes (min 1)))
+
+# U76 pin 23 e NC (non collegato): a 0,27 mm dalla rientranza del connettore magnetico.
+# Accettato sopra il minimo JLC 0,2 mm (decisione 02/12/2026).
+(rule "U76 NC pad 23 edge clearance exception"
+  (condition "A.Type == 'Pad' && A.NetName == 'unconnected-(U76-NC-Pad23)'")
+  (constraint edge_clearance (min 0.25mm)))

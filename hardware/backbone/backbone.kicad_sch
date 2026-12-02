@@ -57935,6 +57935,44 @@
 		)
 	)
 	(sheet
+		(at 830.58 627.38)
+		(size 63.5 11.43)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4d1f7a52-6c3e-4b8e-9a21-c446a0b0d001")
+		(property "Sheetname" "Crosspoint matrix"
+			(at 830.58 626.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "matrix.kicad_sch"
+			(at 830.58 639.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+	)
+	(sheet
 		(at 614.045 271.145)
 		(size 63.5 11.43)
 		(exclude_from_sim no)
