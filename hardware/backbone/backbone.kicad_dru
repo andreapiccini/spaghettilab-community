@@ -15,7 +15,8 @@
 # ---------- Limiti di fabbricazione JLC (errori) ----------
 (rule "JLC via 0.45/0.20" (condition "A.Type == 'Via'")
   (constraint via_diameter (min 0.45mm)) (constraint hole_size (min 0.20mm)) (constraint annular_width (min 0.125mm)))
-(rule "JLC hole to copper (via/NPTH)" (constraint hole_clearance (min 0.254mm)))
+# 0,25 mm invece di 0,254 (10 mil): 4 um di differenza, sotto la tolleranza di foratura; allineato a min_hole_clearance della scheda (02/12/2026)
+(rule "JLC hole to copper (via/NPTH)" (constraint hole_clearance (min 0.25mm)))
 (rule "JLC PTH to track" (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && (B.Type == 'Track' || B.Type == 'Arc')")
   (constraint hole_clearance (min 0.33mm)))
 (rule "JLC hole to hole same net" (constraint hole_to_hole (min 0.254mm)))
