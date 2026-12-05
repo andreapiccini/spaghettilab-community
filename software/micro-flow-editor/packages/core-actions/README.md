@@ -7,8 +7,8 @@ queue full / job timeout always distinct outcomes, never a generic error bucket.
 ## Command runner (`command-runner.ts`)
 
 `runCommand()` calls `MODULE_COMMAND` — a wire operation `APPLY_CONFIG` never touches,
-so "l'esecuzione di un comando manuale non modifica Config o progetto" (S092 §
-Verifiche) holds structurally: this function has no code path that could write
+so "running a manual command never changes the Config or the project" (S092
+checks) holds structurally: this function has no code path that could write
 `ProjectV1` or go through `CommandStack`.
 
 `MODULE_COMMAND`'s request (`@spaghettilab/protocol-sdk`'s `ModuleCommandRequest`) is
@@ -29,8 +29,8 @@ at all, matching every other permission gate in this codebase.
 `requestScan()` maps `invasive: true` to `SCAN_DISCOVERY`'s real `allowStateChanging`
 field and requires the `"core.discovery.invasive-scan"` permission scope (added to
 `@spaghettilab/domain`'s `PERMISSION_SCOPES` for this task) *before calling the wire at
-all* — "una scan invasiva richiede l'autorizzazione esplicita prevista dalla policy"
-(S092 § Verifiche). A non-invasive scan needs no such grant.
+all* — "an invasive scan needs the explicit authorisation required by the policy"
+(S092 checks). A non-invasive scan needs no such grant.
 
 `interpretJobStatus()` classifies a `GET_JOB_STATUS` response
 (`spaghetti_job_state`, `firmware/backbone/subsys/communication/communication.c`) into a

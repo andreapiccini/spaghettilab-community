@@ -1,17 +1,37 @@
-# Messaggi I²C lunghi
+# Long I²C messages
 
-Un passo **Scrivi** accetta fino a 2048 byte effettivi, includendo l'espansione dei riferimenti alle variabili. Non richiede una modalità di trasferimento. Il runtime invia un solo `i2c_msg`, con STOP esclusivamente alla fine; l'alimentazione della FIFO è gestita dal controller ESP32. Due passi restano due transazioni distinte. Non vengono aggiunti indirizzi o prefissi ai dati.
+A **Write** step accepts up to 2048 actual bytes, including the expansion of
+variable references. It needs no transfer mode. The runtime sends a single
+`i2c_msg`, with STOP only at the end; the FIFO is fed by the ESP32 controller. Two
+steps remain two separate transactions. No address or prefix is added to the data.
 
-Richiede firmware 0.3.7 o successivo con opcode set 5 / profili wire 3. I profili esistenti wire 1 e 2 rimangono supportati. Il combinato scrittura-lettura conserva per ora il limite di 32 byte TX / 8 RX; questa modifica riguarda il passo Scrivi.
+Requires firmware 0.3.7 or later with opcode set 5 / wire profiles 3. Existing wire
+1 and 2 profiles remain supported. Combined write-read keeps the 32-byte TX / 8-byte
+RX limit for now; this change applies to the Write step.
 
-Il compilatore conserva i byte costanti nel profilo e usa MESSAGE_LOAD, eventuali MESSAGE_PATCH dalle variabili, e I2C_MESSAGE_WRITE. I normali otto temporanei rimangono da 32 byte. I template identici vengono riutilizzati; il limite aggregato dei dati distinti di un profilo è 3072 byte, con un CBOR massimo di 4096 byte. Questi limiti sono verificati prima dell'esecuzione e non comportano troncamenti.
+The compiler keeps constant bytes in the profile and uses MESSAGE_LOAD, any
+MESSAGE_PATCH from variables, and I2C_MESSAGE_WRITE. The usual eight temporaries
+stay at 32 bytes. Identical templates are reused; the total distinct data of a
+profile is limited to 3072 bytes, with a maximum CBOR size of 4096 bytes. These
+limits are checked before execution and never cause truncation.
 
-La memoria viene allocata secondo necessità:
+Memory is allocated on demand:
 
-- Un workspace da 2048 byte soltanto durante l'esecuzione di un piano con messaggi lunghi; protetto da un lock con attesa limitata e liberato anche dopo errori I²C.
-- Il CBOR di ogni profilo installato, nella sua dimensione effettiva, con quota aggregata di 16384 byte e controllo degli errori dell'allocatore. I riferimenti ai template puntano alla copia posseduta dal catalogo, mai al pacchetto di installazione temporaneo.
-- Un'area temporanea per il caricamento di un profilo, grande quanto il profilo stesso; liberata al completamento, in caso di errore del proprietario o dopo 60 secondi d'inattività.
+- A 2048-byte workspace, only while a plan with long messages runs; it is guarded
+  by a lock with a bounded wait and released even after I²C errors.
+- The CBOR of each installed profile, at its actual size, with a total quota of
+  16384 bytes and allocator error checks. Template references point to the copy
+  owned by the catalog, never to the temporary installation package.
+- A temporary area for loading a profile, as large as the profile itself; released
+  on completion, on an owner error or after 60 seconds of inactivity.
 
-Il protocollo di comunicazione conserva il suo limite di pacchetto: il client SDK carica i profili grandi in blocchi da 400 byte usando i campi opzionali offset, totale e token delle operazioni VALIDATE/INSTALL_DEVICE_PROFILE. Il Core verifica proprietario, tipo di operazione, ordine e dimensione; valida o installa solo dopo aver ricevuto tutti i dati. La frammentazione riguarda il caricamento del profilo, non il trasferimento I²C.
+The communication protocol keeps its packet limit: the SDK client uploads large
+profiles in 400-byte chunks using the optional offset, total and token fields of
+VALIDATE/INSTALL_DEVICE_PROFILE. The Core checks owner, operation type, order and
+size, and only validates or installs after all data has arrived. Chunking applies
+to profile upload, not to the I²C transfer.
 
-Il timeout del messaggio ha un minimo calcolato a 100 kHz con margine e tiene conto di un eventuale timeout maggiore esplicito. Non introduce tentativi automatici di scrittura, che potrebbero duplicare gli effetti sul dispositivo. La lettura e l'installazione dei vecchi profili non richiedono migrazioni.
+The message timeout has a minimum computed at 100 kHz with a margin and honours a
+larger explicit timeout. It never retries writes automatically, which could
+duplicate effects on the device. Reading and installing old profiles needs no
+migration.

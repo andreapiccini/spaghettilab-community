@@ -1,45 +1,45 @@
-# Dashboard — Design tokens (bozza fase 1)
+# Dashboard design tokens
 
-Documento vivo: i valori possono essere rifiniti durante D011/D050; ogni schermata
-in `dashboard/ux/screens/` deve referenziare **solo** token qui elencati.
+Living document: values can still be refined. Screens must reference **only** the
+tokens listed here.
 
-## Principi
+## Principles
 
-- Stile studio chiaro (host editor / React Flow); dark per kiosk e pack.
-- Pochi colori semantici; vetro, ombra e raggio uniforme (`radius.lg` su tutti gli angoli).
-- Leggibile a distanza.
+- Light studio style (host editor / Flow); dark for kiosk and packs.
+- Few semantic colours; glass, shadow and a uniform radius (`radius.lg` on every corner).
+- Readable from a distance.
 
-## Colori
+## Colours
 
-| Token | Uso | Dark | Light |
+| Token | Use | Dark | Light |
 |---|---|---|---|
-| `color.bg.app` | Sfondo app | `#0F1114` | `#F5F6F7` |
-| `color.bg.surface` | Card, pannelli | `#1A1D23` | `#FFFFFF` |
-| `color.bg.elevated` | Modali, sheet | `#242830` | `#F8F9FC` |
-| `color.text.primary` | Titoli, valori | `#F4F5F7` | `#14171F` |
-| `color.text.secondary` | Label, hint | `#9AA3B2` | `#4B4F58` |
-| `color.accent` | Azioni, nodi | `#3F77DA` | `#3F77DA` |
-| `color.ok` | Stato normale | `#1F9D55` | `#1F9D55` |
-| `color.warn` | Attenzione | `#B36B00` | `#B36B00` |
-| `color.error` | Errore, allarme | `#D6373D` | `#D6373D` |
-| `color.offline` | Disconnesso | `#8A8F99` | `#8A8F99` |
-| `color.border` | Separatori | `#2E3440` | `#E1E4EB` |
+| `color.bg.app` | App background | `#0F1114` | `#F5F6F7` |
+| `color.bg.surface` | Cards, panels | `#1A1D23` | `#FFFFFF` |
+| `color.bg.elevated` | Modals, sheets | `#242830` | `#F8F9FC` |
+| `color.text.primary` | Titles, values | `#F4F5F7` | `#14171F` |
+| `color.text.secondary` | Labels, hints | `#9AA3B2` | `#4B4F58` |
+| `color.accent` | Actions, nodes | `#3F77DA` | `#3F77DA` |
+| `color.ok` | Normal state | `#1F9D55` | `#1F9D55` |
+| `color.warn` | Warning | `#B36B00` | `#B36B00` |
+| `color.error` | Error, alarm | `#D6373D` | `#D6373D` |
+| `color.offline` | Disconnected | `#8A8F99` | `#8A8F99` |
+| `color.border` | Separators | `#2E3440` | `#E1E4EB` |
 
-## Tipografia
+## Typography
 
-| Token | Uso | Spec |
+| Token | Use | Spec |
 |---|---|---|
-| `type.display` | Valore widget grande | 48sp, w600 |
-| `type.heading` | Titolo schermata | 22sp, w600 |
-| `type.title` | Titolo card | 16sp, w600 |
-| `type.body` | Testo corpo | 14sp, w400 |
-| `type.caption` | Timestamp, unità | 12sp, w400 |
+| `type.display` | Large widget value | 48sp, w600 |
+| `type.heading` | Screen title | 22sp, w600 |
+| `type.title` | Card title | 16sp, w600 |
+| `type.body` | Body text | 14sp, w400 |
+| `type.caption` | Timestamp, unit | 12sp, w400 |
 
-Font: system default Flutter (`Roboto` / `SF Pro`); nessun font custom in fase 1.
+Font: Flutter system default (`Roboto` / `SF Pro`); no custom font.
 
-## Spaziatura e raggio
+## Spacing and radius
 
-| Token | Valore |
+| Token | Value |
 |---|---|
 | `space.xs` | 4 |
 | `space.sm` | 8 |
@@ -48,36 +48,36 @@ Font: system default Flutter (`Roboto` / `SF Pro`); nessun font custom in fase 1
 | `space.xl` | 32 |
 | `radius.sm` | 8 |
 | `radius.md` | 12 |
-| `radius.lg` | 28 | card, chip, pulsanti |
-| `radius.mark` | 28 | alias di `radius.lg` |
+| `radius.lg` | 28 | cards, chips, buttons |
+| `radius.mark` | 28 | alias of `radius.lg` |
 
 ## Layout
 
-| Token | Valore | Uso |
+| Token | Value | Use |
 |---|---|---|
 | `layout.maxContentWidth` | 1200 | Desktop/web |
-| `layout.grid.gutter` | 16 | Canvas widget |
-| `layout.touch.min` | 48 | Target minimo tap (kiosk) |
-| `layout.appBar.height` | 56 | Barra superiore |
+| `layout.grid.gutter` | 16 | Canvas widgets |
+| `layout.touch.min` | 48 | Minimum tap target (kiosk) |
+| `layout.appBar.height` | 56 | Top bar |
 
-## Animazione
+## Motion
 
-| Token | Valore | Uso |
+| Token | Value | Use |
 |---|---|---|
 | `motion.fast` | 150ms | Hover, toggle |
-| `motion.normal` | 250ms | Transizioni pagina |
+| `motion.normal` | 250ms | Page transitions |
 | `motion.curve` | `easeOutCubic` | Default |
 
-## Widget (tipi fase 1)
+## Widget types
 
-| `visualHint` | Controllo UI |
+| `visualHint` | UI control |
 |---|---|
-| `gauge` | Arco o barra + valore numerico animato |
-| `value` | Numero + unità, transizione al cambio |
-| `switch` | Toggle on/off con motion |
-| `button` | Comando singolo |
-| `status` | Pillola colore + label; pulse se allarme |
-| `animated` | Stato visivo (es. pompa idle/running) — vedi `THEMING.md` |
-| `sparkline` | Mini grafico (dati host; fake fase 1) |
+| `gauge` | Arc or bar + animated numeric value |
+| `value` | Number + unit, transition on change |
+| `switch` | On/off toggle with motion |
+| `button` | Single command |
+| `status` | Colour pill + label; pulses on alarm |
+| `animated` | Visual state (e.g. pump idle/running), see `THEMING.md` |
+| `sparkline` | Mini chart (host data) |
 
-Override per sistema: vedi [THEMING.md](THEMING.md).
+Per-system overrides: see [THEMING.md](THEMING.md).

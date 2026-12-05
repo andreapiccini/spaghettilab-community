@@ -1,80 +1,71 @@
-# Architettura Dashboard SpaghettiLAB
+# Dashboard architecture
 
-[React Flow (ingegneria)](../REACT_FLOW_ARCHITECTURE.md) ·
-[Deployment & accessi](../DEPLOYMENT_ACCESS_MODEL.md) ·
 [Theming](design/THEMING.md) ·
-[View modes & Visual Pack](design/VIEW_MODES.md) ·
-Roadmap dashboard
+[View modes & Visual Packs](design/VIEW_MODES.md) ·
+[Host API](HOST_API.md)
 
-## Scopo (prodotto finale)
+## Purpose
 
-La Dashboard è il **volto grafico** di SpaghettiLAB: ciò che gira sotto (firmware,
-Protocol V1, React Flow, Node-RED) ha valore tecnico; il prodotto che l’utente
-**vede e paga** è un’interfaccia bella, organizzata e **estendibile** — temi,
-animazioni, viste (cards, schema macchina, pianta dall’alto, first person, …)
-da marketplace o create da chi sa programmare.
+The Dashboard is the graphical face of Spaghetti LAB. What runs underneath
+(firmware, Protocol V1, Flow, Node-RED) does the technical work; the Dashboard is a
+clean, organised and **extensible** interface on top of it: themes, animations and
+views (cards, machine schematic, top-down plan, first person, …) from the
+marketplace or written by developers.
 
-Non crea logica. Non esegue automazioni. Non configura moduli. **Presenta** e
-permette comandi manuali su punti già esposti.
+It does not create logic, run automations or configure modules. It **presents**
+data and allows manual commands on points that are already exposed.
 
-| Dove vive la logica | Esempi |
+| Where the logic lives | Examples |
 |---|---|
-| **Firmware / Config** (React Flow → deploy) | processing bounded, regole sul Core |
-| **Node-RED** (edge o cloud) | Telegram, integrazioni, "se messaggio → accendi pompa" |
-| **Dashboard** | temperatura, pompa che gira, serra in top-down, schema turbina, tema aziendale |
+| **Firmware / Config** (Flow → deploy) | bounded processing, rules on the Core |
+| **Node-RED** (edge or cloud) | Telegram, integrations, "on message → start pump" |
+| **Dashboard** | temperature, spinning pump, top-down greenhouse, turbine schematic, custom theme |
 
-Non è Arduino Cloud (layout fisso vendor). Non è React Flow. Non è Node-RED.
-Non aggiunge operazioni Protocol V1 al firmware.
+It does not add Protocol V1 operations to the firmware.
 
-## Prodotto turnkey e ruoli
+Roles (viewer, operator, site_admin) and authentication are described in
+[`HOST_IDENTITY_API.md`](HOST_IDENTITY_API.md).
 
-Oltre all'ecosistema DIY, la dashboard partecipa al **Site Package** consegnato al
-cliente (stack on-prem + UI già configurata). Ruoli (viewer, operator, site_admin,
-partner, support grant) e accesso remoto sicuro:
-[`DEPLOYMENT_ACCESS_MODEL.md`](../DEPLOYMENT_ACCESS_MODEL.md) · roadmap
-`ecosystem-access-v1`.
-
-Fase 1 UI aveva **nessun login**; da E050 la shell è role-aware (`HOST_IDENTITY_API.md`).
-
-## Confini del sistema
+## System boundaries
 
 ```text
-React Flow
-  └── ingegneria: moduli, processing, exposure
+Flow
+  └── engineering: modules, processing, exposure
 
 Node-RED (+ host)
-  └── automazioni e integrazioni → aggiornano ExposurePoint
+  └── automations and integrations → update ExposurePoints
 
 Dashboard Host
-  └── points, comandi, appearance, layout, visual packs
-  └── NON esegue regole per la UI
+  └── points, commands, appearance, layout, visual packs
+  └── does NOT run rules for the UI
 
-Dashboard Flutter
-  └── motore di presentazione: ViewMode + Renderer + Appearance
-  └── marketplace Visual Pack (shell → reale)
-  └── zero MQTT, CBOR, Node-RED, Telegram
+Dashboard (Flutter)
+  └── presentation engine: ViewMode + Renderer + Appearance
+  └── Visual Pack marketplace
+  └── no MQTT, CBOR, Node-RED or Telegram
 
 Core firmware
-  └── Protocol V1 generico — nessuna API dashboard
+  └── generic Protocol V1, no dashboard-specific API
 ```
 
-### Esempio (Telegram + serra)
+### Example (Telegram + greenhouse)
 
-1. Node-RED gestisce Telegram e comandi pompa/irrigazione.
-2. Host espone punti (`salotto.temperatura`, `serra.vaso_3.umidita`, `giardino.pompa`).
-3. Utente applica pack **Greenhouse** (top_down) o resta su **cards**; la pompa
-   anima quando `visualState=running`. La dashboard non conosce Telegram.
+1. Node-RED handles Telegram and the pump/irrigation commands.
+2. The host exposes points (`livingroom.temperature`, `greenhouse.pot_3.humidity`,
+   `garden.pump`).
+3. The user applies the **Greenhouse** pack (top_down) or stays on **cards**; the pump
+   animates when `visualState=running`. The dashboard knows nothing about Telegram.
 
-## Principi non negoziabili
+## Principles
 
-1. **Grafica first** — il focus prodotto della dashboard è presentazione e viste.
-2. **Mostra, non automatizza** — logica fuori; UI solo rendering + tap comando.
-3. **Viste libere** — ViewMode/Scene/Visual Pack estendibili (marketplace + developer).
-4. **Visione di sistema** — `ExposurePoint` umano, non catalogo grezzo.
-5. **UI prima, integrazione dopo** — fase 1 = cards + appearance + fake host.
-6. **Stesso client** — un Flutter; edge/cloud/mobile differiscono per host/licenza.
+1. **Graphics first**: the dashboard is about presentation and views.
+2. **Show, don't automate**: logic lives elsewhere; the UI only renders and sends taps.
+3. **Open views**: ViewMode/Scene/Visual Pack are extensible (marketplace + developers).
+4. **System view**: human-readable `ExposurePoint`s, not the raw catalog.
+5. **UI first, integration later**: cards + appearance + fake host first.
+6. **One client**: a single Flutter app; edge/cloud/mobile differ only by host.
 
-## Modello dati (UI-neutral)
+## Data model (UI-neutral)
 
 ```text
 System
@@ -84,11 +75,11 @@ ExposurePoint
   pointId, label, kind, valueType, unit
   visualHint, visualStates[], writable?, commandPointId?
 
-DashboardLayout                 ← usato da ViewMode cards (fase 1)
+DashboardLayout                 ← used by the cards ViewMode
   pages[] { widgets[], … }
 
-Scene                           ← usato da schematic / top_down / first_person
-  nodes[], edges?, cameras?     ← vedi VIEW_MODES.md
+Scene                           ← used by schematic / top_down / first_person
+  nodes[], edges?, cameras?     ← see VIEW_MODES.md
 
 ViewPreset
   viewId, kind (cards|schematic|top_down|first_person|custom)
@@ -104,36 +95,24 @@ DisplayMode
   normal | kiosk | compact
 ```
 
-Il dominio **non** contiene: regole automazione, MQTT, Node-RED, Protocol V1 IDs.
+The domain does **not** contain automation rules, MQTT, Node-RED or Protocol V1 IDs.
 
-## Schermate fase 1
+## Screens
 
-| Schermata | Slug | Ruolo | Spec |
-|---|---|---|---|
-| Connessione | `connect` | Host/sistema | ✅ |
-| Panoramica | `overview` | Stato + accesso rapido | ✅ |
-| Canvas | `canvas` | ViewMode `cards` + animazioni | ✅ |
-| Widget picker | `widget-picker` | Punto → widget | ✅ |
-| Dettaglio punto | `point-detail` | Valore + comando | ✅ |
-| Aspetto | `appearance` | Tema / sfondo / motion | ✅ |
-| Marketplace | `marketplace` | Browse/apply Visual Pack (shell) | ✅ |
-| Impostazioni | `settings` | Kiosk, about | ✅ |
-| Stati | `states` | Vuoto / offline / errore | ✅ |
-
-Switcher ViewMode (schematic / top_down / …) = **fase 2+** (hook UI in overview/canvas).
+| Screen | Slug | Role |
+|---|---|---|
+| Connection | `connect` | Host/system |
+| Overview | `overview` | Status + quick access |
+| Canvas | `canvas` | `cards` ViewMode + animations |
+| Widget picker | `widget-picker` | Point → widget |
+| Point detail | `point-detail` | Value + command |
+| Appearance | `appearance` | Theme / background / motion |
+| Marketplace | `marketplace` | Browse/apply Visual Packs |
+| Settings | `settings` | Kiosk, about |
+| States | `states` | Empty / offline / error |
 
 ## Design
 
-- `design/DESIGN_TOKENS.md` — token base  
-- `design/THEMING.md` — appearance e brand  
-- `design/VIEW_MODES.md` — viste, scene, Visual Pack, sicurezza pack  
-
-## Gate fase 1 (D080) — chiuso 2026-08-16
-
-- Spec + implementazione schermate fase 1 con fake host
-- Widget animato (pompa)
-- Appearance editabile
-- Marketplace shell (pack fake, almeno uno “visual”)
-- Documentato: ViewMode estendibili (anche se runtime = solo `cards`)
-- Build web in Docker CI; nativo via FVM documentato in `ENVIRONMENT.md`
-- [`HOST_API.md`](HOST_API.md) **V1** congelata
+- `design/DESIGN_TOKENS.md`: base tokens
+- `design/THEMING.md`: appearance and brand
+- `design/VIEW_MODES.md`: views, scenes, Visual Packs, pack security

@@ -1,50 +1,50 @@
 # Host API V1
 
-**Stato:** congelata 2026-08-16 (D070)  
-**Versione:** `Host API V1` (estensioni additive V1.1–V1.10)  
+**Status:** frozen 2026-08-16  
+**Version:** `Host API V1` (additive extensions V1.1–V1.10)  
 **Changelog:** [HOST_API_CHANGELOG.md](HOST_API_CHANGELOG.md)
 
-La Flutter app consuma **solo** questo contratto (via `HostPort`). Automazioni
-vivono in Node-RED / Config. Viste e grafica arrivano come **Visual Pack** +
-appearance + layout/scene.
+The Flutter app consumes **only** this contract (through `HostPort`). Automations
+live in Node-RED / Config. Views and graphics arrive as **Visual Packs** +
+appearance + layout/scenes.
 
-Runtime fase 1: ViewMode `cards`.  
-Estensione **additiva D200** (V1.1): Scene + viste `schematic` / `top_down`.  
-Estensione **additiva D230/D240** (V1.2): vista `first_person` + `installLocalPack`.  
-Estensione **additiva** (V1.3): stili card scaricabili (`styleId` sul widget, catalogo marketplace).  
-Estensione **additiva** (V1.4): storico punti (`getPointHistory`).  
-Estensione **additiva** (V1.5): store pack firmati (`installStorePack`).  
-Estensione **additiva** (V1.6): identità (`login` / `logout` / `currentSession` / `selectSite`).  
-Estensione **additiva** (V1.7): ricetta stile card (`putCardStyle` + `recipe`).  
-Estensione **additiva** (V1.8): utenti site (`listSiteUsers` / `inviteSiteUser` / `revokeSiteUser` / `listSiteSessions`).  
-Estensione **additiva** (V1.9): Support Grant (`listSupportGrants` / `requestSupportGrant` / `approveSupportGrant` / `revokeSupportGrant`).  
-Estensione **additiva** (V1.10): Partner console (`listPartnerSites` / `requestPartnerSiteAccess` / `applyPartnerBrand` / `queueSitePackageUpdate`).  
-Runtime prodotto: `cards` e `schematic`. `top_down` / `first_person` restano sul wire e vengono mappati a `cards`.  
-`custom` resta riservato.
+Base runtime: ViewMode `cards`.  
+**Additive** extension (V1.1): Scenes + `schematic` / `top_down` views.  
+**Additive** extension (V1.2): `first_person` view + `installLocalPack`.  
+**Additive** extension (V1.3): downloadable card styles (`styleId` on the widget, marketplace catalog).  
+**Additive** extension (V1.4): point history (`getPointHistory`).  
+**Additive** extension (V1.5): signed pack store (`installStorePack`).  
+**Additive** extension (V1.6): identity (`login` / `logout` / `currentSession` / `selectSite`).  
+**Additive** extension (V1.7): card style recipe (`putCardStyle` + `recipe`).  
+**Additive** extension (V1.8): site users (`listSiteUsers` / `inviteSiteUser` / `revokeSiteUser` / `listSiteSessions`).  
+**Additive** extension (V1.9): Support Grant (`listSupportGrants` / `requestSupportGrant` / `approveSupportGrant` / `revokeSupportGrant`).  
+**Additive** extension (V1.10): partner console (`listPartnerSites` / `requestPartnerSiteAccess` / `applyPartnerBrand` / `queueSitePackageUpdate`).  
+Product runtime: `cards` and `schematic`. `top_down` / `first_person` stay on the wire and are mapped to `cards`.  
+`custom` stays reserved.
 
-JSON: **camelCase**. Errori: `offline` | `unauthorized` | `internal`.
+JSON: **camelCase**. Errors: `offline` | `unauthorized` | `internal`.
 
 ---
 
-## Concetti
+## Concepts
 
-| Concetto | Ruolo |
+| Concept | Role |
 |---|---|
-| **System** | Host/sistema selezionato (`name`, `address` opaco, `connectionState`) |
-| **ExposurePoint** | Segnale umano già esposto; mai catalogo firmware/MQTT |
-| **Layout** | Griglia cards (pagine + widget) |
-| **Appearance** | Tema / brand / motion / displayMode |
-| **ViewPreset** | Vista attiva: prodotto `cards` \| `schematic` (`top_down` / `first_person` → `cards`) |
-| **VisualPack** | Unità marketplace (tema ± scena) |
-| **CardStyle** | Stile scaricabile per una card (effetto + hint) |
-| **Scene** | Nodi + binding `pointId` + edges (schematic) |
-| **HistorySample** | Campione temporale per lo storico di un punto |
+| **System** | Selected host/system (`name`, opaque `address`, `connectionState`) |
+| **ExposurePoint** | Human-readable signal already exposed; never the firmware/MQTT catalog |
+| **Layout** | Cards grid (pages + widgets) |
+| **Appearance** | Theme / brand / motion / displayMode |
+| **ViewPreset** | Active view: product `cards` \| `schematic` (`top_down` / `first_person` → `cards`) |
+| **VisualPack** | Marketplace unit (theme ± scene) |
+| **CardStyle** | Downloadable style for a card (effect + hint) |
+| **Scene** | Nodes + `pointId` binding + edges (schematic) |
+| **HistorySample** | Time sample for a point's history |
 
 ---
 
 ## Mapping `HostPort` ↔ REST
 
-Solo questi metodi esistono nel client Flutter. Nessun altro endpoint è usato.
+Only these methods exist in the Flutter client. No other endpoint is used.
 
 | `HostPort` | REST / WS |
 |---|---|
@@ -81,32 +81,32 @@ Solo questi metodi esistono nel client Flutter. Nessun altro endpoint è usato.
 | `sendCommand` | `POST /v1/systems/{id}/commands/{pointId}` |
 | `watch` | `WS /v1/systems/{id}/stream` |
 
-### Riservati
+### Reserved
 
 `DELETE /v1/systems/{id}`, `GET …/points/{pointId}`,
-`GET …/visual-packs/{packId}`, eventi stream `alarm` e `view_updated`,
-viste `custom`. CRUD `CustomerOrg` / `Site`. Tunnel Support Grant di produzione.
+`GET …/visual-packs/{packId}`, stream events `alarm` and `view_updated`,
+`custom` views. `CustomerOrg` / `Site` CRUD. Production Support Grant tunnel.
 
-Estensione futura = campi/endpoint **additivi**. Breaking change = V2.
+Future extensions = **additive** fields/endpoints. Breaking change = V2.
 
 ---
 
-## REST — corpi JSON
+## REST: JSON bodies
 
 ### `POST /v1/systems`
 
 ```json
-{ "name": "Serra nord", "address": "https://host.local" }
+{ "name": "North greenhouse", "address": "https://host.local" }
 ```
 
-`address` è opaco (nessun MQTT/PLC in UI). Risposta: oggetto System.
+`address` is opaque (no MQTT/PLC in the UI). Response: System object.
 
 ### System
 
 ```json
 {
   "systemId": "casa-demo",
-  "name": "Casa demo",
+  "name": "Demo home",
   "connectionState": "connected",
   "hostAddress": "fake://local",
   "lastSeen": "2026-08-16T14:00:00Z"
@@ -119,8 +119,8 @@ Estensione futura = campi/endpoint **additivi**. Breaking change = V2.
 
 ```json
 {
-  "pointId": "giardino.pompa",
-  "label": "Pompa giardino",
+  "pointId": "garden.pump",
+  "label": "Garden pump",
   "kind": "actuator",
   "valueType": "boolean",
   "unit": null,
@@ -135,7 +135,7 @@ Estensione futura = campi/endpoint **additivi**. Breaking change = V2.
 ```
 
 `visualHint` wire: `gauge` | `value` | `switch` | `button` | `status` | `animated` | `sparkline`.  
-Nel dominio Dart `switch` → enum `toggle`.
+In the Dart domain `switch` → enum `toggle`.
 
 ### Layout
 
@@ -144,11 +144,11 @@ Nel dominio Dart `switch` → enum `toggle`.
   "pages": [
     {
       "pageId": "home",
-      "title": "Casa",
+      "title": "Home",
       "widgets": [
         {
           "widgetId": "w-0",
-          "pointId": "salotto.temperatura",
+          "pointId": "livingroom.temperature",
           "visualHint": "gauge",
           "styleId": "style.gauge-arc",
           "column": 0,
@@ -162,13 +162,13 @@ Nel dominio Dart `switch` → enum `toggle`.
 }
 ```
 
-`styleId` è additivo (V1.3). Se assente, la card usa `visualHint` builtin.
+`styleId` is additive (V1.3). When missing, the card uses the built-in `visualHint`.
 
 ### History — `GET …/history/{pointId}`
 
 ```json
 {
-  "pointId": "salotto.temperatura",
+  "pointId": "livingroom.temperature",
   "samples": [
     { "at": "2026-08-17T12:00:00Z", "value": 21.1 },
     { "at": "2026-08-17T12:03:00Z", "value": 21.4 }
@@ -176,7 +176,7 @@ Nel dominio Dart `switch` → enum `toggle`.
 }
 ```
 
-Additivo V1.4. Punti non numerici → `samples: []`.
+Additive V1.4. Non-numeric points → `samples: []`.
 
 ### CardStyle — `GET /v1/marketplace/card-styles`
 
@@ -193,8 +193,8 @@ Additivo V1.4. Punti non numerici → `samples: []`.
 ```
 
 `POST /v1/marketplace/card-styles/{styleId}/install` marca `installed: true`.  
-`POST /v1/marketplace/card-styles` crea o aggiorna uno stile (`putCardStyle`), con `recipe` opzionale (layout, `labelX` / `valueX` / `unitX` / `bodyX`, formati, raggio, testi di stato, soglie).  
-Gli stili installati compaiono nel widget picker; ogni widget sul canvas punta a uno `styleId`.
+`POST /v1/marketplace/card-styles` creates or updates a style (`putCardStyle`), with an optional `recipe` (layout, `labelX` / `valueX` / `unitX` / `bodyX`, formats, radius, state texts, thresholds).  
+Installed styles appear in the widget picker; each widget on the canvas points to a `styleId`.
 
 ### Appearance — `GET` / `PUT /v1/systems/{id}/appearance`
 
@@ -229,10 +229,10 @@ Gli stili installati compaiono nel widget picker; ogni widget sul canvas punta a
 { "packId": "garden" }
 ```
 
-Effetto: aggiorna appearance e può cambiare `view` + `sceneRef`
-(Industrial → `schematic` / machine; gli altri pack restano su `cards`).
+Effect: updates appearance and can change `view` + `sceneRef`
+(Industrial → `schematic` / machine; other packs stay on `cards`).
 Pack installati in locale usano `defaultViewMode` (`top_down` / `first_person` → `cards`).
-Stream: `appearance_updated` (il client ricarica anche la vista).
+Stream: `appearance_updated` (the client also reloads the view).
 
 ### View — `GET` / `PUT …/view`
 
@@ -247,12 +247,12 @@ Stream: `appearance_updated` (il client ricarica anche la vista).
 ```
 
 `kind` wire: `cards` | `schematic` | `top_down` | `first_person` | `custom`.  
-PUT `custom` → errore (`internal` / non supportato).  
-PUT `top_down` / `first_person` → salvati come `cards` (viste ritirate dal prodotto).
+PUT `custom` → error (`internal` / not supported).  
+PUT `top_down` / `first_person` → saved as `cards` (views retired from the product).
 
-### Scene — `GET` / `PUT …/scenes/{sceneId}`
+### Scene: `GET` / `PUT …/scenes/{sceneId}`
 
-Coordinate nodi: percento 0–100.
+Node coordinates: percent 0–100.
 
 ```json
 {
@@ -263,8 +263,8 @@ Coordinate nodi: percento 0–100.
   "nodes": [
     {
       "nodeId": "pompa",
-      "pointId": "giardino.pompa",
-      "label": "Pompa",
+      "pointId": "garden.pump",
+      "label": "Pump",
       "assetRef": "pump",
       "kind": "asset",
       "transform": { "x": 50, "y": 78, "z": 0, "rotation": 0, "scale": 1 }
@@ -290,12 +290,12 @@ Coordinate nodi: percento 0–100.
 }
 ```
 
-`installed` / `signed` / `keyId` sono additivi V1.5. Pack store: `installed: false` finché non passa `installStorePack` (verifica Ed25519).
+`installed` / `signed` / `keyId` are additive V1.5. Store packs: `installed: false` until `installStorePack` succeeds (Ed25519 check).
 
 ### Install pack locale — `POST /v1/marketplace/visual-packs/install-local`
 
-Corpo: Visual Pack completo (stesso schema di `sdk/examples/local-walk.json`).
-Campi summary possono stare in radice. Non esegue Dart: solo JSON + renderer builtin.
+Body: full Visual Pack (same schema as `sdk/examples/local-walk.json`).
+Summary fields can sit at the root. No Dart is executed: JSON + built-in renderers only.
 
 ```json
 {
@@ -315,7 +315,7 @@ Canale developer: **nessuna firma obbligatoria**. Non esegue Dart.
 
 ### Install pack store — `POST /v1/marketplace/visual-packs/{packId}/install`
 
-V1.5. L’host verifica la firma Ed25519 del catalogo store (`keyId` noto) e solo allora marca `installed: true`. Niente plugin Dart, niente pagamento.
+V1.5. The host verifies the Ed25519 signature of the store catalog (known `keyId`) and only then sets `installed: true`. No Dart plugins, no payments.
 
 ### Capabilities
 
@@ -332,33 +332,33 @@ V1.5. L’host verifica la firma Ed25519 del catalogo store (`keyId` noto) e sol
 }
 ```
 
-### Comando — `POST …/commands/{pointId}`
+### Command: `POST …/commands/{pointId}`
 
 ```json
 { "value": true }
 ```
 
-`value`: number | boolean | string. Nessun campo regola.
+`value`: number | boolean | string. No rule fields.
 
 ---
 
-## Streaming — `WS /v1/systems/{id}/stream`
+## Streaming: `WS /v1/systems/{id}/stream`
 
-Eventi V1 usati dal client: `point_updated`, `system_status`, `appearance_updated`.
+V1 events used by the client: `point_updated`, `system_status`, `appearance_updated`.
 
 ### `point_updated`
 
 ```json
 {
   "type": "point_updated",
-  "pointId": "giardino.pompa",
+  "pointId": "garden.pump",
   "value": true,
   "visualState": "running",
   "timestamp": "2026-08-16T14:00:00Z"
 }
 ```
 
-La UI **non** calcola `running`: mostra `visualState` ricevuto.
+The UI does **not** compute `running`: it shows the received `visualState`.
 
 ### `system_status`
 
@@ -372,34 +372,34 @@ La UI **non** calcola `running`: mostra `visualState` ricevuto.
 { "type": "appearance_updated" }
 ```
 
-Riservati: `alarm`, `view_updated`.
+Reserved: `alarm`, `view_updated`.
 
 ---
 
-## Cosa NON c'è (vincolo V1)
+## What is not there (V1 constraint)
 
-Nessun endpoint, campo o evento per:
+No endpoint, field or event for:
 
-- regole / automazioni / Telegram / Node-RED Admin
-- MQTT, CBOR, Protocol V1 IDs, catalogo firmware
-- eval di Dart remoto, pagamento marketplace
+- rules / automations / Telegram / Node-RED Admin
+- MQTT, CBOR, Protocol V1 IDs, firmware catalog
+- remote Dart eval, marketplace payments
 
-Le automazioni restano responsabilità **host / Node-RED / Config**. Aggiornano
-`ExposurePoint` sotto la UI; la dashboard non le definisce.
+Automations remain the responsibility of **host / Node-RED / Config**. They update
+`ExposurePoint`s below the UI; the dashboard does not define them.
 
-Identità: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md). Support Grant: V1.9.
+Identity: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md). Support Grant: V1.9.
 
 ---
 
-## Implementazioni
+## Implementations
 
-| Impl | Ruolo V1 |
+| Impl | V1 role |
 |---|---|
-| `FakeHost` | Casa demo in-process |
-| `ProtocolV1Adapter` | D110: record Protocol V1 decodificati → `ExposurePoint` |
-| `EdgeHost` | D120: `HostPort` live su MQTT (loopback o `mqtt://` / `ws://`) |
+| `FakeHost` | In-process demo home |
+| `ProtocolV1Adapter` | Decoded Protocol V1 records → `ExposurePoint` |
+| `EdgeHost` | Live `HostPort` over MQTT (loopback or `mqtt://` / `ws://`) |
 | `MqttCoreTransport` | MQTT Protocol V1 (`v1/cores/{id}/modules/+/records` + `requests`) |
 | `LoopbackMqttBroker` / `SimulatedCore` | Core in-process (default **Core live**) |
 | `NetworkMqttBroker` | Mosquitto TCP 1883 o WebSocket 9001 (Flutter web) |
 | `CloudHost` | D130: HOST_API JSON via HTTP (`https://…/v1`) o `cloud://loopback` |
-| `CompositeHost` | Casa demo + Core live + Core MQTT/cloud aggiunti |
+| `CompositeHost` | Demo home + live Core + added MQTT/cloud Cores |

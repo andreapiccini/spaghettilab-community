@@ -26,7 +26,7 @@ becomes a `PlaceholderDiagnostic` (S042) carrying the original data.
 `ProjectCommand`s:
 
 - `position`/`select` changes become `updateAuthoringMetadataCommand` — they never
-  touch a graph, and this command cannot fail (S043 § Verifiche: React Flow state —
+  touch a graph, and this command cannot fail (S043 checks: React Flow state —
   position, selection, viewport — is local metadata and never alters the outcome of
   domain validation).
 - `remove` changes become `removeGraphNodeCommand`/`removeGraphEdgeCommand`, which do
@@ -65,5 +65,5 @@ generic enough.
   handle metadata.
 - React Flow node/edge state is never authoritative: it is derived on read from
   `GraphState` + `AuthoringMetadata` every time, and on write it only ever produces
-  `ProjectCommand`s that go through the same validation as any other command (S043 §
-  Verifiche, both halves).
+  `ProjectCommand`s that go through the same validation as any other command (S043
+  checks, both halves).

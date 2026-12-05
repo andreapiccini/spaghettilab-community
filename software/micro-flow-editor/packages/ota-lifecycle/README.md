@@ -10,7 +10,7 @@ Firmware commit `875c115` added four real Protocol V1 operations —
 `CANCEL_BLE_UPDATE`(31) (`protocol.h`) — that `@spaghettilab/protocol-sdk` did not
 decode at all. Fixed directly in `protocol-sdk` (`operations/ble-update.ts`,
 `envelope.ts`'s `Operation` enum, `SpaghettiClient`) as part of this task, since S103
-explicitly requires an OTA state machine "per ogni trasporto supportato" and BLE
+explicitly requires an OTA state machine "for every supported transport" and BLE
 wasn't reachable at all before this.
 
 ## Transport reality (`transport.ts`)
@@ -24,8 +24,8 @@ session" — `offset` is a contiguity/integrity check on an *already-owned* sess
 a seek/resume primitive. A session lost to a disconnect cannot be re-attached; a caller
 must arm a fresh session and start from byte 0. Wi-Fi (`UDP`) upload happens over a raw
 channel entirely outside the CBOR envelope (`OPEN_WIFI_UPDATE` only returns a handover
-address/port), so this SDK has no visibility into its resume behavior either. S103 §
-Implementazione point 1's "resume soltanto se il protocollo lo garantisce" resolves to
+address/port), so this SDK has no visibility into its resume behavior either. S103
+implementation point 1's "resume only if the protocol guarantees it" resolves to
 "never, on this firmware version" — a checked fact, not a guess.
 
 ## BLE OTA session (`ble-ota-session.ts`)
@@ -39,8 +39,8 @@ named to match S103's vocabulary (arm/upload/finalize/pending-reboot/cancel/fail
 post-reboot over a fresh connection, by `postflight.ts`.
 
 `arm()` refuses to open a wire session at all unless the caller-supplied
-`@spaghettilab/ota-preflight` `PreflightResult` is `READY` — S103 § Verifiche's "la
-rimozione di una feature in uso è rifiutata prima di avviare l'OTA" holds
+`@spaghettilab/ota-preflight` `PreflightResult` is `READY` — S103 checks: "removing
+a feature in use is rejected before the OTA starts" holds
 architecturally here, not only inside `preflightOtaCandidate()` itself: this class has
 no code path that can reach `openBleUpdate` with a non-`READY` result.
 
@@ -54,7 +54,7 @@ there is no code path that marks a failed step as having succeeded.
 
 `evaluatePostflight()` compares a `PostflightSnapshot` taken before arming against one
 taken after a reboot is observed (both built by the caller from real wire reads — this
-package does no I/O), covering S103 § Implementazione point 2's full list: device ID,
+package does no I/O), covering S103 implementation point 2's full list: device ID,
 firmware version, feature-set hash, pack list (via `packIds`), Config/profile
 preservation (`configPreserved`/`profilesPreserved`, computed by the caller with
 `@spaghettilab/config-deployment`'s diff tools and a Device Profile catalog compare —
@@ -69,8 +69,8 @@ exposed to any transport) — then version, feature-set hash, **resource report*
 (`resourceReport.flashImageBudgetBytes`/`staticRamBudgetBytes` from a post-reboot
 `GET_RESOURCES` must match the candidate's declared budget — confirms the image that
 actually booted is the one that was transferred, not just that *some* new image
-booted), then Config/profile mismatches. "un fallimento OTA/rollback non produce mai
-uno stato 'installato' falso" (S103 § Fine task) is this function's entire reason to
+booted), then Config/profile mismatches. "an OTA failure/rollback never produces
+a false 'installed' state" (S103 done criteria) is this function's entire reason to
 exist: `CONFIRMED_INSTALLED` is reachable only when every one of these checks passes,
 in order.
 
@@ -90,8 +90,8 @@ the `"core.ota"` category (already in `AUDIT_OPERATIONS` since S123). Its shared
 private[_-]?key/i` — **not** a plain `url`/`artifactUrl` key, so a signed artifact URL
 (an expiring access token embedded as a query parameter) would pass through unscrubbed.
 `redactSignedUrl()` strips everything after the path before `detail.artifactUrl` ever
-reaches the shared scrubber — S103 § Implementazione point 4's "senza... URL firmati
-sensibili" needed its own redaction on top, not a change to the shared pattern (reused
+reaches the shared scrubber — S103 implementation point 4's "without... sensitive
+signed URLs" needed its own redaction on top, not a change to the shared pattern (reused
 broadly elsewhere; over-matching there would be a bigger blast radius than this one call
 site needs).
 

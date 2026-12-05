@@ -1,110 +1,112 @@
-# Ambiente di sviluppo Dashboard (riproducibile)
+# Dashboard development environment (reproducible)
 
-[README](README.md) · Roadmap D011
+[README](README.md)
 
-## Problema
+## Problem
 
-Dopo un clone, `flutter run` può fallire per versione SDK diversa, dipendenze mancanti
-o toolchain non allineata. L’ambiente deve essere **ripetibile** come
-`software/node-red/` e `software/micro-flow-editor/`.
+After a clone, `flutter run` can fail because of a different SDK version, missing
+dependencies or a mismatched toolchain. The environment must be **repeatable**, like
+`software/node-red/` and `software/micro-flow-editor/`.
 
-## Strategia (due binari)
+## Approach (two tracks)
 
-| Binario | Scopo | Obbligatorio per contribuire |
+| Track | Purpose | Required to contribute |
 |---|---|---|
-| **Docker + Compose** | `analyze`, `test`, `build web`, dev **web** con hot reload | Sì (gate CI) |
-| **FVM** (Flutter Version Management) | Stessa versione SDK Flutter fuori Docker | Consigliato per mobile/desktop nativo |
+| **Docker + Compose** | `analyze`, `test`, `build web`, **web** dev with hot reload | Yes (CI gate) |
+| **FVM** (Flutter Version Management) | Same Flutter SDK version outside Docker | Recommended for native mobile/desktop |
 
-Non esiste un’immagine Docker “ufficiale Google” per Flutter; lo standard de facto per
-CI è **[Cirrus Labs `flutter` Docker images](https://github.com/cirruslabs/docker-images-flutter)**
-(tag pinati, es. `3.32.8`). In parallelo **FVM** è lo strumento community più usato
-per pinare la SDK nel repo (`.fvm/fvm_config.json` + `.fvmrc`).
+There is no official Google Docker image for Flutter; the de facto CI standard is the
+**[Cirrus Labs `flutter` Docker images](https://github.com/cirruslabs/docker-images-flutter)**
+(pinned tags, e.g. `3.32.8`). **FVM** is the most common community tool to pin the
+SDK in the repository (`.fvm/fvm_config.json` + `.fvmrc`).
 
-## Cosa va in Docker (D011)
+## What runs in Docker
 
 ```text
 software/dashboard/
-  Dockerfile              # SDK pinata, flutter pub get, target CI
-  compose.yaml            # servizi dev-web + ci
+  Dockerfile              # pinned SDK, flutter pub get, CI target
+  compose.yaml            # dev-web + ci services
   Makefile                # make ci | make dev-web | make shell
-  .fvm/fvm_config.json    # stessa versione SDK del Dockerfile
-  .tool-versions          # opzionale: mise/asdf flutter
+  .fvm/fvm_config.json    # same SDK version as the Dockerfile
+  .tool-versions          # optional: mise/asdf flutter
 ```
 
-### Servizi Compose (target)
+### Compose services
 
-| Servizio | Comando | Uso |
+| Service | Command | Use |
 |---|---|---|
-| `dashboard-ci` | `flutter analyze && flutter test` (+ build web) | CI locale e remota |
-| `dashboard-dev-web` | `flutter run -d web-server` + restart su file Dart | Browser `http://127.0.0.1:8080`. Un refresh **non** basta se Flutter non ha ricompilato: aspetta il log `restarting flutter` oppure `make dev-web` di nuovo. |
-| `mosquitto` | broker MQTT 1883 + WebSocket 9001 | Opzionale (`make broker`). Non usato da `make ci`. |
+| `dashboard-ci` | `flutter analyze && flutter test` (+ web build) | Local and remote CI |
+| `dashboard-dev-web` | `flutter run -d web-server` + restart on Dart file changes | Browser at `http://127.0.0.1:8080`. A page refresh is **not** enough if Flutter has not recompiled: wait for the `restarting flutter` log or run `make dev-web` again. |
+| `mosquitto` | MQTT broker 1883 + WebSocket 9001 | Optional (`make broker`). Not used by `make ci`. |
 
-Volume bind-mount del sorgente (come micro-flow-editor); cache `pub-cache` in volume
-nome per non riscaricare pacchetti ogni volta.
+The source is bind-mounted (as in micro-flow-editor); `pub-cache` lives in a named
+volume so packages are not downloaded every time.
 
 ### Gate
 
-Da checkout pulito **solo con Docker**:
+From a clean checkout, **with Docker only**:
 
 ```sh
 cd software/dashboard
 docker compose run --rm dashboard-ci
 ```
 
-deve passare dopo D011. SDK pinata: **3.32.8** in `.fvmrc`, `.fvm/fvm_config.json` e `FROM ghcr.io/cirruslabs/flutter:3.32.8`.
+must pass. Pinned SDK: **3.32.8** in `.fvmrc`, `.fvm/fvm_config.json` and
+`FROM ghcr.io/cirruslabs/flutter:3.32.8`.
 
-## Cosa NON va (bene) in Docker
+## What does not work (well) in Docker
 
-| Target | Perché |
+| Target | Why |
 |---|---|
-| **iOS / Simulator** | Richiede Xcode su macOS — non buildabile in container Linux |
-| **macOS desktop** | Richiede host macOS |
-| **Android emulator** | Possibile ma fragile; non obbligatorio fase 1 |
-| **Kiosk Raspberry** | Build ARM su host CI o cross-compile dedicato (fase edge, D120) |
+| **iOS / Simulator** | Needs Xcode on macOS; cannot be built in a Linux container |
+| **macOS desktop** | Needs a macOS host |
+| **Android emulator** | Possible but fragile; not required |
+| **Raspberry Pi kiosk** | ARM build on a CI host or a dedicated cross-compile |
 
-Per iOS/Android nativi: stessa versione SDK via **FVM** + README con prerequisiti
-(Xcode, Android SDK). Il **gate minimo condiviso** resta Docker (analyze/test/web).
+For native iOS/Android, use the same SDK version via **FVM** and install the
+prerequisites (Xcode, Android SDK). The **shared minimum gate** is still Docker
+(analyze/test/web).
 
-## Alternative ufficiali / comuni
+## Common alternatives
 
-| Strumento | Ruolo |
+| Tool | Role |
 |---|---|
-| **FVM** | Pin SDK nel repo — `fvm install && fvm flutter …` |
-| **Dev Containers** (`.devcontainer/`) | Cursor/VS Code apre repo già con Flutter — opzionale D011 |
-| **GitHub Actions `subosito/flutter-action`** | CI cloud con channel/version pinati |
-| **Melos** | Monorepo `packages/*` + script unificati (se cresce oltre `app/`) |
+| **FVM** | SDK pin in the repo: `fvm install && fvm flutter …` |
+| **Dev Containers** (`.devcontainer/`) | Cursor/VS Code opens the repo with Flutter ready (optional) |
+| **GitHub Actions `subosito/flutter-action`** | Cloud CI with pinned channel/version |
+| **Melos** | `packages/*` monorepo with unified scripts (if it grows beyond `app/`) |
 
-Dev Container e Docker CI possono condividere lo stesso Dockerfile base.
+Dev Containers and Docker CI can share the same base Dockerfile.
 
-## Allineamento repo SpaghettiLAB
+## Consistency with the rest of the repository
 
-| Progetto | Pattern |
+| Project | Pattern |
 |---|---|
-| `node-red/` | `compose.yaml` + immagine pinata |
-| `micro-flow-editor/` | `Dockerfile` + `compose.yaml` + volume `node_modules` |
+| `node-red/` | `compose.yaml` + pinned image |
+| `micro-flow-editor/` | `Dockerfile` + `compose.yaml` + `node_modules` volume |
 | `dashboard/` | `Dockerfile` (Cirrus Flutter pin) + `compose.yaml` + FVM + `make ci` |
 
-## Workflow sviluppatore
+## Developer workflow
 
-**Solo UI / web (consigliato all’inizio):**
+**UI / web only (recommended to start):**
 
 ```sh
 docker compose up dashboard-dev-web
 # browser → http://127.0.0.1:8080
 ```
 
-**Nativo (telefono / desktop OS)** — path documentato per D080, **non** eseguito nel gate Docker:
+**Native (phone / desktop OS)**, not run in the Docker gate:
 
 ```sh
 cd software/dashboard/app
 fvm flutter pub get
-fvm flutter run -d macos   # o chrome / android se configurato
+fvm flutter run -d macos   # or chrome / android if configured
 ```
 
-iOS richiede Xcode sull’host; Android l’SDK. Stessa pin **3.32.8**.
+iOS needs Xcode on the host; Android needs the Android SDK. Same **3.32.8** pin.
 
-**Prima di push:**
+**Before pushing:**
 
 ```sh
-make ci    # equivale a docker compose run dashboard-ci
+make ci    # same as docker compose run dashboard-ci
 ```

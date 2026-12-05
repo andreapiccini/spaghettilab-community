@@ -1,34 +1,30 @@
-# Dashboard — Theming e Visual Pack
+# Dashboard theming and Visual Packs
 
 [Design tokens](DESIGN_TOKENS.md) ·
 [View modes](VIEW_MODES.md) ·
-[Architettura](../DASHBOARD_ARCHITECTURE.md)
+[Architecture](../DASHBOARD_ARCHITECTURE.md)
 
-## Scopo
+## Purpose
 
-La dashboard non è un template fisso. Ogni installazione può avere aspetto e
-**tipo di vista** diversi: cards maker, schema industriale, pianta serra,
-kiosk brandizzato.
+The dashboard is not a fixed template. Each installation can have its own look and
+**kind of view**: maker cards, industrial schematic, greenhouse plan, branded kiosk.
 
-**Fase 1:** appearance + ViewMode `cards` + marketplace shell.  
-**Fase 2+:** Visual Pack completi (scene, renderer, marketplace, SDK developer).
+## Customisation levels
 
-## Livelli di personalizzazione
+| Level | Controls |
+|---|---|
+| **Theme / Appearance** | Colours, typography, background, brand |
+| **Cards layout** | Widget grid, pages, menu |
+| **Widget visuals + animations** | gauge, animated Rive/Lottie, states |
+| **ViewMode** | cards / schematic / top_down / first_person / custom |
+| **Scene** | Nodes, positions, edges, cameras, point binding |
+| **Visual Pack** | Bundle of appearance + scenes + assets + renderer |
+| **Marketplace** | Pack catalog |
+| **Developer SDK** | Pack creation for programmers |
 
-| Livello | Cosa controlla | Fase |
-|---|---|---|
-| **Theme / Appearance** | Colori, tipografia, sfondo, brand | 1 |
-| **Layout cards** | Griglia widget, pagine, menu | 1 |
-| **Widget visual + animazioni** | gauge, animated Rive/Lottie, stati | 1 |
-| **ViewMode** | cards / schematic / top_down / first_person / custom | 1 hook, 2 runtime |
-| **Scene** | Nodi, posizioni, edge, camere, binding punti | 2 |
-| **Visual Pack** | Bundle appearance + scene + assets + renderer | 2 |
-| **Marketplace** | Catalogo pack (free / paid / org) | 1 shell, 2 reale |
-| **Developer SDK** | Creazione pack da chi programma | 2 |
+## Appearance
 
-## Appearance (fase 1)
-
-Override su `DESIGN_TOKENS.md`:
+Overrides on `DESIGN_TOKENS.md`:
 
 ```text
 colors.*, type.display.scale, radius.*
@@ -37,20 +33,20 @@ background { solid | gradient | imageRef }
 brand.logoRef?, menuStyle
 ```
 
-Preview live: `PUT appearance` → stream `appearance_updated`.
+Live preview: `PUT appearance` → `appearance_updated` stream.
 
-## Widget e animazioni (cards)
+## Widgets and animations (cards)
 
-| `visualHint` | Comportamento |
+| `visualHint` | Behaviour |
 |---|---|
-| `gauge` / `value` / `switch` / `button` / `status` / `sparkline` | Builtin |
-| `animated` | Asset Lottie/Rive per `visualStates` (idle/running/fault) |
+| `gauge` / `value` / `switch` / `button` / `status` / `sparkline` | Built-in |
+| `animated` | Lottie/Rive asset per `visualStates` (idle/running/fault) |
 
-La dashboard **non** decide quando gira la pompa: legge `visualState` dall’host.
+The dashboard does **not** decide when the pump runs: it reads `visualState` from the host.
 
-## Visual Pack (unità di estensione)
+## Visual Pack (extension unit)
 
-Un pack può includere solo tema **oppure** tema + scene + view modes:
+A pack can contain only a theme **or** a theme + scenes + view modes:
 
 ```text
 VisualPack
@@ -63,22 +59,19 @@ VisualPack
   requiredCapabilities[]
 ```
 
-### Creazione libera (due porte)
+### Two ways to create packs
 
-1. **Marketplace** — scarica/applica (utente finale).
-2. **Developer** — scrive pack (manifest + asset ± plugin) e pubblica o installa
-   su edge/org. Dettaglio contratto e sandbox: `VIEW_MODES.md` § Sicurezza.
+1. **Marketplace**: download and apply (end users).
+2. **Developer**: write a pack (manifest + assets ± plugin) and publish it or install
+   it on an edge/org host. Contract and sandbox: `VIEW_MODES.md`, Security section.
 
-Fase 1 marketplace: 3–5 pack fake (es. Minimal, Industrial, Garden) applicano
-soprattutto appearance; Garden può documentare “top_down coming” come teaser.
+## White label
 
-## White-label
+Logo, locked palette (`capabilities.whiteLabel`), pack preinstalled on the edge host.
+Appearance is read-only where `brandLocked: true`.
 
-Logo, palette locked (`capabilities.whiteLabel`), pack preinstallato su edge.
-Appearance read-only dove `brandLocked: true`.
+## What it does not do
 
-## Cosa NON fa
-
-- Automazioni, Telegram, Node-RED  
-- Nascondere punti non esposti (sicurezza = host)  
-- Eseguire codice arbitrario non firmato da marketplace/SDK  
+- Automations, Telegram, Node-RED
+- Hide points that are not exposed (security is the host's job)
+- Run arbitrary code that is not signed by the marketplace/SDK

@@ -1,27 +1,27 @@
 # dashboard_host
 
-Adapter Protocol V1 e EdgeHost **sotto** `HostPort`. Le schermate Flutter non
-importano questo package (solo `main.dart` per il wiring).
+Protocol V1 adapter and EdgeHost **below** `HostPort`. Flutter screens do not import
+this package (only `main.dart`, for wiring).
 
-- `ProtocolV1Adapter` — record decodificati → `ExposurePoint` (D110)
-- `MqttCoreTransport` — MQTT Protocol V1 (`modules/+/records`, `requests/<client>`)
-- `LoopbackMqttBroker` + `SimulatedCore` — Core in-process (default **Core live**)
-- `NetworkMqttBroker` — TCP `mqtt://` (dart:io) o WebSocket `ws://` (Flutter web)
-- `EdgeHost` — `HostPort` live su MQTT; layout/pack restano su FakeHost interno
-- `CloudHost` — `HostPort` su HOST_API JSON (`https://…/v1` o `cloud://loopback`)
-- `CompositeHost` — Casa demo + Core live + Core MQTT/cloud aggiunti
-- Store pack: `installStorePack` verifica Ed25519 (D250)
-- Identità: `login` / `GET /v1/me` (E050); utenti site (E051); Support Grant (E080); JWT HTTP Bearer su CloudHost
+- `ProtocolV1Adapter`: decoded records → `ExposurePoint`
+- `MqttCoreTransport`: MQTT Protocol V1 (`modules/+/records`, `requests/<client>`)
+- `LoopbackMqttBroker` + `SimulatedCore`: in-process Core (default **Live Core**)
+- `NetworkMqttBroker`: TCP `mqtt://` (dart:io) or WebSocket `ws://` (Flutter web)
+- `EdgeHost`: live `HostPort` over MQTT; layout/packs stay on an internal FakeHost
+- `CloudHost`: `HostPort` over HOST_API JSON (`https://…/v1` or `cloud://loopback`)
+- `CompositeHost`: demo home + live Core + added MQTT/cloud Cores
+- Pack store: `installStorePack` verifies Ed25519 signatures
+- Identity: `login` / `GET /v1/me`; site users; Support Grant; HTTP Bearer JWT on CloudHost
 
-Indirizzo MQTT: `mqtt://127.0.0.1:1883/<base>/v1/cores/<id>` oppure
-`ws://127.0.0.1:9001/v1/cores/<id>`. Sul web `mqtt://` viene riscritto su
-WebSocket porta 9001 (`make broker`).
+MQTT address: `mqtt://127.0.0.1:1883/<base>/v1/cores/<id>` or
+`ws://127.0.0.1:9001/v1/cores/<id>`. On the web, `mqtt://` is rewritten to WebSocket
+port 9001 (`make broker`).
 
-Indirizzo cloud: `https://host.example/v1` (poll HTTP, JWT opzionale dopo login) oppure
-`cloud://loopback` per lo stesso JSON in-process.
+Cloud address: `https://host.example/v1` (HTTP polling, optional JWT after login) or
+`cloud://loopback` for the same JSON in-process.
 
-I RECORD firmware V1 non portano i valori campo (CBOR 0–3). L’host accetta in
-più la chiave 4 `{fieldId: value}` per aggiornare le gauge; senza di essa i
-comandi partono comunque, i numeri restano all’ultimo valore noto.
+V1 firmware RECORDs do not carry field values (CBOR 0–3). The host also accepts key
+4 `{fieldId: value}` to update gauges; without it, commands still work and numbers
+keep their last known value.
 
-Niente MQTT/CBOR nelle schermate Flutter. Niente automazioni.
+No MQTT/CBOR in Flutter screens. No automations.

@@ -45,11 +45,11 @@ running Core's declared build capacity — both sides from **build-time manifest
 (`GET_RESOURCES`'s `flashSlotBytes`/`flashImageBudgetBytes`/`flashHeadroomBytes`/
 `staticRamBudgetBytes`, sourced from `spaghetti_image_manifest_get()`,
 `resources.c:172-175`), **never** `ResourcePool.used`/`.peak` (current runtime usage).
-S102 § Implementazione point 2 is explicit — "senza usare RAM libera corrente come
-prova" — and this function has no code path that reads `.used`/`.peak` at all, so that
+S102 implementation point 2 is explicit — "without using current free RAM as
+evidence" — and this function has no code path that reads `.used`/`.peak` at all, so that
 rule holds structurally. Every dimension gets its own `BudgetDelta` (`availableBytes`,
 `requiredBytes`, `marginBytes`); a rejection always names which dimension(s) failed and
-by how many bytes, never a generic "non c'è spazio."
+by how many bytes, never a generic "not enough space."
 
 `declaredStackBytes`/`declaredPoolBytes`/`declaredWorkspaceBytes` have no dedicated
 "available capacity" figure on the wire today — compared against `flashHeadroomBytes`
@@ -79,27 +79,27 @@ transfer, not discovered at firmware-side finish time.
 
 ## Build selection (`build-selection.ts`)
 
-`selectBuildVariant()` tries the `isAllSupportedBuild` candidate first (S102 §
-Implementazione point 3: "Permetti build all-supported quando il manifest entra"),
+`selectBuildVariant()` tries the `isAllSupportedBuild` candidate first (S102
+implementation point 3: "Allow the all-supported build when the manifest fits"),
 falling back to composed candidates ordered smallest-declared-flash-budget-first. Every
 candidate is already signed and pre-built — **this package never compiles firmware**;
-"La V1 non compila firmware nel browser" holds by construction, there is no code path
+"V1 never compiles firmware in the browser" holds by construction, there is no code path
 here that builds an image. `"all-supported"` itself is confirmed to be a pure CI/build
 concept (`core/tools/resource_report.py --profile all-supported`, a Kconfig overlay
 baked in offline) — the firmware has no wire concept of build variants at all.
 
-## S102 § Verifiche
+## S102 checks
 
-- **"un profilo dati installabile (S063) non fa mai scattare un preflight OTA"** — holds
+- **"an installable data profile (S063) never triggers an OTA preflight"** — holds
   structurally: this package's `package.json` does not depend on
   `@spaghettilab/device-profile-package`, and `preflightOtaCandidate()`'s signature only
   accepts an `OtaCandidateManifest` — there is no code path from Device Profile install
   (`resolveProfileInstall()`, S062, a completely separate flow) into anything here.
-- **"un manifest che eccede la capacità dichiarata dal build blocca il preflight con il
-  delta esplicito"** — see `resource-budget-diff.ts` above; `REJECTED_BUDGET_EXCEEDED`
+- **"a manifest that exceeds the capacity declared by the build blocks the preflight with an
+  explicit delta"** — see `resource-budget-diff.ts` above; `REJECTED_BUDGET_EXCEEDED`
   always carries `budgetDeltas`.
-- **"un artifact non trusted o con hash non corrispondente è rifiutato prima di
-  qualunque trasferimento"** — trust and hash are the first two checks in
+- **"an untrusted artifact or one with a mismatching hash is rejected before
+  any transfer"** — trust and hash are the first two checks in
   `preflightOtaCandidate()`, and this package performs no I/O at all (no download step
   exists here), so "before any transfer" holds by construction, not by ordering
   convention alone.

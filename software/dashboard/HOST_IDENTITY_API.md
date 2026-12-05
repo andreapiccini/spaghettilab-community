@@ -1,14 +1,13 @@
 # Host Identity API V1
 
-**Stato:** FakeHost + HOST_API V1.9 (E020 stub + E051 utenti + E080 Support Grant)  
-**Allinea:** [DEPLOYMENT_ACCESS_MODEL.md](../DEPLOYMENT_ACCESS_MODEL.md)  
+**Status:** FakeHost + HOST_API V1.9 (stub, site users, Support Grant)  
 **Presentation:** [HOST_API.md](HOST_API.md)
 
-Identità e tenancy. La Flutter app parla solo `HostPort` (`login`, `logout`,
-`currentSession`, `selectSite`, utenti site, Support Grant). JWT reale e CRUD org/site restano per
-l’host di produzione. FakeHost emette un token opaco `dev.*`, non un JWT.
+Identity and tenancy. The Flutter app only talks to `HostPort` (`login`, `logout`,
+`currentSession`, `selectSite`, site users, Support Grant). Real JWTs and org/site CRUD
+belong to the production host. FakeHost issues an opaque `dev.*` token, not a JWT.
 
-JSON **camelCase**. Errori: `offline` | `unauthorized` | `internal`.
+JSON **camelCase**. Errors: `offline` | `unauthorized` | `internal`.
 
 ---
 
@@ -25,7 +24,7 @@ JSON **camelCase**. Errori: `offline` | `unauthorized` | `internal`.
   "sites": [
     {
       "siteId": "site-casa",
-      "name": "Casa demo",
+      "name": "Demo home",
       "orgId": "org-demo",
       "roles": ["site_admin"],
       "scopes": ["dashboard.view", "dashboard.command"]
@@ -36,8 +35,8 @@ JSON **camelCase**. Errori: `offline` | `unauthorized` | `internal`.
 }
 ```
 
-Claim previsti per un JWT di produzione: `sub`, `orgId`, `siteId`, `roles[]`,
-`scopes[]`, `exp`. Nessun segreto nel payload.
+Expected claims for a production JWT: `sub`, `orgId`, `siteId`, `roles[]`,
+`scopes[]`, `exp`. No secrets in the payload.
 
 ---
 
@@ -58,10 +57,10 @@ Claim previsti per un JWT di produzione: `sub`, `orgId`, `siteId`, `roles[]`,
 | `approveSupportGrant` | `POST /v1/sites/{siteId}/support-grants/{grantId}/approve` |
 | `revokeSupportGrant` | `POST /v1/sites/{siteId}/support-grants/{grantId}/revoke` |
 
-`GET /v1/me` senza sessione valida → `unauthorized`.
+`GET /v1/me` without a valid session → `unauthorized`.
 
-Utenti site richiedono `host.user.manage`. Invito: `role` solo `viewer` | `operator`
-(`integrator` → `unauthorized`). Revoca non può colpire l’attore. Sessioni read-only.
+Site users require `host.user.manage`. Invite: `role` only `viewer` | `operator`
+(`integrator` → `unauthorized`). A revoke cannot target the caller. Sessions are read-only.
 
 ```json
 {
@@ -77,9 +76,9 @@ Utenti site richiedono `host.user.manage`. Invito: `role` solo `viewer` | `opera
 
 ### Support Grant
 
-`spaghetti_support` entra in un site solo con grant `approved` non scaduto
-(`approvedBy` obbligatorio). Scope sessione: `dashboard.view` + `host.support.session`.
-Durata demo: 8 ore. Audit: `support_request` / `support_approve` / `support_revoke`.
+`spaghetti_support` can enter a site only with an unexpired `approved` grant
+(`approvedBy` required). Session scopes: `dashboard.view` + `host.support.session`.
+Demo duration: 8 hours. Audit: `support_request` / `support_approve` / `support_revoke`.
 
 ```json
 {
@@ -96,57 +95,57 @@ Durata demo: 8 ore. Audit: `support_request` / `support_approve` / `support_revo
 ```
 
 `status`: `pending` | `approved` | `revoked` | `expired`.  
-`scope`: `read_only` (demo). `channel` è opaco: **nessuna porta permanente**.
+`scope`: `read_only` (demo). `channel` is opaque: **no permanent port**.
 
-Opzioni tunnel di produzione (scelta infra, non in FakeHost):
+Production tunnel options (infrastructure choice, not in FakeHost):
 
-| Canale | Nota |
+| Channel | Note |
 |---|---|
-| Reverse SSH / WireGuard outbound | Il site apre verso SpaghettiLAB; no inbound 24/7 |
-| Tailscale ACL | Solo nodi nel grant, scadenza via ACL |
-| HTTPS mTLS | Certificato a tempo sul grant, revoca = CRL/short TTL |
+| Reverse SSH / WireGuard outbound | The site opens the connection outward; no 24/7 inbound |
+| Tailscale ACL | Only nodes in the grant, expiry via ACL |
+| HTTPS mTLS | Time-limited certificate on the grant, revoke = CRL/short TTL |
 
-Partner su site **già** in portafoglio usa il ruolo permanente. Partner su site
-extra: stesso flusso grant.
+A partner on a site **already** in its portfolio uses the permanent role. On any
+other site: same grant flow.
 
-HTTP: header `Authorization: Bearer <token>` sulle chiamate successive (CloudHost).
+HTTP: `Authorization: Bearer <token>` header on later calls (CloudHost).
 
-### Riservati
+### Reserved
 
-CRUD `CustomerOrg` / `Site`. Tunnel di produzione.
+`CustomerOrg` / `Site` CRUD. Production tunnel.
 
 ---
 
 ## Scope
 
-| Scope | Uso dashboard |
+| Scope | Dashboard use |
 |---|---|
-| `dashboard.view` | Canvas, punti, storico, vista Cards/Schema |
-| `dashboard.command` | Comandi manuali sui punti esposti |
-| `dashboard.appearance.edit` | Tema / Aspetto |
-| `dashboard.layout.edit` | Modifica layout e scena |
-| `dashboard.marketplace` | Pack e stili |
-| `host.user.manage` | Utenti site (E051) |
-| `host.system.manage` | Aggiungere sistemi host |
-| `host.support.grant.approve` | Support Grant (E080) |
-| `host.support.session` | Sessione grant |
-| `nodered.view` / `.edit` / `.deploy` | Node-RED (E060) |
+| `dashboard.view` | Canvas, points, history, Cards/Schematic view |
+| `dashboard.command` | Manual commands on exposed points |
+| `dashboard.appearance.edit` | Theme / Appearance |
+| `dashboard.layout.edit` | Edit layout and scene |
+| `dashboard.marketplace` | Packs and styles |
+| `host.user.manage` | Site users |
+| `host.system.manage` | Add host systems |
+| `host.support.grant.approve` | Support Grant |
+| `host.support.session` | Grant session |
+| `nodered.view` / `.edit` / `.deploy` | Node-RED |
 | `partner.site.manage` / `partner.brand.manage` | Multi-site partner |
 
-Matrice ruolo → scope: `scopesForRole` in `dashboard_domain`. Enforcement sul host
-(`FakeHost.requireScope`); la UI nasconde ma non autorizza.
+Role → scope matrix: `scopesForRole` in `dashboard_domain`. Enforcement on the host
+(`FakeHost.requireScope`); the UI hides but does not authorise.
 
 ---
 
-## Account demo (FakeHost)
+## Demo accounts (FakeHost)
 
-| Email | Password | Ruolo |
+| Email | Password | Role |
 |---|---|---|
 | `viewer@demo.local` | `viewer` | viewer |
 | `operator@demo.local` | `operator` | operator |
 | `admin@demo.local` | `admin` | site_admin |
-| `partner@demo.local` | `partner` | partner_admin (Casa + Serra) |
-| `support@demo.local` | `support` | spaghetti_support (solo con grant approvato) |
+| `partner@demo.local` | `partner` | partner_admin (Home + Greenhouse) |
+| `support@demo.local` | `support` | spaghetti_support (only with an approved grant) |
 
-`FakeHost(requireLogin: true)` parte senza sessione. Senza il flag, sessione
-`site_admin` (test e host interni).
+`FakeHost(requireLogin: true)` starts without a session. Without the flag, the session
+is `site_admin` (tests and internal hosts).

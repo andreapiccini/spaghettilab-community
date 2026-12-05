@@ -1,119 +1,115 @@
-# Host API — changelog
+# Host API changelog
 
-## 2026-08-22 — V1.10 additive (Partner multi-site)
+## 2026-08-22: V1.10 additive (multi-site partner)
 
-Console partner: portafoglio per `PartnerOrg`, isolamento tenant, brand e coda Site Package.
+Partner console: per-`PartnerOrg` portfolio, tenant isolation, brand and Site
+Package queue.
 
 - `GET /v1/partner/sites` (`listPartnerSites`)
 - `POST /v1/partner/sites/{siteId}/access-request` · `/brand` · `/package-update`
-- Accesso site: `permanent` | `grant_required` | `grant_pending` | `grant_active`
-- FakeHost: `partner@demo.local` (Verde) vs `partner-b@demo.local` (Blu)
-- UI: Console partner al posto del semplice select-site
-- Documento: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
+- Site access: `permanent` | `grant_required` | `grant_pending` | `grant_active`
+- FakeHost: `partner@demo.local` (green) vs `partner-b@demo.local` (blue)
+- UI: partner console instead of the plain site selector
+- Document: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
 
-## 2026-08-20 — V1.9 additive (Support Grant)
+## 2026-08-20: V1.9 additive (Support Grant)
 
-Accesso SpaghettiLAB solo con grant approvato, a tempo, auditato.
+Support access only with an approved, time-limited, audited grant.
 
 - `GET` / `POST /v1/sites/{siteId}/support-grants`
 - `POST …/support-grants/{grantId}/approve` · `POST …/revoke`
-- Senza `approved` non scaduto: `spaghetti_support` non entra nel site
-- Canale demo `demo://loopback` (nessuna porta permanente)
-- UI: Impostazioni → Supporto; schermata di attesa se il grant manca
-- Documento: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
+- Without an unexpired `approved` grant, `spaghetti_support` cannot enter the site
+- Demo channel `demo://loopback` (no permanent port)
+- UI: Settings → Support; waiting screen when the grant is missing
+- Document: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
 
-## 2026-08-19 — V1.8 additive (utenti site)
+## 2026-08-19: V1.8 additive (site users)
 
-`site_admin` invita visitatori/operatori, revoca accesso, vede sessioni.
+`site_admin` invites viewers/operators, revokes access and sees sessions.
 
 - `GET /v1/sites/{siteId}/users` · `POST /v1/sites/{siteId}/invites`
 - `POST /v1/sites/{siteId}/users/{userId}/revoke` · `GET /v1/sites/{siteId}/sessions`
-- Invito `integrator` → `unauthorized`. Audit host su invite/revoke
-- UI: Impostazioni → tab Utenti (scope `host.user.manage`)
-- Documento: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
+- Inviting an `integrator` → `unauthorized`. Host audit on invite/revoke
+- UI: Settings → Users tab (scope `host.user.manage`)
+- Document: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
 
-## 2026-08-17 — V1.7 additive (editor stili card)
+## 2026-08-17: V1.7 additive (card style editor)
 
-Ricetta JSON per layout/formati/raggio/soglie. Niente eval Dart.
+JSON recipe for layout/formats/radius/thresholds. No Dart eval.
 
-- `POST /v1/marketplace/card-styles` (`HostPort.putCardStyle`) crea o aggiorna
-- `CardStyle.recipe` additivo (label, `labelX` / `valueX` / `unitX` / `bodyX`, value, radius, testi stato, soglie)
-- UI: Nuovo stile / Modifica in marketplace; icona stile in modifica canvas
-- Scene `edges[].shape` additivo: `horizontal` \| `vertical` \| `rounded` (omesso = auto)
+- `POST /v1/marketplace/card-styles` (`HostPort.putCardStyle`) creates or updates
+- Additive `CardStyle.recipe` (label, `labelX` / `valueX` / `unitX` / `bodyX`, value, radius, state texts, thresholds)
+- UI: New style / Edit in the marketplace; style icon while editing the canvas
+- Additive Scene `edges[].shape`: `horizontal` \| `vertical` \| `rounded` (omitted = auto)
 
-## 2026-08-17 — V1.6 additive (login / RBAC)
+## 2026-08-17: V1.6 additive (login / RBAC)
 
-Identità su `HostPort`. Enforcement sul host; la UI nasconde tab e comandi.
+Identity on `HostPort`. Enforcement on the host; the UI hides tabs and commands.
 
 - `POST /v1/auth/login` · `POST /v1/auth/logout` · `GET /v1/me` · `POST /v1/auth/select-site`
-- Scope da sessione (`dashboard.view` / `.command` / `.appearance.edit` / `.layout.edit` / `.marketplace`)
-- FakeHost: account demo viewer / operator / admin / partner; `requireLogin` in produzione
-- Documento: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
+- Scopes from the session (`dashboard.view` / `.command` / `.appearance.edit` / `.layout.edit` / `.marketplace`)
+- FakeHost: demo viewer / operator / admin / partner accounts; `requireLogin` in production
+- Document: [HOST_IDENTITY_API.md](HOST_IDENTITY_API.md)
 
-## 2026-08-17 — V1.5 additive (store firmato)
+## 2026-08-17: V1.5 additive (signed store)
 
-Pack marketplace firmati Ed25519. Niente eval Dart, niente pagamento.
+Ed25519-signed marketplace packs. No Dart eval, no payments.
 
 - `POST /v1/marketplace/visual-packs/{packId}/install` (`HostPort.installStorePack`)
-- Summary pack: `installed`, `signed`, `keyId` (additivi)
-- Catalogo demo: pack **Notte** (scarica/verifica, poi Applica)
-- `install-local` resta il canale SDK senza firma
+- Pack summary: `installed`, `signed`, `keyId` (additive)
+- Demo catalog: **Night** pack (download/verify, then Apply)
+- `install-local` remains the unsigned SDK channel
 
-## 2026-08-17 — V1.4 additive (storico + viste prodotto)
+## 2026-08-17: V1.4 additive (history + product views)
 
-Storico punti e ritiro Pianta/Dentro dal prodotto (non breaking).
+Point history; Plan/Inside views retired from the product (non-breaking).
 
 - `GET /v1/systems/{id}/history/{pointId}` (`HostPort.getPointHistory`)
 - PUT `top_down` / `first_person` → `cards`
-- Runtime prodotto: switcher **Cards** / **Schema**
-- Layout: ordine widget persistito (drag in modifica)
-- Host: `ProtocolV1Adapter` + `EdgeHost` MQTT (`packages/dashboard_host`); Flutter resta su `HostPort`
-- `POST /v1/systems` `address` opaco: se è `mqtt://` / `ws://` / `wss://` l’host apre un Core MQTT (TCP 1883 o WebSocket 9001 sul web); `https://` / `cloud://loopback` apre un `CloudHost` HOST_API
+- Product runtime: **Cards** / **Schematic** switcher
+- Layout: persisted widget order (drag while editing)
+- Host: `ProtocolV1Adapter` + MQTT `EdgeHost` (`packages/dashboard_host`); Flutter stays on `HostPort`
+- `POST /v1/systems` opaque `address`: `mqtt://` / `ws://` / `wss://` opens an MQTT Core (TCP 1883 or WebSocket 9001 on the web); `https://` / `cloud://loopback` opens a HOST_API `CloudHost`
 
-## 2026-08-16 — V1.3 additive (stili card)
+## 2026-08-16: V1.3 additive (card styles)
 
-Catalogo stili scaricabili per le cards (non breaking).
+Downloadable style catalog for cards (non-breaking).
 
 - `GET /v1/marketplace/card-styles` (`HostPort.listCardStyles`)
 - `POST /v1/marketplace/card-styles/{styleId}/install` (`HostPort.installCardStyle`)
-- Layout widget: campo opzionale `styleId`
-- Picker: sceglie uno stile installato (o lo scarica in-place)
-- Marketplace: sezione **Stili card** con Scarica / In libreria
-- `visualHint` resta il fallback se `styleId` manca
+- Widget layout: optional `styleId` field
+- Picker: chooses an installed style (or downloads it in place)
+- Marketplace: **Card styles** section with Download / In library
+- `visualHint` remains the fallback when `styleId` is missing
 
-## 2026-08-16 — V1.2 additive (D230 / D240)
+## 2026-08-16: V1.2 additive
 
-Vista `first_person` + install pack locale (non breaking).
+`first_person` view + local pack install (non-breaking).
 
-- PUT view accetta `first_person` con `sceneRef` (scena `walk` in FakeHost)
+- PUT view accepts `first_person` with `sceneRef` (`walk` scene in FakeHost)
 - `Scene.cameras[]` (`cameraId`, `x`, `z`, `yaw`)
 - `POST /v1/marketplace/visual-packs/install-local` (`HostPort.installLocalPack`)
-- Corpo: JSON Visual Pack (summary + appearance + scenes)
-- `custom` resta riservato; nessun eval Dart remoto
+- Body: Visual Pack JSON (summary + appearance + scenes)
+- `custom` stays reserved; no remote Dart eval
 
-## 2026-08-16 — V1.1 additive (D200)
+## 2026-08-16: V1.1 additive
 
-Scene + viste `schematic` / `top_down` (non breaking).
+Scenes + `schematic` / `top_down` views (non-breaking).
 
 - `GET/PUT /v1/systems/{id}/scenes[/{sceneId}]`
-- PUT view accetta `schematic` e `top_down` con `sceneRef`
-- apply-pack Garden/Industrial cambia vista (non solo appearance)
-- `first_person` / `custom` restano riservati
+- PUT view accepts `schematic` and `top_down` with `sceneRef`
+- apply-pack Garden/Industrial changes the view (not only appearance)
+- `first_person` / `custom` stay reserved
 
-## 2026-08-16 — V1 frozen (D070)
+## 2026-08-16: V1 frozen
 
-Contratto presentation-only congelato.
+Presentation-only contract frozen.
 
-- Versione: **Host API V1**.
-- Mapping completo `HostPort` ↔ REST/WS.
-- JSON documentati: System, ExposurePoint, Layout, Appearance, apply-pack,
-  ViewPreset, VisualPack summary, Capabilities, comandi, stream
-  `point_updated` (con `visualState`), `system_status`, `appearance_updated`.
-- Nessun endpoint regole / MQTT / Protocol V1 / Telegram.
-- Campi View/Scene riservati additivi; runtime fase 1 = `cards`.
-- Breaking change successive = V2.
-
-## Prima di D070
-
-Bozza fase 1 (paths appearance, marketplace, view hook) senza JSON completi
-né freeze.
+- Version: **Host API V1**.
+- Full `HostPort` ↔ REST/WS mapping.
+- Documented JSON: System, ExposurePoint, Layout, Appearance, apply-pack,
+  ViewPreset, VisualPack summary, Capabilities, commands, streams
+  `point_updated` (with `visualState`), `system_status`, `appearance_updated`.
+- No endpoints for rules / MQTT / Protocol V1 / Telegram.
+- Reserved additive View/Scene fields; runtime = `cards`.
+- Later breaking changes = V2.

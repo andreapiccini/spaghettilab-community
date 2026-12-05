@@ -23,8 +23,8 @@ Four gates on top of `@spaghettilab/core-admin`'s `checkDestructiveConfirmation(
   `reconcileFlows()` removes them.
 
 Every target string is built from **device ID + scope + consequence** in one place
-(`describeTarget()`) — S124 § Verifiche: "ogni reset o rimozione mostra device ID,
-scope e conseguenze prima della conferma." The displayed target and the confirmed
+(`describeTarget()`) — S124 checks: "every reset or removal shows device ID,
+scope and consequences before confirmation." The displayed target and the confirmed
 value are structurally the same string, never two independently-maintained copies.
 
 ## Guided recovery (`recovery-guides.ts`)

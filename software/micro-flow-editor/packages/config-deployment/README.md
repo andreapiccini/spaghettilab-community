@@ -11,15 +11,15 @@ verify, with a semantic diff and structured, non-destructive conflict handling. 
 
 1. **Local dry-run** (`dryRunConfig`, S073) — but stricter than that function's own
    default: a missing Device Profile or Capability Pack is treated as a hard blocker
-   here (`PROFILE_OR_PACK_MISSING`), not a warning, matching S080 point 3 ("blocca
-   deploy se profili o Capability Pack richiesti non sono installati"). The candidate
+   here (`PROFILE_OR_PACK_MISSING`), not a warning, matching S080 point 3 ("block
+   deploy if required profiles or Capability Packs are not installed"). The candidate
    is never sent anywhere in this case.
 2. **Remote `VALIDATE_CONFIG`** — a real rejection (not the always-`valid:1` stub
    `@spaghettilab/device-profile-install` documents for the *Device Profile* validate
    op; Config's own validate is real, see S072's README) fails the deploy before
    anything is applied.
 3. **`APPLY_CONFIG` with compare-and-swap** — `expectedGeneration` is always sent
-   (S080 point 4: "usa sempre expected generation/hash"). A `CONFLICT` status
+   (S080 point 4: "always use the expected generation/hash"). A `CONFLICT` status
    (`-ESTALE`/`-EEXIST`, the same errno→status mapping
    `@spaghettilab/device-profile-install` uses) re-fetches the live Config, decodes it
    (S073), and returns it alongside a semantic diff against the candidate —
@@ -38,8 +38,8 @@ either outcome — it queries `GET_CONFIG` and compares the returned SHA-256 aga
 the candidate's own hash computed locally: a match means the apply actually landed
 (`AMBIGUOUS_RESOLVED_APPLIED`, with a `DeploymentRecordV1` built from the live
 generation/hash); a mismatch means it didn't (`AMBIGUOUS_RESOLVED_NOT_APPLIED`, safe
-to retry). This is the Config-hash half of S080 point 6/§ Verifiche's "reboot durante
-apply viene riconciliato da boot ID + Config hash" — the boot-ID half is
+to retry). This is the Config-hash half of S080 point 6 / checks: "a reboot during
+apply is reconciled from boot ID + Config hash" — the boot-ID half is
 `@spaghettilab/core-session`'s job (S030), not duplicated here; a caller combining
 both gets the full picture.
 

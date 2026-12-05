@@ -1,144 +1,142 @@
-# Driver I²C e Run Deploy
+# I²C driver editor and Run Deploy
 
-Nome, protocollo, indirizzo del dispositivo e bit indirizzo si impostano nella
-barra superiore. I passi contengono solo il messaggio che segue l’indirizzo:
-per un registro, il primo byte del messaggio è il registro; non è l’indirizzo
-I²C del dispositivo. Le vecchie impostazioni di indirizzo nei passi non
-scavalcano la connessione condivisa.
+Name, protocol, device address and address bits are set in the top bar. Steps
+contain only the message that follows the address: for a register, the first byte
+of the message is the register, not the device's I²C address. Old address
+settings inside steps do not override the shared connection.
 
-## Schede a sinistra
+## Left-hand tabs
 
-**Blocco Flow del sensore** contiene le interfacce e l’elenco delle variabili:
-Ingresso acquisisce un dato in una variabile oppure attiva un’azione come trigger; Uscita espone una variabile
-nel canvas. I blocchi del canvas preparano il tipo richiesto. Il formato in byte
-dell’ingresso resta configurabile nei dettagli. Encoder e Decoder non sono più
-interfacce aggiungibili; i dati dei driver precedenti restano compatibili. Le variabili si
-possono trascinare nei messaggi o richiamare con `$nome`. Le interfacce condivise
-vengono compilate insieme alle azioni che le utilizzano; restano possibili
-variabili interne con valori iniziali numerici o HEX e riferimenti `$nome`.
+**Sensor Flow block** holds the interfaces and the list of variables: an Input
+stores a value in a variable or fires an action as a trigger; an Output exposes a
+variable on the canvas. Canvas blocks prepare the required type. The byte format
+of the input can still be configured in the details. Encoder and Decoder are no
+longer available as interfaces; data from older drivers stays compatible.
+Variables can be dragged into messages or referenced with `$name`. Shared
+interfaces are compiled together with the actions that use them; internal
+variables with numeric or HEX initial values and `$name` references are still
+supported.
 
-**Azioni del sensore** contiene l’elenco delle azioni nominate. **+ Azione** crea
-un’azione vuota; la libreria «Aggiungi un passo a…» inserisce letture, scritture e
-attese solo nell’azione selezionata. Nome, duplicazione e rimozione sono disponibili nell’elenco. Le azioni sono
-esposte automaticamente nel canvas, senza un pannello di opzioni separato. Il sensore genera un solo blocco iniziale: ogni istanza sceglie un’azione,
-un ingresso e un’uscita, condividendo un’unica istanza fisica del dispositivo.
+**Sensor actions** holds the list of named actions. **+ Action** creates an
+empty action; the "Add a step to…" library inserts reads, writes and waits into
+the selected action only. Rename, duplicate and delete are available in the list.
+Actions are exposed on the canvas automatically, with no separate options panel.
+The sensor generates a single initial block: each instance picks one action, one
+input and one output, sharing a single physical instance of the device.
 
-Le schede aperte mantengono l’altezza del contenuto e le colonne laterali scorrono
-indipendentemente: interfacce, passi e librerie restano raggiungibili. I passi
-sono selezionabili anche sotto l’azione nella colonna sinistra. I pannelli destri
-usano la stessa gerarchia grafica di quelli sinistri.
+Open tabs keep the height of their content and the side columns scroll
+independently, so interfaces, steps and libraries stay reachable. Steps can also
+be selected under the action in the left column. The right-hand panels use the
+same visual hierarchy as the left-hand ones.
 
-Al centro, in alto, l’editor mostra il diagramma dell’azione o dell’inizializzazione
-selezionata. Se si modifica «Blocco Flow del sensore», lo sostituisce con
-l’anteprima schematica dei pin. La configurazione dell’interfaccia o del passo
-selezionato compare sotto, nella stessa colonna centrale. A destra resta solo
-la lista delle variabili interne, con creazione e modifica.
+At the top centre the editor shows the diagram of the selected action or
+initialisation. When editing "Sensor Flow block", it is replaced by a schematic
+preview of the pins. The configuration of the selected interface or step appears
+below, in the same central column. The right column only holds the list of
+internal variables, where they can be created and edited.
 
-Il grafico temporale resta in alto durante la modifica delle sequenze. Ogni byte ha una larghezza minima; scorrimento
-orizzontale e zoom mantengono leggibili i messaggi lunghi. I titoli mostrano
-indirizzo, write/read, numero di byte e risposta effettivamente acquisita.
-START, STOP, ACK e NACK restano nella sequenza del bus; legenda e didascalia
-inferiori sono rimosse per guadagnare spazio. Il grafico è una
-rappresentazione del protocollo, non una misura con analizzatore logico.
+The timing chart stays at the top while sequences are edited. Each byte has a
+minimum width; horizontal scrolling and zoom keep long messages readable. Titles
+show address, write/read, byte count and the response actually received. START,
+STOP, ACK and NACK stay in the bus sequence; the legend and bottom caption were
+removed to save space. The chart represents the protocol; it is not a logic
+analyser measurement.
 
-**Incolla sequenza** accetta byte HEX separati da spazi, virgole o punti e virgola,
-oppure una stringa HEX continua. Incollare più byte in una casella sostituisce
-l’intero messaggio e crea automaticamente tutte le caselle. Incollare un byte o
-`$variabile` modifica solo quella casella. Errori di sintassi non applicano una
-sequenza parziale.
+**Paste sequence** accepts HEX bytes separated by spaces, commas or semicolons,
+or a continuous HEX string. Pasting several bytes into one box replaces the whole
+message and creates all the boxes automatically. Pasting one byte or `$variable`
+changes only that box. Syntax errors never apply a partial sequence.
 
-## Prova e deploy
+## Test and deploy
 
-**Testa azione** esegue la selezione; **con Init** antepone l’inizializzazione.
-L’esito, le risposte RX reali e la decodifica appaiono direttamente sotto i passi
-dell’azione selezionata, senza popup. Il grafico in alto mostra le risposte ricevute. La prova applica una
-configurazione temporanea e ripristina quella precedente. La prova di scrittura
-richiede messaggi costanti, senza riferimenti a variabili non risolti.
+**Test action** runs the selection; **with Init** runs the initialisation first.
+The result, the real RX responses and the decoding appear directly below the steps
+of the selected action, with no popup. The chart at the top shows the received
+responses. The test applies a temporary configuration and restores the previous
+one. A write test needs constant messages, with no unresolved variable references.
 
-Con firmware **0.3.6**, Run Deploy:
+With firmware **0.3.6**, Run Deploy:
 
-1. Compila il driver completo in un profilo installabile con azioni e schema.
-2. Installa e verifica i profili prima di validare/applicare la configurazione.
-3. Traduce attivazioni, timer, fili dei parametri e uscite in regole e collegamenti
-   del runtime. Mantiene le impostazioni di connessione già presenti sul Core.
-4. Memorizza i parametri ricevuti separatamente. Un’attivazione con parametri
-   mancanti rimane in attesa, senza transazioni parziali. Con un filo Esegui i
-   parametri aggiornano la memoria; senza Esegui l’arrivo dei parametri attiva
-   l’azione quando tutti quelli necessari sono disponibili.
-5. Pubblica i risultati reali per i blocchi successivi. Le variabili pubblicate
-   possono essere richiamate da altre azioni dello stesso sensore.
+1. Compiles the complete driver into an installable profile with actions and schema.
+2. Installs and verifies the profiles before validating/applying the configuration.
+3. Translates activations, timers, parameter wires and outputs into runtime rules
+   and links, keeping the connection settings already on the Core.
+4. Stores received parameters separately. An activation with missing parameters
+   waits, with no partial transactions. With a Run wire, parameters update the
+   stored values; without Run, the arrival of the parameters fires the action
+   once all required ones are available.
+5. Publishes real results for downstream blocks. Published variables can be used
+   by other actions of the same sensor.
 
-L’identità del profilo dipende dalla sua logica, non dal nome o dalla posizione.
-L’editor tiene traccia dei profili che ha installato su quel Core e rimuove le
-vecchie versioni inutilizzate. I profili sono salvati in memoria persistente e ricaricati al riavvio.
-Il firmware impedisce la rimozione di profili
-ancora referenziati dalla configurazione attiva. Nessun profilo esterno viene
-rimosso per convenzione di nome.
+A profile's identity depends on its logic, not on its name or position. The
+editor tracks the profiles it installed on that Core and removes old unused
+versions. Profiles are saved in persistent memory and reloaded at boot. The
+firmware refuses to remove profiles still referenced by the active configuration.
+No external profile is removed because of its name.
 
-## Limiti verificati prima del deploy
+## Limits checked before deploy
 
-Messaggi fino a 32 byte in una transazione; letture fino a 8 byte; massimo 8
-azioni e 8 uscite, 16 operazioni compilate per inizializzazione e 16 per tutte le
-azioni insieme. Il Core corrente dispone di 4 istanze declarative complessive
-(inclusi i timer), 4 regole, 16 blocchi e 24 fili runtime. Le operazioni non
-compilabili, gli ingressi sconosciuti e i cicli producono un errore esplicito.
+Messages up to 32 bytes per transaction; reads up to 8 bytes; at most 8 actions
+and 8 outputs, 16 compiled operations for initialisation and 16 for all actions
+together. The current Core provides 4 declarative instances in total (timers
+included), 4 rules, 16 blocks and 24 runtime wires. Operations that cannot be
+compiled, unknown inputs and cycles produce an explicit error.
 
-Il runtime numerico usa interi a 64 bit. Scala e codifica controllano overflow,
-segno e ordine dei byte; moltiplicatore e offset sono interi, il divisore è un
-intero positivo e la divisione tronca verso zero. La prova nell’editor può
-mostrare decodifiche frazionarie; il deploy non promette aritmetica floating point.
+The numeric runtime uses 64-bit integers. Scaling and encoding check overflow,
+sign and byte order; multiplier and offset are integers, the divisor is a positive
+integer and division truncates toward zero. The editor test can show fractional
+decoding; deploy does not provide floating-point arithmetic.
 
-## Verifica sul Core
+## Tested on the Core
 
-OLED a 0x3C su SDA GPIO38 / SCL GPIO37: il profilo prodotto dal compilatore ha
-inviato la sequenza completa di 28 byte con due parametri del canvas. Validazione,
-lettura di conferma della configurazione e nuova esecuzione dopo riavvio sono
-riuscite. La configurazione originale è stata ripristinata e i profili di prova
-rimossi. Una scrittura non produce byte RX: una risposta vuota è normale.
+OLED at 0x3C on SDA GPIO38 / SCL GPIO37: the profile produced by the compiler sent
+the complete 28-byte sequence with two canvas parameters. Validation, read-back of
+the configuration and a new run after reboot all succeeded. The original
+configuration was restored and the test profiles removed. A write produces no RX
+bytes: an empty response is normal.
 
-L’inizializzazione è una scheda autonoma sotto «Azioni del sensore». È facoltativa
-e contiene i passi eseguiti una volta all’avvio del programma sul microcontrollore.
-Non compare come azione nel canvas; ha una propria libreria di passi e prova.
+Initialisation is a separate tab under "Sensor actions". It is optional and holds
+the steps run once when the program starts on the microcontroller. It does not
+appear as an action on the canvas; it has its own step library and test.
 
-Accanto all’indirizzo sono visibili velocità condivisa (100 kHz predefinito,
-400 kHz opzionale) e pin SDA/SCL del Module Function. Modificare la velocità
-aggiorna la configurazione fisica del progetto e la marca da applicare;
-il pulsante SDA/SCL apre Module Function per configurare e applicare il bus.
-La prova usa la velocità selezionata nella configurazione temporanea.
-«8 bit» nei datasheet indica l’indirizzo a 7 bit con R/W, non un terzo modo
-I²C: 0xD0/0xD1 corrispondono a 0x68, 0x78/0x79 a 0x3C.
-Pull-up e filtri non sono parametri configurabili nel protocollo fisico attuale.
+Next to the address you can see the shared bus speed (100 kHz by default, 400 kHz
+optional) and the SDA/SCL pins of the Module Function. Changing the speed updates
+the project's physical configuration and marks it to be applied; the SDA/SCL
+button opens Module Function to configure and apply the bus. The test uses the
+selected speed in the temporary configuration. "8-bit" addresses in datasheets
+mean the 7-bit address plus R/W, not a third I²C mode: 0xD0/0xD1 correspond to
+0x68, 0x78/0x79 to 0x3C. Pull-ups and filters are not configurable in the current
+physical protocol.
 
-## Istanze del sensore nel canvas
+## Sensor instances on the canvas
 
-La libreria espone un unico blocco per sensore. La generazione iniziale crea una
-sola istanza; per altre azioni o altri pin si trascina di nuovo lo stesso sensore.
-Un clic sul blocco apre un popup con tre scelte: azione, ingresso, uscita. Ogni
-istanza espone al massimo un ingresso e un’uscita. Cambiare un pin scollega solo
-i fili del pin che non è più disponibile. Le istanze condividono un solo modulo
-fisico e l’inizializzazione resta unica.
+The library exposes one block per sensor. The initial generation creates a single
+instance; for other actions or pins, drag the same sensor again. Clicking the
+block opens a popup with three choices: action, input, output. Each instance
+exposes at most one input and one output. Changing a pin only disconnects the
+wires of the pin that is no longer available. Instances share one physical module
+and a single initialisation.
 
-L’anteprima del driver mostra tutti i pin disponibili come terminali esterni di
-un simbolo schematico. Il simbolo del canvas mostra quelli selezionati.
+The driver preview shows all available pins as external terminals of a schematic
+symbol. The canvas symbol shows the selected ones.
 
-Un ingresso ha due modalità:
-- **Dato → variabile**: conserva il valore ricevuto, senza avviare operazioni I²C.
-- **Trigger → azione**: attiva l’azione selezionata nell’istanza del canvas.
+An input has two modes:
+- **Data → variable**: stores the received value without starting I²C operations.
+- **Trigger → action**: fires the action selected in the canvas instance.
 
-L’uscita espone una variabile come dato. Per acquisire dati e poi attivare una
-transazione si usano più istanze dello stesso sensore. I parametri collegati sono
-condivisi e obbligatori: l’attivazione resta in attesa finché sono disponibili.
-Il trigger generico «Esegui azione» è disponibile anche senza un’interfaccia trigger
-esplicita. Le variabili interne e i riferimenti `$nome` restano utilizzabili.
-I vecchi progetti conservano i blocchi precedenti; rigenerare il driver aggiorna
-le istanze al nuovo modello di selezione.
+The output exposes a variable as data. To acquire data and then start a
+transaction, use several instances of the same sensor. Connected parameters are
+shared and required: the activation waits until they are available. The generic
+"Run action" trigger is available even without an explicit trigger interface.
+Internal variables and `$name` references are still available. Old projects keep
+their previous blocks; regenerating the driver updates the instances to the new
+selection model.
 
-## Nomi e identità delle variabili
+## Variable names and identity
 
-La colonna «Variabili interne» elenca anche i buffer delle letture presenti nei
-vecchi driver. Il nome occupa una riga intera. Si modifica liberamente e si
-conferma con Invio o uscendo dal campo; nomi vuoti e duplicati sono segnalati.
-La rinomina conserva l’ID della variabile e aggiorna in un’unica modifica tutti
-i riferimenti nelle fasi di inizializzazione, nelle azioni, nei messaggi I²C/SPI,
-nelle transazioni avanzate e nelle interfacce. Gli ID delle azioni e dei pin
-restano invariati, quindi i fili del canvas mantengono la loro identità.
+The "Internal variables" column also lists the read buffers found in older
+drivers. The name takes a full row. It can be edited freely and is confirmed with
+Enter or by leaving the field; empty and duplicate names are flagged. Renaming
+keeps the variable ID and updates, in a single edit, every reference in the
+initialisation steps, actions, I²C/SPI messages, advanced transactions and
+interfaces. Action and pin IDs do not change, so canvas wires keep their identity.

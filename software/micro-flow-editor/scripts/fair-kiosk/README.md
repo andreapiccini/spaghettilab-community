@@ -1,108 +1,103 @@
-# Maker Faire: questionario e demo sul Raspberry
+# Maker Faire kiosk: survey and demo on the Raspberry Pi
 
-Il software resta sul branch `pi-demo`. L'installazione non cambia commit, firmware,
-configurazioni hardware o progetti. Chromium usa il profilo già esistente e apre
-la demo e un solo questionario, a tutto schermo; italiano è la lingua iniziale.
+The kiosk software lives on the `pi-demo` branch. Installing it does not change
+commits, firmware, hardware configuration or projects. Chromium uses the existing
+profile and opens the demo and a single survey in full screen; Italian is the
+initial language.
 
-## Comandi dal Mac
+## Commands from the Mac
 
-Dalla cartella `software/micro-flow-editor`:
+From `software/micro-flow-editor`:
 
 ```sh
-sh scripts/fair-kiosk/remote.sh italiano
-sh scripts/fair-kiosk/remote.sh inglese
+sh scripts/fair-kiosk/remote.sh italiano      # Italian survey
+sh scripts/fair-kiosk/remote.sh inglese       # English survey
 sh scripts/fair-kiosk/remote.sh demo
-sh scripts/fair-kiosk/remote.sh questionario
-sh scripts/fair-kiosk/remote.sh stato
+sh scripts/fair-kiosk/remote.sh questionario  # back to the survey
+sh scripts/fair-kiosk/remote.sh stato         # status
 ```
 
-`italiano` e `inglese` selezionano la lingua. Cambiare lingua sostituisce il
-questionario precedente: farlo prima che il partecipante inizi a rispondere.
-`demo` attiva solo la tab della demo: non avvia automaticamente l'hardware.
-`questionario` torna alla stessa pagina aperta, senza modificarne URL, risposte o
-posizione. I comandi confermano l'attivazione della tab, non il caricamento dei
-servizi Google, che richiede Internet.
+`italiano` and `inglese` select the language. Changing language replaces the
+current survey, so do it before the visitor starts answering. `demo` only switches
+to the demo tab and does not start the hardware. `questionario` returns to the same
+open page without changing its URL, answers or position. Commands confirm that the
+tab was activated, not that the Google services loaded, which needs Internet.
 
-## Base della demo e partecipante successivo
+## Demo baseline and next visitor
 
-1. Mostrare la demo, aprire il progetto desiderato e configurarlo.
-2. Eseguire `sh scripts/fair-kiosk/remote.sh salva-base` una sola volta, o quando
-   si vuole cambiare esplicitamente la base. Salva il progetto aperto e una copia
-   iniziale separata, inclusi blocchi, collegamenti, moduli e impostazioni.
-3. Usare `sh scripts/fair-kiosk/remote.sh ripristina` tra due partecipanti.
-   Prima conferma lo Stop sulle Backbone connesse, poi ripristina il progetto e
-   apre un questionario nuovo nella lingua selezionata. Se lo Stop fallisce, non
-   ripristina il progetto e non sostituisce il questionario. Conserva anche una
-   copia del progetto precedente in `spaghettilab.fair.previous.v1`.
-4. Avviare e caricare il programma con i controlli normali dell'app.
+1. Show the demo, open the project you want and configure it.
+2. Run `sh scripts/fair-kiosk/remote.sh salva-base` once, or whenever you want to
+   change the baseline on purpose. It saves the open project and a separate initial
+   copy, including blocks, wires, modules and settings.
+3. Run `sh scripts/fair-kiosk/remote.sh ripristina` between two visitors. It first
+   confirms Stop on the connected Backbones, then restores the project and opens a
+   new survey in the selected language. If Stop fails, it neither restores the
+   project nor replaces the survey. It also keeps a copy of the previous project in
+   `spaghettilab.fair.previous.v1`.
+4. Start and upload the program with the normal app controls.
 
-`stop` usa lo stesso arresto del Flow dell'app, mantenendo il progetto a schermo.
-Il ripristino non reinstalla firmware né fa pull o reset di Git. Per mantenere
-la versione approvata durante la fiera non aggiornare il repository.
-Al riavvio `?fair=1` prepara un canvas vuoto e mostra il questionario italiano.
-Moduli e impostazioni hardware della base restano disponibili, senza caricare
-blocchi o collegamenti. `ripristina` riapre esplicitamente la base salvata.
+`stop` uses the same Flow stop as the app and keeps the project on screen. Restoring
+never reinstalls firmware or runs a Git pull or reset; to keep the approved version
+during the fair, do not update the repository. At boot, `?fair=1` prepares an empty
+canvas and shows the Italian survey. The baseline's modules and hardware settings
+remain available, without loading blocks or wires. `ripristina` explicitly reopens
+the saved baseline.
 
-Usare i Form senza un account Google personale collegato al chiosco; verificare
-le impostazioni di salvataggio delle bozze nei due Form prima della fiera.
-Il controllo non compila, legge o invia risposte. Non invoca il pulsante Invia.
-Chiudere il browser, riavviare il Raspberry o cambiare lingua durante la
-compilazione può perdere la sessione del questionario.
+Use the Forms without a personal Google account signed in on the kiosk, and check
+the draft-saving settings of both Forms before the fair. The controller never fills
+in, reads or submits answers and never presses Submit. Closing the browser,
+rebooting the Raspberry Pi or changing language while a visitor is answering can
+lose the survey session.
 
-## Installazione
+## Installation
 
-Sul Raspberry, con Chromium e l'app già configurati:
+On the Raspberry Pi, with Chromium and the app already set up:
 
 ```sh
 cd ~/spaghettilab-community/software/micro-flow-editor
 sh scripts/fair-kiosk/install.sh
 ```
 
-Installa un servizio systemd **utente**, un'estensione Chromium e il comando
-`~/.local/bin/spaghettilab-fiera`. Il controllo ascolta solo su `127.0.0.1:8767`,
-usa un token locale e non occupa la porta USB delle Backbone. Non richiede nuove
-dipendenze Python. Il servizio deve essere raggiungibile prima di inviare comandi.
+It installs a systemd **user** service, a Chromium extension and the
+`~/.local/bin/spaghettilab-fiera` command. The controller only listens on
+`127.0.0.1:8767`, uses a local token and does not take the Backbones' USB port. It
+needs no new Python dependencies. The service must be reachable before you send
+commands.
 
-Il browser non viene riavviato dall'installer: salvare prima i progetti aperti.
-Dopo il riavvio l'estensione viene caricata dal launcher `microflow-kiosk`.
-La copia precedente del launcher è `~/.local/bin/microflow-kiosk.before-fair`.
+The installer does not restart the browser, so save open projects first. After the
+restart the extension is loaded by the `microflow-kiosk` launcher. The previous
+launcher is kept as `~/.local/bin/microflow-kiosk.before-fair`.
 
-Per disattivare, ripristinare quel launcher e usare:
+To disable it, restore that launcher and run:
 
 ```sh
 systemctl --user disable --now spaghettilab-kiosk.service
 ```
 
-I questionari configurati sono:
-- Italiano: https://forms.gle/9FZeA8Nia5YQjBG99
-- Inglese: https://forms.gle/JYR3mTrTidfDf5E38
-
-## Mostrare anche la dashboard
+## Showing the dashboard too
 
 ```sh
 sh scripts/fair-kiosk/remote.sh dashboard
 sh scripts/fair-kiosk/remote.sh demo
 ```
 
-`dashboard` avvia su richiesta un server statico su `127.0.0.1:8080` nello stesso
-piccolo processo Python del chiosco e apre una tab Chromium. Non avvia Docker,
-Flutter, MQTT o collegamenti alle Backbone. Mostra la dashboard esistente con
-FakeHost e dati simulati, saltando il login solo in questa build da presentazione.
+`dashboard` starts, on demand, a static server on `127.0.0.1:8080` inside the same
+small Python kiosk process and opens a Chromium tab. It does not start Docker,
+Flutter, MQTT or Backbone connections. It shows the existing dashboard with FakeHost
+and simulated data, skipping login only in this presentation build.
 
-`demo` torna al canvas senza ricaricarlo, chiude la tab della dashboard e ferma il
-server statico. Anche passare a un questionario libera la dashboard. Se il cambio
-di tab fallisce, la dashboard resta disponibile; `stato` riporta se il server è acceso.
-La dashboard riparte dai dati demo quando viene riaperta: le modifiche fatte nella
-presentazione non vengono conservate.
+`demo` returns to the canvas without reloading it, closes the dashboard tab and
+stops the static server. Switching to a survey also releases the dashboard. If the
+tab switch fails, the dashboard stays available; `stato` reports whether the server
+is running. The dashboard restarts from demo data each time it is opened: changes
+made during the presentation are not kept.
 
-Per preparare o aggiornare la build, **sul computer di sviluppo**:
+To prepare or update the build, **on the development computer**:
 
 ```sh
 cd software/dashboard
 sh scripts/build-fair-web.sh
 ```
 
-Trasferire il contenuto di `app/build/web/` in
-`~/.local/share/spaghettilab-kiosk/dashboard-web/` sul Raspberry. I sorgenti
-`software/dashboard` devono restare nel repository per gli aggiornamenti, ma non
-serve installare gli strumenti di sviluppo sul Raspberry.
+Copy the contents of `app/build/web/` to
+`~/.local/share/spaghettilab-kiosk/dashboard-web/` on the Raspberry Pi.
