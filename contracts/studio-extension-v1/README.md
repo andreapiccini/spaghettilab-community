@@ -1,21 +1,24 @@
-# Studio extension API V1
+# Flow editor extension API V1
 
-Studio Community has an empty extension registry by default. A downstream build may
-inject one JavaScript installer through `SPAGHETTI_SOFTWARE_EXTENSION_MANIFEST`.
-The installer directory must also contain `spaghetti-studio-extension.json` with
-contract `spaghettilab.studio-extension` and API version `1`.
+Add screens, background services, command-palette actions and settings panes to
+the Flow editor.
 
-An installer exports `installProductionExtensions(registry)` and registers descriptors
-with `apiVersion: 1`. Extensions may contribute:
+1. Create a folder with `spaghetti-studio-extension.json`:
 
-- screens rendered by the application shell and shown in the navigation rail;
-- services started after all extensions have registered;
-- command-palette actions;
-- settings panes shown in the Extensions settings group.
+   ```json
+   { "contract": "spaghettilab.studio-extension", "api_version": 1 }
+   ```
 
-Contribution identifiers are unique per surface across every registered extension.
-Missing or incompatible build manifests fail before Vite loads downstream code, while
-incompatible descriptors fail during registry installation.
+2. Add a JavaScript installer that exports
+   `installProductionExtensions(registry)` and registers descriptors with
+   `apiVersion: 1`.
 
-Community never imports the downstream package. With the environment variable absent,
-Vite supplies a no-op installer and the registry remains empty.
+3. Point the build to it:
+
+   ```sh
+   SPAGHETTI_SOFTWARE_EXTENSION_MANIFEST=/path/to/installer.js npm run dev
+   ```
+
+Identifiers must be unique per surface. A missing or incompatible manifest stops
+the build before your code is loaded. Without the variable the editor runs with no
+extensions.

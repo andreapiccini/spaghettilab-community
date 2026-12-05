@@ -1,22 +1,32 @@
 # Firmware extension API V1
 
-This public contract is the only supported entry point for additive downstream
-firmware. An extension directory must contain:
+Add your own modules, rules and blocks to the firmware without touching its sources.
 
-- `spaghetti-extension.json`, declaring contract
-  `spaghettilab.firmware-extension` and `api_version` `1`;
-- `CMakeLists.txt`, loaded only after the manifest passes validation.
+1. Create a folder with two files:
 
-The manifest lists the exact public component API versions an extension may use.
-Every linked descriptor must still carry its own API version; Community registries
-reject incompatible module, rule, block, discovery and feature-pack descriptors.
+   ```json
+   // spaghetti-extension.json
+   {
+     "contract": "spaghettilab.firmware-extension",
+     "api_version": 1
+   }
+   ```
 
-An extension may add sources, include paths and iterable-section descriptors to the
-existing Zephyr `app` target. It must not replace Community sources or make Community
-depend on the extension. Removing `SPAGHETTI_FIRMWARE_EXTENSION_DIR` must restore the
-complete standalone Community build.
+   and a `CMakeLists.txt` that adds your sources to the Zephyr `app` target.
+   See `firmware/backbone/tests/firmware_extension_contract/cases/compatible/` for
+   a complete, working manifest.
 
-Run the contract checks from the repository root:
+2. Pass the folder to CMake when you build (inside the firmware build container,
+   so the path must be visible there):
+
+   ```sh
+   west build --sysbuild -b <board> . -- -DSPAGHETTI_FIRMWARE_EXTENSION_DIR=/path/to/my-extension
+   ```
+
+The build checks the manifest before loading your CMake code and rejects
+incompatible API versions. Without the variable the firmware builds as usual.
+
+Checks:
 
 ```sh
 python contracts/firmware-extension-v1/verify_contract.py
