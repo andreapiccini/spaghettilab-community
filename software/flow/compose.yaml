@@ -1,0 +1,20 @@
+# USB Serial/JTAG → ws://127.0.0.1:8766 (Safari). Docker on macOS cannot
+# see /dev/cu.usbmodem*; the browser talks to the host. `make up-d` in
+# software/flow starts this process automatically.
+services:
+  flow:
+    build: .
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${FLOW_PORT:-5173}:5173"
+    volumes:
+      - .:/app
+      # npm workspaces hoist every package's dependencies into this single root
+      # node_modules (with symlinks for the local @spaghettilab/* packages) — one
+      # volume covers the whole workspace, not one per package.
+      - flow-node-modules:/app/node_modules
+
+volumes:
+  flow-node-modules:

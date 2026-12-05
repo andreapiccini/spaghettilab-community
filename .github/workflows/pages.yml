@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "software/micro-flow-editor/**"
+      - "software/flow/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: software/micro-flow-editor
+        working-directory: software/flow
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "24.x"
           cache: npm
-          cache-dependency-path: software/micro-flow-editor/package-lock.json
+          cache-dependency-path: software/flow/package-lock.json
       - name: Install
         run: npm ci
       - name: Build demo-only app
@@ -41,7 +41,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: software/micro-flow-editor/packages/app/dist
+          path: software/flow/packages/app/dist
 
   deploy:
     needs: build

@@ -12,7 +12,7 @@ so a circuit can be wired, checked and reconfigured from the computer.
 |---|---|
 | [`hardware/`](hardware/) | Backbone KiCad project (schematic, PCB, libraries) |
 | [`firmware/`](firmware/) | Zephyr firmware for the Backbone, host tools, Python and TypeScript SDK |
-| [`software/`](software/) | Flow (block editor), dashboard, Node-RED integration |
+| [`software/`](software/) | Flow, the block editor |
 | [`contracts/`](contracts/) | Public API: Protocol V1 and extension manifests, with examples |
 
 ## Quick start
@@ -42,7 +42,7 @@ make spaghetti ARGS='--transport serial status'
 **Flow editor**:
 
 ```sh
-cd software/micro-flow-editor
+cd software/flow
 make up-d           # then open http://127.0.0.1:5173
 ```
 
@@ -55,7 +55,7 @@ To write your own client, start from [`contracts/README.md`](contracts/README.md
 | `hardware/` | CERN-OHL-S-2.0 |
 | `firmware/` | GPL-3.0-or-later |
 | `software/` | AGPL-3.0-or-later |
-| `contracts/`, Protocol SDK, Dashboard domain package | Apache-2.0 |
+| `contracts/`, Protocol SDK | Apache-2.0 |
 
 The licence file closest to a file applies. See [`LICENSE`](LICENSE). The
 Spaghetti LAB name and logo are not covered by these licences: see
