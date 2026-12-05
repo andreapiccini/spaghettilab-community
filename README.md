@@ -29,7 +29,6 @@ platform.
 - `firmware/` — Community firmware, SDKs, examples, and verification.
 - `software/` — Local Studio, dashboard, Node-RED integration, and packages.
 - `contracts/` — Public, language-neutral protocol contracts and golden fixtures.
-- `examples/` — End-to-end example systems.
 - `docs/` — Documentation licensing and notices.
 
 The Community hardware tree intentionally contains editable KiCad sources, not
