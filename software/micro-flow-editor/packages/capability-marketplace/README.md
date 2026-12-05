@@ -4,7 +4,7 @@ Marketplace catalog and dependency resolver for Capability Packs (S101) — know
 packs exist, what they require and whether they can coexist, before proposing any
 installation.
 
-## Three catalogs, kept distinguishable (S101 § Verifiche)
+## Three catalogs, kept distinguishable (S101 checks)
 
 This package deliberately gives each of the three catalogs its own type, not shared
 fields on one type:
@@ -52,8 +52,8 @@ silently assumed present.
 ## Dependency resolver (`dependency-resolver.ts`)
 
 `resolveDependencies()` is deterministic and whole-plan-or-nothing: it computes the
-full transitive closure of required packs up front, so "nessuna dipendenza implicita
-scaricata dopo conferma" (S101 § Implementazione point 3) holds structurally — there is
+full transitive closure of required packs up front, so "no implicit dependency
+downloaded after confirmation" (S101, implementation point 3) holds structurally — there is
 no partial result a caller could act on and then discover more downloads are needed
 later; a real download step (out of this package's scope, no I/O here) only ever
 touches packs already in the returned plan.
@@ -61,8 +61,8 @@ touches packs already in the returned plan.
 Every candidate is checked in a fixed order — core/resource-profile compatibility, ABI
 (protocol/Config wire version), trust — so the same catalog+context always produces the
 same selection or the same conflict. Every `ResolvedPackSelection` carries a `reason`
-string and every `ResolutionConflict` carries a `reason` string — S101 § Implementazione
-point 3's "motivazione per ogni selezione, conflitto o incompatibilità" is not optional
+string and every `ResolutionConflict` carries a `reason` string — S101 implementation
+point 3's "a reason for every selection, conflict or incompatibility" is not optional
 metadata, it's a required field on both result shapes.
 
 Conflict kinds: `NO_PROVIDER` (nothing in the marketplace provides the needed type —

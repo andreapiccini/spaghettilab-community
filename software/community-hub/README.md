@@ -1,49 +1,84 @@
 # Spaghetti LAB Community Hub
 
-Server centrale locale per catalogo NFC, marketplace, firmware, progetti, votazioni e contest. Richiede Node.js 22 o successivo; nessuna dipendenza da installare.
+Local central server for the NFC catalog, marketplace, firmware, projects, polls and
+contests. Requires Node.js 22 or later; no dependencies to install.
 
-## Avvio locale
+## Run locally
 
-Da questa cartella: `npm start`. Su Windows `./start.ps1` lo avvia in background senza una finestra aggiuntiva, evitando un secondo avvio sulla porta predefinita.
+From this folder: `npm start`. On Windows, `./start.ps1` starts it in the background
+without an extra window and avoids a second instance on the default port.
 
-- Pannello: http://127.0.0.1:8790/admin
-- L’app Micro Flow Editor usa questo indirizzo automaticamente. Il pulsante del server nella home permette di cambiarlo.
-- Dati e file persistenti in `data/`; esclusi da Git. Per il backup arrestare il servizio e copiare tutta la cartella. Avviare una sola istanza per cartella dati.
-- Arresto del processo in background: identificare il processo Node del Community Hub tramite il percorso `src/server.mjs` e arrestare quello. Il servizio in primo piano si arresta con Ctrl+C.
+- Admin panel: http://127.0.0.1:8790/admin
+- The Flow app uses this address automatically. The server button on its home page
+  lets you change it.
+- Persistent data and files live in `data/`, which is excluded from Git. To back up,
+  stop the service and copy the whole folder. Run only one instance per data folder.
+- To stop the background process, find the Community Hub Node process by its
+  `src/server.mjs` path and stop it. A foreground service stops with Ctrl+C.
 
-Il pannello locale autentica automaticamente soltanto richieste dalla macchina locale con origine locale. Una chiave amministrativa viene generata in `data/admin-token.txt`; non condividerla. Le sessioni scadono dopo 24 ore e al riavvio del server. Account e password cifrate con scrypt persistono.
+The local panel automatically authenticates only requests from the local machine
+with a local origin. An admin key is generated in `data/admin-token.txt`; do not
+share it. Sessions expire after 24 hours and when the server restarts. Accounts and
+scrypt-hashed passwords persist.
 
-## Pubblicazione
+## Publishing
 
-Le sezioni del pannello gestiscono articoli/progetti, moduli NFC, pacchetti, votazioni, contest e candidature. Creare una bozza, caricare la copertina (PNG/JPEG/WebP) o un file (massimo 64 MiB), completare i campi e selezionare **Pubblicato** prima di salvare. I file delle bozze sono disponibili solo agli amministratori. La rimozione di un contenuto lo ritira dalla pubblicazione, mantenendo lo storico.
+The panel sections manage articles/projects, NFC modules, packages, polls, contests
+and submissions. Create a draft, upload the cover (PNG/JPEG/WebP) or a file (max
+64 MiB), fill in the fields and select **Published** before saving. Draft files are
+only available to admins. Removing an item unpublishes it and keeps its history.
 
-I moduli usano la chiave completa registro/produttore/tipo. Un pinout elettrico opzionale deve contenere sei pin coerenti con i quattro modi configurabili: 5V, quattro segnali, GND. I²C occupa SDA e SCL sui primi due segnali. Il catalogo pubblicato sincronizza la configurazione fisica dell’app; le definizioni locali del progetto hanno precedenza.
+Modules use the full registry/manufacturer/type key. An optional electrical pinout
+must contain six pins consistent with the four configurable modes: 5V, four signals,
+GND. I²C uses SDA and SCL on the first two signals. The published catalog syncs the
+app's physical configuration; local project definitions take precedence.
 
-Per firmware scegliere tipo Firmware, specificare versione e scheda di destinazione, caricare il binario firmato generato dalla build, quindi pubblicare. La pubblicazione notifica i client connessi tramite SSE e aggiorna il marketplace; gli utenti scaricano il file con verifica SHA-256. L’installazione sulla backbone segue il flusso OTA esistente, con verifica della compatibilità e scelta dell’utente. Una pubblicazione non avvia automaticamente un flash.
+For firmware, choose the Firmware type, set the version and target board, upload the
+signed binary produced by the build, then publish. Publishing notifies connected
+clients over SSE and updates the marketplace; users download the file with a SHA-256
+check. Installing it on the Backbone follows the existing OTA flow, with a
+compatibility check and a user choice. Publishing never starts a flash by itself.
 
-Capability pack e device profile possono includere il manifest JSON nel formato già supportato dal marketplace dell’app. Il file è scaricabile nella sezione Market; l’indice dei manifest alimenta anche Capability Marketplace. La verifica SHA-256 protegge l’integrità del download; la fiducia nella firma del pacchetto resta gestita dai controlli esistenti.
+Capability packs and device profiles can include the JSON manifest in the format
+already supported by the app marketplace. The file can be downloaded from the Market
+section; the manifest index also feeds the Capability Marketplace. The SHA-256 check
+protects download integrity; trust in the package signature is still handled by the
+existing checks.
 
-Le votazioni richiedono un account: un voto per account, modificabile finché la votazione è aperta. I contest accettano una candidatura per account. La sezione Candidature permette di consultare i progetti e assegnare un premio, pubblicando nome pubblico e titolo del vincitore. I contenuti iniziali sono dimostrativi e modificabili.
+Polls require an account: one vote per account, which can be changed while the poll
+is open. Contests accept one submission per account. The Submissions section lists
+the projects and lets admins award a prize, publishing the winner's public name and
+title. The initial content is demo data and can be edited.
 
-## Ospitalità futura
+## Hosting
 
-Configurazione tramite variabili d’ambiente:
+Configuration through environment variables:
 
-| Variabile | Default / uso |
+| Variable | Default / use |
 | --- | --- |
-| `HUB_HOST` | `127.0.0.1`; per hosting usare l’interfaccia interna prevista |
+| `HUB_HOST` | `127.0.0.1`; for hosting, use the intended internal interface |
 | `HUB_PORT` | `8790` |
-| `HUB_DATA_DIR` | Cartella `data` del server; volume persistente |
-| `HUB_ADMIN_TOKEN` | Obbligatorio quando l’ascolto non è locale; segreto lungo casuale |
-| `HUB_LOCAL_ADMIN` | `0` disabilita l’accesso automatico locale |
-| `HUB_PUBLIC_ORIGIN` | Origine HTTPS del server, ad esempio `https://hub.example.org` |
-| `HUB_ALLOWED_ORIGINS` | Origini client separate da virgole; default localhost e 127.0.0.1 sulla porta 5173 |
-| `HUB_SECURE_COOKIES` | `1` per cookie amministrativi Secure dietro HTTPS |
+| `HUB_DATA_DIR` | Server `data` folder; persistent volume |
+| `HUB_ADMIN_TOKEN` | Required when not listening locally; long random secret |
+| `HUB_LOCAL_ADMIN` | `0` disables automatic local access |
+| `HUB_PUBLIC_ORIGIN` | HTTPS origin of the server, e.g. `https://hub.example.org` |
+| `HUB_ALLOWED_ORIGINS` | Comma-separated client origins; default localhost and 127.0.0.1 on port 5173 |
+| `HUB_SECURE_COOKIES` | `1` for Secure admin cookies behind HTTPS |
 
-Esporre tramite reverse proxy HTTPS, impostare l’origine pubblica e le origini dei client, conservare i dati su disco persistente e consentire connessioni SSE senza buffering. Il client accetta HTTP solo su loopback e mantiene una copia dell’ultimo catalogo per la consultazione offline. Questa implementazione usa un archivio JSON atomico per una singola istanza: per più istanze e grandi volumi migrare a un database condiviso. Recupero password, verifica e-mail, pagamenti e aggiornamento automatico dell’app desktop non sono inclusi.
+Expose it through an HTTPS reverse proxy, set the public origin and the client
+origins, keep data on persistent storage and allow unbuffered SSE connections. The
+client accepts HTTP only on loopback and keeps a copy of the last catalog for offline
+browsing. This implementation uses an atomic JSON store for a single instance; for
+several instances and large volumes, move to a shared database. Password recovery,
+e-mail verification, payments and automatic desktop app updates are not included.
 
-## API e verifiche
+## API and tests
 
-API versionata `/api/v1`: `sync` (ETag), `nfc`, `marketplace-index`, `events` (SSE), `files/:sha256`, `auth/*`, `account`, `polls/:id/vote`, `contests/:id/submissions`, `admin/state`, `admin/uploads`, `admin/{modules,packages,posts,polls,contests}`, `admin/awards`.
+Versioned API `/api/v1`: `sync` (ETag), `nfc`, `marketplace-index`, `events` (SSE),
+`files/:sha256`, `auth/*`, `account`, `polls/:id/vote`, `contests/:id/submissions`,
+`admin/state`, `admin/uploads`, `admin/{modules,packages,posts,polls,contests}`,
+`admin/awards`.
 
-`npm test` verifica pubblicazione, protezione delle bozze, download, push, unicità NFC, configurazione elettrica, voti, candidature, premi, scritture concorrenti e persistenza.
+`npm test` checks publishing, draft protection, downloads, push, NFC uniqueness,
+electrical configuration, votes, submissions, awards, concurrent writes and
+persistence.

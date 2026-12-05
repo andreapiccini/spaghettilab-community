@@ -1,89 +1,62 @@
-# Dashboard SpaghettiLAB
+# Spaghetti LAB Dashboard
 
-[Indice master Software](../SOFTWARE_MASTER_INDEX.md)
+The graphical face of the product: it presents what already works underneath
+(firmware, Flow, Node-RED). Themes, animations and **extensible views** (cards,
+schematic, custom packs) from the marketplace or from developers.
 
-Il **volto grafico** del prodotto: presenta bene ciò che sotto già funziona
-(firmware, React Flow, Node-RED). Temi, animazioni e **viste estendibili**
-(cards, schema, pack custom) da marketplace o da chi
-programma.
+## Scope
 
-## Fa / non fa
-
-| Fa | Non fa |
+| Does | Does not |
 |---|---|
-| Motore di presentazione Flutter | Automazioni / Telegram / regole |
-| Appearance, brand, animazioni | Processing / deploy Config |
-| ViewMode pluggable (cards, schema) | API dashboard nel firmware |
-| Visual Pack store firmato + SDK locale | Eval Dart remoto / pagamento marketplace |
-| Comandi manuali su punti esposti | |
+| Flutter presentation engine | Automations / Telegram / rules |
+| Appearance, brand, animations | Processing / Config deploy |
+| Pluggable ViewMode (cards, schematic) | Dashboard API in the firmware |
+| Signed Visual Pack store + local SDK | Remote Dart eval / marketplace payments |
+| Manual commands on exposed points | |
 
-## Documentazione
+## Documentation
 
-| Doc | Contenuto |
+| Doc | Content |
 |---|---|
-| [DASHBOARD_ARCHITECTURE.md](DASHBOARD_ARCHITECTURE.md) | Confini e prodotto |
-| [design/VIEW_MODES.md](design/VIEW_MODES.md) | Viste, Scene, Visual Pack |
-| [design/THEMING.md](design/THEMING.md) | Appearance e pack |
-| [HOST_API.md](HOST_API.md) | Contratto host |
-| [sdk/](sdk/README.md) | Visual Pack JSON locale |
-| [roadmap/dashboard-v1/](roadmap/dashboard-v1/README.md) | Task fase 1 |
-| [roadmap/dashboard-v2/](roadmap/dashboard-v2/README.md) | Viste e pack |
+| [DASHBOARD_ARCHITECTURE.md](DASHBOARD_ARCHITECTURE.md) | Boundaries and product |
+| [design/VIEW_MODES.md](design/VIEW_MODES.md) | Views, Scenes, Visual Packs |
+| [design/THEMING.md](design/THEMING.md) | Appearance and packs |
+| [HOST_API.md](HOST_API.md) | Host contract |
+| [sdk/](sdk/README.md) | Local Visual Pack JSON |
 
-## Ambiente riproducibile
+## Reproducible environment
 
-Dopo clone, **non** dipendere dalla Flutter installata sul PC:
+After cloning, do **not** rely on the Flutter installed on your computer:
 
 ```sh
 cd software/dashboard
-make ci          # analyze + test + build web in Docker
-make dev-web     # hot reload UI su browser → http://127.0.0.1:8080
-make broker      # Mosquitto locale 1883 + WebSocket 9001 (opzionale)
+make ci          # analyze + test + web build in Docker
+make dev-web     # UI hot reload in the browser → http://127.0.0.1:8080
+make broker      # local Mosquitto 1883 + WebSocket 9001 (optional)
 ```
 
-Pin SDK: **Flutter 3.32.8** via FVM (`.fvmrc`) e immagine `ghcr.io/cirruslabs/flutter:3.32.8`.
-Dettaglio, limiti iOS/macOS in container, Dev Containers: [ENVIRONMENT.md](ENVIRONMENT.md).
+SDK pin: **Flutter 3.32.8** via FVM (`.fvmrc`) and the image
+`ghcr.io/cirruslabs/flutter:3.32.8`. Details, iOS/macOS limits in containers and Dev
+Containers: [ENVIRONMENT.md](ENVIRONMENT.md).
 
-## Fase 1
-
-Chiusa il **2026-08-16** (D080). 9 schermate + fake host + Host API V1.
-Fase 2: Scene + Schema; Pianta/Dentro ritirati.
-
-### Demo 5 minuti
+## 5-minute demo
 
 1. `make dev-web` → http://127.0.0.1:8080
-2. Canvas: temperatura a gauge, pompa ferma → toggle **In funzione**
-3. Tap card → dettaglio + storico host
-4. **Aspetto**: swatch / sfondo / motion; preview live
-5. **Pack** → Applica **Garden** (conferma) → accent verde
-6. **Modifica** → Aggiungi widget **Luminosità**
+2. Canvas: temperature gauge, pump stopped → toggle **Running**
+3. Tap a card → detail + host history
+4. **Appearance**: swatch / background / motion, live preview
+5. **Packs** → apply **Garden** (confirm) → green accent
+6. **Edit** → add the **Brightness** widget
 
-Core MQTT (opzionale): `make broker`, poi Host → Aggiungi sistema con
-`mqtt://127.0.0.1:1883/v1/cores/<id>` (sul web: WebSocket `127.0.0.1:9001`).
-Host cloud: `cloud://loopback` (JSON HOST_API in-process) o `https://…/v1`.
-**Core live** resta il simulatore MQTT in loopback.
+MQTT Core (optional): `make broker`, then Host → Add system with
+`mqtt://127.0.0.1:1883/v1/cores/<id>` (on the web: WebSocket `127.0.0.1:9001`).
+Cloud host: `cloud://loopback` (in-process HOST_API JSON) or `https://…/v1`.
+**Live Core** is still the loopback MQTT simulator.
 
-## Stato
+## Lightweight presentation on the Raspberry Pi
 
-| Pezzo | Stato |
-|---|---|
-| D010 Architettura | ✅ documenti in repo |
-| D011 Scaffold Flutter + Docker | ✅ `app/` + `packages/dashboard_domain` + Compose |
-| D020 Inventario spec UX | ✅ 9 schermate specificate |
-| D021–D029 Schermate | ✅ spec + UI fake host |
-| D023 Canvas | ✅ gauge, pompa rotante, sparkline |
-| D030 Dominio + HostPort | ✅ Dart puro, test |
-| D031 Registry renderer | ✅ `CardsRenderer` |
-| D040 Fake host | ✅ Casa demo (pompa, temperatura, pack fake) |
-| D050 Shell | ✅ nav + ThemeProvider da appearance |
-| D051 Schermate wired | ✅ |
-| D070 HOST_API freeze | ✅ V1 2026-08-16 |
-| D080 Gate fase 1 | ✅ 2026-08-16 |
-| D200–D220 Scene / Schema | ✅ (Pianta ritirata) |
-
-## Presentazione leggera sul Raspberry
-
-`sh scripts/build-fair-web.sh` compila `lib/main_fair.dart` in release usando la
-stessa UI e `FakeHost`, senza login o host live. Le risorse web sono locali e non
-viene attivata una cache PWA. La normale applicazione `lib/main.dart` è invariata.
-Sul Raspberry si servono solo i file generati in `app/build/web`, con i comandi
-[`dashboard` e `demo` del chiosco](../micro-flow-editor/scripts/fair-kiosk/README.md).
+`sh scripts/build-fair-web.sh` builds `lib/main_fair.dart` in release mode with the
+same UI and `FakeHost`, without login or a live host. Web assets are local and no
+PWA cache is enabled. The normal `lib/main.dart` app is unchanged. On the Raspberry
+Pi only the files generated in `app/build/web` are served, using the kiosk
+[`dashboard` and `demo` commands](../micro-flow-editor/scripts/fair-kiosk/README.md).

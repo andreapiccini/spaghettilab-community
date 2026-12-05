@@ -7,7 +7,7 @@ same "three graphs are pure domain kernel" rule as
 
 ## Endpoints (`endpoints.ts`)
 
-Three kinds, matching S111 § Implementazione point 1 exactly: `RecordFieldEndpoint`
+Three kinds, matching S111 implementation point 1 exactly: `RecordFieldEndpoint`
 (`Core record field`), `CommandEndpoint` (`Core command`), `NodeRedEndpoint` (Node-RED
 processing/integration). Every Core-side endpoint references its Core via
 `@spaghettilab/domain`'s `CoreBindingId` — a project-stable resource id tied to
@@ -15,8 +15,8 @@ processing/integration). Every Core-side endpoint references its Core via
 (`@spaghettilab/core-session`'s session objects are exactly that kind of ephemeral
 reference, deliberately unusable here). `sourceKey`/`moduleKey` are the stable
 `Config`-assigned keys (`@spaghettilab/config-compiler`'s `assignKeys()`), stable for
-the life of a deployed Config. S111 § Verifiche's "un endpoint del grafo referenzia
-sempre device ID + stable key, mai un ID di sessione effimero" holds at the type level:
+the life of a deployed Config. S111 checks: "a graph endpoint always references
+device ID + stable key, never an ephemeral session ID" holds at the type level:
 there is no field on any endpoint type that could carry an ephemeral id.
 
 ## Field/command registry (`field-registry.ts`) — an honest wire gap
@@ -30,9 +30,9 @@ catalog entry's declared property types — never invented here.
 ## Compatibility engine (`compatibility.ts`)
 
 `checkFieldCompatibility()` compares `valueType`/`unit`. Any mismatch requires a
-non-empty `transformation` string; without one the result is `INCOMPATIBLE`. S111 §
-Verifiche: "un link fra schemi con unità incompatibili richiede una trasformazione
-esplicita, non converte implicitamente" — this function has no branch that silently
+non-empty `transformation` string; without one the result is `INCOMPATIBLE`. S111
+checks: "a link between schemas with incompatible units requires an explicit
+transformation and never converts implicitly" — this function has no branch that silently
 converts a mismatched pair, only one that requires the caller to have already declared
 what conversion happens.
 
@@ -52,8 +52,8 @@ Each `SystemAutomationLink` carries `validatedFingerprints` — the catalog fing
 `CatalogCache` already keys on) observed for every involved `CoreBinding` at
 authoring/last-revalidation time. `revalidateLink()` compares those against a
 caller-supplied fresh read and reports `STALE` — naming exactly which Core(s) changed —
-the moment any involved Core's fingerprint no longer matches. S111 § Verifiche: "un
-catalog change su un Core coinvolto rende stale i link finché non vengono rivalidati."
+the moment any involved Core's fingerprint no longer matches. S111 checks: "a
+catalog change on an involved Core makes links stale until they are revalidated."
 `markLinkRevalidated()` is the only way a stale link becomes valid again.
 
 ## Unified Core catalog (`unified-catalog.ts`)

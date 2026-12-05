@@ -58,7 +58,7 @@ compatible.
 first (matching `@spaghettilab/domain`'s `validateProjectV1` precedent):
 
 - **Cycles** — DFS with an explicit color map, reporting the exact closing edge and the
-  full node path on the cycle, not just "a cycle exists somewhere" (S071 § Verifiche).
+  full node path on the cycle, not just "a cycle exists somewhere" (S071 checks).
 - **Dangling Module references** — every `moduleNodeId` (Schedule/Event-source binding,
   Rule command target) checked against a caller-supplied set of known Module node IDs.
 - **Duplicate triggers** — two Schedule/Event-source nodes bound to the same Module.
@@ -71,8 +71,8 @@ first (matching `@spaghettilab/domain`'s `validateProjectV1` precedent):
   regardless of any injected descriptor. A Block with zero declared output ports (e.g.
   the catalogued `publish_field`) is rejected the same way once a descriptor is
   supplied — there is no separate "Output node" kind in this package; it's a structural
-  property of the resolved port descriptor, matching the UX's own rule ("un nodo Uscita
-  non può mai essere sorgente di un collegamento") without hardcoding a `blockTypeId`.
+  property of the resolved port descriptor, matching the UX's own rule ("an Output node
+  can never be the source of a link") without hardcoding a `blockTypeId`.
 - **Required input** — an input port whose descriptor sets `required` must have an
   incoming edge before this validator passes.
 - **Fan-out** — an optional caller-supplied cap (Kconfig-tunable in firmware, not wire

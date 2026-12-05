@@ -56,6 +56,6 @@ npm run test:golden
 ## Docs
 
 - [ASSUMPTIONS.md](ASSUMPTIONS.md)
-- [REMAINING.md](REMAINING.md)
+- REMAINING.md
 - [docs/st25tn01k-lock-map.md](docs/st25tn01k-lock-map.md)
 - [examples/jobs/](examples/jobs/)

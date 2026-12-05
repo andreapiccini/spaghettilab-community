@@ -1,7 +1,7 @@
 # Module Manager
 
 [← Project README](../../README.md) · [Architecture](../../ARCHITECTURE.md) ·
-[1:N migration](../../roadmap/PORT-MODULE-1-N-MIGRATION.md)
+1:N migration
 
 Module Manager is the sole owner of live Module instances. A Port is a shared physical
 connection, so zero, one, or several Modules may reference the same Port. Manager owns

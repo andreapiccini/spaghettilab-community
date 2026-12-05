@@ -46,7 +46,7 @@ Largest app BSS (Wi-Fi image): two Config snapshots 18 KiB each, two processing
 plans 10 KiB each, device-profile slots 16 KiB. Those doubles are live+scratch.
 Runtime peak risk is the shared heap (Wi-Fi driver + MQTT/TLS), not the ~3 KiB
 linker slack. Full write-up:
-[Diary — ESP32-C3 SRAM](../../DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md).
+Diary — ESP32-C3 SRAM.
 
 ## Static stacks / pools (Minimal)
 

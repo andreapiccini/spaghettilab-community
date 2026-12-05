@@ -21,14 +21,14 @@ that isn't really on the wire yet.
 ## Buffers (`buffer-store.ts`)
 
 `TelemetryBufferStore` keys every buffer by the exact `(coreId, schemaId)` pair —
-"record di due Core/schema distinti non si contaminano nello stesso buffer" (S091 §
-Verifiche) holds structurally, not by convention. Overflow drops the oldest entry
+"records from two different Cores/schemas never mix in the same buffer" (S091
+checks) holds structurally, not by convention. Overflow drops the oldest entry
 first, mirroring `spaghetti_record_delivery_push`'s own ring policy rather than
 inventing a different retention strategy. Every entry carries a `bootEpoch` — a
 counter that increments each time `observeBootId()` (fed from `STATUS` events) sees
 a changed `boot_id`. Two records straddling a reboot always have different
 `bootEpoch` values, so a consumer never has to cross-reference a separate log to know
-they're not one continuous series ("non collega serie incompatibili in silenzio").
+they're not one continuous series ("never silently joins incompatible series").
 
 ## Subscription (`subscription-manager.ts`)
 

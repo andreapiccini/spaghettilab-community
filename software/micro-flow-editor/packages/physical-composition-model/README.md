@@ -15,8 +15,8 @@ field, so nothing here can drift out of sync with the actual wiring.
 
 Bay/Port/Rail are never authoring entities — a `ModuleNodeData` references their exact
 wire-declared numeric IDs directly. None of these types carry a label or grouping
-field: per the task's point 1 ("associa label e grouping senza alterare identità
-firmware"), that lives in `AuthoringMetadata.comment`/`AuthoringMetadata.groupId`,
+field: per the task's point 1 ("attach labels and grouping without changing firmware
+identity"), that lives in `AuthoringMetadata.comment`/`AuthoringMetadata.groupId`,
 which `canonicalProjectHash` already excludes — relabeling/regrouping structurally
 cannot change a Config hash, with no extra code needed to guarantee it.
 

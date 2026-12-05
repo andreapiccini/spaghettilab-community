@@ -138,7 +138,7 @@ build/app/zephyr/zephyr.signed.bin
 The default image is Wi-Fi only (`CONFIG_BT` is off). A BLE-only artifact, without
 Wi-Fi or IP, is `make build-ble` (`build-ble/`). Core V1 cannot compile both radios
 into one binary. Why, and what 97% DRAM means:
-[Diary — ESP32-C3 SRAM](DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md).
+Diary — ESP32-C3 SRAM.
 
 The first image build can take a while because it downloads Zephyr, the West
 modules, the toolchain, and Espressif binary blobs. Docker caches completed
@@ -365,7 +365,7 @@ Node-RED, troubleshooting, and release material.
 
 For the planned USB-free provisioning, A/B update and remote-console work, start from
 [the Maintenance Link hardware contract](UPDATE_HARDWARE_CONTRACT.md) and the
-[OTA roadmap](roadmap/OTA-REMOTE-MAINTENANCE.md). GPIO and controller selection belong
+OTA roadmap. GPIO and controller selection belong
 to each board/overlay; the common update architecture does not contain pin numbers.
 
 Start with the architecture overview, then open a component document only when
@@ -375,12 +375,12 @@ you need its detailed contract.
 |---|---|
 | [Documentation index](DOCUMENTATION_INDEX.md) | Single ordered entry point for every documentation path |
 | [Extension guide](EXTENDING_SPAGHETTI_LAB.md) | Module, Core, and Config how-to, Zephyr templates, and firmware-specific caveats |
-| [V1 platform closure](roadmap/V1-PLATFORM-CLOSURE.md) | Planned generic contracts and tasks required before the main Node-RED work |
+| V1 platform closure | Planned generic contracts and tasks required before the main Node-RED work |
 | [Firmware architecture](ARCHITECTURE.md) | Generic model, ownership, data flow, and practical examples |
 | [Connectivity and resource contract](CONNECTIVITY_AND_RESOURCE_CONTRACT.md) | Frozen BLE-first, on-demand Wi-Fi, resource-profile, update, and TLS-memory decisions |
 | [Implementation guide](FIRMWARE_IMPLEMENTATION_GUIDE.md) | Mandatory coding rules, decisions, workflow, and copyable templates |
-| [Problem and decision journal](DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md) | Symptoms encountered, verified causes, fixes, checks, and lasting lessons |
-| [Hardware and finalization reminder](PROMEMORIA_HARDWARE_E_FINALIZZAZIONE.md) | Deferred hardware decisions, production gaps, and the prompt for completing them |
+| Problem and decision journal | Symptoms encountered, verified causes, fixes, checks, and lasting lessons |
+| Hardware and finalization reminder | Deferred hardware decisions, production gaps, and the prompt for completing them |
 | [File map](FILE_MAP.md) | What each file contains and what to read before each kind of task |
 | [Firmware validator](VALIDATOR.md) | Pre-build checks, commands, severities, scope, and corrections |
 | [Public interfaces](include/spaghetti/README.md) | Shared types and public API boundaries |

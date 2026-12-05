@@ -7,14 +7,14 @@ Host nodes import `@spaghettilab/protocol` from `firmware/backbone/tools/sdk/typ
 Config merge:
 
 ```text
-spaghetti-core          connessione, credenziale, client e catalogo
-spaghetti-config        unico Config Coordinator
-spaghetti-module        produce un fragment, non scrive il Core
-spaghetti-record        sottoscrive record tipizzati
-spaghetti-command       invia un comando dichiarato dal catalogo
+spaghetti-core          connection, credential, client and catalog
+spaghetti-config        single Config Coordinator
+spaghetti-module        produces a fragment, never writes to the Core
+spaghetti-record        subscribes to typed records
+spaghetti-command       sends a command declared by the catalog
 spaghetti-discovery     scan/list/accept
-spaghetti-connectivity  policy e lease
-spaghetti-update        job update e progresso
+spaghetti-connectivity  policy and lease
+spaghetti-update        update jobs and progress
 ```
 
 `spaghetti-module` never calls `applyConfig()` directly. Only `spaghetti-config`

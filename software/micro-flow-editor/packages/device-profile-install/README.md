@@ -43,7 +43,7 @@ fresh `getFullDeviceProfileList()` call reports for the matching `profileId`+`ve
 S063 point 1 asks for it, but only the post-install hash check is treated as a real
 correctness signal.
 
-"Un'installazione interrotta non cambia il catalogo" (S063 § Verifiche) holds by
+"An interrupted installation never changes the catalog" (S063 checks) holds by
 construction: this package keeps no local catalog cache to roll back. Every catalog
 fact `installProfile`/`removeProfile` report comes from a fresh wire call; if
 `installDeviceProfile` itself fails, the function returns an error without ever having
@@ -67,8 +67,8 @@ one browsable list, precedence built-in > local > marketplace on an identity col
 `ProfileSource` is a purely authoring-side, pre-install tag: `DeviceProfileSummary`
 (what `LIST_DEVICE_PROFILES` actually returns) is `{profileId, version, hash}` alone —
 nothing on the wire records where an installed profile came from. That absence is
-exactly what makes "profili built-in, locali e da marketplace risultano indistinguibili
-una volta installati" true — not extra code here, but the type shape itself: there is
+exactly what makes "built-in, local and marketplace profiles are indistinguishable
+once installed" true — not extra code here, but the type shape itself: there is
 no field to carry a source through post-install.
 
 ## Module instantiation (`module-instantiation.ts`)

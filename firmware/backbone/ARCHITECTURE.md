@@ -12,7 +12,7 @@ sensor, protocol, Core model, or product feature.
 > [!NOTE]
 > The current implementation is being generalized into the stable typed plug-in and
 > protocol contracts described by the
-> [V1 platform closure plan](roadmap/V1-PLATFORM-CLOSURE.md). Phases 291–390 keep the
+> V1 platform closure plan. Phases 291–390 keep the
 > ownership model below while removing the remaining electrical-sample, Relay-command,
 > single-codec and single-provider assumptions.
 

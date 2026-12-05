@@ -28,8 +28,8 @@ through.
 
 `reconcileFlows()` replaces only nodes this project previously owned with the freshly
 compiled set — every other node (a user's own flows, another project's nodes, tabs,
-subflows) passes through in its original position, untouched. S113 § Verifiche: "un
-deploy conserva i flow Node-RED non posseduti dal progetto."
+subflows) passes through in its original position, untouched. S113 checks: "a
+deploy keeps the Node-RED flows the project does not own."
 
 ## Admin API (`admin-api.ts`)
 
@@ -47,16 +47,16 @@ both exactly as this client assumes, confirmed live, not just documented.
 `deployNodeRedFlow()` reads the live flow set, reconciles, and deploys via
 compare-and-swap on the `rev` just read. A `rev` that changed underneath surfaces as
 `CONFLICT` — this function never re-fetches and retries on its own; that's a caller
-decision (who may want to show the user what changed first). S113 § Verifiche: "una
-revisione concorrente produce conflict e non sovrascrive silenziosamente."
+decision (who may want to show the user what changed first). S113 checks: "a
+concurrent revision produces a conflict and never overwrites silently."
 
 ## Sync classification (`sync-classifier.ts`)
 
 `classifyNodeRedSync()` mirrors `@spaghettilab/core-session`'s
 `classifySyncRelationship()` exactly — same five-state `SyncRelationship`
 (`IN_SYNC`/`PROJECT_DIRTY`/`DEVICE_CHANGED`/`DIVERGED`/`INCOMPATIBLE`), same
-conservative-on-silence stance. S113 point 4: "classifica IN_SYNC/DIVERGED come per
-Config" — reuses the type, not a parallel one. "Niente deploy automatico al reconnect"
+conservative-on-silence stance. S113 point 4: "classify IN_SYNC/DIVERGED as for
+Config" — reuses the type, not a parallel one. "No automatic deploy on reconnect"
 holds structurally: nothing in this package calls `deployNodeRedFlow()` from a
 classification result; deploy is always caller-invoked explicitly.
 
@@ -65,17 +65,17 @@ classification result; deploy is always caller-invoked explicitly.
 `CommandDedupeTracker` keys on `(linkId, sourceKey, sequence)` — a record redelivered
 by a transport-level retry, an at-least-once MQTT bridge, or a reconnect replaying a
 small backlog is recognized and skipped, never re-triggering the coordinator's command.
-S113 § Verifiche: "un record duplicato/retry non duplica il comando corrispondente."
+S113 checks: "a duplicated/retried record never duplicates the matching command."
 Bounded (default 1000 entries, oldest evicted first) — never grows unbounded.
 
 ## Link diagnostics (`link-diagnostics.ts`)
 
 `LinkDiagnosticsTracker` is a pure in-memory aggregator — source/target connectivity,
 last record/command, counts, duplicates — keyed independently per link. S113 point 5:
-"Fornisci runtime status del collegamento end-to-end e diagnostica dal record source al
-command target." One link's Core going offline never touches another link's entry —
-S113 § Verifiche's "broker, Node-RED o Core offline non fermano i runtime locali degli
-altri componenti" holds structurally here (independent map entries), and more
+"Provide end-to-end runtime status of the link and diagnostics from the record source to
+the command target." One link's Core going offline never touches another link's entry —
+S113 checks: "an offline broker, Node-RED or Core never stops the local runtimes of
+the other components" holds structurally here (independent map entries), and more
 fundamentally in `@spaghettilab/node-red-nodes` itself, where each connection is its
 own isolated `try`/`catch` around a real wire call.
 

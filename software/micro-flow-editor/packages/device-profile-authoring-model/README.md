@@ -70,10 +70,10 @@ pinout stay on the Port/DTS, never in the profile. Sample fields stay RAW
 |---|---|---|---|
 | I2C | `CAP_I2C` | `I2C_WRITE` / `READ` / `WRITE_READ` | `i2c_address` |
 | SPI | `CAP_SPI` | `SPI_TRANSCEIVE` (`imm3` = mode 0..3) | `spi_cs`, `spi_frequency_hz` |
-| UART | `CAP_UART` | `UART_WRITE` / `UART_READ_UNTIL` / `UART_READ` | nessuno (linee/baud sono del Port/DTS) |
-| GPIO | `DIGITAL_INPUT` / `OUTPUT` | `GPIO_GET` / `GPIO_SET` / `WAIT_GPIO` | nessuno (una linea per Port) |
+| UART | `CAP_UART` | `UART_WRITE` / `UART_READ_UNTIL` / `UART_READ` | none (lines/baud belong to the Port/DTS) |
+| GPIO | `DIGITAL_INPUT` / `OUTPUT` | `GPIO_GET` / `GPIO_SET` / `WAIT_GPIO` | none (one line per Port) |
 | ADC | `CAP_ADC` | `ADC_READ` | `adc_channel` |
-| 1-Wire | `CAP_W1` | `W1_WRITE_READ` | `w1_rom` (8 byte, Config di istanza) |
+| 1-Wire | `CAP_W1` | `W1_WRITE_READ` | `w1_rom` (8 bytes, instance Config) |
 
 ## Validation (`validate-profile.ts`)
 
@@ -115,5 +115,5 @@ build settings, not wire data, so this package cannot know them without being to
   as field metadata, so this package doesn't invent one.
 - **Byte budget is an approximation**, not exact — see `computeBudget()`'s note above.
 - **This package never encodes a draft to the wire CBOR `INSTALL_DEVICE_PROFILE`
-  expects.** S061 explicitly excludes import/export/installation ("senza ancora
-  occuparsi di import/export o installazione") — that is S062/S063's job.
+  expects.** S061 explicitly excludes import/export/installation ("without yet
+  dealing with import/export or installation") — that is S062/S063's job.

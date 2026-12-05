@@ -1,41 +1,40 @@
-# View modes, Scene e Visual Pack
+# View modes, Scenes and Visual Packs
 
-[Architettura](../DASHBOARD_ARCHITECTURE.md) ·
+[Architecture](../DASHBOARD_ARCHITECTURE.md) ·
 [Theming](THEMING.md) ·
 [Host API](../HOST_API.md)
 
-## Perché esistono
+## Why they exist
 
-Il valore del prodotto finale è **presentare bene** ciò che sotto funziona già.
-La dashboard non è un secondo Node-RED: è un **motore grafico pluggable** che
-collega `ExposurePoint` a viste scaricabili o scritte da sviluppatori.
+The dashboard is not a second Node-RED: it is a **pluggable graphics engine** that
+connects `ExposurePoint`s to views that can be downloaded or written by developers.
 
 ```text
-Chi programma / marketplace
-  └── Visual Pack (tema + scene + renderer + asset + animazioni)
+Developers / marketplace
+  └── Visual Pack (theme + scenes + renderer + assets + animations)
             │
             ▼
-Runtime Flutter
-  └── ViewMode attivo → Renderer → binding verso ExposurePoint live
+Flutter runtime
+  └── active ViewMode → Renderer → binding to live ExposurePoints
 ```
 
-## Concetti
+## Concepts
 
-### ViewMode (tipo di vista)
+### ViewMode (kind of view)
 
-Come guardo il sistema. Builtin previsti (estendibili):
+How you look at the system. Built-in kinds (extensible):
 
-| `kind` | Descrizione | Complessità |
+| `kind` | Description | Complexity |
 |---|---|---|
-| `cards` | Iconcine, gauge, griglia (default fase 1) | Bassa |
-| `schematic` | Schema macchina / turbina / P&ID stilizzato | Media |
-| `top_down` | Pianta dall’alto (serra, vasi, posizioni) | Media |
-| `first_person` | Vista immersiva stilizzata “dentro” la scena | Alta |
-| `custom` | Renderer fornito da un Visual Pack | Variabile |
+| `cards` | Icons, gauges, grid (default) | Low |
+| `schematic` | Machine / turbine / stylised P&ID schematic | Medium |
+| `top_down` | Top-down plan (greenhouse, pots, positions) | Medium |
+| `first_person` | Stylised immersive view "inside" the scene | High |
+| `custom` | Renderer provided by a Visual Pack | Variable |
 
 ### Scene
 
-Spazio astratto indipendente dalla vista:
+An abstract space, independent of the view:
 
 ```text
 Scene
@@ -45,15 +44,15 @@ Scene
     transform { x, y, z?, rotation?, scale? }
     bindPointId?          ← ExposurePoint
     hotspots[]?           ← tap zones (first_person / top_down)
-  edges[]?                ← per schematic (tubi, collegamenti)
-  cameras[]?              ← per first_person
+  edges[]?                ← for schematic (pipes, links)
+  cameras[]?              ← for first_person
 ```
 
-Stessa Scene può avere ViewMode `top_down` e `first_person` se il pack lo supporta.
+The same Scene can be shown as `top_down` and `first_person` if the pack supports it.
 
 ### Renderer (plugin)
 
-Interfaccia runtime (concettuale):
+Runtime interface (conceptual):
 
 ```text
 ViewRenderer
@@ -62,14 +61,14 @@ ViewRenderer
   hitTest? / onCommand?
 ```
 
-- **Builtin** — `CardsRenderer` in app core (fase 1).
-- **Pack** — codice Dart dichiarato nel Visual Pack, caricato secondo policy sandbox
-  (fase 2+: AOT plugins precompilati o asset-driven senza `dart:mirrors` dinamico
-  arbitrario — vedi § Sicurezza).
+- **Built-in**: `CardsRenderer` in the core app.
+- **Pack**: Dart code declared in the Visual Pack, loaded according to the sandbox
+  policy (precompiled AOT plugins or asset-driven packs, no arbitrary dynamic
+  code; see Security).
 
-### Visual Pack (unità marketplace / developer)
+### Visual Pack (marketplace / developer unit)
 
-Sostituisce/estende il solo `ThemePack`:
+Replaces and extends the plain `ThemePack`:
 
 ```text
 VisualPack
@@ -79,7 +78,7 @@ VisualPack
   scenes[]?: Scene
   defaultViewMode: ViewModeKind
   supportedViewModes[]
-  assets[]                 ← immagini, SVG, Rive, Lottie, mesh ref
+  assets[]                 ← images, SVG, Rive, Lottie, mesh refs
   renderer:
     type: builtin | asset_driven | dart_plugin
     entry?: "package:my_greenhouse_view/greenhouse_renderer.dart"
@@ -87,65 +86,50 @@ VisualPack
   minHostApiVersion
 ```
 
-**Due canali di creazione (lasciare liberi entrambi):**
+**Two ways to create packs:**
 
-| Canale | Chi | Come |
+| Channel | Who | How |
 |---|---|---|
-| **Marketplace** | Chiunque | Scarica/applica pack curati o community |
-| **Developer** | Chi sa programmare | Scrive Visual Pack (manifest + asset ± plugin Dart) e pubblica o installa locale |
+| **Marketplace** | Anyone | Download and apply curated or community packs |
+| **Developer** | Programmers | Write a Visual Pack (manifest + assets ± Dart plugin) and publish it or install it locally |
 
-L’utente finale non-programmatore: sceglie vista, applica pack, posiziona widget
-sulla scena (editor limitato). Chi programma: crea viste e animazioni nuove.
+Non-programmers choose a view, apply a pack and place widgets on the scene (limited
+editor). Programmers create new views and animations.
 
-## Binding sicuro verso i dati
+## Safe data binding
 
-Il pack **non** parla MQTT/Node-RED. Dichiarano solo:
+A pack never talks to MQTT or Node-RED. It only declares:
 
 ```text
-bind: node.vaso_3 → pointId "serra.vaso_3.umidita"
+bind: node.pot_3 → pointId "greenhouse.pot_3.humidity"
 visualStateMap: { dry → "asset/wilt", ok → "asset/happy" }
 ```
 
-Il runtime risolve i valori live dall’host. Se un `pointId` non è esposto, il nodo
-mostra empty/offline — non inventa dati.
+The runtime resolves live values from the host. If a `pointId` is not exposed, the
+node shows empty/offline; it never invents data.
 
-## Sicurezza e carico pack (importante)
+## Pack security and loading
 
-Flutter **non** esegue Dart arbitrario scaricato a runtime in modo sicuro su tutte
-le piattaforme. Policy prodotto:
+Flutter cannot safely run arbitrary Dart downloaded at runtime on every platform.
+Policy:
 
-1. **Fase 1–2:** pack **asset-driven** (JSON Scene + Rive/Lottie/SVG) + renderer
-   **builtin** selezionato da `kind`. Sicuro, installabile da marketplace.
-2. **Fase 2+:** plugin Dart come **package firmati** installati con l’app o via
-   update channel (store / sideload edge), non eval remoto.
-3. **Mai:** codice Node-RED o script host eseguiti dalla UI.
+1. **Asset-driven** packs (Scene JSON + Rive/Lottie/SVG) with a **built-in**
+   renderer selected by `kind`: safe and installable from the marketplace.
+2. Dart plugins as **signed packages** installed with the app or through an update
+   channel (store / edge sideload), never remote eval.
+3. **Never**: Node-RED code or host scripts executed by the UI.
 
-Così “creabile da chi sa programmare” resta vero; “scaricabile” resta sicuro.
+## Examples
 
-## Esempi prodotto
-
-| Pack | ViewModes | Effetto |
+| Pack | ViewModes | Effect |
 |---|---|---|
-| `cards-minimal` | cards | Quadratini e icone |
-| `greenhouse-plan` | top_down | Serra dall’alto, vasi posizionabili |
-| `greenhouse-walk` | first_person | Camminata stilizzata tra i vasi |
-| `turbine-schematic` | schematic | Schema turbina con valori sui nodi |
-| `brand-acme-kiosk` | cards + schematic | Tema aziendale + logo |
+| `cards-minimal` | cards | Tiles and icons |
+| `greenhouse-plan` | top_down | Top-down greenhouse with movable pots |
+| `greenhouse-walk` | first_person | Stylised walk among the pots |
+| `turbine-schematic` | schematic | Turbine schematic with values on the nodes |
+| `brand-acme-kiosk` | cards + schematic | Custom theme + logo |
 
-## Relazione con appearance
+## Relation with appearance
 
-Appearance = pelle globale (colori, brand).  
-Visual Pack = **come** e **dove** disegni i punti.  
-Si combinano: pack Greenhouse + brand ACME.
-
-## Fase 1 vs dopo
-
-| In fase 1 | Dopo (D200+) |
-|---|---|
-| Solo ViewMode `cards` | Registry ViewMode + Scene model |
-| Theme pack shell | Visual Pack completo in marketplace |
-| Widget `animated` builtin | Pack top_down / schematic / first_person stilizzato |
-| Hook `capabilities.customViews` | Editor placement + SDK developer pack |
-
-Il modello qui è **congelato a livello di prodotto** anche se il codice fase 1
-implementa solo `cards`: non si chiude la porta alle viste libere.
+Appearance is the global skin (colours, brand). A Visual Pack defines **how** and
+**where** points are drawn. They combine: Greenhouse pack + ACME brand.

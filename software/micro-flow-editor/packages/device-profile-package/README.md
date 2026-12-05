@@ -25,7 +25,7 @@ sandboxing exactly: a byte-length cap checked **before** `JSON.parse` runs, then
 structural shape checks, then a content-hash recomputation — a mismatch means the
 package's `draft` was edited after export without updating `hash`, and is rejected.
 Nothing in this path ever executes, `eval`s, or dynamically imports any part of the
-payload, regardless of content — this is the "non eseguire contenuto importato"
+payload, regardless of content — this is the "never execute imported content"
 guarantee from S062 point 2.
 
 ## Resolver (`resolver.ts`)

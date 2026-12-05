@@ -74,12 +74,12 @@ Config limits (`maxModules`/`maxPrincipals`) come from `GET_CAPABILITIES`.
 `spaghetti_resources_note_failure()` only ever increments the counter;
 `spaghetti_resources_reset_high_water()` explicitly leaves it untouched
 (`resources.h:96`). It clears only on a full reboot. So "a past allocation failure
-remains visible even after the condition has cleared" (S093 § Verifiche) holds by
+remains visible even after the condition has cleared" (S093 checks) holds by
 construction — `allocationFailures.hasEverFailed` reports the sticky value honestly
 rather than trying to clear it client-side, which firmware has no operation for either.
 
 `highWaterRegressed(previousPeak, currentPeak)` lets a caller assert a pool's `peak`
-only ever increases across observations (S093 § Verifiche), matching that `peak` is
+only ever increases across observations (S093 checks), matching that `peak` is
 only raised by firmware, never lowered except by an explicit
 `spaghetti_resources_reset_high_water()` this package does not call.
 
@@ -87,7 +87,7 @@ only raised by firmware, never lowered except by an explicit
 
 `flash_slot_bytes`/`flash_image_budget_bytes`/`flash_headroom_bytes`/
 `static_ram_budget_bytes` are real `GET_RESOURCES` wire fields (keys 8-11) as of
-Firmware roadmap [phase 392](../../../../firmware/backbone/roadmap/392-resources-flash-ram-wire-exposure/README.md)
+Firmware roadmap phase 392
 — previously a documented firmware gap (S093's original implementation note), now
 closed. `ResourceMonitorView.flashAndStaticRam` exposes all four as distinct numbers,
 same "never summed" rule as the six pools above — flash headroom and static RAM budget
@@ -100,8 +100,8 @@ totals or into each other.
 (`firmware/backbone/include/spaghetti/factory_reset.h:18-24`: `CONFIG`/`NETWORK`/
 `CREDENTIALS`/`BLE_BONDS`/`ALL`), **not** an enum with a distinct "diagnostic" value —
 `reset_ops.c` gates the whole operation with one permission
-(`SPAGHETTI_PERMISSION_PROVISION`) regardless of which scope bits are set. So S093 §
-Verifiche's "un reset diagnostico richiede autorizzazione esplicita" is an app-side
+(`SPAGHETTI_PERMISSION_PROVISION`) regardless of which scope bits are set. So the S093
+check "a diagnostic reset requires explicit authorisation" is an app-side
 policy, not a wire distinction: `requestFactoryReset()` requires
 `@spaghettilab/domain`'s `core.admin.factory-reset` scope for every call, any scope
 combination included — denied means no `FACTORY_RESET` request is ever sent, matching

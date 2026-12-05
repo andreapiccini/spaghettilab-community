@@ -4,7 +4,7 @@ Real SpaghettiLAB Node-RED nodes (S112) — connection/config, record source, co
 target, status and coordinator — built on the exact same Protocol V1 SDK (S021-S024)
 the React Flow app uses, never a second implementation.
 
-## Same SDK, not a parallel one (S112 § Verifiche)
+## Same SDK, not a parallel one (S112 checks)
 
 Every node's logic is a thin wrapper around real, already-shipped functions:
 
@@ -28,7 +28,7 @@ Every node's logic is a thin wrapper around real, already-shipped functions:
 All five are tested directly against `@spaghettilab/protocol-sdk`'s real S024
 fixtures (`FakeTransport`, `fakeRecordEvent`, `fakeStatusEvent`, ...) and against the
 same request/response round-trip pattern `SpaghettiClient`'s own test suite uses — S112
-§ Verifiche's "un nodo record source e un nodo command target funzionano contro le
+checks's "un nodo record source e un nodo command target funzionano contro le
 stesse fixture fake usate da S024" holds literally, not just in spirit.
 
 ## WebSocket transport (`ws-connection.ts`)

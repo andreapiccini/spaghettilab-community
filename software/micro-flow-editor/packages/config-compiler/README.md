@@ -23,7 +23,7 @@ Schedules have no key of their own, only `source_key` referencing a Module). Thi
 compiler assigns keys deterministically: sort authoring node IDs ascending, number
 1..N. Re-arranging the same set of nodes in a different authoring order, or moving them
 on canvas, never changes the sorted ID list — so it never changes the assigned keys,
-the compiled Config, or its hash (S072 § Verifiche). Output array order is likewise
+the compiled Config, or its hash (S072 checks). Output array order is likewise
 sorted by assigned key (or, for edges, by `(sourceKind, sourceKey, sourcePortOrField,
 targetKey, targetInput)`), never by the authoring graph's own node/edge insertion
 order.
@@ -67,8 +67,8 @@ a value that could accidentally serialize as a float.
   `validateDeviceProcessingGraph` (S071) — it does not re-check cycles, dangling
   references, or duplicates itself; it focuses on compilation and budget checks.
 
-## Budget ownership (S072 § Verifiche: "un grafo che supera un budget dichiarato
-fallisce con l'owner indicato, non con un errore generico")
+## Budget ownership (S072 checks: "a graph that exceeds a declared budget
+fails naming the owner, not with a generic error")
 
 Firmware's own `spaghetti_config_validate` **cannot** do this for graph-level
 (Block/Edge) failures: it forwards `spaghetti_processing_validate_graph`'s return code
