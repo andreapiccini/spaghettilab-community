@@ -1,26 +1,42 @@
-# Hardware sources
+# Hardware
 
-The Community repository tracks the editable KiCad projects required to study,
-modify and build the public hardware: project, schematic, PCB, symbol, footprint
-and related source assets.
+This folder contains the editable KiCad source of the **Spaghetti LAB Backbone**,
+the main board of the system.
 
-Generated manufacturing outputs are intentionally not tracked. This includes
-`production/` directories, Gerber and drill files, pick-and-place exports, BOMs,
-netlists, fabrication ZIP archives and fabrication-toolkit local options. Generate
-them from the reviewed KiCad sources when needed; official manufacturing releases
-and production controls are maintained separately.
+```
+hardware/
+├── LICENSE            CERN-OHL-S-2.0 (full text)
+├── NOTICE             copyright and attribution notice
+└── backbone/          KiCad project (see backbone/README.md)
+```
 
-The ignore rules do not provide confidentiality for files already published in Git
-history. They only prevent generated outputs from being added in future commits.
+Other boards (Core, display, modules) and older Backbone revisions were removed
+from the main branch to keep the tree readable. They are still available in the
+Git history and in the existing branches and tags.
 
-## KiCad library policy
+## What is tracked
 
-Each public schematic embeds the symbols it uses and each public PCB embeds its
-placed footprints, so the existing designs can be opened and edited without the
-private Production repository. External 3D models are optional visualization assets:
-missing models must not prevent schematic or PCB work.
+Only the sources needed to study, modify and build the board: project,
+schematic sheets, PCB, design rules, project-local symbols, footprints and 3D
+models.
 
-Do not copy vendor 3D models or global workstation libraries into Community until
-their origin and redistribution licence are recorded. New reusable public symbols or
-footprints should be added as project-local, redistributable source assets rather
-than relying on a developer's global KiCad configuration.
+Generated manufacturing outputs are intentionally **not** tracked: `production/`
+folders, Gerber and drill files, pick-and-place, BOM exports, netlists and
+fabrication ZIP archives. Generate them from the KiCad sources when needed;
+official manufacturing releases are maintained separately. The ignore rules do
+not make anything already in the Git history confidential.
+
+## Library policy
+
+The schematic embeds every symbol it uses and the PCB embeds every placed
+footprint, so the board opens even without the project libraries. The libraries
+in `backbone/libraries/` are project-local and referenced with `${KIPRJMOD}`:
+no global KiCad configuration is needed. Do not add vendor 3D models or global
+workstation libraries without recording their origin and licence.
+
+## Licence
+
+The hardware design is licensed under the CERN Open Hardware Licence Version 2 –
+Strongly Reciprocal (CERN-OHL-S-2.0). See [`LICENSE`](LICENSE) and
+[`NOTICE`](NOTICE). Third-party library material is described in
+[`backbone/libraries/README.md`](backbone/libraries/README.md).
