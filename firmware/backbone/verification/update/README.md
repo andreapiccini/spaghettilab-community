@@ -2,7 +2,7 @@
 
 [Project README](../../README.md) ·
 [Update coordinator](../../subsys/services/update/README.md) ·
-[Qualification task](../../roadmap/290-update-qualification/TASK-290-01-qualificare-update-e-recovery.md)
+Qualification task
 
 This directory contains the versioned evidence contract for a release candidate. A
 successful build is prerequisite evidence, not proof of rollback. Every `Q-*` row in

@@ -1,8 +1,8 @@
 # Architettura UI/UX SpaghettiLAB React Flow V1
 
 [Architettura funzionale](REACT_FLOW_ARCHITECTURE.md) ·
-[Roadmap backend](roadmap/react-flow-v1/README.md) ·
-[Roadmap UX](roadmap/ux-v1/README.md) ·
+Roadmap backend ·
+Roadmap UX ·
 [Schermate](ux/screens/)
 
 ## Scopo
@@ -101,26 +101,26 @@ Layout fisso su tutte le schermate, tre regioni:
 
 | Schermata | Cartella `ux/screens/` | Fase/i backend | Task | Stato documento |
 |---|---|---|---|---|
-| Project/Workspace Shell | `S010-workspace-shell` | S011–S014 | [UX-S010](roadmap/ux-v1/tasks/UX-S010-workspace-shell.md) | ✅ |
-| Core Connections | `S030-core-connections` | S030 | [UX-S030](roadmap/ux-v1/tasks/UX-S030-core-connections.md) | ✅ |
-| Catalog & Topology Explorer | `S040-catalog-topology` | S041–S043 | [UX-S040](roadmap/ux-v1/tasks/UX-S040-catalog-topology.md) | ✅ |
-| Physical Composition Editor | `S050-physical-composition` | S050 | [UX-S050](roadmap/ux-v1/tasks/UX-S050-physical-composition.md) | ✅ |
-| Device Profile Studio | `S060-device-profile-studio` | S061–S063 | [UX-S060](roadmap/ux-v1/tasks/UX-S060-device-profile-studio.md) | ✅ |
+| Project/Workspace Shell | `S010-workspace-shell` | S011–S014 | UX-S010 | ✅ |
+| Core Connections | `S030-core-connections` | S030 | UX-S030 | ✅ |
+| Catalog & Topology Explorer | `S040-catalog-topology` | S041–S043 | UX-S040 | ✅ |
+| Physical Composition Editor | `S050-physical-composition` | S050 | UX-S050 | ✅ |
+| Device Profile Studio | `S060-device-profile-studio` | S061–S063 | UX-S060 | ✅ |
 | Processing Graph Editor | `S070-processing-graph-editor` | S071–S073 | — | ✅ as-built confermata (prototipo React validato) |
-| Deploy & Diff | `S080-deploy-diff` | S080 | [UX-S080](roadmap/ux-v1/tasks/UX-S080-deploy-diff.md) | ✅ |
-| Runtime & Diagnostics | `S090-runtime-diagnostics` | S091–S094 | [UX-S090](roadmap/ux-v1/tasks/UX-S090-runtime-diagnostics.md) | ✅ |
-| Capability Marketplace & OTA | `S100-capability-marketplace` | S101–S103 | [UX-S100](roadmap/ux-v1/tasks/UX-S100-capability-marketplace.md) | ✅ |
-| Cross-Core Automation | `S110-cross-core-automation` | S111–S113 | [UX-S110](roadmap/ux-v1/tasks/UX-S110-cross-core-automation.md) | ✅ |
-| Settings, Security & Recovery | `S120-settings-security` | S121–S124 | [UX-S120](roadmap/ux-v1/tasks/UX-S120-settings-security.md) | ✅ |
+| Deploy & Diff | `S080-deploy-diff` | S080 | UX-S080 | ✅ |
+| Runtime & Diagnostics | `S090-runtime-diagnostics` | S091–S094 | UX-S090 | ✅ |
+| Capability Marketplace & OTA | `S100-capability-marketplace` | S101–S103 | UX-S100 | ✅ |
+| Cross-Core Automation | `S110-cross-core-automation` | S111–S113 | UX-S110 | ✅ |
+| Settings, Security & Recovery | `S120-settings-security` | S121–S124 | UX-S120 | ✅ |
 
-Il lavoro su ciascuna schermata è tracciato in [`roadmap/ux-v1/`](roadmap/ux-v1/README.md)
+Il lavoro su ciascuna schermata è tracciato in `roadmap/ux-v1/`
 — task indipendenti dalla roadmap backend, possono procedere in parallelo.
 
 **Tutte le 11 schermate sono ora documentate per intero** (`S070-processing-graph-editor`
 resta l'unica confermata "as-built" contro un prototipo React reale; le altre dieci
 sono specifiche scritte prima dell'implementazione, coerenti con quel formato e con
 i token di questo documento). Il cross-cut **modalità base / avanzata**
-([UX-S125](roadmap/ux-v1/tasks/UX-S125-simple-advanced-mode.md),
+(UX-S125,
 [`ux/screens/S125-simple-advanced-mode/`](ux/screens/S125-simple-advanced-mode/))
 non è una dodicesima schermata: filtra rail, palette e tab.
 

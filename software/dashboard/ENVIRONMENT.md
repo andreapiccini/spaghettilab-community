@@ -1,6 +1,6 @@
 # Ambiente di sviluppo Dashboard (riproducibile)
 
-[README](README.md) · [Roadmap D011](roadmap/dashboard-v1/tasks/D011-flutter-workspace-and-design-system.md)
+[README](README.md) · Roadmap D011
 
 ## Problema
 

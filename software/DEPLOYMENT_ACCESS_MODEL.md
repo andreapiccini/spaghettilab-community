@@ -4,7 +4,7 @@
 [Dashboard](dashboard/DASHBOARD_ARCHITECTURE.md) ·
 [Node-RED](node-red/README.md) ·
 [React Flow](REACT_FLOW_ARCHITECTURE.md) ·
-[Roadmap accesso](roadmap/ecosystem-access-v1/README.md)
+Roadmap accesso
 
 ## Scopo
 
@@ -225,7 +225,7 @@ definito in contratto — stesso meccanismo audit, no eccezioni non tracciate.
 | **Support Grant** | Approve + session + audit | E080 |
 | **Partner tenancy** | Multi-customer portal | E090 |
 
-Dettaglio task: [`roadmap/ecosystem-access-v1/README.md`](roadmap/ecosystem-access-v1/README.md).
+Dettaglio task: `roadmap/ecosystem-access-v1/README.md`.
 
 ## Relazione con roadmap esistenti
 

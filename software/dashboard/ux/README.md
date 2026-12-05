@@ -3,7 +3,7 @@
 [Architettura](../DASHBOARD_ARCHITECTURE.md) ·
 [Theming](../design/THEMING.md) ·
 [Token](../design/DESIGN_TOKENS.md) ·
-[Roadmap](../roadmap/dashboard-v1/README.md)
+Roadmap
 
 ## Focus
 

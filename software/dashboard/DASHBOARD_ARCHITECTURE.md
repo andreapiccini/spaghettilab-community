@@ -4,7 +4,7 @@
 [Deployment & accessi](../DEPLOYMENT_ACCESS_MODEL.md) ·
 [Theming](design/THEMING.md) ·
 [View modes & Visual Pack](design/VIEW_MODES.md) ·
-[Roadmap dashboard](roadmap/dashboard-v1/README.md)
+Roadmap dashboard
 
 ## Scopo (prodotto finale)
 
@@ -32,7 +32,7 @@ Oltre all'ecosistema DIY, la dashboard partecipa al **Site Package** consegnato 
 cliente (stack on-prem + UI già configurata). Ruoli (viewer, operator, site_admin,
 partner, support grant) e accesso remoto sicuro:
 [`DEPLOYMENT_ACCESS_MODEL.md`](../DEPLOYMENT_ACCESS_MODEL.md) · roadmap
-[`ecosystem-access-v1`](../roadmap/ecosystem-access-v1/README.md).
+`ecosystem-access-v1`.
 
 Fase 1 UI aveva **nessun login**; da E050 la shell è role-aware (`HOST_IDENTITY_API.md`).
 

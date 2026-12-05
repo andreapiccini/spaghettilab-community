@@ -1,6 +1,6 @@
 # Connectivity, energy, and resource contract
 
-[← Architecture](ARCHITECTURE.md) · [V1 closure plan](roadmap/V1-PLATFORM-CLOSURE.md) ·
+[← Architecture](ARCHITECTURE.md) · V1 closure plan ·
 [Update hardware contract](UPDATE_HARDWARE_CONTRACT.md)
 
 This document freezes the target contract for connectivity and memory ownership. The
@@ -81,7 +81,7 @@ Wi-Fi and BLE in one binary. Measured 2026-08-14 (`dram0_0_seg` 365328 B):
 React Flow uses the capability snapshot of the flashed artifact. Changing radio is a
 reflash. USB Shell remains on both. Runtime `LOW_ENERGY` / `ONLINE` still apply, but
 only to radios compiled in. Details and lessons:
-[Diary — ESP32-C3 SRAM](DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md).
+Diary — ESP32-C3 SRAM.
 
 ## Normal connectivity policies
 
@@ -341,16 +341,16 @@ hardware.
 
 ## Implementation sequence
 
-1. [resource profiles and capability report](roadmap/291-resource-profiles/README.md);
-2. [Connectivity Manager and temporary leases](roadmap/292-connectivity-manager/README.md);
-3. [shared TLS workspace](roadmap/293-secure-workspace/README.md);
-4. [dynamic service lifecycle](roadmap/294-service-lifecycle/README.md);
-5. [low-energy policy](roadmap/295-low-energy-power/README.md);
-6. [common Communication Protocol V1](roadmap/360-communication-protocol-v1/README.md);
-7. [authenticated BLE transport](roadmap/365-ble-protocol/README.md);
-8. [BLE update](roadmap/366-ble-ota/README.md);
-9. [BLE-to-Wi-Fi handover](roadmap/367-ble-wifi-handover/README.md);
-10. [Node-RED BLE gateway](roadmap/375-node-red-ble-gateway/README.md).
+1. resource profiles and capability report;
+2. Connectivity Manager and temporary leases;
+3. shared TLS workspace;
+4. dynamic service lifecycle;
+5. low-energy policy;
+6. common Communication Protocol V1;
+7. authenticated BLE transport;
+8. BLE update;
+9. BLE-to-Wi-Fi handover;
+10. Node-RED BLE gateway.
 
 Coexistence, allocation failure, interrupted update and rollback are final V1 gates.
 Optional IEEE 802.15.4, Matter and Zigbee remain outside V1.

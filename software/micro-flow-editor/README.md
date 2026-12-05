@@ -30,7 +30,7 @@ architecture doc.
 The complete functional architecture and implementation backlog now live in:
 
 - [`../REACT_FLOW_ARCHITECTURE.md`](../REACT_FLOW_ARCHITECTURE.md)
-- [`../roadmap/react-flow-v1/README.md`](../roadmap/react-flow-v1/README.md)
+- `../roadmap/react-flow-v1/README.md`
 
 They deliberately specify no visual design. The current source remains only the
 running technical prototype until those tasks are implemented.

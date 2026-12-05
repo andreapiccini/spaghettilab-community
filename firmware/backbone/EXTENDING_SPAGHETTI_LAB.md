@@ -2,7 +2,7 @@
 
 [← README](README.md) · [Architecture](ARCHITECTURE.md) · [Firmware implementation
 guide](FIRMWARE_IMPLEMENTATION_GUIDE.md) · [File map](FILE_MAP.md) ·
-[Diario](DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md)
+Diario
 
 This guide is the starting point for adding a Module, Rule, Discovery provider,
 board layout, transport, Protocol operation, Device Profile, Block, Capability
@@ -490,7 +490,7 @@ tooling over hand-edited hex once available.
 ## Caveat Spaghetti LAB
 
 Read with [`FIRMWARE_IMPLEMENTATION_GUIDE.md`](FIRMWARE_IMPLEMENTATION_GUIDE.md)
-and [`DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md`](DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md).
+and `DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md`.
 
 - **Port 1:N.** One Port may host many Modules at distinct endpoints. Endpoint
   collisions are Port + normalized endpoint; shared controllers serialize through

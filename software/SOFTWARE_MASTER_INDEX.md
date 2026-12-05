@@ -136,7 +136,7 @@ Legenda: ✅ fatto · ⬜ da fare · 📄 solo documentazione
 
 `S092` · `S093` · `S094` · `S101` · `S102` · `S103` · `S111` · `S112` · `S113` · `S124` · `S130`
 
-Dettaglio: [roadmap/react-flow-v1/README.md](roadmap/react-flow-v1/README.md)
+Dettaglio: roadmap/react-flow-v1/README.md
 
 ### 5.2 UX React Flow (`roadmap/ux-v1/`)
 
@@ -144,15 +144,15 @@ Dettaglio: [roadmap/react-flow-v1/README.md](roadmap/react-flow-v1/README.md)
 |---|---|
 | ✅ **Completa (doc)** | 11 schermate + cross-cut UX-S125 (modalità base/avanzata, default `base`) |
 
-Dettaglio: [roadmap/ux-v1/README.md](roadmap/ux-v1/README.md)
+Dettaglio: roadmap/ux-v1/README.md
 
 ### 5.2b UI React Flow (`roadmap/app-v1/`)
 
 Implementazione in `micro-flow-editor/packages/app`. Schermate S010–S080 ✅;
-S090–S120 ⬜; cross-cut [UI-S125](roadmap/app-v1/tasks/UI-S125-simple-advanced-mode.md)
+S090–S120 ⬜; cross-cut UI-S125
 (modalità base/avanzata, persistenza `localStorage`, default `base`) ✅.
 
-Dettaglio: [roadmap/app-v1/README.md](roadmap/app-v1/README.md)
+Dettaglio: roadmap/app-v1/README.md
 
 ### 5.3 Dashboard fase 1 (`dashboard/roadmap/dashboard-v1/`)
 
@@ -164,7 +164,7 @@ Dettaglio: [roadmap/app-v1/README.md](roadmap/app-v1/README.md)
 
 **Fase 1 chiusa il 2026-08-16.** Next grafica: D200–D250.
 
-Dettaglio: [dashboard/roadmap/dashboard-v1/README.md](dashboard/roadmap/dashboard-v1/README.md)
+Dettaglio: dashboard/roadmap/dashboard-v1/README.md
 
 ### 5.4 Ecosystem access & turnkey (`roadmap/ecosystem-access-v1/`)
 
@@ -176,7 +176,7 @@ Dettaglio: [dashboard/roadmap/dashboard-v1/README.md](dashboard/roadmap/dashboar
 
 **Task ancora ⬜:** `E070` · `E071` · `E060` · `E081` · `E090`
 
-Dettaglio: [roadmap/ecosystem-access-v1/README.md](roadmap/ecosystem-access-v1/README.md)
+Dettaglio: roadmap/ecosystem-access-v1/README.md
 
 ### 5.5 Dashboard fase 2 (`dashboard/roadmap/dashboard-v2/`)
 
@@ -342,18 +342,18 @@ prodotto commerciale turnkey.
 
 | Roadmap | Prefisso | Path |
 |---|---|---|
-| React Flow backend | S0xx | [roadmap/react-flow-v1/](roadmap/react-flow-v1/README.md) |
-| UX React Flow (doc) | UX-S0xx | [roadmap/ux-v1/](roadmap/ux-v1/README.md) |
-| UI React Flow (app) | UI-S0xx | [roadmap/app-v1/](roadmap/app-v1/README.md) |
-| Dashboard fase 1 | D0xx | [dashboard/roadmap/dashboard-v1/](dashboard/roadmap/dashboard-v1/README.md) |
-| Access & turnkey | Exxx | [roadmap/ecosystem-access-v1/](roadmap/ecosystem-access-v1/README.md) |
+| React Flow backend | S0xx | roadmap/react-flow-v1/ |
+| UX React Flow (doc) | UX-S0xx | roadmap/ux-v1/ |
+| UI React Flow (app) | UI-S0xx | roadmap/app-v1/ |
+| Dashboard fase 1 | D0xx | dashboard/roadmap/dashboard-v1/ |
+| Access & turnkey | Exxx | roadmap/ecosystem-access-v1/ |
 
 ### Firmware (repo sibling)
 
 | Documento | Contenuto |
 |---|---|
 | [../firmware/backbone/PROTOCOL_V1.md](../firmware/backbone/PROTOCOL_V1.md) | Contratto congelato |
-| [../firmware/backbone/roadmap/README.md](../firmware/backbone/roadmap/README.md) | Roadmap firmware |
+| ../firmware/backbone/roadmap/README.md | Roadmap firmware |
 
 ---
 

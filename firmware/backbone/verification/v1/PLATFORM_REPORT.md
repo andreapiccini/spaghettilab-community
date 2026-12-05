@@ -145,7 +145,7 @@ Core V1 keeps **two artifacts**: default Wi-Fi (`make build`), BLE-only
 Trimming logs/shell/TLS/`%f` saved ~2 KiB and was reverted on the default image.
 ~97% DRAM is reserved SRAM (including the 51 KiB Wi-Fi heap), not a runtime
 emergency. Lessons:
-[Diary — ESP32-C3 SRAM](../../DIARIO_PROBLEMI_SOLUZIONI_E_DECISIONI.md).
+Diary — ESP32-C3 SRAM.
 
 ## Explicit OPEN gates (not software contract bugs)
 

@@ -26,8 +26,8 @@ programma.
 | [design/THEMING.md](design/THEMING.md) | Appearance e pack |
 | [HOST_API.md](HOST_API.md) | Contratto host |
 | [sdk/](sdk/README.md) | Visual Pack JSON locale |
-| [roadmap/dashboard-v1/](roadmap/dashboard-v1/README.md) | Task fase 1 |
-| [roadmap/dashboard-v2/](roadmap/dashboard-v2/README.md) | Viste e pack |
+| roadmap/dashboard-v1/ | Task fase 1 |
+| roadmap/dashboard-v2/ | Viste e pack |
 
 ## Ambiente riproducibile
 

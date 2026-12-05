@@ -241,4 +241,4 @@ separate phases.
 **Pianificato (formalizzato):** deployment turnkey on-prem, ruoli utente, Site
 Package, auth Node-RED dietro host — vedi
 [`../DEPLOYMENT_ACCESS_MODEL.md`](../DEPLOYMENT_ACCESS_MODEL.md) e task
-[`E060`](../roadmap/ecosystem-access-v1/tasks/E060-nodered-auth-scoped-access.md).
+`E060`.
