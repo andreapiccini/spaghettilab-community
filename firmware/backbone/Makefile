@@ -68,7 +68,7 @@ spaghetti: host-tools
 	@$(HOST_VENV_PYTHON) tools/spaghetti.py $(ARGS)
 
 # USB Serial/JTAG → ws://127.0.0.1:8766 for Safari / browsers without Web Serial.
-# Close make monitor first. React Flow: software/micro-flow-editor `make up-d`.
+# Close make monitor first. React Flow: software/flow `make up-d`.
 usb-bridge: host-tools
 	@PYTHONPATH=. $(HOST_VENV_PYTHON) -m tools.usb_bridge
 
