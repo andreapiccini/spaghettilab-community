@@ -6,4 +6,4 @@
 4. Registry trust in v1 uses a **development** `dev-hash` signature = hex(SHA-256 truncated of canonical functional JSON). Not for production PKI.
 5. Device binding live query from module electronics is not wired; operators may paste a hash / use zeros.
 6. Kill / ANDEF / Product ID / UID writes are never offered in the UI.
-7. Bringup adapter talks to a local Node server that spawns `firmware/bringup/scripts/core_util.py` with structured argv.
+7. Bringup adapter talks to a local Node server that spawns the bringup `core_util.py` script (path from `TAG_STUDIO_CORE_UTIL`) with structured argv.
