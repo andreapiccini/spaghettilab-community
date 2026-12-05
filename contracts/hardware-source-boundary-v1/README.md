@@ -1,6 +1,6 @@
 # Hardware source boundary V1
 
-Community owns editable KiCad sources for Backbone, Core and the NFC Tag module.
+Community owns the editable KiCad sources of the Backbone.
 Their schematic symbols and placed PCB footprints are embedded in the project files;
 opening these designs does not require Production.
 
