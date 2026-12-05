@@ -14,7 +14,6 @@ so a circuit can be wired, checked and reconfigured from the computer.
 | [`firmware/`](firmware/) | Zephyr firmware for the Backbone, host tools, Python and TypeScript SDK |
 | [`software/`](software/) | Flow (block editor), dashboard, Node-RED integration |
 | [`contracts/`](contracts/) | Public API: Protocol V1 and extension manifests, with examples |
-| [`docs/`](docs/) | Design notes |
 
 ## Quick start
 
@@ -57,7 +56,6 @@ To write your own client, start from [`contracts/README.md`](contracts/README.md
 | `firmware/` | GPL-3.0-or-later |
 | `software/` | AGPL-3.0-or-later |
 | `contracts/`, Protocol SDK, Dashboard domain package | Apache-2.0 |
-| `docs/` | CC-BY-4.0 |
 
 The licence file closest to a file applies. See [`LICENSE`](LICENSE). The
 Spaghetti LAB name and logo are not covered by these licences: see
