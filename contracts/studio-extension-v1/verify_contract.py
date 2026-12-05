@@ -11,8 +11,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).with_name("manifest.json")
-REGISTRY = ROOT / "software/micro-flow-editor/packages/app/src/extensions/registry.ts"
-VITE = ROOT / "software/micro-flow-editor/packages/app/vite.config.ts"
+REGISTRY = ROOT / "software/flow/packages/app/src/extensions/registry.ts"
+VITE = ROOT / "software/flow/packages/app/vite.config.ts"
 
 
 def main() -> int:
