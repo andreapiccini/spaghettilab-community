@@ -12,10 +12,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = Path(__file__).with_name("manifest.json")
 C_HEADER = ROOT / "firmware/backbone/include/spaghetti/protocol.h"
-TS_ENVELOPE = ROOT / "software/micro-flow-editor/packages/protocol-sdk/src/envelope.ts"
+TS_ENVELOPE = ROOT / "software/flow/packages/protocol-sdk/src/envelope.ts"
 PYTHON_SDK = ROOT / "firmware/backbone/tools/spaghetti_protocol.py"
 CAPABILITIES_HEADER = ROOT / "firmware/backbone/include/spaghetti/capabilities.h"
-TS_CAPABILITIES = ROOT / "software/micro-flow-editor/packages/protocol-sdk/src/operations/capabilities.ts"
+TS_CAPABILITIES = ROOT / "software/flow/packages/protocol-sdk/src/operations/capabilities.ts"
 
 
 def enum_block(text: str, declaration: str) -> str:
