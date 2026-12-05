@@ -29,7 +29,11 @@ Open http://127.0.0.1:5180 — default adapter is **Simulated**.
 
 ## Hardware (bringup)
 
-1. Flash / run bringup CORE+C3 with NFC (see `firmware/bringup/README.md`).
+The hardware reader uses the bringup firmware and its `core_util.py` host script,
+which are no longer in this repository (see Git history before December 2026).
+
+1. Flash / run bringup CORE+C3 with NFC and set `TAG_STUDIO_CORE_UTIL` to the path of
+   `core_util.py`.
 2. Start the reader server (uses argv-safe spawn, never shell concat):
 
 ```sh
