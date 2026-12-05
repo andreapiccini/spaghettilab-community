@@ -25,7 +25,7 @@ platform.
 
 ## Repository structure
 
-- `hardware/` — Core, Backbone, and Module reference designs.
+- `hardware/` — Backbone reference design (KiCad).
 - `firmware/` — Community firmware, SDKs, examples, and verification.
 - `software/` — Local Studio, dashboard, Node-RED integration, and packages.
 - `contracts/` — Public, language-neutral protocol contracts and golden fixtures.
@@ -64,13 +64,12 @@ certification, warranty, endorsement, or partnership. See
 
 ## Hardware projects
 
-- `hardware/core/core.kicad_pro`
 - `hardware/backbone/backbone.kicad_pro`
-- `hardware/modules/nfc-tag/nfc-tag.kicad_pro`
 
-The KiCad source files embed the symbols and footprints already used by each
-design. Some optional 3D models reference the `SPAGHETTI_LIB` environment
-variable and are not required to open the schematic or PCB.
+The KiCad source files embed the symbols and footprints already used by the
+design. The project-local libraries and 3D models live in
+`hardware/backbone/libraries/` and are referenced through `${KIPRJMOD}`, so the
+project opens without any global library configuration.
 
 ## Community and production
 

@@ -2,9 +2,7 @@
   "contract": "spaghettilab.hardware-source-boundary",
   "version": 1,
   "public_projects": [
-    {"id": "backbone", "path": "hardware/backbone/backbone"},
-    {"id": "core", "path": "hardware/core/core"},
-    {"id": "nfc-tag", "path": "hardware/modules/nfc-tag/nfc-tag"}
+    {"id": "backbone", "path": "hardware/backbone/backbone"}
   ],
   "community_owns": ["editable-schematic", "editable-pcb", "project-settings", "embedded-symbols", "embedded-footprints"],
   "production_owns": ["controlled-variants", "approved-bom", "fabrication-output", "assembly-output", "certification-records"],
