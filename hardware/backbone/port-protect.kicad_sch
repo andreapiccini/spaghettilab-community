@@ -2096,7 +2096,7 @@
 		)
 		(uuid "56bdf14d-8665-438a-a6f3-4f25aa48d887")
 	)
-	(text "VPORT = 3.3V (VIN2, default) or 5V (VIN1) selected by ESP32 IO40 (VPORT_SEL, high = 5V). VPORT feeds the AO6604 P-MOS of all 16 ports and their 100k gate pull-ups."
+	(text "VPORT = 3.3V (VIN2, default) or 5V (VIN1) selected by ESP32 IO12 (VPORT_SEL, high = 5V). VPORT feeds the AO6604 P-MOS of all 16 ports and their 100k gate pull-ups."
 		(exclude_from_sim no)
 		(at 130.81 208.28 0)
 		(effects
