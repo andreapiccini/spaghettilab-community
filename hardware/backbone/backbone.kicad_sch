@@ -25728,6 +25728,17 @@
 		)
 		(uuid "c9ecd1de-9bf9-464f-9803-2bb6bcece26c")
 	)
+	(text "TODO next revision: route USB_CC1/USB_CC2 to an ESP32 ADC input (keep the 5.1k Rd) so firmware can read the source current advertisement (Default USB / 1.5 A / 3.0 A) and set the VPORT current limit."
+		(exclude_from_sim no)
+		(at 436.8729 54 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "5865e354-17ec-4dd2-b6a8-af87f70e2905")
+	)
 	(text "J17 / J20: eight configurable upper rows. J18 / J19: eight configurable lower rows."
 		(exclude_from_sim no)
 		(at 180.34 596.9 0)
