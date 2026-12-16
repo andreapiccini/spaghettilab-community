@@ -1391,5 +1391,25 @@
     "final_echo_bytes": 10240,
     "final_echo_seconds": 0.1593393330113031,
     "physical_evidence": "tools/evidence/2026-12-16-rmt-memory/review.json"
+  },
+  "system_watchdog_followup_2026_12_16": {
+    "source_commit": "3a77605b92a2af32b4c2f65c1c1457600a5340be",
+    "source_ci_run": 49823071818,
+    "source_ci_conclusion": "success",
+    "physical_watchdog_still_open": true,
+    "evidence": "tools/evidence/2026-12-16-system-wdt/system-starvation.json",
+    "cpu_mhz_measured": 160,
+    "core0_idle_percent": 0.022,
+    "system_core0_accounted_percent": 0.165,
+    "proposed_cpu_mhz": 240,
+    "proposal": "docs/architecture/PROPOSED_CPU_CLOCK.md",
+    "proposal_approved": false,
+    "proposal_implemented": false,
+    "new_physical_rows_closed": 0,
+    "final_installed_profile": "usb_echo",
+    "final_echo_exact": true,
+    "final_echo_bytes": 10240,
+    "final_echo_seconds": 0.16037333302665502,
+    "persistence_note": "Programmer operations preserve NVS/calibration; firmware boot/black-box counters legitimately change during tests."
   }
 }

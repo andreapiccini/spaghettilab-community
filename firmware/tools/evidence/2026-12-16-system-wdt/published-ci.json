@@ -1,0 +1,22 @@
+{
+  "source_commit": "3a77605b92a2af32b4c2f65c1c1457600a5340be",
+  "run_id": 49823071818,
+  "url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/49823071818",
+  "conclusion": "success",
+  "sim_job": 153510520286,
+  "board_job": 153510519664,
+  "cooperative_groups_passed": 149,
+  "native_groups_passed": 38,
+  "demo_watchdog_groups_passed": 1,
+  "sdk": "ESP-IDF5.5.4",
+  "board_bytes": 1438480,
+  "board_sha256": "cb389be65ea52e2627d88029a28e4742382dfd75c88c54e627b175c40398ca04",
+  "board_transfer_cases_passed": 3,
+  "downloadable_artifacts": [],
+  "physical_boot_proven": false,
+  "raw_decoded_job_log_sha256": {
+    "board": "eebb8ba8658b91dcb4ba9fe5d78f3bbbad1f1689bdab3ff4cf48bbe2c2f7889d",
+    "sim": "74aa5dd059252733d01e1457c4f615c291a545849214c90668ce036e63ec9480"
+  },
+  "not_physical_test_image": "Hardware used tagless0.0.0 local descriptor3d7c7fca..., not this v1.0.0 CI image."
+}

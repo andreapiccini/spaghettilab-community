@@ -1,0 +1,1477 @@
+Open On-Chip Debugger v0.12.0-esp32-20251215 (2025-12-15-18:17)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : esp_usb_jtag: VID set to 0x303a and PID to 0x1001
+Info : esp_usb_jtag: capabilities descriptor set to 0x2000
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : esp_usb_jtag: serial (1C:29:04:C3:95:44)
+Info : esp_usb_jtag: Device found. Base speed 40000KHz, div range 1 to 255
+Info : clock speed 40000 kHz
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] Examination succeed
+Info : [esp32s3.cpu1] Examination succeed
+Info : [esp32s3.cpu0] starting gdb server on 3333
+Info : Listening on port 3333 for gdb connections
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x4037834E, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (21) - (USB UART reset)
+Info : [esp32s3.cpu1] Target halted, PC=0x4037834E, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (21) - (USB UART reset)
+Info : accepting 'tcl' connection on tcp/6666
+** program_esp input args <0x0 verify> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Target halted, PC=0x4037834E, debug_reason=00000000
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x4037834E, debug_reason=00000000
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c020020, 48 KB
+Info : Flash mapping 1: 0x30020 -> 0x42000020, 110 KB
+Info : Auto-detected flash bank 'esp32s3.cpu0.flash' size 4096 KB
+Info : Using flash bank 'esp32s3.cpu0.flash' size 4096 KB
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 24576 bytes in 153.064 ms
+Info : PROF: Data transferred in 214.432 ms @ 111.924 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 24576 bytes in 412.515 ms (data transfer time included)
+** Programming Finished in 949 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 63.442 ms
+** Verify OK **
+** program_esp input args <0x20000 verify> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 1441792 bytes in 2182.75 ms
+Info : PROF: Data transferred in 12776.7 ms @ 110.201 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 1441792 bytes in 12981.2 ms (data transfer time included)
+** Programming Finished in 15439 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 832.853 ms
+** Verify OK **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : dropped 'tcl' connection
+Info : accepting 'gdb' connection on tcp/3333
+Warn : No symbols for FreeRTOS!
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c110020, 187 KB
+Info : Flash mapping 1: 0x50020 -> 0x42000020, 1063 KB
+Info : Using flash bank 'esp32s3.cpu0.irom' size 1064 KB
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c110020, 187 KB
+Info : Flash mapping 1: 0x50020 -> 0x42000020, 1063 KB
+Info : Using flash bank 'esp32s3.cpu0.drom' size 188 KB
+Info : New GDB Connection: 1, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Warn : esp_symbols table size (184) is bigger than expected (16)
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Target halted, PC=0x420775B8, debug_reason=00000001
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40380F54, debug_reason=00000000
+Info : Detected FreeRTOS version: (10.5.1)
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+
+Info : dropped 'gdb' connection
+Info : accepting 'tcl' connection on tcp/6666
+esp32s3_wdt_disable
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+    TargetName         Type       Endian TapName            State
+--  ------------------ ---------- ------ ------------------ ------------
+ 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       halted
+ 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       halted
+Info : dropped 'tcl' connection
+Info : accepting 'gdb' connection on tcp/3333
+Info : New GDB Connection: 2, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Info : dropped 'gdb' connection
+Info : [esp32s3.cpu0] Target halted, PC=0x42027CE9, debug_reason=00000001
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40381096, debug_reason=00000000
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+
+Info : accepting 'gdb' connection on tcp/3333
+Info : New GDB Connection: 3, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+Traceback (most recent call last):
+  File "embedded:startup.tcl", line 1454, in ocd_process_reset
+    ocd_process_reset_inner halt
+  File "/Users/andreapiccini/.espressif/tools/openocd-esp32/v0.12.0-esp32-20251215/openocd-esp32/share/openocd/scripts/target/esp_common.cfg", line 240, in ocd_process_reset_inner
+    esp32s3_soc_reset
+, in esp32s3_soc_reset
+    esp halted_event_handler
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+Traceback (most recent call last):
+  File "embedded:startup.tcl", line 1454, in ocd_process_reset
+    ocd_process_reset_inner halt
+, in ocd_process_reset_inner
+    esp halted_event_handler
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Target halted, PC=0x420775B8, debug_reason=00000001
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40381096, debug_reason=00000000
+Info : Detected FreeRTOS version: (10.5.1)
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+Info : New GDB Connection: 4, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Info : dropped 'gdb' connection
+Info : accepting 'gdb' connection on tcp/3333
+Info : New GDB Connection: 5, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Info : dropped 'gdb' connection
+Info : [esp32s3.cpu0] Target halted, PC=0x420F9F98, debug_reason=00000001
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40381096, debug_reason=00000000
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+Error: [esp32s3.cpu0] Execution of event halted failed:
+
+Info : accepting 'tcl' connection on tcp/6666
+** program_esp input args <0x0 verify> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 24576 bytes in 151.809 ms
+Info : PROF: Data transferred in 208.879 ms @ 114.899 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 24576 bytes in 415.907 ms (data transfer time included)
+** Programming Finished in 846 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 58.74 ms
+** Verify OK **
+** program_esp input args <0x20000 verify reset> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 245760 bytes in 734.548 ms
+Info : PROF: Data transferred in 2202.22 ms @ 108.981 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 245760 bytes in 2425.7 ms (data transfer time included)
+** Programming Finished in 3459 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 181.193 ms
+** Verify OK **
+** Resetting Target **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+shutdown command invoked

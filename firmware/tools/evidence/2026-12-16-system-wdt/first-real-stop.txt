@@ -1,0 +1,168 @@
+task_wdt_isr (arg=0x0) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+476	{
+#0  task_wdt_isr (arg=0x0) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+#1  0x4037bdec in _xt_lowint1 () at <esp-idf>/components/xtensa/xtensa_vectors.S:1240
+#2  0x42027ce9 in safety_round () at <verification-workspace>/middleware/safety_supervisor/safety_supervisor.c:153
+#3  0x420287e1 in safety_supervisor_round () at <verification-workspace>/middleware/safety_supervisor/safety_supervisor.c:491
+#4  0x4200ea77 in round_safety () at <verification-workspace>/app/entry/contexts.c:112
+#5  0x4200eab6 in context_safety () at <verification-workspace>/app/entry/contexts.c:261
+#6  0x420f8126 in context_task (arg=0x4200eab0 <context_safety>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#7  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200eab0 <context_safety>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+  Id   Target Id                                                         Frame
+  1    Thread 1070447628 "IDLE1" (Name: IDLE1)                           0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+  2    Thread 1070445732 "IDLE0" (Name: IDLE0)                           0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+  3    Thread 1070478972 "runtime" (Name: runtime, State: Running @CPU1) esp_cpu_compare_and_set (addr=0x3fceee00, compare_value=4294967295, new_value=0) at <esp-idf>/components/esp_hw_support/cpu.c:200
+  4    Thread 1070502148 "system" (Name: system)                         0x4201c27c in health_resources_round () at <verification-workspace>/middleware/health_supervisor/resources.c:71
+  5    Thread 1070502504 "hal_led" (Name: hal_led)                       0x4204aa7c in led_round () at <verification-workspace>/platform/esp32s3/hal_led_strip_esp32s3.c:96
+  6    Thread 1070501792 "can" (Name: can)                               0x400559e0 in ?? ()
+  7    Thread 1070499236 "can" (Name: can)                               0x400559e0 in ?? ()
+  8    Thread 1070501436 "comm" (Name: comm)                             xQueueSemaphoreTake (xQueue=0x3fceafb0, xTicksToWait=4294967295) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1713
+  9    Thread 1070489156 "bus_i2c0" (Name: bus_i2c0)                     0x400559e0 in ?? ()
+* 10   Thread 1070501080 "safety" (Name: safety, State: Running @CPU0)   task_wdt_isr (arg=0x0) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+  11   Thread 1070494396 "rows" (Name: rows)                             0x400559e0 in ?? ()
+  12   Thread 1070524968 "usb" (Name: usb)                               0x400559e0 in ?? ()
+  13   Thread 1070438996 "esp_timer" (Name: esp_timer)                   0x400559e0 in ?? ()
+  14   Thread 1070450036 "Tmr Svc" (Name: Tmr Svc)                       0x403862bb in prvProcessTimerOrBlockTask (xNextExpireTime=0, xListWasEmpty=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:752
+  15   Thread 1070432900 "ipc0" (Name: ipc0)                             0x400559e0 in ?? ()
+  16   Thread 1070434540 "ipc1" (Name: ipc1)                             0x400559e0 in ?? ()
+
+Thread 16 (Thread 1070434540 "ipc1" (Name: ipc1)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x40375dec in ipc_task (arg=0x1) at <esp-idf>/components/esp_system/esp_ipc.c:62
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x40375dc0 <ipc_task>, pvParameters=0x1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 15 (Thread 1070432900 "ipc0" (Name: ipc0)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x40375dec in ipc_task (arg=0x0) at <esp-idf>/components/esp_system/esp_ipc.c:62
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x40375dc0 <ipc_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 14 (Thread 1070450036 "Tmr Svc" (Name: Tmr Svc)):
+#0  0x403862bb in prvProcessTimerOrBlockTask (xNextExpireTime=0, xListWasEmpty=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:752
+#1  0x403863f7 in prvTimerTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:685
+#2  0x403854b8 in vPortTaskWrapper (pxCode=0x403863e8 <prvTimerTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 13 (Thread 1070438996 "esp_timer" (Name: esp_timer)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x42079437 in timer_task (arg=0x0) at <esp-idf>/components/esp_timer/src/esp_timer.c:459
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x42079428 <timer_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 12 (Thread 1070524968 "usb" (Name: usb)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fceb8b8) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40383bd3 in prvReceiveGeneric (pxRingbuffer=0x3fceb850, pvItem1=0x3fcee7b0, pvItem2=0x0, xItemSize1=0x3fcee7e0, xItemSize2=0x0, xMaxSize=64, xTicksToWait=<optimized out>, xTicksToWait@entry=10) at <esp-idf>/components/esp_ringbuf/ringbuf.c:893
+#4  0x40383fb1 in xRingbufferReceiveUpTo (xRingbuffer=0x3fceb850, pxItemSize=0x3fcee7e0, xTicksToWait=10, xMaxSize=64) at <esp-idf>/components/esp_ringbuf/ringbuf.c:1190
+#5  0x4207f6f4 in usb_serial_jtag_read_bytes (buf=0x3fcee854, length=64, ticks_to_wait=10) at <esp-idf>/components/esp_driver_usb_serial_jtag/src/usb_serial_jtag.c:252
+#6  0x4204a823 in usb_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_comm_esp32s3.c:35
+#7  0x403854b8 in vPortTaskWrapper (pxCode=0x4204a804 <usb_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 11 (Thread 1070494396 "rows" (Name: rows)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fce60bc) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x403851dc in xQueueReceive (xQueue=0x3fce6068, pvBuffer=0x3fce7110, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1632
+#4  0x4200de00 in hal_queue_receive (queue=0x3fce6068, item=0x3fce7110, timeout_us=1000000) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:106
+#5  0x4204b99c in rows_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_rows_esp32s3.c:131
+#6  0x403854b8 in vPortTaskWrapper (pxCode=0x4204b98c <rows_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 10 (Thread 1070501080 "safety" (Name: safety, State: Running @CPU0)):
+#0  task_wdt_isr (arg=0x0) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+#1  0x4037bdec in _xt_lowint1 () at <esp-idf>/components/xtensa/xtensa_vectors.S:1240
+#2  0x42027ce9 in safety_round () at <verification-workspace>/middleware/safety_supervisor/safety_supervisor.c:153
+#3  0x420287e1 in safety_supervisor_round () at <verification-workspace>/middleware/safety_supervisor/safety_supervisor.c:491
+#4  0x4200ea77 in round_safety () at <verification-workspace>/app/entry/contexts.c:112
+#5  0x4200eab6 in context_safety () at <verification-workspace>/app/entry/contexts.c:261
+#6  0x420f8126 in context_task (arg=0x4200eab0 <context_safety>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#7  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200eab0 <context_safety>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 9 (Thread 1070489156 "bus_i2c0" (Name: bus_i2c0)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fcea43c) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40384e66 in xQueueGenericSend (xQueue=0x3fcea3e8, pvItemToQueue=0x3fce5c9c, xTicksToWait=<optimized out>, xCopyPosition=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1056
+#4  0x4200dd9e in hal_queue_send (queue=0x3fcea3e8, item=0x3fce5c9c) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:88
+#5  0x42049dc9 in bus_task (arg=0x3fcc7068 <workers>) at <verification-workspace>/platform/esp32s3/hal_bus_esp32s3.c:270
+#6  0x403854b8 in vPortTaskWrapper (pxCode=0x42049d48 <bus_task>, pvParameters=0x3fcc7068 <workers>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 8 (Thread 1070501436 "comm" (Name: comm)):
+#0  xQueueSemaphoreTake (xQueue=0x3fceafb0, xTicksToWait=4294967295) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1713
+#1  0x4200de50 in hal_lock (lock=0x3fceafb0) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:130
+#2  0x4201c941 in settings_comm_round () at <verification-workspace>/middleware/settings/settings.c:134
+#3  0x4200ea09 in round_comm () at <verification-workspace>/app/entry/contexts.c:195
+#4  0x4200ea1a in context_comm () at <verification-workspace>/app/entry/contexts.c:263
+#5  0x420f8126 in context_task (arg=0x4200ea14 <context_comm>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#6  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200ea14 <context_comm>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 7 (Thread 1070499236 "can" (Name: can)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x4204a4dc in can_worker (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_can_esp32s3.c:174
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x4204a424 <can_worker>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 6 (Thread 1070501792 "can" (Name: can)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fce4b48) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40384e66 in xQueueGenericSend (xQueue=0x3fce4af4, pvItemToQueue=0x0, xTicksToWait=<optimized out>, xCopyPosition=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1056
+#4  0x4200de70 in hal_unlock (lock=0x3fce4af4) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:139
+#5  0x42046b38 in topology_discovery_round () at <verification-workspace>/middleware/topology_discovery/topology_discovery.c:323
+#6  0x4200e97e in round_can () at <verification-workspace>/app/entry/contexts.c:208
+#7  0x4200e98a in context_can () at <verification-workspace>/app/entry/contexts.c:264
+#8  0x420f8126 in context_task (arg=0x4200e984 <context_can>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#9  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200e984 <context_can>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 5 (Thread 1070502504 "hal_led" (Name: hal_led)):
+#0  0x4204aa7c in led_round () at <verification-workspace>/platform/esp32s3/hal_led_strip_esp32s3.c:96
+#1  0x4204ac22 in led_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_led_strip_esp32s3.c:138
+#2  0x403854b8 in vPortTaskWrapper (pxCode=0x4204ac00 <led_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 4 (Thread 1070502148 "system" (Name: system)):
+#0  0x4201c27c in health_resources_round () at <verification-workspace>/middleware/health_supervisor/resources.c:71
+#1  0x4201bef1 in health_supervisor_round () at <verification-workspace>/middleware/health_supervisor/health_supervisor.c:140
+#2  0x4200e8e1 in round_system () at <verification-workspace>/app/entry/contexts.c:227
+#3  0x4200e94a in context_system () at <verification-workspace>/app/entry/contexts.c:265
+#4  0x420f8126 in context_task (arg=0x4200e944 <context_system>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200e944 <context_system>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 3 (Thread 1070478972 "runtime" (Name: runtime, State: Running @CPU1)):
+#0  esp_cpu_compare_and_set (addr=0x3fceee00, compare_value=4294967295, new_value=0) at <esp-idf>/components/esp_hw_support/cpu.c:200
+#1  0x40385689 in spinlock_acquire (lock=0x3fceee00, timeout=-1) at <esp-idf>/components/esp_hw_support/include/spinlock.h:123
+#2  xPortEnterCriticalTimeout (mux=0x3fceee00, timeout=-1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:479
+#3  0x40384dee in vPortEnterCritical (mux=0x3fceee00) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:567
+#4  xQueueGenericSend (xQueue=0x3fceedac, pvItemToQueue=0x0, xTicksToWait=<optimized out>, xCopyPosition=0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:950
+#5  0x4200de70 in hal_unlock (lock=0x3fceedac) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:139
+#6  0x4203e314 in program_manager_runtime_round () at <verification-workspace>/app/program_manager/swap.c:304
+#7  0x4200e851 in round_runtime () at <verification-workspace>/app/entry/contexts.c:172
+#8  0x4200e87a in context_runtime () at <verification-workspace>/app/entry/contexts.c:262
+#9  0x420f8126 in context_task (arg=0x4200e874 <context_runtime>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+
+Thread 2 (Thread 1070445732 "IDLE0" (Name: IDLE0)):
+#0  0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+#1  0x42107a41 in esp_vApplicationIdleHook () at <esp-idf>/components/esp_system/freertos_hooks.c:58
+#2  0x40386b30 in prvIdleTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:4350
+#3  0x403854b8 in vPortTaskWrapper (pxCode=0x40386b24 <prvIdleTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 1 (Thread 1070447628 "IDLE1" (Name: IDLE1)):
+#0  0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+#1  0x42107a41 in esp_vApplicationIdleHook () at <esp-idf>/components/esp_system/freertos_hooks.c:58
+#2  0x40386b30 in prvIdleTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:4350
+#3  0x403854b8 in vPortTaskWrapper (pxCode=0x40386b24 <prvIdleTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+$1 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 92688313, max = 50000}, {registered = 1 '\001', last = 92686982, max = 500000}, {registered = 1 '\001', last = 92661847, max = 2000000}, {registered = 1 '\001', last = 92667670, max = 2000000}, {registered = 1 '\001', last = 91688785, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}
+$2 = (twdt_obj_t *) 0x3fce9a1c
+$3 = {impl_ctx = 0x3fcd3808 <init_context>, entries_slist = {slh_first = 0x3fce9a54}, idle_core_mask = 0, panic = true, waiting_for_task = false}
+$4 = {slist_entry = {sle_next = 0x0}, task_handle = 0x3fce9104, user_name = 0x0, has_reset = false}
+$5 = "system\000\000\000\000\000\000\000\000\000"
+$6 = 2
+$7 = {xItemValue = 89991, pxNext = 0x3fcaaaec <pxReadyTasksLists+48>, pxPrevious = 0x3fce926c, pvOwner = 0x3fce9104, pxContainer = 0x3fcaaae4 <pxReadyTasksLists+40>}
+$8 = 92654

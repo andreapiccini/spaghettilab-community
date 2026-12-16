@@ -1,0 +1,606 @@
+0x42027ce9 in safety_round () at <verification-workspace>/middleware/safety_supervisor/safety_supervisor.c:153
+153	    (void)safety_supervisor_state(&state);
+JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+[esp32s3.cpu0] requesting target halt and executing a soft reset
+[esp32s3.cpu0] Debug controller was reset.
+[esp32s3.cpu0] Core was reset.
+[esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+[esp32s3.cpu0] Execution of event halted failed:
+Traceback (most recent call last):
+  File "embedded:startup.tcl", line 1454, in ocd_process_reset
+    ocd_process_reset_inner halt
+  File "/Users/andreapiccini/.espressif/tools/openocd-esp32/v0.12.0-esp32-20251215/openocd-esp32/share/openocd/scripts/target/esp_common.cfg", line 240, in ocd_process_reset_inner
+    esp32s3_soc_reset
+, in esp32s3_soc_reset
+    esp halted_event_handler
+[esp32s3.cpu0] Reset cause (3) - (Software core reset)
+[esp32s3.cpu0] Core was reset.
+[esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+[esp32s3.cpu1] Debug controller was reset.
+[esp32s3.cpu1] Core was reset.
+[esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+[esp32s3.cpu1] Reset cause (3) - (Software core reset)
+esp
+  esp appimage_offset offset
+  esp apptrace (start <destination> [poll_period [trace_size [stop_tmo
+            [wait4halt [skip_size]]]]) | (stop) | (status) | (dump
+            <destination>)
+  esp compression ['on'|'off']
+  esp disable_lazy_breakpoints
+  esp encrypt_binary ['yes'|'no']
+  esp flash_stub_clock_boost ['on'|'off']
+  esp gcov [dump] [<prefix> [<prefix_strip>]]
+  esp process_lazy_breakpoints
+  esp stub_log ['on'|'off']
+  esp sysview (start file://<outfile1> [file://<outfile2>] [poll_period
+            [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+            (status)
+  esp sysview_mcore (start file://<outfile> [poll_period [trace_size
+            [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status)
+  esp verify_bank_hash bank_id filename [offset]
+esp32
+  esp32 smp [on|off]
+  esp32 smp_gdb
+esp32s3
+  esp32s3 appimage_offset offset
+  esp32s3 compression ['on'|'off']
+  esp32s3 encrypt_binary ['yes'|'no']
+  esp32s3 flash_stub_clock_boost ['on'|'off']
+  esp32s3 stub_log ['on'|'off']
+  esp32s3 verify_bank_hash bank_id filename [offset]
+esp32s3.cpu0
+  esp32s3.cpu0 arm
+    esp32s3.cpu0 arm semihosting ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_basedir [dir]
+    esp32s3.cpu0 arm semihosting_cmdline arguments
+    esp32s3.cpu0 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu0 arm semihosting_read_user_param
+    esp32s3.cpu0 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu0 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu0 arp_examine ['allow-defer']
+  esp32s3.cpu0 arp_halt
+  esp32s3.cpu0 arp_halt_gdb
+  esp32s3.cpu0 arp_poll
+  esp32s3.cpu0 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu0 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu0 cget target_attribute
+  esp32s3.cpu0 configure [target_attribute ...]
+  esp32s3.cpu0 curstate
+  esp32s3.cpu0 debug_reason
+  esp32s3.cpu0 esp
+    esp32s3.cpu0 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu0 esp disable_lazy_breakpoints
+    esp32s3.cpu0 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu0 esp process_lazy_breakpoints
+    esp32s3.cpu0 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu0 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu0 esp32
+    esp32s3.cpu0 esp32 smp [on|off]
+    esp32s3.cpu0 esp32 smp_gdb
+  esp32s3.cpu0 eventlist
+  esp32s3.cpu0 examine_deferred
+  esp32s3.cpu0 get_reg [-force] list
+  esp32s3.cpu0 invoke-event event_name
+  esp32s3.cpu0 mdb address [count]
+  esp32s3.cpu0 mdd address [count]
+  esp32s3.cpu0 mdh address [count]
+  esp32s3.cpu0 mdw address [count]
+  esp32s3.cpu0 mwb address data [count]
+  esp32s3.cpu0 mwd address data [count]
+  esp32s3.cpu0 mwh address data [count]
+  esp32s3.cpu0 mww address data [count]
+  esp32s3.cpu0 read_memory address width count ['phys']
+  esp32s3.cpu0 set_reg dict
+  esp32s3.cpu0 was_examined
+  esp32s3.cpu0 write_memory address width data ['phys']
+  esp32s3.cpu0 xtensa
+    esp32s3.cpu0 xtensa maskisr ['on'|'off']
+    esp32s3.cpu0 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu0 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu0 xtensa set_permissive [0|1]
+    esp32s3.cpu0 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu0 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu0 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu0 xtensa tracestop
+    esp32s3.cpu0 xtensa xtdef <type>
+    esp32s3.cpu0 xtensa xtmem <type> [parameters]
+    esp32s3.cpu0 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu0 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu0 xtensa xtopt <name> <value>
+    esp32s3.cpu0 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu0 xtensa xtregfmt <numgregs>
+    esp32s3.cpu0 xtensa xtregs <numregs>
+esp32s3.cpu1
+  esp32s3.cpu1 arm
+    esp32s3.cpu1 arm semihosting ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_basedir [dir]
+    esp32s3.cpu1 arm semihosting_cmdline arguments
+    esp32s3.cpu1 arm semihosting_fileio ['enable'|'disable']
+    esp32s3.cpu1 arm semihosting_read_user_param
+    esp32s3.cpu1 arm semihosting_redirect (disable | tcp <port>
+              ['debug'|'stdio'|'all'])
+    esp32s3.cpu1 arm semihosting_resexit ['enable'|'disable']
+  esp32s3.cpu1 arp_examine ['allow-defer']
+  esp32s3.cpu1 arp_halt
+  esp32s3.cpu1 arp_halt_gdb
+  esp32s3.cpu1 arp_poll
+  esp32s3.cpu1 arp_reset 'assert'|'deassert' halt
+  esp32s3.cpu1 arp_waitstate statename timeoutmsecs
+  esp32s3.cpu1 cget target_attribute
+  esp32s3.cpu1 configure [target_attribute ...]
+  esp32s3.cpu1 curstate
+  esp32s3.cpu1 debug_reason
+  esp32s3.cpu1 esp
+    esp32s3.cpu1 esp apptrace (start <destination> [poll_period [trace_size
+              [stop_tmo [wait4halt [skip_size]]]]) | (stop) | (status) |
+              (dump <destination>)
+    esp32s3.cpu1 esp disable_lazy_breakpoints
+    esp32s3.cpu1 esp gcov [dump] [<prefix> [<prefix_strip>]]
+    esp32s3.cpu1 esp process_lazy_breakpoints
+    esp32s3.cpu1 esp sysview (start file://<outfile1> [file://<outfile2>]
+              [poll_period [trace_size [stop_tmo [wait4halt [skip_size]]]])
+              | (stop) | (status)
+    esp32s3.cpu1 esp sysview_mcore (start file://<outfile> [poll_period
+              [trace_size [stop_tmo [wait4halt [skip_size]]]]) | (stop) |
+              (status)
+  esp32s3.cpu1 esp32
+    esp32s3.cpu1 esp32 smp [on|off]
+    esp32s3.cpu1 esp32 smp_gdb
+  esp32s3.cpu1 eventlist
+  esp32s3.cpu1 examine_deferred
+  esp32s3.cpu1 get_reg [-force] list
+  esp32s3.cpu1 invoke-event event_name
+  esp32s3.cpu1 mdb address [count]
+  esp32s3.cpu1 mdd address [count]
+  esp32s3.cpu1 mdh address [count]
+  esp32s3.cpu1 mdw address [count]
+  esp32s3.cpu1 mwb address data [count]
+  esp32s3.cpu1 mwd address data [count]
+  esp32s3.cpu1 mwh address data [count]
+  esp32s3.cpu1 mww address data [count]
+  esp32s3.cpu1 read_memory address width count ['phys']
+  esp32s3.cpu1 set_reg dict
+  esp32s3.cpu1 was_examined
+  esp32s3.cpu1 write_memory address width data ['phys']
+  esp32s3.cpu1 xtensa
+    esp32s3.cpu1 xtensa maskisr ['on'|'off']
+    esp32s3.cpu1 xtensa perfmon_dump [counter_id]
+    esp32s3.cpu1 xtensa perfmon_enable <counter_id> <select> [mask]
+              [kernelcnt] [tracelevel]
+    esp32s3.cpu1 xtensa set_permissive [0|1]
+    esp32s3.cpu1 xtensa smpbreak [none|breakinout|runstall] | [BreakIn]
+              [BreakOut] [RunStallIn] [DebugModeOut]
+    esp32s3.cpu1 xtensa tracedump <outfile1> <outfile2>
+    esp32s3.cpu1 xtensa tracestart [pc <pcval>/[maskbitcount]] [after <n>
+              [ins|words]]
+    esp32s3.cpu1 xtensa tracestop
+    esp32s3.cpu1 xtensa xtdef <type>
+    esp32s3.cpu1 xtensa xtmem <type> [parameters]
+    esp32s3.cpu1 xtensa xtmmu <NIREFILLENTRIES> <NDREFILLENTRIES>
+              <IVARWAY56> <DVARWAY56>
+    esp32s3.cpu1 xtensa xtmpu <num FG seg> <min seg size> <lockable>
+              <executeonly>
+    esp32s3.cpu1 xtensa xtopt <name> <value>
+    esp32s3.cpu1 xtensa xtreg <regname> <regnum>
+    esp32s3.cpu1 xtensa xtregfmt <numgregs>
+    esp32s3.cpu1 xtensa xtregs <numregs>
+esp_get_mac [format]
+espusbjtag
+  espusbjtag caps_descriptor descriptor
+  espusbjtag chip_id chip_id
+  espusbjtag get_location get_location
+  espusbjtag list_devs list_devs
+  espusbjtag log logfile.txt
+  espusbjtag setio tdi tms tck trst srst
+  espusbjtag tdo
+  espusbjtag vid_pid vid pid
+program_esp <filename> [address] [verify] [reset] [exit] [compress]
+          [no_clock_boost] [restore_clock] [skip_loaded] [encrypt]
+program_esp_bins <build_dir> flasher_args.json [verify] [reset] [exit]
+          [compress] [no_clock_boost] [restore_clock] [skip_loaded]
+[esp32s3.cpu0] Execution of event halted failed:
+Traceback (most recent call last):
+  File "embedded:startup.tcl", line 1454, in ocd_process_reset
+    ocd_process_reset_inner halt
+, in ocd_process_reset_inner
+    esp halted_event_handler
+[esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Hardware assisted breakpoint 1 at 0x420775b8: file <esp-idf>/components/esp_system/task_wdt/task_wdt.c, line 476.
+Hardware assisted breakpoint 2 at 0x4201bf0c: file <verification-workspace>/middleware/health_supervisor/health_supervisor.c, line 143.
+[esp32s3.cpu0] Target halted, PC=0x420775B8, debug_reason=00000001
+Set GDB target to 'esp32s3.cpu0'
+[esp32s3.cpu1] Target halted, PC=0x40381096, debug_reason=00000000
+[New Thread 1070443836]
+[Switching to Thread 1070501436]
+
+Thread 8 "comm" hit Breakpoint 1, task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+476	{
+#0  task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+#1  0x4037bdec in _xt_lowint1 () at <esp-idf>/components/xtensa/xtensa_vectors.S:1240
+#2  0x420f9f98 in advance_iterator (iter=0x0) at <verification-workspace>/lib/nanopb/pb_common.c:124
+#3  0x42072710 in pb_field_iter_next (iter=0x3fce050c) at <verification-workspace>/lib/nanopb/pb_common.c:190
+#4  0x42071895 in pb_message_set_to_defaults (iter=0x3fce050c) at <verification-workspace>/lib/nanopb/pb_decode.c:981
+#5  0x42071a51 in pb_decode_inner (stream=0x3fce0590, fields=0x3c130a04 <sbb_Frame_msg>, dest_struct=0x3fcaef50 <request>, flags=0) at <verification-workspace>/lib/nanopb/pb_decode.c:1011
+#6  0x42071cb1 in pb_decode (stream=0x3fce0590, fields=0x3c130a04 <sbb_Frame_msg>, dest_struct=0x3fcaef50 <request>) at <verification-workspace>/lib/nanopb/pb_decode.c:1186
+#7  0x4204f69f in message_codec_decode (data=0x3fce05c0 "\b\262ϭ\335\f\242\001", len=9, frame=0x3fcaef50 <request>) at <verification-workspace>/middleware/message_codec/message_codec.c:29
+  Id   Target Id                                                     Frame
+  1    Thread 1070447628 "IDLE1" (Name: IDLE1, State: Running @CPU1) 0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+  2    Thread 1070445732 "IDLE0" (Name: IDLE0)                       0x42107a23 in esp_vApplicationIdleHook () at <esp-idf>/components/esp_system/freertos_hooks.c:46
+  3    Thread 1070478972 "runtime" (Name: runtime)                   0x400559e0 in ?? ()
+  4    Thread 1070502148 "system" (Name: system)                     0x400559e0 in ?? ()
+  5    Thread 1070502504 "hal_led" (Name: hal_led)                   vTaskDelay (xTicksToDelay=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:1615
+  6    Thread 1070501792 "can" (Name: can)                           0x420201dd in can_clock_network_round () at <verification-workspace>/middleware/can_bridge/clock_network.c:334
+  7    Thread 1070499236 "can" (Name: can)                           0x400559e0 in ?? ()
+* 8    Thread 1070501436 "comm" (Name: comm, State: Running @CPU0)   task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+  9    Thread 1070489156 "bus_i2c0" (Name: bus_i2c0)                 0x400559e0 in ?? ()
+  10   Thread 1070501080 "safety" (Name: safety)                     0x400559e0 in ?? ()
+  11   Thread 1070494396 "rows" (Name: rows)                         0x400559e0 in ?? ()
+  12   Thread 1070524968 "usb" (Name: usb)                           0x400559e0 in ?? ()
+  13   Thread 1070438996 "esp_timer" (Name: esp_timer)               0x400559e0 in ?? ()
+  14   Thread 1070450036 "Tmr Svc" (Name: Tmr Svc)                   0x403862bb in prvProcessTimerOrBlockTask (xNextExpireTime=0, xListWasEmpty=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:752
+  15   Thread 1070432900 "ipc0" (Name: ipc0)                         0x400559e0 in ?? ()
+  16   Thread 1070434540 "ipc1" (Name: ipc1)                         0x400559e0 in ?? ()
+  17   Thread 1070443836 "main" (Name: main)                         contexts_start (boot_saved_program=1 '\001', prepare=0x0, argument=0x3fcdab10) at <verification-workspace>/app/entry/contexts.c:378
+
+Thread 17 (Thread 1070443836 "main" (Name: main)):
+#0  contexts_start (boot_saved_program=1 '\001', prepare=0x0, argument=0x3fcdab10) at <verification-workspace>/app/entry/contexts.c:378
+#1  0x4200e725 in start (demo=0x0, demo_size=0, devices=0x0, count=0 '\000', board=0) at <verification-workspace>/app/entry/entry.c:96
+#2  0x4200e775 in firmware_start () at <verification-workspace>/app/entry/entry.c:115
+#3  0x4200d4a0 in app_main () at <verification-workspace>/platform/esp32s3/main_esp32s3.c:66
+#4  0x4210872b in main_task (args=0x0) at <esp-idf>/components/freertos/app_startup.c:208
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x42108644 <main_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 16 (Thread 1070434540 "ipc1" (Name: ipc1)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x40375dec in ipc_task (arg=0x1) at <esp-idf>/components/esp_system/esp_ipc.c:62
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x40375dc0 <ipc_task>, pvParameters=0x1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 15 (Thread 1070432900 "ipc0" (Name: ipc0)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x40375dec in ipc_task (arg=0x0) at <esp-idf>/components/esp_system/esp_ipc.c:62
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x40375dc0 <ipc_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 14 (Thread 1070450036 "Tmr Svc" (Name: Tmr Svc)):
+#0  0x403862bb in prvProcessTimerOrBlockTask (xNextExpireTime=0, xListWasEmpty=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:752
+#1  0x403863f7 in prvTimerTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:685
+#2  0x403854b8 in vPortTaskWrapper (pxCode=0x403863e8 <prvTimerTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 13 (Thread 1070438996 "esp_timer" (Name: esp_timer)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x42079437 in timer_task (arg=0x0) at <esp-idf>/components/esp_timer/src/esp_timer.c:459
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x42079428 <timer_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 12 (Thread 1070524968 "usb" (Name: usb)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fceb8b8) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40383bd3 in prvReceiveGeneric (pxRingbuffer=0x3fceb850, pvItem1=0x3fcee7b0, pvItem2=0x0, xItemSize1=0x3fcee7e0, xItemSize2=0x0, xMaxSize=64, xTicksToWait=<optimized out>, xTicksToWait@entry=10) at <esp-idf>/components/esp_ringbuf/ringbuf.c:893
+#4  0x40383fb1 in xRingbufferReceiveUpTo (xRingbuffer=0x3fceb850, pxItemSize=0x3fcee7e0, xTicksToWait=10, xMaxSize=64) at <esp-idf>/components/esp_ringbuf/ringbuf.c:1190
+#5  0x4207f6f4 in usb_serial_jtag_read_bytes (buf=0x3fcee854, length=64, ticks_to_wait=10) at <esp-idf>/components/esp_driver_usb_serial_jtag/src/usb_serial_jtag.c:252
+#6  0x4204a823 in usb_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_comm_esp32s3.c:35
+#7  0x403854b8 in vPortTaskWrapper (pxCode=0x4204a804 <usb_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 11 (Thread 1070494396 "rows" (Name: rows)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fce60bc) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x403851dc in xQueueReceive (xQueue=0x3fce6068, pvBuffer=0x3fce7110, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1632
+#4  0x4200de00 in hal_queue_receive (queue=0x3fce6068, item=0x3fce7110, timeout_us=1000000) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:106
+#5  0x4204b99c in rows_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_rows_esp32s3.c:131
+#6  0x403854b8 in vPortTaskWrapper (pxCode=0x4204b98c <rows_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 10 (Thread 1070501080 "safety" (Name: safety)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fcea43c) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x403851dc in xQueueReceive (xQueue=0x3fcea3e8, pvBuffer=0x3fcde880, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1632
+#4  0x4200de00 in hal_queue_receive (queue=0x3fcea3e8, item=0x3fcde880, timeout_us=2000) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:106
+#5  0x4200ea64 in round_safety () at <verification-workspace>/app/entry/contexts.c:106
+#6  0x4200eab6 in context_safety () at <verification-workspace>/app/entry/contexts.c:261
+#7  0x420f8126 in context_task (arg=0x4200eab0 <context_safety>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#8  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200eab0 <context_safety>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 9 (Thread 1070489156 "bus_i2c0" (Name: bus_i2c0)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3c31b2f0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x403851dc in xQueueReceive (xQueue=0x3c31b29c, pvBuffer=0x3fce5b14, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1632
+#4  0x42100278 in s_i2c_send_commands (i2c_master=0x3c31ae90, ticks_to_wait=50) at <esp-idf>/components/esp_driver_i2c/i2c_master.c:588
+#5  0x4210053b in s_i2c_transaction_start (i2c_dev=0x3c31b30c, xfer_timeout_ms=<optimized out>) at <esp-idf>/components/esp_driver_i2c/i2c_master.c:724
+#6  0x4210061d in s_i2c_synchronous_transaction (i2c_dev=0x3c31b30c, i2c_ops=0x3fce5bb0, ops_dim=6, timeout_ms=50) at <esp-idf>/components/esp_driver_i2c/i2c_master.c:1022
+#7  0x421013c1 in i2c_master_transmit_receive (i2c_dev=0x3c31b30c, write_buffer=0x3fcb50ba <p+42> "\002\b", write_size=1, read_buffer=<optimized out>, read_size=2, xfer_timeout_ms=50) at <esp-idf>/components/esp_driver_i2c/i2c_master.c:1327
+#8  0x42049b30 in i2c_run (bus=<optimized out>, r=0x3fce5c80) at <verification-workspace>/platform/esp32s3/hal_bus_esp32s3.c:143
+#9  0x42049d75 in bus_task (arg=0x3fcc7068 <workers>) at <verification-workspace>/platform/esp32s3/hal_bus_esp32s3.c:254
+
+Thread 8 (Thread 1070501436 "comm" (Name: comm, State: Running @CPU0)):
+#0  task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+#1  0x4037bdec in _xt_lowint1 () at <esp-idf>/components/xtensa/xtensa_vectors.S:1240
+#2  0x420f9f98 in advance_iterator (iter=0x0) at <verification-workspace>/lib/nanopb/pb_common.c:124
+#3  0x42072710 in pb_field_iter_next (iter=0x3fce050c) at <verification-workspace>/lib/nanopb/pb_common.c:190
+#4  0x42071895 in pb_message_set_to_defaults (iter=0x3fce050c) at <verification-workspace>/lib/nanopb/pb_decode.c:981
+#5  0x42071a51 in pb_decode_inner (stream=0x3fce0590, fields=0x3c130a04 <sbb_Frame_msg>, dest_struct=0x3fcaef50 <request>, flags=0) at <verification-workspace>/lib/nanopb/pb_decode.c:1011
+#6  0x42071cb1 in pb_decode (stream=0x3fce0590, fields=0x3c130a04 <sbb_Frame_msg>, dest_struct=0x3fcaef50 <request>) at <verification-workspace>/lib/nanopb/pb_decode.c:1186
+#7  0x4204f69f in message_codec_decode (data=0x3fce05c0 "\b\262ϭ\335\f\242\001", len=9, frame=0x3fcaef50 <request>) at <verification-workspace>/middleware/message_codec/message_codec.c:29
+#8  0x420172f6 in flow_channel_on_usb (event=0x3fce0840) at <verification-workspace>/middleware/flow_channel/flow_channel.c:390
+#9  0x4200e9b1 in round_comm () at <verification-workspace>/app/entry/contexts.c:182
+
+Thread 7 (Thread 1070499236 "can" (Name: can)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fca4fb0 <xKernelLock>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40388268 in ulTaskGenericNotifyTake (uxIndexToWait=0, xClearCountOnExit=1, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:5768
+#4  0x4204a4dc in can_worker (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_can_esp32s3.c:174
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x4204a424 <can_worker>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 6 (Thread 1070501792 "can" (Name: can)):
+#0  0x420201dd in can_clock_network_round () at <verification-workspace>/middleware/can_bridge/clock_network.c:334
+#1  0x4201e5f6 in can_bridge_round () at <verification-workspace>/middleware/can_bridge/can_bridge.c:302
+#2  0x4200e97b in round_can () at <verification-workspace>/app/entry/contexts.c:207
+#3  0x4200e98a in context_can () at <verification-workspace>/app/entry/contexts.c:264
+#4  0x420f8126 in context_task (arg=0x4200e984 <context_can>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#5  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200e984 <context_can>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 5 (Thread 1070502504 "hal_led" (Name: hal_led)):
+#0  vTaskDelay (xTicksToDelay=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:1615
+#1  0x4204ac3d in led_task (arg=0x0) at <verification-workspace>/platform/esp32s3/hal_led_strip_esp32s3.c:139
+#2  0x403854b8 in vPortTaskWrapper (pxCode=0x4204ac00 <led_task>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 4 (Thread 1070502148 "system" (Name: system)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fce9e70) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x40384e66 in xQueueGenericSend (xQueue=0x3fce9e1c, pvItemToQueue=0x0, xTicksToWait=<optimized out>, xCopyPosition=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1056
+#4  0x4200de70 in hal_unlock (lock=0x3fce9e1c) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:139
+#5  0x4201bed6 in health_supervisor_round () at <verification-workspace>/middleware/health_supervisor/health_supervisor.c:138
+#6  0x4200e8e1 in round_system () at <verification-workspace>/app/entry/contexts.c:227
+#7  0x4200e94a in context_system () at <verification-workspace>/app/entry/contexts.c:265
+#8  0x420f8126 in context_task (arg=0x4200e944 <context_system>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#9  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200e944 <context_system>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 3 (Thread 1070478972 "runtime" (Name: runtime)):
+#0  0x400559e0 in ?? ()
+#1  0x40385819 in vPortClearInterruptMaskFromISR (prev_level=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos/portmacro.h:560
+#2  vPortExitCritical (mux=0x3fcea500) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:514
+#3  0x403851dc in xQueueReceive (xQueue=0x3fcea4ac, pvBuffer=0x3fcf6110, xTicksToWait=<optimized out>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/queue.c:1632
+#4  0x4200de00 in hal_queue_receive (queue=0x3fcea4ac, item=0x3fcf6110, timeout_us=1000) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:106
+#5  0x4200e7d1 in round_runtime () at <verification-workspace>/app/entry/contexts.c:151
+#6  0x4200e87a in context_runtime () at <verification-workspace>/app/entry/contexts.c:262
+#7  0x420f8126 in context_task (arg=0x4200e874 <context_runtime>) at <verification-workspace>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#8  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200e874 <context_runtime>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 2 (Thread 1070445732 "IDLE0" (Name: IDLE0)):
+#0  0x42107a23 in esp_vApplicationIdleHook () at <esp-idf>/components/esp_system/freertos_hooks.c:46
+#1  0x40386b30 in prvIdleTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:4350
+#2  0x403854b8 in vPortTaskWrapper (pxCode=0x40386b24 <prvIdleTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+
+Thread 1 (Thread 1070447628 "IDLE1" (Name: IDLE1, State: Running @CPU1)):
+#0  0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+#1  0x42107a41 in esp_vApplicationIdleHook () at <esp-idf>/components/esp_system/freertos_hooks.c:58
+#2  0x40386b30 in prvIdleTask (pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:4350
+#3  0x403854b8 in vPortTaskWrapper (pxCode=0x40386b24 <prvIdleTask>, pvParameters=0x0) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+$1 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 28439942, max = 50000}, {registered = 1 '\001', last = 28439991, max = 500000}, {registered = 1 '\001', last = 28437091, max = 2000000}, {registered = 1 '\001', last = 28434467, max = 2000000}, {registered = 1 '\001', last = 28409212, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}
+$2 = (twdt_obj_t *) 0x3fce9a1c
+$3 = {impl_ctx = 0x3fcd3808 <init_context>, entries_slist = {slh_first = 0x3fce9a54}, idle_core_mask = 0, panic = true, waiting_for_task = false}
+$4 = {slist_entry = {sle_next = 0x0}, task_handle = 0x3fce9104, user_name = 0x0, has_reset = false}
+$5 = "system\000\000\000\000\000\000\000\000\000"
+$6 = 2
+$7 = {xItemValue = 421, pxNext = 0x3fce926c, pxPrevious = 0x3fcaaaec <pxReadyTasksLists+48>, pvOwner = 0x3fce9104, pxContainer = 0x3fcaaae4 <pxReadyTasksLists+40>}
+$8 = 28405
+$9 = {queue = 0x3fcea3e8, lock = 0x3fceb070, reading = {volts = 4.82625008, amps = 0.000125000006, timestamp_us = 28439300, status = 0}, phase = VOLTAGE, pending = 1 '\001', sequence = 67 'C', failures = 0 '\000', configured = 1 '\001', operation = 34115, tx = "\002\b", rx = "\000\002", voltage = 3861, current_gain = 1, offset_ma = 0, voltage_gain = 1, next_cycle = 28439101, next_publish = 28474658, cycle_started = 28439317}
+$10 = {pcHead = 0x3fcea444 "@\205", pcWriteTo = 0x3fcea462 "\377\377", u = {xQueue = {pcTail = 0x3fcea4a4 "\340\243\316? \001", pcReadFrom = 0x3fcea45c "\377\377"}, xSemaphore = {xMutexHolder = 0x3fcea4a4, uxRecursiveCallCount = 1070507100}}, xTasksWaitingToSend = {uxNumberOfItems = 0, pxIndex = 0x3fcea400, xListEnd = {xItemValue = 4294967295, pxNext = 0x3fcea400, pxPrevious = 0x3fcea400}}, xTasksWaitingToReceive = {uxNumberOfItems = 1, pxIndex = 0x3fcea414, xListEnd = {xItemValue = 4294967295, pxNext = 0x3fce8cf0, pxPrevious = 0x3fce8cf0}}, uxMessagesWaiting = 0, uxLength = 16, uxItemSize = 6, ucStaticallyAllocated = 0 '\000', pxQueueSetContainer = 0x0, uxQueueNumber = 1, ucQueueType = 0 '\000', xQueueLock = {owner = 3007315967, count = 0}}
+$11 = {pcHead = 0x3fceae14 "\377\377", pcWriteTo = 0x3fceae3e "\377\377", u = {xQueue = {pcTail = 0x3fceae44 "\260\255\316?`\001", pcReadFrom = 0x3fceae38 "\377\377"}, xSemaphore = {xMutexHolder = 0x3fceae44, uxRecursiveCallCount = 1070509624}}, xTasksWaitingToSend = {uxNumberOfItems = 0, pxIndex = 0x3fceadd0, xListEnd = {xItemValue = 4294967295, pxNext = 0x3fceadd0, pxPrevious = 0x3fceadd0}}, xTasksWaitingToReceive = {uxNumberOfItems = 0, pxIndex = 0x3fceade4, xListEnd = {xItemValue = 4294967295, pxNext = 0x3fceade4, pxPrevious = 0x3fceade4}}, uxMessagesWaiting = 8, uxLength = 8, uxItemSize = 6, ucStaticallyAllocated = 0 '\000', pxQueueSetContainer = 0x0, uxQueueNumber = 4294967295, ucQueueType = 0 '\000', xQueueLock = {owner = 3007315967, count = 0}}
+work/rmt-memory-20261216/catch-watchdog-metadata.gdb:42: Error in sourced command file:
+Scripting in the "Python" language is not supported in this copy of GDB.
+[Inferior 1 (Remote target) detached]

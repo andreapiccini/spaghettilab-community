@@ -1,0 +1,15 @@
+{
+  "profile": "usb_echo",
+  "image_sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+  "protocol": "stop-and-wait64-byte blocks; diagnostic capacity256",
+  "sent_bytes": 10240,
+  "received_bytes": 10240,
+  "identical": true,
+  "seconds": 0.16037333302665502,
+  "deadline_seconds": 5,
+  "tx_sha256": "e96760a87768717bcebcfd25ddc7d46b4dbc95a4b0014def080c08539f7d90d0",
+  "rx_sha256": "e96760a87768717bcebcfd25ddc7d46b4dbc95a4b0014def080c08539f7d90d0",
+  "prelude_bytes": 3620,
+  "idle_observation_seconds": 5,
+  "unexpected_idle_bytes": 0
+}

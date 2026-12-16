@@ -147,3 +147,7 @@ La modifica riguarda HAL-06/IO-04 e la verifica dell’avvio HAL-03/CTX-01/HLT-0
 ### OPEN-10 — watchdog System dopo il recupero RAM
 
 DEC-MEM-RMT-20261216 recupera esattamente16384 byte da ELF; Runtime è ora creato sulla scheda. OPEN-09 è quindi risolto limitatamente a quell’allocazione, non ai margini sotto carico o alla stabilità generale. [Prove](../../tools/RMT_MEMORY_2026-12-16.md). Il firmware completo si riavvia ancora: il log SDK identifica System/CPU0 che non alimenta il watchdog. Nessuna nuova modifica a priorità, cadenze, timeout o protezioni è stata applicata. Distinguere la diagnosi ammessa da una correzione che tocchi l’architettura: in quel caso presentare un piano e attendere conferma. La scheda è riconsegnata con usb_echo verificata.
+
+### Proposta distinta DEC-CPU-240-20261216 — NON APPROVATA
+
+OPEN-10: due stop reali sul watchdog e contatori RTOS mostrano System READY e core0 saturo a160MHz. [Piano concreto](PROPOSED_CPU_CLOCK.md): provare240MHz nominali, preservando contesti/core/priorità, stack, Safety e watchdog, con rollback e collaudo senza rehandshake. La scelta non è stata implementata né dedotta dalla conferma della memoria.

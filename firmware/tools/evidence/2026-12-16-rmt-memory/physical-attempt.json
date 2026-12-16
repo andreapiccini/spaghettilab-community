@@ -8,12 +8,13 @@
   "bootloader_check": "USB-echo and board SDK configs, partition table and initial OTA data are identical; bootloader binaries differ",
   "sequencing_error": "The shell continued to app-only flash after the bootloader byte-equality assertion failed; recorded explicitly. Subsequent dependent actions use separately checked results.",
   "bootloader_followup": "Attempt to install board bootloader never connected; no bootloader flash performed in that attempt",
-  "nvs_calibration_efuse_erased_or_written": false,
   "flow_readonly_probe": "Hello timeout; no samples",
   "flow_standard_control_lines": "Hello timeout",
   "jtag": "libusb string descriptor error -1",
   "loader_default_reset": "No serial data received",
   "loader_usb_reset": "No serial data received",
   "next": "Physical USB power cycle requested; then recover/debug before any other resource change",
-  "new_physical_acceptance_rows_closed": 0
+  "new_physical_acceptance_rows_closed": 0,
+  "programmer_erased_or_wrote_nvs_calibration_or_efuse": false,
+  "normal_firmware_persistence": "Boot counters and black-box history may be updated by the firmware during these tests; programmer operations preserve existing NVS and calibration rather than asserting byte equality."
 }

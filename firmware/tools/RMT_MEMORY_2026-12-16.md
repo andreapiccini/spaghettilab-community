@@ -46,3 +46,17 @@ Il tentativo di fermarsi direttamente sul watchdog non riproduce il guasto mentr
 Ripristinati e verificati via JTAG bootloader e applicazione usb_echo; NVS, calibrazione, partizioni, OTA data ed eFuse preservati. La prima verifica inviava erroneamente10KiB in un unico burst a una diagnostica stop-and-wait con capacità256: si è fermata correttamente dopo256 byte, esito conservato. Dopo reset, la prova corretta a blocchi64 byte conferma10240 byte identici entro5 secondi, in0.15934 secondi, seguiti da5 secondi senza dati inattesi. [Prova di consegna](evidence/2026-12-16-rmt-memory/restored-echo.json).
 
 **Stato corrente:** recupero RAM implementato e verificato; Runtime ora creato. Avvio completo e continuità non accettati per il watchdog System. Installata la diagnostica usb_echo, non il firmware completo. La diagnosi della causa deve continuare; nessun ulteriore cambiamento architetturale è autorizzato dalla conferma del solo piano memoria.
+
+Nota sulla persistenza: «preservati» significa che il programmatore non ha cancellato o sovrascritto NVS/calibrazione; il firmware aggiorna normalmente contatori di avvio e cronologia diagnostica durante le prove. Non si attesta identità byte-per-byte della NVS prima/dopo.
+
+## Diagnosi successiva OPEN-10
+
+La [CI del sorgente3a77605](https://github.com/andreapiccini/spaghettilab-community/actions/runs/49823071818) è superata:149/149 cooperativi,38/38 nativi e1/1 watchdog demo, job board ESP-IDF5.5.4 e3 casi di trasferimento dell’immagine effettiva. Non sono presenti artefatti scaricabili; FND-03/2 resta aperto. L’immagine CI ha SHA diverso dalla build fisica locale: non confonderle.
+
+Due arresti reali sul primo ingresso in task_wdt_isr mostrano System READY a priorità2. Al primo il suo battito è vecchio di circa1s; al secondo è preemptato nel controllo salute prima del feed, nonostante abbia già aggiornato il battito. Il primo comando tentato per congelare il watchdog non esiste nel tool; il target è rimasto fermo sul vero ISR ed è stato recuperato senza reset. La lettura Python non è supportata da questo GDB: i TCB sono stati poi letti con indirizzi RAM verificati e comandi supportati, qualificando i simboli statici per file. I tentativi falliti sono conservati e non spacciati per prove riuscite.
+
+Nello snapshot a28.4s, idle core0 circa0.022%, System circa0.165%, Safety più bus_i2c0 circa76.3% del tempo contabilizzato. I contatori comprendono ISR attribuite al task interrotto: dimostrano saturazione, non il costo esclusivo di ogni funzione. [Dati e limiti](evidence/2026-12-16-system-wdt/system-starvation.json).
+
+La CPU configurata è160MHz. Il [piano DEC-CPU-240-20261216](../docs/architecture/PROPOSED_CPU_CLOCK.md) propone una prova a240MHz con le stesse priorità/core/scadenze/protezioni; è NON APPROVATO e NON IMPLEMENTATO. Non sono stati modificati firmware o SDK durante la diagnosi.
+
+Dopo l’ulteriore cattura, ripristinata nuovamente usb_echo160MHz e chiuso OpenOCD:10240 byte identici in0.16037s entro5s, poi5s senza dati inattesi. [Ultima consegna verificata](evidence/2026-12-16-system-wdt/delivery-echo.json).

@@ -17,3 +17,7 @@ Le precedenti correzioni riguardano fixture di test: formattazione GCC e version
 - Estratti dei log nella stessa cartella; dati locali nella campagna `2026-12-16-ci-topology`.
 - [Stato dei 256 criteri](../docs/backlog/STATUS.md): 201 software/build/storici, 1 fisico superato, 51 fisici aperti, 1 CI superato, 1 CI aperto e 1 conflitto PRG-01. Nessun ticket dichiarato integralmente accettato.
 - La modifica RAM [DEC-MEM-RMT-20261216](../docs/architecture/PROPOSED_RMT_MEMORY.md) era NON APPROVATA e NON IMPLEMENTATA al checkpoint di questa CI. Successivamente l’utente ha approvato esplicitamente la sola variante per-riga da 16 KiB; la verifica è separata dalla presente run. L’avvio completo sulla scheda rimane da correggere e verificare; è installata la diagnostica USB, non una release firmware validata.
+
+## Checkpoint successivo: sorgente memoria RMT
+
+La [run49823071818](https://github.com/andreapiccini/spaghettilab-community/actions/runs/49823071818), commit3a77605, è superata con149/149 cooperativi,38/38 nativi e1/1 demo; job board e3 trasferimenti immagine passano. [Metadati e hash](evidence/2026-12-16-system-wdt/published-ci.json). Il watchdog fisico resta OPEN-10; una CI verde non lo chiude. Artefatti scaricabili ancora assenti.

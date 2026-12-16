@@ -1,0 +1,14 @@
+2026-12-16T14:43:32.6448699Z [295/472] Building C object test/CMakeFiles/test_pulse_hal.dir/__/platform/esp32s3/pulse_symbols.c.o
+2026-12-16T14:43:32.7094689Z [299/472] Building C object test/CMakeFiles/test_pulse_hal.dir/pulse_hal/test_pulse_hal.c.o
+2026-12-16T14:43:34.4263565Z [434/472] Linking C executable test/test_pulse_hal
+2026-12-16T14:50:37.7311985Z         Start  93: pulse_hal
+2026-12-16T14:50:37.7323768Z  93/149 Test  #93: pulse_hal ..........................   Passed    0.00 sec
+2026-12-16T14:56:26.2162910Z 100% tests passed out of 149
+2026-12-16T14:56:26.2163263Z Total Test time (real) = 770.66 sec
+2026-12-16T14:56:31.5893755Z [305/512] Building C object test/CMakeFiles/test_pulse_hal.dir/__/platform/esp32s3/pulse_symbols.c.o
+2026-12-16T14:56:31.6636089Z [313/512] Building C object test/CMakeFiles/test_pulse_hal.dir/pulse_hal/test_pulse_hal.c.o
+2026-12-16T14:56:33.3883285Z [465/512] Linking C executable test/test_pulse_hal
+2026-12-16T14:59:54.7388031Z 100% tests passed out of 38
+2026-12-16T14:59:54.7388393Z Total Test time (real) = 200.78 sec
+2026-12-16T14:59:59.3019230Z 100% tests passed out of 1
+2026-12-16T14:59:59.3019475Z Total Test time (real) =   0.85 sec

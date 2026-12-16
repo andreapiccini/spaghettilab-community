@@ -134,3 +134,5 @@ polarità VPORT_SEL; intervallo ADC3.1V/3.3V; chiarimento delle regole Applicati
 Per qualsiasi cambiamento che risolva questi punti con impatto architetturale,
 presenta prima il piano e attendi conferma. Nessuna riscrittura è autorizzata
 da questa documentazione.
+
+Per OPEN-10 vedere la [proposta CPU240MHz](PROPOSED_CPU_CLOCK.md), NON APPROVATA e NON IMPLEMENTATA. Il sorgente corrente rimane160MHz; nessun esito CI autorizza questa nuova scelta di budget.

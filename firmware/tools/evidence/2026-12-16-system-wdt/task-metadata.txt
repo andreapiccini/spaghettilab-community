@@ -1,0 +1,26 @@
+task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+476	{
+#0  task_wdt_isr (arg=0x60023) at <esp-idf>/components/esp_system/task_wdt/task_wdt.c:476
+#1  0x4037bdec in _xt_lowint1 () at <esp-idf>/components/xtensa/xtensa_vectors.S:1240
+#2  0x420f9f98 in advance_iterator (iter=0x0) at <verification-workspace>/lib/nanopb/pb_common.c:124
+$1 = 28409216
+$2 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 28439942, max = 50000}, {registered = 1 '\001', last = 28439991, max = 500000}, {registered = 1 '\001', last = 28437091, max = 2000000}, {registered = 1 '\001', last = 28434467, max = 2000000}, {registered = 1 '\001', last = 28409212, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}
+TASK tcb=0x3fcdbc0c name=IDLE1 priority=0 base=0 core=1 mutexes=0 runtime_low32=13003105 state_list=0x3fcaaabc stack=0x3fcdb608
+TASK tcb=0x3fcdb4a4 name=IDLE0 priority=0 base=0 core=0 mutexes=0 runtime_low32=6298 state_list=0x3fcaaabc stack=0x3fcdaea0
+TASK tcb=0x3fce367c name=runtime priority=1 base=1 core=1 mutexes=0 runtime_low32=15374545 state_list=0x3fcaaaa8 stack=0x3fcf22e8
+TASK tcb=0x3fce9104 name=system priority=2 base=2 core=0 mutexes=0 runtime_low32=47062 state_list=0x3fcaaae4 stack=0x3fcf02e4
+TASK tcb=0x3fce9268 name=hal_led priority=2 base=2 core=0 mutexes=0 runtime_low32=10950 state_list=0x3fcaaae4 stack=0x3fce2a64
+TASK tcb=0x3fce8fa0 name=can priority=3 base=3 core=0 mutexes=1 runtime_low32=2567376 state_list=0x3fcaaaf8 stack=0x3fce0a60
+TASK tcb=0x3fce85a4 name=can priority=3 base=3 core=0 mutexes=0 runtime_low32=721884 state_list=0x3fcaaaf8 stack=0x3fce75a0
+TASK tcb=0x3fce8e3c name=comm priority=3 base=3 core=0 mutexes=0 runtime_low32=1493991 state_list=0x3fcaaaf8 stack=0x3fcdea5c
+TASK tcb=0x3fce5e44 name=bus_i2c0 priority=4 base=4 core=0 mutexes=0 runtime_low32=10915753 state_list=0x3fcaaaa8 stack=0x3fce4e40
+TASK tcb=0x3fce8cd8 name=safety priority=5 base=5 core=0 mutexes=0 runtime_low32=10793664 state_list=0x3fcaaaa8 stack=0x3fcdca58
+TASK tcb=0x3fce72bc name=rows priority=4 base=4 core=0 mutexes=0 runtime_low32=8866 state_list=0x3fcaaaa8 stack=0x3fce62b8
+TASK tcb=0x3fceea28 name=usb priority=3 base=3 core=0 mutexes=0 runtime_low32=142179 state_list=0x3fcaaaa8 stack=0x3fceda24
+TASK tcb=0x3fcd9a54 name=esp_timer priority=22 base=22 core=0 mutexes=0 runtime_low32=1377886 state_list=0x3fcaaa38 stack=0x3fcd8a50
+TASK tcb=0x3fcdc574 name=Tmr Svc priority=1 base=1 core=2147483647 mutexes=0 runtime_low32=2266 state_list=0x3fcaaa38 stack=0x3fcdbd70
+TASK tcb=0x3fcd8284 name=ipc0 priority=1 base=1 core=0 mutexes=0 runtime_low32=35155 state_list=0x3fcaaa38 stack=0x3fcd7d80
+TASK tcb=0x3fcd88ec name=ipc1 priority=24 base=24 core=1 mutexes=0 runtime_low32=60119 state_list=0x3fcaaa38 stack=0x3fcd83e8
+TASK tcb=0x3fcdad3c name=main priority=1 base=1 core=0 mutexes=0 runtime_low32=318929 state_list=0x3fcaaad0 stack=0x3fcd9d38
+$3 = {queue = 0x3fcea3e8, lock = 0x3fceb070, reading = {volts = 4.82625008, amps = 0.000125000006, timestamp_us = 28439300, status = 0}, phase = VOLTAGE, pending = 1 '\001', sequence = 67 'C', failures = 0 '\000', configured = 1 '\001', operation = 34115, tx = "\002\b", rx = "\000\002", voltage = 3861, current_gain = 1, offset_ma = 0, voltage_gain = 1, next_cycle = 28439101, next_publish = 28474658, cycle_started = 28439317}
+$4 = 28405
