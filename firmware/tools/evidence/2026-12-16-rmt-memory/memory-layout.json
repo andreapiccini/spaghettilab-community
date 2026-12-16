@@ -1,0 +1,13 @@
+{
+  "scope": "ESP board ELF static jobs symbol, not physical heap margin",
+  "before_pulse_jobs_bytes": 50688,
+  "after_pulse_jobs_bytes": 34304,
+  "internal_static_bytes_recovered": 16384,
+  "rows": 16,
+  "tx_items": 256,
+  "rx_words": 512,
+  "board_image": {
+    "bytes": 1438480,
+    "sha256": "3d7c7fca22322602a1e4ef06a2f51b9385a57d0f628b4a5fa62a08b51a4485d4"
+  }
+}

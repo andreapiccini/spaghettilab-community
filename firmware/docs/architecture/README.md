@@ -124,7 +124,9 @@ prove di esecuzione fisica, margini heap/stack, RF/ADC2 o tempi elettrici.
 
 Nuovo OPEN-09: la creazione Runtime fallisce con stack richiesto 16384 byte e
 blocco interno massimo 11860 byte. La [proposta di memoria RMT](PROPOSED_RMT_MEMORY.md)
-è separata e NON APPROVATA: nessuna modifica alle risorse è autorizzata da questa pagina.
+è separata: la variante per-riga da 16 KiB è approvata esplicitamente il
+16 dicembre 2026 ed è implementata:16384 byte recuperati, Runtime creato sulla scheda.
+Resta OPEN-10, watchdog System; [prove e consegna diagnostica](../../tools/RMT_MEMORY_2026-12-16.md). Il pool condiviso da 24 KiB resta non approvato.
 
 Da decidere/verificare: limite PRG-01; pin UART43/44 condivisi con SPI/console;
 polarità VPORT_SEL; intervallo ADC3.1V/3.3V; chiarimento delle regole Application

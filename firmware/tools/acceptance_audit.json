@@ -19728,5 +19728,49 @@
     ],
     "reason_second_row_open": "No downloadable backbone.bin artifact; zero artifacts recorded; upload remains intentionally disabled.",
     "resource_plan_status": "Not approved;no memory implementation changes"
+  },
+  "rmt_memory_followup_2026_12_16": {
+    "decision": "DEC-MEM-RMT-20261216",
+    "approved_date": "2026-12-16",
+    "approval_quote": "si procedi con la proposta della memoria e continua quello che stavi facendo",
+    "approved_scope": "16KiB per-row TX/RX union only; not24KiB shared RX pool",
+    "implementation_scope": [
+      "platform/esp32s3/hal_pulse_esp32s3.c",
+      "test/pulse_hal"
+    ],
+    "production_source_sha256": "1f1d33efecc7f4e24ed908846cb1a815a76408697f075d6e83fdf8ee44d6e065",
+    "normal_cooperative_groups_passed": 149,
+    "remaining_verification": [
+      "System watchdog cause and correction under existing architectural approval rules",
+      "physical continuity without rehandshakes/resets",
+      "stack high-water and loaded resource margins"
+    ],
+    "new_physical_rows_closed": 0,
+    "report": "tools/RMT_MEMORY_2026-12-16.md",
+    "asan_ubsan_cooperative_groups_passed": 149,
+    "normal_native_groups_passed": 38,
+    "asan_ubsan_native_groups_passed": 38,
+    "sdk_profiles_passed": [
+      "board",
+      "bench",
+      "demo",
+      "usb_echo"
+    ],
+    "internal_static_bytes_recovered": 16384,
+    "pulse_jobs_bytes_before": 50688,
+    "pulse_jobs_bytes_after": 34304,
+    "app_flash_hash_verified": true,
+    "last_written_app_profile": "board",
+    "last_written_app_sha256": "3d7c7fca22322602a1e4ef06a2f51b9385a57d0f628b4a5fa62a08b51a4485d4",
+    "physical_boot_proven": false,
+    "physical_recovery_pending": false,
+    "runtime_created_on_board": true,
+    "system_watchdog_unresolved": true,
+    "final_installed_profile": "usb_echo",
+    "final_installed_sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+    "final_echo_exact": true,
+    "final_echo_bytes": 10240,
+    "final_echo_seconds": 0.1593393330113031,
+    "physical_evidence": "tools/evidence/2026-12-16-rmt-memory/review.json"
   }
 }

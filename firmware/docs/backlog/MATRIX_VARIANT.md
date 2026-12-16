@@ -11,7 +11,7 @@ questa è una revisione esplicita di requisito con prove separate.
 | ROW e comandi manuali Flow | NET non disponibile senza matrice, preflight dell'intero batch e ricontrollo Runtime | Test di richiesta mista senza mutazioni parziali, normale e nativo/sanitizzato |
 | GEN | Solo riferimento interno bufferizzato subordinato alla matrice; PWM diretto resta disponibile | Test assente/UNKNOWN/presente, nessuna uscita dal riferimento rifiutato |
 | COM / Flow | Info 11..13 additivi e filtro per scheda/sessione | Roundtrip C/Python, legacy/UNKNOWN e pulizia cache; GUI futura da integrare |
-| HLT / SYS-03, banco | Riavvii watchdog e log SYS_OUT_OF_MEMORY nel firmware completo | Runtime non creato: blocco massimo interno 11860B contro stack 16384B; proposta RMT separata non approvata. Nessun bypass |
+| HLT / SYS-03, banco | Riavvii watchdog e log SYS_OUT_OF_MEMORY nel firmware completo | Runtime non creato: blocco massimo interno 11860B contro stack 16384B; variante RMT per-riga da 16 KiB successivamente approvata, in verifica. Nessun bypass |
 
 Vedere [contratto normativo](../architecture/OPTIONAL_MATRIX.md) e
 [report delle prove](../../tools/MATRIX_VARIANT.md). Il rilevamento della variante

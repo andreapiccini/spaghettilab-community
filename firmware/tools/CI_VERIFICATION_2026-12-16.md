@@ -16,4 +16,4 @@ Le precedenti correzioni riguardano fixture di test: formattazione GCC e version
 - [Controllo negativo, sorgente e criteri](evidence/2026-12-16-ci/negative-control.json).
 - Estratti dei log nella stessa cartella; dati locali nella campagna `2026-12-16-ci-topology`.
 - [Stato dei 256 criteri](../docs/backlog/STATUS.md): 201 software/build/storici, 1 fisico superato, 51 fisici aperti, 1 CI superato, 1 CI aperto e 1 conflitto PRG-01. Nessun ticket dichiarato integralmente accettato.
-- La modifica RAM [DEC-MEM-RMT-20261216](../docs/architecture/PROPOSED_RMT_MEMORY.md) resta NON APPROVATA e NON IMPLEMENTATA. L’avvio completo sulla scheda rimane da correggere e verificare; è installata la diagnostica USB, non una release firmware validata.
+- La modifica RAM [DEC-MEM-RMT-20261216](../docs/architecture/PROPOSED_RMT_MEMORY.md) era NON APPROVATA e NON IMPLEMENTATA al checkpoint di questa CI. Successivamente l’utente ha approvato esplicitamente la sola variante per-riga da 16 KiB; la verifica è separata dalla presente run. L’avvio completo sulla scheda rimane da correggere e verificare; è installata la diagnostica USB, non una release firmware validata.

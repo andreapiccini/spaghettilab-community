@@ -11,7 +11,8 @@ assente e comunica a Flow le funzioni non disponibili. La scheda ha restituito
 le capacità corrette, ma Runtime non parte per mancanza di un blocco interno
 contiguo da16KiB. La scheda è stata riportata a usb_echo, con eco10KiB verificata.
 [Prove e stato attuale](MATRIX_VARIANT.md). La proposta di recupero memoria da
-16KiB resta NON APPROVATA: nessun layout di risorse modificato.
+16KiB è stata approvata esplicitamente dall’utente dopo la spiegazione.
+Implementazione e verifiche sono in corso; il pool da 24KiB resta non approvato.
 
 Le immagini «healthy» e i conteggi nel checkpoint seguente sono storici,
 precedenti alla variante opzionale. Per riprendere su questa scheda usare sorgenti
@@ -391,3 +392,7 @@ Altri punti aperti
 FND-03/1: pending_hosted_CI_run. job `sim` rosso, nel log il nome del test e la riga
 FND-03/2: pending_hosted_CI_run. job `sim` e `board` verdi, `backbone.bin` scaricabile
 PRG-01/2: conflicting_authoritative_requirements. `PRG_TOO_LARGE`
+
+## Esito successivo DEC-MEM-RMT-20261216
+
+Il recupero per-riga approvato è implementato:16384 byte da ELF, Runtime ora creato sul core1. Le suite149/149 normali/sanitizzate e38/38 native per entrambi i profili, quattro build e controlli immagine/IRAM sono superati. La prova senza debugger mostra ancora riavvii watchdog System, quindi nessuna nuova riga fisica viene chiusa. La scheda è tornata a usb_echo,10KiB identici in0.15934s e5s senza dati inattesi. [Report autorevole corrente](RMT_MEMORY_2026-12-16.md). Le note precedenti su proposta ancora in corso o ultimo profilo board sono checkpoint storici.

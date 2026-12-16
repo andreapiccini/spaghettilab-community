@@ -1,0 +1,566 @@
+{
+  "scope": "native USB read-only Flow observation; not electrical acceptance",
+  "samples": [
+    {
+      "seconds": 0.084,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 0.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "black_box": {
+        "generation": 498,
+        "boot_count": 504,
+        "reset_reason": 1,
+        "cause": 3332,
+        "detail": 1,
+        "isolation_confirmed": true,
+        "cleanup_error": 0,
+        "total_records": 6,
+        "data_sha256": "f1dafeef6377f4ccf197922d5e9effcf3e99b3277b7dd10126fef8644da7553f",
+        "data_bytes": 96
+      }
+    },
+    {
+      "seconds": 2.109,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 74.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "black_box": {
+        "generation": 498,
+        "boot_count": 504,
+        "reset_reason": 1,
+        "cause": 3332,
+        "detail": 1,
+        "isolation_confirmed": true,
+        "cleanup_error": 0,
+        "total_records": 6,
+        "data_sha256": "f1dafeef6377f4ccf197922d5e9effcf3e99b3277b7dd10126fef8644da7553f",
+        "data_bytes": 96
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "request_id": 1380469874,
+      "info": {
+        "unique_id": "30962499163460",
+        "hardware": "backbone",
+        "firmware_version": "0.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 1380469875,
+      "black_box": {
+        "records": "XQAAAAHwAOIDAAAA+AEAAFwBAAAEDRbgAQAAAAAAAAByAQAABQ0W4P8AAAAAAAAAcgEAAALwFuIAAAAABAAAAGUEAAAI8ATgBA0AAAAAAACXBAAABA0Q4AEAAAAAAAAA",
+        "reset_reason": 1,
+        "boot_count": 504,
+        "total_records": 6,
+        "next_offset": 6,
+        "cause": 3332,
+        "detail": 1,
+        "isolation_confirmed": true,
+        "generation": 498
+      }
+    },
+    {
+      "request_id": 1380469876,
+      "status": {
+        "board_mode": 4
+      }
+    },
+    {
+      "log": {
+        "records": "RwAAAAHwAAoAAAAAAgIAAFsBAAAFDRYI/wAAAAAAAABbAQAAAvAWCgAAAAAEAAAAgwQAAAbwCwoAAAAAAAAAAA=="
+      }
+    },
+    {
+      "request_id": 1380469877,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "log": {
+        "records": "9QcAAAnwEAlfAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "9QcAAAnwEAlfAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 1380469878,
+      "pong": {
+        "time_us": "2157775"
+      }
+    },
+    {
+      "request_id": 1380469878,
+      "pong": {
+        "time_us": "2157775"
+      }
+    },
+    {
+      "request_id": 1380469879,
+      "pong": {
+        "time_us": "3168325"
+      }
+    },
+    {
+      "request_id": 1380469880,
+      "black_box": {
+        "records": "XQAAAAHwAOIDAAAA+AEAAFwBAAAEDRbgAQAAAAAAAAByAQAABQ0W4P8AAAAAAAAAcgEAAALwFuIAAAAABAAAAGUEAAAI8ATgBA0AAAAAAACXBAAABA0Q4AEAAAAAAAAA",
+        "reset_reason": 1,
+        "boot_count": 504,
+        "total_records": 6,
+        "next_offset": 6,
+        "cause": 3332,
+        "detail": 1,
+        "isolation_confirmed": true,
+        "generation": 498
+      }
+    },
+    {
+      "request_id": 1380469881,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 74.0
+      }
+    },
+    {
+      "request_id": 1380469882,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    }
+  ],
+  "started_utc": "2026-12-16T14:25:16Z",
+  "startup_prelude_bytes": 3621,
+  "startup_prelude_sha256": "355b64002a9fc78f3fe7e8eb207569923a1cb3b6725e28d2c3042412f58593ce",
+  "info": {
+    "unique_id": "30962499163460",
+    "hardware": "backbone",
+    "firmware_version": "0.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "isa_minor": 0,
+    "matrix_available": false,
+    "buffered_reference_available": false
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "error": "TimeoutError('read_black_box: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"<project-workspace>/work/rmt-memory-20261216/probe_board_drained.py\", line 26, in <module>\n    b=c.black_box();raw=b.pop('data');b['data_sha256']=hashlib.sha256(raw).hexdigest();b['data_bytes']=len(raw)\n  File \"<verification-workspace>/tools/flow_cli.py\", line 894, in black_box\n    page=self.request('read_black_box', expected='black_box', offset=offset, count=32)\n  File \"<verification-workspace>/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: read_black_box: no reply; board state must be checked before retrying\n",
+  "completed": false
+}

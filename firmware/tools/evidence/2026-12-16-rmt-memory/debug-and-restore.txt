@@ -1,0 +1,170 @@
+Open On-Chip Debugger v0.12.0-esp32-20251215 (2025-12-15-18:17)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : esp_usb_jtag: VID set to 0x303a and PID to 0x1001
+Info : esp_usb_jtag: capabilities descriptor set to 0x2000
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : esp_usb_jtag: serial (1C:29:04:C3:95:44)
+Info : esp_usb_jtag: Device found. Base speed 40000KHz, div range 1 to 255
+Info : clock speed 40000 kHz
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] Examination succeed
+Info : [esp32s3.cpu1] Examination succeed
+Info : [esp32s3.cpu0] starting gdb server on 3333
+Info : Listening on port 3333 for gdb connections
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40385633, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (12) - (Software CPU0 reset)
+Info : [esp32s3.cpu1] Target halted, PC=0x42028635, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (12) - (Software CPU1 reset)
+Info : accepting 'gdb' connection on tcp/3333
+Info : [esp32s3.cpu0] Target halted, PC=0x40385754, debug_reason=00000000
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40001C38, debug_reason=00000000
+Memory protection is enabled. Reset target to disable it...
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Warn : No symbols for FreeRTOS!
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c110020, 187 KB
+Info : Flash mapping 1: 0x50020 -> 0x42000020, 1063 KB
+Info : Auto-detected flash bank 'esp32s3.cpu0.flash' size 4096 KB
+Info : Using flash bank 'esp32s3.cpu0.flash' size 4096 KB
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c110020, 187 KB
+Info : Flash mapping 1: 0x50020 -> 0x42000020, 1063 KB
+Info : Using flash bank 'esp32s3.cpu0.irom' size 1064 KB
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CCA2, debug_reason=00000001
+Info : Flash mapping 0: 0x20020 -> 0x3c110020, 187 KB
+Info : Flash mapping 1: 0x50020 -> 0x42000020, 1063 KB
+Info : Using flash bank 'esp32s3.cpu0.drom' size 188 KB
+Info : New GDB Connection: 1, Target esp32s3.cpu0, state: halted
+Memory Map (8 regions):
+----------------------------------------
+Type    Start Addr    Length    BlockSize
+----------------------------------------
+FLASH   0x00000000  0x00400000  0x00001000
+R/W     0x00400000  0x3bd10000  0x00000000
+FLASH   0x3c110000  0x0002f000  0x00001000
+R/W     0x3c13f000  0x03ec1000  0x00000000
+ROM     0x40000000  0x00060000  0x00000000
+R/W     0x40060000  0x01fa0000  0x00000000
+FLASH   0x42000000  0x0010a000  0x00001000
+R/W     0x4210a000  0xbdef6000  0x00000000
+----------------------------------------
+Info : Detected FreeRTOS version: (10.5.1)
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : accepting 'tcl' connection on tcp/6666
+    TargetName         Type       Endian TapName            State
+--  ------------------ ---------- ------ ------------------ ------------
+ 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running
+ 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Info : [esp32s3.cpu0] Target halted, PC=0x4200EA69, debug_reason=00000000
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40385798, debug_reason=00000000
+Info : Detected FreeRTOS version: (10.5.1)
+Info : dropped 'tcl' connection
+Info : dropped 'gdb' connection
+Info : accepting 'tcl' connection on tcp/6666
+** program_esp input args <0x0 verify> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Target halted, PC=0x42026887, debug_reason=00000000
+Info : Set GDB target to 'esp32s3.cpu0'
+Info : [esp32s3.cpu1] Target halted, PC=0x40385689, debug_reason=00000000
+Info : [esp32s3.cpu0] Target halted, PC=0x40380F5C, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 24576 bytes in 150.141 ms
+Info : PROF: Data transferred in 203.212 ms @ 118.103 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 24576 bytes in 396.565 ms (data transfer time included)
+** Programming Finished in 852 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 59.249 ms
+** Verify OK **
+** program_esp input args <0x20000 verify reset> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 245760 bytes in 736.429 ms
+Info : PROF: Data transferred in 2044.81 ms @ 117.37 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 245760 bytes in 2257.03 ms (data transfer time included)
+** Programming Finished in 3262 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 178.958 ms
+** Verify OK **
+** Resetting Target **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+shutdown command invoked

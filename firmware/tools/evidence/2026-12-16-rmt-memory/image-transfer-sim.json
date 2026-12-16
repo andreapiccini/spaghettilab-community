@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-16T14:16:37.089249+00:00",
+  "image": "<verification-workspace>/build/board/backbone.bin",
+  "image_bytes": 1438480,
+  "image_sha256": "3d7c7fca22322602a1e4ef06a2f51b9385a57d0f628b4a5fa62a08b51a4485d4",
+  "sdk_image_validation": {
+    "performed": true,
+    "tool": "esptool image_info",
+    "checksum_valid": true,
+    "appended_hash_valid": true,
+    "stdout_sha256": "1a08cc123a82ef387fc5f9b59e5fa2116e1d1c28bc0d85d09e3299eebcfcdfd1"
+  },
+  "runner": "<verification-workspace>/build/sim/test/firmware_image_artifact",
+  "runner_sha256": "10abfd6976fb65e3dc525674505cc7b91b8c26eeab13fc71b3131852ce637db8",
+  "chunks_512_max": 2810,
+  "flow_requests": 2813,
+  "stored_readback_sha256": "3d7c7fca22322602a1e4ef06a2f51b9385a57d0f628b4a5fa62a08b51a4485d4",
+  "cases_passed": 3,
+  "cases": [
+    "full_transfer_readback_trial_selection",
+    "wrong_hardware_manifest_no_erase",
+    "halfway_disconnect_preserves_original_boot"
+  ],
+  "transport": "actual Flow codec/handlers with SIM USB/storage",
+  "physical_boot_proven": false,
+  "new_version_executed": false
+}

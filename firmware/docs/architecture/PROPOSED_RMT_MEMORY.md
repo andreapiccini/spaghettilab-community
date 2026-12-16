@@ -1,7 +1,8 @@
 # Proposta DEC-MEM-RMT-20261216 — recupero RAM interna
 
-**Stato: NON APPROVATA e NON IMPLEMENTATA.** L'utente ha chiesto spiegazioni
-prima di confermare. Nessuna autorizzazione è stata dedotta da quella risposta.
+**Stato: variante da 16 KiB APPROVATA il 16 dicembre 2026; implementata; recupero statico verificato e Runtime creato. Avvio stabile ancora non accettato per watchdog System.**
+Dopo la spiegazione, l’utente ha confermato: «si procedi con la proposta della memoria e continua quello che stavi facendo».
+La conferma riguarda la variante raccomandata da 16 KiB e le verifiche descritte; non il pool da 24 KiB.
 Questa revisione propone come prima scelta una modifica più circoscritta della
 prima ipotesi di pool condiviso: buffer TX/RX alternativi nella stessa riga.
 
@@ -87,3 +88,7 @@ Rollback: revert della modifica isolata alla struttura privata e ai test;
 nessuna migrazione di dati/protocolli. Backup flash originale e diagnostica
 usb_echo verificata restano disponibili. Non dichiarare chiuse le prove RMT
 fisiche o tutte le 51 righe di banco sulla sola base del risparmio di RAM.
+
+## Esito della variante approvata
+
+[Report e prove](../../tools/RMT_MEMORY_2026-12-16.md):16384 byte recuperati; suite149/149 normali e ASan/UBSan,38/38 nativi normali e sanitizzati; quattro build e controlli immagine/IRAM superati. Runtime ora creato sulla scheda, ma resta watchdog System. Nessuna estensione del piano memoria è stata applicata.

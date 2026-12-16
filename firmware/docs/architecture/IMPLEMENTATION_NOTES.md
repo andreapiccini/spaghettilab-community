@@ -45,7 +45,9 @@ OPEN-09: Runtime richiede 16384 byte di stack, ma il massimo blocco interno
 libero al primo errore è 11860 byte; totale interno 19671 su heap distinti.
 PSRAM al 94.974%, nessuno spostamento automatico approvato. Misura senza patch
 nel report MATRIX_VARIANT. La [proposta RMT](PROPOSED_RMT_MEMORY.md) è distinta
-da DEC-MATRIX ed è NON APPROVATA/NON IMPLEMENTATA: serve conferma prima del codice.
+da DEC-MATRIX: la variante per-riga da 16 KiB è stata approvata esplicitamente
+il 16 dicembre 2026 dopo la spiegazione; implementazione e verifiche in corso.
+Il pool condiviso da 24 KiB non è approvato.
 
 ## Registro delle approvazioni future
 
@@ -135,3 +137,13 @@ commit effettivo. Aggiorna i contratti normativi interessati solo nel perimetro
 confermato, conservando questa baseline. Non è dichiarata alcuna approvazione
 tecnica ulteriore rispetto ai piani DEC-USB-20261216 e DEC-MATRIX-20261216
 registrati sopra.
+
+### DEC-MEM-RMT-20261216 — buffer alternativi TX/RX per riga
+
+Conferma esplicita nella chat, 16 dicembre 2026: «si procedi con la proposta della memoria e continua quello che stavi facendo», dopo la spiegazione della variante raccomandata da 16 KiB. Il [piano](PROPOSED_RMT_MEMORY.md) autorizza soltanto la union privata dei buffer TX/RX di ciascun PulseJob. Restano 16 job indipendenti, 256 elementi TX, 512 word RX, stati e proprietà fino a cleanup e consegna del completamento invariati. Nessun pool fra righe, nuova allocazione, trasferimento in PSRAM, modifica di stack, task, API o protezioni.
+
+La modifica riguarda HAL-06/IO-04 e la verifica dell’avvio HAL-03/CTX-01/HLT-01/02. Il risparmio atteso di 16384 byte richiede conferma da ELF e hardware; non prova automaticamente avvio e margini. Se insufficiente, fermarsi prima di un altro piano di risorse. Le prove elettriche RMT restano aperte senza strumenti/sensore.
+
+### OPEN-10 — watchdog System dopo il recupero RAM
+
+DEC-MEM-RMT-20261216 recupera esattamente16384 byte da ELF; Runtime è ora creato sulla scheda. OPEN-09 è quindi risolto limitatamente a quell’allocazione, non ai margini sotto carico o alla stabilità generale. [Prove](../../tools/RMT_MEMORY_2026-12-16.md). Il firmware completo si riavvia ancora: il log SDK identifica System/CPU0 che non alimenta il watchdog. Nessuna nuova modifica a priorità, cadenze, timeout o protezioni è stata applicata. Distinguere la diagnosi ammessa da una correzione che tocchi l’architettura: in quel caso presentare un piano e attendere conferma. La scheda è riconsegnata con usb_echo verificata.

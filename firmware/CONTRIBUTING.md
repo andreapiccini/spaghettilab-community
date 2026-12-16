@@ -217,3 +217,7 @@ su incompatibilità, ISA e prova completa della topologia. Non forzare la
 versione né indebolire i controlli di produzione per ottenere una CI verde.
 Verificare il caso senza tag e un tag con major diverso in checkout isolati;
 non cambiare i tag dell'ambiente dell'utente per la prova.
+
+## Buffer RMT per riga
+
+Preservare [DEC-MEM-RMT-20261216](docs/architecture/PROPOSED_RMT_MEMORY.md): una sola direzione per job fino a cleanup e consegna del completamento; la union TX/RX resta privata e indipendente fra le16 righe. Eseguire `pulse_hal` normale e sanitizzato per cambiamenti di durata/proprietà, oltre alla matrice sopra. Il pool RX condiviso non è approvato. Il recupero statico e la creazione Runtime non certificano la continuità fisica: resta il [watchdog System](tools/RMT_MEMORY_2026-12-16.md).

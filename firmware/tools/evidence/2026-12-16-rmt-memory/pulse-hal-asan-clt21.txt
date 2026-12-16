@@ -1,0 +1,24 @@
+Testing: pulse_hal
+93/149 Test: pulse_hal
+Command: "<verification-workspace>/build/asan-clt21/test/test_pulse_hal"
+Directory: <verification-workspace>/build/asan-clt21/test
+"pulse_hal" start time: Dec 16 15:03 CET
+Output:
+----------------------------------------------------------
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:175:test_storage_budget_and_all_row_descriptors:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:176:test_full_tx_snapshot_then_full_rx_same_row:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:176:test_different_rows_never_alias:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:177:test_notice_backpressure_keeps_both_directions_busy:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:177:test_cancel_and_incomplete_channel_or_encoder_cleanup:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:178:test_timeout_and_late_irq_do_not_release_notice_early:PASS
+<verification-workspace>/test/pulse_hal/test_pulse_hal.c:178:test_setup_failure_cancel_queued_and_safety_keep_existing_statuses:PASS
+
+-----------------------
+7 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.45 sec
+----------------------------------------------------------
+Test Passed.
+"pulse_hal" end time: Dec 16 15:03 CET
+"pulse_hal" time elapsed: 00:00:00

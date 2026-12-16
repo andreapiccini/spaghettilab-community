@@ -1,0 +1,117 @@
+{
+  "sim-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/sim"
+    ],
+    "exit": 0,
+    "seconds": 0.06
+  },
+  "sim-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/sim",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "seconds": 397.5
+  },
+  "asan-config": {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/asan-clt21"
+    ],
+    "exit": 0,
+    "seconds": 0.73
+  },
+  "asan-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/asan-clt21"
+    ],
+    "exit": 0,
+    "seconds": 0.41
+  },
+  "asan-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-clt21",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "seconds": 533.62
+  },
+  "native-config": {
+    "command": [
+      "cmake",
+      "--preset",
+      "twin"
+    ],
+    "exit": 0,
+    "seconds": 0.78
+  },
+  "native-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/twin"
+    ],
+    "exit": 0,
+    "seconds": 0.31
+  },
+  "native-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/twin",
+      "-R",
+      "_threads$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "seconds": 201.11
+  },
+  "asan-native-config": {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/asan-native-clt21"
+    ],
+    "exit": 0,
+    "seconds": 0.86
+  },
+  "asan-native-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/asan-native-clt21"
+    ],
+    "exit": 0,
+    "seconds": 0.31
+  },
+  "asan-native-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-native-clt21",
+      "-R",
+      "_threads$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "seconds": 202.95
+  }
+}

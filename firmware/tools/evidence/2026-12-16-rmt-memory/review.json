@@ -1,0 +1,56 @@
+{
+  "decision": "DEC-MEM-RMT-20261216; explicit16KiB per-row approval2026-12-16",
+  "base_commit": "fec39f3f8c6e9eadb9d2d4ef19b4f6cb601a1f95",
+  "before_sha256": "722d275355e44dd94bb6f638cde8a00b97631de2a84cddc9e913ff654e5bd451",
+  "after_sha256": "1f1d33efecc7f4e24ed908846cb1a815a76408697f075d6e83fdf8ee44d6e065",
+  "production_scope": "Only private PulseJob TX/RX array representation; per-row ownership and state machine unchanged",
+  "new_tests": 7,
+  "normal_groups_passed": 149,
+  "asan_ubsan_groups_passed": 149,
+  "workspace_files_compared_equal": 917,
+  "original_reference_files_verified_unchanged": 126,
+  "host_version": "0.0.0; tagless verification workspace; not forced into publication repo",
+  "sdk": "ESP-IDF5.5.4; board,bench,demo,usb_echo passed",
+  "log_normalization": "Local paths replaced; trailing whitespace trimmed; invalid UTF8 bytes preserved as backslash escapes; raw log SHA256 retained",
+  "raw_log_sha256": {
+    "sim-full": "3ff5d0d3c24b7dae3f6480362e1bc9bef5d04f49c1b666bd85a2d677843227c7",
+    "asan-full": "48749ef32865a6fefc5f7064797169e7ff80a55ab41d8c6bff103d1cd596d274",
+    "regression-before": "12fdf11b82e1fe42ca8f12aa47bcce6f6c608cfe8810009a38a805b469593a4a",
+    "native-full": "8cae92ba8fdadef9ce5f16d75bf7b6e3d07d72d0bf91e0b5c5f46be04367e7f5",
+    "asan-native-full": "9d7a698df4e60219232c8ad63931433cc07fcf812ca9a23c1a91798306f78062"
+  },
+  "test_files": {
+    "test/pulse_hal/test_pulse_hal.c": "b1e74f333afbfb062ff4f32e86c13d882edafa7342fda40e2c6763e1cf571e80",
+    "test/pulse_hal/test.cmake": "54d9fd04e9d668f32a373867eaba68daf78c3f667a80f48f31e8bc04758d45bf",
+    "test/pulse_hal/fake/pulse_sdk.h": "f302247f657ecc304af678734f6e199d9869907ebe5a61cc9e18bd62e959dd1e",
+    "test/pulse_hal/fake/driver/rmt_rx.h": "7ea70f6ce5be871419055e9483d22f9d2cd1a59e0006612b1ce7ddb3c46a3e0e",
+    "test/pulse_hal/fake/driver/rmt_tx.h": "7ea70f6ce5be871419055e9483d22f9d2cd1a59e0006612b1ce7ddb3c46a3e0e",
+    "test/pulse_hal/fake/freertos/task.h": "7ea70f6ce5be871419055e9483d22f9d2cd1a59e0006612b1ce7ddb3c46a3e0e",
+    "test/pulse_hal/fake/freertos/FreeRTOS.h": "7ea70f6ce5be871419055e9483d22f9d2cd1a59e0006612b1ce7ddb3c46a3e0e"
+  },
+  "native_normal_groups_passed": 38,
+  "native_asan_ubsan_groups_passed": 38,
+  "static_internal_bytes_recovered": 16384,
+  "physical_boot_proven": false,
+  "physical_recovery_pending": false,
+  "board_image": {
+    "bytes": 1438480,
+    "sha256": "3d7c7fca22322602a1e4ef06a2f51b9385a57d0f628b4a5fa62a08b51a4485d4"
+  },
+  "physical_note": "16KiB recovered; Runtime created; Info and rows observed after draining startup text. System watchdog still resets the full image; no priority/cadence/timeout change made. Diagnostic restored and verified.",
+  "runtime_created_on_board": true,
+  "internal_free_snapshot_bytes": 19235,
+  "watchdog_unresolved": {
+    "missing_task": "system CPU0",
+    "source": "watchdog-console.txt",
+    "session_failures": 4,
+    "observation_seconds": 60.184992041031364,
+    "initial_archived_boot_count": 523,
+    "final_archived_boot_count": 528,
+    "note": "Repeated Hello is diagnostic recovery, not a continuous-session pass. Debugger snapshot was manually stopped, not a watchdog breakpoint hit."
+  },
+  "final_installed_profile": "usb_echo",
+  "final_echo_exact": true,
+  "final_echo_seconds": 0.1593393330113031,
+  "watchdog_raw_stream_sha256": "9e301878e08a997a44bef0c18ec617c86edc58448ca69d787301e33de77d3c4c"
+}

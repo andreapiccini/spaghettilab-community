@@ -13,7 +13,10 @@ e non vengono eliminate. Restano 51 righe fisiche. Vedere il
 
 **Matrice opzionale:** la stessa immagine rileva U77/CH446 all'avvio e comunica
 le capacità a Flow. Rilevamento senza matrice osservato sulla scheda; l'avvio
-completo presenta un problema watchdog separato ancora aperto. Leggere
+completo presenta ancora un watchdog System. Il [recupero RAM approvato](tools/RMT_MEMORY_2026-12-16.md)
+libera16384 byte e permette di creare Runtime:149/149 test normali e sanitizzati,
+38/38 nativi per entrambi i profili, quattro build ESP superati. Scheda riconsegnata
+con diagnostica USB verificata; nessuna accettazione fisica completa. Leggere
 [contratto e compatibilità](docs/architecture/OPTIONAL_MATRIX.md),
 [addendum ticket](docs/backlog/MATRIX_VARIANT.md) e
 [prove correnti](tools/MATRIX_VARIANT.md) prima di proseguire.

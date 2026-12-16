@@ -1,0 +1,28 @@
+E (9562) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (9562) task_wdt:  - system (CPU 0)
+E (9562) task_wdt: Tasks currently running:
+E (9562) task_wdt: CPU 0: safety
+E (9562) task_wdt: CPU 1: IDLE1
+E (9562) task_wdt: Aborting.
+E (9562) task_wdt: Print CPU 0 (current core) backtrace
+E (9904) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (9904) task_wdt:  - system (CPU 0)
+E (9904) task_wdt: Tasks currently running:
+E (9904) task_wdt: CPU 0: bus_i2c0
+E (9904) task_wdt: CPU 1: IDLE1
+E (9904) task_wdt: Aborting.
+E (9904) task_wdt: Print CPU 0 (current core) backtrace
+E (26483) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (26483) task_wdt:  - system (CPU 0)
+E (26483) task_wdt: Tasks currently running:
+E (26483) task_wdt: CPU 0: safety
+E (26483) task_wdt: CPU 1: IDLE1
+E (26483) task_wdt: Aborting.
+E (26483) task_wdt: Print CPU 0 (current core) backtrace
+E (8791) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (8791) task_wdt:  - system (CPU 0)
+E (8791) task_wdt: Tasks currently running:
+E (8791) task_wdt: CPU 0: safety
+E (8791) task_wdt: CPU 1: IDLE1
+E (8791) task_wdt: Aborting.
+E (8791) task_wdt: Print CPU 0 (current core) backtrace

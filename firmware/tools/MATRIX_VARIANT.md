@@ -96,9 +96,10 @@ Questa misura valida sostituisce soltanto i precedenti tentativi falliti di
 introspezione, non li cancella e non è una prova temporale MCU.
 
 Una [proposta separata](../docs/architecture/PROPOSED_RMT_MEMORY.md), ancora
-NON APPROVATA, descrive ora come recuperare 16 KiB usando memoria alternativa TX/RX nella
-stessa riga; la precedente ipotesi di pool RX da circa 24 KiB resta una diversa
-alternativa non approvata. L’utente ha chiesto spiegazioni, non ha confermato.
+approvata esplicitamente dall’utente dopo la spiegazione, descrive come recuperare
+16 KiB usando memoria alternativa TX/RX nella stessa riga. Implementazione e
+verifiche sono in corso. La precedente ipotesi di pool RX da circa 24 KiB resta
+una diversa alternativa non approvata.
 Nessuna modifica di risorse è stata implementata.
 
 Dopo quest'ultima lettura, usb_echo è stato ancora ripristinato/verificato e il
@@ -195,3 +196,7 @@ nei gruppi interessati normali/sanitizzati e concorrenti.
 [Revisione e limiti](evidence/2026-12-16-ci-topology/review.json).
 Le prove complete precedenti mantengono il proprio checkpoint; non vengono
 aggiornati automaticamente i loro hash. La CI completa del fix è da verificare.
+
+## Checkpoint successivo: memoria RMT approvata
+
+La variante per-riga da16KiB è implementata e verificata: [report corrente](RMT_MEMORY_2026-12-16.md). Runtime ora viene creato, Info conferma la variante assente dopo aver drenato il testo iniziale USB. Il firmware completo resta soggetto a watchdog System; non è accettato come stabile. Ripristinata usb_echo e verificata eco10KiB/0.15934s. Non attribuire i vecchi hash immagine alle nuove build. Nessun pool condiviso da24KiB o altro cambio di risorse approvato.

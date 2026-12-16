@@ -27,8 +27,12 @@ typedef struct {
     uint32_t idle_us,timeout_us;uint64_t deadline;
     ErrorCode status;Completion done;uint32_t *target;
     rmt_channel_handle_t channel;rmt_encoder_handle_t encoder;PulseEncoder tx;
-    uint32_t items[ITEMS],words[WORDS];
+    /* DEC-MEM-RMT-20261216: one direction per row until cleanup AND notice.
+       No storage is shared between rows. prepare() admits only IDLE jobs;
+       FINISHING/NOTICE keep both views unavailable to the next operation. */
+    union { uint32_t items[ITEMS]; uint32_t words[WORDS]; };
 } PulseJob;
+_Static_assert(WORDS >= ITEMS, "RX storage must also hold the full TX sequence");
 static PulseJob jobs[BOARD_ROW_COUNT];
 static portMUX_TYPE guard=portMUX_INITIALIZER_UNLOCKED;
 static TaskHandle_t worker;

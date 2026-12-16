@@ -1,0 +1,817 @@
+{
+  "scope": "native USB read-only Flow observation; not electrical acceptance",
+  "samples": [
+    {
+      "seconds": 0.0,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 0.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 2.048,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 4.013,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 6.031,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 8.01,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 10.021,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 12.026,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 14.01,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 16.001,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 18.043,
+      "status": {
+        "program_state": 0,
+        "board_mode": 4,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "request_id": 3240528368,
+      "info": {
+        "unique_id": "30962499163460",
+        "hardware": "backbone",
+        "firmware_version": "0.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 3240528369,
+      "black_box": {
+        "records": "RwAAAAHwAA4AAAAAAwIAAFsBAAAFDRYM/wAAAAAAAABbAQAAAvAWDgAAAAAEAAAAhQQAAAbwCw4AAAAAAAAAAHoHAAAJ8BANXwAAAAEAAAA5DQAAAgwMDQAAAAABAAAALQ4AAAIMDA0AAAAAAQAAAA==",
+        "reset_reason": 1,
+        "boot_count": 515,
+        "total_records": 7,
+        "next_offset": 7,
+        "cause": 3332,
+        "detail": -1,
+        "generation": 499
+      }
+    },
+    {
+      "request_id": 3240528370,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "log": {
+        "records": "RwAAAAHwABYAAAAABQIAAFsBAAAFDRYU/wAAAAAAAABbAQAAAvAWFgAAAAAEAAAAnwQAAAbwCxYAAAAAAAAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528371,
+      "status": {
+        "board_mode": 4
+      }
+    },
+    {
+      "log": {
+        "records": "4gYAAAnwEBVfAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "4gYAAAnwEBVfAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528372,
+      "pong": {
+        "time_us": "2144331"
+      }
+    },
+    {
+      "request_id": 3240528372,
+      "pong": {
+        "time_us": "2144331"
+      }
+    },
+    {
+      "request_id": 3240528373,
+      "pong": {
+        "time_us": "3146399"
+      }
+    },
+    {
+      "request_id": 3240528373,
+      "pong": {
+        "time_us": "3146399"
+      }
+    },
+    {
+      "log": {
+        "records": "Pg0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "Pg0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "EA4AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528374,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "request_id": 3240528375,
+      "pong": {
+        "time_us": "4180481"
+      }
+    },
+    {
+      "request_id": 3240528375,
+      "pong": {
+        "time_us": "4180481"
+      }
+    },
+    {
+      "log": {
+        "records": "9BEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "9BEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528376,
+      "pong": {
+        "time_us": "5239570"
+      }
+    },
+    {
+      "request_id": 3240528376,
+      "pong": {
+        "time_us": "5239570"
+      }
+    },
+    {
+      "request_id": 3240528377,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 79.0
+      }
+    },
+    {
+      "log": {
+        "records": "9xUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "9xUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528378,
+      "pong": {
+        "time_us": "6267493"
+      }
+    },
+    {
+      "request_id": 3240528378,
+      "pong": {
+        "time_us": "6267493"
+      }
+    },
+    {
+      "request_id": 3240528379,
+      "pong": {
+        "time_us": "7316511"
+      }
+    },
+    {
+      "request_id": 3240528379,
+      "pong": {
+        "time_us": "7316511"
+      }
+    },
+    {
+      "request_id": 3240528380,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "log": {
+        "records": "8h0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "8h0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528381,
+      "pong": {
+        "time_us": "8350211"
+      }
+    },
+    {
+      "request_id": 3240528381,
+      "pong": {
+        "time_us": "8350211"
+      }
+    },
+    {
+      "log": {
+        "records": "6CEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "6CEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528382,
+      "pong": {
+        "time_us": "9390621"
+      }
+    },
+    {
+      "request_id": 3240528382,
+      "pong": {
+        "time_us": "9390621"
+      }
+    },
+    {
+      "request_id": 3240528383,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "log": {
+        "records": "2yUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "2yUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528384,
+      "pong": {
+        "time_us": "10395827"
+      }
+    },
+    {
+      "request_id": 3240528384,
+      "pong": {
+        "time_us": "10395827"
+      }
+    },
+    {
+      "log": {
+        "records": "yCkAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "yCkAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528385,
+      "pong": {
+        "time_us": "11419606"
+      }
+    },
+    {
+      "request_id": 3240528385,
+      "pong": {
+        "time_us": "11419606"
+      }
+    },
+    {
+      "request_id": 3240528386,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 76.0
+      }
+    },
+    {
+      "log": {
+        "records": "sS0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "sS0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528387,
+      "pong": {
+        "time_us": "12433766"
+      }
+    },
+    {
+      "request_id": 3240528387,
+      "pong": {
+        "time_us": "12433766"
+      }
+    },
+    {
+      "log": {
+        "records": "nzEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "nzEAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528388,
+      "pong": {
+        "time_us": "13481334"
+      }
+    },
+    {
+      "request_id": 3240528388,
+      "pong": {
+        "time_us": "13481334"
+      }
+    },
+    {
+      "request_id": 3240528389,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "log": {
+        "records": "lzUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "lzUAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528390,
+      "pong": {
+        "time_us": "14469521"
+      }
+    },
+    {
+      "request_id": 3240528390,
+      "pong": {
+        "time_us": "14469521"
+      }
+    },
+    {
+      "log": {
+        "records": "gTkAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "gTkAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528391,
+      "pong": {
+        "time_us": "15519793"
+      }
+    },
+    {
+      "request_id": 3240528392,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "log": {
+        "records": "fz0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "fz0AAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528393,
+      "pong": {
+        "time_us": "16538322"
+      }
+    },
+    {
+      "request_id": 3240528393,
+      "pong": {
+        "time_us": "16538322"
+      }
+    },
+    {
+      "log": {
+        "records": "c0EAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "c0EAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528394,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "request_id": 3240528395,
+      "pong": {
+        "time_us": "17626146"
+      }
+    },
+    {
+      "request_id": 3240528395,
+      "pong": {
+        "time_us": "17626146"
+      }
+    },
+    {
+      "request_id": 3240528396,
+      "pong": {
+        "time_us": "18591273"
+      }
+    },
+    {
+      "request_id": 3240528396,
+      "pong": {
+        "time_us": "18591273"
+      }
+    },
+    {
+      "log": {
+        "records": "s0kAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "s0kAAAIMDBUAAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 3240528397,
+      "status": {
+        "board_mode": 4,
+        "cpu_load": 78.0
+      }
+    },
+    {
+      "request_id": 3240528398,
+      "pong": {
+        "time_us": "19666510"
+      }
+    },
+    {
+      "request_id": 3240528398,
+      "pong": {
+        "time_us": "19666510"
+      }
+    },
+    {
+      "request_id": 3240528400,
+      "error": {
+        "code": 2817
+      }
+    }
+  ],
+  "started_utc": "2026-12-16T14:29:23Z",
+  "startup_prelude_bytes": 3621,
+  "startup_prelude_sha256": "9163dfa5bdf6dfc8c2e32ad3ed6b8516891e588abcd31b18b32acc960874a873",
+  "info": {
+    "unique_id": "30962499163460",
+    "hardware": "backbone",
+    "firmware_version": "0.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "isa_minor": 0,
+    "matrix_available": false,
+    "buffered_reference_available": false
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "initial_black_box": {
+    "generation": 499,
+    "boot_count": 515,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 7,
+    "data_sha256": "0751c8f2d76fbbb8ded3682d6e9f97b79c367d1466e92bf77e9a8c8ab78893d2"
+  },
+  "initial_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "error": "RuntimeError('status: error 0x0b01: ')",
+  "traceback": "Traceback (most recent call last):\n  File \"<project-workspace>/work/rmt-memory-20261216/probe_status_continuity.py\", line 27, in <module>\n    r['samples'].append({'seconds':round(time.monotonic()-start,3),'status':c.status()});save()\n                                                                            ~~~~~~~~^^\n  File \"<verification-workspace>/tools/flow_cli.py\", line 435, in status\n    reply=self.request('status',expected='status')\n  File \"<verification-workspace>/tools/flow_cli.py\", line 424, in request\n    raise RuntimeError(f'{body}: error 0x{message.error.code:04x}: {message.error.text}')\nRuntimeError: status: error 0x0b01: \n",
+  "completed": false
+}

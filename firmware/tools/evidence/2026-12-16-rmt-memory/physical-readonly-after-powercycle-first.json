@@ -1,0 +1,42 @@
+{
+  "scope": "native USB read-only Flow observation; not electrical acceptance",
+  "samples": [],
+  "notifications": [
+    {
+      "log": {
+        "records": "RwAAAAHwAP4AAAAA/wEAAFsBAAAFDRb8/wAAAAAAAABbAQAAAvAW/gAAAAAEAAAATgQAAAbwC/4AAAAAAAAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "agUAAAnwEP1fAAAAAQAAAA=="
+      }
+    },
+    {
+      "request_id": 1753525588,
+      "pong": {
+        "time_us": "2143642"
+      }
+    },
+    {
+      "request_id": 1753525589,
+      "pong": {
+        "time_us": "3167592"
+      }
+    },
+    {
+      "log": {
+        "records": "Tg0AAAIMDP0AAAAAAQAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "Cw4AAAIMDP0AAAAAAQAAAA=="
+      }
+    }
+  ],
+  "started_utc": "2026-12-16T14:21:56Z",
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"<project-workspace>/work/rmt-memory-20261216/probe_board.py\", line 17, in <module>\n    r['info']=MessageToDict(c.hello(),preserving_proto_field_name=True,always_print_fields_with_no_presence=True)\n                            ~~~~~~~^^\n  File \"<verification-workspace>/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"<verification-workspace>/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n",
+  "completed": false
+}

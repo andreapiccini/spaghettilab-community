@@ -1,0 +1,26 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to '/Users/andreapiccini/esp/esp-idf'.
+* Checking python version ... 3.15.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... zsh
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+[1/9] Performing build step for 'bootloader'
+[1/1] cd <verification-workspace>/build/board/bootloader/esp-idf/esptool_py && <espressif>/python_env/idf5.5_py3.15_env/bin/python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 <verification-workspace>/build/board/bootloader/bootloader.bin
+Bootloader binary size 0x51b0 bytes. 0x2e50 bytes (36%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_pulse_esp32s3.c.obj
+[5/9] Linking C static library esp-idf/esp32s3/libesp32s3.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+[7/9] Linking CXX executable backbone.elf
+[8/9] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated <verification-workspace>/build/board/backbone.bin
+[9/9] cd <verification-workspace>/build/board/esp-idf/esptool_py && <espressif>/python_env/idf5.5_py3.15_env/bin/python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app <verification-workspace>/build/board/partition_table/partition-table.bin <verification-workspace>/build/board/backbone.bin
+backbone.bin binary size 0x15f310 bytes. Smallest app partition is 0x180000 bytes. 0x20cf0 bytes (9%) free.
