@@ -1,0 +1,7 @@
+{
+  "observation": "Native sanitized CAN capture cases fail with existing Safety freshness intervention0x0301; no ASan/UBSan memory diagnostic in failure excerpts. Cause under review, not waived. CPU clock configuration is ESP-only, native executables unchanged by SDK option. No test threshold/scale was changed.",
+  "binary_sha256": {
+    "build/asan-native-clt21/test/test_can_tunnel_threads": "22bf6c2f9e73d4549951979423ca1ca6133ef9e3ed2f70b6c7e24501f4e75284",
+    "build/twin/test/test_can_tunnel_threads": "08ca13c8c50e1e3ea6bba52dcbba92596aa453f5cbfc77f354743de41f0b39f3"
+  }
+}

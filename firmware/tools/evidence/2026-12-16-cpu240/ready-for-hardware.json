@@ -1,0 +1,26 @@
+{
+  "software_and_sdk_passed": true,
+  "native_first_run_failed": true,
+  "native_failed_cases_repeated_without_changes": true,
+  "native_full_repeat_passed": true,
+  "config_differences_only_cpu": true,
+  "pulse_jobs_bytes": 34304,
+  "images": {
+    "board": {
+      "bytes": 1438480,
+      "sha256": "876073be02fdd095c49d4bfd574055298a957b8d74bf6a1c7157c1f4a9264588"
+    },
+    "bench": {
+      "bytes": 420240,
+      "sha256": "eec8803486006d597bdae1529eaa4567192d0430096827b2ae3aae50206b3653"
+    },
+    "demo": {
+      "bytes": 1433424,
+      "sha256": "968b459a0b9d12ffb0812bda93f547f2e9c57a6ce8e232b385db78672bb9ce36"
+    },
+    "usb_echo": {
+      "bytes": 241856,
+      "sha256": "c1566bc03bff6affb3f093fbd165ab7eb3058e944baf2ec4f989dc3c191ddc52"
+    }
+  }
+}

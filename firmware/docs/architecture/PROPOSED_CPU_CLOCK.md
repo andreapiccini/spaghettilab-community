@@ -1,6 +1,9 @@
 # Proposta DEC-CPU-240-20261216 — margine di esecuzione sul core0
 
-**Stato: NON APPROVATA e NON IMPLEMENTATA.** La conferma della sola memoria RMT da16KiB non approva questa modifica. Il firmware corrente resta a160MHz; non è stata prodotta né installata un’immagine a240MHz.
+**Stato: APPROVATA il16 dicembre2026; candidato implementato e verificato in software/build, collaudo fisico NON superato. Conservato nel ramo firmware/cpu240-validation, non promosso a main.**
+Conferma esplicita dell’utente: «si procedi con i 240MHz e i test scheda».
+Il perimetro è il solo budget CPU nominale a240MHz con i controlli e il rollback
+sotto; nessun’altra modifica a scheduling, risorse o protezioni è autorizzata.
 
 ## Problema e prove
 
@@ -38,3 +41,7 @@ Se240MHz non dà margine e continuità sufficienti, registrare l’esito e ferma
 Ottimizzare il carico ridondante di Safety/I2C/Runtime potrebbe liberare CPU, ma richiede individuare e provare il singolo costo, preservando freschezza3ms e filtro10ms. Ridistribuire priorità/core o cambiare il lavoro per ciclo avrebbe impatto maggiore sui contratti; non è autorizzato da questo piano. Il passaggio nominale a240MHz è la prima prova circoscritta proposta, non una garanzia che ogni carico futuro rientri.
 
 Rollback: rimuovere soltanto la selezione CPU e il relativo controllo, ricostruire la baseline160MHz in directory separata; nessuna migrazione di dati. Per il recupero resta l’immagine usb_echo160MHz già verificata, SHA256 `87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e`. Flash di soli bootloader/applicazione, preservando NVS/calibrazione/partizioni/OTA data; nessuna scrittura eFuse.
+
+## Esito e arresto del16 dicembre2026
+
+La prova600s si ferma dopo256s per rifiuto Flow0x0b01. Diagnosi successiva: evento USB_DISCONNECTED transitorio; non una prova riuscita e non un’autorizzazione a cambiarne il filtro. [Report completo](../../tools/CPU240_2026-12-16.md). Scheda ripristinata a usb_echo160MHz, eco10KiB superata. ExitSafe/fase senza Flow non eseguiti. CPU0 resta con circa0.54% idle; CTX-01/2 aperto. [Piano USB distinto, non approvato](PROPOSED_USB_CONNECTION.md).

@@ -1,0 +1,18 @@
+0x40000400 in ?? ()
+TASK tcb=0x3fcd8284 name=ipc0 priority=1 base=1 core=0 mutexes=0 runtime_low32=35045 state_list=0x3fcaaa38 stack=0x3fcd7d80 end=0x3fcd8270
+TASK tcb=0x3fcd88ec name=ipc1 priority=24 base=24 core=1 mutexes=0 runtime_low32=40580 state_list=0x3fcaaa38 stack=0x3fcd83e8 end=0x3fcd88e0
+TASK tcb=0x3fcd9a54 name=esp_timer priority=22 base=22 core=0 mutexes=0 runtime_low32=12922443 state_list=0x3fcaaa38 stack=0x3fcd8a50 end=0x3fcd9a40
+TASK tcb=0x3fcdb4a4 name=IDLE0 priority=0 base=0 core=0 mutexes=0 runtime_low32=1822458 state_list=0x3fcaaabc stack=0x3fcdaea0 end=0x3fcdb490
+TASK tcb=0x3fcdbc0c name=IDLE1 priority=0 base=0 core=1 mutexes=0 runtime_low32=168927182 state_list=0x3fcaaabc stack=0x3fcdb608 end=0x3fcdbc00
+TASK tcb=0x3fcdc574 name=Tmr Svc priority=1 base=1 core=2147483647 mutexes=0 runtime_low32=26404 state_list=0x3fcaaa38 stack=0x3fcdbd70 end=0x3fcdc560
+TASK tcb=0x3fce5e44 name=bus_i2c0 priority=4 base=4 core=0 mutexes=0 runtime_low32=120871381 state_list=0x3fcaab0c stack=0x3fce4e40 end=0x3fce5e30
+TASK tcb=0x3fce72bc name=rows priority=4 base=4 core=0 mutexes=0 runtime_low32=14753 state_list=0x3fcaaaa8 stack=0x3fce62b8 end=0x3fce72b0
+TASK tcb=0x3fce85a4 name=can priority=3 base=3 core=0 mutexes=0 runtime_low32=9517770 state_list=0x3fcaaaf8 stack=0x3fce75a0 end=0x3fce8590
+TASK tcb=0x3fce8cd8 name=safety priority=5 base=5 core=0 mutexes=1 runtime_low32=112280831 state_list=0x3fcaab20 stack=0x3fcdca58 end=0x3fcdea50
+TASK tcb=0x3fce8e3c name=comm priority=3 base=3 core=0 mutexes=0 runtime_low32=22151699 state_list=0x3fcaaaf8 stack=0x3fcdea5c end=0x3fce0a50
+TASK tcb=0x3fce8fa0 name=can priority=3 base=3 core=0 mutexes=0 runtime_low32=51999900 state_list=0x3fcaaaf8 stack=0x3fce0a60 end=0x3fce2a50
+TASK tcb=0x3fce9104 name=system priority=2 base=2 core=0 mutexes=0 runtime_low32=2566109 state_list=0x3fcaaae4 stack=0x3fcf02e4 end=0x3fcf22e0
+TASK tcb=0x3fce9268 name=runtime priority=1 base=1 core=1 mutexes=0 runtime_low32=167963645 state_list=0x3fcaaad0 stack=0x3fcf22e8 end=0x3fcf62e0
+TASK tcb=0x3fce93cc name=hal_led priority=2 base=2 core=0 mutexes=0 runtime_low32=946855 state_list=0x3fcaaa38 stack=0x3fce2a64 end=0x3fce3660
+TASK tcb=0x3fceea28 name=usb priority=3 base=3 core=0 mutexes=0 runtime_low32=1589164 state_list=0x3fcaaaf8 stack=0x3fceda24 end=0x3fceea20
+$1 = 336976

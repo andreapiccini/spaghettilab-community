@@ -1,0 +1,106 @@
+{
+  "board": {
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240": {
+      "before": "n",
+      "after": "y"
+    }
+  },
+  "bench": {
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240": {
+      "before": "n",
+      "after": "y"
+    }
+  },
+  "demo": {
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240": {
+      "before": "n",
+      "after": "y"
+    }
+  },
+  "usb_echo": {
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160": {
+      "before": "y",
+      "after": "n"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ": {
+      "before": "160",
+      "after": "240"
+    },
+    "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240": {
+      "before": "n",
+      "after": "y"
+    },
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240": {
+      "before": "n",
+      "after": "y"
+    }
+  }
+}

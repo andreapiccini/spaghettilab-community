@@ -1,5 +1,7 @@
 # Final local software verification — 16 December 2026
 
+**Later CPU240 follow-up:** approved candidate passes SDK/software (including unchanged repeats after native timing failures), but the600s physical session fails after256s. Not promoted to main; USB transient diagnostic and restored160MHz echo are recorded in [the CPU report](CPU240_2026-12-16.md). No new physical acceptance row closed.
+
 **Later physical follow-up:** HAL-08/1 now passes on the USB-only board without
 crossbar, using a corrected diagnostic-only entry. Other physical criteria remain
 open. This document and its JSON retain the original software campaign/image

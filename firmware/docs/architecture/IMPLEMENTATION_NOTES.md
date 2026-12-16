@@ -151,3 +151,11 @@ DEC-MEM-RMT-20261216 recupera esattamente16384 byte da ELF; Runtime è ora creat
 ### Proposta distinta DEC-CPU-240-20261216 — NON APPROVATA
 
 OPEN-10: due stop reali sul watchdog e contatori RTOS mostrano System READY e core0 saturo a160MHz. [Piano concreto](PROPOSED_CPU_CLOCK.md): provare240MHz nominali, preservando contesti/core/priorità, stack, Safety e watchdog, con rollback e collaudo senza rehandshake. La scelta non è stata implementata né dedotta dalla conferma della memoria.
+
+### Conferma DEC-CPU-240-20261216
+
+Il16 dicembre2026 l’utente conferma esplicitamente «si procedi con i 240MHz e i test scheda». Approvata la selezione nominale240MHz e la verifica della configurazione risolta, preservando tutti i contesti/core/priorità, stack, buffer/capacità, campionamento e watchdog. [Piano](PROPOSED_CPU_CLOCK.md). Implementazione e verifiche in corso; nessun esito fisico dedotto dall’approvazione. Le precedenti note NON APPROVATA descrivono il checkpoint anteriore a questa conferma. Se il margine resta insufficiente, fermarsi prima di altre modifiche di risorse.
+
+### Esito DEC-CPU-240 e OPEN-11 — continuità USB
+
+Candidato240MHz conservato nel ramo firmware/cpu240-validation, senza promozione a main: software/build passano, sessione600s fallita dopo256s con COM_INVALID_MESSAGE. Diagnosi distinta intercetta USB_DISCONNECTED transitorio; nessuna nuova patch. CPU0 idle circa0.54% nello snapshot; requisito CTX-01/2 sotto5% non soddisfatto. Il tratto senza watchdog non chiude OPEN-10 o i criteri comuni. [Esiti/limiti/rollback eseguito](../../tools/CPU240_2026-12-16.md). Scheda riconsegnata usb_echo160MHz,10240B identici. [DEC-USB-LINK-20261216](PROPOSED_USB_CONNECTION.md) resta NON APPROVATA/NON IMPLEMENTATA: richiede consenso distinto prima di modificare la latenza del distacco.

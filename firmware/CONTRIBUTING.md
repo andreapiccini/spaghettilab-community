@@ -135,6 +135,8 @@ controllo del runtime prima di lunghe prove. Su questo Mac è verificato CLT21
 con SDK macOS 26.5; i percorsi sono locali, non requisiti per tutte le macchine.
 Non disabilitare sanitizzatori per aggirare un runtime difettoso.
 
+DEC-CPU-240-20261216, approvata dall’utente il16 dicembre2026, richiede CPU a240MHz. Il controllo CMake legge la configurazione SDK risolta e rifiuta160MHz: una vecchia sdkconfig non viene corretta silenziosamente. Per questa revisione crea directory di build nuove; conserva le configurazioni personali e confronta le opzioni risolte. Cambiare nuovamente il budget CPU richiede un piano approvato. Esiti e limiti della verifica sono in [CPU240_2026-12-16.md](tools/CPU240_2026-12-16.md).
+
 ESP-IDF: versione verificata e CI 5.5.4 (backend ammette 5.5.x). Attiva l'SDK,
 installa nel suo Python le stesse dipendenze, poi:
 
