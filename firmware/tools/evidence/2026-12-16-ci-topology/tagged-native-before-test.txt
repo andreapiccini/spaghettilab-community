@@ -1,0 +1,21 @@
+Test project <tagged-fixture-worktree>/build/tagged-twin
+    Start 115: remote_threads
+1/2 Test #115: remote_threads ...................***Failed    3.08 sec
+backbone firmware 1.0.0
+0 1280 0
+10 1281 1538
+Native remote caller failed
+
+    Start 135: discovery_threads
+2/2 Test #135: discovery_threads ................***Failed    5.22 sec
+backbone firmware 1.0.0
+
+
+0% tests passed, 2 tests failed out of 2
+
+Total Test time (real) =   8.31 sec
+
+The following tests FAILED:
+	115 - remote_threads (Failed)
+	135 - discovery_threads (Failed)
+Errors while running CTest

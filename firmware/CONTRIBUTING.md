@@ -205,3 +205,14 @@ del bus o guasti successivi, né disabilitare 0x20/0x22/0x40. Le capacità Info
 sono per scheda/sessione e non sostituiscono Safety/proprietà/modalità. Eseguire
 i casi presenti, assenti, UNKNOWN, guasti e richieste miste prima di cambiare
 questi percorsi. I risultati storici non certificano la nuova revisione.
+
+## Fixture di compatibilità e versioni da tag
+
+La versione deriva dai tag Git effettivi della repository che contiene il
+firmware, anche nel monorepo community. Non presumere major 0 nei peer
+simulati: una fixture compatibile deve usare il major locale pubblicato e
+una incompatibile deve essere esplicitamente diversa. Preservare le asserzioni
+su incompatibilità, ISA e prova completa della topologia. Non forzare la
+versione né indebolire i controlli di produzione per ottenere una CI verde.
+Verificare il caso senza tag e un tag con major diverso in checkout isolati;
+non cambiare i tag dell'ambiente dell'utente per la prova.

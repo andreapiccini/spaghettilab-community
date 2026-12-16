@@ -294,11 +294,13 @@ static void summary_answer(uint8_t node,uint8_t tid,uint64_t challenge,uint64_t 
 }
 static void test_compatibility_and_extra_inventory_are_classified_then_loss_updates_registry(void)
 {
- snapshot();uint64_t expected[]={roster[0].unique_id,0x111111,0x222222,0x333333};save_expected(expected,4,0x12345678,1);
- peer_firmware=0;heartbeat(1,10,0,0x78);info_reply(1,0x111111,"matching.peer",0);
+ snapshot();uint8_t matching_major=roster[0].firmware_major;
+ uint64_t expected[]={roster[0].unique_id,0x111111,0x222222,0x333333};save_expected(expected,4,0x12345678,1);
+ /* Compatibility follows the build tag; the contrasting peer stays distinct. */
+ peer_firmware=matching_major;heartbeat(1,10,0,0x78);info_reply(1,0x111111,"matching.peer",0);
  uint8_t tid;uint64_t challenge=summary_query(1,&tid);summary_answer(1,tid,challenge,0x111111,0x12345678,1);
- peer_firmware=1;heartbeat(2,10,0,0x78);info_reply(2,0x222222,"new.major",0);
- peer_firmware=0;peer_isa=2;heartbeat(3,10,0,0x78);info_reply(3,0x333333,"wrong.isa",0);
+ peer_firmware=matching_major==255?254:(uint8_t)(matching_major+1u);heartbeat(2,10,0,0x78);info_reply(2,0x222222,"new.major",0);
+ peer_firmware=matching_major;peer_isa=2;heartbeat(3,10,0,0x78);info_reply(3,0x333333,"wrong.isa",0);
  peer_isa=1;heartbeat(4,10,0,0x78);info_reply(4,0x999999,"extra.peer",0);
  TopologyDifference d;TEST_ASSERT_EQUAL(ERR_OK,topology_discovery_compare(&d));
  TEST_ASSERT_EQUAL(0,d.missing_count);TEST_ASSERT_EQUAL(2,d.incompatible_count);
@@ -341,7 +343,7 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
 static void test_full_version_detects_256_alias_and_challenge_rejects_stale_identity(void)
 {
  snapshot();uint64_t expected[]={roster[0].unique_id,0x111111};save_expected(expected,2,257,0);
- peer_firmware=0;heartbeat(1,10,0,1);info_reply(1,0x111111,"matching.peer",0);
+ peer_firmware=roster[0].firmware_major;heartbeat(1,10,0,1);info_reply(1,0x111111,"matching.peer",0);
  uint8_t tid;uint64_t challenge=summary_query(1,&tid);summary_answer(1,tid,challenge,0x111111,1,1);
  TopologyDifference d;TEST_ASSERT_EQUAL(ERR_OK,topology_discovery_compare(&d));
  TEST_ASSERT_EQUAL(1,d.incompatible_count);TEST_ASSERT_TRUE(d.versions_verified);

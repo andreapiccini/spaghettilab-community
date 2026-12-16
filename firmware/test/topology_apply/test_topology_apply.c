@@ -201,6 +201,11 @@ static void prove_remote(uint8_t node,uint32_t uptime,uint8_t tid,const char *na
  drive(10000,1);CanFrame query;uint8_t transfer=0,found=0,local;can_bridge_node_id(&local);
  while(sim_can_take(&query))if((query.id&(1u<<25))&&(query.id&(1u<<24))&&((query.id>>14)&511)==430&&((query.id>>7)&127)==node){transfer=query.data[query.len-1]&31;found=1;}
  TEST_ASSERT_TRUE(found);uavcan_node_GetInfo_Response_1_0 info={0};
+ /* The compatible fixture must use this build's major, including tagged CI. */
+ uint64_t own_uid;RemoteBoard own;
+ TEST_ASSERT_EQUAL(ERR_OK,hal_unique_id(&own_uid));
+ TEST_ASSERT_EQUAL(ERR_OK,topology_discovery_find(own_uid,&own));
+ info.software_version.major=own.firmware_major;
  for(unsigned i=0;i<8;i++)info.unique_id[i]=(uint8_t)(BOARD_A>>(8*i));info.protocol_version.major=1;
  info.software_vcs_revision_id=((uint64_t)1<<32)|1;info.name.count=strlen(name);memcpy(info.name.elements,name,info.name.count);
  uint8_t data[450];size_t size=448;TEST_ASSERT_EQUAL(0,uavcan_node_GetInfo_Response_1_0_serialize_(&info,data,&size));

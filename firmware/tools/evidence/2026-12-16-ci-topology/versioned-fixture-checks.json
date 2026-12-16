@@ -1,0 +1,58 @@
+{
+  "v0-sim-build": {
+    "exit": 0,
+    "seconds": 0.38
+  },
+  "v0-asan-clt21-build": {
+    "exit": 0,
+    "seconds": 0.63
+  },
+  "v0-twin-build": {
+    "exit": 0,
+    "seconds": 0.13
+  },
+  "v0-asan-native-clt21-build": {
+    "exit": 0,
+    "seconds": 0.2
+  },
+  "v0-sim-test": {
+    "exit": 0,
+    "seconds": 1.41
+  },
+  "v0-asan-clt21-test": {
+    "exit": 0,
+    "seconds": 1.75
+  },
+  "v0-twin-test": {
+    "exit": 0,
+    "seconds": 17.62
+  },
+  "v0-asan-native-clt21-test": {
+    "exit": 0,
+    "seconds": 17.81
+  },
+  "v1-tagged-asan-configure": {
+    "exit": 0,
+    "seconds": 1.19
+  },
+  "v1-tagged-asan-build": {
+    "exit": 0,
+    "seconds": 2.21
+  },
+  "v1-tagged-asan-test": {
+    "exit": 0,
+    "seconds": 1.76
+  },
+  "v1-tagged-asan-native-configure": {
+    "exit": 0,
+    "seconds": 1.1
+  },
+  "v1-tagged-asan-native-build": {
+    "exit": 0,
+    "seconds": 2.05
+  },
+  "v1-tagged-asan-native-test": {
+    "exit": 0,
+    "seconds": 20.48
+  }
+}

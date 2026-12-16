@@ -1,0 +1,88 @@
+Test project <tagged-fixture-worktree>/build/sim
+    Start 136: topology_apply
+1/2 Test #136: topology_apply ...................***Failed    1.14 sec
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_transfer_commit_progresses_under_usb_backpressure_and_retries_final_reply:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_saved_topology_wins_over_compiled_fixture_defaults_on_restart:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_lost_commit_readback_resolves_durable_new_plan_without_false_rollback:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_unresolved_durable_decision_keeps_code_stopped_until_restart:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_same_version_is_idempotent_and_cannot_relabel_a_different_mapping:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_full_network_transfers_832_bounded_items_and_survives_reboot:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_transfer_retries_are_idempotent_and_bad_order_or_checksum_never_commit:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_transfer_disconnect_timeout_and_abort_release_only_inactive_plan:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:249:test_confirmed_identity_resolves_pending_signal_and_cannot_override_new_local_owner:FAIL: Expected 1 Was 255
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_corrupt_saved_topology_enters_safe_and_explicit_replacement_preserves_package:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:427:test_board_a_publishes_and_reboot_loads_topology_before_package:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:428:test_board_b_receives_same_topology_without_granting_unknown_source_authority:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:429:test_sensor_moves_between_boards_without_reuploading_code:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:430:test_incompatible_local_driver_rolls_back_registry_roles_and_persistence:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:431:test_prepare_failure_never_stops_old_program_and_commit_failure_restores_it:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:432:test_invalid_plan_does_not_change_runtime_or_saved_topology:PASS
+backbone firmware 1.0.0
+<tagged-fixture-worktree>/test/topology_apply/test_topology_apply.c:433:test_disconnect_after_acceptance_finishes_commit_without_old_session_reply:PASS
+
+-----------------------
+17 Tests 1 Failures 0 Ignored
+FAIL
+
+    Start 137: topology_discovery
+2/2 Test #137: topology_discovery ...............***Failed    0.30 sec
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_quota_callback_updates_confirmed_inventory_without_repeating_generation:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_management_route_allocation_retries_on_confirmed_heartbeat:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_management_identity_survives_topology_mismatch_but_not_reboot_or_loss:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_summary_responder_uses_committed_full_version_and_echoes_challenge:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_diff_retries_evicted_page_and_partial_output_then_restarts_after_disconnect:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:350:test_full_version_detects_256_alias_and_challenge_rejects_stale_identity:FAIL: Expected 0 Was 1
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_missing_expected_board_is_reported_and_its_device_is_unreachable:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:304:test_compatibility_and_extra_inventory_are_classified_then_loss_updates_registry:FAIL: Expected 2 Was 3
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_all_missing_and_extra_uids_are_paged_with_frozen_metadata:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_replacement_topology_can_retire_only_an_unreferenced_lost_identity:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_invalid_standard_node_name_never_claims_identity_or_breaks_roster:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_reboot_and_return_require_identity_confirmation_then_restore_existing_route:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_three_query_attempts_then_cooldown_and_new_presence_retry:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_deferred_page_stays_frozen_and_stale_session_page_is_discarded:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_three_boards_have_confirmed_versions_and_frozen_flow_rows:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:444:test_silent_lost_and_recovery_emit_canonical_presence_events:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:445:test_same_uid_new_node_retains_source_index_and_changes_route_owner:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:445:test_node_reuse_with_different_uid_never_rebinds_old_signal:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:446:test_worst_roster_pages_fit_and_keep_frozen_generation_during_live_changes:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:446:test_capacity_and_missing_identity_do_not_claim_signal_ownership:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:447:test_snapshot_disconnect_and_invalid_offsets_are_rejected:PASS
+<tagged-fixture-worktree>/test/topology_discovery/test_topology_discovery.c:447:test_local_inventory_is_available_without_can:PASS
+
+-----------------------
+22 Tests 2 Failures 0 Ignored
+FAIL
+
+
+0% tests passed, 2 tests failed out of 2
+
+Total Test time (real) =   1.46 sec
+
+The following tests FAILED:
+	136 - topology_apply (Failed)
+	137 - topology_discovery (Failed)
+Errors while running CTest

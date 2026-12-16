@@ -20,6 +20,7 @@
 #include "remote_reader_sbp.h"
 #define PEER_UID UINT64_C(0x9988776655443322)
 static uint8_t local,peer,hb_tid,request_tid,first_command[8],parts[2][16],counts[2],reply_count[2];
+static uint8_t matching_major;
 static uint64_t heartbeat_at,data_at;static uint8_t test_mode,peer_alive,data_alive,value_tid;static unsigned command_count;static uint8_t failed;static int32_t results[2];
 static void delay(void) {struct timespec t={0,1000000};nanosleep(&t,NULL);}
 static uint16_t crc16(const uint8_t *bytes,unsigned size)
@@ -36,7 +37,7 @@ static void emit(uint16_t service,uint8_t response,const uint8_t *payload,unsign
 static void information(uint8_t tid)
 {
  uavcan_node_GetInfo_Response_1_0 info={0};for(unsigned i=0;i<8;i++)info.unique_id[i]=(uint8_t)(PEER_UID>>(8*i));
- info.protocol_version.major=1;info.software_vcs_revision_id=((uint64_t)1<<32)|1;
+ info.protocol_version.major=1;info.software_version.major=matching_major;info.software_vcs_revision_id=((uint64_t)1<<32)|1;
  const char name[]="native.remote";info.name.count=sizeof name-1;memcpy(info.name.elements,name,sizeof name-1);
  uint8_t bytes[448];size_t n=sizeof bytes;if(uavcan_node_GetInfo_Response_1_0_serialize_(&info,bytes,&n)<0){failed=1;return;}
  emit(430,1,bytes,(unsigned)n,tid);
@@ -108,6 +109,8 @@ static int prepare(uint8_t owner)
  const uint8_t *package=owner==2?remote_reader_sbp:owner==1?remote_driver_sbp:remote_caller_sbp;
  uint32_t length=owner==2?sizeof remote_reader_sbp:owner==1?sizeof remote_driver_sbp:sizeof remote_caller_sbp;
  firmware_start_package(package,length);
+ RemoteBoard own;if(topology_discovery_find(uid,&own))return 0;
+ matching_major=own.firmware_major;
  if(can_bridge_node_id(&local))return 0;peer=local==1?2:1;return 1;
 }
 static int caller(void)

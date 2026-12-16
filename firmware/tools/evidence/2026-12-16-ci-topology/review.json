@@ -1,0 +1,29 @@
+{
+  "scope": "Test fixtures only; production compatibility/version derivation and assertions unchanged",
+  "ci_commit": "17c0c252d976cc7a532e561858b5ea00b563ea04",
+  "ci_run": 49801758799,
+  "observed_ci_failure": "2/148 cooperative test groups, 3 assertions; native step skipped",
+  "root_cause": "Build has actual v1.0.0 tag, matching peer fixtures assumed major0. Reproduced on macOS with same tag, so not a GCC runtime defect.",
+  "before": {
+    "tagged_cooperative": "2 groups failed, identical 3 CI assertions",
+    "tagged_native": "discovery_threads and remote_threads also failed with fixed major0 peer"
+  },
+  "after": {
+    "major0": "cooperative and native, normal and ASan/UBSan pass",
+    "major1": "cooperative and native, normal and ASan/UBSan pass",
+    "coverage": "8 selected cohorts, 2 CTest groups per cohort; not a new whole-firmware suite"
+  },
+  "review": [
+    "matching peer uses actual advertised local major",
+    "incompatible peer is guaranteed to differ from actual local major",
+    "ISA mismatch and full-version/challenge rejection assertions remain unchanged",
+    "no version override, tag change, firmware compatibility weakening, timing or capacity change",
+    "native fixtures checked proactively before publishing"
+  ],
+  "files": {
+    "test/topology_apply/test_topology_apply.c": "13d8153f709bf997b1e075335a1043a4b12bdd87bacc3de959fe8e8e1052d655",
+    "test/topology_discovery/test_topology_discovery.c": "a18a56ff0c30a5af8bdbc3ac7f77c6a9d780d5ff861291e07ca8c903d0bb76df",
+    "test/topology_discovery/test_threads.c": "d0c28debd8f13901ded64742424d4c374cbd50acb77d803fcb973f003494bc25",
+    "test/remote_commands/test_threads.c": "e5a9046e36fc0658fa4c4beb6d2071464303e8ac50eb05c4bae965c43b303485"
+  }
+}

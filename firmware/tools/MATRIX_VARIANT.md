@@ -181,3 +181,17 @@ L'inventario dei 905 file e le suite complete sopra restano il checkpoint
 8245eff: il solo file di test successivamente formattato ha una verifica separata
 in [ci-ble-format-followup.json](evidence/2026-12-16-matrix/ci-ble-format-followup.json).
 La nuova CI va verificata sul commit di follow-up; nessun esito verde dedotto.
+
+## Fixture di topologia e tag della repository
+
+La CI 17c0c25 compila, ma trova tre asserzioni fallite in due gruppi di
+topologia. La build community usa il tag v1.0.0, mentre alcune fixture
+assumevano major 0. Riprodotto lo stesso errore su macOS con il tag 1.0.0.
+Corretti soltanto i peer simulati: quelli compatibili usano il major locale
+e quelli incompatibili un major distinto; non cambiano controlli di produzione,
+versionamento, aspettative o scadenze. Anche due fixture native analoghe sono
+state riprodotte e corrette prima della pubblicazione. Versioni 0 e 1 passano
+nei gruppi interessati normali/sanitizzati e concorrenti.
+[Revisione e limiti](evidence/2026-12-16-ci-topology/review.json).
+Le prove complete precedenti mantengono il proprio checkpoint; non vengono
+aggiornati automaticamente i loro hash. La CI completa del fix è da verificare.

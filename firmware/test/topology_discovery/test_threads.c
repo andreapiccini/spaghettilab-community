@@ -17,6 +17,7 @@
 #include "uavcan/node/GetInfo_1_0.h"
 static sbb_Frame tx,rx,decoded;static uint8_t bytes[8192],local,answer,alive[2]={1,1},sequence[2];
 static uint8_t summary_bytes[2][10],summary_used[2];static uint32_t peer_version;
+static uint8_t matching_major;
 static unsigned used;static uint32_t ids,wanted;static uint64_t next[2],ping_at;
 static void delay(void) {struct timespec t={0,1000000};nanosleep(&t,NULL);}
 static uint16_t crc16(const uint8_t *data,unsigned length)
@@ -24,7 +25,7 @@ static uint16_t crc16(const uint8_t *data,unsigned length)
 static void information(uint8_t node,uint8_t tid)
 {
  uavcan_node_GetInfo_Response_1_0 info={0};uint64_t uid=node==1?0x111111:0x222222;
- for(unsigned i=0;i<8;i++)info.unique_id[i]=(uint8_t)(uid>>(8*i));info.protocol_version.major=1;info.software_version.major=0;info.software_version.minor=3;
+ for(unsigned i=0;i<8;i++)info.unique_id[i]=(uint8_t)(uid>>(8*i));info.protocol_version.major=1;info.software_version.major=matching_major;info.software_version.minor=3;
  info.software_vcs_revision_id=((uint64_t)1<<32)|1;const char *name=node==1?"remote.one":"remote.two";info.name.count=strlen(name);memcpy(info.name.elements,name,info.name.count);
  uint8_t data[450];size_t size=448;uavcan_node_GetInfo_Response_1_0_serialize_(&info,data,&size);uint16_t crc=crc16(data,size);data[size++]=(uint8_t)(crc>>8);data[size++]=(uint8_t)crc;
  unsigned at=0,index=0;while(at<size) {
@@ -89,6 +90,9 @@ int main(void)
 {
  sim_reset();sim_set_big_memory_limit(2u*1024u*1024u);uint8_t power[16]={0};power[4]=0x0a;power[5]=0x50;power[8]=6;power[9]=0x40;
  sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power,sizeof power);sim_add_backbone_expanders();firmware_start();if(can_bridge_node_id(&local))return 1;
+ RemoteBoard own;uint64_t own_uid;
+ if(hal_unique_id(&own_uid)||topology_discovery_find(own_uid,&own))return 1;
+ matching_major=own.firmware_major;
  uint8_t events;if(internal_bus_add_subscriber(OWNER_PROTOTHREAD(31),SUBSCRIBER_PROTOTHREAD,NULL,&events)||internal_bus_subscribe(TOPIC_BOARD_PRESENCE,events,NULL))return 2;
  memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_hello_tag;tx.body.hello.protocol_version=1;if(!request()||rx.which_body!=sbb_Frame_info_tag)return 3;
  RemoteBoard first,second;uint64_t deadline=hal_time_us()+2000000;
