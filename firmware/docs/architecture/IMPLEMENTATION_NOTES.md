@@ -1,9 +1,10 @@
 # Registro di implementazione e differenze rispetto al manuale
 
-Riconciliazione del 16 dicembre 2026, baseline codice `2b00657`. Documenta fatti
-già presenti; non introduce nuove regole di esecuzione né approva retroattivamente
-scelte architetturali. La conferma a un piano è obbligatoria prima di nuovi
-interventi che impattano l'architettura. In questa revisione cambiano solo documenti.
+Ricognizione iniziale del 16 dicembre 2026, baseline codice `2b00657`. Le tabelle
+IMP/OPEN mantengono le osservazioni di quel checkpoint; non approvano differenze
+storiche. Le decisioni esplicitamente confermate riportate sotto integrano i
+contratti nel solo perimetro approvato. Prima di nuovi impatti architetturali
+restano obbligatori piano, arresto e conferma dell'utente.
 
 ## Precisazioni e sviluppi presenti nel codice
 
@@ -18,7 +19,7 @@ interventi che impattano l'architettura. In questa revisione cambiano solo docum
 | IMP-07 | I2C target conserva16handle per bus ma li riusa; registro32 dispositivi non limitato artificialmente a16 indirizzi. SIM rappresenta il dominio7bit | `tools/I2C_CACHE.md`, `platform/esp32s3/hal_bus_esp32s3.c`. Non aumenta cache MCU o scadenze; costi reali da misurare |
 | IMP-08 | Timeout diagnostico non libera richieste ancora possedute da HAL; backend e comandi mantengono buffer/token e completamenti correlati | `tools/BENCH_BUS.md`, `tools/BUS_HAL.md`, `tools/BENCH_DIAGNOSTICS.md`, `tools/LED_DRIVER.md`; correzioni di durata e gestione errori |
 | IMP-09 | Codice/protocolli generati da YAML/protobuf/DSDL; cache DSDL include provenienza e hash. Alcune rigenerazioni cambiano solo metadati | `tools/gen/`, `lib/generated/`. Non editare output o aggiornare hash senza confronto/revisione; dettagli in `tools/FINAL_VERIFICATION.md` |
-| IMP-10 | La suite è cresciuta dai22 test dello scheletro ai146 attuali e37 casi nativi; CI seleziona tutti gli `_threads$` e rifiuta selezione vuota | `test/`, `.github/workflows/ci.yml`. I conteggi iniziali non sono limiti finali; nessun esito CI remota attestato |
+| IMP-10 | La suite è cresciuta dai22 test dello scheletro al checkpoint146 e37 casi nativi; CI seleziona tutti gli `_threads$` e rifiuta selezione vuota | `test/`, `.github/workflows/ci.yml`. I conteggi iniziali non sono limiti finali; nessun esito CI remota attestato |
 
 ## Difformità e requisiti da decidere
 
@@ -38,7 +39,62 @@ dei24 moduli app/middleware e non trova componenti cicliche. È un riscontro
 statico di quei collegamenti, non un'analisi di tutte le chiamate, hook o del
 link SDK. `tools/check_includes.py` copre soltanto i prefissi SDK configurati.
 
+## Problema di avvio misurato dopo la variante opzionale
+
+OPEN-09: Runtime richiede 16384 byte di stack, ma il massimo blocco interno
+libero al primo errore è 11860 byte; totale interno 19671 su heap distinti.
+PSRAM al 94.974%, nessuno spostamento automatico approvato. Misura senza patch
+nel report MATRIX_VARIANT. La [proposta RMT](PROPOSED_RMT_MEMORY.md) è distinta
+da DEC-MATRIX ed è NON APPROVATA/NON IMPLEMENTATA: serve conferma prima del codice.
+
 ## Registro delle approvazioni future
+
+### DEC-MATRIX-20261216 — stessa immagine con o senza U77/CH446
+
+Piano confermato dall'utente nella chat «Riprendi implementazione firmware»:
+U77 viene montato soltanto insieme alla CH446Q; il suo ACK a0x21 identifica
+la variante con matrice. L'assenza deve consentire avvio normale, senza errore
+hardware per quel solo componente. Flow non deve offrire collegamenti NET/Y7
+né riferimento analogico bufferizzato nella variante senza matrice.
+
+Verificati branch wire-matrix@510e92eb e backbone-55x55@9027140a. U77 controlla
+solo RST/DAT/CS-CK/STB della CH446; gli altri12GPIO sono no-connect. U25@0x20
+e U73@0x22 controllano i gate e restano obbligatori, così come INA226@0x40.
+Reti di alimentazione e bus I2C condivisi non vengono disabilitati.
+
+Implementazione nel perimetro approvato: sonda indirizzo I2C sul worker esistente,
+cache atomica UNKNOWN/ABSENT/PRESENT nella HAL rows, classificazione all'avvio
+prima dell'isolamento, controlli delle operazioni NET e generatore bufferizzato,
+tre campi additivi Info11..13 e filtro nel client Flow Python. Nessun nuovo
+task/coda, pin, capacità di memoria o limite di sicurezza modificato. La sonda
+riusa un descrittore privato senza payload, senza cambiarne il layout; la normale
+hal_bus_transfer continua a rifiutare transazioni vuote.
+
+La sonda dedicata SDK5.5.4 restituisce ESP_ERR_NOT_FOUND soltanto per NACK,
+mentre timeout e altri errori diventano guasti e mantengono Recupero. Non viene
+usata la lettura generica dei registri per classificare l'assenza: il precedente
+driver di trasferimento aggrega più errori SDK nello stesso HAL_NO_ACK.
+Un U77 già rilevato presente non viene riclassificato assente dopo un guasto.
+
+Senza matrice, connect è HAL_NOT_SUPPORTED; una richiesta di isolamento del
+blocco fisicamente assente completa come già isolato, senza traffico verso0x21.
+UNKNOWN non permette connect. I gate delle righe, GPIO, ADC e PWM diretto non
+sono esclusi. La HAL getter è leggibile da ogni contesto; il setter è soltanto
+di avvio, prima dei contesti, non un comando applicativo/Flow.
+
+Compatibilità: numeri e significato dei campi esistenti invariati; vecchi client
+possono ignorare i nuovi campi. Un client nuovo tratta Info legacy/UNKNOWN come
+assenza di autorizzazione a offrire le funzioni opzionali. Capabilità separate
+da modalità operativa/sicurezza, sempre da rispettare. Il firmware rifiuta i
+comandi incompatibili anche se un client non filtra la propria interfaccia.
+
+Alternative escluse: ignorare tutti gli errori I2C, saltare verifiche dei gate,
+fingere completamenti di connect o dedurre la CH446 dal solo nome firmware.
+Ripristino: revert della modifica opzionale; nessuna migrazione di partizioni,
+NVS o pacchetti, nessuna eFuse. Richiesti test con/senza U77, guasti e confini
+SDK, protocollo/client, suite complete e nuova verifica fisica. Gli esiti sono registrati nel [report](../../tools/MATRIX_VARIANT.md); le vecchie
+prove restano storiche. Il [contratto aggiornato](OPTIONAL_MATRIX.md) integra
+esplicitamente SYS-02 e Flow senza riscrivere il manuale originale.
 
 ### DEC-USB-20261216 — avvio della sola diagnostica USB
 
@@ -77,4 +133,5 @@ implementata/verificata, data e riferimento alla conferma dell'utente, piano e
 alternative, D#/pagine coinvolte, compatibilità/migrazione, rischi, verifiche e
 commit effettivo. Aggiorna i contratti normativi interessati solo nel perimetro
 confermato, conservando questa baseline. Non è dichiarata alcuna approvazione
-tecnica ulteriore rispetto al solo piano DEC-USB-20261216 registrato sopra.
+tecnica ulteriore rispetto ai piani DEC-USB-20261216 e DEC-MATRIX-20261216
+registrati sopra.

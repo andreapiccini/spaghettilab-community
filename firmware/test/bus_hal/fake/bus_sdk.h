@@ -6,6 +6,7 @@
 #define ESP_FAIL -1
 #define ESP_ERR_TIMEOUT 2
 #define ESP_ERR_INVALID_STATE 3
+#define ESP_ERR_NOT_FOUND 4
 #define pdTRUE 1
 #define pdPASS 1
 #define tskIDLE_PRIORITY 0
@@ -49,6 +50,7 @@ void vTaskDelay(TickType_t);
 void *heap_caps_calloc(size_t,size_t,unsigned);
 void heap_caps_free(void *);
 esp_err_t i2c_new_master_bus(const i2c_master_bus_config_t *,i2c_master_bus_handle_t *);
+esp_err_t i2c_master_probe(i2c_master_bus_handle_t,uint16_t,int);
 esp_err_t i2c_master_bus_add_device(i2c_master_bus_handle_t,const i2c_device_config_t *,i2c_master_dev_handle_t *);
 esp_err_t i2c_master_bus_rm_device(i2c_master_dev_handle_t);
 esp_err_t i2c_master_transmit_receive(i2c_master_dev_handle_t,const uint8_t *,size_t,uint8_t *,size_t,int);

@@ -1,0 +1,21 @@
+Test project <verification-workspace>/build/sim
+    Start 115: radio_can_application
+1/1 Test #115: radio_can_application ............***Failed    8.36 sec
+Radio application failure: 13998000 [(100, {'now': 14041900, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 1105723392, 'temperature_quality': 0, 'led': 0, 'led_quality': 1, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 14038000, 'led_at': 0, 'used': 1997551, 'peak': 1998051}, ['backbone firmware 0.0.0']), (200, {'now': 13891900, 'node': 68, 'mode': 1, 'level': 1, 'gates': 0, 'temperature': 1105723392, 'temperature_quality': 0, 'led': 1, 'led_quality': 0, 'source_quality': 0, 'source_quality_quality': 0, 'temperature_at': 13888400, 'led_at': 13888600, 'used': 1991215, 'peak': 1991554}, ['backbone firmware 0.0.0']), (300, {'now': 13741900, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988575, 'peak': 1988575}, ['backbone firmware 0.0.0'])]
+Traceback (most recent call last):
+  File "<verification-workspace>/test/radio_stream/test_can_application.py", line 103, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<verification-workspace>/test/radio_stream/test_can_application.py", line 62, in main
+    assert values and any(value>=31. for value in values),(values,len(notifications))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([23.5], 54)
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   8.37 sec
+
+The following tests FAILED:
+	115 - radio_can_application (Failed)
+Errors while running CTest

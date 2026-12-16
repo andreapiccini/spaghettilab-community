@@ -1,0 +1,178 @@
+{
+  "scope": "New source review for DEC-MATRIX-20261216; does not replace historic acceptance hashes",
+  "parent_commit": "c842ee1f0499afd42cf468780ac880c43d3f2c23",
+  "files": [
+    {
+      "file": "app/mode_manager/boot_check.c",
+      "sha256": "b611fd2df1653fb248444aecee75518853f7581a25e406422da9d450b8c402c0",
+      "sdk_build_baseline_sha256": "b611fd2df1653fb248444aecee75518853f7581a25e406422da9d450b8c402c0"
+    },
+    {
+      "file": "app/program_manager/manual_rows.c",
+      "sha256": "9412f605c65ebbfd7db13c51bee7c189458b3b6d04fea31e3cf97c31574f6099",
+      "sdk_build_baseline_sha256": "9412f605c65ebbfd7db13c51bee7c189458b3b6d04fea31e3cf97c31574f6099"
+    },
+    {
+      "file": "definitions/flow.proto",
+      "sha256": "c9702365b4fe5fc91e260165763a40d5bf991d9f206dc868600ecd34b4652df7",
+      "sdk_build_baseline_sha256": "c9702365b4fe5fc91e260165763a40d5bf991d9f206dc868600ecd34b4652df7"
+    },
+    {
+      "file": "hal/bus/include/hal_bus.h",
+      "sha256": "66cf0698fa3236ff9b7f9f25d397984e84bfb64175f45e916a8bf3c966617236",
+      "sdk_build_baseline_sha256": "66cf0698fa3236ff9b7f9f25d397984e84bfb64175f45e916a8bf3c966617236"
+    },
+    {
+      "file": "hal/rows/include/hal_rows.h",
+      "sha256": "f5f55aa61b1aa00a2ccda9667da6f6faac42942f945500b2472274aa382dc833",
+      "sdk_build_baseline_sha256": "f5f55aa61b1aa00a2ccda9667da6f6faac42942f945500b2472274aa382dc833"
+    },
+    {
+      "file": "middleware/flow_channel/CMakeLists.txt",
+      "sha256": "dae1c1fa333052ce0eb929b85747a95ec034004727c4265a8759b56042d919c1",
+      "sdk_build_baseline_sha256": "dae1c1fa333052ce0eb929b85747a95ec034004727c4265a8759b56042d919c1"
+    },
+    {
+      "file": "middleware/flow_channel/flow_channel.c",
+      "sha256": "fc12392e5f49c68c7ab99e67041630e67f8df1102fd18a21e3d44bc48ce42362",
+      "sdk_build_baseline_sha256": "fc12392e5f49c68c7ab99e67041630e67f8df1102fd18a21e3d44bc48ce42362"
+    },
+    {
+      "file": "middleware/generator/CMakeLists.txt",
+      "sha256": "75005e3c2d2cfffa35f6512c15eafd7879613f4bf85488dfef533efb1801cdb1",
+      "sdk_build_baseline_sha256": "75005e3c2d2cfffa35f6512c15eafd7879613f4bf85488dfef533efb1801cdb1"
+    },
+    {
+      "file": "middleware/generator/generator.c",
+      "sha256": "ccc22cbc4aadb83c8c80bda82af391d080d47f83de6a652e0f2ccc035c72178a",
+      "sdk_build_baseline_sha256": "ccc22cbc4aadb83c8c80bda82af391d080d47f83de6a652e0f2ccc035c72178a"
+    },
+    {
+      "file": "middleware/row_manager/include/row_manager.h",
+      "sha256": "c93e2885ab9ad86809fbf45b876b06144171bc288c775f88c26fe2ad9f3b2730",
+      "sdk_build_baseline_sha256": "c93e2885ab9ad86809fbf45b876b06144171bc288c775f88c26fe2ad9f3b2730"
+    },
+    {
+      "file": "middleware/row_manager/row_manager.c",
+      "sha256": "59c0777838ef2c3ba433a4b8a1049c61745cc7d2b0d54b5e0d21a446f1171610",
+      "sdk_build_baseline_sha256": "59c0777838ef2c3ba433a4b8a1049c61745cc7d2b0d54b5e0d21a446f1171610"
+    },
+    {
+      "file": "platform/esp32s3/bench/bench_main.c",
+      "sha256": "2619681ba5a1920ab9ece72adb7368d423b12892c2eca5fbae1db997124d7fda",
+      "sdk_build_baseline_sha256": "6bba17acf1abcae44f02fa4e50927d733f3ed2706b9e3c121448280871b2583d"
+    },
+    {
+      "file": "platform/esp32s3/hal_bus_esp32s3.c",
+      "sha256": "556a61ad27d62d393138bf6305cb8264c10e3078c8cbe191ca1640e0b1053cd4",
+      "sdk_build_baseline_sha256": "556a61ad27d62d393138bf6305cb8264c10e3078c8cbe191ca1640e0b1053cd4"
+    },
+    {
+      "file": "platform/esp32s3/hal_rows_esp32s3.c",
+      "sha256": "83cd6cfcb355826599882968218e57d88058386e4b4e8ca5243cd3387ef5fbf5",
+      "sdk_build_baseline_sha256": "83cd6cfcb355826599882968218e57d88058386e4b4e8ca5243cd3387ef5fbf5"
+    },
+    {
+      "file": "platform/sim/CMakeLists.txt",
+      "sha256": "96aeaf7a55298666f75ff965e3b02e02198960fd8a0c2ad780e66c166b1db362",
+      "sdk_build_baseline_sha256": "8f68949223bb0d898127111ffe5d323dbb4fbc5986086b5d1e9a0aee29cd87f1"
+    },
+    {
+      "file": "platform/sim/hal_bus_sim.c",
+      "sha256": "2efe4e3a33391c537617a2901e42fd7fde415ddf171f5c89da976a484f929e75",
+      "sdk_build_baseline_sha256": "2efe4e3a33391c537617a2901e42fd7fde415ddf171f5c89da976a484f929e75"
+    },
+    {
+      "file": "platform/sim/hal_rows_sim.c",
+      "sha256": "720b3144bf928309f357e66dd9b40750fb4f5c749622d590627d960688d44958",
+      "sdk_build_baseline_sha256": "720b3144bf928309f357e66dd9b40750fb4f5c749622d590627d960688d44958"
+    },
+    {
+      "file": "platform/sim/sim_control.h",
+      "sha256": "bbb89e3de5af12439bbdf39409bcd9f2fa08af21e52e9c35f9d9674871f28d9f",
+      "sdk_build_baseline_sha256": "bbb89e3de5af12439bbdf39409bcd9f2fa08af21e52e9c35f9d9674871f28d9f"
+    },
+    {
+      "file": "test/bus_hal/fake/bus_sdk.h",
+      "sha256": "330c9cf290d00a32e42bc586caa6ebfa4bafeede2b013cda33a2de94cf1b2519",
+      "sdk_build_baseline_sha256": "330c9cf290d00a32e42bc586caa6ebfa4bafeede2b013cda33a2de94cf1b2519"
+    },
+    {
+      "file": "test/bus_hal/test_bus_hal.c",
+      "sha256": "f161347e284aa00b31bf56f1aa1535c500b2f5680ffbd3ed57e2f065dda007e8",
+      "sdk_build_baseline_sha256": "f161347e284aa00b31bf56f1aa1535c500b2f5680ffbd3ed57e2f065dda007e8"
+    },
+    {
+      "file": "test/flow_channel/test_flow_channel.c",
+      "sha256": "1bbec97479a482f127dc32406928b4a932ab5704150a4317c28782a7c88d26b6",
+      "sdk_build_baseline_sha256": "1bbec97479a482f127dc32406928b4a932ab5704150a4317c28782a7c88d26b6"
+    },
+    {
+      "file": "test/flow_cli/test_client.py",
+      "sha256": "998ddbbd70c2972b5adb9a9ff5e6337458cc3a8a9a79660f8c660445eb2ab7d8",
+      "sdk_build_baseline_sha256": "62f2d123049fff61bb131b138553c7e5d1b98ff9317919340949b5a75604986d"
+    },
+    {
+      "file": "test/generator/test_generator.c",
+      "sha256": "b11c992e420589af4c5aa8f0431026c5d94ed55c3174606e6e6e61c5eee86620",
+      "sdk_build_baseline_sha256": "b11c992e420589af4c5aa8f0431026c5d94ed55c3174606e6e6e61c5eee86620"
+    },
+    {
+      "file": "test/radio_stream/test_can_application.py",
+      "sha256": "621337357416360bef8d8de0490acb37d8f7b59ba0a803b82161fdb83428bcb7",
+      "sdk_build_baseline_sha256": "bfaa3421433c4b58e51976e729865659e4d242622594ce10395ba158dfff5213"
+    },
+    {
+      "file": "test/startup_check/test.cmake",
+      "sha256": "cdbadcbc3fe69a184524c3e88549b2132c79a5eafb9d33355e1bee1df5c73a72",
+      "sdk_build_baseline_sha256": "cdbadcbc3fe69a184524c3e88549b2132c79a5eafb9d33355e1bee1df5c73a72"
+    },
+    {
+      "file": "test/startup_check/test_startup_check.c",
+      "sha256": "ddf10eb3e8b904e880447a433648eeeba1dd77c18735d6aa6caefb3ccfa4fa85",
+      "sdk_build_baseline_sha256": "ddf10eb3e8b904e880447a433648eeeba1dd77c18735d6aa6caefb3ccfa4fa85"
+    },
+    {
+      "file": "test/startup_check/test_threads.c",
+      "sha256": "b0d4f5a2545b51dbd73b073416865ad91e66519c69fc6b747bad68372a1adf02",
+      "sdk_build_baseline_sha256": "b0d4f5a2545b51dbd73b073416865ad91e66519c69fc6b747bad68372a1adf02"
+    },
+    {
+      "file": "tools/flow_cli.py",
+      "sha256": "5e016008649513723f7b0daab7d269a0f01148a83df459360db86a397a053040",
+      "sdk_build_baseline_sha256": "e38fc3860b0aad618b2438f59979c17047923f5e01131996d694907deb561edf"
+    },
+    {
+      "file": "test/matrix_variant/test.cmake",
+      "sha256": "7632cc2b79805589f7f2802ff821568ee4c67bdf959c725ec1a4b93ad6517688",
+      "sdk_build_baseline_sha256": "7632cc2b79805589f7f2802ff821568ee4c67bdf959c725ec1a4b93ad6517688"
+    },
+    {
+      "file": "test/matrix_variant/test_matrix_variant.c",
+      "sha256": "83cab1a18640d773fda10ad045853414e38c3e68b4d4e0692aa6c31d3db6ee1c",
+      "sdk_build_baseline_sha256": "83cab1a18640d773fda10ad045853414e38c3e68b4d4e0692aa6c31d3db6ee1c"
+    }
+  ],
+  "review": [
+    "strict dedicated probe, only NOT_FOUND is absent; unchanged transfer classifier",
+    "startup classification before gate/matrix isolation; mandatory devices unchanged",
+    "cached atomic getter, startup-only setter, no new task/queue/descriptor layout",
+    "NET batch preflight and Runtime revalidation without partial side effects",
+    "buffered reference gated, direct PWM unaffected",
+    "additive per-target Info and stale/legacy client cache handling",
+    "radio integration test now drains and awaits real 10Hz notifications",
+    "Linux declaration and libm linkage portability fixes; no timing/capacity change",
+    "Final client review: selecting another target invalidates optional hardware; gateway-only Hello does not authorize remote target capabilities.",
+    "905 runtime/configuration/generator/test files matched verification workspace; final-source-inventory.json."
+  ],
+  "verification": {
+    "full_sim": 148,
+    "full_asan_ubsan": 148,
+    "native_initial": "36/38; stale-power-monitor preconditions in two cases",
+    "native_repeat": "38/38 unchanged code/thresholds",
+    "native_asan_ubsan": "38/38",
+    "final_client_supplement": "3/3 normal and 3/3 sanitized after final Python target-cache guards",
+    "sdk_profiles": "board, bench, demo, usb_echo; all pass",
+    "image_transfer": "3 actual-image SIM cases in normal and sanitizer runner; not a physical OTA proof"
+  }
+}

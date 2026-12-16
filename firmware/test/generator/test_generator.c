@@ -8,6 +8,7 @@
 #include "hal_analog.h"
 #include "hal_pwm_capture.h"
 #include "hal_system.h"
+#include "hal_rows.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
 #include "diagnostics.h"
@@ -19,6 +20,8 @@ static uint64_t now;static unsigned reads;static ErrorCode read_error,write_erro
 static uint8_t reserved,inhibited,queue_full,pwm_on;
 static uint32_t pwm_hz;static uint16_t pwm_duty;static ErrorCode pwm_start_error,pwm_stop_error;static HalCompletion notice;static unsigned notices;
 static unsigned restarts;static ErrorCode restart_cause;static PartId restart_part;
+static MatrixPresence matrix_presence;
+ErrorCode hal_matrix_presence(MatrixPresence *presence) {*presence=matrix_presence;return ERR_OK;}
 ErrorCode health_supervisor_force_restart(ErrorCode cause,PartId part)
 {restarts++;restart_cause=cause;restart_part=part;return cause;}
 void diagnostics_log(LogLevel level,uint8_t source,uint16_t message,int32_t a,int32_t b) {(void)level;(void)source;(void)message;(void)a;(void)b;}
@@ -50,6 +53,7 @@ ErrorCode hal_queue_send(HalQueue *q,const void *item) {(void)q;if(queue_full)re
 void setUp(void)
 {
     adc_gain=1;gain_reads=0;
+    matrix_presence=MATRIX_PRESENT;
     memset(rows,0,sizeof rows);memset(voltage,0,sizeof voltage);
     rows[4]=(RowStatus){.mode=ROW_MODE_NET,.state=ROW_STATE_CONNECTED,.net=1};voltage[4]=1000;
     output=reads=reserved=inhibited=queue_full=notices=now=0;limit=15;
@@ -205,11 +209,27 @@ static void test_square_row_loss_inhibit_and_boundary_duties(void)
     rows[4].state=ROW_STATE_CONNECTED;TEST_ASSERT_EQUAL(ERR_OK,generator_square_wave(0,4,1,0,&actual));
     TEST_ASSERT_EQUAL(0,pwm_duty);inhibited=1;generator_round();TEST_ASSERT_EQUAL(0,pwm_on);
 }
+static void test_reference_absent_or_unknown_never_drives_but_direct_pwm_survives(void)
+{
+    matrix_presence=MATRIX_ABSENT;
+    TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,generator_reference_begin(0,4,1.0f,17));
+    TEST_ASSERT_EQUAL(0,output);TEST_ASSERT_EQUAL(0,reads);
+    matrix_presence=MATRIX_UNKNOWN;
+    TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,generator_reference_begin(0,4,1.0f,17));
+    TEST_ASSERT_EQUAL(0,output);
+    matrix_presence=MATRIX_ABSENT;
+    rows[4]=(RowStatus){.mode=ROW_MODE_OUTPUT,.state=ROW_STATE_CONNECTED};
+    float actual=0;
+    TEST_ASSERT_EQUAL(ERR_OK,generator_square_wave(0,4,1000,50,&actual));
+    TEST_ASSERT_EQUAL(999.0f,actual);TEST_ASSERT_TRUE(pwm_on);
+    TEST_ASSERT_EQUAL(ERR_OK,generator_stop(4));TEST_ASSERT_FALSE(pwm_on);
+}
 int main(void)
 {
     UNITY_BEGIN();RUN_TEST(test_factory_gain_changes_readback_and_shared_matrix_load_limit);RUN_TEST(test_square_direct_output_actual_frequency_and_stop);RUN_TEST(test_square_limits_modes_and_output_unchanged_on_failure);RUN_TEST(test_square_failed_start_and_stop_retain_ownership);RUN_TEST(test_square_row_loss_inhibit_and_boundary_duties);RUN_TEST(test_exact_matrix_current_limit_and_adc_range);RUN_TEST(test_settles_without_blocking_and_returns_measured_voltage);
     RUN_TEST(test_all_net_loads_and_backfeed_are_checked);RUN_TEST(test_overload_after_success_stops_output);
     RUN_TEST(test_invalid_configuration_never_drives);RUN_TEST(test_busy_owner_and_queue_pressure_lifetime);
     RUN_TEST(test_read_failure_or_adc_busy_fails_closed);RUN_TEST(test_shutdown_failure_prevents_reuse_and_retries);RUN_TEST(test_permanent_busy_shutdown_trips_once_at_first_500ms_deadline);RUN_TEST(test_shutdown_recovery_just_before_deadline_avoids_restart);RUN_TEST(test_failed_square_start_busy_cleanup_is_bounded_across_clock32_wrap);
-    RUN_TEST(test_row_loss_and_safety_inhibit_stop);RUN_TEST(test_failed_start_write_also_requires_confirmed_zero);return UNITY_END();
+    RUN_TEST(test_row_loss_and_safety_inhibit_stop);RUN_TEST(test_failed_start_write_also_requires_confirmed_zero);
+    RUN_TEST(test_reference_absent_or_unknown_never_drives_but_direct_pwm_survives);return UNITY_END();
 }

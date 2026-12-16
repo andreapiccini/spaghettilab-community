@@ -19,7 +19,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 La baseline software è il commit `2b0065767f33ed7ba0e3af33976c1c7b99b44a56`.
 Le prove del 16 dicembre 2026 precedono quel commit e riguardano il sorgente
 registrato nei manifest; non sono esecuzioni di CI di quel commit. Restano
-52 righe fisiche, 2 di CI e 1 requisito PRG-01 contraddittorio. Tutti i flag di
+51 righe fisiche (HAL-08/1 superata successivamente), 2 di CI e 1 requisito PRG-01 contraddittorio. Tutti i flag di
 completamento integrale dei ticket rimangono falsi.
 
 ## Prima di scrivere codice: classificare l'impatto
@@ -196,3 +196,12 @@ Prima di interrompere il lavoro lascia: commit/branch e diff pendente, ticket
 toccati, comportamento ottenuto, verifiche realmente terminate e log, decisioni
 confermate o ancora attese, rischi e prossimo passo concreto. Non lasciare job
 in corso senza indicarne stato e comando di osservazione.
+
+## Variante opzionale U77/CH446
+
+Preservare [OPTIONAL_MATRIX.md](docs/architecture/OPTIONAL_MATRIX.md): soltanto
+NACK esplicito della sonda 0x21 significa variante assente. Non mascherare errori
+del bus o guasti successivi, né disabilitare 0x20/0x22/0x40. Le capacità Info
+sono per scheda/sessione e non sostituiscono Safety/proprietà/modalità. Eseguire
+i casi presenti, assenti, UNKNOWN, guasti e richieste miste prima di cambiare
+questi percorsi. I risultati storici non certificano la nuova revisione.

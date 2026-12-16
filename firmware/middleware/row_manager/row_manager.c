@@ -108,11 +108,22 @@ ErrorCode row_manager_row_state(RowId row,RowStatus *out)
     if(!out || !rm.lock)return HAL_INVALID_PARAM;
     hal_lock(rm.lock);*out=rm.rows[row];hal_unlock(rm.lock);return ERR_OK;
 }
+ErrorCode row_manager_mode_supported(RowMode mode)
+{
+    if((unsigned)mode>ROW_MODE_NET)return ROW_FORBIDDEN;
+    if(mode==ROW_MODE_NET) {
+        MatrixPresence presence;ErrorCode err=hal_matrix_presence(&presence);
+        if(err!=ERR_OK)return err;
+        if(presence!=MATRIX_PRESENT)return HAL_NOT_SUPPORTED;
+    }
+    return ERR_OK;
+}
 ErrorCode row_manager_configure_row(RowId row,RowMode mode,OwnerId who,uint16_t operation)
 {
     if(row >= 16)return ROW_UNKNOWN;
     if((unsigned)mode > ROW_MODE_NET)return ROW_FORBIDDEN;
     if(!rm.lock || (operation && !rm.queue))return HAL_INVALID_PARAM;
+    ErrorCode supported=row_manager_mode_supported(mode);if(supported!=ERR_OK)return supported;
     hal_lock(rm.lock);
     Change *c=&rm.changes[row];RowStatus *s=&rm.rows[row];
     ErrorCode err=s->state == ROW_STATE_LOCKED ? ROW_LOCKED :

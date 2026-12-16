@@ -55,6 +55,17 @@ def main():
                               peer.led_on(target)==expected and target.state['led']==int(expected),50000,client)
             assert target.state['gates']==0
             assert client.status()['running'],'remote VM stopped during radio/CAN requests'
+            # GPIO propagation is faster than a 10 Hz subscription. Await the
+            # actual signed notification while this input is still applied;
+            # rapidly advancing all inputs can legitimately skip their samples.
+            def notified_temperature():
+                client.receive()
+                return any(message.target_board==200 and
+                              message.WhichOneof('body')=='values' and
+                              any(value.network==0x200 and value.real_value==temperature
+                                  for value in message.values.items)
+                              for message in notifications)
+            network.run_until(notified_temperature,600000,client)
             observed.append((temperature,expected))
         values=[value.real_value for message in notifications
                 if message.target_board==200 and message.WhichOneof('body')=='values'

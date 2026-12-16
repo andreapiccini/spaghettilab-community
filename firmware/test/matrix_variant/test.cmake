@@ -1,0 +1,1 @@
+target_link_libraries(test_matrix_variant PRIVATE rows platform_sim)

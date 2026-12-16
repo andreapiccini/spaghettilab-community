@@ -1,0 +1,207 @@
+{
+  "quiet-full-native": {
+    "exit": 0,
+    "seconds": 201.24,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/twin",
+      "-R",
+      "_threads$",
+      "--output-on-failure",
+      "--no-tests=error"
+    ]
+  },
+  "final-client-sim": {
+    "exit": 0,
+    "seconds": 37.05,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/sim",
+      "-R",
+      "^(flow_cli|radio_can_application|ble_can_application)$",
+      "--output-on-failure",
+      "--no-tests=error"
+    ]
+  },
+  "final-client-asan-clt21": {
+    "exit": 0,
+    "seconds": 123.01,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-clt21",
+      "-R",
+      "^(flow_cli|radio_can_application|ble_can_application)$",
+      "--output-on-failure",
+      "--no-tests=error"
+    ]
+  },
+  "current-sdk-board": {
+    "exit": 0,
+    "seconds": 10.65,
+    "command": [
+      "/bin/zsh",
+      "-lc",
+      "export IDF_COMPONENT_MANAGER=0\n. <esp-idf>/export.sh > /tmp/matrix-idf-final-environment.log\ncmake --build --preset board"
+    ]
+  },
+  "current-sdk-bench": {
+    "exit": 0,
+    "seconds": 6.71,
+    "command": [
+      "/bin/zsh",
+      "-lc",
+      "export IDF_COMPONENT_MANAGER=0\n. <esp-idf>/export.sh > /tmp/matrix-idf-final-environment.log\ncmake --build --preset bench"
+    ]
+  },
+  "current-sdk-demo": {
+    "exit": 0,
+    "seconds": 9.92,
+    "command": [
+      "/bin/zsh",
+      "-lc",
+      "export IDF_COMPONENT_MANAGER=0\n. <esp-idf>/export.sh > /tmp/matrix-idf-final-environment.log\ncmake --build --preset demo"
+    ]
+  },
+  "current-sdk-usb_echo": {
+    "exit": 0,
+    "seconds": 6.6,
+    "command": [
+      "/bin/zsh",
+      "-lc",
+      "export IDF_COMPONENT_MANAGER=0\n. <esp-idf>/export.sh > /tmp/matrix-idf-final-environment.log\ncmake --build --preset usb_echo"
+    ]
+  },
+  "current-board-check_alert_iram.py": {
+    "exit": 0,
+    "seconds": 0.07,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_alert_iram.py",
+      "build/board/backbone.elf",
+      "--nm",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ]
+  },
+  "current-board-check_sampler_iram.py": {
+    "exit": 0,
+    "seconds": 0.08,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_sampler_iram.py",
+      "build/board/backbone.elf",
+      "--nm",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ]
+  },
+  "current-demo-check_alert_iram.py": {
+    "exit": 0,
+    "seconds": 0.07,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_alert_iram.py",
+      "build/demo/backbone.elf",
+      "--nm",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ]
+  },
+  "current-demo-check_sampler_iram.py": {
+    "exit": 0,
+    "seconds": 0.08,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_sampler_iram.py",
+      "build/demo/backbone.elf",
+      "--nm",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif-tools>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ]
+  },
+  "current-image-transfer-sim": {
+    "exit": 0,
+    "seconds": 0.72,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_firmware_artifact.py",
+      "build/sim/test/firmware_image_artifact",
+      "build/board/backbone.bin",
+      "--validate-image",
+      "--output",
+      "<local-evidence-dir>/current-image-transfer-sim.json"
+    ]
+  },
+  "current-image-transfer-asan-clt21": {
+    "exit": 0,
+    "seconds": 0.71,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_firmware_artifact.py",
+      "build/asan-clt21/test/firmware_image_artifact",
+      "build/board/backbone.bin",
+      "--validate-image",
+      "--output",
+      "<local-evidence-dir>/current-image-transfer-asan-clt21.json"
+    ]
+  },
+  "current-image-info-board": {
+    "exit": 0,
+    "seconds": 0.08,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "build/board/backbone.bin"
+    ]
+  },
+  "current-image-info-bench": {
+    "exit": 0,
+    "seconds": 0.07,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "build/bench/backbone.bin"
+    ]
+  },
+  "current-image-info-demo": {
+    "exit": 0,
+    "seconds": 0.08,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "build/demo/backbone.bin"
+    ]
+  },
+  "current-image-info-usb_echo": {
+    "exit": 0,
+    "seconds": 0.07,
+    "command": [
+      "<espressif-tools>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "build/usb_echo/backbone.bin"
+    ]
+  }
+}

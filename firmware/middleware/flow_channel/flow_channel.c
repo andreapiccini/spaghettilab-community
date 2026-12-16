@@ -11,6 +11,7 @@
 #include "error_codes.h"
 #include "hal_platform_services.h"
 #include "hal_system.h"
+#include "hal_rows.h"
 #include "isa.h"
 #include "system_tables.h"
 #ifndef FW_VERSION
@@ -152,6 +153,10 @@ static void hello(FlowChannel channel, const sbb_Frame *frame)
     info->isa_major = ISA_MAJOR; info->isa_minor = ISA_MINOR; info->api_level = ISA_API_LEVEL;
     info->max_package_bytes = D82_PACKAGE_SLOT_BYTES; info->max_protothreads = 32;
     info->max_topics = 192; info->protocol_version = 1;
+    MatrixPresence matrix;ErrorCode capability=hal_matrix_presence(&matrix);
+    info->optional_hardware_known=capability==ERR_OK && matrix!=MATRIX_UNKNOWN;
+    info->matrix_available=capability==ERR_OK && matrix==MATRIX_PRESENT;
+    info->buffered_reference_available=info->matrix_available;
     ErrorCode err = flow_channel_send(channel, &reply, PRIORITY_REPLY);
     (void)hal_unlock(reply_lock);
     if (err == ERR_OK){if(channel==CHANNEL_USB)last_usb_hello=frame->request_id;

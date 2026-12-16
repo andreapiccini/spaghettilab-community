@@ -1,0 +1,74 @@
+{
+  "notifications": [
+    {
+      "request_id": 2275163496,
+      "info": {
+        "hardware": "backbone",
+        "firmware_version": "0.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 2275163497,
+      "info": {
+        "hardware": "backbone",
+        "firmware_version": "0.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 2275163498,
+      "status": {
+        "board_mode": 4
+      }
+    }
+  ],
+  "attempts": [
+    "TimeoutError('hello: no reply; board state must be checked before retrying')",
+    "TimeoutError('hello: no reply; board state must be checked before retrying')",
+    "TimeoutError('hello: no reply; board state must be checked before retrying')",
+    "TimeoutError('hello: no reply; board state must be checked before retrying')",
+    "TimeoutError('hello: no reply; board state must be checked before retrying')"
+  ],
+  "info": {
+    "hardware": "backbone",
+    "firmware_version": "0.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "isa_minor": 0,
+    "matrix_available": false,
+    "buffered_reference_available": false
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "status": {
+    "program_state": 0,
+    "board_mode": 4,
+    "running": [],
+    "cpu_load": 0.0,
+    "slowest_turn_us": 0
+  },
+  "board_uid_sha256": "dab8d0329958be3907c98569a08dd12a4ed9e4d08540b323d64954a8ea0d7814",
+  "scope": "Observed no-matrix Info and Safe mode only; not a stable boot acceptance.",
+  "full_local_log_sha256": "46d12a1f8afa6e34cdacd46887a2cd159ed82ee66f60e0380c70d070a49ff60f"
+}

@@ -21,6 +21,10 @@ static GateState gates[ROW_COUNT], read_override[ROW_COUNT];
 static uint8_t override_enabled[ROW_COUNT];
 static uint8_t matrix[ROW_COUNT][MATRIX_COLUMNS];
 static uint8_t matrix_ready;
+/* The existing low-level SIM fixture represents a complete board. Actual
+ * startup clears this and discovers its injected I2C assembly, just as on MCU.
+ */
+static atomic_uchar matrix_presence=MATRIX_PRESENT;
 static SimMatrixWrite matrix_trace[4096];
 static uint16_t matrix_trace_count;
 
@@ -28,8 +32,22 @@ static void reset_jobs(void);
 static void enter(void);
 static void leave(void);
 
+ErrorCode hal_matrix_presence_set(MatrixPresence presence)
+{
+    if((unsigned)presence>MATRIX_PRESENT)return HAL_INVALID_PARAM;
+    atomic_store_explicit(&matrix_presence,(unsigned char)presence,memory_order_release);
+    return ERR_OK;
+}
+ErrorCode hal_matrix_presence(MatrixPresence *presence)
+{
+    if(!presence)return HAL_INVALID_PARAM;
+    *presence=(MatrixPresence)atomic_load_explicit(&matrix_presence,memory_order_acquire);
+    return ERR_OK;
+}
+
 void sim_rows_reset(void)
 {
+    atomic_store_explicit(&matrix_presence,MATRIX_PRESENT,memory_order_release);
     memset(gates, 0, sizeof gates); /* GATES_HIZ */
     memset(matrix, 0, sizeof matrix);
     reset_jobs();
@@ -145,6 +163,13 @@ ErrorCode hal_matrix_connect(RowId row,uint8_t column,uint8_t connect,Completion
 {
     if(row >= ROW_COUNT)return HAL_UNKNOWN_ID;
     if(column != 7 || connect > 1)return HAL_FORBIDDEN;
+    MatrixPresence presence;ErrorCode known=hal_matrix_presence(&presence);
+    if(known!=ERR_OK)return known;
+    if(connect && presence!=MATRIX_PRESENT)return HAL_NOT_SUPPORTED;
+    if(presence==MATRIX_ABSENT) {
+        HalCompletion complete={done.operation_id,ERR_OK,0};
+        return done.queue?hal_queue_send(done.queue,&complete):ERR_OK;
+    }
     enter();
     if(job.busy) { leave();return HAL_BUSY; }
     if(connect && gates[row] != GATES_HIZ) { leave();return HAL_FORBIDDEN; }

@@ -1,0 +1,6 @@
+{
+  "profile": "usb_echo",
+  "bytes": 10240,
+  "deadline_seconds": 5,
+  "error": "TimeoutError('5 second echo deadline')"
+}

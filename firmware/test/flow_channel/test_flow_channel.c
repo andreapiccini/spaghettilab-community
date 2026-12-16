@@ -9,6 +9,7 @@
 #include "diagnostics.h"
 #include "hal_platform_services.h"
 #include "hal_system.h"
+#include "hal_rows.h"
 #include "sim_control.h"
 #include "crc32.h"
 #include "error_codes.h"
@@ -86,6 +87,19 @@ static void test_hello_info_and_split_stream(void)
     TEST_ASSERT_EQUAL(7, rx.request_id); TEST_ASSERT_EQUAL_STRING("backbone", rx.body.info.hardware);
     uint64_t id; hal_unique_id(&id); TEST_ASSERT_EQUAL_UINT64(id, rx.body.info.unique_id);
     TEST_ASSERT_EQUAL(131072, rx.body.info.max_package_bytes); TEST_ASSERT_EQUAL(1, rx.body.info.protocol_version);
+}
+static void test_optional_hardware_info_distinguishes_unknown_absent_present(void)
+{
+    const MatrixPresence states[]={MATRIX_UNKNOWN,MATRIX_ABSENT,MATRIX_PRESENT};
+    for(unsigned i=0;i<3;++i) {
+        setUp();TEST_ASSERT_EQUAL(ERR_OK,hal_matrix_presence_set(states[i]));
+        tx.request_id=7;tx.which_body=sbb_Frame_hello_tag;tx.body.hello.protocol_version=1;
+        send_request();TEST_ASSERT_TRUE(next_reply());
+        TEST_ASSERT_EQUAL(sbb_Frame_info_tag,rx.which_body);
+        TEST_ASSERT_EQUAL(states[i]!=MATRIX_UNKNOWN,rx.body.info.optional_hardware_known);
+        TEST_ASSERT_EQUAL(states[i]==MATRIX_PRESENT,rx.body.info.matrix_available);
+        TEST_ASSERT_EQUAL(states[i]==MATRIX_PRESENT,rx.body.info.buffered_reference_available);
+    }
 }
 static void test_bad_packet_and_overflow_resynchronize(void)
 {
@@ -647,5 +661,6 @@ int main(void)
     RUN_TEST(test_values_batches_events_and_unsubscribe);
     RUN_TEST(test_subscription_limit_and_owned_write);
     RUN_TEST(test_safety_fault_is_automatically_forwarded_and_session_scoped);
+    RUN_TEST(test_optional_hardware_info_distinguishes_unknown_absent_present);
     return UNITY_END();
 }

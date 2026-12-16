@@ -13,6 +13,10 @@ typedef struct {
     ErrorCode last_error;
 } RowStatus;
 ErrorCode row_manager_init(void);
+/** Cached assembly capability only; callable from every context, no I/O/wait.
+ * Does not replace row ownership, state, Safety or per-operation validation.
+ */
+ErrorCode row_manager_mode_supported(RowMode mode);
 /** Bind before contexts start; operation_id=0 suppresses caller completion. */
 ErrorCode row_manager_set_queue(HalQueue *runtime_queue);
 ErrorCode row_manager_configure_row(RowId row, RowMode mode, OwnerId who, uint16_t operation_id);

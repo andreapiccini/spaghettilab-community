@@ -93,6 +93,10 @@ ErrorCode sim_add_i2c_word_device(BusId bus, uint16_t address, uint8_t *register
 
 /** PWR-01: remove a device between transfers. */
 ErrorCode sim_remove_i2c_device(BusId bus, uint16_t address);
+/** Quiescent test setup: terminal result for one I2C address; ERR_OK clears it.
+ * Does not alter device presence or apply to SPI/UART. Reset clears all faults.
+ */
+ErrorCode sim_i2c_result(BusId bus,uint16_t address,ErrorCode result);
 
 /** ROW-01: physical latch values, P even/active-low, N odd/active-high. */
 typedef struct { uint64_t timestamp_us; uint8_t bank; uint16_t latch; } SimGateWrite;

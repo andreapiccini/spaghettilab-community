@@ -1,0 +1,55 @@
+{
+  "notifications": [
+    {
+      "request_id": 164866857,
+      "pong": {
+        "time_us": "365648"
+      }
+    },
+    {
+      "fault": {
+        "code": 3332,
+        "rows": 65535
+      }
+    },
+    {
+      "log": {
+        "records": "mAIAAAjwBMgEDQAAAAAAAA=="
+      }
+    },
+    {
+      "request_id": 164866859,
+      "error": {
+        "code": 2817
+      }
+    }
+  ],
+  "queries": [
+    {
+      "command": "hello",
+      "error": "TimeoutError('hello: no reply; board state must be checked before retrying')"
+    },
+    {
+      "command": "status",
+      "error": "TimeoutError('status: no reply; board state must be checked before retrying')"
+    },
+    {
+      "command": "read_rows",
+      "error": "TimeoutError('read_rows: no reply; board state must be checked before retrying')"
+    },
+    {
+      "command": "read_setting",
+      "error": "TimeoutError('read_setting: no reply; board state must be checked before retrying')"
+    }
+  ],
+  "decoded_logs": [
+    [
+      664,
+      61448,
+      4,
+      200,
+      3332,
+      0
+    ]
+  ]
+}

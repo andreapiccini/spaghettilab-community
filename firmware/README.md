@@ -1,8 +1,8 @@
 # Backbone firmware — Spaghetti LAB
 
 Firmware implementato secondo il backlog autorevole di 106 ticket. Le verifiche
-software complete del 16 dicembre 2026 superano146/146 gruppi SIM normali e
-ASan/UBSan, più37/37 nativi per entrambi i profili. Compilano i quattro profili
+software complete del 16 dicembre 2026 superano148/148 gruppi SIM normali e
+ASan/UBSan, più38/38 nativi per entrambi i profili. Compilano i quattro profili
 ESP-IDF5.5.4. Restano aperti i collaudi fisici, la CI remota e un conflitto PRG-01:
 questa versione non è una release con accettazione hardware completata.
 
@@ -10,6 +10,13 @@ questa versione non è una release con accettazione hardware completata.
 La scheda disponibile non ha la crossbar: le relative prove non sono eseguite
 e non vengono eliminate. Restano 51 righe fisiche. Vedere il
 [report hardware](tools/HARDWARE_USB_2026-12-16.md).
+
+**Matrice opzionale:** la stessa immagine rileva U77/CH446 all'avvio e comunica
+le capacità a Flow. Rilevamento senza matrice osservato sulla scheda; l'avvio
+completo presenta un problema watchdog separato ancora aperto. Leggere
+[contratto e compatibilità](docs/architecture/OPTIONAL_MATRIX.md),
+[addendum ticket](docs/backlog/MATRIX_VARIANT.md) e
+[prove correnti](tools/MATRIX_VARIANT.md) prima di proseguire.
 
 ## Prima di modificare il firmware
 

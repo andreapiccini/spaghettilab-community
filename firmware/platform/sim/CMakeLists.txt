@@ -14,6 +14,10 @@ set(_hal_families analog bus comm led_strip pin platform_services pulse
     pwm_capture radio rows storage system)
 target_link_libraries(platform_sim PUBLIC ${_hal_families} ${SBB_BOARD}
                       generated checksum)
+# Linux libc keeps cosf/lroundf in libm (Darwin resolves them through libSystem).
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_link_libraries(platform_sim PUBLIC m)
+endif()
 # Every HAL family is implemented by platform_sim: without this the linker
 # does not find the HAL functions called by middleware modules.
 foreach(_family ${_hal_families})

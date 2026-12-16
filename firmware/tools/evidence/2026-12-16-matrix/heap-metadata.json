@@ -1,0 +1,84 @@
+{
+  "scope": "Unmodified verified board image; one stop at startup failure; pure debugger reads, no target function calls",
+  "board_image_sha256": "f07dad850780fa4e86e8e8b863d3458821eaa8ea15c15760671c57260ed3f103",
+  "sdk": "ESP-IDF 5.5.4",
+  "method": "Read registered_heaps, struct multi_heap_info and TLSF free-list headers using SDK DWARF types; no user buffer contents read",
+  "heaps": [
+    {
+      "index": 0,
+      "caps": 2062,
+      "start": "0x3fce0730",
+      "pool": 32747,
+      "free": 7,
+      "minimum": 7,
+      "largest_free": 0,
+      "free_list_nodes": 0
+    },
+    {
+      "index": 1,
+      "caps": 1053702,
+      "start": "0x3c140000",
+      "pool": 2097132,
+      "free": 105412,
+      "minimum": 105412,
+      "largest_free": 105404,
+      "free_list_nodes": 1
+    },
+    {
+      "index": 2,
+      "caps": 38918,
+      "start": "0x600fe000",
+      "pool": 8148,
+      "free": 7788,
+      "minimum": 7788,
+      "largest_free": 7780,
+      "free_list_nodes": 1
+    },
+    {
+      "index": 3,
+      "caps": 1071118,
+      "start": "0x3fce9710",
+      "pool": 22288,
+      "free": 4,
+      "minimum": 4,
+      "largest_free": 0,
+      "free_list_nodes": 0
+    },
+    {
+      "index": 4,
+      "caps": 1054734,
+      "start": "0x3fcf0000",
+      "pool": 32748,
+      "free": 11868,
+      "minimum": 11868,
+      "largest_free": 11860,
+      "free_list_nodes": 1
+    },
+    {
+      "index": 5,
+      "caps": 1071118,
+      "start": "0x3fcdb2f8",
+      "pool": 58372,
+      "free": 4,
+      "minimum": 4,
+      "largest_free": 0,
+      "free_list_nodes": 0
+    }
+  ],
+  "internal_8bit_free_total": 19671,
+  "largest_internal_8bit_free": 11860,
+  "runtime_stack_required": 16384,
+  "application_contexts_observed": [
+    "safety",
+    "comm",
+    "can",
+    "system"
+  ],
+  "runtime_context_observed": false,
+  "raw_local_log_sha256": "96d70dc24a4f92ec92ceaf7c6493bec5fab77cd0e7ca42425815ebf64d45648b",
+  "limitations": [
+    "Stopped debugger snapshot, not MCU scheduling/timing acceptance",
+    "Free bytes are across distinct heaps and cannot be combined into one stack allocation",
+    "No resource-placement policy changed; proposed RMT memory change is not approved"
+  ]
+}

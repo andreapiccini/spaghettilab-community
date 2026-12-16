@@ -879,3 +879,14 @@ This differs from USB-only `radio-status`, which manages RF state. In Python,
 use `client.status()` on an existing session. Connections are mutually exclusive;
 BLE, like TCP, cannot use a new `topology-status` invocation to recover a prior
 session transaction. BLE defaults to a30-second connection deadline, TCP to8.
+
+## Optional matrix hardware
+
+Run `info` after connecting to inspect the three additive Info capabilities.
+The client refuses NET row changes unless the current target confirms known
+matrix hardware; legacy/unknown replies fail closed. Refresh Hello after each
+new session/target and discard the old capability snapshot on failure/close.
+The internal buffered reference also requires its dedicated flag. Direct row
+PWM and external DAC devices are separate capabilities. The authoritative
+[variant contract](../docs/architecture/OPTIONAL_MATRIX.md) describes the flags
+and GUI/Planner integration requirements. Firmware enforces the same restriction.

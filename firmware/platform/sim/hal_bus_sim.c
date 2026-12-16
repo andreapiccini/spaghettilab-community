@@ -39,6 +39,7 @@ typedef struct {
 
 static SimDevice devices[BUS_COUNT][DEVICES_PER_BUS];
 static uint32_t latency[BUS_COUNT];
+static ErrorCode i2c_result[2][128];
 /* Each accepted operation owns its descriptor until completion. */
 static BusJob jobs[64];
 static atomic_flag jobs_lock = ATOMIC_FLAG_INIT;
@@ -49,6 +50,7 @@ void sim_bus_reset(void)
 {
     memset(devices, 0, sizeof devices);
     memset(latency,0,sizeof latency);
+    memset(i2c_result,0,sizeof i2c_result);
     memset(jobs, 0, sizeof jobs);
 }
 
@@ -115,6 +117,9 @@ static ErrorCode transfer_locked(BusId bus, uint16_t address, const uint8_t *tx,
     if (bus==BUS_SPI_EXP && address!=0)
         return sim_op_schedule(done,latency[bus]?latency[bus]:BUS_OP_US,HAL_INVALID_PARAM,0,NULL,NULL);
     if (bus==BUS_UART_EXP) address=0;
+    if((bus==BUS_I2C_INTERNAL || bus==BUS_I2C_USER) && i2c_result[bus==BUS_I2C_USER][address])
+        return sim_op_schedule(done,latency[bus]?latency[bus]:BUS_OP_US,
+            i2c_result[bus==BUS_I2C_USER][address],0,NULL,NULL);
     SimDevice *device = NULL;
     for (unsigned i = 0; i < DEVICES_PER_BUS; i++) {
         if (devices[bus][i].used && devices[bus][i].address == address) {
@@ -153,6 +158,22 @@ ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx,
     return err;
 }
 
+ErrorCode hal_bus_probe(BusId bus,uint16_t address,Completion done)
+{
+    if((unsigned)bus>=BUS_COUNT)return HAL_UNKNOWN_ID;
+    if((bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) || address>0x7f)
+        return HAL_INVALID_PARAM;
+    lock_jobs();
+    ErrorCode result=i2c_result[bus==BUS_I2C_USER][address];
+    if(!result) {
+        result=HAL_NO_ACK;
+        for(unsigned i=0;i<DEVICES_PER_BUS;++i)
+            if(devices[bus][i].used && devices[bus][i].address==address) {result=ERR_OK;break;}
+    }
+    ErrorCode err=sim_op_schedule(done,latency[bus]?latency[bus]:BUS_OP_US,result,0,NULL,NULL);
+    unlock_jobs();return err;
+}
+
 /* PWR-01: unplug a fake sensor between transactions. */
 ErrorCode sim_remove_i2c_device(BusId bus, uint16_t address)
 {
@@ -188,4 +209,12 @@ ErrorCode sim_set_bus_latency(BusId bus,uint32_t microseconds)
 {
     if((unsigned)bus>=BUS_COUNT)return HAL_INVALID_PARAM;
     lock_jobs();latency[bus]=microseconds;unlock_jobs();return ERR_OK;
+}
+
+ErrorCode sim_i2c_result(BusId bus,uint16_t address,ErrorCode result)
+{
+    if((bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) || address>0x7f)
+        return HAL_INVALID_PARAM;
+    lock_jobs();i2c_result[bus==BUS_I2C_USER][address]=result;unlock_jobs();
+    return ERR_OK;
 }

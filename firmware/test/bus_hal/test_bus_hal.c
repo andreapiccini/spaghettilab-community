@@ -50,6 +50,8 @@ ErrorCode hal_queue_send(HalQueue *q,const void *notice)
 {TEST_ASSERT_EQUAL_PTR(&notice_queue,q);if(backpressure){--backpressure;return HAL_QUEUE_FULL;}TEST_ASSERT_LESS_THAN(8,completed);notices[completed++]=*(const HalCompletion *)notice;pending_notice=0;return ERR_OK;}
 esp_err_t i2c_new_master_bus(const i2c_master_bus_config_t *cfg,i2c_master_bus_handle_t *out)
 {*out=(void *)(uintptr_t)(cfg->i2c_port+100);return ESP_OK;}
+esp_err_t i2c_master_probe(i2c_master_bus_handle_t bus,uint16_t address,int timeout)
+{TEST_ASSERT_TRUE((uintptr_t)bus==100 || (uintptr_t)bus==101);TEST_ASSERT_EQUAL(50,timeout);last_address=address;return i2c_result;}
 esp_err_t i2c_master_bus_add_device(i2c_master_bus_handle_t bus,const i2c_device_config_t *cfg,i2c_master_dev_handle_t *out)
 {unsigned n=(unsigned)((uintptr_t)bus-100);TEST_ASSERT_LESS_THAN(2,n);++add_attempts;if(i2c_add_error)return i2c_add_error;
  for(unsigned slot=0;slot<16;++slot)if(!devices[n][slot].live){Device *d=&devices[n][slot];*d=(Device){1,(uint8_t)n,cfg->device_address};*out=d;++device_adds[n];++device_live[n];if(device_live[n]>device_peak[n])device_peak[n]=device_live[n];TEST_ASSERT_LESS_OR_EQUAL(16,device_live[n]);return ESP_OK;}
@@ -116,5 +118,22 @@ static void test_failed_eviction_preserves_old_handle_and_failed_add_leaves_reus
  i2c_add_error=ESP_FAIL;exchange(BUS_I2C_USER,0x60,312,HAL_IO);TEST_ASSERT_EQUAL(15,device_live[1]);unsigned removed=device_removes[1];i2c_add_error=ESP_OK;exchange(BUS_I2C_USER,0x60,313,ERR_OK);TEST_ASSERT_EQUAL(16,device_live[1]);TEST_ASSERT_EQUAL(removed,device_removes[1]);}
 static void test_nack_scan_does_not_exhaust_address_domain(void)
 {i2c_result=ESP_FAIL;for(unsigned address=0x30;address<0x50;++address)exchange(BUS_I2C_USER,(uint16_t)address,(uint16_t)(400+address),HAL_NO_ACK);exchange(BUS_I2C_USER,0x7f,490,HAL_NO_ACK);exchange(BUS_I2C_USER,0,491,HAL_NO_ACK);i2c_result=ESP_OK;exchange(BUS_I2C_USER,8,500,ERR_OK);TEST_ASSERT_EQUAL(16,device_peak[1]);TEST_ASSERT_EQUAL(16,device_live[1]);}
+static void test_address_probe_uses_strict_nack_and_no_device_cache_slot(void)
+{
+    unsigned adds=add_attempts;
+    const esp_err_t sdk[]={ESP_OK,ESP_ERR_NOT_FOUND,ESP_ERR_TIMEOUT,ESP_ERR_INVALID_STATE,ESP_FAIL};
+    const ErrorCode expected[]={ERR_OK,HAL_NO_ACK,HAL_TIMEOUT,HAL_IO,HAL_IO};
+    for(unsigned i=0;i<5;++i) {
+        completed=0;i2c_result=sdk[i];
+        TEST_ASSERT_EQUAL(ERR_OK,hal_bus_probe(BUS_I2C_INTERNAL,0x21,(Completion){(HalQueue *)&notice_queue,(uint16_t)(600+i)}));
+        run_bus(BUS_I2C_INTERNAL);TEST_ASSERT_EQUAL(1,completed);
+        TEST_ASSERT_EQUAL(600+i,notices[0].operation_id);
+        TEST_ASSERT_EQUAL(expected[i],notices[0].status);TEST_ASSERT_EQUAL(0,notices[0].length);
+    }
+    TEST_ASSERT_EQUAL(adds,add_attempts);
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_bus_probe(BUS_SPI_EXP,0,(Completion){0}));
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_bus_probe(BUS_I2C_INTERNAL,128,(Completion){0}));
+    i2c_result=ESP_OK;
+}
 int main(int argc,char **argv)
-{UNITY_BEGIN();if(argc==2&&!strcmp(argv[1],"--cache-regression")){RUN_TEST(test_i2c_cache_services_32_addresses_and_reopens_evicted_entries);return UNITY_END();}RUN_TEST(test_failed_task_creation_does_not_publish_dead_queue);if(argc!=2||strcmp(argv[1],"--start-regression")){RUN_TEST(test_reentrant_first_admission_is_busy_and_preempted_worker_has_private_queue);RUN_TEST(test_four_slots_and_completion_backpressure_keep_order);RUN_TEST(test_i2c_errors_are_terminal_with_zero_rx_count);RUN_TEST(test_spi_worker_is_independent);RUN_TEST(test_uart_setup_short_write_and_read_errors_are_not_success);RUN_TEST(test_parameters_are_rejected_without_allocating_or_enqueuing);RUN_TEST(test_i2c_cache_services_32_addresses_and_reopens_evicted_entries);RUN_TEST(test_failed_eviction_preserves_old_handle_and_failed_add_leaves_reusable_slot);RUN_TEST(test_nack_scan_does_not_exhaust_address_domain);}return UNITY_END();}
+{UNITY_BEGIN();if(argc==2&&!strcmp(argv[1],"--cache-regression")){RUN_TEST(test_i2c_cache_services_32_addresses_and_reopens_evicted_entries);return UNITY_END();}RUN_TEST(test_failed_task_creation_does_not_publish_dead_queue);if(argc!=2||strcmp(argv[1],"--start-regression")){RUN_TEST(test_reentrant_first_admission_is_busy_and_preempted_worker_has_private_queue);RUN_TEST(test_four_slots_and_completion_backpressure_keep_order);RUN_TEST(test_i2c_errors_are_terminal_with_zero_rx_count);RUN_TEST(test_spi_worker_is_independent);RUN_TEST(test_uart_setup_short_write_and_read_errors_are_not_success);RUN_TEST(test_parameters_are_rejected_without_allocating_or_enqueuing);RUN_TEST(test_i2c_cache_services_32_addresses_and_reopens_evicted_entries);RUN_TEST(test_failed_eviction_preserves_old_handle_and_failed_add_leaves_reusable_slot);RUN_TEST(test_nack_scan_does_not_exhaust_address_domain);RUN_TEST(test_address_probe_uses_strict_nack_and_no_device_cache_slot);}return UNITY_END();}

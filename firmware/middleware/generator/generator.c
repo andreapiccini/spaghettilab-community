@@ -11,6 +11,7 @@
 #include "hal_pwm_capture.h"
 #include "hal_platform_services.h"
 #include "hal_system.h"
+#include "hal_rows.h"
 #include "system_tables.h"
 #include "error_codes.h"
 #include "diagnostics.h"
@@ -53,6 +54,9 @@ ErrorCode generator_reference_begin(uint8_t pt,RowId row,float volts,uint16_t op
 {
     if(pt>=32 || row>=16 || !operation || operation>=0x8000 || !runtime)return SYS_INVALID_VALUE;
     if(!isfinite(volts) || volts<0 || volts>3.3f)return MEAS_OUT_OF_RANGE;
+    MatrixPresence presence;ErrorCode available=hal_matrix_presence(&presence);
+    if(available!=ERR_OK)return available;
+    if(presence!=MATRIX_PRESENT)return HAL_NOT_SUPPORTED;
     if(g.stop_faulted)return HAL_TIMEOUT;
     if(g.active || g.stopping || g.operation)return MEAS_BUSY;
     ErrorCode err=ready_mode(row,ROW_MODE_NET);if(err!=ERR_OK)return err;

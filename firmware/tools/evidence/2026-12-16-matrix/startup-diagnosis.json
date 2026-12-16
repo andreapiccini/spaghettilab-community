@@ -1,0 +1,22 @@
+{
+  "scope": "Debugger observations, not timing or resource-margin acceptance",
+  "first_error_observed": {
+    "cause": "SYS_OUT_OF_MEMORY",
+    "hex": "0x0D03",
+    "path": "entry.start -> contexts_start error -> health_supervisor_force_restart(PART_SYSTEM)"
+  },
+  "conclusion": "Failure during application context creation precedes subsequent reset/watchdog symptoms. Exact allocation and heap margins not yet proven.",
+  "no_architectural_resource_change_applied": true,
+  "debugger_limitations": [
+    "Repeated conditional breakpoints perturb firmware time; not valid watchdog timing evidence.",
+    "Calling heap introspection from GDB caused a debug-only exception; no valid heap sizes obtained.",
+    "Do not treat debugger exceptions/RTOS reset cache warnings as independently proven firmware defects."
+  ],
+  "local_logs_sha256": {
+    "boot-diagnosis-s3.log": "0ae2c231cb75f241bc2632e5f2a91a810d4311da48d07fd2d0659c113cefb476",
+    "watchdog-diagnosis.log": "61fbbd5834e1b3c86feedbb9cf18f5762b85f8b8fb4e43279c8f144d55324b27",
+    "runtime-memory.log": "c7b65c06103ca2c2c4779da5e7dcb6e70f3dda46f215b4a2e68cef34925b74d2",
+    "startup-failure-memory.log": "c4925a2708bce40d180245bf7152620ea1a77b22e4fe4860095ceaf74cd3c891",
+    "allocation-failure.log": "43e3dcf32873928427e66ce235fd3eec97b58eff5a1a8b12dfffa447e6a19c33"
+  }
+}

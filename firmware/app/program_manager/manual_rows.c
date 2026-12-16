@@ -52,6 +52,9 @@ static void set_rows(FlowChannel channel,const sbb_Frame *frame)
     }
     hal_lock(manager.lock);
     if(err==ERR_OK)err=allowed();
+    for(unsigned i=0;err==ERR_OK && i<request->rows_count;++i) {
+        position=i;err=row_manager_mode_supported((RowMode)request->rows[i].mode);
+    }
     if(manual.owned&&(manual.session!=manager.session||manual.epoch!=flow_channel_epoch()))manual.cancel=1;
     if(err==ERR_OK&&(manual.stage!=MANUAL_IDLE||manual.cancel))err=HAL_BUSY;
     if(err==ERR_OK) {
@@ -81,7 +84,8 @@ void program_manual_command(const RuntimeCommand *command)
         if(err==ERR_OK&&(meter_quiescent()!=ERR_OK||generator_quiescent()!=ERR_OK||io_access_quiescent()!=ERR_OK))err=HAL_BUSY;
         /* Validate every row before admitting any physical change. */
         for(unsigned i=0;err==ERR_OK&&i<manual.count;i++) {
-            RowStatus row;err=row_manager_row_state(manual.rows[i],&row);manual.position=i;
+            RowStatus row;err=row_manager_mode_supported((RowMode)manual.modes[i]);manual.position=i;
+            if(err==ERR_OK)err=row_manager_row_state(manual.rows[i],&row);
             if(err==ERR_OK&&(row.state==ROW_STATE_CHANGING))err=HAL_BUSY;
             if(err==ERR_OK&&(row.state==ROW_STATE_LOCKED))err=ROW_LOCKED;
             if(err==ERR_OK&&row.owner!=OWNER_FLOW&&row.mode!=ROW_MODE_FREE)err=ROW_FORBIDDEN;

@@ -1,5 +1,16 @@
 # Implementation status
 
+## Variante opzionale U77/CH446 — 16 dicembre 2026
+
+Implementato DEC-MATRIX-20261216: probe con distinzione NACK/guasto, rifiuto
+NET e riferimento bufferizzato senza matrice, capacità Info 11..13 e filtro
+nel client Python. Suite core 148/148 normali/sanitizzate, 38/38 concorrenti
+normali/sanitizzate dopo ripetizione invariata; primi fallimenti conservati. Gate 0x20/0x22 e INA226 0x40 restano obbligatori. Confermato
+Info known=true/matrix=false/reference=false sulla scheda reale. Non attestato
+avvio completo stabile: osservati Safe, SYS_OUT_OF_MEMORY e watchdog; nessun
+bypass applicato. Report, stato del dispositivo, esiti di regressione e ripresa:
+[MATRIX_VARIANT.md](tools/MATRIX_VARIANT.md). Le sezioni seguenti sono storiche.
+
 ## Collaudo fisico USB — 16 dicembre 2026
 
 HAL-08/1 passa sulla scheda ESP32-S3 collegata tramite sola USB, **senza

@@ -21,6 +21,8 @@ static struct {
 ErrorCode mode_manager_hardware_init(void)
 {
     memset(&probe,0,sizeof probe);
+    ErrorCode err=hal_matrix_presence_set(MATRIX_UNKNOWN);
+    if(err!=ERR_OK)return err;
     return hal_queue_create(1,sizeof(HalCompletion),&probe.queue);
 }
 static Completion completion(void)
@@ -34,7 +36,7 @@ static ErrorCode wait(Completion done,uint8_t expected_length)
     if(err!=ERR_OK) {probe.abandoned=1;return err;}
     if(event.operation_id!=done.operation_id) {probe.abandoned=1;return HAL_IO;}
     if(event.status!=ERR_OK)return event.status;
-    return expected_length && event.length!=expected_length?HAL_IO:ERR_OK;
+    return event.length!=expected_length?HAL_IO:ERR_OK;
 }
 ErrorCode mode_manager_hardware_check(uint8_t *failed_address)
 {
@@ -44,7 +46,7 @@ ErrorCode mode_manager_hardware_check(uint8_t *failed_address)
     if(err==ERR_OK)err=hal_analog_write(SIGNAL_GEN_PWM,0);
     for(RowId row=0;err==ERR_OK && row<16;++row)err=hal_pin_mode(row,PIN_INPUT);
     if(err!=ERR_OK)return err;
-    const uint8_t addresses[]={0x40,0x20,0x21,0x22};
+    const uint8_t addresses[]={0x40,0x20,0x22};
     for(unsigned i=0;i<sizeof addresses;++i) {
         *failed_address=addresses[i];Completion done=completion();
         probe.reg=0;memset(probe.rx,0,sizeof probe.rx);
@@ -52,6 +54,16 @@ ErrorCode mode_manager_hardware_check(uint8_t *failed_address)
         if(err==ERR_OK)err=wait(done,1);
         if(err!=ERR_OK)return err;
     }
+    /* U77 exclusively controls CH446. User-confirmed assembly rule: either
+     * both are fitted or neither. Only an explicit NACK means optional absent;
+     * timeout/bus/length/correlation faults retain the normal Recovery path.
+     */
+    *failed_address=0x21;Completion optional_done=completion();
+    err=hal_bus_probe(BUS_I2C_INTERNAL,0x21,optional_done);
+    if(err==ERR_OK)err=wait(optional_done,0);
+    if(err!=ERR_OK && err!=HAL_NO_ACK)return err;
+    err=hal_matrix_presence_set(err==HAL_NO_ACK?MATRIX_ABSENT:MATRIX_PRESENT);
+    if(err!=ERR_OK)return err;
     /* INA226 bus voltage is valid without the current calibration register.
      * VPORT is inhibited: zero is allowed; above the largest supported rail
      * (5 V + the existing 5% tolerance) is a startup fault. Apply saved factory

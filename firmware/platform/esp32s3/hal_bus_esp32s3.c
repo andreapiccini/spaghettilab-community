@@ -100,6 +100,16 @@ static ErrorCode i2c_run(BusId bus, const BusRequest *r)
             return HAL_IO;
         }
     }
+    /* A zero-payload descriptor is admitted only by hal_bus_probe. The SDK's
+     * dedicated probe distinguishes address NACK from timeout/driver errors;
+     * ordinary transactions do not provide that strict distinction in5.5.4.
+     * It needs no cached device handle and preserves the descriptor size.
+     */
+    if(!r->tx_len && !r->rx_len) {
+        esp_err_t found=i2c_master_probe(i2c_bus[n],r->address,BUS_TIMEOUT_MS);
+        return found==ESP_OK?ERR_OK:found==ESP_ERR_NOT_FOUND?HAL_NO_ACK:
+            found==ESP_ERR_TIMEOUT?HAL_TIMEOUT:HAL_IO;
+    }
     i2c_master_dev_handle_t dev = NULL;
     for (int i = 0; i < I2C_CACHE_SLOTS && dev == NULL; i++) {
         if (i2c_devices[n][i].handle != NULL &&
@@ -263,15 +273,16 @@ static void bus_task(void *arg)
 }
 
 /* Backlog: HAL-05. Returns at once; the result arrives in done.queue. */
-ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx,
+static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx,
                            uint16_t tx_len, uint8_t *rx, uint16_t rx_len,
-                           Completion done)
+                           Completion done,uint8_t probe)
 {
     if ((unsigned)bus >= BUS_COUNT || bus_pins(bus) == NULL) {
         return HAL_UNKNOWN_ID;
     }
     if ((tx_len > 0 && tx == NULL) || (rx_len > 0 && rx == NULL) ||
-        (tx_len == 0 && rx_len == 0) ||
+        (!probe && tx_len == 0 && rx_len == 0) ||
+        (probe && bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) ||
         ((bus == BUS_I2C_INTERNAL || bus == BUS_I2C_USER) && address > 0x7F)) {
         return HAL_INVALID_PARAM;
     }
@@ -295,4 +306,14 @@ ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx,
     }
     BusRequest r = {address, tx, tx_len, rx, rx_len, done};
     return xQueueSend(queue, &r, 0) == pdTRUE ? ERR_OK : HAL_BUSY;
+}
+
+ErrorCode hal_bus_transfer(BusId bus,uint16_t address,const uint8_t *tx,
+                           uint16_t tx_len,uint8_t *rx,uint16_t rx_len,Completion done)
+{
+    return submit(bus,address,tx,tx_len,rx,rx_len,done,0);
+}
+ErrorCode hal_bus_probe(BusId bus,uint16_t address,Completion done)
+{
+    return submit(bus,address,NULL,0,NULL,0,done,1);
 }

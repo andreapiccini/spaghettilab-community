@@ -1,0 +1,63 @@
+{
+  "notification-final": {
+    "exit": 0,
+    "seconds": 34.73,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "<verification-workspace>/build/sim",
+      "-R",
+      "^(radio_can_application|ble_can_application|bench_console)$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ]
+  },
+  "all-final-sim": {
+    "exit": 0,
+    "seconds": 403.72,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "<verification-workspace>/build/sim",
+      "--output-on-failure",
+      "--no-tests=error"
+    ]
+  },
+  "all-final-asan-clt21": {
+    "exit": 0,
+    "seconds": 574.18,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "<verification-workspace>/build/asan-clt21",
+      "--output-on-failure",
+      "--no-tests=error"
+    ]
+  },
+  "all-final-twin": {
+    "exit": 8,
+    "seconds": 208.79,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "<verification-workspace>/build/twin",
+      "--output-on-failure",
+      "--no-tests=error",
+      "-R",
+      "_threads$"
+    ]
+  },
+  "all-final-asan-native-clt21": {
+    "exit": 0,
+    "seconds": 211.59,
+    "command": [
+      "ctest",
+      "--test-dir",
+      "<verification-workspace>/build/asan-native-clt21",
+      "--output-on-failure",
+      "--no-tests=error",
+      "-R",
+      "_threads$"
+    ]
+  }
+}

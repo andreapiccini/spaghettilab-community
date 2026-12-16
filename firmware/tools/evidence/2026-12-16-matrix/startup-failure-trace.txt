@@ -1,0 +1,9 @@
+Thread 3 (Thread 1070460152 "main" (Name: main, State: Running @CPU0)):
+#0  trip (cause=3331, part=PART_SYSTEM) at <verification-workspace>/middleware/health_supervisor/health_supervisor.c:114
+#1  0x4201bf73 in health_supervisor_force_restart (cause=3331, part=PART_SYSTEM) at <verification-workspace>/middleware/health_supervisor/health_supervisor.c:150
+#2  0x4200e73e in start (demo=0x0, demo_size=0, devices=0x0, count=0 '\000', board=<optimized-debug-value>) at <verification-workspace>/app/entry/entry.c:100
+#3  0x4200e775 in firmware_start () at <verification-workspace>/app/entry/entry.c:115
+#4  0x4200d4a0 in app_main () at <verification-workspace>/platform/esp32s3/main_esp32s3.c:66
+#5  0x42108737 in main_task (args=0x0) at <esp-idf>/components/freertos/app_startup.c:208
+
+Thread 2 (Thread 1070462048 "IDLE0" (Name: IDLE0)):

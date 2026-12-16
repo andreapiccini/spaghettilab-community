@@ -12,6 +12,9 @@
 #include "system_tables.h"
 #include "interpreter.h"
 #include "error_codes.h"
+#include "hal_rows.h"
+#include "row_manager.h"
+#include "generator.h"
 static uint8_t power[16],expanders[3][8],wire[8192];static unsigned size;
 static uint16_t voltage_raw;
 static sbb_Frame tx,rx;static uint32_t ids,wanted;static uint8_t answered;
@@ -72,9 +75,72 @@ static void test_missing_each_chip_is_logged_and_has_no_runtime(void)
 {
     const uint8_t addresses[]={0x40,0x20,0x21,0x22};
     for(unsigned chip=0;chip<4;++chip) {
+        if(chip==2)continue; /* Optional U77 is covered separately below. */
         setUp();boot((uint8_t)(15u&~(1u<<chip)));TEST_ASSERT_EQUAL(BOARD_MODE_RECOVERY,mode());check_fault(addresses[chip]);
         TEST_ASSERT_FALSE(sim_context_created(CONTEXT_RUNTIME));TEST_ASSERT_FALSE(sim_context_created(CONTEXT_CAN));
         TEST_ASSERT_TRUE(sim_context_created(CONTEXT_SAFETY));TEST_ASSERT_TRUE(sim_context_created(CONTEXT_COMM));TEST_ASSERT_TRUE(sim_context_created(CONTEXT_SYSTEM));
+        TEST_ASSERT_EQUAL(0,sim_get_signal(SIGNAL_VPORT_EN));
+    }
+}
+static void test_optional_matrix_absent_boots_normally_and_reports_no_features(void)
+{
+    boot(11); /* INA226 + both gate expanders, no U77 at0x21. */
+    TEST_ASSERT_EQUAL(BOARD_MODE_IDLE,mode());
+    TEST_ASSERT_TRUE(sim_context_created(CONTEXT_RUNTIME));
+    TEST_ASSERT_TRUE(sim_context_created(CONTEXT_CAN));
+    MatrixPresence presence;TEST_ASSERT_EQUAL(ERR_OK,hal_matrix_presence(&presence));
+    TEST_ASSERT_EQUAL(MATRIX_ABSENT,presence);
+    TEST_ASSERT_EQUAL(0,sim_matrix_writes(NULL,0xffff));
+    for(unsigned row=0;row<16;++row)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    LogRecord records[32];uint16_t count;uint32_t next;
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read(0,records,32,&count,&next));
+    for(unsigned i=0;i<count;++i)TEST_ASSERT_NOT_EQUAL(SYS_HARDWARE_CHECK,records[i].message_id);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_hello_tag;
+    tx.body.hello.protocol_version=1;send();
+    TEST_ASSERT_EQUAL(sbb_Frame_info_tag,rx.which_body);
+    TEST_ASSERT_TRUE(rx.body.info.optional_hardware_known);
+    TEST_ASSERT_FALSE(rx.body.info.matrix_available);
+    TEST_ASSERT_FALSE(rx.body.info.buffered_reference_available);
+    drive(100000);
+    TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,row_manager_configure_row(0,ROW_MODE_NET,OWNER_FLOW,0));
+    TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,generator_reference_begin(0,0,1.0f,17));
+    TEST_ASSERT_EQUAL(0,sim_get_reference_mv());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_set_rows_tag;
+    tx.body.set_rows.rows_count=2;
+    tx.body.set_rows.rows[0].row=0;tx.body.set_rows.rows[0].mode=ROW_MODE_INPUT;
+    tx.body.set_rows.rows[1].row=1;tx.body.set_rows.rows[1].mode=ROW_MODE_NET;
+    send();TEST_ASSERT_EQUAL(sbb_Frame_result_tag,rx.which_body);
+    TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,rx.body.result.error);
+    TEST_ASSERT_EQUAL(1,rx.body.result.position);
+    drive(20000);RowStatus untouched;
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_row_state(0,&untouched));
+    TEST_ASSERT_EQUAL(ROW_MODE_FREE,untouched.mode);
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_configure_row(0,ROW_MODE_INPUT,OWNER_FLOW,0));
+    drive(20000);RowStatus state;
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_row_state(0,&state));
+    TEST_ASSERT_EQUAL(ROW_MODE_INPUT,state.mode);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,state.state);
+    TEST_ASSERT_EQUAL(0,sim_matrix_writes(NULL,0xffff));
+}
+static void test_optional_matrix_present_is_advertised_to_flow(void)
+{
+    boot(15);TEST_ASSERT_EQUAL(BOARD_MODE_IDLE,mode());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_hello_tag;
+    tx.body.hello.protocol_version=1;send();
+    TEST_ASSERT_EQUAL(sbb_Frame_info_tag,rx.which_body);
+    TEST_ASSERT_TRUE(rx.body.info.optional_hardware_known);
+    TEST_ASSERT_TRUE(rx.body.info.matrix_available);
+    TEST_ASSERT_TRUE(rx.body.info.buffered_reference_available);
+}
+static void test_optional_probe_io_and_timeout_are_faults_not_absence(void)
+{
+    const ErrorCode failures[]={HAL_IO,HAL_TIMEOUT};
+    for(unsigned i=0;i<2;++i) {
+        setUp();TEST_ASSERT_EQUAL(ERR_OK,sim_i2c_result(BUS_I2C_INTERNAL,0x21,failures[i]));
+        boot(15);TEST_ASSERT_EQUAL(BOARD_MODE_RECOVERY,mode());check_fault(0x21);
+        MatrixPresence presence;TEST_ASSERT_EQUAL(ERR_OK,hal_matrix_presence(&presence));
+        TEST_ASSERT_EQUAL(MATRIX_UNKNOWN,presence);
+        TEST_ASSERT_FALSE(sim_context_created(CONTEXT_RUNTIME));
         TEST_ASSERT_EQUAL(0,sim_get_signal(SIGNAL_VPORT_EN));
     }
 }
@@ -130,5 +196,8 @@ int main(void)
 {
     UNITY_BEGIN();RUN_TEST(test_voltage_range_and_saved_factory_gain_are_checked);RUN_TEST(test_led_driver_failure_warns_without_blocking_healthy_firmware);RUN_TEST(test_late_probe_completion_after_timeout_stays_in_recovery);RUN_TEST(test_healthy_start_proves_every_gate_and_creates_runtime);
     RUN_TEST(test_missing_each_chip_is_logged_and_has_no_runtime);RUN_TEST(test_non_hiz_readback_refuses_program_even_with_all_chips);
-    RUN_TEST(test_recovery_keeps_usb_leds_and_diagnostics_without_mutating_flash);return UNITY_END();
+    RUN_TEST(test_recovery_keeps_usb_leds_and_diagnostics_without_mutating_flash);
+    RUN_TEST(test_optional_matrix_absent_boots_normally_and_reports_no_features);
+    RUN_TEST(test_optional_matrix_present_is_advertised_to_flow);
+    RUN_TEST(test_optional_probe_io_and_timeout_are_faults_not_absence);return UNITY_END();
 }

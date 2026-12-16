@@ -54,3 +54,13 @@ campagna locale, non a binari ricompilati in CI con descrittori Git diversi.
 La CI non prova RF, cablaggio, accuratezza/tempi elettrici, avvio/rollback reale,
 heap/stack MCU o eFuse. Le52 righe fisiche, il conflitto PRG-01 e gli altri
 criteri aperti restano tali finché non esistono prove appropriate.
+
+## Checkpoint matrice opzionale — 16 dicembre 2026
+
+La revisione DEC-MATRIX-20261216 e le capacità Flow sono descritte in
+[OPTIONAL_MATRIX.md](docs/architecture/OPTIONAL_MATRIX.md); risultati e ripresa
+in [MATRIX_VARIANT.md](tools/MATRIX_VARIANT.md). La scheda è stata riportata
+alla diagnostica USB dopo la prova del firmware completo: non presumere che
+stia eseguendo Flow. Un problema di memoria all'avvio resta aperto; la proposta
+RMT è esplicitamente non approvata. Non applicarla solo perché è presente nel
+repository o perché la modifica della matrice era già autorizzata.

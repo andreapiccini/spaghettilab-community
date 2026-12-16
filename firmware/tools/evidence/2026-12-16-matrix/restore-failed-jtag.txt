@@ -1,0 +1,15 @@
+Open On-Chip Debugger v0.12.0-esp32-20251215 (2025-12-15-18:17)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : esp_usb_jtag: VID set to 0x303a and PID to 0x1001
+Info : esp_usb_jtag: capabilities descriptor set to 0x2000
+Flashing "<verification-workspace>/build/usb_echo/bootloader/bootloader.bin" at 0x0
+** program_esp input args <0x0 verify> **
+Error: libusb_get_string_descriptor_ascii() failed with -1
+** OpenOCD init failed **
+shutdown command invoked
+** Flashing Failed **
+-1
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections

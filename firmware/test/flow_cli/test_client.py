@@ -1143,4 +1143,72 @@ class RadioBleTests(unittest.TestCase):
                 cli.main(args)
             connect.assert_not_called()
 
+class OptionalHardwareTests(unittest.TestCase):
+    def test_selecting_another_board_discards_confirmed_matrix_capability(self):
+        client=cli.Client(Transport(),pb)
+        client.optional_features=dict(known=True,matrix_connections=True,buffered_reference=True)
+        client.board=200
+        self.assertEqual(dict(known=False,matrix_connections=False,buffered_reference=False),
+                         client.optional_features)
+        with self.assertRaisesRegex(ValueError,'matrix connections unavailable'):
+            client.set_rows([(0,'net')])
+
+    def test_gateway_only_handshake_cannot_enable_remote_matrix_rows(self):
+        gateway=pb.Info(unique_id=100,protocol_version=1,
+                        optional_hardware_known=True,matrix_available=True,
+                        buffered_reference_available=True)
+        for target in (0,200):
+            client=cli.Client(Transport(),pb,board=target)
+            with mock.patch.object(client,'request',return_value=gateway) as request:
+                self.assertEqual(100,client.hello(gateway_only=True).unique_id)
+                self.assertEqual(not bool(target),client.optional_features['known'])
+                self.assertEqual(not bool(target),client.optional_features['matrix_connections'])
+                if target:
+                    with self.assertRaisesRegex(ValueError,'matrix connections unavailable'):
+                        client.set_rows([(0,'net')])
+                request.assert_called_once_with('hello',expected='info',protocol_version=1)
+
+    def test_disconnect_clears_previous_optional_feature_snapshot(self):
+        client=cli.Client(Transport(),pb)
+        client.optional_features=dict(known=True,matrix_connections=True,buffered_reference=True)
+        client.close()
+        self.assertEqual(dict(known=False,matrix_connections=False,buffered_reference=False),
+                         client.optional_features)
+
+    def test_matrix_rows_require_confirmed_capability_before_transport(self):
+        transport=Transport();client=cli.Client(transport,pb)
+        for features in [{},dict(known=True,matrix_connections=False)]:
+            client.optional_features=features
+            with self.assertRaisesRegex(ValueError,'matrix connections unavailable'):
+                client.set_rows([(0,'net')])
+        self.assertEqual([],transport.messages)
+        client.optional_features=dict(known=True,matrix_connections=True)
+        client.set_rows([(0,'net')])
+        self.assertEqual(5,transport.messages[-1].set_rows.rows[0].mode)
+
+    def test_failed_hello_clears_previous_optional_feature_snapshot(self):
+        client=cli.Client.__new__(cli.Client)
+        client.optional_features=dict(known=True,matrix_connections=True,buffered_reference=True)
+        with mock.patch.object(client,'request',side_effect=RuntimeError('link lost')):
+            with self.assertRaisesRegex(RuntimeError,'link lost'):client.hello()
+        self.assertEqual(dict(known=False,matrix_connections=False,buffered_reference=False),
+                         client.optional_features)
+
+    def test_legacy_or_unknown_never_offers_matrix_or_buffered_reference(self):
+        for info in [types.SimpleNamespace(),pb.Info(),
+                     pb.Info(matrix_available=True,buffered_reference_available=True)]:
+            self.assertEqual(dict(known=False,matrix_connections=False,buffered_reference=False),
+                             cli.optional_hardware(info))
+
+    def test_absent_present_and_inconsistent_flags_roundtrip_through_c_codec(self):
+        for present in [False,True]:
+            message=pb.Frame(request_id=1)
+            message.info.optional_hardware_known=True
+            message.info.matrix_available=present
+            message.info.buffered_reference_available=True
+            wire=subprocess.check_output([PEER],input=cli.frame(message.SerializeToString()))
+            observed=pb.Frame.FromString(cli.unframe(wire[:-1])).info
+            self.assertEqual(dict(known=True,matrix_connections=present,buffered_reference=present),
+                             cli.optional_hardware(observed))
+
 if __name__=='__main__':unittest.main()

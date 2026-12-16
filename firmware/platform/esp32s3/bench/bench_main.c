@@ -1,3 +1,7 @@
+/* strtok_r is POSIX, not ISO C11. Request its declaration on strict hosts. */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 /**
  * @file bench_main.c
  * @brief Bench command loop. Backlog: FND-07.

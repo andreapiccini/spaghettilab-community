@@ -1,7 +1,8 @@
 # Architettura corrente del firmware
 
-Stato documentato il 16 dicembre 2026 sul sorgente del commit
-`2b0065767f33ed7ba0e3af33976c1c7b99b44a56`. Questa pagina è una mappa per la
+Mappa iniziale del 16 dicembre 2026 sul sorgente del commit
+`2b0065767f33ed7ba0e3af33976c1c7b99b44a56`, integrata dalla revisione approvata
+[matrice opzionale](OPTIONAL_MATRIX.md). Questa pagina è una mappa per la
 manutenzione: non sostituisce le decisioni originali e non approva differenze
 storiche. Prima di cambiare l'architettura valgono [AGENTS.md](../../AGENTS.md)
 e la procedura di [CONTRIBUTING.md](../../CONTRIBUTING.md).
@@ -108,17 +109,22 @@ non una deroga approvata. Non cambiare autonomamente nessuno dei due requisiti.
 
 ## Stato e questioni aperte
 
-Il primo banco reale dispone di sola USB nativa e **non monta la crossbar**.
-HAL-08/1 è ora superata con la sola diagnostica, secondo il piano approvato
-DEC-USB-20261216. Non è introdotta una variante di prodotto che finga la matrice:
-le prove che la richiedono restano aperte per una scheda completa. Prima di
-usare questo esemplare leggere il [report hardware](../../tools/HARDWARE_USB_2026-12-16.md).
-Le suite complete e gli hash riportati sotto descrivono il checkpoint precedente;
-la nuova verifica è circoscritta all'entry diagnostica e ai relativi test/build.
+La variante senza matrice è ora prevista dalla revisione approvata
+[DEC-MATRIX-20261216](OPTIONAL_MATRIX.md): soltanto U77/CH446 è opzionale;
+gate e misura restano obbligatori. Flow riceve le capacità effettive della scheda.
+Prove e problemi riscontrati sul banco sono nel [report aggiornato](../../tools/MATRIX_VARIANT.md).
+Il [primo collaudo USB](../../tools/HARDWARE_USB_2026-12-16.md) resta storico.
+
+Le prove complete sotto descrivono il checkpoint precedente; per i nuovi esiti
+consultare il report della variante.
 
 Suite finali: 146/146 SIM, 146/146 ASan/UBSan, 37/37 nativi per entrambi i
 profili. Quattro build ESP 5.5.4 e controlli immagine/IRAM superati. Non sono
 prove di esecuzione fisica, margini heap/stack, RF/ADC2 o tempi elettrici.
+
+Nuovo OPEN-09: la creazione Runtime fallisce con stack richiesto 16384 byte e
+blocco interno massimo 11860 byte. La [proposta di memoria RMT](PROPOSED_RMT_MEMORY.md)
+è separata e NON APPROVATA: nessuna modifica alle risorse è autorizzata da questa pagina.
 
 Da decidere/verificare: limite PRG-01; pin UART43/44 condivisi con SPI/console;
 polarità VPORT_SEL; intervallo ADC3.1V/3.3V; chiarimento delle regole Application

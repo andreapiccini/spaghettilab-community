@@ -1,0 +1,46 @@
+{
+  "final-sim-build": {
+    "exit": 0,
+    "seconds": 0.97
+  },
+  "final-asan-clt21-build": {
+    "exit": 0,
+    "seconds": 1.21
+  },
+  "final-twin-build": {
+    "exit": 0,
+    "seconds": 1.18
+  },
+  "final-asan-native-clt21-build": {
+    "exit": 0,
+    "seconds": 1.42
+  },
+  "final-scoped": {
+    "exit": 0,
+    "seconds": 4.43
+  },
+  "final-native-variant": {
+    "exit": 0,
+    "seconds": 0.34
+  },
+  "final-native-asan-variant": {
+    "exit": 0,
+    "seconds": 0.42
+  },
+  "final-board-sdk": {
+    "exit": 0,
+    "seconds": 12.79
+  },
+  "final-bench-sdk": {
+    "exit": 0,
+    "seconds": 9.39
+  },
+  "final-demo-sdk": {
+    "exit": 0,
+    "seconds": 12.35
+  },
+  "final-usb_echo-sdk": {
+    "exit": 0,
+    "seconds": 9.48
+  }
+}

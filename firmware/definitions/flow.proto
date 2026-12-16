@@ -19,6 +19,11 @@ message Info {
   uint32 max_protothreads = 8;
   uint32 max_topics = 9;
   uint32 protocol_version = 10;
+  // Additive optional-hardware discovery. Unknown/legacy is not permission:
+  // offer matrix wiring / buffered reference only when known AND available.
+  bool optional_hardware_known = 11;
+  bool matrix_available = 12;
+  bool buffered_reference_available = 13;
 }
 
 message LoadBegin {

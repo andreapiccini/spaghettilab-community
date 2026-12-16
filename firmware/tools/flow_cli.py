@@ -20,6 +20,18 @@ import zlib
 from google.protobuf.message import DecodeError
 
 
+def optional_hardware(info):
+    """Flow picker contract: legacy/unknown is not permission to offer features.
+
+    The buffered source uses matrix Y7. It is unavailable without that routing,
+    even if an inconsistent peer advertises its reference flag alone.
+    """
+    known=bool(getattr(info,'optional_hardware_known',False))
+    matrix=known and bool(getattr(info,'matrix_available',False))
+    return dict(known=known,matrix_connections=matrix,
+                buffered_reference=matrix and bool(getattr(info,'buffered_reference_available',False)))
+
+
 def frame(payload):
     raw = payload + struct.pack('<I', zlib.crc32(payload))
     out = bytearray([0]); code_at = 0; code = 1
@@ -205,6 +217,7 @@ class Client:
         if auth is not None and (type(expected_uid) is not int or not 0<expected_uid<=0xffffffffffffffff or auth.uid!=expected_uid):
             raise ValueError('radio session identity mismatch')
         self.radio=auth is not None;self.auth=auth;self.expected_uid=expected_uid;self.closed=False
+        self.optional_features=dict(known=False,matrix_connections=False,buffered_reference=False)
         self.serial, self.proto, self.notify, self.clock = serial, proto, notify, clock
         self.request_id = secrets.randbelow(0xffff0000) + 1; self.pending = bytearray(); self.last_ping = clock()
         self.discard = False
@@ -299,6 +312,7 @@ class Client:
             raise
 
     def close(self):
+        self.optional_features=dict(known=False,matrix_connections=False,buffered_reference=False)
         if self.closed:return
         self.closed=True
         if self.auth is not None:self.auth.close()
@@ -327,7 +341,9 @@ class Client:
         if isinstance(value,bool) or not isinstance(value,int) or not 0<=value<=0xffffffffffffffff:
             raise ValueError('board must be an unsigned 64-bit UID')
         selected=0 if value==self.local_uid else value
-        if selected!=self._board:self.stops={}
+        if selected!=self._board:
+            self.stops={}
+            self.optional_features=dict(known=False,matrix_connections=False,buffered_reference=False)
         self._board=selected
 
     def send(self, body, target_board=None, **fields):
@@ -455,6 +471,8 @@ class Client:
         return result
 
     def hello(self, gateway_only=False):
+        # A failed/new handshake cannot retain another board/session's menu.
+        self.optional_features=dict(known=False,matrix_connections=False,buffered_reference=False)
         info = self.request('hello', expected='info', protocol_version=1)
         if info.protocol_version != 1 or (self.radio and info.unique_id!=self.expected_uid):
             if self.radio:self.close()
@@ -463,6 +481,9 @@ class Client:
         if self.board and not gateway_only:
             info=self.request('hello',expected='info',target_board=self.board,protocol_version=1)
             if info.protocol_version!=1 or info.unique_id!=self.board:raise RuntimeError('remote board identity/protocol mismatch')
+        # A gateway-only handshake has not confirmed a remote target's hardware.
+        if not self.board or not gateway_only:
+            self.optional_features=optional_hardware(info)
         return info
 
     def set_rows(self, rows):
@@ -478,6 +499,8 @@ class Client:
             if isinstance(mode,str):mode=modes.get(mode.lower())
             if type(row) is not int or not 0<=row<16 or row in seen or type(mode) is not int or not 0<=mode<=5:
                 raise ValueError('invalid or duplicate row/mode')
+            if mode==5 and not getattr(self,'optional_features',{}).get('matrix_connections',False):
+                raise ValueError('matrix connections unavailable or capability unknown; refresh Hello')
             seen.add(row);fields.append(dict(row=row,mode=mode))
         return self.request('set_rows',rows=fields)
 
@@ -973,6 +996,7 @@ def main(argv=None):
     firmware.add_argument('--targets',type=lambda text:int(text,0),nargs='+',help='complete explicit UID plan; USB gateway is updated last when included')
     sub.add_parser('start')
     sub.add_parser('status',help='read program, board and runtime state')
+    sub.add_parser('info',help='read identity and detected optional matrix/reference capabilities')
     sub.add_parser('radio-status')
     radio_wifi=sub.add_parser('radio-wifi',help='start Wi-Fi via the physical USB owner')
     radio_wifi.add_argument('--ssid',required=True)
@@ -1106,6 +1130,9 @@ def main(argv=None):
             client.set_rows(changes);print('Rows configured and readback confirmed.')
         elif args.command == 'rows':
             print(json.dumps({'board':f'0x{client.board or client.local_uid:016x}','rows':client.read_rows()},allow_nan=False))
+        elif args.command == 'info':
+            print(json.dumps({'board':f'0x{client.board or client.local_uid:016x}',
+                              'optional_hardware':client.optional_features}),flush=True)
         elif args.command == 'status':
             print(json.dumps({'status':client.status()}),flush=True)
         elif args.command == 'load':

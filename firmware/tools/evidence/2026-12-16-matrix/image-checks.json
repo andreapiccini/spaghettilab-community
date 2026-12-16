@@ -1,0 +1,18 @@
+{
+  "board": {
+    "strict_image_valid": true,
+    "check_alert_iram.py": true,
+    "check_sampler_iram.py": true
+  },
+  "bench": {
+    "strict_image_valid": true
+  },
+  "demo": {
+    "strict_image_valid": true,
+    "check_alert_iram.py": true,
+    "check_sampler_iram.py": true
+  },
+  "usb_echo": {
+    "strict_image_valid": true
+  }
+}
