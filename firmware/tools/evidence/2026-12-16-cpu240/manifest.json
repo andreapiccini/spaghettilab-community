@@ -1,0 +1,137 @@
+{
+  "scope": "Normalized CPU240 evidence, source baseline9d36978 plus approved CPU config delta; raw flash/USB/stack bytes are private, not uploaded",
+  "files": {
+    "native-full.txt": {
+      "sha256": "d1a97b8532506ee74e5ef61a0b7145b6bd58a31ce9c61b5290666e8e9c2df663",
+      "bytes": 4698
+    },
+    "metrics.json": {
+      "sha256": "03e1fd3add65f8777443469e442949e5cfed8b0d8c4170339f055fbd35394667",
+      "bytes": 5340
+    },
+    "task-stacks.txt": {
+      "sha256": "57e4cf0052e5f9223734301ee11f2fc4ec1e002d866d885068c430de7a1c0a2f",
+      "bytes": 2324
+    },
+    "flash-board.txt": {
+      "sha256": "a066501e4e1e7efdb5beda03e110712b80dde1942f50c17900a9b34d3c0c263c",
+      "bytes": 2634
+    },
+    "link-diagnosis.json": {
+      "sha256": "e64219e3ed2087768053992f80e508cf8a56e985115fba36db3bbd5eca2fa4e7",
+      "bytes": 7352
+    },
+    "asan-native-repeat-full.txt": {
+      "sha256": "ce1dd7ee0ccea9874f2b2dae86c75a91a2ac8e2199409f3f2b919fc2805f990c",
+      "bytes": 4711
+    },
+    "board-check_sampler_iram.py.txt": {
+      "sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+      "bytes": 75
+    },
+    "image-transfer-sim.json": {
+      "sha256": "cbdc4ccfe380fe32f20ae3acfebaf702dcc66227e6e4fb3452094bc010234e7d",
+      "bytes": 1100
+    },
+    "link-loss-event.txt": {
+      "sha256": "d10534c378704ff43efd27fc7e2f9e25c297821137d438e78b2a1820dd0e2252",
+      "bytes": 991
+    },
+    "source-inventory.json": {
+      "sha256": "72609d3d6e5db401affaca617421db482250c68b48e26bbc161c8bcc8cfa2269",
+      "bytes": 108386
+    },
+    "final-echo.json": {
+      "sha256": "fd6c6cbf5ae833925c88db0e0ff9dc56802bf55a4c94159c51c0eef71cffecb1",
+      "bytes": 566
+    },
+    "results.json": {
+      "sha256": "853e79c1ea6a9d8f52a6d167d05be620650296e3ca45af8c4a1ce0a8f7ece6f4",
+      "bytes": 9757
+    },
+    "images.json": {
+      "sha256": "a423ff8298b3aeaa79b1cc7146dfcdf17551b5d91069a4747be7487de909ba72",
+      "bytes": 487
+    },
+    "sim-full.txt": {
+      "sha256": "d39fe59a35e9fef6e4fab7e080979bad456526ceafdce3b0ddb8526745e19d53",
+      "bytes": 16800
+    },
+    "asan-full.txt": {
+      "sha256": "0b307e3cd0c3b86ca0a8bc54201ffdb27679f73bae80063ea07b5e6fbce583e1",
+      "bytes": 16807
+    },
+    "restore-echo-verified.txt": {
+      "sha256": "40318bd6bc9546780d7e23d63a85276c8a79dcb73b1cc13c565980ac34c75fbb",
+      "bytes": 3859
+    },
+    "snapshot-after-test.txt": {
+      "sha256": "6793c35be73b957638dc2f889ec5525cdc2267147b7b9052264fc2ec2c4ef6a6",
+      "bytes": 3480
+    },
+    "image-transfer-asan-clt21.txt": {
+      "sha256": "2a18c2d860667cdb776ed7c8ff138423c340db8d2a685a4951ace423c7efdfc7",
+      "bytes": 2469
+    },
+    "ready-for-hardware.json": {
+      "sha256": "45b28a2a34ab7fa90f405e6c2cf8526a199a6515ab734371c4ac2475e10f690a",
+      "bytes": 768
+    },
+    "image-transfer-asan-clt21.json": {
+      "sha256": "ac37f309407c533f442ee9ff7707377e84ae84561acee326caa5372bfd12bc89",
+      "bytes": 1107
+    },
+    "demo-check_alert_iram.py.txt": {
+      "sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+      "bytes": 92
+    },
+    "physical-test.json": {
+      "sha256": "bcd475c3e945f0d218d17a7a36156e010afc88edb4c4fc6c72506e8b40d03eb1",
+      "bytes": 762962
+    },
+    "catch-link-loss.txt": {
+      "sha256": "90a5577cf7c1954e5a6a44738fdc9ecc991b2bedbcc097a07fecc31a2a7aa747",
+      "bytes": 1729
+    },
+    "native-failure-review.json": {
+      "sha256": "2cc6cc63e9ce325faa6e99910f799b227b7eb8c47fc0fb5267c17cc0822d02d5",
+      "bytes": 585
+    },
+    "session-state.txt": {
+      "sha256": "d9234c0d826b884780c6b5e9f42dfbd00a528690ecd588390c34ca23c043b6b9",
+      "bytes": 648
+    },
+    "board-check_alert_iram.py.txt": {
+      "sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+      "bytes": 92
+    },
+    "alias-review.json": {
+      "sha256": "a0adadc631233a9c885a2aa7707f96100c975d5c6dedece92d997ad5d9714caa",
+      "bytes": 679
+    },
+    "image-transfer-sim.txt": {
+      "sha256": "6caf413b55bdea4efc2872e48a81eac49c13b2ac30f243798cb5fee4ff775fc1",
+      "bytes": 2462
+    },
+    "demo-check_sampler_iram.py.txt": {
+      "sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+      "bytes": 75
+    },
+    "asan-native-full.txt": {
+      "sha256": "fa0989ea406cb47fb235dd7394d0296284ddb18b255baec2de4d8e822528b43d",
+      "bytes": 7489
+    },
+    "config-differences.json": {
+      "sha256": "ae6a5ea2e197b4f679807d2334c2d509dc415380941b35a6e03116be55e22df1",
+      "bytes": 2297
+    },
+    "asan-native-repeat-targeted.txt": {
+      "sha256": "1cbcf50b253e76eca50182be2cb911b592f03680921a9d54aabdd9de00017c6e",
+      "bytes": 651
+    },
+    "reject-cached160.txt": {
+      "sha256": "19faa988da83590419bb078c97df440aabadee103d7e7a75194fb4efa15a0ec8",
+      "bytes": 4298
+    }
+  }
+}

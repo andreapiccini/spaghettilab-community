@@ -1,0 +1,52 @@
+esptool.py v4.14.0
+File size: 1438480 (bytes)
+Image version: 1
+Entry point: 4037589c
+6 segments
+
+Segment 1: len 0x2ec0c load 0x3c110020 file_offs 0x00000018 [DROM]
+Segment 2: len 0x013e4 load 0x3fca4d00 file_offs 0x0002ec2c [BYTE_ACCESSIBLE,MEM_INTERNAL,DRAM]
+Segment 3: len 0x109f90 load 0x42000020 file_offs 0x00030018 [IROM]
+Segment 4: len 0x0463c load 0x3fca60e4 file_offs 0x00139fb0 [BYTE_ACCESSIBLE,MEM_INTERNAL,DRAM]
+Segment 5: len 0x20cc4 load 0x40374000 file_offs 0x0013e5f4 [MEM_INTERNAL,IRAM]
+Segment 6: len 0x00020 load 0x50001000 file_offs 0x0015f2c0 [RTC_DATA]
+Checksum: da (valid)
+Validation Hash: 002860e75f99c8fce35a157f03de4e8d8004c759c5ad4be2dd6fe912b3cd57c5 (valid)
+backbone firmware 0.0.0
+ARTIFACT_TRANSFER_OK bytes=1438480 chunks=2810 requests=2813 readback_sha256=876073be02fdd095c49d4bfd574055298a957b8d74bf6a1c7157c1f4a9264588 physical_boot=not_tested
+<verification-firmware>/test/firmware_update/image_artifact.c:163:test_sdk_binary_upload_full_readback_and_selected_trial:PASS
+backbone firmware 0.0.0
+<verification-firmware>/test/firmware_update/image_artifact.c:164:test_sdk_binary_wrong_hardware_does_not_erase_or_select:PASS
+backbone firmware 0.0.0
+<verification-firmware>/test/firmware_update/image_artifact.c:165:test_sdk_binary_disconnect_halfway_keeps_original_boot:PASS
+
+-----------------------
+3 Tests 0 Failures 0 Ignored
+OK
+{
+  "generated_at_utc": "2026-12-16T15:44:08.949249+00:00",
+  "image": "<verification-firmware>/build/cpu240-board/backbone.bin",
+  "image_bytes": 1438480,
+  "image_sha256": "876073be02fdd095c49d4bfd574055298a957b8d74bf6a1c7157c1f4a9264588",
+  "sdk_image_validation": {
+    "performed": true,
+    "tool": "esptool image_info",
+    "checksum_valid": true,
+    "appended_hash_valid": true,
+    "stdout_sha256": "778e7c55a36bd2ebccaef851fe67256db2ee692630f9cd80bb9b03718804d064"
+  },
+  "runner": "<verification-firmware>/build/asan-clt21/test/firmware_image_artifact",
+  "runner_sha256": "514dab5b2e0b3e691bea1f5a9fe1538db196b947ea71ff5a6c5f21908b20b195",
+  "chunks_512_max": 2810,
+  "flow_requests": 2813,
+  "stored_readback_sha256": "876073be02fdd095c49d4bfd574055298a957b8d74bf6a1c7157c1f4a9264588",
+  "cases_passed": 3,
+  "cases": [
+    "full_transfer_readback_trial_selection",
+    "wrong_hardware_manifest_no_erase",
+    "halfway_disconnect_preserves_original_boot"
+  ],
+  "transport": "actual Flow codec/handlers with SIM USB/storage",
+  "physical_boot_proven": false,
+  "new_version_executed": false
+}

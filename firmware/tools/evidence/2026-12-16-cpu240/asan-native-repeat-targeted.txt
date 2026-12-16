@@ -1,0 +1,13 @@
+Test project <verification-firmware>/build/asan-native-clt21
+    Start 27: can_tunnel_threads
+1/4 Test #27: can_tunnel_threads ........................   Passed   49.05 sec
+    Start 28: can_capture_i2c_missing_digital_threads
+2/4 Test #28: can_capture_i2c_missing_digital_threads ...   Passed   12.81 sec
+    Start 29: can_capture_i2c_delayed_digital_threads
+3/4 Test #29: can_capture_i2c_delayed_digital_threads ...   Passed   12.81 sec
+    Start 32: can_capture_i2c_abort_digital_threads
+4/4 Test #32: can_capture_i2c_abort_digital_threads .....   Passed   12.82 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  87.50 sec

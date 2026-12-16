@@ -1,0 +1,424 @@
+{
+  "reject-cached160": {
+    "command": [
+      "cmake",
+      "--preset",
+      "board",
+      "-B",
+      "<verification-firmware>/build/cpu240-reject160",
+      "-DSDKCONFIG=<verification-firmware>/build/cpu240-reject160/sdkconfig",
+      "-DPython3_EXECUTABLE=<host-venv>/bin/python"
+    ],
+    "exit": 1,
+    "expected_exit": 1,
+    "seconds": 5.24
+  },
+  "configure-board": {
+    "command": [
+      "cmake",
+      "--preset",
+      "board",
+      "-B",
+      "<verification-firmware>/build/cpu240-board",
+      "-DSDKCONFIG=<verification-firmware>/build/cpu240-board/sdkconfig",
+      "-DPython3_EXECUTABLE=<host-venv>/bin/python"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 5.17
+  },
+  "build-board": {
+    "command": [
+      "cmake",
+      "--build",
+      "<verification-firmware>/build/cpu240-board",
+      "-j",
+      "8"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 22.3
+  },
+  "image-info-board": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "<verification-firmware>/build/cpu240-board/backbone.bin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.07
+  },
+  "board-check_alert_iram.py": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_alert_iram.py",
+      "<verification-firmware>/build/cpu240-board/backbone.elf",
+      "--nm",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.09
+  },
+  "board-check_sampler_iram.py": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_sampler_iram.py",
+      "<verification-firmware>/build/cpu240-board/backbone.elf",
+      "--nm",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.07
+  },
+  "configure-bench": {
+    "command": [
+      "cmake",
+      "--preset",
+      "bench",
+      "-B",
+      "<verification-firmware>/build/cpu240-bench",
+      "-DSDKCONFIG=<verification-firmware>/build/cpu240-bench/sdkconfig",
+      "-DPython3_EXECUTABLE=<host-venv>/bin/python"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 5.42
+  },
+  "build-bench": {
+    "command": [
+      "cmake",
+      "--build",
+      "<verification-firmware>/build/cpu240-bench",
+      "-j",
+      "8"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 19.27
+  },
+  "image-info-bench": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "<verification-firmware>/build/cpu240-bench/backbone.bin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.06
+  },
+  "configure-demo": {
+    "command": [
+      "cmake",
+      "--preset",
+      "demo",
+      "-B",
+      "<verification-firmware>/build/cpu240-demo",
+      "-DSDKCONFIG=<verification-firmware>/build/cpu240-demo/sdkconfig",
+      "-DPython3_EXECUTABLE=<host-venv>/bin/python"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 5.46
+  },
+  "build-demo": {
+    "command": [
+      "cmake",
+      "--build",
+      "<verification-firmware>/build/cpu240-demo",
+      "-j",
+      "8"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 22.08
+  },
+  "image-info-demo": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "<verification-firmware>/build/cpu240-demo/backbone.bin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.07
+  },
+  "demo-check_alert_iram.py": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_alert_iram.py",
+      "<verification-firmware>/build/cpu240-demo/backbone.elf",
+      "--nm",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.07
+  },
+  "demo-check_sampler_iram.py": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_sampler_iram.py",
+      "<verification-firmware>/build/cpu240-demo/backbone.elf",
+      "--nm",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+      "--objdump",
+      "<espressif>/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.08
+  },
+  "configure-usb_echo": {
+    "command": [
+      "cmake",
+      "--preset",
+      "usb_echo",
+      "-B",
+      "<verification-firmware>/build/cpu240-usb_echo",
+      "-DSDKCONFIG=<verification-firmware>/build/cpu240-usb_echo/sdkconfig",
+      "-DPython3_EXECUTABLE=<host-venv>/bin/python"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 5.41
+  },
+  "build-usb_echo": {
+    "command": [
+      "cmake",
+      "--build",
+      "<verification-firmware>/build/cpu240-usb_echo",
+      "-j",
+      "8"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 19.02
+  },
+  "image-info-usb_echo": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image_info",
+      "<verification-firmware>/build/cpu240-usb_echo/backbone.bin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.06
+  },
+  "sim-config": {
+    "command": [
+      "cmake",
+      "--preset",
+      "sim"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.88
+  },
+  "sim-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/sim"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.04
+  },
+  "sim-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/sim",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 410.37
+  },
+  "asan-config": {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/asan-clt21"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.76
+  },
+  "asan-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/asan-clt21"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.04
+  },
+  "asan-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-clt21",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 533.08
+  },
+  "native-config": {
+    "command": [
+      "cmake",
+      "--preset",
+      "twin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.85
+  },
+  "native-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/twin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.04
+  },
+  "native-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/twin",
+      "-R",
+      "_threads$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 201.63
+  },
+  "asan-native-config": {
+    "command": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/asan-native-clt21"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.78
+  },
+  "asan-native-build": {
+    "command": [
+      "cmake",
+      "--build",
+      "build/asan-native-clt21"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.04
+  },
+  "asan-native-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-native-clt21",
+      "-R",
+      "_threads$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 8,
+    "expected_exit": 0,
+    "seconds": 186.05
+  },
+  "asan-native-repeat-targeted": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-native-clt21",
+      "-R",
+      "^(can_tunnel_threads|can_capture_i2c_(missing_digital|delayed_digital|abort_digital)_threads)$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 87.52
+  },
+  "asan-native-repeat-full": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/asan-native-clt21",
+      "-R",
+      "_threads$",
+      "--no-tests=error",
+      "--output-on-failure"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 202.71
+  },
+  "image-transfer-sim": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_firmware_artifact.py",
+      "build/sim/test/firmware_image_artifact",
+      "build/cpu240-board/backbone.bin",
+      "--validate-image",
+      "--output",
+      "<private-evidence>/image-transfer-sim.json"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.35
+  },
+  "image-transfer-asan-clt21": {
+    "command": [
+      "<espressif>/python_env/idf5.5_py3.15_env/bin/python",
+      "tools/check_firmware_artifact.py",
+      "build/asan-clt21/test/firmware_image_artifact",
+      "build/cpu240-board/backbone.bin",
+      "--validate-image",
+      "--output",
+      "<private-evidence>/image-transfer-asan-clt21.json"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.35
+  }
+}

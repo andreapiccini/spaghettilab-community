@@ -135,6 +135,8 @@ controllo del runtime prima di lunghe prove. Su questo Mac è verificato CLT21
 con SDK macOS 26.5; i percorsi sono locali, non requisiti per tutte le macchine.
 Non disabilitare sanitizzatori per aggirare un runtime difettoso.
 
+Il candidato DEC-CPU-240-20261216, approvato dall’utente il16 dicembre2026, è conservato nel ramo `firmware/cpu240-validation`: software/build superati, continuità USB600s fallita. Main mantiene la baseline CPU160MHz; non promuovere il candidato finché il nuovo collaudo non passa. Solo nel ramo candidato il controllo CMake richiede240MHz e rifiuta una vecchia sdkconfig160MHz: per ripetere quel confronto crea directory nuove e conserva le configurazioni personali. [Esiti, hash e ripresa](tools/CPU240_2026-12-16.md), [piano USB distinto non approvato](docs/architecture/PROPOSED_USB_CONNECTION.md). Nessuna nuova modifica di risorse o latenza USB autorizzata dalla sola conferma del clock.
+
 ESP-IDF: versione verificata e CI 5.5.4 (backend ammette 5.5.x). Attiva l'SDK,
 installa nel suo Python le stesse dipendenze, poi:
 

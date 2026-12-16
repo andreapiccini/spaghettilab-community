@@ -135,4 +135,4 @@ Per qualsiasi cambiamento che risolva questi punti con impatto architetturale,
 presenta prima il piano e attendi conferma. Nessuna riscrittura è autorizzata
 da questa documentazione.
 
-Per OPEN-10 vedere la [proposta CPU240MHz](PROPOSED_CPU_CLOCK.md), NON APPROVATA e NON IMPLEMENTATA. Il sorgente corrente rimane160MHz; nessun esito CI autorizza questa nuova scelta di budget.
+Per OPEN-10 vedere il [piano CPU240MHz](PROPOSED_CPU_CLOCK.md), approvato il16 dicembre2026. Candidato nel ramo firmware/cpu240-validation: software/build passano, ma il collaudo600s fallisce dopo256s. Non promosso a main; scheda ripristinata a usb_echo160MHz verificata. OPEN-11: disconnessione USB transitoria invalida Flow. [Report completo](../../tools/CPU240_2026-12-16.md) e [piano USB distinto non approvato](PROPOSED_USB_CONNECTION.md). Nessuna nuova risorsa o protezione cambiata.

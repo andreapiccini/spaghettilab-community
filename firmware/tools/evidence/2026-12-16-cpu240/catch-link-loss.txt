@@ -1,0 +1,19 @@
+0x40000400 in ?? ()
+Hardware assisted breakpoint 1 at 0x42016330: file <verification-firmware>/middleware/flow_channel/flow_channel.c, line 44.
+[Switching to Thread 1070501436]
+
+Thread 8 "comm" hit Breakpoint 1, set_link (value=0 '\000') at <verification-firmware>/middleware/flow_channel/flow_channel.c:44
+44	{
+#0  set_link (value=0 '\000') at <verification-firmware>/middleware/flow_channel/flow_channel.c:44
+#1  0x420163f4 in reset_session () at <verification-firmware>/middleware/flow_channel/flow_channel.c:60
+#2  0x4201727d in flow_channel_on_usb (event=0x3fce0840) at <verification-firmware>/middleware/flow_channel/flow_channel.c:376
+#3  0x4200e9b1 in round_comm () at <verification-firmware>/app/entry/contexts.c:182
+#4  0x4200ea1a in context_comm () at <verification-firmware>/app/entry/contexts.c:263
+#5  0x420f8126 in context_task (arg=0x4200ea14 <context_comm>) at <verification-firmware>/platform/esp32s3/hal_platform_services_esp32s3.c:39
+#6  0x403854b8 in vPortTaskWrapper (pxCode=0x420f8120 <context_task>, pvParameters=0x4200ea14 <context_comm>) at <esp-idf>/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:139
+$1 = 1 '\001'
+$2 = 61307855
+$3 = 62136
+$4 = true
+$5 = 3
+$6 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 62170503, max = 50000}, {registered = 1 '\001', last = 62169787, max = 500000}, {registered = 1 '\001', last = 62165390, max = 2000000}, {registered = 1 '\001', last = 62168515, max = 2000000}, {registered = 1 '\001', last = 62149766, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}

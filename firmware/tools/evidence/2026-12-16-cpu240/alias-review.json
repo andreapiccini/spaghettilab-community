@@ -1,0 +1,11 @@
+{
+  "initial_comparison_stopped_before_compile": true,
+  "review": "Only CPU frequency and deprecated aliases of the same SDK choice differ; no other resolved config change",
+  "sdk_rename_sha256": "0116ab420f302f10379d15564c7ffcddcfe4494d183df25c3fd4201a6fbb91a8",
+  "aliases": {
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ": "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ",
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_160": "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160",
+    "CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240": "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240"
+  },
+  "resume": "Reuse confirmed successful fresh board configure; no re-execution of cached160 negative control; other profile directories remain fresh"
+}

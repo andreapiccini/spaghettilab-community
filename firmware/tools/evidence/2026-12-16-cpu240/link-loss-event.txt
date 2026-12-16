@@ -1,0 +1,14 @@
+set_link (value=0 '\000') at <verification-firmware>/middleware/flow_channel/flow_channel.c:44
+44	{
+Thread 8 has target name 'comm'
+Thread 8 has extra info 'Name: comm, State: Running @CPU0'
+#0  set_link (value=0 '\000') at <verification-firmware>/middleware/flow_channel/flow_channel.c:44
+#1  0x420163f4 in reset_session () at <verification-firmware>/middleware/flow_channel/flow_channel.c:60
+#2  0x4201727d in flow_channel_on_usb (event=0x3fce0840) at <verification-firmware>/middleware/flow_channel/flow_channel.c:376
+#3  0x4200e9b1 in round_comm () at <verification-firmware>/app/entry/contexts.c:182
+#4  0x4200ea1a in context_comm () at <verification-firmware>/app/entry/contexts.c:263
+#2  0x4201727d in flow_channel_on_usb (event=0x3fce0840) at <verification-firmware>/middleware/flow_channel/flow_channel.c:376
+376	        if(flow_channel_active_channel()==CHANNEL_USB)reset_session();
+$1 = {kind = 2 '\002', len = 0 '\000', data = '\000' <repeats 63 times>}
+$2 = 61307855
+$3 = 62136

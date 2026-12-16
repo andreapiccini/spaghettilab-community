@@ -1,0 +1,178 @@
+{
+  "scope": "Post-failure halted read-only snapshot; not a successful600s test or worst-case load certificate",
+  "tasks": [
+    {
+      "tcb": "0x3fcd8284",
+      "name": "ipc0",
+      "priority": 1,
+      "core": 0,
+      "runtime_us": 35045,
+      "stack_dump_bytes": 1265,
+      "stack_unused_prefix_bytes": 384,
+      "stack_dump_sha256": "029ea6461d882e1fc0ce969bbc3da46960243383b11950ca216607a35c5d8b3e"
+    },
+    {
+      "tcb": "0x3fcd88ec",
+      "name": "ipc1",
+      "priority": 24,
+      "core": 1,
+      "runtime_us": 40580,
+      "stack_dump_bytes": 1273,
+      "stack_unused_prefix_bytes": 536,
+      "stack_dump_sha256": "f996375f854cb0ad377b862ae7988b1f4386221de403e6fc38a5b80e98a43c0f"
+    },
+    {
+      "tcb": "0x3fcd9a54",
+      "name": "esp_timer",
+      "priority": 22,
+      "core": 0,
+      "runtime_us": 12922443,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 3296,
+      "stack_dump_sha256": "e4b0d194b74a983489fdde0c887257a5eb9ce0b59b92c781670101668708a01f"
+    },
+    {
+      "tcb": "0x3fcdb4a4",
+      "name": "IDLE0",
+      "priority": 0,
+      "core": 0,
+      "runtime_us": 1822458,
+      "stack_dump_bytes": 1521,
+      "stack_unused_prefix_bytes": 768,
+      "stack_dump_sha256": "a5b94be82f2f189e3880415cce4227501e576131b19bd59154c6d7a66548ad41"
+    },
+    {
+      "tcb": "0x3fcdbc0c",
+      "name": "IDLE1",
+      "priority": 0,
+      "core": 1,
+      "runtime_us": 168927182,
+      "stack_dump_bytes": 1529,
+      "stack_unused_prefix_bytes": 808,
+      "stack_dump_sha256": "2bbdec837bbbed00f486c1e9c1ea3c65adeec4ecce1abf284aee2a4d24a41289"
+    },
+    {
+      "tcb": "0x3fce5e44",
+      "name": "bus_i2c0",
+      "priority": 4,
+      "core": 0,
+      "runtime_us": 120871381,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 1904,
+      "stack_dump_sha256": "f8239b335c70d1648121613d8c5bbc39c637d2acfbb9343789b24812e6ebd635"
+    },
+    {
+      "tcb": "0x3fce72bc",
+      "name": "rows",
+      "priority": 4,
+      "core": 0,
+      "runtime_us": 14753,
+      "stack_dump_bytes": 4089,
+      "stack_unused_prefix_bytes": 3048,
+      "stack_dump_sha256": "c8f9f2fc089f5f78279aa85d8d34de3776bdc3595e912acf95b77b1fdbfbfe7b"
+    },
+    {
+      "tcb": "0x3fce85a4",
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 9517770,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 2992,
+      "stack_dump_sha256": "a075d0010f911428b69535b9f4a9e3ef93d47ab8b8ff234a5c074bd98f4432e5"
+    },
+    {
+      "tcb": "0x3fce8cd8",
+      "name": "safety",
+      "priority": 5,
+      "core": 0,
+      "runtime_us": 112280831,
+      "stack_dump_bytes": 8185,
+      "stack_unused_prefix_bytes": 6392,
+      "stack_dump_sha256": "b1ef4bdefe8f2d9b99b97ba649f9e48ff6dd1928ba1b45a16d778b35dcc796b6"
+    },
+    {
+      "tcb": "0x3fce8e3c",
+      "name": "comm",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 22151699,
+      "stack_dump_bytes": 8181,
+      "stack_unused_prefix_bytes": 3284,
+      "stack_dump_sha256": "ec81533f6d648e59dbd5720ae77cfcfbc99f85228536ce9b677ab98b951a4b54"
+    },
+    {
+      "tcb": "0x3fce8fa0",
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 51999900,
+      "stack_dump_bytes": 8177,
+      "stack_unused_prefix_bytes": 6224,
+      "stack_dump_sha256": "04eb30f3b6431f876a2dfb06ffcb00ffee3cab183a5639b6c61983559f491a0f"
+    },
+    {
+      "tcb": "0x3fce9104",
+      "name": "system",
+      "priority": 2,
+      "core": 0,
+      "runtime_us": 2566109,
+      "stack_dump_bytes": 8189,
+      "stack_unused_prefix_bytes": 6284,
+      "stack_dump_sha256": "0a1b76b77c46ac8817b5c92c3417e128d0425293ada5934fad23b28c9700624f"
+    },
+    {
+      "tcb": "0x3fce9268",
+      "name": "runtime",
+      "priority": 1,
+      "core": 1,
+      "runtime_us": 167963645,
+      "stack_dump_bytes": 16377,
+      "stack_unused_prefix_bytes": 14456,
+      "stack_dump_sha256": "81fecddf3a32ffce27816a5a952a4889727d652de372f16f2ccaa3c4cc6267d6"
+    },
+    {
+      "tcb": "0x3fce93cc",
+      "name": "hal_led",
+      "priority": 2,
+      "core": 0,
+      "runtime_us": 946855,
+      "stack_dump_bytes": 3069,
+      "stack_unused_prefix_bytes": 1932,
+      "stack_dump_sha256": "b4be2b63f06ae82d5808a084a1707959cebeb2304d94b967acdd433544b9c3e7"
+    },
+    {
+      "tcb": "0x3fceea28",
+      "name": "usb",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 1589164,
+      "stack_dump_bytes": 4093,
+      "stack_unused_prefix_bytes": 3052,
+      "stack_dump_sha256": "5af51525ba8099992a7c1d1ce6710253e2c0de55ac40f4902b2696c0fedd9e62"
+    }
+  ],
+  "psram_heap_snapshot_valid": false,
+  "psram_note": "Debugger header read returned zero pool size; treat as unavailable, not proof of zero free memory",
+  "rtos_counters_include_isr_time": true,
+  "worst_feed_gap_measured": false,
+  "core_accounting": {
+    "0": {
+      "runtime_us": 336718408,
+      "idle_percent": 0.5412409766441993
+    },
+    "1": {
+      "runtime_us": 336931407,
+      "idle_percent": 50.136965118244376
+    }
+  },
+  "cpu_load_reported_range": [
+    0.0,
+    76.0
+  ],
+  "internal_8bit_free_bytes_snapshot": 23699,
+  "largest_internal_8bit_block_snapshot": 7780,
+  "largest_non_rtc_internal_8bit_block_snapshot": 7440,
+  "last_successful_sample_seconds": 256.134835,
+  "max_observed_ping_gap_seconds": 1.0381934170145541
+}
