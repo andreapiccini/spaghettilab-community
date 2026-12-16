@@ -1,0 +1,384 @@
+{
+  "source_commit": "fa8b1b99b96375fa959e9d8fa15b82cd517c6d36",
+  "production_image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
+  "scope": "Diagnostic inactive-slot transfer only; FirmwareEnd never sent; no image selection",
+  "chunks_acknowledged": 7,
+  "timed_out_index": 7,
+  "duration_seconds": 19.81380587501917,
+  "error": "TimeoutError('firmware_chunk: no reply; board state must be checked before retrying')",
+  "watchdog_log": [
+    "Task watchdog got triggered",
+    "system (CPU 0)",
+    "CPU 0: can",
+    "CPU 1: IDLE1",
+    "Aborting."
+  ],
+  "reset_observed_while_same_port_open": "RTC_SW_CPU_RST",
+  "events": [
+    {
+      "s": 2.0150137919699773,
+      "direction": "tx",
+      "body": "hello",
+      "request_id": 3162972463,
+      "index": null
+    },
+    {
+      "s": 2.061009958968498,
+      "direction": "rx",
+      "body": "info",
+      "request_id": 3162972463
+    },
+    {
+      "s": 2.061295291990973,
+      "direction": "tx",
+      "body": "status",
+      "request_id": 3162972464,
+      "index": null
+    },
+    {
+      "s": 2.0948421669891104,
+      "direction": "rx",
+      "body": "status",
+      "request_id": 3162972464
+    },
+    {
+      "s": 2.09523870900739,
+      "direction": "tx",
+      "body": "read_black_box",
+      "request_id": 3162972465,
+      "index": null
+    },
+    {
+      "s": 2.123106250015553,
+      "direction": "rx",
+      "body": "black_box",
+      "request_id": 3162972465
+    },
+    {
+      "s": 2.1264054590137675,
+      "direction": "tx",
+      "body": "firmware_begin",
+      "request_id": 3162972466,
+      "index": null
+    },
+    {
+      "s": 2.2028567499946803,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 2.3029381670057774,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 3.0220703749801032,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972467,
+      "index": null
+    },
+    {
+      "s": 3.0515187499695458,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972467
+    },
+    {
+      "s": 4.027610125020146,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972468,
+      "index": null
+    },
+    {
+      "s": 4.056378334003966,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972468
+    },
+    {
+      "s": 4.300114833982661,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 5.032212792022619,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972469,
+      "index": null
+    },
+    {
+      "s": 5.069970374985132,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972469
+    },
+    {
+      "s": 6.033296292007435,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972470,
+      "index": null
+    },
+    {
+      "s": 6.071069709025323,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972470
+    },
+    {
+      "s": 7.041864334023558,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972471,
+      "index": null
+    },
+    {
+      "s": 7.0785175419878215,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972471
+    },
+    {
+      "s": 7.50624716700986,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 8.054481541970745,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972472,
+      "index": null
+    },
+    {
+      "s": 8.081829833972733,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972472
+    },
+    {
+      "s": 8.514966333983466,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 9.066510709002614,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972473,
+      "index": null
+    },
+    {
+      "s": 9.106061375001445,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972473
+    },
+    {
+      "s": 10.073104041977786,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972474,
+      "index": null
+    },
+    {
+      "s": 10.097952249983791,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972474
+    },
+    {
+      "s": 10.519709374988452,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 10.955463625025004,
+      "direction": "rx",
+      "body": "result",
+      "request_id": 3162972466
+    },
+    {
+      "s": 10.955851499980781,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972475,
+      "index": 0
+    },
+    {
+      "s": 11.067847999976948,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972475,
+      "next_index": 1
+    },
+    {
+      "s": 11.068212000012863,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972476,
+      "index": 1
+    },
+    {
+      "s": 11.083574416988995,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972477,
+      "index": null
+    },
+    {
+      "s": 11.176549999974668,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972476,
+      "next_index": 2
+    },
+    {
+      "s": 11.177071499987505,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972478,
+      "index": 2
+    },
+    {
+      "s": 11.19766308402177,
+      "direction": "rx",
+      "body": "pong",
+      "request_id": 3162972477
+    },
+    {
+      "s": 11.297771500016097,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972478,
+      "next_index": 3
+    },
+    {
+      "s": 11.298229124979116,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972479,
+      "index": 3
+    },
+    {
+      "s": 11.405922291975003,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972479,
+      "next_index": 4
+    },
+    {
+      "s": 11.40630966698518,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972480,
+      "index": 4
+    },
+    {
+      "s": 11.518079834000673,
+      "direction": "rx",
+      "body": "log",
+      "request_id": 0
+    },
+    {
+      "s": 11.554948291974142,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972480,
+      "next_index": 5
+    },
+    {
+      "s": 11.556226874992717,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972481,
+      "index": 5
+    },
+    {
+      "s": 11.671868000004906,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972481,
+      "next_index": 6
+    },
+    {
+      "s": 11.672218292020261,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972482,
+      "index": 6
+    },
+    {
+      "s": 11.784921250015032,
+      "direction": "rx",
+      "body": "ack",
+      "request_id": 3162972482,
+      "next_index": 7
+    },
+    {
+      "s": 11.785431666998193,
+      "direction": "tx",
+      "body": "firmware_chunk",
+      "request_id": 3162972483,
+      "index": 7
+    },
+    {
+      "s": 12.086010249971878,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972484,
+      "index": null
+    },
+    {
+      "s": 13.088493624993134,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972485,
+      "index": null
+    },
+    {
+      "s": 13.236838417011313,
+      "direction": "rx",
+      "body": "error",
+      "request_id": 3162972485,
+      "error_code": 2817
+    },
+    {
+      "s": 14.091559791995678,
+      "direction": "tx",
+      "body": "ping",
+      "request_id": 3162972486,
+      "index": null
+    },
+    {
+      "s": 14.114447959000245,
+      "direction": "rx",
+      "body": "error",
+      "request_id": 3162972486,
+      "error_code": 2817
+    }
+  ],
+  "before_blackbox": {
+    "generation": 512,
+    "boot_count": 544,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 11,
+    "data_sha256": "b35872cd7481a4b745d4b72b63e2b366f7cfe4adb0cda0013097f3cc366c7301"
+  },
+  "image_selected": false,
+  "root_cause": "Not yet established; current-task name in watchdog report is not an exclusive CPU profile or proof CAN caused the stall",
+  "raw_usb_flash_and_blackbox_private": true
+}

@@ -1,0 +1,23 @@
+{
+  "commit": "fa8b1b99b96375fa959e9d8fa15b82cd517c6d36",
+  "run_id": 49862227835,
+  "url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/49862227835",
+  "conclusion": "success",
+  "board": {
+    "job_id": 153649833807,
+    "conclusion": "success",
+    "image_sha256": "be1d3ff2be3f3ba4866f2a10955798ad1c19160ed18dc08fa01c9e474b903b2f",
+    "simulated_transfer_cases": 3,
+    "physical_boot_proven": false
+  },
+  "sim": {
+    "job_id": 153649834314,
+    "cooperative_passed": 150,
+    "cooperative_seconds": 595.08,
+    "native_passed": 38,
+    "native_seconds": 200.55,
+    "demo_passed": 1,
+    "demo_seconds": 0.85
+  },
+  "source": "GitHub workflow status, jobs and decoded completed-job logs inspected in this session"
+}

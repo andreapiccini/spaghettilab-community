@@ -1,0 +1,35 @@
+[
+  {
+    "name": "healthy-a",
+    "version": "0.1.0",
+    "startup_stalls": false,
+    "image_bytes": 1438608,
+    "image_sha256": "83c6deecdab16d11309b217a04f4bec5b93dd1a4edb4d4f4965e72d88850e405",
+    "elf_sha256": "0a8a2d7059adf8068ff17a3bde4c266bb34733e1d0bb7b55356ac357d1520850",
+    "physical_run_performed": false,
+    "cpu_mhz": 240,
+    "antirollback": false
+  },
+  {
+    "name": "healthy-b",
+    "version": "0.1.1",
+    "startup_stalls": false,
+    "image_bytes": 1438608,
+    "image_sha256": "ea2f49044f3131414cd372a24507fba91fd77346e2803c9b762dd6c6b16db8fd",
+    "elf_sha256": "57cc95e2951a5dbfa5f363e404d7a8832409a7ef76923da6f3159ca22ff109ba",
+    "physical_run_performed": false,
+    "cpu_mhz": 240,
+    "antirollback": false
+  },
+  {
+    "name": "startup-stalled",
+    "version": "0.1.2",
+    "startup_stalls": true,
+    "image_bytes": 231936,
+    "image_sha256": "023350fec7f981b9f05b5a299781be9ec44b7c46225de032104c2ba94ba45973",
+    "elf_sha256": "07981fc75e79078dcabdf0ab4dddff931c5fe94622bc817258063cbc41331ee6",
+    "physical_run_performed": false,
+    "cpu_mhz": 240,
+    "antirollback": false
+  }
+]

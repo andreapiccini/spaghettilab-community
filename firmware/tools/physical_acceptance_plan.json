@@ -1501,5 +1501,17 @@
       "image_sha256": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
       "scope": "Historical checkpoint before USB30 qualification; not a new verification"
     }
-  ]
+  ],
+  "ota_board_followup_2026_12_16": {
+    "status": "physical_firmware_transfer_failed_system_task_watchdog",
+    "source_commit": "fa8b1b99b96375fa959e9d8fa15b82cd517c6d36",
+    "report": "tools/OTA_BOARD_2026-12-16.md",
+    "chunks_acknowledged": 7,
+    "timed_out_chunk_index": 7,
+    "firmware_end_sent": false,
+    "negative_rollback_test_executed": false,
+    "production_code_changed": false,
+    "original_rows_closed": 0,
+    "cause_not_yet_established": true
+  }
 }

@@ -19,6 +19,8 @@ Un push da solo non chiude la CI: servono gli esiti e tutti i criteri richiesti.
 
 Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,60s senza Flow, USB10KiB e riavvio fisico superati. CTX-01/2 non soddisfatto: CPU70–76%, requisito sotto5%. Nessuna nuova riga originale chiusa; HAL-08/1 revalidata. [Prove e ripresa](../../tools/USB_LINK_2026-12-16.md).
 
+Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md).
+
 ## Riepilogo
 
 La prova USB HAL-08/1 è successiva alla campagna software: vedere
