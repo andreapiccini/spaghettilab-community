@@ -21,6 +21,12 @@
 #include "error_codes.h"
 #include "uavcan/node/GetInfo_1_0.h"
 #include "capture_fixture_sbp.h"
+/* PC fixture only: use the existing divisor range to tolerate OS preemption.
+ * Firmware clocks, all D# thresholds and intentional Safety gaps stay intact.
+ * The old fixture used divisor4 with host delays; preserve those wire/poll
+ * intervals in firmware time while using divisor16. Never change target time. */
+#define FIXTURE_CLOCK_DIVISOR 16u
+#define PREVIOUS_CLOCK_DIVISOR 4u
 #define PEER_UID UINT64_C(0x9988776655443322)
 static sbb_Frame tx,decoded,usb_frame;
 static uint8_t node,peer,mode,failed,hb_tid,request_tid,capture_tid,session,rows_seen,receipt,samples_done;
@@ -41,7 +47,12 @@ static void observe_monitor_fault(uint8_t local,const Event *event)
  atomic_store(&monitor_fault_status,status);atomic_store(&monitor_fault_seen,1);
 }
 static struct {uint8_t bytes[604],tid,toggle;unsigned len;} transfers[2];
-static void delay_us(unsigned us) {struct timespec t={0,(long)us*1000};nanosleep(&t,NULL);}
+static void delay_us(unsigned us)
+{
+ uint64_t host=(uint64_t)us*FIXTURE_CLOCK_DIVISOR/PREVIOUS_CLOCK_DIVISOR;
+ struct timespec t={(time_t)(host/1000000u),(long)(host%1000000u)*1000};
+ nanosleep(&t,NULL);
+}
 static void fail_at(unsigned line) {fprintf(stderr,"CAN tunnel native failure at %u: role=%u id=%u result=%u samples=%u chunks=%u receipt=%u\n",line,mode,wanted,result_seen,sample_count,sample_index,receipt);fprintf(stderr,"Maximum HAL engine host sleep: %llu firmware us; monitor fault seen=%u age=%u status=0x%04x\n",(unsigned long long)sim_max_engine_sleep_us(),atomic_load(&monitor_fault_seen),atomic_load(&monitor_fault_age),atomic_load(&monitor_fault_status));
  Intervention history[16];uint8_t count=0;
  if(sim_context_created(CONTEXT_SAFETY)&&safety_supervisor_history(history,16,&count)==ERR_OK)
@@ -174,7 +185,7 @@ static int wait_flag(uint8_t *flag,uint32_t timeout)
 }
 static int prepare(uint8_t role)
 {
- sim_reset();fault_injected=0;capture_error=ERR_OK;fault_probe_queue=NULL;atomic_store(&monitor_fault_seen,0);atomic_store(&monitor_fault_age,0);atomic_store(&monitor_fault_status,0);if(sim_set_clock_divisor(4)!=ERR_OK)return 0;mode=role;failed=hb_tid=request_tid=session=rows_seen=receipt=samples_done=0;used=ids=wanted=result_seen=sample_count=sample_index=capture_id=peer_resets=acks=0;
+ sim_reset();fault_injected=0;capture_error=ERR_OK;fault_probe_queue=NULL;atomic_store(&monitor_fault_seen,0);atomic_store(&monitor_fault_age,0);atomic_store(&monitor_fault_status,0);if(sim_set_clock_divisor(FIXTURE_CLOCK_DIVISOR)!=ERR_OK)return 0;mode=role;failed=hb_tid=request_tid=session=rows_seen=receipt=samples_done=0;used=ids=wanted=result_seen=sample_count=sample_index=capture_id=peer_resets=acks=0;
  capture_tid=255;heartbeat_at=ping_at=result_at=samples_at=0;memset(transfers,0,sizeof transfers);sim_set_big_memory_limit(2u*1024u*1024u);
  static uint8_t power[16];memset(power,0,sizeof power);power[4]=0x0a;power[5]=0x50;power[8]=6;power[9]=0x40;
  sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power,sizeof power);sim_add_backbone_expanders();
@@ -276,16 +287,16 @@ static uint64_t host_time_us(void)
 static int clock_contract(void)
 {
  sim_reset();
- if(sim_set_clock_divisor(0)!=HAL_INVALID_PARAM||sim_set_clock_divisor(17)!=HAL_INVALID_PARAM||sim_set_clock_divisor(4)!=ERR_OK)return 0;
+ if(sim_set_clock_divisor(0)!=HAL_INVALID_PARAM||sim_set_clock_divisor(17)!=HAL_INVALID_PARAM||sim_set_clock_divisor(FIXTURE_CLOCK_DIVISOR)!=ERR_OK)return 0;
  uint64_t host=host_time_us(),firmware=hal_time_us();sim_advance_us(20000);
  uint64_t elapsed=hal_time_us()-firmware,wall=host_time_us()-host;
- if(elapsed<20000||wall<80000||wall+16<elapsed*4)return 0;
+ if(elapsed<20000||wall<20000u*FIXTURE_CLOCK_DIVISOR||wall+16<elapsed*FIXTURE_CLOCK_DIVISOR)return 0;
  HalQueue *queue=NULL;if(hal_queue_create(2,sizeof(HalCompletion),&queue)!=ERR_OK)return 0;
  if(sim_set_clock_divisor(2)!=HAL_BUSY)return 0;
  HalCompletion event;host=host_time_us();firmware=hal_time_us();
  if(hal_queue_receive(queue,&event,20000)!=HAL_TIMEOUT)return 0;
  elapsed=hal_time_us()-firmware;wall=host_time_us()-host;
- if(elapsed<20000||wall<80000||wall+16<elapsed*4)return 0;
+ if(elapsed<20000||wall<20000u*FIXTURE_CLOCK_DIVISOR||wall+16<elapsed*FIXTURE_CLOCK_DIVISOR)return 0;
  firmware=hal_time_us();if(hal_timer_start(20000,queue)!=ERR_OK)return 0;
  if(hal_queue_receive(queue,&event,100000)!=ERR_OK||event.operation_id!=HAL_OPERATION_TIMER||hal_time_us()-firmware<20000)return 0;
  sim_reset();host=host_time_us();firmware=hal_time_us();sim_advance_us(20000);
@@ -308,5 +319,5 @@ int main(int argc,char **argv)
  if(argc!=1)return 4;
  if(!proxy()){fprintf(stderr,"Native Flow proxy phase failed\n");sim_reset();return 1;}
  if(!endpoint()){fprintf(stderr,"Native Flow endpoint phase failed\n");sim_reset();return 2;}
- sim_reset();puts("Five-context CAN Flow proxy, deferred result, USB receipt and four-second firmware capture passed in 2 MiB PSRAM (host clock / 4)");return 0;
+ sim_reset();puts("Five-context CAN Flow proxy, deferred result, USB receipt and four-second firmware capture passed in 2 MiB PSRAM (host clock / 16)");return 0;
 }

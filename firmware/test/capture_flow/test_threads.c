@@ -11,11 +11,14 @@
 #include "hal_sampler.h"
 #include "sim_control.h"
 #include "error_codes.h"
+/* Only this PC fixture is dilated. Fixed GPIO stimulus delays use firmware
+ * time; keep sample counts, pre-trigger and all production deadlines intact. */
+#define FIXTURE_CLOCK_DIVISOR 16u
 static sbb_Frame tx,rx;
 static uint8_t bytes[8192];static unsigned length;
 static uint32_t ids,wanted,got_result,error;
 static uint8_t info,complete,prepared;static uint16_t values[64];static unsigned total;
-static void delay_us(unsigned us) {struct timespec t={0,(long)us*1000};nanosleep(&t,NULL);}
+static void delay_us(unsigned us) {sim_advance_us(us);}
 static int receive(void)
 {
     length+=sim_usb_take(bytes+length,sizeof bytes-length);unsigned at=0;
@@ -74,7 +77,7 @@ static int fail(int stage)
 }
 int main(void)
 {
-    sim_reset();uint8_t power[16]={0};power[4]=0x0a;power[5]=0x50;power[8]=6;power[9]=0x40;
+    sim_reset();if(sim_set_clock_divisor(FIXTURE_CLOCK_DIVISOR)!=ERR_OK)return 20;uint8_t power[16]={0};power[4]=0x0a;power[5]=0x50;power[8]=6;power[9]=0x40;
     sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power,sizeof power);sim_add_backbone_expanders();firmware_start_package(capture_fixture_sbp,sizeof capture_fixture_sbp);
     if(!hello())return fail(1);
     /* Observe Runtime readiness through Flow; no cross-thread row table read. */
