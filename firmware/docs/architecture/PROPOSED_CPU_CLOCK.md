@@ -1,6 +1,6 @@
 # Proposta DEC-CPU-240-20261216 — margine di esecuzione sul core0
 
-**Stato: APPROVATA il16 dicembre2026; candidato implementato e verificato in software/build, collaudo fisico NON superato. Conservato nel ramo firmware/cpu240-validation, non promosso a main.**
+**Stato: APPROVATA il16 dicembre2026; candidato implementato, verifiche locali/build superate con ripetizioni, CI candidato NON superata37/38 nativi e collaudo fisico NON superato. Conservato nel ramo firmware/cpu240-validation, non promosso a main.**
 Conferma esplicita dell’utente: «si procedi con i 240MHz e i test scheda».
 Il perimetro è il solo budget CPU nominale a240MHz con i controlli e il rollback
 sotto; nessun’altra modifica a scheduling, risorse o protezioni è autorizzata.

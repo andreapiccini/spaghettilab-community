@@ -41,6 +41,10 @@
       "sha256": "72609d3d6e5db401affaca617421db482250c68b48e26bbc161c8bcc8cfa2269",
       "bytes": 108386
     },
+    "published-ci.json": {
+      "sha256": "8ba66f8fe0be86a9aa468587eda0e595edc832143ddcbad185bd739d9e1974f2",
+      "bytes": 1474
+    },
     "final-echo.json": {
       "sha256": "fd6c6cbf5ae833925c88db0e0ff9dc56802bf55a4c94159c51c0eef71cffecb1",
       "bytes": 566
@@ -132,6 +136,10 @@
     "reject-cached160.txt": {
       "sha256": "19faa988da83590419bb078c97df440aabadee103d7e7a75194fb4efa15a0ec8",
       "bytes": 4298
+    },
+    "candidate-ci-failure.txt": {
+      "sha256": "5e951183232e24fcaf825c9ed64e79dec3abbfa4b756923fe1d6e0250db3b632",
+      "bytes": 974
     }
   }
 }

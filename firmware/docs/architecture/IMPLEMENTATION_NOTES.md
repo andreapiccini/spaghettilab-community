@@ -159,3 +159,7 @@ Il16 dicembre2026 l’utente conferma esplicitamente «si procedi con i 240MHz e
 ### Esito DEC-CPU-240 e OPEN-11 — continuità USB
 
 Candidato240MHz conservato nel ramo firmware/cpu240-validation, senza promozione a main: software/build passano, sessione600s fallita dopo256s con COM_INVALID_MESSAGE. Diagnosi distinta intercetta USB_DISCONNECTED transitorio; nessuna nuova patch. CPU0 idle circa0.54% nello snapshot; requisito CTX-01/2 sotto5% non soddisfatto. Il tratto senza watchdog non chiude OPEN-10 o i criteri comuni. [Esiti/limiti/rollback eseguito](../../tools/CPU240_2026-12-16.md). Scheda riconsegnata usb_echo160MHz,10240B identici. [DEC-USB-LINK-20261216](PROPOSED_USB_CONNECTION.md) resta NON APPROVATA/NON IMPLEMENTATA: richiede consenso distinto prima di modificare la latenza del distacco.
+
+### Follow-up CI candidato CPU240
+
+Run49840177809 fallita:149/149 cooperativi,37/38 nativi; can_capture_i2c_delayed_digital_threads interviene con Safety0x0301 a3031µs di età monitor. Board e immagine passano, demo saltata; nessun retry o allargamento di soglie. Run main di riferimentodbee1e8/49840564688 verde149/38/1. Questo non cancella il fallimento candidato, che resta problema aperto separato dalla proposta USB. [Prove](../../tools/evidence/2026-12-16-cpu240/published-ci.json).

@@ -1,0 +1,10 @@
+2026-12-16T16:20:49.4579234Z  7/38 Test  #29: can_capture_i2c_delayed_digital_threads ...***Failed   12.53 sec
+2026-12-16T16:20:49.4582071Z CAN tunnel native failure at 115: role=2 id=0 result=0 samples=0 chunks=0 receipt=0
+2026-12-16T16:20:49.4583133Z Maximum HAL engine host sleep: 665 firmware us; monitor fault seen=1 age=3031 status=0x0301
+2026-12-16T16:20:49.4584115Z Safety intervention: code=0x0301 rows=0x0004 current=100 at=218591
+2026-12-16T16:20:49.4585004Z CAN tunnel native failure at 214: role=2 id=0 result=0 samples=0 chunks=0 receipt=0
+2026-12-16T16:20:49.4586286Z Maximum HAL engine host sleep: 665 firmware us; monitor fault seen=1 age=3031 status=0x0301
+2026-12-16T16:20:49.4587126Z Safety intervention: code=0x0301 rows=0x0004 current=100 at=218591
+2026-12-16T16:22:37.9175241Z 97% tests passed, 1 tests failed out of 38
+2026-12-16T16:22:37.9180113Z The following tests FAILED:
+2026-12-16T16:22:37.9205433Z ##[error]Process completed with exit code 8.

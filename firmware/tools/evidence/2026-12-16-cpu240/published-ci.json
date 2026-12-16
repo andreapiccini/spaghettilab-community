@@ -1,0 +1,37 @@
+{
+  "scope": "Observed hosted CI outcomes; CPU240 not qualified; no retry or limit changes",
+  "candidate": {
+    "commit": "738eb31b3fef026bf7c2c538246bb03aca0108a3",
+    "run": 49840177809,
+    "conclusion": "failure",
+    "board_job": 153571399336,
+    "board_conclusion": "success",
+    "image_sha256": "9b02a35cb6b48d9dd1e821eb928447babfa01daf01d5c6e38db64f39baf74bea",
+    "sim_job": 153571399846,
+    "cooperative_passed": 149,
+    "cooperative_total": 149,
+    "cooperative_seconds": 1069.03,
+    "native_passed": 37,
+    "native_total": 38,
+    "native_seconds": 200.48,
+    "failed_test": "can_capture_i2c_delayed_digital_threads",
+    "failure_monitor_age_us": 3031,
+    "safety_error": "0x0301",
+    "demo": "not executed after native failure",
+    "failure_not_waived": true,
+    "failure_stage": "row-state check before planned fault injection",
+    "downloadable_artifacts": []
+  },
+  "main_reference": {
+    "commit": "dbee1e8d326a9f2362b2fdd6166079aedd341c8c",
+    "run": 49840564688,
+    "conclusion": "success",
+    "board_job": 153572742143,
+    "sim_job": 153572741424,
+    "image_sha256": "edd24e661ef8f7bf82acbd48a3d241b956a21c51273dec33e24bd22ba77fd68b",
+    "cooperative_passed": 149,
+    "native_passed": 38,
+    "demo_passed": 1
+  },
+  "interpretation": "CPU option is ESP-only; native timing failure also occurred in local sanitized suite. Local unchanged repeats and main reference pass do not waive candidate CI failure or prove sole cause."
+}

@@ -1439,6 +1439,13 @@
     "final_echo_bytes": 10240,
     "final_echo_seconds": 0.1600407080259174,
     "candidate_commit": "738eb31b3fef026bf7c2c538246bb03aca0108a3",
-    "candidate_ci_run": 49840177809
+    "candidate_ci_run": 49840177809,
+    "candidate_ci_conclusion": "failure",
+    "candidate_ci_native_passed": 37,
+    "candidate_ci_native_total": 38,
+    "candidate_ci_failed_test": "can_capture_i2c_delayed_digital_threads",
+    "candidate_ci_failure_not_waived": true,
+    "main_reference_ci_run": 49840564688,
+    "main_reference_ci_conclusion": "success"
   }
 }
