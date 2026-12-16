@@ -17,7 +17,7 @@
 #include "decisions.h"
 #include "error_codes.h"
 #include "system_tables.h"
-enum {FW_IDLE,FW_STOP,FW_ERASE,FW_RECEIVE,FW_CAN_RECEIVE,FW_VERIFY,FW_MASTER,FW_REBOOT,FW_RELEASE};
+enum {FW_IDLE,FW_STOP,FW_ERASE,FW_RECEIVE,FW_CAN_RECEIVE,FW_VERIFY,FW_MASTER,FW_FINALIZE,FW_REBOOT,FW_RELEASE};
 static atomic_uint phase,startup_ready,startup_parts;
 static uint8_t boot_notice;
 static FirmwareWriter writer;
@@ -29,6 +29,18 @@ static ErrorCode pending_error;
 static FlowChannel channel;
 static uint64_t restart_at,radio_drained_since;
 static uint8_t committed,release_done,from_can;
+static uint32_t finalize_token;
+static uint64_t finalize_deadline;
+#define FINALIZE_TIMEOUT_US UINT64_C(30000000)
+static ErrorCode start_finalization(void)
+{
+    uint8_t record[FW_PROOF_RECORD_BYTES];
+    ErrorCode err=firmware_proof_encode(&writer,record);
+    if(err==ERR_OK)err=hal_boot_finalize_start(writer.slot,1,FW_PROOF_KEY,
+        record,sizeof record,&finalize_token);
+    if(err==ERR_OK)atomic_store(&phase,FW_FINALIZE);
+    return err;
+}
 static void reply_later(uint32_t id,ErrorCode error)
 {pending_id=id;pending_error=error;}
 static void abort_update(ErrorCode error,uint32_t request_id)
@@ -81,7 +93,7 @@ static void begin(FlowChannel source,const sbb_Frame *request)
     memset(&image,0,sizeof image);image.size=b->total_size;memcpy(image.sha256,b->sha256,32);
     strcpy(image.hardware,b->hardware);strcpy(image.version,b->version);
     epoch=flow_channel_epoch();channel=source;begin_id=request->request_id;end_id=pending_id=0;
-    committed=release_done=0;restart_at=radio_drained_since=0;
+    committed=release_done=0;finalize_token=0;finalize_deadline=0;restart_at=radio_drained_since=0;
     atomic_store(&phase,FW_STOP);
     uint32_t value=1;
     err=internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST,LOG_SOURCE_FIRMWARE_UPDATE,(const uint8_t *)&value,4);
@@ -94,7 +106,7 @@ ErrorCode firmware_update_begin_from_can(const FirmwareManifest *candidate)
     if(strcmp(candidate->hardware,FIRMWARE_HARDWARE))return FW_HARDWARE_MISMATCH;
     ErrorCode err=firmware_writer_prepare(&writer,candidate->size,candidate->sha256);if(err!=ERR_OK)return err;
     image=*candidate;from_can=1;epoch=flow_channel_epoch();begin_id=end_id=pending_id=0;
-    committed=release_done=0;restart_at=radio_drained_since=0;atomic_store(&phase,FW_STOP);
+    committed=release_done=0;finalize_token=0;finalize_deadline=0;restart_at=radio_drained_since=0;atomic_store(&phase,FW_STOP);
     uint32_t value=1;err=internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST,LOG_SOURCE_FIRMWARE_UPDATE,(const uint8_t *)&value,4);
     if(err!=ERR_OK)abort_update(err,0);
     return err;
@@ -117,7 +129,7 @@ static void end(FlowChannel source,const sbb_Frame *request)
     if(atomic_load(&phase)!=FW_RECEIVE||source!=channel||epoch!=flow_channel_epoch()||destination(request->target_board)!=upload_target) {
         (void)flow_channel_reply_result(source,request->request_id,PRG_STATE_NOT_ALLOWED,0);return;
     }
-    end_id=request->request_id;atomic_store(&phase,FW_VERIFY);
+    end_id=request->request_id;finalize_deadline=hal_time_us()+FINALIZE_TIMEOUT_US;atomic_store(&phase,FW_VERIFY);
 }
 void firmware_update_startup_ready(void){atomic_store(&startup_ready,1);}
 void firmware_update_part_ready(PartId part)
@@ -150,6 +162,7 @@ ErrorCode firmware_update_init(void)
 {
     atomic_store(&startup_ready,0);atomic_store(&startup_parts,0);boot_notice=0;
     atomic_store(&phase,FW_IDLE);firmware_writer_cancel(&writer);
+    finalize_token=0;finalize_deadline=0;
     epoch=begin_id=end_id=pending_id=0;committed=release_done=from_can=0;restart_at=radio_drained_since=0;
     memset(&image,0,sizeof image);memset(&upload_plan,0,sizeof upload_plan);upload_target=0;
     uint8_t slot,trial,failed;
@@ -177,11 +190,20 @@ ErrorCode firmware_update_round(void)
     firmware_target_round(healthy);
     unsigned current=atomic_load(&phase);if(current==FW_IDLE)return ERR_OK;
     uint8_t linked=0;ErrorCode err=flow_channel_linked(&linked);
+    /* An admitted SDK job cannot be cancelled. Preserve its lease until a
+     * terminal poll or controlled safety restart; never run generic abort. */
+    if(current==FW_FINALIZE&&health_supervisor_is_stopping())
+        return health_supervisor_force_restart(SYS_WATCHDOG,PART_COMM);
+    if(finalize_deadline&&hal_time_us()>=finalize_deadline&&
+       (current==FW_VERIFY||current==FW_MASTER||current==FW_FINALIZE)) {
+        if(current==FW_FINALIZE)return health_supervisor_force_restart(HAL_TIMEOUT,PART_COMM);
+        abort_update(HAL_TIMEOUT,end_id);current=FW_RELEASE;
+    }
     if(!committed&&health_supervisor_is_stopping()&&current!=FW_RELEASE) {
         abort_update(SYS_WATCHDOG,(current==FW_VERIFY||current==FW_MASTER)?end_id:current==FW_STOP||current==FW_ERASE?begin_id:0);
         current=FW_RELEASE;
     }
-    if(!from_can&&!committed&&(err!=ERR_OK||!linked||epoch!=flow_channel_epoch())) {
+    if(!from_can&&!committed&&current!=FW_FINALIZE&&(err!=ERR_OK||!linked||epoch!=flow_channel_epoch())) {
         pending_id=0;
         if(current==FW_MASTER)firmware_master_disconnect();
         else {if(current!=FW_RELEASE)abort_update(FW_TRANSFER_INTERRUPTED,0);current=FW_RELEASE;}
@@ -192,19 +214,22 @@ ErrorCode firmware_update_round(void)
         else if(err!=HAL_BUSY)abort_update(err,begin_id);
     } else if(current==FW_CAN_RECEIVE) {
         err=firmware_target_file_round(&writer);
-        if(err==ERR_OK)atomic_store(&phase,FW_VERIFY);
+        if(err==ERR_OK){finalize_deadline=hal_time_us()+FINALIZE_TIMEOUT_US;atomic_store(&phase,FW_VERIFY);}
         else if(err!=HAL_BUSY)abort_update(err,0);
         if(err==ERR_OK||err==HAL_BUSY)(void)led_manager_show_mode(BOARD_MODE_UPDATING,(uint8_t)((uint64_t)writer.received*100u/writer.size));
     } else if(current==FW_VERIFY) {
         err=firmware_writer_end(&writer);
         if(err==ERR_OK) {
             if(from_can) {
-                err=firmware_proof_save(&writer);
-                if(err==ERR_OK)err=hal_boot_slot(writer.slot,1);
-                if(err==ERR_OK){committed=1;restart_at=hal_time_us()+100000;atomic_store(&phase,FW_REBOOT);}
+                err=start_finalization();
             } else {
                 err=firmware_master_start(&image,&writer,upload_plan.boards,upload_plan.count);
-                if(err==ERR_OK)atomic_store(&phase,FW_MASTER);
+                if(err==ERR_OK){
+                    atomic_store(&phase,FW_MASTER);
+                    /* Remote transfer retains its existing 15min budget. A
+                     * later local finalization receives its own 30s window. */
+                    if(upload_plan.count>1||upload_plan.boards[0]!=local_uid)finalize_deadline=0;
+                }
             }
         }
         if(err!=ERR_OK&&err!=HAL_BUSY)abort_update(err,end_id);
@@ -212,15 +237,30 @@ ErrorCode firmware_update_round(void)
         (void)firmware_master_round();uint8_t local_ready=0;
         err=firmware_master_result(&local_ready);
         if(err==ERR_OK&&local_ready) {
-            err=firmware_proof_save(&writer);
-            if(err==ERR_OK)err=hal_boot_slot(writer.slot,1);
-            if(err==ERR_OK){committed=1;atomic_store(&phase,FW_REBOOT);
-                if(flow_channel_is_radio(channel))flow_channel_retire_radio(epoch,end_id);
-                reply_later(end_id,ERR_OK);}
+            if(!finalize_deadline)finalize_deadline=hal_time_us()+FINALIZE_TIMEOUT_US;
+            err=start_finalization();
         } else if(err==ERR_OK) {
             firmware_writer_cancel(&writer);reply_later(end_id,ERR_OK);release_done=0;atomic_store(&phase,FW_RELEASE);
         }
         if(err!=ERR_OK&&err!=HAL_BUSY)abort_update(err,end_id);
+    }
+    if(atomic_load(&phase)==FW_FINALIZE) {
+        ErrorCode result=ERR_OK;err=hal_boot_finalize_poll(finalize_token,&result);
+        if(err==ERR_OK) {
+            finalize_token=0;
+            if(result!=ERR_OK)abort_update(result,end_id);
+            else {
+                committed=1;atomic_store(&phase,FW_REBOOT);
+                if(from_can||epoch!=flow_channel_epoch())restart_at=hal_time_us()+100000;
+                else {
+                    if(flow_channel_is_radio(channel))flow_channel_retire_radio(epoch,end_id);
+                    reply_later(end_id,ERR_OK);
+                }
+            }
+        } else if(err!=HAL_BUSY) {
+            /* Lost ownership is indeterminate: do not free the update lease. */
+            return health_supervisor_force_restart(err,PART_COMM);
+        }
     }
     if(pending_id) {
         if(epoch!=flow_channel_epoch()){pending_id=0;}
@@ -234,8 +274,8 @@ ErrorCode firmware_update_round(void)
         }
     }
     if(atomic_load(&phase)==FW_RELEASE&&release_done&&!pending_id)atomic_store(&phase,FW_IDLE);
-    /* Successful verification is the commit boundary. Disconnect afterwards
-     * cannot discard the selected trial. Never reboot before the reply delay. */
+    /* Admission is irrevocable; committed means SDK selection succeeded.
+     * Disconnect cannot cancel an admitted job. Keep the existing reply delay. */
     if(atomic_load(&phase)==FW_REBOOT) {
         if(committed&&!restart_at&&epoch!=flow_channel_epoch())restart_at=hal_time_us()+100000;
         if(!from_can&&flow_channel_is_radio(channel)&&epoch==flow_channel_epoch()){

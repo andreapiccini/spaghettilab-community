@@ -19,6 +19,8 @@ typedef struct {
 ErrorCode firmware_proof_init(FirmwareProof *proof);
 /** Record only a verified candidate, never the active or trial slot. */
 ErrorCode firmware_proof_save(const FirmwareWriter *writer);
+/** Validate and encode without persisting; caller owns the copied record. */
+ErrorCode firmware_proof_encode(const FirmwareWriter *writer,uint8_t record[FW_PROOF_RECORD_BYTES]);
 /** At most 4096 bytes read per call. Call from Comm, outside CAN callback. */
 ErrorCode firmware_proof_round(FirmwareProof *proof,uint8_t healthy);
 /** ERR_OK only after successful full readback. HAL_BUSY means no proof yet.

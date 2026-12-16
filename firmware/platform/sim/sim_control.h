@@ -169,3 +169,7 @@ void sim_radio_secret_fail_next(uint8_t read,uint8_t write,uint8_t erase);
 
 /** Test fixture, Comm-only: platform token for the actual shared TCP pump. */
 uint32_t sim_radio_operation(RadioTransport transport);
+
+/** OTA finalization model: no host sleep and no target scheduling assertion. */
+void sim_boot_finalize_delay(uint32_t delay_us);
+void sim_boot_finalize_fail_create(ErrorCode error);

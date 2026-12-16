@@ -176,3 +176,7 @@ Sorgente768cd97 verificato:150/150 normali e ASan/UBSan,38/38 nativi per entramb
 ### DEC-SYSTEM-FAIRNESS-20261216 — approvazione e candidato
 
 Il16 dicembre2026 l’utente conferma «ok! procedi con i lcambii priorità!». Approvato il [piano dei due cambi di priorità](PROPOSED_SYSTEM_FAIRNESS.md): System2→3 e worker hal_led2→3, mantenendo Safety5, I2C4, gli altri task, gruppi/core, stack, buffer/code, cadenze, timeout e watchdog1s. Il candidato è implementato in un ramo di verifica; regressioni e collaudo ancora in corso, non dichiarati superati. Nessuna autorizzazione ad altre risorse o ottimizzazioni. Le precedenti etichette NON APPROVATA riguardano il checkpoint anteriore a questa conferma. La copia storica reference/ resta intatta.
+
+## DEC-OTA-FINALIZE-20261216 — approvazione e implementazione candidata
+
+Approvazione esplicita «si procedi» il16 dicembre2026 al piano pubblicato sul ramo candidato. Estensione circoscritta a HAL storage, finalizzazione FW locale/CAN, risorse e cancellazione descritti nel [piano](PROPOSED_OTA_FINALIZATION.md). Aggiunto worker privato4096B/priorità3/core0 e motore di proprietà condiviso SIM/ESP. [Guida e contratti](../../tools/OTA_FINALIZATION.md). Nessuna modifica alle fonti storiche, alle altre priorità, code/stack, watchdog e soglie Safety. Le prove precedenti restano riferite ai propri sorgenti; gate completi e banco ancora da concludere.

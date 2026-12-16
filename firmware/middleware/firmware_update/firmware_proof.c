@@ -7,16 +7,21 @@ static uint32_t get32(const uint8_t *p)
 {return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
 static void put32(uint8_t *p,uint32_t x)
 {for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(x>>(8*i));}
-ErrorCode firmware_proof_save(const FirmwareWriter *w)
+ErrorCode firmware_proof_encode(const FirmwareWriter *w,uint8_t record[FW_PROOF_RECORD_BYTES])
 {
-    if(!w)return HAL_INVALID_PARAM;
+    if(!w||!record)return HAL_INVALID_PARAM;
     if(w->state!=FW_WRITER_VERIFIED||!w->size||w->size>FIRMWARE_SLOT_BYTES)return PRG_STATE_NOT_ALLOWED;
     uint8_t slot,trial,failed;
     ErrorCode err=hal_boot_info(&slot,&trial,&failed);if(err!=ERR_OK)return err;
     if(slot>1||trial||w->slot!=(slot^1u)||w->partition!=(w->slot?PARTITION_FW_1:PARTITION_FW_0))return PRG_STATE_NOT_ALLOWED;
-    uint8_t record[FW_PROOF_RECORD_BYTES]={0};memcpy(record,"FWC1",4);record[4]=w->slot;
+    memset(record,0,FW_PROOF_RECORD_BYTES);memcpy(record,"FWC1",4);record[4]=w->slot;
     put32(record+8,w->size);memcpy(record+12,w->expected,32);put32(record+44,crc32_update(0,record,44));
-    return hal_kv_set(FW_PROOF_KEY,record,sizeof record);
+    return ERR_OK;
+}
+ErrorCode firmware_proof_save(const FirmwareWriter *w)
+{
+    uint8_t record[FW_PROOF_RECORD_BYTES];ErrorCode err=firmware_proof_encode(w,record);
+    return err==ERR_OK?hal_kv_set(FW_PROOF_KEY,record,sizeof record):err;
 }
 ErrorCode firmware_proof_init(FirmwareProof *p)
 {

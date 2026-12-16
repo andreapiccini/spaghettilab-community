@@ -1,6 +1,6 @@
 # DEC-OTA-FINALIZE-20261216 — proposta da approvare
 
-**Stato: proposta, nessuna implementazione autorizzata o eseguita.** Il consenso alle priorità non include questo piano. [Esito e limiti delle prove](../../tools/SYSTEM_FAIRNESS_2026-12-16.md).
+**Stato: approvata il16 dicembre2026; implementazione in corso, prove non ancora concluse.** L’utente risponde «si procedi» alla richiesta esplicita di approvazione di questo piano. Il consenso riguarda questo perimetro e i gate, non ulteriori cambi architetturali. [Esito e limiti delle prove](../../tools/SYSTEM_FAIRNESS_2026-12-16.md).
 
 ## Obiettivo e perimetro
 

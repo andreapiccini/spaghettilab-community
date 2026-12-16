@@ -247,7 +247,7 @@ ErrorCode hal_kv_reset_settings(void)
 
 /* Backlog: HAL-10. trial = 1: the image must call hal_boot_confirm before
  * the next restart, otherwise the bootloader rolls back. */
-ErrorCode hal_boot_slot(uint8_t slot, uint8_t trial)
+ErrorCode storage_boot_select_private(uint8_t slot, uint8_t trial)
 {
     if (slot > 1) {
         return HAL_INVALID_PARAM;

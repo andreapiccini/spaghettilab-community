@@ -223,3 +223,7 @@ non cambiare i tag dell'ambiente dell'utente per la prova.
 ## Buffer RMT per riga
 
 Preservare [DEC-MEM-RMT-20261216](docs/architecture/PROPOSED_RMT_MEMORY.md): una sola direzione per job fino a cleanup e consegna del completamento; la union TX/RX resta privata e indipendente fra le16 righe. Eseguire `pulse_hal` normale e sanitizzato per cambiamenti di durata/proprietà, oltre alla matrice sopra. Il pool RX condiviso non è approvato. Il recupero statico e la creazione Runtime non certificano la continuità fisica: resta il [watchdog System](tools/RMT_MEMORY_2026-12-16.md).
+
+## Finalizzazione OTA asincrona
+
+Preservare [DEC-OTA-FINALIZE-20261216 e la guida](tools/OTA_FINALIZATION.md): dopo l’ammissione il lavoro SDK non è cancellabile; epoch nuova non libera record/slot o barriera. Nessun secondo job prima del risultato consumato o reset. Mantenere worker unico, budget5KiB e validazione SDK completa. Eseguire regressioni di token, errori, timeout, disconnessione e percorso CAN; la prova fisica di nuova versione e rollback resta indispensabile.

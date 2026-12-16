@@ -21,6 +21,8 @@ Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,
 
 Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).
 
+Finalizzazione OTA separata da Comm: [piano approvato e implementazione candidata in verifica](../../tools/OTA_FINALIZATION.md). Nessuna nuova riga fisica chiusa.
+
 ## Riepilogo
 
 La prova USB HAL-08/1 è successiva alla campagna software: vedere

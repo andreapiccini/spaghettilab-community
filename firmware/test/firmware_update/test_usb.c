@@ -293,9 +293,49 @@ static void test_failed_image_record_prevents_slot_selection(void)
     receiving(0);chunks();sim_storage_fail_next(0,0,1);uint32_t id=end_image();drive(100000);
     result(id,HAL_IO);boot_unchanged();TEST_ASSERT_FALSE(firmware_update_active());
 }
+static void test_slow_finalization_keeps_comm_alive_and_defers_reply(void)
+{
+    receiving(0);chunks();sim_boot_finalize_delay(2500000);uint32_t id=end_image();drive(10000);
+    TEST_ASSERT_EQUAL(0,replies[id]);TEST_ASSERT_TRUE(firmware_update_active());
+    for(unsigned i=0;i<24;i++){
+        drive(100000);memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_ping_tag;
+        uint32_t ping=send();TEST_ASSERT_EQUAL(sbb_Frame_pong_tag,replies[ping]);
+        TEST_ASSERT_FALSE(sim_restart_requested());TEST_ASSERT_EQUAL(BOARD_MODE_UPDATING,mode());
+    }
+    drive(100000);result(id,ERR_OK);drive(110000);TEST_ASSERT_TRUE(sim_restart_requested());
+}
+static void test_new_epoch_during_finalization_does_not_cancel_or_reply_to_old_end(void)
+{
+    receiving(0);chunks();sim_boot_finalize_delay(2500000);uint32_t id=end_image();drive(10000);
+    hello();drive(2550000);TEST_ASSERT_EQUAL(0,replies[id]);TEST_ASSERT_TRUE(firmware_update_active());
+    drive(110000);TEST_ASSERT_TRUE(sim_restart_requested());sim_restart();
+    uint8_t slot,trial,failed;TEST_ASSERT_EQUAL(ERR_OK,hal_boot_info(&slot,&trial,&failed));TEST_ASSERT_EQUAL(1,slot);TEST_ASSERT_TRUE(trial);
+}
+static void test_disconnected_admitted_job_keeps_lease_and_restarts(void)
+{
+    receiving(0);chunks();sim_boot_finalize_delay(2500000);uint32_t id=end_image();drive(10000);
+    sim_usb_connect(0);pump();drive(2550000);TEST_ASSERT_EQUAL(0,replies[id]);
+    TEST_ASSERT_TRUE(firmware_update_active());TEST_ASSERT_EQUAL(BOARD_MODE_UPDATING,mode());
+    drive(110000);TEST_ASSERT_TRUE(sim_restart_requested());
+}
+static void test_finalization_allocation_failure_precedes_persistence(void)
+{
+    receiving(0);chunks();sim_boot_finalize_fail_create(SYS_OUT_OF_MEMORY);uint32_t id=end_image();drive(100000);
+    result(id,SYS_OUT_OF_MEMORY);boot_unchanged();TEST_ASSERT_FALSE(firmware_update_active());
+    uint8_t bytes[48];uint16_t size;TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID,hal_kv_get(0x53,bytes,48,&size));
+}
+static void test_finalization_deadline_triggers_safety_reset_without_success(void)
+{
+    receiving(0);chunks();sim_boot_finalize_delay(31000000);uint32_t id=end_image();drive(10000);
+    for(unsigned i=0;i<301&&!sim_restart_requested();i++){
+        drive(100000);memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_ping_tag;send();
+    }
+    TEST_ASSERT_TRUE(sim_restart_requested());TEST_ASSERT_EQUAL(0,replies[id]);
+    TEST_ASSERT_TRUE(firmware_update_active());
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_failed_image_record_prevents_slot_selection);RUN_TEST(test_remote_upload_is_staged_on_gateway_and_cannot_reboot_it_without_proof);RUN_TEST(test_unknown_remote_and_ambiguous_plan_do_not_erase);RUN_TEST(test_wrong_chunk_or_end_destination_does_not_consume_upload);RUN_TEST(test_saved_dormant_program_stays_dormant_after_update_abort);RUN_TEST(test_storage_failure_and_incomplete_end_keep_old_boot);RUN_TEST(test_disconnect_after_commit_still_restarts_into_trial);RUN_TEST(test_running_program_is_preserved_and_stays_stopped_on_bad_image);RUN_TEST(test_standby_program_can_update_without_being_started);RUN_TEST(test_valid_image_commits_trial_and_restarts_after_reply_delay);
+    UNITY_BEGIN();RUN_TEST(test_slow_finalization_keeps_comm_alive_and_defers_reply);RUN_TEST(test_new_epoch_during_finalization_does_not_cancel_or_reply_to_old_end);RUN_TEST(test_disconnected_admitted_job_keeps_lease_and_restarts);RUN_TEST(test_finalization_allocation_failure_precedes_persistence);RUN_TEST(test_finalization_deadline_triggers_safety_reset_without_success);RUN_TEST(test_failed_image_record_prevents_slot_selection);RUN_TEST(test_remote_upload_is_staged_on_gateway_and_cannot_reboot_it_without_proof);RUN_TEST(test_unknown_remote_and_ambiguous_plan_do_not_erase);RUN_TEST(test_wrong_chunk_or_end_destination_does_not_consume_upload);RUN_TEST(test_saved_dormant_program_stays_dormant_after_update_abort);RUN_TEST(test_storage_failure_and_incomplete_end_keep_old_boot);RUN_TEST(test_disconnect_after_commit_still_restarts_into_trial);RUN_TEST(test_running_program_is_preserved_and_stays_stopped_on_bad_image);RUN_TEST(test_standby_program_can_update_without_being_started);RUN_TEST(test_valid_image_commits_trial_and_restarts_after_reply_delay);
     RUN_TEST(test_rejects_wrong_hardware_and_oversize_without_erasing);
     RUN_TEST(test_bad_sha_releases_barrier_and_keeps_old_boot);
     RUN_TEST(test_disconnect_aborts_and_new_session_can_restart_transfer);

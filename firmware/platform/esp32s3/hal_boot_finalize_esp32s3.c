@@ -1,0 +1,26 @@
+#include <string.h>
+#include "hal_storage.h"
+#include "error_codes.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+/* Private backend primitive: only the ownership engine may invoke it. */
+ErrorCode storage_boot_select_private(uint8_t slot,uint8_t trial);
+static ErrorCode boot_select(uint8_t slot,uint8_t trial)
+{return storage_boot_select_private(slot,trial);}
+/* DEC-OTA-FINALIZE-20261216: lazy persistent worker, <=5KiB internal budget.
+ * Sleeping between jobs avoids repeated allocation and Idle-task reclamation. */
+#include "../storage_core/finalize.inc"
+static TaskHandle_t finalize_worker;
+static void finalize_task(void *unused)
+{
+    (void)unused;
+    for(;;){(void)ulTaskNotifyTake(pdTRUE,portMAX_DELAY);finalize_execute();}
+}
+static ErrorCode finalize_ensure_worker(void)
+{
+    if(finalize_worker)return ERR_OK;
+    return xTaskCreatePinnedToCore(finalize_task,"hal_fw",4096,NULL,3,
+        &finalize_worker,0)==pdPASS?ERR_OK:SYS_OUT_OF_MEMORY;
+}
+static void finalize_notify(void){xTaskNotifyGive(finalize_worker);}
+static void finalize_progress(void){} /* Comm never executes SDK finalization. */

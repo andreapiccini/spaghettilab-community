@@ -50,10 +50,13 @@ static uint8_t fail_write,fail_erase,fail_kv;
 static _Atomic uint32_t kv_failure_countdown;
 static _Atomic uint32_t topology_after_write,topology_map_failures;
 
+static void finalize_reset(void);
+
 /* Backlog: HAL-02. power_on = 1: erase everything; 0: restart (a trial
  * boot that was not confirmed falls back, like the bootloader). */
 void sim_storage_reset(int power_on)
 {
+    finalize_reset();
     fail_write=fail_erase=fail_kv=0;topology_after_write=topology_map_failures=0;
     atomic_store(&kv_failure_countdown,0);
     if (power_on) {
@@ -252,7 +255,7 @@ ErrorCode hal_kv_reset_settings(void)
     return ERR_OK;
 }
 
-ErrorCode hal_boot_slot(uint8_t slot, uint8_t trial)
+static ErrorCode boot_select(uint8_t slot, uint8_t trial)
 {
     if (slot > 1) {
         return HAL_INVALID_PARAM;
@@ -308,3 +311,18 @@ void sim_topology_fail_after_write(uint32_t map_failures)
 {
  atomic_store(&topology_map_failures,0);atomic_store(&topology_after_write,map_failures);
 }
+
+/* Same ownership engine as target. Deterministic SDK completion is advanced
+ * by poll; this models waiting and errors, not ESP scheduling or SDK timing. */
+#include "../storage_core/finalize.inc"
+static uint64_t finalize_ready_at;
+static uint32_t finalize_delay;
+static ErrorCode finalize_create_error;
+static ErrorCode finalize_ensure_worker(void)
+{ErrorCode err=finalize_create_error;finalize_create_error=ERR_OK;return err;}
+static void finalize_notify(void){finalize_ready_at=hal_time_us()+finalize_delay;}
+static void finalize_progress(void){if(hal_time_us()>=finalize_ready_at)finalize_execute();}
+static void finalize_reset(void)
+{atomic_store(&finalize_state,FINAL_IDLE);finalize_delay=0;finalize_create_error=ERR_OK;}
+void sim_boot_finalize_delay(uint32_t delay_us){finalize_delay=delay_us;}
+void sim_boot_finalize_fail_create(ErrorCode error){finalize_create_error=error;}

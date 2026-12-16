@@ -31,6 +31,15 @@ ErrorCode hal_kv_reset_settings(void);
  * D79: ESP32-S3 always enables rollback verification for a selected OTA image;
  * trial=0 does not bypass confirmation. SIM switches follow that policy. */
 ErrorCode hal_boot_slot(uint8_t slot, uint8_t trial);
+/** DEC-OTA-FINALIZE-20261216: one irrevocable job, copied record <=48B.
+ * Start returns ERR_OK only after ownership is accepted. No cancellation.
+ * The caller must retain its update lease until a terminal poll or restart.
+ * Poll returns HAL_BUSY while pending, ERR_OK with the operation result once,
+ * HAL_UNKNOWN_ID for stale/consumed tokens. No SDK work is performed by poll
+ * on target. Synchronous boot selection returns HAL_BUSY until consumption. */
+ErrorCode hal_boot_finalize_start(uint8_t slot,uint8_t trial,uint16_t key,
+    const uint8_t *record,uint16_t length,uint32_t *token);
+ErrorCode hal_boot_finalize_poll(uint32_t token,ErrorCode *result);
 ErrorCode hal_boot_confirm(void);
 ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial,
                         uint8_t *last_trial_failed);

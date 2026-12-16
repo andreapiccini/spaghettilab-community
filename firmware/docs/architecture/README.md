@@ -141,3 +141,7 @@ OPEN-10/11: [CPU240MHz](PROPOSED_CPU_CLOCK.md) e [conferma USB30ms](PROPOSED_USB
 ## Revisione approvata: servizio di System sotto carico OTA
 
 La diagnosi del watchdog OTA è documentata in [DEC-SYSTEM-FAIRNESS-20261216](PROPOSED_SYSTEM_FAIRNESS.md): propone esclusivamente System2→3 e worker hal_led2→3. **Approvata esplicitamente il16 dicembre2026**, con «ok! procedi con i lcambii priorità!». Candidato in verifica: System e hal_led passano a3; altre priorità, core e risorse invariati. Nessun esito funzionale dedotto dal consenso. La revisione è separata dai precedenti consensi CPU240/USB30ms.
+
+## DEC-OTA-FINALIZE-20261216 — revisione approvata
+
+Il16 dicembre2026 l’utente approva il [piano di finalizzazione OTA](PROPOSED_OTA_FINALIZATION.md) con «si procedi». Il candidato aggiunge un worker privato HAL pigro/persistente4096B/priorità3/core0, budget totale5KiB, e una sola richiesta copiata fino a96B. Cinque contesti applicativi invariati. Comm mantiene il protocollo; HAL persiste il record opaco e chiama la selezione SDK senza callback verso middleware. L’ammissione è il nuovo confine irrevocabile; scadenza locale30s e reset sicuro preservano proprietà e protezioni. La rete conserva il proprio budget15min. [Contratto operativo e manutenzione](../../tools/OTA_FINALIZATION.md). Implementazione in verifica, nessuna nuova attestazione fisica.

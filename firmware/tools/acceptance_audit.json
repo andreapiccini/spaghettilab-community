@@ -19962,8 +19962,25 @@
     "system_priority": 3,
     "led_worker_priority": 3,
     "watchdog_ms": 1000,
-    "status": "candidate_under_verification",
+    "status": "software_ci_600s_pass_ota_comm_finalization_failed_not_promoted",
     "full_physical_acceptance_proven": false,
-    "original_rows_closed": 0
+    "original_rows_closed": 0,
+    "report": "tools/SYSTEM_FAIRNESS_2026-12-16.md"
+  },
+  "ota_finalize_followup_2026_12_16": {
+    "decision": "DEC-OTA-FINALIZE-20261216",
+    "approved": true,
+    "quote": "si procedi",
+    "status": "implemented_candidate_full_verification_in_progress",
+    "worker_stack_bytes": 4096,
+    "worker_priority": 3,
+    "worker_core": 0,
+    "added_internal_budget_bytes": 5120,
+    "descriptor_max_bytes": 96,
+    "local_finalization_timeout_us": 30000000,
+    "watchdog_ms": 1000,
+    "original_rows_closed": 0,
+    "physical_acceptance_proven": false,
+    "guide": "tools/OTA_FINALIZATION.md"
   }
 }
