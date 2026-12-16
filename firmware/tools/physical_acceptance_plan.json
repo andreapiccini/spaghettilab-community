@@ -1328,5 +1328,24 @@
     "connection": "native USB only",
     "mac": "1c:29:04:c3:95:44",
     "matrix_dependent_acceptance": "not performed;not waived for full board"
+  },
+  "optional_matrix_followup_2026_12_16": {
+    "decision": "DEC-MATRIX-20261216 approved and implemented",
+    "assembly_rule": "U77 fitted iff CH446Q fitted; only explicit startup probe NACK at0x21 selects normal no-matrix variant",
+    "physical_observation": "Info known=true, matrix=false, buffered_reference=false; normal complete boot not accepted because Runtime allocation fails",
+    "runtime_stack_bytes": 16384,
+    "largest_internal_free_block_bytes": 11860,
+    "internal_free_total_bytes": 19671,
+    "psram_free_bytes": 105412,
+    "final_installed_profile": "usb_echo",
+    "final_installed_image_sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+    "final_echo_bytes": 10240,
+    "final_echo_exact": true,
+    "evidence": "tools/evidence/2026-12-16-matrix/delivery-echo.json",
+    "details": "tools/MATRIX_VARIANT.md",
+    "resource_proposal": "docs/architecture/PROPOSED_RMT_MEMORY.md",
+    "resource_proposal_status": "NOT APPROVED; recommended16KiB per-row TX/RX union, alternative24KiB RX pool also not approved",
+    "original_physical_rows_closed_by_this_followup": 0,
+    "next_step": "Wait for explicit resource-plan approval before changing memory layout; preserve original flash backup and calibration"
   }
 }

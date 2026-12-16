@@ -3,7 +3,7 @@
 Firmware implementato secondo il backlog autorevole di 106 ticket. Le verifiche
 software complete del 16 dicembre 2026 superano148/148 gruppi SIM normali e
 ASan/UBSan, più38/38 nativi per entrambi i profili. Compilano i quattro profili
-ESP-IDF5.5.4. Restano aperti i collaudi fisici, la CI remota e un conflitto PRG-01:
+ESP-IDF5.5.4. Restano aperti i collaudi fisici, il criterio CI del binario scaricabile e un conflitto PRG-01:
 questa versione non è una release con accettazione hardware completata.
 
 **Primo test sulla scheda:** HAL-08/1 USB 10 KiB superato il 16 dicembre 2026.
@@ -35,8 +35,8 @@ dell'implementazione finché l'utente non conferma un piano concreto.
 Questa versione è destinata a `main`, cartella `firmware/`, nel repository
 [spaghettilab-community](https://github.com/andreapiccini/spaghettilab-community).
 Le baseline locali sono `2b00657` (firmware) e `c1d60fd` (documentazione).
-Gli esiti della CI vanno verificati sul commit pubblicato, separatamente dalle
-prove locali. Per gli aggiornamenti vedere [PUBLISHING.md](PUBLISHING.md).
+La CI del commit `0d82e64` è superata; la prova negativa controllata conferma
+FND-03/1. Vedere il [report CI](tools/CI_VERIFICATION_2026-12-16.md). Per gli aggiornamenti vedere [PUBLISHING.md](PUBLISHING.md).
 `IMPLEMENTATION_STATUS.md` conserva la cronologia; i suoi NEXT storici non
 descrivono il punto di ripresa corrente.
 

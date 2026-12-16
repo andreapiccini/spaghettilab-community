@@ -4,7 +4,7 @@ Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
 Le specifiche e gli hash originali sono conservati nello snapshot del manuale;
 le annotazioni successive nel Vault non ne sostituiscono il testo.
 
-**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 1 riga fisica superata; 51 fisiche e 2 di CI ancora aperte; 1 conflitto di requisito.
+**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 1 riga fisica e 1 di CI superate; 51 fisiche e 1 di CI ancora aperte; 1 conflitto di requisito.
 
 Ticket con accettazione integrale provata: **0**. Anche quando tutte le righe specifiche hanno prove software, valgono ancora
 i criteri comuni e le verifiche fisiche applicabili. Non leggere questa tabella
@@ -15,121 +15,121 @@ come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.
 Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata
 poi salvata localmente in `2b00657` e preparata per il repository community.
 Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).
-Un push non chiude le due righe della CI: servono gli esiti e criteri richiesti.
+Un push da solo non chiude la CI: servono gli esiti e tutti i criteri richiesti.
 
 ## Riepilogo
 
 La prova USB HAL-08/1 è successiva alla campagna software: vedere
 [report sulla scheda senza crossbar](../../tools/HARDWARE_USB_2026-12-16.md).
 
-| Ticket | Obiettivo | Righe | SW/build/storiche | Banco superato | Banco aperto | CI aperta | Conflitti |
-|---|---|---:|---:|---:|---:|---:|---:|
-| [FND-01](#fnd-01) | Creare le cartelle e i moduli vuoti | 4 | 4 | 0 | 0 | 0 | 0 |
-| [FND-04](#fnd-04) | Configurare la build al PC e per la scheda | 3 | 3 | 0 | 0 | 0 | 0 |
-| [FND-05](#fnd-05) | Stampare la versione dal tag git all'avvio | 3 | 2 | 0 | 1 | 0 | 0 |
-| [FND-06](#fnd-06) | Bloccare gli include dell'SDK sopra la HAL | 3 | 3 | 0 | 0 | 0 | 0 |
-| [FND-07](#fnd-07) | Preparare il banco di prova sulla scheda | 3 | 1 | 0 | 2 | 0 | 0 |
-| [FND-02](#fnd-02) | Generare le definizioni condivise con Flow | 5 | 5 | 0 | 0 | 0 | 0 |
-| [FND-03](#fnd-03) | Far girare build e test a ogni modifica | 2 | 0 | 0 | 0 | 2 | 0 |
-| [HAL-01](#hal-01) | Scrivere le interfacce della HAL | 2 | 2 | 0 | 0 | 0 | 0 |
-| [HAL-02](#hal-02) | Realizzare la piattaforma simulata al PC | 5 | 5 | 0 | 0 | 0 | 0 |
-| [HAL-03](#hal-03) | Realizzare tempo, watchdog e riavvio sul micro | 4 | 0 | 0 | 4 | 0 | 0 |
-| [CTX-01](#ctx-01) | Avviare i contesti all'accensione | 2 | 1 | 0 | 1 | 0 | 0 |
-| [HAL-08](#hal-08) | Realizzare la comunicazione USB | 2 | 0 | 1 | 1 | 0 | 0 |
-| [HAL-10](#hal-10) | Realizzare la memoria persistente e gli slot | 4 | 0 | 0 | 4 | 0 | 0 |
-| [HAL-11](#hal-11) | Scrivere le tabelle del BSP Backbone | 3 | 3 | 0 | 0 | 0 | 0 |
-| [HAL-04](#hal-04) | Realizzare pin e analogico | 3 | 0 | 0 | 3 | 0 | 0 |
-| [HAL-05](#hal-05) | Realizzare il bus I2C, SPI e UART senza bloccare | 3 | 0 | 0 | 3 | 0 | 0 |
-| [HAL-06](#hal-06) | Realizzare l'invio e la ricezione di impulsi | 3 | 1 | 0 | 2 | 0 | 0 |
-| [HAL-07](#hal-07) | Realizzare PWM e cattura dei fronti | 4 | 0 | 0 | 4 | 0 | 0 |
-| [HAL-09](#hal-09) | Realizzare la comunicazione CAN | 2 | 0 | 0 | 2 | 0 | 0 |
-| [HAL-12](#hal-12) | Registrare gli interrupt con la parte immediata | 3 | 0 | 0 | 3 | 0 | 0 |
-| [HAL-13](#hal-13) | Realizzare la catena di LED | 2 | 0 | 0 | 2 | 0 | 0 |
-| [LOG-01](#log-01) | Scrivere il log minimo | 3 | 3 | 0 | 0 | 0 | 0 |
-| [BUS-01](#bus-01) | Dichiarare e pubblicare un valore | 5 | 5 | 0 | 0 | 0 | 0 |
-| [BUS-02](#bus-02) | Consegnare gli eventi con le code degli iscritti | 3 | 3 | 0 | 0 | 0 | 0 |
-| [BUS-03](#bus-03) | Applicare i filtri per iscritto | 4 | 4 | 0 | 0 | 0 | 0 |
-| [BUS-04](#bus-04) | Smistare gli eventi degli interrupt | 2 | 2 | 0 | 0 | 0 | 0 |
-| [BUS-05](#bus-05) | Calcolare la qualità dei valori | 2 | 2 | 0 | 0 | 0 | 0 |
-| [VM-00](#vm-00) | Scrivere l'assembler dei pacchetti di prova | 3 | 3 | 0 | 0 | 0 | 0 |
-| [VM-01](#vm-01) | Preparare contesto e codice del protothread | 2 | 2 | 0 | 0 | 0 | 0 |
-| [VM-02](#vm-02) | Eseguire le istruzioni locali | 6 | 6 | 0 | 0 | 0 | 0 |
-| [VM-03](#vm-03) | Eseguire un turno | 5 | 5 | 0 | 0 | 0 | 0 |
-| [VM-04](#vm-04) | Eseguire salti, chiamate e ritorni | 3 | 3 | 0 | 0 | 0 | 0 |
-| [VM-05](#vm-05) | Chiamare i servizi con SYSCALL | 4 | 4 | 0 | 0 | 0 | 0 |
-| [VM-06](#vm-06) | Gestire le trap | 2 | 2 | 0 | 0 | 0 | 0 |
-| [SCH-01](#sch-01) | Fare il giro dello scheduler | 2 | 2 | 0 | 0 | 0 | 0 |
-| [SCH-02](#sch-02) | Risvegliare per tempo e per topic | 4 | 4 | 0 | 0 | 0 | 0 |
-| [SCH-03](#sch-03) | Aspettare un'operazione con timeout | 2 | 2 | 0 | 0 | 0 | 0 |
-| [SCH-04](#sch-04) | Eseguire avvia, ferma, pausa e misurare il giro | 2 | 2 | 0 | 0 | 0 | 0 |
-| [VM-07](#vm-07) | Preparare i programmi di prova e il gemello | 2 | 1 | 0 | 1 | 0 | 0 |
-| [COM-01](#com-01) | Codificare i messaggi con Protocol Buffers e COBS | 2 | 2 | 0 | 0 | 0 | 0 |
-| [COM-02](#com-02) | Ricevere e smistare i messaggi di Flow | 2 | 2 | 0 | 0 | 0 | 0 |
-| [COM-03](#com-03) | Inviare risposte e notifiche con priorità | 1 | 1 | 0 | 0 | 0 | 0 |
-| [COM-04](#com-04) | Ricomporre i messaggi grandi e ricordare le risposte | 2 | 2 | 0 | 0 | 0 | 0 |
-| [COM-05](#com-05) | Gestire collegamento e scollegamento di Flow | 2 | 2 | 0 | 0 | 0 | 0 |
-| [COM-06](#com-06) | Collegare il bus interno a Flow | 3 | 3 | 0 | 0 | 0 | 0 |
-| [PRG-01](#prg-01) | Ricevere un pacchetto nello slot nuovo | 3 | 2 | 0 | 0 | 0 | 1 |
-| [PRG-02](#prg-02) | Verificare il pacchetto | 5 | 5 | 0 | 0 | 0 | 0 |
-| [PRG-03](#prg-03) | Scambiare programma, provarlo e tornare indietro | 3 | 3 | 0 | 0 | 0 | 0 |
-| [PRG-04](#prg-04) | Eliminare il programma e andare in Idle | 2 | 2 | 0 | 0 | 0 | 0 |
-| [PRG-05](#prg-05) | Riavviare l'ultimo programma all'accensione | 2 | 2 | 0 | 0 | 0 | 0 |
-| [PWR-01](#pwr-01) | Misurare tensione e corrente ogni millisecondo | 2 | 1 | 0 | 1 | 0 | 0 |
-| [SAF-01](#saf-01) | Valutare le soglie nel ciclo di sicurezza | 3 | 3 | 0 | 0 | 0 | 0 |
-| [SAF-03](#saf-03) | Permettere o vietare un cambio di riga | 3 | 3 | 0 | 0 | 0 | 0 |
-| [ROW-01](#row-01) | Pilotare i gate delle righe in modo sicuro | 2 | 0 | 0 | 2 | 0 | 0 |
-| [ROW-02](#row-02) | Cambiare il modo di una riga | 3 | 3 | 0 | 0 | 0 | 0 |
-| [ROW-03](#row-03) | Gestire reti di righe e matrice | 2 | 2 | 0 | 0 | 0 | 0 |
-| [ROW-04](#row-04) | Scegliere e abilitare VPORT | 2 | 1 | 0 | 1 | 0 | 0 |
-| [LED-01](#led-01) | Colorare i LED delle righe | 2 | 1 | 0 | 1 | 0 | 0 |
-| [SAF-02](#saf-02) | Intervenire su corto e sovracorrente | 2 | 1 | 0 | 1 | 0 | 0 |
-| [SAF-04](#saf-04) | Ripartire dopo un intervento e impostare il limite utente | 3 | 3 | 0 | 0 | 0 | 0 |
-| [LED-02](#led-02) | Mostrare la modalità con i LED | 3 | 3 | 0 | 0 | 0 | 0 |
-| [IO-01](#io-01) | Controllare risorse e righe prima di ogni accesso | 2 | 2 | 0 | 0 | 0 | 0 |
-| [IO-02](#io-02) | Leggere e scrivere pin e tensioni | 2 | 1 | 0 | 1 | 0 | 0 |
-| [IO-03](#io-03) | Fare una transazione su bus | 5 | 4 | 0 | 1 | 0 | 0 |
-| [IO-04](#io-04) | Inviare e ricevere sequenze di impulsi | 2 | 1 | 0 | 1 | 0 | 0 |
-| [DEV-01](#dev-01) | Costruire il registro dei dispositivi locali | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DEV-02](#dev-02) | Mandare comandi ai dispositivi | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DEV-03](#dev-03) | Gestire stato e ritentativi dei dispositivi | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DRV-01](#drv-01) | Far girare il primo driver I2C in bytecode | 2 | 1 | 0 | 1 | 0 | 0 |
-| [MEAS-01](#meas-01) | Misurare livello e tensione su una riga | 2 | 1 | 0 | 1 | 0 | 0 |
-| [MEAS-02](#meas-02) | Misurare in continuo, fronti e frequenza | 2 | 1 | 0 | 1 | 0 | 0 |
-| [MEAS-03](#meas-03) | Catturare con trigger e mandare a Flow | 2 | 2 | 0 | 0 | 0 | 0 |
-| [GEN-01](#gen-01) | Generare una tensione di riferimento | 2 | 1 | 0 | 1 | 0 | 0 |
-| [GEN-02](#gen-02) | Generare un'onda quadra | 2 | 1 | 0 | 1 | 0 | 0 |
-| [SET-01](#set-01) | Leggere e scrivere le impostazioni | 3 | 3 | 0 | 0 | 0 | 0 |
-| [SYS-01](#sys-01) | Scegliere la modalità all'avvio | 3 | 3 | 0 | 0 | 0 | 0 |
-| [SYS-02](#sys-02) | Controllare l'hardware all'avvio | 1 | 1 | 0 | 0 | 0 | 0 |
-| [HLT-01](#hlt-01) | Sorvegliare le parti e fare un riavvio pulito | 2 | 2 | 0 | 0 | 0 | 0 |
-| [SYS-03](#sys-03) | Entrare in modalità sicura dopo crash ripetuti | 2 | 2 | 0 | 0 | 0 | 0 |
-| [HLT-02](#hlt-02) | Controllare memoria e carico | 1 | 1 | 0 | 0 | 0 | 0 |
-| [LOG-02](#log-02) | Tenere la scatola nera | 1 | 1 | 0 | 0 | 0 | 0 |
-| [LOG-03](#log-03) | Mandare i log a Flow e scegliere i livelli | 2 | 2 | 0 | 0 | 0 | 0 |
-| [LOG-04](#log-04) | Registrare i segnali | 1 | 1 | 0 | 0 | 0 | 0 |
-| [DBG-01](#dbg-01) | Mettere e togliere breakpoint | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DBG-02](#dbg-02) | Valutare condizione, conteggio e solo-log | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DBG-03](#dbg-03) | Fare passo, continua e pausa | 2 | 2 | 0 | 0 | 0 | 0 |
-| [DBG-04](#dbg-04) | Usare i watchpoint | 1 | 1 | 0 | 0 | 0 | 0 |
-| [DBG-05](#dbg-05) | Pulire il debug quando Flow si scollega | 1 | 1 | 0 | 0 | 0 | 0 |
-| [CAN-01](#can-01) | Avviare Cyphal con identità e presenza | 2 | 2 | 0 | 0 | 0 | 0 |
-| [CAN-02](#can-02) | Pubblicare i segnali su CAN | 2 | 2 | 0 | 0 | 0 | 0 |
-| [CAN-03](#can-03) | Ricevere i segnali da altre schede | 2 | 2 | 0 | 0 | 0 | 0 |
-| [TOP-01](#top-01) | Tenere l'elenco delle schede | 2 | 2 | 0 | 0 | 0 | 0 |
-| [TOP-02](#top-02) | Applicare e salvare la topologia | 2 | 2 | 0 | 0 | 0 | 0 |
-| [TOP-03](#top-03) | Confrontare topologia e rete reale | 1 | 1 | 0 | 0 | 0 | 0 |
-| [DEV-04](#dev-04) | Usare dispositivi su altre schede | 2 | 2 | 0 | 0 | 0 | 0 |
-| [CAN-04](#can-04) | Inoltrare i messaggi di Flow a un'altra scheda | 1 | 1 | 0 | 0 | 0 | 0 |
-| [PWR-02](#pwr-02) | Dividere la corrente tra più schede | 1 | 1 | 0 | 0 | 0 | 0 |
-| [CAN-05](#can-05) | Provare l'esempio temperatura su A, LED su B | 2 | 2 | 0 | 0 | 0 | 0 |
-| [FW-01](#fw-01) | Ricevere il firmware via USB | 3 | 2 | 0 | 1 | 0 | 0 |
-| [FW-02](#fw-02) | Confermare o tornare indietro al primo avvio | 1 | 0 | 0 | 1 | 0 | 0 |
-| [FW-03](#fw-03) | Aggiornare un'altra scheda dal master | 1 | 1 | 0 | 0 | 0 | 0 |
-| [FW-04](#fw-04) | Aggiornarsi via CAN dalla scheda destinataria | 2 | 1 | 0 | 1 | 0 | 0 |
-| [RAD-01](#rad-01) | Studiare la HAL radio | 1 | 0 | 0 | 1 | 0 | 0 |
-| [RAD-02](#rad-02) | Collegare Flow via Wi-Fi | 1 | 1 | 0 | 0 | 0 | 0 |
-| [RAD-03](#rad-03) | Collegare Flow via Bluetooth | 1 | 1 | 0 | 0 | 0 | 0 |
-| [RAD-04](#rad-04) | Abbinare i dispositivi e bloccare i messaggi ripetuti | 1 | 1 | 0 | 0 | 0 | 0 |
+| Ticket | Obiettivo | Righe | SW/build/storiche | Banco superato | Banco aperto | CI superata | CI aperta | Conflitti |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [FND-01](#fnd-01) | Creare le cartelle e i moduli vuoti | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| [FND-04](#fnd-04) | Configurare la build al PC e per la scheda | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [FND-05](#fnd-05) | Stampare la versione dal tag git all'avvio | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
+| [FND-06](#fnd-06) | Bloccare gli include dell'SDK sopra la HAL | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [FND-07](#fnd-07) | Preparare il banco di prova sulla scheda | 3 | 1 | 0 | 2 | 0 | 0 | 0 |
+| [FND-02](#fnd-02) | Generare le definizioni condivise con Flow | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| [FND-03](#fnd-03) | Far girare build e test a ogni modifica | 2 | 0 | 0 | 0 | 1 | 1 | 0 |
+| [HAL-01](#hal-01) | Scrivere le interfacce della HAL | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [HAL-02](#hal-02) | Realizzare la piattaforma simulata al PC | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| [HAL-03](#hal-03) | Realizzare tempo, watchdog e riavvio sul micro | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [CTX-01](#ctx-01) | Avviare i contesti all'accensione | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [HAL-08](#hal-08) | Realizzare la comunicazione USB | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
+| [HAL-10](#hal-10) | Realizzare la memoria persistente e gli slot | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [HAL-11](#hal-11) | Scrivere le tabelle del BSP Backbone | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [HAL-04](#hal-04) | Realizzare pin e analogico | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| [HAL-05](#hal-05) | Realizzare il bus I2C, SPI e UART senza bloccare | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| [HAL-06](#hal-06) | Realizzare l'invio e la ricezione di impulsi | 3 | 1 | 0 | 2 | 0 | 0 | 0 |
+| [HAL-07](#hal-07) | Realizzare PWM e cattura dei fronti | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| [HAL-09](#hal-09) | Realizzare la comunicazione CAN | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| [HAL-12](#hal-12) | Registrare gli interrupt con la parte immediata | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| [HAL-13](#hal-13) | Realizzare la catena di LED | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| [LOG-01](#log-01) | Scrivere il log minimo | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [BUS-01](#bus-01) | Dichiarare e pubblicare un valore | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| [BUS-02](#bus-02) | Consegnare gli eventi con le code degli iscritti | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [BUS-03](#bus-03) | Applicare i filtri per iscritto | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| [BUS-04](#bus-04) | Smistare gli eventi degli interrupt | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [BUS-05](#bus-05) | Calcolare la qualità dei valori | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [VM-00](#vm-00) | Scrivere l'assembler dei pacchetti di prova | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [VM-01](#vm-01) | Preparare contesto e codice del protothread | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [VM-02](#vm-02) | Eseguire le istruzioni locali | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| [VM-03](#vm-03) | Eseguire un turno | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| [VM-04](#vm-04) | Eseguire salti, chiamate e ritorni | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [VM-05](#vm-05) | Chiamare i servizi con SYSCALL | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| [VM-06](#vm-06) | Gestire le trap | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [SCH-01](#sch-01) | Fare il giro dello scheduler | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [SCH-02](#sch-02) | Risvegliare per tempo e per topic | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| [SCH-03](#sch-03) | Aspettare un'operazione con timeout | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [SCH-04](#sch-04) | Eseguire avvia, ferma, pausa e misurare il giro | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [VM-07](#vm-07) | Preparare i programmi di prova e il gemello | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [COM-01](#com-01) | Codificare i messaggi con Protocol Buffers e COBS | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [COM-02](#com-02) | Ricevere e smistare i messaggi di Flow | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [COM-03](#com-03) | Inviare risposte e notifiche con priorità | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [COM-04](#com-04) | Ricomporre i messaggi grandi e ricordare le risposte | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [COM-05](#com-05) | Gestire collegamento e scollegamento di Flow | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [COM-06](#com-06) | Collegare il bus interno a Flow | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [PRG-01](#prg-01) | Ricevere un pacchetto nello slot nuovo | 3 | 2 | 0 | 0 | 0 | 0 | 1 |
+| [PRG-02](#prg-02) | Verificare il pacchetto | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| [PRG-03](#prg-03) | Scambiare programma, provarlo e tornare indietro | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [PRG-04](#prg-04) | Eliminare il programma e andare in Idle | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [PRG-05](#prg-05) | Riavviare l'ultimo programma all'accensione | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [PWR-01](#pwr-01) | Misurare tensione e corrente ogni millisecondo | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [SAF-01](#saf-01) | Valutare le soglie nel ciclo di sicurezza | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [SAF-03](#saf-03) | Permettere o vietare un cambio di riga | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [ROW-01](#row-01) | Pilotare i gate delle righe in modo sicuro | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| [ROW-02](#row-02) | Cambiare il modo di una riga | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [ROW-03](#row-03) | Gestire reti di righe e matrice | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [ROW-04](#row-04) | Scegliere e abilitare VPORT | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [LED-01](#led-01) | Colorare i LED delle righe | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [SAF-02](#saf-02) | Intervenire su corto e sovracorrente | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [SAF-04](#saf-04) | Ripartire dopo un intervento e impostare il limite utente | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [LED-02](#led-02) | Mostrare la modalità con i LED | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [IO-01](#io-01) | Controllare risorse e righe prima di ogni accesso | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [IO-02](#io-02) | Leggere e scrivere pin e tensioni | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [IO-03](#io-03) | Fare una transazione su bus | 5 | 4 | 0 | 1 | 0 | 0 | 0 |
+| [IO-04](#io-04) | Inviare e ricevere sequenze di impulsi | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [DEV-01](#dev-01) | Costruire il registro dei dispositivi locali | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DEV-02](#dev-02) | Mandare comandi ai dispositivi | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DEV-03](#dev-03) | Gestire stato e ritentativi dei dispositivi | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DRV-01](#drv-01) | Far girare il primo driver I2C in bytecode | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [MEAS-01](#meas-01) | Misurare livello e tensione su una riga | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [MEAS-02](#meas-02) | Misurare in continuo, fronti e frequenza | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [MEAS-03](#meas-03) | Catturare con trigger e mandare a Flow | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [GEN-01](#gen-01) | Generare una tensione di riferimento | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [GEN-02](#gen-02) | Generare un'onda quadra | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [SET-01](#set-01) | Leggere e scrivere le impostazioni | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [SYS-01](#sys-01) | Scegliere la modalità all'avvio | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| [SYS-02](#sys-02) | Controllare l'hardware all'avvio | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [HLT-01](#hlt-01) | Sorvegliare le parti e fare un riavvio pulito | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [SYS-03](#sys-03) | Entrare in modalità sicura dopo crash ripetuti | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [HLT-02](#hlt-02) | Controllare memoria e carico | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [LOG-02](#log-02) | Tenere la scatola nera | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [LOG-03](#log-03) | Mandare i log a Flow e scegliere i livelli | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [LOG-04](#log-04) | Registrare i segnali | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [DBG-01](#dbg-01) | Mettere e togliere breakpoint | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DBG-02](#dbg-02) | Valutare condizione, conteggio e solo-log | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DBG-03](#dbg-03) | Fare passo, continua e pausa | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [DBG-04](#dbg-04) | Usare i watchpoint | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [DBG-05](#dbg-05) | Pulire il debug quando Flow si scollega | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [CAN-01](#can-01) | Avviare Cyphal con identità e presenza | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [CAN-02](#can-02) | Pubblicare i segnali su CAN | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [CAN-03](#can-03) | Ricevere i segnali da altre schede | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [TOP-01](#top-01) | Tenere l'elenco delle schede | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [TOP-02](#top-02) | Applicare e salvare la topologia | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [TOP-03](#top-03) | Confrontare topologia e rete reale | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [DEV-04](#dev-04) | Usare dispositivi su altre schede | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [CAN-04](#can-04) | Inoltrare i messaggi di Flow a un'altra scheda | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [PWR-02](#pwr-02) | Dividere la corrente tra più schede | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [CAN-05](#can-05) | Provare l'esempio temperatura su A, LED su B | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [FW-01](#fw-01) | Ricevere il firmware via USB | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
+| [FW-02](#fw-02) | Confermare o tornare indietro al primo avvio | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| [FW-03](#fw-03) | Aggiornare un'altra scheda dal master | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [FW-04](#fw-04) | Aggiornarsi via CAN dalla scheda destinataria | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| [RAD-01](#rad-01) | Studiare la HAL radio | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| [RAD-02](#rad-02) | Collegare Flow via Wi-Fi | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [RAD-03](#rad-03) | Collegare Flow via Bluetooth | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| [RAD-04](#rad-04) | Abbinare i dispositivi e bloccare i messaggi ripetuti | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ## Dettaglio delle righe
 
@@ -219,7 +219,7 @@ Far girare build e test a ogni modifica
 
 | Riga originale | Risultato registrato | Test o riferimento |
 |---:|---|---|
-| 1 | `pending_hosted_CI_run` | Revisione storica/build o criterio aperto: vedi matrice |
+| 1 | `hosted_CI_expected_test_failure_pass` | [`tools/evidence/2026-12-16-ci/negative-control.json`](../../tools/evidence/2026-12-16-ci/negative-control.json) — `push:sim red;intentional test name and assertion line7 visible;148 other tests pass` |
 | 2 | `pending_hosted_CI_run` | Revisione storica/build o criterio aperto: vedi matrice |
 
 ### HAL-01

@@ -6,13 +6,26 @@ il solo esito realmente misurato; il vecchio modulo vuoto consegnato resta
 storico. [Report e prove](HARDWARE_USB_2026-12-16.md). Le affermazioni «tutto
 non provato/nessun flash» sotto descrivono il checkpoint precedente.
 
-This is a plan and blank record, not evidence of performed measurements.
-All 52 original physical rows and the common gates remain unproven. Use the
-operator form delivered as prove-finali-scheda.json to preserve raw logs,
-measurements, setup, instrument, board UID and app SHA for each result.
+**Aggiornamento della variante opzionale:** la stessa immagine riconosce U77
+assente e comunica a Flow le funzioni non disponibili. La scheda ha restituito
+le capacità corrette, ma Runtime non parte per mancanza di un blocco interno
+contiguo da16KiB. La scheda è stata riportata a usb_echo, con eco10KiB verificata.
+[Prove e stato attuale](MATRIX_VARIANT.md). La proposta di recupero memoria da
+16KiB resta NON APPROVATA: nessun layout di risorse modificato.
 
-The local software and SDK evidence is in FINAL_VERIFICATION.md. Three
-separate bench images are now built and hash-checked: healthy 0.1.0,
+Le immagini «healthy» e i conteggi nel checkpoint seguente sono storici,
+precedenti alla variante opzionale. Per riprendere su questa scheda usare sorgenti
+correnti e hash espliciti; non considerarli nuovi avvii provati. Le52 righe
+originali nel JSON e il loro esito restano invariati da questo aggiornamento:
+1 superata,51 aperte; le nuove osservazioni sono metadati separati.
+
+This is the current plan and operator handoff. Of the 52 original physical
+rows, HAL-08/1 has measured evidence and 51 remain open; the common gates also
+remain open. Preserve raw logs, measurements, setup, instruments, board UID
+and app SHA for every additional result in the current JSON operator record.
+
+The local software and SDK evidence is in FINAL_VERIFICATION.md. The historical checkpoint prepared three
+separate bench images, built and hash-checked: healthy 0.1.0,
 healthy 0.1.1 and startup-stalled 0.1.2. Only the healthy baseline includes
 initial setup bootloader/partition/OTA-data files; OTA uses the app bin only.
 Confirm the UART expansion pin map and VPORT_SEL polarity before powered tests.
@@ -57,7 +70,7 @@ Criteri comuni da chiudere
 - COMMON-SECURITY: Verificare su hardware reale cifratura persistente, stato di provisioning HMAC, assenza di chiavi in chiaro e protezioni BLE/SMP/GATT. Il firmware non provisiona eFuse automaticamente; nessuna modifica irreversibile è inclusa in questo piano.
 - COMMON-NETWORK: Ripetere su schede reali identità, collisioni, presenza/perdita, dati senza eco, comandi remoti, tunnel, quote, aggiornamenti e guasti CAN; poi gli stessi flussi applicativi WiFi e BLE reali. I byte tra processi host non provano il bus o la radio fisici.
 - COMMON-PERSISTENCE: Verificare conservazione di calibrazione e dati con riavvio, power loss, reset di fabbrica e aggiornamenti interrotti, mantenendo gli offset delle partizioni e conservando prima i dati del banco.
-- COMMON-CI: Validare separatamente il workflow pubblicato e gli artefatti scaricabili; la sessione locale non ha creato commit o push.
+- COMMON-CI: Validare separatamente il workflow pubblicato e gli artefatti scaricabili; registrare commit, run ed esiti effettivi. Il workflow corrente non carica binari scaricabili, quindi quel criterio resta aperto.
 
 Righe originali ancora da verificare
 

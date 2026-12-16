@@ -5,7 +5,8 @@
   "counts": {
     "software_stage_build": 201,
     "physical_pending": 51,
-    "hosted_ci_pending": 2,
+    "hosted_ci_proven": 1,
+    "hosted_ci_pending": 1,
     "physical_proven": 1,
     "requirement_conflict": 1
   },
@@ -224,15 +225,16 @@
       "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
       "original_rows": 2,
       "counts": {
-        "hosted_ci_pending": 2
+        "hosted_ci_proven": 1,
+        "hosted_ci_pending": 1
       },
       "completion_proven": false,
       "rows": [
         {
           "row": 1,
-          "result": "pending_hosted_CI_run",
-          "test_file": "",
-          "test": ""
+          "result": "hosted_CI_expected_test_failure_pass",
+          "test_file": "tools/evidence/2026-12-16-ci/negative-control.json",
+          "test": "push:sim red;intentional test name and assertion line7 visible;148 other tests pass"
         },
         {
           "row": 2,

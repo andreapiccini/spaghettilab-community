@@ -1543,6 +1543,22 @@
         ],
         "historical_stage_evidence": null,
         "build_contract_evidence": null
+      },
+      "hosted_ci_acceptance_review": {
+        "scope": "Later hosted observation; historical software review preserved",
+        "date": "2026-12-16",
+        "source_commit": "8159e637d0b1f3dfdc45a9a39722979de974b730",
+        "production_base_commit": "0d82e6476c371aaf3baa96a546da42b033d4bb3e",
+        "run_url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/49806780196",
+        "acceptance_rows": [
+          {
+            "row": 1,
+            "result": "hosted_CI_expected_test_failure_pass",
+            "test_file": "tools/evidence/2026-12-16-ci/negative-control.json",
+            "test": "push:sim red;intentional test name and assertion line7 visible;148 other tests pass",
+            "assertions_reviewed": "Exactly one intentional failing CTest group. Unity identifies test_intentional_failure_reports_name_and_line at test_ci_negative.c:7. Branch differs only by negative fixture and its temporary push trigger. Native/demo steps correctly skipped after expected failure."
+          }
+        ]
       }
     },
     {
@@ -19700,5 +19716,17 @@
         ]
       }
     }
-  ]
+  ],
+  "hosted_ci_followup_2026_12_16": {
+    "production_run": 49806573874,
+    "negative_run": 49806780196,
+    "proven_original_rows": [
+      "FND-03/1"
+    ],
+    "still_open_original_rows": [
+      "FND-03/2"
+    ],
+    "reason_second_row_open": "No downloadable backbone.bin artifact; zero artifacts recorded; upload remains intentionally disabled.",
+    "resource_plan_status": "Not approved;no memory implementation changes"
+  }
 }

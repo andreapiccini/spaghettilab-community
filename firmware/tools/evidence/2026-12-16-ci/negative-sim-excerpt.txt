@@ -1,0 +1,4 @@
+2026-12-16T13:28:10.7415852Z  44/149 Test  #44: ci_negative ........................***Failed    0.00 sec
+2026-12-16T13:28:10.7417047Z <runner-workspace>/firmware/test/ci_negative/test_ci_negative.c:7:test_intentional_failure_reports_name_and_line:FAIL: FND-03 controlled negative CI fixture; expected failure
+2026-12-16T13:33:44.0696917Z 99% tests passed, 1 tests failed out of 149
+2026-12-16T13:33:44.0698437Z 	 44 - ci_negative (Failed)

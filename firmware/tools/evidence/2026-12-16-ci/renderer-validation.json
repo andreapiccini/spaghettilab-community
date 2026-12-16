@@ -1,0 +1,14 @@
+{
+  "scope": "Documentation renderer only; synthetic inputs do not attest hosted CI",
+  "baseline_immutable": true,
+  "real_rows_preserved": 256,
+  "synthetic_ci_overlay_counts_correct": true,
+  "ticket_completion_not_inferred": true,
+  "rejected": [
+    "duplicate",
+    "missing",
+    "wrong_category",
+    "unknown",
+    "wrong_original_domain"
+  ]
+}

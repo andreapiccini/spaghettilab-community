@@ -33,6 +33,8 @@ def category(result):
         return 'software_stage_build'
     if result in PHYSICAL:
         return 'physical_pending'
+    if result == 'hosted_CI_expected_test_failure_pass':
+        return 'hosted_ci_proven'
     if result == 'pending_hosted_CI_run':
         return 'hosted_ci_pending'
     if result == 'conflicting_authoritative_requirements':
@@ -54,20 +56,25 @@ def render(audit):
             raise ValueError(f'Duplicate ticket: {tid}')
         seen.add(tid)
         review = ticket['software_acceptance_review']
-        # Preserve the historical software review; later physical observations
-        # override only the explicitly measured original row in this rendering.
+        # Keep the original software review immutable. Later observations
+        # override only explicitly evidenced original rows in this rendering.
         rows = [dict(row) for row in review['acceptance_rows']]
-        updates = ticket.get('physical_acceptance_review', {}).get('acceptance_rows', [])
         updated = set()
-        for update in updates:
-            number = update['row']
-            matches = [row for row in rows if row['row'] == number]
-            if len(matches) != 1 or number in updated:
-                raise ValueError(f'Invalid physical row update: {tid}/{number}')
-            if category(update['result']) != 'physical_proven':
-                raise ValueError(f'Physical update is not a measured pass: {tid}/{number}')
-            matches[0].update(update)
-            updated.add(number)
+        for field, proven in (('physical_acceptance_review', 'physical_proven'),
+                              ('hosted_ci_acceptance_review', 'hosted_ci_proven')):
+            for update in ticket.get(field, {}).get('acceptance_rows', []):
+                number = update['row']
+                matches = [row for row in rows if row['row'] == number]
+                if len(matches) != 1 or number in updated:
+                    raise ValueError(f'Invalid observation row update: {tid}/{number}')
+                pending = {'physical_proven': 'physical_pending',
+                           'hosted_ci_proven': 'hosted_ci_pending'}[proven]
+                if category(matches[0]['result']) != pending:
+                    raise ValueError(f'Observation changes proof domain: {tid}/{number}')
+                if category(update['result']) != proven:
+                    raise ValueError(f'Observation is not a measured {proven} pass: {tid}/{number}')
+                matches[0].update(update)
+                updated.add(number)
         counts = collections.Counter(category(row['result']) for row in rows)
         totals.update(counts)
         entries.append({
@@ -93,7 +100,7 @@ def render(audit):
         'le annotazioni successive nel Vault non ne sostituiscono il testo.', '',
         f"**{len(entries)} ticket / {summary['original_rows']} righe originali**: "
         f"{totals['software_stage_build']} righe con prove software, di build o storiche; "
-        f"{totals['physical_proven']} riga fisica superata; "
+        f"{totals['physical_proven']} riga fisica e {totals['hosted_ci_proven']} di CI superate; "
         f"{totals['physical_pending']} fisiche e {totals['hosted_ci_pending']} di CI ancora aperte; "
         f"{totals['requirement_conflict']} conflitto di requisito.", '',
         f"Ticket con accettazione integrale provata: **{summary['whole_tickets_proven']}**. "
@@ -107,19 +114,20 @@ def render(audit):
         'Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata',
         'poi salvata localmente in `2b00657` e preparata per il repository community.',
         'Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).',
-        'Un push non chiude le due righe della CI: servono gli esiti e criteri richiesti.', '',
+        'Un push da solo non chiude la CI: servono gli esiti e tutti i criteri richiesti.', '',
         '## Riepilogo', '',
         'La prova USB HAL-08/1 è successiva alla campagna software: vedere',
         '[report sulla scheda senza crossbar](../../tools/HARDWARE_USB_2026-12-16.md).', '',
-        '| Ticket | Obiettivo | Righe | SW/build/storiche | Banco superato | Banco aperto | CI aperta | Conflitti |',
-        '|---|---|---:|---:|---:|---:|---:|---:|',
+        '| Ticket | Obiettivo | Righe | SW/build/storiche | Banco superato | Banco aperto | CI superata | CI aperta | Conflitti |',
+        '|---|---|---:|---:|---:|---:|---:|---:|---:|',
     ]
     for e in entries:
         c = e['counts']
         lines.append(f"| [{e['ticket']}](#{e['ticket'].lower()}) | {cell(e['title'])} | "
                      f"{e['original_rows']} | {c.get('software_stage_build', 0)} | "
                      f"{c.get('physical_proven', 0)} | "
-                     f"{c.get('physical_pending', 0)} | {c.get('hosted_ci_pending', 0)} | "
+                     f"{c.get('physical_pending', 0)} | {c.get('hosted_ci_proven', 0)} | "
+                     f"{c.get('hosted_ci_pending', 0)} | "
                      f"{c.get('requirement_conflict', 0)} |")
     lines += ['', '## Dettaglio delle righe', '',
               'I risultati sotto sono classificazioni delle prove esistenti, non nuove',

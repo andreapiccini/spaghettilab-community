@@ -1,0 +1,29 @@
+{
+  "scope": "FND-03 original acceptance row1 only; expected failed test on push",
+  "base_main_commit": "0d82e6476c371aaf3baa96a546da42b033d4bb3e",
+  "control_commit": "8159e637d0b1f3dfdc45a9a39722979de974b730",
+  "trigger": "push",
+  "temporary_branch": "codex/ci-negative-20261216",
+  "run_id": 49806780196,
+  "sim_job_id": 153452872006,
+  "sim_job_conclusion": "failure",
+  "board_job_conclusion": "success",
+  "source_file": "firmware/test/ci_negative/test_ci_negative.c",
+  "test_name": "test_intentional_failure_reports_name_and_line",
+  "assertion_line": 7,
+  "failed_cases": [
+    "ci_negative"
+  ],
+  "cooperative_total": 149,
+  "cooperative_passed": 148,
+  "cooperative_failed": 1,
+  "normal_production_tests_weakened": false,
+  "fixture_source": "/* FND-03 negative control. Temporary branch only; never merge into main. */\n#include \"unity.h\"\nvoid setUp(void) {}\nvoid tearDown(void) {}\nstatic void test_intentional_failure_reports_name_and_line(void)\n{\n    TEST_FAIL_MESSAGE(\"FND-03 controlled negative CI fixture; expected failure\");\n}\nint main(void)\n{\n    UNITY_BEGIN();\n    RUN_TEST(test_intentional_failure_reports_name_and_line);\n    return UNITY_END();\n}\n",
+  "control_workflow_delta": "diff --git a/.github/workflows/firmware-ci.yml b/.github/workflows/firmware-ci.yml\nindex f6109cd..03b6783 100644\n--- a/.github/workflows/firmware-ci.yml\n+++ b/.github/workflows/firmware-ci.yml\n@@ -3,7 +3,7 @@ name: Firmware CI\n \n on:\n   push:\n-    branches: [main]\n+    branches: [main, codex/ci-negative-20261216]\n     paths:\n       - 'firmware/**'\n       - '.github/workflows/firmware-ci.yml'\n",
+  "reviewed_diff_files": [
+    ".github/workflows/firmware-ci.yml",
+    "firmware/test/ci_negative/test_ci_negative.c"
+  ],
+  "raw_api_log_sha256": "e7b922e7dd6e025b501e3edc72d779216eefbe13fe327963c820a6aaeb32028e",
+  "result": "hosted_CI_expected_test_failure_pass"
+}

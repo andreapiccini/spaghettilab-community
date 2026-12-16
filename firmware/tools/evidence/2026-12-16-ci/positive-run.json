@@ -1,0 +1,23 @@
+{
+  "scope": "Published source CI evidence; not physical firmware execution",
+  "commit": "0d82e6476c371aaf3baa96a546da42b033d4bb3e",
+  "run_id": 49806573874,
+  "sim_job_id": 153452142917,
+  "board_job_id": 153452143562,
+  "sim_conclusion": "success",
+  "board_conclusion": "success",
+  "cooperative_passed": 148,
+  "native_passed": 38,
+  "demo_watchdog_passed": 1,
+  "sdk": "ESP-IDF5.5.4",
+  "board_bytes": 1438496,
+  "board_image_sha256": "47bf9d4afc5f987332416954eb5e346af9c4c1d7118a454c7806499ef29e99fb",
+  "actual_image_simulated_transfer_passed": true,
+  "physical_boot_proven": false,
+  "downloadable_artifacts": [],
+  "downloadable_artifact_acceptance_proven": false,
+  "raw_api_log_sha256": {
+    "sim": "d5f73c4b039c673dbe72db023dbfac59c56f6eeb615649ef257943c133792412",
+    "board": "5b13f855c997354401378aeac87bcf457d6c240888b2de674b7a60ee962f64b7"
+  }
+}
