@@ -1,6 +1,7 @@
 /** MEAS-02: actual injected transitions, cancellation and retained terminal notice. */
 #include <stdint.h>
 #include <stdatomic.h>
+#include <stddef.h>
 #include "hal_pwm_capture.h"
 #include "hal_platform_services.h"
 #include "sim_private.h"
