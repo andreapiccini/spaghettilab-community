@@ -1,5 +1,13 @@
 # HAL-08 reproducible USB diagnostic
 
+**Hardware follow-up, 16 December 2026:** the diagnostic entry now explicitly sets
+MCU outputs safe, allocates a bounded four-notice Alert queue, arms the existing
+protection and only then inhibits outputs/starts USB. The previous cold-boot
+inhibit failed before USB initialization; actual-entry regression tests cover
+that order and failures. The 10 KiB physical transfer passed on the USB-only board
+without crossbar. See [HARDWARE_USB_2026-12-16.md](HARDWARE_USB_2026-12-16.md).
+Statements below about no flash/physical proof describe the earlier checkpoint.
+
 This explicit image replaces the old instruction to edit firmware_start by hand.
 It is not the Flow firmware or the bench text console. Build with the same
 ESP-IDF5.5.x and Python dependencies as board (verified5.5.4):

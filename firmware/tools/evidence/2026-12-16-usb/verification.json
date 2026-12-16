@@ -1,0 +1,112 @@
+{
+  "scope": "Approved diagnostic-only startup correction; no production logic or full-matrix acceptance",
+  "approval": "DEC-USB-20261216",
+  "base_community_commit": "3bc729095b46c4f2a907f3c2a97b2549cc0f9d38",
+  "source_sha256": {
+    "platform/esp32s3/main_esp32s3.c": "2677fb51fb72198e86b19b887f6ed0dd545bfacb6f359145aca7d2d773c5215b",
+    "test/usb_echo/test.cmake": "49adce552cf3c23ed6d83e088306a848a452649795d36e123c6280575a06bba1",
+    "test/usb_echo/test_entry.c": "39517ccd28c3e4e9acb43202ac30bae82d3efecea898a65ccd8d0f7e43d7d157",
+    "test/usb_echo/entry_fake/freertos/FreeRTOS.h": "f9ecb78cf4b8b2565b7998eeefbb877b0dcbe37f6d4c5163e5cfc8350c3f386f",
+    "test/usb_echo/entry_fake/freertos/task.h": "78895551d205bb67769dc11812eb8e4ca82338144604bde99e19e6fbc4a0a620"
+  },
+  "entry_regression": {
+    "cases": 10,
+    "previous_failures": 9,
+    "fixed_failures": 0,
+    "sanitized_fixed_failures": 0
+  },
+  "ctest_normal_groups_passed": 3,
+  "ctest_sanitized_groups_passed": 3,
+  "full_sim_suite_rerun": false,
+  "native_suite_rerun": false,
+  "sdk_profiles_built": [
+    "usb_echo",
+    "board",
+    "bench",
+    "demo"
+  ],
+  "alert_iram_check_passed": true,
+  "image_checksum_and_validation_hash_passed": true,
+  "non_diagnostic_image_guard": "First strict whole-file equality check failed; exact byte comparison attributes all65changed bytes/profile exclusively to ELF descriptor hash and checksum/hash footer; no code/data byte outside those regions differs.",
+  "hardware_board": {
+    "mac": "1c:29:04:c3:95:44",
+    "chip": "ESP32-S3 rev0.2",
+    "flash_bytes": 4194304,
+    "psram_bytes": 2097152,
+    "crossbar_fitted": false,
+    "connection": "native USB only",
+    "other_peripherals_present": "not assumed or identified"
+  },
+  "flash_write_performed": true,
+  "efuse_write_performed": false,
+  "complete_flash_backup_retained_locally": true,
+  "flash_backup_sha256": "0dc8e79f4bbd9837d8f17e9e6050eed696530921d1fd215ab24a59458215decc",
+  "only_original_physical_row_proven": "HAL-08/1",
+  "original_physical_rows_pending": 51,
+  "raw_local_log_hashes": {
+    "asan-build.log": {
+      "bytes": 563,
+      "sha256": "61eb9ed462cb002b4d89dbd9cf6ae2535f088c9c4c92cec667057727ad0941db"
+    },
+    "demo-build.log": {
+      "bytes": 1704,
+      "sha256": "ef7a541b6f94611f0d8e57e58660b5a7e760ca38222de4bbc130be243499e52e"
+    },
+    "board-build.log": {
+      "bytes": 1710,
+      "sha256": "0c116ddbb12537131d6ebea07623e6c5e835499b6c8f5e2f243239c6f827e798"
+    },
+    "sim-build.log": {
+      "bytes": 556,
+      "sha256": "a38c9ea455b8b4e6b555a6047cc214c2cf84076e802a9524949d89d0855e720d"
+    },
+    "flash-backup.log": {
+      "bytes": 28384,
+      "sha256": "3180fc89a791320b501c94e0922b4f2487720d17c1f5a77ae62212b2ec39caf1"
+    },
+    "bench-build.log": {
+      "bytes": 1711,
+      "sha256": "9dc190eec4db76bbbcee5de82d2a103c0d2f2478594794f6f983db1676a8fc58"
+    },
+    "asan-tests.log": {
+      "bytes": 480,
+      "sha256": "8caf365c622d18a86ad0fd1f445feb6bef0312e385e4ac8deb4cd6ade0477c7d"
+    },
+    "entry-previous-test.log": {
+      "bytes": 2802,
+      "sha256": "189d04f8c0b0bee59c6f29280bb26215cfe66b735d74a4c95c1334ea93aa3361"
+    },
+    "usb-echo-flash.log": {
+      "bytes": 1606,
+      "sha256": "30e0395ec3c032c07fe9a3c816a9c8ee9599f8cc38c81a0251c8850b864359f3"
+    },
+    "sim-tests.log": {
+      "bytes": 473,
+      "sha256": "f963ec3fe013af90b5c08a6100ba3c92e21d2f9df3eb2d26bcbc4a2ae43af60c"
+    },
+    "entry-fixed-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "entry-fixed-sanitized-test.log": {
+      "bytes": 2637,
+      "sha256": "01a3f4549a78c7ca0571bb19a1d0c1581aa529d51be4aa4a8dcfbf4263d5958f"
+    },
+    "entry-fixed-sanitized-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "entry-fixed-test.log": {
+      "bytes": 2637,
+      "sha256": "01a3f4549a78c7ca0571bb19a1d0c1581aa529d51be4aa4a8dcfbf4263d5958f"
+    },
+    "usb_echo-build.log": {
+      "bytes": 1729,
+      "sha256": "39f275b744e93e67216efe78c5750d2d87965f41a8bb46572cdbd3abbc669107"
+    },
+    "entry-previous-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

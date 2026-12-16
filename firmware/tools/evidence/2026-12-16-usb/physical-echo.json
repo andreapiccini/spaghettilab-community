@@ -1,0 +1,16 @@
+{
+  "test": "HAL-08/1",
+  "port": "/dev/cu.usbmodem1101",
+  "device_mac": "1c:29:04:c3:95:44",
+  "board_configuration": "native USB only; no crossbar fitted; no external loads or instruments",
+  "firmware_sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+  "date_utc": "2026-12-16T10:47:49.767960+00:00",
+  "sent_bytes": 10240,
+  "sent_sha256": "6bb5d55c077dd232f6ecc809b7f6ff7e4e3c92f73e9807b00f9b82e3bcb86d6c",
+  "deadline_seconds": 5.0,
+  "result": "pass",
+  "received_bytes": 10240,
+  "received_sha256": "6bb5d55c077dd232f6ecc809b7f6ff7e4e3c92f73e9807b00f9b82e3bcb86d6c",
+  "exact_match": true,
+  "seconds": 0.042856
+}

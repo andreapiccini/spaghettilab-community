@@ -14,9 +14,37 @@
 #ifdef SBB_USB_ECHO
 #include "usb_echo.h"
 #include "hal_comm.h"
+#include "hal_pin.h"
+#include "hal_analog.h"
+#include "hal_platform_services.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include <stdio.h>
+
+/* Diagnostic only: no firmware contexts, matrix accesses or energizers.
+ * The inhibit API needs an armed Alert; calling it on cold boot alone fails.
+ * Keep the bounded ISR notice queue alive for the lifetime of the diagnostic.
+ * Approved diagnostic startup plan, 16 December 2026 (HAL-08).
+ */
+static HalQueue *usb_echo_alert_queue;
+static ErrorCode usb_echo_prepare_outputs(void)
+{
+    ErrorCode err = hal_signal_write(SIGNAL_VPORT_EN, 0);
+    ErrorCode next = hal_analog_write(SIGNAL_GEN_PWM, 0);
+    if (err == ERR_OK) err = next;
+    for (RowId row = 0; row < 16; ++row) {
+        next = hal_pin_mode(row, PIN_INPUT);
+        if (err == ERR_OK) err = next;
+    }
+    if (err != ERR_OK) return err;
+    if (!usb_echo_alert_queue) {
+        err = hal_queue_create(4, sizeof(HalCompletion), &usb_echo_alert_queue);
+        if (err != ERR_OK) return err;
+    }
+    err = hal_safety_alert_arm(usb_echo_alert_queue);
+    if (err == ERR_OK) err = hal_safety_output_inhibit();
+    return err;
+}
 #endif
 #ifdef SBB_BENCH
 #include "bench.h"
@@ -28,7 +56,7 @@ void app_main(void)
      * deliberately broken trial image used for final rollback validation. */
     if(hal_boot_guard_start(30000)!=ERR_OK){(void)hal_safety_output_inhibit();(void)hal_restart();return;}
 #ifdef SBB_USB_ECHO
-    ErrorCode err=hal_safety_output_inhibit();
+    ErrorCode err=usb_echo_prepare_outputs();
     if(err==ERR_OK)err=usb_echo_start();
     while(err==ERR_OK){err=usb_echo_round();if(err==ERR_OK)vTaskDelay(1);}
     printf("USB echo retired 0x%04X; reset before another run\n",(unsigned)err);

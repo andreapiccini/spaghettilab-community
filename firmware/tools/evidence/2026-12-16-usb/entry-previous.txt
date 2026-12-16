@@ -1,0 +1,23 @@
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_queue_failure_cannot_start_usb:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:97:test_safe_outputs_arm_inhibit_then_echo:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_vport_failure_still_attempts_all_safe_defaults:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_generator_failure_still_sets_all_rows_input:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_row_failure_does_not_skip_other_rows:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_arm_failure_cannot_start_usb:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:87:test_inhibit_failure_cannot_start_usb:FAIL: Expected 16 Was 0
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:112:test_usb_start_error_does_not_enter_echo_loop:FAIL: Expected 1 Was 0
+test/usb_echo/test_entry.c:129:test_guard_error_restarts_without_starting_usb:PASS
+USB echo retired 0x0F05; reset before another run
+test/usb_echo/test_entry.c:116:test_reentry_reuses_alert_queue_and_reinitializes_safe_defaults:FAIL: Expected 16 Was 0
+
+-----------------------
+10 Tests 9 Failures 0 Ignored 
+FAIL

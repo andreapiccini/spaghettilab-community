@@ -1,0 +1,23 @@
+USB echo retired 0x0D03; reset before another run
+test/usb_echo/test_entry.c:121:test_queue_failure_cannot_start_usb:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:122:test_safe_outputs_arm_inhibit_then_echo:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:123:test_vport_failure_still_attempts_all_safe_defaults:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:124:test_generator_failure_still_sets_all_rows_input:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:125:test_row_failure_does_not_skip_other_rows:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:126:test_arm_failure_cannot_start_usb:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:127:test_inhibit_failure_cannot_start_usb:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:128:test_usb_start_error_does_not_enter_echo_loop:PASS
+test/usb_echo/test_entry.c:129:test_guard_error_restarts_without_starting_usb:PASS
+USB echo retired 0x0F08; reset before another run
+test/usb_echo/test_entry.c:130:test_reentry_reuses_alert_queue_and_reinitializes_safe_defaults:PASS
+
+-----------------------
+10 Tests 0 Failures 0 Ignored 
+OK

@@ -1,5 +1,11 @@
 # Physical acceptance plan — 16 December 2026
 
+**Aggiornamento fisico 16 dicembre 2026:** HAL-08/1 superata sulla scheda USB-only
+senza crossbar; 51 righe fisiche ancora aperte. Il piano JSON corrente contiene
+il solo esito realmente misurato; il vecchio modulo vuoto consegnato resta
+storico. [Report e prove](HARDWARE_USB_2026-12-16.md). Le affermazioni «tutto
+non provato/nessun flash» sotto descrivono il checkpoint precedente.
+
 This is a plan and blank record, not evidence of performed measurements.
 All 52 original physical rows and the common gates remain unproven. Use the
 operator form delivered as prove-finali-scheda.json to preserve raw logs,
@@ -107,7 +113,7 @@ HAL-08/1
   Dato: `tools/usb_echo.py`
   Quando: 10 KB mandati
   Atteso: 10 KB ricevuti uguali
-  Esito: DA ESEGUIRE
+  Esito: SUPERATA 16 dicembre 2026 — 10240 byte identici; vedere HARDWARE_USB_2026-12-16.md
 
 HAL-08/2
   Dato: cavo staccato e riattaccato

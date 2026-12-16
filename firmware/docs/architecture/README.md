@@ -108,6 +108,14 @@ non una deroga approvata. Non cambiare autonomamente nessuno dei due requisiti.
 
 ## Stato e questioni aperte
 
+Il primo banco reale dispone di sola USB nativa e **non monta la crossbar**.
+HAL-08/1 è ora superata con la sola diagnostica, secondo il piano approvato
+DEC-USB-20261216. Non è introdotta una variante di prodotto che finga la matrice:
+le prove che la richiedono restano aperte per una scheda completa. Prima di
+usare questo esemplare leggere il [report hardware](../../tools/HARDWARE_USB_2026-12-16.md).
+Le suite complete e gli hash riportati sotto descrivono il checkpoint precedente;
+la nuova verifica è circoscritta all'entry diagnostica e ai relativi test/build.
+
 Suite finali: 146/146 SIM, 146/146 ASan/UBSan, 37/37 nativi per entrambi i
 profili. Quattro build ESP 5.5.4 e controlli immagine/IRAM superati. Non sono
 prove di esecuzione fisica, margini heap/stack, RF/ADC2 o tempi elettrici.

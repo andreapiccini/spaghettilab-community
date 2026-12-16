@@ -1,5 +1,19 @@
 # Implementation status
 
+## Collaudo fisico USB — 16 dicembre 2026
+
+HAL-08/1 passa sulla scheda ESP32-S3 collegata tramite sola USB, **senza
+crossbar**: 10240 byte inviati/ricevuti identici in 0.042856 s. Restano 51 righe fisiche,
+2 criteri CI e 1 conflitto PRG-01; nessun ticket integralmente accettato.
+Corretto solo l'avvio di SBB_USB_ECHO secondo il piano DEC-USB-20261216 confermato
+dall'utente. Tre gruppi normali/sanitizzati e quattro build SDK passano; i payload
+non diagnostici restano invariati salvo descrittore ELF/footer. Non è una nuova
+campagna completa. La scheda monta ora la diagnostica USB, non il firmware Flow.
+[Report e limiti](tools/HARDWARE_USB_2026-12-16.md).
+
+Le sezioni seguenti sono checkpoint storici, inclusi i vecchi 52 criteri fisici,
+«nessun flash» e gli hash delle precedenti immagini.
+
 ## Aggiornamento di manutenzione — 16 dicembre 2026
 
 Il sorgente verificato è ora salvato localmente su `main` nel commit `2b00657`.
@@ -4082,7 +4096,7 @@ Actual archived previous handlers reproduce two failures: invalid-row acceptance
 and masked lost-statistics error. Nine new command-body/HAL-boundary cases pass,
 plus previous6benchHAL/4timer cases:3/3 groups,19cases normal0.37s and ASan/UB0.42s.
 No full cooperative or native suite rerun claimed for bench-only edits.
-SDK5.5.4 builds all4 pass: board0x15e890,bench0x66050,demo0x15d490,usb_echo0x36cc0.
+SDK 5.5.4 builds all4 pass: board0x15e890,bench0x66050,demo0x15d490,usb_echo0x36cc0.
 Bench marker is present only in bench; hashes saved in image evidence. Actual
 bench ELF: existing Edge buffer8192B, queuepointer4B; pending1B and serial2B
 added. No new task/queue/buffer count or target HAL capacity changed. These
@@ -4142,7 +4156,7 @@ remain final gates. Details:tools/STORAGE_DIAGNOSTICS.md. No full suite claim.
 
 ## SDK/SIM boot verification policy — 2026-12-16
 
-Local SDK5.5.4 OTA source and all4rollback-enabled configs confirm every selected
+Local SDK 5.5.4 OTA source and all4rollback-enabled configs confirm every selected
 other OTA image is NEW. Target already follows this; SIM trial=0 incorrectly
 skipped verification. SIM now verifies every image switch. Header documents
 zero is not confirmation; writer fixture explicitly selects/restarts/confirms

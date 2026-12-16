@@ -4,8 +4,9 @@
   "original_rows": 256,
   "counts": {
     "software_stage_build": 201,
-    "physical_pending": 52,
+    "physical_pending": 51,
     "hosted_ci_pending": 2,
+    "physical_proven": 1,
     "requirement_conflict": 1
   },
   "whole_tickets_proven": 0,
@@ -379,15 +380,16 @@
       "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
       "original_rows": 2,
       "counts": {
-        "physical_pending": 2
+        "physical_proven": 1,
+        "physical_pending": 1
       },
       "completion_proven": false,
       "rows": [
         {
           "row": 1,
-          "result": "pending_physical_hardware",
-          "test_file": "",
-          "test": ""
+          "result": "physical_USB_pass",
+          "test_file": "tools/evidence/2026-12-16-usb/physical-echo.json",
+          "test": "10240bytes exact echo;40blocks;5s deadline"
         },
         {
           "row": 2,

@@ -1,5 +1,10 @@
 # Final local software verification — 16 December 2026
 
+**Later physical follow-up:** HAL-08/1 now passes on the USB-only board without
+crossbar, using a corrected diagnostic-only entry. Other physical criteria remain
+open. This document and its JSON retain the original software campaign/image
+hashes; see [hardware report](HARDWARE_USB_2026-12-16.md) for the new image/proof.
+
 **Publication/documentation follow-up:** the reviewed source was subsequently
 committed locally as `2b00657` on main. The community destination is now
 `andreapiccini/spaghettilab-community`, under `firmware/`. Hosted CI evidence

@@ -1,0 +1,55 @@
+{
+  "usb_echo": {
+    "bytes": 241856,
+    "sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+    "previous_bytes": 224448,
+    "changed_bytes": 214354,
+    "non_descriptor_or_footer_changes": [
+      "0x4",
+      "0x1c",
+      "0x1d",
+      "0x2e4",
+      "0x2e5",
+      "0x2e6",
+      "0x2e7",
+      "0x2e8",
+      "0x2e9",
+      "0x2ea",
+      "0x2eb",
+      "0x2ec",
+      "0x2ed",
+      "0x2ee",
+      "0x2ef",
+      "0x2f0",
+      "0x2f1",
+      "0x2f2",
+      "0x2f3",
+      "0x2f4"
+    ],
+    "runtime_payload_unchanged_except_elf_descriptor": false
+  },
+  "board": {
+    "bytes": 1437072,
+    "sha256": "7ab674efa93db44b7742234676c32b063a15cd5314f706193c4edaff8eec2359",
+    "previous_bytes": 1437072,
+    "changed_bytes": 65,
+    "non_descriptor_or_footer_changes": [],
+    "runtime_payload_unchanged_except_elf_descriptor": true
+  },
+  "bench": {
+    "bytes": 419376,
+    "sha256": "9f6e774c498f1d0edb3b521147773ec862ca3c1502e773d27ee20cd12d8493e2",
+    "previous_bytes": 419376,
+    "changed_bytes": 65,
+    "non_descriptor_or_footer_changes": [],
+    "runtime_payload_unchanged_except_elf_descriptor": true
+  },
+  "demo": {
+    "bytes": 1432016,
+    "sha256": "a63d7166fdcdfdfeff8ae1bc4747e975576948efe5c0e341ffa52507324319fe",
+    "previous_bytes": 1432016,
+    "changed_bytes": 65,
+    "non_descriptor_or_footer_changes": [],
+    "runtime_payload_unchanged_except_elf_descriptor": true
+  }
+}

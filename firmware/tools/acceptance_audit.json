@@ -2619,6 +2619,28 @@
         ],
         "historical_stage_evidence": null,
         "build_contract_evidence": null
+      },
+      "physical_acceptance_review": {
+        "reviewed_at": "2026-12-16",
+        "source": "tools/HARDWARE_USB_2026-12-16.md",
+        "scope": "USB echo on one real USB-only board without crossbar; no disconnect/reconnect or broader hardware acceptance",
+        "acceptance_rows": [
+          {
+            "row": 1,
+            "result": "physical_USB_pass",
+            "test_file": "tools/evidence/2026-12-16-usb/physical-echo.json",
+            "test": "10240bytes exact echo;40blocks;5s deadline",
+            "assertions_reviewed": "Sent/received10240bytes equal; identical SHA256; actual USB device and flashed image recorded.",
+            "evidence_sha256": "b93b77c0eb3da6c11c072af9f41ea9c13bf3e834a284f8f3293b1a63aa441c77"
+          }
+        ],
+        "reviewed_source_sha256": {
+          "platform/esp32s3/main_esp32s3.c": "2677fb51fb72198e86b19b887f6ed0dd545bfacb6f359145aca7d2d773c5215b",
+          "test/usb_echo/test.cmake": "49adce552cf3c23ed6d83e088306a848a452649795d36e123c6280575a06bba1",
+          "test/usb_echo/test_entry.c": "39517ccd28c3e4e9acb43202ac30bae82d3efecea898a65ccd8d0f7e43d7d157",
+          "test/usb_echo/entry_fake/freertos/FreeRTOS.h": "f9ecb78cf4b8b2565b7998eeefbb877b0dcbe37f6d4c5163e5cfc8350c3f386f",
+          "test/usb_echo/entry_fake/freertos/task.h": "78895551d205bb67769dc11812eb8e4ca82338144604bde99e19e6fbc4a0a620"
+        }
       }
     },
     {

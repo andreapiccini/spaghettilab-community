@@ -1,5 +1,5 @@
 {
-  "scope": "Piano e modulo vuoto delle prove finali; nessun esito fisico compilato",
+  "scope": "Current operator record:HAL-08/1passed;all other physical original rows/common gates remain open. Historical baseline evidence preserved separately.",
   "reviewed_tickets": 106,
   "original_rows_total": 256,
   "physical_original_rows": [
@@ -196,18 +196,21 @@
       "given": "`tools/usb_echo.py`",
       "when": "10 KB mandati",
       "expected": "10 KB ricevuti uguali",
-      "status": "pending_physical_hardware",
+      "status": "physical_USB_pass",
       "execution": {
-        "performed": false,
-        "date": null,
-        "operator": null,
-        "board_uid": null,
-        "profile": null,
-        "firmware_sha256": null,
-        "setup": null,
-        "observations": null,
-        "evidence_files": [],
-        "result": null
+        "performed": true,
+        "date": "2026-12-16T10:47:49.767960+00:00",
+        "operator": "Codex with user-authorized USB-only bench setup",
+        "board_uid": "1c:29:04:c3:95:44",
+        "profile": "usb_echo",
+        "firmware_sha256": "87f1a7b033f39f76474bf739f918743fd57d9fed98bbcd24b2d5f76b6de8710e",
+        "setup": "native USB only; no crossbar fitted; no external loads or instruments",
+        "observations": "10240bytes sent/received identical;40blocks of256bytes;0.042856s; same SHA256; no crossbar accesses or eFuse writes",
+        "evidence_files": [
+          "tools/evidence/2026-12-16-usb/physical-echo.json",
+          "tools/HARDWARE_USB_2026-12-16.md"
+        ],
+        "result": "pass"
       }
     },
     {
@@ -1317,5 +1320,13 @@
   "current_production_image_sha256": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
   "boot_fixture_builds_pending": false,
   "boot_fixture_manifest_sha256": "188adfc8368ef4a1e14957fcc70308f0fad8d36d279afdef6bdc8e2981222842",
-  "boot_fixture_manifest": "firmware-prove-avvio/manifest.json"
+  "boot_fixture_manifest": "firmware-prove-avvio/manifest.json",
+  "physical_original_rows_passed": 1,
+  "physical_original_rows_pending": 51,
+  "available_board_configuration": {
+    "crossbar_fitted": false,
+    "connection": "native USB only",
+    "mac": "1c:29:04:c3:95:44",
+    "matrix_dependent_acceptance": "not performed;not waived for full board"
+  }
 }

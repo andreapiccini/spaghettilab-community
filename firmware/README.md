@@ -6,6 +6,11 @@ ASan/UBSan, più37/37 nativi per entrambi i profili. Compilano i quattro profili
 ESP-IDF5.5.4. Restano aperti i collaudi fisici, la CI remota e un conflitto PRG-01:
 questa versione non è una release con accettazione hardware completata.
 
+**Primo test sulla scheda:** HAL-08/1 USB 10 KiB superato il 16 dicembre 2026.
+La scheda disponibile non ha la crossbar: le relative prove non sono eseguite
+e non vengono eliminate. Restano 51 righe fisiche. Vedere il
+[report hardware](tools/HARDWARE_USB_2026-12-16.md).
+
 ## Prima di modificare il firmware
 
 Leggere [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) e

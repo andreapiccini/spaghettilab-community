@@ -40,6 +40,34 @@ link SDK. `tools/check_includes.py` copre soltanto i prefissi SDK configurati.
 
 ## Registro delle approvazioni future
 
+### DEC-USB-20261216 — avvio della sola diagnostica USB
+
+Stato: **confermato dall'utente, implementato e verificato nel perimetro**.
+Conferma del 16 dicembre 2026 nella chat «Riprendi implementazione firmware»:
+«ok procedi. considera quetsa versione non ha la matrice crossbar» in risposta
+al piano limitato spiegato prima del codice. Non è un'approvazione generale
+di modifiche a sicurezza, avvio o assenza della matrice nel prodotto completo.
+
+Ambito HAL-08: soltanto SBB_USB_ECHO in platform/esp32s3/main_esp32s3.c.
+Valori MCU sicuri → coda privata di 4 completamenti → Alert armato → inhibit → USB.
+Nessun nuovo task, pin/soglia/HAL pubblica o percorso applicativo modificato.
+La coda è persistente durante la diagnostica; gli errori impediscono l'eco.
+Il rollback del codice è il ripristino del solo ramo diagnostico precedente;
+prima del flash è conservato un backup integrale della scheda.
+
+Alternativa scartata: ignorare HAL_INVALID_PARAM e avviare comunque USB senza
+protezione pronta. La console UART non è trasferita sulla USB. La scheda
+disponibile non ha crossbar: nessun fallback che ne finga la presenza è aggiunto.
+Requisiti Safety e contratti HAL restano invariati; vengono rispettate le
+precondizioni della HAL già esistente. Nuovi cambi fuori da questo ambito
+richiedono un altro piano confermato.
+
+Prove: 10 casi dell'entry reale normali/sanitizzati (il vecchio codice ne fallisce 9),
+tre gruppi CTest per profilo, quattro build SDK e Alert IRAM/DRAM. I payload
+non diagnostici restano identici salvo descrittore ELF e footer. HAL-08/1 passa
+sul dispositivo fisico; tempi elettrici e altri criteri restano aperti.
+Dettagli e limiti: [report hardware](../../tools/HARDWARE_USB_2026-12-16.md).
+
 La richiesta del 16 dicembre 2026 stabilisce il processo: segnalazione e arresto
 prima di implementare impatti architetturali, ripresa dopo conferma del piano.
 Non contiene l'approvazione di un nuovo piano tecnico per OPEN-01..08.
@@ -48,5 +76,5 @@ Per ogni futura decisione registra: ID, ticket/requisito, stato proposta/approva
 implementata/verificata, data e riferimento alla conferma dell'utente, piano e
 alternative, D#/pagine coinvolte, compatibilità/migrazione, rischi, verifiche e
 commit effettivo. Aggiorna i contratti normativi interessati solo nel perimetro
-confermato, conservando questa baseline. Nessuna approvazione tecnica aggiuntiva
-è dichiarata da questo registro.
+confermato, conservando questa baseline. Non è dichiarata alcuna approvazione
+tecnica ulteriore rispetto al solo piano DEC-USB-20261216 registrato sopra.
