@@ -1,0 +1,29 @@
+; GEN-01: settled actual voltage, explicit publish, stop and permissions.
+.topic generated 0x0201 value real V pilot 0
+.resource row 4 net pilot
+.resource row 3 output wrong
+.chapter pilot protothread autostart
+    PUSH_I8 4
+    PUSH_F32 1.0
+    SYSCALL set_reference
+    STORE_L 0
+    STORE_L 1
+    LOAD_L 0
+    JNZ done
+    PUSH_I32 generated
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I8 4
+    SYSCALL generator_stop
+done:
+    HALT
+.chapter wrong protothread autostart
+    PUSH_I8 3
+    PUSH_F32 1.0
+    SYSCALL set_reference
+    HALT
+.chapter intruder protothread autostart
+    PUSH_I8 4
+    PUSH_F32 1.0
+    SYSCALL set_reference
+    HALT

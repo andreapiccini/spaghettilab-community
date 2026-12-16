@@ -1,0 +1,74 @@
+/* VM-03/DBG-01: same execution semantics; instantiated with/without debug. */
+static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
+{
+    if (result == NULL || pt >= context_count || contexts[pt].state != PT_READY) {
+        return SYS_INVALID_VALUE;
+    }
+    ProtothreadContext *ctx = &contexts[pt];
+    const uint32_t start = chapter_code_offset(ctx->chapter);
+    const uint32_t end = start + chapter_code_size(ctx->chapter);
+    ctx->state = PT_RUNNING;
+    ctx->instr_count = 0;
+    VM_DEBUG_BEGIN
+    for (;;) {
+        if (ctx->instr_count >= D10_INSTRUCTIONS_PER_TURN) {
+            ctx->state = PT_READY;
+            *result = TURN_READY;
+            return ERR_OK;
+        }
+        const uint32_t at = ctx->pc;
+        if (at < start || at >= end) {
+            *result = trap(pt, ctx, VM_OUT_OF_BOUNDS, at);
+            VM_DEBUG_ERROR
+            return ERR_OK;
+        }
+        VM_DEBUG_CHECK
+        const uint8_t code = package.code[at];
+        const uint8_t operand_bytes = opcode_table[code].operand_bytes;
+        if (operand_bytes == OPCODE_INVALID || at + 1u + operand_bytes > end) {
+            *result = trap(pt, ctx, VM_INVALID_CODE, at);
+            VM_DEBUG_ERROR
+            return ERR_OK;
+        }
+        const uint8_t *operands = &package.code[at + 1u];
+        ctx->pc = at + 1u + operand_bytes;
+        ctx->instr_count++;
+        TurnResult next = TURN_CONTINUE;
+        ErrorCode err = ERR_OK;
+        switch (code) {
+        case OP_YIELD:
+            next = TURN_READY;
+            break;
+        case OP_HALT:
+            next = TURN_FINISHED;
+            break;
+        case OP_JMP:
+        case OP_JZ:
+        case OP_JNZ:
+        case OP_CALL:
+        case OP_RET:
+            err = run_control(ctx, code, operands, &next);
+            break;
+        case OP_SYSCALL:
+            err = run_service(ctx, rd16(operands), &next);
+            break;
+        default:
+            err = run_local(ctx, code, operands);
+            break;
+        }
+        if (err != ERR_OK) {
+            *result = trap(pt, ctx, err, at);
+            VM_DEBUG_ERROR
+            return ERR_OK;
+        }
+        VM_DEBUG_AFTER
+        if (next != TURN_CONTINUE) {
+            ctx->state = next == TURN_READY     ? PT_READY
+                         : next == TURN_WAITING ? PT_WAITING
+                                                : PT_DONE;
+            *result = next;
+            return ERR_OK;
+        }
+    }
+}
+

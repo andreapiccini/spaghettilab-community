@@ -1,0 +1,10 @@
+target_sources(test_bench_bus PRIVATE ${CMAKE_SOURCE_DIR}/platform/esp32s3/bench/bench_bus.c)
+target_include_directories(test_bench_bus PRIVATE ${CMAKE_SOURCE_DIR}/platform/esp32s3/bench)
+if(SBB_SIM_THREADS)
+  add_executable(test_bench_bus_threads ${CMAKE_CURRENT_LIST_DIR}/native.c
+    ${CMAKE_SOURCE_DIR}/platform/esp32s3/bench/bench_bus.c)
+  target_include_directories(test_bench_bus_threads PRIVATE ${CMAKE_SOURCE_DIR}/platform/esp32s3/bench)
+  target_link_libraries(test_bench_bus_threads PRIVATE unity platform_sim)
+  add_test(NAME bench_bus_threads COMMAND test_bench_bus_threads)
+  set_tests_properties(bench_bus_threads PROPERTIES TIMEOUT 15)
+endif()

@@ -1,0 +1,38 @@
+/**
+ * @file hal_storage.h
+ * @brief HAL family "storage": partitions, key-value store, boot slots and
+ *        the zone kept across restarts.
+ *
+ * Backlog: HAL-01 (interface), HAL-02 (sim), HAL-10 (micro).
+ */
+#pragma once
+
+#include "error_code.h"
+#include "hal_types.h"
+
+ErrorCode hal_storage_read(PartitionId part, uint32_t offset, uint8_t *data,
+                           uint32_t len);
+ErrorCode hal_storage_write(PartitionId part, uint32_t offset,
+                            const uint8_t *data, uint32_t len);
+/** offset and len must be multiples of 4096. */
+ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len);
+/** Read the partition as an array; map again after a write. */
+ErrorCode hal_storage_map(PartitionId part, const uint8_t **data,
+                          uint32_t *size);
+/** Key0x0070 is radio-secret-only: generic KV get/set reject it. */
+ErrorCode hal_kv_get(uint16_t key, uint8_t *data, uint16_t max, uint16_t *len);
+ErrorCode hal_kv_set(uint16_t key, const uint8_t *data, uint16_t len);
+ErrorCode hal_kv_erase_all(void);
+/** Factory reset: never erase calibration keys 0x0060..0x006F, including
+ * on power loss or partial failure. Revoke the separate radio secret store
+ * first; abort on revocation failure. Other keys may be partially reset on error. */
+ErrorCode hal_kv_reset_settings(void);
+/** Select the next boot; boot_info continues to describe the running image.
+ * D79: ESP32-S3 always enables rollback verification for a selected OTA image;
+ * trial=0 does not bypass confirmation. SIM switches follow that policy. */
+ErrorCode hal_boot_slot(uint8_t slot, uint8_t trial);
+ErrorCode hal_boot_confirm(void);
+ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial,
+                        uint8_t *last_trial_failed);
+/** Memory zone that survives a restart (not a power cycle). */
+ErrorCode hal_retained(uint8_t **zone, uint32_t *size);

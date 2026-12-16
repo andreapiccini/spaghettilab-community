@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "boards": [
+    {"unique_id": "0x1001", "name": "Temperature A"},
+    {"unique_id": "0x1002", "name": "LED B"}
+  ],
+  "devices": [
+    {"device_id": 7, "class_id": 1, "board": "0x1001", "driver_chapter": 1,
+     "bus": 1, "address": "0x48", "rows": [255, 255, 255], "topics": [512]},
+    {"device_id": 13, "class_id": 2, "board": "0x1002", "driver_chapter": 1,
+     "bus": 255, "address": 65535, "rows": [2, 255, 255], "topics": [513]}
+  ],
+  "shared": [
+    {"network": 512, "owner_board": "0x1001", "subscribers": ["0x1002"], "can_channel": 42}
+  ]
+}

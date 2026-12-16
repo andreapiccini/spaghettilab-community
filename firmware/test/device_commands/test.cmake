@@ -1,0 +1,11 @@
+target_link_libraries(test_device_commands PRIVATE interpreter scheduler device_registry internal_bus diagnostics)
+sbb_test_program(device_commands test/programs/device_commands.sbs)
+sbb_test_program(device_commands test/programs/device_commands_slow.sbs)
+
+if(SBB_SIM_THREADS)
+  add_executable(test_command_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_command_threads PRIVATE interpreter scheduler device_registry internal_bus diagnostics platform_sim)
+  target_include_directories(test_command_threads PRIVATE ${CMAKE_BINARY_DIR}/test/programs)
+  add_dependencies(test_command_threads program_device_commands_device_commands program_device_commands_device_commands_slow)
+  add_test(NAME command_threads COMMAND test_command_threads)
+endif()

@@ -1,0 +1,9 @@
+; PRG-02: globals have one type across every chapter.
+.chapter first protothread autostart
+    PUSH_I8 1
+    STORE_G 0
+    HALT
+.chapter second protothread autostart
+    PUSH_F32 1.0
+    STORE_G 0
+    HALT

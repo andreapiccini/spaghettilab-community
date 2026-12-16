@@ -1,0 +1,198 @@
+# Modificare ed estendere il firmware
+
+Questa guida vale per sviluppatori e agenti. L'obiettivo è estendere il firmware
+preservando architettura, comportamento e verifiche accumulati. Le regole per
+gli agenti sono anche in [AGENTS.md](AGENTS.md).
+
+## Da dove partire
+
+| Documento | Uso |
+|---|---|
+| [Architettura corrente](docs/architecture/README.md) | Strati, contesti, invarianti e mappa del codice |
+| [Registro di implementazione](docs/architecture/IMPLEMENTATION_NOTES.md) | Precisazioni, differenze e decisioni ancora da approvare |
+| [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |
+| [Indice del manuale](docs/architecture/REFERENCE_INDEX.md) | Copia portabile dei capitoli 0–12 e backlog originale |
+| [Verifica finale](tools/FINAL_VERIFICATION.md) | Ultima campagna completa, limiti e artefatti |
+| [Piano fisico](tools/PHYSICAL_ACCEPTANCE.md) | Collaudi mancanti e modulo di raccolta degli esiti |
+| [Cronologia](IMPLEMENTATION_STATUS.md) | Motivazioni e prove delle singole tappe, non lista attuale di NEXT |
+
+La baseline software è il commit `2b0065767f33ed7ba0e3af33976c1c7b99b44a56`.
+Le prove del 16 dicembre 2026 precedono quel commit e riguardano il sorgente
+registrato nei manifest; non sono esecuzioni di CI di quel commit. Restano
+52 righe fisiche, 2 di CI e 1 requisito PRG-01 contraddittorio. Tutti i flag di
+completamento integrale dei ticket rimangono falsi.
+
+## Prima di scrivere codice: classificare l'impatto
+
+Leggi il ticket, le pagine «Da leggere prima», gli header del modulo, i chiamanti,
+i test e i percorsi di errore/annullamento. Scrivi quale comportamento cambia,
+quali contratti restano validi e quali regressioni potrebbero comparire.
+
+Una correzione locale può procedere nel perimetro autorizzato soltanto se
+preserva contratti ed elementi architetturali. Se tocca o può toccare l’architettura,
+**fermati e segnala l'impatto prima di implementare**. Vale anche per una piccola
+modifica che cambia ordine di avvio, un limite, un campo persistente, un timeout,
+un nuovo task o la durata di possesso di un buffer. In caso di dubbio, fermati.
+
+Presenta questo piano e attendi conferma esplicita dell'utente:
+
+1. Requisito e comportamento attuale, con ticket/pagine/decisioni D# coinvolti.
+2. Modifica proposta, ragione e alternative che conservano l'architettura.
+3. Moduli/file, dipendenze, contesti, proprietà delle risorse e stati interessati.
+4. Compatibilità con Flow, pacchetti, driver, persistenza e firmware già installati;
+   migrazione e recupero dopo interruzioni, quando pertinenti.
+5. Rischi, impatto su memoria/tempi/sicurezza, verifiche e piano di ripristino.
+
+L'approvazione deve riferirsi al piano; un precedente invito a procedere non la
+sostituisce. Registra data, decisione e perimetro nel registro, poi implementa
+soltanto quel perimetro. Una nuova differenza richiede una nuova conferma.
+Questo arresto riguarda anche interventi per rimuovere difformità già documentate.
+
+## Procedura per una modifica compatibile
+
+1. Controlla branch e modifiche locali; conserva il lavoro già presente. Collega
+   il lavoro a un ticket esistente o creane uno con obiettivo e accettazione.
+2. Segui il percorso esistente dall'ingresso al completamento. Identifica chi
+   possiede stato/buffer, in quale contesto e fino a quale evento terminale.
+3. Aggiungi o adegua prove significative per il nuovo comportamento e gli errori;
+   per una regressione, conserva un caso che fallisce sulla versione precedente.
+4. Implementa la modifica minima. Non duplicare dispatcher, scheduler, safety,
+   bus, caricatore, verifica programmi o macchine a stati.
+5. Esegui le verifiche proporzionate sotto; se falliscono, risolvi la causa.
+   Non diminuire capacità né allargare scadenze per ottenere un esito verde.
+6. Aggiorna lo stato del ticket con prove e limiti. Se un file coperto da hash
+   cambia, la vecchia attestazione resta storica: non aggiornarne l'hash senza
+   nuova revisione e prove. Conserva sempre le righe originali di accettazione.
+7. Consegna diff, motivo, verifiche eseguite, rischi residui e documenti aggiornati.
+   Una build verde non certifica un circuito, un collegamento RF o un avvio reale.
+
+## Dove mettere una nuova funzione
+
+| Tipo di lavoro | Percorso esistente da estendere |
+|---|---|
+| Comportamento di un programma/driver | ISA e servizi esistenti, `test/programs/*.sbs`, assembler; nuovo servizio/ISA richiede piano approvato |
+| Messaggio o errore condiviso | `definitions/`, generatori, codec e client; non editare i generati |
+| Comando Flow | Registrazione in `flow_channel`; per lavoro Runtime usa la coda esistente e risposta correlata |
+| Accesso a una periferica | `io_access`, arbitraggio e HAL; backend sia SIM sia ESP, errori e durata buffer espliciti |
+| Nuovo hardware supportato | HAL portabile e backend `platform/`; dati della scheda in `bsp/`; piano prima di nuovi contratti |
+| Impostazione persistente | Contratto in `definitions/system.yaml`, validazione e cache `settings`; compatibilità/migrazione valutate |
+| Test/diagnostica | `test/<area>/`, `test.cmake`, banco separato; nessun percorso diagnostico insicuro nella produzione |
+
+Le API pubbliche stanno in `include/`, i dettagli in `.c` o `*_private.h`.
+Usa `ErrorCode`, unità esplicite e costanti derivate dalle decisioni D#.
+`cmake/sbb_module.cmake` raccoglie i `.c` direttamente nella cartella del modulo;
+le sottocartelle non sono raccolte ricorsivamente. Sul target riconfigura CMake
+quando aggiungi sorgenti. Registra i test aggiuntivi nel relativo `test.cmake`.
+Il preset `twin` costruisce di default il solo eseguibile gemello: per tutti i
+test usa `cmake --build build/twin`.
+
+## Regole da controllare durante la revisione
+
+- Nessun SDK sopra HAL; nessun accesso diretto al BSP da Application/Middleware.
+  `tools/check_includes.py` controlla prefissi SDK, non dimostra l'intero grafo.
+- Non introdurre cicli tra moduli Application/Middleware né include di header
+  privati di altri moduli; usa API, hook registrati ed eventi già previsti.
+- Safety mantiene l'I2C interno; i protothread non bloccano. Comandi Runtime
+  ammessi solo attraverso il percorso e il confine del turno esistenti.
+- Nessuna attesa o HAL lenta sotto lock; nessuna chiamata applicativa da ISR
+  o callback SDK. I task privati Platform non diventano contesti applicativi.
+- Dopo timeout/disconnessione non riusare buffer o token ancora posseduti dal
+  backend. Scarta risposte di sessioni/epoch precedenti; gestisci code piene,
+  scritture parziali, annullamento, teardown e riavvio.
+- Controlla tipi, interi, lunghezze e overflow prima di narrowing o allocazione.
+  Preserva limiti, ID esistenti, stato di sicurezza e percorsi di ripristino.
+- Preserva il percorso senza debug, la calibrazione ADC applicata una sola volta,
+  l'isolamento prima di swap/update/reset e la conferma esplicita del boot OTA.
+- Radio spenta all'avvio, priorità USB, autenticazione prima di dispatch/dedup/
+  keepalive. Nessuna chiave in chiaro di ripiego o programmazione eFuse automatica.
+
+## Ambiente riproducibile e comandi di base
+
+Da radice, con Python 3.11+, CMake compatibile con preset v3 e Ninja:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install pyyaml nanopb==0.4.9 grpcio-tools nunavut==2.3.1
+python3 tools/check_includes.py
+cmake --preset sim -DPython3_EXECUTABLE="$PWD/.venv/bin/python"
+cmake --build --preset sim
+ctest --preset sim --no-tests=error
+cmake --preset twin -DPython3_EXECUTABLE="$PWD/.venv/bin/python"
+cmake --build build/twin
+ctest --test-dir build/twin -R '_threads$' --no-tests=error --output-on-failure
+```
+
+La prima configurazione scarica Unity 2.6.0; i generatori possono richiedere
+dipendenze Python. SIM deterministico e thread nativi verificano aspetti diversi:
+il carico dell'host non è una misura dei tempi MCU. Esegui le prove native e le
+build SDK in sequenza per non confondere sovraccarico host e regressione.
+Il fattore temporale di alcuni scenari nativi non autorizza cambi alle scadenze
+del firmware. Non ignorare un fallimento attribuendolo al carico senza evidenze.
+
+ASan/UBSan: segui [SANITIZERS.md](tools/SANITIZERS.md), con build separate e
+controllo del runtime prima di lunghe prove. Su questo Mac è verificato CLT21
+con SDK macOS 26.5; i percorsi sono locali, non requisiti per tutte le macchine.
+Non disabilitare sanitizzatori per aggirare un runtime difettoso.
+
+ESP-IDF: versione verificata e CI 5.5.4 (backend ammette 5.5.x). Attiva l'SDK,
+installa nel suo Python le stesse dipendenze, poi:
+
+```sh
+cmake --preset board
+cmake --build --preset board
+python tools/check_alert_iram.py build/board/backbone.elf
+python tools/check_sampler_iram.py build/board/backbone.elf
+cmake --preset bench
+cmake --build --preset bench
+cmake --preset demo
+cmake --build --preset demo
+cmake --preset usb_echo
+cmake --build --preset usb_echo
+```
+
+Non servono flash o eFuse per queste verifiche. Console UART, USB riservata a
+Flow; `usb_echo` è un firmware diagnostico separato. Per controllo immagine e
+copia simulata usa [FIRMWARE_IMAGE_AUDIT.md](tools/FIRMWARE_IMAGE_AUDIT.md).
+Le immagini precedenti hanno hash registrati: non attribuire quegli hash a una
+nuova build, perché anche commit/tag possono cambiare i descrittori SDK.
+
+## Verifiche proporzionate al cambiamento
+
+| Modifica | Verifiche richieste prima della consegna |
+|---|---|
+| Solo documentazione | Link locali, riferimenti, conteggi e corrispondenza con sorgenti/evidenze; nessuna nuova attestazione runtime |
+| Logica locale | Test del modulo e chiamanti, errori e regressione; integrazione del percorso e sanitizzatori se memoria/durate/tipi coinvolti |
+| Stato condiviso/async/teardown | Quanto sopra, più gruppi nativi interessati, code piene, timeout, reset e sessioni vecchie |
+| Contratti comuni, generatori, bus, Safety, VM, scheduler, avvio | Piano approvato se c'è impatto architetturale; suite SIM completa, sanitizzata e nativa normale/sanitizzata, build dei profili coinvolti |
+| Platform/SDK/HAL | Backend SIM e sorgente target con confine SDK modellato, build ESP interessate; IRAM/immagine quando pertinenti; criteri fisici esplicitamente aperti |
+| Release/integrazione complessiva | Suite complete, quattro profili, controlli immagine/IRAM, CI del commit pubblicato e piano fisico prima di dichiarare accettazione completa |
+
+Conserva i comandi effettivi, versione toolchain, commit/stato sorgenti, numero
+di test ed esiti, log e hash di immagini/report. Un test selezionato con regex
+deve trovare casi (`--no-tests=error`). Una compilazione fallita non permette
+di attribuire al nuovo codice l'esito di un vecchio eseguibile.
+
+## Pubblicazione nel repository community
+
+La cartella corrente vive sotto `firmware/` nel repository community. Leggere
+[PUBLISHING.md](PUBLISHING.md): i workflow attivi sono nella `.github/workflows/`
+della radice del repository, non nella sottocartella firmware.
+
+## Aggiornare ticket, architettura e continuità
+
+Lo stato leggibile è in `docs/backlog/STATUS.md`; le prove puntuali e gli hash
+sono in `tools/acceptance_audit.json`. Le specifiche originali restano nello
+snapshot del manuale: non riscriverle per far coincidere un risultato.
+Per un nuovo requisito registra obiettivo, dipendenze, pagine/D#, file e contesti,
+compatibilità, criteri osservabili e prove da eseguire; separa software, SDK,
+CI e banco. Non modificare la numerazione dei 106 ticket originari.
+
+Per ogni modifica aggiorna i documenti correnti pertinenti. Se cambia architettura
+con piano approvato, aggiorna anche le pagine normative interessate e il registro
+con riferimento alla conferma; conserva la baseline originale con i suoi hash.
+Una semplice nota «implementato» non sostituisce la decisione dell'utente.
+
+Prima di interrompere il lavoro lascia: commit/branch e diff pendente, ticket
+toccati, comportamento ottenuto, verifiche realmente terminate e log, decisioni
+confermate o ancora attese, rischi e prossimo passo concreto. Non lasciare job
+in corso senza indicarne stato e comando di osservazione.

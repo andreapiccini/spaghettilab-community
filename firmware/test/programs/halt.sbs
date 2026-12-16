@@ -1,0 +1,3 @@
+; Backlog: VM-00. Smallest program: one protothread that stops at once.
+.chapter main protothread autostart
+    HALT

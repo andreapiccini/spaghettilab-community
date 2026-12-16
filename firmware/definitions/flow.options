@@ -1,0 +1,55 @@
+# nanopb options: every bytes / string / repeated field has a fixed size so
+# nanopb generates arrays instead of callbacks. Backlog: FND-02.
+# Sizes: chunks 512 B (D49), names 32 B, condition 64 B (dati_7).
+sbb.Info.hardware             max_size:24
+sbb.Info.firmware_version     max_size:16
+sbb.LoadBegin.sha256          max_size:32 fixed_length:true
+sbb.LoadBegin.name            max_size:33
+sbb.LoadChunk.data            max_size:512
+sbb.Result.detail             max_size:48
+sbb.Status.running            max_count:16
+sbb.BoardEntry.name           max_size:25
+sbb.DeviceEntryMsg.rows       max_count:3
+sbb.DeviceEntryMsg.topics     max_count:8
+sbb.SharedTopic.subscribers   max_count:8
+sbb.Topology.boards           max_count:8
+sbb.Topology.devices          max_count:16
+sbb.Topology.shared           max_count:32
+sbb.TopologyDiff.missing      max_count:8
+sbb.TopologyDiff.incompatible max_count:8
+sbb.TopologyDiff.extra        max_count:8
+sbb.SetRows.rows              max_count:16
+sbb.RowsState.rows            max_count:16
+sbb.Value.bytes_value             max_size:8
+sbb.Values.items              max_count:32
+sbb.Write.bytes_value             max_size:8
+sbb.Samples.data              max_size:512
+sbb.Log.records               max_size:512
+sbb.SetLogLevels.levels       max_size:32
+sbb.BlackBox.records          max_size:512
+sbb.Breakpoint.condition      max_size:64
+sbb.Variables.stack           max_count:32
+sbb.Variables.locals          max_count:32
+sbb.Variables.globals         max_count:32
+sbb.ReadSetting.value         max_size:32
+sbb.WriteSetting.value        max_size:32
+sbb.FirmwareBegin.sha256      max_size:32 fixed_length:true
+sbb.FirmwareBegin.hardware    max_size:24
+sbb.FirmwareBegin.version     max_size:16
+sbb.FirmwareBegin.boards      max_count:32
+sbb.FirmwareChunk.data        max_size:512
+sbb.BoardInfo.name            max_size:25
+sbb.BoardInfo.firmware        max_size:16
+sbb.BoardList.boards          max_count:8
+sbb.Error.text                max_size:48
+sbb.Recorder.networks         max_count:16
+sbb.Frame.security            max_size:32
+
+sbb.TopologySubscription.boards max_count:8
+
+sbb.RadioControl.ssid          max_size:33
+sbb.RadioControl.password      max_size:65
+sbb.RadioControl.pairing_code  max_size:16
+sbb.RadioHandshake.client_nonce max_size:32
+sbb.RadioHandshake.nonce        max_size:32
+sbb.RadioHandshake.proof        max_size:32

@@ -1,0 +1,13 @@
+; ROW-02: declared-row completion shape and undeclared access trap.
+.resource row 2 power owner
+.chapter owner protothread autostart
+    PUSH_I8 2
+    PUSH_I8 1
+    SYSCALL configure_row
+    PUSH_I8 2
+    SYSCALL row_state
+    HALT
+.chapter intruder protothread autostart
+    PUSH_I8 2
+    SYSCALL row_state
+    HALT

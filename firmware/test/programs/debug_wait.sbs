@@ -1,0 +1,6 @@
+; DBG-03: stepping a waiting syscall preserves its real deadline.
+.chapter main protothread autostart
+    PUSH_I8 20
+    SYSCALL wait_ms
+    PUSH_I8 7
+    HALT

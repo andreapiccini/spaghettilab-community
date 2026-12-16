@@ -1,0 +1,164 @@
+/** INA226, 40 mOhm shunt, 62.5 uA current LSB. Backlog: PWR-01.
+ * Register values: TI INA226 datasheet SBOS547B, sections 7.6.1 and 7.6.2.
+ * Startup and acquisition never wait inside the 1 ms safety context.
+ */
+#include <math.h>
+#include <stdatomic.h>
+#include <string.h>
+#include "power.h"
+#include "error_codes.h"
+#include "hal_bus.h"
+#include "hal_storage.h"
+#include "settings.h"
+#include "hal_platform_services.h"
+#include "internal_bus.h"
+#include "system_tables.h"
+
+#define OP_BASE (0x8000u | (LOG_SOURCE_POWER << 8))
+#define PERIOD_US 1000u
+#define STALE_US 3000u
+/* The bus driver has a 50 ms transaction timeout. Never reuse its buffers
+ * on a software timeout: a late driver may still be writing into them. */
+typedef enum { CONFIG, CALIBRATION, VOLTAGE, CURRENT } Phase;
+static struct {
+    HalQueue *queue;
+    HalLock *lock;
+    PowerReading reading;
+    Phase phase;
+    uint8_t pending, sequence, failures, configured;
+    uint16_t operation;
+    uint8_t tx[3], rx[2];
+    uint16_t voltage;
+    float current_gain, offset_ma, voltage_gain;
+    uint64_t next_cycle, next_publish, cycle_started;
+} p;
+
+static atomic_uint calibration_changed;
+static void settings_changed(uint8_t local,const Event *event)
+{
+    (void)local;if(event->len!=4)return;
+    uint16_t key=(uint16_t)(event->data[0]|((uint16_t)event->data[1]<<8));
+    if(key>=SETTING_CAL_CURRENT_GAIN && key<=SETTING_CAL_VOLTAGE_GAIN)atomic_store(&calibration_changed,1);
+}
+/* system.yaml encodes f32 metadata bounds in milli-units; NVS holds
+ * actual f32 values: gain 0.9..1.1 and offset -10..10 mA. */
+static float calibration(uint16_t key, float fallback, float low, float high)
+{
+    float value;
+    uint16_t length = 0;
+    if (settings_read(key, (uint8_t *)&value, sizeof value, &length) != ERR_OK ||
+        length != sizeof value || !isfinite(value) || value < low || value > high)
+        return fallback;
+    return value;
+}
+
+ErrorCode power_init(HalQueue *queue)
+{
+    if (!queue) return HAL_INVALID_PARAM;
+    memset(&p, 0, sizeof p);
+    p.queue = queue;
+    p.reading.status = PWR_READING_FAILED;
+    p.current_gain = calibration(0x60, 1, .9f, 1.1f);
+    p.offset_ma = calibration(0x61, 0, -10, 10);
+    p.voltage_gain = calibration(0x62, 1, .9f, 1.1f);
+    atomic_store(&calibration_changed,0);ErrorCode err=hal_lock_create(&p.lock);uint8_t sub;
+    if(err==ERR_OK)err=internal_bus_add_subscriber(LOG_SOURCE_POWER,SUBSCRIBER_SYSTEM_ACTION,settings_changed,&sub);
+    if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_SETTINGS_CHANGED,sub,NULL);
+    if(err==ERR_OK)err=power_quota_init();
+    return err;
+}
+
+ErrorCode power_last_reading(PowerReading *reading)
+{
+    if (!reading) return HAL_INVALID_PARAM;
+    if (!p.lock) { memset(reading, 0, sizeof *reading); return reading->status = PWR_READING_FAILED; }
+    hal_lock(p.lock);
+    *reading = p.reading;
+    hal_unlock(p.lock);
+    if (reading->status != ERR_OK || hal_time_us() - reading->timestamp_us > STALE_US)
+        reading->status = PWR_READING_FAILED;
+    return reading->status;
+}
+
+static void failure(void)
+{
+    if (p.failures < 2) ++p.failures;
+    if (p.failures >= 2) {
+        hal_lock(p.lock);
+        p.reading.status = PWR_READING_FAILED;
+        hal_unlock(p.lock);
+    }
+    /* Retry configuration if startup did not complete, otherwise a new pair. */
+    p.phase = p.configured ? VOLTAGE : CONFIG;
+    p.next_cycle = hal_time_us() + PERIOD_US;
+}
+
+ErrorCode power_round(void)
+{
+    if (!p.queue) return HAL_INVALID_PARAM;
+    if(atomic_exchange(&calibration_changed,0)) {
+        p.current_gain=calibration(0x60,1,.9f,1.1f);p.offset_ma=calibration(0x61,0,-10,10);p.voltage_gain=calibration(0x62,1,.9f,1.1f);
+    }
+    if (p.pending || hal_time_us() < p.next_cycle) return ERR_OK;
+    uint16_t tx_len = 1, rx_len = 2;
+    if (p.phase == CONFIG || p.phase == CALIBRATION) {
+        uint16_t value = p.phase == CONFIG ? 0x4097u : 2048u;
+        p.tx[0] = p.phase == CONFIG ? 0 : 5;
+        p.tx[1] = (uint8_t)(value >> 8); p.tx[2] = (uint8_t)value;
+        tx_len = 3; rx_len = 0;
+    } else {
+        p.tx[0] = p.phase == VOLTAGE ? 2 : 4;
+        if (p.phase == VOLTAGE) p.cycle_started = hal_time_us();
+    }
+    p.operation = OP_BASE | ++p.sequence;
+    Completion done = {p.queue, p.operation};
+    p.pending = 1;
+    ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, p.tx, tx_len,
+                                      rx_len ? p.rx : NULL, rx_len, done);
+    if (err != ERR_OK) { p.pending = 0; failure(); }
+    return err;
+}
+
+ErrorCode power_on_completion(const HalCompletion *item)
+{
+    if (!item) return HAL_INVALID_PARAM;
+    if (!p.pending || item->operation_id != p.operation) return ERR_OK;
+    p.pending = 0;
+    uint16_t expected = p.phase <= CALIBRATION ? 0 : 2;
+    if (item->status != ERR_OK || item->length != expected) {
+        failure(); return item->status != ERR_OK ? item->status : PWR_READING_FAILED;
+    }
+    if (p.phase == CONFIG) p.phase = CALIBRATION;
+    else if (p.phase == CALIBRATION) {
+        p.configured = 1; p.phase = VOLTAGE;
+        /* Allow a complete 332 + 332 us conversion after configuration. */
+        p.next_cycle = hal_time_us() + PERIOD_US;
+    }
+    else if (p.phase == VOLTAGE) {
+        p.voltage = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
+        p.phase = CURRENT;
+    } else {
+        if (hal_time_us() - p.cycle_started > STALE_US) {
+            failure(); return PWR_READING_FAILED;
+        }
+        uint16_t raw = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
+        /* Explicit sign extension, independent of unsigned-to-signed casts. */
+        int32_t signed_raw = raw < 0x8000 ? raw : (int32_t)raw - 65536;
+        PowerReading reading = {
+            p.voltage * 0.00125f * p.voltage_gain,
+            signed_raw * 0.0000625f * p.current_gain + p.offset_ma * 0.001f,
+            hal_time_us(), ERR_OK
+        };
+        hal_lock(p.lock); p.reading = reading; hal_unlock(p.lock);
+        p.failures = 0;
+        p.phase = VOLTAGE;
+        p.next_cycle = p.cycle_started + PERIOD_US;
+        if (reading.timestamp_us >= p.next_publish) {
+            (void)internal_bus_publish(1, LOG_SOURCE_POWER, (uint8_t *)&reading.volts, 4);
+            (void)internal_bus_publish(2, LOG_SOURCE_POWER, (uint8_t *)&reading.amps, 4);
+            p.next_publish = reading.timestamp_us + 100000u;
+        }
+    }
+    /* Chaining the second register read avoids an extra 1 ms timer delay. */
+    return power_round();
+}

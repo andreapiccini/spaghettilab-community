@@ -1,0 +1,8 @@
+; PRG-03: statically valid, runtime error after one second.
+.chapter main protothread autostart
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    PUSH_I8 1
+    PUSH_I8 0
+    DIV_I
+    HALT

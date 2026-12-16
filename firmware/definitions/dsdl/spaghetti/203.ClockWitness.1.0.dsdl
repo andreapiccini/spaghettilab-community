@@ -1,0 +1,13 @@
+# Read-only network clock inheritance. A cold Flow gateway queries every live
+# peer before creating an epoch; a mapped peer supplies the retained time base.
+# Challenge and UID fence late replies/identity changes. This is not CAN auth.
+uint64 challenge
+@sealed
+---
+uint64 challenge
+uint64 unique_id
+truncated uint56 common_microsecond
+bool mapped
+bool authority
+void6
+@sealed

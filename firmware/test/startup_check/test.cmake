@@ -1,0 +1,7 @@
+target_link_libraries(test_startup_check PRIVATE entry mode_manager settings)
+if(SBB_SIM_THREADS)
+  add_executable(test_startup_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_startup_threads PRIVATE entry platform_sim)
+  add_test(NAME startup_threads COMMAND test_startup_threads)
+  set_tests_properties(startup_threads PROPERTIES TIMEOUT 10)
+endif()

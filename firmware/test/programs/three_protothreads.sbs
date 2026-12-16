@@ -1,0 +1,15 @@
+; Backlog: VM-01. Three protothreads (two start at power-on), one driver
+; chapter, a small and a big buffer.
+.buffer small 100
+.buffer large 2000 big
+.chapter first protothread autostart
+    NOP
+    HALT
+.chapter second protothread autostart
+    YIELD
+    YIELD
+    HALT
+.chapter sensor driver 5
+    HALT
+.chapter third protothread
+    HALT

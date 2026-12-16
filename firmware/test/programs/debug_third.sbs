@@ -1,0 +1,21 @@
+; DBG-03 exact PT2 one-byte step; PT0/PT1 continue independently.
+.chapter first protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again
+.chapter second protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again
+.chapter third protothread autostart
+    NOP
+    NOP
+    HALT

@@ -1,0 +1,17 @@
+; Runtime guards tested without admitting malformed packages through the loader.
+.chapter regular protothread autostart
+    PUSH_I32 0x8001
+    SYSCALL report_error
+    HALT
+.chapter low driver 8
+    PUSH_I32 0x1234
+    SYSCALL report_error
+    HALT
+.chapter wide driver 8
+    PUSH_I32 0x18001
+    SYSCALL report_error
+    HALT
+.chapter unbound driver 8
+    PUSH_I32 0x8001
+    SYSCALL report_error
+    HALT

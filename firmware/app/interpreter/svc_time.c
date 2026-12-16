@@ -1,0 +1,60 @@
+/**
+ * @file svc_time.c
+ * @brief Time services 0x0000-0x0003 (manual 7.8). Backlog: VM-05.
+ *
+ * Times on the stack are the low 32 bits of the µs clock; they are compared
+ * by difference, so wrap-around (every ~71 minutes) does no harm (D86).
+ */
+#include "hal_platform_services.h"
+#include "interpreter_private.h"
+
+/* Put the protothread to sleep until `wake`. */
+static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *result)
+{
+    ctx->wait_reason = WAIT_TIME;
+    ctx->wake_us = wake;
+    ctx->result_count = 0;
+    *result = TURN_WAITING;
+}
+
+/* Backlog: VM-05. time_now -> i µs (low 32 bits). */
+ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
+{
+    (void)result;
+    return push(ctx, (uint32_t)hal_time_us());
+}
+
+/* Backlog: VM-05. wait_us(i µs); negative -> VM_INVALID_ARGUMENT. */
+ErrorCode svc_wait_us(ProtothreadContext *ctx, TurnResult *result)
+{
+    const int32_t us = (int32_t)ARG(ctx, 1, 0);
+    if (us < 0) {
+        return VM_INVALID_ARGUMENT;
+    }
+    ctx->sp -= 1;
+    sleep_until(ctx, hal_time_us() + (uint64_t)us, result);
+    return ERR_OK;
+}
+
+/* Backlog: VM-05. wait_ms(i ms); negative -> VM_INVALID_ARGUMENT. */
+ErrorCode svc_wait_ms(ProtothreadContext *ctx, TurnResult *result)
+{
+    const int32_t ms = (int32_t)ARG(ctx, 1, 0);
+    if (ms < 0) {
+        return VM_INVALID_ARGUMENT;
+    }
+    ctx->sp -= 1;
+    sleep_until(ctx, hal_time_us() + (uint64_t)ms * 1000u, result);
+    return ERR_OK;
+}
+
+/* Backlog: VM-05. wait_until(i µs, low 32 bits of the clock). A time in the
+ * past (difference < 0) wakes at the next round. */
+ErrorCode svc_wait_until(ProtothreadContext *ctx, TurnResult *result)
+{
+    const uint64_t now = hal_time_us();
+    const int32_t delta = (int32_t)(ARG(ctx, 1, 0) - (uint32_t)now);
+    ctx->sp -= 1;
+    sleep_until(ctx, delta > 0 ? now + (uint64_t)delta : now, result);
+    return ERR_OK;
+}

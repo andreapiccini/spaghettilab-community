@@ -1,0 +1,5 @@
+# CAN-01; authoritative wire contract: manual 7.10 CAN.
+uint32 value
+uint8 quality
+uint16 time_ms
+@sealed

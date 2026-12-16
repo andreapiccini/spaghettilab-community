@@ -1,0 +1,46 @@
+; DEV-02: an old late reply must not satisfy the caller's next command.
+.command actuator 1
+.chapter app protothread autostart
+    PUSH_I8 2
+    SYSCALL wait_ms
+    PUSH_I8 7
+    PUSH_I8 1
+    PUSH_I8 111
+    SYSCALL device_command
+    STORE_L 0
+    STORE_L 1
+    PUSH_I8 7
+    PUSH_I8 1
+    PUSH_I32 222
+    SYSCALL device_command
+    STORE_L 2
+    STORE_L 3
+    HALT
+.chapter actuator driver 8
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 0
+    STORE_L 1
+    STORE_L 2
+    STORE_L 3
+    PUSH_I32 150
+    SYSCALL wait_ms
+    LOAD_L 1
+    LOAD_L 2
+    PUSH_I8 1
+    ADD_I
+    PUSH_I8 0
+    SYSCALL command_reply
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 4
+    STORE_L 5
+    STORE_L 6
+    STORE_L 7
+    LOAD_L 5
+    LOAD_L 6
+    PUSH_I8 1
+    ADD_I
+    PUSH_I8 0
+    SYSCALL command_reply
+    HALT

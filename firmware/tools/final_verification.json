@@ -1,0 +1,134 @@
+{
+  "scope": "Final local software and SDK verification; full physical/common acceptance remains unproven",
+  "original_tickets_reviewed": 106,
+  "original_rows": 256,
+  "software_stage_build_rows_proven": 201,
+  "physical_original_rows_pending": 52,
+  "hosted_CI_rows_pending": 2,
+  "conflicting_requirement_rows": 1,
+  "original_source_baseline_sha256": "abd561b2e4e8532a87ac7996de1139b10d63acc063dd6e2cf7eb751c202a0f32",
+  "tested_source_files": 966,
+  "tests": {
+    "sim": {
+      "groups_passed": 146,
+      "seconds": 444.24,
+      "raw_runtime_sha256": "a571367c127711da5ea5351128b1a703e594e83619b42b5274c74dfa8e07c319"
+    },
+    "asan": {
+      "groups_passed": 146,
+      "seconds": 563.57,
+      "raw_runtime_sha256": "74b2d141f1006bd4dff0223018f4bcc27e9c3899d7adad600afbcf62cfc34b36"
+    },
+    "native": {
+      "groups_passed": 37,
+      "seconds": 210.1,
+      "raw_runtime_sha256": "fe26bb4c58f4bfc2e35e4b39d8943b4e7089654460a059d8924acb28899e4efc"
+    },
+    "native-asan": {
+      "groups_passed": 37,
+      "seconds": 212.08,
+      "raw_runtime_sha256": "6f6d934db7d0fcb736c0624b4cd19eb382b4024253bd9d3de5f8c12d6135f6e2"
+    }
+  },
+  "sdk_profiles": {
+    "board": {
+      "image_bytes": 1437072,
+      "files": {
+        "backbone.bin": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
+        "bootloader.bin": "cb273d88b5844673a6d9f54bee9cc0c356378f833691d1b9125dea91fd208a1c",
+        "partition-table.bin": "7ae486a8cfad7d7d51cdae50fe5322123afc2212f94b173dc0bc66dfdf1d2e06",
+        "ota_data_initial.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "flash-layout.json": "056ae0d59b0f4261e9e7fc628ee29fe54d5a429f572cbd55ad50e65efb36c821"
+      },
+      "elf_sha256": "a36a7d7072c7d454f1fa055c43ecf9ae421b1d85261d0378d7282988d5354c56",
+      "same_app_binary_as_previous_sdk_verification": true,
+      "physical_execution_proven": false
+    },
+    "bench": {
+      "image_bytes": 419376,
+      "files": {
+        "backbone.bin": "53b8ad04c70630fd1307334ce5abc52f55950799b642f14037bdad75bb0956e3",
+        "bootloader.bin": "d58f28d6f9d13352efa99d3f39548ea5002dc5e678a828b1c195ab99e55dcbd4",
+        "partition-table.bin": "7ae486a8cfad7d7d51cdae50fe5322123afc2212f94b173dc0bc66dfdf1d2e06",
+        "ota_data_initial.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "flash-layout.json": "056ae0d59b0f4261e9e7fc628ee29fe54d5a429f572cbd55ad50e65efb36c821"
+      },
+      "elf_sha256": "7f89a6b9f12738877d336018ec91e151b0873850ea9af74adc06a8c026e8900c",
+      "same_app_binary_as_previous_sdk_verification": true,
+      "physical_execution_proven": false
+    },
+    "demo": {
+      "image_bytes": 1432016,
+      "files": {
+        "backbone.bin": "4887ec956bd67f156946b5665a60348490482b5b2138577101864925ef52f33a",
+        "bootloader.bin": "858857f00e1eabc5824ef2bcf8d7a6ed8324674dc9dc9f1d3531c1823aa28fb6",
+        "partition-table.bin": "7ae486a8cfad7d7d51cdae50fe5322123afc2212f94b173dc0bc66dfdf1d2e06",
+        "ota_data_initial.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "flash-layout.json": "056ae0d59b0f4261e9e7fc628ee29fe54d5a429f572cbd55ad50e65efb36c821"
+      },
+      "elf_sha256": "931fd7d44e4422ead363d6213d397384c2053c7ead6e14e304a97aaa8fd1965c",
+      "same_app_binary_as_previous_sdk_verification": true,
+      "physical_execution_proven": false
+    },
+    "usb_echo": {
+      "image_bytes": 224448,
+      "files": {
+        "backbone.bin": "9df7f8f3fe7dcb6c8aea6b658660c36cf1cd41ef2351ed43e28777c741816743",
+        "bootloader.bin": "7e8fe7b54e766d78470e937192613541c463118860e23040c05793c6482faa75",
+        "partition-table.bin": "7ae486a8cfad7d7d51cdae50fe5322123afc2212f94b173dc0bc66dfdf1d2e06",
+        "ota_data_initial.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+        "flash-layout.json": "056ae0d59b0f4261e9e7fc628ee29fe54d5a429f572cbd55ad50e65efb36c821"
+      },
+      "elf_sha256": "930241802a17d45ed3c0ac1c77bccc8a6f365bc375a886a4bb01813e3c0e605a",
+      "same_app_binary_as_previous_sdk_verification": true,
+      "physical_execution_proven": false
+    }
+  },
+  "boot_fixture_versions": [
+    {
+      "name": "healthy-a",
+      "version": "0.1.0",
+      "bytes": 1437072,
+      "sha256": "b8519289fb8fbe3bccdc12015fe2e47f925f9643429afe72ec307302356dabcd",
+      "startup_stalls": false
+    },
+    {
+      "name": "healthy-b",
+      "version": "0.1.1",
+      "bytes": 1437072,
+      "sha256": "6a1dade8d4f77cd89c15e61d7a78ac58a03a2fc8bdf77a4c7623d01f4337a55e",
+      "startup_stalls": false
+    },
+    {
+      "name": "startup-stalled",
+      "version": "0.1.2",
+      "bytes": 231936,
+      "sha256": "79197a800722f9b2eb36cc652af8ebc9c2e8de0e6e8f9a5f9571f39977e82b24",
+      "startup_stalls": true
+    }
+  ],
+  "compile_defined_flow_versions": {
+    "board": "\\\"0.0.0\\\"",
+    "bench": "\\\"0.0.0\\\"",
+    "demo": "\\\"0.0.0\\\"",
+    "usb_echo": "\\\"0.0.0\\\""
+  },
+  "production_bundle_manifest_sha256": "fc509bdb1b72fed0bfac1ab0d213b1808e7fe0305632c4ecfbd053d014f78035",
+  "boot_bundle_manifest_sha256": "188adfc8368ef4a1e14957fcc70308f0fad8d36d279afdef6bdc8e2981222842",
+  "physical_plan_sha256": "481be2607a620fe4355879f34c99c1611ef4f08e19c1de5ca965d47e4acd7dda",
+  "archives": {
+    "firmware-verifiche-software.zip": {
+      "bytes": 2232557,
+      "sha256": "a26e0f89798c7e417a76ff42c9e7c3ea996a52d59fd6ddb7baa599dd2bff5e3f"
+    },
+    "firmware-prove-avvio.zip": {
+      "bytes": 2023090,
+      "sha256": "eaf1db90c55fe13277d1bec1b6ff2738abb65611edd19a1b3e969ba0c0ee1239"
+    }
+  },
+  "all_106_whole_completion_flags": false,
+  "physical_run_or_flash_performed": false,
+  "efuse_write_performed": false,
+  "production_commit_or_push_performed": false,
+  "no_live_verification_job_remains": true
+}

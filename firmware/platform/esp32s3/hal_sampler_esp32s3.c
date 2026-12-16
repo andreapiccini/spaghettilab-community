@@ -1,0 +1,132 @@
+/** MEAS-03: one worker owns DMA sources and retains the terminal notice.
+ * Runtime reads a bounded HAL-owned FIFO; stop never frees borrowed buffers.
+ */
+#include <string.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "board.h"
+#include "esp_memory_utils.h"
+#include "decisions.h"
+#include "error_codes.h"
+#include "hal_sampler.h"
+#include "hal_platform_services.h"
+#include "sampler_backend.h"
+#define FIFO_SAMPLES 8192u
+#define BLOCK_SAMPLES 512u
+typedef enum { IDLE,QUEUED,RUNNING,STOPPING,NOTICE } State;
+static struct {
+    State state;uint8_t cancel,source_open;HalSamplerConfig config;
+    Completion done;ErrorCode status;uint16_t head,count,fifo[FIFO_SAMPLES];
+} sampler;
+static TaskHandle_t worker;
+static portMUX_TYPE guard=portMUX_INITIALIZER_UNLOCKED;
+static RowId analog_row(void)
+{
+    for(unsigned row=0;row<BOARD_ROW_COUNT;++row)if(sampler.config.rows&(1u<<row))return (RowId)row;
+    return 0;
+}
+static void run(void *argument)
+{
+    (void)argument;uint16_t samples[BLOCK_SAMPLES];
+    for(;;) {
+        portENTER_CRITICAL(&guard);State state=sampler.state;portEXIT_CRITICAL(&guard);
+        (void)ulTaskNotifyTake(pdTRUE,state==IDLE?portMAX_DELAY:1);
+        portENTER_CRITICAL(&guard);state=sampler.state;uint8_t cancel=sampler.cancel;portEXIT_CRITICAL(&guard);
+        if(state==QUEUED) {
+            ErrorCode err=cancel?ERR_OK:sampler.config.analog?
+                sampler_analog_start(analog_row(),sampler.config.rate_hz):
+                sampler_digital_start(sampler.config.rows,sampler.config.rate_hz);
+            portENTER_CRITICAL(&guard);
+            sampler.source_open=!cancel && err==ERR_OK;sampler.status=err;
+            sampler.state=err==ERR_OK && !sampler.cancel?RUNNING:STOPPING;state=sampler.state;
+            portEXIT_CRITICAL(&guard);
+        }
+        if(state==RUNNING) {
+            for(unsigned budget=0;budget<16;++budget) {
+                portENTER_CRITICAL(&guard);
+                cancel=sampler.cancel;uint16_t available=(uint16_t)(FIFO_SAMPLES-sampler.count);
+                portEXIT_CRITICAL(&guard);
+                if(cancel || available<BLOCK_SAMPLES)break;
+                uint16_t count=0;
+                ErrorCode err=sampler.config.analog?sampler_analog_read(samples,BLOCK_SAMPLES,&count):
+                    sampler_digital_read(samples,BLOCK_SAMPLES,&count);
+                if(err==HAL_BUSY)break;
+                portENTER_CRITICAL(&guard);
+                if(err!=ERR_OK) {sampler.status=err;sampler.state=STOPPING;}
+                else if(count>BLOCK_SAMPLES || !count) {sampler.status=HAL_IO;sampler.state=STOPPING;}
+                else if(!sampler.cancel)for(unsigned i=0;i<count;++i) {
+                    sampler.fifo[(sampler.head+sampler.count)%FIFO_SAMPLES]=samples[i];++sampler.count;
+                }
+                state=sampler.state;portEXIT_CRITICAL(&guard);
+                if(state!=RUNNING)break;
+            }
+            portENTER_CRITICAL(&guard);if(sampler.cancel)sampler.state=STOPPING;state=sampler.state;portEXIT_CRITICAL(&guard);
+        }
+        if(state==STOPPING) {
+            ErrorCode err=!sampler.source_open?ERR_OK:sampler.config.analog?sampler_analog_stop():sampler_digital_stop();
+            if(err==ERR_OK) {
+                portENTER_CRITICAL(&guard);sampler.source_open=0;sampler.count=0;sampler.state=NOTICE;state=NOTICE;portEXIT_CRITICAL(&guard);
+            } else {
+                if(err!=HAL_BUSY){portENTER_CRITICAL(&guard);sampler.status=err;portEXIT_CRITICAL(&guard);}
+                vTaskDelay(1);
+            }
+        }
+        if(state==NOTICE) {
+            HalCompletion notice={sampler.done.operation_id,sampler.status,0};
+            if(!sampler.done.queue || hal_queue_send(sampler.done.queue,&notice)==ERR_OK) {
+                portENTER_CRITICAL(&guard);sampler.state=IDLE;portEXIT_CRITICAL(&guard);
+            }
+        }
+    }
+}
+ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+{
+    if(!config || !config->rows || config->analog>1 || !config->rate_hz ||
+       config->rate_hz>(config->analog?D9_ANALOG_RATE_HZ:D9_DIGITAL_RATE_HZ) ||
+       (config->analog && (config->rows&(config->rows-1u))))return HAL_INVALID_PARAM;
+    if(config->analog)for(unsigned row=0;row<BOARD_ROW_COUNT;++row)
+        if((config->rows&(1u<<row)) && board_rows[row].adc_unit!=1)return HAL_NOT_SUPPORTED;
+    HalSamplerConfig options=*config;
+    if(!esp_ptr_internal(&options))return HAL_INVALID_PARAM;
+    portENTER_CRITICAL(&guard);
+    if(sampler.state!=IDLE) {portEXIT_CRITICAL(&guard);return HAL_BUSY;}
+    sampler.config=options;sampler.done=done;sampler.head=sampler.count=0;
+    sampler.cancel=sampler.source_open=0;sampler.status=ERR_OK;sampler.state=QUEUED;
+    portEXIT_CRITICAL(&guard);
+    if(!worker && xTaskCreatePinnedToCore(run,"sampler",4096,NULL,4,&worker,0)!=pdPASS) {
+        portENTER_CRITICAL(&guard);sampler.state=IDLE;portEXIT_CRITICAL(&guard);return SYS_OUT_OF_MEMORY;
+    }
+    xTaskNotifyGive(worker);return ERR_OK;
+}
+ErrorCode hal_sampler_read(uint16_t *samples,uint16_t max,uint16_t *count)
+{
+    if(!samples || !max || !count)return HAL_INVALID_PARAM;
+    /* Only internal task-stack scratch is touched while holding the cross-core
+     * critical section. Caller buffers may be in PSRAM/cache-backed memory. */
+    uint16_t temporary[BLOCK_SAMPLES],n=0;*count=0;
+    if(!esp_ptr_internal(temporary))return HAL_INVALID_PARAM;
+    portENTER_CRITICAL(&guard);ErrorCode err=sampler.status;
+    if(err==ERR_OK && (sampler.cancel || sampler.state==IDLE || sampler.state==STOPPING || sampler.state==NOTICE))err=HAL_TIMEOUT;
+    if(err==ERR_OK && !sampler.count)err=HAL_BUSY;
+    if(err==ERR_OK) {
+        n=sampler.count<max?sampler.count:max;if(n>BLOCK_SAMPLES)n=BLOCK_SAMPLES;
+        for(unsigned i=0;i<n;++i)temporary[i]=sampler.fifo[(sampler.head+i)%FIFO_SAMPLES];
+        sampler.head=(uint16_t)((sampler.head+n)%FIFO_SAMPLES);sampler.count-=n;
+    }
+    portEXIT_CRITICAL(&guard);
+    if(err==ERR_OK) {memcpy(samples,temporary,n*2u);*count=n;}
+    return err;
+}
+
+ErrorCode hal_sampler_stop(void)
+{
+    unsigned marker;if(!esp_ptr_internal(&marker))return HAL_INVALID_PARAM;
+    portENTER_CRITICAL(&guard);if(sampler.state!=IDLE)sampler.cancel=1;portEXIT_CRITICAL(&guard);
+    if(worker)xTaskNotifyGive(worker);
+    return ERR_OK;
+}
+ErrorCode hal_sampler_quiescent(void)
+{
+    unsigned marker;if(!esp_ptr_internal(&marker))return HAL_INVALID_PARAM;
+    portENTER_CRITICAL(&guard);ErrorCode err=sampler.state==IDLE?ERR_OK:HAL_BUSY;portEXIT_CRITICAL(&guard);return err;
+}

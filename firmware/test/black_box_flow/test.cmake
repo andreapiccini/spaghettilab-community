@@ -1,0 +1,1 @@
+target_link_libraries(test_black_box_flow PRIVATE entry diagnostics flow_channel)

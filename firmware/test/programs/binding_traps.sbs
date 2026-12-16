@@ -1,0 +1,13 @@
+; Deliberately invalid service usage: runtime guards, not loader acceptance.
+.chapter regular protothread autostart
+    PUSH_I8 0
+    SYSCALL binding
+    HALT
+.chapter invalid_field driver 5
+    PUSH_I8 6
+    SYSCALL binding
+    HALT
+.chapter unbound driver 5
+    PUSH_I8 0
+    SYSCALL binding
+    HALT

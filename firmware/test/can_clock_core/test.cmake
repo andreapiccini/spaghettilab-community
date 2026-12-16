@@ -1,0 +1,2 @@
+target_link_libraries(test_can_clock_core PRIVATE can_bridge)
+target_include_directories(test_can_clock_core PRIVATE ${CMAKE_SOURCE_DIR}/middleware/can_bridge)

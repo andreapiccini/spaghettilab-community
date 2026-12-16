@@ -1,0 +1,62 @@
+# Regole di manutenzione del firmware Spaghetti LAB
+
+Queste istruzioni valgono per tutta la repository e per ogni modifica, anche
+piccola. Non ricostruire da zero logiche già implementate e non sostituire
+l'architettura per comodità di implementazione.
+
+## Letture obbligatorie prima di modificare codice
+
+1. `CONTRIBUTING.md`: procedura e verifiche richieste.
+2. `docs/architecture/README.md` e `docs/architecture/IMPLEMENTATION_NOTES.md`:
+   architettura, invarianti, differenze e questioni aperte.
+3. `docs/backlog/STATUS.md`, il ticket interessato e le sue pagine «Da leggere
+   prima» nella copia di riferimento sotto `docs/architecture/reference/`.
+4. Header pubblici, implementazione, chiamanti e test del percorso interessato.
+   `IMPLEMENTATION_STATUS.md` è anche una cronologia: i vecchi NEXT e conteggi
+   non sostituiscono lo stato corrente.
+
+## Arresto obbligatorio per impatto architetturale
+
+Prima dell'implementazione classifica l'impatto. Se una modifica tocca o potrebbe
+toccare l'architettura, **segnalalo all'utente e ferma il lavoro dipendente**.
+Sono compresi: responsabilità/confini dei moduli, API o contratti condivisi,
+dipendenze tra strati, contesti/task/core/priorità, proprietà e durata di dati,
+code e risorse, macchine a stati, sicurezza, tempi e capacità D#, ISA/formati
+persistenti/protocolli, partizioni/boot/rollback, pinout e modello di fiducia.
+In caso di dubbio, trattalo come impatto architetturale.
+
+Presenta un piano concreto con requisito/ticket, comportamento attuale,
+necessità della modifica, pagine e decisioni interessate, alternative, moduli
+e file coinvolti, compatibilità/migrazione, rischi, verifiche e ripristino.
+**Riprendi solo dopo conferma esplicita dell'utente a quel piano.** Un generico
+«continua», l'autorizzazione a sviluppare/pushare o la presenza di una difformità
+pregressa non approvano un nuovo piano architetturale. Dopo la conferma registra
+decisione e perimetro approvato; se il perimetro cambia, fermati di nuovo.
+
+Durante l'attesa sono ammesse letture e attività indipendenti già autorizzate;
+non applicare cambiamenti provvisori per poi chiedere approvazione a cose fatte.
+Non risolvere autonomamente conflitti tra requisiti e codice. Le differenze
+storiche nel registro non sono deroghe generali né approvazioni retroattive.
+
+## Preservare il comportamento esistente
+
+- Usa i percorsi, moduli e macchine a stati esistenti. Preferisci correzioni
+  locali; niente riscritture o pulizia estranea al requisito.
+- Rispetta strati, contesti, Safety proprietaria dell'I2C interno, comandi Runtime
+  al confine del turno, lock brevi, memoria limitata e completamenti correlati.
+- Non ridurre capacità o allargare soglie/timeout di sicurezza per far passare
+  test; non disabilitare controlli, autenticazione, rollback o asserzioni.
+- Modifica `definitions/`, non i prodotti generati. Preserva ID e compatibilità.
+- Non sovrascrivere cambiamenti dell'utente, credenziali o evidenze storiche.
+- Aggiorna ticket, test, documenti e registro delle decisioni pertinenti.
+  Un hash nuovo non è una nuova verifica: rivedi e riesegui prima di attestarlo.
+- Se scopri un rischio o una regressione, fermane la propagazione e documenta
+  il problema; non nasconderlo come rifacimento dell'architettura.
+
+## Consegna
+
+Segui la matrice di verifica in `CONTRIBUTING.md`. Distingui sempre test host,
+build SDK, CI pubblicata e prove fisiche. Non dichiarare chiusi ticket con
+criteri aperti. Conserva comandi, esiti, commit sorgente e hash degli artefatti.
+La documentazione non costituisce un'autorizzazione permanente a scrivere su
+hardware, eFuse o a pubblicare: segui il perimetro autorizzato nella sessione.

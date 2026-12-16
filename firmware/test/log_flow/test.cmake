@@ -1,0 +1,1 @@
+target_link_libraries(test_log_flow PRIVATE flow_channel settings diagnostics)

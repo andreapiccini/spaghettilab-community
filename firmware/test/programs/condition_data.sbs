@@ -1,0 +1,6 @@
+; DBG-02: package-bound constants and references for read-only expressions.
+.const answer int 42
+.buffer bytes 8
+.chapter main protothread autostart
+    NOP
+    HALT

@@ -1,0 +1,74 @@
+# Build and test on every push. Backlog: FND-03 (D78: GitHub Actions).
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tags are needed for the version (FND-05)
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+          pip install pyyaml nanopb==0.4.9 grpcio-tools nunavut==2.3.1
+      - run: cmake --preset sim
+      - run: cmake --build --preset sim
+      - run: ctest --preset sim
+      - name: POSIX integration
+        run: |
+          cmake --preset twin
+          # Build all registered executables: a fixed target/regex list silently
+          # omitted new native cases (including active-capture Safety faults).
+          cmake --build build/twin
+          ctest --test-dir build/twin -R '_threads$' --no-tests=error --output-on-failure
+
+      - name: Demo blocking service
+        run: |
+          cmake -S . -B build/watchdog-demo -G Ninja -DSBB_TARGET=sim -DSBB_SIM_THREADS=ON -DSBB_DEMO_PACKAGE=test/programs/watchdog_block.sbs
+          cmake --build build/watchdog-demo --target test_demo_watchdog
+          ctest --test-dir build/watchdog-demo -R '^demo_watchdog$' --output-on-failure
+
+  board:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tools
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . $IDF_PATH/export.sh
+          pip install pyyaml nanopb==0.4.9 grpcio-tools nunavut==2.3.1
+      - name: Build
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          cmake --preset board
+          cmake --build --preset board
+          python tools/check_alert_iram.py build/board/backbone.elf
+          python tools/check_sampler_iram.py build/board/backbone.elf
+          cmake --preset usb_echo
+          cmake --build --preset usb_echo
+      - name: Validate built image through simulated Flow
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          cmake --preset sim
+          cmake --build --preset sim --target firmware_image_artifact
+          python tools/check_firmware_artifact.py build/sim/test/firmware_image_artifact build/board/backbone.bin --validate-image --output build/firmware-image-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-image-audit
+          path: build/firmware-image-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backbone.bin
+          path: build/board/backbone.bin

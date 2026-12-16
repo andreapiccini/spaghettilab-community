@@ -1,0 +1,5 @@
+# DMA overflow must remain observable while application flash cache is paused.
+config SBB_SAMPLER_CACHE_SAFE
+    bool
+    default y
+    select ADC_CONTINUOUS_ISR_IRAM_SAFE

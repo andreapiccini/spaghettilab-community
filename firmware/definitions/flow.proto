@@ -1,0 +1,485 @@
+// Flow <-> board protocol. Backlog: FND-02 (schema), COM-01 (codec).
+// Source: manual 7.10 "dati_10_campi_messaggi" section Flow (D90).
+// On USB each packet = COBS(protobuf(Frame) + CRC-32 little-endian) + 0x00.
+// Field numbers are published: never change them, only add new ones.
+syntax = "proto3";
+
+package sbb;
+
+message Hello { uint32 protocol_version = 1; }
+
+message Info {
+  uint64 unique_id = 1;
+  string hardware = 2;
+  string firmware_version = 3;
+  uint32 isa_major = 4;
+  uint32 isa_minor = 5;
+  uint32 api_level = 6;
+  uint32 max_package_bytes = 7;
+  uint32 max_protothreads = 8;
+  uint32 max_topics = 9;
+  uint32 protocol_version = 10;
+}
+
+message LoadBegin {
+  uint32 total_size = 1;
+  bytes sha256 = 2;
+  uint32 isa_major = 3;
+  uint32 isa_minor = 4;
+  uint32 api_level = 5;
+  string name = 6;
+}
+
+message LoadChunk {
+  uint32 index = 1;
+  bytes data = 2;
+  uint32 crc32 = 3;
+}
+
+message LoadEnd {}
+message Ack { uint32 next_index = 1; }
+
+message Result {
+  bool ok = 1;
+  uint32 error = 2;
+  uint32 position = 3;
+  string detail = 4;
+  uint32 watchpoint = 5;
+  uint32 watch_generation = 6;
+}
+
+message Start {}
+message Stop {}
+message Delete { bool confirm = 1; }
+
+message Status {
+  uint32 program_state = 1;
+  uint32 board_mode = 2;
+  repeated uint32 running = 3;
+  float cpu_load = 4;
+  uint32 slowest_turn_us = 5;
+}
+
+message BoardEntry {
+  uint64 unique_id = 1;
+  string name = 2;
+}
+
+message DeviceEntryMsg {
+  uint32 device_id = 1;
+  uint32 class_id = 2;
+  uint64 board = 3;
+  uint32 driver_chapter = 4;
+  uint32 bus = 5;
+  uint32 address = 6;
+  repeated uint32 rows = 7;
+  repeated uint32 topics = 8;
+}
+
+message SharedTopic {
+  uint32 network = 1;
+  uint64 owner_board = 2;
+  repeated uint64 subscribers = 3;
+  uint32 can_channel = 4;
+}
+
+message Topology {
+  uint32 version = 1;
+  repeated BoardEntry boards = 2;
+  repeated DeviceEntryMsg devices = 3;
+  repeated SharedTopic shared = 4;
+}
+
+message TopologyDiff {
+  repeated uint64 missing = 1;
+  repeated uint64 incompatible = 2;
+  repeated uint64 extra = 3;
+  uint32 snapshot = 4;
+  uint32 version = 5;
+  uint32 generation = 6;
+  uint32 offset = 7;
+  uint32 total = 8;
+  uint32 next_offset = 9;
+  bool last = 10;
+  uint32 missing_total = 11;
+  uint32 incompatible_total = 12;
+  uint32 extra_total = 13;
+  bool versions_verified = 14;
+}
+
+message RowRequest {
+  uint32 row = 1;
+  uint32 mode = 2;
+}
+
+message SetRows { repeated RowRequest rows = 1; }
+message ReadRows {}
+
+message RowInfo {
+  uint32 row = 1;
+  uint32 mode = 2;
+  uint32 state = 3;
+  uint32 net = 4;
+  uint32 last_error = 5;
+  float volts = 6;
+}
+
+message RowsState { repeated RowInfo rows = 1; }
+
+message Fault {
+  uint32 code = 1;
+  uint32 rows = 2;
+  sint32 current_ma = 3;
+}
+
+message Subscribe {
+  uint32 network = 1;
+  uint32 max_rate_hz = 2;
+  float deadband = 3;
+  float threshold = 4;
+  bool unsubscribe = 5;
+}
+
+message Value {
+  uint32 network = 1;
+  // Manual names: int / real / bytes; "_value" added because "int" is a C
+  // keyword (field numbers unchanged).
+  oneof data {
+    sint32 int_value = 2;
+    float real_value = 3;
+    bytes bytes_value = 4;
+  }
+  uint64 time_us = 5;
+  uint32 quality = 6;
+}
+
+message Values { repeated Value items = 1; }
+
+message Write {
+  uint32 network = 1;
+  // Manual names: int / real / bytes; "_value" added because "int" is a C
+  // keyword (field numbers unchanged).
+  oneof data {
+    sint32 int_value = 2;
+    float real_value = 3;
+    bytes bytes_value = 4;
+  }
+}
+
+message Capture {
+  uint32 rows = 1;
+  bool analog = 2;
+  uint32 rate_hz = 3;
+  uint32 duration_ms = 4;
+  uint32 trigger_row = 5;
+  uint32 trigger_kind = 6;
+  float trigger_level = 7;
+  uint32 pre_percent = 8;
+}
+
+message Samples {
+  uint32 capture_id = 1;
+  uint32 index = 2;
+  bool last = 3;
+  bytes data = 4;
+  uint32 trigger_sample = 5;
+  uint32 watchpoint = 6;
+  uint32 watch_generation = 7;
+}
+
+message Log {
+  bytes records = 1;
+  uint32 lost = 2;
+}
+
+message SetLogLevels { bytes levels = 1; }
+message ReadBlackBox {
+  uint32 offset = 1; // chronological record offset when count is nonzero
+  uint32 count = 2;  // 1..32; zero preserves legacy latest-32 behavior
+}
+
+message BlackBox {
+  bytes records = 1;
+  uint32 reset_reason = 2;
+  uint32 boot_count = 3;
+  uint32 total_records = 4;
+  uint32 offset = 5;
+  uint32 next_offset = 6;
+  uint32 cause = 7;
+  sint32 detail = 8;
+  bool isolation_confirmed = 9;
+  uint32 cleanup_error = 10;
+  uint32 generation = 11;
+}
+
+message Breakpoint {
+  uint32 protothread = 1;
+  uint32 position = 2;
+  bytes condition = 3;
+  uint32 count = 4;
+  bool log_only = 5;
+}
+
+message RemoveBreakpoint { uint32 id = 1; }
+
+message Watchpoint {
+  uint32 network = 1;
+  uint32 compare = 2;
+  float value = 3;
+  uint32 action = 4;
+  Capture capture = 5;
+}
+
+message Step { uint32 protothread = 1; }
+message Resume { uint32 protothread = 1; }
+message Pause { uint32 protothread = 1; }
+
+message StoppedAt {
+  uint32 protothread = 1;
+  uint32 position = 2;
+  uint32 reason = 3;
+  uint32 sequence = 4; // monotonic stop event; control Result.position is its prior fence
+}
+
+message ReadVariables {
+  uint32 protothread = 1;
+  uint32 snapshot = 2; // zero creates a frozen snapshot, offset must be zero
+  uint32 offset = 3;   // global-cell offset in that snapshot
+  uint32 count = 4;    // 1..32 globals; zero means 32
+}
+
+message Variables {
+  repeated uint32 stack = 1;
+  repeated uint32 locals = 2;
+  repeated uint32 globals = 3;
+  uint32 snapshot = 4;
+  uint32 offset = 5;
+  uint32 total_globals = 6;
+  uint32 next_offset = 7;
+  bool last = 8;
+  uint32 protothread = 9;
+  uint32 position = 10;
+  uint32 state = 11;
+  uint32 error_code = 12;
+  uint32 error_position = 13;
+  uint32 debug_flags = 14;
+}
+
+message ReadSetting {
+  uint32 key = 1;
+  bytes value = 2;
+}
+
+message WriteSetting {
+  uint32 key = 1;
+  bytes value = 2;
+}
+
+message FactoryReset { bool confirm = 1; }
+
+message FirmwareBegin {
+  uint32 total_size = 1;
+  bytes sha256 = 2;
+  string hardware = 3;
+  string version = 4;
+  repeated uint64 boards = 5; // Full plan: explicit UIDs; master is always last.
+}
+
+message FirmwareChunk {
+  uint32 index = 1;
+  bytes data = 2;
+  uint32 crc32 = 3;
+}
+
+message FirmwareEnd {}
+message Ping {}
+message Pong { uint64 time_us = 1; }
+
+message Power {
+  float vport_v = 1;
+  float vport_a = 2;
+  uint32 source = 3;
+  bool enabled = 4;
+  uint32 user_limit_ma = 5;
+  uint32 fixed_limit_ma = 6;
+}
+
+message Restart { bool safe_mode = 1; }
+message Boards {
+  uint32 snapshot = 1;
+  uint32 offset = 2;
+  uint32 count = 3;
+}
+
+message BoardInfo {
+  uint64 unique_id = 1;
+  uint32 node = 2;
+  string name = 3;
+  string firmware = 4;
+  uint32 isa_major = 5;
+  uint32 isa_minor = 6;
+  uint32 api_level = 7;
+  uint32 state = 8;
+  uint32 quota_ma = 9;
+  uint32 topology_version = 10;
+  uint64 last_seen_us = 11;
+  uint32 source_index = 12;
+}
+
+message BoardList {
+  repeated BoardInfo boards = 1;
+  uint32 snapshot = 2;
+  uint32 offset = 3;
+  uint32 total = 4;
+  uint32 next_offset = 5;
+  bool last = 6;
+  uint32 generation = 7;
+}
+
+message Error {
+  uint32 code = 1;
+  string text = 2;
+}
+
+message Recorder {
+  repeated uint32 networks = 1;
+  uint32 duration_s = 2;
+  bool start = 3;
+}
+
+message ReadRecorder { uint32 from_index = 1; }
+message ExitSafeMode { bool confirm = 1; }
+
+// TOP-02: explicit topology transaction; every individual Frame fits USB/CAN.
+message TopologyDeviceRange {
+  DeviceEntryMsg device = 1;
+  uint32 first_topic = 2;
+  uint32 topic_count = 3;
+}
+message TopologySubscription {
+  uint32 network = 1;
+  repeated uint64 boards = 2;
+}
+message TopologyTransfer {
+  enum Action { OPEN = 0; DATA = 1; COMMIT = 2; ABORT = 3; STATUS = 4; }
+  enum State { IDLE = 0; RECEIVING = 1; APPLYING = 2; COMMITTED = 3; FAILED = 4; ABORTED = 5; }
+  Action action = 1;
+  uint32 transaction = 2;
+  uint32 index = 3;
+  uint32 version = 4;
+  uint32 board_count = 5;
+  uint32 device_count = 6;
+  uint32 shared_count = 7;
+  uint32 item_count = 8;
+  uint32 checksum = 9;
+  oneof item {
+    BoardEntry board = 10;
+    TopologyDeviceRange device = 11;
+    SharedTopic shared = 12;
+    TopologySubscription subscribers = 13;
+  }
+  // Response fields; a request must leave these at their defaults.
+  State state = 20;
+  uint32 next_index = 21;
+  uint32 error = 22;
+}
+
+// RAD-02..04: local physical-USB control. Response fields must be absent in
+// requests. Wireless/CAN peers may never configure, pair or revoke a board.
+message RadioControl {
+  enum Action { STATUS = 0; WIFI_START = 1; BLE_START = 2; STOP = 3; PAIR = 4; REVOKE = 5; }
+  enum LinkState { OFF = 0; STARTING = 1; LISTENING = 2; CONNECTED = 3; ERROR = 4; }
+  Action action = 1;
+  bool station = 2;
+  string ssid = 3;
+  string password = 4;
+  uint32 port = 5;
+  // Response only. Pairing code is returned only after successful persistence.
+  bool enabled = 6;
+  LinkState wifi_state = 7;
+  LinkState ble_state = 8;
+  bool paired = 9;
+  bytes pairing_code = 10;
+  uint64 board = 11;
+  uint32 error = 12;
+}
+
+// Pre-authentication exchange only; never opens a Flow owner by itself.
+// BEGIN: client_nonce32. AUTH: session + proof32. All other fields default.
+// CHALLENGE: both nonces32 + proof32 + session/board/physical transport.
+// ACCEPT: proof32 + session/board/transport, no nonce fields.
+message RadioHandshake {
+  enum Stage { BEGIN = 0; CHALLENGE = 1; AUTH = 2; ACCEPT = 3; }
+  Stage stage = 1;
+  bytes client_nonce = 2;
+  bytes nonce = 3;
+  bytes proof = 4;
+  uint64 session = 5;
+  uint64 board = 6;
+  uint32 transport = 7; // 0 Wi-Fi, 1 BLE; response only, bound by the MAC
+}
+
+// Envelope of every packet.
+message Frame {
+  uint32 request_id = 1;     // repeated in the reply; 0 = notification
+  uint64 target_board = 2;   // 0 = this board, otherwise CAN tunnel
+  bytes security = 3;        // empty USB/CAN/handshake;32B on authenticated radio
+  oneof body {
+    Hello hello = 10;
+    Info info = 11;
+    LoadBegin load_begin = 12;
+    LoadChunk load_chunk = 13;
+    LoadEnd load_end = 14;
+    Ack ack = 15;
+    Result result = 16;
+    Start start = 17;
+    Stop stop = 18;
+    Delete delete = 19;
+    Status status = 20;
+    Topology topology = 21;
+    TopologyDiff topology_diff = 22;
+    SetRows set_rows = 23;
+    ReadRows read_rows = 24;
+    RowsState rows_state = 25;
+    Fault fault = 26;
+    Subscribe subscribe = 27;
+    Values values = 28;
+    Value event = 29;
+    Write write = 30;
+    Write emit = 31;
+    Capture capture = 32;
+    Samples samples = 33;
+    Log log = 34;
+    SetLogLevels set_log_levels = 35;
+    ReadBlackBox read_black_box = 36;
+    BlackBox black_box = 37;
+    Breakpoint breakpoint = 38;
+    RemoveBreakpoint remove_breakpoint = 39;
+    Watchpoint watchpoint = 40;
+    Step step = 41;
+    Resume resume = 42;
+    Pause pause = 43;
+    StoppedAt stopped_at = 44;
+    ReadVariables read_variables = 45;
+    Variables variables = 46;
+    ReadSetting read_setting = 47;
+    WriteSetting write_setting = 48;
+    FactoryReset factory_reset = 49;
+    FirmwareBegin firmware_begin = 50;
+    FirmwareChunk firmware_chunk = 51;
+    FirmwareEnd firmware_end = 52;
+    Ping ping = 53;
+    Pong pong = 54;
+    Power power = 55;
+    Restart restart = 56;
+    Boards boards = 57;
+    BoardList board_list = 58;
+    Error error = 59;
+    Recorder recorder = 60;
+    ReadRecorder read_recorder = 61;
+    ExitSafeMode exit_safe_mode = 62;
+    TopologyTransfer topology_transfer = 63;
+    RadioControl radio_control = 64;
+    RadioHandshake radio_handshake = 65;
+  }
+}

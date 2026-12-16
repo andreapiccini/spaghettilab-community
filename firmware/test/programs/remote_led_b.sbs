@@ -1,0 +1,79 @@
+; DEV-04: B serves the real LED driver; no local application commands it.
+.topic temperature 0x0200 value real degC other 25
+.topic led_state 0x0201 value int none led 0
+.resource row 2 output led
+.command led 1
+.command led 2
+.chapter app protothread autostart
+idle:
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    JMP idle
+.chapter led driver 2
+    PUSH_I8 2
+    SYSCALL binding
+    STORE_L 0
+initialize:
+    LOAD_L 0
+    PUSH_I8 4
+    SYSCALL configure_row
+    STORE_L 1
+    LOAD_L 1
+    JNZ failed
+    LOAD_L 0
+    PUSH_I8 0
+    SYSCALL pin_write
+    PUSH_I32 led_state
+    PUSH_I8 0
+    SYSCALL publish
+commands:
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 1
+    STORE_L 2
+    STORE_L 3
+    STORE_L 4
+    LOAD_L 1
+    JNZ commands
+    LOAD_L 4
+    PUSH_I32 65535
+    EQ_I
+    JNZ initialize
+    LOAD_L 4
+    PUSH_I8 1
+    EQ_I
+    JNZ on
+    LOAD_L 4
+    PUSH_I8 2
+    EQ_I
+    JZ rejected
+    PUSH_I8 0
+    STORE_L 5
+    JMP write
+on:
+    PUSH_I8 1
+    STORE_L 5
+write:
+    LOAD_L 0
+    LOAD_L 5
+    SYSCALL pin_write
+    PUSH_I32 led_state
+    LOAD_L 5
+    SYSCALL publish
+    LOAD_L 2
+    LOAD_L 5
+    PUSH_I8 0
+    SYSCALL command_reply
+    JMP commands
+rejected:
+    LOAD_L 2
+    PUSH_I8 0
+    PUSH_I32 0x0604
+    SYSCALL command_reply
+    JMP commands
+failed:
+    PUSH_I32 0x8002
+    SYSCALL report_error
+    PUSH_I32 250
+    SYSCALL wait_ms
+    JMP initialize

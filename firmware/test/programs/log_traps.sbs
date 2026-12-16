@@ -1,0 +1,13 @@
+; LOG-03: a program may not impersonate a system log message.
+.chapter bad protothread autostart
+    PUSH_I8 2
+    PUSH_I32 0xF001
+    PUSH_I8 3
+    SYSCALL log1
+    HALT
+.chapter good protothread autostart
+    PUSH_I8 2
+    PUSH_I32 0x8001
+    PUSH_I32 0x1234
+    SYSCALL log1
+    HALT

@@ -1,0 +1,15 @@
+; PRG-02: unrelated function summaries have different stack effects.
+.chapter main protothread autostart
+    CALL number
+    DROP
+    CALL touch
+    HALT
+.function number
+    PUSH_I8 42
+    RET
+.function touch
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    RET

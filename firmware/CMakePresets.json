@@ -1,0 +1,115 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "sim",
+      "displayName": "PC build with simulated hardware (FND-04)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/sim",
+      "cacheVariables": {
+        "SBB_TARGET": "sim",
+        "SBB_BOARD": "backbone"
+      }
+    },
+    {
+      "name": "board",
+      "displayName": "ESP-IDF build for the Backbone board (FND-04)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/board",
+      "cacheVariables": {
+        "SBB_TARGET": "board",
+        "SBB_BOARD": "backbone",
+        "SBB_MICRO": "esp32s3",
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "${sourceDir}/build/board/sdkconfig"
+      }
+    },
+    {
+      "name": "bench",
+      "displayName": "Bench test firmware on the board (FND-07)",
+      "inherits": "board",
+      "binaryDir": "${sourceDir}/build/bench",
+      "cacheVariables": {
+        "SBB_BENCH": "ON",
+        "SDKCONFIG_DEFAULTS": "${sourceDir}/sdkconfig.defaults;${sourceDir}/sdkconfig.bench",
+        "SDKCONFIG": "${sourceDir}/build/bench/sdkconfig"
+      }
+    },
+    {
+      "name": "demo",
+      "displayName": "TMP102 bytecode demo on the board (DRV-01)",
+      "inherits": "board",
+      "binaryDir": "${sourceDir}/build/demo",
+      "cacheVariables": {
+        "SDKCONFIG": "${sourceDir}/build/demo/sdkconfig",
+        "SDKCONFIG_DEFAULTS": "${sourceDir}/sdkconfig.defaults;${sourceDir}/sdkconfig.bench",
+        "SBB_DEMO_PACKAGE": "test/programs/tmp102_app.sbs",
+        "SBB_DEMO_TOPOLOGY": "test/programs/tmp102_topology.c"
+      }
+    },
+    {
+      "name": "twin",
+      "displayName": "VM-07 twin with POSIX threads",
+      "inherits": "sim",
+      "binaryDir": "${sourceDir}/build/twin",
+      "cacheVariables": {
+        "SBB_SIM_THREADS": "ON"
+      }
+    },
+    {
+      "name": "usb_echo",
+      "displayName": "HAL-08 binary USB diagnostic (no Flow or USB console)",
+      "inherits": "board",
+      "binaryDir": "${sourceDir}/build/usb_echo",
+      "cacheVariables": {
+        "SBB_USB_ECHO": "ON",
+        "SBB_BENCH": "OFF",
+        "SDKCONFIG": "${sourceDir}/build/usb_echo/sdkconfig",
+        "SDKCONFIG_DEFAULTS": "${sourceDir}/sdkconfig.defaults"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "sim",
+      "configurePreset": "sim"
+    },
+    {
+      "name": "board",
+      "configurePreset": "board"
+    },
+    {
+      "name": "bench",
+      "configurePreset": "bench"
+    },
+    {
+      "name": "demo",
+      "configurePreset": "demo"
+    },
+    {
+      "name": "twin",
+      "configurePreset": "twin",
+      "targets": [
+        "backbone_twin"
+      ]
+    },
+    {
+      "name": "usb_echo",
+      "configurePreset": "usb_echo"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "sim",
+      "configurePreset": "sim",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

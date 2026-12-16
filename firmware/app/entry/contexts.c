@@ -1,0 +1,379 @@
+/**
+ * @file contexts.c
+ * @brief The five execution contexts: one round function each.
+ *
+ * Backlog: CTX-01, BUS-04 (interrupt dispatch), BUS-05 (quality check).
+ * Manual 11 "contesti_esecuzione" section "I contesti"
+ * (D83: trust groups and priorities, D85: runtime commands at turn end).
+ * Each round waits for ONE item on its queue (or the timer) and then calls
+ * the <module>_round functions of the blocks that live in the context, in
+ * the order of the manual table. The module calls are added by the tickets
+ * that create the modules (marked TODO with the ticket id).
+ */
+#include "contexts.h"
+#include "health_supervisor.h"
+#include "hal_pin.h"
+#include "hal_analog.h"
+#include "hal_pwm_capture.h"
+#include <stdatomic.h>
+#include "mode_manager.h"
+#include "firmware_update.h"
+#include "settings.h"
+#include "diagnostics.h"
+#include "system_tables.h"
+
+#include "error_codes.h"
+#include "hal_comm.h"
+#include "hal_radio.h"
+#include "hal_system.h"
+#include "internal_bus.h"
+#include "scheduler.h"
+#include "debug_control.h"
+#include "can_bridge.h"
+#include "topology_discovery.h"
+#include "flow_channel.h"
+#include "program_manager.h"
+#include "power.h"
+#include "safety_supervisor.h"
+#include "row_manager.h"
+#include "led_manager.h"
+#include "io_access.h"
+#include "device_registry.h"
+#include "meter.h"
+#include "generator.h"
+#include "system_tables.h"
+
+HalQueue *queue_safety;
+HalQueue *queue_runtime;
+HalQueue *queue_comm;
+HalQueue *queue_can;
+HalQueue *queue_system;
+
+/* Wait time of each round (us). safety and system are paced by their timer
+ * (1 ms / 10 ms): they wait a little longer than one period. */
+#define WAIT_SAFETY_US 2000u
+#define WAIT_COMM_US 10000u
+#define WAIT_CAN_US 1000u
+#define WAIT_SYSTEM_US 20000u
+
+/* Stack sizes: 8 KB, runtime 16 KB (manual "contesti_esecuzione"). */
+#define STACK_BYTES 8192u
+#define STACK_RUNTIME_BYTES 16384u
+
+/* operation_id with bit 15 set: bits 8-14 = OwnerId of the block that
+ * started the operation; otherwise it belongs to the scheduler. */
+#define OPERATION_OWNER_FLAG 0x8000u
+
+/* Only Safety publishes the completion. System never waits on its locks. */
+static atomic_uchar shutdown_requested,shutdown_done;
+static atomic_uint shutdown_result;
+static uint8_t safety_stopping,runtime_stopping;
+static uint64_t health_checked_at;
+static void topology_fatal(ErrorCode error) {(void)health_supervisor_force_restart(error,PART_COMM);}
+static ErrorCode shutdown_begin(void)
+{
+    ErrorCode err=hal_safety_output_inhibit();
+    ErrorCode stopped=hal_pwm_stop((PinRef){1,SIGNAL_GEN_PWM});
+    if(err==ERR_OK && stopped!=ERR_OK)err=stopped;
+    stopped=hal_analog_write(SIGNAL_GEN_PWM,0);
+    if(err==ERR_OK && stopped!=ERR_OK)err=stopped;
+    for(unsigned row=0;row<16;++row) {
+        stopped=hal_pin_mode(row,PIN_INPUT);
+        if(err==ERR_OK && stopped!=ERR_OK)err=stopped;
+    }
+    atomic_store_explicit(&shutdown_requested,1,memory_order_release);
+    HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
+    (void)hal_queue_send(queue_safety,&wake);(void)hal_queue_send(queue_runtime,&wake);
+    return err;
+}
+static ErrorCode shutdown_poll(void)
+{
+    if(!atomic_load_explicit(&shutdown_done,memory_order_acquire))return HAL_BUSY;
+    ErrorCode err=(ErrorCode)atomic_load_explicit(&shutdown_result,memory_order_relaxed);
+    for(unsigned row=0;row<16;++row) {
+        ErrorCode input=hal_pin_mode(row,PIN_INPUT);if(err==ERR_OK)err=input;
+    }
+    return err;
+}
+/* Backlog: CTX-01. safety: power (V/I), safety_supervisor, internal I2C. */
+static void round_safety(void)
+{
+    health_supervisor_heartbeat(PART_SAFETY);
+    if(atomic_load_explicit(&shutdown_requested,memory_order_acquire) && !safety_stopping) {
+        (void)safety_supervisor_shutdown_begin();safety_stopping=1;
+    }
+    HalCompletion item;
+    if (hal_queue_receive(queue_safety, &item, WAIT_SAFETY_US) != ERR_OK) {
+        return;
+    }
+    safety_supervisor_on_completion(&item);
+    power_on_completion(&item);
+    power_round();
+    (void)safety_supervisor_round();
+    if(safety_stopping && !atomic_load_explicit(&shutdown_done,memory_order_relaxed)) {
+        ErrorCode err=safety_supervisor_shutdown_poll();
+        if(err!=HAL_BUSY) {
+            atomic_store_explicit(&shutdown_result,err,memory_order_relaxed);
+            atomic_store_explicit(&shutdown_done,1,memory_order_release);
+        }
+    }
+}
+
+/* Backlog: CTX-01. Route a completion notice to its owner. */
+static void route_completion(const HalCompletion *item)
+{
+    if (item->operation_id == HAL_OPERATION_TIMER ||
+        item->operation_id == HAL_OPERATION_WAKE) {
+        return; /* only a wake-up */
+    }
+    if ((item->operation_id & OPERATION_OWNER_FLAG) == 0) {
+        (void)scheduler_operation_done(item->operation_id, item->status, item->length);
+        return;
+    }
+    if (((item->operation_id >> 8) & 0x7F) == LOG_SOURCE_METER) {meter_capture_on_completion(item);return;}
+    if (((item->operation_id >> 8) & 0x7F) == LOG_SOURCE_ROW_MANAGER) {
+        (void)row_manager_on_completion(item);return;
+    }
+    /* TODO(later): owner = (item->operation_id >> 8) & 0x7F,
+     * call the <module>_operation_done of that OwnerId. */
+}
+
+/* Backlog: CTX-01. runtime: interrupt dispatcher, scheduler, interpreter,
+ * io_access, device_registry, row_manager, meter, generator, debug_control,
+ * program_manager commands (D85). */
+/* DEV-04: Entry binds middleware peers without a registry/discovery cycle. */
+static ErrorCode remote_peer(uint64_t uid,uint8_t node,DeviceRemotePeer *peer)
+{return topology_discovery_peer(uid,node,&peer->board,&peer->node,&peer->lifetime);}
+static void round_runtime(void)
+{
+    HalCompletion item;
+    health_supervisor_heartbeat(PART_RUNTIME);
+    if (hal_queue_receive(queue_runtime, &item, scheduler_wait_us()) == ERR_OK) {
+        route_completion(&item);
+    }
+    uint8_t stopping=atomic_load_explicit(&shutdown_requested,memory_order_acquire);
+    if(stopping && !runtime_stopping) {
+        runtime_stopping=1;
+        (void)scheduler_stop_all();
+        for(unsigned pt=0;pt<32;++pt) {
+            io_access_cancel_pt(pt);meter_cancel_pt(pt);generator_cancel_pt(pt);
+        }
+        device_registry_cancel_all();meter_capture_cancel();(void)row_manager_detach_all();
+    }
+    if(!stopping)(void)internal_bus_dispatch_irq();
+    (void)device_registry_round();
+    if(!stopping)(void)debug_control_round();
+    if(!stopping)(void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
+    (void)device_registry_round();
+    (void)io_access_round();
+    (void)meter_round();
+    (void)generator_round();
+    (void)row_manager_round();
+    if(!stopping)(void)program_manager_runtime_round();
+}
+
+/* Backlog: CTX-01. comm: flow_channel, message_codec, settings,
+ * program_manager reception, firmware_update, mode_manager. */
+static void round_comm(void)
+{
+    health_supervisor_heartbeat(PART_COMM);
+    UsbEvent item;
+    if (hal_queue_receive(queue_comm, &item, WAIT_COMM_US) == ERR_OK)
+        (void)flow_channel_on_usb(&item);
+    (void)safety_supervisor_comm_round();
+    (void)row_manager_comm_round();
+    (void)program_manager_round();
+    (void)mode_manager_round();
+    (void)firmware_update_round();
+    (void)can_bridge_comm_round();
+    (void)topology_discovery_comm_round();
+    BoardMode can_mode;
+    if(mode_manager_current(&can_mode)==ERR_OK) {
+        uint8_t cyphal_mode=can_mode==BOARD_MODE_BOOT?1:can_mode==BOARD_MODE_UPDATING?3:can_mode==BOARD_MODE_NORMAL?0:2;
+        can_bridge_status(can_mode==BOARD_MODE_SAFE||can_mode==BOARD_MODE_RECOVERY?1:0,cyphal_mode,(uint16_t)topology_discovery_version());
+    }
+    (void)settings_comm_round();
+    (void)settings_flow_round();
+    (void)flow_channel_round(); /* COM-02..06: TX/link timeouts also when idle. */
+}
+
+/* Backlog: CTX-01. can: can_bridge, topology_discovery, power budget. */
+static void round_can(void)
+{
+    health_supervisor_heartbeat(PART_CAN);
+    CanFrame item;
+    if (hal_queue_receive(queue_can, &item, WAIT_CAN_US) == ERR_OK&&item.id!=UINT32_MAX)
+        (void)can_bridge_on_frame(&item);
+    (void)can_bridge_round();
+    (void)topology_discovery_round();
+    (void)power_can_round();
+}
+
+/* Backlog: CTX-01. system: led_manager (50 Hz), health_supervisor (100 ms,
+ * feeds the watchdog), diagnostics, bus quality (100 ms). */
+static ErrorCode last_led_error;
+static void led_error(ErrorCode error)
+{
+    if(error!=ERR_OK && error!=last_led_error)diagnostics_log(LOG_WARNING,LOG_SOURCE_LED_MANAGER,error,0,0);
+    last_led_error=error;
+}
+static void round_system(void)
+{
+    HalCompletion item;
+    static uint8_t ticks;
+    health_supervisor_heartbeat(PART_SYSTEM);
+    uint64_t now=hal_time_us();
+    if(now-health_checked_at>=100000) {
+        health_checked_at=now;(void)health_supervisor_round();
+    }
+    if (hal_queue_receive(queue_system, &item, WAIT_SYSTEM_US) != ERR_OK) {
+        return;
+    }
+    if (item.operation_id == HAL_OPERATION_TIMER && ++ticks >= 10) {
+        ticks = 0;
+        (void)internal_bus_check_quality(); /* BUS-05: every 100 ms */
+    }
+    ErrorCode notice=led_manager_on_completion(&item);
+    if((item.operation_id & 0x8000) && ((item.operation_id>>8)&0x7f)==LOG_SOURCE_LED_MANAGER)led_error(notice);
+    if(item.operation_id == HAL_OPERATION_TIMER) {
+        ErrorCode rendered=led_manager_round();if(rendered!=ERR_OK)led_error(rendered);
+    }
+    /* Flow log draining runs on Comm in flow_channel_round (LOG-03). */
+}
+
+/* Backlog: CTX-01. */
+static void settings_changed(uint8_t local,const Event *event)
+{
+    (void)local;
+    if(event->len==4 && event->data[0]==SETTING_LOG_LEVELS && !event->data[1]) {
+        uint8_t levels[DIAGNOSTICS_LEVEL_SOURCES];uint16_t size;
+        if(settings_read(SETTING_LOG_LEVELS,levels,sizeof levels,&size)==ERR_OK && size==sizeof levels)
+            (void)diagnostics_set_levels(levels);
+    }
+}
+/* FW-02: creation is not execution. A trial waits for each first round to
+ * return, including the Runtime and CAN workers, before confirmation. */
+static uint8_t startup_seen[PART_COUNT];
+static void part_ready(PartId part)
+{
+    if(!startup_seen[part]){startup_seen[part]=1;firmware_update_part_ready(part);}
+}
+static void context_safety(void){round_safety();part_ready(PART_SAFETY);}
+static void context_runtime(void){round_runtime();part_ready(PART_RUNTIME);}
+static void context_comm(void){round_comm();part_ready(PART_COMM);}
+static void context_can(void){round_can();part_ready(PART_CAN);}
+static void context_system(void){round_system();part_ready(PART_SYSTEM);}
+ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *), void *argument)
+{
+    for(unsigned part=0;part<PART_COUNT;part++)startup_seen[part]=0;
+    can_bridge_startup_reset();
+    last_led_error=ERR_OK;
+    safety_stopping=runtime_stopping=0;health_checked_at=0;
+    atomic_store(&shutdown_requested,0);atomic_store(&shutdown_done,0);atomic_store(&shutdown_result,HAL_BUSY);
+    ErrorCode err = hal_queue_create(16, sizeof(HalCompletion), &queue_safety);
+    if (err == ERR_OK) {
+        err = hal_queue_create(32, sizeof(HalCompletion), &queue_runtime);
+    }
+    if (err == ERR_OK) {
+        err = hal_queue_create(16, sizeof(UsbEvent), &queue_comm);
+    }
+    if (err == ERR_OK) {
+        err = hal_queue_create(32, sizeof(CanFrame), &queue_can);
+    }
+    if (err == ERR_OK) {
+        err = hal_queue_create(8, sizeof(HalCompletion), &queue_system);
+    }
+    if (err == ERR_OK) {
+        /* BUS-04: interrupt wake notices go to the runtime round. */
+        err = scheduler_init(queue_runtime);
+        if (err == ERR_OK) err = hal_irq_set_notify(queue_runtime);
+    }
+    if (err == ERR_OK) err = settings_init();
+    if (err == ERR_OK) err = power_init(queue_safety);
+    if (err == ERR_OK) err = safety_supervisor_init(queue_safety);
+    if (err == ERR_OK) err = row_manager_init();
+    if (err == ERR_OK) err = row_manager_set_queue(queue_runtime);
+    if (err == ERR_OK) err = io_access_init(queue_runtime);
+    if (err == ERR_OK) err = led_manager_init(queue_system);
+    if (err == ERR_OK) err = hal_radio_enable(0);
+    if (err == ERR_OK) err = flow_channel_init(queue_comm);
+    if (err == ERR_OK) err = row_manager_flow_init();
+    if (err == ERR_OK) err = meter_init(queue_runtime);
+    if (err == ERR_OK) err = generator_init();
+    if (err == ERR_OK) err = generator_bind_queue(queue_runtime);
+    if (err == ERR_OK) err = device_registry_init();
+    if (err == ERR_OK) err = device_registry_bind_queue(queue_runtime);
+    if (err == ERR_OK) err = program_manager_init();
+    if (err == ERR_OK) err = settings_register_factory(program_manager_factory_begin,program_manager_factory_poll,program_manager_factory_finish);
+    if (err == ERR_OK) err = settings_flow_init();
+    if (err == ERR_OK) err = debug_control_init();
+    if (err == ERR_OK) program_manager_set_reconfigure_control(debug_control_reconfigure);
+    ErrorCode topology_error=ERR_OK;
+    if (err == ERR_OK) err = topology_discovery_init();
+    if (err == ERR_OK) power_set_quota_observer(topology_discovery_note_quota);
+    if (err == ERR_OK) device_registry_bind_remote(remote_peer);
+    if (err == ERR_OK) {
+        const TopologyLifecycle lifecycle={program_manager_reconfigure_reserve,program_manager_reconfigure_cancel,
+            program_manager_reconfigure_begin,program_manager_reconfigure_poll,program_manager_reconfigure_finish,
+            program_manager_reconfigure_done,topology_fatal,program_manager_reconfigure_validate_devices};
+        topology_discovery_bind_lifecycle(&lifecycle);
+        program_manager_set_topics_ready(topology_discovery_topics_ready);
+        topology_error=topology_discovery_load_saved();
+    }
+    uint8_t settings_subscriber;
+    if(err==ERR_OK)err=internal_bus_add_subscriber(LOG_SOURCE_SYSTEM,SUBSCRIBER_SYSTEM_ACTION,settings_changed,&settings_subscriber);
+    if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_SETTINGS_CHANGED,settings_subscriber,NULL);
+    if (err == ERR_OK) err = firmware_update_init();
+    if (err == ERR_OK) err = mode_manager_init();
+    if (err == ERR_OK) mode_manager_set_topology_error(topology_error);
+    if (err == ERR_OK) err = boot_saved_program?mode_manager_boot():mode_manager_boot_local();
+    BoardMode startup_mode=BOARD_MODE_BOOT;
+    if(err==ERR_OK)err=mode_manager_current(&startup_mode);
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=can_bridge_init(queue_can);
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=power_can_init(queue_can);
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=topology_discovery_can_init();
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=device_registry_remote_can_init();
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=firmware_update_can_init();
+    if (err == ERR_OK && prepare && startup_mode!=BOARD_MODE_SAFE && startup_mode!=BOARD_MODE_RECOVERY) {
+        err=prepare(argument);
+        /* Startup still owns Runtime's data until task creation. */
+        if(err==ERR_OK)err=program_manager_runtime_round();
+        if(err==ERR_OK)err=mode_manager_round();
+    }
+    if (err == ERR_OK) {
+        err = hal_timer_start(1000, queue_safety);
+    }
+    if (err == ERR_OK) {
+        err = hal_timer_start(10000, queue_system);
+    }
+    /* Register after the slow boot checks, before any task can arm the WDT. */
+    if(err==ERR_OK)err=health_supervisor_set_cleanup(shutdown_begin,shutdown_poll);
+    if(err==ERR_OK)err=health_supervisor_register(PART_SAFETY,50);
+    if(err==ERR_OK)err=health_supervisor_register(PART_COMM,2000);
+    if(err==ERR_OK)err=health_supervisor_register(PART_SYSTEM,1000);
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_RUNTIME,500);
+    if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_CAN,2000);
+    /* Group and priority: manual table (safety 5 ... runtime 1). */
+    if (err == ERR_OK) {
+        err = hal_context_create(context_safety, CONTEXT_SAFETY, GROUP_SYSTEM, 5,
+                                 STACK_BYTES);
+    }
+    if (err == ERR_OK) {
+        err = hal_context_create(context_comm, CONTEXT_COMM, GROUP_SYSTEM, 3,
+                                 STACK_BYTES);
+    }
+    if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
+        err = hal_context_create(context_can, CONTEXT_CAN, GROUP_SYSTEM, 3,
+                                 STACK_BYTES);
+    }
+    if (err == ERR_OK) {
+        err = hal_context_create(context_system, CONTEXT_SYSTEM, GROUP_SYSTEM, 2,
+                                 STACK_BYTES);
+    }
+    if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
+        err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER, 1,
+                                 STACK_RUNTIME_BYTES);
+    }
+    if(err==ERR_OK)firmware_update_startup_ready();
+    return err;
+}

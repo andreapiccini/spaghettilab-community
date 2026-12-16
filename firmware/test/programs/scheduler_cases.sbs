@@ -1,0 +1,26 @@
+; Backlog: SCH-01..04. Infinite loop and two cooperative counters.
+.chapter busy protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP again
+.chapter one protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again
+.chapter two protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again
+.chapter dormant protothread
+    HALT

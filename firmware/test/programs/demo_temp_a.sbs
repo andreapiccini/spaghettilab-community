@@ -1,0 +1,13 @@
+; CAN-05 board A: the ordinary TMP102 driver owns and publishes temperature.
+; Driver chapter 1 matches demo_topology.json. Sensor conversion/sampling
+; latency is separate from register-observation and CAN/LED reaction.
+.const tmp102_poll_ms int 25
+.topic temperature 0x0200 value real degC tmp102 25
+; The common topology also describes the remote LED topic range.
+.topic led_state 0x0201 value int none other 0
+.chapter app protothread autostart
+idle:
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    JMP idle
+.include tmp102_driver.sbs

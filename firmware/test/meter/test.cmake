@@ -1,0 +1,6 @@
+if(SBB_SIM_THREADS)
+  add_executable(test_meter_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_meter_threads PRIVATE meter platform_sim)
+  add_test(NAME meter_threads COMMAND test_meter_threads)
+  set_tests_properties(meter_threads PROPERTIES TIMEOUT 10)
+endif()

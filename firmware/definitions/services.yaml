@@ -1,0 +1,47 @@
+# SYSCALL services of api_level 1. Backlog: FND-02. Source: manual 7.8
+# "dati_8_servizi" (D50 one family every 256 ids, D88).
+# Argument / result types: int, real, buf, row, topic, value (int or real).
+# waits: the protothread waits, results arrive on the stack at wake-up.
+# resource: what the interpreter checks before the call (none, row_output,
+# row_input, row_io, row_net, bus, pulse, topic_owner, topic_declared,
+# subscription, row_declared, measure, capture, generator, pwm, device,
+# driver_only).
+services:
+  - {id: 0x0000, name: time_now,          args: [],                                   results: [int],                  waits: false, resource: none}
+  - {id: 0x0001, name: wait_us,           args: [int],                                results: [],                     waits: true,  resource: none}
+  - {id: 0x0002, name: wait_ms,           args: [int],                                results: [],                     waits: true,  resource: none}
+  - {id: 0x0003, name: wait_until,        args: [int],                                results: [],                     waits: true,  resource: none}
+  - {id: 0x0100, name: pin_write,         args: [row, int],                           results: [],                     waits: false, resource: row_output}
+  - {id: 0x0101, name: pin_read,          args: [row],                                results: [int],                  waits: false, resource: row_io}
+  - {id: 0x0102, name: pin_voltage,       args: [row],                                results: [real],                 waits: false, resource: row_input}
+  - {id: 0x0200, name: bus_transfer,      args: [int, int, buf, int, buf, int, int],  results: [int],                  waits: true,  resource: bus}
+  - {id: 0x0300, name: pulse_send,        args: [row, buf, int],                      results: [int],                  waits: true,  resource: pulse}
+  - {id: 0x0301, name: pulse_receive,     args: [row, buf, int, int, int],            results: [int, int],             waits: true,  resource: pulse}
+  - {id: 0x0400, name: publish,           args: [topic, value],                       results: [],                     waits: false, resource: topic_owner}
+  - {id: 0x0401, name: publish_bytes,     args: [topic, buf, int],                    results: [],                     waits: false, resource: topic_owner}
+  - {id: 0x0402, name: read,              args: [topic],                              results: [value, int],           waits: false, resource: topic_declared}
+  - {id: 0x0403, name: wait_topic,        args: [topic, int],                         results: [value, int],           waits: true,  resource: subscription}
+  - {id: 0x0404, name: set_filter,        args: [topic, real, int, real],             results: [],                     waits: false, resource: subscription}
+  - {id: 0x0500, name: configure_row,     args: [row, int],                           results: [int],                  waits: true,  resource: row_declared}
+  - {id: 0x0501, name: row_state,         args: [row],                                results: [int],                  waits: false, resource: row_declared}
+  - {id: 0x0502, name: recover,           args: [],                                   results: [int],                  waits: false, resource: none}
+  - {id: 0x0600, name: measure_level,     args: [row],                                results: [int, int],             waits: true,  resource: measure}
+  - {id: 0x0601, name: measure_voltage,   args: [row],                                results: [real, int],            waits: true,  resource: measure}
+  - {id: 0x0602, name: start_continuous,  args: [row, int, int, topic],               results: [int],                  waits: false, resource: measure}
+  - {id: 0x0603, name: stop_measure,      args: [row],                                results: [],                     waits: false, resource: none}
+  - {id: 0x0604, name: measure_frequency, args: [row, int],                           results: [real, int],            waits: true,  resource: capture}
+  - {id: 0x0605, name: set_reference,     args: [row, real],                          results: [real, int],            waits: true,  resource: generator}
+  - {id: 0x0606, name: square_wave,       args: [row, real, int],                     results: [real, int],            waits: false, resource: pwm}
+  - {id: 0x0607, name: generator_stop,    args: [row],                                results: [],                     waits: false, resource: none}
+  - {id: 0x0700, name: buf_get16,         args: [buf, int, int],                      results: [int],                  waits: false, resource: none}
+  - {id: 0x0701, name: buf_set16,         args: [buf, int, int, int],                 results: [],                     waits: false, resource: none}
+  - {id: 0x0702, name: buf_crc8,          args: [buf, int, int, int],                 results: [int],                  waits: false, resource: none}
+  - {id: 0x0703, name: buf_copy,          args: [buf, int, buf, int, int],            results: [],                     waits: false, resource: none}
+  - {id: 0x0704, name: buf_fill,          args: [buf, int],                           results: [],                     waits: false, resource: none}
+  - {id: 0x0800, name: log1,              args: [int, int, value],                    results: [],                     waits: false, resource: none}
+  - {id: 0x0801, name: log2,              args: [int, int, value, value],             results: [],                     waits: false, resource: none}
+  - {id: 0x0900, name: device_command,    args: [int, int, int],                      results: [int, int],             waits: true,  resource: device}
+  - {id: 0x0901, name: next_command,      args: [int],                                results: [int, int, int, int],   waits: true,  resource: driver_only}
+  - {id: 0x0902, name: command_reply,     args: [int, int, int],                      results: [],                     waits: false, resource: driver_only}
+  - {id: 0x0903, name: binding,           args: [int],                                results: [int],                  waits: false, resource: driver_only}
+  - {id: 0x0904, name: report_error,      args: [int],                                results: [],                     waits: false, resource: driver_only}

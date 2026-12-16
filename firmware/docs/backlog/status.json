@@ -1,0 +1,2948 @@
+{
+  "scope": "Rendering of acceptance_audit.json; not new acceptance evidence",
+  "tickets": 106,
+  "original_rows": 256,
+  "counts": {
+    "software_stage_build": 201,
+    "physical_pending": 52,
+    "hosted_ci_pending": 2,
+    "requirement_conflict": 1
+  },
+  "whole_tickets_proven": 0,
+  "entries": [
+    {
+      "ticket": "FND-01",
+      "title": "Creare le cartelle e i moduli vuoti",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 4,
+      "counts": {
+        "software_stage_build": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_historical_source_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "software_historical_source_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "software_historical_source_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 4,
+          "result": "software_historical_source_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "FND-04",
+      "title": "Configurare la build al PC e per la scheda",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_historical_build_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "software_SDK_build_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "FND-05",
+      "title": "Stampare la versione dal tag git all'avvio",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 2,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "FND-06",
+      "title": "Bloccare gli include dell'SDK sopra la HAL",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "FND-07",
+      "title": "Preparare il banco di prova sulla scheda",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 2,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "software_SDK_binary_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "FND-02",
+      "title": "Generare le definizioni condivise con Flow",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 5
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_python_pass",
+          "test_file": "tools/gen/test_gen.py",
+          "test": "test_every_catalogue_entry_matches_generated_name_code_and_severity"
+        },
+        {
+          "row": 2,
+          "result": "software_python_pass",
+          "test_file": "tools/gen/test_gen.py",
+          "test": "test_duplicate_error_code"
+        },
+        {
+          "row": 3,
+          "result": "software_python_pass",
+          "test_file": "tools/gen/test_gen.py",
+          "test": "test_published_service_changed"
+        },
+        {
+          "row": 4,
+          "result": "software_python_pass",
+          "test_file": "tools/gen/test_gen.py",
+          "test": "test_decision_constant_cites_id"
+        },
+        {
+          "row": 5,
+          "result": "software_python_pass",
+          "test_file": "tools/gen/test_gen.py",
+          "test": "test_default_outside_range"
+        }
+      ]
+    },
+    {
+      "ticket": "FND-03",
+      "title": "Far girare build e test a ogni modifica",
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_rows": 2,
+      "counts": {
+        "hosted_ci_pending": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_hosted_CI_run",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_hosted_CI_run",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-01",
+      "title": "Scrivere le interfacce della HAL",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/hal_headers/test_hal_headers.c",
+          "test": "test_headers_compile"
+        },
+        {
+          "row": 2,
+          "result": "software_build_contract_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-02",
+      "title": "Realizzare la piattaforma simulata al PC",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 5
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/platform_sim/test_platform_sim.c",
+          "test": "test_time_advances"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/platform_sim/test_platform_sim.c",
+          "test": "test_i2c_device_read"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/platform_sim/test_platform_sim.c",
+          "test": "test_i2c_no_ack"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/platform_sim/test_platform_sim.c",
+          "test": "test_kv_survives_restart"
+        },
+        {
+          "row": 5,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/platform_sim/test_platform_sim.c",
+          "test": "test_timer_ticks"
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-03",
+      "title": "Realizzare tempo, watchdog e riavvio sul micro",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 4,
+      "counts": {
+        "physical_pending": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 4,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "CTX-01",
+      "title": "Avviare i contesti all'accensione",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 1,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/entry/test_entry.c",
+          "test": "test_safety_receives_timer"
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-08",
+      "title": "Realizzare la comunicazione USB",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-10",
+      "title": "Realizzare la memoria persistente e gli slot",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 4,
+      "counts": {
+        "physical_pending": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 4,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-11",
+      "title": "Scrivere le tabelle del BSP Backbone",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/bsp_backbone/test_bsp_backbone.c",
+          "test": "test_rows_and_names"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/bsp_backbone/test_bsp_backbone.c",
+          "test": "test_all_row_fields_match_authoritative_hardware_map"
+        },
+        {
+          "row": 3,
+          "result": "software_source_and_binary_pass",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-04",
+      "title": "Realizzare pin e analogico",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-05",
+      "title": "Realizzare il bus I2C, SPI e UART senza bloccare",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-06",
+      "title": "Realizzare l'invio e la ricezione di impulsi",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 2,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/pulse_symbols/test_pulse_symbols.c",
+          "test": "test_long_item_split"
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-07",
+      "title": "Realizzare PWM e cattura dei fronti",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 4,
+      "counts": {
+        "physical_pending": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 4,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-09",
+      "title": "Realizzare la comunicazione CAN",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-12",
+      "title": "Registrare gli interrupt con la parte immediata",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 3,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "HAL-13",
+      "title": "Realizzare la catena di LED",
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_hardware",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "LOG-01",
+      "title": "Scrivere il log minimo",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/diagnostics/test_diagnostics.c",
+          "test": "test_debug_filtered_at_info"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/diagnostics/test_diagnostics.c",
+          "test": "test_full_ring_overwrites_oldest"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/diagnostics/test_diagnostics.c",
+          "test": "test_thousand_records_in_time_order"
+        }
+      ]
+    },
+    {
+      "ticket": "BUS-01",
+      "title": "Dichiarare e pubblicare un valore",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 5
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_owner_publishes"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_not_owner_refused"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_unknown_topic"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_changed_once"
+        },
+        {
+          "row": 5,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_table_full"
+        }
+      ]
+    },
+    {
+      "ticket": "BUS-02",
+      "title": "Consegnare gli eventi con le code degli iscritti",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_event_reaches_every_queue"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_full_queue_drops_oldest"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_events_in_order"
+        }
+      ]
+    },
+    {
+      "ticket": "BUS-03",
+      "title": "Applicare i filtri per iscritto",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 4,
+      "counts": {
+        "software_stage_build": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_deadband"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_max_rate"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_threshold"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_threshold"
+        }
+      ]
+    },
+    {
+      "ticket": "BUS-04",
+      "title": "Smistare gli eventi degli interrupt",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_dispatch_irq_keeps_order_and_time"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_dispatch_irq_empty"
+        }
+      ]
+    },
+    {
+      "ticket": "BUS-05",
+      "title": "Calcolare la qualità dei valori",
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_quality_stale_then_good"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/internal_bus/test_internal_bus.c",
+          "test": "test_quality_stale_then_good"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-00",
+      "title": "Scrivere l'assembler dei pacchetti di prova",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "tools/asm/test_asm.py",
+          "test": "test_halt_package"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "tools/asm/test_asm.py",
+          "test": "test_unknown_label_reports_line"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "tools/asm/test_asm.py",
+          "test": "test_roundtrip_counter"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-01",
+      "title": "Preparare contesto e codice del protothread",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_three_protothreads"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_too_many_protothreads"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-02",
+      "title": "Eseguire le istruzioni locali",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 6,
+      "counts": {
+        "software_stage_build": 6
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_mod_7_3"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_f2i_1_5"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_load_l_16_out_of_bounds"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_dup_on_full_stack"
+        },
+        {
+          "row": 5,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_add_wraps"
+        },
+        {
+          "row": 6,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_ops_local.c",
+          "test": "test_f2i_minus_1_7"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-03",
+      "title": "Eseguire un turno",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 5
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_turn_instruction_budget"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_turn_yield"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_turn_traps"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_turn_traps"
+        },
+        {
+          "row": 5,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_turn_error_is_isolated"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-04",
+      "title": "Eseguire salti, chiamate e ritorni",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_exact_jnz_counter_reaches_ten"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_call_nesting"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_ret_without_caller"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-05",
+      "title": "Chiamare i servizi con SYSCALL",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 4,
+      "counts": {
+        "software_stage_build": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_services.c",
+          "test": "test_time_now"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_services.c",
+          "test": "test_unknown_service"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_services.c",
+          "test": "test_wait_ms"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_services.c",
+          "test": "test_publish_not_declared"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-06",
+      "title": "Gestire le trap",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/interpreter/test_interpreter.c",
+          "test": "test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt"
+        }
+      ]
+    },
+    {
+      "ticket": "SCH-01",
+      "title": "Fare il giro dello scheduler",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_fairness_and_infinite_loop"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_fairness_and_infinite_loop"
+        }
+      ]
+    },
+    {
+      "ticket": "SCH-02",
+      "title": "Risvegliare per tempo e per topic",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 4,
+      "counts": {
+        "software_stage_build": 4
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_time_boundary_and_wrap"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_time_boundary_and_wrap"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_exact_topic400_event_at_20ms_resumes_waiter"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_exact_topic400_timeout_at_50ms_not_before"
+        }
+      ]
+    },
+    {
+      "ticket": "SCH-03",
+      "title": "Aspettare un'operazione con timeout",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_operations_and_late_completion"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_operations_and_late_completion"
+        }
+      ]
+    },
+    {
+      "ticket": "SCH-04",
+      "title": "Eseguire avvia, ferma, pausa e misurare il giro",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_stop_at_turn_boundary_and_slow_round_log"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/scheduler/test_scheduler.c",
+          "test": "test_stop_at_turn_boundary_and_slow_round_log"
+        }
+      ]
+    },
+    {
+      "ticket": "VM-07",
+      "title": "Preparare i programmi di prova e il gemello",
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 1,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "tools/compare_runs.py",
+          "test": "twin_loop_and_counter"
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_board",
+          "test_file": "tools/compare_runs.py",
+          "test": null
+        }
+      ]
+    },
+    {
+      "ticket": "COM-01",
+      "title": "Codificare i messaggi con Protocol Buffers e COBS",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/message_codec/test_message_codec.c",
+          "test": "test_every_message_and_oneof_variant"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/message_codec/test_message_codec.c",
+          "test": "test_bitflips_and_truncations_are_rejected"
+        }
+      ]
+    },
+    {
+      "ticket": "COM-02",
+      "title": "Ricevere e smistare i messaggi di Flow",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_hello_info_and_split_stream"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_bad_packet_and_overflow_resynchronize"
+        }
+      ]
+    },
+    {
+      "ticket": "COM-03",
+      "title": "Inviare risposte e notifiche con priorità",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_full_notification_queue_delivers_reply_and_drops_exactly_one"
+        }
+      ]
+    },
+    {
+      "ticket": "COM-04",
+      "title": "Ricomporre i messaggi grandi e ricordare le risposte",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_chunks_missing_crc_and_repeated_ack"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_handler_duplicate_and_remote_target"
+        }
+      ]
+    },
+    {
+      "ticket": "COM-05",
+      "title": "Gestire collegamento e scollegamento di Flow",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_ping_and_link_timeout"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_ping_and_link_timeout"
+        }
+      ]
+    },
+    {
+      "ticket": "COM-06",
+      "title": "Collegare il bus interno a Flow",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_values_batches_events_and_unsubscribe"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_subscription_limit_and_owned_write"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/flow_channel/test_flow_channel.c",
+          "test": "test_values_batches_events_and_unsubscribe"
+        }
+      ]
+    },
+    {
+      "ticket": "PRG-01",
+      "title": "Ricevere un pacchetto nello slot nuovo",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 2,
+        "requirement_conflict": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_verified_inactive_slot_keeps_old_program_running"
+        },
+        {
+          "row": 2,
+          "result": "conflicting_authoritative_requirements",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_digest_failure_and_size_boundary"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_old_program_runs_during_receive_and_disconnect"
+        }
+      ]
+    },
+    {
+      "ticket": "PRG-02",
+      "title": "Verificare il pacchetto",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 5
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_verify.c",
+          "test": "test_bad_codes_jumps_and_indexes"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_verify.c",
+          "test": "test_header_versions_crc_and_overlapping_sections"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_verify.c",
+          "test": "test_stack_underflow_overflow_and_types"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_verify.c",
+          "test": "test_valid_packages_and_repeated_scratch_release"
+        },
+        {
+          "row": 5,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_verify.c",
+          "test": "test_global_conflict_and_resource_permissions"
+        }
+      ]
+    },
+    {
+      "ticket": "PRG-03",
+      "title": "Scambiare programma, provarlo e tornare indietro",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_complete_upload_trial_commit_and_boot"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_bad_new_program_rolls_back_old"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_swap_stops_old_before_binding_and_starting_only_new_contexts"
+        }
+      ]
+    },
+    {
+      "ticket": "PRG-04",
+      "title": "Eliminare il programma e andare in Idle",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_stop_resume_delete_and_reboot"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_stop_resume_delete_and_reboot"
+        }
+      ]
+    },
+    {
+      "ticket": "PRG-05",
+      "title": "Riavviare l'ultimo programma all'accensione",
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_complete_upload_trial_commit_and_boot"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_corrupt_saved_slot_does_not_boot"
+        }
+      ]
+    },
+    {
+      "ticket": "PWR-01",
+      "title": "Misurare tensione e corrente ogni millisecondo",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_disconnected_sensor_reports_read_failure_and_informs_safety"
+        }
+      ]
+    },
+    {
+      "ticket": "SAF-01",
+      "title": "Valutare le soglie nel ciclo di sicurezza",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_exact_350ma_warns_at_5ms_and_trips_by_12ms"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_exact_350ma_warns_at_5ms_and_trips_by_12ms"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_warning_and_short_pulse"
+        }
+      ]
+    },
+    {
+      "ticket": "SAF-03",
+      "title": "Permettere o vietare un cambio di riga",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_tripped_forbids_enable_but_allows_isolation"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_queued_request_rechecks_lock"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_gate_request_copy_and_completion"
+        }
+      ]
+    },
+    {
+      "ticket": "ROW-01",
+      "title": "Pilotare i gate delle righe in modo sicuro",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        }
+      ]
+    },
+    {
+      "ticket": "ROW-02",
+      "title": "Cambiare il modo di una riga",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_power_confirmation_event_and_settling"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_wrong_voltage_returns_to_hiz_and_fault"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_fault_callback_is_runtime_deferred_and_locks"
+        }
+      ]
+    },
+    {
+      "ticket": "ROW-03",
+      "title": "Gestire reti di righe e matrice",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_net_connection_excludes_other_drivers_and_detaches"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_net_connection_excludes_other_drivers_and_detaches"
+        }
+      ]
+    },
+    {
+      "ticket": "ROW-04",
+      "title": "Scegliere e abilitare VPORT",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_vport_refuses_connected_row_and_detach_cancels_switch"
+        }
+      ]
+    },
+    {
+      "ticket": "LED-01",
+      "title": "Colorare i LED delle righe",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 1,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/led_manager/test_led_manager.c",
+          "test": "test_fault_blinks_without_changing_other_rows"
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        }
+      ]
+    },
+    {
+      "ticket": "SAF-02",
+      "title": "Intervenire su corto e sovracorrente",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/row_manager/test_row_manager.c",
+          "test": "test_fault_callback_is_runtime_deferred_and_locks"
+        }
+      ]
+    },
+    {
+      "ticket": "SAF-04",
+      "title": "Ripartire dopo un intervento e impostare il limite utente",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_recovery_limit_flow_override_and_window_expiry"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_recovery_limit_flow_override_and_window_expiry"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/safety_supervisor/test_safety_supervisor.c",
+          "test": "test_limit_hardware_then_comm_persistence_and_validation"
+        }
+      ]
+    },
+    {
+      "ticket": "LED-02",
+      "title": "Mostrare la modalità con i LED",
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/led_manager/test_led_manager.c",
+          "test": "test_idle_wave_is_spatial_and_repeats_after_four_seconds"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/led_manager/test_led_manager.c",
+          "test": "test_update_progress_boundaries_and_boot_dark"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/led_manager/test_led_manager.c",
+          "test": "test_safe_breath_and_recovery_solid_red"
+        }
+      ]
+    },
+    {
+      "ticket": "IO-01",
+      "title": "Controllare risorse e righe prima di ogni accesso",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_access/test_io_access.c",
+          "test": "test_row_permissions_and_current_state"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_access/test_io_access.c",
+          "test": "test_bus_fifo_across_addresses"
+        }
+      ]
+    },
+    {
+      "ticket": "IO-02",
+      "title": "Leggere e scrivere pin e tensioni",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_access/test_io_access.c",
+          "test": "test_pin_reads_voltage_and_power_write_refused"
+        }
+      ]
+    },
+    {
+      "ticket": "IO-03",
+      "title": "Fare una transazione su bus",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 5,
+      "counts": {
+        "software_stage_build": 4,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_runtime/test_io_runtime.c",
+          "test": "test_fifo_syscall_retry_preserves_arguments_and_one_status"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_runtime/test_io_runtime.c",
+          "test": "test_fifo_syscall_retry_preserves_arguments_and_one_status"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_access/test_io_access.c",
+          "test": "test_no_ack_deadline_and_completion_backpressure"
+        },
+        {
+          "row": 4,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_runtime/test_io_runtime.c",
+          "test": "test_fifo_syscall_retry_preserves_arguments_and_one_status"
+        },
+        {
+          "row": 5,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        }
+      ]
+    },
+    {
+      "ticket": "IO-04",
+      "title": "Inviare e ricevere sequenze di impulsi",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 1,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/io_access/test_io_access.c",
+          "test": "test_pulse_limit_permissions_and_receive_fixture"
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        }
+      ]
+    },
+    {
+      "ticket": "DEV-01",
+      "title": "Costruire il registro dei dispositivi locali",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_two_local_devices_start_separate_driver_instances"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/device_registry/test_device_registry.c",
+          "test": "test_local_remote_and_unknown_ids"
+        }
+      ]
+    },
+    {
+      "ticket": "DEV-02",
+      "title": "Mandare comandi ai dispositivi",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_led_on_command_executes_bytecode_and_sets_only_declared_output"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_led_on_command_executes_bytecode_and_sets_only_declared_output"
+        }
+      ]
+    },
+    {
+      "ticket": "DEV-03",
+      "title": "Gestire stato e ritentativi dei dispositivi",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/device_registry/test_device_registry.c",
+          "test": "test_three_errors_then_good_value_recovers_and_emits_exact_payload"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/device_registry/test_device_registry.c",
+          "test": "test_three_errors_then_good_value_recovers_and_emits_exact_payload"
+        }
+      ]
+    },
+    {
+      "ticket": "DRV-01",
+      "title": "Far girare il primo driver I2C in bytecode",
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/system/test_tmp102.c",
+          "test": "test_temperature_conversion_application_and_unplug"
+        }
+      ]
+    },
+    {
+      "ticket": "MEAS-01",
+      "title": "Misurare livello e tensione su una riga",
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/meter/test_meter.c",
+          "test": "test_busy_ownership_and_cancel"
+        }
+      ]
+    },
+    {
+      "ticket": "MEAS-02",
+      "title": "Misurare in continuo, fronti e frequenza",
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/meter/test_meter.c",
+          "test": "test_continuous_cadence_pause_stop_and_invalid_owner"
+        }
+      ]
+    },
+    {
+      "ticket": "MEAS-03",
+      "title": "Catturare con trigger e mandare a Flow",
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/capture_flow/test_capture_flow.c",
+          "test": "test_rising_edge_twenty_percent_and_busy"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/capture_flow/test_capture_flow.c",
+          "test": "test_rising_edge_twenty_percent_and_busy"
+        }
+      ]
+    },
+    {
+      "ticket": "GEN-01",
+      "title": "Generare una tensione di riferimento",
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/generator/test_generator.c",
+          "test": "test_all_net_loads_and_backfeed_are_checked"
+        }
+      ]
+    },
+    {
+      "ticket": "GEN-02",
+      "title": "Generare un'onda quadra",
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_rows": 2,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_measurement",
+          "test_file": null,
+          "test": null
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/generator/test_generator.c",
+          "test": "test_square_limits_modes_and_output_unchanged_on_failure"
+        }
+      ]
+    },
+    {
+      "ticket": "SET-01",
+      "title": "Leggere e scrivere le impostazioni",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/settings_flow/test_settings_flow.c",
+          "test": "test_read_default_write_live_led_and_reject_calibration"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/settings_flow/test_settings_flow.c",
+          "test": "test_read_default_write_live_led_and_reject_calibration"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/settings_flow/test_settings_flow.c",
+          "test": "test_factory_preserves_all_calibration_stops_vm_and_erases_packages"
+        }
+      ]
+    },
+    {
+      "ticket": "SYS-01",
+      "title": "Scegliere la modalità all'avvio",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 3,
+      "counts": {
+        "software_stage_build": 3
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/mode_manager/test_mode_manager.c",
+          "test": "test_empty_boot_publishes_idle_and_logs_transition"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_complete_upload_trial_commit_and_boot"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/mode_manager/test_mode_manager.c",
+          "test": "test_all_canonical_transitions_and_self_loops"
+        }
+      ]
+    },
+    {
+      "ticket": "SYS-02",
+      "title": "Controllare l'hardware all'avvio",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/startup_check/test_startup_check.c",
+          "test": "test_missing_each_chip_is_logged_and_has_no_runtime"
+        }
+      ]
+    },
+    {
+      "ticket": "HLT-01",
+      "title": "Sorvegliare le parti e fare un riavvio pulito",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/health_supervisor/test_health_supervisor.c",
+          "test": "test_registration_and_exact_timeout_boundary"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/health_supervisor/test_health_supervisor.c",
+          "test": "test_one_hour_alive_has_no_restart_or_hardware_expiry"
+        }
+      ]
+    },
+    {
+      "ticket": "SYS-03",
+      "title": "Entrare in modalità sicura dopo crash ripetuti",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/crash_policy/test_crash_policy.c",
+          "test": "test_three_real_reboots_latch_safe_and_clean_boot_does_not_clear"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/program_manager/test_program_manager.c",
+          "test": "test_three_crashes_exit_safe_to_standby_without_executing_saved_program"
+        }
+      ]
+    },
+    {
+      "ticket": "HLT-02",
+      "title": "Controllare memoria e carico",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/resources/test_resources.c",
+          "test": "test_internal_pressure_is_not_hidden_by_free_psram"
+        }
+      ]
+    },
+    {
+      "ticket": "LOG-02",
+      "title": "Tenere la scatola nera",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/black_box_flow/test_black_box_flow.c",
+          "test": "test_all_two_hundred_fit_pages_and_legacy_returns_latest"
+        }
+      ]
+    },
+    {
+      "ticket": "LOG-03",
+      "title": "Mandare i log a Flow e scegliere i livelli",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/log_flow/test_log_flow.c",
+          "test": "test_levels_commit_then_apply_reject_partial_or_failed_changes"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/log_flow/test_log_flow.c",
+          "test": "test_slow_reader_counts_refused_records_and_reports_final_loss_only"
+        }
+      ]
+    },
+    {
+      "ticket": "LOG-04",
+      "title": "Registrare i segnali",
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/recorder/test_recorder.c",
+          "test": "test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values"
+        }
+      ]
+    },
+    {
+      "ticket": "DBG-01",
+      "title": "Mettere e togliere breakpoint",
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_positions_are_chapter_local_instruction_starts"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_cost/test_debug_cost.c",
+          "test": "main --measure"
+        }
+      ]
+    },
+    {
+      "ticket": "DBG-02",
+      "title": "Valutare condizione, conteggio e solo-log",
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_only_true_conditions_count_and_third_true_visit_stops"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_only_true_conditions_count_and_third_true_visit_stops"
+        }
+      ]
+    },
+    {
+      "ticket": "DBG-03",
+      "title": "Fare passo, continua e pausa",
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_third_pt_step_moves_one_byte_and_other_two_keep_running"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_third_pt_step_moves_one_byte_and_other_two_keep_running"
+        }
+      ]
+    },
+    {
+      "ticket": "DBG-04",
+      "title": "Usare i watchpoint",
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/watchpoints/test_watchpoints.c",
+          "test": "test_signal_31_starts_an_unsolicited_analog_capture_with_saved_parameters"
+        }
+      ]
+    },
+    {
+      "ticket": "DBG-05",
+      "title": "Pulire il debug quando Flow si scollega",
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/debug_control/test_debug_control.c",
+          "test": "test_disconnect_releases_only_debug_pauses_and_stale_commands"
+        }
+      ]
+    },
+    {
+      "ticket": "CAN-01",
+      "title": "Avviare Cyphal con identità e presenza",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_collision_processes.py",
+          "test": "main"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_collision_processes.py",
+          "test": "main"
+        }
+      ]
+    },
+    {
+      "ticket": "CAN-02",
+      "title": "Pubblicare i segnali su CAN",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_can_bridge.c",
+          "test": "test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_can_bridge.c",
+          "test": "test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz"
+        }
+      ]
+    },
+    {
+      "ticket": "CAN-03",
+      "title": "Ricevere i segnali da altre schede",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_can_bridge.c",
+          "test": "test_received_value_reaches_local_readers_without_can_echo"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_bridge/test_can_bridge.c",
+          "test": "test_three_second_presence_loss_notifies_without_new_sample_or_watch_action"
+        }
+      ]
+    },
+    {
+      "ticket": "TOP-01",
+      "title": "Tenere l'elenco delle schede",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/topology_discovery/test_topology_discovery.c",
+          "test": "test_three_boards_have_confirmed_versions_and_frozen_flow_rows"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/topology_discovery/test_topology_discovery.c",
+          "test": "test_silent_lost_and_recovery_emit_canonical_presence_events"
+        }
+      ]
+    },
+    {
+      "ticket": "TOP-02",
+      "title": "Applicare e salvare la topologia",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/topology_apply/test_topology_apply.c",
+          "test": "test_board_a_publishes_and_reboot_loads_topology_before_package"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/topology_apply/test_topology_apply.c",
+          "test": "test_board_a_publishes_and_reboot_loads_topology_before_package"
+        }
+      ]
+    },
+    {
+      "ticket": "TOP-03",
+      "title": "Confrontare topologia e rete reale",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/topology_discovery/test_topology_discovery.c",
+          "test": "test_missing_expected_board_is_reported_and_its_device_is_unreachable"
+        }
+      ]
+    },
+    {
+      "ticket": "DEV-04",
+      "title": "Usare dispositivi su altre schede",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_example/test_remote_led.py",
+          "test": "main"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_example/test_remote_led.py",
+          "test": "main"
+        }
+      ]
+    },
+    {
+      "ticket": "CAN-04",
+      "title": "Inoltrare i messaggi di Flow a un'altra scheda",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_example/test_remote_led.py",
+          "test": "main"
+        }
+      ]
+    },
+    {
+      "ticket": "PWR-02",
+      "title": "Dividere la corrente tra più schede",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/power_quota/test_wire.c",
+          "test": "test_real_wire_budget_denies_overcommit_and_announces_local_claim"
+        }
+      ]
+    },
+    {
+      "ticket": "CAN-05",
+      "title": "Provare l'esempio temperatura su A, LED su B",
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_example/test_network.py",
+          "test": "main"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/can_example/test_network.py",
+          "test": "main"
+        }
+      ]
+    },
+    {
+      "ticket": "FW-01",
+      "title": "Ricevere il firmware via USB",
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_rows": 3,
+      "counts": {
+        "physical_pending": 1,
+        "software_stage_build": 2
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_new_version_execution",
+          "test_file": "test/firmware_update/test_usb.c",
+          "test": "test_valid_image_commits_trial_and_restarts_after_reply_delay"
+        },
+        {
+          "row": 2,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/firmware_update/test_usb.c",
+          "test": "test_rejects_wrong_hardware_and_oversize_without_erasing"
+        },
+        {
+          "row": 3,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/firmware_update/test_usb.c",
+          "test": "test_disconnect_aborts_and_new_session_can_restart_transfer"
+        }
+      ]
+    },
+    {
+      "ticket": "FW-02",
+      "title": "Confermare o tornare indietro al primo avvio",
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_rows": 1,
+      "counts": {
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_failed_image_boot_and_rollback",
+          "test_file": "test/firmware_update/test_boot.c",
+          "test": "test_stalled_trial_deadline_requests_restart_and_rollback_reports_failure"
+        }
+      ]
+    },
+    {
+      "ticket": "FW-03",
+      "title": "Aggiornare un'altra scheda dal master",
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/firmware_update/test_network.py",
+          "test": "main"
+        }
+      ]
+    },
+    {
+      "ticket": "FW-04",
+      "title": "Aggiornarsi via CAN dalla scheda destinataria",
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_rows": 2,
+      "counts": {
+        "software_stage_build": 1,
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/firmware_update/test_target.c",
+          "test": "test_three_timeouts_stop_at_same_offset_without_boot_selection"
+        },
+        {
+          "row": 2,
+          "result": "pending_physical_new_version_confirmation",
+          "test_file": "test/firmware_update/test_target.c",
+          "test": "test_exact_multiple_requires_empty_eof_then_sha_and_trial_proof"
+        }
+      ]
+    },
+    {
+      "ticket": "RAD-01",
+      "title": "Studiare la HAL radio",
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_rows": 1,
+      "counts": {
+        "physical_pending": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "pending_physical_spike_measurements",
+          "test_file": "",
+          "test": ""
+        }
+      ]
+    },
+    {
+      "ticket": "RAD-02",
+      "title": "Collegare Flow via Wi-Fi",
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/radio_stream/test_tcp.py",
+          "test": "test_multichunk_real_loader_and_reconnect_with_fresh_keys"
+        }
+      ]
+    },
+    {
+      "ticket": "RAD-03",
+      "title": "Collegare Flow via Bluetooth",
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/radio_stream/test_ble.py",
+          "test": "test_ble_status_matches_actual_usb_handler_snapshot"
+        }
+      ]
+    },
+    {
+      "ticket": "RAD-04",
+      "title": "Abbinare i dispositivi e bloccare i messaggi ripetuti",
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_rows": 1,
+      "counts": {
+        "software_stage_build": 1
+      },
+      "completion_proven": false,
+      "rows": [
+        {
+          "row": 1,
+          "result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "test_file": "test/radio_stream/test_radio_stream.c",
+          "test": "test_bad_mac_and_replay_cannot_refresh_keepalive"
+        }
+      ]
+    }
+  ]
+}

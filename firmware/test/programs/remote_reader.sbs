@@ -1,0 +1,6 @@
+; DEV-04: receive a device value without a local DriverDef or driver instance.
+.topic remote_value 0x600 value int none other 100
+.chapter app protothread autostart
+    PUSH_I32 10000
+    SYSCALL wait_ms
+    HALT

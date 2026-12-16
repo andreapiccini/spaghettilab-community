@@ -1,0 +1,104 @@
+# Error catalogue. Backlog: FND-02. Source: manual 11 "catalogo_errori"
+# (D67, D69-D71). 16-bit code: group in the high byte, error in the low byte.
+# Grows only by addition: a published code never changes meaning.
+# severity: info | error | fault (D70, fixed per code). error and fault are
+# also an event on the internal bus and a log record.
+# NOTE: the manual gives no explicit severity column; the values below are
+# derived from the "reaction" column (see IMPLEMENTATION_STATUS.md, Q-SEV).
+groups:
+  - {id: 0x01, name: ROW,  text: rows}
+  - {id: 0x02, name: SAF,  text: safety}
+  - {id: 0x03, name: PWR,  text: power}
+  - {id: 0x04, name: MEAS, text: measurement and generation}
+  - {id: 0x05, name: IO,   text: hardware access}
+  - {id: 0x06, name: DEV,  text: devices}
+  - {id: 0x07, name: BUS,  text: internal bus}
+  - {id: 0x08, name: VM,   text: interpreter}
+  - {id: 0x09, name: PRG,  text: package}
+  - {id: 0x0A, name: DBG,  text: debug}
+  - {id: 0x0B, name: COM,  text: Flow channel}
+  - {id: 0x0C, name: CAN,  text: between boards}
+  - {id: 0x0D, name: SYS,  text: system and settings}
+  - {id: 0x0E, name: FW,   text: firmware update}
+  - {id: 0x0F, name: HAL,  text: platform}
+errors:
+  - {code: 0x0101, name: ROW_UNKNOWN, group: ROW, severity: error, reaction: "refuse"}
+  - {code: 0x0102, name: ROW_FORBIDDEN, group: ROW, severity: error, reaction: "refuse, error LED"}
+  - {code: 0x0103, name: ROW_CHANGE_FAILED, group: ROW, severity: fault, reaction: "row to Hi-Z, fault state"}
+  - {code: 0x0104, name: ROW_LOCKED, group: ROW, severity: error, reaction: "refuse (row locked by safety)"}
+  - {code: 0x0201, name: SAF_OVERCURRENT, group: SAF, severity: fault, reaction: "disconnect and lock"}
+  - {code: 0x0202, name: SAF_SHORT_CIRCUIT, group: SAF, severity: fault, reaction: "disconnect at once"}
+  - {code: 0x0203, name: SAF_WARNING, group: SAF, severity: info, reaction: "none"}
+  - {code: 0x0204, name: SAF_RECOVER_REFUSED, group: SAF, severity: error, reaction: "stays disconnected"}
+  - {code: 0x0301, name: PWR_READING_FAILED, group: PWR, severity: error, reaction: "safety in cautious mode"}
+  - {code: 0x0302, name: PWR_QUOTA_DENIED, group: PWR, severity: error, reaction: "refuse"}
+  - {code: 0x0401, name: MEAS_ROW_NOT_READY, group: MEAS, severity: error, reaction: "refuse"}
+  - {code: 0x0402, name: MEAS_BUSY, group: MEAS, severity: error, reaction: "refuse"}
+  - {code: 0x0403, name: MEAS_OUT_OF_RANGE, group: MEAS, severity: error, reaction: "refuse"}
+  - {code: 0x0404, name: MEAS_CURRENT_LIMIT, group: MEAS, severity: error, reaction: "lower or stop the output"}
+  - {code: 0x0501, name: IO_NOT_DECLARED, group: IO, severity: error, reaction: "protothread trap"}
+  - {code: 0x0502, name: IO_TIMEOUT, group: IO, severity: info, reaction: "result to the driver"}
+  - {code: 0x0503, name: IO_SEQUENCE_TOO_LONG, group: IO, severity: error, reaction: "refuse"}
+  - {code: 0x0504, name: IO_ROW_MODE, group: IO, severity: error, reaction: "protothread trap"}
+  - {code: 0x0505, name: IO_NO_ACK, group: IO, severity: info, reaction: "result to the driver"}
+  - {code: 0x0506, name: IO_BUSY, group: IO, severity: info, reaction: "internal, the SYSCALL is repeated"}
+  - {code: 0x0601, name: DEV_UNKNOWN, group: DEV, severity: error, reaction: "refuse"}
+  - {code: 0x0602, name: DEV_UNREACHABLE, group: DEV, severity: error, reaction: "state unreachable"}
+  - {code: 0x0603, name: DEV_DRIVER_ERROR, group: DEV, severity: error, reaction: "retries, then error"}
+  - {code: 0x0604, name: DEV_COMMAND_REJECTED, group: DEV, severity: error, reaction: "error to the caller"}
+  - {code: 0x0605, name: DEV_NO_COMMAND, group: DEV, severity: info, reaction: "internal, driver waits for a command"}
+  - {code: 0x0701, name: BUS_QUEUE_FULL, group: BUS, severity: error, reaction: "lost +1, log"}
+  - {code: 0x0702, name: BUS_UNKNOWN_TOPIC, group: BUS, severity: error, reaction: "refuse"}
+  - {code: 0x0703, name: BUS_TABLE_FULL, group: BUS, severity: error, reaction: "refuse"}
+  - {code: 0x0704, name: BUS_ALREADY_DECLARED, group: BUS, severity: error, reaction: "refuse"}
+  - {code: 0x0705, name: BUS_NOT_OWNER, group: BUS, severity: error, reaction: "refuse, log"}
+  - {code: 0x0706, name: BUS_INVALID_FILTER, group: BUS, severity: error, reaction: "refuse"}
+  - {code: 0x0707, name: BUS_TOO_MANY_SUBSCRIPTIONS, group: BUS, severity: error, reaction: "refuse"}
+  - {code: 0x0708, name: BUS_EMPTY, group: BUS, severity: info, reaction: "result"}
+  - {code: 0x0801, name: VM_INVALID_CODE, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0802, name: VM_STACK, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0803, name: VM_OUT_OF_BOUNDS, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0804, name: VM_DIVISION_BY_ZERO, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0805, name: VM_NESTING, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0806, name: VM_UNKNOWN_SERVICE, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0807, name: VM_INVALID_ARGUMENT, group: VM, severity: error, reaction: "trap"}
+  - {code: 0x0901, name: PRG_TOO_LARGE, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0902, name: PRG_INCOMPATIBLE, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0903, name: PRG_INTEGRITY, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0904, name: PRG_VERIFY_FAILED, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0905, name: PRG_TRIAL_FAILED, group: PRG, severity: fault, reaction: "back to the previous slot"}
+  - {code: 0x0906, name: PRG_STATE_NOT_ALLOWED, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0907, name: PRG_LIMITS, group: PRG, severity: error, reaction: "refuse"}
+  - {code: 0x0A01, name: DBG_INVALID_POSITION, group: DBG, severity: error, reaction: "refuse"}
+  - {code: 0x0A02, name: DBG_TOO_MANY, group: DBG, severity: error, reaction: "refuse"}
+  - {code: 0x0A03, name: DBG_INVALID_CONDITION, group: DBG, severity: error, reaction: "refuse"}
+  - {code: 0x0B01, name: COM_INVALID_MESSAGE, group: COM, severity: error, reaction: "discard"}
+  - {code: 0x0B02, name: COM_MISSING_CHUNK, group: COM, severity: info, reaction: "ask for the chunk"}
+  - {code: 0x0B03, name: COM_INTEGRITY, group: COM, severity: error, reaction: "discard"}
+  - {code: 0x0B04, name: COM_QUEUE_FULL, group: COM, severity: error, reaction: "lost +1"}
+  - {code: 0x0B05, name: COM_UNKNOWN_BOARD, group: COM, severity: error, reaction: "refuse"}
+  - {code: 0x0B06, name: COM_UNKNOWN_MESSAGE, group: COM, severity: error, reaction: "refuse"}
+  - {code: 0x0C01, name: CAN_BOARD_LOST, group: CAN, severity: error, reaction: "topics stale, devices unreachable"}
+  - {code: 0x0C02, name: CAN_QUEUE_FULL, group: CAN, severity: error, reaction: "lost +1"}
+  - {code: 0x0C03, name: CAN_TOPOLOGY_MISMATCH, group: CAN, severity: error, reaction: "mark the differences"}
+  - {code: 0x0C04, name: CAN_NODE_CONFLICT, group: CAN, severity: info, reaction: "change node number"}
+  - {code: 0x0D01, name: SYS_KEY_NOT_ALLOWED, group: SYS, severity: error, reaction: "refuse"}
+  - {code: 0x0D02, name: SYS_INVALID_VALUE, group: SYS, severity: error, reaction: "refuse"}
+  - {code: 0x0D03, name: SYS_OUT_OF_MEMORY, group: SYS, severity: error, reaction: "refuse"}
+  - {code: 0x0D04, name: SYS_WATCHDOG, group: SYS, severity: fault, reaction: "clean restart"}
+  - {code: 0x0D05, name: SYS_REPEATED_CRASHES, group: SYS, severity: fault, reaction: "safe mode"}
+  - {code: 0x0D06, name: SYS_HARDWARE_CHECK, group: SYS, severity: fault, reaction: "recovery mode"}
+  - {code: 0x0E01, name: FW_INVALID_IMAGE, group: FW, severity: error, reaction: "refuse"}
+  - {code: 0x0E02, name: FW_BOOT_FAILED, group: FW, severity: fault, reaction: "back to the previous version"}
+  - {code: 0x0E03, name: FW_TRANSFER_INTERRUPTED, group: FW, severity: error, reaction: "cancel, old firmware stays"}
+  - {code: 0x0E04, name: FW_HARDWARE_MISMATCH, group: FW, severity: error, reaction: "refuse"}
+  - {code: 0x0F01, name: HAL_UNKNOWN_ID, group: HAL, severity: error, reaction: "refuse"}
+  - {code: 0x0F02, name: HAL_BUSY, group: HAL, severity: error, reaction: "refuse"}
+  - {code: 0x0F03, name: HAL_NO_ACK, group: HAL, severity: info, reaction: "result"}
+  - {code: 0x0F04, name: HAL_TIMEOUT, group: HAL, severity: info, reaction: "result"}
+  - {code: 0x0F05, name: HAL_INVALID_PARAM, group: HAL, severity: error, reaction: "refuse"}
+  - {code: 0x0F06, name: HAL_FORBIDDEN, group: HAL, severity: error, reaction: "refuse"}
+  - {code: 0x0F07, name: HAL_QUEUE_FULL, group: HAL, severity: error, reaction: "refuse"}
+  - {code: 0x0F08, name: HAL_IO, group: HAL, severity: error, reaction: "result"}
+  - {code: 0x0F09, name: HAL_EMPTY, group: HAL, severity: info, reaction: "result"}
+  - {code: 0x0F0A, name: HAL_NOT_SUPPORTED, group: HAL, severity: error, reaction: "refuse"}

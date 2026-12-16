@@ -1,0 +1,249 @@
+/** FW-01: asynchronous Flow reception, no dependency on app or scheduler. */
+#include <stdatomic.h>
+#include <string.h>
+#include "firmware_update.h"
+#include "firmware_writer.h"
+#include "firmware_master.h"
+#include "firmware_plan.h"
+#include "firmware_target.h"
+#include "can_bridge.h"
+#include "flow_channel.h"
+#include "internal_bus.h"
+#include "led_manager.h"
+#include "hal_system.h"
+#include "hal_platform_services.h"
+#include "health_supervisor.h"
+#include "diagnostics.h"
+#include "decisions.h"
+#include "error_codes.h"
+#include "system_tables.h"
+enum {FW_IDLE,FW_STOP,FW_ERASE,FW_RECEIVE,FW_CAN_RECEIVE,FW_VERIFY,FW_MASTER,FW_REBOOT,FW_RELEASE};
+static atomic_uint phase,startup_ready,startup_parts;
+static uint8_t boot_notice;
+static FirmwareWriter writer;
+static FirmwareManifest image;
+static FirmwarePlan upload_plan;
+static uint64_t local_uid,upload_target;
+static uint32_t epoch,begin_id,end_id,pending_id;
+static ErrorCode pending_error;
+static FlowChannel channel;
+static uint64_t restart_at,radio_drained_since;
+static uint8_t committed,release_done,from_can;
+static void reply_later(uint32_t id,ErrorCode error)
+{pending_id=id;pending_error=error;}
+static void abort_update(ErrorCode error,uint32_t request_id)
+{
+    firmware_master_abort(error);
+    if(from_can)firmware_target_failed(error);
+    firmware_writer_cancel(&writer);
+    if(request_id)reply_later(request_id,error);
+    diagnostics_log(LOG_WARNING,LOG_SOURCE_FIRMWARE_UPDATE,error,0,0);
+    release_done=0;atomic_store(&phase,FW_RELEASE);
+}
+uint8_t firmware_update_active(void){return atomic_load(&phase)!=FW_IDLE;}
+uint8_t firmware_update_waiting_stop(void){return atomic_load(&phase)==FW_STOP;}
+uint8_t firmware_update_releasing(void){return atomic_load(&phase)==FW_RELEASE;}
+void firmware_update_stopped(ErrorCode error)
+{
+    if(!firmware_update_waiting_stop())return;
+    if(error!=ERR_OK){abort_update(error,begin_id);return;}
+    atomic_store(&phase,FW_ERASE);
+}
+void firmware_update_released(void)
+{
+    if(firmware_update_releasing())release_done=1;
+}
+static uint64_t destination(uint64_t board){return !board||board==local_uid?local_uid:board;}
+static ErrorCode prepare_plan(FlowChannel source,const sbb_Frame *request,FirmwarePlan *plan)
+{
+    const sbb_FirmwareBegin *b=&request->body.firmware_begin;
+    uint64_t target=destination(request->target_board);
+    if(b->boards_count>FW_PLAN_TARGETS)return SYS_INVALID_VALUE;
+    if(!flow_channel_is_gateway(source)&&(b->boards_count||target!=local_uid))return COM_UNKNOWN_BOARD;
+    if(b->boards_count&&target!=local_uid)return COM_INVALID_MESSAGE;
+    ErrorCode err=firmware_plan_init(plan,local_uid,b->boards_count?b->boards:&target,(uint8_t)(b->boards_count?b->boards_count:1));
+    if(err!=ERR_OK)return err;
+    for(unsigned i=0;i<plan->count;i++)if(plan->boards[i]!=local_uid) {
+        CanManagementPeer peer;
+        if(can_bridge_management_peer(plan->boards[i],&peer)!=ERR_OK)return COM_UNKNOWN_BOARD;
+    }
+    return ERR_OK;
+}
+static void begin(FlowChannel source,const sbb_Frame *request)
+{
+    const sbb_FirmwareBegin *b=&request->body.firmware_begin;
+    ErrorCode err=ERR_OK;FirmwarePlan plan;
+    if(firmware_update_active())err=PRG_STATE_NOT_ALLOWED;
+    else if(strcmp(b->hardware,FIRMWARE_HARDWARE))err=FW_HARDWARE_MISMATCH;
+    else {err=prepare_plan(source,request,&plan);if(err==ERR_OK)err=firmware_writer_prepare(&writer,b->total_size,b->sha256);}
+    if(err!=ERR_OK){(void)flow_channel_reply_result(source,request->request_id,err,0);return;}
+    from_can=0;upload_plan=plan;upload_target=destination(request->target_board);
+    memset(&image,0,sizeof image);image.size=b->total_size;memcpy(image.sha256,b->sha256,32);
+    strcpy(image.hardware,b->hardware);strcpy(image.version,b->version);
+    epoch=flow_channel_epoch();channel=source;begin_id=request->request_id;end_id=pending_id=0;
+    committed=release_done=0;restart_at=radio_drained_since=0;
+    atomic_store(&phase,FW_STOP);
+    uint32_t value=1;
+    err=internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST,LOG_SOURCE_FIRMWARE_UPDATE,(const uint8_t *)&value,4);
+    if(err!=ERR_OK)abort_update(err,begin_id);
+}
+ErrorCode firmware_update_begin_from_can(const FirmwareManifest *candidate)
+{
+    if(!candidate)return HAL_INVALID_PARAM;
+    if(firmware_update_active())return PRG_STATE_NOT_ALLOWED;
+    if(strcmp(candidate->hardware,FIRMWARE_HARDWARE))return FW_HARDWARE_MISMATCH;
+    ErrorCode err=firmware_writer_prepare(&writer,candidate->size,candidate->sha256);if(err!=ERR_OK)return err;
+    image=*candidate;from_can=1;epoch=flow_channel_epoch();begin_id=end_id=pending_id=0;
+    committed=release_done=0;restart_at=radio_drained_since=0;atomic_store(&phase,FW_STOP);
+    uint32_t value=1;err=internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST,LOG_SOURCE_FIRMWARE_UPDATE,(const uint8_t *)&value,4);
+    if(err!=ERR_OK)abort_update(err,0);
+    return err;
+}
+static void chunk(FlowChannel source,const sbb_Frame *request)
+{
+    ErrorCode err;
+    if(atomic_load(&phase)!=FW_RECEIVE||source!=channel||epoch!=flow_channel_epoch()||destination(request->target_board)!=upload_target)err=PRG_STATE_NOT_ALLOWED;
+    else {
+        const sbb_FirmwareChunk *c=&request->body.firmware_chunk;
+        err=firmware_writer_chunk(&writer,c->index,c->data.bytes,c->data.size);
+        if(err==ERR_OK)err=led_manager_show_mode(BOARD_MODE_UPDATING,(uint8_t)((uint64_t)writer.received*100u/writer.size));
+        if(err!=ERR_OK)abort_update(err,0);
+    }
+    /* Success is acknowledged by COM-04; an error Result stops its index. */
+    if(err!=ERR_OK)(void)flow_channel_reply_result(source,request->request_id,err,0);
+}
+static void end(FlowChannel source,const sbb_Frame *request)
+{
+    if(atomic_load(&phase)!=FW_RECEIVE||source!=channel||epoch!=flow_channel_epoch()||destination(request->target_board)!=upload_target) {
+        (void)flow_channel_reply_result(source,request->request_id,PRG_STATE_NOT_ALLOWED,0);return;
+    }
+    end_id=request->request_id;atomic_store(&phase,FW_VERIFY);
+}
+void firmware_update_startup_ready(void){atomic_store(&startup_ready,1);}
+void firmware_update_part_ready(PartId part)
+{if((unsigned)part<PART_COUNT)atomic_fetch_or(&startup_parts,1u<<part);}
+ErrorCode firmware_update_confirm(void)
+{
+    if(!atomic_load(&startup_ready))return HAL_BUSY;
+    uint8_t slot,trial,failed;
+    ErrorCode err=hal_boot_info(&slot,&trial,&failed);if(err!=ERR_OK)return err;
+    if(!trial)return ERR_OK;
+    if(hal_time_us()>30000000u||health_supervisor_is_stopping())return FW_BOOT_FAILED;
+    if(atomic_load(&startup_parts)!=((1u<<PART_COUNT)-1u)||!health_supervisor_started())return HAL_BUSY;
+    err=hal_boot_confirm();
+    if(err!=ERR_OK){diagnostics_log(LOG_ERROR,LOG_SOURCE_FIRMWARE_UPDATE,FW_BOOT_FAILED,err,0);return FW_BOOT_FAILED;}
+    boot_notice=1;
+    err=hal_boot_guard_finish();
+    if(err!=ERR_OK)diagnostics_log(LOG_WARNING,LOG_SOURCE_FIRMWARE_UPDATE,err,0,0);
+    return ERR_OK;
+}
+static void boot_notice_round(void)
+{
+    if(!boot_notice)return;
+    uint32_t session=flow_channel_epoch();uint8_t pending_notice=0,delivered_notice=0,linked=0;
+    if(flow_channel_boot_notice_state(session,&pending_notice,&delivered_notice)!=ERR_OK)return;
+    if(delivered_notice){boot_notice=0;return;}
+    if(flow_channel_linked(&linked)!=ERR_OK||!linked||pending_notice)return;
+    (void)flow_channel_boot_notice(boot_notice==2?FW_BOOT_FAILED:ERR_OK,session);
+}
+ErrorCode firmware_update_init(void)
+{
+    atomic_store(&startup_ready,0);atomic_store(&startup_parts,0);boot_notice=0;
+    atomic_store(&phase,FW_IDLE);firmware_writer_cancel(&writer);
+    epoch=begin_id=end_id=pending_id=0;committed=release_done=from_can=0;restart_at=radio_drained_since=0;
+    memset(&image,0,sizeof image);memset(&upload_plan,0,sizeof upload_plan);upload_target=0;
+    uint8_t slot,trial,failed;
+    ErrorCode err=hal_boot_info(&slot,&trial,&failed);
+    if(err==ERR_OK&&failed)boot_notice=2;
+    if(err==ERR_OK)err=hal_unique_id(&local_uid);
+    if(err==ERR_OK)err=firmware_master_init();
+    if(err==ERR_OK)err=firmware_target_init();
+    if(err==ERR_OK)err=flow_channel_register(sbb_Frame_firmware_begin_tag,begin);
+    if(err==ERR_OK)err=flow_channel_register(sbb_Frame_firmware_chunk_tag,chunk);
+    if(err==ERR_OK)err=flow_channel_register(sbb_Frame_firmware_end_tag,end);
+    return err;
+}
+ErrorCode firmware_update_can_init(void)
+{
+    ErrorCode err=firmware_master_can_init();
+    if(err==ERR_OK)err=firmware_target_can_init();
+    return err;
+}
+ErrorCode firmware_update_round(void)
+{
+    boot_notice_round();
+    uint8_t healthy=atomic_load(&startup_ready)&&atomic_load(&startup_parts)==((1u<<PART_COUNT)-1u)&&
+        health_supervisor_started()&&!health_supervisor_is_stopping();
+    firmware_target_round(healthy);
+    unsigned current=atomic_load(&phase);if(current==FW_IDLE)return ERR_OK;
+    uint8_t linked=0;ErrorCode err=flow_channel_linked(&linked);
+    if(!committed&&health_supervisor_is_stopping()&&current!=FW_RELEASE) {
+        abort_update(SYS_WATCHDOG,(current==FW_VERIFY||current==FW_MASTER)?end_id:current==FW_STOP||current==FW_ERASE?begin_id:0);
+        current=FW_RELEASE;
+    }
+    if(!from_can&&!committed&&(err!=ERR_OK||!linked||epoch!=flow_channel_epoch())) {
+        pending_id=0;
+        if(current==FW_MASTER)firmware_master_disconnect();
+        else {if(current!=FW_RELEASE)abort_update(FW_TRANSFER_INTERRUPTED,0);current=FW_RELEASE;}
+    }
+    if(current==FW_ERASE) {
+        err=firmware_writer_erase(&writer);
+        if(err==ERR_OK){atomic_store(&phase,from_can?FW_CAN_RECEIVE:FW_RECEIVE);if(!from_can)reply_later(begin_id,ERR_OK);}
+        else if(err!=HAL_BUSY)abort_update(err,begin_id);
+    } else if(current==FW_CAN_RECEIVE) {
+        err=firmware_target_file_round(&writer);
+        if(err==ERR_OK)atomic_store(&phase,FW_VERIFY);
+        else if(err!=HAL_BUSY)abort_update(err,0);
+        if(err==ERR_OK||err==HAL_BUSY)(void)led_manager_show_mode(BOARD_MODE_UPDATING,(uint8_t)((uint64_t)writer.received*100u/writer.size));
+    } else if(current==FW_VERIFY) {
+        err=firmware_writer_end(&writer);
+        if(err==ERR_OK) {
+            if(from_can) {
+                err=firmware_proof_save(&writer);
+                if(err==ERR_OK)err=hal_boot_slot(writer.slot,1);
+                if(err==ERR_OK){committed=1;restart_at=hal_time_us()+100000;atomic_store(&phase,FW_REBOOT);}
+            } else {
+                err=firmware_master_start(&image,&writer,upload_plan.boards,upload_plan.count);
+                if(err==ERR_OK)atomic_store(&phase,FW_MASTER);
+            }
+        }
+        if(err!=ERR_OK&&err!=HAL_BUSY)abort_update(err,end_id);
+    } else if(current==FW_MASTER) {
+        (void)firmware_master_round();uint8_t local_ready=0;
+        err=firmware_master_result(&local_ready);
+        if(err==ERR_OK&&local_ready) {
+            err=firmware_proof_save(&writer);
+            if(err==ERR_OK)err=hal_boot_slot(writer.slot,1);
+            if(err==ERR_OK){committed=1;atomic_store(&phase,FW_REBOOT);
+                if(flow_channel_is_radio(channel))flow_channel_retire_radio(epoch,end_id);
+                reply_later(end_id,ERR_OK);}
+        } else if(err==ERR_OK) {
+            firmware_writer_cancel(&writer);reply_later(end_id,ERR_OK);release_done=0;atomic_store(&phase,FW_RELEASE);
+        }
+        if(err!=ERR_OK&&err!=HAL_BUSY)abort_update(err,end_id);
+    }
+    if(pending_id) {
+        if(epoch!=flow_channel_epoch()){pending_id=0;}
+        else {
+            err=flow_channel_reply_result(channel,pending_id,pending_error,0);
+            if(err==ERR_OK) {
+                pending_id=0;
+                if(committed&&flow_channel_is_radio(channel))flow_channel_retire_radio_finish(epoch,end_id);
+                if(committed&&!restart_at)restart_at=hal_time_us()+100000;
+            }
+        }
+    }
+    if(atomic_load(&phase)==FW_RELEASE&&release_done&&!pending_id)atomic_store(&phase,FW_IDLE);
+    /* Successful verification is the commit boundary. Disconnect afterwards
+     * cannot discard the selected trial. Never reboot before the reply delay. */
+    if(atomic_load(&phase)==FW_REBOOT) {
+        if(committed&&!restart_at&&epoch!=flow_channel_epoch())restart_at=hal_time_us()+100000;
+        if(!from_can&&flow_channel_is_radio(channel)&&epoch==flow_channel_epoch()){
+            if(flow_channel_tx_pending(epoch)){radio_drained_since=0;return ERR_OK;}
+            if(!radio_drained_since)radio_drained_since=hal_time_us();
+            if(hal_time_us()-radio_drained_since<100000)return ERR_OK;
+        }
+        if(restart_at&&hal_time_us()>=restart_at&&(from_can||!flow_channel_tx_pending(epoch)))return hal_restart();
+    }
+    return ERR_OK;
+}

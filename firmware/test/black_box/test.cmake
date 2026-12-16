@@ -1,0 +1,7 @@
+target_link_libraries(test_black_box PRIVATE diagnostics health_supervisor checksum)
+if(SBB_SIM_THREADS)
+  add_executable(test_blackbox_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_blackbox_threads PRIVATE diagnostics platform_sim)
+  add_test(NAME blackbox_threads COMMAND test_blackbox_threads)
+  set_tests_properties(blackbox_threads PROPERTIES TIMEOUT 20)
+endif()

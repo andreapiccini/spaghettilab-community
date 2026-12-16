@@ -1,0 +1,10 @@
+; PRG-02: recursive CALL summaries converge without pretending CALL is NOP.
+.chapter main protothread autostart
+    CALL recur
+    HALT
+.function recur
+    LOAD_L 0
+    JZ done
+    CALL recur
+done:
+    RET

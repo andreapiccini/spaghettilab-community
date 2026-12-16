@@ -1,0 +1,59 @@
+/**
+ * @file hal_platform_services.h
+ * @brief HAL family "platform_services": contexts, queues, locks, time,
+ *        timers and large memory.
+ *
+ * Backlog: HAL-01 (interface), HAL-02 (sim), HAL-03 / CTX-01 (micro).
+ * Manual 11 "contesti_esecuzione" (D83: trust groups and priorities; the
+ * mapping on cores belongs to the platform only).
+ */
+#pragma once
+
+#include "error_code.h"
+#include "hal_types.h"
+
+typedef enum {
+    CONTEXT_SAFETY,
+    CONTEXT_RUNTIME,
+    CONTEXT_COMM,
+    CONTEXT_CAN,
+    CONTEXT_SYSTEM
+} ContextId;
+
+/** Number of contexts. */
+#define CONTEXT_COUNT 5
+
+typedef enum { GROUP_SYSTEM, GROUP_USER } ContextGroup;
+
+/** One round of a context: does its work and returns. */
+typedef void (*ContextRound)(void);
+
+/** The platform calls round() continuously. */
+ErrorCode hal_context_create(ContextRound round, ContextId id,
+                             ContextGroup group, uint8_t priority,
+                             uint32_t stack_bytes);
+ErrorCode hal_queue_create(uint16_t slots, uint16_t item_size,
+                           HalQueue **queue);
+/** Also callable from the immediate part of an interrupt. */
+ErrorCode hal_queue_send(HalQueue *queue, const void *item);
+/** timeout_us 0 = do not wait; empty queue -> HAL_TIMEOUT. */
+ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us);
+ErrorCode hal_lock_create(HalLock **lock);
+ErrorCode hal_lock(HalLock *lock);
+ErrorCode hal_unlock(HalLock *lock);
+/** Large memory (PSRAM on the micro), released by hal_big_free when transient. */
+ErrorCode hal_big_alloc(uint32_t size, void **ptr);
+/** Time since start in microseconds. Cannot fail. */
+uint64_t hal_time_us(void);
+/** Every period a HalCompletion with operation_id HAL_OPERATION_TIMER. */
+ErrorCode hal_timer_start(uint32_t period_us, HalQueue *queue);
+
+/** PRG-02: release verifier scratch allocated by hal_big_alloc. */
+ErrorCode hal_big_free(void *ptr);
+
+/** Startup only, before application contexts exist. Unlike deterministic
+ * round polling, this waits for actual HAL completion and advances SIM time. */
+ErrorCode hal_queue_wait_startup(HalQueue *queue,void *item,uint32_t timeout_us);
+
+/** PRG-02: yield a bounded CPU job to other contexts (one scheduler tick). */
+void hal_context_cooperate(void);

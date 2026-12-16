@@ -1,0 +1,317 @@
+/** Round-robin execution and waits. Backlog: SCH-01..04; D11, D12, D85. */
+#include "io_access.h"
+#include "device_registry.h"
+#include "meter.h"
+#include "generator.h"
+#include <limits.h>
+#include <stddef.h>
+#include "scheduler.h"
+#include "decisions.h"
+#include "diagnostics.h"
+#include "error_codes.h"
+#include "hal_platform_services.h"
+#include "internal_bus.h"
+#include "interpreter.h"
+#include "row_manager.h"
+#include "system_tables.h"
+
+typedef struct {
+    RuntimeCommand command;
+    uint32_t token;
+    SchedulerReply reply;
+} SchedulerQueuedCommand;
+static HalQueue *commands, *runtime;
+static void (*command_handler)(const RuntimeCommand *);
+static void (*debug_handler)(void);
+static void (*debug_pause_handler)(uint16_t,uint32_t);
+static uint32_t program_epoch;
+static uint8_t (*run_guard)(void);
+static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
+
+/* Called outside the bus lock, in any publisher's context. Only notify:
+ * context state and interpreter stacks belong exclusively to runtime. */
+void scheduler_on_event(uint8_t subscriber)
+{
+    (void)subscriber;
+    if (runtime != NULL) {
+        const HalCompletion wake = {HAL_OPERATION_WAKE, ERR_OK, 0};
+        (void)hal_queue_send(runtime, &wake);
+    }
+}
+
+ErrorCode scheduler_init(HalQueue *runtime_queue)
+{
+    runtime = runtime_queue;
+    rows_bound = runtime_queue != NULL; /* standalone NULL initialization omits hardware ownership */
+    command_handler = NULL; debug_handler=NULL; debug_pause_handler=NULL; run_guard=NULL; program_epoch = 0;
+    cursor = paused = stopped = ran = configuration_held = 0;
+    ErrorCode err = hal_queue_create(16, sizeof(SchedulerQueuedCommand), &commands);
+    if (err == ERR_OK) err = internal_bus_set_wake_hook(scheduler_on_event);
+    return err;
+}
+
+ErrorCode scheduler_bind_runtime(HalQueue *queue)
+{
+    runtime = queue;
+    return ERR_OK;
+}
+
+ErrorCode scheduler_make_ready(uint8_t pt)
+{
+    return interpreter_resume(pt, NULL, 0);
+}
+
+static void wake_waits(void)
+{
+    uint8_t count;
+    (void)interpreter_count(&count);
+    uint64_t now = hal_time_us();
+    for (uint8_t pt = 0; pt < count; pt++) {
+        ProtothreadContext *ctx;
+        (void)interpreter_context(pt, &ctx);
+        if (ctx->state != PT_WAITING) continue;
+        if(ctx->wait_reason==WAIT_COMMAND) {
+            if((int64_t)(now-ctx->wake_us)>=0) {
+                const uint32_t timeout[4]={0,0,0,IO_TIMEOUT};interpreter_resume(pt,timeout,4);
+            } else (void)interpreter_take_command(pt);
+            continue;
+        }
+        uint32_t result[2] = {0, ERR_OK};
+        if (ctx->wait_reason == WAIT_TOPIC &&
+            interpreter_take_topic(pt, &result[0]) == ERR_OK) {
+            (void)interpreter_resume(pt, result, 2);
+        } else if ((ctx->wait_reason != WAIT_TOPIC || ctx->wake_us != UINT64_MAX) &&
+                   (int64_t)(now - ctx->wake_us) >= 0) {
+            if (ctx->wait_reason == WAIT_TIME) {
+                (void)interpreter_resume(pt, NULL, 0);
+            } else if (ctx->wait_reason == WAIT_TOPIC) {
+                result[1] = IO_TIMEOUT;
+                (void)interpreter_resume(pt, result, 2);
+            } else if (ctx->wait_reason == WAIT_OPERATION) {
+                if(io_access_cancel_wait(ctx->operation_id)==1)
+                    (void)interpreter_release_operation(ctx->operation_id);
+                ErrorCode device_timeout=device_registry_timeout_status(ctx->operation_id);
+                uint8_t device=device_registry_cancel_operation(ctx->operation_id);
+                if(device==1)interpreter_release_operation(ctx->operation_id);
+                uint8_t measure=meter_cancel_operation(ctx->operation_id);
+                measure|=generator_cancel_operation(ctx->operation_id);
+                uint8_t io=io_access_cancel_operation(ctx->operation_id);
+                (void)row_manager_cancel_operation(ctx->operation_id,0);
+                if(ctx->retry_pending) {(void)interpreter_expire_retry(pt,IO_TIMEOUT);continue;}
+                result[0] = measure || device || io==3?0:io?IO_TIMEOUT:HAL_TIMEOUT;
+                if(measure || device || io==3)result[1]=device?device_timeout:IO_TIMEOUT;
+                (void)interpreter_resume(pt, result, ctx->result_count);
+            }
+        }
+    }
+}
+
+ErrorCode scheduler_wait_operation(uint8_t pt, uint32_t timeout_us, uint16_t *id)
+{
+    return interpreter_begin_operation(pt, timeout_us, id);
+}
+
+ErrorCode scheduler_operation_done(uint16_t operation_id, ErrorCode status, uint16_t length)
+{
+    if (operation_id == 0 || operation_id >= 0x8000u) return SYS_INVALID_VALUE;
+    HalCompletion completion={operation_id,status,length};
+    uint8_t io=io_access_on_completion(&completion);status=completion.status;length=completion.length;
+    uint32_t measured[2];uint8_t measure=meter_take_result(operation_id,status,length,measured);
+    uint8_t generated=!measure && generator_take_result(operation_id,measured);
+    measure|=generated;
+    ErrorCode device_timeout=device_registry_timeout_status(operation_id);
+    uint32_t device_values[2];uint8_t device=device_registry_take_result(operation_id,device_values);
+    (void)interpreter_release_operation(operation_id);
+    uint8_t count;
+    (void)interpreter_count(&count);
+    for (uint8_t pt = 0; pt < count; pt++) {
+        ProtothreadContext *ctx;
+        (void)interpreter_context(pt, &ctx);
+        if (ctx->state != PT_WAITING || ctx->wait_reason != WAIT_OPERATION ||
+            ctx->operation_id != operation_id) continue;
+        const uint32_t result[2] = {measure?measured[0]:device?device_values[0]:io==3?length:status,
+                                   measure?measured[1]:device?device_values[1]:io==3?status:length};
+        /* Arrival after the deadline is a timeout, even before the next scan. */
+        if ((int64_t)(hal_time_us() - ctx->wake_us) >= 0) {
+            if(generated)generator_cancel_pt(pt);
+            (void)row_manager_cancel_operation(operation_id,1);
+            if(ctx->retry_pending) {
+                (void)io_access_cancel_wait(operation_id);
+                return interpreter_expire_retry(pt,IO_TIMEOUT);
+            }
+            const uint32_t timeout[2] = {measure || device || io==3?0:io?IO_TIMEOUT:HAL_TIMEOUT, device?device_timeout:measure || io==3?IO_TIMEOUT:0};
+            return interpreter_resume(pt, timeout, ctx->result_count);
+        }
+        row_manager_complete_operation(operation_id);
+        return interpreter_resume(pt, result, ctx->result_count);
+    }
+    row_manager_complete_operation(operation_id);
+    return ERR_OK; /* stale or cancelled completion */
+}
+
+ErrorCode scheduler_command(SchedulerCommand command, uint32_t token, SchedulerReply reply)
+{
+    if ((unsigned)command > CMD_DEBUG) return SYS_INVALID_VALUE;
+    const SchedulerQueuedCommand item = {{.kind = (uint8_t)command}, token, reply};
+    ErrorCode err = hal_queue_send(commands, &item);
+    if (err == ERR_OK) scheduler_on_event(0);
+    return err;
+}
+
+static ErrorCode execute(SchedulerCommand command)
+{
+    if(configuration_held&&command!=CMD_STOP)return PRG_STATE_NOT_ALLOWED;
+    uint8_t count;
+    (void)interpreter_count(&count);
+    if (count == 0) return PRG_STATE_NOT_ALLOWED;
+    if (command == CMD_DEBUG) return PRG_STATE_NOT_ALLOWED;
+    if (command == CMD_PAUSE_ALL) {
+        if (paused || stopped) return PRG_STATE_NOT_ALLOWED;
+        paused = 1;device_registry_pause(1);meter_pause(1);
+    } else if (command == CMD_STOP) {
+        if (stopped) return PRG_STATE_NOT_ALLOWED;
+        meter_capture_cancel();
+        for (uint8_t pt = 0; pt < count; pt++) {
+            ProtothreadContext *ctx;
+            (void)interpreter_context(pt, &ctx);
+            if(io_access_cancel_wait(ctx->operation_id)==1)
+                (void)interpreter_release_operation(ctx->operation_id);
+            if(device_registry_cancel_operation(ctx->operation_id)==1)interpreter_release_operation(ctx->operation_id);
+            (void)io_access_cancel_operation(ctx->operation_id);io_access_cancel_pt(pt);meter_cancel_pt(pt);generator_cancel_pt(pt);
+            ctx->retry_pending=0;
+            ctx->state = PT_DONE;
+            ctx->wait_reason = WAIT_NONE;
+            ctx->operation_id = 0;
+        }
+        device_registry_cancel_all();
+        paused = 0;
+        stopped = 1;
+        return rows_bound ? row_manager_detach_all() : ERR_OK;
+    } else if (command == CMD_RESUME_ALL) {
+        if (!paused || stopped) return PRG_STATE_NOT_ALLOWED;
+        paused = 0;device_registry_pause(0);meter_pause(0); /* resume without rewinding suspended waits */
+    } else {
+        if (!stopped && ran) return PRG_STATE_NOT_ALLOWED;
+        if(io_access_quiescent()!=ERR_OK || device_registry_quiescent()!=ERR_OK || meter_quiescent()!=ERR_OK || generator_quiescent()!=ERR_OK)return HAL_BUSY;
+        for (uint8_t pt = 0; pt < count; pt++) {
+            uint8_t enabled;
+            (void)interpreter_autostart(pt, &enabled);
+            if (enabled) (void)interpreter_reset_context(pt);
+        }
+        (void)device_registry_start();meter_pause(0);stopped = 0;
+    }
+    return ERR_OK;
+}
+
+static void drain_commands(void)
+{
+    SchedulerQueuedCommand item;
+    /* Bound work even if producers continuously enqueue new commands. */
+    for (unsigned i = 0; i < 16 && hal_queue_receive(commands, &item, 0) == ERR_OK; i++) {
+        ErrorCode err;
+        if(item.command.kind==CMD_PAUSE_ALL&&item.command.pt==0xff&&debug_pause_handler) {
+            debug_pause_handler(item.command.arg,item.command.value);err=ERR_OK;
+        } else if(item.command.kind==CMD_DEBUG&&debug_handler) {
+            debug_handler();err=ERR_OK;
+        } else if (item.command.kind > CMD_DEBUG) {
+            err = command_handler ? ERR_OK : PRG_STATE_NOT_ALLOWED;
+            if (command_handler) command_handler(&item.command);
+        } else err = execute((SchedulerCommand)item.command.kind);
+        if (item.reply != NULL) item.reply(item.token, err);
+    }
+}
+
+uint32_t scheduler_wait_us(void)
+{
+    if(rows_bound && row_manager_detach_status() != ERR_OK)return 1000;
+    uint32_t wait = 1000u;
+    if (paused || stopped) return wait;
+    uint8_t count;
+    (void)interpreter_count(&count);
+    const uint64_t now = hal_time_us();
+    for (uint8_t pt = 0; pt < count; pt++) {
+        ProtothreadContext *ctx;
+        (void)interpreter_context(pt, &ctx);
+        if (ctx->state == PT_READY && !(ctx->debug_flags & 1u)) return 0;
+        if (ctx->state != PT_WAITING ||
+            (ctx->wait_reason == WAIT_TOPIC && ctx->wake_us == UINT64_MAX)) continue;
+        const int64_t delta = (int64_t)(ctx->wake_us - now);
+        if (delta <= 0) return 0;
+        if ((uint64_t)delta < wait) wait = (uint32_t)delta;
+    }
+    return wait;
+}
+
+ErrorCode scheduler_round(void)
+{
+    const uint64_t start = hal_time_us();
+    uint8_t slowest_pt = 0;
+    uint64_t slowest_us = 0;
+    drain_commands();
+    if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || row_manager_detach_status() == ERR_OK)) {
+        wake_waits();
+        uint8_t count;
+        (void)interpreter_count(&count);
+        const uint8_t first = count ? cursor % count : 0;
+        uint32_t epoch = program_epoch;
+        for (uint8_t i = 0; i < count && !paused && !stopped && epoch == program_epoch &&
+             (!rows_bound || row_manager_detach_status() == ERR_OK); i++) {
+            const uint8_t pt = (uint8_t)((first + i) % count);
+            ProtothreadContext *ctx;
+            (void)interpreter_context(pt, &ctx);
+            if (ctx->state != PT_READY || (ctx->debug_flags & 1u)) continue;
+            TurnResult result;
+            const uint64_t turn_start = hal_time_us();
+            (void)interpreter_run_turn(pt, &result);
+            ran = 1;
+            uint64_t elapsed = hal_time_us() - turn_start;
+            if (elapsed > slowest_us) { slowest_us = elapsed; slowest_pt = pt; }
+            if (elapsed > ctx->turn_us_max)
+                ctx->turn_us_max = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+            cursor = (uint8_t)((pt + 1u) % count);
+            drain_commands();
+        }
+    }
+    const uint64_t elapsed = hal_time_us() - start;
+    if (elapsed > D12_SLOW_ROUND_US)
+        diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, 0xF004,
+                        slowest_pt, elapsed > INT32_MAX ? INT32_MAX : (int32_t)elapsed);
+    return ERR_OK;
+}
+
+ErrorCode scheduler_post_command(const RuntimeCommand *command)
+{
+    if (command == NULL || command->kind > CMD_SET_ROWS) return SYS_INVALID_VALUE;
+    const SchedulerQueuedCommand item = {*command, 0, NULL};
+    ErrorCode err = hal_queue_send(commands, &item);
+    if (err == ERR_OK) scheduler_on_event(0);
+    return err;
+}
+ErrorCode scheduler_next_wake(uint64_t *wake_us)
+{
+    if (wake_us == NULL) return SYS_INVALID_VALUE;
+    *wake_us = hal_time_us() + scheduler_wait_us();
+    return ERR_OK;
+}
+
+/* PRG-03: called only by runtime, never by comm or a bus callback. */
+void scheduler_set_command_handler(void (*handler)(const RuntimeCommand *)) { command_handler=handler; }
+ErrorCode scheduler_stop_all(void) { return execute(CMD_STOP); }
+ErrorCode scheduler_start_all(void) { return execute(CMD_START); }
+void scheduler_program_changed(void)
+{
+    program_epoch++;cursor=paused=ran=0;stopped=1;
+}
+
+uint8_t scheduler_execution_enabled(void) {return !stopped;}
+
+void scheduler_set_run_guard(uint8_t (*guard)(void)) {run_guard=guard;}
+
+void scheduler_set_debug_handler(void (*handler)(void)) {debug_handler=handler;}
+
+void scheduler_set_debug_pause_handler(void (*handler)(uint16_t,uint32_t)) {debug_pause_handler=handler;}
+
+uint8_t scheduler_globally_paused(void) {return paused;}
+ErrorCode scheduler_pause_all(void) {return execute(CMD_PAUSE_ALL);}
+
+void scheduler_configuration_hold(uint8_t held) {configuration_held=held!=0;}

@@ -1,0 +1,97 @@
+/** MEAS-03: temporal uniform sampling, not an end-of-window value copy.
+ * Input injection flushes all due samples before changing the source value.
+ */
+#include <stdatomic.h>
+#include <string.h>
+#include "hal_sampler.h"
+#include "hal_platform_services.h"
+#include "sim_private.h"
+#include "error_codes.h"
+#include "decisions.h"
+#include "board.h"
+#define FIFO_SAMPLES 8192u
+static struct {
+    uint8_t state,analog_claimed;HalSamplerConfig config;Completion done;ErrorCode status;
+    uint64_t start,produced;uint16_t head,count,fifo[FIFO_SAMPLES];
+} sampler;
+static uint16_t source_levels,source_mv[16];
+static atomic_flag guard=ATOMIC_FLAG_INIT;
+static void enter(void) {while(atomic_flag_test_and_set_explicit(&guard,memory_order_acquire)) {}}
+static void leave(void) {atomic_flag_clear_explicit(&guard,memory_order_release);}
+void sim_sampler_reset(void) {memset(&sampler,0,sizeof sampler);source_levels=0;memset(source_mv,0,sizeof source_mv);atomic_flag_clear(&guard);}
+static void tick_locked(uint64_t now)
+{
+    if(sampler.state==1 && now>=sampler.start) {
+        uint64_t elapsed=now-sampler.start;
+        uint64_t due=(elapsed/1000000u)*sampler.config.rate_hz+
+            (elapsed%1000000u)*sampler.config.rate_hz/1000000u;
+        uint64_t added=due>sampler.produced?due-sampler.produced:0;
+        if(added>FIFO_SAMPLES-sampler.count) {sampler.status=HAL_IO;sampler.state=2;}
+        else if(added) {
+            uint16_t value=0;
+            if(sampler.config.analog) {
+                for(unsigned row=0;row<16;++row)if(sampler.config.rows&(1u<<row))value=source_mv[row];
+            } else value=source_levels&sampler.config.rows;
+            while(added--) {
+                sampler.fifo[(sampler.head+sampler.count)%FIFO_SAMPLES]=value;++sampler.count;
+            }
+            sampler.produced=due;
+        }
+    }
+    if(sampler.state==2) {
+        if(sampler.analog_claimed) {sim_analog_release();sampler.analog_claimed=0;}
+        HalCompletion notice={sampler.done.operation_id,sampler.status,0};
+        if(!sampler.done.queue || hal_queue_send(sampler.done.queue,&notice)==ERR_OK)sampler.state=0;
+    }
+}
+void sim_sampler_tick(uint64_t now) {enter();tick_locked(now);leave();}
+void sim_sampler_input(RowId row,uint8_t level)
+{
+    enter();tick_locked(hal_time_us());
+    if(row<16) {if(level)source_levels|=(uint16_t)(1u<<row);else source_levels&=(uint16_t)~(1u<<row);}
+    leave();
+}
+void sim_sampler_voltage(RowId row,uint16_t mv)
+{
+    enter();tick_locked(hal_time_us());if(row<16)source_mv[row]=mv;leave();
+}
+ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+{
+    if(!config || !config->rows || config->analog>1 || !config->rate_hz ||
+       config->rate_hz>(config->analog?D9_ANALOG_RATE_HZ:D9_DIGITAL_RATE_HZ) ||
+       (config->analog && (config->rows&(config->rows-1u))))return HAL_INVALID_PARAM;
+    if(config->analog)for(unsigned row=0;row<16;++row)
+        if((config->rows&(1u<<row)) && board_rows[row].adc_unit!=1)return HAL_NOT_SUPPORTED;
+    enter();if(sampler.state) {leave();return HAL_BUSY;}
+    if(config->analog && !sim_analog_claim()) {leave();return HAL_BUSY;}
+    sampler.analog_claimed=config->analog;
+    sampler.config=*config;sampler.done=done;sampler.status=ERR_OK;sampler.head=sampler.count=0;
+    sampler.start=hal_time_us();sampler.produced=0;sampler.state=1;leave();
+    /* Ensure the real-clock simulator's engine is running. */
+    ErrorCode err=sim_op_schedule((Completion){0},1,ERR_OK,0,NULL,NULL);
+    if(err!=ERR_OK) {enter();sampler.state=0;if(sampler.analog_claimed) {sim_analog_release();sampler.analog_claimed=0;}leave();}return err;
+}
+ErrorCode hal_sampler_read(uint16_t *samples,uint16_t max,uint16_t *count)
+{
+    if(!samples || !max || !count)return HAL_INVALID_PARAM;
+    uint16_t temporary[512],n=0;*count=0;sim_sampler_tick(hal_time_us());enter();
+    ErrorCode err=sampler.status;
+    if(err==ERR_OK && sampler.state!=1)err=HAL_TIMEOUT;
+    if(err==ERR_OK && !sampler.count)err=HAL_BUSY;
+    if(err==ERR_OK) {
+        n=sampler.count<max?sampler.count:max;if(n>512)n=512;
+        for(unsigned i=0;i<n;++i)temporary[i]=sampler.fifo[(sampler.head+i)%FIFO_SAMPLES];
+        sampler.head=(uint16_t)((sampler.head+n)%FIFO_SAMPLES);sampler.count-=n;
+    }
+    leave();if(err==ERR_OK) {memcpy(samples,temporary,n*2u);*count=n;}return err;
+}
+
+ErrorCode hal_sampler_stop(void)
+{
+    enter();if(sampler.state==1) {sampler.state=2;sampler.status=ERR_OK;}leave();
+    sim_sampler_tick(hal_time_us());return ERR_OK;
+}
+ErrorCode hal_sampler_quiescent(void)
+{
+    sim_sampler_tick(hal_time_us());enter();ErrorCode err=sampler.state?HAL_BUSY:ERR_OK;leave();return err;
+}

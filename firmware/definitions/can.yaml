@@ -1,0 +1,35 @@
+# CAN (Cyphal, CAN classic 8 B, libcanard v4) ids. Backlog: FND-02.
+# Source: manual 7.10 "dati_10_campi_messaggi" section CAN (D46, D91, D25).
+# kind: subject | service. priority: Cyphal priority 0 (exceptional) .. 7.
+messages:
+  - {name: HEARTBEAT,         type: uavcan.node.Heartbeat.1.0,              kind: subject, id: 7509, priority: 4}
+  - {name: GET_INFO,          type: uavcan.node.GetInfo.1.0,                kind: service, id: 430,  priority: 5}
+  - {name: NODE_ALLOCATION,   type: uavcan.pnp.NodeIDAllocationData.1.0,   kind: subject, id: 8166, priority: 4}
+  - {name: TIME_SYNC,         type: uavcan.time.Synchronization.1.0,        kind: subject, id: 7168, priority: 3}
+  - {name: CLOCK_WITNESS,     type: spaghetti.ClockWitness.1.0,             kind: service, id: 203,  priority: 3}
+  - {name: CLOCK_DOMAIN,      type: spaghetti.ClockDomain.1.0,             kind: subject, id: 2000, priority: 1}
+  - {name: TIME_MASTER_INFO,  type: uavcan.time.GetSynchronizationMasterInfo.0.1, kind: service, id: 510, priority: 5}
+  - {name: VALUE_BASE,        type: spaghetti.Value.1.0,                    kind: subject, id: 1000, priority: 4}
+  - {name: EVENT_BASE,        type: spaghetti.Event.1.0,                    kind: subject, id: 1000, priority: 2}
+  - {name: TUNNEL,            type: spaghetti.Tunnel.1.0,                   kind: service, id: 200,  priority: 5}
+  - {name: DEVICE_COMMAND,    type: spaghetti.DeviceCommand.1.0,            kind: service, id: 201,  priority: 2}
+  - {name: TOPOLOGY_SUMMARY,  type: spaghetti.TopologySummary.1.0,          kind: service, id: 202,  priority: 5}
+  - {name: POWER_QUOTA,       type: spaghetti.PowerQuota.1.0,               kind: subject, id: 1990, priority: 4}
+  - {name: FILE_READ,         type: uavcan.file.Read.1.1,                   kind: service, id: 408,  priority: 7}
+  - {name: EXECUTE_COMMAND,   type: uavcan.node.ExecuteCommand.1.1,         kind: service, id: 435,  priority: 1}
+  - {name: DIAGNOSTIC_RECORD, type: uavcan.diagnostic.Record.1.1,           kind: subject, id: 8184, priority: 6}
+constants:
+  # Cyphal/CAN receive-session duplicate horizon, shared by transport and replay cache.
+  - {name: TRANSFER_ID_TIMEOUT_US, value: 2000000}
+  - {name: CHANNEL_MAX,             value: 999}
+  - {name: VALUE_FAST_PRIORITY,     value: 3}
+  - {name: VALUE_FAST_PERIOD_MS,    value: 100}
+  - {name: TUNNEL_MAX_BYTES,        value: 600}
+  - {name: FILE_CHUNK_BYTES,        value: 256}
+  - {name: CMD_BEGIN_UPDATE,        value: 65533}
+  - {name: CMD_RESTART,             value: 65535}
+  - {name: CMD_START,               value: 1}
+  - {name: CMD_STOP,                value: 2}
+  - {name: CMD_SAFE_MODE,           value: 3}
+  - {name: NODE_ID_UNASSIGNED,      value: 255}
+  - {name: NODE_ID_MAX,             value: 125}

@@ -1,0 +1,99 @@
+.topic first_done 0x300 value int none first 0
+.topic second_done 0x301 value int none second 0
+.topic send_done 0x302 value int none sender 0
+; IO-04: receive result order, FIFO retry and unaligned program buffers.
+.buffer pad 1
+.buffer tx 8
+.buffer first 16
+.buffer second 16
+.resource row 2 input
+.resource row 3 output
+.resource pulse 2
+.resource pulse 3
+.chapter first protothread autostart
+    PUSH_I8 2
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 3
+    PUSH_I8 2
+    PUSH_B first
+    PUSH_I8 4
+    PUSH_I8 0
+    PUSH_I8 100
+    SYSCALL pulse_receive
+    STORE_L 0
+    STORE_L 1
+    PUSH_B first
+    PUSH_I8 0
+    PUSH_I8 0
+    SYSCALL buf_get16
+    STORE_L 2
+    PUSH_I32 first_done
+    LOAD_L 1
+    SYSCALL publish
+    HALT
+.chapter second protothread autostart
+    PUSH_I8 50
+    SYSCALL wait_ms
+    PUSH_I8 2
+    PUSH_B second
+    PUSH_I8 4
+    PUSH_I8 0
+    PUSH_I8 100
+    SYSCALL pulse_receive
+    STORE_L 0
+    STORE_L 1
+    PUSH_I32 second_done
+    LOAD_L 1
+    SYSCALL publish
+    HALT
+.chapter sender protothread autostart
+    PUSH_I8 3
+    PUSH_I8 4
+    SYSCALL configure_row
+    STORE_L 3
+    PUSH_B tx
+    PUSH_I8 0
+    PUSH_I8 100
+    PUSH_I8 0
+    SYSCALL buf_set16
+    PUSH_B tx
+    PUSH_I8 2
+    PUSH_I32 0x8000
+    PUSH_I8 0
+    SYSCALL buf_set16
+    PUSH_B tx
+    PUSH_I8 4
+    PUSH_I8 100
+    PUSH_I8 0
+    SYSCALL buf_set16
+    PUSH_I8 3
+    PUSH_B tx
+    PUSH_I8 2
+    SYSCALL pulse_send
+    STORE_L 0
+    PUSH_I32 send_done
+    LOAD_L 0
+    SYSCALL publish
+    HALT
+.chapter intruder protothread autostart
+    PUSH_I8 5
+    PUSH_B first
+    PUSH_I8 4
+    PUSH_I8 0
+    PUSH_I8 100
+    SYSCALL pulse_receive
+    HALT
+.chapter too_long protothread autostart
+    PUSH_I8 3
+    PUSH_B tx
+    PUSH_I32 257
+    SYSCALL pulse_send
+    STORE_L 0
+    HALT
+.chapter wrong_mode protothread autostart
+    PUSH_I8 2
+    PUSH_B tx
+    PUSH_I8 2
+    SYSCALL pulse_send
+    HALT

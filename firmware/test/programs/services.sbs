@@ -1,0 +1,69 @@
+; Backlog: VM-05. One chapter per service scenario (test_services.c).
+.topic temp 0x0200 value int none publisher 100
+.resource subscription temp waiter
+.buffer data 6
+.buffer copy 6
+
+.chapter clock protothread autostart        ; pt 0
+    SYSCALL time_now
+    HALT
+.chapter unknown protothread autostart      ; pt 1
+    SYSCALL 0x7777
+    HALT
+.chapter sleeper protothread autostart      ; pt 2
+    PUSH_I8 10
+    SYSCALL wait_ms
+    HALT
+.chapter intruder protothread autostart     ; pt 3
+    PUSH_I32 0x0300
+    PUSH_I8 1
+    SYSCALL publish
+    HALT
+.chapter publisher protothread autostart    ; pt 4
+    PUSH_I32 temp
+    PUSH_I8 42
+    SYSCALL publish
+    PUSH_I32 temp
+    SYSCALL read                            ; -> 42, quality
+    HALT
+.chapter waiter protothread autostart       ; pt 5
+    PUSH_I32 temp
+    PUSH_I32 500
+    SYSCALL wait_topic
+    HALT
+.chapter buffers protothread autostart      ; pt 6
+    PUSH_B data
+    PUSH_I8 0
+    PUSH_I32 0xBEEF
+    PUSH_I8 1                               ; big-endian
+    SYSCALL buf_set16                       ; data = BE EF 00 00 00 00
+    PUSH_B data
+    PUSH_I8 0
+    PUSH_I8 0
+    SYSCALL buf_get16                       ; little-endian read -> 0xEFBE
+    STORE_L 0
+    PUSH_B data
+    PUSH_I8 0
+    PUSH_I8 2
+    PUSH_I8 0x31
+    SYSCALL buf_crc8
+    STORE_L 1
+    PUSH_B copy
+    PUSH_I8 0x55
+    SYSCALL buf_fill
+    PUSH_B copy
+    PUSH_I8 1
+    PUSH_B data
+    PUSH_I8 0
+    PUSH_I8 2
+    SYSCALL buf_copy                        ; copy = 55 BE EF 55 55 55
+    PUSH_B copy
+    PUSH_I8 2
+    PUSH_I8 1
+    SYSCALL buf_get16                       ; big-endian -> 0xEF55
+    STORE_L 2
+    PUSH_B data
+    PUSH_I8 5
+    PUSH_I8 0
+    SYSCALL buf_get16                       ; index 5 + 2 > 6 -> VM_OUT_OF_BOUNDS
+    HALT

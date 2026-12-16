@@ -1,0 +1,172 @@
+/** TOP-02: non-erasing configuration barrier. Runtime exclusively owns the VM
+ * and callbacks; Comm exclusively owns the reservation and durable decision. */
+#include <string.h>
+#include "manager_private.h"
+#include "verify_devices.h"
+#include "error_codes.h"
+#include "health_supervisor.h"
+#include "row_manager.h"
+#include "io_access.h"
+#include "device_registry.h"
+#include "meter.h"
+#include "generator.h"
+#include "interpreter.h"
+enum {CONFIG_IDLE,CONFIG_RESERVED,CONFIG_REQUESTED,CONFIG_ISOLATING,CONFIG_PREPARED,CONFIG_DECIDED,CONFIG_DONE};
+static struct {
+ uint8_t phase,commit,installed,isolated,was_running,was_paused,update;
+ ErrorCode staged,result;ProgramReconfigureChange install,rollback;void *context;
+ void (*control)(uint8_t);
+ const uint8_t *bytes;uint32_t size;uint64_t deadline;
+} config;
+void program_reconfigure_init(void) {memset(&config,0,sizeof config);}
+void program_manager_set_reconfigure_control(void (*control)(uint8_t)) {config.control=control;}
+uint8_t program_manager_reconfiguring(void)
+{
+ if(!manager.lock)return 0;
+ hal_lock(manager.lock);uint8_t active=config.phase!=CONFIG_IDLE;hal_unlock(manager.lock);return active;
+}
+ErrorCode program_manager_reconfigure_reserve(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);ErrorCode err=ERR_OK;
+ if(config.phase||manager.busy||manager.ready||manager.state==PACKAGE_RECEIVING||manager.state==PACKAGE_VERIFYING||health_supervisor_is_stopping())err=PRG_STATE_NOT_ALLOWED;
+ else {config.phase=CONFIG_RESERVED;config.staged=config.result=HAL_BUSY;config.installed=config.isolated=config.update=0;manager.busy=1;manager.token++;}
+ hal_unlock(manager.lock);return err;
+}
+ErrorCode program_manager_reconfigure_cancel(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);ErrorCode err=PRG_STATE_NOT_ALLOWED;
+ if(config.phase==CONFIG_RESERVED){config.phase=CONFIG_IDLE;manager.busy=0;err=ERR_OK;}
+ hal_unlock(manager.lock);return err;
+}
+ErrorCode program_manager_reconfigure_begin(ProgramReconfigureChange install,ProgramReconfigureChange rollback,void *context)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ if(!install||!rollback)return SYS_INVALID_VALUE;
+ hal_lock(manager.lock);ErrorCode err=PRG_STATE_NOT_ALLOWED;
+ if(config.phase==CONFIG_RESERVED) {
+  config.install=install;config.rollback=rollback;config.context=context;config.phase=CONFIG_REQUESTED;err=ERR_OK;
+ }
+ hal_unlock(manager.lock);return err;
+}
+ErrorCode program_manager_reconfigure_poll(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);ErrorCode err=config.phase==CONFIG_PREPARED?config.staged:
+  config.phase>=CONFIG_REQUESTED&&config.phase<CONFIG_PREPARED?HAL_BUSY:PRG_STATE_NOT_ALLOWED;
+ hal_unlock(manager.lock);return err;
+}
+ErrorCode program_manager_reconfigure_finish(uint8_t commit)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);ErrorCode err=PRG_STATE_NOT_ALLOWED;
+ if(config.phase==CONFIG_PREPARED&&(!commit||config.staged==ERR_OK)) {
+  config.commit=commit!=0;config.phase=CONFIG_DECIDED;err=ERR_OK;
+ }
+ hal_unlock(manager.lock);return err;
+}
+ErrorCode program_manager_reconfigure_done(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);ErrorCode err=HAL_BUSY;
+ if(config.phase==CONFIG_IDLE||config.phase==CONFIG_RESERVED)err=PRG_STATE_NOT_ALLOWED;
+ else if(config.phase==CONFIG_DONE){err=config.result;config.phase=CONFIG_IDLE;manager.busy=0;}
+ hal_unlock(manager.lock);return err;
+}
+static void prepared(ErrorCode error)
+{hal_lock(manager.lock);config.staged=error;config.phase=CONFIG_PREPARED;hal_unlock(manager.lock);}
+ErrorCode program_manager_update_begin(void)
+{
+ ErrorCode err=program_manager_reconfigure_reserve();if(err!=ERR_OK)return err;
+ hal_lock(manager.lock);config.update=1;config.phase=CONFIG_REQUESTED;hal_unlock(manager.lock);
+ return ERR_OK;
+}
+ErrorCode program_manager_update_poll(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);uint8_t update=config.update;hal_unlock(manager.lock);
+ return update?program_manager_reconfigure_poll():PRG_STATE_NOT_ALLOWED;
+}
+ErrorCode program_manager_update_end(void)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);uint8_t update=config.update,phase=config.phase;hal_unlock(manager.lock);
+ if(!update)return PRG_STATE_NOT_ALLOWED;
+ if(phase==CONFIG_PREPARED) {
+  ErrorCode err=program_manager_reconfigure_finish(0);if(err!=ERR_OK)return err;
+  return HAL_BUSY;
+ }
+ return program_manager_reconfigure_done();
+}
+static ErrorCode quiet(void)
+{
+ ErrorCode err=row_manager_detach_status();if(err!=ERR_OK)return err;
+ if(io_access_quiescent()!=ERR_OK||device_registry_quiescent()!=ERR_OK||meter_quiescent()!=ERR_OK||
+    generator_quiescent()!=ERR_OK||meter_recorder_quiescent()!=ERR_OK)return HAL_BUSY;
+ return ERR_OK;
+}
+void program_reconfigure_round(void)
+{
+ hal_lock(manager.lock);uint8_t phase=config.phase;hal_unlock(manager.lock);
+ if(phase==CONFIG_REQUESTED) {
+  config.was_running=scheduler_execution_enabled();config.was_paused=scheduler_globally_paused();
+  program_runtime_attached(&config.bytes,&config.size);
+  scheduler_configuration_hold(1);(void)scheduler_stop_all();
+  for(unsigned pt=0;pt<32;pt++){io_access_cancel_pt(pt);meter_cancel_pt(pt);generator_cancel_pt(pt);}
+  device_registry_cancel_all();meter_capture_cancel();meter_recorder_cancel();
+  for(unsigned row=0;row<16;row++){(void)meter_stop((RowId)row);(void)generator_stop((RowId)row);}
+  if(config.control)config.control(1);
+  ErrorCode err=row_manager_detach_all();
+  if(err!=ERR_OK){prepared(err);return;}
+  config.deadline=hal_time_us()+500000;
+  hal_lock(manager.lock);config.phase=CONFIG_ISOLATING;hal_unlock(manager.lock);
+  return;
+ }
+ if(phase==CONFIG_ISOLATING) {
+  ErrorCode err=quiet();
+  if(err==HAL_BUSY&&hal_time_us()<config.deadline)return;
+  if(err==HAL_BUSY)err=ROW_CHANGE_FAILED;
+  if(err==ERR_OK&&health_supervisor_is_stopping())err=SYS_WATCHDOG;
+  if(err!=ERR_OK){prepared(err);return;}
+  config.isolated=1;
+  if(config.update){prepared(ERR_OK);return;}
+  err=program_runtime_detach();
+  if(err==ERR_OK) {config.installed=1;err=config.install(config.context);}
+  if(err==ERR_OK&&config.bytes)err=program_runtime_prepare(config.bytes,config.size);
+  prepared(err);return;
+ }
+ if(phase!=CONFIG_DECIDED)return;
+ ErrorCode err=ERR_OK;
+ if(!config.update&&!config.commit&&config.installed) {
+  err=program_runtime_detach();
+  if(err==ERR_OK)err=config.rollback(config.context);
+  if(err==ERR_OK&&config.bytes)err=program_runtime_prepare(config.bytes,config.size);
+ }
+ /* Never re-energize after an unconfirmed physical stop or a health shutdown.
+  * A rejected topology with confirmed isolation may restore the old program. */
+ scheduler_configuration_hold(0);
+ if(!config.update&&err==ERR_OK&&config.isolated&&config.was_running&&config.bytes) {
+  if(health_supervisor_is_stopping())err=SYS_WATCHDOG;
+  else if(manager.start_guard)err=manager.start_guard();
+  if(err==ERR_OK)err=scheduler_start_all();
+  if(err==ERR_OK&&config.was_paused)err=scheduler_pause_all();
+ }
+ if(config.control)config.control(0);
+ hal_lock(manager.lock);
+ if(config.update)manager.state=manager.base_state=config.bytes?PACKAGE_STOPPED:PACKAGE_EMPTY;
+ else if(err!=ERR_OK||!config.isolated)manager.state=manager.base_state=manager.active==255?PACKAGE_EMPTY:PACKAGE_STOPPED;
+ config.result=err!=ERR_OK?err:config.staged;config.phase=CONFIG_DONE;
+ hal_unlock(manager.lock);
+}
+
+ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8_t count)
+{
+ if(!manager.lock)return HAL_INVALID_PARAM;
+ hal_lock(manager.lock);uint8_t valid=config.phase==CONFIG_RESERVED;
+ const uint8_t *bytes=manager.attached;uint32_t size=manager.attached_size;hal_unlock(manager.lock);
+ if(!valid)return PRG_STATE_NOT_ALLOWED;
+ if(count>32||(count&&!ids))return SYS_INVALID_VALUE;
+ if(!bytes)return ERR_OK;
+ uint32_t position;return program_package_check_devices(bytes,size,ids,count,&position);
+}

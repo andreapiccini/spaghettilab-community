@@ -1,0 +1,120 @@
+# Architettura corrente del firmware
+
+Stato documentato il 16 dicembre 2026 sul sorgente del commit
+`2b0065767f33ed7ba0e3af33976c1c7b99b44a56`. Questa pagina è una mappa per la
+manutenzione: non sostituisce le decisioni originali e non approva differenze
+storiche. Prima di cambiare l'architettura valgono [AGENTS.md](../../AGENTS.md)
+e la procedura di [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Fonti e precedenza
+
+- [Indice portabile del manuale](REFERENCE_INDEX.md): snapshot dei capitoli
+  0–12, con specifiche originali e decisioni D#; integrità in `reference-manifest.json`.
+- [Principi](reference/00_indice/principi_e_decisioni.md),
+  [struttura](reference/11_implementazione/struttura_progetto.md),
+  [contesti](reference/11_implementazione/contesti_esecuzione.md),
+  [interfacce](reference/11_implementazione/interfacce_blocchi.md),
+  [stati](reference/11_implementazione/macchine_a_stati.md) e
+  [definizione di fatto](reference/11_implementazione/verifica_e_fatto.md).
+- [Registro corrente](IMPLEMENTATION_NOTES.md): ciò che il codice realizza,
+  precisazioni rispetto al manuale e conflitti aperti. Il codice non prevale
+  automaticamente su una specifica; una difformità richiede decisione.
+- [Stato dei ticket](../backlog/STATUS.md) e
+  [matrice delle prove](../../tools/acceptance_audit.json).
+
+Una conferma esplicita a un piano architetturale può aggiornare i contratti
+interessati. In assenza di quella conferma, preserva i contratti e segnala
+l'incoerenza. La copia `reference/` è una baseline storica: non cambiarne testo
+o hash per nascondere una differenza. Le evoluzioni approvate vanno registrate
+come revisioni normative esplicite, con riferimento alla decisione dell'utente.
+
+## Strati e punti di ingresso
+
+```mermaid
+flowchart TD
+  D[definitions: contratti condivisi] --> G[generatori e lib/generated]
+  A[app: avvio, VM, scheduler, programmi, debug, modalità] --> M[middleware: servizi portabili]
+  M --> H[hal: contratti hardware]
+  P[platform/esp32s3 e platform/sim] -. realizza .-> H
+  P --> B[bsp/backbone: dati scheda]
+  G -. tipi e tabelle .-> A
+  G -. tipi e tabelle .-> M
+```
+
+Il diagramma mostra il modello principale; i limiti e le eccezioni presenti
+nelle tabelle del manuale sono discussi nel registro, non autorizzano nuovi
+collegamenti diretti. Sul target `platform/esp32s3/main_esp32s3.c` possiede
+`app_main`; sul PC `platform/sim` avvia il modello. Entrambi compongono il
+firmware attraverso `app/entry`. L'entry di banco e `usb_echo` sono varianti
+diagnostiche esplicite; `app/main.c` vuoto non è un punto di ingresso.
+
+| Cartella | Responsabilità da preservare |
+|---|---|
+| `definitions/` | Errori, decisioni D#, sistema, ISA, servizi, protobuf/DSDL condivisi con Flow |
+| `app/` | 6 moduli: entry, interpreter, scheduler, program_manager, debug_control, mode_manager |
+| `middleware/` | 18 moduli portabili; gestione bus, comunicazioni, righe, sicurezza, dispositivi, aggiornamento e supervisione |
+| `hal/` | 12 famiglie di interfacce; dati di richiesta/completamento, senza SDK |
+| `platform/esp32s3/` | Implementazione SDK, ISR e worker privati; diagnostica di banco |
+| `platform/sim/` | Modello hardware, clock deterministico e backend nativo concorrente |
+| `platform/radio_core/` | Meccanica byte-stream condivisa tra backend; nessun dispatcher applicativo nelle callback |
+| `bsp/backbone/` | Tabelle pin/righe/dispositivi/limiti; nessuna logica applicativa |
+| `lib/` | Tipi comuni, librerie portabili/vendorizzate, prodotti generati |
+| `test/`, `tools/`, `cmake/` | Verifiche, generatori, client e build; non implementazioni alternative del firmware |
+
+## Contesti e confini di fiducia
+
+Le cinque funzioni di contesto sono in `app/entry/contexts.c`. Il termine «sei»
+del manuale comprende anche gli interrupt; non indica un sesto task applicativo.
+
+| Contesto | Priorità | Cadenza/risveglio | Proprietà |
+|---|---:|---|---|
+| Safety | 5 | ciclo 1 ms | Misure di alimentazione, protezione, I2C interno |
+| Runtime | 1 | turni e risvegli | VM/protothread, scheduler, I/O e dispositivi, operazioni sulle righe |
+| Comm | 3 | dati, almeno 10 ms | Flow, caricamento/verifica, impostazioni, update e ammissione comandi |
+| CAN | 3 | frame, almeno 1 ms | Ponte, scoperta e quote condivise |
+| System | 2 | ciclo 10 ms | LED, salute, log e qualità bus |
+| ISR | hardware | evento | Solo cattura/avviso e taglio immediato previsto dalla Safety |
+
+Su ESP32-S3 gruppo sistema core 0, Runtime core 1; stack richiesti 8192B,
+Runtime 16384B. I worker HAL/SDK sono aggiuntivi e richiedono un bilancio distinto
+di heap/stack; non spostare logica di modulo nei worker. Le priorità native del
+PC sono suggerimenti di scheduling, non garanzie real-time.
+
+Comm ammette comandi e copia i dati necessari; Runtime ricontrolla sessione,
+modalità e proprietà al confine del turno. Solo Safety opera sull'I2C interno.
+Le funzioni «da ogni contesto» devono essere esplicitamente tali nel contratto;
+non generalizzare questa proprietà ad altre API. I lock sono brevi, senza
+attese o operazioni HAL lente. I protothread cedono, non bloccano.
+
+## Invarianti dei percorsi principali
+
+| Percorso | Invariante |
+|---|---|
+| Righe/potenza | Uscite inibite finché misura/configurazione/proprietà non sono valide; isolamento confermato prima di riavvio, swap, update e reset |
+| VM/scheduler | Limite per turno, stack e risorse verificati; errore di un programma non priva Safety del suo contesto |
+| I/O asincrono | Una richiesta ammessa possiede dati e token fino al terminale correlato o al rilascio realmente verificato; timeout non equivale a rilascio |
+| Flow | Handshake, proprietario, epoca, deduplicazione e risposte correlate; scritture parziali mantenute, backpressure limitata |
+| Programmi | Ricezione nello slot inattivo, verifica prima di READY, swap al confine Runtime, trial e rollback; slot valido preservato su errore |
+| Modalità Safe | ExitSafeMode confermato porta in Attesa con programma fermo; solo Start successivo esegue codice |
+| Firmware OTA | Partizioni/slot e guardia di avvio esistenti, immagine verificata e conferma esplicita; nessuna conferma implicita con trial=0 |
+| Radio | OFF al boot, gestione fidata USB, sessioni e contatori autenticati prima di dispatch/keepalive; nessun fallback segreto in chiaro |
+| ADC | Conversione HAL e guadagno di scheda distinti; guadagno applicato una sola volta e snapshot unico per una cattura |
+| CAN | Owner/proxy/clock/topologia attraverso i percorsi esistenti; limiti di merge e quote simultanee non nascosti dai modelli |
+
+Valori e ID vanno letti nelle `definitions/` e nei contratti dei moduli, senza
+copiarli in una seconda tabella normativa. Il limite corrente dei pacchetti è
+128KiB totali/64KiB codice; il test originale «rifiuta70KB» è un conflitto aperto,
+non una deroga approvata. Non cambiare autonomamente nessuno dei due requisiti.
+
+## Stato e questioni aperte
+
+Suite finali: 146/146 SIM, 146/146 ASan/UBSan, 37/37 nativi per entrambi i
+profili. Quattro build ESP 5.5.4 e controlli immagine/IRAM superati. Non sono
+prove di esecuzione fisica, margini heap/stack, RF/ADC2 o tempi elettrici.
+
+Da decidere/verificare: limite PRG-01; pin UART43/44 condivisi con SPI/console;
+polarità VPORT_SEL; intervallo ADC3.1V/3.3V; chiarimento delle regole Application
+→HAL rispetto alle tabelle; avvio/rollback e criteri comuni sul banco; CI remota.
+Per qualsiasi cambiamento che risolva questi punti con impatto architetturale,
+presenta prima il piano e attendi conferma. Nessuna riscrittura è autorizzata
+da questa documentazione.

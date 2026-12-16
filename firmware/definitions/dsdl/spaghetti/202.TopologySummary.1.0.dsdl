@@ -1,0 +1,11 @@
+# TOP-03. Read-only proof of the complete committed topology version.
+# Echoing the challenge fences late replies after node reuse or transfer-ID wrap.
+uint64 challenge
+@sealed
+---
+uint64 challenge
+uint64 unique_id
+uint32 version
+bool valid
+void7
+@sealed

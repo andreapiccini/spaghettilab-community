@@ -1,0 +1,47 @@
+; DEV-02: command1 switches the modeled external LED pin high through bytecode.
+.command led 1
+.resource row 2 output led
+.chapter app protothread autostart
+    PUSH_I8 50
+    SYSCALL wait_ms
+    PUSH_I8 7
+    PUSH_I8 1
+    PUSH_I8 1
+    SYSCALL device_command
+    STORE_L 0
+    STORE_L 1
+    HALT
+.chapter led driver 8
+    PUSH_I8 2
+    PUSH_I8 4
+    SYSCALL configure_row
+    STORE_L 4
+    LOAD_L 4
+    JNZ done
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 0
+    STORE_L 1
+    STORE_L 2
+    STORE_L 3
+    LOAD_L 0
+    JNZ done
+    PUSH_I8 2
+    LOAD_L 2
+    SYSCALL pin_write
+    LOAD_L 1
+    LOAD_L 2
+    PUSH_I8 0
+    SYSCALL command_reply
+done:
+    HALT
+.chapter invalid protothread autostart
+    PUSH_I8 50
+    SYSCALL wait_ms
+    PUSH_I8 7
+    PUSH_I8 99
+    PUSH_I8 1
+    SYSCALL device_command
+    STORE_L 0
+    STORE_L 1
+    HALT

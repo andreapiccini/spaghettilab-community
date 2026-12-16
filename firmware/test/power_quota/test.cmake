@@ -1,0 +1,13 @@
+# Isolated PWR-02 budget: independent CAN/Flow boundary doubles.
+target_link_libraries(test_power_quota PRIVATE power)
+if(NOT SBB_SIM_THREADS)
+  add_executable(test_power_quota_wire ${CMAKE_CURRENT_LIST_DIR}/test_wire.c)
+  target_link_libraries(test_power_quota_wire PRIVATE unity test_support power can_bridge flow_channel message_codec)
+  add_test(NAME power_quota_wire COMMAND test_power_quota_wire)
+endif()
+if(SBB_SIM_THREADS)
+  add_executable(test_power_quota_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_power_quota_threads PRIVATE power platform_sim)
+  add_test(NAME power_quota_threads COMMAND test_power_quota_threads)
+  set_tests_properties(power_quota_threads PROPERTIES TIMEOUT 15)
+endif()

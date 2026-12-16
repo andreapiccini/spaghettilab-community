@@ -1,0 +1,4 @@
+# CAN-01; authoritative wire contract: manual 7.10 CAN.
+uint16 reserved_ma
+uint16 available_ma
+@sealed

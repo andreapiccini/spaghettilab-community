@@ -1,0 +1,29 @@
+; DEV-03: errors request reinit without trapping; a real publication recovers.
+.topic sample 0x600 value int none sensor 0
+.chapter app protothread autostart
+    HALT
+.chapter sensor driver 8
+    PUSH_I32 0x8001
+    SYSCALL report_error
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 0
+    STORE_L 1
+    STORE_L 2
+    STORE_L 3
+    PUSH_I32 0x8002
+    SYSCALL report_error
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 4
+    STORE_L 5
+    STORE_L 6
+    STORE_L 7
+    PUSH_I32 0x8003
+    SYSCALL report_error
+    PUSH_I32 0x8003
+    SYSCALL report_error
+    PUSH_I32 sample
+    PUSH_I8 42
+    SYSCALL publish
+    HALT

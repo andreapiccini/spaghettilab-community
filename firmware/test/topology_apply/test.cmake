@@ -1,0 +1,3 @@
+target_link_libraries(test_topology_apply PRIVATE entry topology_discovery)
+target_include_directories(test_topology_apply PRIVATE ${CMAKE_SOURCE_DIR}/middleware/topology_discovery)
+sbb_test_program(topology_apply test/programs/device_bindings.sbs)

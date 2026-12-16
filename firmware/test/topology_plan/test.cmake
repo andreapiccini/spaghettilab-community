@@ -1,0 +1,2 @@
+target_link_libraries(test_topology_plan PRIVATE topology_discovery)
+target_include_directories(test_topology_plan PRIVATE ${CMAKE_SOURCE_DIR}/middleware/topology_discovery)

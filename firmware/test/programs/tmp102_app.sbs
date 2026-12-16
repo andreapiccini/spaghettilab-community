@@ -1,0 +1,21 @@
+; DRV-01: application waits for a temperature and republishes it.
+.const tmp102_poll_ms int 250
+.topic temperature 0x0200 value real degC tmp102 250
+.topic observed 0x0201 value real degC app 250
+.resource subscription temperature app
+.chapter app protothread autostart
+    PUSH_F32 0
+    STORE_L 1
+again:
+    PUSH_I32 temperature
+    PUSH_I32 1000
+    SYSCALL wait_topic
+    STORE_L 0
+    STORE_L 1
+    LOAD_L 0
+    JNZ again
+    PUSH_I32 observed
+    LOAD_L 1
+    SYSCALL publish
+    JMP again
+.include tmp102_driver.sbs

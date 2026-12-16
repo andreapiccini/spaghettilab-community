@@ -1,0 +1,1 @@
+target_link_libraries(test_canard_sparse PRIVATE libcanard o1heap)

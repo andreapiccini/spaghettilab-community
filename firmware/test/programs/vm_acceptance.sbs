@@ -1,0 +1,35 @@
+; Exact VM-04/06 and SCH-02 acceptance examples; no production limits changed.
+.topic edge 400 event int none sender 0
+.resource subscription edge waiter
+.chapter loop10 protothread autostart
+    PUSH_I8 10
+    STORE_L 1
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 1
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 1
+    JNZ again
+    HALT
+.chapter waiter protothread autostart
+    PUSH_I32 edge
+    PUSH_I8 50
+    SYSCALL wait_topic
+    YIELD
+    HALT
+.chapter divider protothread autostart
+    PUSH_I8 1
+    PUSH_I8 0
+    DIV_I
+    HALT
+.chapter healthy protothread autostart
+alive:
+    YIELD
+    JMP alive
+.chapter sender protothread
+    HALT

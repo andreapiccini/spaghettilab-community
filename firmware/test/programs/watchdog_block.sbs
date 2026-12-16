@@ -1,0 +1,5 @@
+; SYS-03: embed only with the demo preset for the final board watchdog test.
+; It blocks Runtime in a HAL wait while Safety/System stay schedulable.
+.chapter main protothread autostart
+    SYSCALL 0xFFF0
+    HALT

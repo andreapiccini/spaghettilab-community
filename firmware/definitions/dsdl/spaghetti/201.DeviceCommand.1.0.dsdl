@@ -1,0 +1,9 @@
+# CAN-01; authoritative wire contract: manual 7.10 CAN.
+uint16 device_id
+uint16 command
+int32 argument
+@sealed
+---
+int32 result
+uint16 status
+@sealed

@@ -1,0 +1,29 @@
+; DBG-01: an operand, sixteen distinct NOP sites, and an independent PT.
+.chapter main protothread autostart
+    PUSH_I32 7
+    DROP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    HALT
+.chapter other protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again

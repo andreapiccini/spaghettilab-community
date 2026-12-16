@@ -1,0 +1,121 @@
+/** CAN-01: ten seconds of actual CAN-context receive/transmit with all five contexts. */
+#define _POSIX_C_SOURCE 200809L
+#include <stdatomic.h>
+#include <stdio.h>
+#include <time.h>
+#include "entry.h"
+#include "can_bridge.h"
+#include "internal_bus.h"
+#include <string.h>
+#include "sim_control.h"
+#include "hal_system.h"
+#include "error_codes.h"
+static atomic_uint heard,received_samples;
+static void record_sample(uint8_t local,const Event *event) {(void)local;(void)event;atomic_fetch_add(&received_samples,1);}
+static void presence(uint8_t source,const uint8_t *data,uint16_t size,uint8_t tid)
+{(void)source;(void)data;(void)tid;if(size==7)atomic_fetch_add(&heard,1);}
+static void delay(unsigned ms) {struct timespec t={ms/1000,(ms%1000)*1000000};nanosleep(&t,NULL);}
+/* A wire peer with a10s older network clock. No firmware clock/state setter.
+ * Standard7168 carries PREVIOUS TX;2000 is only a bounded lease snapshot. */
+#define PEER_EPOCH_US UINT64_C(10000000)
+static uint8_t peer_sync_tid,peer_domain_tid,peer_hb_tid;
+static uint64_t peer_previous_tx,peer_next_sync,peer_next_domain;
+static uint16_t peer_crc(const uint8_t *bytes,unsigned size)
+{
+ uint16_t crc=65535;for(unsigned i=0;i<size;i++){crc^=(uint16_t)bytes[i]<<8;for(unsigned n=0;n<8;n++)crc=crc&0x8000?(uint16_t)((crc<<1)^0x1021):(uint16_t)(crc<<1);}return crc;
+}
+static void peer_heartbeat(uint8_t source,uint64_t now)
+{
+ CanFrame f={.id=(4u<<26)|(3u<<21)|(7509u<<8)|source,.len=8,.timestamp_us=now};
+ uint32_t uptime=(uint32_t)((now+PEER_EPOCH_US)/1000000);for(unsigned n=0;n<4;n++)f.data[n]=(uint8_t)(uptime>>(8*n));
+ f.data[7]=(uint8_t)(0xe0|(peer_hb_tid++&31));sim_can_inject(&f);
+}
+static void peer_clock(uint8_t source,uint64_t now)
+{
+ if(now>=peer_next_sync){
+  CanFrame f={.id=(3u<<26)|(3u<<21)|(7168u<<8)|source,.len=8,.timestamp_us=now};
+  for(unsigned n=0;n<7;n++)f.data[n]=(uint8_t)(peer_previous_tx>>(8*n));
+  f.data[7]=(uint8_t)(0xe0|(peer_sync_tid++&31));sim_can_inject(&f);
+  peer_previous_tx=now+PEER_EPOCH_US;peer_next_sync=now+500000;
+ }
+ if(now>=peer_next_domain){
+  uint8_t bytes[10]={0};uint64_t common=now+PEER_EPOCH_US;for(unsigned n=0;n<7;n++)bytes[n]=(uint8_t)(common>>(8*n));bytes[7]=1;
+  uint16_t crc=peer_crc(bytes,8);bytes[8]=(uint8_t)(crc>>8);bytes[9]=(uint8_t)crc;
+  CanFrame f={.id=(1u<<26)|(3u<<21)|(2000u<<8)|source,.len=8,.timestamp_us=now};
+  memcpy(f.data,bytes,7);f.data[7]=(uint8_t)(0xa0|(peer_domain_tid&31));sim_can_inject(&f);
+  memcpy(f.data,bytes+7,3);f.data[3]=(uint8_t)(0x40|(peer_domain_tid++&31));f.len=4;sim_can_inject(&f);
+  peer_next_domain=now+1000000;
+ }
+}
+int main(void)
+{
+ sim_reset();sim_set_big_memory_limit(2u*1024u*1024u);uint8_t power[16]={0};
+ power[4]=0x0a;power[5]=0x50;power[8]=6;power[9]=0x40;
+ sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power,sizeof power);sim_add_backbone_expanders();firmware_start();
+ uint8_t node;if(can_bridge_node_id(&node)||can_bridge_subscribe(7509,12,presence))return 1;
+ if(internal_bus_declare(0x200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_FLOW,10,0,NULL)
+     ||internal_bus_set_sharing(0x200,TOPIC_ROLE_PUBLISHED,7))return 5;
+ uint8_t remote=node==1?2:1,subscriber;
+ if(can_bridge_bind_source(3,remote)
+     ||internal_bus_declare(0x201,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_CAN,100,0,NULL)
+     ||internal_bus_set_sharing(0x201,TOPIC_ROLE_RECEIVED,8)||internal_bus_set_received(0x201,3)||can_bridge_listen(8,0x201)
+     ||internal_bus_add_subscriber(12,SUBSCRIBER_SYSTEM_ACTION,record_sample,&subscriber)||internal_bus_subscribe(0x201,subscriber,NULL))return 7;
+ /* Let the actual protocol and3.2s boot TX guard settle before measuring ten
+  * seconds. Keep the original steady-state counters/rate assertions below. */
+ uint64_t warm=hal_time_us(),warm_hb=warm;
+ while(hal_time_us()-warm<3400000){
+  uint64_t now=hal_time_us();peer_clock(remote,now);
+  if(now>=warm_hb){peer_heartbeat(remote,now);warm_hb=now+1000000;}
+  if(sim_watchdog_fired()||sim_restart_requested())return 14;delay(1);
+ }
+ delay(25);CanFrame discard;while(sim_can_take(&discard)){}
+ atomic_store(&heard,0);atomic_store(&received_samples,0);
+ uint32_t sample=0,previous=0;unsigned shared=0;uint16_t previous_ms=0;
+ unsigned sent=0,heartbeats=0;uint64_t start=hal_time_us(),next=start;
+ while(hal_time_us()-start<10100000) {
+  uint64_t now=hal_time_us();
+  if(now>=next&&sent<10) {
+   peer_heartbeat(remote,now);sent++;next+=1000000;
+  }
+  peer_clock(remote,now);
+  internal_bus_publish(0x200,OWNER_FLOW,(uint8_t *)&sample,4);
+  CanFrame incoming={.id=(3u<<26)|(3u<<21)|(1008u<<8)|remote,.len=8,.timestamp_us=now};
+  memcpy(incoming.data,&sample,4);incoming.data[4]=QUALITY_GOOD;incoming.data[5]=(uint8_t)((now+PEER_EPOCH_US)/1000);incoming.data[6]=(uint8_t)((now+PEER_EPOCH_US)/1000>>8);
+  incoming.data[7]=(uint8_t)(0xe0|(sample&31));sim_can_inject(&incoming);sample++;
+  CanFrame frame;
+  while(sim_can_take(&frame))if(((frame.id>>8)&8191)==7509&&(frame.id&127)==node) {
+   if(frame.len!=8||!(frame.data[7]&0xc0))return 2;heartbeats++;
+  } else if(((frame.id>>8)&8191)==1008)return 8;
+  else if(((frame.id>>8)&8191)==1007&&(frame.id&127)==node) {
+   uint32_t value;memcpy(&value,frame.data,4);uint16_t time=(uint16_t)(frame.data[5]|((uint16_t)frame.data[6]<<8));
+   if(frame.len!=8||(frame.id>>26)!=3||frame.data[4]!=QUALITY_GOOD
+       ||(shared&&(value<=previous||(uint16_t)(time-previous_ms)<10)))return 6;
+   previous=value;previous_ms=time;shared++;
+  }
+  if(sim_watchdog_fired()||sim_restart_requested())return 3;
+  delay(1);
+ }
+ unsigned received=atomic_load(&heard);delay(25);unsigned inputs=atomic_load(&received_samples);
+ if(inputs<5000)return 9;
+ while(hal_time_us()-start<12200000) {
+  CanFrame discard;while(sim_can_take(&discard)){}
+  if(sim_watchdog_fired()||sim_restart_requested())return 10;delay(1);
+ }
+ uint8_t bytes[8],len;uint64_t time;Quality quality;
+ if(internal_bus_read(0x201,bytes,&len,&time,&quality)||quality!=QUALITY_UNREACHABLE||atomic_load(&received_samples)!=inputs)return 11;
+ uint64_t now=hal_time_us();uint8_t wrong=remote==1?3:1;
+ CanFrame incoming={.id=(3u<<26)|(3u<<21)|(1008u<<8)|wrong,.len=8,.timestamp_us=now};incoming.data[0]=99;incoming.data[7]=0xe0;
+ sim_can_inject(&incoming);delay(20);if(atomic_load(&received_samples)!=inputs)return 12;
+ peer_heartbeat(remote,now);
+ uint64_t resume=hal_time_us();
+ while(hal_time_us()-resume<600000){peer_clock(remote,hal_time_us());if(sim_watchdog_fired()||sim_restart_requested())return 15;delay(1);}
+ now=hal_time_us();
+ incoming.timestamp_us=now;incoming.id=(3u<<26)|(3u<<21)|(1008u<<8)|remote;incoming.data[0]=42;incoming.data[5]=(uint8_t)((now+PEER_EPOCH_US)/1000);incoming.data[6]=(uint8_t)((now+PEER_EPOCH_US)/1000>>8);sim_can_inject(&incoming);
+ uint64_t deadline=hal_time_us()+1000000;
+ do {delay(1);internal_bus_read(0x201,bytes,&len,&time,&quality);}while(quality!=QUALITY_GOOD&&hal_time_us()<deadline);
+ if(quality!=QUALITY_GOOD||bytes[0]!=42||atomic_load(&received_samples)!=inputs+1)return 13;
+ printf("CAN native teardown begin: peer=%u, own=%u, shared=%u, inputs=%u\n",received,heartbeats,shared,inputs);fflush(stdout);
+ sim_reset();
+ if(received!=10||heartbeats<10||heartbeats>12||shared<750||shared>1010)return 4;
+ printf("CAN context observed %u peer heartbeats and sent %u over ten seconds with live watchdog\n",received,heartbeats);printf("Forwarded %u shared values and received %u samples; silence changed quality without inventing samples and heartbeat recovery restored delivery\n",shared,inputs);return 0;
+}

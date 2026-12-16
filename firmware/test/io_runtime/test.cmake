@@ -1,0 +1,11 @@
+target_link_libraries(test_io_runtime PRIVATE interpreter scheduler io_access)
+sbb_test_program(io_runtime test/programs/bus_services.sbs)
+
+if(SBB_SIM_THREADS)
+  sbb_test_program(io_runtime test/programs/bus_threads.sbs)
+  add_executable(test_io_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_io_threads PRIVATE interpreter scheduler io_access platform_sim)
+  target_include_directories(test_io_threads PRIVATE ${CMAKE_BINARY_DIR}/test/programs)
+  add_dependencies(test_io_threads program_io_runtime_bus_threads)
+  add_test(NAME io_threads COMMAND test_io_threads)
+endif()

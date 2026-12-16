@@ -1,0 +1,163 @@
+/** HLT-01: cross-core timestamp snapshots, sticky faults and bounded cleanup.
+ * No NVS writes on a crash path. SYS-03 consumes the reset capsule at boot.
+ */
+#include <string.h>
+#include <stdatomic.h>
+#include "health_supervisor.h"
+#include "resources_private.h"
+#include "hal_platform_services.h"
+#include "hal_system.h"
+#include "hal_storage.h"
+#include "retained_layout.h"
+#include "diagnostics.h"
+#include "crc32.h"
+#include "system_tables.h"
+#include "error_codes.h"
+#define RESET_MAGIC 0x31525348u /* HSR1 */
+#define CLEANUP_US 500000u
+static struct {
+    HalLock *lock;
+    struct {uint8_t registered;uint64_t last,max;} parts[PART_COUNT];
+    HealthCleanup begin,poll;
+    uint8_t armed,state;
+    uint64_t deadline;
+    HealthResetCause fault;
+} health;
+static void put(uint8_t *bytes,uint64_t value,unsigned n) {for(unsigned i=0;i<n;++i)bytes[i]=(uint8_t)(value>>(8*i));}
+static uint64_t get(const uint8_t *bytes,unsigned n) {uint64_t value=0;for(unsigned i=0;i<n;++i)value|=(uint64_t)bytes[i]<<(8*i);return value;}
+/* Caller owns health.lock, or startup has not created any context yet. */
+static ErrorCode record(void)
+{
+    uint8_t *zone;uint32_t size;ErrorCode err=hal_retained(&zone,&size);
+    if(err!=ERR_OK)return err;
+    if(size<RETAINED_RESET_OFFSET+RETAINED_RESET_BYTES)return SYS_OUT_OF_MEMORY;
+    uint8_t bytes[RETAINED_RESET_BYTES]={0};bytes[4]=1;bytes[5]=(uint8_t)health.fault.part;bytes[6]=health.fault.isolated;
+    put(bytes+8,health.fault.cause,2);put(bytes+10,health.fault.cleanup_error,2);put(bytes+12,health.fault.time_us,8);
+    put(bytes+28,crc32_update(0,bytes+4,24),4);
+    zone+=RETAINED_RESET_OFFSET;memset(zone,0,4);atomic_thread_fence(memory_order_release);
+    memcpy(zone+4,bytes+4,sizeof bytes-4);atomic_thread_fence(memory_order_release);put(zone,RESET_MAGIC,4);
+    return ERR_OK;
+}
+ErrorCode health_supervisor_peek_reset(HealthResetCause *cause)
+{
+    if(!cause)return SYS_INVALID_VALUE;
+    uint8_t *zone;uint32_t size;ErrorCode err=hal_retained(&zone,&size);if(err!=ERR_OK)return err;
+    if(size<RETAINED_RESET_OFFSET+RETAINED_RESET_BYTES)return SYS_OUT_OF_MEMORY;
+    uint8_t bytes[RETAINED_RESET_BYTES];memcpy(bytes,zone+RETAINED_RESET_OFFSET,sizeof bytes);
+    if(get(bytes,4)!=RESET_MAGIC || bytes[4]!=1 || bytes[5]>=PART_COUNT || bytes[6]>1 ||
+       get(bytes+28,4)!=crc32_update(0,bytes+4,24))return HAL_EMPTY;
+    *cause=(HealthResetCause){.cause=(ErrorCode)get(bytes+8,2),.cleanup_error=(ErrorCode)get(bytes+10,2),
+        .part=(PartId)bytes[5],.isolated=bytes[6],.time_us=get(bytes+12,8)};
+    return ERR_OK;
+}
+ErrorCode health_supervisor_clear_reset(void)
+{
+    uint8_t *zone;uint32_t size;ErrorCode err=hal_retained(&zone,&size);if(err!=ERR_OK)return err;
+    if(size<RETAINED_RESET_OFFSET+RETAINED_RESET_BYTES)return SYS_OUT_OF_MEMORY;
+    memset(zone+RETAINED_RESET_OFFSET,0,4);return ERR_OK;
+}
+ErrorCode health_supervisor_clear_retained(void)
+{
+    if(health.lock)hal_lock(health.lock);
+    ErrorCode err=health.state?SYS_WATCHDOG:ERR_OK;
+    if(err==ERR_OK)err=diagnostics_retained_clear();
+    if(health.lock)hal_unlock(health.lock);
+    return err;
+}
+ErrorCode health_supervisor_init(void)
+{
+    memset(&health,0,sizeof health);ErrorCode err=hal_lock_create(&health.lock);
+    if(err==ERR_OK)err=health_resources_init();
+    return err;
+}
+ErrorCode health_supervisor_register(PartId part,uint32_t max_ms)
+{
+    if((unsigned)part>=PART_COUNT || !max_ms || !health.lock)return SYS_INVALID_VALUE;
+    hal_lock(health.lock);ErrorCode err=health.armed || health.state?PRG_STATE_NOT_ALLOWED:health.parts[part].registered?SYS_INVALID_VALUE:ERR_OK;
+    if(err==ERR_OK) {health.parts[part].registered=1;health.parts[part].max=(uint64_t)max_ms*1000;health.parts[part].last=hal_time_us();}
+    hal_unlock(health.lock);return err;
+}
+void health_supervisor_heartbeat(PartId part)
+{
+    if((unsigned)part>=PART_COUNT || !health.lock)return;
+    hal_lock(health.lock);
+    if(health.parts[part].registered) {uint64_t now=hal_time_us();if(now>=health.parts[part].last)health.parts[part].last=now;}
+    hal_unlock(health.lock);
+}
+ErrorCode health_supervisor_set_cleanup(HealthCleanup begin,HealthCleanup poll)
+{
+    if(!begin || !poll || !health.lock)return SYS_INVALID_VALUE;
+    hal_lock(health.lock);ErrorCode err=health.armed || health.state?PRG_STATE_NOT_ALLOWED:ERR_OK;
+    if(err==ERR_OK) {health.begin=begin;health.poll=poll;}
+    hal_unlock(health.lock);return err;
+}
+static ErrorCode restart(void)
+{
+    hal_lock(health.lock);ErrorCode cause=health.fault.cause;
+    if(health.state==2) {hal_unlock(health.lock);return cause;}
+    health.state=2;(void)record();hal_unlock(health.lock);
+    (void)hal_restart();return cause; /* failed restart is covered by the unfed hardware watchdog */
+}
+static ErrorCode progress(void)
+{
+    hal_lock(health.lock);HealthCleanup poll=health.poll;uint64_t deadline=health.deadline;ErrorCode cause=health.fault.cause;hal_unlock(health.lock);
+    ErrorCode result=poll?poll():HAL_NOT_SUPPORTED;
+    uint64_t now=hal_time_us();
+    if(result==HAL_BUSY && now<deadline)return cause;
+    hal_lock(health.lock);
+    if(health.state==2) {hal_unlock(health.lock);return cause;}
+    health.fault.isolated=result==ERR_OK;
+    health.fault.cleanup_error=result==HAL_BUSY?HAL_TIMEOUT:result;hal_unlock(health.lock);
+    return restart();
+}
+static ErrorCode trip(ErrorCode cause,PartId part)
+{
+    hal_lock(health.lock);
+    if(health.state) {ErrorCode prior=health.fault.cause;hal_unlock(health.lock);return prior;}
+    health.state=1;health.fault=(HealthResetCause){.cause=cause,.part=part,.time_us=hal_time_us()};
+    health.deadline=health.fault.time_us+CLEANUP_US;(void)record();hal_unlock(health.lock);
+    /* Output cut/enqueue happens before a logger lock that a failed part may hold. */
+    ErrorCode started=health.begin?health.begin():HAL_NOT_SUPPORTED;
+    (void)diagnostics_black_box_cause(cause,part);
+    diagnostics_log(LOG_ERROR,LOG_SOURCE_HEALTH_SUPERVISOR,cause,part,0);
+    if(started!=ERR_OK) {hal_lock(health.lock);health.fault.cleanup_error=started;hal_unlock(health.lock);return restart();}
+    return progress();
+}
+ErrorCode health_supervisor_round(void)
+{
+    if(!health.lock)return HAL_INVALID_PARAM;
+    hal_lock(health.lock);uint8_t state=health.state,armed=health.armed;ErrorCode prior=health.fault.cause;hal_unlock(health.lock);
+    if(state==2)return prior;
+    if(state==1)return progress();
+    if(!armed) {
+        ErrorCode err=hal_watchdog_start(1000);if(err!=ERR_OK)return trip(err,PART_SYSTEM);
+        hal_lock(health.lock);health.armed=1;hal_unlock(health.lock);
+    }
+    hal_lock(health.lock);uint64_t now=hal_time_us();PartId missing=PART_COUNT;
+    for(PartId part=PART_SAFETY;part<PART_COUNT;++part)if(health.parts[part].registered && now>=health.parts[part].last && now-health.parts[part].last>health.parts[part].max) {missing=part;break;}
+    hal_unlock(health.lock);
+    if(missing!=PART_COUNT)return trip(SYS_WATCHDOG,missing);
+    ErrorCode err=hal_watchdog_feed();return err==ERR_OK?health_resources_round():trip(err,PART_SYSTEM);
+}
+ErrorCode health_supervisor_force_restart(ErrorCode cause,PartId part)
+{
+    if(!cause || (unsigned)part>=PART_COUNT)return SYS_INVALID_VALUE;
+    (void)hal_safety_output_inhibit(); /* startup may not have cleanup hooks yet */
+    if(!health.lock) {
+        health.fault=(HealthResetCause){.cause=cause,.part=part,.time_us=hal_time_us(),.cleanup_error=HAL_NOT_SUPPORTED};
+        (void)record();(void)hal_safety_output_inhibit();(void)hal_restart();return cause;
+    }
+    (void)trip(cause,part);return restart();
+}
+
+uint8_t health_supervisor_is_stopping(void)
+{
+    if(!health.lock)return 0;
+    hal_lock(health.lock);uint8_t stopping=health.state!=0;hal_unlock(health.lock);return stopping;
+}
+
+uint8_t health_supervisor_started(void)
+{
+    if(!health.lock)return 0;
+    hal_lock(health.lock);uint8_t ready=health.armed&&!health.state;hal_unlock(health.lock);return ready;
+}

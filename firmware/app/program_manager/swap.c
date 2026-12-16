@@ -1,0 +1,306 @@
+/** Runtime-only program replacement and five-second trial. PRG-03..05. */
+#include <stdatomic.h>
+#include <string.h>
+#include "manager_private.h"
+#include "package_view.h"
+#include "crc32.h"
+#include "decisions.h"
+#include "diagnostics.h"
+#include "error_codes.h"
+#include "hal_storage.h"
+#include "internal_bus.h"
+#include "interpreter.h"
+#include "row_manager.h"
+#include "io_access.h"
+#include "device_registry.h"
+#include "meter.h"
+#include "generator.h"
+#include "system_tables.h"
+static uint8_t trial;
+static ErrorCode (*topics_ready)(void);
+void program_manager_set_topics_ready(ErrorCode (*ready)(void)) {topics_ready=ready;}
+static const uint8_t *attached_bytes;
+static uint32_t attached_size;
+void program_runtime_attached(const uint8_t **bytes,uint32_t *size)
+{*bytes=attached_bytes;*size=attached_size;}
+static uint64_t trial_start;
+static uint16_t trial_token;
+static uint8_t trial_slot, previous_slot, previous_stopped;
+static atomic_uint trial_state, trial_start_low;
+/* ROW-02: no unload/start/delete acknowledgment before physical isolation. */
+static RuntimeCommand pending_command;
+static uint8_t pending, replay;
+static uint16_t restore_token;
+static ErrorCode restore_reason;
+static uint8_t restore_old, restore_kind;
+/* PRG-03: publisher-context hook only touches atomics; no VM or swap here. */
+static void fault(uint8_t topic,const Event *event)
+{
+    (void)topic;(void)event;
+    if((uint32_t)((uint32_t)hal_time_us()-atomic_load(&trial_start_low))<D16_TRIAL_TIME_MS*1000u) {
+        unsigned active=1;atomic_compare_exchange_strong(&trial_state,&active,2);
+    }
+}
+/* PRG-03: all state transitions pass through the runtime-command boundary. */
+static void emit(uint8_t kind,uint16_t token,ErrorCode error,uint8_t slot,uint8_t old)
+{
+    ProgramEvent event={token,kind,slot,old,
+        (uint8_t)((kind==PM_FAILED||kind==PM_RESTORED)&&previous_stopped),error};
+    ErrorCode err=hal_queue_send(manager.events,&event);
+    if(err!=ERR_OK)diagnostics_log(LOG_ERROR,LOG_SOURCE_PROGRAM_MANAGER,err,kind,token);
+}
+/* PRG-03/04: system topics/actions survive; program bindings never do. */
+ErrorCode program_runtime_detach(void)
+{
+    ErrorCode err=row_manager_detach_status();
+    if(err==ERR_OK)err=io_access_quiescent();
+    if(err==ERR_OK)err=device_registry_quiescent();
+    if(err==ERR_OK)err=meter_quiescent();
+    if(err==ERR_OK)err=generator_quiescent();
+    if(err==ERR_OK)err=internal_bus_remove_user_topics();
+    if(err==ERR_OK) {err=interpreter_unload();attached_bytes=NULL;attached_size=0;
+        hal_lock(manager.lock);manager.attached=NULL;manager.attached_size=0;hal_unlock(manager.lock);}
+    if(err==ERR_OK)err=device_registry_detach();
+    /* interpreter_unload clears I/O declarations while retaining queue binding. */
+    scheduler_program_changed();
+    return err;
+}
+/* PRG-03: materialize package topic owners as context ids. Foreign writable
+ * topics belong to Flow; other foreign topics await CAN binding (CAN-03).
+ * Driver instances are materialized by DEV-01, not by this loader. */
+static ErrorCode declare_topic_entry(const uint8_t *t,uint8_t count)
+{
+    uint16_t chapter=pkg_u16(t+6);
+    OwnerId owner=chapter==UINT16_MAX&&(t[10]&TOPIC_FLAG_WRITABLE)?OWNER_FLOW:OWNER_CAN;
+    for(uint8_t pt=0;pt<count;++pt) {
+        ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+        if(ctx->chapter==chapter) {owner=OWNER_PROTOTHREAD(pt);break;}
+    }
+    uint8_t local;
+    return internal_bus_declare(pkg_u16(t),(TopicKind)t[2],(TopicFormat)t[3],pkg_u16(t+4),
+        owner,pkg_u16(t+8),t[10],&local);
+}
+static ErrorCode declare_topics(const uint8_t *bytes)
+{
+    const uint8_t *index=bytes+16+4*8,*topics=bytes+pkg_u32(index);
+    uint16_t n=pkg_u16(index+4);uint8_t count,devices;
+    interpreter_count(&count);device_registry_count(&devices);
+    /* DeviceEntry stores first local index + count: allocate each range as
+       a block, independently of the package's topic serialization order. */
+    for(unsigned d=0;d<devices;++d) {
+        DeviceEntry device;device_registry_entry((uint8_t)d,&device);
+        for(unsigned t=0;t<device.topic_count;++t) {
+            uint16_t network=(uint16_t)(device.first_topic_network+t);const uint8_t *entry=NULL;
+            for(unsigned k=0;k<n;++k)if(pkg_u16(topics+12*k)==network) {entry=topics+12*k;break;}
+            if(!entry)return BUS_UNKNOWN_TOPIC;
+            ErrorCode err=declare_topic_entry(entry,count);if(err!=ERR_OK)return err;
+        }
+    }
+    for(unsigned i=0;i<n;++i) {
+        const uint8_t *t=topics+12*i;uint16_t network=pkg_u16(t);uint8_t bound=0;
+        for(unsigned d=0;d<devices;++d) {
+            DeviceEntry device;device_registry_entry((uint8_t)d,&device);
+            if(network>=device.first_topic_network &&
+               network<(uint32_t)device.first_topic_network+device.topic_count) {bound=1;break;}
+        }
+        if(!bound) {ErrorCode err=declare_topic_entry(t,count);if(err!=ERR_OK)return err;}
+    }
+    return ERR_OK;
+}
+/* DEV-01: class ids are not interpreted here. Preflight every local chapter
+ * and total context count before adding any driver to the fresh interpreter. */
+static ErrorCode preflight_devices(void)
+{
+    uint8_t n,count;ErrorCode err=device_registry_count(&n);if(err!=ERR_OK)return err;
+    interpreter_count(&count);
+    for(unsigned i=0;i<n;++i) {
+        DeviceEntry e;device_registry_entry((uint8_t)i,&e);if(!e.local)continue;
+        uint16_t class_id;
+        if(e.instance!=DEVICE_NO_INSTANCE)return PRG_STATE_NOT_ALLOWED;
+        if(interpreter_driver_info(e.driver_chapter,&class_id)!=ERR_OK || class_id!=e.class_id)
+            return PRG_VERIFY_FAILED;
+        if(++count>MAX_PROTOTHREADS)return PRG_LIMITS;
+    }
+    return ERR_OK;
+}
+static ErrorCode attach_devices(const uint8_t *bytes)
+{
+    uint8_t n;ErrorCode err=device_registry_count(&n);if(err!=ERR_OK)return err;
+    const uint8_t *index=bytes+16+4*8,*topics=bytes+pkg_u32(index);
+    for(unsigned i=0;i<n;++i) {
+        DeviceEntry e;device_registry_entry((uint8_t)i,&e);if(!e.local)continue;
+        for(unsigned t=0;t<e.topic_count;++t) {
+            uint16_t network=(uint16_t)(e.first_topic_network+t);uint8_t owned=0;
+            for(unsigned k=0;k<pkg_u16(index+4);++k)
+                if(pkg_u16(topics+12*k)==network && pkg_u16(topics+12*k+6)==e.driver_chapter)owned=1;
+            if(!owned)return IO_NOT_DECLARED;
+            TopicInfo info;ErrorCode topic_err=internal_bus_info(network,&info);
+            if(topic_err!=ERR_OK)return topic_err;
+            if(info.owner!=OWNER_CAN)return BUS_NOT_OWNER;
+        }
+    }
+    err=device_registry_resolve_topics();if(err!=ERR_OK)return err;
+    for(unsigned i=0;i<n;++i) {
+        DeviceEntry e;device_registry_entry((uint8_t)i,&e);if(!e.local)continue;
+        uint8_t pt;err=interpreter_add_instance(e.driver_chapter,e.device_id,&pt);
+        if(err==ERR_OK)err=device_registry_set_instance(e.device_id,pt);
+        for(unsigned t=0;t<e.topic_count && err==ERR_OK;++t)
+            err=internal_bus_bind_owner((uint16_t)(e.first_topic_network+t),OWNER_CAN,OWNER_PROTOTHREAD(pt));
+        if(err!=ERR_OK)return err;
+    }
+    return device_registry_watch_topics();
+}
+/* DRV-01: startup-only local fixture; same verification and binding as slots.
+ * Call after registry initialization and before execution contexts start. */
+ErrorCode program_runtime_prepare(const uint8_t *bytes,uint32_t size)
+{
+    ErrorCode err=interpreter_load(bytes,size);
+    if(err==ERR_OK) {
+        const uint8_t *commands=bytes+16+6*8;
+        err=device_registry_load_commands(bytes+pkg_u32(commands),pkg_u16(commands+4));
+    }
+    if(err==ERR_OK)err=preflight_devices();
+    if(err==ERR_OK)err=declare_topics(bytes);
+    if(err==ERR_OK)err=attach_devices(bytes);
+    if(err==ERR_OK&&topics_ready)err=topics_ready();
+    if(err==ERR_OK){attached_bytes=bytes;attached_size=size;
+        hal_lock(manager.lock);manager.attached=bytes;manager.attached_size=size;hal_unlock(manager.lock);
+    }
+    return err;
+}
+ErrorCode program_manager_prepare_local(const uint8_t *bytes,uint32_t size)
+{
+    uint32_t position;ErrorCode err=program_manager_verify(bytes,size,&position);
+    return err==ERR_OK?program_runtime_prepare(bytes,size):err;
+}
+/* PRG-03/05: verification already ran in comm. CRC recheck guards storage
+ * corruption; flash erasure/write is forbidden while this slot executes. */
+static ErrorCode load_slot(uint8_t slot,uint8_t run)
+{
+    ErrorCode err=program_runtime_detach();
+    if(err!=ERR_OK||slot==255)return err;
+    const uint8_t *bytes;uint32_t size;
+    err=hal_storage_map((PartitionId)(PARTITION_PKG_0+slot),&bytes,&size);
+    if(err!=ERR_OK)return err;
+    uint32_t total=size>=16?pkg_u32(bytes+8):0;
+    if(total<80||total>size||memcmp(bytes,"SBBP",4)||crc32_update(0,bytes+16,total-16)!=pkg_u32(bytes+12))return PRG_INTEGRITY;
+    err=program_runtime_prepare(bytes,total);
+    if(err==ERR_OK) {
+        uint8_t count;(void)interpreter_count(&count);
+        if(count && run)err=scheduler_start_all();
+    }
+    if(err!=ERR_OK)(void)program_runtime_detach();
+    return err;
+}
+/* PRG-03: restore old slot or empty/Idle. Never leave failed new code running. */
+static void restore_now(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind)
+{
+    trial=0;atomic_store(&trial_state,0);
+    ErrorCode err=load_slot(old,1);
+    if(err!=ERR_OK){(void)program_runtime_detach();old=255;}
+    else if(previous_stopped&&old!=255)(void)scheduler_stop_all();
+    emit(kind,token,reason,255,old);
+}
+/* Stop VM turns now; runtime continues pumping row completions while waiting. */
+static void restore(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind)
+{
+    trial=0;atomic_store(&trial_state,0);
+    (void)scheduler_stop_all();(void)row_manager_detach_all();
+    restore_token=token;restore_reason=reason;restore_old=old;restore_kind=kind;pending=2;
+}
+/* PRG-03: callbacks are registered at startup before threads launch. */
+ErrorCode program_runtime_init(void)
+{
+    topics_ready=NULL;attached_bytes=NULL;attached_size=0;trial=0;pending=replay=0;atomic_store(&trial_state,0);atomic_store(&trial_start_low,0);
+    uint8_t sub;ErrorCode err=internal_bus_add_subscriber(LOG_SOURCE_PROGRAM_MANAGER,SUBSCRIBER_SYSTEM_ACTION,fault,&sub);
+    if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR,sub,NULL);
+    if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_SAFETY_FAULT,sub,NULL);
+    if(err==ERR_OK)scheduler_set_command_handler(program_runtime_command);
+    return err;
+}
+/* PRG-03/04: scheduler calls only between turns. Job fields are immutable
+ * while busy; a disconnected queued job is acknowledged without execution. */
+void program_runtime_command(const RuntimeCommand *command)
+{
+    if(command->kind==CMD_SET_ROWS){program_manual_command(command);return;}
+    (void)hal_lock(manager.lock);
+    uint8_t valid=manager.busy&&manager.token==command->arg;
+    uint8_t cancelled=manager.job_session!=manager.session&&!manager.boot;
+    uint8_t slot=manager.candidate,old=manager.active,ready=manager.ready,boot=manager.boot;
+    uint8_t was_stopped=manager.base_state==PACKAGE_STOPPED;
+    (void)hal_unlock(manager.lock);
+    if(!valid)return;
+    if(command->kind==CMD_ROLLBACK) {restore(command->arg,(ErrorCode)command->value,previous_slot,PM_RESTORED);return;}
+    if(cancelled&&!replay){emit(PM_CANCELLED,command->arg,PRG_STATE_NOT_ALLOWED,255,old);return;}
+    if(!replay && (command->kind == CMD_DELETE || command->kind == CMD_PACKAGE_STOP ||
+                    (command->kind == CMD_SWAP && ready))) {
+        (void)scheduler_stop_all();
+        (void)row_manager_detach_all();
+        pending_command=*command;pending=1;
+        return;
+    }
+    if(command->kind==CMD_DELETE) {
+        trial=0;atomic_store(&trial_state,0);
+        emit(PM_DETACHED,command->arg,program_runtime_detach(),255,old);return;
+    }
+    if(command->kind==CMD_PACKAGE_STOP) {
+        ErrorCode err=replay?ERR_OK:scheduler_stop_all();emit(PM_STOPPED,command->arg,err,old,old);return;
+    }
+    if(command->kind!=CMD_SWAP)return;
+    if(!ready) {
+        uint8_t count;(void)interpreter_count(&count);
+        ErrorCode err=count?scheduler_start_all():ERR_OK;
+        emit(err==ERR_OK?PM_STARTED:PM_STOPPED,command->arg,err,old,old);return;
+    }
+    atomic_store(&trial_state,0);previous_stopped=was_stopped || boot==PROGRAM_BOOT_STOPPED;
+    ErrorCode err=load_slot(slot,boot!=PROGRAM_BOOT_STOPPED);
+    if(err!=ERR_OK) {
+        if(boot==PROGRAM_BOOT_STOPPED) { (void)program_runtime_detach();emit(PM_FAILED,command->arg,err,255,old); }
+        else restore(command->arg,err,old,PM_FAILED);
+        return;
+    }
+    if(boot){emit(boot==PROGRAM_BOOT_STOPPED?PM_STOPPED:PM_STARTED,command->arg,ERR_OK,slot,old);return;}
+    trial_slot=slot;previous_slot=old;trial_token=command->arg;trial_start=hal_time_us();trial=1;
+    atomic_store(&trial_start_low,(uint32_t)trial_start);atomic_store(&trial_state,1);
+}
+/* PRG-03: called after the scheduler, so a trap from this turn is observed
+ * before a success event. Timer/fault CAS linearizes trial completion. */
+ErrorCode program_manager_runtime_round(void)
+{
+    program_manual_round();
+    program_reconfigure_round();
+    if(pending) {
+        ErrorCode isolated=row_manager_detach_status();
+        if(io_access_quiescent()!=ERR_OK || device_registry_quiescent()!=ERR_OK || meter_quiescent()!=ERR_OK || generator_quiescent()!=ERR_OK)isolated=HAL_BUSY;
+        if(isolated != HAL_BUSY) {
+            uint8_t action=pending;pending=0;
+            if(isolated != ERR_OK) {
+                /* Keep both flash slots intact and all VM turns stopped. */
+                (void)internal_bus_remove_user_topics();(void)interpreter_unload();scheduler_program_changed();
+                uint8_t old=255;
+                hal_lock(manager.lock);if(action==1 && manager.boot==PROGRAM_BOOT_STOPPED) {old=manager.active;previous_stopped=1;}hal_unlock(manager.lock);
+                emit(PM_FAILED,action == 1 ? pending_command.arg : restore_token,isolated,255,old);
+            } else if(action == 2)restore_now(restore_token,restore_reason,restore_old,restore_kind);
+            else { replay=1;program_runtime_command(&pending_command);replay=0; }
+        }
+    }
+    if(trial) {
+        unsigned state=atomic_load(&trial_state);
+        if(state==2)restore(trial_token,PRG_TRIAL_FAILED,previous_slot,PM_FAILED);
+        else if(hal_time_us()-trial_start>=(uint64_t)D16_TRIAL_TIME_MS*1000u) {
+            unsigned active=1;
+            if(atomic_compare_exchange_strong(&trial_state,&active,0)) {
+                trial=0;emit(PM_TRIAL_OK,trial_token,ERR_OK,trial_slot,previous_slot);
+            } else if(active==2)restore(trial_token,PRG_TRIAL_FAILED,previous_slot,PM_FAILED);
+        }
+    }
+    uint8_t count,n=0,running[16];uint32_t slowest=0;
+    (void)interpreter_count(&count);
+    for(uint8_t pt=0;pt<count;pt++) {
+        ProtothreadContext *ctx;(void)interpreter_context(pt,&ctx);
+        if(ctx->state!=PT_DONE&&ctx->state!=PT_ERROR&&n<16)running[n++]=pt;
+        if(ctx->turn_us_max>slowest)slowest=ctx->turn_us_max;
+    }
+    (void)hal_lock(manager.lock);manager.loaded=count!=0;manager.executing=count!=0 && scheduler_execution_enabled();manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;(void)hal_unlock(manager.lock);
+    return ERR_OK;
+}

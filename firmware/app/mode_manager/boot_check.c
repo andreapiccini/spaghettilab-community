@@ -1,0 +1,79 @@
+/** SYS-02: no application context exists yet. The HAL worker still owns its
+ * jobs. All borrowed storage persists even when a deadline expires. */
+#include <string.h>
+#include "mode_manager_private.h"
+#include "hal_platform_services.h"
+#include "hal_bus.h"
+#include "hal_rows.h"
+#include "hal_pin.h"
+#include "hal_analog.h"
+#include "hal_system.h"
+#include "settings.h"
+#include "error_codes.h"
+#include "system_tables.h"
+#define CHECK_TIMEOUT_US 100000u
+static struct {
+    HalQueue *queue;
+    uint8_t reg,rx[2],abandoned;
+    GateState gates;
+    uint16_t operation;
+} probe;
+ErrorCode mode_manager_hardware_init(void)
+{
+    memset(&probe,0,sizeof probe);
+    return hal_queue_create(1,sizeof(HalCompletion),&probe.queue);
+}
+static Completion completion(void)
+{
+    ++probe.operation;
+    return (Completion){probe.queue,(uint16_t)(0x8000u|(LOG_SOURCE_MODE_MANAGER<<8)|probe.operation)};
+}
+static ErrorCode wait(Completion done,uint8_t expected_length)
+{
+    HalCompletion event;ErrorCode err=hal_queue_wait_startup(done.queue,&event,CHECK_TIMEOUT_US);
+    if(err!=ERR_OK) {probe.abandoned=1;return err;}
+    if(event.operation_id!=done.operation_id) {probe.abandoned=1;return HAL_IO;}
+    if(event.status!=ERR_OK)return event.status;
+    return expected_length && event.length!=expected_length?HAL_IO:ERR_OK;
+}
+ErrorCode mode_manager_hardware_check(uint8_t *failed_address)
+{
+    if(!failed_address || !probe.queue || probe.abandoned)return HAL_INVALID_PARAM;
+    *failed_address=0;
+    ErrorCode err=hal_signal_write(SIGNAL_VPORT_EN,0);
+    if(err==ERR_OK)err=hal_analog_write(SIGNAL_GEN_PWM,0);
+    for(RowId row=0;err==ERR_OK && row<16;++row)err=hal_pin_mode(row,PIN_INPUT);
+    if(err!=ERR_OK)return err;
+    const uint8_t addresses[]={0x40,0x20,0x21,0x22};
+    for(unsigned i=0;i<sizeof addresses;++i) {
+        *failed_address=addresses[i];Completion done=completion();
+        probe.reg=0;memset(probe.rx,0,sizeof probe.rx);
+        err=hal_bus_transfer(BUS_I2C_INTERNAL,addresses[i],&probe.reg,1,probe.rx,1,done);
+        if(err==ERR_OK)err=wait(done,1);
+        if(err!=ERR_OK)return err;
+    }
+    /* INA226 bus voltage is valid without the current calibration register.
+     * VPORT is inhibited: zero is allowed; above the largest supported rail
+     * (5 V + the existing 5% tolerance) is a startup fault. Apply saved factory
+     * voltage gain, without performing a new calibration. */
+    *failed_address=0x40;probe.reg=2;Completion voltage_done=completion();
+    err=hal_bus_transfer(BUS_I2C_INTERNAL,0x40,&probe.reg,1,probe.rx,2,voltage_done);
+    if(err==ERR_OK)err=wait(voltage_done,2);
+    if(err!=ERR_OK)return err;
+    uint8_t bytes[4];uint16_t size;float gain;
+    err=settings_read(SETTING_CAL_VOLTAGE_GAIN,bytes,sizeof bytes,&size);if(err!=ERR_OK)return err;
+    memcpy(&gain,bytes,sizeof gain);
+    uint16_t raw=(uint16_t)(((uint16_t)probe.rx[0]<<8)|probe.rx[1]);
+    if((float)raw*1.25f*gain>5250.0f)return PWR_READING_FAILED;
+    /* Clear expander latches/matrix before declaring isolation verified. */
+    for(RowId row=0;row<16;++row) {
+        *failed_address=row<8?0x20:0x22;Completion done=completion();
+        err=hal_row_set_gates(row,GATES_HIZ,done);if(err==ERR_OK)err=wait(done,0);if(err!=ERR_OK)return err;
+        *failed_address=0x21;done=completion();
+        err=hal_matrix_connect(row,7,0,done);if(err==ERR_OK)err=wait(done,0);if(err!=ERR_OK)return err;
+        *failed_address=row<8?0x20:0x22;done=completion();probe.gates=GATES_VCC;
+        err=hal_row_read_gates(row,&probe.gates,done);if(err==ERR_OK)err=wait(done,0);if(err!=ERR_OK)return err;
+        if(probe.gates!=GATES_HIZ)return ROW_CHANGE_FAILED;
+    }
+    *failed_address=0;return ERR_OK;
+}

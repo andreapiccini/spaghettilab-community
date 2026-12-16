@@ -1,7 +1,0 @@
-tests:
-  spaghetti.factory_reset:
-    platform_allow:
-      - native_sim/native/64
-    tags:
-      - spaghetti
-      - factory_reset

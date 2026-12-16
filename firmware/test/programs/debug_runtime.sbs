@@ -1,0 +1,26 @@
+; DBG-01: two live publishers; a breakpoint must stop only its own PT.
+.topic first 0x0100 value int none main 0
+.topic second 0x0101 value int none worker 0
+.chapter main protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 first
+    SWAP
+    SYSCALL publish
+    JMP again
+.chapter worker protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 second
+    SWAP
+    SYSCALL publish
+    YIELD
+    JMP again

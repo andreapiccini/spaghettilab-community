@@ -1,0 +1,35 @@
+; MEAS-01: input measurement, operational status and declaration traps.
+.topic measured 0x0200 value real V reader 0
+.resource row 2 input reader
+.resource row 3 output wrong_mode
+.resource row 5 input unavailable
+.chapter reader protothread autostart
+    PUSH_I8 2
+    SYSCALL measure_voltage
+    STORE_L 0
+    STORE_L 1
+    LOAD_L 0
+    JNZ done
+    PUSH_I32 measured
+    LOAD_L 1
+    SYSCALL publish
+done:
+    PUSH_I8 2
+    SYSCALL measure_level
+    STORE_L 2
+    STORE_L 3
+    HALT
+.chapter wrong_mode protothread autostart
+    PUSH_I8 3
+    SYSCALL measure_voltage
+    HALT
+.chapter intruder protothread autostart
+    PUSH_I8 2
+    SYSCALL measure_level
+    HALT
+.chapter unavailable protothread autostart
+    PUSH_I8 5
+    SYSCALL measure_voltage
+    STORE_L 0
+    STORE_L 1
+    HALT

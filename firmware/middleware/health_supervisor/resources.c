@@ -1,0 +1,71 @@
+/** HLT-02: one-second heap/load samples, independent of liveness faults. */
+#include <string.h>
+#include "resources_private.h"
+#include "hal_system.h"
+#include "hal_platform_services.h"
+#include "internal_bus.h"
+#include "diagnostics.h"
+#include "system_tables.h"
+#include "decisions.h"
+#include "error_codes.h"
+static uint32_t capacity[2];
+static uint64_t checked_at;
+static uint8_t announced[2],logged[2];
+static ErrorCode last_sample_error;
+static float used(uint32_t available,uint32_t total)
+{
+    if(!total || available>=total)return 0;
+    return (float)((uint64_t)(total-available)*100u)/(float)total;
+}
+ErrorCode health_resources_init(void)
+{
+    checked_at=hal_time_us();memset(announced,0,sizeof announced);memset(logged,0,sizeof logged);last_sample_error=ERR_OK;
+    ErrorCode err=hal_memory_total(&capacity[0],&capacity[1]);
+    if(err==ERR_OK && !capacity[0])err=HAL_IO;
+    if(err==ERR_OK) {uint8_t initial;err=hal_cpu_load(&initial);}
+    return err;
+}
+static uint8_t tier(float percent)
+{
+    return percent>D59_HEALTH_ERROR_PCT?2:percent>D59_HEALTH_WARNING_PCT?1:0;
+}
+static ErrorCode report(unsigned resource,float percent,unsigned pool)
+{
+    uint8_t level=tier(percent);
+    uint16_t code=resource?LOG_MSG_CPU_PRESSURE:level==2?SYS_OUT_OF_MEMORY:LOG_MSG_MEMORY_PRESSURE;
+    int32_t value=(int32_t)percent;if(percent>(float)value)++value;
+    if(level!=logged[resource]) {
+        diagnostics_log(level==2?LOG_ERROR:level==1?LOG_WARNING:LOG_INFO,
+            LOG_SOURCE_HEALTH_SUPERVISOR,code,value,(int32_t)pool);
+        logged[resource]=level;
+    }
+    if(level==announced[resource])return ERR_OK;
+    /* Published contract: little-endian code u16, percentage i32; exactly 6 B.
+     * Recovery uses the pressure-message id and a value <=80. */
+    uint8_t event[6]={(uint8_t)code,(uint8_t)(code>>8)};
+    for(unsigned i=0;i<4;++i)event[2+i]=(uint8_t)((uint32_t)value>>(8*i));
+    ErrorCode err=internal_bus_publish(TOPIC_HEALTH_WARNING,LOG_SOURCE_HEALTH_SUPERVISOR,event,sizeof event);
+    if(err==ERR_OK)announced[resource]=level;
+    return err;
+}
+ErrorCode health_resources_round(void)
+{
+    uint64_t now=hal_time_us();if(now-checked_at<1000000)return ERR_OK;checked_at=now;
+    uint32_t available[2];uint8_t cpu;
+    ErrorCode err=hal_memory_free(&available[0],&available[1]);
+    if(err==ERR_OK)err=hal_cpu_load(&cpu);
+    if(err!=ERR_OK) {
+        if(err!=last_sample_error)diagnostics_log(LOG_WARNING,LOG_SOURCE_HEALTH_SUPERVISOR,err,0,0);
+        last_sample_error=err;return err;
+    }
+    last_sample_error=ERR_OK;
+    float a=used(available[0],capacity[0]),b=used(available[1],capacity[1]);
+    unsigned pool=b>a;float memory=pool?b:a,load=cpu>100?100:(float)cpu;
+    /* The worst heap controls the memory signal; spare PSRAM cannot conceal
+     * exhausted internal memory needed by DMA, task stacks and the SDK. */
+    ErrorCode result=internal_bus_publish(TOPIC_MEMORY_USED,LOG_SOURCE_HEALTH_SUPERVISOR,(const uint8_t *)&memory,sizeof memory);
+    err=internal_bus_publish(TOPIC_CPU_LOAD,LOG_SOURCE_HEALTH_SUPERVISOR,(const uint8_t *)&load,sizeof load);if(result==ERR_OK)result=err;
+    err=report(0,memory,pool);if(result==ERR_OK)result=err;
+    err=report(1,load,0);if(result==ERR_OK)result=err;
+    return memory>D59_HEALTH_ERROR_PCT?SYS_OUT_OF_MEMORY:result;
+}

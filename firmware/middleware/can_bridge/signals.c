@@ -1,0 +1,101 @@
+/** CAN-02: publisher callbacks only enqueue immutable, generation-tagged samples. */
+#include <string.h>
+#include "can_private.h"
+#include "internal_bus.h"
+#include "hal_platform_services.h"
+#include "diagnostics.h"
+#include "system_tables.h"
+#include "error_codes.h"
+#include "spaghetti/Value_1_0.h"
+#include "spaghetti/Event_1_0.h"
+#define SIGNAL_QUEUE 32u
+typedef struct {uint64_t publication,time;uint32_t epoch,version;uint8_t sent;} Rate;
+typedef struct {Topic topic;uint64_t publication;uint32_t epoch,version;uint8_t used,priority;} Pending;
+typedef struct {
+ HalLock *lock;Rate rates[INTERNAL_BUS_TOPICS];Pending queue[SIGNAL_QUEUE];
+ uint32_t dropped,seen_epoch,seen_mapping;uint64_t last_report;uint8_t reported;
+} SignalState;
+static SignalState *signals_state;
+#define signals (*signals_state)
+static uint8_t priority(const Topic *topic)
+{return topic->kind==TOPIC_KIND_EVENT||topic->format==TOPIC_FORMAT_BYTES?2:topic->period_ms<=100?3:4;}
+static void forward(uint8_t local,const Topic *topic,const PublishObservation *observation)
+{
+ if(!signals_state||!signals.lock||!observation->sharing_version)return;
+ hal_lock(signals.lock);Rate *rate=&signals.rates[local];
+ /* Publication serials survive mapping/program changes. Reject a delayed old
+  * callback before it can reset a newer lifetime's rate limiter. */
+ if(observation->publication<=rate->publication){hal_unlock(signals.lock);return;}
+ if(rate->epoch!=observation->program_epoch||rate->version!=observation->sharing_version)
+  *rate=(Rate){.epoch=observation->program_epoch,.version=observation->sharing_version};
+ rate->publication=observation->publication;
+ if(rate->sent&&(topic->timestamp_us<rate->time||topic->timestamp_us-rate->time<10000)){hal_unlock(signals.lock);return;}
+ uint8_t level=priority(topic);unsigned slot=0;
+ while(slot<SIGNAL_QUEUE&&signals.queue[slot].used)slot++;
+ if(slot==SIGNAL_QUEUE) {
+  unsigned victim=SIGNAL_QUEUE;uint8_t worst=level;
+  for(unsigned i=0;i<SIGNAL_QUEUE;i++)if(signals.queue[i].priority>worst){victim=i;worst=signals.queue[i].priority;}
+  if(signals.dropped<UINT32_MAX)signals.dropped++;
+  if(victim==SIGNAL_QUEUE){hal_unlock(signals.lock);return;}
+  slot=victim;
+ }
+ signals.queue[slot]=(Pending){.topic=*topic,.publication=observation->publication,.epoch=observation->program_epoch,
+     .version=observation->sharing_version,.used=1,.priority=level};
+ rate->time=topic->timestamp_us;rate->sent=1;hal_unlock(signals.lock);
+}
+ErrorCode can_signals_init(void)
+{
+ signals_state=NULL;ErrorCode err=hal_big_alloc(sizeof *signals_state,(void **)&signals_state);
+ if(err!=ERR_OK)return err;
+ memset(signals_state,0,sizeof *signals_state);err=hal_lock_create(&signals.lock);
+ if(err==ERR_OK)err=internal_bus_sharing_generation(&signals.seen_epoch,&signals.seen_mapping);
+ if(err==ERR_OK)err=internal_bus_set_remote_observer(forward);
+ return err;
+}
+static uint8_t take(Pending *out)
+{
+ hal_lock(signals.lock);unsigned slot=SIGNAL_QUEUE;
+ for(unsigned i=0;i<SIGNAL_QUEUE;i++)if(signals.queue[i].used&&(slot==SIGNAL_QUEUE
+     ||signals.queue[i].priority<signals.queue[slot].priority
+     ||(signals.queue[i].priority==signals.queue[slot].priority&&signals.queue[i].publication<signals.queue[slot].publication)))slot=i;
+ if(slot<SIGNAL_QUEUE){*out=signals.queue[slot];signals.queue[slot].used=0;}
+ hal_unlock(signals.lock);return slot<SIGNAL_QUEUE;
+}
+void can_signals_round(void)
+{
+ if(!signals_state||!signals.lock)return;
+ uint32_t epoch,mapping;
+ if(internal_bus_sharing_generation(&epoch,&mapping)==ERR_OK&&(epoch!=signals.seen_epoch||mapping!=signals.seen_mapping)) {
+  hal_lock(bridge.lock);can_purge_signals_locked();hal_unlock(bridge.lock);
+  signals.seen_epoch=epoch;signals.seen_mapping=mapping;
+ }
+ uint64_t common_now;
+ /* Retain bounded pending observations until a network epoch is available. */
+ if(!can_clock_network_ready()||can_bridge_common_time(hal_time_us(),&common_now)!=ERR_OK)return;
+ for(unsigned budget=0;budget<8;budget++) {
+  Pending item;if(!take(&item))break;Topic current;uint32_t current_epoch,version;
+  if(internal_bus_sharing_state(item.topic.network,&current,&current_epoch,&version)!=ERR_OK
+     ||current_epoch!=item.epoch||version!=item.version||current.role!=TOPIC_ROLE_PUBLISHED||current.can_channel!=item.topic.can_channel)continue;
+  uint16_t wire_time;uint64_t deadline;uint8_t clock_fresh;
+  if(can_clock_network_stamp(item.topic.timestamp_us,&wire_time,&deadline,&clock_fresh)!=ERR_OK){
+   hal_lock(signals.lock);if(signals.dropped<UINT32_MAX)signals.dropped++;hal_unlock(signals.lock);continue;
+  }
+  uint8_t data[11];size_t size=sizeof data;int8_t serialized;
+  if(item.topic.kind==TOPIC_KIND_EVENT||item.topic.format==TOPIC_FORMAT_BYTES) {
+   spaghetti_Event_1_0 event={.data={.count=item.topic.value_len},.time_ms=wire_time};
+   memcpy(event.data.elements,item.topic.value,item.topic.value_len);serialized=spaghetti_Event_1_0_serialize_(&event,data,&size);
+  } else {
+   uint32_t bits;memcpy(&bits,item.topic.value,4);
+   spaghetti_Value_1_0 value={.value=bits,.quality=item.topic.quality==QUALITY_GOOD&&!clock_fresh?QUALITY_STALE:item.topic.quality,.time_ms=wire_time};
+   serialized=spaghetti_Value_1_0_serialize_(&value,data,&size);
+  }
+  ErrorCode err=serialized<0?SYS_INVALID_VALUE:can_publish_until((uint16_t)(1000+item.topic.can_channel),item.priority,data,(uint16_t)size,deadline);
+  if(err!=ERR_OK){hal_lock(signals.lock);if(signals.dropped<UINT32_MAX)signals.dropped++;hal_unlock(signals.lock);}
+ }
+ uint64_t now=hal_time_us();uint32_t dropped=0;hal_lock(signals.lock);
+ if(signals.dropped&&(!signals.reported||now-signals.last_report>=1000000)) {
+  dropped=signals.dropped;signals.dropped=0;signals.reported=1;signals.last_report=now;
+ }
+ hal_unlock(signals.lock);
+ if(dropped)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,CAN_QUEUE_FULL,dropped>INT32_MAX?INT32_MAX:(int32_t)dropped,0);
+}

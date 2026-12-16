@@ -1,0 +1,1 @@
+target_link_libraries(test_resources PRIVATE health_supervisor)

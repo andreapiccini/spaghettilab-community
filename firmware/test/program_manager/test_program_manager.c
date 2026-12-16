@@ -1,0 +1,796 @@
+/** PRG-01..05: full Flow->flash->runtime->NVS lifecycle on simulated hardware. */
+#include <string.h>
+#include "unity.h"
+#include "test_support.h"
+#include "program_manager.h"
+#include "entry.h"
+#include "diagnostics.h"
+#include "mode_manager.h"
+#include "settings.h"
+#include "row_manager.h"
+#include "hal_storage.h"
+#include "sim_control.h"
+#include "interpreter.h"
+#include "internal_bus.h"
+#include "message_codec.h"
+#include "sha256.h"
+#include "crc32.h"
+#include "error_codes.h"
+#include "system_tables.h"
+#include "counter_sbp.h"
+#include "swap_pair_sbp.h"
+#include "topology_discovery.h"
+#include "trial_crash_sbp.h"
+#include "loader_large_sbp.h"
+#include "device_bindings_sbp.h"
+#include "device_commands_sbp.h"
+#include "device_led_on_sbp.h"
+#include "hal_pin.h"
+#include "device_health_sbp.h"
+#include "device_registry.h"
+#include "scheduler.h"
+#include "health_supervisor.h"
+#include "hal_system.h"
+static sbb_Frame tx,rx;
+static uint8_t input[8192];static unsigned input_len;
+static uint32_t request_id,last_result_id;static ErrorCode last_result;
+/* PRG-01: no direct loader calls; use the real comm queue and codec. */
+static void pump(void)
+{
+    for(unsigned i=0;i<12;i++)sim_step(CONTEXT_COMM);
+    input_len+=sim_usb_take(input+input_len,sizeof input-input_len);
+    unsigned at=0;
+    while(at<input_len) {
+        unsigned end=at;while(end<input_len&&input[end])end++;
+        if(end==input_len)break;
+        if(end>at) {
+            uint8_t raw[600];uint16_t len;
+            TEST_ASSERT_EQUAL(ERR_OK,message_codec_unframe(input+at,end-at,raw,sizeof raw,&len));
+            TEST_ASSERT_EQUAL(ERR_OK,message_codec_decode(raw,len,&rx));
+            if(rx.which_body==sbb_Frame_result_tag){last_result_id=rx.request_id;last_result=(ErrorCode)rx.body.result.error;}
+        }
+        at=end+1;
+    }
+    memmove(input,input+at,input_len-at);input_len-=at;
+}
+static void send(void)
+{
+    uint8_t raw[600],wire[600];uint16_t len,framed;
+    tx.request_id=++request_id;
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_encode(&tx,raw,sizeof raw,&len));
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_frame(raw,len,wire,sizeof wire,&framed));
+    sim_usb_inject(wire,framed);pump();
+}
+static void hello(void)
+{
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_hello_tag;tx.body.hello.protocol_version=1;send();
+    TEST_ASSERT_EQUAL(sbb_Frame_info_tag,rx.which_body);
+}
+static PackageState state(void)
+{
+    PackageState s;TEST_ASSERT_EQUAL(ERR_OK,program_manager_state(&s));return s;
+}
+/* Healthy-board fixture: actual word registers used by power and alert setup. */
+static uint8_t power_regs[16];
+static void board_sensor(void)
+{
+    memset(power_regs,0,sizeof power_regs);power_regs[4]=0x0a;power_regs[5]=0x50;
+    power_regs[8]=6;power_regs[9]=0x40;
+    TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power_regs,sizeof power_regs));
+}
+static void start_firmware(void) {board_sensor();sim_add_backbone_expanders();firmware_start();}
+void setUp(void)
+{
+    test_reset_all();input_len=request_id=last_result_id=0;last_result=0xffff;
+    start_firmware();hello();
+}
+void tearDown(void){}
+static void begin(const uint8_t *bytes,unsigned size,int bad_sha)
+{
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_begin_tag;
+    tx.body.load_begin.total_size=size;tx.body.load_begin.isa_major=1;tx.body.load_begin.api_level=1;
+    Sha256 sha;sha256_init(&sha);sha256_update(&sha,bytes,size);sha256_final(&sha,tx.body.load_begin.sha256);
+    if(bad_sha)tx.body.load_begin.sha256[0]^=1;
+    strcpy(tx.body.load_begin.name,"acceptance");send();TEST_ASSERT_EQUAL(ERR_OK,last_result);
+}
+static void load(const uint8_t *bytes,unsigned size,int bad_sha)
+{
+    begin(bytes,size,bad_sha);
+    for(unsigned off=0;off<size;off+=512) {
+        unsigned len=size-off;if(len>512)len=512;
+        memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_chunk_tag;
+        tx.body.load_chunk.index=off/512;tx.body.load_chunk.data.size=len;
+        memcpy(tx.body.load_chunk.data.bytes,bytes+off,len);tx.body.load_chunk.crc32=crc32_update(0,bytes+off,len);
+        send();TEST_ASSERT_EQUAL(sbb_Frame_ack_tag,rx.which_body);
+    }
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_end_tag;send();
+}
+static uint32_t start(void)
+{
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_start_tag;send();return request_id;
+}
+static void drive(unsigned us)
+{
+    for(unsigned elapsed=0;elapsed<us;elapsed+=1000) {
+        sim_advance_us(1000);for(unsigned n=0;n<4;++n) {sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);}pump();
+        if((elapsed+1000)%1000000==0) {
+            memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_ping_tag;send();
+        }
+    }
+}
+static uint8_t active_slot(void)
+{
+    uint8_t slot;uint16_t len;TEST_ASSERT_EQUAL(ERR_OK,hal_kv_get(SETTING_PACKAGE_ACTIVE_SLOT,&slot,1,&len));return slot;
+}
+static void board_mode(BoardMode expected)
+{
+    BoardMode value;TEST_ASSERT_EQUAL(ERR_OK,mode_manager_current(&value));TEST_ASSERT_EQUAL(expected,value);
+}
+static void install_good(void)
+{
+    load(counter_sbp,sizeof counter_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);TEST_ASSERT_EQUAL(PACKAGE_READY,state());
+    uint32_t id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(0,active_slot());board_mode(BOARD_MODE_NORMAL);
+}
+/* TOP-02: these callbacks model a validated immutable registry install. The
+ * package is real flash-backed code; the barrier must stop and reload it. */
+typedef struct {unsigned installed,restored;ErrorCode install_error;uint8_t selected;} Configuration;
+static ErrorCode configure(void *opaque)
+{
+    Configuration *c=opaque;c->installed++;c->selected=1;
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+    for(unsigned row=0;row<16;row++)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    return c->install_error;
+}
+static ErrorCode unconfigure(void *opaque)
+{
+    Configuration *c=opaque;c->restored++;c->selected=0;
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());return ERR_OK;
+}
+static void test_configuration_waits_for_durable_decision_then_resumes_same_package(void)
+{
+    install_good();Configuration c={0};uint8_t original_slot=active_slot();
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));
+    TEST_ASSERT_EQUAL(HAL_BUSY,program_manager_reconfigure_poll());
+    drive(100000);TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_poll());
+    TEST_ASSERT_EQUAL(1,c.installed);TEST_ASSERT_EQUAL(1,c.selected);TEST_ASSERT_EQUAL(0,c.restored);
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+    /* Even a queued generic scheduler Start cannot bypass the reservation. */
+    RuntimeCommand command={.kind=CMD_START};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&command));
+    drive(100000);TEST_ASSERT_EQUAL(0,ctx->locals[0]);TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;tx.body.delete.confirm=1;send();
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(1));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_done());TEST_ASSERT_FALSE(program_manager_reconfiguring());
+    interpreter_context(0,&ctx);TEST_ASSERT_GREATER_THAN(0,ctx->locals[0]);
+    TEST_ASSERT_EQUAL(original_slot,active_slot());TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());
+    uint8_t header[16];hal_storage_read(PARTITION_PKG_0,0,header,sizeof header);TEST_ASSERT_EQUAL_MEMORY(counter_sbp,header,sizeof header);
+}
+static void test_configuration_install_failure_restores_old_runtime_without_erasing_package(void)
+{
+    install_good();Configuration c={.install_error=CAN_TOPOLOGY_MISMATCH};
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));drive(100000);
+    TEST_ASSERT_EQUAL(CAN_TOPOLOGY_MISMATCH,program_manager_reconfigure_poll());
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,program_manager_reconfigure_finish(1));
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(0));drive(100000);
+    TEST_ASSERT_EQUAL(CAN_TOPOLOGY_MISMATCH,program_manager_reconfigure_done());
+    TEST_ASSERT_EQUAL(1,c.restored);TEST_ASSERT_EQUAL(0,c.selected);TEST_ASSERT_EQUAL(0,active_slot());
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_GREATER_THAN(0,ctx->locals[0]);
+}
+static void test_configuration_rollback_after_storage_rejection_preserves_global_pause(void)
+{
+    install_good();TEST_ASSERT_EQUAL(ERR_OK,scheduler_pause_all());
+    Configuration c={0};TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_poll());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(0));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_done());TEST_ASSERT_EQUAL(1,c.restored);
+    TEST_ASSERT_TRUE(scheduler_globally_paused());
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+}
+static void test_bad_isolation_rejects_configuration_and_never_calls_install(void)
+{
+    install_good();Configuration c={0};sim_override_gate_readback(2,GATES_VCC,1);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));drive(600000);
+    TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,program_manager_reconfigure_poll());TEST_ASSERT_EQUAL(0,c.installed);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(0));drive(100000);
+    TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,program_manager_reconfigure_done());
+    TEST_ASSERT_EQUAL(0,c.restored);TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_EQUAL(0,active_slot());
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());
+}
+static void test_configuration_does_not_restart_a_stopped_package(void)
+{
+    install_good();memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_stop_tag;send();drive(100000);
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());Configuration c={0};
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_poll());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(1));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_done());TEST_ASSERT_FALSE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+}
+static void test_health_shutdown_between_install_and_commit_prevents_resume(void)
+{
+    install_good();Configuration c={0};
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_begin(configure,unconfigure,&c));drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_poll());
+    (void)health_supervisor_force_restart(SYS_WATCHDOG,PART_CAN);TEST_ASSERT_TRUE(health_supervisor_is_stopping());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_finish(1));
+    /* Entry stops ordinary Runtime work during a health shutdown; exercise
+       the final boundary directly too, proving it cannot re-enable code. */
+    program_manager_runtime_round();TEST_ASSERT_EQUAL(SYS_WATCHDOG,program_manager_reconfigure_done());
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());
+}
+static void test_configuration_reservation_can_be_released_before_stopping(void)
+{
+    install_good();TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_reserve());
+    drive(100000);TEST_ASSERT_TRUE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_reconfigure_cancel());TEST_ASSERT_FALSE(program_manager_reconfiguring());
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,program_manager_reconfigure_cancel());
+    load(counter_sbp,sizeof counter_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,program_manager_reconfigure_reserve());
+}
+static void test_complete_upload_trial_commit_and_boot(void)
+{
+    install_good();
+    uint8_t digest[32],expected[32];uint16_t len;Sha256 sha;
+    sha256_init(&sha);sha256_update(&sha,counter_sbp,sizeof counter_sbp);sha256_final(&sha,expected);
+    TEST_ASSERT_EQUAL(ERR_OK,hal_kv_get(SETTING_PACKAGE_SHA256,digest,32,&len));TEST_ASSERT_EQUAL_UINT8_ARRAY(expected,digest,32);
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());board_mode(BOARD_MODE_NORMAL);
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(1,count);
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(PT_WAITING,ctx->state);
+}
+static void test_bad_new_program_rolls_back_old(void)
+{
+    install_good();load(trial_crash_sbp,sizeof trial_crash_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(1400000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_TRIAL_FAILED,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(0,active_slot());
+    uint8_t bytes[8],len;uint64_t time;Quality q;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_read(256,bytes,&len,&time,&q));TEST_ASSERT_EQUAL(QUALITY_GOOD,q);
+}
+static void test_bad_first_program_returns_to_empty(void)
+{
+    load(trial_crash_sbp,sizeof trial_crash_sbp,0);uint32_t id=start();drive(1400000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_TRIAL_FAILED,last_result);TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+}
+static void test_old_program_runs_during_receive_and_disconnect(void)
+{
+    install_good();ProtothreadContext *ctx;interpreter_context(0,&ctx);uint32_t before=ctx->locals[0];
+    uint8_t large[1024];memset(large,0,sizeof large);memcpy(large,counter_sbp,sizeof counter_sbp);
+    begin(large,sizeof large,0);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_chunk_tag;tx.body.load_chunk.data.size=512;
+    memcpy(tx.body.load_chunk.data.bytes,large,512);tx.body.load_chunk.crc32=crc32_update(0,large,512);send();
+    drive(200000);TEST_ASSERT_GREATER_THAN(before,ctx->locals[0]);
+    sim_usb_connect(0);pump();TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(0,active_slot());
+    const uint8_t *mapped;uint32_t size;hal_storage_map(PARTITION_PKG_0,&mapped,&size);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(counter_sbp,mapped,sizeof counter_sbp);
+}
+static void test_verified_inactive_slot_keeps_old_program_running(void)
+{
+    install_good();
+    ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
+    uint32_t before=ctx->locals[0];
+    load(loader_large_sbp,sizeof loader_large_sbp,0);
+    TEST_ASSERT_EQUAL(ERR_OK,last_result);TEST_ASSERT_EQUAL(PACKAGE_READY,state());
+    TEST_ASSERT_EQUAL(0,active_slot());
+    const uint8_t *mapped;uint32_t size;
+    TEST_ASSERT_EQUAL(ERR_OK,hal_storage_map(PARTITION_PKG_1,&mapped,&size));
+    TEST_ASSERT_GREATER_OR_EQUAL(sizeof loader_large_sbp,size);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(loader_large_sbp,mapped,sizeof loader_large_sbp);
+    drive(200000);TEST_ASSERT_GREATER_THAN(before,ctx->locals[0]);
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(1,count);
+    TEST_ASSERT_EQUAL(PACKAGE_READY,state());TEST_ASSERT_EQUAL(0,active_slot());
+}
+/* Observe the existing Runtime binding boundary and keep its real action. */
+static unsigned swap_pre_start_observed;
+static ErrorCode observe_swap_before_start(void)
+{
+    swap_pre_start_observed++;
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));
+    TEST_ASSERT_EQUAL(2,count); /* replacement only, never old1 + new2 */
+    for(uint8_t pt=0;pt<count;pt++) {
+        ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(pt,&ctx));
+        TEST_ASSERT_EQUAL(PT_READY,ctx->state);TEST_ASSERT_EQUAL(pt,ctx->chapter);
+        TEST_ASSERT_EQUAL(0,ctx->instr_count);TEST_ASSERT_EQUAL(0,ctx->sp);
+        for(unsigned local=0;local<16;local++)TEST_ASSERT_EQUAL(0,ctx->locals[local]);
+    }
+    for(unsigned row=0;row<16;row++)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    return topology_discovery_topics_ready();
+}
+static void test_swap_stops_old_before_binding_and_starting_only_new_contexts(void)
+{
+    install_good();
+    ProtothreadContext *old;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&old));
+    uint32_t previous=old->locals[0];TEST_ASSERT_GREATER_THAN(10,previous);
+    load(swap_pair_sbp,sizeof swap_pair_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    swap_pre_start_observed=0;program_manager_set_topics_ready(observe_swap_before_start);
+    uint32_t id=start();
+    sim_step(CONTEXT_RUNTIME);pump();
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_detach_status());
+    TEST_ASSERT_EQUAL(0,swap_pre_start_observed);
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(1,count);
+    TEST_ASSERT_EQUAL(previous,old->locals[0]);
+    TEST_ASSERT_NOT_EQUAL(id,last_result_id); /* isolation not acknowledged */
+    drive(100000);
+    TEST_ASSERT_EQUAL(1,swap_pre_start_observed);
+    TEST_ASSERT_EQUAL(1,scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(2,count);
+    ProtothreadContext *first,*second;
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&first));
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(1,&second));
+    TEST_ASSERT_EQUAL(10,first->locals[0]);TEST_ASSERT_EQUAL(100,second->locals[0]);
+    TEST_ASSERT_EQUAL(PT_WAITING,first->state);TEST_ASSERT_EQUAL(PT_WAITING,second->state);
+    TEST_ASSERT_EQUAL(PACKAGE_TRIAL,state());TEST_ASSERT_EQUAL(0,active_slot());
+    drive(5100000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(1,active_slot());
+    program_manager_set_topics_ready(topology_discovery_topics_ready);
+}
+static void test_digest_failure_and_size_boundary(void)
+{
+    load(counter_sbp,sizeof counter_sbp,1);TEST_ASSERT_EQUAL(PRG_INTEGRITY,last_result);TEST_ASSERT_EQUAL(PACKAGE_REJECTED,state());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_begin_tag;tx.body.load_begin.total_size=131073;
+    tx.body.load_begin.isa_major=1;tx.body.load_begin.api_level=1;send();TEST_ASSERT_EQUAL(PRG_TOO_LARGE,last_result);
+    tx.body.load_begin.total_size=70000;send();TEST_ASSERT_EQUAL(ERR_OK,last_result); /* 128 KB total, 64 KB code */
+}
+static void test_stop_resume_delete_and_reboot(void)
+{
+    install_good();memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_stop_tag;send();
+    drive(100000);pump();TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());TEST_ASSERT_EQUAL(ERR_OK,last_result);board_mode(BOARD_MODE_STANDBY);
+    uint32_t id=start();drive(100000);pump();TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;send();TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    tx.body.delete.confirm=1;send();drive(100000);pump();TEST_ASSERT_EQUAL(ERR_OK,last_result);TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    TEST_ASSERT_EQUAL(255,active_slot());board_mode(BOARD_MODE_IDLE);
+    for(unsigned row=0;row<16;row++)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    for(unsigned slot=0;slot<2;slot++) {
+        const uint8_t *mapped;uint32_t size;
+        TEST_ASSERT_EQUAL(ERR_OK,hal_storage_map((PartitionId)(PARTITION_PKG_0+slot),&mapped,&size));
+        TEST_ASSERT_EQUAL(131072,size);
+        for(uint32_t offset=0;offset<size;offset++)TEST_ASSERT_EQUAL_HEX8(255,mapped[offset]);
+    }
+    uint8_t bytes[16];for(unsigned slot=0;slot<2;slot++){hal_storage_read((PartitionId)(PARTITION_PKG_0+slot),0,bytes,sizeof bytes);for(unsigned i=0;i<sizeof bytes;i++)TEST_ASSERT_EQUAL(255,bytes[i]);}
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+}
+static void test_corrupt_saved_slot_does_not_boot(void)
+{
+    install_good();uint8_t zero=0;hal_storage_write(PARTITION_PKG_0,16,&zero,1);
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);board_mode(BOARD_MODE_IDLE);
+    uint32_t cursor=0,next=0;uint16_t found;uint8_t integrity_logged=0;
+    LogRecord records[16];
+    do {
+        TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read(cursor,records,16,&found,&next));
+        for(unsigned i=0;i<found;i++) {
+            if(records[i].source==LOG_SOURCE_PROGRAM_MANAGER && records[i].message_id==PRG_INTEGRITY)
+                integrity_logged=1;
+        }
+        TEST_ASSERT_TRUE(next>=cursor);cursor=next;
+    } while(found);
+    TEST_ASSERT_TRUE(integrity_logged);
+}
+static void test_disconnect_cancels_queued_start(void)
+{
+    load(counter_sbp,sizeof counter_sbp,0);start();sim_usb_connect(0);pump();
+    drive(100000);pump();TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+}
+static void test_trial_finishes_after_pc_disconnect(void)
+{
+    load(counter_sbp,sizeof counter_sbp,0);start();drive(100000);pump();
+    sim_usb_connect(0);pump();
+    drive(5200000);
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(0,active_slot());
+}
+static void test_storage_write_and_commit_failures_keep_old_slot(void)
+{
+    install_good();
+    begin(counter_sbp,sizeof counter_sbp,0);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_chunk_tag;
+    tx.body.load_chunk.data.size=sizeof counter_sbp;
+    memcpy(tx.body.load_chunk.data.bytes,counter_sbp,sizeof counter_sbp);
+    tx.body.load_chunk.crc32=crc32_update(0,counter_sbp,sizeof counter_sbp);
+    sim_storage_fail_next(1,0,0);send();TEST_ASSERT_EQUAL(HAL_IO,last_result);
+    send();TEST_ASSERT_EQUAL(sbb_Frame_ack_tag,rx.which_body);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_load_end_tag;send();TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(100000);pump();
+    sim_storage_fail_next(0,0,1);drive(5100000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(HAL_IO,last_result);
+    TEST_ASSERT_EQUAL(0,active_slot());TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());
+}
+static void test_safety_fault_rolls_back_trial(void)
+{
+    install_good();load(counter_sbp,sizeof counter_sbp,0);uint32_t id=start();drive(100000);
+    uint8_t fault[8]={1};
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_publish(TOPIC_SAFETY_FAULT,LOG_SOURCE_SAFETY_SUPERVISOR,fault,8));
+    drive(100000);pump();TEST_ASSERT_EQUAL(id,last_result_id);
+    TEST_ASSERT_EQUAL(PRG_TRIAL_FAILED,last_result);TEST_ASSERT_EQUAL(0,active_slot());
+}
+static void test_failed_trial_preserves_stopped_previous_program(void)
+{
+    install_good();memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_stop_tag;send();drive(100000);pump();
+    load(trial_crash_sbp,sizeof trial_crash_sbp,0);uint32_t id=start();drive(1400000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_TRIAL_FAILED,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+}
+static void test_multichunk_verification_and_alternating_slots(void)
+{
+    load(loader_large_sbp,sizeof loader_large_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_READY,state());uint32_t id=start();drive(5200000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(0,active_slot());
+    load(counter_sbp,sizeof counter_sbp,0);id=start();drive(5200000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);TEST_ASSERT_EQUAL(1,active_slot());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(1,count);
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());TEST_ASSERT_EQUAL(1,active_slot());
+}
+static void test_unverified_program_cannot_start(void)
+{
+    uint8_t invalid[sizeof counter_sbp];memcpy(invalid,counter_sbp,sizeof invalid);
+    uint32_t offset=(uint32_t)invalid[72]|(uint32_t)invalid[73]<<8|(uint32_t)invalid[74]<<16|(uint32_t)invalid[75]<<24;
+    invalid[offset]=0xff;uint32_t crc=crc32_update(0,invalid+16,sizeof invalid-16);
+    for(unsigned i=0;i<4;i++)invalid[12+i]=(uint8_t)(crc>>(8*i));
+    load(invalid,sizeof invalid,0);TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED,last_result);TEST_ASSERT_EQUAL(PACKAGE_REJECTED,state());
+    start();TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+}
+static void test_explicit_demo_is_not_overridden_by_saved_program(void)
+{
+    install_good();sim_restart();input_len=0;
+    board_sensor();sim_add_backbone_expanders();firmware_start_package(trial_crash_sbp,sizeof trial_crash_sbp);
+    uint64_t boot_ready=hal_time_us();
+    drive(100000);pump();
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);
+    TEST_ASSERT_UINT64_WITHIN(100000,1000000,ctx->wake_us-boot_ready); /* demo, not saved 100 ms counter */
+    TEST_ASSERT_EQUAL(0,active_slot()); /* demo did not change persisted selection */
+}
+/* ROW-02: Delete must neither acknowledge nor erase before readback. */
+static void test_delete_waits_for_confirmed_row_isolation(void)
+{
+    install_good();
+    uint8_t saved[16];hal_storage_read(PARTITION_PKG_0,0,saved,sizeof saved);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;tx.body.delete.confirm=1;send();
+    uint32_t id=request_id;sim_step(CONTEXT_RUNTIME);pump();
+    TEST_ASSERT_NOT_EQUAL(id,last_result_id);
+    TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_detach_status());
+    uint8_t current[16];hal_storage_read(PARTITION_PKG_0,0,current,sizeof current);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(saved,current,sizeof saved);
+    drive(100000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+}
+static void test_bad_isolation_prevents_delete_and_preserves_flash(void)
+{
+    install_good();sim_override_gate_readback(2,GATES_VCC,1);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;tx.body.delete.confirm=1;send();
+    uint32_t id=request_id;drive(100000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    uint8_t header[16];hal_storage_read(PARTITION_PKG_0,0,header,sizeof header);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(counter_sbp,header,sizeof header);TEST_ASSERT_EQUAL(0,active_slot());
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+}
+static void test_two_local_devices_start_separate_driver_instances(void)
+{
+    DeviceDescription devices[3]={
+        {.device_id=11,.class_id=5,.board=0,.driver_chapter=1,.bus=BUS_I2C_USER,.address=0x48,
+         .rows={2,0xff,0xff},.first_topic_network=0x300,.topic_count=1},
+        {.device_id=12,.class_id=5,.board=42,.driver_chapter=1,.bus=BUS_I2C_USER,.address=0x49,
+         .rows={3,0xff,0xff},.first_topic_network=0x301,.topic_count=1},
+        {.device_id=13,.class_id=0xfedc,.board=99,.driver_chapter=0xffff,.bus=0xff,.address=0xffff,
+         .rows={0xff,0xff,0xff}}};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(devices,3,42));
+    load(device_bindings_sbp,sizeof device_bindings_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(3,count);
+    for(unsigned pt=1;pt<=2;++pt) {
+        ProtothreadContext *ctx;interpreter_context((uint8_t)pt,&ctx);
+        TEST_ASSERT_EQUAL(PT_DONE,ctx->state);TEST_ASSERT_EQUAL(1,ctx->chapter);
+        TEST_ASSERT_EQUAL(pt+10,ctx->device);TEST_ASSERT_EQUAL(BUS_I2C_USER,ctx->locals[0]);
+        TEST_ASSERT_EQUAL(0x47+pt,ctx->locals[1]);TEST_ASSERT_EQUAL(pt+10,ctx->locals[5]);
+        TEST_ASSERT_EQUAL(pt+10,ctx->locals[7]); /* read of own mapped template topic */
+        uint8_t bytes[8],length;uint64_t when;Quality quality;
+        TEST_ASSERT_EQUAL(ERR_OK,internal_bus_read((uint16_t)(0x2ff+pt),bytes,&length,&when,&quality));
+        uint32_t value;memcpy(&value,bytes,4);TEST_ASSERT_EQUAL(pt+10,value);
+        TopicInfo info;internal_bus_info((uint16_t)(0x2ff+pt),&info);TEST_ASSERT_EQUAL(OWNER_PROTOTHREAD(pt),info.owner);
+    }
+    uint64_t board;uint8_t instance;device_registry_locate(13,&board,&instance);
+    TEST_ASSERT_EQUAL(99,board);TEST_ASSERT_EQUAL(0xff,instance);
+    /* Incompatible code is refused, then the old package rematerializes both
+       instances from retained topology rather than losing device metadata. */
+    load(counter_sbp,sizeof counter_sbp,0);id=start();drive(1400000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());interpreter_count(&count);TEST_ASSERT_EQUAL(3,count);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_locate(11,&board,&instance));TEST_ASSERT_EQUAL(1,instance);
+}
+static void test_driver_class_mismatch_does_not_create_instances(void)
+{
+    DeviceDescription d={.device_id=11,.class_id=6,.driver_chapter=1,.bus=0xff,
+        .address=0xffff,.rows={0xff,0xff,0xff}};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&d,1,42));
+    load(device_bindings_sbp,sizeof device_bindings_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(1400000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    DeviceEntry e;TEST_ASSERT_EQUAL(ERR_OK,device_registry_entry(0,&e));
+    TEST_ASSERT_EQUAL(DEVICE_NO_INSTANCE,e.instance);
+}
+static void test_driver_capacity_is_checked_before_creating_any_instance(void)
+{
+    DeviceDescription devices[32];
+    for(unsigned i=0;i<32;++i)devices[i]=(DeviceDescription){.device_id=(uint16_t)(100+i),
+        .class_id=5,.driver_chapter=1,.bus=0xff,.address=0xffff,.rows={0xff,0xff,0xff}};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(devices,32,42));
+    load(device_bindings_sbp,sizeof device_bindings_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(1400000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_LIMITS,last_result);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY,state());
+    for(unsigned i=0;i<32;++i) {DeviceEntry e;device_registry_entry((uint8_t)i,&e);TEST_ASSERT_EQUAL(0xff,e.instance);}
+}
+static void test_device_topic_range_is_contiguous_despite_interleaved_package(void)
+{
+    DeviceDescription d={.device_id=11,.class_id=5,.driver_chapter=1,.bus=BUS_I2C_USER,
+        .address=0x48,.rows={0xff,0xff,0xff},.first_topic_network=0x300,.topic_count=2};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&d,1,42));
+    load(device_bindings_sbp,sizeof device_bindings_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    DeviceEntry e;device_registry_entry(0,&e);uint8_t first,second,other;
+    internal_bus_find(0x300,&first);internal_bus_find(0x301,&second);internal_bus_find(0x400,&other);
+    TEST_ASSERT_EQUAL(first,e.first_topic);TEST_ASSERT_EQUAL(first+1,second);TEST_ASSERT_GREATER_THAN(second,other);
+}
+static void test_command_descriptor_and_bytecode_reply_through_loader(void)
+{
+    DeviceDescription d={.device_id=7,.class_id=8,.driver_chapter=1,.bus=0xff,
+        .address=0xffff,.rows={0xff,0xff,0xff}};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&d,1,42));
+    load(device_commands_sbp,sizeof device_commands_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    ProtothreadContext *ctx;interpreter_context(0,&ctx);TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+    TEST_ASSERT_EQUAL(ERR_OK,ctx->locals[0]);TEST_ASSERT_EQUAL(123456790,ctx->locals[1]);
+    interpreter_context(1,&ctx);TEST_ASSERT_EQUAL(DEV_COMMAND_REJECTED,ctx->locals[0]);
+    interpreter_context(2,&ctx);TEST_ASSERT_EQUAL(1,ctx->locals[3]);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());
+}
+static void test_led_on_command_executes_bytecode_and_sets_only_declared_output(void)
+{
+    DeviceDescription d={.device_id=7,.class_id=8,.driver_chapter=1,.bus=0xff,
+        .address=0xffff,.rows={2,0xff,0xff}};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&d,1,42));
+    load(device_led_on_sbp,sizeof device_led_on_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(5200000);
+    TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    ProtothreadContext *ctx;
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+    TEST_ASSERT_EQUAL(ERR_OK,ctx->locals[0]);TEST_ASSERT_EQUAL(1,ctx->locals[1]);
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(1,&ctx));TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+    TEST_ASSERT_EQUAL(DEV_COMMAND_REJECTED,ctx->locals[0]);
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(2,&ctx));TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+    TEST_ASSERT_EQUAL(ERR_OK,ctx->locals[4]);TEST_ASSERT_EQUAL(1,ctx->locals[3]);
+    RowStatus status;TEST_ASSERT_EQUAL(ERR_OK,row_manager_row_state(2,&status));
+    TEST_ASSERT_EQUAL(ROW_MODE_OUTPUT,status.mode);TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status.state);
+    TEST_ASSERT_EQUAL(PIN_OUTPUT,sim_get_row_pin_mode(2));
+    uint8_t level;TEST_ASSERT_EQUAL(ERR_OK,hal_pin_read(2,&level));TEST_ASSERT_EQUAL(1,level);
+    TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(2));
+    for(unsigned row=0;row<16;row++)if(row!=2) {
+        TEST_ASSERT_EQUAL(PIN_INPUT,sim_get_row_pin_mode(row));TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    }
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());
+}
+static void test_driver_report_error_reinit_and_good_publication_recovery(void)
+{
+    DeviceDescription d={.device_id=7,.class_id=8,.driver_chapter=1,.bus=0xff,
+        .address=0xffff,.rows={0xff,0xff,0xff},.first_topic_network=0x600,.topic_count=1};
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&d,1,42));
+    load(device_health_sbp,sizeof device_health_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    ProtothreadContext *ctx;interpreter_context(1,&ctx);TEST_ASSERT_EQUAL(PT_DONE,ctx->state);
+    TEST_ASSERT_EQUAL(ERR_OK,ctx->locals[0]);TEST_ASSERT_EQUAL(0,ctx->locals[1]);TEST_ASSERT_EQUAL(0xffff,ctx->locals[3]);
+    TEST_ASSERT_EQUAL(ERR_OK,ctx->locals[4]);TEST_ASSERT_EQUAL(0,ctx->locals[5]);TEST_ASSERT_EQUAL(0xffff,ctx->locals[7]);
+    DeviceEntry entry;device_registry_entry(0,&entry);TEST_ASSERT_EQUAL(DEVICE_READY,entry.state);
+    TEST_ASSERT_EQUAL(0,entry.retries);TEST_ASSERT_EQUAL(ERR_OK,entry.last_error);TEST_ASSERT_EQUAL(0,ctx->sp);
+}
+static void test_next_safe_boot_keeps_program_dormant_until_explicit_flow_action(void)
+{
+    install_good();uint8_t safe=1;TEST_ASSERT_EQUAL(ERR_OK,settings_write(SETTING_NEXT_BOOT_SAFE,&safe,1,LOG_SOURCE_SYSTEM));
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();board_mode(BOARD_MODE_SAFE);
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);TEST_ASSERT_EQUAL(0,active_slot());
+    uint16_t size;settings_read(SETTING_NEXT_BOOT_SAFE,&safe,1,&size);TEST_ASSERT_EQUAL(0,safe);
+    hello();uint32_t id=start();drive(100000);pump();TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    board_mode(BOARD_MODE_SAFE);interpreter_count(&count);TEST_ASSERT_EQUAL(0,count);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_status_tag;send();TEST_ASSERT_EQUAL(sbb_Frame_status_tag,rx.which_body);TEST_ASSERT_EQUAL(BOARD_MODE_SAFE,rx.body.status.board_mode);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;tx.body.delete.confirm=1;send();drive(100000);pump();
+    TEST_ASSERT_EQUAL(ERR_OK,last_result);board_mode(BOARD_MODE_IDLE);TEST_ASSERT_EQUAL(255,active_slot());
+}
+static void test_three_crashes_exit_safe_to_standby_without_executing_saved_program(void)
+{
+    install_good();
+    for(unsigned crash=1;crash<=3;crash++) {
+        sim_set_reset_reason(RESET_CRASH);sim_restart();input_len=0;start_firmware();drive(100000);
+        uint8_t persisted;uint16_t size;
+        TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&persisted,1,&size));
+        TEST_ASSERT_EQUAL(crash,persisted);
+        board_mode(crash==3?BOARD_MODE_SAFE:BOARD_MODE_NORMAL);
+    }
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(0,count);
+    TEST_ASSERT_EQUAL(0,active_slot());hello();
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_exit_safe_mode_tag;
+    tx.body.exit_safe_mode.confirm=0;send();TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    tx.body.exit_safe_mode.confirm=1;send();uint32_t confirmation=request_id;drive(100000);
+    TEST_ASSERT_EQUAL(confirmation,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    board_mode(BOARD_MODE_STANDBY);
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(1,count);
+    ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
+    TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+    drive(200000);board_mode(BOARD_MODE_STANDBY);TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+    for(unsigned row=0;row<16;row++)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    uint8_t persisted;uint16_t size;
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&persisted,1,&size));TEST_ASSERT_EQUAL(0,persisted);
+    uint32_t started=start();drive(100000);
+    TEST_ASSERT_EQUAL(started,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    board_mode(BOARD_MODE_NORMAL);TEST_ASSERT_GREATER_THAN(0,ctx->locals[0]);
+}
+static void enter_repeated_crash_safe_with_saved_program(void)
+{
+    install_good();uint8_t crashes=3;
+    TEST_ASSERT_EQUAL(ERR_OK,settings_write(SETTING_CRASH_COUNT,&crashes,1,LOG_SOURCE_SYSTEM));
+    sim_restart();input_len=0;start_firmware();drive(100000);board_mode(BOARD_MODE_SAFE);hello();
+}
+static void test_safe_exit_storage_failure_keeps_latch_and_allows_stopped_retry(void)
+{
+    enter_repeated_crash_safe_with_saved_program();
+    sim_storage_fail_next(0,0,1);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_exit_safe_mode_tag;tx.body.exit_safe_mode.confirm=1;
+    send();uint32_t failed=request_id;drive(100000);
+    TEST_ASSERT_EQUAL(failed,last_result_id);TEST_ASSERT_EQUAL(HAL_IO,last_result);board_mode(BOARD_MODE_SAFE);
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    uint8_t persisted;uint16_t size;
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&persisted,1,&size));TEST_ASSERT_EQUAL(3,persisted);
+    ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_exit_safe_mode_tag;tx.body.exit_safe_mode.confirm=1;
+    send();uint32_t retried=request_id;drive(100000);
+    TEST_ASSERT_EQUAL(retried,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);board_mode(BOARD_MODE_STANDBY);
+    TEST_ASSERT_EQUAL(0,ctx->locals[0]);TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+}
+static void test_safe_exit_failed_isolation_keeps_saved_slot_and_crash_count(void)
+{
+    enter_repeated_crash_safe_with_saved_program();sim_override_gate_readback(2,GATES_VCC,1);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_exit_safe_mode_tag;tx.body.exit_safe_mode.confirm=1;
+    send();uint32_t failed=request_id;drive(200000);
+    TEST_ASSERT_EQUAL(failed,last_result_id);TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,last_result);board_mode(BOARD_MODE_SAFE);
+    uint8_t persisted;uint16_t size;
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&persisted,1,&size));TEST_ASSERT_EQUAL(3,persisted);
+    TEST_ASSERT_EQUAL(0,active_slot());TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(0,count);
+    sim_override_gate_readback(2,GATES_VCC,0);
+}
+static void test_safe_exit_final_commit_failure_preserves_next_boot_safe_fence(void)
+{
+    enter_repeated_crash_safe_with_saved_program();
+    /* Persist next-safe=1 and crash_count=0; fail the final next-safe=0 set. */
+    TEST_ASSERT_EQUAL(ERR_OK,sim_storage_fail_kv_after(2));
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_exit_safe_mode_tag;tx.body.exit_safe_mode.confirm=1;
+    send();uint32_t failed=request_id;drive(100000);
+    TEST_ASSERT_EQUAL(failed,last_result_id);TEST_ASSERT_EQUAL(HAL_IO,last_result);board_mode(BOARD_MODE_SAFE);
+    uint8_t value;uint16_t size;
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&value,1,&size));TEST_ASSERT_EQUAL(0,value);
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_NEXT_BOOT_SAFE,&value,1,&size));TEST_ASSERT_EQUAL(1,value);
+    TEST_ASSERT_EQUAL(0,scheduler_execution_enabled());
+    ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));TEST_ASSERT_EQUAL(0,ctx->locals[0]);
+    sim_restart();input_len=0;start_firmware();drive(100000);board_mode(BOARD_MODE_SAFE);
+    uint8_t count;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(0,count);
+    TEST_ASSERT_EQUAL(ERR_OK,settings_read(SETTING_CRASH_COUNT,&value,1,&size));TEST_ASSERT_EQUAL(0,value);
+}
+static void test_status_reads_system_cpu_sample_without_resampling_hal(void)
+{
+    float sampled=43.25f;sim_set_cpu_load(99);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_publish(TOPIC_CPU_LOAD,LOG_SOURCE_HEALTH_SUPERVISOR,(const uint8_t *)&sampled,4));
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_status_tag;send();
+    TEST_ASSERT_EQUAL(sbb_Frame_status_tag,rx.which_body);TEST_ASSERT_EQUAL_FLOAT(sampled,rx.body.status.cpu_load);
+}
+
+static void test_package_using_missing_device_is_rejected_without_stopping_old_program(void)
+{
+    install_good();uint32_t epoch=internal_bus_program_epoch();
+    load(device_commands_sbp,sizeof device_commands_sbp,0);
+    TEST_ASSERT_EQUAL(DEV_UNKNOWN,last_result);TEST_ASSERT_EQUAL(PACKAGE_REJECTED,state());
+    TEST_ASSERT_EQUAL(epoch,internal_bus_program_epoch());TEST_ASSERT_EQUAL(0,active_slot());
+}
+static void test_topology_cannot_remove_a_device_referenced_by_the_attached_program(void)
+{
+    uint64_t uid;hal_unique_id(&uid);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_topology_tag;sbb_Topology *t=&tx.body.topology;
+    t->version=257;t->boards_count=1;t->boards[0].unique_id=uid;t->devices_count=1;
+    t->devices[0]=(sbb_DeviceEntryMsg){.device_id=7,.class_id=8,.board=uid,.driver_chapter=1,.bus=0xff,.address=0xffff};
+    send();uint32_t id=request_id;drive(100000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    load(device_commands_sbp,sizeof device_commands_sbp,0);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    id=start();drive(5200000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    uint32_t epoch=internal_bus_program_epoch();
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_topology_tag;t=&tx.body.topology;
+    t->version=258;t->boards_count=1;t->boards[0].unique_id=uid;send();
+    TEST_ASSERT_EQUAL(DEV_UNKNOWN,last_result);TEST_ASSERT_EQUAL(epoch,internal_bus_program_epoch());
+    uint64_t board;uint8_t instance;TEST_ASSERT_EQUAL(ERR_OK,device_registry_locate(7,&board,&instance));
+    TEST_ASSERT_EQUAL(0,active_slot());TEST_ASSERT_EQUAL(PACKAGE_ACTIVE,state());
+}
+static void test_firmware_stop_preserves_package_and_never_resumes_automatically(void)
+{
+    install_good();uint8_t slot=active_slot();uint32_t epoch=internal_bus_program_epoch();
+    ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_begin());
+    TEST_ASSERT_EQUAL(HAL_BUSY,program_manager_update_poll());
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,program_manager_update_begin());
+    drive(100000);TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_poll());
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(epoch,internal_bus_program_epoch());
+    TEST_ASSERT_EQUAL(slot,active_slot());
+    for(unsigned row=0;row<16;row++)TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(row));
+    uint8_t bytes[16];TEST_ASSERT_EQUAL(ERR_OK,hal_storage_read(PARTITION_PKG_0,0,bytes,sizeof bytes));
+    TEST_ASSERT_EQUAL_MEMORY(counter_sbp,bytes,sizeof bytes);
+    uint32_t value=ctx->locals[0];drive(100000);TEST_ASSERT_EQUAL(value,ctx->locals[0]);
+    RuntimeCommand command={.kind=CMD_START};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&command));
+    drive(100000);TEST_ASSERT_FALSE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(HAL_BUSY,program_manager_update_end());drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_end());
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());TEST_ASSERT_FALSE(scheduler_execution_enabled());
+    TEST_ASSERT_FALSE(program_manager_reconfiguring());TEST_ASSERT_EQUAL(epoch,internal_bus_program_epoch());
+    start();drive(100000);TEST_ASSERT_TRUE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(slot,active_slot());
+}
+static void test_firmware_stop_rejects_unconfirmed_isolation(void)
+{
+    install_good();sim_override_gate_readback(2,GATES_VCC,1);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_begin());drive(600000);
+    TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,program_manager_update_poll());
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_EQUAL(0,active_slot());
+    TEST_ASSERT_EQUAL(HAL_BUSY,program_manager_update_end());drive(100000);
+    TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,program_manager_update_end());
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());
+}
+static void test_firmware_stop_survives_flow_session_reset_and_saved_program_reboots(void)
+{
+    install_good();TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_begin());
+    hello();drive(100000);TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_poll());
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());
+    TEST_ASSERT_EQUAL(HAL_BUSY,program_manager_update_end());drive(100000);
+    TEST_ASSERT_EQUAL(ERR_OK,program_manager_update_end());
+    TEST_ASSERT_EQUAL(PACKAGE_STOPPED,state());TEST_ASSERT_EQUAL(0,active_slot());
+    sim_restart();input_len=0;start_firmware();drive(100000);pump();
+    TEST_ASSERT_EQUAL(0,active_slot());TEST_ASSERT_TRUE(scheduler_execution_enabled());
+}
+static void test_manual_rows_standby_release_before_restart(void)
+{
+    install_good();memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_set_rows_tag;
+    tx.body.set_rows.rows_count=1;tx.body.set_rows.rows[0]=(sbb_RowRequest){2,ROW_MODE_INPUT};send();
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_stop_tag;send();drive(100000);board_mode(BOARD_MODE_STANDBY);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_set_rows_tag;
+    tx.body.set_rows.rows_count=1;tx.body.set_rows.rows[0]=(sbb_RowRequest){2,ROW_MODE_INPUT};send();
+    uint32_t id=request_id;drive(50000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);
+    RowStatus row;row_manager_row_state(2,&row);TEST_ASSERT_EQUAL(ROW_MODE_INPUT,row.mode);
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_delete_tag;send();TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,last_result);
+    drive(30000);row_manager_row_state(2,&row);TEST_ASSERT_EQUAL(ROW_MODE_INPUT,row.mode);
+    start();TEST_ASSERT_EQUAL(HAL_BUSY,last_result);drive(100000);
+    row_manager_row_state(2,&row);TEST_ASSERT_EQUAL(ROW_MODE_FREE,row.mode);
+    id=start();drive(100000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);board_mode(BOARD_MODE_NORMAL);
+}
+int main(void)
+{
+    UNITY_BEGIN();RUN_TEST(test_manual_rows_standby_release_before_restart);RUN_TEST(test_firmware_stop_survives_flow_session_reset_and_saved_program_reboots);RUN_TEST(test_firmware_stop_preserves_package_and_never_resumes_automatically);RUN_TEST(test_firmware_stop_rejects_unconfirmed_isolation);RUN_TEST(test_package_using_missing_device_is_rejected_without_stopping_old_program);RUN_TEST(test_topology_cannot_remove_a_device_referenced_by_the_attached_program);RUN_TEST(test_configuration_does_not_restart_a_stopped_package);RUN_TEST(test_health_shutdown_between_install_and_commit_prevents_resume);RUN_TEST(test_configuration_waits_for_durable_decision_then_resumes_same_package);RUN_TEST(test_configuration_install_failure_restores_old_runtime_without_erasing_package);RUN_TEST(test_configuration_rollback_after_storage_rejection_preserves_global_pause);RUN_TEST(test_bad_isolation_rejects_configuration_and_never_calls_install);RUN_TEST(test_configuration_reservation_can_be_released_before_stopping);RUN_TEST(test_driver_class_mismatch_does_not_create_instances);RUN_TEST(test_status_reads_system_cpu_sample_without_resampling_hal);RUN_TEST(test_safe_exit_final_commit_failure_preserves_next_boot_safe_fence);RUN_TEST(test_safe_exit_failed_isolation_keeps_saved_slot_and_crash_count);RUN_TEST(test_safe_exit_storage_failure_keeps_latch_and_allows_stopped_retry);RUN_TEST(test_three_crashes_exit_safe_to_standby_without_executing_saved_program);RUN_TEST(test_next_safe_boot_keeps_program_dormant_until_explicit_flow_action);RUN_TEST(test_driver_report_error_reinit_and_good_publication_recovery);RUN_TEST(test_led_on_command_executes_bytecode_and_sets_only_declared_output);RUN_TEST(test_command_descriptor_and_bytecode_reply_through_loader);RUN_TEST(test_device_topic_range_is_contiguous_despite_interleaved_package);RUN_TEST(test_driver_capacity_is_checked_before_creating_any_instance);RUN_TEST(test_two_local_devices_start_separate_driver_instances);RUN_TEST(test_explicit_demo_is_not_overridden_by_saved_program);
+    RUN_TEST(test_multichunk_verification_and_alternating_slots);
+    RUN_TEST(test_unverified_program_cannot_start);RUN_TEST(test_storage_write_and_commit_failures_keep_old_slot);
+    RUN_TEST(test_safety_fault_rolls_back_trial);RUN_TEST(test_failed_trial_preserves_stopped_previous_program);
+    RUN_TEST(test_complete_upload_trial_commit_and_boot);RUN_TEST(test_bad_new_program_rolls_back_old);
+    RUN_TEST(test_bad_first_program_returns_to_empty);RUN_TEST(test_old_program_runs_during_receive_and_disconnect);
+    RUN_TEST(test_swap_stops_old_before_binding_and_starting_only_new_contexts);RUN_TEST(test_verified_inactive_slot_keeps_old_program_running);RUN_TEST(test_digest_failure_and_size_boundary);RUN_TEST(test_stop_resume_delete_and_reboot);
+    RUN_TEST(test_corrupt_saved_slot_does_not_boot);RUN_TEST(test_disconnect_cancels_queued_start);
+    RUN_TEST(test_trial_finishes_after_pc_disconnect);
+    RUN_TEST(test_delete_waits_for_confirmed_row_isolation);
+    RUN_TEST(test_bad_isolation_prevents_delete_and_preserves_flash);return UNITY_END();
+}

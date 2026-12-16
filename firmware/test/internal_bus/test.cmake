@@ -1,0 +1,6 @@
+if(SBB_SIM_THREADS)
+  add_executable(test_bus_log_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_bus_log_threads PRIVATE internal_bus diagnostics platform_sim)
+  add_test(NAME bus_log_threads COMMAND test_bus_log_threads)
+  set_tests_properties(bus_log_threads PROPERTIES TIMEOUT 10)
+endif()

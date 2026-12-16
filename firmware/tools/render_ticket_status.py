@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Render readable ticket status without changing evidence, hashes or verdicts.
+
+Run from any directory. --check compares the committed rendering with the audit.
+Unknown results fail closed; they must be classified explicitly after review.
+This command checks documentation consistency, not firmware acceptance.
+"""
+import argparse
+import collections
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOFTWARE = {
+    'software_historical_source_pass', 'software_historical_build_pass',
+    'software_SDK_build_pass', 'software_build_contract_pass',
+    'software_SDK_binary_pass', 'software_python_pass',
+    'software_SIM_pass_normal_and_ASan_UBSan', 'software_source_and_binary_pass',
+    'software_SIM_pass',
+}
+PHYSICAL = {
+    'pending_physical_hardware', 'pending_physical_board',
+    'pending_physical_measurement', 'pending_physical_new_version_execution',
+    'pending_physical_failed_image_boot_and_rollback',
+    'pending_physical_new_version_confirmation', 'pending_physical_spike_measurements',
+}
+
+
+def category(result):
+    if result in SOFTWARE:
+        return 'software_stage_build'
+    if result in PHYSICAL:
+        return 'physical_pending'
+    if result == 'pending_hosted_CI_run':
+        return 'hosted_ci_pending'
+    if result == 'conflicting_authoritative_requirements':
+        return 'requirement_conflict'
+    raise ValueError(f'Unclassified acceptance result: {result!r}')
+
+
+def cell(value):
+    return str(value).replace('|', '\\|').replace('\n', ' ')
+
+
+def render(audit):
+    entries = []
+    totals = collections.Counter()
+    seen = set()
+    for ticket in audit['tickets']:
+        tid = ticket['ticket']
+        if tid in seen:
+            raise ValueError(f'Duplicate ticket: {tid}')
+        seen.add(tid)
+        review = ticket['software_acceptance_review']
+        rows = review['acceptance_rows']
+        counts = collections.Counter(category(row['result']) for row in rows)
+        totals.update(counts)
+        entries.append({
+            'ticket': tid, 'title': ticket['title'],
+            'source': ticket['source'], 'source_sha256': ticket['source_sha256'],
+            'original_rows': len(rows), 'counts': dict(counts),
+            'completion_proven': ticket['completion_proven'],
+            'rows': [{'row': r['row'], 'result': r['result'],
+                      'test_file': r.get('test_file', ''), 'test': r.get('test', '')}
+                     for r in rows],
+        })
+    summary = {
+        'scope': 'Rendering of acceptance_audit.json; not new acceptance evidence',
+        'tickets': len(entries), 'original_rows': sum(e['original_rows'] for e in entries),
+        'counts': dict(totals),
+        'whole_tickets_proven': sum(e['completion_proven'] is True for e in entries),
+        'entries': entries,
+    }
+    lines = [
+        '# Stato corrente dei ticket', '',
+        'Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.',
+        'Le specifiche e gli hash originali sono conservati nello snapshot del manuale;',
+        'le annotazioni successive nel Vault non ne sostituiscono il testo.', '',
+        f"**{len(entries)} ticket / {summary['original_rows']} righe originali**: "
+        f"{totals['software_stage_build']} righe con prove software, di build o storiche; "
+        f"{totals['physical_pending']} fisiche e {totals['hosted_ci_pending']} di CI ancora aperte; "
+        f"{totals['requirement_conflict']} conflitto di requisito.", '',
+        f"Ticket con accettazione integrale provata: **{summary['whole_tickets_proven']}**. "
+        'Anche quando tutte le righe specifiche hanno prove software, valgono ancora',
+        'i criteri comuni e le verifiche fisiche applicabili. Non leggere questa tabella',
+        'come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.', '',
+        '[Guida di sviluppo](../../CONTRIBUTING.md) · '
+        '[Architettura](../architecture/README.md) · '
+        '[Prove finali](../../tools/FINAL_VERIFICATION.md) · '
+        '[Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)', '',
+        'Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata',
+        'poi salvata localmente in `2b00657` e preparata per il repository community.',
+        'Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).',
+        'Un push non chiude le due righe della CI: servono gli esiti e criteri richiesti.', '',
+        '## Riepilogo', '',
+        '| Ticket | Obiettivo | Righe | SW/build/storiche | Banco aperto | CI aperta | Conflitti |',
+        '|---|---|---:|---:|---:|---:|---:|',
+    ]
+    for e in entries:
+        c = e['counts']
+        lines.append(f"| [{e['ticket']}](#{e['ticket'].lower()}) | {cell(e['title'])} | "
+                     f"{e['original_rows']} | {c.get('software_stage_build', 0)} | "
+                     f"{c.get('physical_pending', 0)} | {c.get('hosted_ci_pending', 0)} | "
+                     f"{c.get('requirement_conflict', 0)} |")
+    lines += ['', '## Dettaglio delle righe', '',
+              'I risultati sotto sono classificazioni delle prove esistenti, non nuove',
+              'esecuzioni. Per asserzioni, limiti, motivazioni e hash rivedere la matrice JSON.', '']
+    for e in entries:
+        lines += [f"### {e['ticket']}", '', e['title'], '',
+                  f"[Specifica originale](../architecture/reference/{e['source']}) · "
+                  f"Accettazione integrale: **{'provata' if e['completion_proven'] else 'non provata'}**.", '',
+                  '| Riga originale | Risultato registrato | Test o riferimento |', '|---:|---|---|']
+        for r in e['rows']:
+            ref = f"[`{r['test_file']}`](../../{r['test_file']})" if r['test_file'] else 'Revisione storica/build o criterio aperto: vedi matrice'
+            if r['test']:
+                ref += f" — `{cell(r['test'])}`"
+            lines.append(f"| {r['row']} | `{r['result']}` | {ref} |")
+        lines += ['']
+    lines += ['## Aggiornamenti futuri', '',
+              'Modificare i verdetti soltanto dopo revisione e prove, conservando quelli',
+              'storici e i requisiti originari. Non aggiornare automaticamente gli hash',
+              'delle evidenze. Poi eseguire `python3 tools/render_ticket_status.py` e',
+              '`python3 tools/render_ticket_status.py --check`.', '',
+              'Questo renderer rifiuta risultati sconosciuti e non esegue test firmware.',
+              'Nuovi ticket e nuovi stati richiedono criteri espliciti, non una deduzione',
+              'dal numero di file, da un commit o da una build riuscita.', '']
+    return {'STATUS.md': '\n'.join(lines),
+            'status.json': json.dumps(summary, ensure_ascii=False, indent=2) + '\n'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    payloads = render(json.loads((ROOT / 'tools/acceptance_audit.json').read_text()))
+    output = ROOT / 'docs/backlog'
+    if args.check:
+        bad = [name for name, value in payloads.items()
+               if not (output / name).is_file() or (output / name).read_text() != value]
+        if bad:
+            parser.exit(1, 'Ticket documentation out of date: ' + ', '.join(bad) + '\n')
+        print('Ticket documentation matches the acceptance audit; no runtime claim.')
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+        for name, value in payloads.items():
+            (output / name).write_text(value)
+        print('Rendered ticket documentation; no evidence or verdict changed.')
+
+
+if __name__ == '__main__':
+    main()

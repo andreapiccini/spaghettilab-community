@@ -1,0 +1,10 @@
+# DBG-04: real Flow mailbox, source bus, sampler and debug pause boundaries.
+target_link_libraries(test_watchpoints PRIVATE entry)
+target_include_directories(test_watchpoints PRIVATE ${CMAKE_SOURCE_DIR}/app/interpreter)
+sbb_test_program(watchpoints test/programs/debug_points.sbs)
+if(SBB_SIM_THREADS)
+  add_executable(test_watch_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_watch_threads PRIVATE internal_bus platform_sim)
+  add_test(NAME watch_threads COMMAND test_watch_threads)
+  set_tests_properties(watch_threads PROPERTIES TIMEOUT 5)
+endif()

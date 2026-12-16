@@ -1,0 +1,17 @@
+{
+  "libcanard": {
+    "repository": "https://github.com/OpenCyphal/libcanard",
+    "commit": "d362f195c074f37056dfe5aef33e4558da3cd53a",
+    "local_changes": [
+      "Sparse RX session index retaining all128 source node IDs; see lib/libcanard/LOCAL_CHANGES.md"
+    ]
+  },
+  "o1heap": {
+    "repository": "https://github.com/pavel-kirienko/o1heap",
+    "commit": "388a73fd9007300e5130c5fe352d9ce3288b6dde"
+  },
+  "public_regulated_data_types": {
+    "repository": "https://github.com/OpenCyphal/public_regulated_data_types",
+    "commit": "86e2f332419ff015f4cc9f1bb7843b02d5f7a5ed"
+  }
+}

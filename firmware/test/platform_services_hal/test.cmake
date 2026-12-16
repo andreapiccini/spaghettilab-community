@@ -1,0 +1,2 @@
+target_sources(test_platform_services_hal PRIVATE ${CMAKE_SOURCE_DIR}/platform/esp32s3/hal_platform_services_esp32s3.c)
+target_include_directories(test_platform_services_hal BEFORE PRIVATE ${CMAKE_CURRENT_LIST_DIR}/fake)

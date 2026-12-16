@@ -1,0 +1,8 @@
+target_link_libraries(test_capture_flow PRIVATE entry)
+if(SBB_SIM_THREADS)
+  add_executable(test_capture_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_capture_threads PRIVATE entry platform_sim)
+  sbb_test_program(capture_threads test/programs/capture_fixture.sbs)
+  add_test(NAME capture_threads COMMAND test_capture_threads)
+  set_tests_properties(capture_threads PROPERTIES TIMEOUT 10)
+endif()

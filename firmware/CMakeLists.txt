@@ -1,0 +1,118 @@
+# Backbone firmware: root build file.
+#
+# Backlog: FND-04 (sim and board builds). Manual 11 "struttura_progetto",
+# section "File nella radice"; D78 (C11, CMake presets, Unity), D79 (ESP-IDF
+# only in platform/).
+cmake_minimum_required(VERSION 3.16)
+include(${CMAKE_CURRENT_LIST_DIR}/cmake/version.cmake)   # FND-05
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+# PRG-02/FND-02: regenerating metadata is required after its schema changes.
+file(GLOB _sbb_definition_inputs "${CMAKE_CURRENT_LIST_DIR}/definitions/*")
+file(GLOB_RECURSE _sbb_dsdl_inputs
+  "${CMAKE_CURRENT_LIST_DIR}/definitions/dsdl/*.dsdl"
+  "${CMAKE_CURRENT_LIST_DIR}/lib/public_regulated_data_types/*.dsdl")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  ${_sbb_dsdl_inputs} ${CMAKE_CURRENT_LIST_DIR}/tools/gen/gen_dsdl.py
+  ${_sbb_definition_inputs} ${CMAKE_CURRENT_LIST_DIR}/tools/gen/gen_definitions.py
+  ${CMAKE_CURRENT_LIST_DIR}/tools/asm/asm.py)
+
+# FND-02: generate the tables shared with Flow before anything else.
+execute_process(
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/tools/gen/gen_definitions.py
+          --out ${CMAKE_CURRENT_LIST_DIR}/lib/generated
+  RESULT_VARIABLE _sbb_gen_result)
+if(NOT _sbb_gen_result EQUAL 0)
+  message(FATAL_ERROR "FND-02: definitions/ are not valid (see the line above)")
+endif()
+
+# FND-06: no SDK include above the HAL (dependency rule 3).
+execute_process(
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/tools/check_includes.py
+          ${CMAKE_CURRENT_LIST_DIR}
+  RESULT_VARIABLE _sbb_includes_result)
+if(NOT _sbb_includes_result EQUAL 0)
+  message(FATAL_ERROR "FND-06: SDK include found above the HAL (see lines above)")
+endif()
+
+# VM-07: test packages and optional compiled-in board demo.
+set(SBB_DEMO_PACKAGE "" CACHE STRING "Local .sbs test package embedded in demo firmware")
+set(SBB_DEMO_TOPOLOGY "" CACHE FILEPATH "Local C topology fixture embedded only in demo")
+set(SBB_DEMO_INCLUDE "${CMAKE_BINARY_DIR}/demo")
+file(MAKE_DIRECTORY "${SBB_DEMO_INCLUDE}")
+set(_demo_packages test/programs/counter.sbs test/programs/loop_and_counter.sbs)
+if(SBB_DEMO_PACKAGE)
+  list(APPEND _demo_packages "${SBB_DEMO_PACKAGE}")
+endif()
+foreach(_demo IN LISTS _demo_packages)
+  get_filename_component(_name "${_demo}" NAME_WE)
+  get_filename_component(_source "${_demo}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_LIST_DIR}")
+  set(_array "demo_${_name}_sbp")
+  if(_demo STREQUAL SBB_DEMO_PACKAGE)
+    set(_array "demo_package_sbp")
+    set(_name "package")
+  endif()
+  execute_process(
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_LIST_DIR}/tools/asm/asm.py
+            "${_source}" -o ${SBB_DEMO_INCLUDE}/${_name}.sbp
+            --c-array ${_array} --c-out ${SBB_DEMO_INCLUDE}/demo_${_name}_sbp.h
+    RESULT_VARIABLE _demo_result)
+  if(NOT _demo_result EQUAL 0)
+    message(FATAL_ERROR "VM-07: cannot assemble ${_demo}")
+  endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_source}" "${CMAKE_CURRENT_LIST_DIR}/test/programs/tmp102_driver.sbs")
+endforeach()
+
+if(NOT SBB_TARGET)
+  set(SBB_TARGET sim)
+endif()
+if(NOT SBB_BOARD)
+  set(SBB_BOARD backbone)
+endif()
+
+if(SBB_TARGET STREQUAL "board")
+  if(NOT SBB_MICRO)
+    set(SBB_MICRO esp32s3)
+  endif()
+  # ESP-IDF build: every folder with a CMakeLists.txt is a component.
+  set(EXTRA_COMPONENT_DIRS
+      ${CMAKE_CURRENT_LIST_DIR}/app
+      ${CMAKE_CURRENT_LIST_DIR}/middleware
+      ${CMAKE_CURRENT_LIST_DIR}/hal
+      ${CMAKE_CURRENT_LIST_DIR}/lib
+      ${CMAKE_CURRENT_LIST_DIR}/bsp/${SBB_BOARD}
+      ${CMAKE_CURRENT_LIST_DIR}/platform/${SBB_MICRO})
+  include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+  project(backbone)
+  # HAL-03: every HAL family (header only) is implemented by the platform
+  # component; without this the linker does not find the HAL functions.
+  file(GLOB _hal_dirs LIST_DIRECTORIES true "${CMAKE_CURRENT_LIST_DIR}/hal/*")
+  foreach(_dir ${_hal_dirs})
+    get_filename_component(_family "${_dir}" NAME)
+    if(TARGET __idf_${_family})
+      target_link_libraries(__idf_${_family} INTERFACE __idf_${SBB_MICRO})
+    endif()
+  endforeach()
+else()
+  # PC build: every module is a static (or INTERFACE) library.
+  project(backbone C)
+  set(CMAKE_C_STANDARD 11)
+  set(CMAKE_C_STANDARD_REQUIRED ON)
+  set(CMAKE_C_EXTENSIONS OFF)
+  add_compile_options(-Wall -Wextra)
+  enable_testing()
+
+  foreach(_group app middleware hal lib)
+    file(GLOB _dirs LIST_DIRECTORIES true "${CMAKE_CURRENT_LIST_DIR}/${_group}/*")
+    list(SORT _dirs)
+    foreach(_dir ${_dirs})
+      if(IS_DIRECTORY "${_dir}" AND EXISTS "${_dir}/CMakeLists.txt")
+        add_subdirectory("${_dir}")
+      endif()
+    endforeach()
+  endforeach()
+  add_subdirectory(bsp/${SBB_BOARD})
+  add_subdirectory(platform/sim)
+  add_subdirectory(test)
+endif()

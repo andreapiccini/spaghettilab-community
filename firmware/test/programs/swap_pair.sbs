@@ -1,0 +1,24 @@
+; PRG-03: distinguish two new contexts from one previously running counter.
+.topic count 0x0100 value int none first 1000
+.chapter first protothread autostart
+again_first:
+    LOAD_L 0
+    PUSH_I8 10
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 count
+    SWAP
+    SYSCALL publish
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    JMP again_first
+.chapter second protothread autostart
+again_second:
+    LOAD_L 0
+    PUSH_I8 100
+    ADD_I
+    STORE_L 0
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    JMP again_second

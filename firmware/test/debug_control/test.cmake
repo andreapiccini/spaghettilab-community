@@ -1,0 +1,22 @@
+# DBG-01: real COBS USB dispatch, Runtime mailbox and VM hook.
+target_link_libraries(test_debug_control PRIVATE debug_control message_codec interpreter)
+sbb_test_program(debug_control test/programs/debug_points.sbs)
+if(SBB_SIM_THREADS)
+  add_executable(test_debug_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_debug_threads PRIVATE entry platform_sim)
+  sbb_test_program(debug_threads test/programs/debug_runtime.sbs)
+  add_test(NAME debug_threads COMMAND test_debug_threads)
+  set_tests_properties(debug_threads PROPERTIES TIMEOUT 10)
+endif()
+add_executable(test_debug_condition ${CMAKE_CURRENT_LIST_DIR}/test_condition.c)
+target_link_libraries(test_debug_condition PRIVATE unity test_support interpreter)
+target_include_directories(test_debug_condition PRIVATE ${CMAKE_SOURCE_DIR}/app/interpreter)
+sbb_test_program(debug_condition test/programs/condition_data.sbs)
+sbb_test_program(debug_condition test/programs/debug_stress.sbs)
+add_test(NAME debug_condition COMMAND test_debug_condition)
+
+target_include_directories(test_debug_control PRIVATE ${CMAKE_SOURCE_DIR}/app/interpreter)
+sbb_test_program(debug_control test/programs/debug_wait.sbs)
+sbb_test_program(debug_control test/programs/debug_trap.sbs)
+
+sbb_test_program(debug_control test/programs/debug_third.sbs)

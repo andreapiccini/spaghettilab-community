@@ -1,0 +1,58 @@
+# Bytecode instructions of isa 1.0. Backlog: VM-00. Source: manual 7.7
+# "dati_7_codifica_bytecode" (D86). Codes never change; new instructions
+# are only appended (published.lock).
+# operands: list of i8 | u8 | i16 | u16 | i32 | f32 (little-endian).
+# pops / pushes: stack cells taken / left (SYSCALL: from the service table).
+isa: {major: 1, minor: 0, api_level: 1}
+instructions:
+  - {code: 0x00, name: NOP,      operands: [],    pops: 0, pushes: 0}
+  - {code: 0x01, name: PUSH_I8,  operands: [i8],  pops: 0, pushes: 1}
+  - {code: 0x02, name: PUSH_I32, operands: [i32], pops: 0, pushes: 1}
+  - {code: 0x03, name: PUSH_F32, operands: [f32], pops: 0, pushes: 1}
+  - {code: 0x04, name: PUSH_K,   operands: [u16], pops: 0, pushes: 1}
+  - {code: 0x05, name: DUP,      operands: [],    pops: 1, pushes: 2}
+  - {code: 0x06, name: DROP,     operands: [],    pops: 1, pushes: 0}
+  - {code: 0x07, name: SWAP,     operands: [],    pops: 2, pushes: 2}
+  - {code: 0x08, name: PUSH_B,   operands: [u16], pops: 0, pushes: 1}
+  - {code: 0x10, name: LOAD_L,   operands: [u8],  pops: 0, pushes: 1}
+  - {code: 0x11, name: STORE_L,  operands: [u8],  pops: 1, pushes: 0}
+  - {code: 0x12, name: LOAD_G,   operands: [u8],  pops: 0, pushes: 1}
+  - {code: 0x13, name: STORE_G,  operands: [u8],  pops: 1, pushes: 0}
+  - {code: 0x20, name: ADD_I,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x21, name: SUB_I,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x22, name: MUL_I,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x23, name: DIV_I,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x24, name: MOD_I,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x25, name: NEG_I,    operands: [],    pops: 1, pushes: 1}
+  - {code: 0x28, name: ADD_F,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x29, name: SUB_F,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x2A, name: MUL_F,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x2B, name: DIV_F,    operands: [],    pops: 2, pushes: 1}
+  - {code: 0x2C, name: NEG_F,    operands: [],    pops: 1, pushes: 1}
+  - {code: 0x2D, name: I2F,      operands: [],    pops: 1, pushes: 1}
+  - {code: 0x2E, name: F2I,      operands: [],    pops: 1, pushes: 1}
+  - {code: 0x30, name: EQ_I,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x31, name: NE_I,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x32, name: LT_I,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x33, name: LE_I,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x34, name: EQ_F,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x35, name: NE_F,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x36, name: LT_F,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x37, name: LE_F,     operands: [],    pops: 2, pushes: 1}
+  - {code: 0x38, name: AND,      operands: [],    pops: 2, pushes: 1}
+  - {code: 0x39, name: OR,       operands: [],    pops: 2, pushes: 1}
+  - {code: 0x3A, name: XOR,      operands: [],    pops: 2, pushes: 1}
+  - {code: 0x3B, name: NOT,      operands: [],    pops: 1, pushes: 1}
+  - {code: 0x3C, name: SHL,      operands: [],    pops: 2, pushes: 1}
+  - {code: 0x3D, name: SHR,      operands: [],    pops: 2, pushes: 1}
+  - {code: 0x40, name: BUF_GET,  operands: [],    pops: 2, pushes: 1}
+  - {code: 0x41, name: BUF_SET,  operands: [],    pops: 3, pushes: 0}
+  - {code: 0x42, name: BUF_LEN,  operands: [],    pops: 1, pushes: 1}
+  - {code: 0x50, name: JMP,      operands: [i16], pops: 0, pushes: 0}
+  - {code: 0x51, name: JZ,       operands: [i16], pops: 1, pushes: 0}
+  - {code: 0x52, name: JNZ,      operands: [i16], pops: 1, pushes: 0}
+  - {code: 0x53, name: CALL,     operands: [u16], pops: 0, pushes: 0}
+  - {code: 0x54, name: RET,      operands: [],    pops: 0, pushes: 0}
+  - {code: 0x55, name: YIELD,    operands: [],    pops: 0, pushes: 0}
+  - {code: 0x56, name: HALT,     operands: [],    pops: 0, pushes: 0}
+  - {code: 0x60, name: SYSCALL,  operands: [u16], pops: 0, pushes: 0}

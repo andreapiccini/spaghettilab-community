@@ -1,0 +1,95 @@
+/** HLT-01: actual simulated time/watchdog, one virtual hour and reset capsules. */
+#include <string.h>
+#include "unity.h"
+#include "test_support.h"
+#include "health_supervisor.h"
+#include "internal_bus.h"
+#include "hal_pin.h"
+#include "diagnostics.h"
+#include "hal_platform_services.h"
+#include "hal_storage.h"
+#include "sim_control.h"
+#include "system_tables.h"
+#include "retained_layout.h"
+#include "error_codes.h"
+static unsigned begins,polls;static ErrorCode cleanup;
+static ErrorCode begin(void) {++begins;return ERR_OK;}
+static ErrorCode poll(void) {++polls;return cleanup;}
+void setUp(void)
+{
+    test_reset_all();diagnostics_init(0);internal_bus_init();TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_init());
+    begins=polls=0;cleanup=HAL_BUSY;TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_set_cleanup(begin,poll));
+}
+void tearDown(void) {}
+static void test_registration_and_exact_timeout_boundary(void)
+{
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,health_supervisor_register(PART_COUNT,1));
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,health_supervisor_register(PART_RUNTIME,0));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(PART_RUNTIME,500));
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,health_supervisor_register(PART_RUNTIME,500));
+    sim_advance_us(500000);TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());TEST_ASSERT_EQUAL(0,begins);
+    TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,health_supervisor_register(PART_COMM,2000));
+    sim_advance_us(1);TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());TEST_ASSERT_EQUAL(1,begins);TEST_ASSERT_FALSE(sim_restart_requested());
+    cleanup=ERR_OK;TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());TEST_ASSERT_TRUE(sim_restart_requested());
+    HealthResetCause cause;TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_peek_reset(&cause));TEST_ASSERT_EQUAL(PART_RUNTIME,cause.part);TEST_ASSERT_TRUE(cause.isolated);TEST_ASSERT_EQUAL(ERR_OK,cause.cleanup_error);
+}
+static void test_one_hour_alive_has_no_restart_or_hardware_expiry(void)
+{
+    const uint32_t limits[]={50,500,2000,2000,1000};
+    for(PartId part=PART_SAFETY;part<PART_COUNT;++part)TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(part,limits[part]));
+    for(unsigned step=0;step<360000;++step) {
+        sim_advance_us(10000);for(PartId part=PART_SAFETY;part<PART_COUNT;++part)health_supervisor_heartbeat(part);
+        if(step%10==0)TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());
+    }
+    TEST_ASSERT_FALSE(sim_restart_requested());TEST_ASSERT_FALSE(sim_watchdog_fired());TEST_ASSERT_EQUAL(0,begins);
+}
+static void test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip(void)
+{
+    health_supervisor_register(PART_COMM,2000);sim_advance_us(2000001);TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());
+    health_supervisor_heartbeat(PART_COMM);TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());TEST_ASSERT_EQUAL(1,begins);
+    HealthResetCause cause;health_supervisor_peek_reset(&cause);TEST_ASSERT_EQUAL(PART_COMM,cause.part);
+}
+static void test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause(void)
+{
+    health_supervisor_register(PART_SAFETY,50);sim_advance_us(50001);health_supervisor_round();
+    TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_clear_retained());
+    sim_advance_us(499999);health_supervisor_round();TEST_ASSERT_FALSE(sim_restart_requested());
+    sim_advance_us(1);health_supervisor_round();TEST_ASSERT_TRUE(sim_restart_requested());
+    HealthResetCause cause;health_supervisor_peek_reset(&cause);TEST_ASSERT_FALSE(cause.isolated);TEST_ASSERT_EQUAL(HAL_TIMEOUT,cause.cleanup_error);
+    TEST_ASSERT_EQUAL(50001,cause.time_us);
+}
+static void test_cleanup_failure_is_recorded_and_restart_is_not_delayed(void)
+{
+    health_supervisor_register(PART_RUNTIME,1);cleanup=HAL_IO;sim_advance_us(1001);health_supervisor_round();
+    TEST_ASSERT_TRUE(sim_restart_requested());HealthResetCause cause;health_supervisor_peek_reset(&cause);TEST_ASSERT_EQUAL(HAL_IO,cause.cleanup_error);TEST_ASSERT_FALSE(cause.isolated);
+    LogRecord records[4];uint16_t count;uint32_t next;diagnostics_read(0,records,4,&count,&next);TEST_ASSERT_EQUAL(1,count);TEST_ASSERT_EQUAL(SYS_WATCHDOG,records[0].message_id);TEST_ASSERT_EQUAL(PART_RUNTIME,records[0].arg0);
+}
+static void test_stalled_system_hardware_watchdog_and_long_uptime(void)
+{
+    sim_advance_us(5000000000ULL);health_supervisor_register(PART_SYSTEM,1000);health_supervisor_heartbeat(PART_SYSTEM);health_supervisor_round();
+    sim_advance_us(1000001);TEST_ASSERT_TRUE(sim_watchdog_fired()); /* System did not run/feed. */
+}
+static void test_capsule_crc_and_startup_clear_are_independent_of_future_blackbox(void)
+{
+    health_supervisor_register(PART_RUNTIME,1);cleanup=ERR_OK;sim_advance_us(1001);health_supervisor_round();
+    uint8_t *zone;uint32_t size;hal_retained(&zone,&size);zone[RETAINED_BLACKBOX_OFFSET]=77;
+    HealthResetCause cause;TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_peek_reset(&cause));zone[12]^=1;
+    TEST_ASSERT_EQUAL(HAL_EMPTY,health_supervisor_peek_reset(&cause));zone[12]^=1;
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_clear_reset());TEST_ASSERT_EQUAL(HAL_EMPTY,health_supervisor_peek_reset(&cause));TEST_ASSERT_EQUAL(77,zone[RETAINED_BLACKBOX_OFFSET]);
+}
+static void test_startup_failure_inhibits_outputs_without_cleanup_binding(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_init());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_signal_write(SIGNAL_VPORT_EN,1));
+    TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,health_supervisor_force_restart(SYS_OUT_OF_MEMORY,PART_SYSTEM));
+    TEST_ASSERT_TRUE(sim_restart_requested());TEST_ASSERT_EQUAL(0,sim_get_signal(SIGNAL_VPORT_EN));
+    HealthResetCause cause;TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_peek_reset(&cause));
+    TEST_ASSERT_FALSE(cause.isolated);TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,cause.cleanup_error);
+}
+int main(void)
+{
+    UNITY_BEGIN();RUN_TEST(test_startup_failure_inhibits_outputs_without_cleanup_binding);RUN_TEST(test_registration_and_exact_timeout_boundary);RUN_TEST(test_one_hour_alive_has_no_restart_or_hardware_expiry);
+    RUN_TEST(test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip);RUN_TEST(test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause);
+    RUN_TEST(test_cleanup_failure_is_recorded_and_restart_is_not_delayed);RUN_TEST(test_stalled_system_hardware_watchdog_and_long_uptime);
+    RUN_TEST(test_capsule_crc_and_startup_clear_are_independent_of_future_blackbox);return UNITY_END();
+}

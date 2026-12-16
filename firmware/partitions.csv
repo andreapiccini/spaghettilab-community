@@ -1,0 +1,14 @@
+# Backbone flash layout (4 MB). Backlog: HAL-10.
+# Manual 11 "scelte_implementazione", section "Memoria persistente" (D53, D82).
+# Name,     Type, SubType, Offset,   Size
+nvs,        data, nvs,     0x9000,   24K
+otadata,    data, ota,     0xF000,   8K
+phy_init,   data, phy,     0x11000,  4K
+fw_0,       app,  ota_0,   0x20000,  1536K
+fw_1,       app,  ota_1,   0x1A0000, 1536K
+pkg_0,      data, 0x40,    0x320000, 128K
+pkg_1,      data, 0x40,    0x340000, 128K
+topology,   data, 0x40,    0x360000, 64K
+blackbox,   data, 0x40,    0x370000, 16K
+# RAD-04: isolated encrypted radio credentials; existing offsets stay fixed.
+radio_sec,  data, nvs,     0x374000, 24K

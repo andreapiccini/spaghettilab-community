@@ -1,0 +1,19 @@
+; DEV-04: no DriverDef or command table on the caller's board.
+.topic answer 0x500 value int none app 0
+.topic status 0x501 value int none app 0
+.chapter app protothread autostart
+    PUSH_I32 2500
+    SYSCALL wait_ms
+    PUSH_I8 13
+    PUSH_I8 1
+    PUSH_I32 123456789
+    SYSCALL device_command
+    STORE_L 0
+    STORE_L 1
+    PUSH_I32 answer
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I32 status
+    LOAD_L 0
+    SYSCALL publish
+    HALT

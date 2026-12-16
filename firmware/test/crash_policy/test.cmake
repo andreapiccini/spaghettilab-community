@@ -1,0 +1,1 @@
+target_link_libraries(test_crash_policy PRIVATE entry mode_manager settings health_supervisor)

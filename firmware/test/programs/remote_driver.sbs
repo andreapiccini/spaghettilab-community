@@ -1,0 +1,29 @@
+; DEV-04: the owner alone declares the driver and its supported command.
+.command actuator 1
+.chapter app protothread autostart
+    PUSH_I32 10000
+    SYSCALL wait_ms
+    HALT
+.chapter actuator driver 5
+    PUSH_I8 0
+    STORE_L 4
+again:
+    PUSH_I8 0
+    SYSCALL next_command
+    STORE_L 0
+    STORE_L 1
+    STORE_L 2
+    STORE_L 3
+    LOAD_L 0
+    JNZ again
+    LOAD_L 4
+    PUSH_I8 1
+    ADD_I
+    STORE_L 4
+    LOAD_L 1
+    LOAD_L 2
+    LOAD_L 4
+    ADD_I
+    PUSH_I8 0
+    SYSCALL command_reply
+    JMP again

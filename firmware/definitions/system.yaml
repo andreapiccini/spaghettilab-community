@@ -1,0 +1,124 @@
+# System tables. Backlog: FND-02. Source: manual 7.9 "dati_9_tabelle_sistema"
+# (D24, D89). Ids grow only by addition.
+#
+# topics: system topics 0x0000-0x00FF (D24), the same on every board.
+#   kind: value | event; format: int | real | bytes; period_ms: 0 = event.
+topics:
+  - {id: 0x0001, name: vport_voltage,     kind: value, format: real,  unit: V,    owner: power,             period_ms: 100}
+  - {id: 0x0002, name: vport_current,     kind: value, format: real,  unit: A,    owner: power,             period_ms: 100}
+  - {id: 0x0003, name: safety_state,      kind: value, format: int,   unit: none, owner: safety_supervisor, period_ms: 1000}
+  - {id: 0x0004, name: safety_fault,      kind: event, format: bytes, unit: none, owner: safety_supervisor, period_ms: 0}
+  - {id: 0x0005, name: row_changed,       kind: event, format: bytes, unit: none, owner: row_manager,       period_ms: 0}
+  - {id: 0x0006, name: protothread_error, kind: event, format: bytes, unit: none, owner: interpreter,       period_ms: 0}
+  - {id: 0x0007, name: board_mode,        kind: value, format: int,   unit: none, owner: mode_manager,      period_ms: 1000}
+  - {id: 0x0008, name: flow_link,         kind: value, format: int,   unit: none, owner: flow_channel,      period_ms: 1000}
+  - {id: 0x0009, name: device_state,      kind: event, format: bytes, unit: none, owner: device_registry,   period_ms: 0}
+  - {id: 0x000A, name: board_presence,    kind: event, format: bytes, unit: none, owner: topology_discovery, period_ms: 0}
+  - {id: 0x000B, name: cpu_load,          kind: value, format: real,  unit: percent, owner: health_supervisor, period_ms: 1000}
+  - {id: 0x000C, name: memory_used,       kind: value, format: real,  unit: percent, owner: health_supervisor, period_ms: 1000}
+  - {id: 0x000D, name: settings_changed,  kind: event, format: int,   unit: none, owner: settings,          period_ms: 0}
+  - {id: 0x000E, name: program_state,     kind: value, format: int,   unit: none, owner: program_manager,   period_ms: 1000}
+  - {id: 0x000F, name: health_warning,    kind: event, format: bytes, unit: none, owner: health_supervisor, period_ms: 0}
+  - {id: 0x0010, name: row_edge,          kind: event, format: int,   unit: none, owner: hal,               period_ms: 0, count: 16}
+  - {id: 0x0020, name: firmware_update_request, kind: event, format: int, unit: none, owner: firmware_update, period_ms: 0}
+
+# settings: keys stored as "k" + 4 hex digits (e.g. k0011).
+# Private non-setting NVS key 0x0053: firmware_update FWC1 identity record (48 B).
+# Wire/record contract: middleware/firmware_update/PROTOCOL.md. Not Flow-writable.
+#   type: text | u8 | u16 | u32 | bool | f32 | bytes; size: bytes for text/bytes.
+#   writer: flow | system | system_flow | factory (bench test only).
+#   min/max/default: integers; for f32 they are multiplied by 1000 (milli).
+settings:
+  - {id: 0x0001, name: board_name,            type: text,  size: 24, writer: flow,        notify: none}
+  - {id: 0x0002, name: boot_count,            type: u32,   min: 0, max: 4294967295, default: 0, writer: system, notify: none}
+  - {id: 0x0003, name: crash_count,           type: u8,    min: 0, max: 255, default: 0,  writer: system,      notify: none}
+  - {id: 0x0004, name: next_boot_safe,        type: bool,  min: 0, max: 1,   default: 0,  writer: system_flow, notify: none}
+  - {id: 0x0010, name: vport_source,          type: u8,    min: 0, max: 1,   default: 0,  writer: flow,        notify: power}
+  - {id: 0x0011, name: user_current_limit_ma, type: u16,   min: 50, max: 1700, default: 300, writer: flow,   notify: safety_supervisor}
+  - {id: 0x0020, name: led_brightness_pct,    type: u8,    min: 1, max: 100, default: 10, writer: flow,        notify: led_manager}
+  - {id: 0x0021, name: led_current_cap_ma,    type: u16,   min: 50, max: 960, default: 200, writer: flow,     notify: led_manager}
+  - {id: 0x0022, name: led_colors,            type: bytes, size: 21, writer: flow,        notify: led_manager,
+     default_bytes: "202020FF00000000FF00FF00FFFF00FF00FFFF8000"}
+  - {id: 0x0030, name: log_levels,            type: bytes, size: 32, writer: flow,        notify: diagnostics,
+     default_fill: 2}
+  - {id: 0x0040, name: can_node_id,           type: u8,    min: 1, max: 255, default: 255, writer: system_flow, notify: can_bridge}
+  - {id: 0x0041, name: can_bitrate,           type: u32,   min: 500000, max: 500000, default: 500000, writer: flow, notify: can_bridge}
+  - {id: 0x0050, name: package_active_slot,   type: u8,    min: 0, max: 255, default: 255, writer: system,     notify: none}
+  - {id: 0x0051, name: package_sha256,        type: bytes, size: 32, writer: system,      notify: none, default_fill: 0}
+  - {id: 0x0052, name: package_name,          type: text,  size: 32, writer: system,      notify: none}
+  - {id: 0x0060, name: cal_current_gain,      type: f32,   min: 900,   max: 1100,  default: 1000, writer: factory, notify: power}
+  - {id: 0x0061, name: cal_current_offset_ma, type: f32,   min: -10000, max: 10000, default: 0,   writer: factory, notify: power}
+  - {id: 0x0062, name: cal_voltage_gain,      type: f32,   min: 900,   max: 1100,  default: 1000, writer: factory, notify: power}
+  - {id: 0x0063, name: cal_row_adc_gain,      type: f32,   min: 900,   max: 1100,  default: 1000, writer: factory, notify: io_access}
+
+# Log sources (also topic owners / system subscribers). 0x80 + n = protothread n.
+log_sources:
+  - {id: 0,  name: system}
+  - {id: 1,  name: hal}
+  - {id: 2,  name: row_manager}
+  - {id: 3,  name: led_manager}
+  - {id: 4,  name: safety_supervisor}
+  - {id: 5,  name: power}
+  - {id: 6,  name: meter}
+  - {id: 7,  name: generator}
+  - {id: 8,  name: io_access}
+  - {id: 9,  name: device_registry}
+  - {id: 10, name: internal_bus}
+  - {id: 11, name: flow_channel}
+  - {id: 12, name: can_bridge}
+  - {id: 13, name: topology_discovery}
+  - {id: 14, name: settings}
+  - {id: 15, name: firmware_update}
+  - {id: 16, name: health_supervisor}
+  - {id: 17, name: diagnostics}
+  - {id: 18, name: program_manager}
+  - {id: 19, name: interpreter}
+  - {id: 20, name: scheduler}
+  - {id: 21, name: debug_control}
+  - {id: 22, name: mode_manager}
+  - {id: 0x20, name: flow}
+  - {id: 0x21, name: remote_board}
+  - {id: 0x80, name: protothread_base}
+
+# Log messages: 0x0001-0x0FFF = catalogue error code, 0x8000-0xEFFF = program
+# messages (text in Flow), 0xF0xx = system messages below.
+log_messages:
+  - {id: 0xF001, name: boot,              args: [cause, boot_count]}
+  - {id: 0xF002, name: mode_changed,      args: [from, to]}
+  - {id: 0xF003, name: program_started,   args: [slot]}
+  - {id: 0xF004, name: slow_round,        args: [slowest_protothread, us]}
+  - {id: 0xF005, name: records_lost,      args: [count]}
+  - {id: 0xF006, name: flow_connected,    args: []}
+  - {id: 0xF007, name: flow_disconnected, args: []}
+  - {id: 0xF008, name: safety_trip,       args: [code, ma]}
+  - {id: 0xF009, name: memory_pressure,   args: [percent, pool]}
+  - {id: 0xF00A, name: cpu_pressure,      args: [percent]}
+  - {id: 0xF00B, name: breakpoint_hit,    args: [protothread, position]}
+  - {id: 0xF00C, name: watchpoint_hit,     args: [watchpoint, network]}
+  - {id: 0xF00D, name: watchpoint_lost,    args: [watchpoint, count]}
+  - {id: 0xF00E, name: watchpoint_action_error, args: [watchpoint, code]}
+
+# Units (u16 in topics). Only appended at the end (D64).
+units:
+  - {id: 0,  name: none}
+  - {id: 1,  name: V}
+  - {id: 2,  name: A}
+  - {id: 3,  name: W}
+  - {id: 4,  name: s}
+  - {id: 5,  name: Hz}
+  - {id: 6,  name: degC}
+  - {id: 7,  name: hPa}
+  - {id: 8,  name: percent_rh}
+  - {id: 9,  name: mm}
+  - {id: 10, name: lx}
+  - {id: 11, name: percent}
+  - {id: 12, name: m_s2}
+  - {id: 13, name: ohm}
+
+# Maximum time between two signs of life, per context (health supervisor).
+heartbeats:
+  - {context: safety,  max_ms: 50}
+  - {context: runtime, max_ms: 500}
+  - {context: comm,    max_ms: 2000}
+  - {context: can,     max_ms: 2000}
+  - {context: system,  max_ms: 1000}

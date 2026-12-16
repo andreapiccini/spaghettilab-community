@@ -1,0 +1,30 @@
+; IO-02: actual VM stack values and declaration/mode traps.
+.resource row 2 input reader
+.resource row 3 output writer
+.resource row 4 power wrong_mode
+.chapter reader protothread autostart
+    PUSH_I8 2
+    SYSCALL pin_voltage
+    PUSH_I8 2
+    SYSCALL pin_read
+    HALT
+.chapter writer protothread autostart
+    PUSH_I8 3
+    PUSH_I8 1
+    SYSCALL pin_write
+    PUSH_I8 3
+    SYSCALL pin_read
+    HALT
+.chapter undeclared protothread autostart
+    PUSH_I8 5
+    SYSCALL pin_read
+    HALT
+.chapter wrong_mode protothread autostart
+    PUSH_I8 4
+    PUSH_I8 1
+    SYSCALL pin_write
+    HALT
+.chapter wide_row protothread autostart
+    PUSH_I32 258
+    SYSCALL pin_read
+    HALT

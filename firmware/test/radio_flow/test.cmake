@@ -1,0 +1,2 @@
+target_link_libraries(test_radio_flow PRIVATE flow_channel radio)
+target_include_directories(test_radio_flow PRIVATE ${CMAKE_SOURCE_DIR}/middleware/flow_channel)

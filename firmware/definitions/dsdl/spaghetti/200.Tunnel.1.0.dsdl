@@ -1,0 +1,6 @@
+# CAN-01; authoritative wire contract: manual 7.10 CAN.
+uint8[<=600] data
+@sealed
+---
+uint8[<=600] data
+@sealed

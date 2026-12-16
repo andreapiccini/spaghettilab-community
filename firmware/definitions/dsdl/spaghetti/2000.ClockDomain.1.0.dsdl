@@ -1,0 +1,7 @@
+# Bounded-lifetime full-time compatibility snapshot, not precision TimeSync.
+# Published only with an existing mapping; stable means the local phase/boot
+# quarantine has elapsed. A false stable flag revokes previous source proof.
+truncated uint56 common_microsecond
+bool stable
+void7
+@sealed

@@ -1,0 +1,1355 @@
+# Stato corrente dei ticket
+
+Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
+Le specifiche e gli hash originali sono conservati nello snapshot del manuale;
+le annotazioni successive nel Vault non ne sostituiscono il testo.
+
+**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 52 fisiche e 2 di CI ancora aperte; 1 conflitto di requisito.
+
+Ticket con accettazione integrale provata: **0**. Anche quando tutte le righe specifiche hanno prove software, valgono ancora
+i criteri comuni e le verifiche fisiche applicabili. Non leggere questa tabella
+come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.
+
+[Guida di sviluppo](../../CONTRIBUTING.md) · [Architettura](../architecture/README.md) · [Prove finali](../../tools/FINAL_VERIFICATION.md) · [Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)
+
+Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata
+poi salvata localmente in `2b00657` e preparata per il repository community.
+Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).
+Un push non chiude le due righe della CI: servono gli esiti e criteri richiesti.
+
+## Riepilogo
+
+| Ticket | Obiettivo | Righe | SW/build/storiche | Banco aperto | CI aperta | Conflitti |
+|---|---|---:|---:|---:|---:|---:|
+| [FND-01](#fnd-01) | Creare le cartelle e i moduli vuoti | 4 | 4 | 0 | 0 | 0 |
+| [FND-04](#fnd-04) | Configurare la build al PC e per la scheda | 3 | 3 | 0 | 0 | 0 |
+| [FND-05](#fnd-05) | Stampare la versione dal tag git all'avvio | 3 | 2 | 1 | 0 | 0 |
+| [FND-06](#fnd-06) | Bloccare gli include dell'SDK sopra la HAL | 3 | 3 | 0 | 0 | 0 |
+| [FND-07](#fnd-07) | Preparare il banco di prova sulla scheda | 3 | 1 | 2 | 0 | 0 |
+| [FND-02](#fnd-02) | Generare le definizioni condivise con Flow | 5 | 5 | 0 | 0 | 0 |
+| [FND-03](#fnd-03) | Far girare build e test a ogni modifica | 2 | 0 | 0 | 2 | 0 |
+| [HAL-01](#hal-01) | Scrivere le interfacce della HAL | 2 | 2 | 0 | 0 | 0 |
+| [HAL-02](#hal-02) | Realizzare la piattaforma simulata al PC | 5 | 5 | 0 | 0 | 0 |
+| [HAL-03](#hal-03) | Realizzare tempo, watchdog e riavvio sul micro | 4 | 0 | 4 | 0 | 0 |
+| [CTX-01](#ctx-01) | Avviare i contesti all'accensione | 2 | 1 | 1 | 0 | 0 |
+| [HAL-08](#hal-08) | Realizzare la comunicazione USB | 2 | 0 | 2 | 0 | 0 |
+| [HAL-10](#hal-10) | Realizzare la memoria persistente e gli slot | 4 | 0 | 4 | 0 | 0 |
+| [HAL-11](#hal-11) | Scrivere le tabelle del BSP Backbone | 3 | 3 | 0 | 0 | 0 |
+| [HAL-04](#hal-04) | Realizzare pin e analogico | 3 | 0 | 3 | 0 | 0 |
+| [HAL-05](#hal-05) | Realizzare il bus I2C, SPI e UART senza bloccare | 3 | 0 | 3 | 0 | 0 |
+| [HAL-06](#hal-06) | Realizzare l'invio e la ricezione di impulsi | 3 | 1 | 2 | 0 | 0 |
+| [HAL-07](#hal-07) | Realizzare PWM e cattura dei fronti | 4 | 0 | 4 | 0 | 0 |
+| [HAL-09](#hal-09) | Realizzare la comunicazione CAN | 2 | 0 | 2 | 0 | 0 |
+| [HAL-12](#hal-12) | Registrare gli interrupt con la parte immediata | 3 | 0 | 3 | 0 | 0 |
+| [HAL-13](#hal-13) | Realizzare la catena di LED | 2 | 0 | 2 | 0 | 0 |
+| [LOG-01](#log-01) | Scrivere il log minimo | 3 | 3 | 0 | 0 | 0 |
+| [BUS-01](#bus-01) | Dichiarare e pubblicare un valore | 5 | 5 | 0 | 0 | 0 |
+| [BUS-02](#bus-02) | Consegnare gli eventi con le code degli iscritti | 3 | 3 | 0 | 0 | 0 |
+| [BUS-03](#bus-03) | Applicare i filtri per iscritto | 4 | 4 | 0 | 0 | 0 |
+| [BUS-04](#bus-04) | Smistare gli eventi degli interrupt | 2 | 2 | 0 | 0 | 0 |
+| [BUS-05](#bus-05) | Calcolare la qualità dei valori | 2 | 2 | 0 | 0 | 0 |
+| [VM-00](#vm-00) | Scrivere l'assembler dei pacchetti di prova | 3 | 3 | 0 | 0 | 0 |
+| [VM-01](#vm-01) | Preparare contesto e codice del protothread | 2 | 2 | 0 | 0 | 0 |
+| [VM-02](#vm-02) | Eseguire le istruzioni locali | 6 | 6 | 0 | 0 | 0 |
+| [VM-03](#vm-03) | Eseguire un turno | 5 | 5 | 0 | 0 | 0 |
+| [VM-04](#vm-04) | Eseguire salti, chiamate e ritorni | 3 | 3 | 0 | 0 | 0 |
+| [VM-05](#vm-05) | Chiamare i servizi con SYSCALL | 4 | 4 | 0 | 0 | 0 |
+| [VM-06](#vm-06) | Gestire le trap | 2 | 2 | 0 | 0 | 0 |
+| [SCH-01](#sch-01) | Fare il giro dello scheduler | 2 | 2 | 0 | 0 | 0 |
+| [SCH-02](#sch-02) | Risvegliare per tempo e per topic | 4 | 4 | 0 | 0 | 0 |
+| [SCH-03](#sch-03) | Aspettare un'operazione con timeout | 2 | 2 | 0 | 0 | 0 |
+| [SCH-04](#sch-04) | Eseguire avvia, ferma, pausa e misurare il giro | 2 | 2 | 0 | 0 | 0 |
+| [VM-07](#vm-07) | Preparare i programmi di prova e il gemello | 2 | 1 | 1 | 0 | 0 |
+| [COM-01](#com-01) | Codificare i messaggi con Protocol Buffers e COBS | 2 | 2 | 0 | 0 | 0 |
+| [COM-02](#com-02) | Ricevere e smistare i messaggi di Flow | 2 | 2 | 0 | 0 | 0 |
+| [COM-03](#com-03) | Inviare risposte e notifiche con priorità | 1 | 1 | 0 | 0 | 0 |
+| [COM-04](#com-04) | Ricomporre i messaggi grandi e ricordare le risposte | 2 | 2 | 0 | 0 | 0 |
+| [COM-05](#com-05) | Gestire collegamento e scollegamento di Flow | 2 | 2 | 0 | 0 | 0 |
+| [COM-06](#com-06) | Collegare il bus interno a Flow | 3 | 3 | 0 | 0 | 0 |
+| [PRG-01](#prg-01) | Ricevere un pacchetto nello slot nuovo | 3 | 2 | 0 | 0 | 1 |
+| [PRG-02](#prg-02) | Verificare il pacchetto | 5 | 5 | 0 | 0 | 0 |
+| [PRG-03](#prg-03) | Scambiare programma, provarlo e tornare indietro | 3 | 3 | 0 | 0 | 0 |
+| [PRG-04](#prg-04) | Eliminare il programma e andare in Idle | 2 | 2 | 0 | 0 | 0 |
+| [PRG-05](#prg-05) | Riavviare l'ultimo programma all'accensione | 2 | 2 | 0 | 0 | 0 |
+| [PWR-01](#pwr-01) | Misurare tensione e corrente ogni millisecondo | 2 | 1 | 1 | 0 | 0 |
+| [SAF-01](#saf-01) | Valutare le soglie nel ciclo di sicurezza | 3 | 3 | 0 | 0 | 0 |
+| [SAF-03](#saf-03) | Permettere o vietare un cambio di riga | 3 | 3 | 0 | 0 | 0 |
+| [ROW-01](#row-01) | Pilotare i gate delle righe in modo sicuro | 2 | 0 | 2 | 0 | 0 |
+| [ROW-02](#row-02) | Cambiare il modo di una riga | 3 | 3 | 0 | 0 | 0 |
+| [ROW-03](#row-03) | Gestire reti di righe e matrice | 2 | 2 | 0 | 0 | 0 |
+| [ROW-04](#row-04) | Scegliere e abilitare VPORT | 2 | 1 | 1 | 0 | 0 |
+| [LED-01](#led-01) | Colorare i LED delle righe | 2 | 1 | 1 | 0 | 0 |
+| [SAF-02](#saf-02) | Intervenire su corto e sovracorrente | 2 | 1 | 1 | 0 | 0 |
+| [SAF-04](#saf-04) | Ripartire dopo un intervento e impostare il limite utente | 3 | 3 | 0 | 0 | 0 |
+| [LED-02](#led-02) | Mostrare la modalità con i LED | 3 | 3 | 0 | 0 | 0 |
+| [IO-01](#io-01) | Controllare risorse e righe prima di ogni accesso | 2 | 2 | 0 | 0 | 0 |
+| [IO-02](#io-02) | Leggere e scrivere pin e tensioni | 2 | 1 | 1 | 0 | 0 |
+| [IO-03](#io-03) | Fare una transazione su bus | 5 | 4 | 1 | 0 | 0 |
+| [IO-04](#io-04) | Inviare e ricevere sequenze di impulsi | 2 | 1 | 1 | 0 | 0 |
+| [DEV-01](#dev-01) | Costruire il registro dei dispositivi locali | 2 | 2 | 0 | 0 | 0 |
+| [DEV-02](#dev-02) | Mandare comandi ai dispositivi | 2 | 2 | 0 | 0 | 0 |
+| [DEV-03](#dev-03) | Gestire stato e ritentativi dei dispositivi | 2 | 2 | 0 | 0 | 0 |
+| [DRV-01](#drv-01) | Far girare il primo driver I2C in bytecode | 2 | 1 | 1 | 0 | 0 |
+| [MEAS-01](#meas-01) | Misurare livello e tensione su una riga | 2 | 1 | 1 | 0 | 0 |
+| [MEAS-02](#meas-02) | Misurare in continuo, fronti e frequenza | 2 | 1 | 1 | 0 | 0 |
+| [MEAS-03](#meas-03) | Catturare con trigger e mandare a Flow | 2 | 2 | 0 | 0 | 0 |
+| [GEN-01](#gen-01) | Generare una tensione di riferimento | 2 | 1 | 1 | 0 | 0 |
+| [GEN-02](#gen-02) | Generare un'onda quadra | 2 | 1 | 1 | 0 | 0 |
+| [SET-01](#set-01) | Leggere e scrivere le impostazioni | 3 | 3 | 0 | 0 | 0 |
+| [SYS-01](#sys-01) | Scegliere la modalità all'avvio | 3 | 3 | 0 | 0 | 0 |
+| [SYS-02](#sys-02) | Controllare l'hardware all'avvio | 1 | 1 | 0 | 0 | 0 |
+| [HLT-01](#hlt-01) | Sorvegliare le parti e fare un riavvio pulito | 2 | 2 | 0 | 0 | 0 |
+| [SYS-03](#sys-03) | Entrare in modalità sicura dopo crash ripetuti | 2 | 2 | 0 | 0 | 0 |
+| [HLT-02](#hlt-02) | Controllare memoria e carico | 1 | 1 | 0 | 0 | 0 |
+| [LOG-02](#log-02) | Tenere la scatola nera | 1 | 1 | 0 | 0 | 0 |
+| [LOG-03](#log-03) | Mandare i log a Flow e scegliere i livelli | 2 | 2 | 0 | 0 | 0 |
+| [LOG-04](#log-04) | Registrare i segnali | 1 | 1 | 0 | 0 | 0 |
+| [DBG-01](#dbg-01) | Mettere e togliere breakpoint | 2 | 2 | 0 | 0 | 0 |
+| [DBG-02](#dbg-02) | Valutare condizione, conteggio e solo-log | 2 | 2 | 0 | 0 | 0 |
+| [DBG-03](#dbg-03) | Fare passo, continua e pausa | 2 | 2 | 0 | 0 | 0 |
+| [DBG-04](#dbg-04) | Usare i watchpoint | 1 | 1 | 0 | 0 | 0 |
+| [DBG-05](#dbg-05) | Pulire il debug quando Flow si scollega | 1 | 1 | 0 | 0 | 0 |
+| [CAN-01](#can-01) | Avviare Cyphal con identità e presenza | 2 | 2 | 0 | 0 | 0 |
+| [CAN-02](#can-02) | Pubblicare i segnali su CAN | 2 | 2 | 0 | 0 | 0 |
+| [CAN-03](#can-03) | Ricevere i segnali da altre schede | 2 | 2 | 0 | 0 | 0 |
+| [TOP-01](#top-01) | Tenere l'elenco delle schede | 2 | 2 | 0 | 0 | 0 |
+| [TOP-02](#top-02) | Applicare e salvare la topologia | 2 | 2 | 0 | 0 | 0 |
+| [TOP-03](#top-03) | Confrontare topologia e rete reale | 1 | 1 | 0 | 0 | 0 |
+| [DEV-04](#dev-04) | Usare dispositivi su altre schede | 2 | 2 | 0 | 0 | 0 |
+| [CAN-04](#can-04) | Inoltrare i messaggi di Flow a un'altra scheda | 1 | 1 | 0 | 0 | 0 |
+| [PWR-02](#pwr-02) | Dividere la corrente tra più schede | 1 | 1 | 0 | 0 | 0 |
+| [CAN-05](#can-05) | Provare l'esempio temperatura su A, LED su B | 2 | 2 | 0 | 0 | 0 |
+| [FW-01](#fw-01) | Ricevere il firmware via USB | 3 | 2 | 1 | 0 | 0 |
+| [FW-02](#fw-02) | Confermare o tornare indietro al primo avvio | 1 | 0 | 1 | 0 | 0 |
+| [FW-03](#fw-03) | Aggiornare un'altra scheda dal master | 1 | 1 | 0 | 0 | 0 |
+| [FW-04](#fw-04) | Aggiornarsi via CAN dalla scheda destinataria | 2 | 1 | 1 | 0 | 0 |
+| [RAD-01](#rad-01) | Studiare la HAL radio | 1 | 0 | 1 | 0 | 0 |
+| [RAD-02](#rad-02) | Collegare Flow via Wi-Fi | 1 | 1 | 0 | 0 | 0 |
+| [RAD-03](#rad-03) | Collegare Flow via Bluetooth | 1 | 1 | 0 | 0 | 0 |
+| [RAD-04](#rad-04) | Abbinare i dispositivi e bloccare i messaggi ripetuti | 1 | 1 | 0 | 0 | 0 |
+
+## Dettaglio delle righe
+
+I risultati sotto sono classificazioni delle prove esistenti, non nuove
+esecuzioni. Per asserzioni, limiti, motivazioni e hash rivedere la matrice JSON.
+
+### FND-01
+
+Creare le cartelle e i moduli vuoti
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_historical_source_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_historical_source_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `software_historical_source_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 4 | `software_historical_source_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### FND-04
+
+Configurare la build al PC e per la scheda
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_historical_build_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SDK_build_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### FND-05
+
+Stampare la versione dal tag git all'avvio
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### FND-06
+
+Bloccare gli include dell'SDK sopra la HAL
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### FND-07
+
+Preparare il banco di prova sulla scheda
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `software_SDK_binary_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### FND-02
+
+Generare le definizioni condivise con Flow
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_python_pass` | [`tools/gen/test_gen.py`](../../tools/gen/test_gen.py) — `test_every_catalogue_entry_matches_generated_name_code_and_severity` |
+| 2 | `software_python_pass` | [`tools/gen/test_gen.py`](../../tools/gen/test_gen.py) — `test_duplicate_error_code` |
+| 3 | `software_python_pass` | [`tools/gen/test_gen.py`](../../tools/gen/test_gen.py) — `test_published_service_changed` |
+| 4 | `software_python_pass` | [`tools/gen/test_gen.py`](../../tools/gen/test_gen.py) — `test_decision_constant_cites_id` |
+| 5 | `software_python_pass` | [`tools/gen/test_gen.py`](../../tools/gen/test_gen.py) — `test_default_outside_range` |
+
+### FND-03
+
+Far girare build e test a ogni modifica
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e0_fondamenta.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_hosted_CI_run` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_hosted_CI_run` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-01
+
+Scrivere le interfacce della HAL
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/hal_headers/test_hal_headers.c`](../../test/hal_headers/test_hal_headers.c) — `test_headers_compile` |
+| 2 | `software_build_contract_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-02
+
+Realizzare la piattaforma simulata al PC
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/platform_sim/test_platform_sim.c`](../../test/platform_sim/test_platform_sim.c) — `test_time_advances` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/platform_sim/test_platform_sim.c`](../../test/platform_sim/test_platform_sim.c) — `test_i2c_device_read` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/platform_sim/test_platform_sim.c`](../../test/platform_sim/test_platform_sim.c) — `test_i2c_no_ack` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/platform_sim/test_platform_sim.c`](../../test/platform_sim/test_platform_sim.c) — `test_kv_survives_restart` |
+| 5 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/platform_sim/test_platform_sim.c`](../../test/platform_sim/test_platform_sim.c) — `test_timer_ticks` |
+
+### HAL-03
+
+Realizzare tempo, watchdog e riavvio sul micro
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 4 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### CTX-01
+
+Avviare i contesti all'accensione
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/entry/test_entry.c`](../../test/entry/test_entry.c) — `test_safety_receives_timer` |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-08
+
+Realizzare la comunicazione USB
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-10
+
+Realizzare la memoria persistente e gli slot
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 4 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-11
+
+Scrivere le tabelle del BSP Backbone
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/bsp_backbone/test_bsp_backbone.c`](../../test/bsp_backbone/test_bsp_backbone.c) — `test_rows_and_names` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/bsp_backbone/test_bsp_backbone.c`](../../test/bsp_backbone/test_bsp_backbone.c) — `test_all_row_fields_match_authoritative_hardware_map` |
+| 3 | `software_source_and_binary_pass` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-04
+
+Realizzare pin e analogico
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-05
+
+Realizzare il bus I2C, SPI e UART senza bloccare
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-06
+
+Realizzare l'invio e la ricezione di impulsi
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/pulse_symbols/test_pulse_symbols.c`](../../test/pulse_symbols/test_pulse_symbols.c) — `test_long_item_split` |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-07
+
+Realizzare PWM e cattura dei fronti
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 4 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-09
+
+Realizzare la comunicazione CAN
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-12
+
+Registrare gli interrupt con la parte immediata
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 3 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### HAL-13
+
+Realizzare la catena di LED
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e1_hal_bsp.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_hardware` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### LOG-01
+
+Scrivere il log minimo
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/diagnostics/test_diagnostics.c`](../../test/diagnostics/test_diagnostics.c) — `test_debug_filtered_at_info` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/diagnostics/test_diagnostics.c`](../../test/diagnostics/test_diagnostics.c) — `test_full_ring_overwrites_oldest` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/diagnostics/test_diagnostics.c`](../../test/diagnostics/test_diagnostics.c) — `test_thousand_records_in_time_order` |
+
+### BUS-01
+
+Dichiarare e pubblicare un valore
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_owner_publishes` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_not_owner_refused` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_unknown_topic` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_changed_once` |
+| 5 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_table_full` |
+
+### BUS-02
+
+Consegnare gli eventi con le code degli iscritti
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_event_reaches_every_queue` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_full_queue_drops_oldest` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_events_in_order` |
+
+### BUS-03
+
+Applicare i filtri per iscritto
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_deadband` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_max_rate` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_threshold` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_threshold` |
+
+### BUS-04
+
+Smistare gli eventi degli interrupt
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_dispatch_irq_keeps_order_and_time` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_dispatch_irq_empty` |
+
+### BUS-05
+
+Calcolare la qualità dei valori
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e2_bus_interno.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_quality_stale_then_good` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/internal_bus/test_internal_bus.c`](../../test/internal_bus/test_internal_bus.c) — `test_quality_stale_then_good` |
+
+### VM-00
+
+Scrivere l'assembler dei pacchetti di prova
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`tools/asm/test_asm.py`](../../tools/asm/test_asm.py) — `test_halt_package` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`tools/asm/test_asm.py`](../../tools/asm/test_asm.py) — `test_unknown_label_reports_line` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`tools/asm/test_asm.py`](../../tools/asm/test_asm.py) — `test_roundtrip_counter` |
+
+### VM-01
+
+Preparare contesto e codice del protothread
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_three_protothreads` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_too_many_protothreads` |
+
+### VM-02
+
+Eseguire le istruzioni locali
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_mod_7_3` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_f2i_1_5` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_load_l_16_out_of_bounds` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_dup_on_full_stack` |
+| 5 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_add_wraps` |
+| 6 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_ops_local.c`](../../test/interpreter/test_ops_local.c) — `test_f2i_minus_1_7` |
+
+### VM-03
+
+Eseguire un turno
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_turn_instruction_budget` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_turn_yield` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_turn_traps` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_turn_traps` |
+| 5 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_turn_error_is_isolated` |
+
+### VM-04
+
+Eseguire salti, chiamate e ritorni
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_exact_jnz_counter_reaches_ten` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_call_nesting` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_ret_without_caller` |
+
+### VM-05
+
+Chiamare i servizi con SYSCALL
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_services.c`](../../test/interpreter/test_services.c) — `test_time_now` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_services.c`](../../test/interpreter/test_services.c) — `test_unknown_service` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_services.c`](../../test/interpreter/test_services.c) — `test_wait_ms` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_services.c`](../../test/interpreter/test_services.c) — `test_publish_not_declared` |
+
+### VM-06
+
+Gestire le trap
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/interpreter/test_interpreter.c`](../../test/interpreter/test_interpreter.c) — `test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt` |
+
+### SCH-01
+
+Fare il giro dello scheduler
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_fairness_and_infinite_loop` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_fairness_and_infinite_loop` |
+
+### SCH-02
+
+Risvegliare per tempo e per topic
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_time_boundary_and_wrap` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_time_boundary_and_wrap` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_exact_topic400_event_at_20ms_resumes_waiter` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_exact_topic400_timeout_at_50ms_not_before` |
+
+### SCH-03
+
+Aspettare un'operazione con timeout
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_operations_and_late_completion` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_operations_and_late_completion` |
+
+### SCH-04
+
+Eseguire avvia, ferma, pausa e misurare il giro
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_stop_at_turn_boundary_and_slow_round_log` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/scheduler/test_scheduler.c`](../../test/scheduler/test_scheduler.c) — `test_stop_at_turn_boundary_and_slow_round_log` |
+
+### VM-07
+
+Preparare i programmi di prova e il gemello
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e3_interprete_scheduler.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`tools/compare_runs.py`](../../tools/compare_runs.py) — `twin_loop_and_counter` |
+| 2 | `pending_physical_board` | [`tools/compare_runs.py`](../../tools/compare_runs.py) |
+
+### COM-01
+
+Codificare i messaggi con Protocol Buffers e COBS
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/message_codec/test_message_codec.c`](../../test/message_codec/test_message_codec.c) — `test_every_message_and_oneof_variant` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/message_codec/test_message_codec.c`](../../test/message_codec/test_message_codec.c) — `test_bitflips_and_truncations_are_rejected` |
+
+### COM-02
+
+Ricevere e smistare i messaggi di Flow
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_hello_info_and_split_stream` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_bad_packet_and_overflow_resynchronize` |
+
+### COM-03
+
+Inviare risposte e notifiche con priorità
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_full_notification_queue_delivers_reply_and_drops_exactly_one` |
+
+### COM-04
+
+Ricomporre i messaggi grandi e ricordare le risposte
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_chunks_missing_crc_and_repeated_ack` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_handler_duplicate_and_remote_target` |
+
+### COM-05
+
+Gestire collegamento e scollegamento di Flow
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_ping_and_link_timeout` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_ping_and_link_timeout` |
+
+### COM-06
+
+Collegare il bus interno a Flow
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_values_batches_events_and_unsubscribe` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_subscription_limit_and_owned_write` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/flow_channel/test_flow_channel.c`](../../test/flow_channel/test_flow_channel.c) — `test_values_batches_events_and_unsubscribe` |
+
+### PRG-01
+
+Ricevere un pacchetto nello slot nuovo
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_verified_inactive_slot_keeps_old_program_running` |
+| 2 | `conflicting_authoritative_requirements` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_digest_failure_and_size_boundary` |
+| 3 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_old_program_runs_during_receive_and_disconnect` |
+
+### PRG-02
+
+Verificare il pacchetto
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass` | [`test/program_manager/test_verify.c`](../../test/program_manager/test_verify.c) — `test_bad_codes_jumps_and_indexes` |
+| 2 | `software_SIM_pass` | [`test/program_manager/test_verify.c`](../../test/program_manager/test_verify.c) — `test_header_versions_crc_and_overlapping_sections` |
+| 3 | `software_SIM_pass` | [`test/program_manager/test_verify.c`](../../test/program_manager/test_verify.c) — `test_stack_underflow_overflow_and_types` |
+| 4 | `software_SIM_pass` | [`test/program_manager/test_verify.c`](../../test/program_manager/test_verify.c) — `test_valid_packages_and_repeated_scratch_release` |
+| 5 | `software_SIM_pass` | [`test/program_manager/test_verify.c`](../../test/program_manager/test_verify.c) — `test_global_conflict_and_resource_permissions` |
+
+### PRG-03
+
+Scambiare programma, provarlo e tornare indietro
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_complete_upload_trial_commit_and_boot` |
+| 2 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_bad_new_program_rolls_back_old` |
+| 3 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_swap_stops_old_before_binding_and_starting_only_new_contexts` |
+
+### PRG-04
+
+Eliminare il programma e andare in Idle
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_stop_resume_delete_and_reboot` |
+| 2 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_stop_resume_delete_and_reboot` |
+
+### PRG-05
+
+Riavviare l'ultimo programma all'accensione
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e4_canale_caricatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_complete_upload_trial_commit_and_boot` |
+| 2 | `software_SIM_pass` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_corrupt_saved_slot_does_not_boot` |
+
+### PWR-01
+
+Misurare tensione e corrente ogni millisecondo
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_disconnected_sensor_reports_read_failure_and_informs_safety` |
+
+### SAF-01
+
+Valutare le soglie nel ciclo di sicurezza
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_exact_350ma_warns_at_5ms_and_trips_by_12ms` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_exact_350ma_warns_at_5ms_and_trips_by_12ms` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_warning_and_short_pulse` |
+
+### SAF-03
+
+Permettere o vietare un cambio di riga
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_tripped_forbids_enable_but_allows_isolation` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_queued_request_rechecks_lock` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_gate_request_copy_and_completion` |
+
+### ROW-01
+
+Pilotare i gate delle righe in modo sicuro
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### ROW-02
+
+Cambiare il modo di una riga
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_power_confirmation_event_and_settling` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_wrong_voltage_returns_to_hiz_and_fault` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_fault_callback_is_runtime_deferred_and_locks` |
+
+### ROW-03
+
+Gestire reti di righe e matrice
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_net_connection_excludes_other_drivers_and_detaches` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_net_connection_excludes_other_drivers_and_detaches` |
+
+### ROW-04
+
+Scegliere e abilitare VPORT
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_vport_refuses_connected_row_and_detach_cancels_switch` |
+
+### LED-01
+
+Colorare i LED delle righe
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/led_manager/test_led_manager.c`](../../test/led_manager/test_led_manager.c) — `test_fault_blinks_without_changing_other_rows` |
+| 2 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### SAF-02
+
+Intervenire su corto e sovracorrente
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/row_manager/test_row_manager.c`](../../test/row_manager/test_row_manager.c) — `test_fault_callback_is_runtime_deferred_and_locks` |
+
+### SAF-04
+
+Ripartire dopo un intervento e impostare il limite utente
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_recovery_limit_flow_override_and_window_expiry` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_recovery_limit_flow_override_and_window_expiry` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/safety_supervisor/test_safety_supervisor.c`](../../test/safety_supervisor/test_safety_supervisor.c) — `test_limit_hardware_then_comm_persistence_and_validation` |
+
+### LED-02
+
+Mostrare la modalità con i LED
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/led_manager/test_led_manager.c`](../../test/led_manager/test_led_manager.c) — `test_idle_wave_is_spatial_and_repeats_after_four_seconds` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/led_manager/test_led_manager.c`](../../test/led_manager/test_led_manager.c) — `test_update_progress_boundaries_and_boot_dark` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/led_manager/test_led_manager.c`](../../test/led_manager/test_led_manager.c) — `test_safe_breath_and_recovery_solid_red` |
+
+### IO-01
+
+Controllare risorse e righe prima di ogni accesso
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_access/test_io_access.c`](../../test/io_access/test_io_access.c) — `test_row_permissions_and_current_state` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_access/test_io_access.c`](../../test/io_access/test_io_access.c) — `test_bus_fifo_across_addresses` |
+
+### IO-02
+
+Leggere e scrivere pin e tensioni
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_access/test_io_access.c`](../../test/io_access/test_io_access.c) — `test_pin_reads_voltage_and_power_write_refused` |
+
+### IO-03
+
+Fare una transazione su bus
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_runtime/test_io_runtime.c`](../../test/io_runtime/test_io_runtime.c) — `test_fifo_syscall_retry_preserves_arguments_and_one_status` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_runtime/test_io_runtime.c`](../../test/io_runtime/test_io_runtime.c) — `test_fifo_syscall_retry_preserves_arguments_and_one_status` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_access/test_io_access.c`](../../test/io_access/test_io_access.c) — `test_no_ack_deadline_and_completion_backpressure` |
+| 4 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_runtime/test_io_runtime.c`](../../test/io_runtime/test_io_runtime.c) — `test_fifo_syscall_retry_preserves_arguments_and_one_status` |
+| 5 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### IO-04
+
+Inviare e ricevere sequenze di impulsi
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/io_access/test_io_access.c`](../../test/io_access/test_io_access.c) — `test_pulse_limit_permissions_and_receive_fixture` |
+| 2 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### DEV-01
+
+Costruire il registro dei dispositivi locali
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_two_local_devices_start_separate_driver_instances` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/device_registry/test_device_registry.c`](../../test/device_registry/test_device_registry.c) — `test_local_remote_and_unknown_ids` |
+
+### DEV-02
+
+Mandare comandi ai dispositivi
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_led_on_command_executes_bytecode_and_sets_only_declared_output` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_led_on_command_executes_bytecode_and_sets_only_declared_output` |
+
+### DEV-03
+
+Gestire stato e ritentativi dei dispositivi
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/device_registry/test_device_registry.c`](../../test/device_registry/test_device_registry.c) — `test_three_errors_then_good_value_recovers_and_emits_exact_payload` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/device_registry/test_device_registry.c`](../../test/device_registry/test_device_registry.c) — `test_three_errors_then_good_value_recovers_and_emits_exact_payload` |
+
+### DRV-01
+
+Far girare il primo driver I2C in bytecode
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e6_io_dispositivi.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/system/test_tmp102.c`](../../test/system/test_tmp102.c) — `test_temperature_conversion_application_and_unplug` |
+
+### MEAS-01
+
+Misurare livello e tensione su una riga
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e7_misura_generatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/meter/test_meter.c`](../../test/meter/test_meter.c) — `test_busy_ownership_and_cancel` |
+
+### MEAS-02
+
+Misurare in continuo, fronti e frequenza
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e7_misura_generatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/meter/test_meter.c`](../../test/meter/test_meter.c) — `test_continuous_cadence_pause_stop_and_invalid_owner` |
+
+### MEAS-03
+
+Catturare con trigger e mandare a Flow
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e7_misura_generatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/capture_flow/test_capture_flow.c`](../../test/capture_flow/test_capture_flow.c) — `test_rising_edge_twenty_percent_and_busy` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/capture_flow/test_capture_flow.c`](../../test/capture_flow/test_capture_flow.c) — `test_rising_edge_twenty_percent_and_busy` |
+
+### GEN-01
+
+Generare una tensione di riferimento
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e7_misura_generatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/generator/test_generator.c`](../../test/generator/test_generator.c) — `test_all_net_loads_and_backfeed_are_checked` |
+
+### GEN-02
+
+Generare un'onda quadra
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e7_misura_generatore.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_measurement` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/generator/test_generator.c`](../../test/generator/test_generator.c) — `test_square_limits_modes_and_output_unchanged_on_failure` |
+
+### SET-01
+
+Leggere e scrivere le impostazioni
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/settings_flow/test_settings_flow.c`](../../test/settings_flow/test_settings_flow.c) — `test_read_default_write_live_led_and_reject_calibration` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/settings_flow/test_settings_flow.c`](../../test/settings_flow/test_settings_flow.c) — `test_read_default_write_live_led_and_reject_calibration` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/settings_flow/test_settings_flow.c`](../../test/settings_flow/test_settings_flow.c) — `test_factory_preserves_all_calibration_stops_vm_and_erases_packages` |
+
+### SYS-01
+
+Scegliere la modalità all'avvio
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/mode_manager/test_mode_manager.c`](../../test/mode_manager/test_mode_manager.c) — `test_empty_boot_publishes_idle_and_logs_transition` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_complete_upload_trial_commit_and_boot` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/mode_manager/test_mode_manager.c`](../../test/mode_manager/test_mode_manager.c) — `test_all_canonical_transitions_and_self_loops` |
+
+### SYS-02
+
+Controllare l'hardware all'avvio
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/startup_check/test_startup_check.c`](../../test/startup_check/test_startup_check.c) — `test_missing_each_chip_is_logged_and_has_no_runtime` |
+
+### HLT-01
+
+Sorvegliare le parti e fare un riavvio pulito
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/health_supervisor/test_health_supervisor.c`](../../test/health_supervisor/test_health_supervisor.c) — `test_registration_and_exact_timeout_boundary` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/health_supervisor/test_health_supervisor.c`](../../test/health_supervisor/test_health_supervisor.c) — `test_one_hour_alive_has_no_restart_or_hardware_expiry` |
+
+### SYS-03
+
+Entrare in modalità sicura dopo crash ripetuti
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/crash_policy/test_crash_policy.c`](../../test/crash_policy/test_crash_policy.c) — `test_three_real_reboots_latch_safe_and_clean_boot_does_not_clear` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/program_manager/test_program_manager.c`](../../test/program_manager/test_program_manager.c) — `test_three_crashes_exit_safe_to_standby_without_executing_saved_program` |
+
+### HLT-02
+
+Controllare memoria e carico
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/resources/test_resources.c`](../../test/resources/test_resources.c) — `test_internal_pressure_is_not_hidden_by_free_psram` |
+
+### LOG-02
+
+Tenere la scatola nera
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/black_box_flow/test_black_box_flow.c`](../../test/black_box_flow/test_black_box_flow.c) — `test_all_two_hundred_fit_pages_and_legacy_returns_latest` |
+
+### LOG-03
+
+Mandare i log a Flow e scegliere i livelli
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/log_flow/test_log_flow.c`](../../test/log_flow/test_log_flow.c) — `test_levels_commit_then_apply_reject_partial_or_failed_changes` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/log_flow/test_log_flow.c`](../../test/log_flow/test_log_flow.c) — `test_slow_reader_counts_refused_records_and_reports_final_loss_only` |
+
+### LOG-04
+
+Registrare i segnali
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e8_sistema.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/recorder/test_recorder.c`](../../test/recorder/test_recorder.c) — `test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values` |
+
+### DBG-01
+
+Mettere e togliere breakpoint
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e9_debug.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_positions_are_chapter_local_instruction_starts` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_cost/test_debug_cost.c`](../../test/debug_cost/test_debug_cost.c) — `main --measure` |
+
+### DBG-02
+
+Valutare condizione, conteggio e solo-log
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e9_debug.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_only_true_conditions_count_and_third_true_visit_stops` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_only_true_conditions_count_and_third_true_visit_stops` |
+
+### DBG-03
+
+Fare passo, continua e pausa
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e9_debug.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_third_pt_step_moves_one_byte_and_other_two_keep_running` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_third_pt_step_moves_one_byte_and_other_two_keep_running` |
+
+### DBG-04
+
+Usare i watchpoint
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e9_debug.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/watchpoints/test_watchpoints.c`](../../test/watchpoints/test_watchpoints.c) — `test_signal_31_starts_an_unsolicited_analog_capture_with_saved_parameters` |
+
+### DBG-05
+
+Pulire il debug quando Flow si scollega
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e9_debug.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/debug_control/test_debug_control.c`](../../test/debug_control/test_debug_control.c) — `test_disconnect_releases_only_debug_pauses_and_stale_commands` |
+
+### CAN-01
+
+Avviare Cyphal con identità e presenza
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_collision_processes.py`](../../test/can_bridge/test_collision_processes.py) — `main` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_collision_processes.py`](../../test/can_bridge/test_collision_processes.py) — `main` |
+
+### CAN-02
+
+Pubblicare i segnali su CAN
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_can_bridge.c`](../../test/can_bridge/test_can_bridge.c) — `test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_can_bridge.c`](../../test/can_bridge/test_can_bridge.c) — `test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz` |
+
+### CAN-03
+
+Ricevere i segnali da altre schede
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_can_bridge.c`](../../test/can_bridge/test_can_bridge.c) — `test_received_value_reaches_local_readers_without_can_echo` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_bridge/test_can_bridge.c`](../../test/can_bridge/test_can_bridge.c) — `test_three_second_presence_loss_notifies_without_new_sample_or_watch_action` |
+
+### TOP-01
+
+Tenere l'elenco delle schede
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/topology_discovery/test_topology_discovery.c`](../../test/topology_discovery/test_topology_discovery.c) — `test_three_boards_have_confirmed_versions_and_frozen_flow_rows` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/topology_discovery/test_topology_discovery.c`](../../test/topology_discovery/test_topology_discovery.c) — `test_silent_lost_and_recovery_emit_canonical_presence_events` |
+
+### TOP-02
+
+Applicare e salvare la topologia
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/topology_apply/test_topology_apply.c`](../../test/topology_apply/test_topology_apply.c) — `test_board_a_publishes_and_reboot_loads_topology_before_package` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/topology_apply/test_topology_apply.c`](../../test/topology_apply/test_topology_apply.c) — `test_board_a_publishes_and_reboot_loads_topology_before_package` |
+
+### TOP-03
+
+Confrontare topologia e rete reale
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/topology_discovery/test_topology_discovery.c`](../../test/topology_discovery/test_topology_discovery.c) — `test_missing_expected_board_is_reported_and_its_device_is_unreachable` |
+
+### DEV-04
+
+Usare dispositivi su altre schede
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_example/test_remote_led.py`](../../test/can_example/test_remote_led.py) — `main` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_example/test_remote_led.py`](../../test/can_example/test_remote_led.py) — `main` |
+
+### CAN-04
+
+Inoltrare i messaggi di Flow a un'altra scheda
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_example/test_remote_led.py`](../../test/can_example/test_remote_led.py) — `main` |
+
+### PWR-02
+
+Dividere la corrente tra più schede
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/power_quota/test_wire.c`](../../test/power_quota/test_wire.c) — `test_real_wire_budget_denies_overcommit_and_announces_local_claim` |
+
+### CAN-05
+
+Provare l'esempio temperatura su A, LED su B
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e10_piu_schede.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_example/test_network.py`](../../test/can_example/test_network.py) — `main` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/can_example/test_network.py`](../../test/can_example/test_network.py) — `main` |
+
+### FW-01
+
+Ricevere il firmware via USB
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e11_aggiornamento_firmware.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_new_version_execution` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_valid_image_commits_trial_and_restarts_after_reply_delay` |
+| 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_rejects_wrong_hardware_and_oversize_without_erasing` |
+| 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_disconnect_aborts_and_new_session_can_restart_transfer` |
+
+### FW-02
+
+Confermare o tornare indietro al primo avvio
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e11_aggiornamento_firmware.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_failed_image_boot_and_rollback` | [`test/firmware_update/test_boot.c`](../../test/firmware_update/test_boot.c) — `test_stalled_trial_deadline_requests_restart_and_rollback_reports_failure` |
+
+### FW-03
+
+Aggiornare un'altra scheda dal master
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e11_aggiornamento_firmware.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_network.py`](../../test/firmware_update/test_network.py) — `main` |
+
+### FW-04
+
+Aggiornarsi via CAN dalla scheda destinataria
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e11_aggiornamento_firmware.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_target.c`](../../test/firmware_update/test_target.c) — `test_three_timeouts_stop_at_same_offset_without_boot_selection` |
+| 2 | `pending_physical_new_version_confirmation` | [`test/firmware_update/test_target.c`](../../test/firmware_update/test_target.c) — `test_exact_multiple_requires_empty_eof_then_sha_and_trial_proof` |
+
+### RAD-01
+
+Studiare la HAL radio
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e12_radio.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `pending_physical_spike_measurements` | Revisione storica/build o criterio aperto: vedi matrice |
+
+### RAD-02
+
+Collegare Flow via Wi-Fi
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e12_radio.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/radio_stream/test_tcp.py`](../../test/radio_stream/test_tcp.py) — `test_multichunk_real_loader_and_reconnect_with_fresh_keys` |
+
+### RAD-03
+
+Collegare Flow via Bluetooth
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e12_radio.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/radio_stream/test_ble.py`](../../test/radio_stream/test_ble.py) — `test_ble_status_matches_actual_usb_handler_snapshot` |
+
+### RAD-04
+
+Abbinare i dispositivi e bloccare i messaggi ripetuti
+
+[Specifica originale](../architecture/reference/12_backlog/backlog_e12_radio.md) · Accettazione integrale: **non provata**.
+
+| Riga originale | Risultato registrato | Test o riferimento |
+|---:|---|---|
+| 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/radio_stream/test_radio_stream.c`](../../test/radio_stream/test_radio_stream.c) — `test_bad_mac_and_replay_cannot_refresh_keepalive` |
+
+## Aggiornamenti futuri
+
+Modificare i verdetti soltanto dopo revisione e prove, conservando quelli
+storici e i requisiti originari. Non aggiornare automaticamente gli hash
+delle evidenze. Poi eseguire `python3 tools/render_ticket_status.py` e
+`python3 tools/render_ticket_status.py --check`.
+
+Questo renderer rifiuta risultati sconosciuti e non esegue test firmware.
+Nuovi ticket e nuovi stati richiedono criteri espliciti, non una deduzione
+dal numero di file, da un commit o da una build riuscita.

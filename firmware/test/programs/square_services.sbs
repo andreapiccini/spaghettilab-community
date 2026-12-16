@@ -1,0 +1,23 @@
+.topic clock_actual 0x0203 value real Hz pilot 0
+.resource row 4 output pilot
+.chapter pilot protothread autostart
+    PUSH_I8 4
+    PUSH_F32 10000.0
+    PUSH_I8 30
+    SYSCALL square_wave
+    STORE_L 0
+    STORE_L 1
+    PUSH_I32 clock_actual
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I8 20
+    SYSCALL wait_ms
+    PUSH_I8 4
+    SYSCALL generator_stop
+    PUSH_I8 4
+    PUSH_F32 5000000.0
+    PUSH_I8 30
+    SYSCALL square_wave
+    STORE_L 2
+    STORE_L 3
+    HALT

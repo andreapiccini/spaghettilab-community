@@ -1,0 +1,20 @@
+; Backlog: VM-03. Turn tests: yield, division by zero, invalid code, and a
+; healthy protothread next to a broken one.
+.chapter yielder protothread autostart
+    PUSH_I8 1
+    YIELD
+    PUSH_I8 2
+    HALT
+.chapter divider protothread autostart
+    PUSH_I8 1
+    PUSH_I8 0
+    DIV_I
+    HALT
+.chapter invalid protothread autostart
+    NOP
+    .bytes 0xEE
+.chapter healthy protothread autostart
+    YIELD
+    YIELD
+    YIELD
+    HALT

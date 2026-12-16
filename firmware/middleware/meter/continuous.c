@@ -1,0 +1,81 @@
+/** MEAS-02: Runtime-paced streams. Never manufacture missed samples. */
+#include <string.h>
+#include "meter_private.h"
+#include "internal_bus.h"
+#include "row_manager.h"
+#include "hal_platform_services.h"
+#include "error_codes.h"
+typedef struct {
+    uint8_t active,kind,owner;uint16_t topic;uint32_t interval_us;uint64_t next_us;
+} Stream;
+static Stream streams[16];
+static uint8_t paused;
+void meter_async_init(HalQueue *queue)
+{
+    meter_frequency_init(queue);memset(streams,0,sizeof streams);paused=0;
+}
+static MeterResource resource(uint8_t kind) {return kind?METER_ADC:METER_DIGITAL;}
+ErrorCode meter_start_continuous(uint8_t pt,RowId row,uint8_t kind,uint32_t interval_ms,uint16_t topic)
+{
+    if(pt>=32 || row>=16 || kind>1 || !interval_ms || interval_ms>UINT32_MAX/1000u)return SYS_INVALID_VALUE;
+    if(streams[row].active)return MEAS_BUSY;
+    RowStatus status;if(row_manager_row_state(row,&status)!=ERR_OK ||
+       status.mode!=ROW_MODE_INPUT || status.state!=ROW_STATE_CONNECTED)return MEAS_ROW_NOT_READY;
+    TopicInfo info;ErrorCode err=internal_bus_info(topic,&info);if(err!=ERR_OK)return err;
+    if(info.owner!=OWNER_PROTOTHREAD(pt))return BUS_NOT_OWNER;
+    if(info.kind!=TOPIC_KIND_VALUE || info.format!=(kind?TOPIC_FORMAT_REAL:TOPIC_FORMAT_INT))return SYS_INVALID_VALUE;
+    err=meter_reserve(pt,resource(kind));if(err!=ERR_OK)return err;
+    uint32_t interval=interval_ms*1000u;
+    streams[row]=(Stream){1,kind,pt,topic,interval,hal_time_us()+interval};return ERR_OK;
+}
+static ErrorCode stop_stream(RowId row)
+{
+    if(row>=16)return SYS_INVALID_VALUE;
+    Stream *s=&streams[row];
+    if(s->active) {
+        (void)meter_release(s->owner,resource(s->kind));
+        (void)internal_bus_mark_stale(s->topic);s->active=0;
+    }
+    return ERR_OK;
+}
+ErrorCode meter_stop(RowId row)
+{
+    if(row>=16)return SYS_INVALID_VALUE;
+    (void)meter_frequency_stop(0xff,row);return stop_stream(row);
+}
+ErrorCode meter_stop_for(uint8_t pt,RowId row)
+{
+    if(pt>=32 || row>=16)return SYS_INVALID_VALUE;
+    if(streams[row].active && streams[row].owner!=pt)return IO_NOT_DECLARED;
+    ErrorCode err=meter_frequency_stop(pt,row);return err==ERR_OK?stop_stream(row):err;
+}
+void meter_async_cancel_pt(uint8_t pt)
+{
+    meter_frequency_cancel_pt(pt);
+    for(unsigned row=0;row<16;++row)if(streams[row].active && streams[row].owner==pt)stop_stream((RowId)row);
+}
+void meter_pause(uint8_t value)
+{
+    if(paused && !value)for(unsigned row=0;row<16;++row)if(streams[row].active)
+        streams[row].next_us=hal_time_us()+streams[row].interval_us;
+    paused=value!=0;
+}
+ErrorCode meter_round(void)
+{
+    meter_capture_round();
+    meter_recorder_round();
+    meter_frequency_round();
+    if(paused)return ERR_OK;
+    uint64_t now=hal_time_us();
+    for(unsigned row=0;row<16;++row) {
+        Stream *s=&streams[row];if(!s->active || (int64_t)(now-s->next_us)<0)continue;
+        uint32_t bits=0;ErrorCode err;
+        if(s->kind) {float volts=0;err=meter_sample_voltage((RowId)row,&volts);memcpy(&bits,&volts,4);}
+        else {uint8_t level=0;err=meter_sample_level((RowId)row,&level);bits=level;}
+        if(err==ERR_OK)err=internal_bus_publish(s->topic,OWNER_PROTOTHREAD(s->owner),(uint8_t *)&bits,4);
+        if(err!=ERR_OK) {stop_stream((RowId)row);continue;}
+        /* Skip late deadlines, preserving phase without publishing fake history. */
+        s->next_us+=((now-s->next_us)/s->interval_us+1)*s->interval_us;
+    }
+    return ERR_OK;
+}

@@ -1,0 +1,5 @@
+; DBG-02: a repeated breakpoint without I/O or voluntary yields.
+.chapter main protothread autostart
+again:
+    NOP
+    JMP again

@@ -1,0 +1,8 @@
+target_include_directories(test_sampler PRIVATE ${CMAKE_SOURCE_DIR}/middleware/meter)
+target_link_libraries(test_sampler PRIVATE meter)
+if(SBB_SIM_THREADS)
+  add_executable(test_sampler_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_sampler_threads PRIVATE platform_sim)
+  add_test(NAME sampler_threads COMMAND test_sampler_threads)
+  set_tests_properties(sampler_threads PROPERTIES TIMEOUT 10)
+endif()

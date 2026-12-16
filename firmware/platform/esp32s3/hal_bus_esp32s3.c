@@ -1,0 +1,298 @@
+/**
+ * @file hal_bus_esp32s3.c
+ * @brief HAL "bus" on ESP32-S3: I2C, SPI and UART without blocking the
+ *        caller. Backlog: HAL-05.
+ *
+ * One request queue (4 slots) and one platform task per bus (system group,
+ * priority 4). hal_bus_transfer checks the parameters, queues the request
+ * and returns at once (HAL_BUSY if the queue is full); the task runs the
+ * blocking driver call and writes the HalCompletion into done.queue.
+ * Bus pins and speeds: board_buses[] (HAL-11).
+ */
+#include <string.h>
+#include <stdatomic.h>
+
+#include "esp_heap_caps.h"
+#include "driver/i2c_master.h"
+#include "driver/spi_master.h"
+#include "driver/uart.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
+
+#include "board.h"
+#include "error_codes.h"
+#include "hal_bus.h"
+#include "hal_platform_services.h"
+
+#define BUS_COUNT 4
+#define BUS_QUEUE_SLOTS 4
+#define BUS_TASK_PRIORITY 4
+#define BUS_TASK_STACK 4096
+#define BUS_TIMEOUT_MS 50
+#define I2C_CACHE_SLOTS 16
+#define SPI_MAX_CS 1
+#define UART_PORT UART_NUM_1
+#define UART_BUFFER 1024
+
+typedef struct {
+    uint16_t address;
+    const uint8_t *tx;
+    uint16_t tx_len;
+    uint8_t *rx;
+    uint16_t rx_len;
+    Completion done;
+} BusRequest;
+
+typedef struct {
+    uint16_t address;
+    i2c_master_dev_handle_t handle;
+} I2cDevice;
+
+typedef struct {BusId bus;QueueHandle_t queue;} BusWorker;
+static BusWorker workers[BUS_COUNT];
+static _Atomic(QueueHandle_t) requests[BUS_COUNT];
+/* Remains reserved after successful publication. A stale NULL observer must
+ * never win another initialization after the first worker has started. */
+static _Atomic uint8_t reserved[BUS_COUNT];
+static i2c_master_bus_handle_t i2c_bus[2];
+static I2cDevice i2c_devices[2][I2C_CACHE_SLOTS];
+static uint8_t i2c_next[2];
+static spi_device_handle_t spi_devices[SPI_MAX_CS];
+static int uart_ready;
+
+static const BusPins *bus_pins(BusId bus)
+{
+    for (int i = 0; i < BOARD_BUS_COUNT; i++) {
+        if (board_buses[i].id == bus) {
+            return &board_buses[i];
+        }
+    }
+    return NULL;
+}
+
+static ErrorCode map_error(esp_err_t e)
+{
+    if (e == ESP_OK) {
+        return ERR_OK;
+    }
+    if (e == ESP_ERR_TIMEOUT) {
+        return HAL_TIMEOUT;
+    }
+    return HAL_NO_ACK;
+}
+
+/* I2C: open the bus and the device handle the first time they are used. */
+static ErrorCode i2c_run(BusId bus, const BusRequest *r)
+{
+    int n = bus == BUS_I2C_INTERNAL ? 0 : 1;
+    const BusPins *pins = bus_pins(bus);
+    if (i2c_bus[n] == NULL) {
+        i2c_master_bus_config_t config = {
+            .i2c_port = n,
+            .sda_io_num = pins->pin[0],
+            .scl_io_num = pins->pin[1],
+            .clk_source = I2C_CLK_SRC_DEFAULT,
+            .glitch_ignore_cnt = 7,
+            .flags.enable_internal_pullup = false, /* 4.7 k on the board */
+        };
+        if (i2c_new_master_bus(&config, &i2c_bus[n]) != ESP_OK) {
+            return HAL_IO;
+        }
+    }
+    i2c_master_dev_handle_t dev = NULL;
+    for (int i = 0; i < I2C_CACHE_SLOTS && dev == NULL; i++) {
+        if (i2c_devices[n][i].handle != NULL &&
+            i2c_devices[n][i].address == r->address) {
+            dev = i2c_devices[n][i].handle;
+        }
+    }
+    if(dev==NULL) {
+        unsigned slot=0;
+        while(slot<I2C_CACHE_SLOTS&&i2c_devices[n][slot].handle)++slot;
+        if(slot==I2C_CACHE_SLOTS) {
+            slot=i2c_next[n];
+            /* This bus has exactly one worker and synchronous SDK calls. The
+             * previous operation and completion delivery have both finished;
+             * no client can retain this private SDK handle. */
+            if(i2c_master_bus_rm_device(i2c_devices[n][slot].handle)!=ESP_OK)return HAL_IO;
+            i2c_devices[n][slot].handle=NULL;
+            i2c_next[n]=(uint8_t)((slot+1u)%I2C_CACHE_SLOTS);
+        }
+        i2c_device_config_t dcfg = {
+            .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+            .device_address = r->address,
+            .scl_speed_hz = pins->hz,
+        };
+        i2c_master_dev_handle_t candidate=NULL;
+        if(i2c_master_bus_add_device(i2c_bus[n],&dcfg,&candidate)!=ESP_OK)return HAL_IO;
+        i2c_devices[n][slot]=(I2cDevice){r->address,candidate};dev=candidate;
+    }
+    esp_err_t e;
+    if (r->tx_len > 0 && r->rx_len > 0) {
+        e = i2c_master_transmit_receive(dev, r->tx, r->tx_len, r->rx, r->rx_len,
+                                        BUS_TIMEOUT_MS);
+    } else if (r->tx_len > 0) {
+        e = i2c_master_transmit(dev, r->tx, r->tx_len, BUS_TIMEOUT_MS);
+    } else {
+        e = i2c_master_receive(dev, r->rx, r->rx_len, BUS_TIMEOUT_MS);
+    }
+    return map_error(e);
+}
+
+/* SPI: mode 0, speed from the BSP, CS = address (0 -> IO33). Full duplex:
+ * rx gets the bytes clocked during tx followed by rx_len - tx_len more. */
+static ErrorCode spi_run(const BusRequest *r)
+{
+    const BusPins *pins = bus_pins(BUS_SPI_EXP);
+    if (r->address >= SPI_MAX_CS) {
+        return HAL_INVALID_PARAM;
+    }
+    if (spi_devices[r->address] == NULL) {
+        spi_bus_config_t bus = {
+            .sclk_io_num = pins->pin[0],
+            .mosi_io_num = pins->pin[1],
+            .miso_io_num = pins->pin[2],
+            .quadwp_io_num = -1,
+            .quadhd_io_num = -1,
+        };
+        esp_err_t e = spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO);
+        if (e != ESP_OK && e != ESP_ERR_INVALID_STATE) {
+            return HAL_IO;
+        }
+        spi_device_interface_config_t dev = {
+            .mode = 0,
+            .clock_speed_hz = (int)pins->hz,
+            .spics_io_num = pins->pin[3],
+            .queue_size = 1,
+        };
+        if (spi_bus_add_device(SPI2_HOST, &dev, &spi_devices[r->address]) !=
+            ESP_OK) {
+            return HAL_IO;
+        }
+    }
+    uint16_t len = r->tx_len > r->rx_len ? r->tx_len : r->rx_len;
+    /* SPI clocks max(TX,RX). Pad the TX tail instead of allowing the SDK
+       to read beyond a shorter caller buffer. DMA storage is internal. */
+    uint8_t *padded=heap_caps_calloc(len,1,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
+    if(!padded)return SYS_OUT_OF_MEMORY;
+    if(r->tx_len)memcpy(padded,r->tx,r->tx_len);
+    spi_transaction_t t = {
+        .length = (size_t)len * 8u,
+        .rxlength = (size_t)r->rx_len * 8u,
+        .tx_buffer = padded,
+        .rx_buffer = r->rx_len > 0 ? r->rx : NULL,
+    };
+    ErrorCode err=spi_device_transmit(spi_devices[r->address], &t)==ESP_OK?ERR_OK:HAL_IO;
+    heap_caps_free(padded);return err;
+}
+
+/* UART: address ignored; write tx, then read rx_len bytes within 50 ms. */
+static ErrorCode uart_run(const BusRequest *r, uint16_t *received)
+{
+    *received=0;
+    const BusPins *pins = bus_pins(BUS_UART_EXP);
+    if (!uart_ready) {
+        uart_config_t config = {
+            .baud_rate = (int)pins->hz,
+            .data_bits = UART_DATA_8_BITS,
+            .parity = UART_PARITY_DISABLE,
+            .stop_bits = UART_STOP_BITS_1,
+            .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+            .source_clk = UART_SCLK_DEFAULT,
+        };
+        if (uart_driver_install(UART_PORT, UART_BUFFER, UART_BUFFER, 0, NULL, 0) !=
+                ESP_OK) return HAL_IO;
+        if (uart_param_config(UART_PORT, &config) != ESP_OK ||
+            uart_set_pin(UART_PORT, pins->pin[0], pins->pin[1],
+                         UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE) != ESP_OK) {
+            (void)uart_driver_delete(UART_PORT); /* only the driver we just installed */
+            return HAL_IO;
+        }
+        uart_ready = 1;
+    }
+    if (r->tx_len > 0 && uart_write_bytes(UART_PORT, r->tx, r->tx_len) != (int)r->tx_len) {
+        return HAL_IO;
+    }
+    if (r->rx_len > 0) {
+        int n = uart_read_bytes(UART_PORT, r->rx, r->rx_len,
+                                pdMS_TO_TICKS(BUS_TIMEOUT_MS));
+        if(n<0 || (unsigned)n>r->rx_len)return HAL_IO;
+        *received = (uint16_t)n;
+        if (*received < r->rx_len) {
+            return HAL_TIMEOUT;
+        }
+    }
+    return ERR_OK;
+}
+
+static void bus_task(void *arg)
+{
+    const BusWorker *worker=arg;
+    BusId bus=worker->bus;
+    QueueHandle_t queue=worker->queue;
+    BusRequest r;
+    for (;;) {
+        if (xQueueReceive(queue, &r, portMAX_DELAY) != pdTRUE) {
+            continue;
+        }
+        uint16_t length = r.rx_len;
+        ErrorCode status;
+        switch (bus) {
+        case BUS_I2C_INTERNAL:
+        case BUS_I2C_USER:
+            status = i2c_run(bus, &r);
+            break;
+        case BUS_SPI_EXP:
+            status = spi_run(&r);
+            break;
+        default:
+            status = uart_run(&r, &length);
+            break;
+        }
+        if (status != ERR_OK && bus != BUS_UART_EXP) {
+            length = 0;
+        }
+        if (r.done.queue != NULL) {
+            HalCompletion c = {r.done.operation_id, status, length};
+            /* The descriptor/buffers remain owned until delivery. Losing
+               this notice would leak ownership and strand a waiter. */
+            while(hal_queue_send(r.done.queue,&c)!=ERR_OK)vTaskDelay(1);
+        }
+    }
+}
+
+/* Backlog: HAL-05. Returns at once; the result arrives in done.queue. */
+ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx,
+                           uint16_t tx_len, uint8_t *rx, uint16_t rx_len,
+                           Completion done)
+{
+    if ((unsigned)bus >= BUS_COUNT || bus_pins(bus) == NULL) {
+        return HAL_UNKNOWN_ID;
+    }
+    if ((tx_len > 0 && tx == NULL) || (rx_len > 0 && rx == NULL) ||
+        (tx_len == 0 && rx_len == 0) ||
+        ((bus == BUS_I2C_INTERNAL || bus == BUS_I2C_USER) && address > 0x7F)) {
+        return HAL_INVALID_PARAM;
+    }
+    QueueHandle_t queue=atomic_load(&requests[bus]);
+    if (!queue) {
+        uint8_t expected=0;
+        if(!atomic_compare_exchange_strong(&reserved[bus],&expected,1))return HAL_BUSY;
+        static const char *const names[BUS_COUNT] = {"bus_i2c0", "bus_i2c1",
+                                                     "bus_spi", "bus_uart"};
+        queue=xQueueCreate(BUS_QUEUE_SLOTS,sizeof(BusRequest));
+        if(!queue) {atomic_store(&reserved[bus],0);return SYS_OUT_OF_MEMORY;}
+        workers[bus]=(BusWorker){bus,queue};
+        /* The child can preempt this call. Its private immutable context is
+         * already valid, but no other caller can enqueue until publication. */
+        if(xTaskCreatePinnedToCore(bus_task,names[bus],BUS_TASK_STACK,&workers[bus],
+                                  tskIDLE_PRIORITY+BUS_TASK_PRIORITY,NULL,0)!=pdPASS) {
+            vQueueDelete(queue);workers[bus].queue=NULL;
+            atomic_store(&reserved[bus],0);return SYS_OUT_OF_MEMORY;
+        }
+        atomic_store(&requests[bus],queue);
+    }
+    BusRequest r = {address, tx, tx_len, rx, rx_len, done};
+    return xQueueSend(queue, &r, 0) == pdTRUE ? ERR_OK : HAL_BUSY;
+}

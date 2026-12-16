@@ -1,0 +1,6 @@
+; DBG-03: a single-stepped failing instruction stays a real VM trap.
+.chapter main protothread autostart
+    PUSH_I8 1
+    PUSH_I8 0
+    DIV_I
+    HALT

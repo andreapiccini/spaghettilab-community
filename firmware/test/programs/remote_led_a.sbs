@@ -1,0 +1,22 @@
+; DEV-04: A commands logical LED13 on B using ordinary VM service.
+.const tmp102_poll_ms int 25
+.topic temperature 0x0200 value real degC tmp102 25
+.topic led_state 0x0201 value int none other 0
+.topic command_status 0x0202 value int none app 0
+.chapter app protothread autostart
+    PUSH_I32 500
+    SYSCALL wait_ms
+again:
+    PUSH_I8 13
+    PUSH_I8 1
+    PUSH_I8 0
+    SYSCALL device_command
+    STORE_L 0
+    STORE_L 1
+    PUSH_I32 command_status
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I8 100
+    SYSCALL wait_ms
+    JMP again
+.include tmp102_driver.sbs

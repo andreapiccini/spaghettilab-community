@@ -1,0 +1,6 @@
+if(SBB_SIM_THREADS)
+  add_executable(test_discovery_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_discovery_threads PRIVATE entry topology_discovery platform_sim)
+  add_test(NAME discovery_threads COMMAND test_discovery_threads)
+  set_tests_properties(discovery_threads PROPERTIES TIMEOUT 15)
+endif()

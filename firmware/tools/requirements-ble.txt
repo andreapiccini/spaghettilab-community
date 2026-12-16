@@ -1,0 +1,2 @@
+# Optional. USB/TCP clients do not import Bleak. asyncio.timeout needs Python3.11+.
+bleak>=3.0,<4

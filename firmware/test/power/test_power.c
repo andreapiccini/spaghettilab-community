@@ -1,0 +1,112 @@
+/** INA226 configuration, conversion and failure checks. Backlog: PWR-01. */
+#include <math.h>
+#include <string.h>
+#include "unity.h"
+#include "settings.h"
+#include "test_support.h"
+#include "power.h"
+#include "sim_control.h"
+#include "hal_platform_services.h"
+#include "hal_storage.h"
+#include "hal_bus.h"
+#include "internal_bus.h"
+#include "error_codes.h"
+static HalQueue *queue;
+static uint8_t regs[16];
+static void word(unsigned reg, uint16_t value) { regs[reg*2]=value>>8; regs[reg*2+1]=value; }
+void setUp(void) {
+    test_reset_all(); memset(regs,0,sizeof regs);
+    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_init());
+    TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(16,sizeof(HalCompletion),&queue));
+}
+void tearDown(void) {}
+static void step(unsigned us) {
+    power_round(); sim_advance_us(us);
+    HalCompletion c;
+    while (hal_queue_receive(queue,&c,0)==ERR_OK) power_on_completion(&c);
+    power_round();
+}
+static void start(void) {
+    settings_init();
+    TEST_ASSERT_EQUAL(ERR_OK, sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,regs,sizeof regs));
+    word(2,2640); word(4,1600);
+    TEST_ASSERT_EQUAL(ERR_OK,power_init(queue));
+    for(unsigned i=0;i<20;i++)step(100);
+}
+static void test_configuration_and_signed_reading(void) {
+    start(); PowerReading p;
+    TEST_ASSERT_EQUAL_HEX16(0x4097, (regs[0]<<8)|regs[1]);
+    TEST_ASSERT_EQUAL_HEX16(2048, (regs[10]<<8)|regs[11]);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    TEST_ASSERT_FLOAT_WITHIN(.0001,3.3,p.volts);
+    TEST_ASSERT_FLOAT_WITHIN(.0001,.1,p.amps);
+    word(4,(uint16_t)-1600);
+    step(1000); step(100); step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    TEST_ASSERT_FLOAT_WITHIN(.0001,-.1,p.amps);
+}
+static void test_factory_calibration(void) {
+    float gain=1.05f, offset=-3, voltage=.95f;
+    hal_kv_set(0x60,(uint8_t*)&gain,4); hal_kv_set(0x61,(uint8_t*)&offset,4);
+    hal_kv_set(0x62,(uint8_t*)&voltage,4);
+    start(); PowerReading p; TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    TEST_ASSERT_FLOAT_WITHIN(.0001,.102,p.amps);
+    TEST_ASSERT_FLOAT_WITHIN(.0001,3.135,p.volts);
+}
+static void test_invalid_calibration_defaults(void) {
+    float gain=NAN, voltage=2;
+    hal_kv_set(0x60,(uint8_t*)&gain,4); hal_kv_set(0x62,(uint8_t*)&voltage,4);
+    start(); PowerReading p; TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    TEST_ASSERT_FLOAT_WITHIN(.0001,.1,p.amps); TEST_ASSERT_FLOAT_WITHIN(.0001,3.3,p.volts);
+}
+static void test_missing_sensor_and_stale_sample(void) {
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,power_init(NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,power_init(queue)); PowerReading p;
+    step(100); step(1000); step(100);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+    start(); sim_advance_us(3001);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+}
+static void test_failed_pairs_and_recovery(void) {
+    start(); PowerReading p;
+    TEST_ASSERT_EQUAL(ERR_OK,sim_remove_i2c_device(BUS_I2C_INTERNAL,0x40));
+    for(unsigned n=0;n<2;n++) {
+        step(1000); step(100);
+        TEST_ASSERT_EQUAL(n ? PWR_READING_FAILED : ERR_OK,power_last_reading(&p));
+    }
+    TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,regs,sizeof regs));
+    step(1000); step(100); step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+}
+static void test_delayed_pair_is_not_fresh_data(void) {
+    start(); step(1000); /* voltage pending */
+    sim_advance_us(4000);
+    HalCompletion c;
+    while(hal_queue_receive(queue,&c,0)==ERR_OK)power_on_completion(&c);
+    sim_advance_us(100);
+    while(hal_queue_receive(queue,&c,0)==ERR_OK)power_on_completion(&c);
+    PowerReading p; TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+}
+static void test_topic_publication_throttle(void) {
+    start(); uint8_t data[8],len; uint64_t before,after;Quality quality;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_read(1,data,&len,&before,&quality));
+    TEST_ASSERT_EQUAL(4,len);
+    for(unsigned i=0;i<30;i++)step(1000);
+    internal_bus_read(1,data,&len,&after,&quality); TEST_ASSERT_EQUAL_UINT64(before,after);
+    for(unsigned i=0;i<120;i++)step(1000);
+    internal_bus_read(1,data,&len,&after,&quality);TEST_ASSERT_TRUE(after>before);
+}
+static void test_overlapping_bus_buffers(void) {
+    uint8_t bytes[]={11,22,33},a=0,b=0,ra=0,rb=1;
+    sim_add_i2c_device(BUS_I2C_USER,0x50,bytes,sizeof bytes);
+    TEST_ASSERT_EQUAL(ERR_OK,hal_bus_transfer(BUS_I2C_USER,0x50,&ra,1,&a,1,(Completion){queue,1}));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_bus_transfer(BUS_I2C_USER,0x50,&rb,1,&b,1,(Completion){queue,2}));
+    sim_advance_us(100); TEST_ASSERT_EQUAL(11,a);TEST_ASSERT_EQUAL(22,b);
+}
+int main(void) {
+    UNITY_BEGIN(); RUN_TEST(test_configuration_and_signed_reading);
+    RUN_TEST(test_factory_calibration); RUN_TEST(test_invalid_calibration_defaults);
+    RUN_TEST(test_missing_sensor_and_stale_sample); RUN_TEST(test_failed_pairs_and_recovery);
+    RUN_TEST(test_delayed_pair_is_not_fresh_data); RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);
+    return UNITY_END();
+}
