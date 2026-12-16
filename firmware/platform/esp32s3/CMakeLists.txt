@@ -31,6 +31,7 @@ idf_component_register(SRCS ${_usb_echo_src} main_esp32s3.c pulse_symbols.c samp
 # interface/platform/app dependency cycle needs a third scan with Wi-Fi linked.
 # ESP-IDF build-system guidance: circular dependencies / undefined symbols.
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+  include(${CMAKE_CURRENT_LIST_DIR}/check_cpu_clock.cmake)
   target_link_libraries(${COMPONENT_LIB} INTERFACE "-u app_main")
   set_property(TARGET ${COMPONENT_LIB} PROPERTY LINK_INTERFACE_MULTIPLICITY 3)
 endif()

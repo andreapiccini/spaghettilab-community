@@ -163,3 +163,7 @@ Candidato240MHz conservato nel ramo firmware/cpu240-validation, senza promozione
 ### Follow-up CI candidato CPU240
 
 Run49840177809 fallita:149/149 cooperativi,37/38 nativi; can_capture_i2c_delayed_digital_threads interviene con Safety0x0301 a3031µs di età monitor. Board e immagine passano, demo saltata; nessun retry o allargamento di soglie. Run main di riferimentodbee1e8/49840564688 verde149/38/1. Questo non cancella il fallimento candidato, che resta problema aperto separato dalla proposta USB. [Prove](../../tools/evidence/2026-12-16-cpu240/published-ci.json).
+
+### Conferma DEC-USB-LINK-20261216
+
+Il16 dicembre2026 l’utente conferma «si approvo il piano se necessario al funzionamento della scheda, continua». Approvato il [piano USB30ms](PROPOSED_USB_CONNECTION.md), limitatamente al filtro nel worker esistente, senza modifiche a SDK, watchdog, Safety, contesti/priorità/stack/capacità. Il candidato combina questo filtro con il precedente clock240MHz già approvato. Le precedenti note NON APPROVATA restano checkpoint storici; non autorizza ulteriori risorse o estensioni della finestra.

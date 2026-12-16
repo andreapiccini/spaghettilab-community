@@ -1,7 +1,7 @@
 # Proposta DEC-USB-LINK-20261216 — transizioni del collegamento nativo
 
-**NON APPROVATA, NON IMPLEMENTATA.** Il consenso ai240MHz non autorizza questo
-cambio del significato temporale di USB_DISCONNECTED. Nessun filtro aggiunto.
+**APPROVATA il16 dicembre2026; implementazione e verifiche in corso.**
+Conferma esplicita: «si approvo il piano se necessario al funzionamento della scheda, continua». Approvato soltanto il filtro30ms del piano, nessun cambio a SDK, watchdog, Safety, priorità, stack o capacità.
 
 ## Problema e contratti interessati
 
@@ -19,7 +19,7 @@ capitoli relativi a contesti, interfacce HAL, verifica e fatto. Consultare
 REFERENCE_INDEX.md per i nomi originali. Modificare la latenza di riconoscimento
 del distacco è impatto architetturale, anche se confinato in una HAL.
 
-## Piano proposto, da confermare
+## Piano approvato, perimetro invariato
 
 1. Nel solo worker USB esistente, mantenere la lettura e l’inoltro dati e le
    scelte di task/core/priorità/stack/buffer attuali. Non modificare ESP-IDF.

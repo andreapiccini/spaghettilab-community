@@ -5,7 +5,8 @@
  *
  * Backlog: HAL-08. A platform task (system group, priority 3) reads up to
  * 64 bytes every 10 ms and posts USB_DATA events; every 10 ms it checks the
- * connection and posts USB_CONNECTED / USB_DISCONNECTED on change.
+ * connection. DEC-USB-LINK-20261216 confirms observed absence for30ms
+ * before USB_DISCONNECTED; a positive observation cancels the candidate.
  */
 #include <string.h>
 #include <stdatomic.h>
@@ -17,6 +18,7 @@
 #include "error_codes.h"
 #include "hal_comm.h"
 #include "hal_platform_services.h"
+#include "usb_link_filter.h"
 
 #define USB_BUFFER_BYTES 4096
 #define USB_READ_MS 10
@@ -29,7 +31,7 @@ static int usb_ready;
 static void usb_task(void *arg)
 {
     (void)arg;
-    int connected = 0;
+    UsbLinkFilter link_state = {0};
     for (;;) {
         UsbEvent ev = {USB_DATA, 0, {0}};
         int n = usb_serial_jtag_read_bytes(ev.data, sizeof ev.data,
@@ -40,9 +42,9 @@ static void usb_task(void *arg)
             (void)hal_queue_send(queue, &ev); /* queue full: data lost */
         }
         int now = usb_serial_jtag_is_connected() ? 1 : 0;
-        if (now != connected) {
-            connected = now;
-            UsbEvent link = {now ? USB_CONNECTED : USB_DISCONNECTED, 0, {0}};
+        int change = usb_link_filter_update(&link_state, now, hal_time_us());
+        if (change >= 0) {
+            UsbEvent link = {change ? USB_CONNECTED : USB_DISCONNECTED, 0, {0}};
             queue = atomic_load(&usb_queue);
             if (queue != NULL) {
                 (void)hal_queue_send(queue, &link);

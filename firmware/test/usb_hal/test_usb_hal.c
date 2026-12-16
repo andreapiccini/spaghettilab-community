@@ -17,12 +17,14 @@ esp_err_t usb_serial_jtag_driver_uninstall(void){++uninstalls;return ESP_OK;}
 BaseType_t xTaskCreatePinnedToCore(TaskFunction_t fn,const char *name,uint32_t stack,void *arg,UBaseType_t priority,TaskHandle_t *out,BaseType_t core)
 {TEST_ASSERT_EQUAL_STRING("usb",name);TEST_ASSERT_EQUAL(4096,stack);TEST_ASSERT_EQUAL(3,priority);TEST_ASSERT_EQUAL(0,core);(void)arg;(void)out;if(task_fail)return 0;reader=fn;return pdPASS;}
 int usb_serial_jtag_read_bytes(void *out,uint32_t max,TickType_t wait)
-{TEST_ASSERT_EQUAL(64,max);TEST_ASSERT_EQUAL(10,wait);if(step==3)longjmp(escaped,1);++step;if(step==1){memset(out,0xA5,64);if(detach_on_read)TEST_ASSERT_EQUAL(ERR_OK,hal_usb_set_receiver(NULL));return 64;}return 0;}
-bool usb_serial_jtag_is_connected(void){return step==1||step==3;}
+{TEST_ASSERT_EQUAL(64,max);TEST_ASSERT_EQUAL(10,wait);if(step==4)longjmp(escaped,1);++step;if(step==1){memset(out,0xA5,64);if(detach_on_read)TEST_ASSERT_EQUAL(ERR_OK,hal_usb_set_receiver(NULL));return 64;}return 0;}
+bool usb_serial_jtag_is_connected(void){return step==1||step==4;}
 int usb_serial_jtag_write_bytes(const void *src,size_t len,TickType_t wait)
 {TEST_ASSERT_NOT_NULL(src);TEST_ASSERT_EQUAL(4,len);TEST_ASSERT_EQUAL(0,wait);return accepted;}
 ErrorCode hal_queue_send(HalQueue *q,const void *event)
 {TEST_ASSERT_EQUAL_PTR(&queue_token,q);TEST_ASSERT_LESS_THAN(4,events);received[events++]=*(const UsbEvent *)event;return ERR_OK;}
+/* Approved30ms absence: steps2/3 are false at10ms/40ms. */
+uint64_t hal_time_us(void){return step==1?0:step==2?10000:step==3?40000:50000;}
 static void run_reader(void){TEST_ASSERT_NOT_NULL(reader);if(!setjmp(escaped))reader(NULL);}
 static void test_driver_and_task_failures_retry_with_cleanup(void)
 {install_result=ESP_FAIL;TEST_ASSERT_EQUAL(HAL_IO,hal_usb_set_receiver((HalQueue *)&queue_token));TEST_ASSERT_EQUAL(0,uninstalls);install_result=ESP_OK;task_fail=1;TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,hal_usb_set_receiver((HalQueue *)&queue_token));TEST_ASSERT_EQUAL(1,uninstalls);task_fail=0;TEST_ASSERT_EQUAL(ERR_OK,hal_usb_set_receiver((HalQueue *)&queue_token));TEST_ASSERT_EQUAL(3,installs);run_reader();TEST_ASSERT_EQUAL(4,events);TEST_ASSERT_EQUAL(USB_DATA,received[0].kind);TEST_ASSERT_EQUAL(64,received[0].len);TEST_ASSERT_EQUAL(USB_CONNECTED,received[1].kind);TEST_ASSERT_EQUAL(USB_DISCONNECTED,received[2].kind);TEST_ASSERT_EQUAL(USB_CONNECTED,received[3].kind);}

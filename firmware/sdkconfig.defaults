@@ -1,4 +1,6 @@
 # ESP-IDF defaults.
+# DEC-CPU-240-20261216: approved CPU budget; contexts and WDT unchanged.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
 # HAL-08: the console must NOT use the USB (it carries the Flow protocol):
 # console on UART0. (FND-05 had it on the USB; the bench keeps it there,
 # see sdkconfig.bench.)
