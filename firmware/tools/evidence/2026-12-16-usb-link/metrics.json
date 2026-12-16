@@ -1,0 +1,258 @@
+{
+  "scope": "Initial post-660s halted snapshot, plus separately identified resumed-debug boot sample; not an all-load certificate",
+  "tasks": [
+    {
+      "tcb": "0x3fcd8284",
+      "name": "ipc0",
+      "priority": 1,
+      "core": 0,
+      "runtime_us": 35020,
+      "stack_dump_bytes": 1265,
+      "stack_unused_prefix_bytes": 384,
+      "stack_dump_sha256": "12e4c6b01a0da4a1352bc9af6f41f7d6932a48dcc7a25dd02b65cd1c978d1f38"
+    },
+    {
+      "tcb": "0x3fcd88ec",
+      "name": "ipc1",
+      "priority": 24,
+      "core": 1,
+      "runtime_us": 42945,
+      "stack_dump_bytes": 1273,
+      "stack_unused_prefix_bytes": 536,
+      "stack_dump_sha256": "b0da76cffdec75da0d2186bc9e19153e74567919378da8daf800aa11eeb63b86"
+    },
+    {
+      "tcb": "0x3fcd9a54",
+      "name": "esp_timer",
+      "priority": 22,
+      "core": 0,
+      "runtime_us": 29802069,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 3296,
+      "stack_dump_sha256": "f429578a6dde65237b4a2f2dedd55455755d771d83cc53e3564e979f31904242"
+    },
+    {
+      "tcb": "0x3fcdb4a4",
+      "name": "IDLE0",
+      "priority": 0,
+      "core": 0,
+      "runtime_us": 5298219,
+      "stack_dump_bytes": 1521,
+      "stack_unused_prefix_bytes": 800,
+      "stack_dump_sha256": "9086d2af852f7bd7d67ef87ddb9bdd95300d50579781e98f18351d8bfc2db8e8"
+    },
+    {
+      "tcb": "0x3fcdbc0c",
+      "name": "IDLE1",
+      "priority": 0,
+      "core": 1,
+      "runtime_us": 384023913,
+      "stack_dump_bytes": 1529,
+      "stack_unused_prefix_bytes": 696,
+      "stack_dump_sha256": "0bb3f3156221b4de7a5804231ca43a2f0df9c2b3456126fbd80809a3eb5369b2"
+    },
+    {
+      "tcb": "0x3fce5e44",
+      "name": "bus_i2c0",
+      "priority": 4,
+      "core": 0,
+      "runtime_us": 275943252,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 1904,
+      "stack_dump_sha256": "1cb995c92583fe6d4cd15d1b2793305f435b581bd47909ab2fe5eaeaeddc9161"
+    },
+    {
+      "tcb": "0x3fce72bc",
+      "name": "rows",
+      "priority": 4,
+      "core": 0,
+      "runtime_us": 25313,
+      "stack_dump_bytes": 4089,
+      "stack_unused_prefix_bytes": 3048,
+      "stack_dump_sha256": "1fedac6a48b00f5c656a6d5bc1c22bc051057f3fbb193ac741644b807eba50b8"
+    },
+    {
+      "tcb": "0x3fce85a4",
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 20676654,
+      "stack_dump_bytes": 4081,
+      "stack_unused_prefix_bytes": 2992,
+      "stack_dump_sha256": "756618d0b99b621c93972710beb2c33a61142977a261d4a39c4267355390d487"
+    },
+    {
+      "tcb": "0x3fce8cd8",
+      "name": "safety",
+      "priority": 5,
+      "core": 0,
+      "runtime_us": 248646852,
+      "stack_dump_bytes": 8185,
+      "stack_unused_prefix_bytes": 6392,
+      "stack_dump_sha256": "f5fbf948ed3d76c658bee96e77fa4ce4224420abfc433612b6f3efb48ca8797c"
+    },
+    {
+      "tcb": "0x3fce8e3c",
+      "name": "comm",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 52622997,
+      "stack_dump_bytes": 8181,
+      "stack_unused_prefix_bytes": 3284,
+      "stack_dump_sha256": "ea0f92d38f0a615e1077e6b3bd1dea925d4e65840a9acd04fdbf963e755be880"
+    },
+    {
+      "tcb": "0x3fce8fa0",
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 119155713,
+      "stack_dump_bytes": 8177,
+      "stack_unused_prefix_bytes": 6224,
+      "stack_dump_sha256": "742ab2992364f3dd310bc77d5b97c822bafe0eac7f361f63dc389ea0237c108b"
+    },
+    {
+      "tcb": "0x3fce9104",
+      "name": "system",
+      "priority": 2,
+      "core": 0,
+      "runtime_us": 5987498,
+      "stack_dump_bytes": 8189,
+      "stack_unused_prefix_bytes": 6284,
+      "stack_dump_sha256": "73c6f9a5fcef614e30d21274326aa4a7d08e95fcf3cf1d356e3a4dad95150621"
+    },
+    {
+      "tcb": "0x3fce9268",
+      "name": "runtime",
+      "priority": 1,
+      "core": 1,
+      "runtime_us": 381196999,
+      "stack_dump_bytes": 16377,
+      "stack_unused_prefix_bytes": 14456,
+      "stack_dump_sha256": "f49a87faab9c7a0f9a3555f6e9ae4dc8aa27bc4c38bfb76dcccc19d2223bbe1d"
+    },
+    {
+      "tcb": "0x3fce93cc",
+      "name": "hal_led",
+      "priority": 2,
+      "core": 0,
+      "runtime_us": 2184840,
+      "stack_dump_bytes": 3069,
+      "stack_unused_prefix_bytes": 1932,
+      "stack_dump_sha256": "43ceacd20d3b087e96379c370ced45c8812ff5b30ee0691f7548705435bcc9a9"
+    },
+    {
+      "tcb": "0x3fceea28",
+      "name": "usb",
+      "priority": 3,
+      "core": 0,
+      "runtime_us": 4702615,
+      "stack_dump_bytes": 4093,
+      "stack_unused_prefix_bytes": 3036,
+      "stack_dump_sha256": "ed778da93465379782f40cef9f86c8f1e111669a020f24b3288e1db4cb18af3b"
+    }
+  ],
+  "core_accounting": {
+    "0": {
+      "runtime_us": 765081042,
+      "idle_percent": 0.6925042850558568
+    },
+    "1": {
+      "runtime_us": 765263857,
+      "idle_percent": 50.1818960202115
+    }
+  },
+  "heaps": [
+    {
+      "index": 0,
+      "caps": 2062,
+      "start": "0x3fcdc774",
+      "pool": 32747,
+      "free": 3999,
+      "minimum": 3999,
+      "largest_free": 3988,
+      "nodes": 1
+    },
+    {
+      "index": 1,
+      "caps": 1053702,
+      "start": "0x3c140000",
+      "pool": 0,
+      "free": 0,
+      "minimum": 0,
+      "largest_free": 0,
+      "nodes": 0
+    },
+    {
+      "index": 2,
+      "caps": 38918,
+      "start": "0x600fe000",
+      "pool": 8148,
+      "free": 7788,
+      "minimum": 7788,
+      "largest_free": 7780,
+      "nodes": 1
+    },
+    {
+      "index": 3,
+      "caps": 1071118,
+      "start": "0x3fce9710",
+      "pool": 22288,
+      "free": 136,
+      "minimum": 4,
+      "largest_free": 128,
+      "nodes": 1
+    },
+    {
+      "index": 4,
+      "caps": 1054734,
+      "start": "0x3fcf0000",
+      "pool": 32748,
+      "free": 7448,
+      "minimum": 7448,
+      "largest_free": 7440,
+      "nodes": 1
+    },
+    {
+      "index": 5,
+      "caps": 1071118,
+      "start": "0x3fcd72f8",
+      "pool": 74756,
+      "free": 4460,
+      "minimum": 4,
+      "largest_free": 4452,
+      "nodes": 1
+    }
+  ],
+  "internal_8bit_free_snapshot": 23831,
+  "largest_internal_8bit_block_snapshot": 7780,
+  "rtos_counters_include_isr_time": true,
+  "worst_feed_gap_measured": false,
+  "telemetry_without_debugger": {
+    "11": {
+      "samples": 520,
+      "min": 70.0,
+      "max": 76.0,
+      "max_gap_between_received_value_timestamps_us": 2165732,
+      "scope": "Delivered/coalesced values under max_rate_hz1; not every resource publication, not heartbeat/feed timing"
+    },
+    "12": {
+      "samples": 545,
+      "min": 94.973564,
+      "max": 94.973564,
+      "max_gap_between_received_value_timestamps_us": 2156784,
+      "scope": "Delivered/coalesced values under max_rate_hz1; not every resource publication, not heartbeat/feed timing"
+    }
+  },
+  "psram_debug_header_valid": false,
+  "separate_resumed_debug_sample": {
+    "available_internal_bytes": 23831,
+    "available_psram_bytes": 105412,
+    "capacity_internal_bytes": 170787,
+    "capacity_psram_bytes": 2097152,
+    "tick": 1116,
+    "scope": "New boot observed in debugger phase; cached SDK reason3 software reset, no attribution of exact trigger; source local available[] after existing HAL calls, not target function calls by debugger"
+  },
+  "gdb_internal_error_observed": true,
+  "largest_non_rtc_internal_8bit_block_snapshot": 7440
+}

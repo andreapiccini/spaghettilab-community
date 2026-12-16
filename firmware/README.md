@@ -1,7 +1,7 @@
 # Backbone firmware — Spaghetti LAB
 
 Firmware implementato secondo il backlog autorevole di 106 ticket. Le verifiche
-software complete del 16 dicembre 2026 superano148/148 gruppi SIM normali e
+software complete del 16 dicembre 2026 superano150/150 gruppi SIM normali e
 ASan/UBSan, più38/38 nativi per entrambi i profili. Compilano i quattro profili
 ESP-IDF5.5.4. Restano aperti i collaudi fisici, il criterio CI del binario scaricabile e un conflitto PRG-01:
 questa versione non è una release con accettazione hardware completata.
@@ -11,15 +11,9 @@ La scheda disponibile non ha la crossbar: le relative prove non sono eseguite
 e non vengono eliminate. Restano 51 righe fisiche. Vedere il
 [report hardware](tools/HARDWARE_USB_2026-12-16.md).
 
-**Matrice opzionale:** la stessa immagine rileva U77/CH446 all'avvio e comunica
-le capacità a Flow. Rilevamento senza matrice osservato sulla scheda; l'avvio
-completo presenta ancora un watchdog System. Il [recupero RAM approvato](tools/RMT_MEMORY_2026-12-16.md)
-libera16384 byte e permette di creare Runtime:149/149 test normali e sanitizzati,
-38/38 nativi per entrambi i profili, quattro build ESP superati. Scheda riconsegnata
-con diagnostica USB verificata; nessuna accettazione fisica completa. Leggere
-[contratto e compatibilità](docs/architecture/OPTIONAL_MATRIX.md),
-[addendum ticket](docs/backlog/MATRIX_VARIANT.md) e
-[prove correnti](tools/MATRIX_VARIANT.md) prima di proseguire.
+**Matrice opzionale e avvio:** la stessa immagine riconosce U77/CH446 assente e comunica le capacità a Flow. Il recupero RMT approvato libera16384B e permette Runtime; CPU240MHz e conferma disconnessione USB30ms sono stati approvati separatamente. La nuova verifica supera150/150 gruppi normali/sanitizzati,38/38 nativi per entrambi, quattro build SDK e CI150/38/1. Sulla scheda senza matrice:600s senza interruzioni/un solo handshake, uscita Safe,60s senza Flow, USB10KiB, riavvio e ciclo fisico di alimentazione superati. Firmware completo lasciato inIdle, nessun programma attivo.
+
+Questa prova USB-only non chiude i margini sotto carico: CPU circa75%, memoria massima utilizzata94.97%; CTX-01/2 e criteri comuni restano aperti. [Esiti, hash e ripresa](tools/USB_LINK_2026-12-16.md), [contratto variante](docs/architecture/OPTIONAL_MATRIX.md). La versione precedente con watchdog e la consegna diagnostica restano checkpoint storici, non il punto di ripresa corrente.
 
 ## Prima di modificare il firmware
 

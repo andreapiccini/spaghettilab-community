@@ -1,0 +1,14 @@
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:84:test_initial_disconnected_<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:84:test_initial_disconnected_and_single_connect:PASS
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:60:test_short_absence_and_positive_cancellation:FAIL: Expected 2 Was 4
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:62:test_elapsed_time_not_poll_count:FAIL: Expected 1 Was 2
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:64:test_boundary_once_and_reconnect:FAIL: Expected 30000 Was 0
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:56:test_data_does_not_cancel_absence_and_order_is_preserved:FAIL: Expected 0 Was 2
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:68:test_counter_wrap:FAIL: Expected 19999 Was 18446744073709541615
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:70:test_queue_full_preserves_nonblocking_drop_contract:FAIL: Expected 2 Was 3
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:84:test_no_receiver_does_not_write_queue:PASS
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:84:test_start_failures_and_single_install:PASS
+<verification-firmware>/test/usb_link_hal/test_usb_link_hal.c:84:test_send_remains_nonblocking_and_partial:PASS
+
+-----------------------
+10 Tests 6 Failures 0 Ignored
+FAIL

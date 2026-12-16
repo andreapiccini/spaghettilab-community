@@ -1,6 +1,6 @@
 # Proposta DEC-CPU-240-20261216 — margine di esecuzione sul core0
 
-**Stato: APPROVATA il16 dicembre2026; candidato implementato, verifiche locali/build superate con ripetizioni, CI candidato NON superata37/38 nativi e collaudo fisico NON superato. Conservato nel ramo firmware/cpu240-validation, non promosso a main.**
+**Stato: APPROVATA il16 dicembre2026; implementata con il successivo filtro USB30ms approvato. Prove funzionali USB-only superate; qualifica sotto carico aperta.**
 Conferma esplicita dell’utente: «si procedi con i 240MHz e i test scheda».
 Il perimetro è il solo budget CPU nominale a240MHz con i controlli e il rollback
 sotto; nessun’altra modifica a scheduling, risorse o protezioni è autorizzata.
@@ -45,3 +45,7 @@ Rollback: rimuovere soltanto la selezione CPU e il relativo controllo, ricostrui
 ## Esito e arresto del16 dicembre2026
 
 La prova600s si ferma dopo256s per rifiuto Flow0x0b01. Diagnosi successiva: evento USB_DISCONNECTED transitorio; non una prova riuscita e non un’autorizzazione a cambiarne il filtro. [Report completo](../../tools/CPU240_2026-12-16.md). Scheda ripristinata a usb_echo160MHz, eco10KiB superata. ExitSafe/fase senza Flow non eseguiti. CPU0 resta con circa0.54% idle; CTX-01/2 aperto. [Piano USB distinto, non approvato](PROPOSED_USB_CONNECTION.md).
+
+## Follow-up con DEC-USB-LINK approvata
+
+Il successivo candidato768cd97 combina CPU240 e filtro USB30ms, entrambi esplicitamente approvati. [Prove](../../tools/USB_LINK_2026-12-16.md): CI150/38/1 e verifiche locali complete verdi,600s continui/un solo Hello, ExitSafe e fase senza Flow,10KiB e ciclo fisico superati. Firmware completo restituito inIdle, non usb_echo. La prima prova fallita e la CI37/38 restano storiche e conservate. Non risolve il requisito CTX-01/2 sotto5%: carico70–76%, margine core0 circa0.69% idle nel campione; ogni nuova ottimizzazione di tempi/priorità/risorse richiede altro piano.

@@ -1,5 +1,7 @@
 # Recupero RAM RMT — DEC-MEM-RMT-20261216
 
+**Follow-up successivo CPU240/USB30ms approvati:** il firmware completo supera600s/un solo Hello, ExitSafe,60s senza Flow, USB10KiB e nuovo avvio dopo ciclo fisico; lasciato inIdle senza programma e senza matrice. [Prove e limiti correnti](USB_LINK_2026-12-16.md). Le consegne diagnostiche e i blocchi descritti sotto sono checkpoint storici; non chiudono comunque carichi/criteri fisici ancora aperti.
+
 Variante per-riga da 16 KiB approvata esplicitamente dall’utente il 16 dicembre 2026 dopo la spiegazione. [Piano e limiti](../docs/architecture/PROPOSED_RMT_MEMORY.md). Il pool RX condiviso da 24 KiB resta non approvato.
 
 ## Modifica

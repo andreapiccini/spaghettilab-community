@@ -1,0 +1,66 @@
+** program_esp input args <0x0 verify> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Target halted, PC=0x4038561E, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 24576 bytes in 154.976 ms
+Info : PROF: Data transferred in 211.724 ms @ 113.355 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 24576 bytes in 402.398 ms (data transfer time included)
+** Programming Finished in 840 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 62.978 ms
+** Verify OK **
+** program_esp input args <0x20000 verify reset> **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+Info : [esp32s3.cpu1] Target halted, PC=0x40000400, debug_reason=00000000
+Info : [esp32s3.cpu1] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+** Programming Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038D3FE, debug_reason=00000001
+You can enable `skip_loaded` to increase download speed.
+Info : [esp32s3.cpu0] Target halted, PC=0x4038C87E, debug_reason=00000001
+Info : PROF: Erased 245760 bytes in 746.285 ms
+Info : PROF: Data transferred in 2159.07 ms @ 111.159 KB/s
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CD4A, debug_reason=00000001
+Info : PROF: Wrote 245760 bytes in 2371.26 ms (data transfer time included)
+** Programming Finished in 3399 ms **
+** Verify Started **
+Info : [esp32s3.cpu0] Target halted, PC=0x4038CC4E, debug_reason=00000001
+Info : PROF: Flash verified in 180.978 ms
+** Verify OK **
+** Resetting Target **
+Info : JTAG tap: esp32s3.tap0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32s3.tap1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : [esp32s3.cpu0] requesting target halt and executing a soft reset
+Info : [esp32s3.cpu0] Debug controller was reset.
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu0] Target halted, PC=0x500000EF, debug_reason=00000000
+Info : [esp32s3.cpu0] Reset cause (3) - (Software core reset)
+Info : [esp32s3.cpu0] Core was reset.
+Info : [esp32s3.cpu1] Debug controller was reset.
+Info : [esp32s3.cpu1] Core was reset.
+shutdown command invoked

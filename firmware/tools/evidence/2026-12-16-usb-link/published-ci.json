@@ -1,0 +1,30 @@
+{
+  "scope": "Hosted CI on approved CPU240 plus USB30ms candidate; distinct from local physical image",
+  "commit": "768cd971d61102e67661fe854457ffd3b744ed53",
+  "run_id": 49848836389,
+  "conclusion": "success",
+  "board": {
+    "job_id": 153602208681,
+    "conclusion": "success",
+    "image_sha256": "d72f3d8a09991017eff9c73cc6a3d5c9164c1e4192ccbcee3c1ec934b6ad282f",
+    "image_bytes": 1438608,
+    "simulated_transfer_cases": 3,
+    "physical_boot_proven": false
+  },
+  "sim": {
+    "job_id": 153602209269,
+    "conclusion": "success",
+    "cooperative_passed": 150,
+    "cooperative_total": 150,
+    "cooperative_seconds": 1042.93,
+    "native_passed": 38,
+    "native_total": 38,
+    "native_seconds": 200.68,
+    "demo_passed": 1,
+    "demo_total": 1,
+    "demo_seconds": 0.85
+  },
+  "downloadable_artifacts": [],
+  "prior_cpu_candidate_ci_failure_preserved": true,
+  "warnings": "GCC nonfatal diagnostics remain, including test-only misleading indentation in usb_link_hal line31; no diagnostics suppressed or flags relaxed."
+}

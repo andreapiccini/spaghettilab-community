@@ -1317,7 +1317,7 @@
     }
   ],
   "all_physical_execution_performed": false,
-  "current_production_image_sha256": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
+  "current_production_image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
   "boot_fixture_builds_pending": false,
   "boot_fixture_manifest_sha256": "188adfc8368ef4a1e14957fcc70308f0fad8d36d279afdef6bdc8e2981222842",
   "boot_fixture_manifest": "firmware-prove-avvio/manifest.json",
@@ -1447,5 +1447,59 @@
     "candidate_ci_failure_not_waived": true,
     "main_reference_ci_run": 49840564688,
     "main_reference_ci_conclusion": "success"
-  }
+  },
+  "usb_link_followup_2026_12_16": {
+    "decision": "DEC-USB-LINK-20261216",
+    "approved": true,
+    "approval_quote": "si approvo il piano se necessario al funzionamento della scheda, continua",
+    "source_commit": "768cd971d61102e67661fe854457ffd3b744ed53",
+    "report": "tools/USB_LINK_2026-12-16.md",
+    "evidence": "tools/evidence/2026-12-16-usb-link/manifest.json",
+    "software_passed": {
+      "sim": 150,
+      "asan_ubsan": 150,
+      "native": 38,
+      "native_asan_ubsan": 38
+    },
+    "hosted_ci_run": 49848836389,
+    "hosted_ci_conclusion": "success",
+    "continuous_seconds": 600.1402634159895,
+    "continuous_hello_count": 1,
+    "automatic_reconnects": 0,
+    "exit_safe_existing_command_passed": true,
+    "no_flow_seconds": 60.00086204201216,
+    "physical_usb_powercycle_passed": true,
+    "usb_absent_seconds": 7.0595752079971135,
+    "powered_usb_disconnect_event_proven": false,
+    "original_rows_closed_additional": 0,
+    "hal08_1_reverified": true,
+    "echo_image_sha256": "7d6d17f77cc9b829f3a023ec14b148c3f1531bb59e6025adcdc1ebaf342aa0bf",
+    "echo_bytes": 10240,
+    "echo_seconds": 0.15962212497834116,
+    "final_installed_profile": "board",
+    "final_installed_image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
+    "final_board_mode": "IDLE",
+    "final_program_running": false,
+    "matrix_connections_exposed": false,
+    "buffered_reference_exposed": false,
+    "cpu_load_range_percent": [
+      70,
+      76
+    ],
+    "memory_used_percent": 94.973564,
+    "ctx01_2_load_requirement_pass": false,
+    "unmet_original_criteria": [
+      "CTX-01/2"
+    ],
+    "common_all_load_acceptance": false,
+    "debug_phase_restart_and_host_gdb_error_recorded_separately": true,
+    "native_timing_failure_previous_candidate_preserved": true,
+    "downloadable_ci_artifacts_present": false
+  },
+  "production_image_checkpoint_history": [
+    {
+      "image_sha256": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
+      "scope": "Historical checkpoint before USB30 qualification; not a new verification"
+    }
+  ]
 }

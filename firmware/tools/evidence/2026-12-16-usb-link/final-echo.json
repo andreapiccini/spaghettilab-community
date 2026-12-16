@@ -1,0 +1,17 @@
+{
+  "profile": "usb_echo",
+  "image_sha256": "7d6d17f77cc9b829f3a023ec14b148c3f1531bb59e6025adcdc1ebaf342aa0bf",
+  "protocol": "stop-and-wait64-byte blocks; diagnostic capacity256",
+  "sent_bytes": 10240,
+  "received_bytes": 10240,
+  "identical": true,
+  "seconds": 0.15962212497834116,
+  "deadline_seconds": 5,
+  "tx_sha256": "e96760a87768717bcebcfd25ddc7d46b4dbc95a4b0014def080c08539f7d90d0",
+  "rx_sha256": "e96760a87768717bcebcfd25ddc7d46b4dbc95a4b0014def080c08539f7d90d0",
+  "prelude_bytes": 3620,
+  "configured_cpu_mhz": 240,
+  "cpu_clock_line": "I (635) cpu_start: cpu freq: 240000000 Hz",
+  "idle_observation_seconds": 5,
+  "unexpected_idle_bytes": 0
+}

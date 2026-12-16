@@ -1,0 +1,44 @@
+0x40000400 in ?? ()
+HEAP index=0 caps=0x80e start=0x3fcdc774 pool=32747 free=3999 minimum=3999 largest_free=3988 nodes=1
+HEAP index=1 caps=0x101406 start=0x3c140000 pool=0 free=0 minimum=0 largest_free=0 nodes=0
+HEAP index=2 caps=0x9806 start=0x600fe000 pool=8148 free=7788 minimum=7788 largest_free=7780 nodes=1
+HEAP index=3 caps=0x10580e start=0x3fce9710 pool=22288 free=136 minimum=4 largest_free=128 nodes=1
+HEAP index=4 caps=0x10180e start=0x3fcf0000 pool=32748 free=7448 minimum=7448 largest_free=7440 nodes=1
+HEAP index=5 caps=0x10580e start=0x3fcd72f8 pool=74756 free=4460 minimum=4 largest_free=4452 nodes=1
+[New Thread 1070445732]
+[New Thread 1070502504]
+[New Thread 1070502860]
+[New Thread 1070502148]
+[New Thread 1070501792]
+[New Thread 1070501436]
+[New Thread 1070524968]
+[New Thread 1070499236]
+[New Thread 1070494396]
+[New Thread 1070489156]
+[New Thread 1070501080]
+[New Thread 1070438996]
+[New Thread 1070450036]
+[New Thread 1070434540]
+[New Thread 1070432900]
+  Id   Target Id                                                         Frame
+* 1    Thread 1070447628 "IDLE1" (Name: IDLE1)                           0x40000400 in ?? ()
+  2    Thread 1070445732 "IDLE0" (Name: IDLE0)                           0x40381096 in esp_cpu_wait_for_intr () at <esp-idf>/components/esp_hw_support/cpu.c:64
+  3    Thread 1070502504 "runtime" (Name: runtime, State: Running @CPU1) 0x40000400 in ?? ()
+  4    Thread 1070502860 "hal_led" (Name: hal_led)                       vTaskDelay (xTicksToDelay=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/tasks.c:1615
+  5    Thread 1070502148 "system" (Name: system)                         0x400559e0 in ?? ()
+  6    Thread 1070501792 "can" (Name: can, State: Running @CPU0)         0x40000400 in ?? ()
+  7    Thread 1070501436 "comm" (Name: comm)                             settings_flow_round () at <verification-firmware>/middleware/settings/settings_flow.c:86
+  8    Thread 1070524968 "usb" (Name: usb)                               0x400559e0 in ?? ()
+  9    Thread 1070499236 "can" (Name: can)                               0x400559e0 in ?? ()
+  10   Thread 1070494396 "rows" (Name: rows)                             0x400559e0 in ?? ()
+  11   Thread 1070489156 "bus_i2c0" (Name: bus_i2c0)                     0x400559e0 in ?? ()
+  12   Thread 1070501080 "safety" (Name: safety)                         0x400559e0 in ?? ()
+  13   Thread 1070438996 "esp_timer" (Name: esp_timer)                   0x400559e0 in ?? ()
+  14   Thread 1070450036 "Tmr Svc" (Name: Tmr Svc)                       0x403862bb in prvProcessTimerOrBlockTask (xNextExpireTime=0, xListWasEmpty=1) at <esp-idf>/components/freertos/FreeRTOS-Kernel/timers.c:752
+  15   Thread 1070434540 "ipc1" (Name: ipc1)                             0x400559e0 in ?? ()
+  16   Thread 1070432900 "ipc0" (Name: ipc0)                             0x400559e0 in ?? ()
+$1 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 765373567, max = 50000}, {registered = 1 '\001', last = 765321699, max = 500000}, {registered = 1 '\001', last = 765303829, max = 2000000}, {registered = 1 '\001', last = 765321841, max = 2000000}, {registered = 1 '\001', last = 765307944, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}
+$2 = 765307735
+$3 = {170787, 2097152}
+$4 = 0
+$5 = 765339

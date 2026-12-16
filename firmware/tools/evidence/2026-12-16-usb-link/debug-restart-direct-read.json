@@ -1,0 +1,42 @@
+{
+  "RESET": {
+    "address": "0x3fcd3814",
+    "bits": 32,
+    "raw": "0x3"
+  },
+  "BOOT": {
+    "address": "0x3fcab570",
+    "bits": 32,
+    "raw": "0x21a"
+  },
+  "CAUSE": {
+    "address": "0x3fcab574",
+    "bits": 16,
+    "raw": "0x0"
+  },
+  "DETAIL": {
+    "address": "0x3fcab578",
+    "bits": 32,
+    "raw": "0x0"
+  },
+  "REASON": {
+    "address": "0x3fcab57c",
+    "bits": 32,
+    "raw": "0x0"
+  },
+  "CRASH": {
+    "address": "0x3fcc37b4",
+    "bits": 8,
+    "raw": "0x0"
+  },
+  "MODE": {
+    "address": "0x3fcc37cc",
+    "bits": 32,
+    "raw": "0x1"
+  },
+  "TICK": {
+    "address": "0x3fcaaa30",
+    "bits": 32,
+    "raw": "0x45c"
+  }
+}

@@ -1,5 +1,7 @@
 # Addendum ai ticket: matrice opzionale
 
+**Follow-up successivo CPU240/USB30ms approvati:** il firmware completo supera600s/un solo Hello, ExitSafe,60s senza Flow, USB10KiB e nuovo avvio dopo ciclo fisico; lasciato inIdle senza programma e senza matrice. [Prove e limiti correnti](../../tools/USB_LINK_2026-12-16.md). Le consegne diagnostiche e i blocchi descritti sotto sono checkpoint storici; non chiudono comunque carichi/criteri fisici ancora aperti.
+
 Decisione utente DEC-MATRIX-20261216. Non rinumera i 106 ticket né riscrive le
 256 righe originali. Le vecchie attestazioni e i loro hash restano storici;
 questa è una revisione esplicita di requisito con prove separate.

@@ -1,0 +1,153 @@
+{
+  "scope": "Approved USB30ms plus CPU240 evidence; normalized paths/whitespace; raw flash/USB/stack bytes are private, not uploaded",
+  "files": {
+    "metrics.json": {
+      "sha256": "69e367185a10a45a441a5230d9f5323466e02ffb6d2d4239118d1379d40b5d45",
+      "bytes": 7258
+    },
+    "asan-clt21-full.txt": {
+      "sha256": "b382c528fa2da468701265d49cfcdd9d1d5256326e2bdbe6d252a7126cb8eccb",
+      "bytes": 16916
+    },
+    "regression.json": {
+      "sha256": "e3f0543691530efbebf6e2edffbf5c951aaeb93282a13abb9de1e946e43e3cbe",
+      "bytes": 99
+    },
+    "restore-board.txt": {
+      "sha256": "96129c95af5befe4b35a5c75b26eab971b049d5377f462cb779a679acbf0d6f3",
+      "bytes": 2634
+    },
+    "task-stacks.txt": {
+      "sha256": "8bb0c2e8d4d333fa2578e561e91fd5d2b5a20856fc18098b8a637790c73f9b4b",
+      "bytes": 2327
+    },
+    "flash-board.txt": {
+      "sha256": "6c9a176ab185559365c90c7850b9b930a8db553f1261fcf93a1ac4bade7c0777",
+      "bytes": 2634
+    },
+    "board-check_sampler_iram.py.txt": {
+      "sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+      "bytes": 75
+    },
+    "image-transfer-sim.json": {
+      "sha256": "1168f59ca1ef34123bcc0a4d03ab7eda31aa225feb765836f274287b39ae1e05",
+      "bytes": 1102
+    },
+    "post-debug-check.json": {
+      "sha256": "f3d1e9d4f8fd94bed7bdc7af0c5995d7ce0638ec597d5056ef91cbb56a22ae86",
+      "bytes": 95708
+    },
+    "source-inventory.json": {
+      "sha256": "5c608b27afaeb1d00bca5aaa4974fca77829c07bd9c5ed2b65bbf49d35c8fd58",
+      "bytes": 109176
+    },
+    "operator-led-observation.json": {
+      "sha256": "559dc07f0fcebdcad16dc4547a6fae55ed187be81cb22788ba389d29858fc36b",
+      "bytes": 369
+    },
+    "regression-before.txt": {
+      "sha256": "3fd8d40a3843f4aab3da93d524e862131c47c4e21fbc06dd09edbcc1061573bf",
+      "bytes": 1388
+    },
+    "published-ci.json": {
+      "sha256": "9f28221887bb70a04a6ed3937f3aafcbd086a1ea8c667dc32e6d2275786da544",
+      "bytes": 1035
+    },
+    "asan-native-clt21-full.txt": {
+      "sha256": "f29a0e2adfe86d256a69f3a641f278077d7918165a49882bbc74b7790f34e3dd",
+      "bytes": 4711
+    },
+    "final-echo.json": {
+      "sha256": "8b886f6eaabdee85924334d6ce1f763b148ae7c9c7c850e35b538e8694b88c3e",
+      "bytes": 661
+    },
+    "results.json": {
+      "sha256": "70d45d64abe6a97052cff8d62c9e0bc23b54fb7fa41462cc89c4cdcce70b4bec",
+      "bytes": 8574
+    },
+    "restore-chip-identity.txt": {
+      "sha256": "a1d6618993c52f47d4bc4e6bad91e6eb10c9f42feb16360d8d25ba3c945dce62",
+      "bytes": 406
+    },
+    "images.json": {
+      "sha256": "6019aaafc6351edd01d8300236b536ae4b93ed35c6b15d67c46b427c37e5d7d9",
+      "bytes": 487
+    },
+    "sim-full.txt": {
+      "sha256": "511dcf7311c9336d494592f39f104b5b36801d48da36f77cd7b75ca52b5cee33",
+      "bytes": 16909
+    },
+    "twin-full.txt": {
+      "sha256": "cddd9c7b13f84b608a2aea3a4f0855638e9ba80b30142c01fda2a2e48d01f5e3",
+      "bytes": 4698
+    },
+    "chip-identity.txt": {
+      "sha256": "a1d6618993c52f47d4bc4e6bad91e6eb10c9f42feb16360d8d25ba3c945dce62",
+      "bytes": 406
+    },
+    "snapshot-after-test.txt": {
+      "sha256": "b97bfb4af7866386ff1d4537e48e99a750b14160691813ae4a9595c04897d418",
+      "bytes": 3466
+    },
+    "image-transfer-asan-clt21.txt": {
+      "sha256": "858133f2407805d1b996875c8c07313adf5a670e219dfec97e8d58128706120b",
+      "bytes": 2471
+    },
+    "ready-for-hardware.json": {
+      "sha256": "3cd88d03370a81aee23e767ed773eb1eeb2b620eaa62fc8f47a874abd2847ec9",
+      "bytes": 639
+    },
+    "targeted-usb.txt": {
+      "sha256": "dff1e7848b554412a90b0e08ca300982f67b84b894ddce76fce2b99debbd86b5",
+      "bytes": 321
+    },
+    "physical-powercycle.json": {
+      "sha256": "c2a414c7bbe841ea1aa9b383f56e63987f0df7a32e29be6de65baa3041c8e995",
+      "bytes": 95709
+    },
+    "image-transfer-asan-clt21.json": {
+      "sha256": "bc9a6679082058da16bd7833560335d80afa4ab9f8185438f4771a24902218b9",
+      "bytes": 1109
+    },
+    "physical-usb-cycle-observation.json": {
+      "sha256": "aa0f7d5a44854b3e8fcc42dee349ef811418e03ba1bd09b43b8462769a49facb",
+      "bytes": 216
+    },
+    "demo-check_alert_iram.py.txt": {
+      "sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+      "bytes": 92
+    },
+    "physical-test.json": {
+      "sha256": "f18acf16c46b22bcb536fe0e46b6669db84dd379fcad27e8c083723121daf466",
+      "bytes": 1963974
+    },
+    "read-resource-sample.txt": {
+      "sha256": "36f837df37ce559ce95a8bc5c73840c52b20d66b214ab251e7b95ea3c88e6e54",
+      "bytes": 1156
+    },
+    "board-check_alert_iram.py.txt": {
+      "sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+      "bytes": 92
+    },
+    "flash-echo-verified.txt": {
+      "sha256": "99b0af32da1d313ae5f51eeac2740de5ec0e7f668efb484f5cce4195165b6a90",
+      "bytes": 3876
+    },
+    "image-transfer-sim.txt": {
+      "sha256": "017ad3de8db9c8a883d5a0aa54daa818012ebf41049ddfb6dc7e41dc43d9c1e1",
+      "bytes": 2464
+    },
+    "debug-restart-direct-read.json": {
+      "sha256": "16ba63a9632dc20862230e47243c3ee34971c76c52fae861f3726fc8d055a002",
+      "bytes": 645
+    },
+    "demo-check_sampler_iram.py.txt": {
+      "sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+      "bytes": 75
+    },
+    "config-differences.json": {
+      "sha256": "885e9994e7e75b83fa9695b91540c9b96cb7048c06f65f9216d75c8717c218a0",
+      "bytes": 989
+    }
+  }
+}

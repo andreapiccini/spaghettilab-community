@@ -1,0 +1,15 @@
+0x40000400 in ?? ()
+Hardware assisted breakpoint 1 at 0x4201c1eb: file <verification-firmware>/middleware/health_supervisor/resources.c, line 63.
+[New Thread 1070502016]
+[Thread 1070502016 exited]
+[Switching to Thread 1070502016]
+#0  health_resources_round () at <verification-firmware>/middleware/health_supervisor/resources.c:63
+#1  0x4201bef1 in health_supervisor_round () at <verification-firmware>/middleware/health_supervisor/health_supervisor.c:140
+#2  0x4200e8e1 in round_system () at <verification-firmware>/app/entry/contexts.c:227
+$1 = {23831, 105412}
+$2 = 69 'E'
+$3 = {170787, 2097152}
+$4 = 1138191
+$5 = 0
+$6 = {lock = 0x3fce9e1c, parts = {{registered = 1 '\001', last = 1150500, max = 50000}, {registered = 1 '\001', last = 1150600, max = 500000}, {registered = 1 '\001', last = 1147320, max = 2000000}, {registered = 1 '\001', last = 1150540, max = 2000000}, {registered = 1 '\001', last = 1137707, max = 1000000}}, begin = 0x4200eb04 <shutdown_begin>, poll = 0x4200eac0 <shutdown_poll>, armed = 1 '\001', state = 0 '\000', deadline = 0, fault = {cause = 0, cleanup_error = 0, part = PART_SAFETY, isolated = 0 '\000', time_us = 0}}
+$7 = 1116

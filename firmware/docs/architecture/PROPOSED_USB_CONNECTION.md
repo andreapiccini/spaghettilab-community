@@ -1,6 +1,6 @@
 # Proposta DEC-USB-LINK-20261216 — transizioni del collegamento nativo
 
-**APPROVATA il16 dicembre2026; implementazione e verifiche in corso.**
+**APPROVATA il16 dicembre2026; implementata e verificata nel perimetro USB-only.**
 Conferma esplicita: «si approvo il piano se necessario al funzionamento della scheda, continua». Approvato soltanto il filtro30ms del piano, nessun cambio a SDK, watchdog, Safety, priorità, stack o capacità.
 
 ## Problema e contratti interessati
@@ -76,3 +76,7 @@ Se30ms non basta o occorre cambiare altro, fermarsi prima di estendere la
 finestra o modificare scheduling. Rollback: rimuovere soltanto il filtro,
 ricostruire in directory separata; nessuna migrazione. Conservare usb_echo160MHz
 verificata per recupero, senza NVS/calibrazione/partizioni/OTA-data/eFuse.
+
+## Esito successivo
+
+[Report e prove](../../tools/USB_LINK_2026-12-16.md):150/150 normali/sanitizzati,38/38 nativi in entrambi, quattro SDK e CI150/38/1;600s senza interruzioni/un solo Hello, ExitSafe,60s senza Flow,10KiB e avvio dopo ciclo fisico superati. Il ciclo soloUSB spegne la scheda e non prova l’evento di distacco con alimentazione esterna. CPU0 idle circa0.69%, carico70–76%: CTX-01/2 e prove sotto carico restano aperti. Resta obbligatorio fermarsi prima di altri budget/tempi.

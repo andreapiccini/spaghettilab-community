@@ -1,0 +1,23 @@
+{
+  "software_and_sdk_passed": true,
+  "config_unchanged_vs_cpu240": true,
+  "pulse_jobs_bytes": 34304,
+  "images": {
+    "board": {
+      "bytes": 1438608,
+      "sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db"
+    },
+    "bench": {
+      "bytes": 420240,
+      "sha256": "42ee6da0d7720fc39256de3e6f04fec1aa4569be804c24212501f98921aa86dd"
+    },
+    "demo": {
+      "bytes": 1433552,
+      "sha256": "384e17bcc6f4d119c5a1913333cc568f5b1af62b37731cddd5886cadec42a59b"
+    },
+    "usb_echo": {
+      "bytes": 241984,
+      "sha256": "7d6d17f77cc9b829f3a023ec14b148c3f1531bb59e6025adcdc1ebaf342aa0bf"
+    }
+  }
+}

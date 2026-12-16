@@ -1,5 +1,7 @@
 # Variante con o senza U77/CH446 — 16 dicembre 2026
 
+**Follow-up successivo CPU240/USB30ms approvati:** il firmware completo supera600s/un solo Hello, ExitSafe,60s senza Flow, USB10KiB e nuovo avvio dopo ciclo fisico; lasciato inIdle senza programma e senza matrice. [Prove e limiti correnti](USB_LINK_2026-12-16.md). Le consegne diagnostiche e i blocchi descritti sotto sono checkpoint storici; non chiudono comunque carichi/criteri fisici ancora aperti.
+
 Decisione utente DEC-MATRIX-20261216 implementata. La stessa immagine classifica
 U77 a 0x21 all'avvio: NACK esplicito è una variante normale senza matrice;
 timeout e guasti restano errori. Il [contratto aggiornato](../docs/architecture/OPTIONAL_MATRIX.md)

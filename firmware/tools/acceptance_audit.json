@@ -2223,6 +2223,11 @@
         ],
         "historical_stage_evidence": null,
         "build_contract_evidence": null
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -2425,6 +2430,19 @@
         ],
         "historical_stage_evidence": null,
         "build_contract_evidence": null
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance",
+        "original_row_2": {
+          "required_cpu_load_less_than_percent": 5,
+          "observed_percent": [
+            70,
+            76
+          ],
+          "result": "not_met_on_available_board"
+        }
       }
     },
     {
@@ -2656,7 +2674,26 @@
           "test/usb_echo/test_entry.c": "39517ccd28c3e4e9acb43202ac30bae82d3efecea898a65ccd8d0f7e43d7d157",
           "test/usb_echo/entry_fake/freertos/FreeRTOS.h": "f9ecb78cf4b8b2565b7998eeefbb877b0dcbe37f6d4c5163e5cfc8350c3f386f",
           "test/usb_echo/entry_fake/freertos/task.h": "78895551d205bb67769dc11812eb8e4ca82338144604bde99e19e6fbc4a0a620"
+        },
+        "current_backend_reverification_2026_12_16": {
+          "row": 1,
+          "result": "physical_USB_pass",
+          "evidence": "tools/evidence/2026-12-16-usb-link/final-echo.json",
+          "image_sha256": "7d6d17f77cc9b829f3a023ec14b148c3f1531bb59e6025adcdc1ebaf342aa0bf",
+          "bytes": 10240,
+          "seconds": 0.15962212497834116,
+          "source_hashes": {
+            "platform/esp32s3/hal_comm_esp32s3.c": "978cf4f8bcf1c6bb120555f2bbb72ffae7051119b3ffe24a26aaba01de35c5e5",
+            "platform/esp32s3/usb_link_filter.h": "c8dd248a6e8b3468ed059be621428ba1fec0425e5befafdca34d9ee914f0b3e2",
+            "sdkconfig.defaults": "6b02eeb5f7a62b4eff09a277348bbe0a99f9417bafb63843cd363d5c827ab508"
+          },
+          "prior_review_preserved": true
         }
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -7667,6 +7704,11 @@
           "Physical USB/radio/CAN transport/controller timing, target stack/heap and worst load remain unmeasured",
           "POSIX concurrency case covers400 actual threaded replies, not every native/MCU interleaving"
         ]
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -8475,6 +8517,11 @@
           "Common definition of done, later cross-ticket features and MCU worst-load/heap/stack remain unproven",
           "Native row_threads proves one actual POSIX context integration with modeled I2C/IRQ, not every MCU interleaving or physical timing"
         ]
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -12259,6 +12306,11 @@
           "One hour liveness and60s recorder checks use modeled time, not an actual deployed soak",
           "Hosted CI not run/published; all local validations retain their stated profile/source scope"
         ]
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -12622,6 +12674,11 @@
           "One hour liveness and60s recorder checks use modeled time, not an actual deployed soak",
           "Hosted CI not run/published; all local validations retain their stated profile/source scope"
         ]
+      },
+      "usb_link_followup_2026_12_16": {
+        "report": "tools/USB_LINK_2026-12-16.md",
+        "whole_ticket_completion_claimed": false,
+        "scope": "USB-only functional follow-up, not all original/common acceptance"
       }
     },
     {
@@ -19828,5 +19885,53 @@
     "candidate_ci_failure_not_waived": true,
     "main_reference_ci_run": 49840564688,
     "main_reference_ci_conclusion": "success"
+  },
+  "usb_link_followup_2026_12_16": {
+    "decision": "DEC-USB-LINK-20261216",
+    "approved": true,
+    "approval_quote": "si approvo il piano se necessario al funzionamento della scheda, continua",
+    "source_commit": "768cd971d61102e67661fe854457ffd3b744ed53",
+    "report": "tools/USB_LINK_2026-12-16.md",
+    "evidence": "tools/evidence/2026-12-16-usb-link/manifest.json",
+    "software_passed": {
+      "sim": 150,
+      "asan_ubsan": 150,
+      "native": 38,
+      "native_asan_ubsan": 38
+    },
+    "hosted_ci_run": 49848836389,
+    "hosted_ci_conclusion": "success",
+    "continuous_seconds": 600.1402634159895,
+    "continuous_hello_count": 1,
+    "automatic_reconnects": 0,
+    "exit_safe_existing_command_passed": true,
+    "no_flow_seconds": 60.00086204201216,
+    "physical_usb_powercycle_passed": true,
+    "usb_absent_seconds": 7.0595752079971135,
+    "powered_usb_disconnect_event_proven": false,
+    "original_rows_closed_additional": 0,
+    "hal08_1_reverified": true,
+    "echo_image_sha256": "7d6d17f77cc9b829f3a023ec14b148c3f1531bb59e6025adcdc1ebaf342aa0bf",
+    "echo_bytes": 10240,
+    "echo_seconds": 0.15962212497834116,
+    "final_installed_profile": "board",
+    "final_installed_image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
+    "final_board_mode": "IDLE",
+    "final_program_running": false,
+    "matrix_connections_exposed": false,
+    "buffered_reference_exposed": false,
+    "cpu_load_range_percent": [
+      70,
+      76
+    ],
+    "memory_used_percent": 94.973564,
+    "ctx01_2_load_requirement_pass": false,
+    "unmet_original_criteria": [
+      "CTX-01/2"
+    ],
+    "common_all_load_acceptance": false,
+    "debug_phase_restart_and_host_gdb_error_recorded_separately": true,
+    "native_timing_failure_previous_candidate_preserved": true,
+    "downloadable_ci_artifacts_present": false
   }
 }
