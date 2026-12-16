@@ -1539,7 +1539,7 @@
     "decision": "DEC-OTA-FINALIZE-20261216",
     "approved": true,
     "quote": "si procedi",
-    "status": "implemented_candidate_full_verification_in_progress",
+    "status": "paused_at_user_request_sanitized_native_host16_incomplete_no_new_flash",
     "worker_stack_bytes": 4096,
     "worker_priority": 3,
     "worker_core": 0,
@@ -1549,6 +1549,13 @@
     "watchdog_ms": 1000,
     "original_rows_closed": 0,
     "physical_acceptance_proven": false,
-    "guide": "tools/OTA_FINALIZATION.md"
+    "guide": "tools/OTA_FINALIZATION.md",
+    "resume": "tools/RESUME_2026-12-17.md",
+    "runtime_commit": "9fc096f",
+    "host_fixture_commit": "7549b32ae71e8a08fca0482c71125f2fa53e9385",
+    "host16_native_normal_groups_passed": 38,
+    "host16_native_sanitized_complete": false,
+    "physical_tests_new_worker_performed": false,
+    "ci_run_to_check": 49929687745
   }
 }

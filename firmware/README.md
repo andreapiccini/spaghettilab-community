@@ -1,5 +1,7 @@
 # Backbone firmware — Spaghetti LAB
 
+**Ripresa corrente, pausa del17 dicembre2026:** [istruzioni complete e stato del candidato](tools/RESUME_2026-12-17.md). Il nuovo worker OTA è salvato sul ramo `firmware/system-fairness-validation`, non ancora promosso su main; non dedurre le nuove verifiche dai checkpoint storici sotto.
+
 Firmware implementato secondo il backlog autorevole di 106 ticket. Le verifiche
 software complete del 16 dicembre 2026 superano150/150 gruppi SIM normali e
 ASan/UBSan, più38/38 nativi per entrambi i profili. Compilano i quattro profili

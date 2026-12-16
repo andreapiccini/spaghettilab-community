@@ -1,0 +1,70 @@
+{
+  "checkpoint_date": "2026-12-17",
+  "pause_requested_by_user": true,
+  "branch": "firmware/system-fairness-validation",
+  "main_not_promoted": true,
+  "runtime_commit": "9fc096f",
+  "test_commit": "7549b32ae71e8a08fca0482c71125f2fa53e9385",
+  "decision": "DEC-OTA-FINALIZE-20261216",
+  "approved": true,
+  "software": {
+    "targeted_groups_passed": 4,
+    "old_middleware_regression_failures_expected": 5,
+    "sim_complete_groups": 152,
+    "sim_sanitized_complete_groups": 152,
+    "native_original_normal_groups": 38,
+    "native_original_sanitized_attempts": [
+      {
+        "passed": 37,
+        "total": 38
+      },
+      {
+        "passed": 37,
+        "total": 38
+      }
+    ],
+    "native_host16_normal": {
+      "passed": 38,
+      "total": 38,
+      "seconds": 655.36
+    },
+    "native_host16_sanitized": {
+      "status": "interrupted_at_user_request",
+      "complete": false
+    },
+    "sdk_profiles_passed": [
+      "board",
+      "bench",
+      "demo",
+      "usb_echo"
+    ],
+    "runtime_images_unchanged_after_host_fixture_change": true
+  },
+  "ci": {
+    "runtime_run": 49922823248,
+    "attempt1": "failed_native_34_of_38",
+    "attempt2": "success_152_sim_38_native_1_demo_board",
+    "test_fixture_run_to_check": 49929687745,
+    "last_observed": "board_success_sim_in_progress"
+  },
+  "physical": {
+    "new_worker_flashed": false,
+    "new_worker_ota_proven": false,
+    "rollback_proven": false,
+    "original_rows_closed": 0,
+    "physical_original_rows_remaining": 51
+  },
+  "prepared_local_board_image": {
+    "bytes": 1439648,
+    "sha256": "6c43bd9c7f87139155fb675017a8642d682f2534741ecefa5a18826923f9f664",
+    "installed": false
+  },
+  "last_installed_image": {
+    "bytes": 1438608,
+    "sha256": "070366faad4bab58e97b12a21e0fbdd5d4d6b4d4545c611a779bf356bf10a61f",
+    "flow_version": "0.0.0",
+    "state_last_verified": "Safe4, stopped,16 free rows; historical reading, recheck at resume"
+  },
+  "private_raw_data_published": false,
+  "resume": "tools/RESUME_2026-12-17.md"
+}
