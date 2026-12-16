@@ -1,0 +1,25 @@
+{
+  "scope": "Test fixture formatting only; no production or resource-policy change",
+  "previous_commit": "8245effb9f84af25b44e7d31400edb44e03fd7f0",
+  "file": "test/radio_ble/test_radio_ble.c",
+  "sha256": "59bcce4f4ba61793db21a712ba4d5f7686823eda5a590d45cb20cfc552e05209",
+  "reason": "GCC misleading-indentation under -Werror",
+  "tests": {
+    "sim-build": {
+      "exit": 0,
+      "seconds": 0.42
+    },
+    "sim-test": {
+      "exit": 0,
+      "seconds": 0.47
+    },
+    "asan-clt21-build": {
+      "exit": 0,
+      "seconds": 0.63
+    },
+    "asan-clt21-test": {
+      "exit": 0,
+      "seconds": 0.35
+    }
+  }
+}

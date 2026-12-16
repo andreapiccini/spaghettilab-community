@@ -96,9 +96,10 @@ Questa misura valida sostituisce soltanto i precedenti tentativi falliti di
 introspezione, non li cancella e non è una prova temporale MCU.
 
 Una [proposta separata](../docs/architecture/PROPOSED_RMT_MEMORY.md), ancora
-NON APPROVATA, descrive come recuperare circa 24 KiB interni condividendo i
-buffer RX tra i quattro canali RMT hardware, preservando descrittori/dimensioni
-pubbliche e completamenti. Nessuna modifica di risorse è stata implementata.
+NON APPROVATA, descrive ora come recuperare 16 KiB usando memoria alternativa TX/RX nella
+stessa riga; la precedente ipotesi di pool RX da circa 24 KiB resta una diversa
+alternativa non approvata. L’utente ha chiesto spiegazioni, non ha confermato.
+Nessuna modifica di risorse è stata implementata.
 
 Dopo quest'ultima lettura, usb_echo è stato ancora ripristinato/verificato e il
 debugger chiuso. L'ultima conferma fisica è [delivery-echo.json](evidence/2026-12-16-matrix/delivery-echo.json):
@@ -169,3 +170,14 @@ provenienza del primo errore; UART0 disponibile solo dopo conferma del cablaggio
 Non cancellare NVS/calibrazione per eliminare i contatori o i sintomi. Prima di
 qualsiasi variazione architetturale, presentare un piano e attendere conferma
 esplicita secondo AGENTS.md. Il solo riconoscimento opzionale è già approvato.
+
+## Follow-up CI del commit 8245eff
+
+La build Linux ha rilevato un ulteriore warning GCC nel modello BLE:
+if e return sulla stessa riga risultavano ambigui a -Werror=misleading-indentation.
+Corrette parentesi e impaginazione in test/radio_ble/test_radio_ble.c, senza
+cambiare il flusso. Test radio_ble normale e sanitizzato ripetuti.
+L'inventario dei 905 file e le suite complete sopra restano il checkpoint
+8245eff: il solo file di test successivamente formattato ha una verifica separata
+in [ci-ble-format-followup.json](evidence/2026-12-16-matrix/ci-ble-format-followup.json).
+La nuova CI va verificata sul commit di follow-up; nessun esito verde dedotto.

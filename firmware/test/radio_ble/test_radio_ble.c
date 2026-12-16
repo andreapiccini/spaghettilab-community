@@ -31,7 +31,8 @@ int nimble_port_init(void){sdk.init++;if(sdk.init_error)return sdk.init_error;sd
 int nimble_port_stop(void)
 {
     sdk.stop++;if(sdk.stop_error)return sdk.stop_error;
-    if(sdk.host)sdk.host(sdk.host_arg);return 0;
+    if(sdk.host) { sdk.host(sdk.host_arg); }
+    return 0;
 }
 int nimble_port_deinit(void)
 {TEST_ASSERT_FALSE(atomic_load(&atomic_load(&backend)->running));sdk.deinit++;sdk.controller=0;return 0;}
