@@ -136,3 +136,8 @@ presenta prima il piano e attendi conferma. Nessuna riscrittura è autorizzata
 da questa documentazione.
 
 OPEN-10/11: [CPU240MHz](PROPOSED_CPU_CLOCK.md) e [conferma USB30ms](PROPOSED_USB_CONNECTION.md) approvate separatamente e implementate. Verifiche locali150/150 normali/sanitizzate,38/38 nativi in entrambi i profili, quattro build e CI150/38/1. Sulla scheda senza matrice:600s/un solo Hello, uscita Safe,60s senza Flow, USB10KiB e avvio dopo ciclo fisico superati. Firmware completo lasciato inIdle, nessun programma attivo. [Report, hash e limiti](../../tools/USB_LINK_2026-12-16.md). La prima campagna CPU e la consegna diagnostica sopra restano storiche. CPU0 ha circa0.69% idle nel campione; carico complessivo70–76%, quindi CTX-01/2 sotto5% e margini sotto carico simultaneo restano aperti. Il distacco USB su scheda mantenuta alimentata separatamente non è provato dal semplice ciclo USB/alimentazione. Nessuna ulteriore finestra, risorsa o protezione autorizzata da questi due piani.
+
+
+## Proposta in attesa: servizio di System sotto carico OTA
+
+La diagnosi del watchdog OTA è documentata in [DEC-SYSTEM-FAIRNESS-20261216](PROPOSED_SYSTEM_FAIRNESS.md): propone esclusivamente System2→3 e worker hal_led2→3. **Non approvata e non implementata**; le priorità correnti restano in vigore. Le precedenti approvazioni CPU240/USB30ms non si estendono a questa proposta.

@@ -1,0 +1,33 @@
+{
+  "info": {
+    "unique_id": "30962499163460",
+    "hardware": "backbone",
+    "firmware_version": "0.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "black_box": {
+    "generation": 513,
+    "boot_count": 547,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 10,
+    "data_sha256": "384b8944aeb0c9e0faa97eb1e1801f178c8f2676a5f67b8c8baa17fcbf9d9b1e"
+  },
+  "completed": true,
+  "duration_seconds": 60.13001200003782,
+  "samples": 31,
+  "observed_modes": [
+    1
+  ],
+  "all_rows_isolated_program_stopped": true,
+  "debugger_active": false
+}

@@ -1,0 +1,203 @@
+{
+  "scope": "Debugger snapshot at hardware breakpoint in task watchdog ISR; no firmware edits, no image selection; timing perturbed, not a functional pass",
+  "captured": true,
+  "halt_reason": "OpenOCD hardware breakpoint at task_wdt_isr 0x4207763c",
+  "chunks_acknowledged": 26,
+  "image_selection": false,
+  "snapshot_tick": 14404,
+  "task_count": 16,
+  "health": {
+    "parts": [
+      {
+        "name": "safety",
+        "registered": 1,
+        "last_us": 14438730,
+        "max_us": 50000,
+        "lag_behind_latest_heartbeat_us": 0
+      },
+      {
+        "name": "runtime",
+        "registered": 1,
+        "last_us": 14437703,
+        "max_us": 500000,
+        "lag_behind_latest_heartbeat_us": 1027
+      },
+      {
+        "name": "comm",
+        "registered": 1,
+        "last_us": 14418927,
+        "max_us": 2000000,
+        "lag_behind_latest_heartbeat_us": 19803
+      },
+      {
+        "name": "can",
+        "registered": 1,
+        "last_us": 14433385,
+        "max_us": 2000000,
+        "lag_behind_latest_heartbeat_us": 5345
+      },
+      {
+        "name": "system",
+        "registered": 1,
+        "last_us": 13439540,
+        "max_us": 1000000,
+        "lag_behind_latest_heartbeat_us": 999190
+      }
+    ],
+    "last_system_health_check_us": 13439161,
+    "latest_heartbeat_us": 14438730
+  },
+  "tasks": [
+    {
+      "name": "safety",
+      "priority": 5,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "delayed1",
+      "stack_span_bytes_from_tcb": 8188
+    },
+    {
+      "name": "usb",
+      "priority": 3,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "delayed1",
+      "stack_span_bytes_from_tcb": 4096
+    },
+    {
+      "name": "rows",
+      "priority": 4,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "delayed1",
+      "stack_span_bytes_from_tcb": 4092
+    },
+    {
+      "name": "ipc0",
+      "priority": 1,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "suspended",
+      "stack_span_bytes_from_tcb": 1268
+    },
+    {
+      "name": "Tmr Svc",
+      "priority": 1,
+      "core": 2147483647,
+      "current_on_core": [],
+      "state_list": "suspended",
+      "stack_span_bytes_from_tcb": 2036
+    },
+    {
+      "name": "ipc1",
+      "priority": 24,
+      "core": 1,
+      "current_on_core": [],
+      "state_list": "suspended",
+      "stack_span_bytes_from_tcb": 1276
+    },
+    {
+      "name": "esp_timer",
+      "priority": 22,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "suspended",
+      "stack_span_bytes_from_tcb": 4084
+    },
+    {
+      "name": "IDLE0",
+      "priority": 0,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_0",
+      "stack_span_bytes_from_tcb": 1524
+    },
+    {
+      "name": "IDLE1",
+      "priority": 0,
+      "core": 1,
+      "current_on_core": [],
+      "state_list": "ready_0",
+      "stack_span_bytes_from_tcb": 1532
+    },
+    {
+      "name": "runtime",
+      "priority": 1,
+      "core": 1,
+      "current_on_core": [
+        1
+      ],
+      "state_list": "ready_1",
+      "stack_span_bytes_from_tcb": 16380
+    },
+    {
+      "name": "system",
+      "priority": 2,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_2",
+      "stack_span_bytes_from_tcb": 8192
+    },
+    {
+      "name": "hal_led",
+      "priority": 2,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_2",
+      "stack_span_bytes_from_tcb": 3072
+    },
+    {
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_3",
+      "stack_span_bytes_from_tcb": 4084
+    },
+    {
+      "name": "can",
+      "priority": 3,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_3",
+      "stack_span_bytes_from_tcb": 8180
+    },
+    {
+      "name": "comm",
+      "priority": 3,
+      "core": 0,
+      "current_on_core": [],
+      "state_list": "ready_3",
+      "stack_span_bytes_from_tcb": 8184
+    },
+    {
+      "name": "bus_i2c0",
+      "priority": 4,
+      "core": 0,
+      "current_on_core": [
+        0
+      ],
+      "state_list": "ready_4",
+      "stack_span_bytes_from_tcb": 4084
+    }
+  ],
+  "system_saved_call_chain": [
+    "ROM dispatch",
+    "vPortExitCritical",
+    "xQueueGenericSend",
+    "hal_unlock",
+    "health_supervisor_heartbeat",
+    "round_system",
+    "context_system",
+    "context_task",
+    "vPortTaskWrapper"
+  ],
+  "interpretation": "System is ready at priority2, not blocked in a waiting HAL/mutex; heartbeat lags latest by999190us. Snapshot supports starvation under load; task runtime counters include ISR and are not exclusive function cost. Debugger perturbs timing; this is not a functional pass.",
+  "cleanup": "Breakpoint removed, target reset run, OpenOCD shutdown. Separate no-debug post-check completed:31samples, current full firmware, stopped/free rows.",
+  "private_files_not_published": [
+    "DRAM snapshot",
+    "raw USB",
+    "stack addresses and words"
+  ],
+  "first_debug_attempt": "Breakpoint hit with7chunks acknowledged, host poll output did not identify halted state, RAM not captured; preserved privately, not treated as a valid snapshot"
+}

@@ -1512,6 +1512,14 @@
     "negative_rollback_test_executed": false,
     "production_code_changed": false,
     "original_rows_closed": 0,
-    "cause_not_yet_established": true
+    "cause_not_yet_established": true,
+    "diagnostic_snapshot": {
+      "system_ready_priority": 2,
+      "system_heartbeat_lag_us": 999190,
+      "watchdog_entry_snapshot_only": true,
+      "proposal": "docs/architecture/PROPOSED_SYSTEM_FAIRNESS.md",
+      "proposal_approved": false,
+      "priority_changes_applied": false
+    }
   }
 }
