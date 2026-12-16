@@ -9,7 +9,7 @@ Cold admission still creates a FreeRTOS task; no physical admission latency is
 claimed. Successful admission returns ERR_OK; subsequent SDK failures are terminal
 status, rather than a refusal after part of a frame has already been queued.
 
-One persistent task,3072 requested stack bytes, priority2/core0, owns SDK handles.
+One persistent task,3072 requested stack bytes, priority3/core0 (approved DEC-SYSTEM-FAIRNESS-20261216), owns SDK handles.
 It sleeps on notification when idle. RMT configuration stays16 pixels,10MHz,
 4/8 and8/4 ticks, GRB/MSB first, queue depth4, followed by300us low reset. The two
 transmits are nonblocking SDK submissions. Only this worker uses the channel.

@@ -353,7 +353,8 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     if(err==ERR_OK)err=health_supervisor_register(PART_SYSTEM,1000);
     if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_RUNTIME,500);
     if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_CAN,2000);
-    /* Group and priority: manual table (safety 5 ... runtime 1). */
+    /* D83 plus approved DEC-SYSTEM-FAIRNESS-20261216: System shares
+     * priority3 with Comm/CAN; Safety5 and I2C4 retain precedence. */
     if (err == ERR_OK) {
         err = hal_context_create(context_safety, CONTEXT_SAFETY, GROUP_SYSTEM, 5,
                                  STACK_BYTES);
@@ -367,7 +368,7 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
                                  STACK_BYTES);
     }
     if (err == ERR_OK) {
-        err = hal_context_create(context_system, CONTEXT_SYSTEM, GROUP_SYSTEM, 2,
+        err = hal_context_create(context_system, CONTEXT_SYSTEM, GROUP_SYSTEM, 3,
                                  STACK_BYTES);
     }
     if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {

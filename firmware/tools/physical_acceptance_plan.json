@@ -1518,8 +1518,20 @@
       "system_heartbeat_lag_us": 999190,
       "watchdog_entry_snapshot_only": true,
       "proposal": "docs/architecture/PROPOSED_SYSTEM_FAIRNESS.md",
-      "proposal_approved": false,
-      "priority_changes_applied": false
+      "proposal_approved": true,
+      "priority_changes_applied": true,
+      "implementation_status": "candidate_under_verification"
     }
+  },
+  "system_fairness_followup_2026_12_16": {
+    "decision": "DEC-SYSTEM-FAIRNESS-20261216",
+    "approved": true,
+    "quote": "ok! procedi con i lcambii priorità!",
+    "system_priority": 3,
+    "led_worker_priority": 3,
+    "watchdog_ms": 1000,
+    "status": "candidate_under_verification",
+    "full_physical_acceptance_proven": false,
+    "original_rows_closed": 0
   }
 }

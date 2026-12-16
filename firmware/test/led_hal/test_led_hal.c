@@ -39,7 +39,7 @@ void tearDown(void){}
 uint64_t hal_time_us(void){return now;}
 BaseType_t xTaskCreatePinnedToCore(TaskFunction_t fn,const char *name,uint32_t stack,void *arg,UBaseType_t priority,TaskHandle_t *out,BaseType_t core)
 {
- TEST_ASSERT_EQUAL_STRING("hal_led",name);TEST_ASSERT_EQUAL(3072,stack);TEST_ASSERT_NULL(arg);TEST_ASSERT_EQUAL(2,priority);TEST_ASSERT_EQUAL(0,core);++task_calls;
+ TEST_ASSERT_EQUAL_STRING("hal_led",name);TEST_ASSERT_EQUAL(3072,stack);TEST_ASSERT_NULL(arg);TEST_ASSERT_EQUAL(3,priority);TEST_ASSERT_EQUAL(0,core);++task_calls;
  if(task_fail)return 0;task=fn;
  if(reenter)reentrant_result=hal_led_strip_write(colors,(Completion){(HalQueue *)&queue_token,99});
  if(preempt)run_driver(1);

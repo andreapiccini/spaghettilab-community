@@ -148,7 +148,7 @@ ErrorCode hal_led_strip_write(const uint8_t colors[16][3],Completion done)
                                                 memory_order_acquire,memory_order_relaxed))return HAL_BUSY;
     if(!led_worker) {
         TaskHandle_t created=NULL;
-        if(xTaskCreatePinnedToCore(led_task,"hal_led",3072,NULL,2,&created,0)!=pdPASS) {
+        if(xTaskCreatePinnedToCore(led_task,"hal_led",3072,NULL,3,&created,0)!=pdPASS) {
             atomic_store_explicit(&led_state,LED_IDLE,memory_order_release);
             return SYS_OUT_OF_MEMORY;
         }

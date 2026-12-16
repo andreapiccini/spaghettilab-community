@@ -1,6 +1,8 @@
-# DEC-SYSTEM-FAIRNESS-20261216 — proposta, non approvata
+# DEC-SYSTEM-FAIRNESS-20261216 — revisione approvata
 
-**Stato: attesa della conferma esplicita dell’utente. Nessun cambiamento alle priorità applicato.**
+**Stato: approvata il16 dicembre2026; implementazione e verifiche in corso.**
+
+L’utente conferma «ok! procedi con i lcambii priorità!». Il consenso riguarda soltanto System2→3 e hal_led2→3, con le verifiche e il ripristino definiti qui. Non approva altre modifiche di risorse o tempi. Le sezioni seguenti conservano il piano presentato; nessun esito di test è dedotto dal consenso.
 
 ## Problema e prova
 
