@@ -1,6 +1,8 @@
 # DEC-SYSTEM-FAIRNESS-20261216 — revisione approvata
 
-**Stato: approvata il16 dicembre2026; implementazione e verifiche in corso.**
+**Stato: approvata il16 dicembre2026; implementata nel candidato e6c306a. Regressioni e prova600s superate; OTA fallita in finalizzazione, candidato non promosso.**
+
+[Esito completo](../../tools/SYSTEM_FAIRNESS_2026-12-16.md). [Nuovo piano separato, non approvato](PROPOSED_OTA_FINALIZATION.md).
 
 L’utente conferma «ok! procedi con i lcambii priorità!». Il consenso riguarda soltanto System2→3 e hal_led2→3, con le verifiche e il ripristino definiti qui. Non approva altre modifiche di risorse o tempi. Le sezioni seguenti conservano il piano presentato; nessun esito di test è dedotto dal consenso.
 
