@@ -20004,13 +20004,24 @@
     "decision": "DEC-FW-READBACK-MMAP-20261217",
     "approved": true,
     "user_quote": "procedi",
-    "status": "implemented_candidate_full_verification_in_progress",
+    "status": "healthy_ota_and_warm_passed_rollback_and_restoration_in_progress",
     "scratch_bytes": 256,
     "per_round_bytes": 4096,
     "deadline_seconds": 30,
     "new_application_contexts": 0,
     "mapping_pointer_retained": false,
     "original_rows_closed": 0,
-    "physical_ota_proven": false
+    "physical_ota_proven": true,
+    "report": "tools/FW_READBACK_MMAP_2026-12-17.md",
+    "manifest": "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
+    "source_commit": "aae8784ec7a5a8f1c70854cac44aacc14e9071b0",
+    "ci_run_id": 50141755737,
+    "software_full_suites_passed": true,
+    "physical_continuity_passed": true,
+    "internal_bytes_measured": 4720,
+    "internal_budget_bytes": 5120,
+    "worker_stack_minimum_free_bytes": 1424,
+    "diagnostic_ota_boot_proven": true,
+    "physical_rollback_proven": false
   }
 }

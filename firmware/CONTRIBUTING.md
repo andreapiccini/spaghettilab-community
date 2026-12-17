@@ -14,6 +14,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 | [Indice del manuale](docs/architecture/REFERENCE_INDEX.md) | Copia portabile dei capitoli 0–12 e backlog originale |
 | [Verifica finale](tools/FINAL_VERIFICATION.md) | Ultima campagna completa, limiti e artefatti |
 | [Piano fisico](tools/PHYSICAL_ACCEPTANCE.md) | Collaudi mancanti e modulo di raccolta degli esiti |
+| [Collaudo OTA sulla scheda](tools/OTA_BOARD_GUIDE.md) | Sequenza positiva/rollback, memoria, recupero USB e prove da conservare |
 | [Cronologia](IMPLEMENTATION_STATUS.md) | Motivazioni e prove delle singole tappe, non lista attuale di NEXT |
 
 La baseline software è il commit `2b0065767f33ed7ba0e3af33976c1c7b99b44a56`.

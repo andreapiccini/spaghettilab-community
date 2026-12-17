@@ -117,7 +117,7 @@ def render(audit):
         'Un push da solo non chiude la CI: servono gli esiti e tutti i criteri richiesti.', '',
         'Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,60s senza Flow, USB10KiB e riavvio fisico superati. CTX-01/2 non soddisfatto: CPU70–76%, requisito sotto5%. Nessuna nuova riga originale chiusa; HAL-08/1 revalidata. [Prove e ripresa](../../tools/USB_LINK_2026-12-16.md).', '',
         'Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).', '',
-        'Finalizzazione OTA: software e continuità USB superati; HAL_TIMEOUT durante la rilettura flash prima del worker. [Rapporto](../../tools/OTA_FINALIZATION_2026-12-17.md), [nuovo piano da approvare](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). Nessuna nuova riga originale chiusa.', '',
+        'Rilettura HAL map approvata: software/CI, risorse e OTA sana con riavvio confermato superati; rollback e ripristino in corso. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). Nessuna nuova riga originale chiusa.', '',
         '## Riepilogo', '',
         'La prova USB HAL-08/1 è successiva alla campagna software: vedere',
         '[report sulla scheda senza crossbar](../../tools/HARDWARE_USB_2026-12-16.md).', '',

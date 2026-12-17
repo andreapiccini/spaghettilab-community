@@ -1,0 +1,268 @@
+{
+  "decision": "DEC-FW-READBACK-MMAP-20261217",
+  "approved": true,
+  "user_quote": "procedi",
+  "production_source_commit": "aae8784ec7a5a8f1c70854cac44aacc14e9071b0",
+  "qualification_complete": false,
+  "original_rows_closed": 0,
+  "images": {
+    "board": {
+      "bytes": 1439744,
+      "sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c"
+    },
+    "bench": {
+      "bytes": 420240,
+      "sha256": "fe651048736b1b9c3589d76e818bf937f1faa33fd3c8286fd706457c1aa717d9"
+    },
+    "demo": {
+      "bytes": 1434752,
+      "sha256": "fe1f6523ebdc398776b4d99aae01318e04639ec102e9adafdc2dccc40e096772"
+    },
+    "usb_echo": {
+      "bytes": 241984,
+      "sha256": "2ed8cb531ba63886afd9702c9ac55bc54cd4b84b6f7a4f072f58ca31584965d2"
+    }
+  },
+  "ci": {
+    "commit": "aae8784ec7a5a8f1c70854cac44aacc14e9071b0",
+    "run_id": 50141755737,
+    "run_number": 21,
+    "conclusion": "success",
+    "jobs": {
+      "sim": "success",
+      "board": "success"
+    },
+    "url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50141755737",
+    "sim_tests": 153,
+    "sim_seconds": 790.51,
+    "native_tests": 38,
+    "native_seconds": 653.61,
+    "demo_tests": 1,
+    "demo_seconds": 0.83,
+    "ci_image_bytes": 1439744,
+    "ci_image_sha256": "ac0e884f3860c1850da09c0394b57e15cb991c91507b3b9485793a23928ecb6d",
+    "image_cases_passed": 3,
+    "physical_boot_proven_by_ci": false
+  },
+  "software": {
+    "sim-full": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/sim",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "exit": 0,
+      "seconds": 419.78
+    },
+    "asan-clt21-full": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/asan-clt21",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "exit": 0,
+      "seconds": 536.79
+    },
+    "twin-full": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/twin",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "_threads$"
+      ],
+      "exit": 0,
+      "seconds": 660.09
+    },
+    "asan-native-clt21-full": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/asan-native-clt21",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "_threads$"
+      ],
+      "exit": 0,
+      "seconds": 662.28
+    },
+    "image-transfer-sim": {
+      "command": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_firmware_artifact.py",
+        "build/sim/test/firmware_image_artifact",
+        "build/fw-readback-mmap-board/backbone.bin",
+        "--validate-image",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/fw-readback-mmap-20261217/image-transfer-sim.json"
+      ],
+      "exit": 0,
+      "seconds": 0.68
+    },
+    "image-transfer-asan-clt21": {
+      "command": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_firmware_artifact.py",
+        "build/asan-clt21/test/firmware_image_artifact",
+        "build/fw-readback-mmap-board/backbone.bin",
+        "--validate-image",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/fw-readback-mmap-20261217/image-transfer-asan-clt21.json"
+      ],
+      "exit": 0,
+      "seconds": 0.66
+    }
+  },
+  "writer_cases": 6,
+  "regression_old_writer_expected_failures": 3,
+  "sdk_profiles": 4,
+  "sdk_config_options_unchanged": true,
+  "rmt_jobs_bytes": 34304,
+  "physical_continuity": {
+    "completed": true,
+    "samples": 301,
+    "active_seconds": 600.4898118750425,
+    "pings": 591,
+    "max_ping_gap_seconds": 1.0351937909726985,
+    "no_flow_seconds": 60.01086491701426,
+    "cpu_min": 68.0,
+    "cpu_max": 74.0,
+    "archive_generation": 514,
+    "archive_sha256": "a06b72c9e6134b5595a9ad1f1880af6e8013ad1b22afe208aabb0f3b82ba4876",
+    "matrix_available": false,
+    "buffered_reference_available": false
+  },
+  "diagnostic_resources": {
+    "captured": true,
+    "stack_minimum_free_bytes": 1424,
+    "stack_capture_sha256": "f7bc1dbf0784517c9c728f7e9cf6d9a3f0cc6b12437d1567d6159376f7fa6f41",
+    "conservative_mapping_bytes": 176,
+    "worker_allocations_plus_static_bytes": 4544,
+    "total_added_internal_bytes": 4720,
+    "budget_bytes": 5120,
+    "halted_seconds": 0.06535229197470471,
+    "upload_exit": 0
+  },
+  "diagnostic_ota": {
+    "functional_no_debug_session": false,
+    "name": "healthy-a",
+    "expected_before": "0.0.0",
+    "expected_after": "0.4.0",
+    "image_sha256": "07ca2e90728c15b66a92a22b0fc78361926c05277eb0efb41e3705d5c2fb8e6d",
+    "image_bytes": 1439744,
+    "completed": true,
+    "transfer_seconds": 631.3728489580099,
+    "post_boot_seconds": 60.12313775002258,
+    "boot_notice_observed": true
+  },
+  "diagnostic_journal": {
+    "entries": [
+      {
+        "sequence": 1,
+        "state": 2,
+        "crc_valid": true,
+        "eligible": true,
+        "slot": 0
+      },
+      {
+        "sequence": 2,
+        "state": 2,
+        "crc_valid": true,
+        "eligible": true,
+        "slot": 1
+      }
+    ],
+    "selected": {
+      "sequence": 2,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 1
+    },
+    "normal_sdk_reset_after_diagnostic": true
+  },
+  "bench_failures_preserved": [
+    {
+      "attempt": 1,
+      "cause": "Initial Hello unanswered after USB reopen; Flow/ROM/JTAG unavailable; recovered after user USB power cycle",
+      "firmware_begin_sent": false
+    },
+    {
+      "attempt": 2,
+      "cause": "Observer live memory read without halt; observer cleanup terminated upload after256ACK",
+      "firmware_end_sent": false,
+      "active_slot_unchanged": true
+    },
+    {
+      "attempt": 3,
+      "cause": "Stale progress file triggered early debugger attachment; initial Hello unanswered",
+      "firmware_begin_sent": false
+    }
+  ],
+  "pending": [
+    "Deliberately stalled image and automatic rollback/FW_BOOT_FAILED",
+    "Full production restoration and final60s",
+    "CPU<5%,remaining physical criteria and hosted artifact download"
+  ],
+  "private_dumps_published": false,
+  "healthy_functional_ota": {
+    "functional_no_debug_session": true,
+    "name": "healthy-b",
+    "expected_before": "0.4.0",
+    "expected_after": "0.4.1",
+    "image_sha256": "d19deaea77b343cd5c5625cdbc5c6b8983ccc9509bcde1b865b6d7e00f8378de",
+    "image_bytes": 1439744,
+    "completed": true,
+    "firmware_begin_seconds": 39.39467308303574,
+    "firmware_end_seconds": 26.7811482080142,
+    "transfer_seconds": 652.6911322089727,
+    "post_boot_seconds": 60.11206412501633,
+    "boot_notice_observed": true
+  },
+  "healthy_warm_reset": {
+    "completed": true,
+    "seconds": 60.38460104196565,
+    "selected_entry": {
+      "sequence": 3,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 0
+    },
+    "info": {
+      "unique_id": "30962499163460",
+      "hardware": "backbone",
+      "firmware_version": "0.4.1",
+      "isa_major": 1,
+      "api_level": 1,
+      "max_package_bytes": 131072,
+      "max_protothreads": 32,
+      "max_topics": 192,
+      "protocol_version": 1,
+      "optional_hardware_known": true
+    },
+    "features": {
+      "known": true,
+      "matrix_connections": false,
+      "buffered_reference": false
+    },
+    "initial_black_box": {
+      "generation": 514,
+      "boot_count": 556,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": 2,
+      "isolation_confirmed": true,
+      "cleanup_error": 0,
+      "total_records": 200,
+      "data_sha256": "a06b72c9e6134b5595a9ad1f1880af6e8013ad1b22afe208aabb0f3b82ba4876"
+    }
+  }
+}
