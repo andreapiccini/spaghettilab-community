@@ -60,3 +60,7 @@ build SDK, CI pubblicata e prove fisiche. Non dichiarare chiusi ticket con
 criteri aperti. Conserva comandi, esiti, commit sorgente e hash degli artefatti.
 La documentazione non costituisce un'autorizzazione permanente a scrivere su
 hardware, eFuse o a pubblicare: segui il perimetro autorizzato nella sessione.
+
+## Collaudo fisico e ottimizzazione
+
+Per le prove leggere `tools/COLLAUDO_FUNZIONI.md`, la copertura di106ticket/256criteri e il modello `tools/collaudo_funzioni_plan.json`. Priorità: funzioni sulla scheda, CPU e RAM misurate sul dispositivo; i test host sono regressioni e non attestano funzioni fisiche. Legare ogni esito a immagine, variante, assetto e log; non dichiarare «tutto funzionante» con criteri aperti. Conservare fallimenti e stato di ripristino. La richiesta di documentazione non revoca una pausa né autorizza nuovi test hardware; usare il perimetro corrente della sessione. Le modifiche architetturali seguono sempre la conferma obbligatoria già descritta.

@@ -13,7 +13,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 | [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |
 | [Indice del manuale](docs/architecture/REFERENCE_INDEX.md) | Copia portabile dei capitoli 0–12 e backlog originale |
 | [Verifica finale](tools/FINAL_VERIFICATION.md) | Ultima campagna completa, limiti e artefatti |
-| [Piano fisico](tools/PHYSICAL_ACCEPTANCE.md) | Collaudi mancanti e modulo di raccolta degli esiti |
+| [Piano fisico](tools/COLLAUDO_FUNZIONI.md) | Collaudi mancanti e modulo di raccolta degli esiti |
 | [Collaudo OTA sulla scheda](tools/OTA_BOARD_GUIDE.md) | Sequenza positiva/rollback, memoria, recupero USB e prove da conservare |
 | [Cronologia](IMPLEMENTATION_STATUS.md) | Motivazioni e prove delle singole tappe, non lista attuale di NEXT |
 
@@ -232,3 +232,7 @@ Preservare [DEC-OTA-FINALIZE-20261216 e la guida](tools/OTA_FINALIZATION.md): do
 ## Rilettura firmware da flash mappata
 
 Preservare [DEC-FW-READBACK-MMAP-20261217](docs/architecture/PROPOSED_FW_READBACK_MMAP.md): richiedere una vista fresca nel giro di verifica, validarne puntatore e dimensioni, usare scratch256B e al massimo4096B per giro. La vista non va trattenuta nel writer o nel master. Hash del trasporto e dello storage restano distinti; mappare non significa usare il buffer ricevuto. Verificare corruzione/remap/errori, MMU e budget interno5KiB insieme al worker, poi OTA e rollback reali.
+
+## Qualificare tutte le funzioni sulla scheda
+
+Usare [guida operativa](tools/COLLAUDO_FUNZIONI.md), [copertura106ticket/256criteri](tools/COLLAUDO_COPERTURA.md) e [verbale](tools/collaudo_funzioni_plan.json). I criteri originali e gli esiti storici restano immutati; nuovi risultati vanno registrati per tentativo con immagine, variante, assetto e misure. La priorità corrente è qualificare funzioni reali e CPU/RAM sulla scheda, distinguendo gli assetti disponibili. Una suite host verde o una build riuscita non sostituiscono questo lavoro.

@@ -1,0 +1,3483 @@
+{
+  "document_date": "2026-12-17",
+  "scope": "Piano operativo del collaudo fisico; non costituisce nuove prove né autorizza modifiche architetturali",
+  "baseline_commit": "71a75b3e0549ca9ae6172a7e3e1f1cd750712647",
+  "baseline_app_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "board_variant": "ESP32-S3, USB-only, senza CH446Q/U77",
+  "as_of_evidence": {
+    "physical_original_rows_passed": 3,
+    "physical_original_rows_not_closed": 49,
+    "whole_tickets_proven": 0,
+    "cpu_idle_baseline_percent": [
+      68,
+      74
+    ],
+    "all_functions_physically_qualified": false
+  },
+  "source_sha256": {
+    "acceptance_audit.json": "31d76faf12e929ded9cbfbbdcf3c6d1101e5cea9e0a803dba09da76a503ed8b8",
+    "physical_acceptance_plan.json": "81659dadcc2980993f011cc08b4f63509d40298de4c91d2538039c802e5a2237"
+  },
+  "campaigns": [
+    {
+      "id": "T00",
+      "title": "Identità, immagine e infrastruttura",
+      "tickets": [
+        "FND-01",
+        "FND-02",
+        "FND-03",
+        "FND-04",
+        "FND-05",
+        "FND-06",
+        "HAL-01",
+        "HAL-02",
+        "HAL-11",
+        "VM-00"
+      ],
+      "setup": "Repository, SDK5.5.4, binario completo e backup; non richiede carichi.",
+      "procedure": "Registrare commit, tag, hash app/config, UID e partizioni; verificare corrispondenza tra immagine installata e dichiarata. Separare controlli strutturali/generazione/build/CI dalle prove sulla scheda.",
+      "expected": "Versione e hash identificabili; build riproducibile, interfacce e generati coerenti. CI verde non prova un binario scaricabile: FND-03/2 resta aperto finché il download non è verificato. Il criterio FND-05/3 cita letteralmente0.1.0: un tag diverso va registrato come differenza, non cambiato nel requisito.",
+      "restore": "Nessuna riscrittura dello scheletro iniziale per riprodurre le vecchie fasi del progetto.",
+      "references": [
+        "ACCEPTANCE_FOUNDATION_HAL.md",
+        "FINAL_VERIFICATION.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T01",
+      "title": "Avvio, modalità e riconoscimento hardware",
+      "tickets": [
+        "CTX-01",
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "HLT-01"
+      ],
+      "setup": "Scheda completa, sola USB, senza programma utente e senza carichi.",
+      "procedure": "Leggere Info/Status, capacità, 16 righe, archivio crash; eseguire avvio normale, riavvio controllato e, in sessione dedicata con fallback, i casi di recovery del backlog. Confrontare prima/dopo.",
+      "expected": "Nessun riavvio inatteso; modalità coerente, programma fermo, righe libere/isolate. U77 assente: capacità matrice e riferimento bufferizzato false, nessun errore per la variante senza matrice. Recovery e contatore crash vanno provati separatamente.",
+      "restore": "Lasciare firmware completo e programma fermo; preservare gli archivi invece di cancellarli per ottenere un esito.",
+      "references": [
+        "ACCEPTANCE_SYSTEM.md",
+        "MATRIX_VARIANT.md",
+        "FW_READBACK_MMAP_2026-12-17.md"
+      ],
+      "status": "PARZIALE: avvio/identità/capacità osservati; recovery completo aperto"
+    },
+    {
+      "id": "T02",
+      "title": "USB e protocollo Flow",
+      "tickets": [
+        "HAL-08",
+        "COM-01",
+        "COM-02",
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-06"
+      ],
+      "setup": "Sola USB; alimentazione indipendente confermata per il solo distacco dati senza spegnimento.",
+      "procedure": "Usare una sola sessione Flow: Info, Status, letture e sottoscrizioni; esercitare frammentazione, messaggi errati, timeout, duplicati e riconnessione. Eseguire eco10KiB nel profilo usb_echo separato. Per gli eventi disconnect/connect tenere la scheda alimentata.",
+      "expected": "Eco10240 byte identici già provata. Risposte correlate, errori espliciti, nessuna doppia azione sui duplicati, nessun blocco e heartbeat conservato. Spegnere con la USB non dimostra i due eventi della coda a scheda alimentata.",
+      "restore": "Chiudere la porta e ripristinare board completo dopo usb_echo. Non confondere eco, console bench e Flow.",
+      "references": [
+        "FLOW_CLI.md",
+        "HARDWARE_USB_2026-12-16.md",
+        "USB_LINK_2026-12-16.md"
+      ],
+      "status": "PARZIALE: eco e comunicazione prolungata provate; contratto completo aperto"
+    },
+    {
+      "id": "T03",
+      "title": "Banco diagnostico, tempo, timer e watchdog",
+      "tickets": [
+        "FND-07",
+        "HAL-03"
+      ],
+      "setup": "Profilo bench dedicato, console USB del bench; backup e percorso di ripristino prima dei test di reset.",
+      "procedure": "Controllare marker bench, help, hello→OK e pippo→ERR unknown; poi time, timer10, restart/reason e wdt_starve/reason. Non inviare comandi bench al firmware board/Flow.",
+      "expected": "HAL-03: differenza1.000.000±1000µs; timer10:10.000±1µs; reset watchdog circa1s e motivo WATCHDOG, reset richiesto COMMAND. Misurare i valori sul dispositivo.",
+      "restore": "Ripristinare board completo, verificare Info/Status, righe e hash.",
+      "references": [
+        "BENCH_CONSOLE.md",
+        "ACCEPTANCE_FOUNDATION_HAL.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T04",
+      "title": "CPU, RAM, stack e confronto di ottimizzazione",
+      "tickets": [
+        "CTX-01",
+        "HLT-02"
+      ],
+      "setup": "Firmware completo; sola USB per baseline idle; poi assetti di carico previsti da T24. Nessun debugger durante misure dei tempi.",
+      "procedure": "Misurare baseline identica per600s e60s senza Flow; registrare CPU, heap interno libero/minimo/blocco massimo, PSRAM, stack per task, turni Runtime e salute. Confrontare Performance/Size solo progetto secondo R2. Ripetere dopo carico, stop e disconnessione.",
+      "expected": "CTX-01/2 richiede almeno60s senza reset e CPU<5%: baseline68–74%, quindi criterio NON SUPERATO. Memoria permanente interna non aumentata; nessun esaurimento/frammentazione crescente, rilascio risorse e margini stack documentati. Worker4096B, budget aggiuntivo5120B, minimo residuo osservato>=512B; baseline4720B/1424B. Per altri task usare limiti originali, non inventare soglie.",
+      "restore": "Ripristinare candidato qualificato o baseline; nessun cambiamento a priorità, stack, buffer, soglie, watchdog o scadenze senza piano approvato.",
+      "references": [
+        "CPU_ATTRIBUTION_2026-12-17.md",
+        "RMT_MEMORY_2026-12-16.md",
+        "OTA_BOARD_GUIDE.md"
+      ],
+      "status": "NON SUPERATO per CPU; misure RAM globali e ottimizzazione aperte"
+    },
+    {
+      "id": "T05",
+      "title": "Interprete e scheduler sulla scheda",
+      "tickets": [
+        "VM-01",
+        "VM-02",
+        "VM-03",
+        "VM-04",
+        "VM-05",
+        "VM-06",
+        "VM-07",
+        "SCH-01",
+        "SCH-02",
+        "SCH-03",
+        "SCH-04"
+      ],
+      "setup": "Programmi fixture senza uscite attive; Flow e traccia dei valori/orari.",
+      "procedure": "Eseguire istruzioni, salti/call/return, syscall, trap, attese tempo/topic/IO e timeout; Start/Pause/Resume/Stop; confrontare per10s la sequenza con la fixture di riferimento. Misurare turni con carico.",
+      "expected": "Sequenze e errori secondo criteri originali; VM-07/2: tempi entro±1ms. Nessuna istruzione o attesa monopolizza Safety o gli altri contesti; ripresa e stop rilasciano le risorse.",
+      "restore": "Stop, verificare running=false e righe rilasciate.",
+      "references": [
+        "ACCEPTANCE_VM_SCHEDULER.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T06",
+      "title": "Caricamento, validazione e ciclo di vita dei programmi",
+      "tickets": [
+        "PRG-01",
+        "PRG-02",
+        "PRG-03",
+        "PRG-04",
+        "PRG-05"
+      ],
+      "setup": "Sola USB, fixture valide/corrotte, precedente programma noto, backup dei dati.",
+      "procedure": "Caricare pacchetto valido; provare CRC/versione/struttura/richieste risorse errate, interruzione trasferimento e start fallito. Provare cambio programma, rollback, eliminazione e riavvio con ultimo programma.",
+      "expected": "Errori esatti del backlog; vecchio programma integro dopo fallimento e stato Idle dopo delete. PRG-01/2 resta IN CONFLITTO (70KB rispetto ai limiti64KiB codice/128KiB totali): registrare dimensioni effettive e chiedere decisione, non cambiare limiti né accettazione.",
+      "restore": "Stop e ripristino dello stato dati concordato; nessun factory reset implicito.",
+      "references": [
+        "ACCEPTANCE_PROGRAMS.md",
+        "FLOW_CLI.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T07",
+      "title": "Memoria persistente, impostazioni e calibrazione",
+      "tickets": [
+        "HAL-10",
+        "SET-01"
+      ],
+      "setup": "Backup verificato di flash/dati/calibrazione; area bench identificata e separata da dati reali.",
+      "procedure": "Provare KV, read/write partizione e retained con comandi e valori originali; impostazioni valide/errate, riavvio e interruzioni controllate. Confrontare calibrazione e layout prima/dopo OTA.",
+      "expected": "Valori richiesti conservati, nessuna scrittura fuori area, errore su limiti e corruzione. KV0x11 torna42; retained abc; slot/fallback e reset sono criteri distinti dall’OTA applicativa.",
+      "restore": "Ripristinare soltanto dati di test concordati. Test factory-reset/power-loss in sessione dedicata dopo backup.",
+      "references": [
+        "ACCEPTANCE_FOUNDATION_HAL.md",
+        "ACCEPTANCE_SYSTEM.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T08",
+      "title": "Bus interno, eventi e qualità dei valori",
+      "tickets": [
+        "BUS-01",
+        "BUS-02",
+        "BUS-03",
+        "BUS-04",
+        "BUS-05"
+      ],
+      "setup": "Programma fixture sulla scheda; sorgenti interne e, per i casi fisici, fixture di ingresso.",
+      "procedure": "Pubblicare valori e sottoscrivere con filtri/rate diversi; verificare timestamp, qualità GOOD/STALE/ERROR, overflow e perdite, consegna IRQ e assenza di doppioni.",
+      "expected": "Valori, ordine e qualità previsti dal backlog; overflow visibile, memoria limitata e nessun dato vecchio spacciato per fresco.",
+      "restore": "Rimuovere sottoscrizioni e fermare fixture; verificare recupero risorse.",
+      "references": [
+        "ACCEPTANCE_LOG_BUS.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T09",
+      "title": "Righe, alimentazione e protezioni elettriche",
+      "tickets": [
+        "PWR-01",
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "ROW-01",
+        "ROW-02",
+        "ROW-03",
+        "ROW-04"
+      ],
+      "setup": "Schema/polarità verificati; multimetro, oscilloscopio e carico controllato, alimentazione limitata. Eseguire prima prove senza carico; niente corto improvvisato via sola USB del PC.",
+      "procedure": "Misurare VCC/GND/Hi-Z, gate P/N e cambio modo; VPORT3,3/5V e veto su stato incompatibile; confrontare corrente100mA; poi allarme/sovracorrente e recupero secondo fixture sicura.",
+      "expected": "5V/0V/flottante secondo assetto; mai P e N accesi insieme; VPORT3,3V misurato;100mA±2mA; isolamento circa1ms dall’allarme e SAF_SHORT_CIRCUIT. LED o Status da soli non provano che i gate abbiano isolato.",
+      "restore": "Hi-Z, VPORT disabilitato, carico scollegato e reset guasto secondo procedura; tracciare fronti elettrici e allarme.",
+      "references": [
+        "ACCEPTANCE_SAFETY_ROWS.md",
+        "SAFETY_ACCEPTANCE_EXAMPLES.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T10",
+      "title": "Pin, tensione e autorizzazioni IO",
+      "tickets": [
+        "HAL-04",
+        "IO-01",
+        "IO-02",
+        "MEAS-01"
+      ],
+      "setup": "Generatore/tensione nota e multimetro; pin ADC e range verificati, gate in Hi-Z.",
+      "procedure": "Provare input/output ammessi e vietati, riga occupata/in modo errato, perdita proprietario e stop; applicare livelli noti e confrontare tensione pubblicata.",
+      "expected": "Nessun accesso non autorizzato;1,65V±30mV nella prova HAL,2V±30mV per IO e1,2V±30mV per misura. Livello digitale corretto; errori senza alterare altre righe.",
+      "restore": "Hi-Z e rimozione sorgente; verificare che stop/disconnect liberi le prenotazioni.",
+      "references": [
+        "ACCEPTANCE_IO_DEVICES.md",
+        "ACCEPTANCE_SIGNALS.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T11",
+      "title": "I2C, SPI, UART e dispositivi/driver",
+      "tickets": [
+        "HAL-05",
+        "IO-03",
+        "DEV-01",
+        "DEV-02",
+        "DEV-03",
+        "DRV-01"
+      ],
+      "setup": "Sensore Qwiic/TMP102 reale, fixture SPI/UART, analizzatore logico; pin UART da chiarire prima dell’uso con SPI/console.",
+      "procedure": "Provare lettura sensore100volte, transazioni async e tempo di ritorno, indirizzo senza ACK, timeout/retry/disconnessione e riconnessione. Caricare driver bytecode con topologia corrispondente; osservare temperatura in Flow.",
+      "expected": "Identificativo atteso sull’indirizzo originale; HAL_NO_ACK sul non presente; ritorno<50µs;100letture plausibili e temperatura a intervallo previsto; recovery senza loop incontrollati. INA interno vivo non prova il bus/sensore esterno.",
+      "restore": "Stop dispositivi, scollegare fixture, rilasciare bus; bloccare prove UART finché mappa/polarità non sono confermate.",
+      "references": [
+        "BENCH_BUS.md",
+        "FLOW_CLI.md",
+        "ACCEPTANCE_IO_DEVICES.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T12",
+      "title": "Impulsi e protocollo a un filo",
+      "tickets": [
+        "HAL-06",
+        "IO-04"
+      ],
+      "setup": "Oscilloscopio/analizzatore e sensore1-wire reale compatibile.",
+      "procedure": "Inviare sequenza nota, leggere risposta1-wire e dati; provare timeout, canali saturi, rifiuto risorse e riuso dopo stop.",
+      "expected": "10impulsi a1kHz nel caso originale; presenza bassa60–240µs e dati validi. Conservare16descrittori,256TX/512RX e pool34304B: nessuna riduzione per far passare il banco.",
+      "restore": "Stop e rilascio canali; verificare nuovo invio/ricezione e margini memoria.",
+      "references": [
+        "ACCEPTANCE_IO_DEVICES.md",
+        "RMT_MEMORY_2026-12-16.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T13",
+      "title": "PWM, frequenza, fronti e riferimento",
+      "tickets": [
+        "HAL-07",
+        "GEN-01",
+        "GEN-02",
+        "MEAS-02"
+      ],
+      "setup": "Oscilloscopio, generatore e filtro/multimetro; variante e percorso fisico del riferimento verificati.",
+      "procedure": "Provare PWM1kHz/50%,1MHz, cattura1kHz per10ms e riferimento filtrato; generazione10kHz/30%, misura frequenza1kHz. Richieste su funzionalità assenti devono fallire in modo esplicito.",
+      "expected": "1kHz±0,1%,200±2fronti, filtro1650mV±50mV,10kHz/30% misurati; GEN-01 richiede1V±50mV su riga4 dove il percorso è montato. Senza matrice/opamp quel percorso non è qualificabile come disponibile.",
+      "restore": "Disabilitare generatori, rilasciare righe e scollegare sorgenti.",
+      "references": [
+        "BENCH_DIAGNOSTICS.md",
+        "ACCEPTANCE_SIGNALS.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T14",
+      "title": "Interrupt e gestione del sovraccarico",
+      "tickets": [
+        "HAL-12",
+        "BUS-04"
+      ],
+      "setup": "Generatore fronti e oscilloscopio; pin/cablaggio di prova confermati.",
+      "procedure": "irq2 con evento singolo; misurare1000fronti e durata ISR. Dopo il comando, burst100kHz/1ms senza lettore, irq_stats, poi drenaggio senza nuovi impulsi.",
+      "expected": "Evento network0x0012 con ora; persi>0 e64conservati; durata massimaISR<5µs misurata. Scollegare notifiche non equivale a deregistrare il GPIO IRQ.",
+      "restore": "Fermare generatore; se necessario riavviare per rimuovere registrazione IRQ, poi controllare stato.",
+      "references": [
+        "BENCH_DIAGNOSTICS.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T15",
+      "title": "Acquisizione digitale/analogica e trigger",
+      "tickets": [
+        "MEAS-03"
+      ],
+      "setup": "Sorgente1,2V, onda1kHz, oscilloscopio/analizzatore; ingressi isolati e firmware completo Flow.",
+      "procedure": "Provare walking-one16righe, acquisizione digitale1MS/s e analogica10kS/s su ADC1, trigger/pretrigger e trasferimento; annullamento/stop/disconnect, trigger assente, consumer lento e cache-pause in sessione diagnostica dedicata.",
+      "expected": "Campioni e timestamp coerenti, rate/tensione misurati, nessun buco dichiarato successo; file solo dopo validazione completa. ADC analogico continuo supporta una rigaADC1(0..9); ADC2 non supportato deve rispondere errore previsto. Conservare262144campioni/512KiB.",
+      "restore": "Verificare DMA realmente fermo prima di riavviare una cattura; risorse liberate, righe Hi-Z.",
+      "references": [
+        "FLOW_CLI.md",
+        "../platform/esp32s3/SAMPLING_VALIDATION.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T16",
+      "title": "LED e indicazioni di stato",
+      "tickets": [
+        "HAL-13",
+        "LED-01",
+        "LED-02"
+      ],
+      "setup": "Scheda e osservazione visiva; multimetro/amperometro per budget corrente.",
+      "procedure": "Provare16rossi, arcobaleno10s, colori di riga/modalità, errore/recovery e progresso OTA; tutti bianchi con tetto10%, misurando corrente.",
+      "expected": "16LEDcorretti, niente tremolio; carico<5% richiesto dalla rigaHAL-13/2 da misurare. Blu/progresso OTA osservati dall’utente, ma non chiudono tutta la funzione né il budget corrente.",
+      "restore": "Ripristinare luminosità e modalità iniziali; nessun carico LED permanente aggiunto.",
+      "references": [
+        "ACCEPTANCE_SAFETY_ROWS.md",
+        "OTA_BOARD_GUIDE.md"
+      ],
+      "status": "PARZIALE: indicazioni e progresso OTA osservati; colori/budget/CPU aperti"
+    },
+    {
+      "id": "T17",
+      "title": "Log, scatola nera e registrazione segnali",
+      "tickets": [
+        "LOG-01",
+        "LOG-02",
+        "LOG-03",
+        "LOG-04"
+      ],
+      "setup": "Sola USB per log/archivio; sorgente segnale per registratore. Backup archivi.",
+      "procedure": "Leggere/scaricare archivio e hash; impostare livelli e filtri; registrare60s reali e rileggere dati; provare buffer pieno, stop, disconnessione e crash controllato in sessione dedicata.",
+      "expected": "Integrità e ordine, nessuna perdita silenziosa, quote rispettate e dati recuperabili. Archivio515 del caso watchdog intenzionale è riferimento storico; ogni nuova generazione va spiegata, non cancellata.",
+      "restore": "Fermare recorder, ripristinare livelli e conservare archivi vecchi/nuovi separati.",
+      "references": [
+        "ACCEPTANCE_LOG_BUS.md",
+        "FW_READBACK_MMAP_2026-12-17.md"
+      ],
+      "status": "PARZIALE: archivio/integrità osservati; registratore e matrice guasti aperti"
+    },
+    {
+      "id": "T18",
+      "title": "Debug del programma",
+      "tickets": [
+        "DBG-01",
+        "DBG-02",
+        "DBG-03",
+        "DBG-04",
+        "DBG-05"
+      ],
+      "setup": "Sola USB, programma deterministico senza carichi elettrici.",
+      "procedure": "Breakpoint normale/condizionale/conteggio/solo-log, step/continue/pause, watchpoint e disconnessione di Flow; controllare effetti reali sulle variabili e sequenza.",
+      "expected": "Stop esattamente sul punto atteso, nessuna pausa nei casi solo-log, ripresa corretta e pulizia debug su disconnect. Safety e supervisione restano attive.",
+      "restore": "Rimuovere tutti i breakpoint/watchpoint, stop e verifica delle righe; GDB non sostituisce queste funzioni applicative.",
+      "references": [
+        "ACCEPTANCE_DEBUG.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T19",
+      "title": "CAN, rete, topologia e dispositivi remoti",
+      "tickets": [
+        "HAL-09",
+        "CAN-01",
+        "CAN-02",
+        "CAN-03",
+        "CAN-04",
+        "CAN-05",
+        "TOP-01",
+        "TOP-02",
+        "TOP-03",
+        "DEV-04",
+        "PWR-02"
+      ],
+      "setup": "Almeno2schede compatibili, bus CAN cablato e terminato, sensore suA/LEDsuB; strumentazione e alimentazioni per quote corrente.",
+      "procedure": "1000frame su bus quieto, cavo assente, identità/collisioni/presenza/perdita; valori senza eco, tunnel Flow, apply/diff/persistenza topologia e comando remoto; esempio temperaturaA→LEDB; ripartizione corrente e perdita nodo.",
+      "expected": "Contatori/dati originali, recupero dopo guasti, nessun blocco; quote e limiti misurati. Due processi simulati non provano CAN fisico o alimentazione fra schede.",
+      "restore": "Fermare applicazioni, rilasciare quote, verificare recovery di ogni scheda e cablaggio terminazioni.",
+      "references": [
+        "BENCH_CAN.md",
+        "ACCEPTANCE_CAN.md",
+        "FLOW_CLI.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T20",
+      "title": "Aggiornamento locale e rollback",
+      "tickets": [
+        "FW-01",
+        "FW-02"
+      ],
+      "setup": "Sola USB, immagine sana confermata/fallback, backup verificato; nessun carico.",
+      "procedure": "Identità e journal prima; aggiornamento completo con versioni distinguibili,ACK/hash/Begin/End; osservare nuovo avvio, notifica e60s; riavvio caldo e SDK VALID. Solo dopo, fixture avvio bloccato nello slot inattivo, ritorno automatico e FW_BOOT_FAILED; ripristino completo e60s.",
+      "expected": "Già provato nel rapporto corrente: End26,78–27,55s<30s, conferma durevole e rollback daTaskWDT. Non prova scadenza guard30s né ogni power-loss. Ogni candidato ottimizzato va ricollaudato; stessa porta USB attraverso reset OTA.",
+      "restore": "Ripristinare completo qualificato, hash effettivo, slot VALID, programma fermo e righe libere; preservare archivio watchdog.",
+      "references": [
+        "OTA_BOARD_GUIDE.md",
+        "FW_READBACK_MMAP_2026-12-17.md"
+      ],
+      "status": "PROVATE le righe FW-01/1 e FW-02/1 sulla baseline; ulteriori guasti aperti"
+    },
+    {
+      "id": "T21",
+      "title": "Aggiornamento remoto via CAN",
+      "tickets": [
+        "FW-03",
+        "FW-04"
+      ],
+      "setup": "Due schede CAN reali, fallback sano e backup per entrambe; prima superare T19/T20.",
+      "procedure": "Aggiornare destinatario dal master; controllare versione confermata sul destinatario. Provare perdita bus/chunk, immagine corrotta e recupero senza compromettere master né slot sano.",
+      "expected": "Nuova versione reale sul destinatario e conferma SDK; nessun successo dedotto dal solo master. FW-04/2 resta aperta: OTA USB non la dimostra.",
+      "restore": "Ripristinare entrambe le immagini qualificate e topologia iniziale.",
+      "references": [
+        "ACCEPTANCE_FW_RADIO.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T22",
+      "title": "Wi-Fi, trasporto Flow e convivenza ADC",
+      "tickets": [
+        "RAD-01",
+        "RAD-02",
+        "RAD-04"
+      ],
+      "setup": "AP/rete di test e client Flow; nessun adattatore UART necessario per il trasporto, ma verificare provisioning/configurazione.",
+      "procedure": "Seguire sonda radio; collegare TCP Flow reale, autenticazione, framing/duplicati, disconnessione e riconnessione; traffico sostenuto con ADC1/ADC2 e supervisione; misurare CPU/RAM prima/durante/dopo disable.",
+      "expected": "Stessi risultati applicativi autorizzati di USB, accessi non autenticati/replay rifiutati, recupero e risorse liberate. ADC2/radio secondo limiti reali, errori espliciti; non dichiarare supporto non misurato.",
+      "restore": "Disabilitare radio e rimuovere credenziali solo secondo assetto concordato; nessun segreto nei log pubblici.",
+      "references": [
+        "RADIO_TCP.md",
+        "ACCEPTANCE_FW_RADIO.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T23",
+      "title": "Bluetooth, pairing e sicurezza",
+      "tickets": [
+        "RAD-01",
+        "RAD-03",
+        "RAD-04"
+      ],
+      "setup": "Client BLE compatibile reale; profilo/configurazione e stato provisioning registrati.",
+      "procedure": "Scansione, pairing, connessione GATT, Flow, frammentazione/MTU, credenziali errate, replay, disconnessione e riconnessione. Ripetere con Wi-Fi attivo e acquisizione quando supportato.",
+      "expected": "Pairing/protezioniSMP/GATT e rifiuto replay osservati sul link reale; latenza/carico/heap misurati e recupero dopo disable. Cifratura persistente/HMAC richiedono prova separata dello stato effettivo; niente scrittura eFuse automatica.",
+      "restore": "Chiudere link, verificare rilascio memoria e ripristinare configurazione; conservare pairing privato.",
+      "references": [
+        "RADIO_BLE.md",
+        "ACCEPTANCE_FW_RADIO.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T24",
+      "title": "Stress combinato e durata reale",
+      "tickets": [
+        "HLT-01",
+        "HLT-02",
+        "CTX-01",
+        "SCH-04",
+        "LOG-04"
+      ],
+      "setup": "Assetti fisici delle campagne già superate; massimo carico pubblicizzato, strumenti e fallback.",
+      "procedure": "Almeno1ora reale con programma, cattura, recorder, traffico USB/CAN/radio e LED secondo capacità; registrare60s reali di segnali. Misurare memoria/stack/CPU/deadline e ripetere start/stop/disconnect per rilevare perdite.",
+      "expected": "Nessun reset inatteso, leak progressivo o perdita nascosta; Safety1ms/freschezza3ms e tempi originali misurati sotto carico, watchdog/heartbeat/Flow conservati. La CPU<5% idle è criterio distinto dal carico massimo.",
+      "restore": "Stop ordinato, radio/generatori spenti, righe Hi-Z; confrontare risorse finali con baseline.",
+      "references": [
+        "ACCEPTANCE_SYSTEM.md",
+        "../docs/architecture/IMPLEMENTATION_NOTES.md"
+      ],
+      "status": "DA ESEGUIRE"
+    },
+    {
+      "id": "T25",
+      "title": "Variante con matrice e funzioni dipendenti",
+      "tickets": [
+        "ROW-03",
+        "GEN-01"
+      ],
+      "setup": "Seconda scheda con CH446Q e U77 effettivamente montati, schema corretto e strumenti elettrici.",
+      "procedure": "Verificare rilevamentoU77→capacitàtrue, connessioni e disconnessioni reali, reti e conflitti, isolamento e percorso DAC/opamp/riferimento; poi assenzaU77 sulla variante attuale.",
+      "expected": "Scheda senza matrice: avvio normale e funzioni dipendenti non esposte; richieste non supportate rifiutate. Scheda con matrice: continuità/isolamento e riferimento misurati; nessuna chiusura del collaudo matrice sulla scheda attuale.",
+      "restore": "Tutte connessioni aperte e gate isolati; mantenere distinti esiti per variante.",
+      "references": [
+        "MATRIX_VARIANT.md",
+        "ACCEPTANCE_SAFETY_ROWS.md"
+      ],
+      "status": "NON DISPONIBILE sulla scheda attuale; comportamento di assenza osservato"
+    }
+  ],
+  "coverage_106_tickets_256_criteria": [
+    {
+      "ticket": "FND-01",
+      "title": "Creare le cartelle e i moduli vuoti",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| repository | conta le cartelle in `app/` | 6 (5 moduli + `entry`) |\n| repository | conta le cartelle in `middleware/` | 17 |\n| repository | conta le cartelle in `hal/` | 12 |\n| ogni modulo di `app/` e `middleware/` | elenco dei file | esattamente i 4 del modello, nome giusto |",
+      "original_rows": [
+        {
+          "id": "FND-01/1",
+          "original_criterion_markdown": "| repository | conta le cartelle in `app/` | 6 (5 moduli + `entry`) |",
+          "recorded_evidence_result": "software_historical_source_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-01/2",
+          "original_criterion_markdown": "| repository | conta le cartelle in `middleware/` | 17 |",
+          "recorded_evidence_result": "software_historical_source_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-01/3",
+          "original_criterion_markdown": "| repository | conta le cartelle in `hal/` | 12 |",
+          "recorded_evidence_result": "software_historical_source_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-01/4",
+          "original_criterion_markdown": "| ogni modulo di `app/` e `middleware/` | elenco dei file | esattamente i 4 del modello, nome giusto |",
+          "recorded_evidence_result": "software_historical_source_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-04",
+      "title": "Configurare la build al PC e per la scheda",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| repository di FND-01 | `cmake --preset sim`, build, `ctest --preset sim` | 22 test, tutti verdi |\n| stesso repository, ESP-IDF attivo | `cmake --preset board`, build | `build/board/backbone.bin` prodotto |\n| un modulo con un `.c` in più | build `sim` | il file è compilato senza toccare CMake |",
+      "original_rows": [
+        {
+          "id": "FND-04/1",
+          "original_criterion_markdown": "| repository di FND-01 | `cmake --preset sim`, build, `ctest --preset sim` | 22 test, tutti verdi |",
+          "recorded_evidence_result": "software_historical_build_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-04/2",
+          "original_criterion_markdown": "| stesso repository, ESP-IDF attivo | `cmake --preset board`, build | `build/board/backbone.bin` prodotto |",
+          "recorded_evidence_result": "software_SDK_build_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-04/3",
+          "original_criterion_markdown": "| un modulo con un `.c` in più | build `sim` | il file è compilato senza toccare CMake |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-05",
+      "title": "Stampare la versione dal tag git all'avvio",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| tag `v0.1.0` | `build/sim/platform/sim/backbone_sim` | stampa `backbone firmware 0.1.0` |\n| nessun tag | configura e avvia | stampa `backbone firmware 0.0.0` |\n| scheda caricata, monitor seriale (`idf.py -B build/board monitor`) | avvio | riga `backbone firmware 0.1.0` |",
+      "original_rows": [
+        {
+          "id": "FND-05/1",
+          "original_criterion_markdown": "| tag `v0.1.0` | `build/sim/platform/sim/backbone_sim` | stampa `backbone firmware 0.1.0` |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-05/2",
+          "original_criterion_markdown": "| nessun tag | configura e avvia | stampa `backbone firmware 0.0.0` |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-05/3",
+          "original_criterion_markdown": "| scheda caricata, monitor seriale (`idf.py -B build/board monitor`) | avvio | riga `backbone firmware 0.1.0` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-06",
+      "title": "Bloccare gli include dell'SDK sopra la HAL",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `#include \"esp_log.h\"` aggiunto in `middleware/power/power.c` | `cmake --preset sim` | stop con `middleware/power/power.c:<riga>` |\n| la riga tolta | `cmake --preset sim` | configurazione riuscita |\n| `#include \"esp_log.h\"` in `platform/esp32s3/` | `cmake --preset board` | nessun errore |",
+      "original_rows": [
+        {
+          "id": "FND-06/1",
+          "original_criterion_markdown": "| `#include \"esp_log.h\"` aggiunto in `middleware/power/power.c` | `cmake --preset sim` | stop con `middleware/power/power.c:<riga>` |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-06/2",
+          "original_criterion_markdown": "| la riga tolta | `cmake --preset sim` | configurazione riuscita |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-06/3",
+          "original_criterion_markdown": "| `#include \"esp_log.h\"` in `platform/esp32s3/` | `cmake --preset board` | nessun errore |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-07",
+      "title": "Preparare il banco di prova sulla scheda",
+      "campaigns": [
+        "T03"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| firmware `bench` sulla scheda | scrivi `hello` | `OK` |\n| | scrivi `pippo` | `ERR unknown` |\n| firmware `board` | cerca la stringa `bench ready` nel `.bin` | assente |",
+      "original_rows": [
+        {
+          "id": "FND-07/1",
+          "original_criterion_markdown": "| firmware `bench` sulla scheda | scrivi `hello` | `OK` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "FND-07/2",
+          "original_criterion_markdown": "| | scrivi `pippo` | `ERR unknown` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "FND-07/3",
+          "original_criterion_markdown": "| firmware `board` | cerca la stringa `bench ready` nel `.bin` | assente |",
+          "recorded_evidence_result": "software_SDK_binary_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-02",
+      "title": "Generare le definizioni condivise con Flow",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| YAML degli errori completo | generazione | ogni codice del catalogo esiste con nome e gravità |\n| due errori con lo stesso codice | generazione | errore che indica i due nomi |\n| un id di servizio pubblicato cambiato | generazione | errore di compatibilità |\n| D15 nel YAML | generazione | costante con nome che cita D15 |\n| chiave con predefinito fuori dall'intervallo | generazione | errore con nome della chiave |",
+      "original_rows": [
+        {
+          "id": "FND-02/1",
+          "original_criterion_markdown": "| YAML degli errori completo | generazione | ogni codice del catalogo esiste con nome e gravità |",
+          "recorded_evidence_result": "software_python_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-02/2",
+          "original_criterion_markdown": "| due errori con lo stesso codice | generazione | errore che indica i due nomi |",
+          "recorded_evidence_result": "software_python_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-02/3",
+          "original_criterion_markdown": "| un id di servizio pubblicato cambiato | generazione | errore di compatibilità |",
+          "recorded_evidence_result": "software_python_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-02/4",
+          "original_criterion_markdown": "| D15 nel YAML | generazione | costante con nome che cita D15 |",
+          "recorded_evidence_result": "software_python_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-02/5",
+          "original_criterion_markdown": "| chiave con predefinito fuori dall'intervallo | generazione | errore con nome della chiave |",
+          "recorded_evidence_result": "software_python_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FND-03",
+      "title": "Far girare build e test a ogni modifica",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e0_fondamenta.md",
+      "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| un test che fallisce | push | job `sim` rosso, nel log il nome del test e la riga |\n| tutto verde | push | job `sim` e `board` verdi, `backbone.bin` scaricabile |",
+      "original_rows": [
+        {
+          "id": "FND-03/1",
+          "original_criterion_markdown": "| un test che fallisce | push | job `sim` rosso, nel log il nome del test e la riga |",
+          "recorded_evidence_result": "hosted_CI_expected_test_failure_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FND-03/2",
+          "original_criterion_markdown": "| tutto verde | push | job `sim` e `board` verdi, `backbone.bin` scaricabile |",
+          "recorded_evidence_result": "pending_hosted_CI_run",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-01",
+      "title": "Scrivere le interfacce della HAL",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| tutti gli header | build `sim` con `test_hal_headers` | compila e il test passa |\n| un `#include \"driver/gpio.h\"` messo apposta in `hal/pin/include/hal_pin.h` | configurazione | si ferma con l'errore di FND-06 |",
+      "original_rows": [
+        {
+          "id": "HAL-01/1",
+          "original_criterion_markdown": "| tutti gli header | build `sim` con `test_hal_headers` | compila e il test passa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-01/2",
+          "original_criterion_markdown": "| un `#include \"driver/gpio.h\"` messo apposta in `hal/pin/include/hal_pin.h` | configurazione | si ferma con l'errore di FND-06 |",
+          "recorded_evidence_result": "software_build_contract_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-02",
+      "title": "Realizzare la piattaforma simulata al PC",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `sim_reset`, poi `sim_advance_us(1500)` | `hal_time_us()` | 1500 |\n| `sim_add_i2c_device(BUS_I2C_USER, 0x48, regs)` con `regs[0]=0x12` | `hal_bus_transfer` tx `{0x00}`, rx 1 byte, poi `sim_advance_us(100)` | `HalCompletion` con `ERR_OK`, byte `0x12` |\n| nessun dispositivo a 0x49 | transazione verso 0x49 | `HAL_NO_ACK` |\n| `hal_kv_set(0x11, …)`, `sim_restart()` | `hal_kv_get(0x11, …)` | stesso contenuto |\n| timer da 1000 µs su una coda | `sim_advance_us(10000)` | 10 voci con `operation_id` `0xFFFF` |",
+      "original_rows": [
+        {
+          "id": "HAL-02/1",
+          "original_criterion_markdown": "| `sim_reset`, poi `sim_advance_us(1500)` | `hal_time_us()` | 1500 |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-02/2",
+          "original_criterion_markdown": "| `sim_add_i2c_device(BUS_I2C_USER, 0x48, regs)` con `regs[0]=0x12` | `hal_bus_transfer` tx `{0x00}`, rx 1 byte, poi `sim_advance_us(100)` | `HalCompletion` con `ERR_OK`, byte `0x12` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-02/3",
+          "original_criterion_markdown": "| nessun dispositivo a 0x49 | transazione verso 0x49 | `HAL_NO_ACK` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-02/4",
+          "original_criterion_markdown": "| `hal_kv_set(0x11, …)`, `sim_restart()` | `hal_kv_get(0x11, …)` | stesso contenuto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-02/5",
+          "original_criterion_markdown": "| timer da 1000 µs su una coda | `sim_advance_us(10000)` | 10 voci con `operation_id` `0xFFFF` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-03",
+      "title": "Realizzare tempo, watchdog e riavvio sul micro",
+      "campaigns": [
+        "T03"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banco | `time` | differenza 1 000 000 ± 1000 |\n| banco | `wdt_starve` | dopo ~1 s la scheda si riavvia; poi `reason` stampa `WATCHDOG` |\n| banco | `restart`, poi `reason` | `COMMAND` |\n| banco | `timer 10` | 10 000 ± 1 |",
+      "original_rows": [
+        {
+          "id": "HAL-03/1",
+          "original_criterion_markdown": "| banco | `time` | differenza 1 000 000 ± 1000 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-03/2",
+          "original_criterion_markdown": "| banco | `wdt_starve` | dopo ~1 s la scheda si riavvia; poi `reason` stampa `WATCHDOG` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-03/3",
+          "original_criterion_markdown": "| banco | `restart`, poi `reason` | `COMMAND` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-03/4",
+          "original_criterion_markdown": "| banco | `timer 10` | 10 000 ± 1 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CTX-01",
+      "title": "Avviare i contesti all'accensione",
+      "campaigns": [
+        "T01",
+        "T04",
+        "T24"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| firmware `sim` | 10 passi di `safety` con 1 ms tra l'uno e l'altro | 10 avvisi del timer ricevuti |\n| firmware sulla scheda | 1 minuto acceso | nessun riavvio, `hal_cpu_load` < 5% |",
+      "original_rows": [
+        {
+          "id": "CTX-01/1",
+          "original_criterion_markdown": "| firmware `sim` | 10 passi di `safety` con 1 ms tra l'uno e l'altro | 10 avvisi del timer ricevuti |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "CTX-01/2",
+          "original_criterion_markdown": "| firmware sulla scheda | 1 minuto acceso | nessun riavvio, `hal_cpu_load` < 5% |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-08",
+      "title": "Realizzare la comunicazione USB",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `tools/usb_echo.py` | 10 KB mandati | 10 KB ricevuti uguali |\n| cavo staccato e riattaccato | coda del ricevitore | `USB_DISCONNECTED` poi `USB_CONNECTED` |",
+      "original_rows": [
+        {
+          "id": "HAL-08/1",
+          "original_criterion_markdown": "| `tools/usb_echo.py` | 10 KB mandati | 10 KB ricevuti uguali |",
+          "recorded_evidence_result": "physical_USB_pass",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-08/2",
+          "original_criterion_markdown": "| cavo staccato e riattaccato | coda del ricevitore | `USB_DISCONNECTED` poi `USB_CONNECTED` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-10",
+      "title": "Realizzare la memoria persistente e gli slot",
+      "campaigns": [
+        "T07"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banco `kv_set 0x11 42` | spegni e riaccendi, `kv_get 0x11` | 42 |\n| `part_write 1 0 ciao` | `part_read 1 0 4` | `ciao` |\n| firmware scritto in `fw_1` e `hal_boot_slot(1, 1)` | riavvio senza conferma, poi altro riavvio | torna a `fw_0` |\n| `retained_write abc`, poi `starve` | dopo il riavvio `retained_read` | `abc` |",
+      "original_rows": [
+        {
+          "id": "HAL-10/1",
+          "original_criterion_markdown": "| banco `kv_set 0x11 42` | spegni e riaccendi, `kv_get 0x11` | 42 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-10/2",
+          "original_criterion_markdown": "| `part_write 1 0 ciao` | `part_read 1 0 4` | `ciao` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-10/3",
+          "original_criterion_markdown": "| firmware scritto in `fw_1` e `hal_boot_slot(1, 1)` | riavvio senza conferma, poi altro riavvio | torna a `fw_0` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-10/4",
+          "original_criterion_markdown": "| `retained_write abc`, poi `starve` | dopo il riavvio `retained_read` | `abc` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-11",
+      "title": "Scrivere le tabelle del BSP Backbone",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `test_bsp_backbone` | build `sim` | passa |\n| tabella righe | confronto con la mappa | 16 righe uguali, da `PORT_A0` a `UP8` |\n| BSP | revisione | solo tabelle `const`, nessuna funzione |",
+      "original_rows": [
+        {
+          "id": "HAL-11/1",
+          "original_criterion_markdown": "| `test_bsp_backbone` | build `sim` | passa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-11/2",
+          "original_criterion_markdown": "| tabella righe | confronto con la mappa | 16 righe uguali, da `PORT_A0` a `UP8` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-11/3",
+          "original_criterion_markdown": "| BSP | revisione | solo tabelle `const`, nessuna funzione |",
+          "recorded_evidence_result": "software_source_and_binary_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-04",
+      "title": "Realizzare pin e analogico",
+      "campaigns": [
+        "T10"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `PORT_A0` collegata a 3,3 V | banco `pin_read 0` | 1 |\n| `PORT_A1` a 1,65 V da alimentatore | banco `mv 1` | 1650 ± 30 |\n| banco `stream 1 10000 10000` | fine | 10 000 campioni, media 1650 ± 30 |",
+      "original_rows": [
+        {
+          "id": "HAL-04/1",
+          "original_criterion_markdown": "| `PORT_A0` collegata a 3,3 V | banco `pin_read 0` | 1 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-04/2",
+          "original_criterion_markdown": "| `PORT_A1` a 1,65 V da alimentatore | banco `mv 1` | 1650 ± 30 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-04/3",
+          "original_criterion_markdown": "| banco `stream 1 10000 10000` | fine | 10 000 campioni, media 1650 ± 30 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-05",
+      "title": "Realizzare il bus I2C, SPI e UART senza bloccare",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| INA226 su I2C interno a 0x40 | banco `i2c 0 0x40 0xFF 2` | `0x22 0x60` (id del costruttore del datasheet) |\n| indirizzo senza chip | banco `i2c 1 0x55 0x00 1` | `ERR 0x0F03` (`HAL_NO_ACK`) |\n| transazione lunga in corso | banco `bus_return_time` | < 50 µs |",
+      "original_rows": [
+        {
+          "id": "HAL-05/1",
+          "original_criterion_markdown": "| INA226 su I2C interno a 0x40 | banco `i2c 0 0x40 0xFF 2` | `0x22 0x60` (id del costruttore del datasheet) |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-05/2",
+          "original_criterion_markdown": "| indirizzo senza chip | banco `i2c 1 0x55 0x00 1` | `ERR 0x0F03` (`HAL_NO_ACK`) |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-05/3",
+          "original_criterion_markdown": "| transazione lunga in corso | banco `bus_return_time` | < 50 µs |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-06",
+      "title": "Realizzare l'invio e la ricezione di impulsi",
+      "campaigns": [
+        "T12"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banco `pulse_square 0 10 500` | oscilloscopio | 1 kHz, 10 impulsi |\n| elemento di 10 ms | conversione | 4 mezzi simboli, somma 100 000 tick |\n| DS18B20 sulla riga 0 | banco `onewire_reset 0` | risposta di presenza (basso 60–240 µs) negli elementi |",
+      "original_rows": [
+        {
+          "id": "HAL-06/1",
+          "original_criterion_markdown": "| banco `pulse_square 0 10 500` | oscilloscopio | 1 kHz, 10 impulsi |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-06/2",
+          "original_criterion_markdown": "| elemento di 10 ms | conversione | 4 mezzi simboli, somma 100 000 tick |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-06/3",
+          "original_criterion_markdown": "| DS18B20 sulla riga 0 | banco `onewire_reset 0` | risposta di presenza (basso 60–240 µs) negli elementi |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-07",
+      "title": "Realizzare PWM e cattura dei fronti",
+      "campaigns": [
+        "T13"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banco `pwm 0 1000 500` | oscilloscopio | 1 kHz ± 0,1%, duty 50% |\n| banco `pwm 0 1000000 500` | oscilloscopio | 1 MHz |\n| 10 kHz da generatore sulla riga 1 | banco `capture 1 10` | 200 ± 2 fronti |\n| banco `ref 1650` | multimetro sull'uscita del filtro | 1650 mV ± 50 |",
+      "original_rows": [
+        {
+          "id": "HAL-07/1",
+          "original_criterion_markdown": "| banco `pwm 0 1000 500` | oscilloscopio | 1 kHz ± 0,1%, duty 50% |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-07/2",
+          "original_criterion_markdown": "| banco `pwm 0 1000000 500` | oscilloscopio | 1 MHz |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-07/3",
+          "original_criterion_markdown": "| 10 kHz da generatore sulla riga 1 | banco `capture 1 10` | 200 ± 2 fronti |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-07/4",
+          "original_criterion_markdown": "| banco `ref 1650` | multimetro sull'uscita del filtro | 1650 mV ± 50 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-09",
+      "title": "Realizzare la comunicazione CAN",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| due schede collegate | `can_send 1000` sulla prima | `can_count` sulla seconda = 1000 |\n| cavo staccato | `can_send 1` | `ERR` con codice, la scheda risponde ancora a `hello` |",
+      "original_rows": [
+        {
+          "id": "HAL-09/1",
+          "original_criterion_markdown": "| due schede collegate | `can_send 1000` sulla prima | `can_count` sulla seconda = 1000 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-09/2",
+          "original_criterion_markdown": "| cavo staccato | `can_send 1` | `ERR` con codice, la scheda risponde ancora a `hello` |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-12",
+      "title": "Registrare gli interrupt con la parte immediata",
+      "campaigns": [
+        "T14"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pulsante sulla riga 2 | banco `irq 2` e pressione | evento con `network` `0x0012` e ora |\n| generatore a 100 kHz per 1 ms, nessuno legge | `irq_stats` | persi > 0, nell'anello 64 |\n| banco `irq_stats` | dopo 1000 fronti | durata massima < 5 µs |",
+      "original_rows": [
+        {
+          "id": "HAL-12/1",
+          "original_criterion_markdown": "| pulsante sulla riga 2 | banco `irq 2` e pressione | evento con `network` `0x0012` e ora |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-12/2",
+          "original_criterion_markdown": "| generatore a 100 kHz per 1 ms, nessuno legge | `irq_stats` | persi > 0, nell'anello 64 |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-12/3",
+          "original_criterion_markdown": "| banco `irq_stats` | dopo 1000 fronti | durata massima < 5 µs |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HAL-13",
+      "title": "Realizzare la catena di LED",
+      "campaigns": [
+        "T16"
+      ],
+      "source": "12_backlog/backlog_e1_hal_bsp.md",
+      "source_sha256": "339fe90ae59f5d4a0980125f2452423b99ca99bfc0a6b88f3c6e5b4780a4379f",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banco `leds 255 0 0` | guarda la scheda | 16 LED rossi |\n| banco `leds_rainbow 10` | 10 s | nessun tremolio, carico < 5% |",
+      "original_rows": [
+        {
+          "id": "HAL-13/1",
+          "original_criterion_markdown": "| banco `leds 255 0 0` | guarda la scheda | 16 LED rossi |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        },
+        {
+          "id": "HAL-13/2",
+          "original_criterion_markdown": "| banco `leds_rainbow 10` | 10 s | nessun tremolio, carico < 5% |",
+          "recorded_evidence_result": "pending_physical_hardware",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LOG-01",
+      "title": "Scrivere il log minimo",
+      "campaigns": [
+        "T17"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| log livello debug, sorgente a info | `log` | niente scritto |\n| anello pieno | nuovo record | il più vecchio sovrascritto, persi +1 |\n| 1000 log | lettura | in ordine di ora |",
+      "original_rows": [
+        {
+          "id": "LOG-01/1",
+          "original_criterion_markdown": "| log livello debug, sorgente a info | `log` | niente scritto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LOG-01/2",
+          "original_criterion_markdown": "| anello pieno | nuovo record | il più vecchio sovrascritto, persi +1 |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LOG-01/3",
+          "original_criterion_markdown": "| 1000 log | lettura | in ordine di ora |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "BUS-01",
+      "title": "Dichiarare e pubblicare un valore",
+      "campaigns": [
+        "T08"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| numero di rete 300 (0x012C) dichiarato, proprietario A | A pubblica 23,5 | `read` dà 23,5, ora attuale, qualità buona |\n| stesso segnale | B pubblica | `BUS_NOT_OWNER`, valore invariato |\n| segnale 999 mai dichiarato | qualcuno pubblica | `BUS_UNKNOWN_TOPIC` |\n| iscritto X su 300 | A pubblica due volte | `changed` vero una volta, poi falso; `read` dà l'ultimo valore |\n| 256 segnali dichiarati | `declare` il 257° | `BUS_TABLE_FULL` |",
+      "original_rows": [
+        {
+          "id": "BUS-01/1",
+          "original_criterion_markdown": "| numero di rete 300 (0x012C) dichiarato, proprietario A | A pubblica 23,5 | `read` dà 23,5, ora attuale, qualità buona |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-01/2",
+          "original_criterion_markdown": "| stesso segnale | B pubblica | `BUS_NOT_OWNER`, valore invariato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-01/3",
+          "original_criterion_markdown": "| segnale 999 mai dichiarato | qualcuno pubblica | `BUS_UNKNOWN_TOPIC` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-01/4",
+          "original_criterion_markdown": "| iscritto X su 300 | A pubblica due volte | `changed` vero una volta, poi falso; `read` dà l'ultimo valore |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-01/5",
+          "original_criterion_markdown": "| 256 segnali dichiarati | `declare` il 257° | `BUS_TABLE_FULL` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "BUS-02",
+      "title": "Consegnare gli eventi con le code degli iscritti",
+      "campaigns": [
+        "T08"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| iscritti X e Y sull'evento 400 | evento pubblicato | in coda a X e a Y |\n| coda di X con 8 eventi | 9° evento | il primo sparisce, persi = 1, log `BUS_QUEUE_FULL` |\n| 3 eventi in coda | 4 × `next_event` | i 3 in ordine, poi niente |",
+      "original_rows": [
+        {
+          "id": "BUS-02/1",
+          "original_criterion_markdown": "| iscritti X e Y sull'evento 400 | evento pubblicato | in coda a X e a Y |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-02/2",
+          "original_criterion_markdown": "| coda di X con 8 eventi | 9° evento | il primo sparisce, persi = 1, log `BUS_QUEUE_FULL` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-02/3",
+          "original_criterion_markdown": "| 3 eventi in coda | 4 × `next_event` | i 3 in ordine, poi niente |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "BUS-03",
+      "title": "Applicare i filtri per iscritto",
+      "campaigns": [
+        "T08"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| banda morta 0,5 | 20,0 → 20,3 | nessuna consegna |\n| frequenza massima 10 Hz | 100 pubblicazioni in 1 s | 10 consegne |\n| soglia 25 | 24 → 26 | consegna; 26 → 27 nessuna |\n| soglia 25 | 26 → 24 | consegna |",
+      "original_rows": [
+        {
+          "id": "BUS-03/1",
+          "original_criterion_markdown": "| banda morta 0,5 | 20,0 → 20,3 | nessuna consegna |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-03/2",
+          "original_criterion_markdown": "| frequenza massima 10 Hz | 100 pubblicazioni in 1 s | 10 consegne |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-03/3",
+          "original_criterion_markdown": "| soglia 25 | 24 → 26 | consegna; 26 → 27 nessuna |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-03/4",
+          "original_criterion_markdown": "| soglia 25 | 26 → 24 | consegna |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "BUS-04",
+      "title": "Smistare gli eventi degli interrupt",
+      "campaigns": [
+        "T08",
+        "T14"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 eventi nell'anello | smistatore | 3 pubblicazioni in ordine, ore originali |\n| anello vuoto | smistatore | nessun lavoro |",
+      "original_rows": [
+        {
+          "id": "BUS-04/1",
+          "original_criterion_markdown": "| 3 eventi nell'anello | smistatore | 3 pubblicazioni in ordine, ore originali |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-04/2",
+          "original_criterion_markdown": "| anello vuoto | smistatore | nessun lavoro |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "BUS-05",
+      "title": "Calcolare la qualità dei valori",
+      "campaigns": [
+        "T08"
+      ],
+      "source": "12_backlog/backlog_e2_bus_interno.md",
+      "source_sha256": "fc71e0ddf81df28b3af2ad0d3bca1eeeadd3debe58f8c42aff03e02669777c94",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| periodo 100 ms, nessuna pubblicazione per 1,2 s | controllo | vecchia |\n| pubblicazione | subito | buona |",
+      "original_rows": [
+        {
+          "id": "BUS-05/1",
+          "original_criterion_markdown": "| periodo 100 ms, nessuna pubblicazione per 1,2 s | controllo | vecchia |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "BUS-05/2",
+          "original_criterion_markdown": "| pubblicazione | subito | buona |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-00",
+      "title": "Scrivere l'assembler dei pacchetti di prova",
+      "campaigns": [
+        "T00"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| file con il solo `HALT` in un capitolo | `asm` | pacchetto con `magic` \"SBBP\", 1 capitolo, CRC-32 giusto |\n| salto a un'etichetta che non c'è | `asm` | errore con numero di riga |\n| programma di prova | `asm` poi `disasm` | stesse istruzioni |",
+      "original_rows": [
+        {
+          "id": "VM-00/1",
+          "original_criterion_markdown": "| file con il solo `HALT` in un capitolo | `asm` | pacchetto con `magic` \"SBBP\", 1 capitolo, CRC-32 giusto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-00/2",
+          "original_criterion_markdown": "| salto a un'etichetta che non c'è | `asm` | errore con numero di riga |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-00/3",
+          "original_criterion_markdown": "| programma di prova | `asm` poi `disasm` | stesse istruzioni |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-01",
+      "title": "Preparare contesto e codice del protothread",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pacchetto con 3 protothread | `vm_load` | 3 contesti, posizioni ai punti di ingresso |\n| pacchetto con 33 protothread | `vm_load` | `PRG_LIMITS` |",
+      "original_rows": [
+        {
+          "id": "VM-01/1",
+          "original_criterion_markdown": "| pacchetto con 3 protothread | `vm_load` | 3 contesti, posizioni ai punti di ingresso |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-01/2",
+          "original_criterion_markdown": "| pacchetto con 33 protothread | `vm_load` | `PRG_LIMITS` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-02",
+      "title": "Eseguire le istruzioni locali",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `PUSH_I32 7`, `PUSH_I32 3`, `MOD_I` | esecuzione | pila [1] |\n| `PUSH_F32 1.5`, `F2I` | esecuzione | pila [1] |\n| `LOAD_L 16` | esecuzione | `VM_OUT_OF_BOUNDS` |\n| pila con 32 valori | `DUP` | `VM_STACK` |\n| `PUSH_I32 2147483647`, `PUSH_I8 1`, `ADD_I` | esecuzione | pila [−2147483648] |\n| `PUSH_F32 -1.7`, `F2I` | esecuzione | pila [−1] |",
+      "original_rows": [
+        {
+          "id": "VM-02/1",
+          "original_criterion_markdown": "| `PUSH_I32 7`, `PUSH_I32 3`, `MOD_I` | esecuzione | pila [1] |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-02/2",
+          "original_criterion_markdown": "| `PUSH_F32 1.5`, `F2I` | esecuzione | pila [1] |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-02/3",
+          "original_criterion_markdown": "| `LOAD_L 16` | esecuzione | `VM_OUT_OF_BOUNDS` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-02/4",
+          "original_criterion_markdown": "| pila con 32 valori | `DUP` | `VM_STACK` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-02/5",
+          "original_criterion_markdown": "| `PUSH_I32 2147483647`, `PUSH_I8 1`, `ADD_I` | esecuzione | pila [−2147483648] |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-02/6",
+          "original_criterion_markdown": "| `PUSH_F32 -1.7`, `F2I` | esecuzione | pila [−1] |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-03",
+      "title": "Eseguire un turno",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 2500 `NOP` poi `HALT` | tre turni | pronto, pronto, finito; posizione giusta dopo ogni turno |\n| `PUSH_I8 1`, `YIELD`, `PUSH_I8 2`, `HALT` | due turni | 1° pronto con pila [1]; 2° finito con pila [1, 2] |\n| `PUSH_I8 1`, `PUSH_I8 0`, `DIV_I` | un turno | errore `VM_DIVISION_BY_ZERO`, posizione di `DIV_I` |\n| byte `0xEE` (codice non valido) | un turno | errore `VM_INVALID_CODE` con posizione |\n| due protothread A in errore, B sano | turni alternati | B continua a girare |",
+      "original_rows": [
+        {
+          "id": "VM-03/1",
+          "original_criterion_markdown": "| 2500 `NOP` poi `HALT` | tre turni | pronto, pronto, finito; posizione giusta dopo ogni turno |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-03/2",
+          "original_criterion_markdown": "| `PUSH_I8 1`, `YIELD`, `PUSH_I8 2`, `HALT` | due turni | 1° pronto con pila [1]; 2° finito con pila [1, 2] |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-03/3",
+          "original_criterion_markdown": "| `PUSH_I8 1`, `PUSH_I8 0`, `DIV_I` | un turno | errore `VM_DIVISION_BY_ZERO`, posizione di `DIV_I` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-03/4",
+          "original_criterion_markdown": "| byte `0xEE` (codice non valido) | un turno | errore `VM_INVALID_CODE` con posizione |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-03/5",
+          "original_criterion_markdown": "| due protothread A in errore, B sano | turni alternati | B continua a girare |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-04",
+      "title": "Eseguire salti, chiamate e ritorni",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| ciclo con `JNZ` 10 volte | esecuzione | contatore = 10 |\n| `CALL` annidate oltre il limite | esecuzione | `VM_NESTING` |\n| `RET` senza chiamante | esecuzione | protothread finito |",
+      "original_rows": [
+        {
+          "id": "VM-04/1",
+          "original_criterion_markdown": "| ciclo con `JNZ` 10 volte | esecuzione | contatore = 10 |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-04/2",
+          "original_criterion_markdown": "| `CALL` annidate oltre il limite | esecuzione | `VM_NESTING` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-04/3",
+          "original_criterion_markdown": "| `RET` senza chiamante | esecuzione | protothread finito |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-05",
+      "title": "Chiamare i servizi con SYSCALL",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `SYSCALL time_now` | esecuzione | ora in µs sulla pila |\n| `SYSCALL` con id inesistente | esecuzione | `VM_UNKNOWN_SERVICE` |\n| `PUSH_I8 10`, `SYSCALL wait_ms` | esecuzione | ritorno in attesa con risveglio = ora + 10 ms |\n| publish su un topic non dichiarato nel pacchetto | esecuzione | `IO_NOT_DECLARED` |",
+      "original_rows": [
+        {
+          "id": "VM-05/1",
+          "original_criterion_markdown": "| `SYSCALL time_now` | esecuzione | ora in µs sulla pila |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-05/2",
+          "original_criterion_markdown": "| `SYSCALL` con id inesistente | esecuzione | `VM_UNKNOWN_SERVICE` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-05/3",
+          "original_criterion_markdown": "| `PUSH_I8 10`, `SYSCALL wait_ms` | esecuzione | ritorno in attesa con risveglio = ora + 10 ms |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-05/4",
+          "original_criterion_markdown": "| publish su un topic non dichiarato nel pacchetto | esecuzione | `IO_NOT_DECLARED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-06",
+      "title": "Gestire le trap",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| protothread 2 divide per zero | trap | evento con pt 2, codice, posizione; record di log |\n| altri protothread | turni dopo | girano normalmente |",
+      "original_rows": [
+        {
+          "id": "VM-06/1",
+          "original_criterion_markdown": "| protothread 2 divide per zero | trap | evento con pt 2, codice, posizione; record di log |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-06/2",
+          "original_criterion_markdown": "| altri protothread | turni dopo | girano normalmente |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SCH-01",
+      "title": "Fare il giro dello scheduler",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 protothread sempre pronti | 300 turni | 100 turni ciascuno |\n| protothread in ciclo infinito | giri | gli altri girano lo stesso |",
+      "original_rows": [
+        {
+          "id": "SCH-01/1",
+          "original_criterion_markdown": "| 3 protothread sempre pronti | 300 turni | 100 turni ciascuno |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-01/2",
+          "original_criterion_markdown": "| protothread in ciclo infinito | giri | gli altri girano lo stesso |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SCH-02",
+      "title": "Risvegliare per tempo e per topic",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| attendi 10 ms | ora simulata +9 ms | ancora in attesa |\n| attendi 10 ms | ora simulata +10 ms | pronto |\n| attesa del topic 400 con timeout 50 ms | evento dopo 20 ms | pronto con l'evento |\n| attesa del topic 400 | nessun evento per 50 ms | pronto con esito timeout |",
+      "original_rows": [
+        {
+          "id": "SCH-02/1",
+          "original_criterion_markdown": "| attendi 10 ms | ora simulata +9 ms | ancora in attesa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-02/2",
+          "original_criterion_markdown": "| attendi 10 ms | ora simulata +10 ms | pronto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-02/3",
+          "original_criterion_markdown": "| attesa del topic 400 con timeout 50 ms | evento dopo 20 ms | pronto con l'evento |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-02/4",
+          "original_criterion_markdown": "| attesa del topic 400 | nessun evento per 50 ms | pronto con esito timeout |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SCH-03",
+      "title": "Aspettare un'operazione con timeout",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| operazione finita in 5 ms, timeout 100 ms | fine | pronto con esito ok |\n| operazione mai finita | 100 ms | pronto con timeout |",
+      "original_rows": [
+        {
+          "id": "SCH-03/1",
+          "original_criterion_markdown": "| operazione finita in 5 ms, timeout 100 ms | fine | pronto con esito ok |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-03/2",
+          "original_criterion_markdown": "| operazione mai finita | 100 ms | pronto con timeout |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SCH-04",
+      "title": "Eseguire avvia, ferma, pausa e misurare il giro",
+      "campaigns": [
+        "T05",
+        "T24"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| programma in esecuzione | `stop` | nessun turno dopo il turno in corso |\n| un turno lungo 15 ms | fine giro | avviso nel log |",
+      "original_rows": [
+        {
+          "id": "SCH-04/1",
+          "original_criterion_markdown": "| programma in esecuzione | `stop` | nessun turno dopo il turno in corso |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SCH-04/2",
+          "original_criterion_markdown": "| un turno lungo 15 ms | fine giro | avviso nel log |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "VM-07",
+      "title": "Preparare i programmi di prova e il gemello",
+      "campaigns": [
+        "T05"
+      ],
+      "source": "12_backlog/backlog_e3_interprete_scheduler.md",
+      "source_sha256": "a3ff7b6d3bff659aed4f83887de81d5b25f4a3c28e6ffa1f5477610d00c8fd2c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| \"ciclo infinito + contatore\" | 10 s al PC | 100 pubblicazioni ± 1, il contatore avanza |\n| stesso programma sulla scheda | 10 s | stessa sequenza di valori, ore entro ± 1 ms |",
+      "original_rows": [
+        {
+          "id": "VM-07/1",
+          "original_criterion_markdown": "| \"ciclo infinito + contatore\" | 10 s al PC | 100 pubblicazioni ± 1, il contatore avanza |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "VM-07/2",
+          "original_criterion_markdown": "| stesso programma sulla scheda | 10 s | stessa sequenza di valori, ore entro ± 1 ms |",
+          "recorded_evidence_result": "pending_physical_board",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-01",
+      "title": "Codificare i messaggi con Protocol Buffers e COBS",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| ogni messaggio della tabella | codifica + decodifica | uguale all'originale |\n| un byte cambiato | `unframe` | `COM_INTEGRITY` |",
+      "original_rows": [
+        {
+          "id": "COM-01/1",
+          "original_criterion_markdown": "| ogni messaggio della tabella | codifica + decodifica | uguale all'originale |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-01/2",
+          "original_criterion_markdown": "| un byte cambiato | `unframe` | `COM_INTEGRITY` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-02",
+      "title": "Ricevere e smistare i messaggi di Flow",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `Hello` numero 7 | ricezione | `Info` numero 7 |\n| pacchetto rotto | ricezione | `Error` con `COM_INVALID_MESSAGE` |",
+      "original_rows": [
+        {
+          "id": "COM-02/1",
+          "original_criterion_markdown": "| `Hello` numero 7 | ricezione | `Info` numero 7 |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-02/2",
+          "original_criterion_markdown": "| pacchetto rotto | ricezione | `Error` con `COM_INVALID_MESSAGE` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-03",
+      "title": "Inviare risposte e notifiche con priorità",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| coda piena di notifiche | arriva una risposta | la risposta esce, una notifica persa |",
+      "original_rows": [
+        {
+          "id": "COM-03/1",
+          "original_criterion_markdown": "| coda piena di notifiche | arriva una risposta | la risposta esce, una notifica persa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-04",
+      "title": "Ricomporre i messaggi grandi e ricordare le risposte",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pezzi 0, 1, 3 | arriva il 3 | `Ack(next_index = 2)`, pezzo 3 scartato |\n| richiesta numero 12 ripetuta | ricezione | stessa risposta, nessuna doppia esecuzione |",
+      "original_rows": [
+        {
+          "id": "COM-04/1",
+          "original_criterion_markdown": "| pezzi 0, 1, 3 | arriva il 3 | `Ack(next_index = 2)`, pezzo 3 scartato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-04/2",
+          "original_criterion_markdown": "| richiesta numero 12 ripetuta | ricezione | stessa risposta, nessuna doppia esecuzione |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-05",
+      "title": "Gestire collegamento e scollegamento di Flow",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| collegato | 3 s senza messaggi | scollegato, evento sul bus interno |\n| `Ping` | ricezione | `Pong` con l'ora della scheda |",
+      "original_rows": [
+        {
+          "id": "COM-05/1",
+          "original_criterion_markdown": "| collegato | 3 s senza messaggi | scollegato, evento sul bus interno |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-05/2",
+          "original_criterion_markdown": "| `Ping` | ricezione | `Pong` con l'ora della scheda |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "COM-06",
+      "title": "Collegare il bus interno a Flow",
+      "campaigns": [
+        "T02"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| Flow iscritto a 3 segnali | 1 s | ~20 messaggi `Values` |\n| 65° iscrizione | richiesta | `BUS_TOO_MANY_SUBSCRIPTIONS` |\n| Flow scollegato | dopo | nessun invio, iscrizioni tolte |",
+      "original_rows": [
+        {
+          "id": "COM-06/1",
+          "original_criterion_markdown": "| Flow iscritto a 3 segnali | 1 s | ~20 messaggi `Values` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-06/2",
+          "original_criterion_markdown": "| 65° iscrizione | richiesta | `BUS_TOO_MANY_SUBSCRIPTIONS` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "COM-06/3",
+          "original_criterion_markdown": "| Flow scollegato | dopo | nessun invio, iscrizioni tolte |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PRG-01",
+      "title": "Ricevere un pacchetto nello slot nuovo",
+      "campaigns": [
+        "T06"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pacchetto valido | caricamento | slot nuovo scritto, programma attuale ancora in esecuzione |\n| pacchetto di 70 KB | `LoadBegin` | `PRG_TOO_LARGE` |\n| USB staccata a metà | — | slot nuovo scartato, programma attuale invariato |",
+      "original_rows": [
+        {
+          "id": "PRG-01/1",
+          "original_criterion_markdown": "| pacchetto valido | caricamento | slot nuovo scritto, programma attuale ancora in esecuzione |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-01/2",
+          "original_criterion_markdown": "| pacchetto di 70 KB | `LoadBegin` | `PRG_TOO_LARGE` |",
+          "recorded_evidence_result": "conflicting_authoritative_requirements",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-01/3",
+          "original_criterion_markdown": "| USB staccata a metà | — | slot nuovo scartato, programma attuale invariato |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PRG-02",
+      "title": "Verificare il pacchetto",
+      "campaigns": [
+        "T06"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| salto fuori dal capitolo | verifica | errore con posizione del salto |\n| `isa` major diverso | verifica | `PRG_INCOMPATIBLE` |\n| pila che può superare 32 | verifica | errore |\n| pacchetto valido di prova | verifica | valido |\n| un globale scritto intero in un capitolo e decimale in un altro | verifica | errore con posizione |",
+      "original_rows": [
+        {
+          "id": "PRG-02/1",
+          "original_criterion_markdown": "| salto fuori dal capitolo | verifica | errore con posizione del salto |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-02/2",
+          "original_criterion_markdown": "| `isa` major diverso | verifica | `PRG_INCOMPATIBLE` |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-02/3",
+          "original_criterion_markdown": "| pila che può superare 32 | verifica | errore |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-02/4",
+          "original_criterion_markdown": "| pacchetto valido di prova | verifica | valido |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-02/5",
+          "original_criterion_markdown": "| un globale scritto intero in un capitolo e decimale in un altro | verifica | errore con posizione |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PRG-03",
+      "title": "Scambiare programma, provarlo e tornare indietro",
+      "campaigns": [
+        "T06"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| programma nuovo sano | 5 s | attivo, `Result` ok |\n| programma nuovo che va in trap dopo 1 s | — | torna il precedente, `Result` errore |\n| scambio | durante | nessun protothread vecchio e nuovo insieme |",
+      "original_rows": [
+        {
+          "id": "PRG-03/1",
+          "original_criterion_markdown": "| programma nuovo sano | 5 s | attivo, `Result` ok |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-03/2",
+          "original_criterion_markdown": "| programma nuovo che va in trap dopo 1 s | — | torna il precedente, `Result` errore |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-03/3",
+          "original_criterion_markdown": "| scambio | durante | nessun protothread vecchio e nuovo insieme |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PRG-04",
+      "title": "Eliminare il programma e andare in Idle",
+      "campaigns": [
+        "T06"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| programma in esecuzione | `Delete` | righe in Hi-Z, slot vuoti, stato Idle |\n| riavvio dopo `Delete` | accensione | Idle |",
+      "original_rows": [
+        {
+          "id": "PRG-04/1",
+          "original_criterion_markdown": "| programma in esecuzione | `Delete` | righe in Hi-Z, slot vuoti, stato Idle |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-04/2",
+          "original_criterion_markdown": "| riavvio dopo `Delete` | accensione | Idle |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PRG-05",
+      "title": "Riavviare l'ultimo programma all'accensione",
+      "campaigns": [
+        "T06"
+      ],
+      "source": "12_backlog/backlog_e4_canale_caricatore.md",
+      "source_sha256": "f46d855c9b82c1671ca921a3f935f8d1b0d8c3231bb8428118834985529b12f2",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| programma attivo | spegni e riaccendi senza PC | parte da solo |\n| slot attivo rovinato | accensione | Idle, log `PRG_INTEGRITY` |",
+      "original_rows": [
+        {
+          "id": "PRG-05/1",
+          "original_criterion_markdown": "| programma attivo | spegni e riaccendi senza PC | parte da solo |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        },
+        {
+          "id": "PRG-05/2",
+          "original_criterion_markdown": "| slot attivo rovinato | accensione | Idle, log `PRG_INTEGRITY` |",
+          "recorded_evidence_result": "software_SIM_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PWR-01",
+      "title": "Misurare tensione e corrente ogni millisecondo",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| carico da 100 mA su VPORT | lettura | 100 mA ± 2 mA rispetto al multimetro |\n| misura V/I scollegata (simulata) | ciclo | `PWR_READING_FAILED`, Sicurezza avvisata |",
+      "original_rows": [
+        {
+          "id": "PWR-01/1",
+          "original_criterion_markdown": "| carico da 100 mA su VPORT | lettura | 100 mA ± 2 mA rispetto al multimetro |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "PWR-01/2",
+          "original_criterion_markdown": "| misura V/I scollegata (simulata) | ciclo | `PWR_READING_FAILED`, Sicurezza avvisata |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SAF-01",
+      "title": "Valutare le soglie nel ciclo di sicurezza",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| limite 300 mA | 350 mA per 5 ms | avviso, nessun intervento |\n| limite 300 mA | 350 mA per 12 ms | intervento |\n| limite 300 mA | 250 mA | avviso (oltre 240 mA) |",
+      "original_rows": [
+        {
+          "id": "SAF-01/1",
+          "original_criterion_markdown": "| limite 300 mA | 350 mA per 5 ms | avviso, nessun intervento |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-01/2",
+          "original_criterion_markdown": "| limite 300 mA | 350 mA per 12 ms | intervento |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-01/3",
+          "original_criterion_markdown": "| limite 300 mA | 250 mA | avviso (oltre 240 mA) |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SAF-03",
+      "title": "Permettere o vietare un cambio di riga",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| uscita in intervento | qualsiasi cambio | no, `SAF_OVERCURRENT` |\n| riga 2 bloccata | cambio della riga 2 | no, `ROW_LOCKED` |\n| tutto normale | cambio | sì |",
+      "original_rows": [
+        {
+          "id": "SAF-03/1",
+          "original_criterion_markdown": "| uscita in intervento | qualsiasi cambio | no, `SAF_OVERCURRENT` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-03/2",
+          "original_criterion_markdown": "| riga 2 bloccata | cambio della riga 2 | no, `ROW_LOCKED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-03/3",
+          "original_criterion_markdown": "| tutto normale | cambio | sì |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "ROW-01",
+      "title": "Pilotare i gate delle righe in modo sicuro",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga A0 | VCC, poi GND, poi Hi-Z | multimetro: 5 V / 0 V / flottante |\n| qualsiasi sequenza | oscilloscopio sui gate | mai P e N accesi insieme |",
+      "original_rows": [
+        {
+          "id": "ROW-01/1",
+          "original_criterion_markdown": "| riga A0 | VCC, poi GND, poi Hi-Z | multimetro: 5 V / 0 V / flottante |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "ROW-01/2",
+          "original_criterion_markdown": "| qualsiasi sequenza | oscilloscopio sui gate | mai P e N accesi insieme |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "ROW-02",
+      "title": "Cambiare il modo di una riga",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga libera | `configure_row` VCC | collegata, evento |\n| riga che rilegge sbagliato (simulata) | cambio | guasto, Hi-Z, `ROW_CHANGE_FAILED` |\n| riga bloccata | cambio | `ROW_LOCKED` |",
+      "original_rows": [
+        {
+          "id": "ROW-02/1",
+          "original_criterion_markdown": "| riga libera | `configure_row` VCC | collegata, evento |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "ROW-02/2",
+          "original_criterion_markdown": "| riga che rilegge sbagliato (simulata) | cambio | guasto, Hi-Z, `ROW_CHANGE_FAILED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "ROW-02/3",
+          "original_criterion_markdown": "| riga bloccata | cambio | `ROW_LOCKED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "ROW-03",
+      "title": "Gestire reti di righe e matrice",
+      "campaigns": [
+        "T09",
+        "T25"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga 3 collegata a Y7 | stato | rete con il generatore |\n| due piloti sulla stessa rete | richiesta | `ROW_FORBIDDEN` |",
+      "original_rows": [
+        {
+          "id": "ROW-03/1",
+          "original_criterion_markdown": "| riga 3 collegata a Y7 | stato | rete con il generatore |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "ROW-03/2",
+          "original_criterion_markdown": "| due piloti sulla stessa rete | richiesta | `ROW_FORBIDDEN` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "ROW-04",
+      "title": "Scegliere e abilitare VPORT",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| righe in Hi-Z | 3,3 V | VPORT 3,3 V misurato |\n| una riga collegata | cambio sorgente | rifiutato |",
+      "original_rows": [
+        {
+          "id": "ROW-04/1",
+          "original_criterion_markdown": "| righe in Hi-Z | 3,3 V | VPORT 3,3 V misurato |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "ROW-04/2",
+          "original_criterion_markdown": "| una riga collegata | cambio sorgente | rifiutato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LED-01",
+      "title": "Colorare i LED delle righe",
+      "campaigns": [
+        "T16"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga in guasto | — | arancio lampeggiante |\n| tetto 10% | tutti bianchi | corrente LED misurata sotto il tetto |",
+      "original_rows": [
+        {
+          "id": "LED-01/1",
+          "original_criterion_markdown": "| riga in guasto | — | arancio lampeggiante |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LED-01/2",
+          "original_criterion_markdown": "| tetto 10% | tutti bianchi | corrente LED misurata sotto il tetto |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SAF-02",
+      "title": "Intervenire su corto e sovracorrente",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| corto vero su una riga in VCC | — | riga staccata entro ~1 ms dall'allarme, `SAF_SHORT_CIRCUIT` |\n| dopo l'intervento | `configure_row` sulla riga | `ROW_LOCKED` |",
+      "original_rows": [
+        {
+          "id": "SAF-02/1",
+          "original_criterion_markdown": "| corto vero su una riga in VCC | — | riga staccata entro ~1 ms dall'allarme, `SAF_SHORT_CIRCUIT` |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-02/2",
+          "original_criterion_markdown": "| dopo l'intervento | `configure_row` sulla riga | `ROW_LOCKED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SAF-04",
+      "title": "Ripartire dopo un intervento e impostare il limite utente",
+      "campaigns": [
+        "T09"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 ripartenze in 40 s | 4ª dal programma | `SAF_RECOVER_REFUSED` |\n| stessa situazione | ripartenza da Flow | ok |\n| limite utente 3 A | `set_user_limit` | `SYS_INVALID_VALUE` (oltre il fisso) |",
+      "original_rows": [
+        {
+          "id": "SAF-04/1",
+          "original_criterion_markdown": "| 3 ripartenze in 40 s | 4ª dal programma | `SAF_RECOVER_REFUSED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-04/2",
+          "original_criterion_markdown": "| stessa situazione | ripartenza da Flow | ok |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SAF-04/3",
+          "original_criterion_markdown": "| limite utente 3 A | `set_user_limit` | `SYS_INVALID_VALUE` (oltre il fisso) |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LED-02",
+      "title": "Mostrare la modalità con i LED",
+      "campaigns": [
+        "T16"
+      ],
+      "source": "12_backlog/backlog_e5_righe_sicurezza.md",
+      "source_sha256": "f4d310b53910175d4437dd100868286a39f6edbee7d3e228f6d8669f28062d30",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| Idle | 4 s | ogni LED fa un giro di colori; LED vicini sfasati |\n| aggiornamento al 50% | — | 8 LED blu |\n| modalità sicura | — | rosso che respira, periodo 2 s |",
+      "original_rows": [
+        {
+          "id": "LED-02/1",
+          "original_criterion_markdown": "| Idle | 4 s | ogni LED fa un giro di colori; LED vicini sfasati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LED-02/2",
+          "original_criterion_markdown": "| aggiornamento al 50% | — | 8 LED blu |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LED-02/3",
+          "original_criterion_markdown": "| modalità sicura | — | rosso che respira, periodo 2 s |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "IO-01",
+      "title": "Controllare risorse e righe prima di ogni accesso",
+      "campaigns": [
+        "T10"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga 5 non dichiarata | lettura pin | `IO_NOT_DECLARED` |\n| bus occupato da A | B chiede | B in attesa, poi procede |",
+      "original_rows": [
+        {
+          "id": "IO-01/1",
+          "original_criterion_markdown": "| riga 5 non dichiarata | lettura pin | `IO_NOT_DECLARED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-01/2",
+          "original_criterion_markdown": "| bus occupato da A | B chiede | B in attesa, poi procede |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "IO-02",
+      "title": "Leggere e scrivere pin e tensioni",
+      "campaigns": [
+        "T10"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga in ingresso a 2 V | `pin_voltage` | 2 V ± 30 mV |\n| riga in VCC | `pin_write` | `IO_ROW_MODE` |",
+      "original_rows": [
+        {
+          "id": "IO-02/1",
+          "original_criterion_markdown": "| riga in ingresso a 2 V | `pin_voltage` | 2 V ± 30 mV |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "IO-02/2",
+          "original_criterion_markdown": "| riga in VCC | `pin_write` | `IO_ROW_MODE` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "IO-03",
+      "title": "Fare una transazione su bus",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| bus non dichiarato | transazione | trap `IO_NOT_DECLARED` |\n| chip simulato che risponde | transazione | byte giusti, protothread risvegliato |\n| chip simulato lento | transazione | `IO_TIMEOUT`, bus liberato |\n| due protothread sullo stesso bus | transazioni insieme | una alla volta, nessuna persa |\n| sensore reale su Qwiic | 100 letture | tutte con valore plausibile |",
+      "original_rows": [
+        {
+          "id": "IO-03/1",
+          "original_criterion_markdown": "| bus non dichiarato | transazione | trap `IO_NOT_DECLARED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-03/2",
+          "original_criterion_markdown": "| chip simulato che risponde | transazione | byte giusti, protothread risvegliato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-03/3",
+          "original_criterion_markdown": "| chip simulato lento | transazione | `IO_TIMEOUT`, bus liberato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-03/4",
+          "original_criterion_markdown": "| due protothread sullo stesso bus | transazioni insieme | una alla volta, nessuna persa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-03/5",
+          "original_criterion_markdown": "| sensore reale su Qwiic | 100 letture | tutte con valore plausibile |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "IO-04",
+      "title": "Inviare e ricevere sequenze di impulsi",
+      "campaigns": [
+        "T12"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| lista troppo lunga | invio | `IO_SEQUENCE_TOO_LONG` |\n| sensore a un filo | lettura | dati validi |",
+      "original_rows": [
+        {
+          "id": "IO-04/1",
+          "original_criterion_markdown": "| lista troppo lunga | invio | `IO_SEQUENCE_TOO_LONG` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "IO-04/2",
+          "original_criterion_markdown": "| sensore a un filo | lettura | dati validi |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DEV-01",
+      "title": "Costruire il registro dei dispositivi locali",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| topologia con 2 sensori locali | `build` | 2 voci, 2 driver avviati |\n| id logico sconosciuto | `locate` | `DEV_UNKNOWN` |",
+      "original_rows": [
+        {
+          "id": "DEV-01/1",
+          "original_criterion_markdown": "| topologia con 2 sensori locali | `build` | 2 voci, 2 driver avviati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DEV-01/2",
+          "original_criterion_markdown": "| id logico sconosciuto | `locate` | `DEV_UNKNOWN` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DEV-02",
+      "title": "Mandare comandi ai dispositivi",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| LED con comando `on` | `command` | driver esegue, esito ok |\n| comando non nel descrittore | `command` | `DEV_COMMAND_REJECTED` |",
+      "original_rows": [
+        {
+          "id": "DEV-02/1",
+          "original_criterion_markdown": "| LED con comando `on` | `command` | driver esegue, esito ok |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DEV-02/2",
+          "original_criterion_markdown": "| comando non nel descrittore | `command` | `DEV_COMMAND_REJECTED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DEV-03",
+      "title": "Gestire stato e ritentativi dei dispositivi",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| sensore scollegato a caldo | 4 errori | stato errore, evento |\n| sensore ricollegato | valore buono | pronto |",
+      "original_rows": [
+        {
+          "id": "DEV-03/1",
+          "original_criterion_markdown": "| sensore scollegato a caldo | 4 errori | stato errore, evento |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DEV-03/2",
+          "original_criterion_markdown": "| sensore ricollegato | valore buono | pronto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DRV-01",
+      "title": "Far girare il primo driver I2C in bytecode",
+      "campaigns": [
+        "T11"
+      ],
+      "source": "12_backlog/backlog_e6_io_dispositivi.md",
+      "source_sha256": "2fbe70aec064b48ce8450b6dd8a63a189f07d7909d4c355b78e0fb4c5019e96d",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| sensore su Qwiic | pacchetto caricato | temperatura plausibile visibile al PC ogni intervallo |\n| sensore staccato | — | stato errore dopo 3 tentativi |",
+      "original_rows": [
+        {
+          "id": "DRV-01/1",
+          "original_criterion_markdown": "| sensore su Qwiic | pacchetto caricato | temperatura plausibile visibile al PC ogni intervallo |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "DRV-01/2",
+          "original_criterion_markdown": "| sensore staccato | — | stato errore dopo 3 tentativi |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "MEAS-01",
+      "title": "Misurare livello e tensione su una riga",
+      "campaigns": [
+        "T10"
+      ],
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riga a 1,2 V | `measure` tensione | 1,2 V ± 30 mV |\n| risorsa occupata | seconda misura | `MEAS_BUSY` |",
+      "original_rows": [
+        {
+          "id": "MEAS-01/1",
+          "original_criterion_markdown": "| riga a 1,2 V | `measure` tensione | 1,2 V ± 30 mV |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "MEAS-01/2",
+          "original_criterion_markdown": "| risorsa occupata | seconda misura | `MEAS_BUSY` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "MEAS-02",
+      "title": "Misurare in continuo, fronti e frequenza",
+      "campaigns": [
+        "T13"
+      ],
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| onda quadra 1 kHz | frequenza | 1 kHz ± 0,1% |\n| continua a 100 Hz | 1 s | 100 valori pubblicati |",
+      "original_rows": [
+        {
+          "id": "MEAS-02/1",
+          "original_criterion_markdown": "| onda quadra 1 kHz | frequenza | 1 kHz ± 0,1% |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "MEAS-02/2",
+          "original_criterion_markdown": "| continua a 100 Hz | 1 s | 100 valori pubblicati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "MEAS-03",
+      "title": "Catturare con trigger e mandare a Flow",
+      "campaigns": [
+        "T15"
+      ],
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| fronte di salita su riga 2 | cattura 10 ms, pre 20% | il fronte al 20% della finestra |\n| cattura in corso | seconda richiesta | `MEAS_BUSY` |",
+      "original_rows": [
+        {
+          "id": "MEAS-03/1",
+          "original_criterion_markdown": "| fronte di salita su riga 2 | cattura 10 ms, pre 20% | il fronte al 20% della finestra |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "MEAS-03/2",
+          "original_criterion_markdown": "| cattura in corso | seconda richiesta | `MEAS_BUSY` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "GEN-01",
+      "title": "Generare una tensione di riferimento",
+      "campaigns": [
+        "T13",
+        "T25"
+      ],
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| riferimento 1,0 V su riga 4 | — | 1,0 V ± 50 mV misurato e pubblicato |\n| carico che chiede più di 15 mA | — | `MEAS_CURRENT_LIMIT` |",
+      "original_rows": [
+        {
+          "id": "GEN-01/1",
+          "original_criterion_markdown": "| riferimento 1,0 V su riga 4 | — | 1,0 V ± 50 mV misurato e pubblicato |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "GEN-01/2",
+          "original_criterion_markdown": "| carico che chiede più di 15 mA | — | `MEAS_CURRENT_LIMIT` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "GEN-02",
+      "title": "Generare un'onda quadra",
+      "campaigns": [
+        "T13"
+      ],
+      "source": "12_backlog/backlog_e7_misura_generatore.md",
+      "source_sha256": "d934b6520a932851a33492258729444d2b4dc45d90d48efdbf16733b5054e22e",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 10 kHz 30% | — | oscilloscopio 10 kHz, 30% |\n| 5 MHz | richiesta | `MEAS_OUT_OF_RANGE` |",
+      "original_rows": [
+        {
+          "id": "GEN-02/1",
+          "original_criterion_markdown": "| 10 kHz 30% | — | oscilloscopio 10 kHz, 30% |",
+          "recorded_evidence_result": "pending_physical_measurement",
+          "new_execution": null
+        },
+        {
+          "id": "GEN-02/2",
+          "original_criterion_markdown": "| 5 MHz | richiesta | `MEAS_OUT_OF_RANGE` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SET-01",
+      "title": "Leggere e scrivere le impostazioni",
+      "campaigns": [
+        "T07"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| chiave calibrazione | `write` da Flow | `SYS_KEY_NOT_ALLOWED` |\n| luminosità LED 0,1 | `write` | ok, LED aggiornati |\n| ripristino | riavvio | chiavi predefinite, calibrazione intatta |",
+      "original_rows": [
+        {
+          "id": "SET-01/1",
+          "original_criterion_markdown": "| chiave calibrazione | `write` da Flow | `SYS_KEY_NOT_ALLOWED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SET-01/2",
+          "original_criterion_markdown": "| luminosità LED 0,1 | `write` | ok, LED aggiornati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SET-01/3",
+          "original_criterion_markdown": "| ripristino | riavvio | chiavi predefinite, calibrazione intatta |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SYS-01",
+      "title": "Scegliere la modalità all'avvio",
+      "campaigns": [
+        "T01"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| nessun programma salvato | accensione | Idle, arcobaleno |\n| programma salvato | accensione | Normale |\n| Attesa | `request_mode` Aggiornamento | ammesso solo come da macchina a stati |",
+      "original_rows": [
+        {
+          "id": "SYS-01/1",
+          "original_criterion_markdown": "| nessun programma salvato | accensione | Idle, arcobaleno |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SYS-01/2",
+          "original_criterion_markdown": "| programma salvato | accensione | Normale |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SYS-01/3",
+          "original_criterion_markdown": "| Attesa | `request_mode` Aggiornamento | ammesso solo come da macchina a stati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SYS-02",
+      "title": "Controllare l'hardware all'avvio",
+      "campaigns": [
+        "T01"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| espansore 0x22 scollegato (simulato) | avvio | Recupero, LED rosso fisso, guasto nel log |",
+      "original_rows": [
+        {
+          "id": "SYS-02/1",
+          "original_criterion_markdown": "| espansore 0x22 scollegato (simulato) | avvio | Recupero, LED rosso fisso, guasto nel log |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HLT-01",
+      "title": "Sorvegliare le parti e fare un riavvio pulito",
+      "campaigns": [
+        "T01",
+        "T24"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| scheduler bloccato (simulato) | oltre il tempo | riavvio pulito, causa scritta |\n| tutte vive | 1 ora | nessun riavvio |",
+      "original_rows": [
+        {
+          "id": "HLT-01/1",
+          "original_criterion_markdown": "| scheduler bloccato (simulato) | oltre il tempo | riavvio pulito, causa scritta |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "HLT-01/2",
+          "original_criterion_markdown": "| tutte vive | 1 ora | nessun riavvio |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "SYS-03",
+      "title": "Entrare in modalità sicura dopo crash ripetuti",
+      "campaigns": [
+        "T01"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| programma che fa crashare la scheda | 3 riavvii | Sicura, rosso pulsante |\n| in Sicura | conferma da Flow | Attesa |",
+      "original_rows": [
+        {
+          "id": "SYS-03/1",
+          "original_criterion_markdown": "| programma che fa crashare la scheda | 3 riavvii | Sicura, rosso pulsante |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "SYS-03/2",
+          "original_criterion_markdown": "| in Sicura | conferma da Flow | Attesa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "HLT-02",
+      "title": "Controllare memoria e carico",
+      "campaigns": [
+        "T04",
+        "T24"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| memoria all'85% (simulata) | controllo | avviso |",
+      "original_rows": [
+        {
+          "id": "HLT-02/1",
+          "original_criterion_markdown": "| memoria all'85% (simulata) | controllo | avviso |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LOG-02",
+      "title": "Tenere la scatola nera",
+      "campaigns": [
+        "T17"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| crash provocato | riavvio + `ReadBlackBox` | ultimi record prima del crash e causa |",
+      "original_rows": [
+        {
+          "id": "LOG-02/1",
+          "original_criterion_markdown": "| crash provocato | riavvio + `ReadBlackBox` | ultimi record prima del crash e causa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LOG-03",
+      "title": "Mandare i log a Flow e scegliere i livelli",
+      "campaigns": [
+        "T17"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| livello debug per sorgente \"bus\" | log debug del bus | arriva a Flow |\n| Flow lento | molti log | \"persi N\" |",
+      "original_rows": [
+        {
+          "id": "LOG-03/1",
+          "original_criterion_markdown": "| livello debug per sorgente \"bus\" | log debug del bus | arriva a Flow |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "LOG-03/2",
+          "original_criterion_markdown": "| Flow lento | molti log | \"persi N\" |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "LOG-04",
+      "title": "Registrare i segnali",
+      "campaigns": [
+        "T17",
+        "T24"
+      ],
+      "source": "12_backlog/backlog_e8_sistema.md",
+      "source_sha256": "45f5f6c05cc63c9473f53482ddd53b9b69d828abf65821bde2484195a0a0656b",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 segnali per 60 s | scarico | tutti i valori in ordine |",
+      "original_rows": [
+        {
+          "id": "LOG-04/1",
+          "original_criterion_markdown": "| 3 segnali per 60 s | scarico | tutti i valori in ordine |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DBG-01",
+      "title": "Mettere e togliere breakpoint",
+      "campaigns": [
+        "T18"
+      ],
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| posizione fuori capitolo | `breakpoint` | `DBG_INVALID_POSITION` |\n| debug spento | esecuzione | nessun costo per istruzione |",
+      "original_rows": [
+        {
+          "id": "DBG-01/1",
+          "original_criterion_markdown": "| posizione fuori capitolo | `breakpoint` | `DBG_INVALID_POSITION` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DBG-01/2",
+          "original_criterion_markdown": "| debug spento | esecuzione | nessun costo per istruzione |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DBG-02",
+      "title": "Valutare condizione, conteggio e solo-log",
+      "campaigns": [
+        "T18"
+      ],
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| condizione x > 10 | x = 5 | nessuna pausa |\n| conteggio 3 | terzo passaggio | pausa |",
+      "original_rows": [
+        {
+          "id": "DBG-02/1",
+          "original_criterion_markdown": "| condizione x > 10 | x = 5 | nessuna pausa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DBG-02/2",
+          "original_criterion_markdown": "| conteggio 3 | terzo passaggio | pausa |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DBG-03",
+      "title": "Fare passo, continua e pausa",
+      "campaigns": [
+        "T18"
+      ],
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pt 2 in pausa | `step` | `StoppedAt` posizione + 1 |\n| pt 2 in pausa | altri pt | continuano |",
+      "original_rows": [
+        {
+          "id": "DBG-03/1",
+          "original_criterion_markdown": "| pt 2 in pausa | `step` | `StoppedAt` posizione + 1 |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DBG-03/2",
+          "original_criterion_markdown": "| pt 2 in pausa | altri pt | continuano |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DBG-04",
+      "title": "Usare i watchpoint",
+      "campaigns": [
+        "T18"
+      ],
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| watchpoint temperatura > 30, azione cattura | temperatura 31 | cattura avviata |",
+      "original_rows": [
+        {
+          "id": "DBG-04/1",
+          "original_criterion_markdown": "| watchpoint temperatura > 30, azione cattura | temperatura 31 | cattura avviata |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DBG-05",
+      "title": "Pulire il debug quando Flow si scollega",
+      "campaigns": [
+        "T18"
+      ],
+      "source": "12_backlog/backlog_e9_debug.md",
+      "source_sha256": "fd56b12e7a116c6ae238ae107f266674edc75a9ec9434c769da919411818d632",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| pt in pausa a un breakpoint | USB staccata | dopo 3 s il programma riparte |",
+      "original_rows": [
+        {
+          "id": "DBG-05/1",
+          "original_criterion_markdown": "| pt in pausa a un breakpoint | USB staccata | dopo 3 s il programma riparte |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CAN-01",
+      "title": "Avviare Cyphal con identità e presenza",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| due schede nuove | accensione | numeri di nodo diversi, salvati |\n| due schede | 10 s | ognuna vede l'altra |",
+      "original_rows": [
+        {
+          "id": "CAN-01/1",
+          "original_criterion_markdown": "| due schede nuove | accensione | numeri di nodo diversi, salvati |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "CAN-01/2",
+          "original_criterion_markdown": "| due schede | 10 s | ognuna vede l'altra |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CAN-02",
+      "title": "Pubblicare i segnali su CAN",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| topic senza iscritti remoti | publish | niente su CAN |\n| topic a 1 kHz | 1 s | 100 frame |",
+      "original_rows": [
+        {
+          "id": "CAN-02/1",
+          "original_criterion_markdown": "| topic senza iscritti remoti | publish | niente su CAN |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "CAN-02/2",
+          "original_criterion_markdown": "| topic a 1 kHz | 1 s | 100 frame |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CAN-03",
+      "title": "Ricevere i segnali da altre schede",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| scheda A pubblica temperatura | B iscritta | B legge il valore |\n| A spenta | 3 s | qualità non raggiungibile su B |",
+      "original_rows": [
+        {
+          "id": "CAN-03/1",
+          "original_criterion_markdown": "| scheda A pubblica temperatura | B iscritta | B legge il valore |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "CAN-03/2",
+          "original_criterion_markdown": "| A spenta | 3 s | qualità non raggiungibile su B |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "TOP-01",
+      "title": "Tenere l'elenco delle schede",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 schede | `Boards` | `BoardList` con 3 righe |\n| una spenta | 3 s | evento scheda sparita |",
+      "original_rows": [
+        {
+          "id": "TOP-01/1",
+          "original_criterion_markdown": "| 3 schede | `Boards` | `BoardList` con 3 righe |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "TOP-01/2",
+          "original_criterion_markdown": "| una spenta | 3 s | evento scheda sparita |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "TOP-02",
+      "title": "Applicare e salvare la topologia",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| topologia con temperatura su A e LED su B | applicazione | A: pubblicato; B: ricevuto |\n| riavvio | accensione | topologia ancora presente |",
+      "original_rows": [
+        {
+          "id": "TOP-02/1",
+          "original_criterion_markdown": "| topologia con temperatura su A e LED su B | applicazione | A: pubblicato; B: ricevuto |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "TOP-02/2",
+          "original_criterion_markdown": "| riavvio | accensione | topologia ancora presente |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "TOP-03",
+      "title": "Confrontare topologia e rete reale",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| scheda B attesa e assente | avvio | `TopologyDiff`: B mancante; dispositivi di B non raggiungibili |",
+      "original_rows": [
+        {
+          "id": "TOP-03/1",
+          "original_criterion_markdown": "| scheda B attesa e assente | avvio | `TopologyDiff`: B mancante; dispositivi di B non raggiungibili |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "DEV-04",
+      "title": "Usare dispositivi su altre schede",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| LED su B, programma su A | `command` on | LED di B acceso |\n| B spenta | `command` | `DEV_UNREACHABLE` |",
+      "original_rows": [
+        {
+          "id": "DEV-04/1",
+          "original_criterion_markdown": "| LED su B, programma su A | `command` on | LED di B acceso |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "DEV-04/2",
+          "original_criterion_markdown": "| B spenta | `command` | `DEV_UNREACHABLE` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CAN-04",
+      "title": "Inoltrare i messaggi di Flow a un'altra scheda",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| `ReadRows` con scheda = B | invio dal master | risposta di B a Flow |",
+      "original_rows": [
+        {
+          "id": "CAN-04/1",
+          "original_criterion_markdown": "| `ReadRows` con scheda = B | invio dal master | risposta di B a Flow |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "PWR-02",
+      "title": "Dividere la corrente tra più schede",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| disponibile 1 A, B usa 0,8 A | A chiede 0,5 A | `PWR_QUOTA_DENIED` |",
+      "original_rows": [
+        {
+          "id": "PWR-02/1",
+          "original_criterion_markdown": "| disponibile 1 A, B usa 0,8 A | A chiede 0,5 A | `PWR_QUOTA_DENIED` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "CAN-05",
+      "title": "Provare l'esempio temperatura su A, LED su B",
+      "campaigns": [
+        "T19"
+      ],
+      "source": "12_backlog/backlog_e10_piu_schede.md",
+      "source_sha256": "ae1013a51e23721ab0ca138d6942a914f31923523cc07f5c14b91d7d319f3b3c",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| temperatura oltre la soglia | — | LED di B acceso entro 50 ms |\n| A spenta | 3 s | B: valore non raggiungibile, LED spento o di errore |",
+      "original_rows": [
+        {
+          "id": "CAN-05/1",
+          "original_criterion_markdown": "| temperatura oltre la soglia | — | LED di B acceso entro 50 ms |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "CAN-05/2",
+          "original_criterion_markdown": "| A spenta | 3 s | B: valore non raggiungibile, LED spento o di errore |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FW-01",
+      "title": "Ricevere il firmware via USB",
+      "campaigns": [
+        "T20"
+      ],
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| immagine valida | aggiornamento | riavvio sulla nuova versione |\n| immagine per un altro hardware | `FirmwareBegin` | `FW_HARDWARE_MISMATCH` |\n| USB staccata a metà | — | resta la versione attuale |",
+      "original_rows": [
+        {
+          "id": "FW-01/1",
+          "original_criterion_markdown": "| immagine valida | aggiornamento | riavvio sulla nuova versione |",
+          "recorded_evidence_result": "physical_OTA_new_version_pass",
+          "new_execution": null
+        },
+        {
+          "id": "FW-01/2",
+          "original_criterion_markdown": "| immagine per un altro hardware | `FirmwareBegin` | `FW_HARDWARE_MISMATCH` |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "FW-01/3",
+          "original_criterion_markdown": "| USB staccata a metà | — | resta la versione attuale |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FW-02",
+      "title": "Confermare o tornare indietro al primo avvio",
+      "campaigns": [
+        "T20"
+      ],
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| firmware che si blocca all'avvio | — | torna alla versione precedente, `FW_BOOT_FAILED` a Flow |",
+      "original_rows": [
+        {
+          "id": "FW-02/1",
+          "original_criterion_markdown": "| firmware che si blocca all'avvio | — | torna alla versione precedente, `FW_BOOT_FAILED` a Flow |",
+          "recorded_evidence_result": "physical_OTA_rollback_pass",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FW-03",
+      "title": "Aggiornare un'altra scheda dal master",
+      "campaigns": [
+        "T21"
+      ],
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| 3 schede | aggiornamento di tutte | una alla volta, master per ultimo |",
+      "original_rows": [
+        {
+          "id": "FW-03/1",
+          "original_criterion_markdown": "| 3 schede | aggiornamento di tutte | una alla volta, master per ultimo |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "FW-04",
+      "title": "Aggiornarsi via CAN dalla scheda destinataria",
+      "campaigns": [
+        "T21"
+      ],
+      "source": "12_backlog/backlog_e11_aggiornamento_firmware.md",
+      "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| cavo CAN staccato a metà | — | `FW_TRANSFER_INTERRUPTED`, versione attuale intatta |\n| trasferimento completo | — | nuova versione confermata |",
+      "original_rows": [
+        {
+          "id": "FW-04/1",
+          "original_criterion_markdown": "| cavo CAN staccato a metà | — | `FW_TRANSFER_INTERRUPTED`, versione attuale intatta |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        },
+        {
+          "id": "FW-04/2",
+          "original_criterion_markdown": "| trasferimento completo | — | nuova versione confermata |",
+          "recorded_evidence_result": "pending_physical_new_version_confirmation",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "RAD-01",
+      "title": "Studiare la HAL radio",
+      "campaigns": [
+        "T22",
+        "T23"
+      ],
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| spike chiuso | — | nota nel vault con proposta e rischi |",
+      "original_rows": [
+        {
+          "id": "RAD-01/1",
+          "original_criterion_markdown": "| spike chiuso | — | nota nel vault con proposta e rischi |",
+          "recorded_evidence_result": "pending_physical_spike_measurements",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "RAD-02",
+      "title": "Collegare Flow via Wi-Fi",
+      "campaigns": [
+        "T22"
+      ],
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| Flow su Wi-Fi | caricamento di un programma | uguale alla USB |",
+      "original_rows": [
+        {
+          "id": "RAD-02/1",
+          "original_criterion_markdown": "| Flow su Wi-Fi | caricamento di un programma | uguale alla USB |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "RAD-03",
+      "title": "Collegare Flow via Bluetooth",
+      "campaigns": [
+        "T23"
+      ],
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| Flow su BLE | `Status` | risposta uguale alla USB |",
+      "original_rows": [
+        {
+          "id": "RAD-03/1",
+          "original_criterion_markdown": "| Flow su BLE | `Status` | risposta uguale alla USB |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    },
+    {
+      "ticket": "RAD-04",
+      "title": "Abbinare i dispositivi e bloccare i messaggi ripetuti",
+      "campaigns": [
+        "T22",
+        "T23"
+      ],
+      "source": "12_backlog/backlog_e12_radio.md",
+      "source_sha256": "3ca69865d4daf7febfd0d94684561730a5ed9b5040dea749a385f195aacd5779",
+      "original_acceptance_markdown": "| Dato | Quando | Allora |\n|------|--------|--------|\n| messaggio registrato e rimandato | ricezione | scartato |",
+      "original_rows": [
+        {
+          "id": "RAD-04/1",
+          "original_criterion_markdown": "| messaggio registrato e rimandato | ricezione | scartato |",
+          "recorded_evidence_result": "software_SIM_pass_normal_and_ASan_UBSan",
+          "new_execution": null
+        }
+      ],
+      "whole_ticket_completion_proven": false
+    }
+  ],
+  "execution_record_template": {
+    "campaign_id": null,
+    "criterion_ids": [],
+    "date": null,
+    "operator": null,
+    "board_uid": null,
+    "board_revision": null,
+    "variant": null,
+    "source_commit": null,
+    "app_sha256": null,
+    "sdkconfig_sha256": null,
+    "profile": null,
+    "compiler_profile": null,
+    "supply_and_connections": null,
+    "instruments_and_settings": null,
+    "preconditions": null,
+    "actions_in_order": [],
+    "measurements_with_units": {},
+    "expected": null,
+    "observed": null,
+    "result": "NOT_RUN",
+    "evidence_files_and_sha256": [],
+    "cleanup_verified": false,
+    "failure_reproduction": null,
+    "notes": null
+  }
+}
