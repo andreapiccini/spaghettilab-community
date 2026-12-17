@@ -145,3 +145,7 @@ La diagnosi del watchdog OTA è documentata in [DEC-SYSTEM-FAIRNESS-20261216](PR
 ## DEC-OTA-FINALIZE-20261216 — revisione approvata
 
 Il16 dicembre2026 l’utente approva il [piano di finalizzazione OTA](PROPOSED_OTA_FINALIZATION.md) con «si procedi». Il candidato aggiunge un worker privato HAL pigro/persistente4096B/priorità3/core0, budget totale5KiB, e una sola richiesta copiata fino a96B. Cinque contesti applicativi invariati. Comm mantiene il protocollo; HAL persiste il record opaco e chiama la selezione SDK senza callback verso middleware. L’ammissione è il nuovo confine irrevocabile; scadenza locale30s e reset sicuro preservano proprietà e protezioni. La rete conserva il proprio budget15min. [Contratto operativo e manutenzione](../../tools/OTA_FINALIZATION.md). Implementazione in verifica, nessuna nuova attestazione fisica.
+
+## Diagnosi rilettura flash — proposta non approvata
+
+Il banco del17 dicembre2026 conferma HAL_TIMEOUT prima dell’ammissione del worker:1245184/1439648B riletti al guard30s. Il confronto senza debugger fallisce con lo stesso codice. Il worker approvato resta implementato ma non fisicamente qualificato. [Proposta separata DEC-FW-READBACK-MMAP-20261217](PROPOSED_FW_READBACK_MMAP.md), non applicata: attendere consenso prima di cambiare strategia di accesso/cache/MMU. [Esiti](../../tools/OTA_FINALIZATION_2026-12-17.md).

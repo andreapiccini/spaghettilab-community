@@ -1539,7 +1539,7 @@
     "decision": "DEC-OTA-FINALIZE-20261216",
     "approved": true,
     "quote": "si procedi",
-    "status": "paused_at_user_request_sanitized_native_host16_incomplete_no_new_flash",
+    "status": "software_and_usb_continuity_pass_ota_readback_deadline_failed_new_plan_pending",
     "worker_stack_bytes": 4096,
     "worker_priority": 3,
     "worker_core": 0,
@@ -1554,8 +1554,18 @@
     "runtime_commit": "9fc096f",
     "host_fixture_commit": "7549b32ae71e8a08fca0482c71125f2fa53e9385",
     "host16_native_normal_groups_passed": 38,
-    "host16_native_sanitized_complete": false,
-    "physical_tests_new_worker_performed": false,
-    "ci_run_to_check": 49929687745
+    "host16_native_sanitized_complete": true,
+    "physical_tests_new_worker_performed": true,
+    "ci_run_to_check": 49929687745,
+    "report": "tools/OTA_FINALIZATION_2026-12-17.md",
+    "host16_native_sanitized_groups_passed": 38,
+    "worker_ram_stack_qualified": false,
+    "physical_ota_pass": false,
+    "physical_rollback_proven": false,
+    "ci_conclusion": "success",
+    "new_plan": "DEC-FW-READBACK-MMAP-20261217",
+    "new_plan_approved": false,
+    "candidate_flashed_and_tested": true,
+    "worker_job_observed_on_mcu": false
   }
 }

@@ -21,7 +21,7 @@ Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,
 
 Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).
 
-Finalizzazione OTA separata da Comm: implementata nel candidato, pausa richiesta dall’utente il17 dicembre2026. [Punto di ripresa corrente](../../tools/RESUME_2026-12-17.md). Suite sanitizzata nativa aggiornata interrotta; nessun nuovo flash o riga fisica chiusa.
+Finalizzazione OTA: software e continuità USB superati; HAL_TIMEOUT durante la rilettura flash prima del worker. [Rapporto](../../tools/OTA_FINALIZATION_2026-12-17.md), [nuovo piano da approvare](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). Nessuna nuova riga originale chiusa.
 
 ## Riepilogo
 

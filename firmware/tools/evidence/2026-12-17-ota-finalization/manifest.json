@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-17",
+  "source_runtime_commit": "9fc096f",
+  "test_commit": "7549b32ae71e8a08fca0482c71125f2fa53e9385",
+  "documentation_base": "ae0e35b",
+  "candidate_branch": "firmware/system-fairness-validation",
+  "main_promoted": false,
+  "software": {
+    "sim_groups": 152,
+    "sanitized_sim_groups": 152,
+    "native_groups": 38,
+    "sanitized_native_groups": 38,
+    "sanitized_native_seconds": 657.3,
+    "sdk_profiles": [
+      "board",
+      "bench",
+      "demo",
+      "usb_echo"
+    ],
+    "configs_unchanged": true,
+    "targeted_groups": 4,
+    "image_transfer_cases_each_normal_sanitized": 3
+  },
+  "ci": {
+    "run_id": 49929687745,
+    "source_commit": "7549b32ae71e8a08fca0482c71125f2fa53e9385",
+    "conclusion": "success",
+    "sim_groups": 152,
+    "sim_seconds": 576.76,
+    "native_groups": 38,
+    "native_seconds": 653.35,
+    "demo_groups": 1,
+    "demo_seconds": 0.85,
+    "board": "success",
+    "board_image_sha256": "a82dd051fb0ef67616432bc3627ff7666e4815ad182936e2bf54ef02b1a12323",
+    "board_image_bytes": 1439648,
+    "simulated_image_cases": 3,
+    "physical_boot_proven": false
+  },
+  "image_installed": {
+    "bytes": 1439648,
+    "sha256": "6c43bd9c7f87139155fb675017a8642d682f2534741ecefa5a18826923f9f664",
+    "flow_version": "0.0.0"
+  },
+  "continuity": {
+    "samples": 301,
+    "active_seconds": 600.4869550839649,
+    "no_flow_seconds": 60.016070540994406,
+    "pings": 590,
+    "max_ping_gap_seconds": 1.0398130409885198,
+    "cpu_range": [
+      74.0,
+      75.0
+    ],
+    "memory_range": [
+      94.973564,
+      94.973564
+    ],
+    "final_mode": 4,
+    "blackbox_unchanged": true
+  },
+  "operator_led_observation": {
+    "blue_and_progress": true,
+    "automatic_electrical_measurement": false
+  },
+  "diagnostic_abort": {
+    "phase": "FW_VERIFY",
+    "writer_state": "VERIFYING",
+    "received": 1439648,
+    "verified": 1245184,
+    "remaining": 194464,
+    "worker_created": false,
+    "worker_job_admitted": false,
+    "result": "HAL_TIMEOUT0x0F04",
+    "target_pc": "0x420389d8",
+    "timing_qualification": false
+  },
+  "no_debug_ota": {
+    "chunks_acknowledged": 2812,
+    "bytes_received": 1439648,
+    "completed": false,
+    "client_deadline_seconds": 30,
+    "late_observation_seconds": 6,
+    "late_result": "HAL_TIMEOUT0x0F04",
+    "late_result_counted_as_success": false
+  },
+  "worker_ram_stack_qualified": false,
+  "new_version_boot_proven": false,
+  "physical_rollback_proven": false,
+  "second_healthy_image_and_stalled_image_run": false,
+  "final_state": {
+    "seconds": 60.4694233329501,
+    "mode": 4,
+    "program_stopped": true,
+    "all16_rows_free": true,
+    "ota_selection_unchanged_slot0_valid": true,
+    "black_box_generation": 514,
+    "black_box_sha256": "a06b72c9e6134b5595a9ad1f1880af6e8013ad1b22afe208aabb0f3b82ba4876",
+    "debugger_detached_and_normal_sdk_restart": true
+  },
+  "original_rows_closed": 0,
+  "physical_original_rows_remaining": 51,
+  "raw_private_data_published": false,
+  "next_plan": "docs/architecture/PROPOSED_FW_READBACK_MMAP.md",
+  "next_plan_approved": false
+}

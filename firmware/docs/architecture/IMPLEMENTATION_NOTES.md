@@ -180,3 +180,7 @@ Il16 dicembre2026 l’utente conferma «ok! procedi con i lcambii priorità!». 
 ## DEC-OTA-FINALIZE-20261216 — approvazione e implementazione candidata
 
 Approvazione esplicita «si procedi» il16 dicembre2026 al piano pubblicato sul ramo candidato. Estensione circoscritta a HAL storage, finalizzazione FW locale/CAN, risorse e cancellazione descritti nel [piano](PROPOSED_OTA_FINALIZATION.md). Aggiunto worker privato4096B/priorità3/core0 e motore di proprietà condiviso SIM/ESP. [Guida e contratti](../../tools/OTA_FINALIZATION.md). Nessuna modifica alle fonti storiche, alle altre priorità, code/stack, watchdog e soglie Safety. Le prove precedenti restano riferite ai propri sorgenti; gate completi e banco ancora da concludere.
+
+## OPEN-FW-READBACK — misurato il17 dicembre2026
+
+I gate software del worker sono conclusi, inclusi nativi ASan/UBSan38/38 e CI49929687745. MCU600s e60s senza Flow passati. OTA fallisce anche senza debugger; al punto diagnostico di annullamento phaseFW_VERIFY, writerVERIFYING,1245184/1439648B riletti, worker non creato. Non attribuire questa prova a blocco SDK né dichiarare superata l’OTA. [Rapporto](../../tools/OTA_FINALIZATION_2026-12-17.md). La [strategia HAL map proposta](PROPOSED_FW_READBACK_MMAP.md) richiede conferma esplicita e non modifica ancora la normativa corrente.

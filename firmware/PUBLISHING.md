@@ -34,7 +34,7 @@ la copia dentro `firmware/.github/` è il workflow standalone di riferimento e
 GitHub non la esegue dalla sottocartella. Se cambi i comandi di verifica mantieni
 coerenti i due file, adattando working-directory e percorsi al monorepository.
 
-La CI community usa solo `ubuntu-latest` standard, timeout30min per job e
+La CI community usa solo `ubuntu-latest` standard, timeout45min per il job SIM e30min per board e
 annullamento delle esecuzioni superate sullo stesso ramo. Non configura runner
 a pagamento né upload di artefatti/cache. Il report immagine rimane nei log;
 non è un binario scaricabile e non prova il criterio FND-03 degli artefatti.
@@ -55,7 +55,9 @@ La CI non prova RF, cablaggio, accuratezza/tempi elettrici, avvio/rollback reale
 heap/stack MCU o eFuse. Le52 righe fisiche, il conflitto PRG-01 e gli altri
 criteri aperti restano tali finché non esistono prove appropriate.
 
-## Checkpoint matrice opzionale — 16 dicembre 2026
+## Checkpoint storico matrice opzionale — 16 dicembre 2026
+
+Questa sezione precede le approvazioni RMT/CPU/USB/priorità/worker successive. Lo stato corrente è nel [rapporto del17 dicembre](tools/OTA_FINALIZATION_2026-12-17.md) e nella [ripresa](tools/RESUME_2026-12-17.md); le note sotto non revocano quelle approvazioni.
 
 La revisione DEC-MATRIX-20261216 e le capacità Flow sono descritte in
 [OPTIONAL_MATRIX.md](docs/architecture/OPTIONAL_MATRIX.md); risultati e ripresa

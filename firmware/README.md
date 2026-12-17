@@ -1,6 +1,6 @@
 # Backbone firmware — Spaghetti LAB
 
-**Ripresa corrente, pausa del17 dicembre2026:** [istruzioni complete e stato del candidato](tools/RESUME_2026-12-17.md). Il nuovo worker OTA è salvato sul ramo `firmware/system-fairness-validation`, non ancora promosso su main; non dedurre le nuove verifiche dai checkpoint storici sotto.
+**Stato corrente del17 dicembre2026:** [rapporto OTA e prove sulla scheda](tools/OTA_FINALIZATION_2026-12-17.md), [ripresa](tools/RESUME_2026-12-17.md), [nuovo piano di rilettura da approvare](docs/architecture/PROPOSED_FW_READBACK_MMAP.md). Software e continuità USB verdi; OTA fisica ancora fallita prima del worker. Candidato sul ramo `firmware/system-fairness-validation`, non promosso su main. Le sezioni sotto sono checkpoint storici.
 
 Firmware implementato secondo il backlog autorevole di 106 ticket. Le verifiche
 software complete del 16 dicembre 2026 superano150/150 gruppi SIM normali e
