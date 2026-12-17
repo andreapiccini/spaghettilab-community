@@ -1,6 +1,6 @@
-# DEC-COMPILER-OPT-20261217 — proposta da approvare
+# DEC-COMPILER-OPT-20261217 — confronto approvato
 
-**Stato: proposta, nessuna configurazione o codice di produzione modificati.** La versione qualificata resta main71a75b3, completo343f6ff3. Questo documento non è autorizzazione a cambiare il compilatore: attendere la conferma dell’utente. Le approvazioni RMT/CPU240/USB30/priorità/worker/rilettura restano valide e non vanno richieste di nuovo.
+**Stato: confronto approvato dall’utente con «Approvo il confronto e la scelta qualificata».** Non richiedere nuovamente questa conferma. Nessuna configurazione o codice di produzione ancora modificati; gli esperimenti iniziano in copie isolate. La versione qualificata resta main71a75b3, completo343f6ff3. La conferma autorizza soltanto il perimetro e i gate seguenti; ogni altra modifica richiede un altro piano. Le approvazioni RMT/CPU240/USB30/priorità/worker/rilettura restano valide e non vanno richieste di nuovo.
 
 ## Problema e fonte della proposta
 
