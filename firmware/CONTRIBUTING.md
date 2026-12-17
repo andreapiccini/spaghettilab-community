@@ -227,3 +227,7 @@ Preservare [DEC-MEM-RMT-20261216](docs/architecture/PROPOSED_RMT_MEMORY.md): una
 ## Finalizzazione OTA asincrona
 
 Preservare [DEC-OTA-FINALIZE-20261216 e la guida](tools/OTA_FINALIZATION.md): dopo l’ammissione il lavoro SDK non è cancellabile; epoch nuova non libera record/slot o barriera. Nessun secondo job prima del risultato consumato o reset. Mantenere worker unico, budget5KiB e validazione SDK completa. Eseguire regressioni di token, errori, timeout, disconnessione e percorso CAN; la prova fisica di nuova versione e rollback resta indispensabile.
+
+## Rilettura firmware da flash mappata
+
+Preservare [DEC-FW-READBACK-MMAP-20261217](docs/architecture/PROPOSED_FW_READBACK_MMAP.md): richiedere una vista fresca nel giro di verifica, validarne puntatore e dimensioni, usare scratch256B e al massimo4096B per giro. La vista non va trattenuta nel writer o nel master. Hash del trasporto e dello storage restano distinti; mappare non significa usare il buffer ricevuto. Verificare corruzione/remap/errori, MMU e budget interno5KiB insieme al worker, poi OTA e rollback reali.

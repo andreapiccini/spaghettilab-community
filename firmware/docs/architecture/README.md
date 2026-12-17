@@ -149,3 +149,7 @@ Il16 dicembre2026 l’utente approva il [piano di finalizzazione OTA](PROPOSED_O
 ## Diagnosi rilettura flash — proposta non approvata
 
 Il banco del17 dicembre2026 conferma HAL_TIMEOUT prima dell’ammissione del worker:1245184/1439648B riletti al guard30s. Il confronto senza debugger fallisce con lo stesso codice. Il worker approvato resta implementato ma non fisicamente qualificato. [Proposta separata DEC-FW-READBACK-MMAP-20261217](PROPOSED_FW_READBACK_MMAP.md), non applicata: attendere consenso prima di cambiare strategia di accesso/cache/MMU. [Esiti](../../tools/OTA_FINALIZATION_2026-12-17.md).
+
+## DEC-FW-READBACK-MMAP-20261217 — approvata
+
+Dopo la proposta pubblicata e la spiegazione, il17 dicembre2026 l’utente conferma «procedi». Approvata la sola [strategia di rilettura HAL map](PROPOSED_FW_READBACK_MMAP.md), con scratch256B,4096B/giro, vista locale al giro e limiti/protezioni conservati. La verifica del writer usa dati flash mappati nuovamente per ogni giro, senza puntatore persistente nel writer/master. Il backend conserva la propria mappatura per partizione secondo il contratto esistente; MMU e metadati insieme al worker devono rientrare nel budget5KiB. Implementazione candidata in verifica: nessuna nuova attestazione OTA fisica. Le note precedenti di proposta non approvata sono cronologia, superate solo da questo consenso.

@@ -1,0 +1,2 @@
+target_include_directories(test_firmware_readback PRIVATE ${CMAKE_SOURCE_DIR}/middleware/firmware_update)
+target_link_libraries(test_firmware_readback PRIVATE common generated checksum platform_sim)

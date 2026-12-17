@@ -1564,8 +1564,21 @@
     "physical_rollback_proven": false,
     "ci_conclusion": "success",
     "new_plan": "DEC-FW-READBACK-MMAP-20261217",
-    "new_plan_approved": false,
+    "new_plan_approved": true,
     "candidate_flashed_and_tested": true,
     "worker_job_observed_on_mcu": false
+  },
+  "fw_readback_mmap_followup_2026_12_17": {
+    "decision": "DEC-FW-READBACK-MMAP-20261217",
+    "approved": true,
+    "user_quote": "procedi",
+    "status": "implemented_candidate_full_verification_in_progress",
+    "scratch_bytes": 256,
+    "per_round_bytes": 4096,
+    "deadline_seconds": 30,
+    "new_application_contexts": 0,
+    "mapping_pointer_retained": false,
+    "original_rows_closed": 0,
+    "physical_ota_proven": false
   }
 }

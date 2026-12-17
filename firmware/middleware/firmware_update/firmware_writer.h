@@ -20,5 +20,7 @@ ErrorCode firmware_writer_prepare(FirmwareWriter *writer,uint32_t size,
 ErrorCode firmware_writer_erase(FirmwareWriter *writer);
 ErrorCode firmware_writer_chunk(FirmwareWriter *writer,uint32_t index,
     const uint8_t *bytes,uint32_t size);
-/** Verify at most 4096 stored bytes per call (256-byte scratch); HAL_BUSY means retry next round. */
+/** Verify at most4096 stored bytes per call (256B scratch), through a fresh
+ * HAL read-only mapping local to the call. No retained pointer. HAL_BUSY
+ * means retry next round. DEC-FW-READBACK-MMAP-20261217 approved. */
 ErrorCode firmware_writer_end(FirmwareWriter *writer);

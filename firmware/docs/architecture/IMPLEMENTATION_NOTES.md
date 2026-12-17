@@ -184,3 +184,7 @@ Approvazione esplicita «si procedi» il16 dicembre2026 al piano pubblicato sul 
 ## OPEN-FW-READBACK — misurato il17 dicembre2026
 
 I gate software del worker sono conclusi, inclusi nativi ASan/UBSan38/38 e CI49929687745. MCU600s e60s senza Flow passati. OTA fallisce anche senza debugger; al punto diagnostico di annullamento phaseFW_VERIFY, writerVERIFYING,1245184/1439648B riletti, worker non creato. Non attribuire questa prova a blocco SDK né dichiarare superata l’OTA. [Rapporto](../../tools/OTA_FINALIZATION_2026-12-17.md). La [strategia HAL map proposta](PROPOSED_FW_READBACK_MMAP.md) richiede conferma esplicita e non modifica ancora la normativa corrente.
+
+## Conferma e implementazione DEC-FW-READBACK-MMAP-20261217
+
+Il17 dicembre2026 l’utente risponde «procedi» dopo la spiegazione della proposta. Implementata nel solo writer la rilettura con HAL map, conservando scratch256B e4096B per giro. Bounds e fallimenti della vista annullano prima del job; nessuna vista trattenuta o copiata nel master. Sei casi mirati sul writer reale più integrazione USB/proof/target passati; gate completi e MCU da terminare. La diagnosi e i fallimenti precedenti restano storici. [Decisione e limiti](PROPOSED_FW_READBACK_MMAP.md).

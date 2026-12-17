@@ -1,6 +1,6 @@
-# DEC-FW-READBACK-MMAP-20261217 — proposta da approvare
+# DEC-FW-READBACK-MMAP-20261217 — revisione approvata
 
-**Stato: proposta, non implementata né approvata.** L’approvazione del worker OTA resta valida; non approva questa modifica della strategia di verifica flash. [Rapporto delle prove](../../tools/OTA_FINALIZATION_2026-12-17.md).
+**Stato: approvata il17 dicembre2026; implementazione e verifiche in corso.** Dopo il piano pubblicato e la spiegazione breve l’utente conferma «procedi». Il consenso riguarda esattamente questa strategia e i suoi gate; nessuna altra modifica architetturale. Le sezioni seguenti conservano il piano presentato. [Rapporto delle prove](../../tools/OTA_FINALIZATION_2026-12-17.md).
 
 ## Problema dimostrato e obiettivo
 

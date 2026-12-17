@@ -62,13 +62,19 @@ ErrorCode firmware_writer_end(FirmwareWriter *w)
         if(memcmp(digest,w->expected,32))return failed(w,FW_INVALID_IMAGE);
         sha256_init(&w->sha);w->verify_offset=0;w->state=FW_WRITER_VERIFYING;
     }
-    /* Verify stored bytes too: a successful transport hash alone does not
-     * prove that flash retained the image. Keep the read buffer bounded. */
+    /* DEC-FW-READBACK-MMAP-20261217: fresh read-only flash view for this
+     * round only. Do not retain/copy its pointer into writer/master state.
+     * Keep independent stored-byte SHA,256B scratch and4096B work budget. */
+    const uint8_t *stored=NULL;uint32_t mapped_size=0;
+    if(!w->size||w->size>FIRMWARE_SLOT_BYTES||w->verify_offset>w->size)
+        return failed(w,FW_INVALID_IMAGE);
+    ErrorCode err=hal_storage_map(w->partition,&stored,&mapped_size);
+    if(err!=ERR_OK)return failed(w,err);
+    if(!stored||mapped_size<w->size)return failed(w,HAL_IO);
     uint8_t block[256];uint32_t budget=4096;
     while(w->verify_offset<w->size&&budget) {
         uint32_t n=w->size-w->verify_offset;if(n>sizeof block)n=sizeof block;
-        ErrorCode err=hal_storage_read(w->partition,w->verify_offset,block,n);
-        if(err!=ERR_OK)return failed(w,err);
+        memcpy(block,stored+w->verify_offset,n);
         sha256_update(&w->sha,block,n);w->verify_offset+=n;budget-=n;
     }
     if(w->verify_offset<w->size)return HAL_BUSY;
