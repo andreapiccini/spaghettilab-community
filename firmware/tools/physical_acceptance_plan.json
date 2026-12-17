@@ -1119,18 +1119,21 @@
       "given": "immagine valida",
       "when": "aggiornamento",
       "expected": "riavvio sulla nuova versione",
-      "status": "pending_physical_new_version_execution",
+      "status": "physical_OTA_new_version_pass",
       "execution": {
-        "performed": false,
-        "date": null,
-        "operator": null,
-        "board_uid": null,
-        "profile": null,
-        "firmware_sha256": null,
-        "setup": null,
-        "observations": null,
-        "evidence_files": [],
-        "result": null
+        "performed": true,
+        "date": "2026-12-17",
+        "operator": "Codex with user-authorized USB-only bench setup",
+        "board_uid": "1c:29:04:c3:95:44",
+        "profile": "board",
+        "firmware_sha256": "d19deaea77b343cd5c5625cdbc5c6b8983ccc9509bcde1b865b6d7e00f8378de",
+        "setup": "native USB only; no crossbar fitted; no external loads or instruments; no debugger",
+        "observations": "0.4.0→0.4.1 complete healthy image,2812ACK,End26.7811s<30s,new version/notice/60s and SDK VALID after warm reset",
+        "evidence_files": [
+          "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
+          "tools/FW_READBACK_MMAP_2026-12-17.md"
+        ],
+        "result": "pass"
       }
     },
     {
@@ -1142,18 +1145,21 @@
       "given": "firmware che si blocca all'avvio",
       "when": "—",
       "expected": "torna alla versione precedente, `FW_BOOT_FAILED` a Flow",
-      "status": "pending_physical_failed_image_boot_and_rollback",
+      "status": "physical_OTA_rollback_pass",
       "execution": {
-        "performed": false,
-        "date": null,
-        "operator": null,
-        "board_uid": null,
-        "profile": null,
-        "firmware_sha256": null,
-        "setup": null,
-        "observations": null,
-        "evidence_files": [],
-        "result": null
+        "performed": true,
+        "date": "2026-12-17",
+        "operator": "Codex with user-authorized USB-only bench setup",
+        "board_uid": "1c:29:04:c3:95:44",
+        "profile": "board",
+        "firmware_sha256": "ca5ab2f6ec93fceaaa2f3dd04302839b06a83f5b4d2994d80e66ecdfcb33fc29",
+        "setup": "native USB only; no crossbar fitted; no external loads or instruments; no debugger",
+        "observations": "0.4.2 stalled startup observed; TaskWDT reset; SDK automatically returned to0.4.1 and Flow FW_BOOT_FAILED0x0e02;60s stable",
+        "evidence_files": [
+          "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
+          "tools/FW_READBACK_MMAP_2026-12-17.md"
+        ],
+        "result": "pass"
       }
     },
     {
@@ -1317,12 +1323,12 @@
     }
   ],
   "all_physical_execution_performed": false,
-  "current_production_image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
+  "current_production_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
   "boot_fixture_builds_pending": false,
   "boot_fixture_manifest_sha256": "188adfc8368ef4a1e14957fcc70308f0fad8d36d279afdef6bdc8e2981222842",
   "boot_fixture_manifest": "firmware-prove-avvio/manifest.json",
-  "physical_original_rows_passed": 1,
-  "physical_original_rows_pending": 51,
+  "physical_original_rows_passed": 3,
+  "physical_original_rows_pending": 49,
   "available_board_configuration": {
     "crossbar_fitted": false,
     "connection": "native USB only",
@@ -1500,6 +1506,10 @@
     {
       "image_sha256": "77f4a62ea63f5731ec08c1c6a849bd88ba404f436c1daf7097c22b4a50d546d6",
       "scope": "Historical checkpoint before USB30 qualification; not a new verification"
+    },
+    {
+      "image_sha256": "783e73aab977d0d64446b75e5645a95c3ad7c15c9f971d3303d4d5ff2d7d42db",
+      "scope": "Previous full-profile checkpoint; superseded by qualified mapped-readback restoration, original evidence preserved"
     }
   ],
   "ota_board_followup_2026_12_16": {
@@ -1572,13 +1582,13 @@
     "decision": "DEC-FW-READBACK-MMAP-20261217",
     "approved": true,
     "user_quote": "procedi",
-    "status": "healthy_ota_and_warm_passed_rollback_and_restoration_in_progress",
+    "status": "approved_plan_qualified_on_usb_only_board",
     "scratch_bytes": 256,
     "per_round_bytes": 4096,
     "deadline_seconds": 30,
     "new_application_contexts": 0,
     "mapping_pointer_retained": false,
-    "original_rows_closed": 0,
+    "original_rows_closed": 2,
     "physical_ota_proven": true,
     "report": "tools/FW_READBACK_MMAP_2026-12-17.md",
     "manifest": "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
@@ -1590,6 +1600,9 @@
     "internal_budget_bytes": 5120,
     "worker_stack_minimum_free_bytes": 1424,
     "diagnostic_ota_boot_proven": true,
-    "physical_rollback_proven": false
+    "physical_rollback_proven": true,
+    "production_restored": true,
+    "all_original_acceptance_complete": false,
+    "final_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c"
   }
 }

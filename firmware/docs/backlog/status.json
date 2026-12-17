@@ -4,10 +4,10 @@
   "original_rows": 256,
   "counts": {
     "software_stage_build": 201,
-    "physical_pending": 51,
+    "physical_pending": 49,
     "hosted_ci_proven": 1,
     "hosted_ci_pending": 1,
-    "physical_proven": 1,
+    "physical_proven": 3,
     "requirement_conflict": 1
   },
   "whole_tickets_proven": 0,
@@ -2783,16 +2783,16 @@
       "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
       "original_rows": 3,
       "counts": {
-        "physical_pending": 1,
+        "physical_proven": 1,
         "software_stage_build": 2
       },
       "completion_proven": false,
       "rows": [
         {
           "row": 1,
-          "result": "pending_physical_new_version_execution",
-          "test_file": "test/firmware_update/test_usb.c",
-          "test": "test_valid_image_commits_trial_and_restarts_after_reply_delay"
+          "result": "physical_OTA_new_version_pass",
+          "test_file": "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
+          "test": "0.4.0→0.4.1 complete healthy image,2812ACK,End26.7811s<30s,new version/notice/60s and SDK VALID after warm reset"
         },
         {
           "row": 2,
@@ -2815,15 +2815,15 @@
       "source_sha256": "ef2002364ff813dd9bce8868aa69c1d13e93cf0d741e5388dffe39a44147742a",
       "original_rows": 1,
       "counts": {
-        "physical_pending": 1
+        "physical_proven": 1
       },
       "completion_proven": false,
       "rows": [
         {
           "row": 1,
-          "result": "pending_physical_failed_image_boot_and_rollback",
-          "test_file": "test/firmware_update/test_boot.c",
-          "test": "test_stalled_trial_deadline_requests_restart_and_rollback_reports_failure"
+          "result": "physical_OTA_rollback_pass",
+          "test_file": "tools/evidence/2026-12-17-fw-readback-mmap/manifest.json",
+          "test": "0.4.2 stalled startup observed; TaskWDT reset; SDK automatically returned to0.4.1 and Flow FW_BOOT_FAILED0x0e02;60s stable"
         }
       ]
     },

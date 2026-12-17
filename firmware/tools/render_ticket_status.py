@@ -27,7 +27,7 @@ PHYSICAL = {
 
 
 def category(result):
-    if result == 'physical_USB_pass':
+    if result in {'physical_USB_pass', 'physical_OTA_new_version_pass', 'physical_OTA_rollback_pass'}:
         return 'physical_proven'
     if result in SOFTWARE:
         return 'software_stage_build'
@@ -117,7 +117,7 @@ def render(audit):
         'Un push da solo non chiude la CI: servono gli esiti e tutti i criteri richiesti.', '',
         'Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,60s senza Flow, USB10KiB e riavvio fisico superati. CTX-01/2 non soddisfatto: CPU70–76%, requisito sotto5%. Nessuna nuova riga originale chiusa; HAL-08/1 revalidata. [Prove e ripresa](../../tools/USB_LINK_2026-12-16.md).', '',
         'Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).', '',
-        'Rilettura HAL map approvata: software/CI, risorse e OTA sana con riavvio confermato superati; rollback e ripristino in corso. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). Nessuna nuova riga originale chiusa.', '',
+        'Rilettura HAL map approvata: software/CI, risorse, OTA sana con riavvio confermato, rollback automatico e ripristino superati. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). FW-01/1 e FW-02/1 provate fisicamente;49 righe fisiche ancora aperte, nessun ticket intero dichiarato completo.', '',
         '## Riepilogo', '',
         'La prova USB HAL-08/1 è successiva alla campagna software: vedere',
         '[report sulla scheda senza crossbar](../../tools/HARDWARE_USB_2026-12-16.md).', '',

@@ -188,3 +188,7 @@ I gate software del worker sono conclusi, inclusi nativi ASan/UBSan38/38 e CI499
 ## Conferma e implementazione DEC-FW-READBACK-MMAP-20261217
 
 Il17 dicembre2026 l’utente risponde «procedi» dopo la spiegazione della proposta. Implementata nel solo writer la rilettura con HAL map, conservando scratch256B e4096B per giro. Bounds e fallimenti della vista annullano prima del job; nessuna vista trattenuta o copiata nel master. Sei casi mirati sul writer reale più integrazione USB/proof/target passati; gate completi e MCU da terminare. La diagnosi e i fallimenti precedenti restano storici. [Decisione e limiti](PROPOSED_FW_READBACK_MMAP.md).
+
+## Qualificazione DEC-FW-READBACK-MMAP-20261217
+
+Il [rapporto di banco](../../tools/FW_READBACK_MMAP_2026-12-17.md) registra software/CI,600s USB,4720/5120B interni e1424B di stack libero osservato, OTA sana entro30s con conferma al riavvio, rollback automatico/FW_BOOT_FAILED e ripristino completo. Il caso bloccato è resettato dal TaskWDT IDLE0 prima del limite del guard: non attribuire questa prova alla scadenza30s. I criteri originali restano intatti; aggiornate soltanto FW-01/1 e FW-02/1. Nessuna altra modifica architetturale autorizzata implicitamente; futuri carichi/immagini devono preservare il margine e richiedono un piano confermato se cambia un contratto.

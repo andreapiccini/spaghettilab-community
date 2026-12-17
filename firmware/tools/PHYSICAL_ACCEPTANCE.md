@@ -1,5 +1,7 @@
 # Physical acceptance plan — 16 December 2026
 
+**Aggiornamento corrente17 dicembre2026:** HAL-08/1, FW-01/1 e FW-02/1 provate fisicamente:3 righe superate,49 aperte. OTA sana, riavvio confermato, rollback automatico/FW_BOOT_FAILED e ripristino completo verificati; CPU e criteri comuni restano aperti. [Rapporto corrente](FW_READBACK_MMAP_2026-12-17.md), [piano JSON](physical_acceptance_plan.json). I checkpoint e i moduli successivi sono storici e non prevalgono su questi esiti.
+
 **Ultimo esito USB30/CPU240 approvati:**600s/un solo Hello, ExitSafe,60s senza Flow, nuova eco10KiB e ciclo fisico USB/alimentazione superati. Firmware completo inIdle;1 riga fisica già accettata revalidata,51 aperte. CTX-01/2 non soddisfatto (CPU70–76%, atteso sotto5%). Il ciclo USB/alimentazione non prova il distacco a scheda alimentata separatamente. [Report e prove](USB_LINK_2026-12-16.md).
 
 **Ultimo esito CPU240:** candidato non promosso a main; sessione600s fallita dopo256s, diagnosi distinta USB_DISCONNECTED transitorio. Scheda ripristinata usb_echo160MHz, eco10KiB superata. ExitSafe e fase senza Flow non eseguiti. Nessuna nuova riga originale chiusa; CTX-01/2 e criteri comuni restano aperti. [Report](CPU240_2026-12-16.md), [piano USB non approvato](../docs/architecture/PROPOSED_USB_CONNECTION.md). Le sezioni precedenti/successive mantengono i rispettivi checkpoint storici.

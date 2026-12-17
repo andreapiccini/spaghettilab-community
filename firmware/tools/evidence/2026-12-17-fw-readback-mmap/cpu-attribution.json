@@ -1,0 +1,300 @@
+{
+  "source_commit": "aae8784ec7a5a8f1c70854cac44aacc14e9071b0",
+  "installed_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "scope": "Read-only RTOS diagnostic attribution; not a functional timing/WCET or acceptance pass",
+  "counter_type": "uint32 ESP_TIMER; source/config checked",
+  "tasks_per_snapshot": [
+    16,
+    16,
+    16
+  ],
+  "observer_halt_seconds": [
+    0.06682883301982656,
+    0.0746734170243144,
+    0.07887504203245044
+  ],
+  "intervals": [
+    {
+      "span_us": 2125933,
+      "tasks": [
+        {
+          "name": "IDLE1",
+          "core": 1,
+          "priority": 0,
+          "runtime_delta_us": 1184430,
+          "share_of_both_cores_pct": 27.856710441956544
+        },
+        {
+          "name": "runtime",
+          "core": 1,
+          "priority": 1,
+          "runtime_delta_us": 941433,
+          "share_of_both_cores_pct": 22.141643222058267
+        },
+        {
+          "name": "bus_i2c0",
+          "core": 0,
+          "priority": 4,
+          "runtime_delta_us": 859654,
+          "share_of_both_cores_pct": 20.21827592873341
+        },
+        {
+          "name": "safety",
+          "core": 0,
+          "priority": 5,
+          "runtime_delta_us": 631700,
+          "share_of_both_cores_pct": 14.857006312052167
+        },
+        {
+          "name": "can",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 253048,
+          "share_of_both_cores_pct": 5.951457548285859
+        },
+        {
+          "name": "comm",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 143175,
+          "share_of_both_cores_pct": 3.367345066848297
+        },
+        {
+          "name": "esp_timer",
+          "core": 0,
+          "priority": 22,
+          "runtime_delta_us": 94736,
+          "share_of_both_cores_pct": 2.2281040841832738
+        },
+        {
+          "name": "can",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 57359,
+          "share_of_both_cores_pct": 1.3490312253490586
+        },
+        {
+          "name": "system",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 35004,
+          "share_of_both_cores_pct": 0.8232620689363211
+        },
+        {
+          "name": "IDLE0",
+          "core": 0,
+          "priority": 0,
+          "runtime_delta_us": 22506,
+          "share_of_both_cores_pct": 0.5293205383236442
+        },
+        {
+          "name": "hal_led",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 18738,
+          "share_of_both_cores_pct": 0.44070062414949107
+        },
+        {
+          "name": "usb",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 9957,
+          "share_of_both_cores_pct": 0.23417953435032995
+        },
+        {
+          "name": "Tmr Svc",
+          "core": 2147483647,
+          "priority": 1,
+          "runtime_delta_us": 137,
+          "share_of_both_cores_pct": 0.0032221147138691577
+        },
+        {
+          "name": "rows",
+          "core": 0,
+          "priority": 4,
+          "runtime_delta_us": 56,
+          "share_of_both_cores_pct": 0.0013170687881508966
+        },
+        {
+          "name": "ipc0",
+          "core": 0,
+          "priority": 1,
+          "runtime_delta_us": 0,
+          "share_of_both_cores_pct": 0.0
+        },
+        {
+          "name": "ipc1",
+          "core": 1,
+          "priority": 24,
+          "runtime_delta_us": 0,
+          "share_of_both_cores_pct": 0.0
+        }
+      ]
+    },
+    {
+      "span_us": 2123860,
+      "tasks": [
+        {
+          "name": "IDLE1",
+          "core": 1,
+          "priority": 0,
+          "runtime_delta_us": 1071218,
+          "share_of_both_cores_pct": 25.218658480314144
+        },
+        {
+          "name": "runtime",
+          "core": 1,
+          "priority": 1,
+          "runtime_delta_us": 1052671,
+          "share_of_both_cores_pct": 24.782024238885803
+        },
+        {
+          "name": "bus_i2c0",
+          "core": 0,
+          "priority": 4,
+          "runtime_delta_us": 736314,
+          "share_of_both_cores_pct": 17.334334654826588
+        },
+        {
+          "name": "safety",
+          "core": 0,
+          "priority": 5,
+          "runtime_delta_us": 630907,
+          "share_of_both_cores_pct": 14.852838699349299
+        },
+        {
+          "name": "can",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 369212,
+          "share_of_both_cores_pct": 8.69200418106655
+        },
+        {
+          "name": "comm",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 144125,
+          "share_of_both_cores_pct": 3.3929967135310237
+        },
+        {
+          "name": "esp_timer",
+          "core": 0,
+          "priority": 22,
+          "runtime_delta_us": 94970,
+          "share_of_both_cores_pct": 2.235787669620408
+        },
+        {
+          "name": "can",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 56503,
+          "share_of_both_cores_pct": 1.3301959639524263
+        },
+        {
+          "name": "system",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 36141,
+          "share_of_both_cores_pct": 0.8508329174239356
+        },
+        {
+          "name": "IDLE0",
+          "core": 0,
+          "priority": 0,
+          "runtime_delta_us": 26377,
+          "share_of_both_cores_pct": 0.6209684254141045
+        },
+        {
+          "name": "hal_led",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 19274,
+          "share_of_both_cores_pct": 0.4537493055097794
+        },
+        {
+          "name": "usb",
+          "core": 0,
+          "priority": 3,
+          "runtime_delta_us": 9984,
+          "share_of_both_cores_pct": 0.23504374111287937
+        },
+        {
+          "name": "Tmr Svc",
+          "core": 2147483647,
+          "priority": 1,
+          "runtime_delta_us": 113,
+          "share_of_both_cores_pct": 0.0026602506756565874
+        },
+        {
+          "name": "rows",
+          "core": 0,
+          "priority": 4,
+          "runtime_delta_us": 53,
+          "share_of_both_cores_pct": 0.001247728193007072
+        },
+        {
+          "name": "ipc0",
+          "core": 0,
+          "priority": 1,
+          "runtime_delta_us": 0,
+          "share_of_both_cores_pct": 0.0
+        },
+        {
+          "name": "ipc1",
+          "core": 1,
+          "priority": 24,
+          "runtime_delta_us": 0,
+          "share_of_both_cores_pct": 0.0
+        }
+      ]
+    }
+  ],
+  "grouped_share_of_both_cores_pct": [
+    {
+      "IDLE1": 27.856710441956544,
+      "runtime": 22.141643222058267,
+      "bus_i2c0": 20.21827592873341,
+      "safety": 14.857006312052167,
+      "can": 7.3004887736349175,
+      "comm": 3.367345066848297,
+      "esp_timer": 2.2281040841832738,
+      "system": 0.8232620689363211,
+      "IDLE0": 0.5293205383236442,
+      "hal_led": 0.44070062414949107,
+      "usb": 0.23417953435032995,
+      "Tmr Svc": 0.0032221147138691577,
+      "rows": 0.0013170687881508966,
+      "ipc0": 0.0,
+      "ipc1": 0.0
+    },
+    {
+      "IDLE1": 25.218658480314144,
+      "runtime": 24.782024238885803,
+      "bus_i2c0": 17.334334654826588,
+      "safety": 14.852838699349299,
+      "can": 10.022200145018976,
+      "comm": 3.3929967135310237,
+      "esp_timer": 2.235787669620408,
+      "system": 0.8508329174239356,
+      "IDLE0": 0.6209684254141045,
+      "hal_led": 0.4537493055097794,
+      "usb": 0.23504374111287937,
+      "Tmr Svc": 0.0026602506756565874,
+      "rows": 0.001247728193007072,
+      "ipc0": 0.0,
+      "ipc1": 0.0
+    }
+  ],
+  "functional_cpu_range_pct": [
+    68,
+    74
+  ],
+  "cpu_criterion_met": false,
+  "firmware_modified": false,
+  "raw_memory_published": false,
+  "caveats": [
+    "Approximate diagnostic windows; observer pause/stub costs can be charged to current tasks",
+    "Two tasks named can aggregated; same name alone does not identify their source",
+    "No exact per-function WCET/latency claim; all thresholds preserved"
+  ]
+}

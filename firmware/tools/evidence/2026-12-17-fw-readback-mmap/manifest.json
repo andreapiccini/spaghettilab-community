@@ -3,8 +3,8 @@
   "approved": true,
   "user_quote": "procedi",
   "production_source_commit": "aae8784ec7a5a8f1c70854cac44aacc14e9071b0",
-  "qualification_complete": false,
-  "original_rows_closed": 0,
+  "qualification_complete": true,
+  "original_rows_closed": 2,
   "images": {
     "board": {
       "bytes": 1439744,
@@ -207,24 +207,28 @@
     }
   ],
   "pending": [
-    "Deliberately stalled image and automatic rollback/FW_BOOT_FAILED",
-    "Full production restoration and final60s",
-    "CPU<5%,remaining physical criteria and hosted artifact download"
+    "49remaining original physical rows; USB reconnect row not proven by a USB-only power cycle",
+    "CPU<5% and common acceptance gates",
+    "FND-03/2 downloadable CI binary, PRG-01 conflict and UART wiring",
+    "RF/CAN peers, crossbar and electrical fixtures not present on this bench"
   ],
   "private_dumps_published": false,
   "healthy_functional_ota": {
-    "functional_no_debug_session": true,
     "name": "healthy-b",
+    "functional_no_debug_session": true,
+    "completed": true,
     "expected_before": "0.4.0",
     "expected_after": "0.4.1",
-    "image_sha256": "d19deaea77b343cd5c5625cdbc5c6b8983ccc9509bcde1b865b6d7e00f8378de",
     "image_bytes": 1439744,
-    "completed": true,
+    "image_sha256": "d19deaea77b343cd5c5625cdbc5c6b8983ccc9509bcde1b865b6d7e00f8378de",
     "firmware_begin_seconds": 39.39467308303574,
     "firmware_end_seconds": 26.7811482080142,
     "transfer_seconds": 652.6911322089727,
     "post_boot_seconds": 60.11206412501633,
-    "boot_notice_observed": true
+    "boot_notice_observed": true,
+    "post_ota_app_version_lines": [
+      "I (869) app_init: App version:      0.4.1"
+    ]
   },
   "healthy_warm_reset": {
     "completed": true,
@@ -264,5 +268,146 @@
       "total_records": 200,
       "data_sha256": "a06b72c9e6134b5595a9ad1f1880af6e8013ad1b22afe208aabb0f3b82ba4876"
     }
+  },
+  "qualification_scope": "Approved readback/finalization plan on this USB-only no-matrix board; not whole firmware/hardware acceptance",
+  "all_original_acceptance_complete": false,
+  "failed_startup_rollback": {
+    "name": "startup-stalled",
+    "functional_no_debug_session": true,
+    "completed": true,
+    "expected_before": "0.4.1",
+    "expected_after": "0.4.1",
+    "image_bytes": 231936,
+    "image_sha256": "ca5ab2f6ec93fceaaa2f3dd04302839b06a83f5b4d2994d80e66ecdfcb33fc29",
+    "firmware_begin_seconds": 6.786015124991536,
+    "firmware_end_seconds": 4.707039541972335,
+    "transfer_seconds": 125.05753962497693,
+    "post_boot_seconds": 60.110126374987885,
+    "boot_notice_observed": true,
+    "post_ota_app_version_lines": [
+      "I (651) app_init: App version:      0.4.2",
+      "I (867) app_init: App version:      0.4.1"
+    ]
+  },
+  "rollback_error_code": 3586,
+  "rollback_reset_observed": "Task watchdog IDLE0; this case does not prove30s boot-guard expiry",
+  "rollback_journal": {
+    "entries": [
+      {
+        "sequence": 3,
+        "state": 2,
+        "crc_valid": true,
+        "eligible": true,
+        "slot": 0
+      },
+      {
+        "sequence": 4,
+        "state": 4,
+        "crc_valid": true,
+        "eligible": false,
+        "slot": 1
+      }
+    ],
+    "selected": {
+      "sequence": 3,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 0
+    },
+    "normal_sdk_reset_after_diagnostic": true
+  },
+  "production_restoration": {
+    "name": "restore-production",
+    "functional_no_debug_session": true,
+    "completed": true,
+    "expected_before": "0.4.1",
+    "expected_after": "0.0.0",
+    "image_bytes": 1439744,
+    "image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+    "firmware_begin_seconds": 18.062064083002042,
+    "firmware_end_seconds": 27.546238792012446,
+    "transfer_seconds": 652.0894301249646,
+    "post_boot_seconds": 60.11765258398373,
+    "boot_notice_observed": true,
+    "post_ota_app_version_lines": [
+      "I (869) app_init: App version:      69c257b-dirty"
+    ]
+  },
+  "final_state": {
+    "completed": true,
+    "seconds": 60.27646695898147,
+    "selected_entry": {
+      "sequence": 4,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 1
+    },
+    "journal_entries": [
+      {
+        "sequence": 3,
+        "state": 2,
+        "crc_valid": true,
+        "eligible": true,
+        "slot": 0
+      },
+      {
+        "sequence": 4,
+        "state": 2,
+        "crc_valid": true,
+        "eligible": true,
+        "slot": 1
+      }
+    ],
+    "info": {
+      "unique_id": "30962499163460",
+      "hardware": "backbone",
+      "firmware_version": "0.0.0",
+      "isa_major": 1,
+      "api_level": 1,
+      "max_package_bytes": 131072,
+      "max_protothreads": 32,
+      "max_topics": 192,
+      "protocol_version": 1,
+      "optional_hardware_known": true
+    },
+    "features": {
+      "known": true,
+      "matrix_connections": false,
+      "buffered_reference": false
+    },
+    "initial_black_box": {
+      "generation": 515,
+      "boot_count": 588,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": -1,
+      "isolation_confirmed": false,
+      "cleanup_error": 0,
+      "total_records": 66,
+      "data_sha256": "1e6a8eeecf82167b45444ec6dddd788f5584a21302624d92966e8fd460e2ab14"
+    },
+    "flashed_image_sha256_verified": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c"
+  },
+  "cpu_diagnostic_report": "tools/CPU_ATTRIBUTION_2026-12-17.md",
+  "runtime_source_sha256": {
+    "middleware/firmware_update/firmware_writer.c": "9cd1798522a7d348efb2bd221d634317db0d5f57d07fceadf0a0c812fdd86da0",
+    "middleware/firmware_update/firmware_writer.h": "de4a92e15c21086f4e066f4324d23c20f965365329aae630b1289f0ef6bfea34",
+    "platform/storage_core/finalize.inc": "7ef402fb46d2474256344badc42c973e480acbcd5017f065b2b7ce7b90d44c43",
+    "platform/esp32s3/hal_boot_finalize_esp32s3.c": "8efbaa67dfe18ee946234bfb756a1b3493785646248e42dd41e8b6925e77250d",
+    "platform/esp32s3/hal_storage_esp32s3.c": "833e71aadb9f567e9a03fad1befcb7c5ac36128399dabd172ad4aec1634b7436",
+    "app/entry/entry.c": "b2209367b74688aa388e8571911b0493023c746f3a406ec025435283277b1940",
+    "platform/esp32s3/main_esp32s3.c": "2677fb51fb72198e86b19b887f6ed0dd545bfacb6f359145aca7d2d773c5215b"
+  },
+  "archive_note": {
+    "before_negative_generation": 514,
+    "final_generation": 515,
+    "final_stable_during_check": true,
+    "recorded_reason": "watchdog",
+    "recorded_detail": -1,
+    "isolation_confirmed": false,
+    "attribution": "Consistent with intentionally provoked TaskWDT in negative startup; causal attribution is an inference from trace and logger behavior",
+    "electrical_isolation_proven": false
   }
 }

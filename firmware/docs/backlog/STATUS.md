@@ -4,7 +4,7 @@ Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
 Le specifiche e gli hash originali sono conservati nello snapshot del manuale;
 le annotazioni successive nel Vault non ne sostituiscono il testo.
 
-**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 1 riga fisica e 1 di CI superate; 51 fisiche e 1 di CI ancora aperte; 1 conflitto di requisito.
+**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 3 riga fisica e 1 di CI superate; 49 fisiche e 1 di CI ancora aperte; 1 conflitto di requisito.
 
 Ticket con accettazione integrale provata: **0**. Anche quando tutte le righe specifiche hanno prove software, valgono ancora
 i criteri comuni e le verifiche fisiche applicabili. Non leggere questa tabella
@@ -21,7 +21,7 @@ Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,
 
 Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).
 
-Rilettura HAL map approvata: software/CI, risorse e OTA sana con riavvio confermato superati; rollback e ripristino in corso. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). Nessuna nuova riga originale chiusa.
+Rilettura HAL map approvata: software/CI, risorse, OTA sana con riavvio confermato, rollback automatico e ripristino superati. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). FW-01/1 e FW-02/1 provate fisicamente;49 righe fisiche ancora aperte, nessun ticket intero dichiarato completo.
 
 ## Riepilogo
 
@@ -128,8 +128,8 @@ La prova USB HAL-08/1 è successiva alla campagna software: vedere
 | [CAN-04](#can-04) | Inoltrare i messaggi di Flow a un'altra scheda | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | [PWR-02](#pwr-02) | Dividere la corrente tra più schede | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | [CAN-05](#can-05) | Provare l'esempio temperatura su A, LED su B | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
-| [FW-01](#fw-01) | Ricevere il firmware via USB | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
-| [FW-02](#fw-02) | Confermare o tornare indietro al primo avvio | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| [FW-01](#fw-01) | Ricevere il firmware via USB | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
+| [FW-02](#fw-02) | Confermare o tornare indietro al primo avvio | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | [FW-03](#fw-03) | Aggiornare un'altra scheda dal master | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | [FW-04](#fw-04) | Aggiornarsi via CAN dalla scheda destinataria | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
 | [RAD-01](#rad-01) | Studiare la HAL radio | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -1277,7 +1277,7 @@ Ricevere il firmware via USB
 
 | Riga originale | Risultato registrato | Test o riferimento |
 |---:|---|---|
-| 1 | `pending_physical_new_version_execution` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_valid_image_commits_trial_and_restarts_after_reply_delay` |
+| 1 | `physical_OTA_new_version_pass` | [`tools/evidence/2026-12-17-fw-readback-mmap/manifest.json`](../../tools/evidence/2026-12-17-fw-readback-mmap/manifest.json) — `0.4.0→0.4.1 complete healthy image,2812ACK,End26.7811s<30s,new version/notice/60s and SDK VALID after warm reset` |
 | 2 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_rejects_wrong_hardware_and_oversize_without_erasing` |
 | 3 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/firmware_update/test_usb.c`](../../test/firmware_update/test_usb.c) — `test_disconnect_aborts_and_new_session_can_restart_transfer` |
 
@@ -1289,7 +1289,7 @@ Confermare o tornare indietro al primo avvio
 
 | Riga originale | Risultato registrato | Test o riferimento |
 |---:|---|---|
-| 1 | `pending_physical_failed_image_boot_and_rollback` | [`test/firmware_update/test_boot.c`](../../test/firmware_update/test_boot.c) — `test_stalled_trial_deadline_requests_restart_and_rollback_reports_failure` |
+| 1 | `physical_OTA_rollback_pass` | [`tools/evidence/2026-12-17-fw-readback-mmap/manifest.json`](../../tools/evidence/2026-12-17-fw-readback-mmap/manifest.json) — `0.4.2 stalled startup observed; TaskWDT reset; SDK automatically returned to0.4.1 and Flow FW_BOOT_FAILED0x0e02;60s stable` |
 
 ### FW-03
 
