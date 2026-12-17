@@ -1,5 +1,7 @@
 # DEC-COMPILER-OPT-20261217 — confronto approvato
 
+> **Controllo preliminare:** la choice SDK diretta elimina FREERTOS_TASK_FUNCTION_WRAPPER; esperimento fermato prima della build e del banco. Main resta invariato. La [revisioneR2](PROPOSED_COMPILER_OPTIMIZATION_R2.md) conserva questa protezione con un diverso meccanismo di build e richiede conferma per quel solo cambiamento.
+
 **Stato: confronto approvato dall’utente con «Approvo il confronto e la scelta qualificata».** Non richiedere nuovamente questa conferma. Nessuna configurazione o codice di produzione ancora modificati; gli esperimenti iniziano in copie isolate. La versione qualificata resta main71a75b3, completo343f6ff3. La conferma autorizza soltanto il perimetro e i gate seguenti; ogni altra modifica richiede un altro piano. Le approvazioni RMT/CPU240/USB30/priorità/worker/rilettura restano valide e non vanno richieste di nuovo.
 
 ## Problema e fonte della proposta
