@@ -29,6 +29,61 @@ def config_path(build):
     return build/'sdkconfig'
 
 
+
+def command_arguments(entry):
+    """Expand GCC response files before checking effective protection flags."""
+    initial = entry.get('arguments') or shlex.split(entry['command'], posix=os.name != 'nt')
+    directory = Path(entry['directory'])
+    def expand(arguments, active):
+        result = []
+        for argument in arguments:
+            if not argument.startswith('@'):
+                result.append(argument)
+                continue
+            path = Path(argument[1:])
+            if not path.is_absolute():
+                path = directory/path
+            path = path.resolve()
+            if path in active:
+                raise ValueError('Cyclic compiler response file')
+            result.extend(expand(shlex.split(path.read_text(), posix=os.name != 'nt'), active | {path}))
+        return result
+    return expand(initial, set())
+
+
+def same_empty_elf_stub(entry, arguments, build, source_root, baseline):
+    """The SDK executable's empty anchor has no -O flag even in the baseline.
+
+    This is not an SDK component exception: require the exact empty file,
+    target, baseline command and every expanded flag, with only roots mapped.
+    """
+    if baseline is None:
+        return False
+    source = build/'project_elf_src_esp32s3.c'
+    if Path(entry['file']).resolve() != source.resolve() or source.read_bytes() != b'':
+        return False
+    before_build = Path(baseline)
+    before_source = before_build/source.name
+    if before_source.read_bytes() != b'':
+        return False
+    commands = json.loads((before_build/'compile_commands.json').read_text())
+    matches = [item for item in commands if Path(item['file']).resolve() == before_source.resolve()]
+    if len(matches) != 1:
+        return False
+    cache = (before_build/'CMakeCache.txt').read_text()
+    home = re.search(r'^CMAKE_HOME_DIRECTORY:[^=]+=(.+)$', cache, re.M)
+    if not home:
+        return False
+    def normalized(args, build_root, src_root):
+        result = list(args)
+        for root, label in ((build_root, '<BUILD>'), (src_root, '<SOURCE>')):
+            for spelling in sorted({str(root), str(root.resolve())}, key=len, reverse=True):
+                result = [arg.replace(spelling, label) for arg in result]
+        return result
+    return normalized(arguments, build, source_root) == normalized(
+        command_arguments(matches[0]), before_build, Path(home[1]))
+
+
 def audit(build, baseline=None, require_elf=False, nm='xtensa-esp32s3-elf-nm'):
     build = Path(build)
     manifest = json.loads((build/'sbb-compiler-profile.json').read_text())
@@ -67,9 +122,9 @@ def audit(build, baseline=None, require_elf=False, nm='xtensa-esp32s3-elf-nm'):
     source_root = Path(home[1]).resolve()
     if not targets or manifest.get('sdk_optimization') != 'debug' or not manifest.get('sdk_task_wrapper'):
         raise ValueError('Invalid compiler scope/protection manifest')
-    project, sdk, assembly = [], [], []
+    project, sdk, assembly, empty_stubs = [], [], [], []
     for entry in json.loads((build/'compile_commands.json').read_text()):
-        args = entry.get('arguments') or shlex.split(entry['command'], posix=os.name != 'nt')
+        args = command_arguments(entry)
         output = entry.get('output')
         if not output:
             try:
@@ -92,6 +147,9 @@ def audit(build, baseline=None, require_elf=False, nm='xtensa-esp32s3-elf-nm'):
             if not opts or opts[-1] != expected:
                 raise ValueError('Project optimization is not effective: '+entry['file'])
             project.append(record)
+        elif (target == 'backbone.elf' and not opts and
+              same_empty_elf_stub(entry, args, build, Path(home[1]), baseline)):
+            empty_stubs.append(record)
         else:
             if opts != ['-Og']:
                 raise ValueError('SDK/assembly optimization changed from baseline Debug: '+entry['file'])
@@ -111,6 +169,7 @@ def audit(build, baseline=None, require_elf=False, nm='xtensa-esp32s3-elf-nm'):
             'sdk_optimization': '-Og', 'sdk_config_matches_baseline': baseline is not None,
             'project_translation_units': len(project), 'sdk_translation_units': len(sdk),
             'project_assembly_units_unchanged': len(assembly),
+            'empty_sdk_elf_anchors_identical_to_baseline': len(empty_stubs),
             'sdk_task_wrapper_enabled': True, 'assertion_level': 2,
             'wrapper_symbol_verified': wrapper_verified, 'physical_acceptance_proven': False}
 

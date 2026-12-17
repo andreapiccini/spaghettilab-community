@@ -161,6 +161,67 @@ sbb_apply_firmware_optimization()
         with self.assertRaisesRegex(ValueError, 'scope includes an external source'):
             audit(self.build)
 
+    def add_empty_anchor(self):
+        self.check_mode('size', '-Os')
+        source = self.build/'project_elf_src_esp32s3.c'
+        source.write_bytes(b'')
+        path = self.build/'compile_commands.json'
+        entries = json.loads(path.read_text())
+        sdk = next(x for x in entries if Path(x['file']).name == 'sdk.c')
+        arguments = shlex.split(sdk['command'])
+        arguments = [x for x in arguments if x != '-Og']
+        arguments[arguments.index('-o')+1] = 'CMakeFiles/backbone.elf.dir/project_elf_src_esp32s3.c.obj'
+        arguments[-1] = str(source)
+        entries.append({'file': str(source), 'directory': str(self.build), 'arguments': arguments})
+        path.write_text(json.dumps(entries))
+        baseline = self.base/'baseline'
+        baseline.mkdir()
+        for name in ('sdkconfig', 'CMakeCache.txt', 'compile_commands.json'):
+            (baseline/name).write_text((self.build/name).read_text().replace(str(self.build), str(baseline)))
+        (baseline/source.name).write_bytes(b'')
+        return baseline
+
+    def test_exact_empty_sdk_anchor_preserves_baseline(self):
+        baseline = self.add_empty_anchor()
+        result = audit(self.build, baseline)
+        self.assertEqual(result['empty_sdk_elf_anchors_identical_to_baseline'], 1)
+
+    def test_empty_anchor_requires_baseline(self):
+        self.add_empty_anchor()
+        with self.assertRaisesRegex(ValueError, 'SDK/assembly optimization changed'):
+            audit(self.build)
+
+    def test_anchor_must_remain_empty(self):
+        baseline = self.add_empty_anchor()
+        (self.build/'project_elf_src_esp32s3.c').write_text('int injected;')
+        with self.assertRaisesRegex(ValueError, 'SDK/assembly optimization changed'):
+            audit(self.build, baseline)
+
+    def test_anchor_flag_difference_is_rejected(self):
+        baseline = self.add_empty_anchor()
+        path = self.build/'compile_commands.json'
+        entries = json.loads(path.read_text())
+        entries[-1]['arguments'].append('-fno-stack-protector')
+        path.write_text(json.dumps(entries))
+        with self.assertRaisesRegex(ValueError, 'SDK/assembly optimization changed'):
+            audit(self.build, baseline)
+
+    def test_response_file_flag_leak_is_detected(self):
+        self.check_mode('size', '-Os')
+        response = self.build/'injected.rsp'
+        response.write_text('-O2')
+        self.damage_command('sdk.c', ' @"'+str(response)+'"')
+        with self.assertRaisesRegex(ValueError, 'SDK/assembly optimization changed'):
+            audit(self.build)
+
+    def test_cyclic_response_file_is_rejected(self):
+        self.check_mode('size', '-Os')
+        response = self.build/'cyclic.rsp'
+        response.write_text('@"'+str(response)+'"')
+        self.damage_command('sdk.c', ' @"'+str(response)+'"')
+        with self.assertRaisesRegex(ValueError, 'Cyclic compiler response'):
+            audit(self.build)
+
     def reject(self, mode, setting, diagnostic):
         p = self.configure(mode, setting)
         self.assertNotEqual(p.returncode, 0)
