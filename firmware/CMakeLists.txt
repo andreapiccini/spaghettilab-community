@@ -85,6 +85,8 @@ if(SBB_TARGET STREQUAL "board")
       ${CMAKE_CURRENT_LIST_DIR}/platform/${SBB_MICRO})
   include($ENV{IDF_PATH}/tools/cmake/project.cmake)
   project(backbone)
+  include(${CMAKE_CURRENT_LIST_DIR}/cmake/firmware_optimization.cmake)
+  sbb_apply_firmware_optimization()
   # HAL-03: every HAL family (header only) is implemented by the platform
   # component; without this the linker does not find the HAL functions.
   file(GLOB _hal_dirs LIST_DIRECTORIES true "${CMAKE_CURRENT_LIST_DIR}/hal/*")

@@ -1,6 +1,6 @@
 # DEC-COMPILER-OPT-20261217-R2 — protezioni SDK conservate
 
-**Stato: revisione da confermare prima delle modifiche alla build.** L’utente ha già approvato il confronto Performance/Size e la scelta qualificata del piano iniziale. La sua attuazione diretta è stata scartata al confronto delle configurazioni, prima di compilare un’applicazione o scrivere la scheda. Main71a75b3 resta qualificato, la sua CI50163718953 è success. Nessun valore di produzione è cambiato.
+**Stato: revisione approvata dall’utente con «Approvo la revisione R2».** Non richiedere nuovamente questa conferma; iniziano soltanto le modifiche di build e le prove descritte. L’utente ha già approvato il confronto Performance/Size e la scelta qualificata del piano iniziale. La sua attuazione diretta è stata scartata al confronto delle configurazioni, prima di compilare un’applicazione o scrivere la scheda. Main71a75b3 resta qualificato, la sua CI50163718953 è success. Nessun valore di produzione è cambiato.
 
 ## Vincolo emerso e modifica del piano
 
@@ -28,6 +28,12 @@ Ogni candidato sulla scheda deve mantenere fallback sano,trial OTA e limiti orig
 
 La selezione resta quella approvata: beneficio misurato e nessuna regressione; a parità entro1 punto percentuale preferire più margine di memoria/flash e finalizzazione. Nessun beneficio significa conservare main71a75b3. Se5% non è raggiunto il criterio resta aperto,anche in presenza di un miglioramento; nessun ticket viene chiuso per deduzione. CI,manifest e ripresa devono descrivere il codice realmente provato.
 
-## Conferma aggiuntiva richiesta
+## Conferma aggiuntiva ricevuta
 
-Autorizzare **soltanto il diverso meccanismo CMake limitato ai componenti del progetto**, mantenendo l’SDK interamente alla configurazione protetta della baseline e il resto del confronto già approvato. È una variazione del contratto di build rispetto alla sola choice SDK iniziale: per la regola dell’utente va segnalata e confermata prima del codice. Non è richiesta nuovamente l’approvazione dei limiti e delle prove rimasti uguali.
+L’utente ha autorizzato **soltanto il diverso meccanismo CMake limitato ai componenti del progetto**, mantenendo l’SDK interamente alla configurazione protetta della baseline e il resto del confronto già approvato. È una variazione del contratto di build rispetto alla sola choice SDK iniziale: per la regola dell’utente è stata segnalata e confermata prima del codice. Non è richiesta nuovamente l’approvazione dei limiti e delle prove rimasti uguali.
+
+## Implementazione e verifiche in corso
+
+L’helper CMake e il controllo `tools/check_compiler_profile.py` mantengono `sdk-default` come default finché nessun candidato supera i gate. Il controllo verifica configurazione SDK completa rispetto alla baseline, elenco dei componenti ammessi, opzione effettiva dei comandi C/C++ e assembly, assenza di flag che indeboliscono i controlli e simbolo del wrapper nell’ELF. `tools/test_compiler_profile.py` supera14 casi, inclusi tentativi di propagazione all’SDK, ordine delle opzioni errato, disabilitazione delle assertion e sorgenti esterni mascherati.
+
+Le suite host usano esplicitamente Command Line Tools21 e MacOSX26.5.sdk, come la baseline già qualificata. Una prima esecuzione con Xcode17 è fallita nel runtime AddressSanitizer prima di `main`: la riproduzione minima, priva di codice firmware, non parte con quel runtime e parte con CLT21 mantenendo ASan/UBSan attivi. Tentativi e log restano conservati. Nessun candidato R2 è ancora qualificato o installato sulla scheda; main resta71a75b3.
