@@ -38,3 +38,13 @@ Aggiunti quattro test: i casi Stop/Delete falliscono sul vecchio client; sono ve
 Scheda riconsegnata con firmware343 invariato, programma eliminato, modalitàIdle1, righe libere. ExitSafe è stato confermato per questa prova: lo stato inizialeSafe4 non viene riprodotto provocando un guasto. Backup e log grezzi privati conservati; non sovrascrivere i due tentativi.
 
 Prossimo controllo indipendente: acquisire il contatore con il recorder interno e confrontarlo con lo stream Flow per distinguere esecuzione e consegna, senza introdurre nuove API o cambiare soglie. T05/T06/T08 sono ancora parziali; le restanti funzioni e prove fisiche del [piano](COLLAUDO_FUNZIONI.md) restano da qualificare. L'ottimizzazione CPU dei descrittori remoti attende il piano architetturale confermato; questo test non lo approva.
+
+## Terzo tentativo: confronto con recorder interno
+
+Stessa immagine343 e stesso pacchetto, senza modifiche firmware. Avviato il recorder esistente sul topic256 per10secondi e scaricati100record da12byte; contatore66..165 consecutivo, nessun valore intermedio mancante. Solo36di questi100valori compaiono nello stream Flow osservato; per i36in comune, valore e timestamp coincidono esattamente. Le ulteriori osservazioni Flow prima/dopo la finestra non sono confrontate come se avessero la stessa durata. [Traccia e aggregati](evidence/2026-12-18-program-usb/recorder-attempt3.json).
+
+Questo distingue due aspetti: in questa finestra la VM ha pubblicato tutti i100incrementi, mentre Flow non li ha consegnati tutti al client osservatore. Il contratto VALUE del bus conserva l'ultimo valore cambiato, quindi può coalescere pubblicazioni se il lettore non le preleva in tempo; questi dati non localizzano ancora il punto preciso di ritardo/perdita. Non modificare la politica VALUE o le code per forzare un risultato.
+
+Il recorder misura uno scostamento relativo alla prima pubblicazione da-544 a+2037µs rispetto a100ms per incremento: la precisione±1ms non è dimostrata e resta da confrontare con il riferimento PC completo. Non basta il conteggio corretto per dichiarare superata VM-07/2. Anche LOG-04 resta parziale: provati10s/un segnale, non la prova originale60s/più segnali/wrap/leak. Recorder e programma fermati; Delete confermato, statoEMPTY/Idle1, righe libere e archivio515 invariato.
+
+Prossima diagnosi utile: distinguere la saturazione causata dal contesto VM infinito dai costi dei servizi di sistema, ripetendo il confronto con un solo contatore temporizzato. È una fixture diversa e va registrata separatamente; non sostituisce la prova originale con competizione. L'ottimizzazione CPU proposta continua ad attendere conferma esplicita.
