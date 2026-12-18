@@ -1,0 +1,30 @@
+{
+  "scope": "Initial healthy OTA and exact physical readback of copy-guard trial; candidate CPU and complete functional qualification still pending",
+  "source_commit": "7b4385abfe897809f559ce2416a30a53ed4846e0",
+  "private_version": "0.8.0",
+  "image_sha256": "c2c0555ee57cbc79183380ad6bc8409f4c2b97331518480d3656d934534a77f2",
+  "image_bytes": 1439792,
+  "transfer_seconds": 626.872862958,
+  "FirmwareBegin_seconds": 38.9513070830144,
+  "FirmwareEnd_seconds": 25.73546645900933,
+  "chunk_ACKs": 2813,
+  "same_USB_handle_preserved_during_trial_boot": true,
+  "post_boot_seconds": 60.10858195804758,
+  "boot_notice_observed": true,
+  "watchdog_text_observed_during_healthy_boot": false,
+  "archive_generation_before": 515,
+  "archive_generation_after": 515,
+  "physical_image_readback": {
+    "sha256": "c2c0555ee57cbc79183380ad6bc8409f4c2b97331518480d3656d934534a77f2",
+    "slot": 0,
+    "sequence": 9,
+    "sdk_valid": true,
+    "normal_sdk_reset_after_read": true
+  },
+  "no_user_program": true,
+  "all_observed_modes_Idle1": true,
+  "all_observed_rows_free": true,
+  "full_firmware_qualification_proven": false,
+  "CPU_benefit_proven": false,
+  "private_raw_data_published": false
+}

@@ -31,3 +31,11 @@ Candidato privato board0.8.0,1439792byte,SHA256c2c0555ee57cbc79183380ad6bc8409f4
 Nuovo riferimento fisico con baseline343/0.0.0 in Idle1, programma vuoto, righe libere, nessuna matrice/peerCAN/radio:600,277s e60,006s senzaFlow,301campioni, CPU media73,4950%, minimo68%, massimo74%, mediana/p9574%. Segmento continuo superato, nessuna riconnessione automatica, archivio515 invariato. Il criterio sotto5% resta non superato. Non sovrapporre questi numeri al precedente confronto Safe4 o ai contatori per core del candidato0.6.0.
 
 [Manifest dei gate e del riferimento](evidence/2026-12-18-empty-slot-copy/pre-trial-gates.json). Il confronto della0.8.0 sulla scheda è stato avviato dopo questi gate; esito, beneficio CPU, risorse dinamiche e qualificazione restano da documentare. Nessuna adozione su main. La diversa proposta a maschere resta in attesa di conferma; non implementarla per deduzione.
+
+## Primo avvio fisico della candidata
+
+OTA iniziale0.0.0→0.8.0 completata senza debugger:2813ACK,Begin38,951s/limite60s,End25,735s/limite30s, trasferimento totale626,873s. Mantenuta la stessa connessione USB attraverso il boot; osservata la notifica positiva e60,109s inIdle1, programma vuoto, righe libere e archivio515 invariato. Nessun testo watchdog nel preambolo di questo avvio. Non equivale alla correzione o spiegazione del distinto errore osservato sulla0.7.0/SDKSize.
+
+Journal SDK letto:slot0/seq9/VALID, fallbackslot1/seq8/VALID. Immagine selezionata riletta dalla flash eSHA256identico al payloadc2c0555e. Eseguito normale reset SDK dopo la lettura; quindi avviato il confronto continuo della candidata con lo stessoIdle1, sottoscrizioni e programma vuoto del riferimento. [Manifest dell'avvio e readback](evidence/2026-12-18-empty-slot-copy/initial-healthy-ota.json).
+
+La misura candidata600s+60s senzaFlow è ancora in corso al momento di questa nota. Non estrapolare i primi campioni né chiamareSDKVALID «qualificazione completa». CPU per core, RAM/stack e prova contatore/recorder rimangono passi successivi distinti. Nessun criterio originale o intero ticket chiuso; nessuna adozione su main.
