@@ -1,0 +1,178 @@
+{
+  "scope": "Failed bounded physical recorder stress; no ring/cursor qualification",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "package_sha256": "d1cb5727b5d22c8bf75332fe03e79c9adb706c9c02ae62a8ee36f06b69814094",
+  "test_completed": false,
+  "error": "TimeoutError('read_black_box: no reply; board state must be checked before retrying')",
+  "cleanup_error": "TimeoutError('status: no reply; board state must be checked before retrying')",
+  "progress": [
+    {
+      "seconds": 0.12751916603883728,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 2.8736956249922514,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 5.447381125006359,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 8.12441937503172,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 10.929824249993544,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 13.573291875014547,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 16.28432974999305,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 19.012736957985908,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 21.58698825002648,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 293
+      }
+    },
+    {
+      "seconds": 25.340908083016984,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 95.0,
+        "slowest_turn_us": 2504
+      }
+    }
+  ],
+  "recovery": {
+    "completed": true,
+    "reset_lines": [
+      "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)",
+      "I (857) app_init: App version:      69c257b-dirty"
+    ],
+    "before_status": {
+      "program_state": 4,
+      "board_mode": 2,
+      "running": [
+        0
+      ],
+      "cpu_load": 80.0,
+      "slowest_turn_us": 300
+    },
+    "stop_completed": true,
+    "delete_completed": true,
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 81.0,
+      "slowest_turn_us": 0
+    },
+    "black_box": {
+      "generation": 515,
+      "boot_count": 588,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": -1,
+      "isolation_confirmed": false,
+      "cleanup_error": 0,
+      "total_records": 66,
+      "data_sha256": "1e6a8eeecf82167b45444ec6dddd788f5584a21302624d92966e8fd460e2ab14"
+    }
+  },
+  "rows_free_after_recovery": true,
+  "source_evidence_sha256": {
+    "physical-ring-1.json": "ee011874d81367618fa18544a8990dff8e325b874f83456873e571f739dde5ce",
+    "recovery-1.json": "cef85915b50748466f93ad579d706eceb2a14c61a8fbcf767cc41e257dd4a5ba",
+    "ring_counter.sbp": "d1cb5727b5d22c8bf75332fe03e79c9adb706c9c02ae62a8ee36f06b69814094"
+  },
+  "limits": [
+    "USB reopening caused USB_UART_CHIP_RESET; recovery is not proof of uninterrupted operation",
+    "Unchanged archived generation 515 is not proof that no transient fault occurred",
+    "No full trace downloaded; wrap, cursors and reuse remain untested",
+    "No CPU per-core attribution from aggregate Status samples"
+  ]
+}

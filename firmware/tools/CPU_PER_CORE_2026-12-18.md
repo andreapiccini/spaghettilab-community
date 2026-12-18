@@ -56,3 +56,21 @@ Non dedurre le percentuali per core dalla sola media. Non ridurre frequenze, pro
 ## Confronto successivo della candidata0.8.0
 
 La variante locale delle copie vuote non ha dimostrato beneficio:73,4950% sulla baseline contro74,0399% sulla candidata, stessoIdle1/programma vuoto/600s+60s. Non adottata. Diagnosi separata sulla0.8.0:core0circa99,03%,core1circa45,36%; non sono nuovi valori percore della baseline. Snapshot interno23531B liberi, inclusoRTC7788B; PSRAM105412B. Blocco massimo e qualificazione di tutti i carichi restano aperti. [Risultati completi, limiti e stato del ripristino](CPU_EMPTY_SLOT_COPY_2026-12-18.md). I dati delle0.6.0/0.7.0 rimangono storici e distinti.
+
+## Bilancio verificato nel codice: prossima misura sul core 0
+
+Analisi del 18 dicembre; nessuna modifica al firmware, alle frequenze o alle protezioni.
+Il bilancio architetturale di 250 µs per le letture INA226 e 200 µs per altro I²C descrive il ciclo, non una quota CPU autorizzata. I 20 µs per le soglie, se eseguite una sola volta ogni millisecondo, corrispondono al 2% di un core. Il 31,89% del task Safety include altri percorsi e più risvegli: non è una misura del solo confronto delle soglie.
+
+Percorso verificato sui sorgenti:
+
+- `app/entry/contexts.c`, `round_safety`: dopo ogni elemento ricevuto dalla coda invoca i completamenti Safety/Power, `power_round` e l'intero `safety_supervisor_round`. Non filtra qui il giro completo per il solo timer.
+- `middleware/power/power.c`: ciclo nominale 1000 µs, due registri INA226 separati, lettura della corrente concatenata alla conclusione della tensione; ogni trasferimento restituisce una completion. Freschezza massima 3000 µs. `power_on_completion` richiama già `power_round`; il successivo richiamo dal contesto trova normalmente la richiesta pending o il ciclo non ancora dovuto. Non è prova di un secondo trasferimento duplicato.
+- `middleware/safety_supervisor/safety_supervisor.c`, `safety_round`: legge alimentazione e misura, acquisisce lock, valuta soglie e allarmi, pubblica eventuali cambiamenti e gestisce richieste. Questi passaggi avvengono anche quando una completion non produce ancora una nuova coppia V/I. Le valutazioni ripetute non fanno avanzare artificialmente il filtro di sovracorrente, che usa il timestamp del campione.
+- `platform/esp32s3/hal_bus_esp32s3.c`: il chiamante accoda la richiesta; un worker distinto esegue il driver bloccante. Tempo trascorso sul bus e tempo CPU del worker devono essere misurati separatamente.
+
+Non dedurre automaticamente 3000 giri/s dalla somma timer più due letture: accodamenti, errori, durata delle transazioni e pianificazione possono cambiare il numero. La prossima diagnosi deve distinguere numero e costo dei risvegli timer/completion, campioni nuovi/ripetuti e costo dei sottopercorsi Safety, con immagine/ELF esatti e overhead dichiarato. Una conta diagnostica non dimostra da sola il rispetto delle deadline.
+
+Non saltare controlli su campione ripetuto e non raggruppare registri, cambiare driver, core, priorità o periodi senza un piano approvato. Le misure attuali giustificano la priorità di indagine, non ancora una modifica specifica né un nuovo limite CPU accettabile. Restano invariati il requisito aggregato originale sotto il 5% e i criteri fisici aperti.
+
+Il [tentativo recorder ad alta frequenza](RECORDER_RING_FAILURE_2026-12-18.md) ha perso la comunicazione sotto carico ed è fallito; scheda recuperata con Stop/Delete dopo reset USB. Il picco aggregato osservato non fornisce nuove percentuali per core.
