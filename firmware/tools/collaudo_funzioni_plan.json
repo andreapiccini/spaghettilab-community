@@ -396,7 +396,7 @@
         "ACCEPTANCE_DEBUG.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: Pause/StoppedAt con fence/snapshot paginato/Resume e rifiuto snapshot in esecuzione osservati; restano breakpoint, Step, watch e altri percorsi."
+      "status": "PARZIALE: Pause, breakpoint semplice, Step LOAD_L0, snapshot paginato, Resume e rifiuto snapshot in esecuzione osservati; restano condizioni/conteggi/limiti breakpoint, Step sulle attese, watch e altri percorsi."
     },
     {
       "id": "T19",

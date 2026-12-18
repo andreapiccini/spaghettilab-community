@@ -314,7 +314,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T18 — Debug del programma
 
-**Stato:** PARZIALE: Pause/StoppedAt con fence/snapshot paginato/Resume e rifiuto snapshot in esecuzione osservati; restano breakpoint, Step, watch e altri percorsi. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** DBG-01, DBG-02, DBG-03, DBG-04, DBG-05.
+**Stato:** PARZIALE: Pause, breakpoint semplice, Step LOAD_L0, snapshot paginato, Resume e rifiuto snapshot in esecuzione osservati; restano condizioni/conteggi/limiti breakpoint, Step sulle attese, watch e altri percorsi. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** DBG-01, DBG-02, DBG-03, DBG-04, DBG-05.
 
 **Occorrente:** Sola USB, programma deterministico senza carichi elettrici.
 

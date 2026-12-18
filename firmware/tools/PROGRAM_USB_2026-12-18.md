@@ -62,3 +62,9 @@ Tentativo7 usa il percorso previsto Pause→StoppedAt con fence→snapshot conge
 Pause, snapshot paginato e Resume sono osservati sulla scheda ma non qualificano tutte le funzioni DBG. Recorder/programma arrestati, pacchetto eliminato, modalitàIdle1/programma vuoto/righe libere e archivio515 invariato dopo ogni tentativo. Il firmware MCU rimane343.
 
 La [fixture del singolo contatore](evidence/2026-12-18-program-usb/counter_only.sbs) è conservata con le prove: assemblarla con lo strumento del repository e verificare lo SHA del pacchetto contro il verbale prima dell'uso. Non attiva risorse fisiche. Per la fixture originale con competizione usare sempre `test/programs/loop_and_counter.sbs` integro. Questa aggiunta di prova non modifica la produzione o i criteri del backlog.
+
+## Breakpoint e singolo passo sulla scheda
+
+Con la stessa fixture del singolo contatore e firmware343, prova completata:Pause con fence/notifica, breakpoint semplice alPC5, ripresa fino al breakpoint(StoppedAt sequenza2), snapshot congelato, Step di una sola istruzioneLOAD_L0 e nuovoStoppedAt sequenza3 alPC7. Locali invariate e stack passato da[]a[53], coerente con quella singola istruzione. Rimosso breakpoint, ripreso il contatore e osservato nuovo progresso; poi Stop/Delete e verificaEMPTY/Idle1/righe libere/archivio515 invariato. [Prova puntuale](evidence/2026-12-18-program-usb/debug-attempt1.json).
+
+È una prova positiva del percorso di base DBG sulla MCU; non copre ancora condizioni/conteggi/limiti dei breakpoint,Step sulle attese, watchpoint o la continuità di un secondo protothread mentre il primo è fermo. Nessun criterio originale intero chiuso per deduzione. Non è stato usato un debugger hardware né modificato il firmware per questa prova.

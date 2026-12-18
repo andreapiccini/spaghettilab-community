@@ -1,0 +1,104 @@
+{
+  "scope": "Physical USB breakpoint, frozen snapshots, one-instruction Step and Resume; partial T18, not whole debug/VM acceptance",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "package_sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+  "completed": true,
+  "passed": true,
+  "initial_pause": {
+    "protothread": 0,
+    "position": 36,
+    "reason": 2,
+    "sequence": 1
+  },
+  "breakpoint_id": 0,
+  "breakpoint_stop": {
+    "protothread": 0,
+    "position": 5,
+    "reason": 0,
+    "sequence": 2
+  },
+  "step_stop": {
+    "protothread": 0,
+    "position": 7,
+    "reason": 1,
+    "sequence": 3
+  },
+  "breakpoint_removed": true,
+  "resumed_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 691
+  },
+  "stop_status": {
+    "program_state": 5,
+    "board_mode": 3,
+    "running": [],
+    "cpu_load": 76.0,
+    "slowest_turn_us": 691
+  },
+  "cleanup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 80.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true,
+  "before_step": {
+    "snapshot": 1,
+    "position": 5,
+    "state": 0,
+    "debug_flags": 1,
+    "stack": [],
+    "locals": [
+      53,
+      8572696,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after_step": {
+    "snapshot": 2,
+    "position": 7,
+    "state": 0,
+    "debug_flags": 1,
+    "stack": [
+      53
+    ],
+    "locals": [
+      53,
+      8572696,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "whole_debug_qualification_proven": false
+}
