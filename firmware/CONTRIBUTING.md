@@ -20,7 +20,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 La baseline software è il commit `2b0065767f33ed7ba0e3af33976c1c7b99b44a56`.
 Le prove del 16 dicembre 2026 precedono quel commit e riguardano il sorgente
 registrato nei manifest; non sono esecuzioni di CI di quel commit. Restano
-49 righe fisiche (HAL-08/1, FW-01/1 e FW-02/1 superate successivamente), 1 di CI e 1 requisito PRG-01 contraddittorio.
+49 righe fisiche (HAL-08/1, FW-01/1 e FW-02/1 superate successivamente) e 1 requisito PRG-01 contraddittorio. Le 2 righe CI di FND-03 sono provate: la positiva comprende run verde e download/hash reali del binario; vedere il [rapporto aggiornato](tools/CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md).
 La prova negativa FND-03/1 è verificata; vedere il [report CI](tools/CI_VERIFICATION_2026-12-16.md). Tutti i flag di
 completamento integrale dei ticket rimangono falsi.
 

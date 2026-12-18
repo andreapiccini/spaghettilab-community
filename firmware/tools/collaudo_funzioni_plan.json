@@ -40,9 +40,10 @@
       "restore": "Nessuna riscrittura dello scheletro iniziale per riprodurre le vecchie fasi del progetto.",
       "references": [
         "ACCEPTANCE_FOUNDATION_HAL.md",
-        "FINAL_VERIFICATION.md"
+        "FINAL_VERIFICATION.md",
+        "CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: identità/immagine e FND-03/2 verificati; restano altri criteri della campagna"
     },
     {
       "id": "T01",
@@ -3489,5 +3490,15 @@
     "failure_reproduction": null,
     "notes": null
   },
-  "last_updated": "2026-12-18"
+  "last_updated": "2026-12-18",
+  "ci_download_followup_2026_12_18": {
+    "original_row": "FND-03/2",
+    "proven": true,
+    "source_commit": "d64ead1a28347f22a31601ba136f059d35807339",
+    "run_id": 50231936341,
+    "evidence": "evidence/2026-12-18-ci-download/qualified-summary.json",
+    "baseline_source_hashes_preserved": true,
+    "new_host_observer_registration_CI": "pending run50235451600",
+    "whole_tickets_proven": 0
+  }
 }

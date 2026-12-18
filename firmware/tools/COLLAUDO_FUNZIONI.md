@@ -62,13 +62,13 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T00 — Identità, immagine e infrastruttura
 
-**Stato:** DA ESEGUIRE. **Ticket:** FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, HAL-01, HAL-02, HAL-11, VM-00.
+**Stato:** PARZIALE: identità/immagine e FND-03/2 verificati; restano gli altri criteri della campagna. **Ticket:** FND-01, FND-02, FND-03, FND-04, FND-05, FND-06, HAL-01, HAL-02, HAL-11, VM-00.
 
 **Occorrente:** Repository, SDK5.5.4, binario completo e backup; non richiede carichi.
 
 **Procedura:** Registrare commit, tag, hash app/config, UID e partizioni; verificare corrispondenza tra immagine installata e dichiarata. Separare controlli strutturali/generazione/build/CI dalle prove sulla scheda.
 
-**Atteso:** Versione e hash identificabili; build riproducibile, interfacce e generati coerenti. CI verde non prova un binario scaricabile: FND-03/2 resta aperto finché il download non è verificato. Il criterio FND-05/3 cita letteralmente0.1.0: un tag diverso va registrato come differenza, non cambiato nel requisito.
+**Atteso:** Versione e hash identificabili; build riproducibile, interfacce e generati coerenti. CI verde non prova un binario scaricabile: FND-03/2 è ora provata sul run50231936341/d64ead1 con download e hash reali ([rapporto](CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md)); non dedurla dalla sola build. Il criterio FND-05/3 cita letteralmente0.1.0: un tag diverso va registrato come differenza, non cambiato nel requisito.
 
 **Ripristino:** Nessuna riscrittura dello scheletro iniziale per riprodurre le vecchie fasi del progetto.
 
@@ -430,8 +430,26 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 - **Persistenza/sicurezza:** T07/T22/T23, protezione dei dati e credenziali, stato HMAC/cifratura e assenza di chiavi in chiaro; nessuna modifica irreversibile eFuse/provisioning compresa automaticamente.
 - **Rete/radio:** T19/T21/T22/T23; i test PC non provano il mezzo fisico.
 - **Durata:** T17/T24, un’ora e60s sono tempo reale, non avanzamenti dell’orologio simulato.
-- **CI:** run main50163718953 success; i binari scaricabili FND-03/2 restano da provare.
+- **CI:** FND-03/2 provata sul run50231936341/d64ead1,153SIM/38POSIX/1demo/board verdi e download/hash/formato reali verificati; la CI successiva dei154gruppi include anche ResetFence e resta da concludere. Non attribuirle ancora il precedente esito. [Rapporto](CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md).
 - **PRG-01/2:** contraddizione70KB/64KiB codice/128KiB totali: chiedere decisione, conservando il requisito originale.
 - **Variante:** T25 richiede una scheda con matrice; la corretta assenza sulla scheda attuale è un esito distinto.
 
 Per le52righe fisiche originali con Dato/Quando/Atteso immutati usare [checklist originale](COLLAUDO_RIGHE_FISICHE.md). Lo storico precedente del piano, con checkpoint che si contraddicono se letti senza data, è conservato in [archivio](PHYSICAL_ACCEPTANCE_HISTORY_2026-12-17.md); non prevale su questa guida o sulle prove datate.
+
+
+## Stato operativo successivo,18 dicembre2026
+
+RecuperoUSB concluso:non serve il precedente distacco cavo. Baseline343,
+archivio516/Safety50ms conservato;600,320s+60,023s senza debugger superati,
+mediaCPUaggregata73,9203%,nessun nuovo guasto nella finestra. CPU<5% ancora
+non conforme e diagnosi senza halt proposta,non approvata. Vedere
+[prova ordinaria](POST_DEBUG_CONTINUITY_2026-12-18.md) e
+[piano CPU](../docs/architecture/PROPOSED_CPU_DIAGNOSTIC_COUNTERS.md).
+
+È in corso una provaT17 distinta:50000valori nominali100Hz per riempire il
+recorder e controllare cursori/riuso,senza risorse elettriche e senza modifiche
+firmware. Un solo clientUSB di banco; non aprire seconda sessione o debugger
+finché il controller non termina e il ripristino non è verificato. Il precedente
+stress1kHz resta fallito; questa prova funzionale non lo sostituisce e non è
+ancora dichiarata superata. Il rapporto finale aggiornerà soltanto gli esiti
+realmente verificati,senza chiudere l'intero LOG-04 o modificare criteri.

@@ -56,8 +56,10 @@ test locali. Gli hash di tools/final_verification.json restano riferiti alla
 campagna locale, non a binari ricompilati in CI con descrittori Git diversi.
 
 La CI non prova RF, cablaggio, accuratezza/tempi elettrici, avvio/rollback reale,
-heap/stack MCU o eFuse. Le52 righe fisiche, il conflitto PRG-01 e gli altri
-criteri aperti restano tali finché non esistono prove appropriate.
+heap/stack MCU o eFuse. Delle52 righe fisiche originali ne restano49 aperte;
+le3 provate, il conflitto PRG-01 e gli altri criteri sono tracciati nello
+[stato corrente](docs/backlog/STATUS.md). Non trasferire al binario CI le prove
+della diversa immagine fisica343.
 
 ## Checkpoint storico matrice opzionale — 16 dicembre 2026
 
