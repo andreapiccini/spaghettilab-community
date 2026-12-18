@@ -1,0 +1,44 @@
+{
+  "source_commit": "b48c5d996b3e52318960aade53056d039a3387d6",
+  "run_id": 50269038418,
+  "trigger": "workflow_dispatch",
+  "branch": "firmware/cpu-diagnostic-counters",
+  "conclusion": "success",
+  "diagnostic_flag": "OFF (default)",
+  "groups": {
+    "SIM": 156,
+    "POSIX": 38,
+    "demo": 1
+  },
+  "jobs": {
+    "sim": 155046375464,
+    "board": 155046376077
+  },
+  "job_log_sha256": {
+    "sim": "37b4b0159a1c0034920e0da2274fb480ccf1f98070803fb5f4e437c796dd2871",
+    "board": "38b1adefe5ffdca99bd5d02041057c2b853480c6d9cc708ae3de65d7f473f294"
+  },
+  "download_proof": {
+    "commit": "b48c5d996b3e52318960aade53056d039a3387d6",
+    "run_id": 50269038418,
+    "artifacts": [
+      {
+        "artifact_id": 17214428267,
+        "name": "firmware-image-audit",
+        "zip_sha256": "4ad8e1dbd70e44ce04d71f0c45f6726da18ef54ef60361b8f57a9895e0e1452d",
+        "file": "firmware-image-audit.json",
+        "bytes": 1165,
+        "sha256": "a8864ce4aecb263d075853c2b4a155693af747acb140baecf204e8fab9c935b0"
+      },
+      {
+        "artifact_id": 17213633413,
+        "name": "backbone.bin",
+        "zip_sha256": "f548c222942c4553417adc1632ff1d6d0b6a6dcc48028f4837cdfe9e104487c3",
+        "file": "backbone.bin",
+        "bytes": 1439744,
+        "sha256": "64c010f82c57f28bbdfdfc0ec391bbe4ccee9d9b4b242cd2655839689bd0ae74"
+      }
+    ]
+  },
+  "downloaded_image_flushed_to_board": false
+}

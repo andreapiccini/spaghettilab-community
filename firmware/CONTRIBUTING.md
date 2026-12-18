@@ -8,6 +8,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 
 | Documento | Uso |
 |---|---|
+| [Ripresa corrente](tools/RESUME_2026-12-18.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
 | [Architettura corrente](docs/architecture/README.md) | Strati, contesti, invarianti e mappa del codice |
 | [Registro di implementazione](docs/architecture/IMPLEMENTATION_NOTES.md) | Precisazioni, differenze e decisioni ancora da approvare |
 | [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |

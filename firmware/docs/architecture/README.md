@@ -7,6 +7,8 @@ manutenzione: non sostituisce le decisioni originali e non approva differenze
 storiche. Prima di cambiare l'architettura valgono [AGENTS.md](../../AGENTS.md)
 e la procedura di [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
+**Aggiornamento18dicembre:** [ripresa corrente](../../tools/RESUME_2026-12-18.md),[diagnosticaCPU misurata e respinta](../../tools/CPU_PROFILE_BOARD_2026-12-18.md). L’estensioneHAL della sonda è approvata solo per uso diagnostico;con flagOFF restituisce non supportato e non sostituisce le API operative. [R2](PROPOSED_CPU_DIAGNOSTIC_R2.md) ancora da approvare;nessuna modifica dei tempi o delle protezioni del prodotto.
+
 ## Fonti e precedenza
 
 - [Indice portabile del manuale](REFERENCE_INDEX.md): snapshot dei capitoli

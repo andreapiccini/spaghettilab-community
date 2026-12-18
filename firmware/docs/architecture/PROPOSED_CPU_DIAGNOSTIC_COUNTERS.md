@@ -1,6 +1,6 @@
 # DEC-CPU-DIAGNOSTIC-20261218 — misura senza halt dei core
 
-**APPROVATA il18 dicembre2026. Implementazione e verifiche in corso; nessuna qualifica hardware ancora attribuita alla variante.**
+**APPROVATA il18 dicembre2026. R1 implementata e verificata software nel ramo sperimentale; confronto fisico completato, osservatore respinto per aumentoCPU+1,279punti oltre il limite1punto.** [Rapporto](../../tools/CPU_PROFILE_BOARD_2026-12-18.md). Nessuna ottimizzazione CPU dichiarata. R1 ripristinoOTA scaduto aEnd30s;baseline343 recuperata con selezioneSDK e verificata,senza trasformare il recupero in successoOTA.
 Questa proposta è distinta dal piano SDK Idle-hook e dal piano remote-scan:
 non approva nessuno dei due e non ne richiede l'implementazione per la misura.
 

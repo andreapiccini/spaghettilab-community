@@ -212,3 +212,10 @@ Il18 dicembre2026,l’utente risponde «si procedi» alla spiegazione semplice d
 ### DEC-CPU-DIAGNOSTIC-20261218 — variante in verifica
 
 Flag OFF di default; estensione HAL di sola osservazione con backend SIM/ESP e stato indipendente dal carico aggregato. I contatori Safety/Power restano del proprietario, senza nuovi task/lock/heap. Catalogo F070..F077, decoder e test sotto tools/test; [guida dei record](../../tools/CPU_DIAGNOSTIC_COUNTERS.md). Test modulari ON/OFF e dodici casi decoder superati; regressioni complete, SDK, budget RAM e prova fisica ancora in corso. Nessuna ottimizzazione CPU dichiarata e nessun nuovo criterio originale qualificato.
+
+
+### Esito DEC-CPU-DIAGNOSTIC-20261218 — R1 respinta
+
+Codice sperimentale b48c5d9:156SIM/156sanitizzati/38nativi/38nativi sanitizzati e quattro profiliSDK OFF/ON superati,statica+112B. Confronto fisico600s+60s:73,8837%baseline contro75,1628%R1,+1,2791punti oltre il limite1punto. Contatori integri:core0≈99,784%,core1≈49,956%,Safety≈2519,602valutazioni/s,Power≈759,800coppie/s;nessun errorePower nel segmento attivo. Gli errori3/6 all’avvio restano tracciati separatamente. LaR1 non è qualificata come osservatore e non viene promossa a firmware operativo. [Rapporto](../../tools/CPU_PROFILE_BOARD_2026-12-18.md),[ripresa corrente](../../tools/RESUME_2026-12-18.md). RipristinoOTA fallito aEnd30,001s;baseline inattiva rilettaSHA343,poi selezionata con lo strumento ufficialeSDK. Controllo finale:slot1/seq14SDKVALID,SHA343,60,343s stabili,EMPTY/Idle1/righe isolate,archivio516. Nessuna prova di successoEndOTA attribuita al recuperoSDK.
+
+R2 di alleggerimento della sola sonda [proposta separatamente](PROPOSED_CPU_DIAGNOSTIC_R2.md),non approvata e non implementata. Non saltare controlliSafety,non modificare il filtro10ms e non usare l’approvazioneR1 come consenso aR2,SDKIdle-hook o remote-scan. I criteri originali rimangono invariati.

@@ -1,0 +1,121 @@
+{
+  "scope": "Measured empty-board comparison; diagnostic rejected by CPU-overhead guard; exact baseline recovered using official SDK after OTA End timeout",
+  "baseline_cpu": {
+    "min": 69.0,
+    "max": 74.0,
+    "mean": 73.88372093023256,
+    "median": 74.0,
+    "p95": 74.0,
+    "samples": 301
+  },
+  "diagnostic_cpu": {
+    "min": 75.0,
+    "max": 76.0,
+    "mean": 75.16279069767442,
+    "median": 75.0,
+    "p95": 76.0,
+    "samples": 301
+  },
+  "aggregate_cpu_delta_percentage_points": 1.279069767441868,
+  "observer_qualified": false,
+  "restoration_completed": true,
+  "active_profile_complete": true,
+  "profile_coverage": {
+    "0": {
+      "windows": 300,
+      "sum_elapsed_us": 600167848,
+      "timestamp_span_ms": 598167,
+      "maximum_window_us": 2001161
+    },
+    "1": {
+      "windows": 300,
+      "sum_elapsed_us": 600205329,
+      "timestamp_span_ms": 598205,
+      "maximum_window_us": 2001885
+    },
+    "2": {
+      "windows": 285,
+      "sum_elapsed_us": 599988715,
+      "timestamp_span_ms": 597885,
+      "maximum_window_us": 2150939
+    }
+  },
+  "active_power_errors": 0,
+  "pre_campaign_log_lost": 0,
+  "safety": {
+    "elapsed_us": 600167848,
+    "counts": {
+      "timers": 600168,
+      "power_completions": 912016,
+      "other_events": 0,
+      "timeouts": 0,
+      "loops": 1512184,
+      "safety_evaluations": 1512184
+    },
+    "per_second": {
+      "timers": 1000.000253262484,
+      "power_completions": 1519.6015631947014,
+      "other_events": 0.0,
+      "timeouts": 0.0,
+      "loops": 2519.6018164571856,
+      "safety_evaluations": 2519.6018164571856
+    }
+  },
+  "power": {
+    "elapsed_us": 600205329,
+    "pairs": 456036,
+    "errors": 0,
+    "pairs_per_second": 759.7999850481168,
+    "wall_mean_us": 1225.181551456464,
+    "wall_max_us": 2223
+  },
+  "cores": [
+    {
+      "core": 0,
+      "elapsed_us": 599988715,
+      "weighted_busy_percent": 99.78410593939255
+    },
+    {
+      "core": 1,
+      "elapsed_us": 599988715,
+      "weighted_busy_percent": 49.955669416215606
+    }
+  ],
+  "baseline_memory_worst_pool_percent": {
+    "min": 94.973564,
+    "max": 94.973564,
+    "mean": 94.973564,
+    "samples": 572
+  },
+  "diagnostic_memory_worst_pool_percent": {
+    "min": 94.973564,
+    "max": 94.973564,
+    "mean": 94.973564,
+    "samples": 575
+  },
+  "pre_campaign_power_error_windows": [
+    {
+      "sequence": 1,
+      "time_ms": 2179,
+      "errors": 3
+    }
+  ],
+  "evidence_sha256": {
+    "baseline-physical-3/physical-test.json": "4bb32a8c9abe09b37b8245a5f2430f7540fdcf904685d673d8644b5b81b39e2b",
+    "diagnostic-physical-1/physical-test.json": "a8c6b0ee5325089a0c3eab210309bc9242c0cc0f0f10d0f5c9a8697eefb4463e",
+    "diagnostic-physical-1/profile-records.bin": "4bb01c1882c435e33613bb3a35010854051815a094e1a87b3e0bdab82e265938",
+    "diagnostic-physical-1/profile-prelude-records.bin": "63a556299de197e5d6dded458237b84d196c212c8d7561d6bbde4ce504ce9da7"
+  },
+  "restoration_method": "official SDK switch of hash-verified existing baseline after OTA End timeout",
+  "restored_selected": {
+    "sequence": 14,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "restored_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "restored_seconds": 60.34267516597174,
+  "restore_ota_end_completed": false,
+  "restore_ota_end_seconds": 30.00116587500088
+}

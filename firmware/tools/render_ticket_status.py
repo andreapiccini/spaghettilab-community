@@ -111,6 +111,8 @@ def render(audit):
         '[Architettura](../architecture/README.md) · '
         '[Prove finali](../../tools/FINAL_VERIFICATION.md) · '
         '[Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)', '',
+        audit.get('cpu_profile_followup_2026_12_18', {}).get('status_note', 'Consultare la ripresa corrente per gli ultimi risultati.') + ' [RapportoCPU](../../tools/CPU_PROFILE_BOARD_2026-12-18.md) · [Ripresa corrente](../../tools/RESUME_2026-12-18.md).', '',
+        '## Cronologia delle verifiche precedenti', '',
         'Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata',
         'poi salvata localmente in `2b00657` e preparata per il repository community.',
         'Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).',

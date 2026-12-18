@@ -20098,5 +20098,29 @@
     "whole_tickets_proven": 0,
     "physical_original_rows_unchanged": true,
     "CPU_original_below5_still_unproven": true
+  },
+  "cpu_profile_followup_2026_12_18": {
+    "source_commit": "b48c5d996b3e52318960aade53056d039a3387d6",
+    "source_branch": "firmware/cpu-diagnostic-counters",
+    "report": "tools/CPU_PROFILE_BOARD_2026-12-18.md",
+    "observer_qualified": false,
+    "baseline_cpu_mean": 73.88372093023256,
+    "diagnostic_cpu_mean": 75.16279069767442,
+    "delta_percentage_points": 1.279069767441868,
+    "per_core_diagnostic_busy": [
+      99.78410593939255,
+      49.955669416215606
+    ],
+    "new_original_rows_closed": 0,
+    "all_functions_qualified": false,
+    "restore_verified": true,
+    "status_note": "R1 CPU senza halt: software superato e dati fisici integri,ma osservatore respinto per aumentoCPU+1,279punti;anche EndOTA di ripristino fallito. Baseline343 recuperata tramiteSDK e verificata,seq14/archivio516. R2 proposta,non approvata.",
+    "restore_method": "official SDK switch of hash-verified existing baseline after OTA End timeout",
+    "restore_journal_sequence": 14,
+    "restore_sdk_valid": true,
+    "restore_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+    "archive_generation": 516,
+    "restore_OTA_End_passed": false,
+    "report_sha256": "0fb49525707666011c44e642da3e846e7498357246b5710e621a93b37f190d4b"
   }
 }

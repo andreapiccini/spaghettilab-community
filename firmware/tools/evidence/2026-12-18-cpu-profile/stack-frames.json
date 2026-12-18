@@ -1,0 +1,56 @@
+{
+  "hal_system_esp32s3.c": {
+    "changed_frames": {
+      "hal_cpu_profile_window": {
+        "off": null,
+        "on": {
+          "bytes": 80,
+          "kind": "static"
+        }
+      },
+      "hal_cpu_profile_read": {
+        "off": {
+          "bytes": 32,
+          "kind": "static"
+        },
+        "on": {
+          "bytes": 48,
+          "kind": "static"
+        }
+      }
+    }
+  },
+  "contexts.c": {
+    "changed_frames": {
+      "safety_profile_report": {
+        "off": null,
+        "on": {
+          "bytes": 32,
+          "kind": "static"
+        }
+      }
+    }
+  },
+  "resources.c": {
+    "changed_frames": {
+      "cpu_profile_report": {
+        "off": null,
+        "on": {
+          "bytes": 64,
+          "kind": "static"
+        }
+      }
+    }
+  },
+  "power.c": {
+    "changed_frames": {
+      "power_profile_report": {
+        "off": null,
+        "on": {
+          "bytes": 32,
+          "kind": "static"
+        }
+      }
+    }
+  }
+}

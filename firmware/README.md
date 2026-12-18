@@ -1,5 +1,7 @@
 # Backbone firmware — Spaghetti LAB
 
+**Ripresa corrente18dicembre:** [istruzioni per l’agente](tools/RESUME_2026-12-18.md),[misure CPU per core e prove](tools/CPU_PROFILE_BOARD_2026-12-18.md). Diagnostica temporaneaR1 respinta per carico aggiuntivo;core0≈99,8%,core1≈50% nella R1 senza programma. Nessuna ottimizzazione CPU o qualifica di tutte le funzioni dichiarata. Le note operative precedenti sotto sono cronologia.
+
 **Collaudo delle funzioni:** [stato e prove da fare](tools/COLLAUDO_FUNZIONI.md), [copertura106ticket/256criteri](tools/COLLAUDO_COPERTURA.md), [verbale per agenti](tools/collaudo_funzioni_plan.json). Non è ancora dimostrato che tutte le funzioni funzionino sulla scheda: CPU idle68–74% contro requisito<5%, RAM sotto carico e molte prove funzionali/elettriche ancora aperte. La documentazione distingue ciò che è provato da ciò che richiede strumenti o una seconda scheda.
 
 **Stato corrente del17 dicembre2026:** [rilettura flash e prove OTA](tools/FW_READBACK_MMAP_2026-12-17.md), [ripresa](tools/RESUME_2026-12-17.md), [guida al banco OTA](tools/OTA_BOARD_GUIDE.md). Piano di rilettura approvato: software/CI,600s USB, risorse e OTA sana senza debugger con conferma al riavvio superati. Rollback automatico/FW_BOOT_FAILED, ripristino completo e controllo finale superati;3 righe fisiche provate e49 aperte. Promozione e CI del nuovo commit sono tracciate nella nota di ripresa. Le sezioni sotto sono checkpoint storici.

@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "method": "official SDK switch of hash-verified existing baseline after OTA End timeout",
+  "board_mac": "1c:29:04:c3:95:44",
+  "selected": {
+    "sequence": 14,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "seconds": 60.34267516597174,
+  "archive_generation": 516,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 74.0,
+    "slowest_turn_us": 0
+  },
+  "rows_free_and_isolated": true,
+  "journal_byte_changes": {
+    "changed_offsets": [
+      4096,
+      4124,
+      4125,
+      4126,
+      4127
+    ],
+    "only_next_sequence_and_crc_changed": true
+  },
+  "original_restore_OTA_completed": false,
+  "original_OTA_error": "TimeoutError('firmware_end: no reply; board state must be checked before retrying')",
+  "verification_sha256": "f8b58afcc96ded2e1dd9a002e7984cb4fedee4f54503b73ab263a608b6362d88"
+}

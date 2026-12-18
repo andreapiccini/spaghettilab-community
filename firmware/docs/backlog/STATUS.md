@@ -12,6 +12,10 @@ come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.
 
 [Guida di sviluppo](../../CONTRIBUTING.md) · [Architettura](../architecture/README.md) · [Prove finali](../../tools/FINAL_VERIFICATION.md) · [Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)
 
+R1 CPU senza halt: software superato e dati fisici integri,ma osservatore respinto per aumentoCPU+1,279punti;anche EndOTA di ripristino fallito. Baseline343 recuperata tramiteSDK e verificata,seq14/archivio516. R2 proposta,non approvata. [RapportoCPU](../../tools/CPU_PROFILE_BOARD_2026-12-18.md) · [Ripresa corrente](../../tools/RESUME_2026-12-18.md).
+
+## Cronologia delle verifiche precedenti
+
 Le prove si riferiscono alla campagna del 16 dicembre 2026. La versione è stata
 poi salvata localmente in `2b00657` e preparata per il repository community.
 Per la pubblicazione vedere [PUBLISHING.md](../../PUBLISHING.md).

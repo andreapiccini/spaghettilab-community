@@ -1,0 +1,45 @@
+{
+  "source_commit": "b48c5d996b3e52318960aade53056d039a3387d6",
+  "runtime_source_matches_commit": {
+    "firmware/CMakeLists.txt": "24d3c1f9bbc96dd494dad1dcdb7e5705ae2c38f1ec56d6631edcd80e65700c74",
+    "firmware/app/entry/contexts.c": "62214afcba6018494b33ac5cedb6ae85c57e785b7f89d01e0796b720355c261c",
+    "firmware/definitions/system.yaml": "809c0532a816faa5384bfb7d6fe8635e63e8d78d9328f09996b7b94e95cfed72",
+    "firmware/hal/system/include/hal_cpu_profile_window.h": "a3b737ee2684ee2b978e6a1ae20d3548de075bae5549edaee6415c3f3dbdd6b0",
+    "firmware/hal/system/include/hal_system.h": "5c9ce39b2235a4e51a5ef5ed6adb7346ef0a2faab97dde32a8d12e3eab2d14d6",
+    "firmware/middleware/health_supervisor/resources.c": "265abb5f7048df4468921c40705d6e2257b08b2f6c6d75cc4169ce2d1b68f4d7",
+    "firmware/middleware/power/power.c": "828c6273147151e7aafd4917bf0782bea28f7cc12ec0b45c5b750522dc5f2ae5",
+    "firmware/platform/esp32s3/hal_system_esp32s3.c": "f9c33e8570a274a398ce6b0af9e54b150f033d8ae926a3fa804530243943f9d5",
+    "firmware/platform/sim/hal_system_sim.c": "ebb06fd8d0ac61219ee32860615defce73850381aa5bef714059ca89ec3d9f42",
+    "firmware/test/CMakeLists.txt": "66360abeebae7122c1186bc98ce56c23ee6c907d0e2b470fcc971b716124c027",
+    "firmware/test/cpu_profile/test_cpu_profile.c": "9fcc0acbdf8ccc4b8e4c1c071bdfeb2c202c17cbe0e74912ecd10e41f6893c70"
+  },
+  "host_normal_groups": 156,
+  "host_sanitized_groups": 156,
+  "native_normal_groups": 38,
+  "native_sanitized_groups": 38,
+  "host_suites_completed": true,
+  "sdk_profiles_completed": true,
+  "compiler_comparisons": {
+    "board": {
+      "common_translation_units": 1238,
+      "compiler_arguments_equal_except_diagnostic_macro_and_build_directory": true
+    },
+    "bench": {
+      "common_translation_units": 1239,
+      "compiler_arguments_equal_except_diagnostic_macro_and_build_directory": true
+    },
+    "demo": {
+      "common_translation_units": 1240,
+      "compiler_arguments_equal_except_diagnostic_macro_and_build_directory": true
+    },
+    "usb_echo": {
+      "common_translation_units": 1239,
+      "compiler_arguments_equal_except_diagnostic_macro_and_build_directory": true
+    }
+  },
+  "sdk_commit": "735507283d5b2f9fb363a1901172dbd9e847945d",
+  "sdk_source_modified": false,
+  "target_static_profile_bytes": 112,
+  "heap_or_task_allocations_added": false,
+  "new_physical_qualification": false
+}

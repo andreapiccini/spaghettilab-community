@@ -1,0 +1,21 @@
+{
+  "active-records.bin": {
+    "bytes": 38048,
+    "sha256": "06db8acbf5ea8676a2ff97cc291b9545e08e7c9ab1cd7930edb5ec4f1b4c1a60",
+    "original_capture_sha256": "4bb01c1882c435e33613bb3a35010854051815a094e1a87b3e0bdab82e265938",
+    "export": "Only existing 16-byte diagnostic IDs F070..F077; unrelated records excluded"
+  },
+  "prelude-records.bin": {
+    "bytes": 256,
+    "sha256": "1e26f3026b733de7e86cb2fbd41b557a6ebc91d31056c5cd0ed82af658597fd4",
+    "original_capture_sha256": "63a556299de197e5d6dded458237b84d196c212c8d7561d6bbde4ce504ce9da7",
+    "export": "Only existing 16-byte diagnostic IDs F070..F077; unrelated records excluded"
+  },
+  "ota-first-minute-records.bin": {
+    "bytes": 3936,
+    "sha256": "6b2af61322be0ba1a82209f9d1926c42c7d85b47905e2b432058b1b67f95bf6a",
+    "original_capture_sha256": "9c7bbbffa32a24d17236f6fedf38164bebc7347b52c8c7484be83392a9cfdeb0",
+    "export": "Only existing 16-byte diagnostic IDs F070..F077; unrelated records excluded"
+  },
+  "active_window_anchor_board_us": 5771210
+}

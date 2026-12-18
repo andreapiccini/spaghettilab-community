@@ -1,0 +1,14 @@
+{
+  "scope": "Approved temporary CPU diagnostic installation/restoration, unchanged protections; no CPU qualification from upload alone",
+  "name": "restore",
+  "expected_before": "1.0.0",
+  "expected_after": "0.0.0",
+  "image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "image_bytes": 1439744,
+  "completed": false,
+  "firmware_begin_seconds": 53.67927583301207,
+  "firmware_end_seconds": 30.00116587500088,
+  "last_ack_index": 2812,
+  "error": "TimeoutError('firmware_end: no reply; board state must be checked before retrying')",
+  "source_capture_sha256": "85f6dd1acc434b67145bf57bb411403e196e59f506fee5624c3415488f9d9b3e"
+}

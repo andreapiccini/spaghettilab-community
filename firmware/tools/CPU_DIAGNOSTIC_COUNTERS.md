@@ -1,7 +1,7 @@
 # Diagnostica temporanea CPU, Safety e Power
 
 Piano approvato: [DEC-CPU-DIAGNOSTIC-20261218](../docs/architecture/PROPOSED_CPU_DIAGNOSTIC_COUNTERS.md).
-Implementazione in verifica, non ancora qualificata sulla scheda. Nessuna riduzione CPU dimostrata.
+R1 verificata software e misurata sulla scheda, ma respinta dal controllo CPU: +1,279 punti contro il limite1punto. Nessuna riduzione CPU dimostrata. [Rapporto e dati](CPU_PROFILE_BOARD_2026-12-18.md). Codice opzionale con flagOFF; il ramo `firmware/cpu-diagnostic-counters` conserva il checkpoint R1. Non promuovere ON a firmware operativo.
 
 ## Compilazione e proprietà
 
@@ -29,7 +29,7 @@ Le finestre durano almeno 2 secondi. Ogni proprietario emette intestazione e dat
 Proprietari: 0=Safety (sorgente4), 1=Power (sorgente5), 2=CPU (sorgente16). Sequenza modulo 2^28. F076/F077 sostituiscono i dati della finestra, mai valori inventati.
 I giri Safety sono timer + completamenti Power + altri eventi + timeout; le valutazioni Safety escludono i timeout. I completamenti possono includere configurazione o errore: non equivalgono alle sole coppie V/I riuscite.
 Il tempo Power è trascorso fra avvio della coppia e acquisizione della lettura: include attese e preemption, non è tempo CPU né WCET.
-CPU occupata per core = 100 × (durata − Idle) / durata. Non sostituisce il requisito aggregato originale sotto5%.
+Richiede la configurazione SDK esistente `CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y`: verificare le unità prima di usare i delta. CPU occupata per core = 100 × (durata − Idle) / durata. Non sostituisce il requisito aggregato originale sotto5%.
 
 ## Lettura host e integrità
 
