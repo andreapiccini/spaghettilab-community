@@ -423,3 +423,21 @@ ErrorCode hal_memory_total(uint32_t *internal_bytes,uint32_t *psram_bytes)
     *psram_bytes=(uint32_t)heap_caps_get_total_size(MALLOC_CAP_SPIRAM);
     return ERR_OK;
 }
+
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#include "hal_cpu_profile_window.h"
+/* Only Health/System calls this observer. Existing aggregate sampler is untouched. */
+static HalCpuProfileAnchor cpu_profile_anchor;
+#endif
+ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
+{
+    if(!snapshot)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    configRUN_TIME_COUNTER_TYPE a=ulTaskGetIdleRunTimeCounterForCore(0);
+    configRUN_TIME_COUNTER_TYPE b=ulTaskGetIdleRunTimeCounterForCore(1);
+    return hal_cpu_profile_window(&cpu_profile_anchor,(uint64_t)esp_timer_get_time(),
+        a,b,sizeof(configRUN_TIME_COUNTER_TYPE)*8u,snapshot);
+#else
+    return HAL_NOT_SUPPORTED;
+#endif
+}

@@ -73,6 +73,12 @@ add_test(NAME diagnostic_reset_fence
          WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
 set_tests_properties(diagnostic_reset_fence PROPERTIES TIMEOUT 15)
 
+# Temporary profile decoder must reject missing or incoherent diagnostic windows.
+add_test(NAME cpu_profile_decode
+         COMMAND ${Python3_EXECUTABLE} -m unittest -v test_cpu_profile_decode.py
+         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
+set_tests_properties(cpu_profile_decode PROPERTIES TIMEOUT 15)
+
 # VM-07: ten simulated seconds, both counter programs.
 if(NOT SBB_SIM_THREADS)
   foreach(_demo counter loop_and_counter)

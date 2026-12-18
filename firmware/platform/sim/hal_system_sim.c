@@ -36,6 +36,12 @@ static _Atomic uint64_t watchdog_fed_us;
 static _Atomic uint8_t watchdog_fired, restart_requested;
 static _Atomic uint32_t free_internal, free_psram,total_internal,total_psram;
 static _Atomic uint8_t cpu_load;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#include "hal_cpu_profile_window.h"
+static HalCpuProfileAnchor cpu_profile_anchor;
+static uint64_t cpu_profile_model_idle;
+#endif
+
 #define SIM_DEFAULT_UNIQUE_ID UINT64_C(0x5350424241434B01)
 static _Atomic uint64_t unique_id = SIM_DEFAULT_UNIQUE_ID;
 
@@ -51,6 +57,9 @@ void sim_system_reset(int power_on)
     watchdog_fired = restart_requested = 0;
     free_internal = 200u * 1024u;
     free_psram = 2u * 1024u * 1024u;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    cpu_profile_anchor=(HalCpuProfileAnchor){0};cpu_profile_model_idle=0;
+#endif
     cpu_load = 0;total_internal=200u*1024u;total_psram=2u*1024u*1024u;
     if (power_on) {
         reset_reason = RESET_POWER_ON;
@@ -267,4 +276,23 @@ ErrorCode hal_memory_total(uint32_t *internal_bytes,uint32_t *psram_bytes)
 void sim_set_memory_total(uint32_t internal_bytes,uint32_t psram_bytes)
 {
     total_internal=internal_bytes;total_psram=psram_bytes;
+}
+
+ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
+{
+    if(!snapshot)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    uint64_t now=hal_time_us();unsigned load=atomic_load(&cpu_load);
+    if(load>100) {cpu_profile_anchor=(HalCpuProfileAnchor){0};cpu_profile_model_idle=0;return HAL_IO;}
+    /* SIM holds the observed percentage across this interval, equally on both
+     * logical cores. It does not claim physical per-core CPU measurements. */
+    if(cpu_profile_anchor.sampled && now>=cpu_profile_anchor.time_us) {
+        uint64_t span=now-cpu_profile_anchor.time_us;
+        if(span<=UINT32_MAX)cpu_profile_model_idle+=(span/100)*(100-load)+(span%100)*(100-load)/100;
+    }
+    return hal_cpu_profile_window(&cpu_profile_anchor,now,(uint32_t)cpu_profile_model_idle,
+        (uint32_t)cpu_profile_model_idle,32,snapshot);
+#else
+    return HAL_NOT_SUPPORTED;
+#endif
 }

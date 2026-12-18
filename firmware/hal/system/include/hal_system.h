@@ -43,6 +43,17 @@ ErrorCode hal_irq_set_notify(HalQueue *queue);
 ErrorCode hal_irq_take(IrqEvent *event);
 ErrorCode hal_irq_lost(uint32_t *lost);
 ErrorCode hal_cpu_load(uint8_t *percent);
+/** Diagnostic-only observer, independent of hal_cpu_load's sampling state.
+ * Single caller (Health/System). First sample -> HAL_BUSY; incoherent window
+ * -> HAL_IO; errors leave *snapshot untouched and re-anchor the next window.
+ * OFF builds return HAL_NOT_SUPPORTED. Values are microseconds, not percent.
+ */
+typedef struct {
+    uint64_t elapsed_us;
+    uint64_t idle_us[2];
+} HalCpuProfileSnapshot;
+ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot);
+
 ErrorCode hal_memory_free(uint32_t *internal_bytes, uint32_t *psram_bytes);
 
 /** COM-02: factory identity, stable across reboot. */

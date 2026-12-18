@@ -6,6 +6,9 @@
 #include <stdatomic.h>
 #include <string.h>
 #include "power.h"
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#include "diagnostics.h"
+#endif
 #include "error_codes.h"
 #include "hal_bus.h"
 #include "hal_storage.h"
@@ -33,6 +36,24 @@ static struct {
     uint64_t next_cycle, next_publish, cycle_started;
 } p;
 
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+/* Same owner as p; no reader in another context and no new synchronization. */
+static struct {uint64_t last;uint32_t sequence,pairs,errors,total_us,max_us;uint8_t overflow;} power_profile;
+static void power_profile_report(uint64_t now)
+{
+    uint64_t span=now-power_profile.last;if(span<2000000u)return;
+    power_profile.sequence=(power_profile.sequence+1u)&0x0fffffffu;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_POWER,LOG_MSG_CPU_PROFILE_WINDOW,
+        (int32_t)(power_profile.sequence*4u+1u),span<=INT32_MAX?(int32_t)span:0);
+    if(power_profile.overflow || span>INT32_MAX || power_profile.pairs>INT32_MAX || power_profile.errors>INT32_MAX || power_profile.total_us>INT32_MAX)
+        diagnostics_log(LOG_INFO,LOG_SOURCE_POWER,LOG_MSG_CPU_PROFILE_OVERFLOW,HAL_IO,0);
+    else {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_POWER,LOG_MSG_CPU_PROFILE_POWER_COUNTS,(int32_t)power_profile.pairs,(int32_t)power_profile.errors);
+        diagnostics_log(LOG_INFO,LOG_SOURCE_POWER,LOG_MSG_CPU_PROFILE_POWER_WALL,(int32_t)power_profile.total_us,(int32_t)power_profile.max_us);
+    }
+    power_profile.last=now;power_profile.pairs=power_profile.errors=power_profile.total_us=power_profile.max_us=0;power_profile.overflow=0;
+}
+#endif
 static atomic_uint calibration_changed;
 static void settings_changed(uint8_t local,const Event *event)
 {
@@ -56,6 +77,10 @@ ErrorCode power_init(HalQueue *queue)
 {
     if (!queue) return HAL_INVALID_PARAM;
     memset(&p, 0, sizeof p);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    power_profile.last=hal_time_us();power_profile.sequence=0;
+    power_profile.pairs=power_profile.errors=power_profile.total_us=power_profile.max_us=0;power_profile.overflow=0;
+#endif
     p.queue = queue;
     p.reading.status = PWR_READING_FAILED;
     p.current_gain = calibration(0x60, 1, .9f, 1.1f);
@@ -82,6 +107,9 @@ ErrorCode power_last_reading(PowerReading *reading)
 
 static void failure(void)
 {
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    ++power_profile.errors;
+#endif
     if (p.failures < 2) ++p.failures;
     if (p.failures >= 2) {
         hal_lock(p.lock);
@@ -91,6 +119,9 @@ static void failure(void)
     /* Retry configuration if startup did not complete, otherwise a new pair. */
     p.phase = p.configured ? VOLTAGE : CONFIG;
     p.next_cycle = hal_time_us() + PERIOD_US;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    power_profile_report(p.next_cycle-PERIOD_US);
+#endif
 }
 
 ErrorCode power_round(void)
@@ -133,6 +164,9 @@ ErrorCode power_on_completion(const HalCompletion *item)
         p.configured = 1; p.phase = VOLTAGE;
         /* Allow a complete 332 + 332 us conversion after configuration. */
         p.next_cycle = hal_time_us() + PERIOD_US;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    power_profile_report(p.next_cycle-PERIOD_US);
+#endif
     }
     else if (p.phase == VOLTAGE) {
         p.voltage = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
@@ -158,6 +192,13 @@ ErrorCode power_on_completion(const HalCompletion *item)
             (void)internal_bus_publish(2, LOG_SOURCE_POWER, (uint8_t *)&reading.amps, 4);
             p.next_publish = reading.timestamp_us + 100000u;
         }
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+        uint64_t pair_us=reading.timestamp_us-p.cycle_started;++power_profile.pairs;
+        if(pair_us>UINT32_MAX || pair_us>UINT32_MAX-power_profile.total_us)power_profile.overflow=1;
+        else power_profile.total_us+=(uint32_t)pair_us;
+        if(pair_us>power_profile.max_us)power_profile.max_us=pair_us<=INT32_MAX?(uint32_t)pair_us:INT32_MAX;
+        power_profile_report(reading.timestamp_us);
+#endif
     }
     /* Chaining the second register read avoids an extra 1 ms timer delay. */
     return power_round();

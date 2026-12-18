@@ -95,6 +95,28 @@ static ErrorCode shutdown_poll(void)
     }
     return err;
 }
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+/* Written and reported only by Safety; loops = sum of the four outcomes. */
+static struct {uint64_t last;uint32_t sequence,timers,power,other,timeouts;} safety_profile;
+static void safety_profile_report(void)
+{
+    uint64_t now=hal_time_us(),span=now-safety_profile.last;
+    if(span<2000000u)return;
+    safety_profile.sequence=(safety_profile.sequence+1u)&0x0fffffffu;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SAFETY_SUPERVISOR,LOG_MSG_CPU_PROFILE_WINDOW,
+        (int32_t)(safety_profile.sequence*4u),span<=INT32_MAX?(int32_t)span:0);
+    if(span>INT32_MAX || safety_profile.timers>INT32_MAX || safety_profile.power>INT32_MAX ||
+       safety_profile.other>INT32_MAX || safety_profile.timeouts>INT32_MAX)
+        diagnostics_log(LOG_INFO,LOG_SOURCE_SAFETY_SUPERVISOR,LOG_MSG_CPU_PROFILE_OVERFLOW,HAL_IO,0);
+    else {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_SAFETY_SUPERVISOR,LOG_MSG_CPU_PROFILE_SAFETY_EVENTS,
+            (int32_t)safety_profile.timers,(int32_t)safety_profile.power);
+        diagnostics_log(LOG_INFO,LOG_SOURCE_SAFETY_SUPERVISOR,LOG_MSG_CPU_PROFILE_SAFETY_OTHER,
+            (int32_t)safety_profile.other,(int32_t)safety_profile.timeouts);
+    }
+    safety_profile.last=now;safety_profile.timers=safety_profile.power=safety_profile.other=safety_profile.timeouts=0;
+}
+#endif
 /* Backlog: CTX-01. safety: power (V/I), safety_supervisor, internal I2C. */
 static void round_safety(void)
 {
@@ -104,12 +126,23 @@ static void round_safety(void)
     }
     HalCompletion item;
     if (hal_queue_receive(queue_safety, &item, WAIT_SAFETY_US) != ERR_OK) {
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+        ++safety_profile.timeouts;safety_profile_report();
+#endif
         return;
     }
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    if(item.operation_id==HAL_OPERATION_TIMER)++safety_profile.timers;
+    else if((item.operation_id&OPERATION_OWNER_FLAG) && ((item.operation_id>>8)&0x7f)==LOG_SOURCE_POWER)++safety_profile.power;
+    else ++safety_profile.other;
+#endif
     safety_supervisor_on_completion(&item);
     power_on_completion(&item);
     power_round();
     (void)safety_supervisor_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    if(item.operation_id==HAL_OPERATION_TIMER)safety_profile_report();
+#endif
     if(safety_stopping && !atomic_load_explicit(&shutdown_done,memory_order_relaxed)) {
         ErrorCode err=safety_supervisor_shutdown_poll();
         if(err!=HAL_BUSY) {
@@ -267,6 +300,10 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
 {
     for(unsigned part=0;part<PART_COUNT;part++)startup_seen[part]=0;
     can_bridge_startup_reset();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    safety_profile.last=hal_time_us();safety_profile.sequence=0;
+    safety_profile.timers=safety_profile.power=safety_profile.other=safety_profile.timeouts=0;
+#endif
     last_led_error=ERR_OK;
     safety_stopping=runtime_stopping=0;health_checked_at=0;
     atomic_store(&shutdown_requested,0);atomic_store(&shutdown_done,0);atomic_store(&shutdown_result,HAL_BUSY);

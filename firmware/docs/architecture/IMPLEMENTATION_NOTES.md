@@ -207,3 +207,8 @@ Riprodotto sulla0.7.0 il messaggioSDKtasknotfound con chiamanteIDLE1/Core1,looku
 ## Conferma DEC-CPU-DIAGNOSTIC-20261218
 
 Il18 dicembre2026,l’utente risponde «si procedi» alla spiegazione semplice della versione temporanea di misura. Approvato il piano CPUdiagnostic senza halt nel perimetro pubblicato:APIHAL di sola lettura indipendente,contatori Safety/Power,flagOFF,limite256B/8record/s,protezioni invariati e ripristino baseline. Implementazione e prove in corso,non qualificate. Non approva pianiSDKIdle-hook/remote-scan né modifiche operative successive.
+
+
+### DEC-CPU-DIAGNOSTIC-20261218 — variante in verifica
+
+Flag OFF di default; estensione HAL di sola osservazione con backend SIM/ESP e stato indipendente dal carico aggregato. I contatori Safety/Power restano del proprietario, senza nuovi task/lock/heap. Catalogo F070..F077, decoder e test sotto tools/test; [guida dei record](../../tools/CPU_DIAGNOSTIC_COUNTERS.md). Test modulari ON/OFF e dodici casi decoder superati; regressioni complete, SDK, budget RAM e prova fisica ancora in corso. Nessuna ottimizzazione CPU dichiarata e nessun nuovo criterio originale qualificato.

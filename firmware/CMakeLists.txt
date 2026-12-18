@@ -6,6 +6,12 @@
 cmake_minimum_required(VERSION 3.16)
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/version.cmake)   # FND-05
 
+# DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
+option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
+if(SBB_DIAG_CPU_PROFILE)
+  add_compile_definitions(SBB_DIAG_CPU_PROFILE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

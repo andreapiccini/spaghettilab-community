@@ -98,6 +98,17 @@ log_messages:
   - {id: 0xF00D, name: watchpoint_lost,    args: [watchpoint, count]}
   - {id: 0xF00E, name: watchpoint_action_error, args: [watchpoint, code]}
 
+# Temporary profile records: header tag = sequence*4 + owner (0 Safety,1 Power,2 CPU).
+# Counts are per window; elapsed/idle/wall values in microseconds.
+  - {id: 0xF070, name: cpu_profile_window, args: [tag, elapsed_us]}
+  - {id: 0xF071, name: cpu_profile_safety_events, args: [timers, power_completions]}
+  - {id: 0xF072, name: cpu_profile_safety_other, args: [other_events, timeouts]}
+  - {id: 0xF073, name: cpu_profile_power_counts, args: [pairs, errors]}
+  - {id: 0xF074, name: cpu_profile_power_wall, args: [sum_us, max_us]}
+  - {id: 0xF075, name: cpu_profile_idle, args: [core0_idle_us, core1_idle_us]}
+  - {id: 0xF076, name: cpu_profile_error, args: [code, detail]}
+  - {id: 0xF077, name: cpu_profile_overflow, args: [code, detail]}
+
 # Units (u16 in topics). Only appended at the end (D64).
 units:
   - {id: 0,  name: none}

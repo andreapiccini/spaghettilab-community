@@ -12,6 +12,21 @@ static uint32_t capacity[2];
 static uint64_t checked_at;
 static uint8_t announced[2],logged[2];
 static ErrorCode last_sample_error;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+static struct {uint64_t last;uint32_t sequence;} cpu_profile;
+static void cpu_profile_report(uint64_t now)
+{
+    uint64_t span=now-cpu_profile.last;if(span<2000000u)return;
+    cpu_profile.last=now;cpu_profile.sequence=(cpu_profile.sequence+1u)&0x0fffffffu;
+    HalCpuProfileSnapshot snapshot;ErrorCode err=hal_cpu_profile_read(&snapshot);
+    if(err==ERR_OK && (snapshot.elapsed_us>INT32_MAX || snapshot.idle_us[0]>INT32_MAX || snapshot.idle_us[1]>INT32_MAX))err=HAL_IO;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_WINDOW,
+        (int32_t)(cpu_profile.sequence*4u+2u),err==ERR_OK?(int32_t)snapshot.elapsed_us:span<=INT32_MAX?(int32_t)span:0);
+    if(err!=ERR_OK)diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_ERROR,err,0);
+    else diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_IDLE,(int32_t)snapshot.idle_us[0],(int32_t)snapshot.idle_us[1]);
+}
+#endif
+
 static float used(uint32_t available,uint32_t total)
 {
     if(!total || available>=total)return 0;
@@ -19,6 +34,9 @@ static float used(uint32_t available,uint32_t total)
 }
 ErrorCode health_resources_init(void)
 {
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    cpu_profile.last=hal_time_us();cpu_profile.sequence=0;
+#endif
     checked_at=hal_time_us();memset(announced,0,sizeof announced);memset(logged,0,sizeof logged);last_sample_error=ERR_OK;
     ErrorCode err=hal_memory_total(&capacity[0],&capacity[1]);
     if(err==ERR_OK && !capacity[0])err=HAL_IO;
@@ -59,6 +77,9 @@ ErrorCode health_resources_round(void)
         last_sample_error=err;return err;
     }
     last_sample_error=ERR_OK;
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    cpu_profile_report(now);
+#endif
     float a=used(available[0],capacity[0]),b=used(available[1],capacity[1]);
     unsigned pool=b>a;float memory=pool?b:a,load=cpu>100?100:(float)cpu;
     /* The worst heap controls the memory signal; spare PSRAM cannot conceal
