@@ -31,5 +31,20 @@
     "openocd.log": "0815af71f5036ee6586a369fc1b2ccbff52492f6c7abef81c46cb86379e714ea",
     "result.json": "b9b07109b32f7f0c0e34071e5ed59047d9fc3f93bb64dec4c94afa2af7a657ec",
     "recovery-normal-debug-reset.log": "d8d3ad691ef91620507c6580cacde4d16ca36404154930e539c99877371265b9"
+  },
+  "offline_reset_analysis": {
+    "last_core0_pc_outside_application_executable_segments": true,
+    "bootloader_code_segment_historical_backup_match": true,
+    "bootloader_code_segment_sha256": "9c0462ea0802bdf06eb36c32ca17c2d76c19660583aad269ebd350b8abe25b9d",
+    "task_name_read_matches_bootloader_data": {
+      "segment": 0,
+      "address": "0x3fce2820",
+      "size": 5360,
+      "observed_bytes_hex": "79746520616c69676e65640a006d6f73",
+      "historical_bootloader_bytes_hex": "79746520616c69676e65640a006d6f73",
+      "exact_match": true
+    },
+    "interpretation": "Read happened during boot, using stale application TCB pointers; invalid task name is not evidence of application heap corruption",
+    "limits": "Historical backup comparison, not a new post-failure flash read; reset trigger remains unknown"
   }
 }
