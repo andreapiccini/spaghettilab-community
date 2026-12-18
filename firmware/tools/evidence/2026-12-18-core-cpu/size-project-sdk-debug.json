@@ -1,0 +1,150 @@
+{
+  "scope": "Measured diagnostic CPU distribution on Size project / SDK Debug-Og; not a WCET or full functional qualification",
+  "date": "2026-12-18",
+  "image_version": "0.6.0",
+  "image_sha256": "75c57f1f93a92c3229569a1f886a7d1953470cac3610278d9de2ea150f4d39b8",
+  "setup": "USB only, no U77/matrix, no user program, Safe4, radio off, no external CAN peer, separate diagnostic without active Flow session",
+  "core_affinity_source": "platform/esp32s3/hal_platform_services_esp32s3.c and app/entry/contexts.c",
+  "samples": 5,
+  "intervals": 4,
+  "interval_seconds": [
+    10.095252,
+    10.089554,
+    10.082175,
+    10.100283
+  ],
+  "halt_seconds": [
+    0.03473299997858703,
+    0.04113404097734019,
+    0.03449212503619492,
+    0.0380692919716239,
+    0.037766458990518004
+  ],
+  "largest_observer_halt_fraction_percent": 0.40746944999841694,
+  "core_busy": [
+    {
+      "core": 0,
+      "minimum_percent": 97.17255447198856,
+      "maximum_percent": 97.27283677514936,
+      "mean_percent": 97.20942327167594
+    },
+    {
+      "core": 1,
+      "minimum_percent": 41.78414275090522,
+      "maximum_percent": 42.771986131748385,
+      "mean_percent": 42.07208424514278
+    }
+  ],
+  "pinned_tasks": [
+    {
+      "core": 0,
+      "name": "IDLE0",
+      "minimum_percent": 2.7271632248506528,
+      "maximum_percent": 2.827445528011443,
+      "mean_percent": 2.790576728324064
+    },
+    {
+      "core": 0,
+      "name": "bus_i2c0",
+      "minimum_percent": 29.71972368792775,
+      "maximum_percent": 30.617944071468095,
+      "mean_percent": 29.99041215043156
+    },
+    {
+      "core": 0,
+      "name": "can",
+      "minimum_percent": 23.63301569353835,
+      "maximum_percent": 24.550609471935033,
+      "mean_percent": 23.897738757577592
+    },
+    {
+      "core": 0,
+      "name": "comm",
+      "minimum_percent": 9.31356331508806,
+      "maximum_percent": 10.227114687181658,
+      "mean_percent": 9.562768497249756
+    },
+    {
+      "core": 0,
+      "name": "esp_timer",
+      "minimum_percent": 4.354491849386794,
+      "maximum_percent": 4.365933609185784,
+      "mean_percent": 4.361664393969235
+    },
+    {
+      "core": 0,
+      "name": "hal_led",
+      "minimum_percent": 0.7041536176469859,
+      "maximum_percent": 0.7215570250252297,
+      "mean_percent": 0.7109389285036998
+    },
+    {
+      "core": 0,
+      "name": "ipc0",
+      "minimum_percent": 0.0,
+      "maximum_percent": 0.0,
+      "mean_percent": 0.0
+    },
+    {
+      "core": 0,
+      "name": "rows",
+      "minimum_percent": 0.0022177596409922377,
+      "maximum_percent": 0.002547188904484777,
+      "mean_percent": 0.002422826381280936
+    },
+    {
+      "core": 0,
+      "name": "safety",
+      "minimum_percent": 26.45093211744661,
+      "maximum_percent": 27.26847133678993,
+      "mean_percent": 26.667572219919784
+    },
+    {
+      "core": 0,
+      "name": "system",
+      "minimum_percent": 1.545966024196168,
+      "maximum_percent": 1.558889520785557,
+      "mean_percent": 1.5523551888085594
+    },
+    {
+      "core": 0,
+      "name": "usb",
+      "minimum_percent": 0.4607934106899076,
+      "maximum_percent": 0.46580313200700685,
+      "mean_percent": 0.4633471442408318
+    },
+    {
+      "core": 1,
+      "name": "IDLE1",
+      "minimum_percent": 57.22801386825161,
+      "maximum_percent": 58.215857249094775,
+      "mean_percent": 57.92791575485721
+    },
+    {
+      "core": 1,
+      "name": "ipc1",
+      "minimum_percent": 0.0,
+      "maximum_percent": 0.0,
+      "mean_percent": 0.0
+    },
+    {
+      "core": 1,
+      "name": "runtime",
+      "minimum_percent": 41.77748928489993,
+      "maximum_percent": 42.7654284299158,
+      "mean_percent": 42.06557903089726
+    }
+  ],
+  "unpinned_tasks": "Tmr Svc, about0.0068% of one core combined; not assigned to a specific core by affinity",
+  "functional_600s_cpu_mean_percent": 71.01993355481727,
+  "baseline_600s_cpu_mean_percent": 73.90365448504983,
+  "functional_600s_reduction_percentage_points": 2.883720930232556,
+  "diagnostic_and_functional_windows_differ": true,
+  "normal_sdk_reset_after_diagnostic": true,
+  "original_cpu_below5_percent_passed": false,
+  "all_firmware_functions_proven": false,
+  "raw_ram_or_backup_published": false,
+  "firmware_source_snapshot": "029680f4c5d91bec985f5687983637e417de14cc",
+  "guard_implementation": "6eb6f30",
+  "functional_source_baseline": "71a75b3e0549ca9ae6172a7e3e1f1cd750712647"
+}

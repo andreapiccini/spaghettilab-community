@@ -20,7 +20,7 @@ Il riferimento è main `71a75b3`, app completa SHA256 `343f6ff347fc20cc31d76bdb0
 
 Il registro originale contiene106ticket e256criteri.52criteri sono stati classificati come prove fisiche originali:3superati (HAL-08/1, FW-01/1, FW-02/1),49non chiusi, inclusa la CPU che ha misure non conformi. **Non significa «3 funzioni su52»: molti ticket e funzioni contengono più criteri e prove comuni. Nessun ticket intero è dichiarato integralmente qualificato.** Anche i criteri originariamente verificati in simulazione vanno esercitati end-to-end sulla scheda per sostenere un’affermazione di funzionamento fisico.
 
-Fonti degli esiti: [rapporto completo/OTA](FW_READBACK_MMAP_2026-12-17.md), [USB](HARDWARE_USB_2026-12-16.md), [variante](MATRIX_VARIANT.md), [CPU](CPU_ATTRIBUTION_2026-12-17.md), [audit originale](acceptance_audit.json), [stato ticket](../docs/backlog/STATUS.md). Non cancellare esiti negativi o promuovere osservazioni parziali a prove dell’intera funzione.
+Fonti degli esiti: [rapporto completo/OTA](FW_READBACK_MMAP_2026-12-17.md), [USB](HARDWARE_USB_2026-12-16.md), [variante](MATRIX_VARIANT.md), [CPU](CPU_ATTRIBUTION_2026-12-17.md), [CPU per core e margine](CPU_PER_CORE_2026-12-18.md), [audit originale](acceptance_audit.json), [stato ticket](../docs/backlog/STATUS.md). Non cancellare esiti negativi o promuovere osservazioni parziali a prove dell’intera funzione.
 
 Aggiornamento18 dicembre: [prima prova fisica programmi viaUSB](PROGRAM_USB_2026-12-18.md). Load/Start/Stop/Delete osservati, stream temporizzato non supera i controlli; nessun ticket chiuso. Correzione Stop/Delete del client senza modifica MCU.
 
