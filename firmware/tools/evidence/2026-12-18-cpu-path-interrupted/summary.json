@@ -1,0 +1,35 @@
+{
+  "scope": "Interrupted physical PC diagnostic; no new CPU acceptance or frequency measurement",
+  "completed": false,
+  "samples_collected": 203,
+  "firmware_sha256_before": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "selected_before": {
+    "sequence": 12,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "precheck_seconds": 60.2501003749785,
+  "archive_generation_before": 515,
+  "failure": "AssertionError()",
+  "last_target_PC_core0": "0x403cd9b6",
+  "debug_log_observed_software_resets": true,
+  "normal_SDK_readback_after_succeeded": false,
+  "debug_reset_recovery_succeeded": false,
+  "manual_USB_power_cycle_requested": true,
+  "state_after_diagnostic": "Unverified; wait for power-cycle response before reconnecting",
+  "limits": [
+    "Task-name validation failed after target software resets appeared in OpenOCD log",
+    "Do not interpret the invalid task bytes as proven memory corruption",
+    "No proven reset cause or attribution to firmware versus observer",
+    "203 partial samples do not constitute the intended600-sample diagnostic",
+    "No firmware or flash writes were performed by this diagnostic"
+  ],
+  "evidence_sha256": {
+    "capture.json": "1092073d8092219fe23303b53e3a916f47edee941d987e1f8312e3358dced1d8",
+    "openocd.log": "0815af71f5036ee6586a369fc1b2ccbff52492f6c7abef81c46cb86379e714ea",
+    "result.json": "b9b07109b32f7f0c0e34071e5ed59047d9fc3f93bb64dec4c94afa2af7a657ec",
+    "recovery-normal-debug-reset.log": "d8d3ad691ef91620507c6580cacde4d16ca36404154930e539c99877371265b9"
+  }
+}
