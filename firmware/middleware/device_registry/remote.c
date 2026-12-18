@@ -94,8 +94,9 @@ void registry_remote_round(void)
  refresh_nodes();
  incoming_round();
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
-  if(!saved.used)continue;
+  hal_lock(registry.lock);
+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}
+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];
   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}
@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo
 static void incoming_round(void)
 {
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
-  if(!saved.state)continue;
+  hal_lock(registry.lock);
+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}
+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];
   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}
