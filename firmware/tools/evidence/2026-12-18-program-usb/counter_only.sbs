@@ -1,0 +1,22 @@
+; Diagnostic variant: same timed counter, competing busy chapter removed.
+; Backlog: VM-07. Absolute deadlines prevent drift between PC and board.
+.topic count 0x0100 value int none main 100
+.chapter main protothread autostart
+    SYSCALL time_now
+    STORE_L 1
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 count
+    SWAP
+    SYSCALL publish
+    LOAD_L 1
+    PUSH_I32 100000
+    ADD_I
+    DUP
+    STORE_L 1
+    SYSCALL wait_until
+    JMP loop
