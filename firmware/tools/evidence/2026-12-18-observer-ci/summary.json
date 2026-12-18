@@ -1,0 +1,35 @@
+{
+  "scope": "Latest hosted CI including12ResetFence cases in a registered CTest group; actual downloaded image verification; no physical qualification of this CI image",
+  "source_commit": "0f61b160006761d18b614d4154ddf0f13b082d5d",
+  "run_id": 50235451600,
+  "run_url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50235451600",
+  "status": "completed",
+  "conclusion": "success",
+  "sim_job": {
+    "id": 154935253642,
+    "groups_passed": 154,
+    "seconds": 670.45,
+    "diagnostic_reset_fence_group_passed": true,
+    "diagnostic_reset_fence_Python_cases": 12,
+    "native_groups_passed": 38,
+    "native_seconds": 653.63,
+    "demo_groups_passed": 1
+  },
+  "board_job": {
+    "id": 154935253228,
+    "conclusion": "success"
+  },
+  "download_evidence_sha256": "c6c338134d4e807d136891aa826131ec8abd0b57b830d14ab871ac13f9a342a4",
+  "download_verified": true,
+  "image_bytes": 1439744,
+  "image_sha256": "84c994996892008dcfb09c8d34b897a7ff5b34bb909e75c5f8b5dc41965132ec",
+  "physical_boot_proven": false,
+  "on_board_baseline_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "CPU_optimization_applied": false,
+  "whole_firmware_qualification": false,
+  "limits": [
+    "154hosted groups belong to0f61b16,not the older153-group runs",
+    "CIimage84c99499 was downloaded and format-checked,never flashed",
+    "CPU<5%,Runtime timing,external physical qualifications and user architectural decisions remain open"
+  ]
+}

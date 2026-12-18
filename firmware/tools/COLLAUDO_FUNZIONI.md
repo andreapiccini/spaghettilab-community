@@ -430,7 +430,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 - **Persistenza/sicurezza:** T07/T22/T23, protezione dei dati e credenziali, stato HMAC/cifratura e assenza di chiavi in chiaro; nessuna modifica irreversibile eFuse/provisioning compresa automaticamente.
 - **Rete/radio:** T19/T21/T22/T23; i test PC non provano il mezzo fisico.
 - **Durata:** T17/T24, un’ora e60s sono tempo reale, non avanzamenti dell’orologio simulato.
-- **CI:** FND-03/2 provata sul run50231936341/d64ead1,153SIM/38POSIX/1demo/board verdi e download/hash/formato reali verificati; la CI successiva dei154gruppi include anche ResetFence e resta da concludere. Non attribuirle ancora il precedente esito. [Rapporto](CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md).
+- **CI:** FND-03/2 provata sul run50231936341/d64ead1,153SIM/38POSIX/1demo/board verdi e download/hash/formato reali verificati; la successivaCI50235451600/0f61b16 è anch'essa verde con154SIM(compresoResetFence),38POSIX/1demo/board e nuovi download/hash verificati. Le immaginiCI non sono flashate sulla scheda. [Rapporto](CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md).
 - **PRG-01/2:** contraddizione70KB/64KiB codice/128KiB totali: chiedere decisione, conservando il requisito originale.
 - **Variante:** T25 richiede una scheda con matrice; la corretta assenza sulla scheda attuale è un esito distinto.
 

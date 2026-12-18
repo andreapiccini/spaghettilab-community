@@ -29,3 +29,7 @@ Una copia privata del campionatore è stata preparata con il controllo prima del
 ## CI del controllo host
 
 Commit4fa022d: run50229112155 completato verde,153SIM/38POSIX/1demo,buildESP32 e3controlli immagine simulati. I12test del fence rimangono una verifica locale separata, non aggiunti ai153. [Manifest CI](evidence/2026-12-18-cpu-path-interrupted/ci.json). ImmagineCI9c0ba627,non flashata: non confonderla con la baseline fisica343. RecuperoUSB della diagnosi ancora da confermare; nessuna nuova attestazione fisica.
+
+## Esito successivo della registrazione automatica
+
+CI50235451600/sorgente0f61b16 interamenteverde:154gruppiSIM,incluso diagnostic_reset_fence(#151)con12casiPython,38POSIX/1demo/board. Download/hash/formato del nuovo binario84c99499 verificati separatamente;mai flashato. [Manifest finale](evidence/2026-12-18-observer-ci/summary.json). Questo supera la precedente attesa di qualificazioneCTest,non il fallimento della diagnosiCPU o i criteri fisici.

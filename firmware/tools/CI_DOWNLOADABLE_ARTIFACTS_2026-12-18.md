@@ -83,3 +83,7 @@ restano distinti e aperti. Il binarioCI non è stato flashato.
 La registrazione dei12test host ResetFence in CTest è verificata localmente
 (1gruppo selezionato/12casi;154gruppi registrati),ma non appartiene al run con153.
 Una successiva CI dovrà eseguirla prima di attribuirle un esito hosted.
+
+## CI successiva con il gruppo diagnostico incluso
+
+Run50235451600/0f61b16 completato verde:154SIM(compresi12casiResetFence inungruppo),38POSIX/1demo/board. I due nuovi artefatti sono stati scaricati e verificati:immagine1439744B/SHA84c994996892008dcfb09c8d34b897a7ff5b34bb909e75c5f8b5dc41965132ec. [Esito e download](evidence/2026-12-18-observer-ci/summary.json). Le precedenti note di attesa sono checkpoint storici. Restano distinti il precedente positivoFND-03/2 sul d64ead1 e questa regressione successiva;nessun binarioCI flashato sulla scheda e nessuna nuova chiusura fisica.
