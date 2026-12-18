@@ -51,3 +51,11 @@ Alternative: mantenere R2 (beneficio preliminare modesto); analizzare e proporre
 In caso di errore conservare log e immagini, interrompere la propagazione, tornare al precedente slot sano/immagine completa verificata. Non fare erase globale, riscrivere NVS/calibrazione, alterare eFuse o improvvisare pin/cablaggi. L’approvazione richiesta riguarda soltanto questo perimetro di compilazione e i gate; altri cambi richiedono la valutazione prevista da AGENTS/CONTRIBUTING.
 
 Confronto600s R2 completato:71,0199% contro73,9037%, CPU<5% non soddisfatto. [Diagnosi per core](../../tools/CPU_PER_CORE_2026-12-18.md): core0 circa97,2%, core1 circa42,1%, programma fermo. Ripristino della baseline in corso prima dell’attuazione SDK, secondo il gate6.
+
+## Attuazione iniziale e ripristino
+
+Baseline343 ripristinata: slot1/seq6/SDKVALID, hash letto dalla flash e60s senza debugger superati, archivio515 stabile. La prima lettura risorse durante il ripristino non è qualificata: l’osservatore ammetteva solo due distanze stack/end e ha respinto una valida allocazione con span4089. SDK tasks.c e portmacro.h confermano `end=(base+4096-sizeof(StackType_t)) & ~15`; la correzione riguarda soltanto l’osservatore, non stack o limiti del firmware. Tentativo fallito conservato.
+
+Profilo `size-with-sdk` implementato, default invariato.35casi della guardia superati; codice C/SDK non modificato. Equivalenza verificata dei comandi host per tutti i profili (281unità SIM/ASan,301native/nativesanitizzato) e dei sorgenti/header funzionali: riutilizzate soltanto le suite Os con input identici, nuova guardia provata separatamente.
+
+La prima build SDK board è riuscita; la prima guardia si è fermata su metadati storici diversi: nella baseline `PROJECT_VER` IDF è69c257b-dirty mentre il tag firmware è0.0.0. Non sono lo stesso identificatore. Ora sono validati separatamente contro descrizione SDK e manifest/regola Git di cmake/version.cmake, mantenendo il confronto rigoroso di tutti gli altri flag. Non sono stati nascosti warning o cambiati parametri di protezione. Restano le build/gate completi e i collaudi fisici del nuovo SDK prima della scelta.

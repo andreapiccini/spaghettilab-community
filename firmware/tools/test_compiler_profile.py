@@ -27,6 +27,7 @@ class CompilerProfile(unittest.TestCase):
         cmake = r'''
 cmake_minimum_required(VERSION 3.16)
 project(profile_fixture C)
+set(FW_VERSION "0.0.0")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 file(WRITE "${CMAKE_BINARY_DIR}/project_description.json" "{\"idf_path\":\"${CMAKE_SOURCE_DIR}/..\",\"project_version\":\"fixture\"}\n")
 add_compile_options(-Og)
@@ -231,7 +232,7 @@ sbb_apply_firmware_optimization()
         self.check_mode('size', '-Os')
         baseline = self.base/'sdk-baseline'
         baseline.mkdir()
-        for name in ('sdkconfig', 'CMakeCache.txt', 'compile_commands.json', 'project_description.json'):
+        for name in ('sdkconfig', 'CMakeCache.txt', 'compile_commands.json', 'project_description.json', 'sbb-compiler-profile.json'):
             (baseline/name).write_text((self.build/name).read_text().replace(str(self.build), str(baseline)))
         p = self.configure('size-with-sdk')
         self.assertEqual(p.returncode, 0, p.stdout+p.stderr)
@@ -302,7 +303,7 @@ sbb_apply_firmware_optimization()
         baseline = self.base/'assembly-baseline';baseline.mkdir()
         p = self.configure('size');self.assertEqual(p.returncode, 0, p.stdout+p.stderr)
         self.build.joinpath('sdkconfig').write_text('CONFIG_COMPILER_OPTIMIZATION_DEBUG=y\nCONFIG_FREERTOS_TASK_FUNCTION_WRAPPER=y\nCONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_ENABLE=y\nCONFIG_COMPILER_OPTIMIZATION_ASSERTION_LEVEL=2\n')
-        for name in ('sdkconfig', 'CMakeCache.txt', 'compile_commands.json', 'project_description.json'):
+        for name in ('sdkconfig', 'CMakeCache.txt', 'compile_commands.json', 'project_description.json', 'sbb-compiler-profile.json'):
             (baseline/name).write_text((self.build/name).read_text().replace(str(self.build), str(baseline)))
         p = self.configure('size-with-sdk');self.assertEqual(p.returncode, 0, p.stdout+p.stderr)
         result = audit(self.build, baseline);self.assertEqual(result['sdk_c_cpp_units_optimized'], 1)
@@ -331,6 +332,7 @@ sbb_apply_firmware_optimization()
 
     def version_metadata(self, baseline, wrong=False):
         for build, version in ((baseline, '0.6.0'), (self.build, '0.7.0')):
+            path = build/'sbb-compiler-profile.json';manifest = json.loads(path.read_text());manifest['firmware_tag_version'] = version;path.write_text(json.dumps(manifest))
             path = build/'project_description.json';desc = json.loads(path.read_text());desc['project_version'] = version;path.write_text(json.dumps(desc))
             path = build/'compile_commands.json';entries = json.loads(path.read_text())
             entry = next(x for x in entries if Path(x['file']).name == 'owned.c')
@@ -346,6 +348,15 @@ sbb_apply_firmware_optimization()
         baseline = self.sdk_trial();self.version_metadata(baseline, wrong=True)
         with self.assertRaisesRegex(ValueError, 'version define differs'):
             audit(self.build, baseline)
+
+    def test_sdk_project_version_and_firmware_tag_are_distinct(self):
+        baseline = self.sdk_trial();self.version_metadata(baseline)
+        for build, sdk_version, fw in ((baseline, 'legacy-sdk-describe', '0.6.0'), (self.build, 'sdk-trial', '0.7.0')):
+            path = build/'project_description.json';desc = json.loads(path.read_text());desc['project_version'] = sdk_version;path.write_text(json.dumps(desc))
+            path = build/'compile_commands.json';entries = json.loads(path.read_text())
+            for entry in entries:entry['command'] = entry['command'].replace('-DPROJECT_VER="'+fw+'"', '-DPROJECT_VER="'+sdk_version+'"')
+            path.write_text(json.dumps(entries))
+        self.assertTrue(audit(self.build, baseline)['non_optimization_flags_match_baseline'])
 
     def reject(self, mode, setting, diagnostic):
         p = self.configure(mode, setting)

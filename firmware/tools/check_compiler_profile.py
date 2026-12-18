@@ -109,13 +109,29 @@ def command_identity(entry, build, source):
     return target_name(entry), name
 
 
+def firmware_tag_version(build, source):
+    path = Path(build)/'sbb-compiler-profile.json'
+    if path.exists():
+        value = json.loads(path.read_text()).get('firmware_tag_version')
+        if value is not None:
+            if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', value):
+                raise ValueError('Invalid firmware tag identity in build manifest')
+            return value
+    # Legacy baseline predates the manifest field. This is exactly the
+    # repository cmake/version.cmake tag rule, distinct from IDF PROJECT_VER.
+    result = subprocess.run(['git', '-C', str(source), 'describe', '--tags', '--match', 'v[0-9]*', '--abbrev=0'], capture_output=True, text=True)
+    tag = result.stdout.strip()
+    return tag[1:] if result.returncode == 0 and re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag) else '0.0.0'
+
+
 def comparison_arguments(entry, build, source, version):
     result = []
     for arg in command_arguments(entry):
         if re.fullmatch(r'-O(?:[0-3gsz]|fast)?', arg):
             continue
         if arg.startswith(('-DPROJECT_VER=', '-DFW_VERSION=')):
-            if arg.split('=', 1)[1].strip('"') != version:
+            identity = firmware_tag_version(build, source) if arg.startswith('-DFW_VERSION=') else version
+            if arg.split('=', 1)[1].strip('"') != identity:
                 raise ValueError('Compiler version define differs from build description')
             arg = arg.split('=', 1)[0]+'=<METADATA>'
         for root, label in ((Path(build), '<BUILD>'), (Path(source), '<SOURCE>')):
