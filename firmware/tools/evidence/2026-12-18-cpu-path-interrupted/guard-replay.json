@@ -1,0 +1,12 @@
+{
+  "scope": "Offline replay of actual interrupted observer log; not a new hardware test",
+  "replayed_log_sha256": "0815af71f5036ee6586a369fc1b2ccbff52492f6c7abef81c46cb86379e714ea",
+  "recorded_reboot_rejected": true,
+  "reason": "Target reset after the observation fence",
+  "host_tests_passed": 12,
+  "limitations": [
+    "Helper does not connect to a target",
+    "Collector integration and fresh physical validation still required",
+    "Does not identify or correct the cause of the target reset"
+  ]
+}

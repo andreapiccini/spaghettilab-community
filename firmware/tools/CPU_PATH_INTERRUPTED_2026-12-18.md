@@ -16,3 +16,12 @@ Il PC finale del core0,0x403cd9b6, è esterno ai segmenti eseguibili dell'applic
 La lettura a0x3fce37dc, usata come nome del task Runtime, restituisce79746520616c69676e65640a006d6f73. Gli stessi16B sono presenti esattamente a quell'indirizzo nel segmento dati bootloader del backup storico, caricato da0x3fce2820 per5360B. Il campionatore stava interpretando come TCB dell'applicazione RAM già riutilizzata dal bootloader. Questo spiega il nome invalido senza dimostrare corruzione heap dell'applicazione; non spiega il motivo del reset.
 
 Prima di un eventuale nuovo campionamento, il controllo dell'osservatore deve rilevare reset/riavvio prima di leggere puntatori TCB e invalidare la finestra, senza tentare di proseguire durante il boot. Questa è una correzione dello strumento host, non una proposta per cambiare watchdog o startup del firmware. La raccolta rimane fallita e il recupero USB rimane da confermare.
+
+
+## Protezione host verificata offline
+
+Aggiunto il solo helper host [diagnostic_reset_fence.py](diagnostic_reset_fence.py), senza accesso USB/JTAG e senza codice eseguito sul micro. Armare il controllo dopo l'aggancio del debugger su un log completo; a entrambi i core fermi leggere prima i PC e controllare il log prima di accedere ai TCB, poi ripetere il controllo prima di accettare il campione. Gli intervalli eseguibili del bootloader devono derivare dall'ELF pertinente. Reset tardivi, PC nel bootloader, log sostituiti/troncati o messaggi incompleti invalidano l'osservazione. Il controllo non verifica da solo l'identità dell'immagine, non individua la causa del reset e non sostituisce il cleanup obbligatorio.
+
+Verifica host: python3 -m unittest discover -s firmware/tools -p test_diagnostic_reset_fence.py -v, eseguita dalla radice community:12/12 casi passati. Il replay del log reale respinge il riavvio registrato: [esito e limiti](evidence/2026-12-18-cpu-path-interrupted/guard-replay.json). Non è un nuovo test hardware e non chiude CTX-01.
+
+Una copia privata del campionatore è stata preparata con il controllo prima delle letture TCB e prima dell'accettazione del campione; compilazione sintattica host riuscita. Non è stata eseguita sulla scheda e non possiede una nuova attestazione preliminare di identità: serviranno recupero, verifica dell'immagine e della normale operatività prima di usarla. Non attribuire al vecchio campionatore questa protezione retroattivamente.
