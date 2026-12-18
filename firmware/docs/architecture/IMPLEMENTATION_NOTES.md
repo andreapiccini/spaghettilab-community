@@ -199,3 +199,7 @@ Il [rapporto di banco](../../tools/FW_READBACK_MMAP_2026-12-17.md) registra soft
 Riprodotto sulla0.7.0 il messaggioSDKtasknotfound con chiamanteIDLE1/Core1,lookupNULL e ritorno all'idle_hook_cb verificati dall'ELF/immagine fisica. È una diagnosi separata, non qualifica della primaOTAfallita o del candidato. [Evidenza e limiti](../../tools/SDK_WDT_IDLE_CALLER_2026-12-18.md).
 
 [Nuovo piano proposto](PROPOSED_WDT_IDLE_HOOK_FIX.md):serializzare nel solo hookIdle il controllo della maschera e ilreset con lo spinlockSDK esistente,in una copia privata della singola sorgenteSDK5.5.4; nessuna modifica alSDKcondiviso,APIpubblica,insieme di task monitorati o timeout. Il pianoSDKSizeprecedente vietava patchSDK:fermato il lavoro dipendente fino a conferma esplicita. Nessun sorgenteSDKoCfunzionale modificato; il piano a maschere rimane distinto e non approvato.
+
+## Proposta DEC-CPU-DIAGNOSTIC-20261218: misure senza halt
+
+[Contatori diagnostici temporanei](PROPOSED_CPU_DIAGNOSTIC_COUNTERS.md) proposti dopo il recuperoUSB e il nuovo archivio516/SYS_WATCHDOG/PART_SAFETY. Nuova lettura HAL indipendente dei due Idle, contatori proprietari Safety/Power e log limitati,flagOFF di default,budgetstatico256B,nessuna allocazione/task/cambio protezioni. Impatto su contratto HAL e costi di diagnostica:non approvato,nessuna API/flag/contatore firmware implementato. Distinto dai piani SDKIdle-hook e remote-scan,entrambi ancora separati e non approvati. Continuano soltanto prove baseline già autorizzate e CI.
