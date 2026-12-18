@@ -192,3 +192,10 @@ Il17 dicembre2026 l’utente risponde «procedi» dopo la spiegazione della prop
 ## Qualificazione DEC-FW-READBACK-MMAP-20261217
 
 Il [rapporto di banco](../../tools/FW_READBACK_MMAP_2026-12-17.md) registra software/CI,600s USB,4720/5120B interni e1424B di stack libero osservato, OTA sana entro30s con conferma al riavvio, rollback automatico/FW_BOOT_FAILED e ripristino completo. Il caso bloccato è resettato dal TaskWDT IDLE0 prima del limite del guard: non attribuire questa prova alla scadenza30s. I criteri originali restano intatti; aggiornate soltanto FW-01/1 e FW-02/1. Nessuna altra modifica architetturale autorizzata implicitamente; futuri carichi/immagini devono preservare il margine e richiedono un piano confermato se cambia un contratto.
+
+
+## Proposta DEC-WDT-IDLE-HOOK-20261218: nessuna implementazione autorizzata
+
+Riprodotto sulla0.7.0 il messaggioSDKtasknotfound con chiamanteIDLE1/Core1,lookupNULL e ritorno all'idle_hook_cb verificati dall'ELF/immagine fisica. È una diagnosi separata, non qualifica della primaOTAfallita o del candidato. [Evidenza e limiti](../../tools/SDK_WDT_IDLE_CALLER_2026-12-18.md).
+
+[Nuovo piano proposto](PROPOSED_WDT_IDLE_HOOK_FIX.md):serializzare nel solo hookIdle il controllo della maschera e ilreset con lo spinlockSDK esistente,in una copia privata della singola sorgenteSDK5.5.4; nessuna modifica alSDKcondiviso,APIpubblica,insieme di task monitorati o timeout. Il pianoSDKSizeprecedente vietava patchSDK:fermato il lavoro dipendente fino a conferma esplicita. Nessun sorgenteSDKoCfunzionale modificato; il piano a maschere rimane distinto e non approvato.

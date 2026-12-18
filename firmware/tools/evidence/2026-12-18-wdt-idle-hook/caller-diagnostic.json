@@ -1,0 +1,51 @@
+{
+  "scope": "Separate controlled warm-debug reproduction of SDKSize watchdog message; original first-OTA failure never waived and candidate not adopted",
+  "private_image_version": "0.7.0",
+  "image_sha256": "dd383107f935d5890fd6d38918663e9e83bc5c49595f09c421f818a546705856",
+  "SDK_version": "5.5.4",
+  "original_SDK_task_wdt_source_sha256": "b885a3115fdaba43e3beca3461a35ef443e75c6517c7626389c309b1178c5450",
+  "repeat_initial_OTA": {
+    "completed": true,
+    "transfer_seconds": 570.8293850839837,
+    "firmware_begin_seconds": 36.05313033395214,
+    "firmware_end_seconds": 23.460632250003982,
+    "post_boot_seconds": 60.06338920799317,
+    "boot_notice_observed": true,
+    "watchdog_text_during_ota_boot": false
+  },
+  "debug_observation": {
+    "completed": true,
+    "attempts": 2,
+    "first_attempt_error_observed": false,
+    "error_core": 1,
+    "current_task_name": "IDLE1",
+    "PC": "0x42066c83",
+    "caller_return_PC": "0x42066cd6",
+    "exact_idle_hook_callsite_verified": true,
+    "NULL_entry_assertion_and_current_TCB_match_verified": true,
+    "first_health_armed": 0,
+    "first_health_state": 0,
+    "both_cores_breakpoint_presence_verified": true,
+    "firmware_API_calls": false,
+    "target_source_modified": false,
+    "functional_timing_qualification": false
+  },
+  "after_debug": {
+    "normal_SDK_reset_readback_and60s_completed": true,
+    "seconds": 60.12544237502152,
+    "selected": {
+      "sequence": 11,
+      "state": 2,
+      "eligible": true,
+      "slot": 0
+    },
+    "image_sha256": "dd383107f935d5890fd6d38918663e9e83bc5c49595f09c421f818a546705856",
+    "archive_generation": 515,
+    "archive_changed_across_debug_resets": false,
+    "watchdog_text_in_this_reset": false
+  },
+  "source_mechanism": "SDK reconfigure changes idle mask to0 and unregisters Idle1; an in-flight hook can later enter reset after its entry was removed. Actual reproduced caller is Idle1; historical first failure itself had no captured caller.",
+  "candidate_qualified": false,
+  "SDK_fix_applied": false,
+  "raw_USB_flash_RAM_data_published": false
+}

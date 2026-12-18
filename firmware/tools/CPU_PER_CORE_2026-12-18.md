@@ -24,7 +24,7 @@ SnapshotRAM separato:23607B interni liberi, inclusoRTC7788B;15819B nel sottoinsi
 | Privata 0.6.0, progetto Size e SDK Debug | 97,21% / 2,79% | 42,07% / 57,93% | Diagnosi; non adottata come default |
 | Privata 0.7.0, progetto e SDK Size | 95,59% / 4,41% | 39,24% / 60,76% | Non qualificata: `task not found` nel servizio watchdog all'avvio OTA sano |
 
-Il messaggio della 0.7.0 è `esp_task_wdt_reset: task not found`: non dimostra un timeout watchdog o un riavvio; il chiamante reale resta da identificare. Il successivo riavvio normale non annulla il fallimento della prima OTA.
+Il messaggio della 0.7.0 è `esp_task_wdt_reset: task not found`: non dimostra un timeout watchdog o un riavvio. Nella successiva diagnosi separata è stato osservatoIDLE1/Core1 come chiamante dello stesso errore; [trace e limiti](SDK_WDT_IDLE_CALLER_2026-12-18.md). Il primo evento storico resta distinto e non qualificato. Il successivo riavvio normale non annulla il fallimento della prima OTA.
 
 Le percentuali sono riferite al singolo core. Sono quattro finestre diagnostiche di circa 10 secondi, senza programma utente, in Safe4, a 240 MHz, con sola USB, senza matrice, radio attiva o peer CAN. Non sono valori per core della baseline 0.0.0/immagine343: i suoi nuovi dati sono riportati nella sezione iniziale. Non confondere immagini, configurazioni o diversi assetti.
 
