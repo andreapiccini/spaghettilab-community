@@ -44,3 +44,9 @@ Il tool `xtensa-esp32s3-elf-nm` deve essere nel PATH dell’ambiente ESP-IDF; in
 Prima di installare un candidato servono i gate software; prima di sceglierlo servono tutte le prove fisiche del piano R2, inclusi risorse, continuità, OTA sana, conferma durevole, rollback e ripristino. Ricalcolare gli indirizzi diagnostici dal suo ELF. La misura con debugger è separata dai collaudi dei tempi. Una build riuscita non prova CPU sotto5%, stack sufficiente, corretto boot o rollback.
 
 Pubblicare la scelta e cambiare il default soltanto dopo beneficio misurato e assenza di regressioni. Nessun beneficio significa mantenere la baseline. Conservare manifest, tentativi, limiti originali e criteri non soddisfatti. Modifiche oltre il meccanismo e i gate approvati richiedono un piano e conferma dell’utente secondo [CONTRIBUTING](../CONTRIBUTING.md).
+
+## Estensione SDK Size approvata il18 dicembre2026
+
+DEC-SDK-SIZE-20261218 aggiunge `size-with-sdk`: progetto e componenti statici SDK C/C++ con-Os, **configurazione di protezione SDK sempre Debug**. Assembly, bootloader, managed components e componenti esterni restano esclusi. Il default resta `sdk-default` finché il nuovo profilo non supera i gate. Non confondere `size` (R2, SDK-Og) con `size-with-sdk`.
+
+Per questo profilo `check_compiler_profile.py` richiede la baseline e confronta tutti i comandi: oltre alle ottimizzazioni e ai metadati di versione attesi, gli altri flag e le unità compilate devono coincidere. SDK root verificata dal project_description; configurazioni complete e wrapper/assertion verificati come prima. [Piano approvato](../docs/architecture/PROPOSED_SDK_SIZE_OPTIMIZATION.md), [misure per core precedenti](CPU_PER_CORE_2026-12-18.md). Nessun cambiamento del codice SDK o delle capacità e nessuna qualificazione hardware implicita nella sola build.
