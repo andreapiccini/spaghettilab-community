@@ -1,0 +1,38 @@
+{
+  "scope": "Separate read-only diagnostic windows; SDK candidate unqualified due initial healthy startup error; no WCET or full functional acceptance",
+  "candidate_qualified": false,
+  "cores": [
+    {
+      "core": 0,
+      "project_size_mean_busy_percent": 97.20942327167594,
+      "SDK_size_mean_busy_percent": 95.59224145668293,
+      "reduction_percentage_points": 1.6171818149930175,
+      "SDK_pinned_task_means_percent": {
+        "IDLE0": 4.407758543317073,
+        "esp_timer": 2.895370355538318,
+        "system": 1.4324745017694884,
+        "usb": 0.41454399623289634,
+        "ipc0": 0.0,
+        "comm": 9.517769786675213,
+        "bus_i2c0": 25.448643765243798,
+        "hal_led": 0.7223851559338896,
+        "rows": 0.0020942096670415167,
+        "can": 28.196586856460733,
+        "safety": 26.961993973108516
+      },
+      "same_name_tasks_aggregated_within_each_interval": true
+    },
+    {
+      "core": 1,
+      "project_size_mean_busy_percent": 42.07208424514278,
+      "SDK_size_mean_busy_percent": 39.2412338013523,
+      "reduction_percentage_points": 2.8308504437904816,
+      "SDK_pinned_task_means_percent": {
+        "IDLE1": 60.7587661986477,
+        "runtime": 39.23528796827928,
+        "ipc1": 0.0
+      },
+      "same_name_tasks_aggregated_within_each_interval": true
+    }
+  ]
+}

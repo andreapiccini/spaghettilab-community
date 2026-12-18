@@ -59,3 +59,20 @@ Letti cinque snapshot dei contatori RTOS e dei due task Idle, senza chiamare API
 Debugger chiuso e normale riavvio SDK eseguito dopo la diagnosi per ripristinare le protezioni; slot0/seq5/VALID verificato. La misura funzionale600s precedente resta indipendente. Backup, RAM e log grezzi privati non sono pubblicati.
 
 Riferimenti primari per il metodo: [ESP-IDF5.5.4, task e affinità SMP](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/system/freertos_idf.html), [ESP-IDF5.5.4, misure e ottimizzazione](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-guides/performance/speed.html). Le percentuali sopra sono misure di questa scheda, non benchmark dichiarati da Espressif.
+
+## Candidato SDK Size: diagnosi, non qualificazione
+
+Il candidato privato0.7.0 (SHA256`dd383107f935d5890fd6d38918663e9e83bc5c49595f09c421f818a546705856`,1302048byte) ha superato build e guardie dei quattro profili, configurazioni complete e protezioni, IRAM, wrapper ELF e trasferimento del payload su host normale/sanitizzato. La memoria statica board è diminuita di11308byte: questo non dimostra lo stesso guadagno di heap disponibile sul dispositivo.
+
+La prima OTA fisica ha completato2544ACK,Begin37,540s eEnd25,119s e avviato0.7.0, ma il controllo di avvio sano si è fermato sul messaggio `task_wdt: esp_task_wdt_reset(707): task not found` a1271ms. **Tentativo fallito conservato; candidato non qualificato e default invariato.** Non è stato osservato in quel messaggio un timeout watchdog o provato un riavvio: «task non trovato» segnala una richiesta di servizio da un task non registrato e richiede diagnosi del chiamante. Il successivo normale riavvio USB ha risposto0.7.0/Safe4/righe libere/archivio515 invariato, senza riprodurre quel messaggio nel preambolo catturato; ciò non annulla il fallimento.
+
+Una diagnosi RTOS separata con cinque snapshot/quattro finestre10s, usando indirizzi e layout verificati dall’esatto ELF0.7.0, ha misurato:
+
+| Core | Solo progetto Size, SDK Debug | Progetto e SDK Size | Riduzione |
+| --- | ---: | ---: | ---: |
+|0 sistema |97,21% |95,59% |1,62punti |
+|1 Runtime |42,07% |39,24% |2,83punti |
+
+[Aggregati diagnostici](evidence/2026-12-18-core-cpu/sdk-size-unqualified-diagnostic.json). Stesso banco senza programma, matrice, peer CAN o radio; finestre diagnostiche separate, non WCET né confronto funzionale600s. Il beneficio osservato non risolve il consumo a riposo e non autorizza l’adozione del candidato. Dopo debugger eseguito normale riavvio SDK e verificato slot0/seq7/VALID; immagine attiva letta dalla flash con SHA esatto. SDKVALID dimostra la conferma boot, non la qualificazione delle funzioni.
+
+La misura diagnostica continua600s+60senzaFlow è in corso con un esplicito blocco di qualifica dovuto all’errore iniziale; non sostituisce l’OTA sana fallita. Nuovi test risorse/OTA sana/rollback e programmi non risultano eseguiti. Nessun criterio originale viene chiuso. L’origine ipotizzata nel percorso SDK di rimozione dell’Idle dal watchdog rimane soltanto un’ipotesi finché non viene identificato il chiamante reale.
