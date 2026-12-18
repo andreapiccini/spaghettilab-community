@@ -1,6 +1,6 @@
 # DEC-SDK-SIZE-20261218 — estendere Size al codice SDK mantenendo le protezioni
 
-**Stato: proposta, non approvata. Nessuna modifica di compilazione SDK applicata.** La revisione R2 approvata limita l’ottimizzazione ai componenti del progetto e conserva SDK-Og. Questa proposta cambia quel perimetro e richiede conferma esplicita prima dell’implementazione. Non richiedere nuovamente le approvazioni RMT/CPU240/priorità/worker/mmap o R2 già ricevute.
+**Stato: approvato il18 dicembre2026 con «Approvo il piano SDK Size». Nessuna modifica di compilazione SDK ancora applicata a questo checkpoint.** La revisione R2 approvata limita l’ottimizzazione ai componenti del progetto e conserva SDK-Og. Questo piano estende quel perimetro con la conferma esplicita ricevuta; non richiederla nuovamente. Non richiedere nuovamente le approvazioni RMT/CPU240/priorità/worker/mmap o R2 già ricevute.
 
 ## Problema ed evidenze disponibili
 
@@ -49,3 +49,5 @@ Ottimizzare anche l’SDK cambia inlining, costo dei driver/kernel e possibili m
 Alternative: mantenere R2 (beneficio preliminare modesto); analizzare e proporre ottimizzazioni mirate dei percorsi inattivi, con un piano separato se cambiano contratti; scelta SDK globale Size scartata perché rimuove il wrapper della baseline. Nessuna promessa che questa sola modifica raggiunga5%.
 
 In caso di errore conservare log e immagini, interrompere la propagazione, tornare al precedente slot sano/immagine completa verificata. Non fare erase globale, riscrivere NVS/calibrazione, alterare eFuse o improvvisare pin/cablaggi. L’approvazione richiesta riguarda soltanto questo perimetro di compilazione e i gate; altri cambi richiedono la valutazione prevista da AGENTS/CONTRIBUTING.
+
+Confronto600s R2 completato:71,0199% contro73,9037%, CPU<5% non soddisfatto. [Diagnosi per core](../../tools/CPU_PER_CORE_2026-12-18.md): core0 circa97,2%, core1 circa42,1%, programma fermo. Ripristino della baseline in corso prima dell’attuazione SDK, secondo il gate6.
