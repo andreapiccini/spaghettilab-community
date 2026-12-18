@@ -2,8 +2,9 @@
 
 ## Stato
 
-Modifica compatibile preparata il18 dicembre2026. Primo run e download non ancora
-verificati; FND-03/2 rimane aperta. Il run50229112155 è terminato verde sul precedente
+Modifica compatibile pubblicata nel commitd64ead1. Download reale e formato
+verificati sul run50231936341;jobboard verde, suiteSIM ancora in corso.
+FND-03/2 rimane aperta fino alla conclusioneverde di tutto il run. Il run50229112155 è terminato verde sul precedente
 commit4fa022d (153SIM/38POSIX/1demo eboard) e non contiene questi upload. La modifica non tocca sorgenti C,
 SDK, build flags, immagine fisica, protezioni, capacità o architettura runtime.
 
@@ -35,7 +36,7 @@ permesso, timeout o politica di concorrenza cambia. actionlint non è installato
 nessuna attestazione di quel controllo. I test runtime non sono stati ripetuti
 per questa modifica locale ai soli upload.
 
-## Prova ancora necessaria
+## Sequenza di verifica (stato aggiornato sotto)
 
 1. Lasciare concludere il run precedente; poi pubblicare il nuovo commit.
 2. Verificare che sim e board del nuovo SHA terminino verdi.
@@ -49,3 +50,21 @@ per questa modifica locale ai soli upload.
 Ripristino: rimuovere soltanto i due nuovi upload dal workflow attivo, tornando
 alla politica precedente senza artefatti; il riferimento standalone resta
 coerente con la politica scelta. Non cancellare esecuzioni o prove storiche.
+
+
+## Download reale verificato, CI complessiva ancora in corso
+
+Scaricati tramite il connettoreGitHub i due ZIP del run50231936341,headSHA
+d64ead1a28347f22a31601ba136f059d35807339. Gli hash ZIP coincidono con i digest
+restituiti daGitHub; contenuti esattamente backbone.bin e firmware-image-audit.json,
+senza file aggiuntivi. Binario1439744B,SHA256
+179b299860bfa537315ba1e0e22501232f039cf22ca12336d2b0f1e90fd8104d,
+uguale a image_sha256/stored_readback_sha256 nel rapporto. Dimensioni,
+2812chunk/2815richieste e3casi corrispondono; checksum e appended hash verificati
+nuovamente sul file scaricato tramite SDKesptool image_info. Nessuna porta seriale
+aperta da questa verifica, nessun flash o prova fisica del binarioCI.
+
+[Manifest con ID,scadenze,digestZIP,hashbinario e limiti](evidence/2026-12-18-ci-download/download-verification.json).
+Il jobboard è verde; finché sim non termina verde non aggiornare FND-03/2 come
+superata. I punti download/hash della sequenza sono provati; il punto CIglobale
+resta aperto. Gli URL temporanei per scaricare i file sono privati e non pubblicati.

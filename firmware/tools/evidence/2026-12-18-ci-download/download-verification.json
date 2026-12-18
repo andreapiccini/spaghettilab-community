@@ -1,0 +1,41 @@
+{
+  "scope": "Actual download, ZIP content, hashes and SDK file-format verification only; full positive hosted acceptance still requires both jobs green",
+  "source_commit": "d64ead1a28347f22a31601ba136f059d35807339",
+  "run_id": 50231936341,
+  "download_verified": true,
+  "image_bytes": 1439744,
+  "image_sha256": "179b299860bfa537315ba1e0e22501232f039cf22ca12336d2b0f1e90fd8104d",
+  "report_sha256": "a20fd945bb2e4be2efd2b51755c8eff1f1e6628b7c5967f0c9cc100f2f4842c0",
+  "zip_sha256": {
+    "backbone.bin": "a6c07b421c9ae36c9cf22a473d8a843ee0aca75a8686dd7d128e6d0aaad0128a",
+    "firmware-image-audit": "c6da09e3d91062857929d48a244c9e4ac25b86217b6c411f1e212c2635ad0a59"
+  },
+  "ZIP_contents_exact": true,
+  "image_format_verified_again_locally": true,
+  "CI_report_cases_passed": 3,
+  "physical_boot_proven": false,
+  "new_version_executed": false,
+  "CI_artifacts": [
+    {
+      "id": 17198401424,
+      "name": "firmware-image-audit",
+      "size_in_bytes": 776,
+      "expires_at": "2026-12-19T05:27:25Z",
+      "digest": "sha256:c6da09e3d91062857929d48a244c9e4ac25b86217b6c411f1e212c2635ad0a59",
+      "source_commit": "d64ead1a28347f22a31601ba136f059d35807339"
+    },
+    {
+      "id": 17198227064,
+      "name": "backbone.bin",
+      "size_in_bytes": 938220,
+      "expires_at": "2026-12-19T05:27:26Z",
+      "digest": "sha256:a6c07b421c9ae36c9cf22a473d8a843ee0aca75a8686dd7d128e6d0aaad0128a",
+      "source_commit": "d64ead1a28347f22a31601ba136f059d35807339"
+    }
+  ],
+  "limits": [
+    "No MCU flash or hardware connection",
+    "Not the installed baseline343",
+    "Full CI result must be checked before FND-03/2 is marked passed"
+  ]
+}
