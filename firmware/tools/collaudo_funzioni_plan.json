@@ -119,9 +119,11 @@
       "references": [
         "CPU_ATTRIBUTION_2026-12-17.md",
         "RMT_MEMORY_2026-12-16.md",
-        "OTA_BOARD_GUIDE.md"
+        "OTA_BOARD_GUIDE.md",
+        "CPU_PER_CORE_2026-12-18.md",
+        "CPU_EMPTY_SLOT_COPY_2026-12-18.md"
       ],
-      "status": "NON SUPERATO per CPU; misure RAM globali e ottimizzazione aperte"
+      "status": "NON SUPERATO per CPU; candidata copie vuote non adottata, RAM/stack osservati solo parzialmente sulla0.8.0"
     },
     {
       "id": "T05",

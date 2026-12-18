@@ -36,3 +36,8 @@ Registrare per ciascun confronto immagine/hash, configurazione, modalità, progr
 3. deadline reali, Safety/freschezza, memoria/stack e carico massimo.
 
 Non dedurre le percentuali per core dalla sola media. Non ridurre frequenze, protezioni, capacità o servizi per far scendere il numero. La nuova ottimizzazione delle copie degli slot remoti vuoti è in un ramo di prova separato; nessun beneficio fisico è ancora attestato e il piano distinto a maschere rimane in attesa di conferma. Vedere il [piano di collaudo operativo](COLLAUDO_FUNZIONI.md). Nessun ticket o criterio fisico viene chiuso da questa nota.
+
+
+## Confronto successivo della candidata0.8.0
+
+La variante locale delle copie vuote non ha dimostrato beneficio:73,4950% sulla baseline contro74,0399% sulla candidata, stessoIdle1/programma vuoto/600s+60s. Non adottata. Diagnosi separata sulla0.8.0:core0circa99,03%,core1circa45,36%; non sono nuovi valori percore della baseline. Snapshot interno23531B liberi, inclusoRTC7788B; PSRAM105412B. Blocco massimo e qualificazione di tutti i carichi restano aperti. [Risultati completi, limiti e stato del ripristino](CPU_EMPTY_SLOT_COPY_2026-12-18.md). I dati delle0.6.0/0.7.0 rimangono storici e distinti.
