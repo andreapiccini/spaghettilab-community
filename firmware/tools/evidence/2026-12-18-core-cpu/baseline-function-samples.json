@@ -1,0 +1,1403 @@
+{
+  "scope": "Statistical PC samples on restored baseline343; sample shares are not CPU load or WCET, task name may identify interrupted context",
+  "baseline_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "samples_per_core": 300,
+  "duration_seconds": 171.39906429196708,
+  "observer_halt_fraction_percent": 1.7349563014803342,
+  "random_intervals_seconds": [
+    0.3,
+    0.7
+  ],
+  "firmware_source_modified": false,
+  "target_firmware_API_calls": false,
+  "function_samples": [
+    {
+      "core": 1,
+      "task": "IDLE1",
+      "function": "esp_cpu_wait_for_intr",
+      "samples": 155,
+      "share_of_core_samples_percent": 51.666666666666664
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_master_transmit_receive",
+      "samples": 12,
+      "share_of_core_samples_percent": 4.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_send_commands",
+      "samples": 11,
+      "share_of_core_samples_percent": 3.6666666666666665
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_pump",
+      "samples": 10,
+      "share_of_core_samples_percent": 3.3333333333333335
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "power_on_completion",
+      "samples": 9,
+      "share_of_core_samples_percent": 3.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_start_end_command",
+      "samples": 9,
+      "share_of_core_samples_percent": 3.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "debug_control_round",
+      "samples": 8,
+      "share_of_core_samples_percent": 2.6666666666666665
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "row_manager_round",
+      "samples": 8,
+      "share_of_core_samples_percent": 2.6666666666666665
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "io_access_round",
+      "samples": 8,
+      "share_of_core_samples_percent": 2.6666666666666665
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "round_runtime",
+      "samples": 7,
+      "share_of_core_samples_percent": 2.3333333333333335
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_run",
+      "samples": 7,
+      "share_of_core_samples_percent": 2.3333333333333335
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "generator_round",
+      "samples": 6,
+      "share_of_core_samples_percent": 2.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "program_manager_runtime_round",
+      "samples": 6,
+      "share_of_core_samples_percent": 2.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "safety_round",
+      "samples": 6,
+      "share_of_core_samples_percent": 2.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "xQueueGenericSend",
+      "samples": 6,
+      "share_of_core_samples_percent": 2.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_synchronous_transaction",
+      "samples": 6,
+      "share_of_core_samples_percent": 2.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "meter_round",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "vPortExitCritical",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "spinlock_acquire",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "??",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "spinlock_release",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "bus_task",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_write_command",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "esp_timer",
+      "function": "timer_process_alarm",
+      "samples": 5,
+      "share_of_core_samples_percent": 1.6666666666666667
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "??",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "registry_remote_round",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "power_last_reading",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "recovery_round",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_read_command",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "drain_commands",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "esp_cpu_compare_and_set",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "vPortEnterCritical",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "requests_round",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "xPortEnterCriticalTimeout",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "spinlock_acquire",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "refresh_nodes",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "xt_utils_get_core_id",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "internal_bus_dispatch_irq",
+      "samples": 4,
+      "share_of_core_samples_percent": 1.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "debug_watch_round",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_master_set_fractional_divider",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "IDLE0",
+      "function": "esp_cpu_wait_for_intr",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "??",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "??",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "xPortEnterCriticalTimeout",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "scheduler_wait_us",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "safety_supervisor_round",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "round_safety",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "esp_cpu_compare_and_set",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "hal_queue_send",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "xQueueSemaphoreTake",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "program_reconfigure_round",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_master_set_bus_timing",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "submit",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "prvCopyDataToQueue",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "esp_cpu_compare_and_set",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xQueueGenericSend",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "spinlock_acquire",
+      "samples": 3,
+      "share_of_core_samples_percent": 1.0
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_transaction_start",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "hal_safety_alert_state",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "interpreter_count",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_receive_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xQueueGenericSend",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "_xt_context_save",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "xPortEnterCriticalTimeoutSafe",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "meter_recorder_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_clock_network_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "esp_timer",
+      "function": "??",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xt_utils_get_core_id",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "map_error",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "_i2c_hal_set_bus_timing",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_hal_master_set_scl_timeout_val",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "esp_timer",
+      "function": "ulTaskGenericNotifyTake",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "??",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "vPortClearInterruptMaskFromISR",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xTaskGetSchedulerState",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "power_can_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "context_safety",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "io_pulse_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "lroundf",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "vPortExitCritical",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "scheduler_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "safety_supervisor_recovery_state",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "vPortEnterCritical",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "xTaskPriorityDisinherit",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "spinlock_release",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "xQueueGenericSend",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "_xt_lowint1",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "systimer_hal_get_counter_value",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xPortEnterCriticalTimeout",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_master_cal_bus_clk",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "setting_vport_round",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "_WindowUnderflow8",
+      "samples": 2,
+      "share_of_core_samples_percent": 0.6666666666666666
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "hal_time_us",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_clock_publisher",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_clock_common",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "hal_queue_receive",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "spinlock_release",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "__atomic_s32c1i_exchange_4",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "esp_cpu_compare_and_set",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "publish_state",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "internal_bus_sharing_generation",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "hal_led",
+      "function": "xPortEnterCriticalTimeout",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "vPortExitCritical",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "on_completion",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "xt_utils_get_core_id",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xPortInIsrContext",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "safety_supervisor_recheck_epoch",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_identity_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "IDLE0",
+      "function": "spinlock_acquire",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "hal_unlock",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xPortSetInterruptMaskFromISR",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "esp_cpu_compare_and_set",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_write_txfifo",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "esp_mmu_unmap",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "_WindowOverflow8",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "multi_heap_malloc_impl",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "IDLE1",
+      "function": "prvIdleTask",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "hal_bus_transfer",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "take",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "incoming_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "device_registry_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "esp_ota_get_state_partition",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "topology_transfer_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "can_tunnel_comm_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "esp_timer",
+      "function": "twai_hal_get_events",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "ulTaskGenericNotifyTake",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xPortEnterCriticalTimeout",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "_frxt_dispatch",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xt_utils_get_core_id",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "hal_led",
+      "function": "led_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_master_write_cmd_reg",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xQueueSemaphoreTake",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "topology_diff_comm_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "context_runtime",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xTaskGetSchedulerState",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "esp_timer_impl_get_time",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "hal_unlock",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "usb",
+      "function": "usb_task",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "vPortExitCritical",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "vPortExitCritical",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_set_tout",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "systimer_hal_get_counter_value",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "xQueueReceive",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "spinlock_acquire",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "_xt_context_save",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_bridge_common_time",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "hal_queue_receive",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "spinlock_release",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "safety_supervisor_comm_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xQueueSemaphoreTake",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "s_i2c_err_log_print",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "systimer_ll_get_counter_value_high",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "systimer_ll_get_counter_value_high",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "_WindowUnderflow8",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "prvSelectHighestPriorityTaskSMP",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "context_system",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "systimer_hal_get_counter_value",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "unbin",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "IDLE1",
+      "function": "_WindowUnderflow8",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "esp_mmu_map",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "vPortClearInterruptMaskFromISR",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "row_manager_comm_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "remote_reserved",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "IDLE1",
+      "function": "esp_vApplicationIdleHook",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "i2c_ll_rxfifo_rst",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "xt_utils_compare_and_set",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xTaskPriorityDisinherit",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "esp_timer",
+      "function": "spinlock_release",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "can_bridge_node_id",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "firmware_proof_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "vPortEnterCritical",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "IDLE1",
+      "function": "esp_timer_impl_get_time",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "vPortEnterCritical",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "pvTaskIncrementMutexHeldCount",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "may_run",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "spinlock_release",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "topology_apply_can_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "registry_health_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "spi_flash_mmap",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "vPortClearInterruptMaskFromISR",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "xQueueGenericSend",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "program_manual_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "bus_i2c0",
+      "function": "esp_crosscore_isr",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "power_round",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "pvTaskIncrementMutexHeldCount",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "gpio_ll_get_level",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "can",
+      "function": "xQueueGiveFromISR",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "hal_irq_take",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "spinlock_acquire",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "safety",
+      "function": "_xt_lowint1",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "comm",
+      "function": "round_comm",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "find_entry_from_task_handle_and_check_all_reset",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "hal_queue_receive",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 0,
+      "task": "system",
+      "function": "hal_led_strip_write",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    },
+    {
+      "core": 1,
+      "task": "runtime",
+      "function": "hal_queue_receive",
+      "samples": 1,
+      "share_of_core_samples_percent": 0.3333333333333333
+    }
+  ],
+  "task_samples": [
+    {
+      "core": 0,
+      "counts": {
+        "bus_i2c0": 113,
+        "can": 57,
+        "safety": 86,
+        "IDLE0": 4,
+        "hal_led": 2,
+        "esp_timer": 11,
+        "comm": 19,
+        "system": 7,
+        "usb": 1
+      }
+    },
+    {
+      "core": 1,
+      "counts": {
+        "IDLE1": 159,
+        "runtime": 141
+      }
+    }
+  ]
+}
