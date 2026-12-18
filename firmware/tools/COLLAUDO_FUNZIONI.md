@@ -300,7 +300,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T17 — Log, scatola nera e registrazione segnali
 
-**Stato:** PARZIALE: archivio/integrità osservati; [1792record su tre segnali in60s reali](RECORDER60_USB_2026-12-18.md),contatore600valori consecutivi. Restano wrap,leak,interruzioni e matrice guasti. [Prove precedenti](PROGRAM_USB_2026-12-18.md). **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
+**Stato:** PARZIALE: archivio/integrità osservati; [1792record su tre segnali in60s reali](RECORDER60_USB_2026-12-18.md),contatore600valori consecutivi. [Buffer circolare/cursori/riuso100Hz verificati](RECORDER_RING_USB_2026-12-18.md); stress1kHz fallito e temporizzazione100Hz oltre1ms. Restano rollover32bit,leak,interruzioni e matrice guasti. [Prove precedenti](PROGRAM_USB_2026-12-18.md). **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
 
 **Occorrente:** Sola USB per log/archivio; sorgente segnale per registratore. Backup archivi.
 
@@ -446,10 +446,14 @@ non conforme e diagnosi senza halt proposta,non approvata. Vedere
 [prova ordinaria](POST_DEBUG_CONTINUITY_2026-12-18.md) e
 [piano CPU](../docs/architecture/PROPOSED_CPU_DIAGNOSTIC_COUNTERS.md).
 
-È in corso una provaT17 distinta:50000valori nominali100Hz per riempire il
+Checkpoint precedente,ora concluso:provaT17 distinta con50000valori nominali100Hz per riempire il
 recorder e controllare cursori/riuso,senza risorse elettriche e senza modifiche
 firmware. Un solo clientUSB di banco; non aprire seconda sessione o debugger
 finché il controller non termina e il ripristino non è verificato. Il precedente
 stress1kHz resta fallito; questa prova funzionale non lo sostituisce e non è
 ancora dichiarata superata. Il rapporto finale aggiornerà soltanto gli esiti
 realmente verificati,senza chiudere l'intero LOG-04 o modificare criteri.
+
+## Esito successivo T17:buffer e cursori verificati
+
+[Controller100Hz concluso](RECORDER_RING_USB_2026-12-18.md):43690record consecutivi6311..50000,buffer sovrascritto correttamente,cursori/errore futuro/riuso verificati. CleanupEMPTY/Idle1/righelibere/archivio516stabile. Non è più attivo il programma del checkpoint precedente. Fase302..4197µs,41161/43690oltre1ms:criterioRuntime ancora non conforme. Stress1kHz resta fallito; nessun interoLOG04 o ticket fisico chiuso.

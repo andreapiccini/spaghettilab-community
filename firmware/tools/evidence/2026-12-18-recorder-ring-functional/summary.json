@@ -1,0 +1,131 @@
+{
+  "scope": "Physical recorder buffer-wrap/cursor/reuse at nominal100Hz only; timing and prior1kHz stress are separate failed criteria",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "package_sha256": "8ea26d410a662252027fa44bb4a20b3fc1e345a5802194f74f4ef81d9ae99160",
+  "program_interval_us": 10000,
+  "initial_wait_us": 30000000,
+  "finite_publications": 50000,
+  "physical_resources": [],
+  "functional_recorder_checks_passed": true,
+  "publication_run_seconds": 523.9450965829892,
+  "retained_values": {
+    "first": 6311,
+    "last": 50000,
+    "count": 43690,
+    "consecutive": true,
+    "timestamps_ordered": true
+  },
+  "downloads": {
+    "full": {
+      "capture_id": 65535,
+      "first_index": 6310,
+      "records": 43690,
+      "record_bytes": 12,
+      "networks": [
+        257
+      ],
+      "seconds": 33.910014708002564,
+      "data_bytes": 524280,
+      "sha256": "e639a501362b2d3cc6246892dd75759e44f2a613c511b5dcdb6fca6b08389dd6"
+    },
+    "suffix": {
+      "capture_id": 65535,
+      "first_index": 49997,
+      "records": 3,
+      "record_bytes": 12,
+      "networks": [
+        257
+      ],
+      "seconds": 0.06349387497175485,
+      "data_bytes": 36,
+      "sha256": "8adea05e8d7723d8d1cb04e7dd132726c5843a5cd4547970c1535219b0bb675d"
+    },
+    "empty": {
+      "capture_id": 65535,
+      "first_index": 50000,
+      "records": 0,
+      "record_bytes": 12,
+      "networks": [],
+      "seconds": 0.03359237499535084,
+      "data_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_cursor": {
+      "capture_id": 65535,
+      "first_index": 6310,
+      "records": 43690,
+      "record_bytes": 12,
+      "networks": [
+        257
+      ],
+      "seconds": 34.39430954103591,
+      "data_bytes": 524280,
+      "sha256": "e639a501362b2d3cc6246892dd75759e44f2a613c511b5dcdb6fca6b08389dd6"
+    },
+    "reused": {
+      "capture_id": 65535,
+      "first_index": 0,
+      "records": 20,
+      "record_bytes": 12,
+      "networks": [
+        1,
+        2
+      ],
+      "seconds": 0.03629287495277822,
+      "data_bytes": 240,
+      "sha256": "75ee46868255177d5d5b5942f639e7eb446a3a9502c48975f0a8206bb4cde504"
+    }
+  },
+  "future_cursor_rejected": "read_recorder: error 0x0d02 at 0: ",
+  "frozen_trace_unchanged": true,
+  "reuse_cleared_previous_selection_and_ordinals": true,
+  "CPU_aggregate_under_this_program": {
+    "samples": 253,
+    "mean": 79.05138339920948,
+    "min": 76.0,
+    "max": 80.0,
+    "limits": "Not idle/per-core CPU or optimization comparison"
+  },
+  "publication_phase": {
+    "expected_first_deadline_us": 33306285,
+    "formula": "record_time - (initial_deadline + (value-1)*10000), signed modulo-u32",
+    "min_us": 302,
+    "max_us": 4197,
+    "outside_abs1ms": 41161,
+    "retained_records_checked": 43690,
+    "within1ms": false,
+    "limits": "Timestamp at bus publication after VM wake/service; includes path latency, not pure CPU or WCET; overwritten first6310records not timed here"
+  },
+  "cleanup_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 76.0,
+    "slowest_turn_us": 0
+  },
+  "all_rows_free": true,
+  "archive_unchanged": true,
+  "archive": {
+    "generation": 516,
+    "boot_count": 654,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 0,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 103,
+    "data_sha256": "d2fb903af24e7cdc59f7fbf8382e216a40c12dcbd6b13ab3d0649c49f4f7959a"
+  },
+  "source_evidence_sha256": "7c6dde61ff0dca4be1e9953d1edaefc7849b5deb42883cff0108305a3e248fd5",
+  "full_trace_sha256": "e639a501362b2d3cc6246892dd75759e44f2a613c511b5dcdb6fca6b08389dd6",
+  "full_firmware_qualification": false,
+  "prior1kHz_stress_requalified": false,
+  "limits": [
+    "Single selected user network,nominal100Hz,not maximum load or16selected networks",
+    "Ring buffer wrap,not u32 ordinal/timestamp rollover",
+    "One reuse,not long-duration leak qualification",
+    "No physical electrical/sensor/CAN/RF acceptance",
+    "No firmware or SDK change; CPU diagnostic plan still not approved"
+  ]
+}

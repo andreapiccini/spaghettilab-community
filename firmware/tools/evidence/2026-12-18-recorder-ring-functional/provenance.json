@@ -1,0 +1,16 @@
+{
+  "scope": "Finite recorder functional wrap/cursor test at nominal100Hz; not a repeat/pass of the failed1kHz stress",
+  "assembler_sha256": "49324472edbada7487b5ac72c363a438d4c2bf9af39ac50e86a8e292a56caae5",
+  "package_sha256": "8ea26d410a662252027fa44bb4a20b3fc1e345a5802194f74f4ef81d9ae99160",
+  "allowed_services": [
+    "publish",
+    "time_now",
+    "wait_until"
+  ],
+  "finite_publications": 50000,
+  "interval_us": 10000,
+  "initial_wait_us": 30000000,
+  "topic_declared_min_period_ms": 1,
+  "physical_resources": [],
+  "SDK_or_firmware_change": false
+}

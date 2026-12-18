@@ -379,9 +379,10 @@
         "ACCEPTANCE_LOG_BUS.md",
         "FW_READBACK_MMAP_2026-12-17.md",
         "PROGRAM_USB_2026-12-18.md",
-        "RECORDER60_USB_2026-12-18.md"
+        "RECORDER60_USB_2026-12-18.md",
+        "RECORDER_RING_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE:60s reali/tre segnali/1792record scaricati e ordinati per segnale;wrap/leak/interruzioni/carico aperti"
+      "status": "PARZIALE:60s/tresegnali e buffer43690/50000/cursori/riuso100Hz provati;stress1kHz e temporizzazione oltre1ms falliti;leak/interruzioni/rollover32bit/caricomassimo aperti"
     },
     {
       "id": "T18",
@@ -3500,5 +3501,12 @@
     "baseline_source_hashes_preserved": true,
     "new_host_observer_registration_CI": "pending run50235451600",
     "whole_tickets_proven": 0
+  },
+  "recorder_ring_followup_2026_12_18": {
+    "evidence": "evidence/2026-12-18-recorder-ring-functional/summary.json",
+    "functional_buffer_cursors_reuse_passed": true,
+    "timing_within1ms": false,
+    "prior1kHz_stress_still_failed": true,
+    "original_physical_rows_and_whole_ticket_flags_unchanged": true
   }
 }
