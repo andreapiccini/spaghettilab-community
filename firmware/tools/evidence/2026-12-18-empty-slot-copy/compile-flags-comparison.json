@@ -1,0 +1,17 @@
+{
+  "scope": "Offline full actual board compile-command comparison; only source/build roots and two version defines normalized; actual @response contents expanded",
+  "entry_counts": [
+    1240,
+    1240
+  ],
+  "expanded_response_counts": [
+    1240,
+    1240
+  ],
+  "missing": [],
+  "extra": [],
+  "different": {},
+  "identical_after_explicit_normalization": true,
+  "baseline_compile_commands_sha256": "a6a8ded767ee32fd79c7f5a00cf3b87925b7e9ab99d716d043e09dbc76317a3f",
+  "candidate_compile_commands_sha256": "b128abac79e60dd88cc9479998295e6d88c34abeb4f09a723d35a7a6584ca034"
+}

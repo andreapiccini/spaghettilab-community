@@ -1,0 +1,332 @@
+{
+  "scope": "One matched empty-program USB-only CPU comparison, partial counter/sensor and separate diagnostic per-core/RAM; no full qualification or main adoption",
+  "source_commit": "7b4385abfe897809f559ce2416a30a53ed4846e0",
+  "baseline": {
+    "image": {
+      "bytes": 1439744,
+      "sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+      "private_version": "0.0.0"
+    },
+    "active_seconds": 600.2767935409793,
+    "no_Flow_seconds": 60.00640625000233,
+    "CPU": {
+      "min": 68.0,
+      "max": 74.0,
+      "mean": 73.49501661129568,
+      "median": 74.0,
+      "p95": 74.0,
+      "samples": 301
+    }
+  },
+  "candidate": {
+    "image": {
+      "bytes": 1439792,
+      "sha256": "c2c0555ee57cbc79183380ad6bc8409f4c2b97331518480d3656d934534a77f2",
+      "private_version": "0.8.0"
+    },
+    "active_seconds": 600.3171442919993,
+    "no_Flow_seconds": 60.00503620802192,
+    "CPU": {
+      "min": 68.0,
+      "max": 75.0,
+      "mean": 74.03986710963456,
+      "median": 74.0,
+      "p95": 75.0,
+      "samples": 301
+    }
+  },
+  "mean_CPU_reduction_percentage_points": -0.5448504983388744,
+  "original_CPU_below5_passed": false,
+  "candidate_core_diagnostic": [
+    {
+      "core": 0,
+      "busy_mean_percent": 99.0278568863385,
+      "busy_minimum_percent": 98.6564864147827,
+      "busy_maximum_percent": 99.65009095696182,
+      "pinned_task_means_percent": {
+        "IDLE0": 0.9721431136614958,
+        "bus_i2c0": 32.23164947884962,
+        "can": 16.693137986794458,
+        "comm": 9.345536593560247,
+        "esp_timer": 5.077940101395783,
+        "hal_led": 0.8368831703501141,
+        "ipc0": 0.0,
+        "rows": 0.002446236000695334,
+        "safety": 32.748025383233795,
+        "system": 1.5140537791036708,
+        "usb": 0.5781841570501194
+      }
+    },
+    {
+      "core": 1,
+      "busy_mean_percent": 45.36398604757828,
+      "busy_minimum_percent": 44.92541097246979,
+      "busy_maximum_percent": 46.424253420631835,
+      "pinned_task_means_percent": {
+        "IDLE1": 54.63601395242172,
+        "ipc1": 0.34496442343771844,
+        "runtime": 45.012732914768314
+      }
+    }
+  ],
+  "observer_halts_seconds": [
+    0.0400787090184167,
+    0.041958667046856135,
+    0.03733662498416379,
+    0.0415288339718245,
+    0.04131841700291261
+  ],
+  "counter": {
+    "package_sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+    "recorder_count_near100": true,
+    "recorder_consecutive": true,
+    "deadline_deviation_us": {
+      "min": 373,
+      "max": 2684,
+      "outside1ms": 61,
+      "samples": 100
+    },
+    "deadline_within1ms": false,
+    "cleanup_completed": true
+  },
+  "internal_sensors": {
+    "quality_GOOD_and_advancing_timestamps": true,
+    "electrical_accuracy_proven": false
+  },
+  "RAM": {
+    "scope": "separate halted RAM/stack snapshot, not functional timing or peak-load/leak qualification",
+    "task_stacks": [
+      {
+        "name": "IDLE0",
+        "core": 0,
+        "priority": 0,
+        "scanned_bytes": 1529,
+        "observed_untouched_prefix_bytes": 696,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "IDLE1",
+        "core": 1,
+        "priority": 0,
+        "scanned_bytes": 1521,
+        "observed_untouched_prefix_bytes": 688,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "runtime",
+        "core": 1,
+        "priority": 1,
+        "scanned_bytes": 16377,
+        "observed_untouched_prefix_bytes": 13416,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "can",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 3000,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "usb",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 4093,
+        "observed_untouched_prefix_bytes": 3036,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "comm",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8189,
+        "observed_untouched_prefix_bytes": 3292,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "can",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8185,
+        "observed_untouched_prefix_bytes": 6232,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "system",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8189,
+        "observed_untouched_prefix_bytes": 6348,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "bus_i2c0",
+        "core": 0,
+        "priority": 4,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 1912,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "rows",
+        "core": 0,
+        "priority": 4,
+        "scanned_bytes": 4081,
+        "observed_untouched_prefix_bytes": 2960,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "safety",
+        "core": 0,
+        "priority": 5,
+        "scanned_bytes": 8177,
+        "observed_untouched_prefix_bytes": 6384,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "ipc0",
+        "core": 0,
+        "priority": 1,
+        "scanned_bytes": 1273,
+        "observed_untouched_prefix_bytes": 392,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "ipc1",
+        "core": 1,
+        "priority": 24,
+        "scanned_bytes": 1265,
+        "observed_untouched_prefix_bytes": 528,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "Tmr Svc",
+        "core": 2147483647,
+        "priority": 1,
+        "scanned_bytes": 2041,
+        "observed_untouched_prefix_bytes": 1272,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "hal_led",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 3061,
+        "observed_untouched_prefix_bytes": 1924,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "esp_timer",
+        "core": 0,
+        "priority": 22,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 3304,
+        "prefix_censored_at_scan_end": false
+      }
+    ],
+    "heaps": [
+      {
+        "capabilities": 2062,
+        "registered_bytes": 32767,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 3911,
+        "minimum_free_bytes": 3831,
+        "pool_size": 32747
+      },
+      {
+        "capabilities": 1053702,
+        "registered_bytes": 2097152,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": false,
+        "PSRAM": true,
+        "8bit": true,
+        "free_bytes": 105412,
+        "minimum_free_bytes": 105340,
+        "pool_size": 2097132
+      },
+      {
+        "capabilities": 38918,
+        "registered_bytes": 8168,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 7788,
+        "minimum_free_bytes": 7788,
+        "pool_size": 8148
+      },
+      {
+        "capabilities": 1071118,
+        "registered_bytes": 22308,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 4,
+        "minimum_free_bytes": 4,
+        "pool_size": 22288
+      },
+      {
+        "capabilities": 1054734,
+        "registered_bytes": 32768,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 7448,
+        "minimum_free_bytes": 7424,
+        "pool_size": 32748
+      },
+      {
+        "capabilities": 1071118,
+        "registered_bytes": 74688,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 4380,
+        "minimum_free_bytes": 4,
+        "pool_size": 74668
+      }
+    ],
+    "totals": {
+      "internal": {
+        "free_bytes_at_snapshot": 23531,
+        "sum_of_region_minima_bytes": 19051,
+        "8bit_free_bytes_at_snapshot": 23531,
+        "sum_registered_pool_bytes_including_nested_regions": 170599
+      },
+      "PSRAM": {
+        "free_bytes_at_snapshot": 105412,
+        "sum_of_region_minima_bytes": 105340,
+        "8bit_free_bytes_at_snapshot": 105412,
+        "sum_registered_pool_bytes_including_nested_regions": 2097132
+      }
+    },
+    "minima_note": "Region minima are summed, as SDK does; they need not have occurred simultaneously. Largest allocatable block and fragmentation not measured.",
+    "accounting_note": "SDK registered heaps include one nested reserved internal pool; sum of pool sizes is not disjoint physical RAM and must not be added to static RAM. Free-byte sums follow capability matching and do not count the allocated parent reservation as free.",
+    "nested_internal_registered_pool_detected": true,
+    "internal_DMA_8bit_free_bytes_at_snapshot": 15743,
+    "RTC_internal_free_bytes_at_snapshot": 7788,
+    "physical_leak_fragmentation_peak_load_proven": false,
+    "largest_allocatable_block_measured": false
+  },
+  "normal_SDK_reset_then60s_passed": true,
+  "full_actual_compile_commands_identical_except_roots_versions": true,
+  "compile_command_entries": [
+    1240,
+    1240
+  ],
+  "full_firmware_qualification": false,
+  "adopted_on_main": false
+}

@@ -39,3 +39,13 @@ OTA iniziale0.0.0→0.8.0 completata senza debugger:2813ACK,Begin38,951s/limite6
 Journal SDK letto:slot0/seq9/VALID, fallbackslot1/seq8/VALID. Immagine selezionata riletta dalla flash eSHA256identico al payloadc2c0555e. Eseguito normale reset SDK dopo la lettura; quindi avviato il confronto continuo della candidata con lo stessoIdle1, sottoscrizioni e programma vuoto del riferimento. [Manifest dell'avvio e readback](evidence/2026-12-18-empty-slot-copy/initial-healthy-ota.json).
 
 La misura candidata600s+60s senzaFlow è ancora in corso al momento di questa nota. Non estrapolare i primi campioni né chiamareSDKVALID «qualificazione completa». CPU per core, RAM/stack e prova contatore/recorder rimangono passi successivi distinti. Nessun criterio originale o intero ticket chiuso; nessuna adozione su main.
+
+## Esito successivo: candidata non adottata
+
+Confronto completato:600,317s+60,005s senzaFlow sulla0.8.0,CPUmedia74,0399% contro73,4950% del riferimentoIdle1. Nessun beneficio dimostrato; non promuovere questo ramo su main come ottimizzazione riuscita. PrimoOTA sano,SDKVALID/readback e continuità non sostituiscono il requisito CPU, che resta fallito.
+
+Diagnosi separata:core0medio99,03%,core1medio45,36%; snapshotRAMinterna23531B liberi(inclusoRTC7788B, sottoinsiemeDMA/8bit15743B),PSRAM105412B. La somma delle dimensioni dei pool registrati comprende una riserva annidata e non equivale a memoria fisica disgiunta. Prefissi intatti delle16pile conservati nel manifest; picchi/leak/frammentazione non qualificati.
+
+Stessa fixturecontatore:100valori consecutivi nel recorder,61osservati nello streamFlow;373..2684µs di ritardo,61/100oltre1ms. Nessuna qualifica del requisito originale. Sensori interniGOOD/timestamp avanzanti osservati,Stop/Delete e cleanup passati,archivio515invariato. Dopo debugger eseguiti normali resetSDK/readbackesatto e60s stabili della0.8.0.
+
+[Manifest completo](evidence/2026-12-18-empty-slot-copy/physical-trial-summary.json). Il [rapporto finale su main](https://github.com/andreapiccini/spaghettilab-community/blob/main/firmware/tools/CPU_EMPTY_SLOT_COPY_2026-12-18.md) contiene limiti e campagne aggiornate. Ripristino della baseline343avviato, ancora da confermare al momento della nota. Nessun nuovo criterio originale chiuso. L'ottimizzazione a maschere rimane in attesa di conferma; questo esito non la autorizza.
