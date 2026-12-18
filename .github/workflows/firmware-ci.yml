@@ -88,5 +88,20 @@ jobs:
       - name: Show image audit in log
         shell: bash
         run: cat build/firmware-image-audit.json
-# Standard public-repository runners only. No artifact/cache upload or paid runner.
-# This intentionally does not prove FND-03's downloadable-artifact criterion.
+      - name: Downloadable firmware audit
+        if: ${{ github.event.repository.visibility == 'public' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-image-audit
+          path: firmware/build/firmware-image-audit.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Downloadable firmware binary
+        if: ${{ github.event.repository.visibility == 'public' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backbone.bin
+          path: firmware/build/board/backbone.bin
+          if-no-files-found: error
+          retention-days: 1
+# Standard runners only; public-only artifacts expire after one day. No cache upload.

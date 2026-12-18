@@ -36,8 +36,11 @@ coerenti i due file, adattando working-directory e percorsi al monorepository.
 
 La CI community usa solo `ubuntu-latest` standard, timeout45min per il job SIM e30min per board e
 annullamento delle esecuzioni superate sullo stesso ramo. Non configura runner
-a pagamento né upload di artefatti/cache. Il report immagine rimane nei log;
-non è un binario scaricabile e non prova il criterio FND-03 degli artefatti.
+a pagamento né cache. La modifica FND-03/2 prepara due artefatti, soltanto per
+repository pubblici e con conservazione di un giorno: backbone.bin e il rapporto
+firmware-image-audit. Sono elencati file espliciti, senza chiavi, dump della scheda,
+ELF o cartelle di build intere. La prima esecuzione e il download con verifica
+hash restano da provare: il requisito non è ancora dichiarato superato.
 Per un repository pubblico l'esecuzione su runner standard è gratuita secondo
 https://docs.github.com/en/billing/concepts/product-billing/github-actions .
 Verificare nuovamente prezzi e quote prima di aggiungere runner o storage,
@@ -66,3 +69,21 @@ alla diagnostica USB dopo la prova del firmware completo: non presumere che
 stia eseguendo Flow. Un problema di memoria all'avvio resta aperto; la proposta
 RMT è esplicitamente non approvata. Non applicarla solo perché è presente nel
 repository o perché la modifica della matrice era già autorizzata.
+
+
+## Scaricare e verificare il binario CI (FND-03/2)
+
+Dopo un run Firmware CI con sim e board verdi, aprire Actions, il run e la sezione
+Artifacts. Scaricare backbone.bin e firmware-image-audit prima della scadenza
+(un giorno). Estrarre gli ZIP; il SHA256 del binario deve coincidere con
+image_sha256 e stored_readback_sha256 nel rapporto, riferito allo stesso commit.
+Un upload riuscito non basta: il primo collaudo deve effettuare il download reale
+e confrontare i byte. Un artefatto CI non è una release né una qualifica fisica;
+non flasharlo automaticamente e non attribuirgli le prove della baseline343.
+
+Gli upload richiedono github.event.repository.visibility uguale a public. Rendere
+privato il repository non disattiva gli altri job: prima del cambio di visibilità
+verificare quote/budget e disabilitare il workflow se non si desiderano nuove
+esecuzioni. Non si modificano budget, piano o impostazioni di fatturazione.
+Fonti verificate il18 dicembre2026: [fatturazione GitHub Actions](https://docs.github.com/en/actions/concepts/billing-and-usage)
+e [upload-artifact v4](https://github.com/actions/upload-artifact/tree/v4).

@@ -65,11 +65,17 @@ jobs:
           cmake --preset sim
           cmake --build --preset sim --target firmware_image_artifact
           python tools/check_firmware_artifact.py build/sim/test/firmware_image_artifact build/board/backbone.bin --validate-image --output build/firmware-image-audit.json
-      - uses: actions/upload-artifact@v4
+      - if: ${{ github.event.repository.visibility == 'public' }}
+        uses: actions/upload-artifact@v4
         with:
           name: firmware-image-audit
           path: build/firmware-image-audit.json
-      - uses: actions/upload-artifact@v4
+          if-no-files-found: error
+          retention-days: 1
+      - if: ${{ github.event.repository.visibility == 'public' }}
+        uses: actions/upload-artifact@v4
         with:
           name: backbone.bin
           path: build/board/backbone.bin
+          if-no-files-found: error
+          retention-days: 1

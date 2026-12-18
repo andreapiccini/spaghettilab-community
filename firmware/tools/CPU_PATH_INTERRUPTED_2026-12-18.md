@@ -25,3 +25,7 @@ Aggiunto il solo helper host [diagnostic_reset_fence.py](diagnostic_reset_fence.
 Verifica host: python3 -m unittest discover -s firmware/tools -p test_diagnostic_reset_fence.py -v, eseguita dalla radice community:12/12 casi passati. Il replay del log reale respinge il riavvio registrato: [esito e limiti](evidence/2026-12-18-cpu-path-interrupted/guard-replay.json). Non è un nuovo test hardware e non chiude CTX-01.
 
 Una copia privata del campionatore è stata preparata con il controllo prima delle letture TCB e prima dell'accettazione del campione; compilazione sintattica host riuscita. Non è stata eseguita sulla scheda e non possiede una nuova attestazione preliminare di identità: serviranno recupero, verifica dell'immagine e della normale operatività prima di usarla. Non attribuire al vecchio campionatore questa protezione retroattivamente.
+
+## CI del controllo host
+
+Commit4fa022d: run50229112155 completato verde,153SIM/38POSIX/1demo,buildESP32 e3controlli immagine simulati. I12test del fence rimangono una verifica locale separata, non aggiunti ai153. [Manifest CI](evidence/2026-12-18-cpu-path-interrupted/ci.json). ImmagineCI9c0ba627,non flashata: non confonderla con la baseline fisica343. RecuperoUSB della diagnosi ancora da confermare; nessuna nuova attestazione fisica.

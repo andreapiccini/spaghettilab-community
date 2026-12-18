@@ -1,0 +1,37 @@
+{
+  "scope": "CI for host reset-fence commit; no new physical qualification or downloadable artifact yet",
+  "source_commit": "4fa022deb31dc625ed984e8c215e427aad457db5",
+  "run_id": 50229112155,
+  "run_url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50229112155",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": {
+    "sim": {
+      "id": 154914644353,
+      "conclusion": "success",
+      "SIM_tests_passed": 153,
+      "SIM_seconds": 509.88,
+      "native_tests_passed": 38,
+      "native_seconds": 653.55,
+      "demo_tests_passed": 1
+    },
+    "board": {
+      "id": 154914644654,
+      "conclusion": "success",
+      "image_bytes": 1439744,
+      "image_sha256": "9c0ba6271ea8917d93e95a223ccbb58f9c326393292abf7e9b9c415dcbed9239",
+      "simulated_image_cases_passed": 3
+    }
+  },
+  "host_reset_fence_tests": {
+    "passed": 12,
+    "scope": "local host execution, not part of this CI test count"
+  },
+  "physical_recovery_after_interrupted_debug": "still awaiting manual USB power-cycle response",
+  "limits": [
+    "CI image was not flashed or physically tested",
+    "Not the on-board baseline image343",
+    "Does not prove CPU/RAM or whole firmware acceptance",
+    "No downloadable artifact in this run"
+  ]
+}
