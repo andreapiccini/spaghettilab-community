@@ -1,0 +1,43 @@
+{
+  "package_sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "completed": true,
+  "passed": false,
+  "recorder_download": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 100,
+    "record_bytes": 12,
+    "networks": [
+      256
+    ]
+  },
+  "recorder_count_near100": true,
+  "recorder_consecutive": true,
+  "recorder_relative_timing_us": {
+    "min": -466,
+    "max": 1123,
+    "max_absolute": 1123
+  },
+  "after_run_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 1716
+  },
+  "cleanup_completed": true,
+  "cleanup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 0
+  },
+  "scope": "Single timed counter diagnostic, not original two-context VM07 fixture or whole-ticket acceptance",
+  "flow_overlap_records": 72,
+  "flow_missing_records": 28,
+  "whole_ticket_qualification_proven": false
+}

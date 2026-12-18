@@ -1,0 +1,683 @@
+{
+  "package_sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "completed": true,
+  "passed": false,
+  "recorder_download": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 100,
+    "record_bytes": 12,
+    "networks": [
+      256
+    ]
+  },
+  "recorder_count_near100": true,
+  "recorder_consecutive": true,
+  "recorder_relative_timing_us": {
+    "min": -477,
+    "max": 929,
+    "max_absolute": 929
+  },
+  "after_run_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 1696
+  },
+  "cleanup_completed": true,
+  "cleanup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 78.0,
+    "slowest_turn_us": 0
+  },
+  "scope": "Single timed counter diagnostic, not original two-context VM07 fixture or whole-ticket acceptance",
+  "flow_overlap_records": 72,
+  "flow_missing_records": 28,
+  "whole_ticket_qualification_proven": false,
+  "counter_phase_us32": 3104395,
+  "deadline_deviation_us": {
+    "min": 832,
+    "max": 2238,
+    "outside1ms": 93,
+    "samples": 100
+  },
+  "deadline_within1ms": false,
+  "pause_notice": {
+    "protothread": 0,
+    "position": 36,
+    "reason": 2,
+    "sequence": 1
+  },
+  "resumed_before_recording": true,
+  "snapshot_reference": {
+    "position": 36,
+    "state": 0,
+    "debug_flags": 1,
+    "locals": [
+      53,
+      8404395,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "recorder_records": [
+    {
+      "time_us32": 11005704,
+      "network": 256,
+      "reserved": 0,
+      "value": 80
+    },
+    {
+      "time_us32": 11105668,
+      "network": 256,
+      "reserved": 0,
+      "value": 81
+    },
+    {
+      "time_us32": 11205416,
+      "network": 256,
+      "reserved": 0,
+      "value": 82
+    },
+    {
+      "time_us32": 11305486,
+      "network": 256,
+      "reserved": 0,
+      "value": 83
+    },
+    {
+      "time_us32": 11405614,
+      "network": 256,
+      "reserved": 0,
+      "value": 84
+    },
+    {
+      "time_us32": 11505538,
+      "network": 256,
+      "reserved": 0,
+      "value": 85
+    },
+    {
+      "time_us32": 11605542,
+      "network": 256,
+      "reserved": 0,
+      "value": 86
+    },
+    {
+      "time_us32": 11705565,
+      "network": 256,
+      "reserved": 0,
+      "value": 87
+    },
+    {
+      "time_us32": 11805624,
+      "network": 256,
+      "reserved": 0,
+      "value": 88
+    },
+    {
+      "time_us32": 11905660,
+      "network": 256,
+      "reserved": 0,
+      "value": 89
+    },
+    {
+      "time_us32": 12005575,
+      "network": 256,
+      "reserved": 0,
+      "value": 90
+    },
+    {
+      "time_us32": 12105535,
+      "network": 256,
+      "reserved": 0,
+      "value": 91
+    },
+    {
+      "time_us32": 12205227,
+      "network": 256,
+      "reserved": 0,
+      "value": 92
+    },
+    {
+      "time_us32": 12305471,
+      "network": 256,
+      "reserved": 0,
+      "value": 93
+    },
+    {
+      "time_us32": 12405586,
+      "network": 256,
+      "reserved": 0,
+      "value": 94
+    },
+    {
+      "time_us32": 12505591,
+      "network": 256,
+      "reserved": 0,
+      "value": 95
+    },
+    {
+      "time_us32": 12606155,
+      "network": 256,
+      "reserved": 0,
+      "value": 96
+    },
+    {
+      "time_us32": 12705547,
+      "network": 256,
+      "reserved": 0,
+      "value": 97
+    },
+    {
+      "time_us32": 12805585,
+      "network": 256,
+      "reserved": 0,
+      "value": 98
+    },
+    {
+      "time_us32": 12905633,
+      "network": 256,
+      "reserved": 0,
+      "value": 99
+    },
+    {
+      "time_us32": 13005543,
+      "network": 256,
+      "reserved": 0,
+      "value": 100
+    },
+    {
+      "time_us32": 13105268,
+      "network": 256,
+      "reserved": 0,
+      "value": 101
+    },
+    {
+      "time_us32": 13205591,
+      "network": 256,
+      "reserved": 0,
+      "value": 102
+    },
+    {
+      "time_us32": 13305692,
+      "network": 256,
+      "reserved": 0,
+      "value": 103
+    },
+    {
+      "time_us32": 13405522,
+      "network": 256,
+      "reserved": 0,
+      "value": 104
+    },
+    {
+      "time_us32": 13505539,
+      "network": 256,
+      "reserved": 0,
+      "value": 105
+    },
+    {
+      "time_us32": 13606221,
+      "network": 256,
+      "reserved": 0,
+      "value": 106
+    },
+    {
+      "time_us32": 13705562,
+      "network": 256,
+      "reserved": 0,
+      "value": 107
+    },
+    {
+      "time_us32": 13805548,
+      "network": 256,
+      "reserved": 0,
+      "value": 108
+    },
+    {
+      "time_us32": 13905578,
+      "network": 256,
+      "reserved": 0,
+      "value": 109
+    },
+    {
+      "time_us32": 14005433,
+      "network": 256,
+      "reserved": 0,
+      "value": 110
+    },
+    {
+      "time_us32": 14105573,
+      "network": 256,
+      "reserved": 0,
+      "value": 111
+    },
+    {
+      "time_us32": 14205542,
+      "network": 256,
+      "reserved": 0,
+      "value": 112
+    },
+    {
+      "time_us32": 14305520,
+      "network": 256,
+      "reserved": 0,
+      "value": 113
+    },
+    {
+      "time_us32": 14405493,
+      "network": 256,
+      "reserved": 0,
+      "value": 114
+    },
+    {
+      "time_us32": 14505382,
+      "network": 256,
+      "reserved": 0,
+      "value": 115
+    },
+    {
+      "time_us32": 14605544,
+      "network": 256,
+      "reserved": 0,
+      "value": 116
+    },
+    {
+      "time_us32": 14705566,
+      "network": 256,
+      "reserved": 0,
+      "value": 117
+    },
+    {
+      "time_us32": 14805357,
+      "network": 256,
+      "reserved": 0,
+      "value": 118
+    },
+    {
+      "time_us32": 14905593,
+      "network": 256,
+      "reserved": 0,
+      "value": 119
+    },
+    {
+      "time_us32": 15006633,
+      "network": 256,
+      "reserved": 0,
+      "value": 120
+    },
+    {
+      "time_us32": 15105564,
+      "network": 256,
+      "reserved": 0,
+      "value": 121
+    },
+    {
+      "time_us32": 15205919,
+      "network": 256,
+      "reserved": 0,
+      "value": 122
+    },
+    {
+      "time_us32": 15305558,
+      "network": 256,
+      "reserved": 0,
+      "value": 123
+    },
+    {
+      "time_us32": 15405522,
+      "network": 256,
+      "reserved": 0,
+      "value": 124
+    },
+    {
+      "time_us32": 15505583,
+      "network": 256,
+      "reserved": 0,
+      "value": 125
+    },
+    {
+      "time_us32": 15606332,
+      "network": 256,
+      "reserved": 0,
+      "value": 126
+    },
+    {
+      "time_us32": 15705577,
+      "network": 256,
+      "reserved": 0,
+      "value": 127
+    },
+    {
+      "time_us32": 15805564,
+      "network": 256,
+      "reserved": 0,
+      "value": 128
+    },
+    {
+      "time_us32": 15905587,
+      "network": 256,
+      "reserved": 0,
+      "value": 129
+    },
+    {
+      "time_us32": 16005514,
+      "network": 256,
+      "reserved": 0,
+      "value": 130
+    },
+    {
+      "time_us32": 16105506,
+      "network": 256,
+      "reserved": 0,
+      "value": 131
+    },
+    {
+      "time_us32": 16205516,
+      "network": 256,
+      "reserved": 0,
+      "value": 132
+    },
+    {
+      "time_us32": 16305521,
+      "network": 256,
+      "reserved": 0,
+      "value": 133
+    },
+    {
+      "time_us32": 16405497,
+      "network": 256,
+      "reserved": 0,
+      "value": 134
+    },
+    {
+      "time_us32": 16505614,
+      "network": 256,
+      "reserved": 0,
+      "value": 135
+    },
+    {
+      "time_us32": 16605498,
+      "network": 256,
+      "reserved": 0,
+      "value": 136
+    },
+    {
+      "time_us32": 16705443,
+      "network": 256,
+      "reserved": 0,
+      "value": 137
+    },
+    {
+      "time_us32": 16805658,
+      "network": 256,
+      "reserved": 0,
+      "value": 138
+    },
+    {
+      "time_us32": 16905558,
+      "network": 256,
+      "reserved": 0,
+      "value": 139
+    },
+    {
+      "time_us32": 17005564,
+      "network": 256,
+      "reserved": 0,
+      "value": 140
+    },
+    {
+      "time_us32": 17105500,
+      "network": 256,
+      "reserved": 0,
+      "value": 141
+    },
+    {
+      "time_us32": 17205375,
+      "network": 256,
+      "reserved": 0,
+      "value": 142
+    },
+    {
+      "time_us32": 17305601,
+      "network": 256,
+      "reserved": 0,
+      "value": 143
+    },
+    {
+      "time_us32": 17405447,
+      "network": 256,
+      "reserved": 0,
+      "value": 144
+    },
+    {
+      "time_us32": 17505546,
+      "network": 256,
+      "reserved": 0,
+      "value": 145
+    },
+    {
+      "time_us32": 17605486,
+      "network": 256,
+      "reserved": 0,
+      "value": 146
+    },
+    {
+      "time_us32": 17706312,
+      "network": 256,
+      "reserved": 0,
+      "value": 147
+    },
+    {
+      "time_us32": 17805447,
+      "network": 256,
+      "reserved": 0,
+      "value": 148
+    },
+    {
+      "time_us32": 17905549,
+      "network": 256,
+      "reserved": 0,
+      "value": 149
+    },
+    {
+      "time_us32": 18005557,
+      "network": 256,
+      "reserved": 0,
+      "value": 150
+    },
+    {
+      "time_us32": 18105552,
+      "network": 256,
+      "reserved": 0,
+      "value": 151
+    },
+    {
+      "time_us32": 18206250,
+      "network": 256,
+      "reserved": 0,
+      "value": 152
+    },
+    {
+      "time_us32": 18305647,
+      "network": 256,
+      "reserved": 0,
+      "value": 153
+    },
+    {
+      "time_us32": 18405538,
+      "network": 256,
+      "reserved": 0,
+      "value": 154
+    },
+    {
+      "time_us32": 18505481,
+      "network": 256,
+      "reserved": 0,
+      "value": 155
+    },
+    {
+      "time_us32": 18605627,
+      "network": 256,
+      "reserved": 0,
+      "value": 156
+    },
+    {
+      "time_us32": 18705546,
+      "network": 256,
+      "reserved": 0,
+      "value": 157
+    },
+    {
+      "time_us32": 18805596,
+      "network": 256,
+      "reserved": 0,
+      "value": 158
+    },
+    {
+      "time_us32": 18906431,
+      "network": 256,
+      "reserved": 0,
+      "value": 159
+    },
+    {
+      "time_us32": 19005523,
+      "network": 256,
+      "reserved": 0,
+      "value": 160
+    },
+    {
+      "time_us32": 19105554,
+      "network": 256,
+      "reserved": 0,
+      "value": 161
+    },
+    {
+      "time_us32": 19205556,
+      "network": 256,
+      "reserved": 0,
+      "value": 162
+    },
+    {
+      "time_us32": 19305532,
+      "network": 256,
+      "reserved": 0,
+      "value": 163
+    },
+    {
+      "time_us32": 19405625,
+      "network": 256,
+      "reserved": 0,
+      "value": 164
+    },
+    {
+      "time_us32": 19505514,
+      "network": 256,
+      "reserved": 0,
+      "value": 165
+    },
+    {
+      "time_us32": 19605554,
+      "network": 256,
+      "reserved": 0,
+      "value": 166
+    },
+    {
+      "time_us32": 19705600,
+      "network": 256,
+      "reserved": 0,
+      "value": 167
+    },
+    {
+      "time_us32": 19805611,
+      "network": 256,
+      "reserved": 0,
+      "value": 168
+    },
+    {
+      "time_us32": 19905406,
+      "network": 256,
+      "reserved": 0,
+      "value": 169
+    },
+    {
+      "time_us32": 20005573,
+      "network": 256,
+      "reserved": 0,
+      "value": 170
+    },
+    {
+      "time_us32": 20105569,
+      "network": 256,
+      "reserved": 0,
+      "value": 171
+    },
+    {
+      "time_us32": 20205538,
+      "network": 256,
+      "reserved": 0,
+      "value": 172
+    },
+    {
+      "time_us32": 20305423,
+      "network": 256,
+      "reserved": 0,
+      "value": 173
+    },
+    {
+      "time_us32": 20406416,
+      "network": 256,
+      "reserved": 0,
+      "value": 174
+    },
+    {
+      "time_us32": 20505488,
+      "network": 256,
+      "reserved": 0,
+      "value": 175
+    },
+    {
+      "time_us32": 20605368,
+      "network": 256,
+      "reserved": 0,
+      "value": 176
+    },
+    {
+      "time_us32": 20705570,
+      "network": 256,
+      "reserved": 0,
+      "value": 177
+    },
+    {
+      "time_us32": 20805597,
+      "network": 256,
+      "reserved": 0,
+      "value": 178
+    },
+    {
+      "time_us32": 20905312,
+      "network": 256,
+      "reserved": 0,
+      "value": 179
+    }
+  ]
+}
