@@ -1,0 +1,27 @@
+{
+  "scope": "Known baseline restored after separate SDKSize caller diagnostic; no SDK fix applied or original failed candidate qualified",
+  "image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "selected": {
+    "sequence": 12,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "normal_SDK_reset_then60s_passed": true,
+  "final_seconds": 60.22712933301227,
+  "archive_generation": 515,
+  "program_EMPTY_and_Idle1_in_all_samples": true,
+  "all_observed_rows_free": true,
+  "restore_OTA": {
+    "transfer_seconds": 307.26063395896927,
+    "firmware_begin_seconds": 19.117634708003607,
+    "firmware_end_seconds": 10.98888470797101,
+    "post_boot_seconds": 60.10410729201976,
+    "boot_notice_observed": true,
+    "watchdog_text_during_ota_boot": false
+  },
+  "SDK_patch_approved": false,
+  "SDK_patch_applied": false,
+  "all_firmware_functions_qualified": false
+}
