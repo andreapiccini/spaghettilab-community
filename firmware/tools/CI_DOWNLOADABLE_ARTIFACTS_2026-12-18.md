@@ -3,8 +3,8 @@
 ## Stato
 
 Modifica compatibile pubblicata nel commitd64ead1. Download reale e formato
-verificati sul run50231936341;jobboard verde, suiteSIM ancora in corso.
-FND-03/2 rimane aperta fino alla conclusioneverde di tutto il run. Il run50229112155 è terminato verde sul precedente
+verificati sul run50231936341,interamente verde. **FND-03/2 provata** per
+questo sorgente e run;nessun ticket intero o criterio fisico chiuso. Il run50229112155 è terminato verde sul precedente
 commit4fa022d (153SIM/38POSIX/1demo eboard) e non contiene questi upload. La modifica non tocca sorgenti C,
 SDK, build flags, immagine fisica, protezioni, capacità o architettura runtime.
 
@@ -68,3 +68,18 @@ aperta da questa verifica, nessun flash o prova fisica del binarioCI.
 Il jobboard è verde; finché sim non termina verde non aggiornare FND-03/2 come
 superata. I punti download/hash della sequenza sono provati; il punto CIglobale
 resta aperto. Gli URL temporanei per scaricare i file sono privati e non pubblicati.
+
+
+## Qualificazione finale della riga originale FND-03/2
+
+Run50231936341/d64ead1 terminato interamenteverde:153SIM,38POSIX,1demo eboard.
+[Manifest finale](evidence/2026-12-18-ci-download/qualified-summary.json) collegato
+al precedente download verificato; i paragrafi di attesa sopra sono cronologia.
+La riga originale è ora provata. Conteggi106ticket/256criteri conservati:
+201software/build/storiche,3fisiche e2CI provate,49fisiche e1conflitto aperti,
+0CI aperte,0ticket interi provati. CPU<5%,deadline e tutte le prove fisiche
+restano distinti e aperti. Il binarioCI non è stato flashato.
+
+La registrazione dei12test host ResetFence in CTest è verificata localmente
+(1gruppo selezionato/12casi;154gruppi registrati),ma non appartiene al run con153.
+Una successiva CI dovrà eseguirla prima di attribuirle un esito hosted.

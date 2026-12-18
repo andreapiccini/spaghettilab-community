@@ -39,8 +39,8 @@ annullamento delle esecuzioni superate sullo stesso ramo. Non configura runner
 a pagamento né cache. La modifica FND-03/2 prepara due artefatti, soltanto per
 repository pubblici e con conservazione di un giorno: backbone.bin e il rapporto
 firmware-image-audit. Sono elencati file espliciti, senza chiavi, dump della scheda,
-ELF o cartelle di build intere. Il download reale/hash e il jobboard del run50231936341 sono verificati;
-la suiteSIM è ancora in corso e il requisito non è dichiarato superato.
+ELF o cartelle di build intere. Il run50231936341/d64ead1 è interamenteverde; download reale/hash/formato
+verificati e riga originale FND-03/2 provata per questo sorgente.
 Vedere il [rapporto FND-03/2](tools/CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md).
 Per un repository pubblico l'esecuzione su runner standard è gratuita secondo
 https://docs.github.com/en/billing/concepts/product-billing/github-actions .

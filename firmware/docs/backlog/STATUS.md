@@ -4,7 +4,7 @@ Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
 Le specifiche e gli hash originali sono conservati nello snapshot del manuale;
 le annotazioni successive nel Vault non ne sostituiscono il testo.
 
-**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 3 riga fisica e 1 di CI superate; 49 fisiche e 1 di CI ancora aperte; 1 conflitto di requisito.
+**106 ticket / 256 righe originali**: 201 righe con prove software, di build o storiche; 3 riga fisica e 2 di CI superate; 49 fisiche e 0 di CI ancora aperte; 1 conflitto di requisito.
 
 Ticket con accettazione integrale provata: **0**. Anche quando tutte le righe specifiche hanno prove software, valgono ancora
 i criteri comuni e le verifiche fisiche applicabili. Non leggere questa tabella
@@ -23,6 +23,8 @@ Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 res
 
 Rilettura HAL map approvata: software/CI, risorse, OTA sana con riavvio confermato, rollback automatico e ripristino superati. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). FW-01/1 e FW-02/1 provate fisicamente;49 righe fisiche ancora aperte, nessun ticket intero dichiarato completo.
 
+FND-03/2 verificata sul commitd64ead1/run50231936341:sim153/38/1 eboard verdi,binario e rapporto realmente scaricati,hash e formato verificati. [Prova CI](../../tools/CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md). Nessuna nuova prova fisica o ticket intero chiuso.
+
 ## Riepilogo
 
 La prova USB HAL-08/1 è successiva alla campagna software: vedere
@@ -36,7 +38,7 @@ La prova USB HAL-08/1 è successiva alla campagna software: vedere
 | [FND-06](#fnd-06) | Bloccare gli include dell'SDK sopra la HAL | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
 | [FND-07](#fnd-07) | Preparare il banco di prova sulla scheda | 3 | 1 | 0 | 2 | 0 | 0 | 0 |
 | [FND-02](#fnd-02) | Generare le definizioni condivise con Flow | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
-| [FND-03](#fnd-03) | Far girare build e test a ogni modifica | 2 | 0 | 0 | 0 | 1 | 1 | 0 |
+| [FND-03](#fnd-03) | Far girare build e test a ogni modifica | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 | [HAL-01](#hal-01) | Scrivere le interfacce della HAL | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | [HAL-02](#hal-02) | Realizzare la piattaforma simulata al PC | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | [HAL-03](#hal-03) | Realizzare tempo, watchdog e riavvio sul micro | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -226,7 +228,7 @@ Far girare build e test a ogni modifica
 | Riga originale | Risultato registrato | Test o riferimento |
 |---:|---|---|
 | 1 | `hosted_CI_expected_test_failure_pass` | [`tools/evidence/2026-12-16-ci/negative-control.json`](../../tools/evidence/2026-12-16-ci/negative-control.json) — `push:sim red;intentional test name and assertion line7 visible;148 other tests pass` |
-| 2 | `pending_hosted_CI_run` | Revisione storica/build o criterio aperto: vedi matrice |
+| 2 | `hosted_CI_downloadable_artifact_pass` | [`tools/evidence/2026-12-18-ci-download/qualified-summary.json`](../../tools/evidence/2026-12-18-ci-download/qualified-summary.json) — `push:sim153/38/1andboardgreen;actualZIPdownloadsanddigests;bin1439744Bhashmatchesreport;SDKformatrechecked` |
 
 ### HAL-01
 

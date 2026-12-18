@@ -1,0 +1,69 @@
+{
+  "scope": "Physical post-debug-recovery baseline343,600s active and60s noFlow; not optimization or full qualification",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "selected": {
+    "sequence": 12,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "identity_uid": "30962499163460",
+  "CPU_clock_line": "I (848) cpu_start: cpu freq: 240000000 Hz",
+  "optional_features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "active_seconds": 600.3200776659651,
+  "no_Flow_seconds": 60.02333900000667,
+  "CPU_aggregate_status": {
+    "min": 68.0,
+    "max": 74.0,
+    "mean": 73.9202657807309,
+    "median": 74.0,
+    "p95": 74.0,
+    "samples": 301
+  },
+  "original_CPU_below5_percent_passed": false,
+  "archive": {
+    "generation": 516,
+    "boot_count": 654,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 0,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 103,
+    "data_sha256": "d2fb903af24e7cdc59f7fbf8382e216a40c12dcbd6b13ab3d0649c49f4f7959a",
+    "data_bytes": 1648
+  },
+  "archive_unchanged_after_noFlow": true,
+  "continuous_segment_single_Hello": true,
+  "automatic_reconnects": 0,
+  "no_transmit_during_noFlow": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 73.0,
+    "slowest_turn_us": 0
+  },
+  "all_rows_free": true,
+  "transmitted_frame_kinds": {
+    "hello": 2,
+    "subscribe": 2,
+    "read_black_box": 1216,
+    "status": 303,
+    "read_rows": 302,
+    "ping": 591
+  },
+  "source_evidence_sha256": "4514f5ad0d90e42017d9140c5566893e445b295b7b8643271d0e0e2b3d3da59e",
+  "limits": [
+    "Status CPU is aggregate and quantized,not new per-core data",
+    "Same unchanged baseline image; no claimed optimization",
+    "No new archived fault in this window; reset trigger during earlier diagnosis remains unresolved",
+    "No external loads,peerCAN,matrix or electrical acceptance",
+    "Original physical-row counts unchanged"
+  ]
+}

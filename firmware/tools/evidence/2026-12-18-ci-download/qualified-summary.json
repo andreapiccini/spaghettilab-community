@@ -1,0 +1,34 @@
+{
+  "scope": "FND-03/2 original positive hosted-CI acceptance row: complete run and actual artifact download; no whole firmware or physical qualification",
+  "source_commit": "d64ead1a28347f22a31601ba136f059d35807339",
+  "run_id": 50231936341,
+  "run_url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50231936341",
+  "status": "completed",
+  "conclusion": "success",
+  "sim_job": {
+    "id": 154923774120,
+    "SIM_tests_passed": 153,
+    "SIM_seconds": 699.7,
+    "native_tests_passed": 38,
+    "native_seconds": 653.66,
+    "demo_tests_passed": 1
+  },
+  "board_job": {
+    "id": 154923774446,
+    "conclusion": "success",
+    "image_bytes": 1439744,
+    "image_sha256": "179b299860bfa537315ba1e0e22501232f039cf22ca12336d2b0f1e90fd8104d"
+  },
+  "download_evidence_sha256": "1449b33d95d54a746b1f69699c57791723889c1622a4ddc6b23fcfb38e0c8db5",
+  "artifact_ids": [
+    17198401424,
+    17198227064
+  ],
+  "download_verified": true,
+  "ZIP_digests_verified_against_GitHub": true,
+  "format_checksum_appended_hash_verified_again_locally": true,
+  "physical_boot_proven": false,
+  "original_row_proven": "FND-03/2",
+  "whole_ticket_proven": false,
+  "note": "The12reset-fence tests were local in this source; their added CTest registration is a separately verified host change and needs a subsequent CI run."
+}

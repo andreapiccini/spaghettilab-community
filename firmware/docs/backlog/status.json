@@ -5,8 +5,7 @@
   "counts": {
     "software_stage_build": 201,
     "physical_pending": 49,
-    "hosted_ci_proven": 1,
-    "hosted_ci_pending": 1,
+    "hosted_ci_proven": 2,
     "physical_proven": 3,
     "requirement_conflict": 1
   },
@@ -225,8 +224,7 @@
       "source_sha256": "309430d39a374e71e622ad1fe297199ee4409e016bb3b3ea9b533b17a619df14",
       "original_rows": 2,
       "counts": {
-        "hosted_ci_proven": 1,
-        "hosted_ci_pending": 1
+        "hosted_ci_proven": 2
       },
       "completion_proven": false,
       "rows": [
@@ -238,9 +236,9 @@
         },
         {
           "row": 2,
-          "result": "pending_hosted_CI_run",
-          "test_file": "",
-          "test": ""
+          "result": "hosted_CI_downloadable_artifact_pass",
+          "test_file": "tools/evidence/2026-12-18-ci-download/qualified-summary.json",
+          "test": "push:sim153/38/1andboardgreen;actualZIPdownloadsanddigests;bin1439744Bhashmatchesreport;SDKformatrechecked"
         }
       ]
     },

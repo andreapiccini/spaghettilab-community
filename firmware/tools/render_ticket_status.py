@@ -33,7 +33,7 @@ def category(result):
         return 'software_stage_build'
     if result in PHYSICAL:
         return 'physical_pending'
-    if result == 'hosted_CI_expected_test_failure_pass':
+    if result in {'hosted_CI_expected_test_failure_pass', 'hosted_CI_downloadable_artifact_pass'}:
         return 'hosted_ci_proven'
     if result == 'pending_hosted_CI_run':
         return 'hosted_ci_pending'
@@ -118,6 +118,7 @@ def render(audit):
         'Aggiornamento CPU240 + USB30ms approvati: CI150/38/1,600s continui, uscita Safe,60s senza Flow, USB10KiB e riavvio fisico superati. CTX-01/2 non soddisfatto: CPU70–76%, requisito sotto5%. Nessuna nuova riga originale chiusa; HAL-08/1 revalidata. [Prove e ripresa](../../tools/USB_LINK_2026-12-16.md).', '',
         'Collaudo OTA successivo: watchdog System dopo7 pezzi confermati; FW-01/FW-02 restano aperti, rollback negativo non eseguito. [Rapporto](../../tools/OTA_BOARD_2026-12-16.md). [Revisione priorità approvata; candidato in verifica](../architecture/PROPOSED_SYSTEM_FAIRNESS.md).', '',
         'Rilettura HAL map approvata: software/CI, risorse, OTA sana con riavvio confermato, rollback automatico e ripristino superati. [Rapporto](../../tools/FW_READBACK_MMAP_2026-12-17.md), [piano](../architecture/PROPOSED_FW_READBACK_MMAP.md), [ripresa](../../tools/RESUME_2026-12-17.md). FW-01/1 e FW-02/1 provate fisicamente;49 righe fisiche ancora aperte, nessun ticket intero dichiarato completo.', '',
+        'FND-03/2 verificata sul commitd64ead1/run50231936341:sim153/38/1 eboard verdi,binario e rapporto realmente scaricati,hash e formato verificati. [Prova CI](../../tools/CI_DOWNLOADABLE_ARTIFACTS_2026-12-18.md). Nessuna nuova prova fisica o ticket intero chiuso.', '',
         '## Riepilogo', '',
         'La prova USB HAL-08/1 è successiva alla campagna software: vedere',
         '[report sulla scheda senza crossbar](../../tools/HARDWARE_USB_2026-12-16.md).', '',

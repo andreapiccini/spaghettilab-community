@@ -67,6 +67,12 @@ add_test(NAME asm_tests
          COMMAND ${Python3_EXECUTABLE} -m unittest test_asm.py
          WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools/asm)
 
+# CPU diagnostic tooling: keep the reset-regression cases in hosted SIM runs.
+add_test(NAME diagnostic_reset_fence
+         COMMAND ${Python3_EXECUTABLE} -m unittest -v test_diagnostic_reset_fence.py
+         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
+set_tests_properties(diagnostic_reset_fence PROPERTIES TIMEOUT 15)
+
 # VM-07: ten simulated seconds, both counter programs.
 if(NOT SBB_SIM_THREADS)
   foreach(_demo counter loop_and_counter)

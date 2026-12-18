@@ -1557,6 +1557,16 @@
             "test_file": "tools/evidence/2026-12-16-ci/negative-control.json",
             "test": "push:sim red;intentional test name and assertion line7 visible;148 other tests pass",
             "assertions_reviewed": "Exactly one intentional failing CTest group. Unity identifies test_intentional_failure_reports_name_and_line at test_ci_negative.c:7. Branch differs only by negative fixture and its temporary push trigger. Native/demo steps correctly skipped after expected failure."
+          },
+          {
+            "row": 2,
+            "result": "hosted_CI_downloadable_artifact_pass",
+            "date": "2026-12-18",
+            "source_commit": "d64ead1a28347f22a31601ba136f059d35807339",
+            "run_url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50231936341",
+            "test_file": "tools/evidence/2026-12-18-ci-download/qualified-summary.json",
+            "test": "push:sim153/38/1andboardgreen;actualZIPdownloadsanddigests;bin1439744Bhashmatchesreport;SDKformatrechecked",
+            "assertions_reviewed": "Both jobs green on exactd64ead1/run50231936341. Downloaded both artifacts through connector,checked API archive digests,exact filenames,size/SHA256/report counters/three simulated cases and SDK image checksum/appended hash on actual downloaded file. Retention1day; not installed on MCU; no whole ticket qualification."
           }
         ]
       }
@@ -20076,5 +20086,17 @@
     "production_restored": true,
     "all_original_acceptance_complete": false,
     "final_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c"
+  },
+  "hosted_ci_artifact_followup_2026_12_18": {
+    "source_commit": "d64ead1a28347f22a31601ba136f059d35807339",
+    "run_id": 50231936341,
+    "proven_original_rows": [
+      "FND-03/2"
+    ],
+    "still_open_original_CI_rows": [],
+    "evidence": "tools/evidence/2026-12-18-ci-download/qualified-summary.json",
+    "whole_tickets_proven": 0,
+    "physical_original_rows_unchanged": true,
+    "CPU_original_below5_still_unproven": true
   }
 }

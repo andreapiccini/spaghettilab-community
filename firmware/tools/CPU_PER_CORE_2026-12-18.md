@@ -74,3 +74,7 @@ Non dedurre automaticamente 3000 giri/s dalla somma timer più due letture: acco
 Non saltare controlli su campione ripetuto e non raggruppare registri, cambiare driver, core, priorità o periodi senza un piano approvato. Le misure attuali giustificano la priorità di indagine, non ancora una modifica specifica né un nuovo limite CPU accettabile. Restano invariati il requisito aggregato originale sotto il 5% e i criteri fisici aperti.
 
 Il [tentativo recorder ad alta frequenza](RECORDER_RING_FAILURE_2026-12-18.md) ha perso la comunicazione sotto carico ed è fallito; scheda recuperata con Stop/Delete dopo reset USB. Il picco aggregato osservato non fornisce nuove percentuali per core.
+
+## Verifica ordinaria dopo il recupero USB
+
+Stessa immagine343:600,320s+60,023s senza debugger,archivio516stabile e programmaEMPTY/righelibere. MediaCPUStatus aggregata73,9203%,301campioni,min68/max74;nessuna nuova misura percore e nessuna ottimizzazione. GuastoSafety50ms precedente conservato,causa operativa ancora non provata. [Prova e campioni](POST_DEBUG_CONTINUITY_2026-12-18.md).
