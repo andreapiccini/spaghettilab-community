@@ -19,3 +19,15 @@ La variante è applicata soltanto nei due punti di copia in remote.c, in un ramo
 Ricompilato il solo modulo con gli effettivi flag/include/response-file della baseline MCU, identici fra i due tentativi. Nell'assembly originale la chiamata memcpy precede il controllo vuoto; nella variante il ramo vuoto va direttamente a hal_unlock e all'indice successivo. Stack frame incoming_round144B e registry_remote_round224B identici prima/dopo. DescriptorTx56B/Rx72B:con16slot vuoti e due chiamate per giro Runtime si evitano32copie/2048B per giro. Questi sono conteggi statici di operazioni evitate, non una percentuale CPU misurata o un risparmio di RAM permanente.
 
 Sorgente remote.c varianteSHA2568123d8a2450bbd1fb284f214f9dc397bdde88eac637b2bff7324ffcf083dcb06. Build completa MCU, risorse/tempi e confronto fisico ancora da svolgere; main e la scheda restano sulla baseline. La proposta a maschere con osservazione anticipata degli slot rimane non applicata e non approvata.
+
+## Build, CI e riferimento fisico prima del confronto
+
+Quattro profili ESP32-S3 (board, bench, demo, usb_echo) compilati con tutte le opzioni SDK, comprese quelle disabilitate, identiche ai rispettivi riferimenti Debug/Og. Nessuna opzione sperimentale Size/Performance applicata. Immagini valide e dimensioni compatibili con lo slot; guardie IRAM superate per board/demo; wrapper task presente. Memoria permanente interna invariata: board344968B, bench173100B, demo345408B, usb_echo82336B. Sono risorse statiche, non nuovi valori di heap/stack misurati sulla scheda.
+
+Candidato privato board0.8.0,1439792byte,SHA256c2c0555ee57cbc79183380ad6bc8409f4c2b97331518480d3656d934534a77f2. Tag locale di banco, non release pubblica. Superati anche sei trasferimenti del payload reale su host normale/sanitizzato; ciò non attesta un boot fisico.
+
+[CI50210662100](https://github.com/andreapiccini/spaghettilab-community/actions/runs/50210662100) sul commit7b4385abfe897809f559ce2416a30a53ed4846e0 conclusa con successo:153gruppiSIM,38nativi e1demo watchdog, oltre a build board e verifica del suo payload. I dieci gruppi locali normali/sanitizzati restano verifiche selezionate distinte.
+
+Nuovo riferimento fisico con baseline343/0.0.0 in Idle1, programma vuoto, righe libere, nessuna matrice/peerCAN/radio:600,277s e60,006s senzaFlow,301campioni, CPU media73,4950%, minimo68%, massimo74%, mediana/p9574%. Segmento continuo superato, nessuna riconnessione automatica, archivio515 invariato. Il criterio sotto5% resta non superato. Non sovrapporre questi numeri al precedente confronto Safe4 o ai contatori per core del candidato0.6.0.
+
+[Manifest dei gate e del riferimento](evidence/2026-12-18-empty-slot-copy/pre-trial-gates.json). Il confronto della0.8.0 sulla scheda è stato avviato dopo questi gate; esito, beneficio CPU, risorse dinamiche e qualificazione restano da documentare. Nessuna adozione su main. La diversa proposta a maschere resta in attesa di conferma; non implementarla per deduzione.

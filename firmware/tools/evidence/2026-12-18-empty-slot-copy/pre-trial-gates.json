@@ -1,0 +1,89 @@
+{
+  "scope": "pre-trial software gates and fresh matched physical reference; candidate CPU benefit not yet measured",
+  "source_commit": "7b4385abfe897809f559ce2416a30a53ed4846e0",
+  "CI": {
+    "run": 50210662100,
+    "url": "https://github.com/andreapiccini/spaghettilab-community/actions/runs/50210662100",
+    "conclusion": "success",
+    "sim_groups": 153,
+    "native_groups": 38,
+    "demo_watchdog_groups": 1
+  },
+  "fresh_baseline": {
+    "image": {
+      "bytes": 1439744,
+      "sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+      "private_version": "0.0.0"
+    },
+    "requested_cpu_mhz": 240,
+    "features": {
+      "known": true,
+      "matrix_connections": false,
+      "buffered_reference": false
+    },
+    "active_duration_seconds": 600.2767935409793,
+    "idle_without_flow_seconds": 60.00640625000233,
+    "cpu_load_percent_summary": {
+      "min": 68.0,
+      "max": 74.0,
+      "mean": 73.49501661129568,
+      "median": 74.0,
+      "p95": 74.0,
+      "samples": 301
+    },
+    "cpu_original_criterion_below5_percent_passed": false,
+    "continuous_segment_passed": true,
+    "automatic_reconnects": 0,
+    "completed": true
+  },
+  "setup": "USB only, no U77/matrix, no user program, ModeIdle1, same subscriptions and observation window as planned candidate",
+  "initial_archive_generation": 515,
+  "final_archive_generation": 515,
+  "candidate_hardware_qualification_pending": true,
+  "CPU_original_criterion_closed": false,
+  "architecture_mask_plan_approved": false,
+  "raw_flash_RAM_backup_or_USB_logs_published": false,
+  "SDK_profile_static_checks": {
+    "board": {
+      "board_build_and_static_passed": true,
+      "configurations_including_disabled_options_identical": true,
+      "private_version": "0.8.0",
+      "image_bytes": 1439792,
+      "image_sha256": "c2c0555ee57cbc79183380ad6bc8409f4c2b97331518480d3656d934534a77f2",
+      "slot_fit": true,
+      "baseline_permanent_internal_bytes": 344968,
+      "candidate_permanent_internal_bytes": 344968,
+      "permanent_internal_delta_bytes": 0,
+      "task_wrapper_present": true,
+      "RMT_jobs_bytes": 34304,
+      "alert_sampler_iram_passed": true
+    },
+    "other_profiles": {
+      "bench": {
+        "config_identical": true,
+        "image_bytes": 420240,
+        "image_sha256": "bd38392c0e7045ac12d67a808e494a6f1f7a2889d91c0263b982718ca82787ba",
+        "baseline_permanent_internal_bytes": 173100,
+        "candidate_permanent_internal_bytes": 173100,
+        "delta_bytes": 0
+      },
+      "demo": {
+        "config_identical": true,
+        "image_bytes": 1434800,
+        "image_sha256": "2698eff41847cfb4d75c0d54b5a1a06dc0990ea01a247c81650d8ab56f678175",
+        "baseline_permanent_internal_bytes": 345408,
+        "candidate_permanent_internal_bytes": 345408,
+        "delta_bytes": 0
+      },
+      "usb_echo": {
+        "config_identical": true,
+        "image_bytes": 241984,
+        "image_sha256": "f00c053b84bc9e350fcff6311717f42588abf9bddec1a5f5e4fe34c88b191b4d",
+        "baseline_permanent_internal_bytes": 82336,
+        "candidate_permanent_internal_bytes": 82336,
+        "delta_bytes": 0
+      }
+    },
+    "all_four_builds_and_static_checks_passed": true
+  }
+}
