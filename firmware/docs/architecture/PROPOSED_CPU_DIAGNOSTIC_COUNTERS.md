@@ -1,6 +1,6 @@
 # DEC-CPU-DIAGNOSTIC-20261218 — misura senza halt dei core
 
-**PROPOSTA NON APPROVATA. Nessun contatore, API HAL o opzione firmware implementato.**
+**APPROVATA il18 dicembre2026. Implementazione e verifiche in corso; nessuna qualifica hardware ancora attribuita alla variante.**
 Questa proposta è distinta dal piano SDK Idle-hook e dal piano remote-scan:
 non approva nessuno dei due e non ne richiede l'implementazione per la misura.
 
@@ -130,3 +130,7 @@ OFF ripristina il percorso operativo senza contatori. Dopo OTA confermare hash,
 slot/SDKVALID, stato/righe e archivio; non cancellare l'evento516 o altri guasti.
 Non promuovere ON a versione operativa permanente o spostare task/core senza
 un piano distinto. Nessun codice dipendente finché l'utente non conferma.
+
+## Conferma dell’utente
+
+Dopo la spiegazione breve della diagnostica temporanea,l’utente risponde «si procedi». Conferma riferita a questo piano,non a SDKIdle-hook o remote-scan. Implementare soltanto il perimetro descritto;nessuna ottimizzazione operativa o rilassamento dei criteri autorizzati implicitamente.

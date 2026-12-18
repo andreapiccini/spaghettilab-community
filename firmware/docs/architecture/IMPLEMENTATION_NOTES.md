@@ -203,3 +203,7 @@ Riprodotto sulla0.7.0 il messaggioSDKtasknotfound con chiamanteIDLE1/Core1,looku
 ## Proposta DEC-CPU-DIAGNOSTIC-20261218: misure senza halt
 
 [Contatori diagnostici temporanei](PROPOSED_CPU_DIAGNOSTIC_COUNTERS.md) proposti dopo il recuperoUSB e il nuovo archivio516/SYS_WATCHDOG/PART_SAFETY. Nuova lettura HAL indipendente dei due Idle, contatori proprietari Safety/Power e log limitati,flagOFF di default,budgetstatico256B,nessuna allocazione/task/cambio protezioni. Impatto su contratto HAL e costi di diagnostica:non approvato,nessuna API/flag/contatore firmware implementato. Distinto dai piani SDKIdle-hook e remote-scan,entrambi ancora separati e non approvati. Continuano soltanto prove baseline già autorizzate e CI.
+
+## Conferma DEC-CPU-DIAGNOSTIC-20261218
+
+Il18 dicembre2026,l’utente risponde «si procedi» alla spiegazione semplice della versione temporanea di misura. Approvato il piano CPUdiagnostic senza halt nel perimetro pubblicato:APIHAL di sola lettura indipendente,contatori Safety/Power,flagOFF,limite256B/8record/s,protezioni invariati e ripristino baseline. Implementazione e prove in corso,non qualificate. Non approva pianiSDKIdle-hook/remote-scan né modifiche operative successive.
