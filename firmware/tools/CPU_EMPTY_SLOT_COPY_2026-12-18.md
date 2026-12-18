@@ -51,4 +51,19 @@ Stesso pacchetto diagnostico senza contesto infinito usato sulla baselineattempt
 
 Sensori interni:qualitàGOOD e timestamp avanzanti su entrambi i topic; nessuna attestazione di precisione elettrica. Stop/Delete completati, programmaEMPTY,Idle1,righe libere e archivio515. Dopo il debugger eseguiti normali resetSDK, rilettura dell'immagine esatta0.8.0 e ulteriori60,239s stabili.
 
-[Manifest dei risultati e limiti](evidence/2026-12-18-empty-slot-copy/physical-trial-summary.json). Il ripristino della baseline343 tramiteOTA è stato avviato dopo queste prove; l'esito finale e la sua nuova diagnosi percore/RAM devono ancora essere verificati. Non dedurre il ripristino dal solo avvio del controller. Nessun nuovo criterio originale chiuso; main conserva il codice precedente. Il lavoro CPU/RAM e il [collaudo delle funzioni](COLLAUDO_FUNZIONI.md) restano aperti.
+[Manifest dei risultati e limiti](evidence/2026-12-18-empty-slot-copy/physical-trial-summary.json). Il ripristino della baseline343 è terminato e verificato come descritto sotto. Nessun nuovo criterio originale chiuso; main conserva il codice precedente. Il lavoro CPU/RAM e il [collaudo delle funzioni](COLLAUDO_FUNZIONI.md) restano aperti.
+
+
+## Ripristino verificato e baseline percore/RAM
+
+FlowOTA0.8.0→0.0.0 passata:2812ACK,Begin41,869s/limite60s,End28,224s/limite30s, trasferimento682,001s, notifica positiva e60,114s iniziali stabili. Immagine343 riletta dalla flash,slot1/seq10/SDKVALID. Eseguita la diagnosi separata, poi normali resetSDK/readbackesatto e ulteriori60,222s senza debugger,Idle1,programmaEMPTY,righe libere e archivio515. Nessun processo USB/JTAG di questi controller rimasto attivo al termine.
+
+[Manifest della baseline ripristinata](evidence/2026-12-18-empty-slot-copy/restored-baseline-core-ram.json). Core0medio98,9152%,core1medio46,4682%;4finestre di circa10s, pause osservate fino0,41% circa. Il carico del sistema resta elevato sulla baseline; non è un problema risolto annullando la candidata. Task principali sul core0:I²C36,13%,Safety31,89%,CAN15,99%,Comm7,18%. Le finestre separate non dimostrano una causa precisa per ogni differenza con la candidata.
+
+RAMinterna libera23607B, somme minimi delle regioni19047B; PSRAM105412B libera/minimi105412B. Il totale interno include7788BRTC; il sottoinsiemeDMA/8bit libero è15819B. Sono snapshot a riposo, non un bilancio garantito sotto tutti i carichi.
+
+Per la baseline è stata aggiunta una lettura limitata delle liste libereTLSF dopo le finestreCPU, senza API del firmware, allocazioni o modifiche della RAM target. Layout dicontrol_t/block_header_t e bitfield verificati dal suoELF; heap allocator non bloccati, bitmap/link/nodi/limiti controllati, byte liberi ricostruiti riconciliati esattamente con ogni contatoreSDK. Applicata la stessa formula diTLSFfit dellaSDK5.5.4. Blocco massimo riportato:interno7680B,internoDMA/8bit7424B,PSRAM104448B. Sono valori equivalenti alla metricaSDK, non tentativi di allocazione né garanzia per allineamenti aggiuntivi o picchi futuri. La candidata0.8.0 non aveva questa misura del blocco massimo: non inventarne un confronto.
+
+Le storie degli stack sono diverse:la candidata aveva eseguito il programma/debug/recorder prima dello snapshot, la baseline qui era appena riavviata e senza nuovo programma. PrefissoRuntime14376B sulla baseline contro13416B sulla candidata non dimostra un risparmio di stack del firmware; entrambi sono soltanto uso osservato nelle rispettive storie. Nessuna dimensione è stata ridotta. Picchi, leak e frammentazione sotto carico rimangono aperti.
+
+Per il prossimo intervento:il core0attuale da solo implica circa49,46% aggregato anche ipotizzando core1vuoto. Il lavoro non può concentrarsi soltanto sulle copie diRuntime. Qualsiasi modifica aperiodi,ownership,risorse,priorità,driver o contratti condivisi deve rispettare il piano e l'approvazione richiesti daAGENTS/CONTRIBUTING; nessuna riscrittura o rimozione di servizi per ottenere il numero desiderato. Il diverso piano a maschere resta pendente. Il vecchio errore diSDKSize resta da diagnosticare sul chiamante reale, non è stato risolto dal ripristino.

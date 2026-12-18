@@ -118,7 +118,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T04 — CPU, RAM, stack e confronto di ottimizzazione
 
-**Stato:** NON SUPERATO per CPU; candidata copie vuote non adottata, RAM/stack osservati parzialmente sulla0.8.0. **Ticket:** CTX-01, HLT-02.
+**Stato:** NON SUPERATO per CPU; baseline ripristinata, core/RAM/stack/blocco massimo osservati a riposo; carico/leak aperti. **Ticket:** CTX-01, HLT-02.
 
 **Occorrente:** Firmware completo; sola USB per baseline idle; poi assetti di carico previsti da T24. Nessun debugger durante misure dei tempi.
 
@@ -128,7 +128,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 **Ripristino:** Ripristinare candidato qualificato o baseline; nessun cambiamento a priorità, stack, buffer, soglie, watchdog o scadenze senza piano approvato.
 
-**Dettagli:** [CPU_ATTRIBUTION_2026-12-17.md](CPU_ATTRIBUTION_2026-12-17.md), [RMT_MEMORY_2026-12-16.md](RMT_MEMORY_2026-12-16.md), [OTA_BOARD_GUIDE.md](OTA_BOARD_GUIDE.md). ConfrontoIdle1:baseline73,4950%,candidata74,0399%, nessun beneficio dimostrato; [esiti percore,RAM e contatore](CPU_EMPTY_SLOT_COPY_2026-12-18.md).
+**Dettagli:** [CPU_ATTRIBUTION_2026-12-17.md](CPU_ATTRIBUTION_2026-12-17.md), [RMT_MEMORY_2026-12-16.md](RMT_MEMORY_2026-12-16.md), [OTA_BOARD_GUIDE.md](OTA_BOARD_GUIDE.md). ConfrontoIdle1:baseline73,4950%,candidata74,0399%, nessun beneficio dimostrato; [esiti percore,RAM e contatore](CPU_EMPTY_SLOT_COPY_2026-12-18.md). Baseline343 ripristinata e verificata:core0≈98,92%,core1≈46,47%;RAMinterna libera23607B,blocco massimoSDK7680B; carico/frammentazione/leak non qualificati.
 
 ### T05 — Interprete e scheduler sulla scheda
 

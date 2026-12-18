@@ -1,0 +1,355 @@
+{
+  "scope": "Exact restored baseline343, separate diagnostic CPU per-core and RAM snapshot; no no-debug deadline/WCET or full load/leak qualification",
+  "image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "private_firmware_version": "0.0.0",
+  "selected_journal": {
+    "sequence": 10,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "normal_SDK_reset_then60s_passed": true,
+  "final_stability_seconds": 60.22172887501074,
+  "setup": "USB only, no U77/matrix, radio off, no CAN peer, ModeIdle1, programEMPTY and rowsfree; diagnostic without active Flow",
+  "cores": [
+    {
+      "core": 0,
+      "busy_mean_percent": 98.91517582343653,
+      "busy_minimum_percent": 98.89492446423877,
+      "busy_maximum_percent": 98.9466813601884,
+      "pinned_task_means_percent": {
+        "IDLE0": 1.0848241765634798,
+        "bus_i2c0": 36.12631301553915,
+        "can": 15.985189879480133,
+        "comm": 7.1820811249992875,
+        "esp_timer": 4.785753434741425,
+        "hal_led": 0.9304486750807186,
+        "ipc0": 0.0,
+        "rows": 0.002753511743726599,
+        "safety": 31.892496802314284,
+        "system": 1.508631300830014,
+        "usb": 0.5014337978291041
+      }
+    },
+    {
+      "core": 1,
+      "busy_mean_percent": 46.46824239757133,
+      "busy_minimum_percent": 46.421067124050886,
+      "busy_maximum_percent": 46.522700728162356,
+      "pinned_task_means_percent": {
+        "IDLE1": 53.53175760242867,
+        "ipc1": 0.0,
+        "runtime": 46.46225962935465
+      }
+    }
+  ],
+  "observer_halts_seconds": [
+    0.03626079100649804,
+    0.035713666991796345,
+    0.03560912498505786,
+    0.04127808299381286,
+    0.036231041012797505
+  ],
+  "largest_observer_fraction_percent": 0.4091010883784906,
+  "RAM": {
+    "scope": "separate halted RAM/stack snapshot, not functional timing or peak-load/leak qualification",
+    "task_stacks": [
+      {
+        "name": "IDLE0",
+        "core": 0,
+        "priority": 0,
+        "scanned_bytes": 1529,
+        "observed_untouched_prefix_bytes": 808,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "IDLE1",
+        "core": 1,
+        "priority": 0,
+        "scanned_bytes": 1521,
+        "observed_untouched_prefix_bytes": 688,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "runtime",
+        "core": 1,
+        "priority": 1,
+        "scanned_bytes": 16377,
+        "observed_untouched_prefix_bytes": 14376,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "usb",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 4093,
+        "observed_untouched_prefix_bytes": 3036,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "comm",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8189,
+        "observed_untouched_prefix_bytes": 3292,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "system",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8189,
+        "observed_untouched_prefix_bytes": 6348,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "can",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 8185,
+        "observed_untouched_prefix_bytes": 6232,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "can",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 3000,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "rows",
+        "core": 0,
+        "priority": 4,
+        "scanned_bytes": 4081,
+        "observed_untouched_prefix_bytes": 3040,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "bus_i2c0",
+        "core": 0,
+        "priority": 4,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 1912,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "safety",
+        "core": 0,
+        "priority": 5,
+        "scanned_bytes": 8177,
+        "observed_untouched_prefix_bytes": 6384,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "ipc0",
+        "core": 0,
+        "priority": 1,
+        "scanned_bytes": 1273,
+        "observed_untouched_prefix_bytes": 392,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "ipc1",
+        "core": 1,
+        "priority": 24,
+        "scanned_bytes": 1265,
+        "observed_untouched_prefix_bytes": 496,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "Tmr Svc",
+        "core": 2147483647,
+        "priority": 1,
+        "scanned_bytes": 2041,
+        "observed_untouched_prefix_bytes": 1256,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "hal_led",
+        "core": 0,
+        "priority": 3,
+        "scanned_bytes": 3061,
+        "observed_untouched_prefix_bytes": 1924,
+        "prefix_censored_at_scan_end": false
+      },
+      {
+        "name": "esp_timer",
+        "core": 0,
+        "priority": 22,
+        "scanned_bytes": 4089,
+        "observed_untouched_prefix_bytes": 3304,
+        "prefix_censored_at_scan_end": false
+      }
+    ],
+    "heaps": [
+      {
+        "capabilities": 2062,
+        "registered_bytes": 32767,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 3907,
+        "minimum_free_bytes": 3827,
+        "pool_size": 32747,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 2,
+          "free_bytes_reconstructed": 3907,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 3816,
+          "largest_free_block_SDK_fit_bytes": 3712,
+          "pool_alignment_padding": 3,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      },
+      {
+        "capabilities": 1053702,
+        "registered_bytes": 2097152,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": false,
+        "PSRAM": true,
+        "8bit": true,
+        "free_bytes": 105412,
+        "minimum_free_bytes": 105412,
+        "pool_size": 2097132,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 1,
+          "free_bytes_reconstructed": 105412,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 105404,
+          "largest_free_block_SDK_fit_bytes": 104448,
+          "pool_alignment_padding": 0,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      },
+      {
+        "capabilities": 38918,
+        "registered_bytes": 8168,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 7788,
+        "minimum_free_bytes": 7788,
+        "pool_size": 8148,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 1,
+          "free_bytes_reconstructed": 7788,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 7780,
+          "largest_free_block_SDK_fit_bytes": 7680,
+          "pool_alignment_padding": 0,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      },
+      {
+        "capabilities": 1071118,
+        "registered_bytes": 22308,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 4,
+        "minimum_free_bytes": 4,
+        "pool_size": 22288,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 0,
+          "free_bytes_reconstructed": 4,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 0,
+          "largest_free_block_SDK_fit_bytes": 0,
+          "pool_alignment_padding": 0,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      },
+      {
+        "capabilities": 1054734,
+        "registered_bytes": 32768,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 7448,
+        "minimum_free_bytes": 7424,
+        "pool_size": 32748,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 1,
+          "free_bytes_reconstructed": 7448,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 7440,
+          "largest_free_block_SDK_fit_bytes": 7424,
+          "pool_alignment_padding": 0,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      },
+      {
+        "capabilities": 1071118,
+        "registered_bytes": 74688,
+        "has_allocator": true,
+        "heap_lock_verified_free": true,
+        "internal": true,
+        "PSRAM": false,
+        "8bit": true,
+        "free_bytes": 4460,
+        "minimum_free_bytes": 4,
+        "pool_size": 74668,
+        "TLSF_snapshot": {
+          "scope": "read-only SDK-equivalent largest-free-block metric, not an actual allocation attempt or future guarantee",
+          "free_blocks_traversed": 1,
+          "free_bytes_reconstructed": 4460,
+          "SDK_free_counter_matches": true,
+          "largest_raw_free_block_bytes": 4452,
+          "largest_free_block_SDK_fit_bytes": 4352,
+          "pool_alignment_padding": 0,
+          "largest_not_peak_or_fragmentation_soak_qualification": true
+        }
+      }
+    ],
+    "totals": {
+      "internal": {
+        "free_bytes_at_snapshot": 23607,
+        "sum_of_region_minima_bytes": 19047,
+        "8bit_free_bytes_at_snapshot": 23607,
+        "largest_free_block_SDK_fit_bytes": 7680,
+        "sum_registered_pool_bytes_including_nested_regions": 170599
+      },
+      "PSRAM": {
+        "free_bytes_at_snapshot": 105412,
+        "sum_of_region_minima_bytes": 105412,
+        "8bit_free_bytes_at_snapshot": 105412,
+        "largest_free_block_SDK_fit_bytes": 104448,
+        "sum_registered_pool_bytes_including_nested_regions": 2097132
+      }
+    },
+    "largest_free_block_internal_DMA8bit_SDK_fit_bytes": 7424,
+    "minima_note": "Region minima are summed, as SDK does; they need not have occurred simultaneously. Largest block is read-only SDK-equivalent metric from checked free lists, not allocation/peak/soak proof; registered pool sizes may overlap through reserved nested heaps.",
+    "internal_DMA8bit_free_bytes_at_snapshot": 15819,
+    "RTC_internal_free_bytes_at_snapshot": 7788,
+    "accounting_note": "Registered heap pools include an overlapping reserved nested region; pool size sum is not disjoint physical RAM. Free-byte sums follow capability matching."
+  },
+  "restore_OTA": {
+    "transfer_seconds": 682.0005205000052,
+    "firmware_begin_seconds": 41.868716083990876,
+    "firmware_end_seconds": 28.224183417041786,
+    "post_boot_seconds": 60.11435099999653,
+    "boot_notice_observed": true,
+    "watchdog_text_during_ota_boot": false
+  },
+  "stack_history_note": "Fresh restored boot, no counter program run before this snapshot; candidate stacks had additionally executed counter/debug/recorder before their RAM snapshot. Do not infer firmware stack savings from different histories.",
+  "whole_tickets_proven": 0,
+  "physical_original_criteria_closed_by_this_diagnostic": 0,
+  "aggregate_floor_if_core1_became_fully_idle_percent": 49.457587911718264
+}

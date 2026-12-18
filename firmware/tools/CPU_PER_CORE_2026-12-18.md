@@ -2,7 +2,22 @@
 
 Il core 0 ospita i servizi di sistema; il core 1 ospita Runtime e i programmi utente. È previsto un carico fisso maggiore sul primo. Il task chiamato `system` è soltanto uno dei servizi del core 0: non rappresenta il suo intero consumo.
 
-## Misure già raccolte sulla scheda
+## Baseline ripristinata attuale:0.0.0/343
+
+La versione di riferimento è nuovamente sulla scheda:immagine riletta conSHA256343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c,slot1/seq10/SDKVALID, normali resetSDK e60,222s stabili dopo la diagnosi. Non è la candidata copie vuote0.8.0, che non ha dimostrato beneficio.
+
+| Core | Occupato medio | Libero medio |
+| --- | ---: | ---: |
+|0 sistema |98,92% |1,08% |
+|1 Runtime/utente |46,47% |53,53% |
+
+Quattro finestre diagnostiche di circa10s,Idle1, programmaEMPTY,240MHz,senzaFlow attivo,solaUSB,senzaU77/matrice/radio/peerCAN. Pause osservate fino0,41% circa della finestra; non WCET o garanzia di latenza. [Manifest della baseline](evidence/2026-12-18-empty-slot-copy/restored-baseline-core-ram.json). Non confrontare come differenza causale precisa questi contatori con finestre separate dei candidati.
+
+Sul core0:I²C36,13%,Safety31,89%,CANaggregato15,99%,Comm7,18%,timerSDK4,79%,task`system`1,51%,LED0,93%,USB0,50%. Il carico fisso di sistema è il problema principale:anche rendendo ipoteticamente completamente libero il core1, con questo core0 resterebbe circa49,46% di CPU aggregata. Ottimizzare soltanto Runtime non può quindi raggiungere il criterio originale sotto5%. Questo calcolo non propone una nuova soglia né autorizza a ridurre periodi o protezioni.
+
+SnapshotRAM separato:23607B interni liberi, inclusoRTC7788B;15819B nel sottoinsieme internoDMA/8bit. PSRAM105412B liberi. Blocco massimo secondo la metricaSDK7680B interno,7424B internoDMA/8bit,104448B PSRAM:il totale libero non è un unico blocco. I valori derivano da liste TLSF lette a core fermi, con lock allocator verificati liberi e contatori riconciliati; nessuna allocazione di prova o API target chiamata. Minimi delle regioni non necessariamente simultanei, picchi/leak e tutti i carichi ancora da qualificare. [Metodo e risultati completi](CPU_EMPTY_SLOT_COPY_2026-12-18.md).
+
+## Misure precedenti dei candidati compilatore
 
 | Immagine e configurazione | Core 0 occupato / libero | Core 1 occupato / libero | Stato |
 | --- | --- | --- | --- |
@@ -11,7 +26,7 @@ Il core 0 ospita i servizi di sistema; il core 1 ospita Runtime e i programmi ut
 
 Il messaggio della 0.7.0 è `esp_task_wdt_reset: task not found`: non dimostra un timeout watchdog o un riavvio; il chiamante reale resta da identificare. Il successivo riavvio normale non annulla il fallimento della prima OTA.
 
-Le percentuali sono riferite al singolo core. Sono quattro finestre diagnostiche di circa 10 secondi, senza programma utente, in Safe4, a 240 MHz, con sola USB, senza matrice, radio attiva o peer CAN. Non sono valori per core della baseline 0.0.0/immagine343: quella ha misure aggregate distinte. Non confondere le tre immagini né i diversi assetti.
+Le percentuali sono riferite al singolo core. Sono quattro finestre diagnostiche di circa 10 secondi, senza programma utente, in Safe4, a 240 MHz, con sola USB, senza matrice, radio attiva o peer CAN. Non sono valori per core della baseline 0.0.0/immagine343: i suoi nuovi dati sono riportati nella sezione iniziale. Non confondere immagini, configurazioni o diversi assetti.
 
 Fonti: [0.6.0, immagine e metodo](evidence/2026-12-18-core-cpu/size-project-sdk-debug.json), [0.7.0 non qualificata](evidence/2026-12-18-core-cpu/sdk-size-unqualified-diagnostic.json). Le finestre sono ottenute da contatori RTOS/Idle letti con debugger; nessuna API firmware invocata. Le pause diagnostiche della 0.6.0 sono circa 0,34–0,41% per finestra. Non attestano WCET, deadline o funzionamento sotto carico. Dopo la diagnosi sono stati eseguiti normali riavvii SDK; la scheda è stata ripristinata alla baseline343, non alla 0.7.0.
 
@@ -23,7 +38,7 @@ Sulla 0.6.0 il core 0 comprende: worker I²C circa 30,0%, Safety 26,7%, due task
 
 Non esiste una percentuale universale da adottare come requisito. Il carico va giustificato con frequenza, costo CPU, picchi e scadenze dei servizi. Il bilancio originale del [ciclo Safety](../docs/architecture/reference/11_implementazione/contesti_esecuzione.md) prevede circa 250 µs per due letture INA226 ogni millisecondo, meno di 20 µs per le soglie, circa 200 µs per altra richiesta I²C e circa 500 µs di margine. Il tempo del bus **non equivale al tempo CPU**: durante I/O asincrono un task può attendere. I 20 µs equivalgono a meno del 2% di un core per il solo calcolo delle soglie, non per tutta Safety.
 
-Il 97,21% osservato lascia mediamente circa 28 µs liberi per millisecondo sul core 0, senza carichi aggiuntivi. È poco margine; non può essere accettato soltanto perché si tratta del core di sistema. Non dimostra da solo una scadenza mancata: questa richiede misure temporali sotto carico. Analogamente, circa 42% sul core 1 senza programma è costo del firmware di base da ridurre, non lavoro utile del programma utente.
+Il 98,92% osservato sulla baseline ripristinata lascia mediamente circa 11 µs liberi per millisecondo sul core 0, senza carichi aggiuntivi. È poco margine; non può essere accettato soltanto perché si tratta del core di sistema. Non dimostra da solo una scadenza mancata: questa richiede misure temporali sotto carico. Analogamente, circa 46,47% sul core 1 della baseline senza programma è costo del firmware di base da ridurre, non lavoro utile del programma utente.
 
 La CPU di Status è la **media dei due core**: per esempio 100% sul core 0 e 0% sul core 1 danno 50% aggregato. Il criterio originale CTX-01/2 resta aggregato sotto il 5%; con core 1 vuoto richiederebbe core 0 sotto il 10%. Non sostituirlo con una nuova soglia implicita. Un diverso bilancio accettabile deve essere motivato da misure e confermato dall'utente, secondo le regole architetturali.
 
@@ -35,7 +50,7 @@ Registrare per ciascun confronto immagine/hash, configurazione, modalità, progr
 2. diagnosi per core/task, con layout e simboli dell'ELF esatto;
 3. deadline reali, Safety/freschezza, memoria/stack e carico massimo.
 
-Non dedurre le percentuali per core dalla sola media. Non ridurre frequenze, protezioni, capacità o servizi per far scendere il numero. La nuova ottimizzazione delle copie degli slot remoti vuoti è in un ramo di prova separato; nessun beneficio fisico è ancora attestato e il piano distinto a maschere rimane in attesa di conferma. Vedere il [piano di collaudo operativo](COLLAUDO_FUNZIONI.md). Nessun ticket o criterio fisico viene chiuso da questa nota.
+Non dedurre le percentuali per core dalla sola media. Non ridurre frequenze, protezioni, capacità o servizi per far scendere il numero. La prova delle copie degli slot remoti vuoti è conclusa senza beneficio CPU dimostrato e la candidata non è adottata. Il piano distinto a maschere rimane in attesa di conferma. Vedere il [piano di collaudo operativo](COLLAUDO_FUNZIONI.md). Nessun ticket o criterio fisico viene chiuso da questa nota.
 
 
 ## Confronto successivo della candidata0.8.0
