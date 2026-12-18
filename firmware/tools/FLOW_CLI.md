@@ -31,6 +31,17 @@ replace `/dev/cu.usbmodemXXXX` with the board's USB port:
 .venv/bin/python tools/flow_cli.py --port /dev/cu.usbmodemXXXX subscribe 0x0200
 ```
 
+Stop the selected board's program with `stop`. Remove its stored programs with
+`delete --confirm`; this does not request a factory reset or remove calibration.
+Both commands preserve `--board` targeting and wait for the existing asynchronous
+firmware result. Errors and timeouts are reported; inspect the board before
+retrying an uncertain operation.
+
+```sh
+.venv/bin/python tools/flow_cli.py --port /dev/cu.usbmodemXXXX stop
+.venv/bin/python tools/flow_cli.py --port /dev/cu.usbmodemXXXX delete --confirm
+```
+
 `start` waits for the firmware's trial result. `subscribe` prints one JSON
 record per value (`network`, `value`, `time_us`, `quality`). Topic 0x0201 is the
 application's copy received through `wait_topic`. Ctrl-C closes the port.

@@ -15,12 +15,14 @@ Il riferimento è main `71a75b3`, app completa SHA256 `343f6ff347fc20cc31d76bdb0
 | LED | Sequenze di avvio e blu/progresso OTA osservati dall’utente | Tutti i colori, assenza tremolio, corrente e requisito CPU |
 | Sensori interni/scatola nera | Dati INA con qualità GOOD e archivio leggibile osservati | Accuratezza elettrica, tutti i guasti, recorder completo |
 | CPU |68–74% sulla baseline con programma fermo | **Requisito idle<5% NON SUPERATO; ottimizzazione da concludere** |
-| RAM | Pool RMT condiviso applicato; worker OTA misurato4720/5120B e minimo stack libero1424B | Picchi globali, frammentazione/leak e stack di tutti i task sotto carico combinato |
+| RAM | Buffer RMT alternativi TX/RX per ciascuna delle16righe applicati; worker OTA misurato4720/5120B e minimo stack libero1424B | Picchi globali, frammentazione/leak e stack di tutti i task sotto carico combinato |
 | VM/programmi/debug/log/IO/CAN/radio/cattura/generatori/Safety elettrica | Prove software e/o osservazioni parziali documentate | **Qualificazione fisica completa ancora aperta**: vedere campagne sotto |
 
 Il registro originale contiene106ticket e256criteri.52criteri sono stati classificati come prove fisiche originali:3superati (HAL-08/1, FW-01/1, FW-02/1),49non chiusi, inclusa la CPU che ha misure non conformi. **Non significa «3 funzioni su52»: molti ticket e funzioni contengono più criteri e prove comuni. Nessun ticket intero è dichiarato integralmente qualificato.** Anche i criteri originariamente verificati in simulazione vanno esercitati end-to-end sulla scheda per sostenere un’affermazione di funzionamento fisico.
 
 Fonti degli esiti: [rapporto completo/OTA](FW_READBACK_MMAP_2026-12-17.md), [USB](HARDWARE_USB_2026-12-16.md), [variante](MATRIX_VARIANT.md), [CPU](CPU_ATTRIBUTION_2026-12-17.md), [audit originale](acceptance_audit.json), [stato ticket](../docs/backlog/STATUS.md). Non cancellare esiti negativi o promuovere osservazioni parziali a prove dell’intera funzione.
+
+Aggiornamento18 dicembre: [prima prova fisica programmi viaUSB](PROGRAM_USB_2026-12-18.md). Load/Start/Stop/Delete osservati, stream temporizzato non supera i controlli; nessun ticket chiuso. Correzione Stop/Delete del client senza modifica MCU.
 
 ## Cosa si può fare con il banco attuale
 

@@ -1,0 +1,55 @@
+{
+  "scope": "Physical program load/start/stop/delete and internal100ms counter under competing bounded infinite VM context; partial campaigns T05/T06/T08, not full ticket qualification",
+  "package_sha256": "cc22329e054bcc4eb173dcca05b27a4f46ce9bc7d14b8133f8a0e43da4413bd9",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "completed": true,
+  "passed": false,
+  "observed_publications": 43,
+  "expected_minimum_publications": 99,
+  "value_count_and_quality_passed": false,
+  "counter_consecutive": false,
+  "timing_relative_to_first_publication_us": {
+    "min": -1545,
+    "max": 231,
+    "max_absolute": 1545
+  },
+  "timing_within1ms_relative_to_first": false,
+  "load_seconds": 0.8924089589854702,
+  "start_seconds": 5.7551265839720145,
+  "observation_seconds": 10.258321291999891,
+  "started_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 99.0,
+    "slowest_turn_us": 852
+  },
+  "after_run_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 99.0,
+    "slowest_turn_us": 852
+  },
+  "stop_status": {
+    "program_state": 5,
+    "board_mode": 3,
+    "running": [],
+    "cpu_load": 99.0,
+    "slowest_turn_us": 852
+  },
+  "cleanup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 87.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

@@ -208,6 +208,15 @@ class CaptureTransport(Transport):
         return size
 
 class ClientTests(unittest.TestCase):
+    def test_stop_delete_roundtrip_through_c_codec_and_preserve_target(self):
+        for board in (0,4098):
+            with self.subTest(board=board):
+                transport=Transport();client=cli.Client(transport,pb,board=board,notify=lambda m:None)
+                client.request('stop');client.request('delete',confirm=True)
+                self.assertEqual(['stop','delete'],[m.WhichOneof('body') for m in transport.messages])
+                self.assertTrue(transport.messages[1].delete.confirm)
+                self.assertEqual([board,board],[m.target_board for m in transport.messages])
+
     def test_settings_requests_roundtrip_through_c_codec(self):
         transport=Transport();client=cli.Client(transport,pb,notify=lambda m:None)
         self.assertEqual(client.read_setting(0x20),b'\x0a')
@@ -799,6 +808,20 @@ class RemoteClientTests(unittest.TestCase):
         self.assertEqual('0x9988776655443322',json.loads(output.getvalue())['board'])
 
 class CommandSelectionTests(unittest.TestCase):
+    def test_stop_uses_selected_board_and_async_deadline(self):
+        self.assertEqual([('board',4098),('hello',),('request','stop',{'timeout':12})],
+                         self.run_command(['stop','--board','0x1002']))
+
+    def test_delete_confirmed_uses_selected_board(self):
+        self.assertEqual([('board',4098),('hello',),('request','delete',{'confirm':True,'timeout':12})],
+                         self.run_command(['--board','0x1002','delete','--confirm']))
+
+    def test_delete_without_confirmation_never_opens_port(self):
+        fake=types.SimpleNamespace(Serial=mock.Mock())
+        with mock.patch.dict(sys.modules,{'serial':fake}),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
+            cli.main(['--port','simulated','delete'])
+        fake.Serial.assert_not_called()
+
     def run_command(self, arguments):
         calls=[]
         class Port:

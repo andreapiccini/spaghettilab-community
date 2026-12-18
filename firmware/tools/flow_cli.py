@@ -356,7 +356,7 @@ class Client:
         message = self.proto.Frame(request_id=self.request_id,target_board=target)
         getattr(message, body).CopyFrom(getattr(self.proto, {
             'hello': 'Hello', 'status':'Status', 'load_begin': 'LoadBegin', 'load_chunk': 'LoadChunk',
-            'load_end': 'LoadEnd', 'firmware_begin':'FirmwareBegin', 'firmware_chunk':'FirmwareChunk', 'firmware_end':'FirmwareEnd', 'start': 'Start', 'subscribe': 'Subscribe',
+            'load_end': 'LoadEnd', 'firmware_begin':'FirmwareBegin', 'firmware_chunk':'FirmwareChunk', 'firmware_end':'FirmwareEnd', 'start': 'Start', 'stop': 'Stop', 'delete': 'Delete', 'subscribe': 'Subscribe',
             'ping': 'Ping', 'read_rows':'ReadRows', 'capture': 'Capture', 'read_setting': 'ReadSetting',
             'write_setting': 'WriteSetting', 'factory_reset': 'FactoryReset',
             'exit_safe_mode':'ExitSafeMode', 'read_black_box':'ReadBlackBox',
@@ -995,6 +995,9 @@ def main(argv=None):
     firmware.add_argument('--version',default='')
     firmware.add_argument('--targets',type=lambda text:int(text,0),nargs='+',help='complete explicit UID plan; USB gateway is updated last when included')
     sub.add_parser('start')
+    sub.add_parser('stop',help='stop the selected board’s active program')
+    delete=sub.add_parser('delete',help='remove programs from the selected board')
+    delete.add_argument('--confirm',action='store_true',required=True)
     sub.add_parser('status',help='read program, board and runtime state')
     sub.add_parser('info',help='read identity and detected optional matrix/reference capabilities')
     sub.add_parser('radio-status')
@@ -1161,6 +1164,10 @@ def main(argv=None):
             print(json.dumps(inventory))
         elif args.command == 'start':
             client.request('start', timeout=12); print('Program started.')
+        elif args.command == 'stop':
+            client.request('stop', timeout=12); print('Program stopped.')
+        elif args.command == 'delete':
+            client.request('delete', confirm=args.confirm, timeout=12); print('Programs removed.')
         elif args.command == 'recorder-start':
             client.recorder(args.networks,args.duration_s);print('Signal recorder started.')
         elif args.command == 'recorder-stop':
