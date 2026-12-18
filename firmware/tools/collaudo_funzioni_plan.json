@@ -144,9 +144,10 @@
       "expected": "Sequenze e errori secondo criteri originali; VM-07/2: tempi entro±1ms. Nessuna istruzione o attesa monopolizza Safety o gli altri contesti; ripresa e stop rilasciano le risorse.",
       "restore": "Stop, verificare running=false e righe rilasciate.",
       "references": [
-        "ACCEPTANCE_VM_SCHEDULER.md"
+        "ACCEPTANCE_VM_SCHEDULER.md",
+        "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: contatore e pubblicazioni interni osservati; precisione temporale non conforme nel test con scadenze ricostruite. Restano le altre istruzioni, attese e il confronto PC completo."
     },
     {
       "id": "T06",
@@ -164,9 +165,10 @@
       "restore": "Stop e ripristino dello stato dati concordato; nessun factory reset implicito.",
       "references": [
         "ACCEPTANCE_PROGRAMS.md",
-        "FLOW_CLI.md"
+        "FLOW_CLI.md",
+        "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: Load/Start/Stop/Delete osservati sulla baseline; restano pacchetti corrotti, interruzioni, cambio programma e rollback."
     },
     {
       "id": "T07",
@@ -200,9 +202,10 @@
       "expected": "Valori, ordine e qualità previsti dal backlog; overflow visibile, memoria limitata e nessun dato vecchio spacciato per fresco.",
       "restore": "Rimuovere sottoscrizioni e fermare fixture; verificare recupero risorse.",
       "references": [
-        "ACCEPTANCE_LOG_BUS.md"
+        "ACCEPTANCE_LOG_BUS.md",
+        "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: pubblicazione del contatore e confronto recorder/Flow osservati; restano eventi, filtri, qualità e altri criteri del bus."
     },
     {
       "id": "T09",
@@ -370,9 +373,10 @@
       "restore": "Fermare recorder, ripristinare livelli e conservare archivi vecchi/nuovi separati.",
       "references": [
         "ACCEPTANCE_LOG_BUS.md",
-        "FW_READBACK_MMAP_2026-12-17.md"
+        "FW_READBACK_MMAP_2026-12-17.md",
+        "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: archivio/integrità osservati; registratore e matrice guasti aperti"
+      "status": "PARZIALE: archivio/integrità osservati; registrati e scaricati100campioni in10s su un segnale. Restano60s, più segnali, wrap, leak e matrice guasti."
     },
     {
       "id": "T18",
@@ -389,9 +393,10 @@
       "expected": "Stop esattamente sul punto atteso, nessuna pausa nei casi solo-log, ripresa corretta e pulizia debug su disconnect. Safety e supervisione restano attive.",
       "restore": "Rimuovere tutti i breakpoint/watchpoint, stop e verifica delle righe; GDB non sostituisce queste funzioni applicative.",
       "references": [
-        "ACCEPTANCE_DEBUG.md"
+        "ACCEPTANCE_DEBUG.md",
+        "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: Pause/StoppedAt con fence/snapshot paginato/Resume e rifiuto snapshot in esecuzione osservati; restano breakpoint, Step, watch e altri percorsi."
     },
     {
       "id": "T19",
@@ -3479,5 +3484,6 @@
     "cleanup_verified": false,
     "failure_reproduction": null,
     "notes": null
-  }
+  },
+  "last_updated": "2026-12-18"
 }

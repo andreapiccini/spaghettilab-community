@@ -132,7 +132,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T05 — Interprete e scheduler sulla scheda
 
-**Stato:** DA ESEGUIRE. **Ticket:** VM-01, VM-02, VM-03, VM-04, VM-05, VM-06, VM-07, SCH-01, SCH-02, SCH-03, SCH-04.
+**Stato:** PARZIALE: contatore e pubblicazioni interni osservati; precisione temporale non conforme nel test con scadenze ricostruite. Restano le altre istruzioni, attese e il confronto PC completo. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** VM-01, VM-02, VM-03, VM-04, VM-05, VM-06, VM-07, SCH-01, SCH-02, SCH-03, SCH-04.
 
 **Occorrente:** Programmi fixture senza uscite attive; Flow e traccia dei valori/orari.
 
@@ -146,7 +146,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T06 — Caricamento, validazione e ciclo di vita dei programmi
 
-**Stato:** DA ESEGUIRE. **Ticket:** PRG-01, PRG-02, PRG-03, PRG-04, PRG-05.
+**Stato:** PARZIALE: Load/Start/Stop/Delete osservati sulla baseline; restano pacchetti corrotti, interruzioni, cambio programma e rollback. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** PRG-01, PRG-02, PRG-03, PRG-04, PRG-05.
 
 **Occorrente:** Sola USB, fixture valide/corrotte, precedente programma noto, backup dei dati.
 
@@ -174,7 +174,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T08 — Bus interno, eventi e qualità dei valori
 
-**Stato:** DA ESEGUIRE. **Ticket:** BUS-01, BUS-02, BUS-03, BUS-04, BUS-05.
+**Stato:** PARZIALE: pubblicazione del contatore e confronto recorder/Flow osservati; restano eventi, filtri, qualità e altri criteri del bus. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** BUS-01, BUS-02, BUS-03, BUS-04, BUS-05.
 
 **Occorrente:** Programma fixture sulla scheda; sorgenti interne e, per i casi fisici, fixture di ingresso.
 
@@ -300,7 +300,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T17 — Log, scatola nera e registrazione segnali
 
-**Stato:** PARZIALE: archivio/integrità osservati; registratore e matrice guasti aperti. **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
+**Stato:** PARZIALE: archivio/integrità osservati; registrati e scaricati100campioni in10s su un segnale. Restano60s, più segnali, wrap, leak e matrice guasti. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
 
 **Occorrente:** Sola USB per log/archivio; sorgente segnale per registratore. Backup archivi.
 
@@ -314,7 +314,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T18 — Debug del programma
 
-**Stato:** DA ESEGUIRE. **Ticket:** DBG-01, DBG-02, DBG-03, DBG-04, DBG-05.
+**Stato:** PARZIALE: Pause/StoppedAt con fence/snapshot paginato/Resume e rifiuto snapshot in esecuzione osservati; restano breakpoint, Step, watch e altri percorsi. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** DBG-01, DBG-02, DBG-03, DBG-04, DBG-05.
 
 **Occorrente:** Sola USB, programma deterministico senza carichi elettrici.
 
