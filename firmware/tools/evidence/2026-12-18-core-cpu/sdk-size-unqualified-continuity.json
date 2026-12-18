@@ -1,0 +1,42 @@
+{
+  "scope": "Measured600s CPU comparison only; no claim that all firmware functions or other physical gates pass",
+  "baseline_image_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "candidate_image_sha256": "dd383107f935d5890fd6d38918663e9e83bc5c49595f09c421f818a546705856",
+  "baseline": {
+    "samples": 301,
+    "min_percent": 68.0,
+    "max_percent": 74.0,
+    "mean_percent": 73.90365448504983,
+    "median_percent": 74.0,
+    "p95_percent": 74.0,
+    "board_modes": [
+      4
+    ],
+    "duration_seconds": 600.4898118750425
+  },
+  "candidate": {
+    "samples": 301,
+    "min_percent": 66.0,
+    "max_percent": 72.0,
+    "mean_percent": 68.9700996677741,
+    "median_percent": 69.0,
+    "p95_percent": 69.0,
+    "board_modes": [
+      4
+    ],
+    "duration_seconds": 600.1562050000066
+  },
+  "mean_reduction_percentage_points": 4.933554817275734,
+  "within1point_tie": false,
+  "candidate_original_cpu_below5_percent_passed": false,
+  "other_hardware_gates_still_required": [
+    "internal readings freshness",
+    "worker stack and allocation budget",
+    "healthy full OTA",
+    "durable warm confirmation",
+    "negative startup automatic rollback",
+    "full production restore and final60s"
+  ],
+  "candidate_qualified": false,
+  "qualification_blocker": "Initial healthy OTA watchdog task-not-found error unresolved"
+}
