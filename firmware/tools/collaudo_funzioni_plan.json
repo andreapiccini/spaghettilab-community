@@ -377,9 +377,10 @@
       "references": [
         "ACCEPTANCE_LOG_BUS.md",
         "FW_READBACK_MMAP_2026-12-17.md",
-        "PROGRAM_USB_2026-12-18.md"
+        "PROGRAM_USB_2026-12-18.md",
+        "RECORDER60_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: archivio/integrità osservati; registrati e scaricati100campioni in10s su un segnale. Restano60s, più segnali, wrap, leak e matrice guasti."
+      "status": "PARZIALE:60s reali/tre segnali/1792record scaricati e ordinati per segnale;wrap/leak/interruzioni/carico aperti"
     },
     {
       "id": "T18",

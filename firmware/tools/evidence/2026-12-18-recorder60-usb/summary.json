@@ -1,0 +1,44 @@
+{
+  "scope": "Physical60real seconds,three scalar signals; no full LOG04,VM07,electrical or whole-firmware qualification",
+  "firmware_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "package_sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+  "setup": "NativeUSB only,baseline0.0.0,240MHz,no matrix,no output resources,one100ms counter plus internal voltage/current",
+  "observation_seconds": 60.256073750031646,
+  "recorded_span_seconds": 59.975798,
+  "records_per_network": {
+    "1": 596,
+    "2": 596,
+    "256": 600
+  },
+  "record_count": 1792,
+  "raw_bytes": 21504,
+  "raw_sha256": "b98b8fbc5ed8154411760a0c2638205e20589a03c8a707891a0240e0a46a954a",
+  "internal_signals_checks": {
+    "1": {
+      "count": 596,
+      "finite_values_and_advancing_timestamps": true
+    },
+    "2": {
+      "count": 596,
+      "finite_values_and_advancing_timestamps": true
+    }
+  },
+  "counter_consecutive": true,
+  "recorder60_multisignal_checks_passed": true,
+  "deadline_deviation_us": {
+    "min": 424,
+    "max": 2634,
+    "outside1ms": 107,
+    "samples": 600
+  },
+  "deadline_within1ms": false,
+  "Flow_stream_expected_to_match_every_publication": false,
+  "recorded_counter_values_not_seen_in_Flow": 97,
+  "initial_archive_generation": 515,
+  "final_archive_generation": 515,
+  "archive_unchanged": true,
+  "cleanup_completed": true,
+  "final_program_EMPTY_and_rows_free": true,
+  "full_original_ticket_qualification": false,
+  "limits": "One bounded scalar trace; overflow/wrap,leak,disconnect/crash and all load cases not qualified; no electrical accuracy claim"
+}

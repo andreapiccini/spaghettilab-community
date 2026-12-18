@@ -300,7 +300,7 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T17 — Log, scatola nera e registrazione segnali
 
-**Stato:** PARZIALE: archivio/integrità osservati; registrati e scaricati100campioni in10s su un segnale. Restano60s, più segnali, wrap, leak e matrice guasti. [Esiti del18 dicembre](PROGRAM_USB_2026-12-18.md). **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
+**Stato:** PARZIALE: archivio/integrità osservati; [1792record su tre segnali in60s reali](RECORDER60_USB_2026-12-18.md),contatore600valori consecutivi. Restano wrap,leak,interruzioni e matrice guasti. [Prove precedenti](PROGRAM_USB_2026-12-18.md). **Ticket:** LOG-01, LOG-02, LOG-03, LOG-04.
 
 **Occorrente:** Sola USB per log/archivio; sorgente segnale per registratore. Backup archivi.
 
