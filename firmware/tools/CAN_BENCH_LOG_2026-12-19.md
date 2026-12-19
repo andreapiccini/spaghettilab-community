@@ -1,0 +1,77 @@
+# Registro misure e prove CAN — 19 dicembre 2026
+
+Documento di riferimento per riprendere la diagnosi senza ripetere o perdere le prove già eseguite. **La comunicazione CAN non è ancora funzionante nel banco; causa non identificata.** Le quattro letture continue sono regolari nei punti misurati, ma non qualificano il funzionamento dei chip né escludono disturbi brevi.
+
+## Assetto del banco
+
+- Due schede Spaghetti LAB della stessa revisione dichiarata dall’utente, senza CH446/U77, unite magneticamente tramite pogo CAN/alimentazione.
+- **Una sola USB al PC**, sul gateway. Non collegare due USB mentre le schede sono unite: l’alimentazione è condivisa. La scheda remota deve essere gestita attraverso CAN.
+- Terminazioni automatiche prima/ultima scheda dichiarate dall’utente; loro funzionamento elettrico ancora da verificare.
+- Gateway chiamato «master» e remota «slave» nelle letture manuali: queste etichette descrivono il collegamento al PC, non attestano l’elezione del master di sincronizzazione CAN.
+- Ultima identità verificata del gateway: prima scheda, MAC `1c:29:04:c3:95:44`, UID `30962499163460`. Seconda scheda: MAC `1c:29:04:c2:15:24`, UID `30962499065124`. Le letture manuali sono associate ai ruoli indicati dall’utente, senza nuova identificazione elettronica durante ogni misura.
+- Nessun programma avviato dalla prova. Gateway EMPTY/Idle e 16 righe isolate verificati; seconda scheda EMPTY nell’ultima verifica diretta, stato attuale non verificabile da remoto.
+
+## Tensioni misurate dall’utente
+
+Letture riportate in chat il 19 dicembre 2026, dopo il ripristino del firmware precedente. Misure manuali in continua, schede unite e una sola USB. Modello, precisione, taratura dello strumento, orario esatto e fotografie dei puntali non forniti. I punti sotto sono quelli richiesti in chat; il posizionamento dei puntali non è stato verificato dall’agente.
+
+| ID | Grandezza e punto richiesto | Master / gateway USB | Slave / remota | Esito limitato alla lettura |
+|---|---|---:|---:|---|
+| M01–M02 | Rete 5 V, pogo pin1 rispetto a pin4 GND | **4,894 V** | **4,887 V** | Entrambe nel campo VCC dichiarato di 4,5–5,5 V |
+| M03–M04 | Rete logica VCORE, tensione ai capi di C2 vicino a U2 | **3,307 V** | **3,318 V** | Entrambe compatibili con la rete nominale 3,3 V e con VIO dichiarato 2,8–5,5 V |
+
+Ordine delle risposte: 4,894 V sul gateway; 4,887 V sulla seconda; 3,318 V sulla slave; 3,307 V sulla master. Non sono letture simultanee: non dedurne resistenza dei contatti o caduta del collegamento dalla sola differenza fra i numeri.
+
+**Conclusione:** non osservata sottotensione stabile nei punti e negli istanti misurati. Non misurati ripple, minimi durante trasmissione, alimentazione direttamente sul piedino/saldatura del chip, qualità della massa o integrità dei segnali. L’ipotesi di una tensione continua troppo bassa dopo D6 non è supportata da queste letture; eventuali transitori restano da verificare.
+
+## Prove già eseguite
+
+| ID | Prova | Risultato osservato | Stato |
+|---|---|---|---|
+| T01 | Primo caricamento firmware completo sulla seconda scheda, USB individuale | Flow 1.0.0, programma vuoto, righe isolate; controllo iniziale di circa 60 s superato | Eseguita, precedente all’interruzione OTA |
+| T02 | Aggiornamento diagnostico sulla seconda scheda | USB scollegata accidentalmente dall’utente dopo 1118 chunk confermati, prima di End; al ricollegamento LED arcobaleno | Interrotta; non dichiarare aggiornamento riuscito |
+| T03 | Tentativo successivo e probe sulla seconda | Hello senza risposta, anche dopo attesa di avvio; nessun nuovo Begin o caricamento | Fallita; recupero diretto della seconda non ancora ricertificato |
+| T04 | Identificazione e backup del gateway poi collegato | Era la prima scheda; backup privato salvato e firmware precedente 79ab riletto esatto, slot0/seq17/SDK VALID | Eseguita |
+| T05 | Installazione diagnostica approvata sulla prima | Trasferimento completo 120,889 s; End 7,628 s; controllo avvio 60,027 s; notifica positiva, archivio516 invariato | Eseguita |
+| T06 | Rilettura dell’immagine diagnostica | SHA ad41… esatto, slot1/seq18/SDK VALID | Eseguita prima del ripristino |
+| T07 | Diagnostica CAN con una sola scheda | 60 snapshot completi; TX riusciti0, RX0; ultimo conteggio TX falliti308; errore di bit e un campione BUS_OFF | Nessuna comunicazione riuscita; confronto senza peer |
+| T08 | Diagnostica con entrambe unite, una sola USB | Osservazione 60,224 s; 64 snapshot inclusi quelli iniziali accodati; nessuna perdita/incoerenza; TX riusciti0, RX0, ultimo TX falliti309; errori di bit, stati PASSIVE/BUS_OFF | **Comunicazione CAN non superata** |
+| T09 | Inventario e accesso remoto nel banco unito | Quattro inventari mostrano soltanto il nodo locale; Hello indirizzato alla seconda restituisce COM_UNKNOWN_BOARD `0x0B05` | **Accesso remoto non riuscito**; assenza della rotta, non prova del tunnel su bus sano |
+| T10 | Ripristino del firmware precedente sul gateway | Esattamente79ab trasferito viaOTA; 119,864 s; controllo avvio60,016 s e notifica positiva, archivio516 invariato | Eseguita; nessuna rilettura ROM finale mentre unite |
+| T11 | Revisione schema, assegnazioni pad e pin software | TX39/RX38 coerenti con U2; pogo H/L coerenti; etichette H/L invertite sui soli connettori ausiliari J24/J25 | Revisione documentale; nessuna causa dimostrata e nessuna modifica hardware |
+| M01–M04 | Quattro tensioni manuali | Valori riportati nella tabella precedente | Eseguite dall’utente |
+
+I contatori TX riportano risultati terminali HAL, comprese scadenze prima della trasmissione: **non contano ogni tentativo fisico sul filo**. Lo stato ACTIVE campionato a 1 Hz non esclude transienti BUS_OFF. Il contatore `bus_errors` dell’SDK si azzera anche in recovery: uno zero non prova assenza di errori precedenti.
+
+## Immagini e stato lasciato
+
+- Firmware precedente: SHA-256 `79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c`, 1440048 B. **Ripristinato sul gateway**, tramite hash/End OTA e avvio Flow verificati; nessuna nuova rilettura ROM finale.
+- Diagnostica temporanea: SHA-256 `ad41a6e72858f63f4ddf434250cb7dbaf8eb5359206b97ed6d15c1f5a2253d8d`, 1440432 B, runtime del commit `4acf5d6`. La rilettura slot1/seq18 riguarda questa fase storica, non lo stato dopo il ripristino.
+- Seconda scheda: ultimo firmware noto79ab; dopo lo scollegamento accidentale non ricertificata direttamente viaUSB. Non dichiararla recuperata sulla sola base dei LED.
+- Nessuna modifica di soglie, clock, pinout, algoritmo, SDK, eFuse o chiavi; nessuna cancellazione integrale. Dump completi conservati privatamente, non su GitHub.
+- Punto3 del piano CPU ancora aperto. Non esiste ancora una misura CPU qualificata sotto traffico CAN reale; questi test non chiudono i ticket funzionali.
+
+## Verifiche ancora da fare
+
+1. **Oscilloscopio:** acquisire TXD (U2pin1 / ESPGPIO39), CAN-H e CAN-L (U2pin7/6), RXD (U2pin4 / ESPGPIO38), con schede unite e una sola USB. Conservare tracce e impostazioni delle sonde, non solo il verdetto. Nessuna forma d’onda acquisita finora.
+2. Verificare che il cambiamento di TXD produca il segnale differenziale sul bus e che RXD lo riporti correttamente. Le possibili interpretazioni sono ipotesi da verificare, non diagnosi già effettuate.
+3. Verificare comando ed effettiva chiusura delle terminazioni R8/U8 alle estremità. Sono attive: non assumere che una misura ohmica a schede spente debba mostrare60ohm. Non misurare resistenza su un circuito alimentato.
+4. Se necessario, controllare continuità/saldature e tensioni direttamente vicino a U2. Le misure sui pogo non dimostrano continuità fino a ogni piedino.
+5. Ricertificare lo stato della seconda con accesso individuale USB, **separando prima le schede**, qualora il CAN continui a impedirne l’accesso. Nessuna cancellazione o riscrittura automatica senza verificare identità e stato.
+6. Solo dopo un bus sano, ripetere inventario, Hello/stato/righe remoti, prove CAN funzionali e carico rappresentativo; quindi riprendere attribuzione CPU e scelta delle ottimizzazioni.
+
+Per le verifiche di strumentazione concordare prima punti accessibili e collegamento delle masse. La consultazione di questo documento non autorizza cambiamenti architetturali o elettrici: applicare la procedura di approvazione esistente.
+
+## Come aggiungere una futura prova
+
+Per ogni nuova riga registrare: data e operatore; ruolo e identità della scheda; hash firmware; collegamenti/alimentazione/terminazioni; strumento e precisione o sonde e impostazioni; punto e massa di riferimento; procedura e durata; valore o traccia originale; esito e limiti; file di evidenza; stato finale/ripristino. Conservare anche fallimenti e interruzioni. Non sovrascrivere una misura storica con un valore successivo.
+
+## Collegamenti alle evidenze
+
+- [Rapporto completo della diagnostica CAN](CAN_DIAGNOSTIC_BOARD_2026-12-19.md)
+- [Revisione elettrica](CAN_SCHEMATIC_REVIEW_2026-12-19.md)
+- [Dati della prova con schede unite](evidence/2026-12-19-can-diagnostic/joined-result.json)
+- [Prova di installazione diagnostica](evidence/2026-12-19-can-diagnostic/first-gateway-installed-proof.json)
+- [Ripristino del gateway](evidence/2026-12-19-can-diagnostic/first-gateway-restoration.json)
+- [Ripresa corrente](RESUME_2026-12-19.md) e [piano di collaudo generale](COLLAUDO_FUNZIONI.md)
+- [Datasheet SIT1051AQ V1.4](https://datasheet.lcsc.com/datasheet/pdf/49c4e3e83bf6124167bcd1cc80ff1757.pdf?productCode=C5382549), riferimento dei campi VCC/VIO già consultato nella revisione elettrica.

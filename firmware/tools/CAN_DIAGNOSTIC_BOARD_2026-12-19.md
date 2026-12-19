@@ -25,3 +25,7 @@ Ripristinato viaOTA esattamente79ab8ac811048440c39da35c50db65d46bf649635d581f987
 Il requisitoCPU sotto5%, caricoCAN rappresentativo e qualificazione delle funzioni restano aperti. Questi dati non sono un nuovo benchmark percore e non sostituiscono81,43%/39,35% della precedente misura senza peer. Nessuna campagna host simulata usata per dichiarare il CAN fisico funzionante; regressioni di consolidamento ancora da completare.
 
 Dati: [prova unita](evidence/2026-12-19-can-diagnostic/joined-result.json), [installazione](evidence/2026-12-19-can-diagnostic/first-gateway-installed-proof.json), [ripristino](evidence/2026-12-19-can-diagnostic/first-gateway-restoration.json), [revisione elettrica](CAN_SCHEMATIC_REVIEW_2026-12-19.md). I recordfiltrati sono conservati inhex; il decoder usa record16B binari dopo conversionehex, senza interpolare campioni mancanti.
+
+## Misure manuali successive
+
+[Registro misure e prove](CAN_BENCH_LOG_2026-12-19.md): gateway5V=4,894V eVCORE=3,307V; remota5V=4,887V eVCORE=3,318V, riferiti dall’utente in chat. Letture continue regolari; nessuna acquisizione oscilloscopica o nuova provaCAN eseguita.
