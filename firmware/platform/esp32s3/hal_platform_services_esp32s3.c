@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 /**
  * @file hal_platform_services_esp32s3.c
  * @brief HAL "platform_services" on ESP32-S3 (ESP-IDF / FreeRTOS).
@@ -53,6 +54,12 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
     BaseType_t ok = xTaskCreatePinnedToCore(
         context_task, context_name[id], stack_bytes, (void *)round,
         tskIDLE_PRIORITY + priority, &handle, group_core[group]);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    _Static_assert((unsigned)CONTEXT_SAFETY==(unsigned)HAL_CPU_TASK_SAFETY && (unsigned)CONTEXT_RUNTIME==(unsigned)HAL_CPU_TASK_RUNTIME &&
+        (unsigned)CONTEXT_COMM==(unsigned)HAL_CPU_TASK_COMM && (unsigned)CONTEXT_CAN==(unsigned)HAL_CPU_TASK_CAN_APP &&
+        (unsigned)CONTEXT_SYSTEM==(unsigned)HAL_CPU_TASK_SYSTEM,"Context diagnostic ID map changed");
+#endif
+    if(ok==pdPASS)SBB_CPU_TASK_REGISTER((unsigned)id,handle);
     return ok == pdPASS ? ERR_OK : SYS_OUT_OF_MEMORY;
 }
 

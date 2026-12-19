@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 /** CAN: bounded copied descriptors, one SDK-owned in-flight frame.
  * Only the core0 worker submits to the driver, whose ISR is allocated by that
  * same worker. SDK callbacks finish before this worker can reuse a descriptor.
@@ -169,6 +170,7 @@ static void can_worker(void *arg)
         portENTER_CRITICAL(&guard);CanTxSlot *retired=slots;slots=NULL;portEXIT_CRITICAL(&guard);
         free(retired);vTaskDelete(NULL);return;
     }
+    SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_CAN_HAL,xTaskGetCurrentTaskHandle());
     for(;;) {
         can_pump();
         ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(1)?pdMS_TO_TICKS(1):1);

@@ -13,10 +13,14 @@ HEADER=0xF070
 PAYLOAD={0:(0xF071,0xF072),1:(0xF073,0xF074),2:(0xF075,)}
 OWNER_BY_SOURCE={4:0,5:1,16:2}
 OWNER_BY_PAYLOAD={code:owner for owner,codes in PAYLOAD.items() for code in codes}
+TASK_PAYLOAD=0xF078
+TASK_NAMES=("safety","runtime","comm","can_app","system","usb","can_hal","i2c_internal","led","esp_timer","timer_service","fw_finalize")
 SEQ_MASK=0x0fffffff
 
 class Decoder:
-    def __init__(self):
+    def __init__(self, require_tasks=False):
+        self.required_owners={0,1,2,3} if require_tasks else {0,1,2}
+        self.source_owner={}
         self.active={}
         self.previous={}
         self.boot=None
@@ -40,18 +44,21 @@ class Decoder:
             self.records+=1
             if code==0xF005:
                 self.lost(max(1,a));continue
-            if not HEADER<=code<=0xF077:
+            if not HEADER<=code<=0xF078:
                 continue
             boot=level>>2
             if self.boot is not None and boot!=self.boot:
                 self._issue('boot changed during profile');self.active.clear();self.previous.clear()
             self.boot=boot
-            owner=OWNER_BY_SOURCE.get(source)
+            owner=self.source_owner.get(source,OWNER_BY_SOURCE.get(source))
             if owner is None:
                 self._issue('unknown profile source');continue
             if code==HEADER:
+                proposed=a&3
+                if source==16 and proposed in (2,3):owner=proposed
                 if a<0 or a&3!=owner or b<=0:
                     self._issue('invalid profile header',owner);self.active.pop(owner,None);continue
+                self.source_owner[source]=owner
                 sequence=a>>2
                 if owner in self.active:self._issue('unfinished previous window',owner)
                 prior=self.previous.get(owner)
@@ -65,10 +72,22 @@ class Decoder:
             if ((t-window['time_ms'])&0xffffffff)>100:
                 self._issue('payload outside header time fence',owner);self.active.pop(owner);continue
             if code in (0xF076,0xF077):
-                if code==0xF076 and owner==2 and a==0x0f02 and not any(w['owner']==2 for w in self.windows) and not self.warmup:
+                if code==0xF076 and owner in (2,3) and a==0x0f02 and not any(w['owner']==owner for w in self.windows) and not any(w['owner']==owner for w in self.warmup):
                     self.warmup.append({**window,'error':a})
                 else:self._issue(f'diagnostic error {a:#x}, detail {b}',owner)
                 self.active.pop(owner);continue
+            if owner==3 and code==TASK_PAYLOAD:
+                task_id=a&255;state=(a>>8)&255;core_tag=(a>>16)&255
+                if a<0 or b<0 or a>>24 or task_id>=12 or state>2 or core_tag>2 or task_id in window['payload'] or (state!=2 and b) or b>window['elapsed_us']:
+                    self._issue('invalid/duplicate task payload',owner);self.active.pop(owner);continue
+                window['payload'][task_id]={'id':task_id,'name':TASK_NAMES[task_id],
+                    'state':('absent','priming','valid')[state],'core':core_tag-1 if core_tag else None,
+                    'cpu_us':b if state==2 else None,
+                    'busy_percent':100*b/window['elapsed_us'] if state==2 else None}
+                if len(window['payload'])==12:
+                    window['tasks']=[window['payload'][i] for i in range(12)]
+                    window.pop('payload');self.windows.append(window);self.active.pop(owner)
+                continue
             if OWNER_BY_PAYLOAD.get(code)!=owner or code in window['payload'] or a<0 or b<0:
                 self._issue('wrong/duplicate/negative payload',owner);self.active.pop(owner);continue
             window['payload'][code]=(a,b)
@@ -101,7 +120,7 @@ class Decoder:
         owners={w['owner'] for w in self.windows}
         return {'scope':'Temporary diagnostic windows; Power wall time is not CPU time',
                 'windows':self.windows,'warmup':self.warmup,'issues':self.issues,
-                'all_owners_present':owners=={0,1,2},'complete':not self.issues and owners=={0,1,2}}
+                'all_owners_present':self.required_owners.issubset(owners),'complete':not self.issues and self.required_owners.issubset(owners)}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('records',type=Path);p.add_argument('--output',type=Path)

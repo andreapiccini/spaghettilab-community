@@ -24,6 +24,19 @@ static void cpu_profile_report(uint64_t now)
         (int32_t)(cpu_profile.sequence*4u+2u),err==ERR_OK?(int32_t)snapshot.elapsed_us:span<=INT32_MAX?(int32_t)span:0);
     if(err!=ERR_OK)diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_ERROR,err,0);
     else diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_IDLE,(int32_t)snapshot.idle_us[0],(int32_t)snapshot.idle_us[1]);
+    HalCpuTasksSnapshot tasks;ErrorCode task_err=hal_cpu_tasks_profile_read(&tasks);
+    if(task_err==ERR_OK && tasks.elapsed_us>INT32_MAX)task_err=HAL_IO;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_WINDOW,
+        (int32_t)(cpu_profile.sequence*4u+3u),task_err==ERR_OK?(int32_t)tasks.elapsed_us:span<=INT32_MAX?(int32_t)span:0);
+    if(task_err!=ERR_OK)diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_ERROR,task_err,1);
+    else for(unsigned id=0;id<HAL_CPU_TASK_COUNT;++id) {
+        const HalCpuTaskSample *t=&tasks.tasks[id];
+        if(t->cpu_us>INT32_MAX) {
+            diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_OVERFLOW,HAL_IO,(int32_t)id);break;
+        }
+        uint32_t meta=id | ((uint32_t)t->state<<8) | ((uint32_t)(t->core+1)<<16);
+        diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_TASK,(int32_t)meta,(int32_t)t->cpu_us);
+    }
 }
 #endif
 

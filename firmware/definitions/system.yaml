@@ -108,6 +108,7 @@ log_messages:
   - {id: 0xF075, name: cpu_profile_idle, args: [core0_idle_us, core1_idle_us]}
   - {id: 0xF076, name: cpu_profile_error, args: [code, detail]}
   - {id: 0xF077, name: cpu_profile_overflow, args: [code, detail]}
+  - {id: 0xF078, name: cpu_profile_task, args: [task_meta, cpu_us]}
 
 # Units (u16 in topics). Only appended at the end (D64).
 units:

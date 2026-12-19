@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 #include <string.h>
 #include "hal_storage.h"
 #include "error_codes.h"
@@ -14,6 +15,7 @@ static TaskHandle_t finalize_worker;
 static void finalize_task(void *unused)
 {
     (void)unused;
+    SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_FW,xTaskGetCurrentTaskHandle());
     for(;;){(void)ulTaskNotifyTake(pdTRUE,portMAX_DELAY);finalize_execute();}
 }
 static ErrorCode finalize_ensure_worker(void)

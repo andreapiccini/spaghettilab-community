@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 /**
  * @file hal_bus_esp32s3.c
  * @brief HAL "bus" on ESP32-S3: I2C, SPI and UART without blocking the
@@ -240,6 +241,7 @@ static void bus_task(void *arg)
 {
     const BusWorker *worker=arg;
     BusId bus=worker->bus;
+    if(bus==BUS_I2C_INTERNAL)SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_I2C_INTERNAL,xTaskGetCurrentTaskHandle());
     QueueHandle_t queue=worker->queue;
     BusRequest r;
     for (;;) {

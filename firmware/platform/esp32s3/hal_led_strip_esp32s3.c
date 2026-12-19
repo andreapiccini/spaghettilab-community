@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 /**
  * @file hal_led_strip_esp32s3.c
  * @brief HAL "led_strip" on ESP32-S3: 16 WS2812B LEDs on LED_DATA (IO48).
@@ -130,6 +131,7 @@ static void led_round(void)
 static void led_task(void *arg)
 {
     (void)arg;
+    SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_LED,xTaskGetCurrentTaskHandle());
     for(;;) {
         (void)ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
         for(;;) {

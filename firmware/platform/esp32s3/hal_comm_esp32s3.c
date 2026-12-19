@@ -1,3 +1,4 @@
+#include "hal_cpu_tasks_esp32s3.h"
 /**
  * @file hal_comm_esp32s3.c
  * @brief HAL "comm" USB Serial/JTAG (HAL-08) on ESP32-S3.
@@ -31,6 +32,7 @@ static int usb_ready;
 static void usb_task(void *arg)
 {
     (void)arg;
+    SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_USB,xTaskGetCurrentTaskHandle());
     UsbLinkFilter link_state = {0};
     for (;;) {
         UsbEvent ev = {USB_DATA, 0, {0}};

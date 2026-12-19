@@ -54,6 +54,35 @@ typedef struct {
 } HalCpuProfileSnapshot;
 ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot);
 
+/* DEC-CPU-TASK-ATTRIBUTION-20261219: fixed diagnostic IDs, not SDK handles. */
+typedef enum {
+    HAL_CPU_TASK_SAFETY, HAL_CPU_TASK_RUNTIME, HAL_CPU_TASK_COMM,
+    HAL_CPU_TASK_CAN_APP, HAL_CPU_TASK_SYSTEM, HAL_CPU_TASK_USB,
+    HAL_CPU_TASK_CAN_HAL, HAL_CPU_TASK_I2C_INTERNAL, HAL_CPU_TASK_LED,
+    HAL_CPU_TASK_ESP_TIMER, HAL_CPU_TASK_TIMER_SERVICE, HAL_CPU_TASK_FW,
+    HAL_CPU_TASK_COUNT
+} HalCpuTaskId;
+typedef enum {
+    HAL_CPU_TASK_ABSENT, HAL_CPU_TASK_PRIMING, HAL_CPU_TASK_VALID
+} HalCpuTaskState;
+typedef struct {
+    uint32_t cpu_us;
+    uint8_t state;
+    int8_t core; /* -1 = unknown/unpinned; 0/1 = SDK affinity. */
+    uint16_t reserved;
+} HalCpuTaskSample;
+typedef struct {
+    uint64_t elapsed_us;
+    HalCpuTaskSample tasks[HAL_CPU_TASK_COUNT];
+} HalCpuTasksSnapshot;
+/** Health/System only. Read-only SDK counters; no stack scan or allocation.
+ * First call returns HAL_BUSY and anchors the counters. Errors leave output
+ * untouched and re-anchor. OFF/unsupported backends return HAL_NOT_SUPPORTED.
+ * ABSENT/PRIMING are unavailable data, never measured zero-percent CPU.
+ * ISR execution may be charged by the kernel to the interrupted task.
+ */
+ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot);
+
 ErrorCode hal_memory_free(uint32_t *internal_bytes, uint32_t *psram_bytes);
 
 /** COM-02: factory identity, stable across reboot. */

@@ -296,3 +296,7 @@ ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
     return HAL_NOT_SUPPORTED;
 #endif
 }
+
+/* Physical task counters are not modeled by the host CPU. */
+ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
+{return snapshot?HAL_NOT_SUPPORTED:HAL_INVALID_PARAM;}
