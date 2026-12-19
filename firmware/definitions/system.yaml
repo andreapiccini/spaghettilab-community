@@ -131,6 +131,7 @@ log_messages:
   - {id: 0xF08A, name: runtime_phase_rate, args: [sequence, sampling_stride]}
   - {id: 0xF08B, name: runtime_phase_wait, args: [sequence, requested_wait_us]}
   - {id: 0xF08C, name: runtime_phase_wakes, args: [sequence, received_samples]}
+  - {id: 0xF08D, name: flow_epoch_path, args: [atomic_snapshot, revision]}
 
 # Units (u16 in topics). Only appended at the end (D64).
 units:

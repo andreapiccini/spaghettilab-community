@@ -411,6 +411,9 @@ ErrorCode flow_channel_on_usb(const UsbEvent *event)
 /* COM-03/05/06: always called, including when no USB item arrived. */
 ErrorCode flow_channel_round(void)
 {
+#if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
+    flow_tx_epoch_compare_round();
+#endif
     if (linked && hal_time_us() - last_rx >= (uint64_t)D47_FLOW_LINK_LOST_MS * 1000u) {
         if(flow_channel_is_radio(flow_channel_active_channel()))flow_radio_close(flow_channel_active_channel());
         else set_link(0);

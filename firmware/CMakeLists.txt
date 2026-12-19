@@ -48,6 +48,15 @@ if(SBB_DIAG_RUNTIME_PROFILE)
   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
 endif()
 
+# Same-image bench comparison; product uses the committed epoch snapshot.
+option(SBB_DIAG_FLOW_EPOCH_COMPARE "Compare original and atomic Flow epoch reads" OFF)
+if(SBB_DIAG_FLOW_EPOCH_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
+  message(FATAL_ERROR "Flow epoch comparison requires CPU and Runtime phase observers")
+endif()
+if(SBB_DIAG_FLOW_EPOCH_COMPARE)
+  add_compile_definitions(SBB_DIAG_FLOW_EPOCH_COMPARE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

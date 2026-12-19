@@ -2,6 +2,7 @@
  * HAL is called without holding the queue lock. A partially sent packet
  * remains pinned so a new reply cannot split the byte stream mid-packet. */
 #include <stddef.h>
+#include <stdatomic.h>
 #include <string.h>
 #include "flow_private.h"
 #include "radio_flow.h"
@@ -21,6 +22,29 @@ static Tx entries[TX_ENTRIES];
 static uint16_t used, count;
 static uint64_t sequence,pinned[CHANNEL_COUNT],inflight;
 static uint32_t dropped,generation,log_evicted,log_loss_delivered;
+/* Zero fences a transition; readers then use the original TX mutex. */
+static atomic_uint published_epoch;
+_Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&ATOMIC_INT_LOCK_FREE==2,
+               "Flow epoch requires lock-free 32-bit publication");
+#if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
+#include "diagnostics.h"
+#include "system_tables.h"
+static struct {uint64_t last;uint32_t rounds;atomic_uchar enabled;} epoch_compare;
+_Static_assert(sizeof epoch_compare<=24,"bounded bench-only epoch selector");
+void flow_tx_epoch_compare_round(void)
+{
+    if((epoch_compare.rounds++&63u)!=0)return;
+    LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_FLOW_CHANNEL,&level)==ERR_OK&&level>=LOG_INFO;
+    atomic_store_explicit(&epoch_compare.enabled,enabled,memory_order_release);
+    uint64_t now=hal_time_us();
+    if(!epoch_compare.last){epoch_compare.last=now;return;}
+    if(now-epoch_compare.last>=2000000u) {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_FLOW_EPOCH_PATH,enabled,1);
+        epoch_compare.last=now;
+    }
+}
+#endif
+
 static uint32_t diff_delivered;static uint8_t diff_offset;static uint64_t diff_ordinal;
 static uint32_t stop_delivered[32];static uint64_t stop_ordinal[32];
 static uint32_t add_loss(uint32_t a,uint32_t b) {return UINT32_MAX-a<b?UINT32_MAX:a+b;}
@@ -84,13 +108,19 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
 /* COM-03/04. */
 ErrorCode flow_tx_init(void)
 {
+    atomic_init(&published_epoch,0);
+#if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
+    epoch_compare.last=0;epoch_compare.rounds=0;atomic_init(&epoch_compare.enabled,1);
+#endif
     boot_notice_delivered=0;retiring_channel=CHANNEL_COUNT;retiring_id=0;
     used = count = reply_next = 0;memset(pinned,0,sizeof pinned);inflight = sequence = dropped = 0;generation=1;log_evicted=log_loss_delivered=0;
     memset(stop_delivered,0,sizeof stop_delivered);memset(stop_ordinal,0,sizeof stop_ordinal);
     diff_delivered=diff_offset=0;diff_ordinal=0;
     memset(replies, 0, sizeof replies);
     memset(pending, 0, sizeof pending);memset(receipts,0,sizeof receipts);
-    return hal_lock_create(&lock);
+    ErrorCode err=hal_lock_create(&lock);
+    if(err==ERR_OK)atomic_store_explicit(&published_epoch,generation,memory_order_release);
+    return err;
 }
 /* CAN-04: cache keys include transport and destination. Endpoint packets stay
  * raw; USB packets use COBS/CRC. Both must fit the USB return path. */
@@ -198,10 +228,18 @@ ErrorCode flow_channel_send_session(FlowChannel channel,const sbb_Frame *frame,F
     if(!epoch || retain>1 || (retain && (!frame || frame->which_body!=sbb_Frame_samples_tag || priority!=PRIORITY_VALUES)))return COM_INVALID_MESSAGE;
     return send_frame(channel,frame,priority,epoch,retain);
 }
+static uint32_t epoch_locked(void)
+{
+    hal_lock(lock);uint32_t epoch=generation;hal_unlock(lock);return epoch;
+}
 uint32_t flow_channel_epoch(void)
 {
     if(!lock)return 0;
-    hal_lock(lock);uint32_t epoch=generation;hal_unlock(lock);return epoch;
+#if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
+    if(!atomic_load_explicit(&epoch_compare.enabled,memory_order_acquire))return epoch_locked();
+#endif
+    uint32_t epoch=atomic_load_explicit(&published_epoch,memory_order_acquire);
+    return epoch?epoch:epoch_locked();
 }
 uint8_t flow_channel_retained_pending(uint32_t epoch)
 {
@@ -285,6 +323,7 @@ void flow_tx_retire(FlowChannel channel,uint32_t request_id)
 void flow_tx_clear(void)
 {
     (void)hal_lock(lock);
+    atomic_store_explicit(&published_epoch,0,memory_order_release);
     if(++generation==0)++generation;
     uint8_t partial = 0;
     for(unsigned i=0;i<count;i++)if(entries[i].channel==CHANNEL_USB&&(entries[i].sent||(entries[i].len==1&&!storage[entries[i].start])))partial=1;
@@ -296,6 +335,7 @@ void flow_tx_clear(void)
     memset(replies, 0, sizeof replies);
     /* A dropped prefix needs a delimiter before any next-session packet. */
     if (partial) { const uint8_t zero = 0; (void)enqueue(&zero,1,PRIORITY_REPLY,0,0,0,0,CHANNEL_USB); }
+    atomic_store_explicit(&published_epoch,generation,memory_order_release);
     (void)hal_unlock(lock);
 }
 /* COM-03. */
