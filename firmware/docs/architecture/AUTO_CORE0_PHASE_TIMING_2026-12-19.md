@@ -25,3 +25,7 @@ Questa è una sonda di banco, **non un’ottimizzazione da far entrare nel prodo
 Se costo/dati non passano: ripristinare0aa sulla stessa connessione, conservare l’esito e rimuovere i soli cambi diagnostici non qualificati. Nessun secondo flash cieco dopo timeout. Se passa: mantenere ON soltanto nella sessione, estrarre tempi per decidere il prossimo candidato e usare questa stessa sonda/riferimento per confrontarlo; ogni ottimizzazione funzionale entra soltanto se migliora il consumo misurato e passa i controlli pertinenti. OFF e consolidamento al termine della sessione.
 
 La rete fisica, pieno carico, tutte le funzioni del firmware, nuovaCI e riletturaSDK/journal restano aperti. Non dichiarare nuovi slot/seq o immagine esatta riletta fisicamente. Decoder e controlli host verificano integrità dei dati e regressioni, non simulano un risparmioCPU. Fonti: contesti_esecuzione, interno_4_ponte_can, interno_14_salute_diagnostica, dati_9_tabelle_sistema e schema dei record/diagnostics esistenti.
+
+## Esito R1
+
+Dati completi ma sonda respinta per costoCore1 +2,7302punti (Core0 +0,8825). Ripristinato0aa, confermaOTA osservata. Non mantenuta come strumento qualificato; proseguire con [R2 più leggera](AUTO_CORE0_PHASE_TIMING_R2_2026-12-19.md), conservando log e fallimento.

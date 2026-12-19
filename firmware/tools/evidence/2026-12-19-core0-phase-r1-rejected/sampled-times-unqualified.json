@@ -1,0 +1,2091 @@
+{
+  "qualified_observer": false,
+  "reason": "Core1 cost exceeds one percentage point",
+  "scope": "Sampled elapsed times include waits/IRQ; not pure CPU or qualified costs",
+  "profile": {
+    "scope": "Sampled elapsed times include waits and interruptions; nested groups are not additive or pure CPU",
+    "windows": [
+      {
+        "group": 1,
+        "sequence": 8,
+        "time_ms": 16447,
+        "elapsed_us": 2014309,
+        "boot": 22,
+        "record": 237,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.4725302820967,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6750,
+            "mean_wall_us": 125.0
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4997,
+            "mean_wall_us": 92.53703703703704
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1335,
+            "mean_wall_us": 24.72222222222222
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 980,
+            "mean_wall_us": 18.14814814814815
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 625,
+            "mean_wall_us": 11.574074074074074
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1656,
+            "mean_wall_us": 30.666666666666668
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 8,
+        "time_ms": 16448,
+        "elapsed_us": 2014324,
+        "boot": 22,
+        "record": 245,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.4662566697314,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17598,
+            "mean_wall_us": 325.8888888888889
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4624,
+            "mean_wall_us": 85.62962962962963
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1345,
+            "mean_wall_us": 24.90740740740741
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 9,
+        "time_ms": 18460,
+        "elapsed_us": 2012748,
+        "boot": 22,
+        "record": 271,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.1259154151438,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6104,
+            "mean_wall_us": 113.03703703703704
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5023,
+            "mean_wall_us": 93.01851851851852
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1454,
+            "mean_wall_us": 26.925925925925927
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 900,
+            "mean_wall_us": 16.666666666666668
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 652,
+            "mean_wall_us": 12.074074074074074
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1797,
+            "mean_wall_us": 33.27777777777778
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 9,
+        "time_ms": 18460,
+        "elapsed_us": 2012716,
+        "boot": 22,
+        "record": 279,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.1393202021547,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17731,
+            "mean_wall_us": 328.35185185185185
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4392,
+            "mean_wall_us": 81.33333333333333
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1363,
+            "mean_wall_us": 25.24074074074074
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 10,
+        "time_ms": 20499,
+        "elapsed_us": 2039022,
+        "boot": 22,
+        "record": 305,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 847.9555394694123,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5047,
+            "mean_wall_us": 91.76363636363637
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4684,
+            "mean_wall_us": 85.16363636363636
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1240,
+            "mean_wall_us": 22.545454545454547
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 766,
+            "mean_wall_us": 13.927272727272728
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 489,
+            "mean_wall_us": 8.89090909090909
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1371,
+            "mean_wall_us": 24.927272727272726
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 10,
+        "time_ms": 20499,
+        "elapsed_us": 2039017,
+        "boot": 22,
+        "record": 313,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 847.9576187937619,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 14777,
+            "mean_wall_us": 268.6727272727273
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4209,
+            "mean_wall_us": 76.52727272727273
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1124,
+            "mean_wall_us": 20.436363636363637
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 11,
+        "time_ms": 22509,
+        "elapsed_us": 2009972,
+        "boot": 22,
+        "record": 339,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.290368224035,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 4888,
+            "mean_wall_us": 90.51851851851852
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4430,
+            "mean_wall_us": 82.03703703703704
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1299,
+            "mean_wall_us": 24.055555555555557
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 804,
+            "mean_wall_us": 14.88888888888889
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 624,
+            "mean_wall_us": 11.555555555555555
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1441,
+            "mean_wall_us": 26.685185185185187
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 11,
+        "time_ms": 22509,
+        "elapsed_us": 2009965,
+        "boot": 22,
+        "record": 347,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.2933085899506,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 14776,
+            "mean_wall_us": 273.6296296296296
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4287,
+            "mean_wall_us": 79.38888888888889
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1203,
+            "mean_wall_us": 22.27777777777778
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 12,
+        "time_ms": 24512,
+        "elapsed_us": 2002690,
+        "boot": 22,
+        "record": 373,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 847.3603003959674,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5700,
+            "mean_wall_us": 105.55555555555556
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4689,
+            "mean_wall_us": 86.83333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1400,
+            "mean_wall_us": 25.925925925925927
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 967,
+            "mean_wall_us": 17.90740740740741
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 1108,
+            "mean_wall_us": 20.51851851851852
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2842,
+            "mean_wall_us": 52.629629629629626
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 12,
+        "time_ms": 24512,
+        "elapsed_us": 2002712,
+        "boot": 22,
+        "record": 381,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 847.3509920547738,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 19085,
+            "mean_wall_us": 353.4259259259259
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 5525,
+            "mean_wall_us": 102.31481481481481
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1435,
+            "mean_wall_us": 26.574074074074073
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 13,
+        "time_ms": 26514,
+        "elapsed_us": 2002154,
+        "boot": 22,
+        "record": 407,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 847.5871486409137,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6571,
+            "mean_wall_us": 121.68518518518519
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4758,
+            "mean_wall_us": 88.11111111111111
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 2086,
+            "mean_wall_us": 38.629629629629626
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 1046,
+            "mean_wall_us": 19.37037037037037
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 559,
+            "mean_wall_us": 10.351851851851851
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1716,
+            "mean_wall_us": 31.77777777777778
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 13,
+        "time_ms": 26514,
+        "elapsed_us": 2002101,
+        "boot": 22,
+        "record": 415,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 847.6095861297707,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17987,
+            "mean_wall_us": 333.0925925925926
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4587,
+            "mean_wall_us": 84.94444444444444
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1395,
+            "mean_wall_us": 25.833333333333332
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 14,
+        "time_ms": 28525,
+        "elapsed_us": 2011089,
+        "boot": 22,
+        "record": 441,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.8214320698885,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6543,
+            "mean_wall_us": 121.16666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4611,
+            "mean_wall_us": 85.38888888888889
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1340,
+            "mean_wall_us": 24.814814814814813
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 878,
+            "mean_wall_us": 16.25925925925926
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 704,
+            "mean_wall_us": 13.037037037037036
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1550,
+            "mean_wall_us": 28.703703703703702
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 14,
+        "time_ms": 28525,
+        "elapsed_us": 2011130,
+        "boot": 22,
+        "record": 449,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.8042294630382,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16869,
+            "mean_wall_us": 312.3888888888889
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4835,
+            "mean_wall_us": 89.53703703703704
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1350,
+            "mean_wall_us": 25.0
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 15,
+        "time_ms": 30559,
+        "elapsed_us": 2034003,
+        "boot": 22,
+        "record": 475,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 850.0479104504763,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6971,
+            "mean_wall_us": 126.74545454545455
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5756,
+            "mean_wall_us": 104.65454545454546
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1295,
+            "mean_wall_us": 23.545454545454547
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 916,
+            "mean_wall_us": 16.654545454545456
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 1806,
+            "mean_wall_us": 32.836363636363636
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1841,
+            "mean_wall_us": 33.472727272727276
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 15,
+        "time_ms": 30559,
+        "elapsed_us": 2034051,
+        "boot": 22,
+        "record": 483,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 850.0278508257659,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 20888,
+            "mean_wall_us": 379.7818181818182
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4507,
+            "mean_wall_us": 81.94545454545455
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1398,
+            "mean_wall_us": 25.418181818181818
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 16,
+        "time_ms": 32569,
+        "elapsed_us": 2010172,
+        "boot": 22,
+        "record": 509,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.206366420386,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5541,
+            "mean_wall_us": 102.61111111111111
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4621,
+            "mean_wall_us": 85.57407407407408
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1266,
+            "mean_wall_us": 23.444444444444443
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 802,
+            "mean_wall_us": 14.851851851851851
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 550,
+            "mean_wall_us": 10.185185185185185
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2349,
+            "mean_wall_us": 43.5
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 16,
+        "time_ms": 32570,
+        "elapsed_us": 2010126,
+        "boot": 22,
+        "record": 517,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.2256853550474,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16342,
+            "mean_wall_us": 302.6296296296296
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4185,
+            "mean_wall_us": 77.5
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1316,
+            "mean_wall_us": 24.37037037037037
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 17,
+        "time_ms": 34603,
+        "elapsed_us": 2033671,
+        "boot": 22,
+        "record": 543,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 850.1866821132818,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5413,
+            "mean_wall_us": 98.41818181818182
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5133,
+            "mean_wall_us": 93.32727272727273
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1290,
+            "mean_wall_us": 23.454545454545453
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 951,
+            "mean_wall_us": 17.29090909090909
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 571,
+            "mean_wall_us": 10.381818181818181
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2332,
+            "mean_wall_us": 42.4
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 17,
+        "time_ms": 34603,
+        "elapsed_us": 2033693,
+        "boot": 22,
+        "record": 551,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 850.1774849989649,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16961,
+            "mean_wall_us": 308.3818181818182
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 6128,
+            "mean_wall_us": 111.41818181818182
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1510,
+            "mean_wall_us": 27.454545454545453
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 18,
+        "time_ms": 36609,
+        "elapsed_us": 2006205,
+        "boot": 22,
+        "record": 577,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 845.8756707315554,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5379,
+            "mean_wall_us": 99.61111111111111
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4428,
+            "mean_wall_us": 82.0
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1222,
+            "mean_wall_us": 22.62962962962963
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 882,
+            "mean_wall_us": 16.333333333333332
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 561,
+            "mean_wall_us": 10.38888888888889
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1391,
+            "mean_wall_us": 25.75925925925926
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 18,
+        "time_ms": 36609,
+        "elapsed_us": 2006193,
+        "boot": 22,
+        "record": 585,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 845.8807303185686,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 15042,
+            "mean_wall_us": 278.55555555555554
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4180,
+            "mean_wall_us": 77.4074074074074
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1976,
+            "mean_wall_us": 36.592592592592595
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 19,
+        "time_ms": 38639,
+        "elapsed_us": 2029866,
+        "boot": 22,
+        "record": 611,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 851.7803638269718,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6509,
+            "mean_wall_us": 118.34545454545454
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4328,
+            "mean_wall_us": 78.69090909090909
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1283,
+            "mean_wall_us": 23.327272727272728
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 748,
+            "mean_wall_us": 13.6
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 542,
+            "mean_wall_us": 9.854545454545455
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1396,
+            "mean_wall_us": 25.381818181818183
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 19,
+        "time_ms": 38639,
+        "elapsed_us": 2029822,
+        "boot": 22,
+        "record": 619,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 851.7988276804567,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 15930,
+            "mean_wall_us": 289.6363636363636
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4065,
+            "mean_wall_us": 73.9090909090909
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1324,
+            "mean_wall_us": 24.072727272727274
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 20,
+        "time_ms": 40665,
+        "elapsed_us": 2026394,
+        "boot": 22,
+        "record": 645,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 853.2397944328694,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6718,
+            "mean_wall_us": 122.14545454545454
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5372,
+            "mean_wall_us": 97.67272727272727
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1462,
+            "mean_wall_us": 26.581818181818182
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 1108,
+            "mean_wall_us": 20.145454545454545
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 692,
+            "mean_wall_us": 12.581818181818182
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1912,
+            "mean_wall_us": 34.763636363636365
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 20,
+        "time_ms": 40666,
+        "elapsed_us": 2026466,
+        "boot": 22,
+        "record": 653,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 853.209478964858,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 19072,
+            "mean_wall_us": 346.76363636363635
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 5682,
+            "mean_wall_us": 103.30909090909091
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1473,
+            "mean_wall_us": 26.78181818181818
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 21,
+        "time_ms": 42674,
+        "elapsed_us": 2008799,
+        "boot": 22,
+        "record": 679,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.7833755393148,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5707,
+            "mean_wall_us": 105.68518518518519
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4439,
+            "mean_wall_us": 82.20370370370371
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1230,
+            "mean_wall_us": 22.77777777777778
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 1294,
+            "mean_wall_us": 23.962962962962962
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 730,
+            "mean_wall_us": 13.518518518518519
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1575,
+            "mean_wall_us": 29.166666666666668
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 21,
+        "time_ms": 42674,
+        "elapsed_us": 2008748,
+        "boot": 22,
+        "record": 687,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.8048237011312,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16270,
+            "mean_wall_us": 301.2962962962963
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4234,
+            "mean_wall_us": 78.4074074074074
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1321,
+            "mean_wall_us": 24.462962962962962
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 22,
+        "time_ms": 44687,
+        "elapsed_us": 2013195,
+        "boot": 22,
+        "record": 713,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.938711848579,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6484,
+            "mean_wall_us": 120.07407407407408
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5488,
+            "mean_wall_us": 101.62962962962963
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1372,
+            "mean_wall_us": 25.40740740740741
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 959,
+            "mean_wall_us": 17.75925925925926
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 563,
+            "mean_wall_us": 10.425925925925926
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1492,
+            "mean_wall_us": 27.62962962962963
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 22,
+        "time_ms": 44688,
+        "elapsed_us": 2013226,
+        "boot": 22,
+        "record": 721,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.9257321334018,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17601,
+            "mean_wall_us": 325.94444444444446
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 5406,
+            "mean_wall_us": 100.11111111111111
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1327,
+            "mean_wall_us": 24.574074074074073
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 23,
+        "time_ms": 46712,
+        "elapsed_us": 2024676,
+        "boot": 22,
+        "record": 747,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 838.1587967655072,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6660,
+            "mean_wall_us": 123.33333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4527,
+            "mean_wall_us": 83.83333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1289,
+            "mean_wall_us": 23.87037037037037
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 867,
+            "mean_wall_us": 16.055555555555557
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 549,
+            "mean_wall_us": 10.166666666666666
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1549,
+            "mean_wall_us": 28.685185185185187
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 23,
+        "time_ms": 46712,
+        "elapsed_us": 2024632,
+        "boot": 22,
+        "record": 755,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 838.1770119211787,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17205,
+            "mean_wall_us": 318.6111111111111
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4376,
+            "mean_wall_us": 81.03703703703704
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 2655,
+            "mean_wall_us": 49.166666666666664
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 24,
+        "time_ms": 48727,
+        "elapsed_us": 2015216,
+        "boot": 22,
+        "record": 781,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.0933537645592,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5537,
+            "mean_wall_us": 102.53703703703704
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4173,
+            "mean_wall_us": 77.27777777777777
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1146,
+            "mean_wall_us": 21.22222222222222
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 909,
+            "mean_wall_us": 16.833333333333332
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 1215,
+            "mean_wall_us": 22.5
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2284,
+            "mean_wall_us": 42.2962962962963
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 24,
+        "time_ms": 48728,
+        "elapsed_us": 2015259,
+        "boot": 22,
+        "record": 789,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 842.0753858437055,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16495,
+            "mean_wall_us": 305.462962962963
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4257,
+            "mean_wall_us": 78.83333333333333
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1159,
+            "mean_wall_us": 21.462962962962962
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 25,
+        "time_ms": 50731,
+        "elapsed_us": 2003945,
+        "boot": 22,
+        "record": 815,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.82962855767,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 4934,
+            "mean_wall_us": 91.37037037037037
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4284,
+            "mean_wall_us": 79.33333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1272,
+            "mean_wall_us": 23.555555555555557
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 791,
+            "mean_wall_us": 14.648148148148149
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 539,
+            "mean_wall_us": 9.981481481481481
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1353,
+            "mean_wall_us": 25.055555555555557
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 25,
+        "time_ms": 50731,
+        "elapsed_us": 2003917,
+        "boot": 22,
+        "record": 823,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.8414609986341,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 14347,
+            "mean_wall_us": 265.68518518518516
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4451,
+            "mean_wall_us": 82.42592592592592
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1135,
+            "mean_wall_us": 21.01851851851852
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 26,
+        "time_ms": 52761,
+        "elapsed_us": 2029783,
+        "boot": 22,
+        "record": 849,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 851.8151940379834,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 7528,
+            "mean_wall_us": 136.87272727272727
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4735,
+            "mean_wall_us": 86.0909090909091
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1301,
+            "mean_wall_us": 23.654545454545456
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 846,
+            "mean_wall_us": 15.381818181818181
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 561,
+            "mean_wall_us": 10.2
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1494,
+            "mean_wall_us": 27.163636363636364
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 26,
+        "time_ms": 52761,
+        "elapsed_us": 2029744,
+        "boot": 22,
+        "record": 857,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 851.8315610244445,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 17665,
+            "mean_wall_us": 321.1818181818182
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4324,
+            "mean_wall_us": 78.61818181818182
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1322,
+            "mean_wall_us": 24.036363636363635
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 27,
+        "time_ms": 54762,
+        "elapsed_us": 2001099,
+        "boot": 22,
+        "record": 868,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 848.0340053140799,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5636,
+            "mean_wall_us": 104.37037037037037
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4270,
+            "mean_wall_us": 79.07407407407408
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1215,
+            "mean_wall_us": 22.5
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 977,
+            "mean_wall_us": 18.09259259259259
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 557,
+            "mean_wall_us": 10.314814814814815
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1704,
+            "mean_wall_us": 31.555555555555557
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 27,
+        "time_ms": 54762,
+        "elapsed_us": 2001192,
+        "boot": 22,
+        "record": 876,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 847.9945952212481,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 15600,
+            "mean_wall_us": 288.8888888888889
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4299,
+            "mean_wall_us": 79.61111111111111
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1334,
+            "mean_wall_us": 24.703703703703702
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 28,
+        "time_ms": 56772,
+        "elapsed_us": 2010170,
+        "boot": 22,
+        "record": 902,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.2072063556814,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5170,
+            "mean_wall_us": 95.74074074074075
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4658,
+            "mean_wall_us": 86.25925925925925
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1316,
+            "mean_wall_us": 24.37037037037037
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 873,
+            "mean_wall_us": 16.166666666666668
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 548,
+            "mean_wall_us": 10.148148148148149
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2164,
+            "mean_wall_us": 40.074074074074076
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 28,
+        "time_ms": 56773,
+        "elapsed_us": 2010231,
+        "boot": 22,
+        "record": 910,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 844.1815890810559,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16061,
+            "mean_wall_us": 297.4259259259259
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4187,
+            "mean_wall_us": 77.53703703703704
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1291,
+            "mean_wall_us": 23.90740740740741
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 29,
+        "time_ms": 58777,
+        "elapsed_us": 2004821,
+        "boot": 22,
+        "record": 936,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.459609112235,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5127,
+            "mean_wall_us": 94.94444444444444
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4317,
+            "mean_wall_us": 79.94444444444444
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1230,
+            "mean_wall_us": 22.77777777777778
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 869,
+            "mean_wall_us": 16.09259259259259
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 531,
+            "mean_wall_us": 9.833333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1529,
+            "mean_wall_us": 28.314814814814813
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 29,
+        "time_ms": 58777,
+        "elapsed_us": 2004740,
+        "boot": 22,
+        "record": 944,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.4938096710796,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 14842,
+            "mean_wall_us": 274.85185185185185
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 5171,
+            "mean_wall_us": 95.75925925925925
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1185,
+            "mean_wall_us": 21.944444444444443
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 30,
+        "time_ms": 60801,
+        "elapsed_us": 2023868,
+        "boot": 22,
+        "record": 970,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 854.3047273834064,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 4951,
+            "mean_wall_us": 90.01818181818182
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4485,
+            "mean_wall_us": 81.54545454545455
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1306,
+            "mean_wall_us": 23.745454545454546
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 902,
+            "mean_wall_us": 16.4
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 627,
+            "mean_wall_us": 11.4
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1645,
+            "mean_wall_us": 29.90909090909091
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 30,
+        "time_ms": 60801,
+        "elapsed_us": 2023814,
+        "boot": 22,
+        "record": 978,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 854.327522193245,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 15136,
+            "mean_wall_us": 275.2
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4323,
+            "mean_wall_us": 78.6
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1239,
+            "mean_wall_us": 22.527272727272727
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 31,
+        "time_ms": 62813,
+        "elapsed_us": 2012147,
+        "boot": 22,
+        "record": 1004,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.3777452641383,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5644,
+            "mean_wall_us": 104.51851851851852
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4581,
+            "mean_wall_us": 84.83333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1322,
+            "mean_wall_us": 24.48148148148148
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 849,
+            "mean_wall_us": 15.722222222222221
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 585,
+            "mean_wall_us": 10.833333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1500,
+            "mean_wall_us": 27.77777777777778
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 31,
+        "time_ms": 62813,
+        "elapsed_us": 2012174,
+        "boot": 22,
+        "record": 1012,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 843.3664285494197,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 15651,
+            "mean_wall_us": 289.8333333333333
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4408,
+            "mean_wall_us": 81.62962962962963
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 2355,
+            "mean_wall_us": 43.611111111111114
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 32,
+        "time_ms": 64814,
+        "elapsed_us": 2000836,
+        "boot": 22,
+        "record": 1038,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 848.14547519137,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6735,
+            "mean_wall_us": 124.72222222222223
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5124,
+            "mean_wall_us": 94.88888888888889
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1975,
+            "mean_wall_us": 36.574074074074076
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 950,
+            "mean_wall_us": 17.59259259259259
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 586,
+            "mean_wall_us": 10.851851851851851
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2151,
+            "mean_wall_us": 39.833333333333336
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 32,
+        "time_ms": 64814,
+        "elapsed_us": 2000793,
+        "boot": 22,
+        "record": 1046,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 848.1637030917242,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 19051,
+            "mean_wall_us": 352.7962962962963
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4409,
+            "mean_wall_us": 81.64814814814815
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1310,
+            "mean_wall_us": 24.25925925925926
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 33,
+        "time_ms": 66840,
+        "elapsed_us": 2026141,
+        "boot": 22,
+        "record": 1072,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 853.3463367060831,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6299,
+            "mean_wall_us": 114.52727272727273
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5169,
+            "mean_wall_us": 93.98181818181818
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1396,
+            "mean_wall_us": 25.381818181818183
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 984,
+            "mean_wall_us": 17.89090909090909
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 591,
+            "mean_wall_us": 10.745454545454546
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 3201,
+            "mean_wall_us": 58.2
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 33,
+        "time_ms": 66840,
+        "elapsed_us": 2026191,
+        "boot": 22,
+        "record": 1080,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 853.3252788113263,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 18969,
+            "mean_wall_us": 344.8909090909091
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 6608,
+            "mean_wall_us": 120.14545454545454
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1365,
+            "mean_wall_us": 24.818181818181817
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 34,
+        "time_ms": 68876,
+        "elapsed_us": 2035883,
+        "boot": 22,
+        "record": 1106,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 849.2629488040325,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6212,
+            "mean_wall_us": 112.94545454545455
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4419,
+            "mean_wall_us": 80.34545454545454
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1255,
+            "mean_wall_us": 22.818181818181817
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 1288,
+            "mean_wall_us": 23.418181818181818
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 533,
+            "mean_wall_us": 9.690909090909091
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1503,
+            "mean_wall_us": 27.327272727272728
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 34,
+        "time_ms": 68876,
+        "elapsed_us": 2035839,
+        "boot": 22,
+        "record": 1114,
+        "rounds": 1729,
+        "samples": 55,
+        "rounds_per_second": 849.281303678729,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16396,
+            "mean_wall_us": 298.1090909090909
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4895,
+            "mean_wall_us": 89.0
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1301,
+            "mean_wall_us": 23.654545454545456
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 35,
+        "time_ms": 70880,
+        "elapsed_us": 2003764,
+        "boot": 22,
+        "record": 1140,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.9061226771216,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 6207,
+            "mean_wall_us": 114.94444444444444
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 5165,
+            "mean_wall_us": 95.64814814814815
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1458,
+            "mean_wall_us": 27.0
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 1021,
+            "mean_wall_us": 18.90740740740741
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 1129,
+            "mean_wall_us": 20.90740740740741
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 2225,
+            "mean_wall_us": 41.2037037037037
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 35,
+        "time_ms": 70880,
+        "elapsed_us": 2004017,
+        "boot": 22,
+        "record": 1148,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 846.7992037991694,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 18700,
+            "mean_wall_us": 346.2962962962963
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4695,
+            "mean_wall_us": 86.94444444444444
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1502,
+            "mean_wall_us": 27.814814814814813
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 36,
+        "time_ms": 72880,
+        "elapsed_us": 2000255,
+        "boot": 22,
+        "record": 1174,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 848.3918300416697,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 5463,
+            "mean_wall_us": 101.16666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 4833,
+            "mean_wall_us": 89.5
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 1247,
+            "mean_wall_us": 23.09259259259259
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 949,
+            "mean_wall_us": 17.574074074074073
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 971,
+            "mean_wall_us": 17.98148148148148
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 1479,
+            "mean_wall_us": 27.38888888888889
+          }
+        ]
+      },
+      {
+        "group": 0,
+        "sequence": 36,
+        "time_ms": 72880,
+        "elapsed_us": 2000013,
+        "boot": 22,
+        "record": 1182,
+        "rounds": 1697,
+        "samples": 54,
+        "rounds_per_second": 848.4944847858488,
+        "phases": [
+          {
+            "name": "can_bridge_round",
+            "sampled_wall_us": 16584,
+            "mean_wall_us": 307.1111111111111
+          },
+          {
+            "name": "topology_discovery_round",
+            "sampled_wall_us": 4699,
+            "mean_wall_us": 87.01851851851852
+          },
+          {
+            "name": "power_can_round",
+            "sampled_wall_us": 1265,
+            "mean_wall_us": 23.425925925925927
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "warmup": [],
+    "groups_present": [
+      0,
+      1
+    ],
+    "complete": true,
+    "active_issues": [],
+    "active_coverage": {
+      "0": {
+        "windows": 29,
+        "span_seconds": 58.446846,
+        "rounds": 49501,
+        "samples": 1575
+      },
+      "1": {
+        "windows": 29,
+        "span_seconds": 58.446893,
+        "rounds": 49501,
+        "samples": 1575
+      }
+    }
+  }
+}

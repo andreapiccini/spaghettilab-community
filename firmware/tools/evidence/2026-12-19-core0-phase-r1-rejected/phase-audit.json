@@ -1,0 +1,119 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1444320,
+    "sha256": "e0d5917b58caf2e9abc7693b4a08f7d660a461f1c686aed8a18b24391b4ed6d7",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1443344,
+    "sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 120,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "objects": {
+    "contexts": {
+      "stack_deltas_existing_on": {
+        "route_completion": 0,
+        "round_runtime": 0,
+        "part_ready": 0,
+        "context_runtime": 0,
+        "led_error": 0,
+        "round_system": 0,
+        "context_system": 0,
+        "safety_profile_report": 0,
+        "round_can": 0,
+        "context_can": 0,
+        "round_comm": 0,
+        "context_comm": 0,
+        "round_safety": 0,
+        "context_safety": 0,
+        "shutdown_poll": 0,
+        "shutdown_begin": 0,
+        "settings_changed": 0,
+        "topology_fatal": 0,
+        "remote_peer": 0,
+        "contexts_start": 0
+      },
+      "new_frames_on": {
+        "can_context_timing_mark": 32,
+        "can_context_timing_report": 32
+      },
+      "off_static_section_deltas": {
+        ".data": 0,
+        ".bss": 0,
+        ".bss.ticks$0": 0,
+        ".bss.startup_seen": 0,
+        ".bss.last_led_error": 0,
+        ".bss.health_checked_at": 0,
+        ".bss.runtime_stopping": 0,
+        ".bss.safety_stopping": 0,
+        ".bss.shutdown_result": 0,
+        ".bss.shutdown_done": 0,
+        ".bss.shutdown_requested": 0,
+        ".bss.queue_system": 0,
+        ".bss.queue_can": 0,
+        ".bss.queue_comm": 0,
+        ".bss.queue_runtime": 0,
+        ".bss.queue_safety": 0
+      }
+    },
+    "can_bridge": {
+      "stack_deltas_existing_on": {
+        "allocate": 0,
+        "deallocate": 0,
+        "send_frame": 0,
+        "can_bridge_message_received_at": 0,
+        "can_push_locked": 0,
+        "can_next_tid_locked": 0,
+        "can_advance_tid_locked": 0,
+        "can_subscribe_locked": 0,
+        "can_bridge_subscribe": 0,
+        "can_bridge_subscribe_port": 0,
+        "can_bridge_unsubscribe_port": 0,
+        "can_bridge_serve_replay": 0,
+        "can_bridge_serve": 0,
+        "can_bridge_unsubscribe": 0,
+        "can_publish_until": 0,
+        "can_bridge_publish": 0,
+        "can_bridge_request_until": 0,
+        "can_bridge_request_tagged": 0,
+        "can_bridge_request": 0,
+        "can_bridge_cancel_request": 0,
+        "can_bridge_respond_tagged": 0,
+        "can_bridge_respond": 0,
+        "can_bridge_response_token": 0,
+        "can_bridge_abandon_response": 0,
+        "can_bridge_node_id": 0,
+        "can_bridge_startup_reset": 0,
+        "can_bridge_init": 0,
+        "can_bridge_on_frame": 0,
+        "can_bridge_round": 16,
+        "can_bridge_comm_round": 0,
+        "can_bridge_cancel_request_tagged": 0
+      },
+      "new_frames_on": {
+        "can_bridge_timing_mark": 32,
+        "can_bridge_timing_report": 32
+      },
+      "off_static_section_deltas": {
+        ".data": 0,
+        ".bss": 0,
+        ".bss.message_callback": 0,
+        ".bss.bridge": 0
+      }
+    }
+  },
+  "nested_extra_bound_bytes": 48
+}

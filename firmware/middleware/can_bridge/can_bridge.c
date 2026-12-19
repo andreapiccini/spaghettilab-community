@@ -298,10 +298,15 @@ static int8_t send_frame(void *reference,CanardMicrosecond deadline,struct Canar
 }
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 /* Temporary elapsed-time samples, not pure CPU time. CAN owns this state. */
-static struct {uint64_t last,wall[6];uint32_t rounds,samples,sequence;} can_bridge_timing;
-_Static_assert(sizeof can_bridge_timing<=72,"bounded temporary CAN timing state");
+static struct {uint64_t last;uint32_t wall[6],rounds,samples,sequence;} can_bridge_timing;
+_Static_assert(sizeof can_bridge_timing<=48,"bounded temporary CAN timing state");
 static void can_bridge_timing_mark(unsigned phase,uint64_t *at)
-{uint64_t now=hal_time_us();can_bridge_timing.wall[phase]+=now-*at;*at=now;}
+{
+ uint64_t now=hal_time_us(),delta=now-*at;
+ if(delta>UINT32_MAX-can_bridge_timing.wall[phase])can_bridge_timing.wall[phase]=UINT32_MAX;
+ else can_bridge_timing.wall[phase]+=(uint32_t)delta;
+ *at=now;
+}
 static void can_bridge_timing_report(uint64_t now)
 {
  uint64_t span=now-can_bridge_timing.last;if(span<2000000u)return;
@@ -310,6 +315,8 @@ static void can_bridge_timing_report(uint64_t now)
  can_bridge_timing.sequence=(can_bridge_timing.sequence+1u)&0x07ffffffu;
  diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_WINDOW,
   (int32_t)(can_bridge_timing.sequence*2u+1u),valid?(int32_t)span:0);
+ diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_RATE,
+  (int32_t)(can_bridge_timing.sequence*2u+1u),128);
  diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_COUNTS,
   valid?(int32_t)can_bridge_timing.rounds:-1,valid?(int32_t)can_bridge_timing.samples:-1);
  for(unsigned i=0;i<6;i++){
@@ -324,7 +331,7 @@ ErrorCode can_bridge_round(void)
 {
  if(!bridge.lock)return HAL_INVALID_PARAM;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
- uint8_t timing_sample=(can_bridge_timing.rounds++&31u)==0;
+ uint8_t timing_sample=(can_bridge_timing.rounds++&127u)==0;
  uint64_t timing_at=timing_sample?hal_time_us():0;
  if(timing_sample&&!can_bridge_timing.last)can_bridge_timing.last=timing_at;
 #endif

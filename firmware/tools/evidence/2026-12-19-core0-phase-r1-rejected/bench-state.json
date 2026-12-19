@@ -1,0 +1,22 @@
+{
+  "screen_eligible": false,
+  "new_functional_candidate_retained": false,
+  "diagnostic_observer_retained_for_session": false,
+  "scope": "Bench-session state, diagnostic ON; no SDK readback or new baseline campaign",
+  "restored_image_sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+  "restore_ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "restore_seconds": 116.7486154169892,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 60.0,
+    "slowest_turn_us": 0
+  },
+  "restore_boot_confirmation_observed": true,
+  "restored": true,
+  "completed": true
+}

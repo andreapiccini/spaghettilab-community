@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+SondaCAN R1 respinta per costoCore1 +2,73punti; dati completi ma osservatore non qualificato. Riferimento0aa ripristinato, controprova60s 56,83/37,67%. [Rapporto](../../tools/CORE0_PHASE_R1_REJECTED_2026-12-19.md). R2 ridotta pianificata; nessun criterio originale chiuso.
+
 TUNNEL-COPY scartato: −0,28puntiCore0 e+0,32Core1, filtro non superato; riferimentoON0aa08206 ripristinato. [Rapporto](../../tools/CORE0_TUNNEL_REJECTED_2026-12-19.md). Prossimo passo: diagnostica campionata interna, nessun criterio originale chiuso.
 
 SETTINGS-SCAN scartato: Core0 57,58% eCore1 38,07%. RiferimentoON0aa08206 ripristinato e controprova60s 56,75/37,59%. Nessuna impostazione modificata dalla prova funzionale, non eseguita perché manca beneficio. [Rapporto](../../tools/CORE0_SETTINGS_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
