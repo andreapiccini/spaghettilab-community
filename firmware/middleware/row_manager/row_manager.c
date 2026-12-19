@@ -50,11 +50,16 @@ static struct {
         ErrorCode error;
     } vport;
 } rm;
+static void wake_runtime(void)
+{
+    if(rm.queue){const HalCompletion event={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(rm.queue,&event);}
+}
 static atomic_uint fault_rows;
 static void fault(uint8_t topic,const Event *event)
 {
     (void)topic;
     if(event->len >= 4)atomic_fetch_or(&fault_rows,(unsigned)(event->data[2] | (event->data[3]<<8)));
+    wake_runtime();
 }
 static atomic_uint source_changed;
 static void setting_vport_round(void);
@@ -63,7 +68,7 @@ static ErrorCode setting_vport_begin(const uint8_t *value,uint16_t len)
     if(len!=1 || value[0]>1 || !rm.lock)return SYS_INVALID_VALUE;
     hal_lock(rm.lock);ErrorCode err=rm.setting.stage || rm.barrier || rm.vport.stage!=VP_IDLE?HAL_BUSY:ERR_OK;
     if(err==ERR_OK) {rm.setting.stage=1;rm.setting.source=value[0];rm.setting.flow=1;rm.setting.result=HAL_BUSY;}
-    hal_unlock(rm.lock);return err;
+    hal_unlock(rm.lock);if(err==ERR_OK)wake_runtime();return err;
 }
 static ErrorCode setting_vport_poll(void)
 {
@@ -74,6 +79,7 @@ static ErrorCode setting_vport_poll(void)
 static void settings_changed(uint8_t local,const Event *event)
 {
     (void)local;if(event->len==4 && event->data[0]==SETTING_VPORT_SOURCE && !event->data[1])atomic_store(&source_changed,1);
+    wake_runtime();
 }
 ErrorCode row_manager_init(void)
 {
@@ -86,6 +92,7 @@ ErrorCode row_manager_init(void)
     /* Fault and settings callbacks use separate subscribers. */
     if(err==ERR_OK)err=internal_bus_add_subscriber(LOG_SOURCE_ROW_MANAGER,SUBSCRIBER_SYSTEM_ACTION,settings_changed,&sub);
     if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_SETTINGS_CHANGED,sub,NULL);
+    if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_SAFETY_STATE,sub,NULL);
     if(err==ERR_OK)err=settings_register_apply(SETTING_VPORT_SOURCE,setting_vport_begin,setting_vport_poll);
     if(err != ERR_OK)return err;
     uint8_t source=0;uint16_t length=0;
@@ -533,4 +540,22 @@ ErrorCode row_manager_voltage(RowId row,float *volts)
     hal_lock(rm.lock);uint64_t at=rm.voltage_at[row],now=hal_time_us();ErrorCode err=HAL_BUSY;
     if(at&&now>=at-1&&now-(at-1)<=100000){*volts=rm.volts[row];err=ERR_OK;}
     hal_unlock(rm.lock);return err;
+}
+
+uint8_t row_manager_runtime_idle(void)
+{
+    if(!rm.lock||!rm.queue||atomic_load(&fault_rows)||atomic_load(&source_changed))return 0;
+    SafetyState state;uint32_t recovery;uint8_t ready;
+    if(safety_supervisor_state(&state)!=ERR_OK||state!=SAFETY_NORMAL||
+       safety_supervisor_recovery_state(&recovery,&ready)!=ERR_OK||!ready)return 0;
+    uint32_t recheck=safety_supervisor_recheck_epoch();
+    hal_lock(rm.lock);
+    uint8_t idle=!rm.barrier&&!rm.restore_pending&&!rm.setting.stage&&rm.vport.stage==VP_IDLE&&
+        !rm.hal_fault_latched&&rm.detach_error==ERR_OK&&rm.recheck_seen==recheck&&rm.recovery_seen==recovery;
+    for(unsigned i=0;idle&&i<16;++i) {
+        const RowStatus *row=&rm.rows[i];const Change *c=&rm.changes[i];
+        if(c->stage!=IDLE||c->locked||row->mode!=ROW_MODE_FREE||row->requested!=ROW_MODE_FREE||
+           row->state!=ROW_STATE_FREE||row->owner||row->last_error!=ERR_OK)idle=0;
+    }
+    hal_unlock(rm.lock);return idle;
 }

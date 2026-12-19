@@ -83,3 +83,10 @@ ErrorCode meter_measure_voltage(uint8_t pt,RowId row,float *volts)
     err=meter_reserve(pt,METER_ADC);if(err!=ERR_OK)return err;
     err=meter_sample_voltage(row,volts);(void)meter_release(pt,METER_ADC);return err;
 }
+
+uint8_t meter_runtime_idle(void)
+{
+    for(unsigned i=0;i<METER_RESOURCE_COUNT;++i)if(holders[i]!=0xff)return 0;
+    return meter_quiescent()==ERR_OK&&meter_capture_runtime_idle()&&
+        meter_recorder_runtime_idle()&&meter_samples_runtime_idle();
+}

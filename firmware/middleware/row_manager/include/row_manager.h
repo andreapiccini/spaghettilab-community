@@ -46,3 +46,7 @@ ErrorCode row_manager_flow_init(void);
  * voltage returns HAL_BUSY when no measurement is fresh within 100 ms. */
 void row_manager_note_voltage(RowId row,float volts);
 ErrorCode row_manager_voltage(RowId row,float *volts);
+
+/** Runtime only: conservative scheduling hint, no admission or release.
+ * False includes initialization/pending work. Producers must publish then wake. */
+uint8_t row_manager_runtime_idle(void);

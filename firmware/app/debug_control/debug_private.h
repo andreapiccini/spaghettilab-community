@@ -9,3 +9,5 @@ void debug_watch_clear(void);
 void debug_watch_round(void);
 
 ErrorCode debug_schedule_boundary(void);
+
+uint8_t debug_watch_runtime_idle(void);

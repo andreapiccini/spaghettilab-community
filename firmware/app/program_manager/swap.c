@@ -304,3 +304,13 @@ ErrorCode program_manager_runtime_round(void)
     (void)hal_lock(manager.lock);manager.loaded=count!=0;manager.executing=count!=0 && scheduler_execution_enabled();manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;(void)hal_unlock(manager.lock);
     return ERR_OK;
 }
+
+uint8_t program_manager_runtime_idle(void)
+{
+    if(!manager.lock||pending||trial||atomic_load(&trial_state))return 0;
+    hal_lock(manager.lock);
+    uint8_t idle=manager.active==255&&manager.state==PACKAGE_EMPTY&&manager.base_state==PACKAGE_EMPTY&&
+        !manager.busy&&!manager.ready&&!manager.loaded&&!manager.executing&&!manager.factory_active&&
+        program_manual_idle_locked()&&program_reconfigure_idle_locked();
+    hal_unlock(manager.lock);return idle;
+}

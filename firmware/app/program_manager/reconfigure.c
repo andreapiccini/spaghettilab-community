@@ -48,7 +48,7 @@ ErrorCode program_manager_reconfigure_begin(ProgramReconfigureChange install,Pro
  if(config.phase==CONFIG_RESERVED) {
   config.install=install;config.rollback=rollback;config.context=context;config.phase=CONFIG_REQUESTED;err=ERR_OK;
  }
- hal_unlock(manager.lock);return err;
+ hal_unlock(manager.lock);if(err==ERR_OK)scheduler_on_event(0);return err;
 }
 ErrorCode program_manager_reconfigure_poll(void)
 {
@@ -64,7 +64,7 @@ ErrorCode program_manager_reconfigure_finish(uint8_t commit)
  if(config.phase==CONFIG_PREPARED&&(!commit||config.staged==ERR_OK)) {
   config.commit=commit!=0;config.phase=CONFIG_DECIDED;err=ERR_OK;
  }
- hal_unlock(manager.lock);return err;
+ hal_unlock(manager.lock);if(err==ERR_OK)scheduler_on_event(0);return err;
 }
 ErrorCode program_manager_reconfigure_done(void)
 {
@@ -80,7 +80,7 @@ ErrorCode program_manager_update_begin(void)
 {
  ErrorCode err=program_manager_reconfigure_reserve();if(err!=ERR_OK)return err;
  hal_lock(manager.lock);config.update=1;config.phase=CONFIG_REQUESTED;hal_unlock(manager.lock);
- return ERR_OK;
+ scheduler_on_event(0);return ERR_OK;
 }
 ErrorCode program_manager_update_poll(void)
 {
@@ -170,3 +170,5 @@ ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8
  if(!bytes)return ERR_OK;
  uint32_t position;return program_package_check_devices(bytes,size,ids,count,&position);
 }
+
+uint8_t program_reconfigure_idle_locked(void) {return config.phase==CONFIG_IDLE;}

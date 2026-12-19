@@ -25,3 +25,7 @@ void meter_samples_release(uint8_t owner);
 
 ErrorCode meter_recorder_init(HalQueue *queue);
 void meter_recorder_round(void);
+
+uint8_t meter_capture_runtime_idle(void);
+uint8_t meter_recorder_runtime_idle(void);
+uint8_t meter_samples_runtime_idle(void);

@@ -199,3 +199,9 @@ ErrorCode meter_recorder_quiescent(void)
 {
  return recorder.lock&&(atomic_load(&recorder.active)||recorder.download.state!=DOWNLOAD_NONE)?HAL_BUSY:ERR_OK;
 }
+
+uint8_t meter_recorder_runtime_idle(void)
+{
+    return recorder.lock&&!atomic_load(&recorder.active)&&!atomic_load(&recorder.command_claimed)&&
+        !recorder.subscribed&&!recorder.reply.active&&recorder.download.state==DOWNLOAD_NONE;
+}

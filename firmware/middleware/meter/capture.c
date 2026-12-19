@@ -214,3 +214,6 @@ void meter_capture_round(void)
     }
     if(job.state==DRAIN && !meter_samples_pending(METER_SAMPLES_CAPTURE,job.command.epoch))finish();
 }
+
+uint8_t meter_capture_runtime_idle(void)
+{return commands&&job.state==IDLE&&!job.reserved&&!atomic_load(&claimed);}

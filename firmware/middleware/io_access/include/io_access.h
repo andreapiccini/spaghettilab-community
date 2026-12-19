@@ -44,3 +44,7 @@ ErrorCode io_access_pulse_send(uint8_t pt,uint16_t chapter,RowId row,
     const void *items,uint16_t count,uint16_t operation_id);
 ErrorCode io_access_pulse_receive(uint8_t pt,uint16_t chapter,RowId row,
     void *buffer,uint16_t max,uint32_t idle_us,uint32_t timeout_us,uint16_t operation_id);
+
+/** Runtime only: conservative scheduling hint, no admission or release.
+ * False includes initialization/pending work. Producers must publish then wake. */
+uint8_t io_access_runtime_idle(void);

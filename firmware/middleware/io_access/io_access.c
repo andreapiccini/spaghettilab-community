@@ -204,3 +204,13 @@ ErrorCode io_access_quiescent(void)
 {
     return io_bus_quiescent()==ERR_OK?io_pulse_quiescent():HAL_BUSY;
 }
+
+uint8_t io_access_runtime_idle(void)
+{
+    if(!runtime||io_access_quiescent()!=ERR_OK)return 0;
+    for(unsigned i=0;i<SHARED_SLOTS;++i) {
+        const Shared *s=&slots[i];
+        if(s->pending||s->n||(s->kind&&s->holder!=FREE))return 0;
+    }
+    return 1;
+}

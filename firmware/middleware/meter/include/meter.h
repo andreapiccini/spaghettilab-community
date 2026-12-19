@@ -41,3 +41,7 @@ void meter_capture_cancel_watch(uint8_t watchpoint,uint32_t generation);
 /** TOP-02 Runtime barrier: stop the trace and drain an owned Samples packet. */
 void meter_recorder_cancel(void);
 ErrorCode meter_recorder_quiescent(void);
+
+/** Runtime only: conservative scheduling hint, no admission or release.
+ * False includes initialization/pending work. Producers must publish then wake. */
+uint8_t meter_runtime_idle(void);

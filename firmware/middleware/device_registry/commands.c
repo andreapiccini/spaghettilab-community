@@ -338,3 +338,13 @@ uint64_t registry_remote_deadline_locked(uint16_t token)
  for(unsigned i=0;i<128;i++)if(registry.raw[i].token==token&&registry.raw[i].remote)return registry.raw[i].deadline;
  return 0;
 }
+
+uint8_t device_registry_runtime_idle(void)
+{
+    if(!registry.lock)return 0;
+    hal_lock(registry.lock);uint8_t idle=!registry.count&&!registry.wake_pending;
+    for(unsigned i=0;idle&&i<32;++i)if(registry.requests[i].state||registry.queued[i])idle=0;
+    for(unsigned i=0;idle&&i<128;++i)if(registry.raw[i].token)idle=0;
+    if(idle)idle=registry_remote_idle_locked();
+    hal_unlock(registry.lock);return idle;
+}

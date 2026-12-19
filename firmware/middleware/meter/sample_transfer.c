@@ -25,3 +25,5 @@ uint8_t meter_samples_pending(uint8_t owner,uint32_t epoch)
     return holder==owner && flow_channel_retained_pending(epoch);
 }
 void meter_samples_release(uint8_t owner) {if(holder==owner)holder=0;}
+
+uint8_t meter_samples_runtime_idle(void) {return holder==0;}

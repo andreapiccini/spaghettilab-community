@@ -77,3 +77,7 @@ typedef ErrorCode (*DevicePeerResolver)(uint64_t uid,uint8_t node,DeviceRemotePe
 void device_registry_bind_remote(DevicePeerResolver resolver);
 ErrorCode device_registry_remote_can_init(void);
 ErrorCode device_registry_timeout_status(uint16_t operation);
+
+/** Runtime only: conservative scheduling hint, no admission or release.
+ * False includes initialization/pending work. Producers must publish then wake. */
+uint8_t device_registry_runtime_idle(void);

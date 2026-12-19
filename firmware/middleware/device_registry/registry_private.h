@@ -51,3 +51,6 @@ void registry_health_reachability_capture_locked(unsigned index);
 void registry_health_reachability_apply_locked(unsigned index);
 void registry_health_command_success_locked(unsigned index);
 void registry_health_driver_reply_locked(uint8_t driver,ErrorCode status,uint64_t deadline);
+
+/** Caller owns registry.lock; terminal replay cache is not discarded. */
+uint8_t registry_remote_idle_locked(void);

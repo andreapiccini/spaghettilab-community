@@ -140,3 +140,6 @@ void program_manual_round(void)
     if(manual.stage==MANUAL_IDLE&&!manual.owned)manual.cancel=0;
     hal_unlock(manager.lock);
 }
+
+uint8_t program_manual_idle_locked(void)
+{return manual.stage==MANUAL_IDLE&&!manual.owned&&!manual.cancel&&!manual.id;}

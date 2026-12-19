@@ -63,7 +63,7 @@ static void link_changed(uint8_t linked)
     if(linked)return;
     (void)hal_lock(manager.lock);manager.session++;
     if(!manager.busy) {manager.ready=0;manager.state=manager.base_state;}
-    (void)hal_unlock(manager.lock);
+    (void)hal_unlock(manager.lock);scheduler_on_event(0);
 }
 /* PRG-01. */
 ErrorCode program_manager_init(void)

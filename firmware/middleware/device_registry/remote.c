@@ -258,3 +258,9 @@ static void incoming_round(void)
   hal_unlock(registry.lock);
  }
 }
+
+uint8_t registry_remote_idle_locked(void)
+{
+    for(unsigned i=0;i<REMOTE_TRANSFERS;++i)if(incoming[i].state||outgoing[i].used)return 0;
+    return 1;
+}

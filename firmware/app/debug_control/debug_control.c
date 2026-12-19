@@ -25,7 +25,7 @@ static struct {
     uint32_t snapshot,serial,snapshot_pt;
 } debug;
 static void link_changed(uint8_t linked)
-{if(!linked){atomic_fetch_add(&debug.disconnect,1);(void)debug_schedule_boundary();}}
+{if(!linked)atomic_fetch_add(&debug.disconnect,1);(void)debug_schedule_boundary();}
 static void stopped(uint8_t pt,uint32_t pc,uint8_t id)
 {
     if(++debug.stop_serial==0)++debug.stop_serial;
@@ -213,4 +213,12 @@ void debug_control_reconfigure(uint8_t entering)
   clear_session_debug();
   if(debug.replying){debug.result=PRG_STATE_NOT_ALLOWED;debug.reply_variables=0;}
  }
+}
+
+uint8_t debug_control_runtime_idle(void)
+{
+    if(!debug.commands||reconfiguring||atomic_load(&debug.claimed)||atomic_load(&debug.trigger_pending)||
+       debug.replying||debug.notices||debug.allocated||debug.snapshot)return 0;
+    return debug.observed_disconnect==atomic_load(&debug.disconnect)&&debug.epoch==flow_channel_epoch()&&
+        debug.program==internal_bus_program_epoch()&&debug.vm==interpreter_program_epoch()&&debug_watch_runtime_idle();
 }

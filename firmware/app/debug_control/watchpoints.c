@@ -164,3 +164,11 @@ void debug_watch_round(void)
         if(w.action==2)report_error(hit.slot,hit.token,meter_capture_watch(&w.capture,(uint8_t)(FIRST_ID+hit.slot),hit.token,w.epoch));
     }
 }
+
+uint8_t debug_watch_runtime_idle(void)
+{
+    if(!watches.lock)return 0;
+    hal_lock(watches.lock);uint8_t idle=1;
+    for(unsigned i=0;i<WATCHES;++i)if(watches.points[i].enabled)idle=0;
+    hal_unlock(watches.lock);return idle;
+}

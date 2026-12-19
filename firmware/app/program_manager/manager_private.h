@@ -43,3 +43,7 @@ void program_reconfigure_round(void);
 ErrorCode program_runtime_detach(void);
 ErrorCode program_runtime_prepare(const uint8_t *bytes,uint32_t size);
 void program_runtime_attached(const uint8_t **bytes,uint32_t *size);
+
+/** Caller owns manager.lock. */
+uint8_t program_manual_idle_locked(void);
+uint8_t program_reconfigure_idle_locked(void);

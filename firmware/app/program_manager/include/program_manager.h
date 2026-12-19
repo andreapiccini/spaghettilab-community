@@ -66,3 +66,7 @@ void program_manager_set_topics_ready(ErrorCode (*ready)(void));
 /** TOP-02 Comm: after reserve, check the immutable attached package against
  * candidate logical IDs; never inspect interpreter state from Comm. */
 ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8_t count);
+
+/** Runtime only: conservative scheduling hint, no admission or release.
+ * False includes initialization/pending work. Producers must publish then wake. */
+uint8_t program_manager_runtime_idle(void);

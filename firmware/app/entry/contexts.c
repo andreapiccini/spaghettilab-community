@@ -28,9 +28,7 @@
 #include "hal_system.h"
 #include "internal_bus.h"
 #include "scheduler.h"
-#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
 #include "interpreter.h"
-#endif
 #include "debug_control.h"
 #include "can_bridge.h"
 #include "topology_discovery.h"
@@ -240,11 +238,21 @@ static void runtime_timing_report(uint64_t now)
     runtime_timing.last=now;runtime_timing.rounds=runtime_timing.samples=runtime_timing.requested=runtime_timing.wakes=0;
 }
 #endif
+/* Runtime-only: no service lock is retained while consulting the next owner. */
+static uint8_t runtime_services_idle(void)
+{
+    uint8_t count=0;
+    if(atomic_load_explicit(&shutdown_requested,memory_order_acquire)||
+       interpreter_count(&count)!=ERR_OK||count)return 0;
+    return program_manager_runtime_idle()&&device_registry_runtime_idle()&&
+        row_manager_runtime_idle()&&meter_runtime_idle()&&io_access_runtime_idle()&&
+        generator_quiescent()==ERR_OK&&debug_control_runtime_idle();
+}
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
 /* Bench only. This is not a production next-deadline policy. Runtime owns all fields. */
 static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors;uint8_t enabled,armed;} runtime_idle_wait;
 _Static_assert(sizeof runtime_idle_wait<=64,"bounded temporary idle wait observer");
-static uint32_t runtime_idle_wait_begin(uint32_t wait)
+static uint32_t runtime_idle_wait_begin(uint32_t wait,uint8_t quiet)
 {
     if((runtime_idle_wait.rounds&63u)==0) {
         LogLevel level;uint8_t observed=diagnostics_profile_level(LOG_SOURCE_INTERNAL_BUS,&level)==ERR_OK;
@@ -256,11 +264,7 @@ static uint32_t runtime_idle_wait_begin(uint32_t wait)
     }
     if(!runtime_idle_wait.last)runtime_idle_wait.last=hal_time_us();
     ++runtime_idle_wait.rounds;
-    if(runtime_idle_wait.enabled&&wait==1000u&&
-       !atomic_load_explicit(&shutdown_requested,memory_order_acquire)) {
-        uint8_t count=0;
-        if(interpreter_count(&count)==ERR_OK&&count==0){++runtime_idle_wait.extended;return 2000u;}
-    }
+    if(runtime_idle_wait.enabled&&quiet){++runtime_idle_wait.extended;return 2000u;}
     return wait;
 }
 static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
@@ -297,8 +301,11 @@ static void round_runtime(void)
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
 #endif
     uint32_t runtime_wait=scheduler_wait_us();
+    uint8_t runtime_quiet=runtime_wait==1000u&&runtime_services_idle();
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
-    runtime_wait=runtime_idle_wait_begin(runtime_wait);
+    runtime_wait=runtime_idle_wait_begin(runtime_wait,runtime_quiet);
+#else
+    if(runtime_quiet)runtime_wait=2000u;
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(0,&runtime_at);
