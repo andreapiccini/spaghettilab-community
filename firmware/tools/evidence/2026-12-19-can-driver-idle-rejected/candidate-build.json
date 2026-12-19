@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "name": "candidate",
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0,
+      "seconds": 5.747376459010411
+    },
+    {
+      "step": "build",
+      "exit": 0,
+      "seconds": 9.959499999997206
+    },
+    {
+      "step": "image",
+      "exit": 0,
+      "seconds": 0.07234812498791143
+    },
+    {
+      "step": "check_alert_iram.py",
+      "exit": 0,
+      "seconds": 0.06615749996853992
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "exit": 0,
+      "seconds": 0.07078683300642297
+    },
+    {
+      "step": "stack-compile",
+      "exit": 0,
+      "seconds": 0.08304354100255296
+    }
+  ],
+  "scope": "Same approved SDK config, CPU240, temporary approved CPU task observer ON and CAN observer OFF; physical experiment only",
+  "source_commit": "7e6e327b3fef5ac4855341a8b1399dfac156a328",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+  "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-can-driver-idle-2026-12-19/sdk-candidate",
+  "configuration_reused_unchanged": true,
+  "image": {
+    "bytes": 1446528,
+    "sha256": "35a885fa176d28d6265c7d3cf6343dfa849069812b308affb5ec5ed31531a7b5",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_unchanged": true,
+  "macro_audit": {
+    "contexts.c": true,
+    "resources.c": true,
+    "hal_cpu_tasks_esp32s3.c": true,
+    "can_bridge.c": true
+  },
+  "sections": {
+    ".rtc.text": 0,
+    ".rtc.force_fast": 0,
+    ".rtc_noinit": 4096,
+    ".rtc.force_slow": 32,
+    ".rtc_reserved": 24,
+    ".iram0.vectors": 1028,
+    ".iram0.text": 133999,
+    ".dram0.dummy": 118784,
+    ".dram0.data": 23072,
+    ".noinit": 0,
+    ".dram0.bss": 183712,
+    ".flash.text": 1096722,
+    ".flash_rodata_dummy": 1114112,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 191308,
+    ".flash.rodata_noload": 12111,
+    ".ext_ram.dummy": 1310688,
+    ".iram0.text_end": 141,
+    ".iram0.data": 0,
+    ".iram0.bss": 0,
+    ".dram0.heap_start": 0,
+    ".debug_aranges": 92120,
+    ".debug_info": 5453080,
+    ".debug_abbrev": 574629,
+    ".debug_line": 3952298,
+    ".debug_frame": 235544,
+    ".debug_str": 669986,
+    ".debug_loc": 1561895,
+    ".debug_ranges": 102008,
+    ".debug_line_str": 10135,
+    ".debug_loclists": 80970,
+    ".debug_rnglists": 4038,
+    ".comment": 181,
+    ".xtensa.info": 56,
+    ".xt.prop": 2880,
+    ".xt.lit": 64
+  },
+  "stack_usage": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:65:26:finish_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:208:18:can_start\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:114:18:create_driver\t128\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:106:26:state_changed\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:73:26:rx_done\t96\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:91:26:tx_done\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:143:16:can_pump\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:188:13:can_worker_round\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:193:13:can_worker\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:225:11:hal_can_send_until\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:244:11:hal_can_send\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:246:11:hal_can_tx_result\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:257:11:hal_can_set_receiver\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:259:11:hal_can_state\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_can_esp32s3.c:262:11:hal_can_diagnostic_read\t32\tstatic\n"
+}

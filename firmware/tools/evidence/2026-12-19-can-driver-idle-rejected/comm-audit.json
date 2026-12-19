@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1446528,
+    "sha256": "35a885fa176d28d6265c7d3cf6343dfa849069812b308affb5ec5ed31531a7b5",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1446480,
+    "sha256": "28008221e22153df08ecc9ef9dd577088cc273988e5b4ab444d1918ca53e48f1",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "existing_stack_deltas": {
+    "finish_locked": 0,
+    "can_start": 0,
+    "create_driver": 0,
+    "state_changed": 0,
+    "rx_done": 0,
+    "tx_done": 0,
+    "can_pump": 0,
+    "can_worker": 0,
+    "hal_can_send_until": 0,
+    "hal_can_send": 0,
+    "hal_can_tx_result": 0,
+    "hal_can_set_receiver": 0,
+    "hal_can_state": 0,
+    "hal_can_diagnostic_read": 0
+  },
+  "new_helpers": {
+    "can_worker_round": 32
+  },
+  "layout": {
+    "baseline": 72,
+    "candidate": 72
+  }
+}

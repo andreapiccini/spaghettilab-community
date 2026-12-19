@@ -1,0 +1,9 @@
+# DriverCAN idle: tentativo scartato —19 dicembre2026
+
+Passo2 dell’ordineutente, [pianoantecedente](../docs/architecture/AUTO_CAN_DRIVER_IDLE_2026-12-19.md). Source7e6e327/ON35a885fa/1446528B; riferimentoCommON280. B/USB/nopeer/EMPTY/240MHz/identicaSDKconfig, CPU/RX_COMPARE/COMM_PROFILE ON eCAN_PROFILE OFF, livelli32INFO. Nessun servizio/driverRX spento; ramo-vuoto attendenotifiche,1msoriginale suTX/coda/recovery.
+
+Core0 **45,9287→47,0144%** (+1,0857punti), Core1 **36,1973→36,0478%** (−0,1494), media+0,4681punti: nonmigliora, **scartato**.60,028s nominali eflushseparato,29finestreCPU/61,280s, nessuna issueCPU/fasi o errorePower, reset/archivio nuovo/righeerrore nel segmento. CANHAL2,7465→3,1827% di un core; nessun contatore del ramoidle èstatomisurato, quindi nonassegnare una causa certa (inparticolare mancanzaACK/layout o frequenzaeffettiva). Staticdelta0, slot72B invariato, frameesistenti0/helper32B, config/IRAM/immagine valide.
+
+CommON280 ripristinata conOTA78,36s e confermaavvio osservata, EMPTY/Idle/righeisolate; osservatori restanoON nella sessione. Il59%Status subito dopoavvio non è un benchmark né sostituisce45,9287/36,1973% del riferimento. Nessun SDKreadback/journal o nuovo slot/seq attestato. SorgenteHALCAN tornato al precedente esatto2e9a231; helper/routineidle non restano nel codice mantenuto. Nuovi testSDKwake/idle nonimplementati/eseguiti dopo ilfallimentoCPU; testpreesistenti e la proposta rimangono riferimenti per un eventuale futuro banco sotto carico conpeer.
+
+[Misure](evidence/2026-12-19-can-driver-idle-rejected/comparison.json) · [Ripristino](evidence/2026-12-19-can-driver-idle-rejected/bench-state.json). Nessun criteriooriginale/CPU<5%/retefisica/tuttefunzioni chiuso. Passare al terzogiroCANapp come richiesto, senza riproporre automaticamente iltentativoscartato.

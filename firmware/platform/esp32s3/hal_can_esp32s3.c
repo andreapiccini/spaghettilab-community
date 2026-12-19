@@ -140,9 +140,9 @@ static ErrorCode create_driver(void)
     }
     return ERR_OK;
 }
-static uint8_t can_pump(void)
+static void can_pump(void)
 {
-    uint64_t now=(uint64_t)esp_timer_get_time();int candidate=-1,begin_recovery=0;uint8_t keep_polling;
+    uint64_t now=(uint64_t)esp_timer_get_time();int candidate=-1,begin_recovery=0;
     portENTER_CRITICAL(&guard);
     /* The recovery ISR has returned before this core0 worker executes.
      * Driver's empty mounting queue clears hw_busy on recovery; no old
@@ -167,9 +167,6 @@ static uint8_t can_pump(void)
     }
     if(state==CAN_BUS_OFF||active>=0)candidate=-1;
     if(candidate>=0){active=candidate;slots[candidate].state=SLOT_ACTIVE;}
-    /* A live queued frame has either become active or is fenced by BUS_OFF.
-     * Late notifications remain latched, so an idle wait cannot lose new work. */
-    keep_polling=state==CAN_BUS_OFF||active>=0||recovering;
     portEXIT_CRITICAL(&guard);
     if(begin_recovery&&twai_node_recover(node)!=ESP_OK){
         portENTER_CRITICAL(&guard);recovering=0;portEXIT_CRITICAL(&guard);
@@ -183,12 +180,6 @@ static uint8_t can_pump(void)
         if(active==candidate){finish_locked(&slots[candidate],HAL_IO,0);active=-1;}
         portEXIT_CRITICAL(&guard);
     }
-    return keep_polling;
-}
-static void can_worker_round(void)
-{
-    uint8_t polling=can_pump();
-    ulTaskNotifyTake(pdTRUE,polling?(pdMS_TO_TICKS(1)?pdMS_TO_TICKS(1):1):portMAX_DELAY);
 }
 static void can_worker(void *arg)
 {
@@ -203,7 +194,10 @@ static void can_worker(void *arg)
         free(retired);vTaskDelete(NULL);return;
     }
     SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_CAN_HAL,xTaskGetCurrentTaskHandle());
-    for(;;)can_worker_round();
+    for(;;) {
+        can_pump();
+        ulTaskNotifyTake(pdTRUE,pdMS_TO_TICKS(1)?pdMS_TO_TICKS(1):1);
+    }
 }
 static ErrorCode can_start(void)
 {
