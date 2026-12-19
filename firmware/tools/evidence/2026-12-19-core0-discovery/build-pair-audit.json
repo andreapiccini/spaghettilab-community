@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443056,
+    "sha256": "a7433b48af743d333755100fcb2f341c76e3d4b47e819fcdbd77c182b08f41a3",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443200,
+    "sha256": "531524f0b9bd5d63eb85929395fc7d74f2f2b3c0571053e3d47e22403b9661ca",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "uavcan_node_Health_1_0_deserialize_": 0,
+    "uavcan_node_Mode_1_0_deserialize_": 0,
+    "uavcan_node_Version_1_0_deserialize_": 0,
+    "remote_slots_locked": 32,
+    "node_slot": 0,
+    "uid_slot": 0,
+    "free_slot": 0,
+    "valid_name": 0,
+    "peer_lifetime_locked": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU64": 0,
+    "spaghetti_TopologySummary_Request_1_0_deserialize_": 0,
+    "uavcan_node_GetInfo_Response_1_0_deserialize_": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_TopologySummary_Response_1_0_serialize_": 0,
+    "summary_request": 0,
+    "spaghetti_TopologySummary_Request_1_0_serialize_": 0,
+    "nunavutGetU32": 0,
+    "uavcan_node_Heartbeat_1_0_deserialize_": 0,
+    "spaghetti_TopologySummary_Response_1_0_deserialize_": 0,
+    "query_failed": 0,
+    "summary_round": 16,
+    "reconcile_source": 0,
+    "discovery_changed_locked": 0,
+    "summary_reply": 0,
+    "refresh_local": 0,
+    "discovery_presence_event": 0,
+    "presence": 0,
+    "presence_port": 0,
+    "information": 0,
+    "discovery_source_compatible": 0,
+    "topology_discovery_peer": 0,
+    "topology_discovery_init": 0,
+    "topology_discovery_version_proof": 0,
+    "topology_discovery_can_init": 0,
+    "topology_discovery_round": 16,
+    "topology_discovery_snapshot": 0,
+    "topology_discovery_list": 0,
+    "topology_discovery_find": 0,
+    "discovery_publish_topology": 0,
+    "topology_discovery_note_quota": 0
+  },
+  "changed_compiled_project_sources": [
+    "middleware/topology_discovery/topology_discovery.c"
+  ],
+  "source_hashes": {
+    "baseline": "b7a825fc0844f013f6f5e0320de5d6f16e9c81ed69de4381dfac2b5e599db725",
+    "candidate": "c9ba0253550183159656eed42dd1614305b63f71389bfe6fc1c860c4a8eaf35a"
+  },
+  "baseline_observer_static_delta_bytes": 224
+}
