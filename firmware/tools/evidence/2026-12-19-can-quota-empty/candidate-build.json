@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "name": "candidate",
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0,
+      "seconds": 5.297303333005402
+    },
+    {
+      "step": "build",
+      "exit": 0,
+      "seconds": 9.154879291018005
+    },
+    {
+      "step": "image",
+      "exit": 0,
+      "seconds": 0.0701947920024395
+    },
+    {
+      "step": "check_alert_iram.py",
+      "exit": 0,
+      "seconds": 0.06522270903224126
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "exit": 0,
+      "seconds": 0.06663966597989202
+    },
+    {
+      "step": "stack-compile",
+      "exit": 0,
+      "seconds": 0.06518487498397008
+    }
+  ],
+  "scope": "Same approved SDK config, CPU240, temporary approved CPU task observer ON and CAN observer OFF; physical experiment only",
+  "source_commit": "14844e4b18c23060fe7af5610162b26ea6fa9105",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+  "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-can-quota-empty-2026-12-19/sdk-candidate",
+  "configuration_reused_unchanged": true,
+  "image": {
+    "bytes": 1446512,
+    "sha256": "fffc78c99506cca7c53cca42907e9569c07bfed5243e467684dc244dcb6e0fda",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_unchanged": true,
+  "macro_audit": {
+    "contexts.c": true,
+    "resources.c": true,
+    "hal_cpu_tasks_esp32s3.c": true,
+    "can_bridge.c": true
+  },
+  "sections": {
+    ".rtc.text": 0,
+    ".rtc.force_fast": 0,
+    ".rtc_noinit": 4096,
+    ".rtc.force_slow": 32,
+    ".rtc_reserved": 24,
+    ".iram0.vectors": 1028,
+    ".iram0.text": 133999,
+    ".dram0.dummy": 118784,
+    ".dram0.data": 23072,
+    ".noinit": 0,
+    ".dram0.bss": 183712,
+    ".flash.text": 1096702,
+    ".flash_rodata_dummy": 1114112,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 191308,
+    ".flash.rodata_noload": 12111,
+    ".ext_ram.dummy": 1310688,
+    ".iram0.text_end": 141,
+    ".iram0.data": 0,
+    ".iram0.bss": 0,
+    ".dram0.heap_start": 0,
+    ".debug_aranges": 92112,
+    ".debug_info": 5453016,
+    ".debug_abbrev": 574585,
+    ".debug_line": 3952176,
+    ".debug_frame": 235520,
+    ".debug_str": 669980,
+    ".debug_loc": 1561811,
+    ".debug_ranges": 102000,
+    ".debug_line_str": 10135,
+    ".debug_loclists": 80970,
+    ".debug_rnglists": 4038,
+    ".comment": 181,
+    ".xtensa.info": 56,
+    ".xt.prop": 2880,
+    ".xt.lit": 64
+  },
+  "stack_usage": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:38:17:row_count\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:40:17:own_reserved\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:44:13:changed\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:42:16:local_master\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:50:17:remote_reserved\t96\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:67:18:fits\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:46:13:wake_can\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:76:13:report_denied\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:112:18:row_claim\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:114:20:nunavutCopyBits\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:316:24:nunavutGetU16\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/spaghetti/PowerQuota_1_0.h:179:22:spaghetti_PowerQuota_1_0_deserialize_\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:160:13:receive_quota\t80\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:232:22:nunavutSetUxx\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/spaghetti/PowerQuota_1_0.h:112:22:spaghetti_PowerQuota_1_0_serialize_\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:87:11:power_quota_init\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:96:11:power_request_quota\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:105:11:power_release_quota\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:124:11:power_row_quota_check\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:125:11:power_row_quota_reserve\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:126:6:power_row_quota_release\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:133:11:power_set_available_ma\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:141:11:power_quota_snapshot\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:147:11:power_peer_quota\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:182:6:power_set_quota_observer\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:187:11:power_can_init\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/power/power_quota.c:194:11:power_can_round\t48\tstatic\n"
+}

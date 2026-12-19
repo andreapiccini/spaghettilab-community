@@ -13,3 +13,13 @@ SondaComm qualificata stessoimmagine: costoON−OFF+0,02534puntiCore0/−0,02065
 **1b in corso:** edd37be/ON28008221e22153df08ecc9ef9dd577088cc273988e5b4ab444d1918ca53e48f1/1446480B, helperprivatoFirmwareProofneedsround evita manutenzione terminale dal chiamante, mantenendo corpi di round/query/encode/save/init byte-identici. Staticdelta0, sizeofstrutturaimmutato, frameesistenti0delta ehelper32B. UnaOTA e60s con tutti gli stessi osservatori delriferimento, controllerwork/core0-comm-proof-2026-12-19/screen.py. Nuovo testqueryfresh dopoREADY preparato, daeseguire dopo beneficio; nessun esito funzionale/CPU delcandidato ancora attestato.
 
 Per le iterazioni successive mantenere soltanto candidati con guadagnofisico e regressioni pertinenti come provvisori nella sessioneON, riusando gli snapshot immutabili come fallback. DefaultOFF prima della selezionedefinitiva/consolidamento; niente doppioflashOFF a ogni tentativo, come da istruzioneutente sul ciclo rapido. Non confondere candidato provvisorio con versioneordinaria qualificata. Fallback37bc se il primo interventoComm fallisce; dopo un candidato favorevole+regressioni il fallback può essere il suoON noto, registrandolo prima deltestsuccessivo.
+
+## Aggiornamento1b→2
+
+CommON280 favorevole: Core0 52,7139756→45,9287388%,Core1 37,9688619→36,1972549%, media−4,2784punti,Runtime505,48→527,24giri/s. Nessuna issueCPU/fasi o errorePower,60,045s nominali/flushseparato e29finestreCPU61,030s complete. RegressioniFWproof/target/update/Tunnel/Flow normali/sanitizzate ecan/flow_threads sanitizzati passate, incluso nuovo casoqueryfresh dopoREADY/cambioboot. Comm mantenuto **provvisoriamente**ON, verificaOFFdell’insieme ancora dovuta.
+
+**2 in corso:** source7e6e327/ON35a885fa176d28d6265c7d3cf6343dfa849069812b308affb5ec5ed31531a7b5/1446528B. Solo workerHALCAN: attesa-notifica senza timeout solo senzaTX/coda/recovery,1msoriginale su lavoro; staticdelta0, slot72B invariato, frameesistenti0delta/helper32B. UnaOTA e60s, controllerwork/core0-can-driver-idle-2026-12-19/screen.py. Fallback protetto **CommON280**, non ilvecchioOFF37bc salvoemergenza. Valutarelo stato prima di unnuovoflash se timeout. Ancora nessun esito deldriver attestato; se negativo revert solosorgenteHALCAN, conservarefallimento e passare aCANapp.
+
+## Passi1–4 completati, passo5 Core1
+
+CommON280 favorevole+regressioni; driveridle scartato con ripristinoComm confermato; quoteCANONfffc78c9 favorevole+regressioni:44,1286384/36,0092175%, mean−0,9941punti dalComm. RAM/frame invariati. [Report e riepilogoCore0](CAN_QUOTA_EMPTY_BOARD_2026-12-19.md). Passo5: pianoAUTO_CORE1_REMOTE_SCAN registrato prima di implementare; fallback immutabile quoteONfffc78c9. UnaOTA e60s, stessi osservatori. VerificaOFF combinata ancora dovuta.

@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1446512,
+    "sha256": "fffc78c99506cca7c53cca42907e9569c07bfed5243e467684dc244dcb6e0fda",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1446480,
+    "sha256": "28008221e22153df08ecc9ef9dd577088cc273988e5b4ab444d1918ca53e48f1",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "stack_deltas": {
+    "row_count": 0,
+    "own_reserved": 0,
+    "changed": 0,
+    "local_master": 0,
+    "remote_reserved": 0,
+    "fits": 0,
+    "wake_can": 0,
+    "report_denied": 0,
+    "row_claim": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU16": 0,
+    "spaghetti_PowerQuota_1_0_deserialize_": 0,
+    "receive_quota": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_PowerQuota_1_0_serialize_": 0,
+    "power_quota_init": 0,
+    "power_request_quota": 0,
+    "power_release_quota": 0,
+    "power_row_quota_check": 0,
+    "power_row_quota_reserve": 0,
+    "power_row_quota_release": 0,
+    "power_set_available_ma": 0,
+    "power_quota_snapshot": 0,
+    "power_peer_quota": 0,
+    "power_set_quota_observer": 0,
+    "power_can_init": 0,
+    "power_can_round": 0
+  },
+  "layout": {
+    "baseline": {
+      "state": 800,
+      "peer": 24
+    },
+    "candidate": {
+      "state": 800,
+      "peer": 24
+    }
+  }
+}

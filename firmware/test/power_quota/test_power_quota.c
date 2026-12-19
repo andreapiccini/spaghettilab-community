@@ -93,6 +93,22 @@ static void test_silent_announcement_is_not_freed_while_identity_stays_present(v
  announce(10,0,1000);TEST_ASSERT_EQUAL(ERR_OK,power_request_quota(100));snapshot(100,1000);
  known[10]=0;TEST_ASSERT_EQUAL(ERR_OK,power_request_quota(1400));snapshot(1500,1500);
 }
+static void test_empty_inventory_repopulates_and_expiry_remains_uncertain(void)
+{
+ peer(10,1000,1);announce(10,800,1000);
+ TEST_ASSERT_EQUAL(PWR_QUOTA_DENIED,power_request_quota(500));
+ known[10]=0;snapshot(0,1500);
+ TEST_ASSERT_EQUAL(ERR_OK,power_request_quota(500));
+ TEST_ASSERT_EQUAL(ERR_OK,power_release_quota(500));
+ peer(10,2000,2);announce(10,800,1000);
+ TEST_ASSERT_EQUAL(PWR_QUOTA_DENIED,power_request_quota(500));
+ sim_advance_us(3000000);peer(10,2000,2);
+ /* Live identity with stale quota stays reserved and uncertain on every call. */
+ TEST_ASSERT_EQUAL(PWR_QUOTA_DENIED,power_request_quota(1));
+ TEST_ASSERT_EQUAL(PWR_QUOTA_DENIED,power_request_quota(1));
+ known[10]=0;snapshot(0,1500);
+ TEST_ASSERT_EQUAL(ERR_OK,power_request_quota(500));
+}
 static void test_bad_or_unconfirmed_announcements_do_not_change_budget(void)
 {
  uint8_t bytes[5]={255,255,1,0,0};peer(10,1000,1);
@@ -178,7 +194,7 @@ static void test_denial_is_reported_to_flow_log_without_repeated_preview_flood(v
 }
 int main(void)
 {
- UNITY_BEGIN();RUN_TEST(test_denial_is_reported_to_flow_log_without_repeated_preview_flood);RUN_TEST(test_full_uint64_uid_range_is_not_a_missing_master_sentinel);RUN_TEST(test_inventory_observer_runs_outside_lock_for_remote_and_local_claims);
+ UNITY_BEGIN();RUN_TEST(test_empty_inventory_repopulates_and_expiry_remains_uncertain);RUN_TEST(test_denial_is_reported_to_flow_log_without_repeated_preview_flood);RUN_TEST(test_full_uint64_uid_range_is_not_a_missing_master_sentinel);RUN_TEST(test_inventory_observer_runs_outside_lock_for_remote_and_local_claims);
  RUN_TEST(test_normative_one_amp_total_eight_hundred_used_denies_five_hundred);
  RUN_TEST(test_row_preview_is_pure_and_dispatch_reservation_is_idempotent);
  RUN_TEST(test_node_replacement_discards_old_quota_and_rejects_preconfirmation_frame);

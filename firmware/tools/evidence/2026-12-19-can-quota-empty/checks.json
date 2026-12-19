@@ -1,0 +1,92 @@
+{
+  "completed": true,
+  "scope": "Quota empty scan correctness after measured ON benefit; identity cleanup, lifetime, uncertain expired reservation and local admission; not a CPU simulation; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_power_quota",
+        "test_power_quota_wire",
+        "test_power",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.4242131669889204
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(power_quota|power_quota_wire|power)$"
+      ],
+      "exit": 0,
+      "seconds": 1.0714849160285667
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_power_quota",
+        "test_power_quota_wire",
+        "test_power",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.22041166597045958
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(power_quota|power_quota_wire|power)$"
+      ],
+      "exit": 0,
+      "seconds": 1.1452043330064043
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_threads",
+        "test_power_quota_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.19498637499054894
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_threads|power_quota_threads)$"
+      ],
+      "exit": 0,
+      "seconds": 17.10525254101958
+    }
+  ]
+}
