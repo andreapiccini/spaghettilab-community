@@ -1,0 +1,4506 @@
+{
+  "scope": "Reused physical B reference from preceding60s screen; identical SDK config, CPU240 and CPU observerON/CANOFF, EMPTY/Idle/nopeer; last60s selected without partial-window interpolation",
+  "image_sha256": "0d0795fda2de80148d48da05d39368c5f7d5337cd236f819bd58db0a773a937c",
+  "previous_screen": {
+    "core_busy_percent": [
+      51.659650626291146,
+      38.003463580993284
+    ],
+    "core_span_seconds": 59.039474,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 2.895478669766311,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 38.002120310685086,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 13.906000937237554,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 27.86334041904617,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.350283329991783,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.5967500279177684,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 3.049531566692318,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.5765245722687069,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.7918178656813957,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.6271500344489933,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.003206330084890172,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "last60s": {
+    "core_busy_percent": [
+      51.659650626291146,
+      38.003463580993284
+    ],
+    "core_span_seconds": 59.039474,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 2.895478669766311,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 38.002120310685086,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 13.906000937237554,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 27.86334041904617,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.350283329991783,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.5967500279177684,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 3.049531566692318,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.5765245722687069,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.7918178656813957,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.6271500344489933,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.003206330084890172,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "selected_reference_windows": [
+    {
+      "owner": 0,
+      "sequence": 44,
+      "time_ms": 88456,
+      "elapsed_us": 2010039,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 99.99805973913939,
+        "power_completions": 18.905105821329833,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90316556046922,
+        "safety_round_calls": 118.90316556046922,
+        "safety_evaluations": 118.90316556046922
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 45,
+      "time_ms": 90466,
+      "elapsed_us": 2009972,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.0013930542316,
+        "power_completions": 17.910697263444465,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91209031767606,
+        "safety_round_calls": 117.91209031767606,
+        "safety_evaluations": 117.91209031767606
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 46,
+      "time_ms": 92476,
+      "elapsed_us": 2009982,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00089553040773,
+        "power_completions": 18.90564194107211,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90653747147985,
+        "safety_round_calls": 118.90653747147985,
+        "safety_evaluations": 118.90653747147985
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 47,
+      "time_ms": 94476,
+      "elapsed_us": 2000056,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99720007839781,
+        "power_completions": 17.999496014111603,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99669609250941,
+        "safety_round_calls": 117.99669609250941,
+        "safety_evaluations": 117.99669609250941
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 48,
+      "time_ms": 96486,
+      "elapsed_us": 2009968,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.0015920651473,
+        "power_completions": 18.905773624256703,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90736568940402,
+        "safety_round_calls": 118.90736568940402,
+        "safety_evaluations": 118.90736568940402
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 49,
+      "time_ms": 98496,
+      "elapsed_us": 2009960,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.00199008935502,
+        "power_completions": 17.910804195108362,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91279428446337,
+        "safety_round_calls": 117.91279428446337,
+        "safety_evaluations": 117.91279428446337
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 50,
+      "time_ms": 100506,
+      "elapsed_us": 2010021,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 99.99895523479606,
+        "power_completions": 18.90527511901617,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90423035381222,
+        "safety_round_calls": 118.90423035381222,
+        "safety_evaluations": 118.90423035381222
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 51,
+      "time_ms": 102506,
+      "elapsed_us": 2000059,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99705008702243,
+        "power_completions": 17.999469015664037,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99651910268648,
+        "safety_round_calls": 117.99651910268648,
+        "safety_evaluations": 117.99651910268648
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 52,
+      "time_ms": 104516,
+      "elapsed_us": 2009945,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.0027363932844,
+        "power_completions": 18.905989964899536,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90872635818393,
+        "safety_round_calls": 118.90872635818393,
+        "safety_evaluations": 118.90872635818393
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 53,
+      "time_ms": 106526,
+      "elapsed_us": 2010056,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 99.99721400796794,
+        "power_completions": 17.909948777546497,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.90716278551443,
+        "safety_round_calls": 117.90716278551443,
+        "safety_evaluations": 117.90716278551443
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 54,
+      "time_ms": 108536,
+      "elapsed_us": 2009913,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00432854556391,
+        "power_completions": 18.906290968813078,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.91061951437699,
+        "safety_round_calls": 118.91061951437699,
+        "safety_evaluations": 118.91061951437699
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 55,
+      "time_ms": 110536,
+      "elapsed_us": 2000041,
+      "counts": {
+        "timers": 200,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 238,
+        "safety_round_calls": 238,
+        "safety_evaluations": 238
+      },
+      "per_second": {
+        "timers": 99.99795004202414,
+        "power_completions": 18.999610507984585,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.99756055000873,
+        "safety_round_calls": 118.99756055000873,
+        "safety_evaluations": 118.99756055000873
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 56,
+      "time_ms": 112546,
+      "elapsed_us": 2009979,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.00104478703508,
+        "power_completions": 17.910634887230167,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91167967426526,
+        "safety_round_calls": 117.91167967426526,
+        "safety_evaluations": 117.91167967426526
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 57,
+      "time_ms": 114556,
+      "elapsed_us": 2009988,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00059701848966,
+        "power_completions": 18.90558550598312,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90618252447278,
+        "safety_round_calls": 118.90618252447278,
+        "safety_evaluations": 118.90618252447278
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 58,
+      "time_ms": 116556,
+      "elapsed_us": 2000063,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99685009922187,
+        "power_completions": 17.99943301785994,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99628311708182,
+        "safety_round_calls": 117.99628311708182,
+        "safety_evaluations": 117.99628311708182
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 59,
+      "time_ms": 118566,
+      "elapsed_us": 2009973,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00134330162643,
+        "power_completions": 18.905726594337338,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90706989596377,
+        "safety_round_calls": 118.90706989596377,
+        "safety_evaluations": 118.90706989596377
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 60,
+      "time_ms": 120576,
+      "elapsed_us": 2009948,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.00258713160738,
+        "power_completions": 17.910911128049083,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91349825965646,
+        "safety_round_calls": 117.91349825965646,
+        "safety_evaluations": 117.91349825965646
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 61,
+      "time_ms": 122576,
+      "elapsed_us": 2000039,
+      "counts": {
+        "timers": 200,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 238,
+        "safety_round_calls": 238,
+        "safety_evaluations": 238
+      },
+      "per_second": {
+        "timers": 99.99805003802426,
+        "power_completions": 18.999629507224608,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.99767954524887,
+        "safety_round_calls": 118.99767954524887,
+        "safety_evaluations": 118.99767954524887
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 62,
+      "time_ms": 124586,
+      "elapsed_us": 2009965,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.00174132385389,
+        "power_completions": 17.910759640093236,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91250096394714,
+        "safety_round_calls": 117.91250096394714,
+        "safety_evaluations": 117.91250096394714
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 63,
+      "time_ms": 126596,
+      "elapsed_us": 2009997,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.0001492539541,
+        "power_completions": 18.905500853981373,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90565010793549,
+        "safety_round_calls": 118.90565010793549,
+        "safety_evaluations": 118.90565010793549
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 64,
+      "time_ms": 128596,
+      "elapsed_us": 2000027,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99865001822475,
+        "power_completions": 17.999757003280457,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99840702150522,
+        "safety_round_calls": 117.99840702150522,
+        "safety_evaluations": 117.99840702150522
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 65,
+      "time_ms": 130596,
+      "elapsed_us": 2000021,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99895001102489,
+        "power_completions": 17.99981100198448,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99876101300936,
+        "safety_round_calls": 117.99876101300936,
+        "safety_evaluations": 117.99876101300936
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 66,
+      "time_ms": 132606,
+      "elapsed_us": 2009980,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00099503477647,
+        "power_completions": 18.90566075284331,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90665578761978,
+        "safety_round_calls": 118.90665578761978,
+        "safety_evaluations": 118.90665578761978
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 67,
+      "time_ms": 134616,
+      "elapsed_us": 2010067,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 99.99666677777408,
+        "power_completions": 17.90985076616849,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.90651754394257,
+        "safety_round_calls": 117.90651754394257,
+        "safety_evaluations": 117.90651754394257
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 68,
+      "time_ms": 136626,
+      "elapsed_us": 2009903,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00482610354828,
+        "power_completions": 18.906385034501664,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.91121113804995,
+        "safety_round_calls": 118.91121113804995,
+        "safety_evaluations": 118.91121113804995
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 69,
+      "time_ms": 138626,
+      "elapsed_us": 2000106,
+      "counts": {
+        "timers": 200,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 236,
+        "safety_round_calls": 236,
+        "safety_evaluations": 236
+      },
+      "per_second": {
+        "timers": 99.99470028088511,
+        "power_completions": 17.999046050559322,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.99374633144443,
+        "safety_round_calls": 117.99374633144443,
+        "safety_evaluations": 117.99374633144443
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 70,
+      "time_ms": 140627,
+      "elapsed_us": 2000053,
+      "counts": {
+        "timers": 200,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 238,
+        "safety_round_calls": 238,
+        "safety_evaluations": 238
+      },
+      "per_second": {
+        "timers": 99.99735007022313,
+        "power_completions": 18.999496513342397,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.99684658356554,
+        "safety_round_calls": 118.99684658356554,
+        "safety_evaluations": 118.99684658356554
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 71,
+      "time_ms": 142636,
+      "elapsed_us": 2009874,
+      "counts": {
+        "timers": 201,
+        "power_completions": 36,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 237,
+        "safety_round_calls": 237,
+        "safety_evaluations": 237
+      },
+      "per_second": {
+        "timers": 100.00626904970163,
+        "power_completions": 17.911570576065962,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 117.91783962576758,
+        "safety_round_calls": 117.91783962576758,
+        "safety_evaluations": 117.91783962576758
+      }
+    },
+    {
+      "owner": 0,
+      "sequence": 72,
+      "time_ms": 144646,
+      "elapsed_us": 2009975,
+      "counts": {
+        "timers": 201,
+        "power_completions": 38,
+        "other_events": 0,
+        "timeouts": 0,
+        "loops": 239,
+        "safety_round_calls": 239,
+        "safety_evaluations": 239
+      },
+      "per_second": {
+        "timers": 100.00124379656464,
+        "power_completions": 18.905707782435105,
+        "other_events": 0.0,
+        "timeouts": 0.0,
+        "loops": 118.90695157899974,
+        "safety_round_calls": 118.90695157899974,
+        "safety_evaluations": 118.90695157899974
+      }
+    },
+    {
+      "owner": 1,
+      "sequence": 43,
+      "time_ms": 88758,
+      "elapsed_us": 2069949,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.178970109891596,
+      "wall_sum_us": 23566,
+      "wall_max_us": 1657,
+      "wall_mean_us": 1240.3157894736842
+    },
+    {
+      "owner": 1,
+      "sequence": 44,
+      "time_ms": 90798,
+      "elapsed_us": 2040053,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.313483522241825,
+      "wall_sum_us": 21464,
+      "wall_max_us": 1660,
+      "wall_mean_us": 1129.6842105263158
+    },
+    {
+      "owner": 1,
+      "sequence": 45,
+      "time_ms": 92858,
+      "elapsed_us": 2060281,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.222043012579352,
+      "wall_sum_us": 24861,
+      "wall_max_us": 1595,
+      "wall_mean_us": 1308.4736842105262
+    },
+    {
+      "owner": 1,
+      "sequence": 46,
+      "time_ms": 94918,
+      "elapsed_us": 2060097,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.222866690257788,
+      "wall_sum_us": 24697,
+      "wall_max_us": 1638,
+      "wall_mean_us": 1299.842105263158
+    },
+    {
+      "owner": 1,
+      "sequence": 47,
+      "time_ms": 96988,
+      "elapsed_us": 2069929,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.179058798635122,
+      "wall_sum_us": 28120,
+      "wall_max_us": 1620,
+      "wall_mean_us": 1480.0
+    },
+    {
+      "owner": 1,
+      "sequence": 48,
+      "time_ms": 99048,
+      "elapsed_us": 2059688,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.224698109616602,
+      "wall_sum_us": 25882,
+      "wall_max_us": 1608,
+      "wall_mean_us": 1362.2105263157894
+    },
+    {
+      "owner": 1,
+      "sequence": 49,
+      "time_ms": 101108,
+      "elapsed_us": 2059964,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.223462157591104,
+      "wall_sum_us": 22812,
+      "wall_max_us": 1570,
+      "wall_mean_us": 1200.6315789473683
+    },
+    {
+      "owner": 1,
+      "sequence": 50,
+      "time_ms": 103168,
+      "elapsed_us": 2060068,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.22299652244489,
+      "wall_sum_us": 21629,
+      "wall_max_us": 1451,
+      "wall_mean_us": 1138.3684210526317
+    },
+    {
+      "owner": 1,
+      "sequence": 51,
+      "time_ms": 105238,
+      "elapsed_us": 2069929,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.179058798635122,
+      "wall_sum_us": 24829,
+      "wall_max_us": 1610,
+      "wall_mean_us": 1306.7894736842106
+    },
+    {
+      "owner": 1,
+      "sequence": 52,
+      "time_ms": 107288,
+      "elapsed_us": 2050026,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.268175135339748,
+      "wall_sum_us": 21659,
+      "wall_max_us": 1533,
+      "wall_mean_us": 1139.9473684210527
+    },
+    {
+      "owner": 1,
+      "sequence": 53,
+      "time_ms": 109338,
+      "elapsed_us": 2049965,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.268450924771887,
+      "wall_sum_us": 22693,
+      "wall_max_us": 1605,
+      "wall_mean_us": 1194.3684210526317
+    },
+    {
+      "owner": 1,
+      "sequence": 54,
+      "time_ms": 111398,
+      "elapsed_us": 2060438,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.221340316961733,
+      "wall_sum_us": 22769,
+      "wall_max_us": 1644,
+      "wall_mean_us": 1198.3684210526317
+    },
+    {
+      "owner": 1,
+      "sequence": 55,
+      "time_ms": 113458,
+      "elapsed_us": 2059663,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.224810078153562,
+      "wall_sum_us": 27365,
+      "wall_max_us": 1655,
+      "wall_mean_us": 1440.2631578947369
+    },
+    {
+      "owner": 1,
+      "sequence": 56,
+      "time_ms": 115508,
+      "elapsed_us": 2049935,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.268586564939865,
+      "wall_sum_us": 20798,
+      "wall_max_us": 1121,
+      "wall_mean_us": 1094.6315789473683
+    },
+    {
+      "owner": 1,
+      "sequence": 57,
+      "time_ms": 117578,
+      "elapsed_us": 2069980,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.178832645726045,
+      "wall_sum_us": 24743,
+      "wall_max_us": 1596,
+      "wall_mean_us": 1302.2631578947369
+    },
+    {
+      "owner": 1,
+      "sequence": 58,
+      "time_ms": 119638,
+      "elapsed_us": 2059980,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.223390518354547,
+      "wall_sum_us": 20784,
+      "wall_max_us": 1140,
+      "wall_mean_us": 1093.8947368421052
+    },
+    {
+      "owner": 1,
+      "sequence": 59,
+      "time_ms": 121708,
+      "elapsed_us": 2070388,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.177023823553846,
+      "wall_sum_us": 23180,
+      "wall_max_us": 1592,
+      "wall_mean_us": 1220.0
+    },
+    {
+      "owner": 1,
+      "sequence": 60,
+      "time_ms": 123758,
+      "elapsed_us": 2049674,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.26976680194021,
+      "wall_sum_us": 26571,
+      "wall_max_us": 1621,
+      "wall_mean_us": 1398.4736842105262
+    },
+    {
+      "owner": 1,
+      "sequence": 61,
+      "time_ms": 125818,
+      "elapsed_us": 2059937,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.223583051326328,
+      "wall_sum_us": 22796,
+      "wall_max_us": 1558,
+      "wall_mean_us": 1199.7894736842106
+    },
+    {
+      "owner": 1,
+      "sequence": 62,
+      "time_ms": 127878,
+      "elapsed_us": 2060405,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.221488008425528,
+      "wall_sum_us": 22459,
+      "wall_max_us": 1558,
+      "wall_mean_us": 1182.0526315789473
+    },
+    {
+      "owner": 1,
+      "sequence": 63,
+      "time_ms": 129948,
+      "elapsed_us": 2069626,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.18040264279633,
+      "wall_sum_us": 23407,
+      "wall_max_us": 1582,
+      "wall_mean_us": 1231.9473684210527
+    },
+    {
+      "owner": 1,
+      "sequence": 64,
+      "time_ms": 132018,
+      "elapsed_us": 2070399,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.176975066158745,
+      "wall_sum_us": 22935,
+      "wall_max_us": 1611,
+      "wall_mean_us": 1207.1052631578948
+    },
+    {
+      "owner": 1,
+      "sequence": 65,
+      "time_ms": 134088,
+      "elapsed_us": 2069565,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.180673233263995,
+      "wall_sum_us": 27221,
+      "wall_max_us": 1646,
+      "wall_mean_us": 1432.6842105263158
+    },
+    {
+      "owner": 1,
+      "sequence": 66,
+      "time_ms": 136138,
+      "elapsed_us": 2050414,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.266421317841177,
+      "wall_sum_us": 23453,
+      "wall_max_us": 1607,
+      "wall_mean_us": 1234.3684210526317
+    },
+    {
+      "owner": 1,
+      "sequence": 67,
+      "time_ms": 138188,
+      "elapsed_us": 2049664,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.269812027727472,
+      "wall_sum_us": 23364,
+      "wall_max_us": 1613,
+      "wall_mean_us": 1229.6842105263158
+    },
+    {
+      "owner": 1,
+      "sequence": 68,
+      "time_ms": 140268,
+      "elapsed_us": 2080440,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.132683470804253,
+      "wall_sum_us": 26619,
+      "wall_max_us": 1608,
+      "wall_mean_us": 1401.0
+    },
+    {
+      "owner": 1,
+      "sequence": 69,
+      "time_ms": 142318,
+      "elapsed_us": 2049543,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.270359294730582,
+      "wall_sum_us": 25966,
+      "wall_max_us": 1659,
+      "wall_mean_us": 1366.6315789473683
+    },
+    {
+      "owner": 1,
+      "sequence": 70,
+      "time_ms": 144378,
+      "elapsed_us": 2060071,
+      "pairs": 19,
+      "errors": 0,
+      "pairs_per_second": 9.222983091359472,
+      "wall_sum_us": 25414,
+      "wall_max_us": 1674,
+      "wall_mean_us": 1337.578947368421
+    },
+    {
+      "owner": 2,
+      "sequence": 42,
+      "time_ms": 88640,
+      "elapsed_us": 2122964,
+      "idle_us": [
+        1030088,
+        1315246
+      ],
+      "busy_percent": [
+        51.47878155258403,
+        38.04671204975685
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 43,
+      "time_ms": 90757,
+      "elapsed_us": 2116381,
+      "idle_us": [
+        1030687,
+        1320667
+      ],
+      "busy_percent": [
+        51.29955334129346,
+        37.59786163266444
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 44,
+      "time_ms": 92877,
+      "elapsed_us": 2120127,
+      "idle_us": [
+        1021610,
+        1311253
+      ],
+      "busy_percent": [
+        51.813735686588586,
+        38.15214843261748
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 45,
+      "time_ms": 95029,
+      "elapsed_us": 2152142,
+      "idle_us": [
+        1038863,
+        1334615
+      ],
+      "busy_percent": [
+        51.72888220201084,
+        37.98666630733474
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 46,
+      "time_ms": 97138,
+      "elapsed_us": 2108715,
+      "idle_us": [
+        1015060,
+        1298506
+      ],
+      "busy_percent": [
+        51.863575684717944,
+        38.421929943117014
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 47,
+      "time_ms": 99259,
+      "elapsed_us": 2121039,
+      "idle_us": [
+        1022741,
+        1312988
+      ],
+      "busy_percent": [
+        51.78113179437059,
+        38.09694211186122
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 48,
+      "time_ms": 101387,
+      "elapsed_us": 2128070,
+      "idle_us": [
+        1026672,
+        1319128
+      ],
+      "busy_percent": [
+        51.75572232116425,
+        38.01294130362253
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 49,
+      "time_ms": 103467,
+      "elapsed_us": 2080553,
+      "idle_us": [
+        1012757,
+        1297278
+      ],
+      "busy_percent": [
+        51.322701224145696,
+        37.64744277122477
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 50,
+      "time_ms": 105559,
+      "elapsed_us": 2091433,
+      "idle_us": [
+        1006337,
+        1294416
+      ],
+      "busy_percent": [
+        51.88289560315822,
+        38.108655644240095
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 51,
+      "time_ms": 107677,
+      "elapsed_us": 2118007,
+      "idle_us": [
+        1023586,
+        1311607
+      ],
+      "busy_percent": [
+        51.6722088265053,
+        38.0735285577432
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 52,
+      "time_ms": 109797,
+      "elapsed_us": 2119924,
+      "idle_us": [
+        1029867,
+        1319542
+      ],
+      "busy_percent": [
+        51.41962636396399,
+        37.755221413597845
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 53,
+      "time_ms": 111907,
+      "elapsed_us": 2110099,
+      "idle_us": [
+        1020652,
+        1307153
+      ],
+      "busy_percent": [
+        51.63013678505132,
+        38.052527393264484
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 54,
+      "time_ms": 114017,
+      "elapsed_us": 2109889,
+      "idle_us": [
+        1019706,
+        1305469
+      ],
+      "busy_percent": [
+        51.67015895148987,
+        38.12617630595733
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 55,
+      "time_ms": 116127,
+      "elapsed_us": 2110088,
+      "idle_us": [
+        1026217,
+        1312048
+      ],
+      "busy_percent": [
+        51.366151553868846,
+        37.820223611527105
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 56,
+      "time_ms": 118207,
+      "elapsed_us": 2080294,
+      "idle_us": [
+        993696,
+        1283520
+      ],
+      "busy_percent": [
+        52.232905541236,
+        38.30102860461069
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 57,
+      "time_ms": 120289,
+      "elapsed_us": 2082333,
+      "idle_us": [
+        1001685,
+        1291551
+      ],
+      "busy_percent": [
+        51.896022394112755,
+        37.97577044593732
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 58,
+      "time_ms": 122378,
+      "elapsed_us": 2089114,
+      "idle_us": [
+        1015610,
+        1304106
+      ],
+      "busy_percent": [
+        51.38561131656769,
+        37.5761207861323
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 59,
+      "time_ms": 124499,
+      "elapsed_us": 2120936,
+      "idle_us": [
+        1023905,
+        1309422
+      ],
+      "busy_percent": [
+        51.72390868937111,
+        38.262069199636386
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 60,
+      "time_ms": 126597,
+      "elapsed_us": 2097459,
+      "idle_us": [
+        1013268,
+        1303423
+      ],
+      "busy_percent": [
+        51.69068859033717,
+        37.857045119833096
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 61,
+      "time_ms": 128718,
+      "elapsed_us": 2121207,
+      "idle_us": [
+        1023002,
+        1311793
+      ],
+      "busy_percent": [
+        51.77264642253208,
+        38.15818069617911
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 62,
+      "time_ms": 130819,
+      "elapsed_us": 2100595,
+      "idle_us": [
+        1020353,
+        1308983
+      ],
+      "busy_percent": [
+        51.42552467277129,
+        37.6851320697231
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 63,
+      "time_ms": 132929,
+      "elapsed_us": 2110575,
+      "idle_us": [
+        1017376,
+        1303922
+      ],
+      "busy_percent": [
+        51.79626405126565,
+        38.21958471032775
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 64,
+      "time_ms": 135049,
+      "elapsed_us": 2119333,
+      "idle_us": [
+        1021148,
+        1310686
+      ],
+      "busy_percent": [
+        51.81748219840865,
+        38.15573107199293
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 65,
+      "time_ms": 137167,
+      "elapsed_us": 2118199,
+      "idle_us": [
+        1023972,
+        1313060
+      ],
+      "busy_percent": [
+        51.65836637634141,
+        38.01054575136708
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 66,
+      "time_ms": 139257,
+      "elapsed_us": 2090544,
+      "idle_us": [
+        1009183,
+        1295674
+      ],
+      "busy_percent": [
+        51.72629707865512,
+        38.02216073902295
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 67,
+      "time_ms": 141367,
+      "elapsed_us": 2110219,
+      "idle_us": [
+        1017201,
+        1303869
+      ],
+      "busy_percent": [
+        51.79642492082575,
+        38.21167376466613
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 68,
+      "time_ms": 143440,
+      "elapsed_us": 2072703,
+      "idle_us": [
+        1001219,
+        1280928
+      ],
+      "busy_percent": [
+        51.69500888453387,
+        38.20011839612332
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 69,
+      "time_ms": 145557,
+      "elapsed_us": 2116532,
+      "idle_us": [
+        1033427,
+        1321576
+      ],
+      "busy_percent": [
+        51.173570727964425,
+        37.5593659817097
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 42,
+      "time_ms": 88640,
+      "elapsed_us": 2122934,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61196,
+          "busy_percent": 2.8826143441105563
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 807837,
+          "busy_percent": 38.052855152350475
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 293226,
+          "busy_percent": 13.81229939319828
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 591662,
+          "busy_percent": 27.870013858179295
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28529,
+          "busy_percent": 1.3438477126467427
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12173,
+          "busy_percent": 0.5734045429580006
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64371,
+          "busy_percent": 3.0321715135750806
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11665,
+          "busy_percent": 0.5494753958436768
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16936,
+          "busy_percent": 0.7977638494649386
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13049,
+          "busy_percent": 0.6146681903441181
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 62,
+          "busy_percent": 0.0029204864588348012
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 43,
+      "time_ms": 90757,
+      "elapsed_us": 2116340,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 59225,
+          "busy_percent": 2.7984633849003466
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 796157,
+          "busy_percent": 37.61952238298194
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 293345,
+          "busy_percent": 13.860958069119329
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 589937,
+          "busy_percent": 27.875341391269835
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 26144,
+          "busy_percent": 1.23534025723655
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12691,
+          "busy_percent": 0.5996673502367295
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64166,
+          "busy_percent": 3.0319324872185
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10651,
+          "busy_percent": 0.5032745211071945
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 15597,
+          "busy_percent": 0.7369798803594886
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13868,
+          "busy_percent": 0.6552822325335249
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 76,
+          "busy_percent": 0.003591105398943459
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 44,
+      "time_ms": 92877,
+      "elapsed_us": 2120195,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63246,
+          "busy_percent": 2.9830275045455723
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 808685,
+          "busy_percent": 38.14201052261702
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 293190,
+          "busy_percent": 13.828445025103823
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 592473,
+          "busy_percent": 27.944269277118376
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 29916,
+          "busy_percent": 1.4110022898837136
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12831,
+          "busy_percent": 0.6051801838981792
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63902,
+          "busy_percent": 3.013968054825146
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12997,
+          "busy_percent": 0.6130096524140468
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17105,
+          "busy_percent": 0.8067654154452775
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13048,
+          "busy_percent": 0.6154150915363917
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 77,
+          "busy_percent": 0.0036317414200108954
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 45,
+      "time_ms": 95029,
+      "elapsed_us": 2152192,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63053,
+          "busy_percent": 2.9297107321279885
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 817354,
+          "busy_percent": 37.97774547995718
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 299386,
+          "busy_percent": 13.91074773997859
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 598497,
+          "busy_percent": 27.808717809563458
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 29872,
+          "busy_percent": 1.38798025454978
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12548,
+          "busy_percent": 0.5830334840014274
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 65965,
+          "busy_percent": 3.065014645533484
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13092,
+          "busy_percent": 0.6083100392530034
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17373,
+          "busy_percent": 0.8072235190912335
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13317,
+          "busy_percent": 0.6187644968478648
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 60,
+          "busy_percent": 0.0027878553586297133
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 46,
+      "time_ms": 97138,
+      "elapsed_us": 2108590,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64447,
+          "busy_percent": 3.056402619760124
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 810446,
+          "busy_percent": 38.43544738427101
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 294881,
+          "busy_percent": 13.984748101812112
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 581391,
+          "busy_percent": 27.572501055207507
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 32275,
+          "busy_percent": 1.5306437002926125
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11806,
+          "busy_percent": 0.5599002176810096
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63980,
+          "busy_percent": 3.0342551183492286
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 14694,
+          "busy_percent": 0.6968637810100589
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17828,
+          "busy_percent": 0.8454939082514856
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12125,
+          "busy_percent": 0.5750288107218567
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 78,
+          "busy_percent": 0.0036991544112416354
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 47,
+      "time_ms": 99259,
+      "elapsed_us": 2121650,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 62625,
+          "busy_percent": 2.951712110857116
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 808114,
+          "busy_percent": 38.088940211627744
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 296612,
+          "busy_percent": 13.980251219569675
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 588963,
+          "busy_percent": 27.759668182782267
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 30685,
+          "busy_percent": 1.4462800179105884
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12891,
+          "busy_percent": 0.6075931468432588
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63748,
+          "busy_percent": 3.0046426130605894
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13532,
+          "busy_percent": 0.6378054815827304
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17281,
+          "busy_percent": 0.8145075766502486
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12835,
+          "busy_percent": 0.6049536917022129
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 65,
+          "busy_percent": 0.003063653288713973
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 48,
+      "time_ms": 101387,
+      "elapsed_us": 2127469,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 60215,
+          "busy_percent": 2.8303585152122075
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 808689,
+          "busy_percent": 38.011787715825704
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 294614,
+          "busy_percent": 13.848098374171375
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 598662,
+          "busy_percent": 28.139634467059214
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 27487,
+          "busy_percent": 1.292004724863206
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12902,
+          "busy_percent": 0.6064483195759844
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 65231,
+          "busy_percent": 3.0661316334104045
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11161,
+          "busy_percent": 0.5246139896750552
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16544,
+          "busy_percent": 0.7776376530045797
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13870,
+          "busy_percent": 0.6519483950177417
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 61,
+          "busy_percent": 0.002867256820193385
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 49,
+      "time_ms": 103467,
+      "elapsed_us": 2080630,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 58347,
+          "busy_percent": 2.8042948530012546
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 782685,
+          "busy_percent": 37.61769271807097
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 290435,
+          "busy_percent": 13.958993189562777
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 574575,
+          "busy_percent": 27.61543378688186
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 26290,
+          "busy_percent": 1.2635595949303817
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12461,
+          "busy_percent": 0.5989051393087671
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64138,
+          "busy_percent": 3.082624012919164
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10567,
+          "busy_percent": 0.5078750186241667
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16796,
+          "busy_percent": 0.8072554947299616
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13820,
+          "busy_percent": 0.6642218943300827
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 78,
+          "busy_percent": 0.0037488645266097287
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 50,
+      "time_ms": 105559,
+      "elapsed_us": 2091943,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61100,
+          "busy_percent": 2.9207296757129617
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 797708,
+          "busy_percent": 38.13239653279272
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 290789,
+          "busy_percent": 13.900426541258533
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 587292,
+          "busy_percent": 28.073996280013365
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 29367,
+          "busy_percent": 1.4038145398799107
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12470,
+          "busy_percent": 0.5960965475636765
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 62099,
+          "busy_percent": 2.9684843229476137
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12814,
+          "busy_percent": 0.6125405902550882
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16998,
+          "busy_percent": 0.8125460397343522
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12942,
+          "busy_percent": 0.6186593038146833
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 61,
+          "busy_percent": 0.002915949430744528
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 51,
+      "time_ms": 107677,
+      "elapsed_us": 2117429,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 58821,
+          "busy_percent": 2.7779443844398086
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 806166,
+          "busy_percent": 38.072870448076415
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 287511,
+          "busy_percent": 13.57830652172989
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 601143,
+          "busy_percent": 28.39023173858486
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 26707,
+          "busy_percent": 1.2612937671109634
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13241,
+          "busy_percent": 0.6253338364592154
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 65874,
+          "busy_percent": 3.111037017061729
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10400,
+          "busy_percent": 0.49116168712150443
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16202,
+          "busy_percent": 0.7651732360329437
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13906,
+          "busy_percent": 0.6567398481838116
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 61,
+          "busy_percent": 0.002880852203308824
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 52,
+      "time_ms": 109797,
+      "elapsed_us": 2119912,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 60287,
+          "busy_percent": 2.843844461468212
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 800395,
+          "busy_percent": 37.75604836427173
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 294830,
+          "busy_percent": 13.90765277049236
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 588563,
+          "busy_percent": 27.76355810995928
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 27123,
+          "busy_percent": 1.279439901278921
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12918,
+          "busy_percent": 0.609364917034292
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64965,
+          "busy_percent": 3.0645139986942853
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11504,
+          "busy_percent": 0.5426640351108913
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16370,
+          "busy_percent": 0.7722018649830747
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13530,
+          "busy_percent": 0.6382340399035432
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 63,
+          "busy_percent": 0.0029718214718346798
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 53,
+      "time_ms": 111907,
+      "elapsed_us": 2110198,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61285,
+          "busy_percent": 2.9042298400434463
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 802784,
+          "busy_percent": 38.04306515312781
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 292956,
+          "busy_percent": 13.882867863584366
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 587578,
+          "busy_percent": 27.84468566456797
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28950,
+          "busy_percent": 1.371909176295305
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12426,
+          "busy_percent": 0.5888546951518293
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63668,
+          "busy_percent": 3.0171576316535225
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12330,
+          "busy_percent": 0.5843053590231817
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16880,
+          "busy_percent": 0.7999249359538773
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13215,
+          "busy_percent": 0.6262445514591521
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 78,
+          "busy_percent": 0.00369633560452621
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 54,
+      "time_ms": 114017,
+      "elapsed_us": 2109807,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 62491,
+          "busy_percent": 2.96192969309515
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 804466,
+          "busy_percent": 38.12983841649971
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 295651,
+          "busy_percent": 14.013177508653635
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 582179,
+          "busy_percent": 27.593945796937824
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 29452,
+          "busy_percent": 1.3959570709548315
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12288,
+          "busy_percent": 0.5824229420036998
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64943,
+          "busy_percent": 3.0781488543738833
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13486,
+          "busy_percent": 0.639205387033032
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16775,
+          "busy_percent": 0.795096423511724
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12987,
+          "busy_percent": 0.6155539345542033
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 65,
+          "busy_percent": 0.0030808505232943107
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 55,
+      "time_ms": 116127,
+      "elapsed_us": 2110089,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 57675,
+          "busy_percent": 2.7332970315470106
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 797920,
+          "busy_percent": 37.814518724091734
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 289590,
+          "busy_percent": 13.724065667372324
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 590761,
+          "busy_percent": 27.996970743888053
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 26300,
+          "busy_percent": 1.246392924658628
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13378,
+          "busy_percent": 0.6340016937674193
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 65604,
+          "busy_percent": 3.1090631722169064
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 9766,
+          "busy_percent": 0.4628240799321735
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16240,
+          "busy_percent": 0.7696357831352137
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 14380,
+          "busy_percent": 0.6814878424559343
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 63,
+          "busy_percent": 0.0029856560552659153
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 56,
+      "time_ms": 118207,
+      "elapsed_us": 2080262,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 60689,
+          "busy_percent": 2.917372907835648
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 796442,
+          "busy_percent": 38.28565824881674
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 294418,
+          "busy_percent": 14.15292881377442
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 582549,
+          "busy_percent": 28.00363608045525
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 29021,
+          "busy_percent": 1.395064660124542
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13125,
+          "busy_percent": 0.6309301424532102
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64290,
+          "busy_percent": 3.0904761034908104
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12552,
+          "busy_percent": 0.6033855350912529
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16723,
+          "busy_percent": 0.8038891255043836
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12885,
+          "busy_percent": 0.6193931341340658
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 80,
+          "busy_percent": 0.0038456694397148053
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 57,
+      "time_ms": 120290,
+      "elapsed_us": 2082407,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 58527,
+          "busy_percent": 2.810545681031614
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 791464,
+          "busy_percent": 38.007171508739646
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 289488,
+          "busy_percent": 13.90160520974046
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 589870,
+          "busy_percent": 28.32635503050076
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 25791,
+          "busy_percent": 1.2385186949525238
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12639,
+          "busy_percent": 0.6069418706333585
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63546,
+          "busy_percent": 3.051564847793923
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10891,
+          "busy_percent": 0.5230005469632018
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 15838,
+          "busy_percent": 0.7605621763660995
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13865,
+          "busy_percent": 0.6658160484477819
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 62,
+          "busy_percent": 0.0029773238372710043
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 58,
+      "time_ms": 122379,
+      "elapsed_us": 2089052,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 60512,
+          "busy_percent": 2.8966248805678365
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 784742,
+          "busy_percent": 37.56450294200432
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 296176,
+          "busy_percent": 14.177531243836917
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 572840,
+          "busy_percent": 27.42105031373082
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28068,
+          "busy_percent": 1.3435759377937935
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11860,
+          "busy_percent": 0.5677216268431805
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63392,
+          "busy_percent": 3.0344864560575804
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11727,
+          "busy_percent": 0.5613551026973
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16062,
+          "busy_percent": 0.7688654949709246
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12954,
+          "busy_percent": 0.6200898780882429
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 78,
+          "busy_percent": 0.0037337510028472246
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 59,
+      "time_ms": 124500,
+      "elapsed_us": 2120926,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64317,
+          "busy_percent": 3.032496183270892
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 811515,
+          "busy_percent": 38.262296751513254
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 294037,
+          "busy_percent": 13.86361428923027
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 586987,
+          "busy_percent": 27.6759773796917
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 31421,
+          "busy_percent": 1.4814755441726868
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12393,
+          "busy_percent": 0.5843202450250504
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64253,
+          "busy_percent": 3.029478633389378
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13756,
+          "busy_percent": 0.6485846276579192
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17483,
+          "busy_percent": 0.8243097590392121
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12315,
+          "busy_percent": 0.5806426061069552
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 63,
+          "busy_percent": 0.0029704006646153612
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 60,
+      "time_ms": 126597,
+      "elapsed_us": 2097393,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 58290,
+          "busy_percent": 2.77916441982976
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 793515,
+          "busy_percent": 37.83339603021465
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 287952,
+          "busy_percent": 13.729043627016969
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 597182,
+          "busy_percent": 28.4725847754808
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 25299,
+          "busy_percent": 1.2062117113960045
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12804,
+          "busy_percent": 0.6104721432750085
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63233,
+          "busy_percent": 3.0148379440572177
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10321,
+          "busy_percent": 0.4920870814387194
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 15264,
+          "busy_percent": 0.7277606056661771
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13942,
+          "busy_percent": 0.66472997669011
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 62,
+          "busy_percent": 0.0029560506781514005
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 61,
+      "time_ms": 128718,
+      "elapsed_us": 2121283,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61901,
+          "busy_percent": 2.918092494023664
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 809219,
+          "busy_percent": 38.147621038777004
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 297892,
+          "busy_percent": 14.043010762826082
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 589352,
+          "busy_percent": 27.78280880014595
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28764,
+          "busy_percent": 1.35597183402686
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12667,
+          "busy_percent": 0.5971386184681629
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64930,
+          "busy_percent": 3.0608834370520106
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12918,
+          "busy_percent": 0.6089710802377618
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16695,
+          "busy_percent": 0.7870237021651519
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12858,
+          "busy_percent": 0.6061426033207262
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 61,
+          "busy_percent": 0.0028756181989861795
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 62,
+      "time_ms": 130819,
+      "elapsed_us": 2100594,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 58586,
+          "busy_percent": 2.789020629402921
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 792029,
+          "busy_percent": 37.7050015376603
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 290355,
+          "busy_percent": 13.822518773261278
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 590147,
+          "busy_percent": 28.09429142423524
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 25719,
+          "busy_percent": 1.2243679644900443
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12183,
+          "busy_percent": 0.5799788059948757
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63684,
+          "busy_percent": 3.0317138866434923
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10583,
+          "busy_percent": 0.5038098747306714
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 15301,
+          "busy_percent": 0.7284130107959939
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13968,
+          "busy_percent": 0.6649547699365037
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 76,
+          "busy_percent": 0.003618024235049705
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 63,
+      "time_ms": 132929,
+      "elapsed_us": 2110618,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61716,
+          "busy_percent": 2.9240724754550564
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 805929,
+          "busy_percent": 38.18450330661446
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 293701,
+          "busy_percent": 13.915402976758466
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 588046,
+          "busy_percent": 27.861318343726815
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28333,
+          "busy_percent": 1.3424030307710821
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12646,
+          "busy_percent": 0.599161004028204
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 66334,
+          "busy_percent": 3.1428709505936174
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12323,
+          "busy_percent": 0.5838574294353597
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16829,
+          "busy_percent": 0.7973494019287242
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12886,
+          "busy_percent": 0.6105320811250544
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 62,
+          "busy_percent": 0.0029375282500196625
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 64,
+      "time_ms": 135049,
+      "elapsed_us": 2119305,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63886,
+          "busy_percent": 3.014478803192556
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 809315,
+          "busy_percent": 38.18775494796643
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 296183,
+          "busy_percent": 13.97547780994241
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 585033,
+          "busy_percent": 27.60494596105799
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 31210,
+          "busy_percent": 1.4726525912976187
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12345,
+          "busy_percent": 0.5825022825879239
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64844,
+          "busy_percent": 3.059682301509221
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 14195,
+          "busy_percent": 0.6697950507359725
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17953,
+          "busy_percent": 0.847117333276711
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12434,
+          "busy_percent": 0.5867017725150462
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 60,
+          "busy_percent": 0.002831116804801574
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 65,
+      "time_ms": 137167,
+      "elapsed_us": 2118273,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 59760,
+          "busy_percent": 2.8211661103172254
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 804894,
+          "busy_percent": 37.9976518607375
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 292752,
+          "busy_percent": 13.820314945240769
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 594879,
+          "busy_percent": 28.08320740527779
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 27605,
+          "busy_percent": 1.303184244901389
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12542,
+          "busy_percent": 0.5920861003279558
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64716,
+          "busy_percent": 3.0551302877391158
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11421,
+          "busy_percent": 0.5391656316253854
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16824,
+          "busy_percent": 0.7942319049527611
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13888,
+          "busy_percent": 0.6556284293856364
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 60,
+          "busy_percent": 0.0028324960946960096
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 66,
+      "time_ms": 139258,
+      "elapsed_us": 2090559,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61050,
+          "busy_percent": 2.9202715637300836
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 795423,
+          "busy_percent": 38.04834018078418
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 291987,
+          "busy_percent": 13.966934202765863
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 582439,
+          "busy_percent": 27.860443068098053
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 28200,
+          "busy_percent": 1.3489215085534538
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12276,
+          "busy_percent": 0.5872113630851844
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63372,
+          "busy_percent": 3.0313423347535275
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 11639,
+          "busy_percent": 0.5567410439026117
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16718,
+          "busy_percent": 0.7996904177303774
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13220,
+          "busy_percent": 0.6323667497544915
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 78,
+          "busy_percent": 0.003731059491743596
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 67,
+      "time_ms": 141368,
+      "elapsed_us": 2110130,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63980,
+          "busy_percent": 3.032040679958107
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 805941,
+          "busy_percent": 38.19390274532849
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 295035,
+          "busy_percent": 13.981839981422945
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 582093,
+          "busy_percent": 27.585646381976467
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 30471,
+          "busy_percent": 1.444034253813746
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12634,
+          "busy_percent": 0.5987308838791923
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 64703,
+          "busy_percent": 3.0663039717932072
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 14792,
+          "busy_percent": 0.7009994644879699
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17039,
+          "busy_percent": 0.8074857947140698
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 12316,
+          "busy_percent": 0.5836607223251647
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 76,
+          "busy_percent": 0.00360167383052229
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 68,
+      "time_ms": 143440,
+      "elapsed_us": 2072742,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 63109,
+          "busy_percent": 3.044710822668716
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 791120,
+          "busy_percent": 38.167798983182664
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 291406,
+          "busy_percent": 14.05896151088751
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 569038,
+          "busy_percent": 27.45339265571885
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 30914,
+          "busy_percent": 1.491454315105305
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 12112,
+          "busy_percent": 0.5843467252557241
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 61075,
+          "busy_percent": 2.9465799409670863
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 14535,
+          "busy_percent": 0.7012450174696128
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 17240,
+          "busy_percent": 0.8317484761731079
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 11995,
+          "busy_percent": 0.5787020285206745
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 65,
+          "busy_percent": 0.0031359426305830633
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    },
+    {
+      "owner": 3,
+      "sequence": 69,
+      "time_ms": 145557,
+      "elapsed_us": 2116539,
+      "tasks": [
+        {
+          "id": 0,
+          "name": "safety",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 59139,
+          "busy_percent": 2.7941370322020997
+        },
+        {
+          "id": 1,
+          "name": "runtime",
+          "state": "valid",
+          "core": 1,
+          "cpu_us": 795293,
+          "busy_percent": 37.57516398233153
+        },
+        {
+          "id": 2,
+          "name": "comm",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 291630,
+          "busy_percent": 13.778626332895355
+        },
+        {
+          "id": 3,
+          "name": "can_app",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 586235,
+          "busy_percent": 27.697812324743367
+        },
+        {
+          "id": 4,
+          "name": "system",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 27287,
+          "busy_percent": 1.2892273659970357
+        },
+        {
+          "id": 5,
+          "name": "usb",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 13068,
+          "busy_percent": 0.6174230666196087
+        },
+        {
+          "id": 6,
+          "name": "can_hal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 65401,
+          "busy_percent": 3.0899973966933754
+        },
+        {
+          "id": 7,
+          "name": "i2c_internal",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 10065,
+          "busy_percent": 0.4755404932297491
+        },
+        {
+          "id": 8,
+          "name": "led",
+          "state": "valid",
+          "core": 0,
+          "cpu_us": 16591,
+          "busy_percent": 0.7838740509860673
+        },
+        {
+          "id": 9,
+          "name": "esp_timer",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 13848,
+          "busy_percent": 0.6542756830845073
+        },
+        {
+          "id": 10,
+          "name": "timer_service",
+          "state": "valid",
+          "core": null,
+          "cpu_us": 62,
+          "busy_percent": 0.0029293105395175804
+        },
+        {
+          "id": 11,
+          "name": "fw_finalize",
+          "state": "absent",
+          "core": null,
+          "cpu_us": null,
+          "busy_percent": null
+        }
+      ]
+    }
+  ]
+}

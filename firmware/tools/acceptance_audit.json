@@ -20169,6 +20169,7 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "CLOCK-PEER-DIRTY scartato: Core0−0,95punti e media−0,32 sotto il filtro; RXOFF3c601cb1 ripristinato e confermato, tre filefunzionali revertiti. UltimaCPUaggregata qualificata della variante mantenuta45,97%; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md).",
     "RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).",
     "SondaCAN R3 qualificata nel confronto stessaimmagine/boot93: attiva−ferma−0,0511/−0,0031punti,48B ON/0B OFF e tabellalog originale ripristinata. Tempi trascorsi, non CPU pura. [Rapporto](../../tools/CORE0_PHASE_BOARD_2026-12-19.md). Nuovo riferimento diagnosticoattivo55,8984/38,1264%; nessuna ottimizzazione funzionale o criterio originale chiuso.",
     "SondaCAN R2 respinta: Core0 −2,09punti, Core1 +1,36 oltre il filtro;0aa ripristinato. [Rapporto](../../tools/CORE0_PHASE_R2_REJECTED_2026-12-19.md). R3 pianificata: confronto intrinseco nello stesso binario, senza qualificare retroattivamenteR1/R2. Nessun criterio originale chiuso.",
@@ -20201,5 +20202,13 @@
     "physical_full_qualification": false,
     "original_rows_changed": false,
     "full_ticket_complete": false
+  },
+  "clock_peer_dirty_followup_2026_12_19": {
+    "source_commit": "bcf0f1b",
+    "selected": false,
+    "restored_off_sha256": "3c601cb1612a48b77edf18e953649b01d5bd3a5c08d1f51f1cb4548a0c9f175d",
+    "restoration_confirmed": true,
+    "report": "tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md",
+    "original_rows_changed": false
   }
 }

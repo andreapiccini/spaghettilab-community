@@ -1,0 +1,3 @@
+# Script locali archiviati
+
+JSON con testo originale nel campo source, lunghezza eSHA256. Non eseguire dalla cartellaevidence: attendono i percorsiwork/SDK/porta/UID di questoMac e vanno adattati con riferimenti immutabili verificati. Il messaggioterminale generico “diagnostic remains ON” e lo scopegenerico del benchstate non descrivono il finale di questo fallimento: il controller ha ripristinato RXOFF3c601cb1 e i campi finali all_temporary_observers_off/restored_functional_rx_preserved sono veri. Conservare questa imprecisione del testo storico, non usarla come attestazione dello stato. Vedere report/comparison/bench-state per esito e limiti.

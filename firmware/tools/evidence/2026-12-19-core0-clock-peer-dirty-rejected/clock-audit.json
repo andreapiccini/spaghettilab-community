@@ -1,0 +1,90 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1445744,
+    "sha256": "0d0795fda2de80148d48da05d39368c5f7d5337cd236f819bd58db0a773a937c",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1445824,
+    "sha256": "4041edd3ea5da566cbfb00bca097fd84bb62abb9a027bbc09a37b057eff9e253",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "clock_stack_deltas": {
+    "clock_state": 0,
+    "bit": 0,
+    "set": 0,
+    "witness_timeout": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU64": 0,
+    "spaghetti_ClockDomain_1_0_deserialize_": 0,
+    "spaghetti_ClockWitness_Request_1_0_deserialize_": 0,
+    "spaghetti_ClockWitness_Response_1_0_deserialize_": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_ClockDomain_1_0_serialize_": 0,
+    "spaghetti_ClockWitness_Response_1_0_serialize_": 0,
+    "uavcan_time_TimeSystem_0_1_serialize_": 0,
+    "uavcan_time_TAIInfo_0_1_serialize_": 0,
+    "uavcan_time_GetSynchronizationMasterInfo_Response_0_1_serialize_": 0,
+    "spaghetti_ClockWitness_Request_1_0_serialize_": 0,
+    "physical_owner": 0,
+    "announce_domain_locked": 0,
+    "fence_epoch_locked": 0,
+    "request_witness": 0,
+    "can_clock_network_init": 0,
+    "can_clock_network_peers_changed_locked": 32,
+    "can_clock_network_ready": 0,
+    "can_bridge_common_time": 0,
+    "can_clock_network_stamp": 0,
+    "can_clock_network_origin": 0,
+    "can_bridge_origin_time": 0,
+    "can_clock_network_receive": 0,
+    "can_clock_network_send_locked": 0,
+    "can_clock_network_accept_frame_locked": 0,
+    "can_clock_network_round": 0
+  },
+  "clock_round_stack": {
+    "before": 112,
+    "after": 112
+  },
+  "layout": {
+    "baseline": 176,
+    "candidate": 176
+  },
+  "identity_stack_deltas": {
+    "uavcan_node_Health_1_0_deserialize_": 0,
+    "uavcan_node_Mode_1_0_deserialize_": 0,
+    "uavcan_node_Version_1_0_deserialize_": 0,
+    "identity_backoff": 0,
+    "free_node": 0,
+    "nunavutCopyBits": 0,
+    "nunavutSetUxx": 0,
+    "uavcan_node_GetInfo_Response_1_0_serialize_": 0,
+    "info_reply": 0,
+    "uavcan_node_Health_1_0_serialize_": 0,
+    "uavcan_node_Mode_1_0_serialize_": 0,
+    "uavcan_node_Heartbeat_1_0_serialize_": 0,
+    "nunavutGetU32": 0,
+    "uavcan_node_Heartbeat_1_0_deserialize_": 0,
+    "nunavutGetU64": 0,
+    "uavcan_node_GetInfo_Response_1_0_deserialize_": 0,
+    "change_node_locked": 0,
+    "can_bridge_status": 0,
+    "can_identity_init": 0,
+    "can_identity_receive": 0,
+    "can_identity_round": 0,
+    "can_identity_comm_round": 0
+  }
+}

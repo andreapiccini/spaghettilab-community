@@ -70,8 +70,6 @@ uint64_t can_tunnel_guard_us(void);
 
 ErrorCode can_clock_network_init(void);
 void can_clock_network_round(void);
-/* Caller owns BridgeLock; validated peers timestamp has just changed. */
-void can_clock_network_peers_changed_locked(void);
 void can_clock_network_receive(const struct CanardRxTransfer *transfer);
 ErrorCode can_clock_network_send_locked(uint64_t deadline,struct CanardMutableFrame *frame);
 void can_purge_subject_locked(uint16_t subject);

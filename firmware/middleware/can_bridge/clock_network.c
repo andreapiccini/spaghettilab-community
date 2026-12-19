@@ -25,7 +25,7 @@ typedef struct {
     int64_t domain_phase;
     uint32_t queued_ticket,hal_ticket;
     uint8_t verified[16],known[16],query_node,query_tid;
-    uint8_t query_pending:1,domain_valid:1,announced:1,peers_dirty:1;
+    uint8_t query_pending:1,domain_valid:1,announced:1;
     uint8_t lower_owner,queued_tid,query_sequence,scan_node;
 } ClockNetwork;
 _Static_assert(sizeof(ClockNetwork)<=224,"clock binding state must remain bounded");
@@ -49,7 +49,7 @@ static void set(uint8_t *map,unsigned n){map[n/8]|=(uint8_t)(1u<<(n%8));}
 ErrorCode can_clock_network_init(void)
 {
     ClockNetwork *s;ErrorCode err=hal_big_alloc(sizeof *s,(void **)&s);if(err!=ERR_OK)return err;
-    memset(s,0,sizeof *s);s->peers_dirty=1;can_clock_init(&s->core,bridge.node);s->census_at=bridge.boot+CLOCK_BOOT_GUARD_US;
+    memset(s,0,sizeof *s);can_clock_init(&s->core,bridge.node);s->census_at=bridge.boot+CLOCK_BOOT_GUARD_US;
     bridge.clock_state=s;
     err=can_subscribe_locked(CanardTransferKindMessage,CAN_TIME_SYNC_SUBJECT,8,NULL);
     if(err==ERR_OK)err=can_subscribe_locked(CanardTransferKindMessage,CAN_CLOCK_DOMAIN_SUBJECT,9,NULL);
@@ -58,10 +58,6 @@ ErrorCode can_clock_network_init(void)
     if(err==ERR_OK)err=can_subscribe_locked(CanardTransferKindRequest,CAN_TIME_MASTER_INFO_SERVICE,1,NULL);
     return err;
 }
-/* Caller holds BridgeLock after the validated peer timestamp replacement.
- * Remember work, not a peer/proof: the original round owns the census. */
-void can_clock_network_peers_changed_locked(void)
-{ClockNetwork *s=clock_state();if(s)s->peers_dirty=1;}
 uint8_t can_clock_network_ready(void)
 {
     if(!bridge.lock)return 0;
@@ -296,7 +292,6 @@ void can_clock_network_round(void)
     uint8_t owner=physical_owner(),query_node=0,cancel_node=0;uint64_t challenge=0,now=hal_time_us();
     CanState bus;hal_can_state(&bus);hal_lock(bridge.lock);now=hal_time_us();ClockNetwork *s=clock_state();if(!s){hal_unlock(bridge.lock);return;}
     if(s->core.local!=bridge.node){
-        s->peers_dirty=1;
         (void)can_clock_publisher(&s->core,0);s->core.local=bridge.node;s->core.master_valid=s->core.pair_valid=s->core.good_valid=0;
         fence_epoch_locked(s,now);
         memset(s->verified,0,sizeof s->verified);s->known[bridge.node/8]&=(uint8_t)~(1u<<(bridge.node%8));s->lower_owner=0;s->census_at=now+CLOCK_BOOT_GUARD_US;
@@ -321,12 +316,9 @@ void can_clock_network_round(void)
         if(s->query_pending){cancel_node=s->query_node;s->query_pending=0;}
     }else if(s->core.mapped)(void)can_clock_publisher(&s->core,1);
     if(owner&&!bridge.probe_active&&now>=s->census_at&&now-bridge.boot>=CLOCK_BOOT_GUARD_US&&bus!=CAN_BUS_OFF){
-        if(now-s->census_at>=CLOCK_CENSUS_US){memset(s->verified,0,sizeof s->verified);s->lower_owner=0;s->census_at=now;s->peers_dirty=1;}
+        if(now-s->census_at>=CLOCK_CENSUS_US){memset(s->verified,0,sizeof s->verified);s->lower_owner=0;s->census_at=now;}
         uint8_t all=1;
-        if(s->peers_dirty){
         for(unsigned i=1;i<=125;i++)if(i!=bridge.node&&bridge.peers[i]&&now+1-bridge.peers[i]<CLOCK_PEER_LEASE_US)set(s->known,i);
-            s->peers_dirty=0;
-        }
         /* An observed but unanswered peer may retain an epoch. Losing its
          * Heartbeat must not turn a failed query into permission to reset time. */
         if(s->lower_owner&&!s->query_pending&&now>=s->next_query){
