@@ -1,6 +1,6 @@
 # DEC-CORE0-PENDING-LOCK-20261219 — proposta da approvare
 
-Stato: **NON APPROVATA, nessuna implementazione**. L’utente chiede di continuare l’ottimizzazione. La nuova variazione della durata di possesso del mutex richiede conferma esplicita secondo AGENTS.md; il generico invito a continuare non modifica quel vincolo. Firmware attuale diagnosticoON3f28a774, runtime72c0e9b, ultimo controllo boot_count68; nessun nuovo processoUSB o flash avviato.
+Stato: **APPROVATA; implementazione e prova rapida in corso**. Il19 dicembre2026 l’utente conferma «approvo» e autorizza i successivi tentativiCPU/RAM fino al suo intervento, mantenendo soltanto miglioramenti misurati. L’utente chiede di continuare l’ottimizzazione. La nuova variazione della durata di possesso del mutex richiede conferma esplicita secondo AGENTS.md; il generico invito a continuare non modifica quel vincolo. Firmware attuale diagnosticoON3f28a774, runtime72c0e9b, ultimo controllo boot_count68; nessun nuovo processoUSB o flash avviato.
 
 ## Problema e obiettivo
 

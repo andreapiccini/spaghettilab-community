@@ -72,3 +72,8 @@ Durante l’ottimizzazione usare confronti fisici di **60 secondi per versione**
 
 
 Per snellire ulteriormente la sessione CPU, riusare il riferimento a parità di scheda/configurazione/flag/carico; eseguire un solo caricamento del candidato e60s di misura. Mantenere la diagnosticaON soltanto nella sessione di banco e toglierla alla fine, senza doppio flash o readback completo per ogni tentativo. Nuovo riferimento e controlli più ampi quando cambia il banco o emergono anomalie; backup, reread e suite complete al checkpoint/consolidamento. I controlli di integrità/rollback dell’OTA non vengono saltati. Nessun consenso implicito a nuove modifiche architetturali.
+
+
+### Autorizzazione temporanea dell’utente durante la sessione autonoma
+
+Il19 dicembre2026 l’utente approva DEC-CORE0-PENDING-LOCK e dispone: «approvo anche le prossime modifiche in automatico ... finché non ti interrompo considera approvate le modifiche che pensi, una modifica entra solo se migliora il consumo». Per la sessione corrente questa istruzione esplicita sostituisce la richiesta di conferma preventiva per ogni nuovo pianoCPU/RAM. Resta necessario registrare prima perimetro/impatti/rischi, preservare funzioni, capacità, scadenze/protezioni e misurare una variante alla volta sulla scheda60s. Tenere solo benefici misurati con dati integri e controlli funzionali pertinenti; ripristinare i tentativi non migliorativi o regressivi. Non autorizza pubblicazioni di release, modifiche elettriche, eFuse/chiavi/erase o soppressione di protezioni. L’utente interromperà al ritorno: in quel momento cessare l’approvazione automatica e riprendere la verifica insieme. Non estendere questa delega a future sessioni dopo l’interruzione.

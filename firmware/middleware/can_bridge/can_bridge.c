@@ -300,11 +300,16 @@ ErrorCode can_bridge_round(void)
 {
  if(!bridge.lock)return HAL_INVALID_PARAM;
  can_clock_network_round();can_receive_round();can_signals_round();can_identity_round();
+ /* Scan under one acquisition, but never retain the lock across a callback:
+  * it may cancel/reuse later slots, which must be checked afresh in order. */
+ hal_lock(bridge.lock);
  for(unsigned i=0;i<CAN_REQUESTS;i++) {
-  CanPending expired={0};hal_lock(bridge.lock);
-  if(bridge.pending[i].used&&hal_time_us()>=bridge.pending[i].deadline){expired=bridge.pending[i];bridge.pending[i].used=0;}
-  hal_unlock(bridge.lock);if(expired.used)expired.handler(expired.node,NULL,0,expired.tid);
+  if(bridge.pending[i].used&&hal_time_us()>=bridge.pending[i].deadline){
+   CanPending expired=bridge.pending[i];bridge.pending[i].used=0;
+   hal_unlock(bridge.lock);expired.handler(expired.node,NULL,0,expired.tid);hal_lock(bridge.lock);
+  }
  }
+ hal_unlock(bridge.lock);
  uint64_t lost=0,failed=0;hal_lock(bridge.lock);
  lost=bridge.tx_evicted+bridge.tx_expired;bridge.tx_evicted=bridge.tx_expired=0;
  for(unsigned budget=0;budget<32;budget++)if(canardTxPoll(&bridge.tx,&bridge.instance,hal_time_us(),NULL,send_frame,&lost,&failed)<=0)break;
