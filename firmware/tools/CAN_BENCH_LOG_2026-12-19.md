@@ -75,3 +75,32 @@ Per ogni nuova riga registrare: data e operatore; ruolo e identità della scheda
 - [Ripristino del gateway](evidence/2026-12-19-can-diagnostic/first-gateway-restoration.json)
 - [Ripresa corrente](RESUME_2026-12-19.md) e [piano di collaudo generale](COLLAUDO_FUNZIONI.md)
 - [Datasheet SIT1051AQ V1.4](https://datasheet.lcsc.com/datasheet/pdf/49c4e3e83bf6124167bcd1cc80ff1757.pdf?productCode=C5382549), riferimento dei campi VCC/VIO già consultato nella revisione elettrica.
+
+## Osservazioni oscilloscopiche riferite successivamente dall’utente
+
+Queste sono descrizioni in chat, **non acquisizioni strumentali archiviate**. Modello, impostazioni, esatto punto per ogni traccia e riferimenti di massa non documentati completamente; non assegnare loro un verdetto di guasto già provato.
+
+| ID | Descrizione riferita | Interpretazione limitata |
+|---|---|---|
+| U01 | Su TXD di U2 impulsi occasionali verso il basso, circa40µs; RXD fisso3,3V | Attività sul puntoTX osservata; ricezione non dimostrata nella cattura |
+| U02 | Tracce triangolari senza massa della sonda; piatte con massa | Le forme senza riferimentoGND non sono evidenza attendibile del segnaleCAN |
+| U03 | Onde quadre su H/L con una scheda sola; nessuna attività visibile con due unite | Cambiamento osservato collegando la seconda; tensioni piatte, simultaneità conTX e impostazioni non registrate, causa aperta |
+| U04 | La seconda scheda, provata da sola, non mostra segnaliCAN; collegata una terza per confronto | Ipotesi utente di problema sulla seconda; **non ancora confermata** mediante sostituzione controllata |
+
+Nessun componente dichiarato guasto. Per il confronto sostitutivo distinguere le identità: A/prima=MAC`1c:29:04:c3:95:44`; B/seconda iniziale=MAC`1c:29:04:c2:15:24`; C/nuova terza=MAC`1c:29:04:c2:11:2c`. Non trasferire automaticamente alla nuova scheda le misure di tensione effettuate suB.
+
+## Scheda sostitutiva C — primo caricamento
+
+Su richiesta dell’utente programmata la nuova terza scheda C, MAC`1c:29:04:c2:11:2c`, UID`30962499064108`, ESP32-S3rev0.2 N4R2. Identità e sicurezza lette prima della scrittura; backupprivato4MiB salvato. Bootloader/tabella inizialmente vuoti; nessun firmware preesistente avviabile rilevato. Installati gli artefatti standard e la stessa immagine79ab della schedaA, con4verifiche di trasferimento riuscite, senza cancellazione integrale o scritturaeFuse/chiavi.
+
+ControlloUSB60,306s con30Status superato: Flow1.0.0, identitàC confermata, programmaEMPTY/Idle,16righe isolate, assenza matrice riconosciuta e archivioHAL_EMPTY. Inventario iniziale: soloC/nodo46. Questo **non prova ancora il CAN con un’altra scheda**. Richiesto di unireC adA, USB soltanto suC eB da parte, per il confronto sostitutivo. Le tensioni precedenti diB non sono misure diC; nessuna prova con oscilloscopio o aggiornamento della schedaB eseguiti dall’agente in questa fase.
+
+[Evidenze del primo caricamento e avvioC](evidence/2026-12-19-can-replacement/initial-programming.json). LetturaROM indipendente dell’immagine selezionata/journal non eseguita dopo il primo caricamento; non attribuire aC il readbackSDK delle altre schede.
+
+### Confronto della coppia C–A
+
+L’utente conferma«unite» dopo aver ricevuto l’istruzione di mettereC conA, lasciareB da parte e mantenere una solaUSB suC. Eseguita osservazione di circa60s con inventario ripetuto e sole richieste di lettura. Quattro inventari restituiscono soltantoC; Hello indirizzato all’UID noto diA restituisce COM_UNKNOWN_BOARD0x0B05. Nessun recordlog perso; archivioC rimastoHAL_EMPTY, programmaCEMPTY/Idle e righe isolate. [Dati e durata esatta](evidence/2026-12-19-can-replacement/pair-C-A-result.json).
+
+**La sostituzione diB conC non ha ripristinato la comunicazione.** Non attribuire quindi il guasto solo aB né dichiarareA oC funzionanti sulCAN perché iLED sono accesi o si osserva attività isolata. La prova non include i contatori diagnosticiCAN sulla nuovaC: non trasferirle automaticamente l’errorebit misurato prima suA. Non è stato applicato alcun cambio di pin, bitrate o indirizzo per tentativi.
+
+Prossimo confronto manuale richiesto: scollegareUSB, separare le schede e ricollegare soloC; osservareTXD(U2pin1) eRXD(U2pin4) nella stessa cattura con riferimentoGND e trigger sulla discesaTXD. Attendere il risultato dell’utente. Nessun nuovo caricamento necessario; suC resta il firmware completo79ab. L’assetto fisico dopo questa richiesta non è ancora riconfermato.
