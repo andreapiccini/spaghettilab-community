@@ -28,6 +28,9 @@
 #include "hal_system.h"
 #include "internal_bus.h"
 #include "scheduler.h"
+#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+#include "interpreter.h"
+#endif
 #include "debug_control.h"
 #include "can_bridge.h"
 #include "topology_discovery.h"
