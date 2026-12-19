@@ -302,10 +302,7 @@ void can_tunnel_comm_round(void)
         }
     }
     for(unsigned i=0;i<SLOTS;i++){
-        Slot work;hal_lock(tunnel->lock);
-        /* A FREE snapshot is ignored; avoid copying its664 unused bytes. */
-        if(tunnel->slots[i].state==FREE){hal_unlock(tunnel->lock);continue;}
-        work=tunnel->slots[i];hal_unlock(tunnel->lock);
+        Slot work;hal_lock(tunnel->lock);work=tunnel->slots[i];hal_unlock(tunnel->lock);if(work.state==FREE)continue;
         uint8_t valid=same_peer(work.uid,work.node,work.lifetime);
         if(work.state<=OUT_DONE){
             if(work.state==OUT_ASYNC&&master&&work.epoch==epoch&&valid){

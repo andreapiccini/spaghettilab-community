@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1445744,
+    "sha256": "0d0795fda2de80148d48da05d39368c5f7d5337cd236f819bd58db0a773a937c",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1445856,
+    "sha256": "ee4c3bc890f22aff77cc525c37504c4732122c666f5b501a54883b3f5f448f4f",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "unpack": 0,
+    "varint": 0,
+    "bounded_reply": 0,
+    "known_endpoint": 0,
+    "opened_peer": 0,
+    "envelope": 0,
+    "same_peer": 0,
+    "reject": 0,
+    "respond": 0,
+    "request_until": 0,
+    "request": 0,
+    "transmit": 0,
+    "reset_error": 0,
+    "reply": 0,
+    "peer_locked": 0,
+    "forward": 0,
+    "incoming": 0,
+    "reverse_reply": 0,
+    "release_slot": 0,
+    "can_tunnel_startup_reset": 0,
+    "can_tunnel_init": 0,
+    "can_tunnel_comm_round": 0
+  },
+  "tunnel_round_stack": {
+    "before": 1488,
+    "after": 1488
+  },
+  "sdk_config_byte_identical": true
+}

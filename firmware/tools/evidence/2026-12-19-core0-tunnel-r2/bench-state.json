@@ -1,0 +1,15 @@
+{
+  "screen_eligible": false,
+  "new_candidate_retained": false,
+  "scope": "Diagnostic candidate decision; final restored/retained image and observer flags explicitly recorded; no SDK readback or new baseline campaign",
+  "functional_change_selected": false,
+  "diagnostic_candidate_pending_off_qualification": false,
+  "restored_image_sha256": "3c601cb1612a48b77edf18e953649b01d5bd3a5c08d1f51f1cb4548a0c9f175d",
+  "restore_ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "restore_seconds": 112.60873204196105,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-tunnel-r2-2026-12-19/post_screen.py\", line 14, in <module>\n    events=[];c=Client(p,flow_pb2,notify=lambda m:events.append(MessageToDict(m,preserving_proto_field_name=True)));assert str(c.hello().unique_id)=='30962499065124';v['status']=c.status();rows=c.read_rows();assert v['status']['program_state']==0 and v['status']['board_mode']==1 and not v['status']['running'];assert all(x['mode']==0 and x['state']==0 and x['last_error']==0 for x in rows)\n                                                                                                                               ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n"
+}

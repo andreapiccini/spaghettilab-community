@@ -107,5 +107,20 @@
     "pending TUNNEL-R2 retest: no result yet; never count5312bytes as CPU percent"
   ],
   "last_off_aggregate_percent": 45.96774193548387,
-  "off_core_percent_not_measured": true
+  "off_core_percent_not_measured": true,
+  "tunnel_retest_on_not_selected": {
+    "core_busy_percent": [
+      50.83274969567043,
+      38.02636352781054
+    ],
+    "delta_vs_retained_rx_pp": [
+      -0.8269009306207167,
+      0.0228999468172546
+    ],
+    "off_test_pending_usb_recovery": true
+  },
+  "nominal_rejected_scenario_replacing_tunnel_r1_with_r2_percent": [
+    50.8131872668907,
+    37.67328327156954
+  ]
 }

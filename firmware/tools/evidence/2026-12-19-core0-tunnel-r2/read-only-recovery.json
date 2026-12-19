@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "scope": "Single fresh native USB read-only check after restore Hello timeout; no new OTA/SDK reset/erase/retry",
+  "prelude_bytes": 0,
+  "fault_lines": [],
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "events": []
+}
