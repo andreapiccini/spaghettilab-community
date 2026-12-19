@@ -1,0 +1,62 @@
+{
+  "completed": true,
+  "scope": "One approved OTA plus startup handshake, followed by same-handle60s physical screen; no separate60s qualification or SDK readback",
+  "image_sha256": "3c601cb1612a48b77edf18e953649b01d5bd3a5c08d1f51f1cb4548a0c9f175d",
+  "image_bytes": 1440448,
+  "readback_deferred": true,
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 60.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 101,
+  "firmware_begin_seconds": 12.44339095900068,
+  "last_chunk_sent": 2813,
+  "firmware_end_seconds": 7.293694833002519,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 116.94899858400458,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "screen_completed": true
+}

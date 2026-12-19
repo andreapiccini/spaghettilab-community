@@ -1,0 +1,291 @@
+{
+  "completed": true,
+  "scope": "Single fresh native USB read-only check after restore Hello timeout; no new OTA/SDK reset/erase/retry",
+  "prelude_bytes": 3633,
+  "fault_lines": [
+    "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"
+  ],
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count": 110,
+  "log_levels_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "startup_confirmation_observed": false,
+  "events": [
+    {
+      "request_id": 834185932,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 834185933,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 58.0
+      }
+    },
+    {
+      "request_id": 834185934,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": 834185935,
+      "read_setting": {
+        "key": 2,
+        "value": "bgAAAA=="
+      }
+    },
+    {
+      "request_id": 834185936,
+      "read_setting": {
+        "key": 48,
+        "value": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+      }
+    },
+    {
+      "log": {
+        "records": "RgAAAAHwALoAAAAAbgAAAFMBAAAC8Ba6AAAAAAEAAABUBAAACfAQuV8AAAABAAAAtRsAAAbwC7oAAAAAAAAAAA=="
+      }
+    },
+    {
+      "request_id": 834185937,
+      "pong": {
+        "time_us": "8123886"
+      }
+    },
+    {
+      "request_id": 834185938,
+      "pong": {
+        "time_us": "9135629"
+      }
+    },
+    {
+      "request_id": 834185939,
+      "pong": {
+        "time_us": "10140175"
+      }
+    }
+  ]
+}

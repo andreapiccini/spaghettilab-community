@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+GuardiaTunnel vuoto approvata e mantenuta dopo provaOFF: CPUaggregata45,97→44,74%, memoria/frame invariati, regressioniTunnel/Flow+threadssanitizzati passate. USBrecuperata, nuovaOTA37bc confermata; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md).
+
 CLOCK-PEER-DIRTY scartato: Core0−0,95punti e media−0,32 sotto il filtro; RXOFF3c601cb1 ripristinato e confermato, tre filefunzionali revertiti. UltimaCPUaggregata qualificata della variante mantenuta45,97%; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md).
 
 RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).
