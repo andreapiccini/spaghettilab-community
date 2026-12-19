@@ -1,0 +1,89 @@
+{
+  "completed": true,
+  "scope": "Focused CAN pending callback correctness checks after physical60s benefit; no performance simulation",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_can_clock_network",
+        "test_can_bridge",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.37545062496792525
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_clock_network|can_bridge)$"
+      ],
+      "exit": 0,
+      "seconds": 0.6779771670117043
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_can_clock_network",
+        "test_can_bridge",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.34791212499840185
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_clock_network|can_bridge)$"
+      ],
+      "exit": 0,
+      "seconds": 0.7032473339932039
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.2578118749661371
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^can_threads$"
+      ],
+      "exit": 0,
+      "seconds": 16.692850874969736
+    }
+  ]
+}

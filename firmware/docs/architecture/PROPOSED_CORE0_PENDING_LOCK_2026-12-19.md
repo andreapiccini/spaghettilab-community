@@ -1,6 +1,6 @@
 # DEC-CORE0-PENDING-LOCK-20261219 — proposta da approvare
 
-Stato: **APPROVATA; implementazione e prova rapida in corso**. Il19 dicembre2026 l’utente conferma «approvo» e autorizza i successivi tentativiCPU/RAM fino al suo intervento, mantenendo soltanto miglioramenti misurati. L’utente chiede di continuare l’ottimizzazione. La nuova variazione della durata di possesso del mutex richiede conferma esplicita secondo AGENTS.md; il generico invito a continuare non modifica quel vincolo. Firmware attuale diagnosticoON3f28a774, runtime72c0e9b, ultimo controllo boot_count68; nessun nuovo processoUSB o flash avviato.
+Stato: **APPROVATA; implementata, screening favorevole**. Il19 dicembre2026 l’utente conferma «approvo» e autorizza i successivi tentativiCPU/RAM fino al suo intervento, mantenendo soltanto miglioramenti misurati. L’utente chiede di continuare l’ottimizzazione. La nuova variazione della durata di possesso del mutex richiede conferma esplicita secondo AGENTS.md; il generico invito a continuare non modifica quel vincolo. Firmware attuale diagnosticoON3f28a774, runtime72c0e9b, ultimo controllo boot_count68; nessun nuovo processoUSB o flash avviato.
 
 ## Problema e obiettivo
 
@@ -37,3 +37,6 @@ Alternative: una maschera aggiornata persistentemente richiederebbe stato e coer
 5. Dopo beneficio, casi brevi normali/sanitizzati di timeout e callback rientrante,8slot pieni, cancellazione/riuso durante timeout, risposte tardive e RPC concorrente. Campagne complete e latenza/rete fisica al consolidamento. DiagnosticaON nella sessione eOFF alla fine; readback al checkpoint finale.
 
 Fonti da preservare: `reference/08_interno/interno_4_ponte_can.md`, `reference/07_dati/dati_3_protocollo_can.md`, `reference/11_implementazione/contesti_esecuzione.md`, header can_bridge/can_private e testcan_bridge. L’approvazione riguarda solo il raggruppamento di queste acquisizioni e lo screening, non altri mutex, nuove politiche o periodi.
+
+
+Esito: Core0 58,8423→56,9042%, Core1 37,2966→37,6691%, statica0B e stack96B invariato. Test di riuso/cancellazione e concorrenti passati. [Rapporto](../../tools/CORE0_PENDING_BOARD_2026-12-19.md).

@@ -1,0 +1,62 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443344,
+    "sha256": "3f28a7745fb368d45d502ff35e08b29008674f79aac93423de28ba885a49cee1",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443344,
+    "sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "allocate": 0,
+    "deallocate": 0,
+    "send_frame": 0,
+    "can_bridge_message_received_at": 0,
+    "can_push_locked": 0,
+    "can_next_tid_locked": 0,
+    "can_advance_tid_locked": 0,
+    "can_subscribe_locked": 0,
+    "can_bridge_subscribe": 0,
+    "can_bridge_subscribe_port": 0,
+    "can_bridge_unsubscribe_port": 0,
+    "can_bridge_serve_replay": 0,
+    "can_bridge_serve": 0,
+    "can_bridge_unsubscribe": 0,
+    "can_publish_until": 0,
+    "can_bridge_publish": 0,
+    "can_bridge_request_until": 0,
+    "can_bridge_request_tagged": 0,
+    "can_bridge_request": 0,
+    "can_bridge_cancel_request": 0,
+    "can_bridge_respond_tagged": 0,
+    "can_bridge_respond": 0,
+    "can_bridge_response_token": 0,
+    "can_bridge_abandon_response": 0,
+    "can_bridge_node_id": 0,
+    "can_bridge_startup_reset": 0,
+    "can_bridge_init": 0,
+    "can_bridge_on_frame": 0,
+    "can_bridge_round": 0,
+    "can_bridge_comm_round": 0,
+    "can_bridge_cancel_request_tagged": 0
+  },
+  "bridge_round_stack": {
+    "before": 96,
+    "after": 96
+  },
+  "sdk_config_byte_identical": true
+}

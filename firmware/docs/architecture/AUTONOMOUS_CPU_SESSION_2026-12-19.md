@@ -1,0 +1,9 @@
+# Sessione CPU autonoma temporaneamente autorizzata —19 dicembre2026
+
+L’utente approva DEC-CORE0-PENDING-LOCK e dispone «approvo anche le prossime modifiche in automatico ... finché non ti interrompo considera approvate le modifiche che pensi, una modifica entra solo se migliora il consumo». È un’istruzione esplicita della sessione, prevalente sulla richiesta preventiva di conferma in AGENTS.md. Cessa all’intervento dell’utente, che al ritorno riprenderà le verifiche insieme. Non è un’autorizzazione permanente per futuri agenti/sessioni.
+
+Registrare prima di ogni tentativo perimetro/impatti/rischi e controlli. Una sola variante per volta, banco fisico60s con riferimento riusato a parità di scheda/config/flag/carico; dati integri, confronto anche Core1/RAM/errori. Manteniamo il filtro già adottato: Core0 migliora oltre1punto, Core1 non peggiora oltre1punto, statica senza crescita e nessuna nuova anomalia. Benefici piccoli/dubbi richiedono riconferma, non promozione arbitraria. Se non passa, ripristinare il riferimento e conservare il fallimento. Controlli funzionali mirati dopo il beneficio; consolidamento completo distinto.
+
+Preservare funzioni, capacità, scadenze/protezioni e interfacce. Preferire eliminazione di lavoro ripetuto e algoritmi equivalenti; niente rimozione di servizi, riduzione di prestazioni o CPU spostata semplicemente sull’altro core. Nessuna modifica elettrica, eFuse/chiavi/erase o release autorizzata da questa delega. La diagnostica può restareON nella sessione e vaOFF alla fine. Snapshot/readback completi al checkpoint, non a ogni tentativo; guardieOTA esistenti sempre attive. Nessun flash alla cieca dopo timeout.
+
+Riferimento all’inizio della sessione: B/UID30962499065124, ON3f28a774, runtime72c0e9b, Core0 58,8423% eCore1 37,2966%, boot_count68 stabile. Seguire sempre l’ultimo stato di RESUME: questi valori iniziali non identificano il firmware attivo dopo altri tentativi.

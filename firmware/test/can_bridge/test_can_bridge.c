@@ -156,6 +156,31 @@ static void test_request_reply_timeout_and_callback_can_publish(void)
  TEST_ASSERT_EQUAL(ERR_OK,can_bridge_request(remote,201,2,data,3,100,callback));sim_advance_us(100000);can_bridge_round();TEST_ASSERT_EQUAL(2,calls);TEST_ASSERT_EQUAL(0,received_len);
  inject(service_id(remote,node,201,0),data,3,(tid+1)&31,0);TEST_ASSERT_EQUAL(2,calls);
 }
+static uint8_t timeout_scan_nodes[8];
+static void timeout_scan_reentrant(uint8_t source,const uint8_t *data,uint16_t size,uint8_t tid)
+{
+ (void)tid;TEST_ASSERT_EQUAL(timeout_scan_nodes[0],source);TEST_ASSERT_NULL(data);TEST_ASSERT_EQUAL(0,size);calls++;
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_cancel_request(timeout_scan_nodes[1],301));
+ /* Fill the just-freed slot, then reuse the cancelled later slot. Neither
+  * new request may inherit the old timeout or be called under BridgeLock. */
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_request(timeout_scan_nodes[0],320,2,NULL,0,100,callback));
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_request(timeout_scan_nodes[1],321,2,NULL,0,100,callback));
+}
+static void test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_reuse(void)
+{
+ for(unsigned i=0;i<8;i++) {
+  timeout_scan_nodes[i]=(uint8_t)(1+(node+i)%125);
+  TEST_ASSERT_EQUAL(ERR_OK,can_bridge_request(timeout_scan_nodes[i],(uint16_t)(300+i),2,NULL,0,100,
+      i==0?timeout_scan_reentrant:callback));
+ }
+ sim_advance_us(100000);TEST_ASSERT_EQUAL(ERR_OK,can_bridge_round());
+ TEST_ASSERT_EQUAL(7,calls); /* Cancelled old slot is not delivered as a timeout. */
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_cancel_request(timeout_scan_nodes[0],320));
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_cancel_request(timeout_scan_nodes[1],321));
+ TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID,can_bridge_cancel_request(timeout_scan_nodes[1],301));
+ inject(service_id(timeout_scan_nodes[1],node,301,0),NULL,0,0,0);
+ TEST_ASSERT_EQUAL(7,calls);
+}
 static void test_full_hal_queue_retries_without_dropping_queued_transfer(void)
 {
  drain();uint8_t data[]={1,2,3};unsigned filled=0;while(hal_can_send(1,data,3)==ERR_OK)filled++;
@@ -604,7 +629,7 @@ static void test_message_callback_timestamp_is_first_hal_frame_and_not_available
 }
 int main(void)
 {
- UNITY_BEGIN();RUN_TEST(test_signal_loss_report_survives_empty_queue_after_throttle);RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
+ UNITY_BEGIN();RUN_TEST(test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_reuse);RUN_TEST(test_signal_loss_report_survives_empty_queue_after_throttle);RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
  RUN_TEST(test_three_second_presence_loss_notifies_without_new_sample_or_watch_action);RUN_TEST(test_received_event_keeps_bytes_and_origin_wrap_without_echo);
  RUN_TEST(test_source_rebinding_and_forget_preserve_monitor_and_reject_old_fences);RUN_TEST(test_program_change_keeps_new_binding_installed_before_can_round);
  RUN_TEST(test_partial_transfer_before_relisten_cannot_finish_in_new_lifetime);
