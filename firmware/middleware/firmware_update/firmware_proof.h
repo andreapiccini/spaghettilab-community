@@ -23,6 +23,9 @@ ErrorCode firmware_proof_save(const FirmwareWriter *writer);
 ErrorCode firmware_proof_encode(const FirmwareWriter *writer,uint8_t record[FW_PROOF_RECORD_BYTES]);
 /** At most 4096 bytes read per call. Call from Comm, outside CAN callback. */
 ErrorCode firmware_proof_round(FirmwareProof *proof,uint8_t healthy);
+/** Progressive work only, never a validity/acceptance predicate. Query still
+ * checks current boot metadata independently, including after READY. */
+uint8_t firmware_proof_needs_round(const FirmwareProof *proof);
 /** ERR_OK only after successful full readback. HAL_BUSY means no proof yet.
  * Output is the standard vendor-command payload: size LE32 + full SHA-256. */
 ErrorCode firmware_proof_query(const FirmwareProof *proof,const FirmwareManifest *image,uint8_t output[36]);

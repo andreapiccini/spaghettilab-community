@@ -35,6 +35,8 @@ ErrorCode firmware_proof_init(FirmwareProof *p)
     p->size=get32(record+8);if(!p->size||p->size>FIRMWARE_SLOT_BYTES){p->size=0;return ERR_OK;}
     p->slot=record[4];memcpy(p->expected,record+12,32);p->state=PROOF_WAIT;return ERR_OK;
 }
+uint8_t firmware_proof_needs_round(const FirmwareProof *p)
+{return p&&(p->state==PROOF_WAIT||p->state==PROOF_HASH);}
 ErrorCode firmware_proof_round(FirmwareProof *p,uint8_t healthy)
 {
     if(!p)return HAL_INVALID_PARAM;

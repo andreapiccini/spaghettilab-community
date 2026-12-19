@@ -113,7 +113,8 @@ void firmware_target_failed(ErrorCode error)
 void firmware_target_round(uint8_t healthy)
 {
     if(!lock)return;
-    (void)firmware_proof_round(&target->proof,healthy);
+    if(firmware_proof_needs_round(&target->proof))
+        (void)firmware_proof_round(&target->proof,healthy);
     FirmwareManifest image;CanManagementPeer peer;uint32_t token=0;uint16_t code=0;uint8_t node=0,tid=0;
     hal_lock(lock);
     if(target->command.used) {

@@ -1,0 +1,19 @@
+# DEC-COMM-PROOF-WORK-20261219 — interventoComm nella sequenzaapprovata
+
+Dopo qualificasonda103db947 nello stesso binario/boot: costo attiva−ferma +0,02534puntiCore0/−0,02065Core1;32livelli ripristinati e nessun altroINFOSettings attivo. Blocchiprogram/mode/firmware787,89µs eCANcomm755,04µs elapsed medi campionati, incluse preemption/IRQ. Non sono quoteCPU pure. Riferimento funzionale candidato: sondaattivaCore0 52,7139756/Core1 37,9688619%, Comm14,7120%; stessaB/USB/nopeer/EMPTY/240MHz/CPU+RX_COMPARE+COMM_PROFILE ON/CAN_PROFILE OFF e livelli32INFO. +1,8812puntiCore0 rispettoee4 è differenza fra binari/gate/layout comuni, non costo incrementale della sonda o nuovo guadagno funzionale.
+
+## Comportamento e equivalenza
+
+firmware_target_round inComm chiama sempre firmware_proof_round. Se la prova è READY oFAILED, questa legge bootmetadata (HAL→SDK→otadataflash, dueesp_ota_get_state_partition) e poi ritorna senza modificare alcuno stato; il chiamante ne scarta ilrisultato. PROOF_ABSENT ritorna subito senza leggereflash. PROOF_WAIT/HASH svolgono invece lavoro incrementale e devono continuare con gli stessi check/tempi.
+
+Aggiungere **solo un helperprivato al moduloFirmwareUpdate** `firmware_proof_needs_round(const FirmwareProof*)` che indica WAIT/HASH, false perABSENT/READY/FAILED/null. Il solo chiamantefirmware_target_round lo usa per decidere se richiamare la manutenzioneprogressiva. Nessun campo/cache nuovo, nessun accessoSDK sopraHAL. **Non modificare firmware_proof_round, firmware_proof_query, encode/save/init, SHA256 o il contenuto della prova.** Query continua a leggere bootmetadata fresco e rifiuta slot/trial nonvalidi; valore di ritorno pubblico di round resta originale anche negli stati terminali se chiamato esplicitamente.
+
+Equivalenza osservabile: negli stati terminali i rami omessi dal chiamante non cambiano p/state/hash o eventi/callback e il return viene già ignorato. Una successiva queryesegue identico controllo fresco: non usare il nuovo helper come segno di validità/accettazione. In WAIT/HASH l’helpertrue conserva richiami e budget4096B/giro, salute/avvio/matchingrunning slot/trial e controlloSHAcompleto. Stato èComm-owned e init è primadeicontesti. Nessuna macchina a stati, prova crittografica, capacità, deadline, conferma/rollback/protezione o contrattoFlow modificati. Si evita solo polling scartato dopo il lavoro concluso.
+
+Risorse: zero allocazioni/static/sizeof nuovi, nessun nuovo task/coda o lock; nuovohelper<=32B, frameesistenti<=+32B, stackallocati invariati. Filefirmware_proof.h privato/firmware_proof.c helper/firmware_target.c guardia. NessunDMA, cambiSDK o ottimizzazioneSHA. Effettoatteso condizionale: solo dopo una provaFWpersistente e terminale; factorysenza record giàaveva ritornoABSENT veloce.
+
+## Collaudo e criterio
+
+Audit config240/immagine/IRAM/static/frame prima di unaOTA e60s fisici con la sondaCommattiva, riferimento sopra riusato. Criterio: Core0 oltre1punto migliore, media dei duecore almeno0,5punti migliore, Core1<=50%, RAMinvariata e nessun nuovo reset/errorePower/perdita/archivio; classificaelapsed soloindizio. Fallimento: ripristinareOFF37bc conOTA/confermaavvio, revert solohelper/guardia e conservareesito. Nessun flashcieco dopo timeout.
+
+Dopo beneficio: firmware_proof/firmware_target/firmware_update normali eASanUBSan; nuovo caso legge una provaREADY, ferma la manutenzione, cambia boot/slot simulato e verifica che query rifiuti ancora la prova inmemoria e non tocchioutput; casi salute/trial/hashcorrotto/budget/recordinvalidi invariati. Regessioni di correttezza, non simulazioniCPU. Integrare can_tunnel/Flow e threadsnativi pertinenti alla consegnaOTA. Poi conferma realeOFF contro37bc/44,7419%aggregato prima della selezione definitiva; OTA fisica stessa conserva startup/conferma e provaRAM. ReteCANremota/qualifica integrale/nuovaCI restanoaperte. TerminatoComm, passare aldriverCAN come richiesto, non fermarsi per una nuova approvazione giàdelegata.
