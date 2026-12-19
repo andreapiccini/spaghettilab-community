@@ -227,27 +227,92 @@ static void round_runtime(void)
 
 /* Backlog: CTX-01. comm: flow_channel, message_codec, settings,
  * program_manager reception, firmware_update, mode_manager. */
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+/* Only Comm writes this observer; never retains an application lock. */
+static struct {uint64_t last;uint32_t wall[7],rounds,samples,sequence;uint8_t enabled;} comm_timing;
+_Static_assert(sizeof comm_timing<=56,"bounded temporary Comm timing state");
+static uint8_t comm_timing_begin(uint64_t *at)
+{
+    uint8_t sample=(comm_timing.rounds++&15u)==0;
+    if(sample) {
+        LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_SETTINGS,&level)==ERR_OK&&level>=LOG_INFO;
+        if(enabled!=comm_timing.enabled) {
+            comm_timing.enabled=enabled;comm_timing.last=0;comm_timing.samples=0;
+            for(unsigned i=0;i<7;i++)comm_timing.wall[i]=0;
+            if(enabled)comm_timing.rounds=1;
+        }
+        sample=enabled;
+    }
+    if(sample){*at=hal_time_us();if(!comm_timing.last)comm_timing.last=*at;}
+    return sample;
+}
+static void comm_timing_mark(unsigned phase,uint64_t *at)
+{
+    uint64_t now=hal_time_us(),delta=now-*at;*at=now;
+    if(delta>UINT32_MAX-comm_timing.wall[phase])comm_timing.wall[phase]=UINT32_MAX;
+    else comm_timing.wall[phase]+=(uint32_t)delta;
+}
+static void comm_timing_report(uint64_t now)
+{
+    uint64_t span=now-comm_timing.last;if(span<2000000u)return;
+    uint8_t valid=span<=INT32_MAX&&comm_timing.rounds<=INT32_MAX&&comm_timing.samples<=INT32_MAX;
+    for(unsigned i=0;i<7;i++)if(comm_timing.wall[i]>INT32_MAX)valid=0;
+    comm_timing.sequence=(comm_timing.sequence+1u)&0x07ffffffu;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SETTINGS,LOG_MSG_COMM_PHASE_WINDOW,(int32_t)comm_timing.sequence,valid?(int32_t)span:0);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SETTINGS,LOG_MSG_COMM_PHASE_RATE,(int32_t)comm_timing.sequence,16);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SETTINGS,LOG_MSG_COMM_PHASE_COUNTS,valid?(int32_t)comm_timing.rounds:-1,valid?(int32_t)comm_timing.samples:-1);
+    for(unsigned i=0;i<7;i++) {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_SETTINGS,LOG_MSG_COMM_PHASE_WALL,(int32_t)(comm_timing.sequence*8u+i),valid?(int32_t)comm_timing.wall[i]:-1);
+        comm_timing.wall[i]=0;
+    }
+    comm_timing.last=now;comm_timing.rounds=comm_timing.samples=0;
+}
+#endif
 static void round_comm(void)
 {
     health_supervisor_heartbeat(PART_COMM);
     UsbEvent item;
-    if (hal_queue_receive(queue_comm, &item, WAIT_COMM_US) == ERR_OK)
-        (void)flow_channel_on_usb(&item);
+    ErrorCode received=hal_queue_receive(queue_comm, &item, WAIT_COMM_US);
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    uint64_t comm_at=0;uint8_t comm_sample=comm_timing_begin(&comm_at);
+#endif
+    if(received==ERR_OK)(void)flow_channel_on_usb(&item);
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(0,&comm_at);
+#endif
     (void)safety_supervisor_comm_round();
     (void)row_manager_comm_round();
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(1,&comm_at);
+#endif
     (void)program_manager_round();
     (void)mode_manager_round();
     (void)firmware_update_round();
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(2,&comm_at);
+#endif
     (void)can_bridge_comm_round();
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(3,&comm_at);
+#endif
     (void)topology_discovery_comm_round();
     BoardMode can_mode;
     if(mode_manager_current(&can_mode)==ERR_OK) {
         uint8_t cyphal_mode=can_mode==BOARD_MODE_BOOT?1:can_mode==BOARD_MODE_UPDATING?3:can_mode==BOARD_MODE_NORMAL?0:2;
         can_bridge_status(can_mode==BOARD_MODE_SAFE||can_mode==BOARD_MODE_RECOVERY?1:0,cyphal_mode,(uint16_t)topology_discovery_version());
     }
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(4,&comm_at);
+#endif
     (void)settings_comm_round();
     (void)settings_flow_round();
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample)comm_timing_mark(5,&comm_at);
+#endif
     (void)flow_channel_round(); /* COM-02..06: TX/link timeouts also when idle. */
+#if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
+    if(comm_sample){comm_timing_mark(6,&comm_at);++comm_timing.samples;comm_timing_report(comm_at);}
+#endif
 }
 
 /* Backlog: CTX-01. can: can_bridge, topology_discovery, power budget. */

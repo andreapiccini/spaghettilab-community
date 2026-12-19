@@ -30,6 +30,15 @@ if(SBB_DIAG_RX_COMPARE)
   add_compile_definitions(SBB_DIAG_RX_COMPARE=1)
 endif()
 
+# Temporary Comm subpath observer; all functions still execute normally.
+option(SBB_DIAG_COMM_PROFILE "Sample bounded Comm subpath elapsed times" OFF)
+if(SBB_DIAG_COMM_PROFILE AND NOT SBB_DIAG_CPU_PROFILE)
+  message(FATAL_ERROR "Comm profile requires the CPU observer")
+endif()
+if(SBB_DIAG_COMM_PROFILE)
+  add_compile_definitions(SBB_DIAG_COMM_PROFILE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

@@ -121,6 +121,10 @@ log_messages:
   - {id: 0xF080, name: can_phase_rate, args: [sequence_group, sampling_stride]}
   - {id: 0xF081, name: runtime_profile_rounds, args: [rounds, elapsed_us]}
   - {id: 0xF082, name: rx_compare_mode, args: [optimized, version]}
+  - {id: 0xF083, name: comm_phase_window, args: [sequence, elapsed_us]}
+  - {id: 0xF084, name: comm_phase_counts, args: [rounds, samples]}
+  - {id: 0xF085, name: comm_phase_wall, args: [sequence_phase, sampled_wall_us]}
+  - {id: 0xF086, name: comm_phase_rate, args: [sequence, sampling_stride]}
 
 # Units (u16 in topics). Only appended at the end (D64).
 units:
