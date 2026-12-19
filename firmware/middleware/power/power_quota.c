@@ -25,6 +25,8 @@ typedef struct {
 } QuotaPeer;
 typedef struct {
     HalLock *lock;HalQueue *wake;PowerQuotaObserver observer;
+    /* node!=0 membership, protected by quota.lock, including stale quotas. */
+    uint32_t peers_mask;
     QuotaPeer peers[QUOTA_PEERS];
     uint64_t uid,next_publish,last_denied;
     uint32_t changed;
@@ -49,11 +51,13 @@ static uint32_t remote_reserved(uint16_t *available,uint8_t *uncertain)
 {
     uint8_t has_master=local_master();uint64_t winner=quota->uid;
     *available=has_master?quota->available:DEFAULT_AVAILABLE_MA;
-    uint64_t now=hal_time_us();uint32_t total=0;*uncertain=0;
+    uint32_t total=0;*uncertain=0;
+    if(!quota->peers_mask)return 0;
+    uint64_t now=hal_time_us();
     for(unsigned i=0;i<QUOTA_PEERS;i++){
         QuotaPeer *peer=&quota->peers[i];if(!peer->node)continue;
         CanManagementPeer identity;
-        if(can_bridge_management_source(peer->node,&identity)!=ERR_OK||identity.lifetime!=peer->lifetime){memset(peer,0,sizeof *peer);continue;}
+        if(can_bridge_management_source(peer->node,&identity)!=ERR_OK||identity.lifetime!=peer->lifetime){memset(peer,0,sizeof *peer);quota->peers_mask&=~(UINT32_C(1)<<i);continue;}
         total+=peer->reserved;
         if(now<peer->seen||now-peer->seen>=QUOTA_LEASE_US){*uncertain=1;continue;}
         if(peer->available&&(!has_master||identity.unique_id<winner)){has_master=1;winner=identity.unique_id;*available=peer->available;}
@@ -167,7 +171,10 @@ static void receive_quota(uint8_t node,const uint8_t *data,uint16_t len,uint8_t 
         if(quota->peers[i].node==node){slot=(int)i;break;}
         if(!quota->peers[i].node&&slot<0)slot=(int)i;
     }
-    if(slot>=0)quota->peers[slot]=(QuotaPeer){.seen=received,.lifetime=identity.lifetime,.reserved=value.reserved_ma,.available=value.available_ma,.node=node};
+    if(slot>=0) {
+        quota->peers[slot]=(QuotaPeer){.seen=received,.lifetime=identity.lifetime,.reserved=value.reserved_ma,.available=value.available_ma,.node=node};
+        quota->peers_mask|=UINT32_C(1)<<slot;
+    }
     PowerQuotaObserver observer=quota->observer;
     hal_unlock(quota->lock);
     if(slot>=0&&observer)observer(identity.unique_id,value.reserved_ma);
