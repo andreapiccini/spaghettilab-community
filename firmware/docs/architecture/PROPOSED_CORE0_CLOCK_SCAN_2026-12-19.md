@@ -1,6 +1,6 @@
 # DEC-CORE0-CLOCK-SCAN-20261219 — proposta da approvare
 
-Stato: **NON APPROVATA, nessuna implementazione**. L’utente autorizza di proseguire l’analisi e chiede prima un obiettivo di occupazione Core 0. Le regole AGENTS.md richiedono un piano e conferma prima di interventi potenzialmente incidenti sul protocollo temporale. Non usare il generico «procedi» come consenso a questa nuova proposta.
+Stato: **APPROVATA; implementazione e screening rapido in corso**. Il19 dicembre2026 l’utente risponde «si» alla richiesta esplicita di approvare questa prova. L’utente autorizza di proseguire l’analisi e chiede prima un obiettivo di occupazione Core 0. Le regole AGENTS.md richiedono un piano e conferma prima di interventi potenzialmente incidenti sul protocollo temporale. L’approvazione riguarda solo il perimetro descritto sotto.
 
 ## Obiettivo operativo proposto, distinto dai requisiti
 

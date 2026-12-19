@@ -327,9 +327,13 @@ void can_clock_network_round(void)
         /* A silent lower address must not starve a mapped surviving peer at
          * another address. Silence blocks epoch creation, not other queries. */
         unsigned start=s->scan_node?s->scan_node:1;
-        for(unsigned offset=0;offset<125;offset++){
-            unsigned i=1+(start-1+offset)%125;
-            if(bit(s->known,i)&&!bit(s->verified,i)){all=0;if(!query_node)query_node=(uint8_t)i;}
+        /* Equal maps cannot contain an unverified known peer. Preserve the
+         * original circular search for every difference, under the same lock. */
+        if(memcmp(s->known,s->verified,sizeof s->known)!=0){
+            for(unsigned offset=0;offset<125;offset++){
+                unsigned i=1+(start-1+offset)%125;
+                if(bit(s->known,i)&&!bit(s->verified,i)){all=0;if(!query_node)query_node=(uint8_t)i;}
+            }
         }
         if(!s->core.mapped&&all&&!s->query_pending&&!s->lower_owner){
             if(can_clock_establish_epoch(&s->core,now,now)==ERR_OK)(void)can_clock_publisher(&s->core,1);
