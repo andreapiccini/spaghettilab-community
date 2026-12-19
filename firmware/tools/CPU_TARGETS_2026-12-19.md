@@ -16,3 +16,7 @@ Il requisito originaleCPU<5% resta aperto e distinto dall’obiettivo operativo5
 ## Esito del giro Core1
 
 Nessuna nuova variante Core1 mantenuta. FlowEpoch: Core1−0,0883punti; RegistryIdle:37,0953→36,2317% (−0,8636punti), entrambi sotto i filtri fissati prima della prova. Non sottrarre questi valori dalla tabella iniziale: sono esperimenti scartati e riferimenti diagnostici diversi. [Rapporto Registry e giri/s](CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md). I valori di riferimento e gli obiettivi iniziali sopra restano validi nel loro assetto; non esiste una nuova misura OFF separata percore.
+
+## Esperimento sulla cadenza del ciclo
+
+R4, stesso binario/boot60s+60s: Core0 46,0690→43,6781%, Core1 37,3032→27,3595%, giri505,01→334,84/s passando da1a2ms di attesa senza programma. È un beneficio dimostrato **solo nel banco**, ancora da integrare con guardie complete sui servizi e sulle scadenze: non sostituisce la tabella delle modifiche mantenute e non misura il prodotto OFF. [Rapporto](CORE1_IDLE_WAIT_BOARD_2026-12-19.md).

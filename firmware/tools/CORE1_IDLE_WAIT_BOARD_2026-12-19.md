@@ -1,3 +1,22 @@
+# Esito corrente R4 — confronto fisico riuscito
+
+Scheda B, boot153, stesso binarioONf6e1ab70/sourcefb240d3,60s per modalità. Caricamento83,64s e conferma avvio osservata. Nessun programma, peer o carico,240MHz; nessuna modifica Registry/Flow riapplicata.
+
+| Misura | Attesa1ms | Attesa2ms | Differenza |
+|---|---:|---:|---:|
+| Core0 occupato |46,0690%|43,6781%|−2,3909punti|
+| Core1 occupato |37,3032%|27,3595%|−9,9437punti|
+| Media core |41,6861%|35,5188%|−6,1673punti|
+| Giri Runtime/s campionati |505,01|334,84|−33,70%|
+| Attesa richiesta media |1000µs|2000µs|+1000µs|
+| Tempo lordo fase coda |1253,73µs|2178,77µs|include attese/IRQ|
+
+Filtro consumo superato. TestimoniF08F29/25finestre, tutte le19200attese contate del ramo esteso effettivamente estese; richieste medie2000µs confermate. Nel ramo originale29586timeout e110wake (99,6296% timeout); esteso19092timeout e108wake (99,4375%). Finestra iniziale esclusa; coperture dei due insiemi diverse, non confrontare direttamente i totali come frequenze. Nessun timer/completamento owner/untagged nelle finestre; wake generici, origine specifica non attribuita. Conteggi per tutti i giri, non estrapolazioni1/16.32livelli ripristinati e0altriINFOBus soppressi, stesso boot, nessun errore nel segmento,16righe isolate eIdle.
+
+**Risultato di banco, non ancora modifica produttiva**: il guard diagnostico controlla assenza di protothread, non tutti i lavori manuali/di manutenzione. Occorre un predicato completo di inattività e risvegli/deadline verificati prima dell'adozione. Nessuna garanzia con applicativo/rete attiva o sulla latenza di comando dedotta dal banco vuoto. Il minor costo per giro resta una direzione utile da combinare successivamente con la cadenza, non una variante Registry già adottata. Prodotto ordinario OFF2716 ripristinato con OTA73,52s e conferma avvio osservata, Idle/16righe isolate e diagnostica OFF. Owner6 chiuso regolarmente e porta USB libera. Nessun nuovo benchmark OFF/readbackSDK/slotseq: il59% letto subito dopo avvio non è una media stabilizzata.
+
+[Evidenze confrontoR4](evidence/2026-12-19-core1-idle-wait-r4-board/comparison.json). Build/config/IRAM/checksum e audit RAM/stack superati:48byte solo diagnostica,0prodotto, frame esistenti invariati, codice OFF identico. Nessuna regressione host usata come evidenza di consumo CPU. Nessun criterio originale chiuso. I tentativi precedenti qui sotto sono cronologia, non stato corrente.
+
 # Core 1: attese e cause dei risvegli
 
 Banco B/UID30962499065124, USB singola, nessun programma/peer/carico,240MHz. [Piano diagnostico](../docs/architecture/AUTO_CORE1_IDLE_WAIT_PROBE_2026-12-19.md). L’attesa blocca solo Runtime: il core può eseguire altri task o Idle. Ridurre lavoro per giro senza controllare la frequenza dei giri non garantisce riduzione dell’occupazione totale.

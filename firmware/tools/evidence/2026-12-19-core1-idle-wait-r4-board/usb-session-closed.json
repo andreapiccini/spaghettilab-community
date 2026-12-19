@@ -1,0 +1,447 @@
+{
+  "completed": true,
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "actions": [
+    {
+      "command": 6,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-wait-r4-2026-12-19/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 59.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 7,
+      "action": "stop",
+      "completed": true
+    }
+  ],
+  "startup_samples": [
+    {
+      "seconds": 0.0802560830488801,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 0.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 1,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ]
+    },
+    {
+      "seconds": 0.617872292001266,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 0.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ]
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 0.0,
+    "slowest_turn_us": 0
+  },
+  "initial_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "initial_boot_count": 152,
+  "connected": true,
+  "last_pump_monotonic": 497730.2477785,
+  "port_closed": true
+}

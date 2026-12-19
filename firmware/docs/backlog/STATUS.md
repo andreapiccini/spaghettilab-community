@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+Aggiornamento Core1R4:60s+60s fisici stesso binario/boot153: Core0 46,0690→43,6781%, Core1 37,3032→27,3595%, giri505,01→334,84/s con attesa1000→2000µs effettiva. Filtro consumo passato, solo banco vuoto: nessuna attesa2ms produttiva selezionata senza audit pending/deadline. OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e porta libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_IDLE_WAIT_BOARD_2026-12-19.md). Nessun criterio originale chiuso.
+
 Aggiornamento Core1 attese19dicembre2026: conteggio fisico originale99,6228% timeout (29584) e112wake. Tentativo R3 non entra nei2ms per guard su stopped inizializzato0 anche senza programmi; validatore ferma la prova, nessun beneficio attestato. R4 corretto compilato/audit passato ma non caricato: USB read-only in timeout, recupero fisico richiesto. [Rapporto](../../tools/CORE1_IDLE_WAIT_BOARD_2026-12-19.md). Nessun criterio originale chiuso.
 
 Aggiornamento19dicembre2026: Core1 FlowEpoch e RegistryIdle scartati dopo confronti fisici60+60s nello stesso binario/boot. Registry Core0 46,2753→46,2444%, Core1 37,0953→36,2317%, giri501,20→772,34/s; beneficio sotto il filtro predefinito. Nessuna modifica Core1 selezionata, logiche ripristinate; ID F08D/F08E riservati. Timeout OTA conservato, successiva conferma avvio osservata. Prodotto OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e USB libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
