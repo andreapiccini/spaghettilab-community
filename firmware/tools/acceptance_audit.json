@@ -20139,5 +20139,12 @@
     "source_commit": "0714c64",
     "full_qualification": false,
     "original_rows_changed": false
+  },
+  "can_diag_followup_2026_12_19": {
+    "status_note": "Diagnostica CAN approvata e misurata fisicamente: banco2schede/unaUSB,0TXok/0RX, erroribit e nessun accesso remoto. Ripristino gateway79ab viaOTA verificato60s, archivio516 invariato. Causa aperta; non è qualificazione di rete o CPU sotto carico.",
+    "report": "tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md",
+    "schematic_review": "tools/CAN_SCHEMATIC_REVIEW_2026-12-19.md",
+    "full_qualification": false,
+    "original_rows_changed": false
   }
 }

@@ -51,8 +51,10 @@ ErrorCode hal_can_state(CanState *state);
 
 /** Temporary CAN observer. SDK-free, read-only, no controller initialization.
  * OFF/SIM return HAL_NOT_SUPPORTED; not ready returns HAL_BUSY. Errors leave
- * *snapshot unchanged. Five cumulative uint32 counters/masks wrap modulo2^32;
- * SDK error counters/state are instantaneous, not deltas. Samples of software
+ * *snapshot unchanged. Software counters wrap modulo2^32; error_flags is
+ * sticky until reboot. SDK bus_errors resets on enable AND recovery; do not
+ * treat it as a lifetime total. SDK TX/RX errors/state are instantaneous.
+ * Samples of software
  * counters and SDK status are adjacent, not one atomic bus-wide instant.
  * rx_valid counts valid extended data frames; rx_dropped includes absent/full
  * receiver. tx_ok/failed count terminal HAL results, including deadline/abort

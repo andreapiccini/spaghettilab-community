@@ -1,0 +1,13 @@
+{
+  "branch": "backbone-55x55",
+  "head": "9027140afcb304293ae7fe50d7bbc71e04798c93",
+  "working_tree_has_preexisting_hardware_changes": true,
+  "hardware_files_read_only_not_changed_or_published": true,
+  "sha256": {
+    "backbone.kicad_sch": "82b581f3d9612b4a3187b4587d10059098773d4424b6ee96245a5e16ad880ede",
+    "backbone.kicad_pcb": "61848d524318ba7f5152517ea489cc8669741beb8511daabc488b9bea5697071",
+    "can-termination.kicad_sch": "31304a6cb06a081c26b16db72aa6a6bdc9ec189247baf16afc5aabe0919f7f94",
+    "can-expansion.kicad_sch": "1b51a5d9e3303dbd2d1b7fc30251667f37ec671bec9ca0a7b96477f609417c8b"
+  },
+  "ERC": "293 reported violations overall (291 root,2 Port protection); not an ERC-pass or hardware qualification. CAN termination sheet reports0. Full local report retained; unrelated hardware issues not changed."
+}

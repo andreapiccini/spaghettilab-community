@@ -1,0 +1,3 @@
+# Interpretazione del contatore SDK CAN
+
+Lettura del sorgente primario ESP-IDF5.5.4, components/esp_driver_twai/esp_twai_onchip.c: `_node_recover()` azzera `history.bus_err_num` quando avvia il recupero; anche l’abilitazione lo inizializza. **bus_errors non è un totale monotono fra recovery** e uno zero non significa assenza di errori precedenti. Non calcolare delta modulari su questo campo attraverso recovery; la maschera software error_flags rimane invece cumulativa fino al riavvio del firmware. Il getter restituisce fedelmente i valori SDK. Lo stato istantaneoACTIVE campionato1Hz non esclude transientiBUS_OFF fra campioni. Questa precisazione documentale non modifica SDK o immagine misurata.

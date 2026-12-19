@@ -1,5 +1,5 @@
 {
-  "status": "SDK build passed; not installed/qualified physically",
+  "status": "Historical interrupted attempts on second board; superseded by subsequent first-gateway physical diagnosis and restoration",
   "images": {
     "off": {
       "sha256": "203d5d8f50dcacb07ffc6beb64073aeee4d1d417b6045aa8ad6ffe359046550d",
@@ -286,5 +286,6 @@
     "error": "TimeoutError('hello: no reply; board state must be checked before retrying')"
   },
   "read_only_probe_after_8s_drain": "Hello timeout; no new firmware write",
-  "recovery_pending": "Requested USB unplug, separation of magnetic boards and USB reconnection of gateway only before ROM inspection. No SDK write/eFuse/key/whole-chip erase performed."
+  "recovery_pending": "Requested USB unplug, separation of magnetic boards and USB reconnection of gateway only before ROM inspection. No SDK write/eFuse/key/whole-chip erase performed.",
+  "latest_report": "tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md"
 }

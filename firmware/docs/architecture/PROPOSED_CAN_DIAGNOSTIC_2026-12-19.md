@@ -28,3 +28,7 @@ I log attuali non distinguono mancatoACK, errori fisici, controllerpassivo, asse
 Ordine: approvazione; modifica minima/buildSDK con budget verificato; OTA locale già esistente sul solo gateway mantenendo assetto normale e backup privato; conferma avvioSDK/identità/righe; cattura30–60s e lettura inventario/tunnel, preservando fallimenti. Nessun traffico aggressivo o fault intenzionale prima di un collegamento sano. SeOTAfallisce non ripetere alla cieca; percorso di recupero concordato, mai dueUSB mentre unite. Ripristinare esattamente79ab e verificarlo tramite percorsi esistenti; se occorre letturaROM separare le schede prima, su accordo. Dopo utilità fisica completare regressioni proporzionate. Proporre la correzione solo sulla causa dimostrata; un nuovo impatto architetturale richiede altra approvazione.
 
 Questa proposta non autorizza ottimizzazioni CPU/DMA, modifiche del ruolo master o dei collegamenti di alimentazione. Punto4 (alternative) e punto5 (scelta) restano successivi al punto3.
+
+## Esito e precisazioneSDK
+
+[Diagnostica implementata e prova fisica](../../tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md): utilità verificata, ma CAN non funzionante nel banco. Misura su prima scheda identificata e ripristino79ab viaOTA completato; nessuna nuova ottimizzazione. SDK5.5.4 azzera il contatorebuserrori anche inrecovery: non trattarlo come totale monotono. La maschera software conserva invece le categorie fino al riavvio. [Revisione schema](../../tools/CAN_SCHEMATIC_REVIEW_2026-12-19.md), nessuna causa dimostrata o modifica hardware.

@@ -1,0 +1,186 @@
+{
+  "scope": "Approved DEC-CAN-DIAG-20261219: temporary CAN-only profile and exact restore79 OFF, first-board gateway after user separated boards, one USB; unchanged OTA protections, no CPU qualification from upload alone",
+  "initial_info": {
+    "unique_id": "30962499163460",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "initial": {
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 66.0,
+      "slowest_turn_us": 0
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "initial_black_box": {
+    "generation": 516,
+    "boot_count": 654,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 0,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 103,
+    "data": "d2fb903af24e7cdc59f7fbf8382e216a40c12dcbd6b13ab3d0649c49f4f7959a"
+  },
+  "image_sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+  "image_bytes": 1440048,
+  "completed": true,
+  "firmware_begin_seconds": 11.854347417014651,
+  "firmware_end_seconds": 7.658048667013645,
+  "transfer_seconds": 119.86375679099001,
+  "post_boot_seconds": 60.016491540998686,
+  "boot_notice_observed": true,
+  "port_reopened_during_ota_boot": false,
+  "watchdog_text_during_ota_boot": false,
+  "final_black_box": {
+    "generation": 516,
+    "boot_count": 654,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 0,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 103,
+    "data": "d2fb903af24e7cdc59f7fbf8382e216a40c12dcbd6b13ab3d0649c49f4f7959a"
+  }
+}

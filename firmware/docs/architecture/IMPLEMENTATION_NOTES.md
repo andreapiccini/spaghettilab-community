@@ -238,3 +238,7 @@ Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PR
 ## DEC-CAN-DIAG-20261219 — diagnostica approvata
 
 L’utente conferma «si» alla [proposta](PROPOSED_CAN_DIAGNOSTIC_2026-12-19.md): snapshotHAL solo lettura, cinque parole statiche entro32B, quattro record/s, flagCAN separatoOFF e mutuamente esclusivo col profiloCPU. Una solaUSB sul gateway con schede unite ai pogo; nessuna modifica funzionale CAN o ottimizzazione approvata. Implementazione/prova fisica in corso, esiti non ancora attestati.
+
+### Esito diagnosticaCAN19dicembre
+
+[Misure e ripristino](../../tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md): immagineONad41 su prima scheda verificataSDKVALID,0TXok/0RX anche con secondaunita, erroribit e nessuna rotta remota. Ripristino79ab viaOTA con avvio60s verificato; nessun readbackROM finale. [Revisione elettrica](../../tools/CAN_SCHEMATIC_REVIEW_2026-12-19.md): nessuna causa dimostrata; misurare alimentazione dopoD6 e segnali/terminazioni. Precisato il commento dell’API: bus_errorsSDK si azzera anche inrecovery. Correzione solo documentale, nessuna variazione al codice eseguito dell’immagine4acf5d6. Punto3 e qualificazioneCAN ancora aperti.
