@@ -44,19 +44,29 @@
         -4.980651708697678,
         -1.224750717300033
       ]
+    },
+    {
+      "name": "Tunnel: guardiaFREE prima delle copie5312B",
+      "source": "2026-12-19-core0-tunnel-r2/comparison.json",
+      "selection_evidence": "2026-12-19-core0-tunnel-off/comparison.json",
+      "delta_pp": [
+        -0.8269009306207167,
+        0.0228999468172546
+      ],
+      "selection_scope": "Logic retained after distinct successful OFF product test and regressions; R2 ON historical threshold failure unchanged"
     }
   ],
   "retained_delta_sum_pp": [
-    -30.13271144961365,
-    -3.773601331170397
+    -30.95961238023437,
+    -3.7507013843531425
   ],
   "nominal_retained_endpoint_percent": [
-    51.92354499796643,
-    36.44430055595844
+    51.096644067345714,
+    36.4672005027757
   ],
   "last_measured_on_core_busy_percent": [
-    51.659650626291146,
-    38.003463580993284
+    50.83274969567043,
+    38.02636352781054
   ],
   "measured_minus_nominal_pp": [
     -0.26389437167528484,
@@ -80,14 +90,6 @@
       ]
     },
     {
-      "name": "Tunnel 5312B/giro, primo tentativo",
-      "source": "2026-12-19-core0-tunnel-rejected/comparison.json",
-      "delta_pp": [
-        -0.2765250707601652,
-        0.3245489869714788
-      ]
-    },
-    {
       "name": "Clock peer dirty",
       "source": "2026-12-19-core0-clock-peer-dirty-rejected/comparison.json",
       "delta_pp": [
@@ -97,16 +99,16 @@
     }
   ],
   "nominal_endpoint_including_rejected_trials_percent": [
-    51.36356312675125,
-    37.97493231172376
+    50.8131872668907,
+    37.67328327156954
   ],
   "excluded": [
     "CPU240/compiler/Power10Hz: already in initial reference; no additional per-core causal measurements for Power10Hz",
     "R1/R2/R3 observers: measurement variants, not functional gains",
     "early RX-empty and first RX-mask: alternative/duplicate receive optimizations, not independent additions",
-    "pending TUNNEL-R2 retest: no result yet; never count5312bytes as CPU percent"
+    "TUNNEL R1/R2 are alternate trials of one guard; include its latest ON delta once and retain selection evidence from later OFF test"
   ],
-  "last_off_aggregate_percent": 45.96774193548387,
+  "last_off_aggregate_percent": 44.74193548387097,
   "off_core_percent_not_measured": true,
   "tunnel_retest_on_not_selected": {
     "core_busy_percent": [
@@ -117,10 +119,77 @@
       -0.8269009306207167,
       0.0228999468172546
     ],
-    "off_test_pending_usb_recovery": true
+    "off_test_pending_usb_recovery": false,
+    "logic_selected_by_later_off_test": true
   },
   "nominal_rejected_scenario_replacing_tunnel_r1_with_r2_percent": [
     50.8131872668907,
     37.67328327156954
-  ]
+  ],
+  "historical_rx_stage": {
+    "retained_trials": [
+      {
+        "name": "Discovery: slot remoti occupati",
+        "source": "2026-12-19-core0-discovery/comparison-summary.json",
+        "delta_pp": [
+          -16.6324987773519,
+          1.5520660362406602
+        ]
+      },
+      {
+        "name": "Clock: mappe dei peer",
+        "source": "2026-12-19-core0-clock/comparison.json",
+        "delta_pp": [
+          -3.234052616550777,
+          -3.6976033208213366
+        ]
+      },
+      {
+        "name": "Segnali: coda vuota e drop pendenti",
+        "source": "2026-12-19-core0-signal/comparison.json",
+        "delta_pp": [
+          -3.347361668117209,
+          -0.7757640323361272
+        ]
+      },
+      {
+        "name": "Richieste pendenti: lock e rivalidazione",
+        "source": "2026-12-19-core0-pending/comparison.json",
+        "delta_pp": [
+          -1.9381466788960893,
+          0.37245070304643946
+        ]
+      },
+      {
+        "name": "RicevitoreRX: nessun nodo configurato",
+        "source": "2026-12-19-core0-rx-compare/comparison.json",
+        "delta_pp": [
+          -4.980651708697678,
+          -1.224750717300033
+        ]
+      }
+    ],
+    "retained_delta_sum_pp": [
+      -30.13271144961365,
+      -3.773601331170397
+    ],
+    "nominal_retained_endpoint_percent": [
+      51.92354499796643,
+      36.44430055595844
+    ],
+    "last_measured_on_core_busy_percent": [
+      51.659650626291146,
+      38.003463580993284
+    ],
+    "last_off_aggregate_percent": 45.96774193548387
+  },
+  "historical_tunnel_r1_rejected": {
+    "name": "Tunnel 5312B/giro, primo tentativo",
+    "source": "2026-12-19-core0-tunnel-rejected/comparison.json",
+    "delta_pp": [
+      -0.2765250707601652,
+      0.3245489869714788
+    ]
+  },
+  "off_candidate_selected_sha256": "37bc5df390201b9cd3dcb4dd4e81ea610274f9672e70cb7b6bd4f866ff158ebc"
 }
