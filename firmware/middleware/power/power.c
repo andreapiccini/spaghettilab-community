@@ -1,6 +1,6 @@
 /** INA226, 40 mOhm shunt, 62.5 uA current LSB. Backlog: PWR-01.
  * Register values: TI INA226 datasheet SBOS547B, sections 7.6.1 and 7.6.2.
- * Startup and acquisition never wait inside the 1 ms safety context.
+ * Startup and acquisition never wait inside the Safety context. DEC-POWER-10HZ-20261219.
  */
 #include <math.h>
 #include <stdatomic.h>
@@ -18,8 +18,9 @@
 #include "system_tables.h"
 
 #define OP_BASE (0x8000u | (LOG_SOURCE_POWER << 8))
-#define PERIOD_US 1000u
-#define STALE_US 3000u
+#define PERIOD_US 100000u
+#define PAIR_MAX_US 3000u
+#define CONVERSION_WAIT_US 1000u
 /* The bus driver has a 50 ms transaction timeout. Never reuse its buffers
  * on a software timeout: a late driver may still be writing into them. */
 typedef enum { CONFIG, CALIBRATION, VOLTAGE, CURRENT } Phase;
@@ -100,7 +101,7 @@ ErrorCode power_last_reading(PowerReading *reading)
     hal_lock(p.lock);
     *reading = p.reading;
     hal_unlock(p.lock);
-    if (reading->status != ERR_OK || hal_time_us() - reading->timestamp_us > STALE_US)
+    if (reading->status != ERR_OK || hal_time_us() - reading->timestamp_us > POWER_READING_MAX_AGE_US)
         reading->status = PWR_READING_FAILED;
     return reading->status;
 }
@@ -163,16 +164,16 @@ ErrorCode power_on_completion(const HalCompletion *item)
     else if (p.phase == CALIBRATION) {
         p.configured = 1; p.phase = VOLTAGE;
         /* Allow a complete 332 + 332 us conversion after configuration. */
-        p.next_cycle = hal_time_us() + PERIOD_US;
+        p.next_cycle = hal_time_us() + CONVERSION_WAIT_US;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
-    power_profile_report(p.next_cycle-PERIOD_US);
+        power_profile_report(p.next_cycle-CONVERSION_WAIT_US);
 #endif
     }
     else if (p.phase == VOLTAGE) {
         p.voltage = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
         p.phase = CURRENT;
     } else {
-        if (hal_time_us() - p.cycle_started > STALE_US) {
+        if (hal_time_us() - p.cycle_started > PAIR_MAX_US) {
             failure(); return PWR_READING_FAILED;
         }
         uint16_t raw = (uint16_t)((p.rx[0] << 8) | p.rx[1]);

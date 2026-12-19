@@ -50,7 +50,7 @@ static struct {
     uint32_t recovery_epoch,recheck_epoch;
     uint64_t recoveries[3];uint8_t recovery_count,recovery_head;
     uint8_t over, published;
-    uint64_t over_since, last_sample;
+    uint64_t last_sample;
 } safety;
 static atomic_uint limit_changed;
 static ErrorCode setting_limit_begin(const uint8_t *value,uint16_t len)
@@ -98,6 +98,19 @@ ErrorCode safety_supervisor_state(SafetyState *state)
     hal_lock(safety.lock); *state = safety.state; hal_unlock(safety.lock);
     return ERR_OK;
 }
+/* Queue notices are hints, not ownership: a full wake queue leaves the
+ * accepted request owned by Safety and the 10 ms timer guarantees retry. */
+static void wake_requests(void)
+{
+    HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
+    (void)hal_queue_send(safety.queue,&wake);
+}
+static ErrorCode enqueue_request(const InternalRequest *item)
+{
+    ErrorCode err=hal_queue_send(safety.requests,item);
+    if(err==ERR_OK)wake_requests();
+    return err;
+}
 static ErrorCode on_alert(void);
 static void requests_round(void);
 static void intervene(ErrorCode code,const PowerReading *reading);
@@ -121,18 +134,17 @@ static ErrorCode safety_round(void)
     if (err != ERR_OK) {
         safety.over = 0;
         (void)hal_signal_write(SIGNAL_VPORT_EN, 0);
-    } else if (safety.state != SAFETY_TRIPPED) {
-        /* Gaps break evidence of a continuous overload. Repeated evaluation
-         * of one sample cannot advance the 10 ms filter. */
-        if (reading.timestamp_us - safety.last_sample > 3000) safety.over = 0;
+    } else if (safety.state != SAFETY_TRIPPED && reading.timestamp_us != safety.last_sample) {
+        /* DEC-POWER-10HZ: two distinct consecutive 100 ms samples, never
+         * repeated evaluation of the same snapshot. A stale gap resets it. */
+        if (reading.timestamp_us - safety.last_sample > POWER_READING_MAX_AGE_US) safety.over = 0;
         safety.last_sample = reading.timestamp_us;
         /* Round to 1 uA, well below the 62.5 uA ADC step; this preserves
          * exact 80% / 100% boundaries despite float conversion noise. */
         uint32_t ua = (uint32_t)lroundf(fabsf(reading.amps) * 1000000.0f);
         if (ua > (uint32_t)safety.limit_ma * 1000u) {
-            if (!safety.over) { safety.over = 1; safety.over_since = reading.timestamp_us; }
-            safety.state = reading.timestamp_us - safety.over_since > 10000 ?
-                           SAFETY_TRIPPED : SAFETY_WARNING;
+            safety.state = safety.over ? SAFETY_TRIPPED : SAFETY_WARNING;
+            safety.over = 1;
         } else {
             safety.over = 0;
             safety.state = ua > (uint32_t)safety.limit_ma * 800u ? SAFETY_WARNING : SAFETY_NORMAL;
@@ -208,7 +220,7 @@ ErrorCode safety_supervisor_request_gates(const GateRequest *request)
     ErrorCode err=gate_permission(request);
     if (err != ERR_OK) return err;
     InternalRequest item={*request,NULL,epoch};
-    return hal_queue_send(safety.requests,&item);
+    return enqueue_request(&item);
 }
 static ErrorCode on_completion(const HalCompletion *completion)
 {
@@ -364,6 +376,7 @@ static void requests_round(void)
         if (safety.request.done.queue &&
             hal_queue_send(safety.request.done.queue,&safety.result) != ERR_OK) return;
         safety.reply=0;safety.held=0;safety.deferred_error=ERR_OK;
+        wake_requests(); /* Continue the existing bounded queue without a timer gap. */
         return; /* bounded work; no unbounded queue drain */
     }
     if (!safety.held) {
@@ -408,7 +421,7 @@ ErrorCode safety_supervisor_request_read(RowId row, GateState *out, Completion d
     if (row >= 16) return ROW_UNKNOWN;
     hal_lock(safety.lock);uint32_t epoch=safety.epoch;hal_unlock(safety.lock);
     InternalRequest item={{row,GATE_REQUEST_GATES,GATES_HIZ,done},out,epoch};
-    return hal_queue_send(safety.requests,&item);
+    return enqueue_request(&item);
 }
 
 ErrorCode safety_supervisor_vport(uint8_t enabled)

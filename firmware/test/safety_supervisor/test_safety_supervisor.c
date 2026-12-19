@@ -42,23 +42,29 @@ static void state(SafetyState expected) {
 }
 static void test_warning_and_short_pulse(void) {
     current(100);run(3);state(SAFETY_NORMAL);
-    current(250);run(3);state(SAFETY_WARNING);
-    current(400);run(5);state(SAFETY_WARNING);
-    current(100);run(3);state(SAFETY_NORMAL);
+    current(250);run(100);state(SAFETY_WARNING);
+    current(400);run(100);state(SAFETY_WARNING);
+    current(100);run(100);state(SAFETY_NORMAL);
 }
-static void test_exact_350ma_warns_at_5ms_and_trips_by_12ms(void)
+static void test_pulse_between_samples_is_not_claimed_detected(void)
+{
+    current(100);run(3);state(SAFETY_NORMAL);
+    current(400);run(10);state(SAFETY_NORMAL);
+    current(100);run(100);state(SAFETY_NORMAL);
+}
+static void test_exact_350ma_warns_on_first_sample_and_trips_on_second(void)
 {
     current(100);run(3);state(SAFETY_NORMAL);
     TEST_ASSERT_EQUAL(ERR_OK,hal_signal_write(SIGNAL_VPORT_EN,1));
-    current(350);run(5);state(SAFETY_WARNING);
+    current(350);run(100);state(SAFETY_WARNING);
     TEST_ASSERT_EQUAL(1,sim_get_signal(SIGNAL_VPORT_EN));
-    run(7);state(SAFETY_TRIPPED);
+    run(100);state(SAFETY_TRIPPED);
     TEST_ASSERT_EQUAL(0,sim_get_signal(SIGNAL_VPORT_EN));
 }
 static void test_sustained_overload_latches_and_disables(void) {
     current(100);run(3);current(400);hal_signal_write(SIGNAL_VPORT_EN,1);
-    run(10);state(SAFETY_WARNING);
-    run(3);state(SAFETY_TRIPPED);
+    run(100);state(SAFETY_WARNING);
+    run(100);state(SAFETY_TRIPPED);
     uint8_t enabled;hal_signal_read(SIGNAL_VPORT_EN,&enabled);TEST_ASSERT_EQUAL(0,enabled);
     current(0);run(20);state(SAFETY_TRIPPED);
 }
@@ -66,15 +72,17 @@ static void test_user_limit_and_fixed_cap(void) {
     uint16_t ma=100;hal_kv_set(0x11,(uint8_t*)&ma,2);settings_init();safety_supervisor_init(queue);
     current(90);run(3);state(SAFETY_WARNING);
     ma=1700;hal_kv_set(0x11,(uint8_t*)&ma,2);settings_init();safety_supervisor_init(queue);
-    current(1500);run(15);state(SAFETY_WARNING);
-    current(1800);run(15);state(SAFETY_TRIPPED);
+    current(1500);run(100);state(SAFETY_WARNING);
+    current(1800);run(200);state(SAFETY_TRIPPED);
 }
 static void test_stale_data_cannot_trip_or_remain_enabled(void) {
     current(400);run(5);state(SAFETY_WARNING);
-    hal_signal_write(SIGNAL_VPORT_EN,1);sim_advance_us(4000);
+    hal_signal_write(SIGNAL_VPORT_EN,1);sim_advance_us(POWER_READING_MAX_AGE_US+1);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,safety_supervisor_round());
     uint8_t enabled;hal_signal_read(SIGNAL_VPORT_EN,&enabled);TEST_ASSERT_EQUAL(0,enabled);
-    run(5);state(SAFETY_TRIPPED);run(10);state(SAFETY_TRIPPED);
+    state(SAFETY_TRIPPED);
+    Intervention h;uint8_t n;safety_supervisor_history(&h,1,&n);
+    TEST_ASSERT_EQUAL(1,n);TEST_ASSERT_EQUAL(PWR_READING_FAILED,h.code);
 }
 static void test_disconnected_sensor_reports_read_failure_and_informs_safety(void)
 {
@@ -84,7 +92,7 @@ static void test_disconnected_sensor_reports_read_failure_and_informs_safety(voi
     TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(TOPIC_SAFETY_FAULT,subscriber,NULL));
     TEST_ASSERT_EQUAL(ERR_OK,hal_signal_write(SIGNAL_VPORT_EN,1));
     TEST_ASSERT_EQUAL(ERR_OK,sim_remove_i2c_device(BUS_I2C_INTERNAL,0x40));
-    run(5);
+    run(160);
     PowerReading reading;TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&reading));
     state(SAFETY_TRIPPED);TEST_ASSERT_EQUAL(0,sim_get_signal(SIGNAL_VPORT_EN));
     Intervention history;uint8_t count;
@@ -94,24 +102,51 @@ static void test_disconnected_sensor_reports_read_failure_and_informs_safety(voi
     TEST_ASSERT_EQUAL(8,event.len);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,event.data[0]|((uint16_t)event.data[1]<<8));
 }
+static void test_sample_gap_breaks_overload_sequence(void)
+{
+    current(400);run(3);state(SAFETY_WARNING);
+    sim_advance_us(POWER_READING_MAX_AGE_US+1);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,safety_supervisor_round());
+    run(3);state(SAFETY_WARNING); /* New first high sample after a gap. */
+    run(100);state(SAFETY_TRIPPED);
+}
 static void test_repeated_sample_not_continuous_evidence(void) {
     current(400);run(2);
     for(unsigned n=0;n<200;n++)safety_supervisor_round();state(SAFETY_WARNING);
 }
 static void test_exact_boundaries_and_negative_current(void) {
     current(240);run(3);state(SAFETY_NORMAL);
-    current(300);run(15);state(SAFETY_WARNING);
-    current(-400);run(15);state(SAFETY_TRIPPED);
+    current(300);run(100);state(SAFETY_WARNING);
+    current(-400);run(200);state(SAFETY_TRIPPED);
 }
 static void test_topic_state_changes(void) {
     current(100);run(3);uint8_t data[8],len;uint64_t t;Quality q;
     internal_bus_read(3,data,&len,&t,&q);TEST_ASSERT_EQUAL(4,len);TEST_ASSERT_EQUAL(SAFETY_NORMAL,data[0]);
-    current(250);run(3);internal_bus_read(3,data,&len,&t,&q);TEST_ASSERT_EQUAL(SAFETY_WARNING,data[0]);
+    current(250);run(100);internal_bus_read(3,data,&len,&t,&q);TEST_ASSERT_EQUAL(SAFETY_WARNING,data[0]);
 }
 /* SAF-03 queue, dispatch and completion acceptance checks. */
 static HalQueue *replies(unsigned capacity)
 {
     HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(capacity,sizeof(HalCompletion),&q));return q;
+}
+static void test_request_wakes_owner_and_full_wake_queue_preserves_admission(void)
+{
+    current(100);run(3);HalQueue *q=replies(4);HalCompletion c;
+    while(hal_queue_receive(queue,&c,0)==ERR_OK) {}
+    GateRequest r={2,GATE_REQUEST_GATES,GATES_VCC,{q,601}};
+    TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_request_gates(&r));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&c,0));
+    TEST_ASSERT_EQUAL(HAL_OPERATION_WAKE,c.operation_id);
+    run(1);TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(q,&c,0));
+    TEST_ASSERT_EQUAL(601,c.operation_id);TEST_ASSERT_EQUAL(ERR_OK,c.status);
+    while(hal_queue_receive(queue,&c,0)==ERR_OK) {}
+    c=(HalCompletion){999,ERR_OK,0};
+    for(unsigned n=0;n<16;n++)TEST_ASSERT_EQUAL(ERR_OK,hal_queue_send(queue,&c));
+    r.value=GATES_HIZ;r.done.operation_id=602;
+    TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_request_gates(&r));
+    run(1);TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(q,&c,0));
+    TEST_ASSERT_EQUAL(602,c.operation_id);TEST_ASSERT_EQUAL(ERR_OK,c.status);
+    TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(2));
 }
 static void test_gate_request_copy_and_completion(void)
 {
@@ -149,13 +184,13 @@ static void test_queued_request_rechecks_stale_measurement(void)
 {
     current(100);run(3);HalQueue *q=replies(4);GateRequest r={2,GATE_REQUEST_GATES,GATES_VCC,{q,8}};
     TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_request_gates(&r));
-    sim_advance_us(4000);safety_supervisor_round();safety_supervisor_round();
+    sim_advance_us(POWER_READING_MAX_AGE_US+1);safety_supervisor_round();safety_supervisor_round();
     HalCompletion c;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(q,&c,0));
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,c.status);TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(2));
 }
 static void test_tripped_forbids_enable_but_allows_isolation(void)
 {
-    current(400);run(15);state(SAFETY_TRIPPED);
+    current(400);run(205);state(SAFETY_TRIPPED);
     GateRequest r={2,GATE_REQUEST_GATES,GATES_VCC,{0}};
     TEST_ASSERT_EQUAL(SAF_OVERCURRENT,safety_supervisor_allow_change(2,ROW_MODE_FREE));
     TEST_ASSERT_EQUAL(SAF_OVERCURRENT,safety_supervisor_request_gates(&r));
@@ -269,7 +304,7 @@ static void test_software_trip_isolates_active_row_and_reports_overcurrent(void)
 {
     current(100);run(3);HalQueue *q=replies(4);
     GateRequest r={2,GATE_REQUEST_GATES,GATES_VCC,{q,123}};safety_supervisor_request_gates(&r);run(1);
-    current(400);run(15);TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(2));
+    current(400);run(205);TEST_ASSERT_EQUAL(GATES_HIZ,sim_get_gates(2));
     Intervention history;uint8_t n;safety_supervisor_history(&history,1,&n);
     TEST_ASSERT_EQUAL(1,n);TEST_ASSERT_EQUAL(SAF_OVERCURRENT,history.code);TEST_ASSERT_EQUAL(4,history.rows);
     TEST_ASSERT_EQUAL(SAF_OVERCURRENT,hal_signal_write(SIGNAL_VPORT_EN,1));
@@ -295,9 +330,9 @@ static void test_recovery_checks_cause_and_needs_physical_confirmation(void)
     TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW)); /* alert still low */
     sim_clear_alert();run(3);
     TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW)); /* no runtime proof yet */
-    acknowledge_isolation();current(400);run(3);
+    acknowledge_isolation();current(400);run(100);
     TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW)); /* current still high */
-    current(100);run(3);TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_recover(OWNER_FLOW));
+    current(100);run(100);TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_recover(OWNER_FLOW));
     uint16_t mask;safety_supervisor_locked_rows(&mask);TEST_ASSERT_EQUAL(0,mask);state(SAFETY_NORMAL);
     TEST_ASSERT_EQUAL(1,sim_get_signal(SIGNAL_VPORT_EN));
 }
@@ -432,9 +467,9 @@ static void test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback(
     power_quota_snapshot(&reserved,&available);TEST_ASSERT_EQUAL(1200,reserved);
 }
 int main(void) {
-    UNITY_BEGIN(); RUN_TEST(test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback); RUN_TEST(test_shutdown_verifies_every_gate_and_disconnects_matrix);
+    UNITY_BEGIN(); RUN_TEST(test_request_wakes_owner_and_full_wake_queue_preserves_admission); RUN_TEST(test_pulse_between_samples_is_not_claimed_detected); RUN_TEST(test_sample_gap_breaks_overload_sequence); RUN_TEST(test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback); RUN_TEST(test_shutdown_verifies_every_gate_and_disconnects_matrix);
     RUN_TEST(test_shutdown_readback_failure_is_not_confirmed);
-    RUN_TEST(test_shutdown_does_not_wait_for_full_caller_queue); RUN_TEST(test_exact_350ma_warns_at_5ms_and_trips_by_12ms);RUN_TEST(test_warning_and_short_pulse);
+    RUN_TEST(test_shutdown_does_not_wait_for_full_caller_queue); RUN_TEST(test_exact_350ma_warns_on_first_sample_and_trips_on_second);RUN_TEST(test_warning_and_short_pulse);
     RUN_TEST(test_sustained_overload_latches_and_disables);RUN_TEST(test_user_limit_and_fixed_cap);
     RUN_TEST(test_disconnected_sensor_reports_read_failure_and_informs_safety);RUN_TEST(test_stale_data_cannot_trip_or_remain_enabled);
     RUN_TEST(test_repeated_sample_not_continuous_evidence);RUN_TEST(test_topic_state_changes);

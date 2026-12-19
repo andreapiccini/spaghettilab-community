@@ -48,13 +48,13 @@ void tearDown(void)
 {
 }
 
-/* CTX-01: 10 safety steps 1 ms apart: 10 timer notices received. */
+/* CTX-01: 10 safety steps 10 ms apart (DEC-POWER-10HZ): 10 timer notices received. */
 static void test_safety_receives_timer(void)
 {
     start_firmware();
     unsigned received_timers=0;
     for (int i = 0; i < 10; i++) {
-        sim_advance_us(1000);
+        sim_advance_us(10000);
         /* Observe actual HAL arrivals before Safety consumes them, then put
          * the exact unchanged entries back in FIFO order. No fabricated tick.
          * Empty-queue alone could hide a missing timer, so count each interval.
@@ -73,7 +73,7 @@ static void test_safety_receives_timer(void)
     HalCompletion item;
     /* every tick was consumed by one round: the queue is empty */
     TEST_ASSERT_EQUAL_UINT16(HAL_TIMEOUT, hal_queue_receive(queue_safety, &item, 0));
-    sim_advance_us(1000);
+    sim_advance_us(10000);
     unsigned timers=0;
     while(hal_queue_receive(queue_safety,&item,0)==ERR_OK) {
         if(item.operation_id==HAL_OPERATION_TIMER)timers++;

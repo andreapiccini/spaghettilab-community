@@ -50,8 +50,8 @@ HalQueue *queue_can;
 HalQueue *queue_system;
 
 /* Wait time of each round (us). safety and system are paced by their timer
- * (1 ms / 10 ms): they wait a little longer than one period. */
-#define WAIT_SAFETY_US 2000u
+ * (10 ms / 10 ms): they wait a little longer than one period. */
+#define WAIT_SAFETY_US 20000u
 #define WAIT_COMM_US 10000u
 #define WAIT_CAN_US 1000u
 #define WAIT_SYSTEM_US 20000u
@@ -378,7 +378,7 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
         if(err==ERR_OK)err=mode_manager_round();
     }
     if (err == ERR_OK) {
-        err = hal_timer_start(1000, queue_safety);
+        err = hal_timer_start(10000, queue_safety);
     }
     if (err == ERR_OK) {
         err = hal_timer_start(10000, queue_system);

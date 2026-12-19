@@ -71,7 +71,7 @@ del manuale comprende anche gli interrupt; non indica un sesto task applicativo.
 
 | Contesto | Priorità | Cadenza/risveglio | Proprietà |
 |---|---:|---|---|
-| Safety | 5 | ciclo 1 ms | Misure di alimentazione, protezione, I2C interno |
+| Safety | 5 | manutenzione10ms, misure/soglie100ms; alert immediato (DEC-POWER-10HZ) | Misure di alimentazione, protezione, I2C interno |
 | Runtime | 1 | turni e risvegli | VM/protothread, scheduler, I/O e dispositivi, operazioni sulle righe |
 | Comm | 3 | dati, almeno 10 ms | Flow, caricamento/verifica, impostazioni, update e ammissione comandi |
 | CAN | 3 | frame, almeno 1 ms | Ponte, scoperta e quote condivise |
@@ -159,3 +159,8 @@ Dopo la proposta pubblicata e la spiegazione, il17 dicembre2026 l’utente confe
 ## Misura del banco OTA del17 dicembre2026
 
 Il percorso approvato di finalizzazione e rilettura è misurato nel [rapporto corrente](../../tools/FW_READBACK_MMAP_2026-12-17.md):4720B interni aggiuntivi conservativi su5120B, inclusi176B per handle/lista e metadati MMU, stack4096B con1424B liberi osservati dopo SDK. La mappa1536KiB virtuali usa24 pagine64KiB; puntatore locale fresco per giro, nessuna copia dell’immagine in RAM. Nessun nuovo contesto, API o variazione dei limiti approvati. La misura qualifica il percorso osservato; futuri carichi e immagini richiedono nuove verifiche. Le finalizzazioni sane intere senza debugger richiedono26.78–27.55s/30s nei casi provati; preservare il limite e registrare il margine. [Procedura di banco](../../tools/OTA_BOARD_GUIDE.md). OTA sana con riavvio confermato, rollback automatico e ripristino finale sono verificati nel perimetro del banco; non chiudono i criteri comuni.
+
+
+## DEC-POWER-10HZ-20261219 — tempi approvati
+
+Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PROPOSED_POWER_10HZ.md): acquisizione V/I100ms, snapshot valido150ms, soglie su nuovi campioni con intervento al secondo sovraccarico consecutivo (circa100–200ms più jitter), manutenzione Safety10ms/attesa20ms. ISR/Alert hardware immediati e soglie elettriche invariate; heartbeat Safety50ms, watchdog, core, priorità e capacità invariati. La durata della coppia V/I resta limitata a3ms e la prima conversione attende1ms: non confondere queste scadenze con il periodo100ms. È una revisione esplicita di D1/PWR-01/SAF-01/CTX-01, non una prova dei vecchi criteri1ms/10ms. Nessuna migrazione di protocollo o storage. Implementazione candidata in qualificazione; nuova misura per-core e accettazione fisica delle protezioni sotto carico non ancora dimostrate. La R2 diagnostica del18 dicembre rimane distinta e non approvata.

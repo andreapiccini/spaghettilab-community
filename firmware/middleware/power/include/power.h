@@ -2,6 +2,7 @@
 #pragma once
 #include "error_code.h"
 #include "hal_types.h"
+#define POWER_READING_MAX_AGE_US 150000u /* DEC-POWER-10HZ-20261219 */
 typedef struct {
     float volts, amps;
     uint64_t timestamp_us;
@@ -11,7 +12,7 @@ typedef struct {
 ErrorCode power_init(HalQueue *safety_queue);
 ErrorCode power_round(void);
 ErrorCode power_on_completion(const HalCompletion *completion);
-/** Thread-safe snapshot; invalid, failed or >3 ms old readings fail closed. */
+/** Thread-safe snapshot; invalid, failed or >150 ms old readings fail closed. */
 ErrorCode power_last_reading(PowerReading *reading);
 
 /** PWR-02: startup state, then CAN binding after can_bridge_init. */

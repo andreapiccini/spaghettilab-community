@@ -41,7 +41,7 @@ static void test_configuration_and_signed_reading(void) {
     TEST_ASSERT_FLOAT_WITHIN(.0001,3.3,p.volts);
     TEST_ASSERT_FLOAT_WITHIN(.0001,.1,p.amps);
     word(4,(uint16_t)-1600);
-    step(1000); step(100); step(100);
+    step(100000); step(100); step(100);
     TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
     TEST_ASSERT_FLOAT_WITHIN(.0001,-.1,p.amps);
 }
@@ -64,28 +64,33 @@ static void test_missing_sensor_and_stale_sample(void) {
     TEST_ASSERT_EQUAL(ERR_OK,power_init(queue)); PowerReading p;
     step(100); step(1000); step(100);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
-    start(); sim_advance_us(3001);
+    start(); sim_advance_us(POWER_READING_MAX_AGE_US+1);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
 }
 static void test_failed_pairs_and_recovery(void) {
     start(); PowerReading p;
     TEST_ASSERT_EQUAL(ERR_OK,sim_remove_i2c_device(BUS_I2C_INTERNAL,0x40));
     for(unsigned n=0;n<2;n++) {
-        step(1000); step(100);
+        step(n ? 50000 : 100000); step(100);
+        /* First failure retains a recent snapshot; expiry then fails closed. */
         TEST_ASSERT_EQUAL(n ? PWR_READING_FAILED : ERR_OK,power_last_reading(&p));
     }
     TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,regs,sizeof regs));
-    step(1000); step(100); step(100);
+    step(100000); step(100); step(100);
     TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
 }
 static void test_delayed_pair_is_not_fresh_data(void) {
-    start(); step(1000); /* voltage pending */
+    start(); PowerReading before;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+    step(100000); /* voltage pending */
     sim_advance_us(4000);
     HalCompletion c;
     while(hal_queue_receive(queue,&c,0)==ERR_OK)power_on_completion(&c);
     sim_advance_us(100);
     while(hal_queue_receive(queue,&c,0)==ERR_OK)power_on_completion(&c);
-    PowerReading p; TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+    PowerReading p; TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,p.timestamp_us);
+    sim_advance_us(POWER_READING_MAX_AGE_US);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
 }
 static void test_topic_publication_throttle(void) {
     start(); uint8_t data[8],len; uint64_t before,after;Quality quality;
@@ -103,8 +108,31 @@ static void test_overlapping_bus_buffers(void) {
     TEST_ASSERT_EQUAL(ERR_OK,hal_bus_transfer(BUS_I2C_USER,0x50,&rb,1,&b,1,(Completion){queue,2}));
     sim_advance_us(100); TEST_ASSERT_EQUAL(11,a);TEST_ASSERT_EQUAL(22,b);
 }
+static void test_ten_hz_retains_snapshot_without_catchup_burst(void)
+{
+    start();PowerReading first,next;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&first));
+    for(unsigned i=0;i<900;i++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&next));
+    TEST_ASSERT_EQUAL_UINT64(first.timestamp_us,next.timestamp_us);
+    for(unsigned i=0;i<150;i++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&next));
+    TEST_ASSERT_UINT64_WITHIN(200,100000,next.timestamp_us-first.timestamp_us);
+    /* A delayed scheduler starts one new cycle, not a backlog of samples. */
+    sim_advance_us(500000);step(100);step(100);step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&first));
+    for(unsigned i=0;i<20;i++)step(1000);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&next));
+    TEST_ASSERT_EQUAL_UINT64(first.timestamp_us,next.timestamp_us);
+}
+static void test_snapshot_age_boundary_is_independent_of_pair_deadline(void)
+{
+    start();PowerReading p;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    sim_advance_us(POWER_READING_MAX_AGE_US-(hal_time_us()-p.timestamp_us));
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    sim_advance_us(1);TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+}
 int main(void) {
-    UNITY_BEGIN(); RUN_TEST(test_configuration_and_signed_reading);
+    UNITY_BEGIN(); RUN_TEST(test_ten_hz_retains_snapshot_without_catchup_burst); RUN_TEST(test_snapshot_age_boundary_is_independent_of_pair_deadline); RUN_TEST(test_configuration_and_signed_reading);
     RUN_TEST(test_factory_calibration); RUN_TEST(test_invalid_calibration_defaults);
     RUN_TEST(test_missing_sensor_and_stale_sample); RUN_TEST(test_failed_pairs_and_recovery);
     RUN_TEST(test_delayed_pair_is_not_fresh_data); RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);

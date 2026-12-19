@@ -237,3 +237,8 @@ Preservare [DEC-FW-READBACK-MMAP-20261217](docs/architecture/PROPOSED_FW_READBAC
 ## Qualificare tutte le funzioni sulla scheda
 
 Usare [guida operativa](tools/COLLAUDO_FUNZIONI.md), [copertura106ticket/256criteri](tools/COLLAUDO_COPERTURA.md) e [verbale](tools/collaudo_funzioni_plan.json). I criteri originali e gli esiti storici restano immutati; nuovi risultati vanno registrati per tentativo con immagine, variante, assetto e misure. La priorità corrente è qualificare funzioni reali e CPU/RAM sulla scheda, distinguendo gli assetti disponibili. Una suite host verde o una build riuscita non sostituiscono questo lavoro.
+
+
+## Acquisizione e Safety a10Hz
+
+Preservare [DEC-POWER-10HZ-20261219](docs/architecture/PROPOSED_POWER_10HZ.md), approvata: coppie V/I ogni100ms, età massima dello snapshot150ms, coppia completata entro3ms, attesa iniziale conversione1ms. Valutare soglie solo su nuovi campioni; il secondo campione alto consecutivo provoca lo scatto, un gap oltre150ms o un campione normale interrompe la sequenza. Non dichiarare una reazione software10ms né rilevazione di impulsi tra campioni. Manutenzione Safety10ms/attesa20ms, heartbeat50ms e taglio ISR/Alert invariati. Tenere separati i contatori di risvegli del contesto e il numero di valutazioni su campioni nuovi. Ripetere i test di soglie, campioni ripetuti/scaduti, errori, gate, recupero, vitalità e arresto per modifiche a questo percorso. Conservare i vecchi criteri nel backlog come storici, senza accreditarli alla nuova politica.
