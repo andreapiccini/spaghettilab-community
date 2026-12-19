@@ -1,6 +1,6 @@
 # DEC-CPU-TASK-ATTRIBUTION-20261219 — piano approvato
 
-Stato: **APPROVATA, IMPLEMENTAZIONE DA AVVIARE**. Il19 dicembre2026, dopo
+Stato: **IMPLEMENTATA; MISURA TEMPORANEA QUALIFICATA, CONSOLIDAMENTO APERTO**. Il19 dicembre2026, dopo
 l’elenco dei sei passi (punto2: diagnostica temporanea proposta e misura del
 suo peso), l’utente conferma «procedi ma dimmmi quando passi ad un punto
 successivo mentre operi». Approvazione limitata alla misura descritta qui;
@@ -93,3 +93,7 @@ Riutilizzare solo i contatoriR1 dà carico percore e frequenze, non costo per
 attività. Spegnere servizi a tentativi altera il carico e può mascherare difetti.
 Un dump di tutti i task richiede array/scansioni maggiori e include dati non
 necessari. Debugger/halt altera le misure e può disabilitare watchdog: escluso.
+
+## Esito fisico
+
+[Rapporto del19 dicembre](../../tools/CPU_TASKS_BOARD_2026-12-19.md): 224B statici aggiuntivi, nessun incremento osservato oltre1punto, ripristinoOFF79ab esatto SDKVALID. Core0 81,43%, core1 39,35%, assetto senza peer. Nessuna ottimizzazione implicita; regressioni di consolidamento ancora aperte.

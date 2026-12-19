@@ -1,0 +1,198 @@
+{
+  "scope": "Measured standalone USB/empty program, not representative two-board loaded scenario",
+  "completed": true,
+  "aggregate_cpu": {
+    "min": 60.0,
+    "max": 68.0,
+    "mean": 60.73421926910299,
+    "median": 61.0,
+    "p95": 61.0,
+    "samples": 301
+  },
+  "core_busy_percent": [
+    81.43144450128332,
+    39.34533577797556
+  ],
+  "core_elapsed_us": 597593647,
+  "tasks": [
+    {
+      "id": 0,
+      "name": "safety",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 17923741,
+      "busy_percent": 2.999319557611844,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "runtime",
+      "core": 1,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 234996747,
+      "busy_percent": 39.32384089081975,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "comm",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 84682967,
+      "busy_percent": 14.170662202700786,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "can_app",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 340739737,
+      "busy_percent": 57.01864121109629,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "system",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 8669557,
+      "busy_percent": 1.4507446780184263,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "usb",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 3785618,
+      "busy_percent": 0.6334770238560932,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "can_hal",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 18051686,
+      "busy_percent": 3.020729593652794,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "i2c_internal",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 3382412,
+      "busy_percent": 0.5660054150247426,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "led",
+      "core": 0,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 4785623,
+      "busy_percent": 0.8008156700800947,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "esp_timer",
+      "core": null,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 4578662,
+      "busy_percent": 0.7661832696809311,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "timer_service",
+      "core": null,
+      "windows": 284,
+      "elapsed_us": 597593576,
+      "cpu_us": 49655,
+      "busy_percent": 0.008309158932458136,
+      "states": [
+        "valid"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "fw_finalize",
+      "core": null,
+      "windows": 0,
+      "elapsed_us": 0,
+      "cpu_us": 0,
+      "busy_percent": null,
+      "states": [
+        "absent"
+      ]
+    }
+  ],
+  "profile_coverage": {
+    "0": {
+      "windows": 298,
+      "sum_elapsed_us": 597559880,
+      "timestamp_span_ms": 595550,
+      "maximum_window_us": 2010125
+    },
+    "1": {
+      "windows": 291,
+      "sum_elapsed_us": 599530194,
+      "timestamp_span_ms": 597461,
+      "maximum_window_us": 2090368
+    },
+    "2": {
+      "windows": 284,
+      "sum_elapsed_us": 597593647,
+      "timestamp_span_ms": 595454,
+      "maximum_window_us": 2169994
+    },
+    "3": {
+      "windows": 284,
+      "sum_elapsed_us": 597593576,
+      "timestamp_span_ms": 595454,
+      "maximum_window_us": 2170002
+    }
+  },
+  "active_issues": [],
+  "power_errors": 0,
+  "restored": true,
+  "observer_qualified": true,
+  "observer_mean_delta_percentage_points": -0.5116279069767486,
+  "static_internal_delta_bytes": 224,
+  "restored_sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+  "diagnostic_sha256": "a678a0d053a372489c2a2dc0aa6e12cc4b071e61ec985ea0c878203cf3d10394",
+  "qualification_scope": "Temporary physical task attribution only; not release or loaded CAN qualification"
+}

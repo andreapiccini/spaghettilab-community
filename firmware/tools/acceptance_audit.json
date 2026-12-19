@@ -20132,5 +20132,12 @@
     "proposed_diagnostic": "docs/architecture/PROPOSED_CPU_TASK_ATTRIBUTION.md",
     "full_qualification": false,
     "original_rows_changed": false
+  },
+  "cpu_tasks_followup_2026_12_19": {
+    "status_note": "Diagnostica approvata, implementata e qualificata sulla scheda: core0 81,43%, core1 39,35%;224B statici, nessun incremento oltre1punto osservato, ripristinoOFF79ab esatto SDKVALID. Banco senza peer; rete reale e consolidamento ancora aperti. Nessun criterio originale chiuso.",
+    "report": "tools/CPU_TASKS_BOARD_2026-12-19.md",
+    "source_commit": "0714c64",
+    "full_qualification": false,
+    "original_rows_changed": false
   }
 }

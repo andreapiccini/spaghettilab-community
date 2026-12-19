@@ -111,6 +111,7 @@ def render(audit):
         '[Architettura](../architecture/README.md) · '
         '[Prove finali](../../tools/FINAL_VERIFICATION.md) · '
         '[Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)', '',
+        audit.get('cpu_tasks_followup_2026_12_19', {}).get('status_note', '') + ' [CPU per attività](../../tools/CPU_TASKS_BOARD_2026-12-19.md).', '',
         audit.get('power_10hz_followup_2026_12_19', {}).get('status_note', '') + ' [Prova10Hz](../../tools/POWER_10HZ_BOARD_2026-12-19.md) · [Ripresa](../../tools/RESUME_2026-12-19.md).', '',
         audit.get('cpu_profile_followup_2026_12_18', {}).get('status_note', 'Consultare la ripresa corrente per gli ultimi risultati.') + ' [RapportoCPU](../../tools/CPU_PROFILE_BOARD_2026-12-18.md) · [Ripresa corrente](../../tools/RESUME_2026-12-18.md).', '',
         '## Cronologia delle verifiche precedenti', '',
