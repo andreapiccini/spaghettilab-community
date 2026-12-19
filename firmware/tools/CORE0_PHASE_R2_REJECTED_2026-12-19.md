@@ -1,0 +1,11 @@
+# SondaCAN R2: costo non qualificato —19 dicembre2026
+
+Sourcec76b969, pianoAUTO_CORE0_PHASE_TIMING_R2. Screening60,048s suB/UID30962499065124, USB sola, EMPTY/Idle/nopeer, CPU240MHz eCPUobserverON/CANOFF. Core0 56,8272→54,7417% (−2,0854punti), Core1 37,6685→39,0258% (+1,3574punti). DatiCPU e gruppoBridge/stride128 completi,420campioni, nessuna issue/errorePower/reset/variazione archivio nel segmento; boot_count90→90. **Sonda respinta secondo il criterio predefinito**: aumentoCore1 oltre1punto. Non convertire il caloCore0 in risparmio funzionale: è un confronto fra binari diagnostici.
+
+Auditprimaflash:48B staticiON e0B aggiuntivi negli oggettiOFF, vecchi frame massimo+16B/helper32B, bound annidato+48B; SDKconfig identico, immagine/ISR superati. Buildincrementale13,63s. R2ONdd5f6544cccfa415151324e9db5c2c5baf498b6e6291a47c7c231a8fa88e18ae,1443888B, snapshot immutabile nella cartellaR2 separato dall’alberoSDK riusato. Raw e tempi restano dati di un osservatore non qualificato, senza percentualiCPU per funzione. [Dati](evidence/2026-12-19-core0-phase-r2-rejected/sampled-times-unqualified.json).
+
+Ripristinato il riferimentoON0aa08206 medianteOTA protetta, conferma di avvio osservata, EMPTY/Idle/righe isolate. Nessun nuovo readbackSDK o slot/seq attestato. [Confronto](evidence/2026-12-19-core0-phase-r2-rejected/comparison.json), [ripristino](evidence/2026-12-19-core0-phase-r2-rejected/bench-state.json). Rete/pieno carico, causa delle differenzeCore1, nuovaCI e consolidamento restano aperti; nessun criterio originale chiuso.
+
+Gli11controlli del decoder sono passati: compatibilitàR1, stride128, correlazione e medie, finestre perse/duplicate, rate errato, cambioavvio, perdita trasporto, rollover e overflow/troncamento. Sono prove del contratto dei record, non simulazioniCPU e non qualificano il costo della sonda.
+
+R3 è un nuovo disegno: confronto attiva/ferma **nella stessa immagine e accensione**, con tabellalog originale salvata e ripristinata. Costo incrementale e differenza complessiva contro0aa devono rimanere distinti; non modificare retroattivamente l’esitoR1/R2. [PianoR3](../docs/architecture/AUTO_CORE0_PHASE_TIMING_R3_2026-12-19.md). DelegaCPU/RAM tuttora valida.

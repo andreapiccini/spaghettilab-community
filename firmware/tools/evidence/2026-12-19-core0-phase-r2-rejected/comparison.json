@@ -1,0 +1,1513 @@
+{
+  "reference_previous_screen": {
+    "core_busy_percent": [
+      56.82715882731856,
+      37.66845178363783
+    ],
+    "core_span_seconds": 58.998188,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 3.1228872763234383,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 37.66575148041404,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 14.58852018022044,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 31.89209987811321,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.3244728130732009,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.6241649002424499,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 3.2167189668578144,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.5934554840842493,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.8470446153171035,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.6142120527051415,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0033763747095228733,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "reference_last60s": {
+    "core_busy_percent": [
+      56.82715882731856,
+      37.66845178363783
+    ],
+    "core_span_seconds": 58.998188,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 3.1228872763234383,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 37.66575148041404,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 14.58852018022044,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 31.89209987811321,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.3244728130732009,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.6241649002424499,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 3.2167189668578144,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.5934554840842493,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.8470446153171035,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.6142120527051415,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0033763747095228733,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "candidate60s": {
+    "core_busy_percent": [
+      54.741722960299796,
+      39.025840462494386
+    ],
+    "core_span_seconds": 58.980175,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 3.1886164306788585,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 39.02316535773637,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 14.439944527047642,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 30.41336912054821,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.4254961779902187,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.5145176520994075,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 2.6473778992726276,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.6460247308859031,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.7992543925200527,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.6635102910566693,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0032163393429596883,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "active_seconds": 60.047775292012375,
+  "active_issues": [],
+  "image_sha256": "dd5f6544cccfa415151324e9db5c2c5baf498b6e6291a47c7c231a8fa88e18ae",
+  "exact_sdk_readback_deferred": true,
+  "core0_gain_vs_reference_pp": 2.0854358670187665,
+  "core0_gain_vs_last60s_pp": 2.0854358670187665,
+  "core1_increase_vs_reference_pp": 1.3573886788565588,
+  "scope": "Temporary diagnostic cost qualification, not an accepted functional CPU optimization",
+  "core0_increase_vs_reference_pp": -2.0854358670187665,
+  "phase_profile": {
+    "scope": "Sampled elapsed times include waits and interruptions; nested groups are not additive or pure CPU",
+    "windows": [
+      {
+        "group": 1,
+        "sequence": 8,
+        "time_ms": 17070,
+        "elapsed_us": 2089923,
+        "boot": 26,
+        "record": 227,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 857.9263446548031,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1391,
+            "mean_wall_us": 92.73333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1552,
+            "mean_wall_us": 103.46666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 391,
+            "mean_wall_us": 26.066666666666666
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 237,
+            "mean_wall_us": 15.8
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 107,
+            "mean_wall_us": 7.133333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 378,
+            "mean_wall_us": 25.2
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 9,
+        "time_ms": 19154,
+        "elapsed_us": 2084046,
+        "boot": 26,
+        "record": 257,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.3456929453572,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1377,
+            "mean_wall_us": 91.8
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1233,
+            "mean_wall_us": 82.2
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 358,
+            "mean_wall_us": 23.866666666666667
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 245,
+            "mean_wall_us": 16.333333333333332
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 114,
+            "mean_wall_us": 7.6
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 415,
+            "mean_wall_us": 27.666666666666668
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 10,
+        "time_ms": 21241,
+        "elapsed_us": 2086861,
+        "boot": 26,
+        "record": 287,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 859.1851589540463,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1370,
+            "mean_wall_us": 91.33333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1238,
+            "mean_wall_us": 82.53333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 370,
+            "mean_wall_us": 24.666666666666668
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 268,
+            "mean_wall_us": 17.866666666666667
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 578,
+            "mean_wall_us": 38.53333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 330,
+            "mean_wall_us": 22.0
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 11,
+        "time_ms": 23325,
+        "elapsed_us": 2084103,
+        "boot": 26,
+        "record": 317,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.3221625802563,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 2158,
+            "mean_wall_us": 143.86666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1141,
+            "mean_wall_us": 76.06666666666666
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 354,
+            "mean_wall_us": 23.6
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 204,
+            "mean_wall_us": 13.6
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 103,
+            "mean_wall_us": 6.866666666666666
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 346,
+            "mean_wall_us": 23.066666666666666
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 12,
+        "time_ms": 25405,
+        "elapsed_us": 2080161,
+        "boot": 26,
+        "record": 347,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 861.9525123295745,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1147,
+            "mean_wall_us": 76.46666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1099,
+            "mean_wall_us": 73.26666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 339,
+            "mean_wall_us": 22.6
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 199,
+            "mean_wall_us": 13.266666666666667
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 106,
+            "mean_wall_us": 7.066666666666666
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 318,
+            "mean_wall_us": 21.2
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 13,
+        "time_ms": 27487,
+        "elapsed_us": 2081833,
+        "boot": 26,
+        "record": 377,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 861.2602451781676,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 2204,
+            "mean_wall_us": 146.93333333333334
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1285,
+            "mean_wall_us": 85.66666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 400,
+            "mean_wall_us": 26.666666666666668
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 274,
+            "mean_wall_us": 18.266666666666666
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 117,
+            "mean_wall_us": 7.8
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 431,
+            "mean_wall_us": 28.733333333333334
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 14,
+        "time_ms": 29556,
+        "elapsed_us": 2068966,
+        "boot": 26,
+        "record": 407,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 866.6164644561583,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1065,
+            "mean_wall_us": 71.0
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1227,
+            "mean_wall_us": 81.8
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 331,
+            "mean_wall_us": 22.066666666666666
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 215,
+            "mean_wall_us": 14.333333333333334
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 107,
+            "mean_wall_us": 7.133333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 328,
+            "mean_wall_us": 21.866666666666667
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 15,
+        "time_ms": 31631,
+        "elapsed_us": 2075012,
+        "boot": 26,
+        "record": 437,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 864.0913883871515,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1605,
+            "mean_wall_us": 107.0
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1445,
+            "mean_wall_us": 96.33333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 561,
+            "mean_wall_us": 37.4
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 306,
+            "mean_wall_us": 20.4
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 123,
+            "mean_wall_us": 8.2
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 454,
+            "mean_wall_us": 30.266666666666666
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 16,
+        "time_ms": 33730,
+        "elapsed_us": 2098999,
+        "boot": 26,
+        "record": 467,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 854.216700436732,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1599,
+            "mean_wall_us": 106.6
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1245,
+            "mean_wall_us": 83.0
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 373,
+            "mean_wall_us": 24.866666666666667
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 218,
+            "mean_wall_us": 14.533333333333333
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 100,
+            "mean_wall_us": 6.666666666666667
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 323,
+            "mean_wall_us": 21.533333333333335
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 17,
+        "time_ms": 35799,
+        "elapsed_us": 2069136,
+        "boot": 26,
+        "record": 497,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 866.5452633369677,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1208,
+            "mean_wall_us": 80.53333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1157,
+            "mean_wall_us": 77.13333333333334
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 346,
+            "mean_wall_us": 23.066666666666666
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 213,
+            "mean_wall_us": 14.2
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 93,
+            "mean_wall_us": 6.2
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 311,
+            "mean_wall_us": 20.733333333333334
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 18,
+        "time_ms": 37890,
+        "elapsed_us": 2090867,
+        "boot": 26,
+        "record": 527,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 857.5390017633833,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1168,
+            "mean_wall_us": 77.86666666666666
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1135,
+            "mean_wall_us": 75.66666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 355,
+            "mean_wall_us": 23.666666666666668
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 217,
+            "mean_wall_us": 14.466666666666667
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 106,
+            "mean_wall_us": 7.066666666666666
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 298,
+            "mean_wall_us": 19.866666666666667
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 19,
+        "time_ms": 39972,
+        "elapsed_us": 2082051,
+        "boot": 26,
+        "record": 557,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 861.170067399886,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1333,
+            "mean_wall_us": 88.86666666666666
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1303,
+            "mean_wall_us": 86.86666666666666
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 405,
+            "mean_wall_us": 27.0
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 267,
+            "mean_wall_us": 17.8
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 119,
+            "mean_wall_us": 7.933333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 384,
+            "mean_wall_us": 25.6
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 20,
+        "time_ms": 42058,
+        "elapsed_us": 2085869,
+        "boot": 26,
+        "record": 587,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 859.5937712291616,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1138,
+            "mean_wall_us": 75.86666666666666
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1401,
+            "mean_wall_us": 93.4
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 647,
+            "mean_wall_us": 43.13333333333333
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 211,
+            "mean_wall_us": 14.066666666666666
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 146,
+            "mean_wall_us": 9.733333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 344,
+            "mean_wall_us": 22.933333333333334
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 21,
+        "time_ms": 44135,
+        "elapsed_us": 2076620,
+        "boot": 26,
+        "record": 602,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 863.4222919937206,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1741,
+            "mean_wall_us": 116.06666666666666
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1469,
+            "mean_wall_us": 97.93333333333334
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 422,
+            "mean_wall_us": 28.133333333333333
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 695,
+            "mean_wall_us": 46.333333333333336
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 128,
+            "mean_wall_us": 8.533333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 655,
+            "mean_wall_us": 43.666666666666664
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 22,
+        "time_ms": 46222,
+        "elapsed_us": 2087514,
+        "boot": 26,
+        "record": 632,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 858.9163952912412,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1222,
+            "mean_wall_us": 81.46666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1183,
+            "mean_wall_us": 78.86666666666666
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 355,
+            "mean_wall_us": 23.666666666666668
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 215,
+            "mean_wall_us": 14.333333333333334
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 97,
+            "mean_wall_us": 6.466666666666667
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 428,
+            "mean_wall_us": 28.533333333333335
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 23,
+        "time_ms": 48293,
+        "elapsed_us": 2071009,
+        "boot": 26,
+        "record": 662,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 865.7615683949225,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1159,
+            "mean_wall_us": 77.26666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1089,
+            "mean_wall_us": 72.6
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 336,
+            "mean_wall_us": 22.4
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 187,
+            "mean_wall_us": 12.466666666666667
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 89,
+            "mean_wall_us": 5.933333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 276,
+            "mean_wall_us": 18.4
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 24,
+        "time_ms": 50377,
+        "elapsed_us": 2084122,
+        "boot": 26,
+        "record": 695,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.3143194112437,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 3219,
+            "mean_wall_us": 214.6
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1274,
+            "mean_wall_us": 84.93333333333334
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 377,
+            "mean_wall_us": 25.133333333333333
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 241,
+            "mean_wall_us": 16.066666666666666
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 104,
+            "mean_wall_us": 6.933333333333334
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 402,
+            "mean_wall_us": 26.8
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 25,
+        "time_ms": 52456,
+        "elapsed_us": 2078727,
+        "boot": 26,
+        "record": 725,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 862.5471261979086,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 865,
+            "mean_wall_us": 57.666666666666664
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1008,
+            "mean_wall_us": 67.2
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 328,
+            "mean_wall_us": 21.866666666666667
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 195,
+            "mean_wall_us": 13.0
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 101,
+            "mean_wall_us": 6.733333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 260,
+            "mean_wall_us": 17.333333333333332
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 26,
+        "time_ms": 54533,
+        "elapsed_us": 2077014,
+        "boot": 26,
+        "record": 755,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 863.2585047573102,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1197,
+            "mean_wall_us": 79.8
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1113,
+            "mean_wall_us": 74.2
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 348,
+            "mean_wall_us": 23.2
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 187,
+            "mean_wall_us": 12.466666666666667
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 105,
+            "mean_wall_us": 7.0
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 330,
+            "mean_wall_us": 22.0
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 27,
+        "time_ms": 56620,
+        "elapsed_us": 2087127,
+        "boot": 26,
+        "record": 785,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 859.0756575905539,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1796,
+            "mean_wall_us": 119.73333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1426,
+            "mean_wall_us": 95.06666666666666
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 438,
+            "mean_wall_us": 29.2
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 281,
+            "mean_wall_us": 18.733333333333334
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 120,
+            "mean_wall_us": 8.0
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 464,
+            "mean_wall_us": 30.933333333333334
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 28,
+        "time_ms": 58708,
+        "elapsed_us": 2088127,
+        "boot": 26,
+        "record": 815,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 858.6642479121241,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1103,
+            "mean_wall_us": 73.53333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1059,
+            "mean_wall_us": 70.6
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 344,
+            "mean_wall_us": 22.933333333333334
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 213,
+            "mean_wall_us": 14.2
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 97,
+            "mean_wall_us": 6.466666666666667
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 301,
+            "mean_wall_us": 20.066666666666666
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 29,
+        "time_ms": 60784,
+        "elapsed_us": 2075741,
+        "boot": 26,
+        "record": 845,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 863.7879195911244,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1283,
+            "mean_wall_us": 85.53333333333333
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1204,
+            "mean_wall_us": 80.26666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 358,
+            "mean_wall_us": 23.866666666666667
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 258,
+            "mean_wall_us": 17.2
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 110,
+            "mean_wall_us": 7.333333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 380,
+            "mean_wall_us": 25.333333333333332
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 30,
+        "time_ms": 62872,
+        "elapsed_us": 2088441,
+        "boot": 26,
+        "record": 875,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 858.5351465519017,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1710,
+            "mean_wall_us": 114.0
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1578,
+            "mean_wall_us": 105.2
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 406,
+            "mean_wall_us": 27.066666666666666
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 261,
+            "mean_wall_us": 17.4
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 124,
+            "mean_wall_us": 8.266666666666667
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 708,
+            "mean_wall_us": 47.2
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 31,
+        "time_ms": 64955,
+        "elapsed_us": 2082636,
+        "boot": 26,
+        "record": 905,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.9281698770212,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 2166,
+            "mean_wall_us": 144.4
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1265,
+            "mean_wall_us": 84.33333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 387,
+            "mean_wall_us": 25.8
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 250,
+            "mean_wall_us": 16.666666666666668
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 111,
+            "mean_wall_us": 7.4
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 410,
+            "mean_wall_us": 27.333333333333332
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 32,
+        "time_ms": 67038,
+        "elapsed_us": 2082928,
+        "boot": 26,
+        "record": 935,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.8074787030565,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1218,
+            "mean_wall_us": 81.2
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1290,
+            "mean_wall_us": 86.0
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 380,
+            "mean_wall_us": 25.333333333333332
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 222,
+            "mean_wall_us": 14.8
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 102,
+            "mean_wall_us": 6.8
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 351,
+            "mean_wall_us": 23.4
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 33,
+        "time_ms": 69126,
+        "elapsed_us": 2088077,
+        "boot": 26,
+        "record": 965,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 858.6848090372147,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1489,
+            "mean_wall_us": 99.26666666666667
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1405,
+            "mean_wall_us": 93.66666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 413,
+            "mean_wall_us": 27.533333333333335
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 279,
+            "mean_wall_us": 18.6
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 113,
+            "mean_wall_us": 7.533333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 476,
+            "mean_wall_us": 31.733333333333334
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 34,
+        "time_ms": 71212,
+        "elapsed_us": 2085940,
+        "boot": 26,
+        "record": 995,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 859.5645128814826,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1244,
+            "mean_wall_us": 82.93333333333334
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1150,
+            "mean_wall_us": 76.66666666666667
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 338,
+            "mean_wall_us": 22.533333333333335
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 207,
+            "mean_wall_us": 13.8
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 101,
+            "mean_wall_us": 6.733333333333333
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 328,
+            "mean_wall_us": 21.866666666666667
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "sequence": 35,
+        "time_ms": 73295,
+        "elapsed_us": 2083010,
+        "boot": 26,
+        "record": 1025,
+        "stride": 128,
+        "rounds": 1793,
+        "samples": 15,
+        "rounds_per_second": 860.773592061488,
+        "phases": [
+          {
+            "name": "clock",
+            "sampled_wall_us": 1437,
+            "mean_wall_us": 95.8
+          },
+          {
+            "name": "receive",
+            "sampled_wall_us": 1265,
+            "mean_wall_us": 84.33333333333333
+          },
+          {
+            "name": "signals",
+            "sampled_wall_us": 350,
+            "mean_wall_us": 23.333333333333332
+          },
+          {
+            "name": "identity",
+            "sampled_wall_us": 259,
+            "mean_wall_us": 17.266666666666666
+          },
+          {
+            "name": "pending",
+            "sampled_wall_us": 132,
+            "mean_wall_us": 8.8
+          },
+          {
+            "name": "tx",
+            "sampled_wall_us": 398,
+            "mean_wall_us": 26.533333333333335
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "warmup": [],
+    "groups_present": [
+      1
+    ],
+    "required_groups": [
+      1
+    ],
+    "complete": true,
+    "active_issues": [],
+    "active_coverage": {
+      "1": {
+        "windows": 28,
+        "span_seconds": 58.31486,
+        "rounds": 50204,
+        "samples": 420
+      }
+    }
+  },
+  "eligible": false
+}
