@@ -23,8 +23,6 @@ typedef struct {
 } RemoteIncoming;
 enum {INCOMING_FREE,INCOMING_QUEUED,INCOMING_DRIVER,INCOMING_REPLY};
 static RemoteIncoming incoming[REMOTE_TRANSFERS];static uint32_t incoming_serial;
-/* Mirrors slot occupancy, always protected by registry.lock. */
-static uint8_t incoming_mask,outgoing_mask;
 typedef struct {
  DeviceRemotePeer peer;uint64_t expires;uint32_t epoch,serial;uint8_t request[8];
  int32_t result;ErrorCode status;uint8_t tid,used,ready;
@@ -35,7 +33,7 @@ static RemoteResult *results;static uint32_t result_serial;
 static void incoming_round(void);
 static void wake_locked(void)
 {if(registry.runtime){HalCompletion c={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(registry.runtime,&c);}}
-void registry_remote_init(void) {node_refresh_at=0;memset(outgoing,0,sizeof outgoing);memset(incoming,0,sizeof incoming);results=NULL;incoming_serial=result_serial=0;incoming_mask=outgoing_mask=0;}
+void registry_remote_init(void) {node_refresh_at=0;memset(outgoing,0,sizeof outgoing);memset(incoming,0,sizeof incoming);results=NULL;incoming_serial=result_serial=0;}
 void device_registry_bind_remote(DevicePeerResolver resolver)
 {
  if(!registry.lock)return;
@@ -57,12 +55,11 @@ void registry_remote_reset_locked(void)
  node_refresh_at=0;
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++)if(incoming[i].state)
   can_bridge_abandon_response(incoming[i].peer.node,CAN_DEVICE_COMMAND_SERVICE,incoming[i].tid,incoming[i].response_token);
- memset(incoming,0,sizeof incoming);incoming_mask=0;
+ memset(incoming,0,sizeof incoming);
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++)if(outgoing[i].used) {
   (void)can_bridge_cancel_request(outgoing[i].peer.node,CAN_DEVICE_COMMAND_SERVICE);
   memset(&outgoing[i],0,sizeof outgoing[i]);
  }
- outgoing_mask=0;
 }
 /* Caller owns registry lock. Identity resolver is intentionally called outside
  * this lock so topology snapshots never invert their own lock ordering. */
@@ -97,9 +94,7 @@ void registry_remote_round(void)
  refresh_nodes();
  incoming_round();
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  hal_lock(registry.lock);
-  if(i==0&&!outgoing_mask){hal_unlock(registry.lock);break;}
-  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
   if(!saved.used)continue;
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];
@@ -113,7 +108,7 @@ void registry_remote_round(void)
    if(!t->ready)(void)can_bridge_cancel_request(t->peer.node,CAN_DEVICE_COMMAND_SERVICE);
    if(valid&&!expired&&t->ready&&t->status==ERR_OK)registry_health_command_success_locked((unsigned)(entry-registry.entries));
    registry_remote_complete_locked(t->token,t->generation,valid&&!expired?t->result:0,valid&&!expired?t->status:DEV_UNREACHABLE);
-   memset(t,0,sizeof *t);outgoing_mask&=(uint8_t)~(1u<<i);
+   memset(t,0,sizeof *t);
   } else if(t->attempts<D35_CAN_RETRIES&&hal_time_us()>=t->next_retry) {
    (void)can_bridge_retry_command(t->peer.node,t->tid);t->attempts++;t->next_retry+=REMOTE_RETRY_US;
   }
@@ -141,9 +136,8 @@ void registry_remote_round(void)
    uint8_t bytes[8];size_t n=sizeof bytes;(void)spaghetti_DeviceCommand_Request_1_0_serialize_(&request,bytes,&n);
    RemoteTransfer *t=&outgoing[slot];*t=(RemoteTransfer){.peer=peer,.deadline=deadline,
       .epoch=epoch,.generation=generation,.token=command.token,.device=entry.device_id,.used=1,.attempts=1,.next_retry=hal_time_us()+REMOTE_RETRY_US};
-   outgoing_mask|=(uint8_t)(1u<<slot);
    err=can_bridge_request_until(peer.node,CAN_DEVICE_COMMAND_SERVICE,CAN_DEVICE_COMMAND_PRIORITY,bytes,(uint16_t)n,deadline,reply,&t->tid);
-   if(err!=ERR_OK){memset(t,0,sizeof *t);outgoing_mask&=(uint8_t)~(1u<<slot);}
+   if(err!=ERR_OK)memset(t,0,sizeof *t);
    if(err==HAL_BUSY||err==CAN_QUEUE_FULL||err==SYS_OUT_OF_MEMORY){hal_unlock(registry.lock);continue;}
   }
   if(err!=ERR_OK)registry_remote_complete_locked(command.token,generation,0,DEV_UNREACHABLE);
@@ -212,7 +206,7 @@ static void request(uint8_t node,const uint8_t *bytes,uint16_t size,uint8_t tid)
  if(slot<REMOTE_TRANSFERS){uint32_t generation=++incoming_serial;if(!generation)generation=++incoming_serial;
   incoming[slot]=(RemoteIncoming){.peer=peer,.epoch=registry.epoch,.generation=generation,.received_at=received_at,.device=command.device_id,
    .command=command.command,.argument=command.argument,.tid=tid,.state=INCOMING_QUEUED,.cache=(uint8_t)cache,.cache_serial=cache_serial,.response_token=response_token,
-   .deadline=hal_time_us()+(uint64_t)D36_REMOTE_COMMAND_TIMEOUT_MS*1000u};incoming_mask|=(uint8_t)(1u<<slot);wake_locked();
+   .deadline=hal_time_us()+(uint64_t)D36_REMOTE_COMMAND_TIMEOUT_MS*1000u};wake_locked();
  } else {results[cache].ready=1;results[cache].status=accepting?DEV_COMMAND_REJECTED:DEV_UNREACHABLE;
   (void)send_response(node,tid,0,results[cache].status);}
  hal_unlock(registry.lock);
@@ -235,9 +229,7 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo
 static void incoming_round(void)
 {
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  hal_lock(registry.lock);
-  if(i==0&&!incoming_mask){hal_unlock(registry.lock);break;}
-  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
   if(!saved.state)continue;
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];
@@ -245,7 +237,7 @@ static void incoming_round(void)
   if(r->epoch!=registry.epoch||identity!=ERR_OK||!same_peer(&r->peer,&peer)||results[r->cache].serial!=r->cache_serial) {
    if(r->token)registry_remote_retire_locked(r->token);
    can_bridge_abandon_response(r->peer.node,CAN_DEVICE_COMMAND_SERVICE,r->tid,r->response_token);
-   memset(r,0,sizeof *r);incoming_mask&=(uint8_t)~(1u<<i);hal_unlock(registry.lock);continue;
+   memset(r,0,sizeof *r);hal_unlock(registry.lock);continue;
   }
   if(!registry.remote_accepting||r->received_at<registry.remote_accept_after||(int64_t)(hal_time_us()-r->deadline)>=0) {
    if(r->token)registry_remote_retire_locked(r->token);
@@ -261,7 +253,7 @@ static void incoming_round(void)
    if(err==ERR_OK||hal_time_us()>=r->deadline){RemoteResult *saved=&results[r->cache];
     saved->result=r->result;saved->status=r->status;saved->ready=1;
     if(err!=ERR_OK)can_bridge_abandon_response(r->peer.node,CAN_DEVICE_COMMAND_SERVICE,r->tid,r->response_token);
-    memset(r,0,sizeof *r);incoming_mask&=(uint8_t)~(1u<<i);}
+    memset(r,0,sizeof *r);}
   }
   hal_unlock(registry.lock);
  }
