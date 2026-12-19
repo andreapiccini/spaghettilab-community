@@ -1,0 +1,7 @@
+# GiroCPU richiesto dall’utente —19 dicembre2026
+
+Ordine esplicito:1comunicazioni,2driverCAN,3altro giroCANapp,4riepilogoCore0,5ottimizzazioneCore1. Avvisare a ogni cambio. Delegaautomatica precedente resta valida; registrare piani prima delle modifiche, conservare funzioni/capacità/deadline/protezioni e scegliere sulla CPU reale, non su simulazioni.60s perscreen, qualificheampie al consolidamento dopo benefici.
+
+Stato: **1a, sondaComm in prova**, sourceb2bdfb9/ON103db947/1446432B, static+56B soloCOMMflagON, round_comm+16B/helper48B max/extraannidato64B; dati/routine nuove assentiCOMMflagOFF. Clock240/configSDK invariati. UnaOTA e60s sondaspenta/60s accesa nello stesso binario/boot, livelliSettings14WARNING/INFO e tabella32ripristinata esatta. Controllerlocale work/core0-comm-profile-2026-12-19/screen.py, nonapriresecondoclientUSB. Leggere result/comparison/same-image-control/bench-state prima di altri flash. Setteblocchi e nuovo protocolloF083–F086 nel pianoAUTO_COMM_PROFILE. Decoder11testpassati, non una simulazioneCPU.
+
+Tutto il giro non è ancora completato. Dopo qualificasonda scegliere un interventoComm dalblocco dominante; ipotesi da verificare: costo bootmetadata ripetuto a verificaFirmwareProof giàterminale. Non rimuovere hash oqueryfresh. Poi driverCANevent-driven soloavuoto preservando1msattivo e corsewake, poi altroCANapp. Ogni esito/apertura va aggiornata in RESUME. Prodotto precedente mantenutoOFF37bc/guardiaTunnel,44,7419%aggregato; defaulttutti osservatoriOFF.
