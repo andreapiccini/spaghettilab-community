@@ -1,0 +1,19 @@
+{
+  "scope": "No 2ms comparison occurred; original branch has validated exhaustive wake counts",
+  "baseline_valid": true,
+  "candidate_valid": false,
+  "candidate_error": "AssertionError('Guard not consistently eligible on empty bench')",
+  "baseline_wakes": {
+    "extended_rounds": 0,
+    "timeouts": 29584,
+    "events": 112,
+    "timers": 0,
+    "notices": 112,
+    "owner_tagged": 0,
+    "untagged": 0,
+    "timeout_percent": 99.6228448275862
+  },
+  "cause": "scheduler_init sets stopped=0 even with no interpreter contexts; !scheduler_execution_enabled false",
+  "production_change_selected": false,
+  "restoration_status": "Original32loglevels restored; prior confirmed ONf660, subsequent read-onlyHello timed out; physical replug requested"
+}

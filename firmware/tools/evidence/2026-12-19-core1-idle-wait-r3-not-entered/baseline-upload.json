@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "scope": "Same running image; only no-program idle wait gate temporarily disabled through source WARNING",
+  "image_sha256": "f660fea16309f43cd7c1aeb12f6e22a2ea9c77f50e781ec3d045c772966ae5ff",
+  "image_bytes": 1447968,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 148,
+  "firmware_begin_seconds": 11.788112166977953,
+  "last_chunk_sent": 2828,
+  "firmware_end_request_id": 3890626649,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3890626649
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3890626649
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 6.6377828330150805,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 75.62192770803813,
+  "startup_watchdog_lines": [
+    "E (1279) task_wdt: esp_task_wdt_reset(707): task not found"
+  ],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true
+}

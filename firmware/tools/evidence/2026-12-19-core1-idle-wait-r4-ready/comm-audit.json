@@ -1,0 +1,62 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1447952,
+    "sha256": "f6e1ab70d0bbc98dcf5d99d6d99295a228e7a7e0eeceff86fa599a594dc5392a",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1447392,
+    "sha256": "f504f18f58a9dacfa89bdabdca1c7614daea4cfe1ef4ea7ede4734bfbf43e1ec",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 48,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "existing_stack_deltas": {
+    "runtime_timing_mark": 0,
+    "comm_timing_mark": 0,
+    "runtime_timing_begin": 0,
+    "comm_timing_begin": 0,
+    "runtime_timing_report": 0,
+    "runtime_profile_report": 0,
+    "led_error": 0,
+    "comm_timing_report": 0,
+    "safety_profile_report": 0,
+    "route_completion": 0,
+    "round_runtime": 0,
+    "part_ready": 0,
+    "context_runtime": 0,
+    "round_system": 0,
+    "context_system": 0,
+    "round_can": 0,
+    "context_can": 0,
+    "round_comm": 0,
+    "context_comm": 0,
+    "round_safety": 0,
+    "context_safety": 0,
+    "shutdown_poll": 0,
+    "shutdown_begin": 0,
+    "settings_changed": 0,
+    "topology_fatal": 0,
+    "remote_peer": 0,
+    "contexts_start": 0
+  },
+  "new_helpers": {
+    "runtime_idle_wait_begin": 48,
+    "runtime_idle_wait_end": 32
+  },
+  "extra_nested_frame_bound": 48,
+  "off_debug_metadata_note": "Source line changes alter debug-only section sizes; exact disassembly/relocations and all text/literal/rodata/data/bss/noinit/IRAM/DRAM/RTC sizes match",
+  "off_machine_code_and_section_sizes_unchanged": true,
+  "product_static_object_delta_bytes": 0
+}
