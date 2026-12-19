@@ -25,6 +25,16 @@
 #define FW_VERSION "0.0.0"
 #endif
 struct Discovery discovery;
+/* DEC-CORE0-DISCOVERY-SCAN: CAN owns remote-slot allocation. Capture only
+ * membership under the existing lock; each visited slot is still rechecked
+ * under its original lock. Keep LOST/detached members for maintenance. */
+static uint32_t remote_slots_locked(void)
+{
+ uint32_t used=0;
+ for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)if(discovery.slots[i].used)used|=UINT32_C(1)<<i;
+ return used;
+}
+_Static_assert(TOPOLOGY_MAX_BOARDS<=32,"Remote-slot snapshot must fit uint32_t");
 void discovery_changed_locked(void) {if(++discovery.generation==0)++discovery.generation;}
 void discovery_presence_event(const RemoteBoard *board)
 {
@@ -251,8 +261,9 @@ static void summary_round(uint64_t now)
   * Poll even an unchanged Heartbeat byte: versions separated by 256 alias. */
  hal_lock(discovery.lock);unsigned pending=0;
  for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)pending+=discovery.slots[i].proof_pending!=0;
+ uint32_t used=remote_slots_locked();
  hal_unlock(discovery.lock);if(pending>=SUMMARY_PENDING_MAX)return; /* Reserve RPC slots for discovery and commands. */
- for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++) {
+ for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)if(used&(UINT32_C(1)<<i)) {
   uint8_t node=0;uint64_t challenge=0;hal_lock(discovery.lock);BoardSlot *slot=&discovery.slots[i];
   uint8_t expected=0;
   for(unsigned b=0;b<discovery.expected_count;b++)if(discovery.expected[b].uid==slot->board.unique_id)expected=1;
@@ -293,8 +304,9 @@ ErrorCode topology_discovery_round(void)
 {
  if(!discovery.lock||!discovery.can_ready)return ERR_OK;
  uint64_t now=hal_time_us();uint8_t local;can_bridge_node_id(&local);
- hal_lock(discovery.lock);discovery.slots[0].board.node=local;discovery.slots[0].board.last_seen_us=now;hal_unlock(discovery.lock);
- for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++) {
+ hal_lock(discovery.lock);discovery.slots[0].board.node=local;discovery.slots[0].board.last_seen_us=now;
+ uint32_t used=remote_slots_locked();hal_unlock(discovery.lock);
+ for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)if(used&(UINT32_C(1)<<i)) {
   uint8_t emit=0,suspend=0,cancel=0;RemoteBoard event={0};hal_lock(discovery.lock);BoardSlot *slot=&discovery.slots[i];
   if(slot->used&&!slot->detached) {
    uint64_t age=now-slot->board.last_seen_us;RemoteBoardState state=age>=3000000?REMOTE_BOARD_LOST:age>1000000?REMOTE_BOARD_SILENT:slot->checking?REMOTE_BOARD_UNKNOWN:REMOTE_BOARD_PRESENT;
@@ -309,12 +321,13 @@ ErrorCode topology_discovery_round(void)
   if(suspend)(void)can_bridge_unbind_source((uint8_t)i);
   if(emit)discovery_presence_event(&event);
  }
- hal_lock(discovery.lock);uint8_t committed=discovery.has_topology;hal_unlock(discovery.lock);
- if(committed)for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)reconcile_source(i);
+ hal_lock(discovery.lock);uint8_t committed=discovery.has_topology;used=remote_slots_locked();hal_unlock(discovery.lock);
+ if(committed)for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)if(used&(UINT32_C(1)<<i))reconcile_source(i);
  topology_apply_can_round();
  summary_round(now);
  /* One query admission per round; the transport caps all outstanding RPCs. */
- for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++) {
+ hal_lock(discovery.lock);used=remote_slots_locked();hal_unlock(discovery.lock);
+ for(unsigned i=1;i<TOPOLOGY_MAX_BOARDS;i++)if(used&(UINT32_C(1)<<i)) {
   uint8_t node=0;hal_lock(discovery.lock);BoardSlot *slot=&discovery.slots[i];
   if(slot->used&&!slot->detached&&!slot->ready&&!slot->pending&&slot->board.state!=REMOTE_BOARD_LOST&&now>=slot->next_try) {
    if(slot->attempts>=3)slot->attempts=0;

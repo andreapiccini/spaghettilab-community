@@ -1,6 +1,6 @@
 # DEC-CORE0-DISCOVERY-SCAN-20261219 — proposta da approvare
 
-Stato: **NON APPROVATA, nessuna implementazione**. Priorità chiesta dall’utente: CPU Core0 su singola scheda; recupero dopo hotplug e qualifica multi-scheda rinviati. Decisione da richiedere prima di cambiare sincronizzazione/tempi di esecuzione (AGENTS.md).
+Stato: **APPROVATA; implementazione e prova fisica in corso**. Il 19 dicembre2026 l’utente conferma «Approvo l’esperimento» alla richiesta che cita questo piano e i suoi limiti. Priorità chiesta dall’utente: CPU Core0 su singola scheda; recupero dopo hotplug e qualifica multi-scheda rinviati. Decisione da richiedere prima di cambiare sincronizzazione/tempi di esecuzione (AGENTS.md).
 
 ## Problema e perimetro
 
