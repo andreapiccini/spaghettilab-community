@@ -256,7 +256,7 @@ static uint32_t runtime_idle_wait_begin(uint32_t wait)
     }
     if(!runtime_idle_wait.last)runtime_idle_wait.last=hal_time_us();
     ++runtime_idle_wait.rounds;
-    if(runtime_idle_wait.enabled&&wait==1000u&&!scheduler_execution_enabled()&&
+    if(runtime_idle_wait.enabled&&wait==1000u&&
        !atomic_load_explicit(&shutdown_requested,memory_order_acquire)) {
         uint8_t count=0;
         if(interpreter_count(&count)==ERR_OK&&count==0){++runtime_idle_wait.extended;return 2000u;}
