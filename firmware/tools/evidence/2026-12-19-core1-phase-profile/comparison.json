@@ -1,0 +1,74 @@
+{
+  "scope": "Same-image observer intrinsic cost only; no functional optimization selected; elapsed includes waits/IRQ",
+  "disabled": {
+    "core_busy_percent": [
+      47.06463419319736,
+      38.93780569082743
+    ],
+    "aggregate_percent": 43.0012199420124,
+    "tasks": {
+      "safety": 2.9631715736183657,
+      "runtime": 38.93544449587653,
+      "comm": 10.554929361187375,
+      "can_app": 26.42195607566327,
+      "system": 1.4171174657282253,
+      "usb": 0.6570447420895332,
+      "can_hal": 2.9852021707240324,
+      "i2c_internal": 0.5854962642734916,
+      "led": 0.8681496894678971,
+      "esp_timer": 0.607937825215906,
+      "timer_service": 0.0032257399566961533
+    }
+  },
+  "enabled": {
+    "core_busy_percent": [
+      47.14902403738046,
+      39.13601339988765
+    ],
+    "aggregate_percent": 43.14251871863405,
+    "tasks": {
+      "safety": 2.9705869143444925,
+      "runtime": 39.13398258211237,
+      "comm": 10.595286927902695,
+      "can_app": 26.505727533667862,
+      "system": 1.3905499983713592,
+      "usb": 0.6470479586317436,
+      "can_hal": 2.986209020432589,
+      "i2c_internal": 0.5720324375233657,
+      "led": 0.8612543827723971,
+      "esp_timer": 0.6158037464555508,
+      "timer_service": 0.0032488301126727074
+    }
+  },
+  "incremental_observer_cost_pp": [
+    0.08438984418310014,
+    0.19820770906022034
+  ],
+  "qualified_phase_mean_elapsed_us": {
+    "wait_policy": 25.60560344827586,
+    "queue_wait": 1210.7925646551723,
+    "completion_shutdown_irq": 23.22521551724138,
+    "registry_before": 146.62446120689654,
+    "debug": 94.70743534482759,
+    "scheduler": 44.914870689655174,
+    "registry_after": 101.69827586206897,
+    "io": 34.080280172413794,
+    "meter": 48.327586206896555,
+    "generator": 15.606681034482758,
+    "rows": 117.99407327586206,
+    "program_manager": 100.44181034482759
+  },
+  "runtime_windows": 29,
+  "runtime_span_seconds": 58.414986,
+  "runtime_samples": 1856,
+  "registry_other_info_in_enabled_segment": 0,
+  "image_sha256": "f504f18f58a9dacfa89bdabdca1c7614daea4cfe1ef4ea7ede4734bfbf43e1ec",
+  "eligible": true,
+  "requested_wait_mean_us": 1000.0,
+  "sampled_completion_wakes": 7,
+  "phase_rounds_per_second": 500.91598070399266,
+  "relative_to_previous_on_reference_pp": [
+    3.020385605549798,
+    3.1267959096775115
+  ]
+}

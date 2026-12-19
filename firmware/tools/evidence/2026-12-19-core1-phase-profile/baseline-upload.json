@@ -1,0 +1,61 @@
+{
+  "completed": true,
+  "scope": "Same running R3 image; only Runtime phase gate temporarily disabled through Settings source WARNING level",
+  "image_sha256": "f504f18f58a9dacfa89bdabdca1c7614daea4cfe1ef4ea7ede4734bfbf43e1ec",
+  "image_bytes": 1447392,
+  "readback_deferred": true,
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 127,
+  "firmware_begin_seconds": 11.99869962502271,
+  "last_chunk_sent": 2826,
+  "firmware_end_seconds": 6.6974846250377595,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 75.8217533340212,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true
+}
