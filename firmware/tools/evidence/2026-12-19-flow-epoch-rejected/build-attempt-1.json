@@ -1,0 +1,23 @@
+{
+  "completed": false,
+  "name": "candidate",
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0,
+      "seconds": 5.398165000020526
+    },
+    {
+      "step": "build",
+      "exit": 1,
+      "seconds": 19.793956583016552
+    }
+  ],
+  "scope": "Same approved SDK config, CPU240, temporary approved CPU task observer ON and CAN observer OFF; physical experiment only",
+  "source_commit": "9471e5c34c6525a9d5ba226c1237f8a781c88710",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+  "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-flow-epoch-2026-12-19/sdk-candidate",
+  "configuration_reused_unchanged": true,
+  "error": "AssertionError('build')"
+}

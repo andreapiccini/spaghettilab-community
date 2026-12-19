@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+Aggiornamento19dicembre2026: Core1 FlowEpoch e RegistryIdle scartati dopo confronti fisici60+60s nello stesso binario/boot. Registry Core0 46,2753→46,2444%, Core1 37,0953→36,2317%, giri501,20→772,34/s; beneficio sotto il filtro predefinito. Nessuna modifica Core1 selezionata, logiche ripristinate; ID F08D/F08E riservati. Timeout OTA conservato, successiva conferma avvio osservata. Prodotto OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e USB libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
+
 GiroCore1: sonda delle12fasi qualificata nello stesso boot (+0,0844/+0,1982punti), circa501giri/s. Maschere tabelle remote scartate: giri713/s eCore1+1,1095punti, benché ilregistro passi248→126µs/giro. Sorgente ripristinato; ritornoOTA alla sonda non confermato, USB in timeout anche in sola lettura, richiesto ricollegamento prima di altri flash.160MHz eclock adattivo registrati come task futuri rinviati. Nessun criterio originale chiuso. [Sonda](../../tools/CORE1_PHASE_BOARD_2026-12-19.md) · [Tentativo e recupero](../../tools/CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md).
 
 GiroComm/CAN: Core0ON52,71→44,13%,Core1ON37,97→36,01%; driveridle eprimo tentativoCore1 scartati. Conferma ordinariaOFF2716e7ea CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessuna chiusura di criteri originali, readbackSDK/rete/worstcase/nuovaCI aperti. [Rapporto](../../tools/CPU_PASS_BOARD_2026-12-19.md).

@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "name": "candidate",
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0,
+      "seconds": 5.175672667042818
+    },
+    {
+      "step": "build",
+      "exit": 0,
+      "seconds": 29.42402595799649
+    },
+    {
+      "step": "image",
+      "exit": 0,
+      "seconds": 0.06994041602592915
+    },
+    {
+      "step": "check_alert_iram.py",
+      "exit": 0,
+      "seconds": 0.0647592090535909
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "exit": 0,
+      "seconds": 0.06938908400479704
+    },
+    {
+      "step": "stack-compile",
+      "exit": 0,
+      "seconds": 0.08189337502699345
+    }
+  ],
+  "scope": "Same approved SDK config, CPU240, temporary approved CPU task observer ON and CAN observer OFF; physical experiment only",
+  "source_commit": "b9cb185e2d2b531a8c252480a712153ecf96bb3d",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+  "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-registry-idle-2026-12-19/sdk-candidate",
+  "configuration_reused_unchanged": true,
+  "image": {
+    "bytes": 1447760,
+    "sha256": "667eef060ee754654446c2baa430102411e3d78f7eea0c400a1c2942eb0f25b7",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_unchanged": true,
+  "macro_audit": {
+    "contexts.c": true,
+    "resources.c": true,
+    "hal_cpu_tasks_esp32s3.c": true,
+    "can_bridge.c": true
+  },
+  "sections": {
+    ".rtc.text": 0,
+    ".rtc.force_fast": 0,
+    ".rtc_noinit": 4096,
+    ".rtc.force_slow": 32,
+    ".rtc_reserved": 24,
+    ".iram0.vectors": 1028,
+    ".iram0.text": 133999,
+    ".dram0.dummy": 118784,
+    ".dram0.data": 23072,
+    ".noinit": 0,
+    ".dram0.bss": 183816,
+    ".flash.text": 1097946,
+    ".flash_rodata_dummy": 1114112,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 191308,
+    ".flash.rodata_noload": 12111,
+    ".ext_ram.dummy": 1310688,
+    ".iram0.text_end": 141,
+    ".iram0.data": 0,
+    ".iram0.bss": 0,
+    ".dram0.heap_start": 0,
+    ".debug_aranges": 92160,
+    ".debug_info": 5455906,
+    ".debug_abbrev": 574774,
+    ".debug_line": 3955992,
+    ".debug_frame": 235664,
+    ".debug_str": 670441,
+    ".debug_loc": 1562566,
+    ".debug_ranges": 102072,
+    ".debug_line_str": 10135,
+    ".debug_loclists": 80970,
+    ".debug_rnglists": 4038,
+    ".comment": 181,
+    ".xtensa.info": 56,
+    ".xt.prop": 2880,
+    ".xt.lit": 64
+  },
+  "stack_usage": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:12:17:u16\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:13:16:used\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:14:13:reserve\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:15:13:retire\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:16:23:by_token\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:21:18:allowed\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:44:13:wake\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:49:13:enqueue\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:54:13:post\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:260:16:registry_idle_begin\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:30:11:registry_target_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:61:6:registry_complete_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:156:18:reply_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:65:11:device_registry_bind_queue\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:70:11:device_registry_load_commands\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:75:11:device_registry_allowed\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:80:11:device_registry_command\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:96:11:device_registry_submit\t80\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:126:11:device_registry_next_command\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:181:11:device_registry_reply_from\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:186:11:device_registry_reply\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:191:9:device_registry_cancel_operation\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:210:9:device_registry_take_result\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:222:6:registry_cancel_all_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:234:6:device_registry_cancel_all\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:239:9:registry_quiet_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:245:11:device_registry_quiescent\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:251:9:registry_idle_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:275:11:device_registry_round\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:300:11:registry_enqueue_retry_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:308:6:registry_remove_retries_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:319:10:registry_remote_generation_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:325:6:registry_remote_complete_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:332:11:device_registry_timeout_status\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:340:11:registry_remote_admit_locked\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:358:6:registry_remote_retire_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/device_registry/commands.c:373:10:registry_remote_deadline_locked\t32\tstatic\n"
+}

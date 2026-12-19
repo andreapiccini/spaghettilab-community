@@ -19,3 +19,7 @@ Nuovo flag SBB_DIAG_REGISTRY_IDLE_COMPARE defaultOFF, richiedeCPU eRUNTIME_PROFI
 UnaOTA e60s originale+60s fastpath nello stesso boot/B/USB/nopeer/EMPTY/16righe isolate,240MHz/identicaSDKconfig, CPU/RX_COMPARE/COMM/RUNTIME/REGISTRY_COMPARE ON eCAN_PROFILE OFF. Core1 deve migliorare oltre1punto, media>=0,5punti eCore0 non peggiorare oltre1punto; nessun errorePower/reset/logperso/archivio nuovo. Dichiarare giri/s e fasi, non simulazioniCPU. Fallimento: restoreONf504 conconferma e revert delle modifiche funzionali; timeout→un solo controllo read-only, poi azione fisica, nessun flash cieco.
 
 Dopo beneficio: normali/ASanUBSan device_registry/remote_commands/entry/CAN pertinenti e concorrenti registry/health/remote/CAN. Nuovi casi: inventario0→girovuoto→comando remoto sconosciuto risposto→replay conservato→topologia con dispositivi riattivata; completamento giàPOSTED resta recuperabile dopo build vuoto. Valutare rientranza/ricostruzione e percorso pieno, non soltanto il banco vuoto. Poi tutti i flagOFF e confronto aggregatoOFF2716 prima di mantenere definitivamente. Nessuna qualifica dell’applicativo/retefisica/worstcase o chiusura diCPU<5%/106ticket.
+
+## Esito della prova fisica
+
+Variante scartata: beneficio inferiore al filtro definito prima della prova. Codice funzionale ripristinato; ID diagnostico storico riservato. Nessuna modifica architetturale produttiva mantenuta. [Risultati e limiti](../../tools/CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md).

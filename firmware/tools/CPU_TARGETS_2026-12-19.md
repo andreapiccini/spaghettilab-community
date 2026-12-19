@@ -12,3 +12,7 @@ La variante ordinaria senza diagnostica ha misurato41,9677% aggregato; non espon
 Il requisito originaleCPU<5% resta aperto e distinto dall’obiettivo operativo50%. Il margine libero non è tutto un budget assegnabile all’applicativo: servono prove con carico e picchi reali. Questo giro cerca di abbassare l’overhead Runtime mantenendo servizi, frequenze, capacità e protezioni; confronta anche giri/s, attesa effettiva e durata delle fasi.
 
 [Rapporto precedente](CPU_PASS_BOARD_2026-12-19.md) · [Task clock rinviati](FUTURE_CLOCK_TASKS_2026-12-19.md) · [Piano nuova misuraCore1](../docs/architecture/AUTO_CORE1_PHASE_PROFILE_2026-12-19.md).
+
+## Esito del giro Core1
+
+Nessuna nuova variante Core1 mantenuta. FlowEpoch: Core1−0,0883punti; RegistryIdle:37,0953→36,2317% (−0,8636punti), entrambi sotto i filtri fissati prima della prova. Non sottrarre questi valori dalla tabella iniziale: sono esperimenti scartati e riferimenti diagnostici diversi. [Rapporto Registry e giri/s](CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md). I valori di riferimento e gli obiettivi iniziali sopra restano validi nel loro assetto; non esiste una nuova misura OFF separata percore.

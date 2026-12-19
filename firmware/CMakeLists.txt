@@ -48,15 +48,6 @@ if(SBB_DIAG_RUNTIME_PROFILE)
   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
 endif()
 
-# Same-image empty registry comparison; ordinary firmware keeps the fastpath.
-option(SBB_DIAG_REGISTRY_IDLE_COMPARE "Compare original and no-op registry rounds" OFF)
-if(SBB_DIAG_REGISTRY_IDLE_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
-  message(FATAL_ERROR "Registry comparison requires CPU and Runtime phase observers")
-endif()
-if(SBB_DIAG_REGISTRY_IDLE_COMPARE)
-  add_compile_definitions(SBB_DIAG_REGISTRY_IDLE_COMPARE=1)
-endif()
-
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

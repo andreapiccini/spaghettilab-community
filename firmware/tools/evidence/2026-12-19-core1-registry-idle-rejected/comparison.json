@@ -1,0 +1,89 @@
+{
+  "scope": "Same-image same-boot original registry rounds versus guarded no-op fastpath; selection by real core CPU, phase durations include waits/IRQ",
+  "original": {
+    "core_busy_percent": [
+      46.27528913303926,
+      37.095347949280374
+    ],
+    "aggregate_percent": 41.685318541159816,
+    "tasks": {
+      "safety": 2.940457147156553,
+      "runtime": 37.09342006710441,
+      "comm": 10.524398401276626,
+      "can_app": 26.004957057684337,
+      "system": 1.3195392175168732,
+      "usb": 0.5606061423893992,
+      "can_hal": 2.8538068298890784,
+      "i2c_internal": 0.5852665782286004,
+      "led": 0.8469237939704012,
+      "esp_timer": 0.635606286355419,
+      "timer_service": 0.003282917444896657
+    }
+  },
+  "snapshot": {
+    "core_busy_percent": [
+      46.24438280031511,
+      36.23170219517249
+    ],
+    "aggregate_percent": 41.2380424977438,
+    "tasks": {
+      "safety": 2.74327617022673,
+      "runtime": 36.23032666941316,
+      "comm": 10.744243168342235,
+      "can_app": 25.497529194498306,
+      "system": 1.445599355501228,
+      "usb": 0.4843114199393505,
+      "can_hal": 3.143559615384843,
+      "i2c_internal": 0.6961791937898103,
+      "led": 0.8887850326337375,
+      "esp_timer": 0.597562477703318,
+      "timer_service": 0.0031987816661440357
+    }
+  },
+  "core_delta_pp": [
+    -0.03090633272415033,
+    -0.8636457541078855
+  ],
+  "aggregate_gain_pp": 0.4472760434160179,
+  "image_sha256": "667eef060ee754654446c2baa430102411e3d78f7eea0c400a1c2942eb0f25b7",
+  "eligible": false,
+  "original_runtime_phase_mean_us": {
+    "wait_policy": 21.93103448275862,
+    "queue_wait": 1239.7947198275863,
+    "completion_shutdown_irq": 20.40678879310345,
+    "registry_before": 147.17834051724137,
+    "debug": 88.34752155172414,
+    "scheduler": 47.011853448275865,
+    "registry_after": 101.77155172413794,
+    "io": 25.8125,
+    "meter": 52.21282327586207,
+    "generator": 19.762931034482758,
+    "rows": 111.59752155172414,
+    "program_manager": 79.94665948275862
+  },
+  "original_phase_rounds_per_second": 501.1979781001097,
+  "original_requested_wait_mean_us": 1000.0,
+  "original_registry_path_records": 29,
+  "snapshot_runtime_phase_mean_us": {
+    "wait_policy": 18.270070422535213,
+    "queue_wait": 847.1049295774648,
+    "completion_shutdown_irq": 16.739788732394366,
+    "registry_before": 32.94260563380282,
+    "debug": 82.8862676056338,
+    "scheduler": 40.85,
+    "registry_after": 10.748239436619718,
+    "io": 24.37711267605634,
+    "meter": 48.233450704225355,
+    "generator": 16.984154929577464,
+    "rows": 93.38485915492957,
+    "program_manager": 65.30704225352113
+  },
+  "snapshot_phase_rounds_per_second": 772.3397447800268,
+  "snapshot_requested_wait_mean_us": 1000.0,
+  "snapshot_registry_path_records": 30,
+  "optimized_fast_hits": 93760,
+  "relative_to_previous_on_reference_pp": [
+    -0.9046412370653485,
+    -2.904311204715164
+  ]
+}

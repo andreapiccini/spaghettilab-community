@@ -1,0 +1,68 @@
+{
+  "completed": true,
+  "scope": "Correctness diagnosis after unconfirmed OTA end; normal firmware source with no bench flags, not simulated CPU evidence",
+  "steps": [
+    {
+      "name": "normal-diagnostic-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_flow_channel",
+        "test_firmware_update",
+        "test_entry",
+        "test_remote_commands",
+        "test_device_registry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.6405567089677788
+    },
+    {
+      "name": "normal-diagnostic-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(flow_channel|firmware_update|entry|remote_commands|device_registry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.7481382910045795
+    },
+    {
+      "name": "sanitized-diagnostic-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_flow_channel",
+        "test_firmware_update",
+        "test_entry",
+        "test_remote_commands",
+        "test_device_registry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.3989833340165205
+    },
+    {
+      "name": "sanitized-diagnostic-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(flow_channel|firmware_update|entry|remote_commands|device_registry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.9226976659847423
+    }
+  ]
+}

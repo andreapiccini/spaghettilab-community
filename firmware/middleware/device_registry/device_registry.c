@@ -178,10 +178,9 @@ ErrorCode device_registry_set_board_reachable(uint64_t board,uint8_t reachable)
  if(changed&&queue){HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(queue,&wake);}
  return ERR_OK;
 }
-uint8_t registry_reachability_round(uint8_t permit_idle)
+void registry_reachability_round(void)
 {
  struct Change {uint16_t id;DeviceState state;ErrorCode error;} changed[DEVICE_REGISTRY_MAX];uint8_t count=0;hal_lock(registry.lock);
- if(permit_idle&&registry_idle_locked()){hal_unlock(registry.lock);return 1;}
  for(unsigned i=0;i<registry.count;i++)if(registry.remote_dirty[i]) {
   registry.remote_dirty[i]=0;uint8_t lost=registry.remote_lost[i];registry.remote_lost[i]=0;
   DeviceEntry *e=&registry.entries[i];if(e->local)continue;
@@ -195,5 +194,4 @@ uint8_t registry_reachability_round(uint8_t permit_idle)
  }
  hal_unlock(registry.lock);
  for(unsigned i=0;i<count;i++){DeviceEntry event={.device_id=changed[i].id,.state=changed[i].state,.last_error=changed[i].error};registry_state_event(&event);}
- return 0;
 }

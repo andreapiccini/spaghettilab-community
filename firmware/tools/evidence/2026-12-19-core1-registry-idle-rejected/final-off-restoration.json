@@ -1,0 +1,26 @@
+{
+  "screen_eligible": false,
+  "new_candidate_retained": false,
+  "functional_candidate_pending_off_qualification": false,
+  "scope": "Diagnostic candidate decision; final restored/retained image and observer flags explicitly recorded; no SDK readback or new baseline campaign",
+  "functional_change_selected": false,
+  "diagnostic_candidate_pending_off_qualification": false,
+  "restored_image_sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+  "restore_ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "restore_seconds": 83.4070168340113,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "restore_boot_confirmation_observed": true,
+  "restored": true,
+  "all_temporary_observers_off": true,
+  "restored_functional_rx_preserved": true,
+  "completed": true
+}

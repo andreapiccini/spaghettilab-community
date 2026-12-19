@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "scope": "Same-image same-boot intrinsic observation cost: 60s Registry idle path gate disabled and 60s enabled; CPU task/core observers remain ON. Gate/layout common to both excluded from difference. Only InternalBus INFO level temporarily changed; exact table restored.",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 55.0,
+    "slowest_turn_us": 0
+  },
+  "initial_boot_count": 145,
+  "original_levels_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "disabled_levels_hex": "0202020202020202020201020202020202020202020202020202020202020202",
+  "restoration_required": false,
+  "disabled_table_verified": true,
+  "disabled_measurement_completed": true,
+  "original_table_reenabled": true,
+  "enabled_measurement_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 42.0,
+    "slowest_turn_us": 0
+  },
+  "final_boot_count": 145,
+  "restored_levels_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "original_table_restored": true,
+  "restored_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 42.0,
+    "slowest_turn_us": 0
+  }
+}

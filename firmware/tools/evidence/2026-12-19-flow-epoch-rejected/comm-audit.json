@@ -1,0 +1,94 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1447648,
+    "sha256": "cf65ce2cd7e43bf9fe47f6505b944611ee1182ed64b1b279bdc6d363c3976906",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1447392,
+    "sha256": "f504f18f58a9dacfa89bdabdca1c7614daea4cfe1ef4ea7ede4734bfbf43e1ec",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 24,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "existing_stack_deltas": {
+    "add_loss": 0,
+    "victim": 0,
+    "delivered": 0,
+    "remove_at": 0,
+    "enqueue": 0,
+    "send_encoded": 0,
+    "send_frame": 0,
+    "flow_tx_init": 0,
+    "flow_tx_external_reply": 0,
+    "flow_tx_unremembered": 0,
+    "flow_channel_send": 0,
+    "flow_channel_send_session": 0,
+    "flow_channel_epoch": 0,
+    "flow_channel_retained_pending": 0,
+    "flow_tx_reply_status": 0,
+    "flow_tx_flush": 0,
+    "flow_tx_retire": 0,
+    "flow_tx_clear": 0,
+    "flow_channel_dropped": 0,
+    "flow_tx_begin_target": 0,
+    "flow_tx_begin": 0,
+    "flow_channel_tx_pending": 0,
+    "flow_tx_log_state": 0,
+    "flow_channel_stop_state": 0,
+    "flow_channel_diff_state": 0,
+    "flow_tx_notification": 0,
+    "flow_channel_delivery_state": 0,
+    "flow_channel_release_delivery": 0,
+    "flow_channel_tunnel_delivered": 0,
+    "flow_tx_boot_notice": 0,
+    "flow_channel_boot_notice_state": 0
+  },
+  "new_helpers": {
+    "epoch_locked": 32,
+    "flow_tx_epoch_compare_round": 48
+  },
+  "extra_nested_frame_bound": 48,
+  "product_static_object_delta_bytes": 4,
+  "off_selector_helpers_absent": true,
+  "layout": {
+    "baseline": {
+      "tx": 32,
+      "reply": 624,
+      "pending": 16
+    },
+    "candidate": {
+      "tx": 32,
+      "reply": 624,
+      "pending": 16
+    }
+  },
+  "flow_round_stack": {
+    "baseline": 48,
+    "candidate": 48
+  },
+  "published_epoch_internal_dram": {
+    "address": "0x3fcb22d0",
+    "bytes": 4,
+    "section": ".dram0.bss",
+    "aligned4": true
+  },
+  "actual_load_store_audit": {
+    "undefined_atomic_helpers": false,
+    "memory_barriers_present": true,
+    "direct_32bit_load_store": true,
+    "sdk_flags_unchanged": true,
+    "generic_atomic_macro_check_replaced_by_actual_instructions": true
+  }
+}

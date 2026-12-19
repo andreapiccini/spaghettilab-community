@@ -1,0 +1,5 @@
+{
+  "bytes": 718,
+  "sha256": "b2ba9faff4f0b2ea33aecb52abf2e40fdc11e35f396ab96ab1b8109c4c755829",
+  "stdout": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized\n    Start  51: device_registry\n1/5 Test  #51: device_registry ..................   Passed    0.37 sec\n    Start  53: entry\n2/5 Test  #53: entry ............................   Passed    0.53 sec\n    Start  68: firmware_update\n3/5 Test  #68: firmware_update ..................   Passed    0.34 sec\n    Start  69: flow_channel\n4/5 Test  #69: flow_channel .....................   Passed    0.33 sec\n    Start 128: remote_commands\n5/5 Test #128: remote_commands ..................   Passed    0.33 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   1.92 sec\n"
+}
