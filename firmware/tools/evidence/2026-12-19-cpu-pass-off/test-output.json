@@ -1,0 +1,25 @@
+{
+  "scope": "Exact test output; first attempt is an invalid target name, later corrected run is the retained correctness result",
+  "logs": {
+    "attempt-1-normal-build.log": {
+      "bytes": 87,
+      "sha256": "42e96ebfb74f3a3af954fceaa9e2bb5c0a94e04dc0fe54420390d20bf3be41ef",
+      "text": "[0/2] Re-checking globbed directories...\nninja: error: unknown target 'test_can_clock'\n"
+    },
+    "normal-tests.log": {
+      "bytes": 1570,
+      "sha256": "9f462032f664e79c9f1a444c089656e93bd27cef1b59fe10e56f29e47e63553e",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit\n      Start  19: can_bridge\n 1/13 Test  #19: can_bridge .......................   Passed    0.42 sec\n      Start  20: can_clock_core\n 2/13 Test  #20: can_clock_core ...................   Passed    0.31 sec\n      Start  33: can_clock_network\n 3/13 Test  #33: can_clock_network ................   Passed    0.32 sec\n      Start  39: can_tunnel\n 4/13 Test  #39: can_tunnel .......................   Passed    0.43 sec\n      Start  51: device_registry\n 5/13 Test  #51: device_registry ..................   Passed    0.31 sec\n      Start  61: firmware_proof\n 6/13 Test  #61: firmware_proof ...................   Passed    0.30 sec\n      Start  62: firmware_target\n 7/13 Test  #62: firmware_target ..................   Passed    0.00 sec\n      Start  68: firmware_update\n 8/13 Test  #68: firmware_update ..................   Passed    0.30 sec\n      Start  69: flow_channel\n 9/13 Test  #69: flow_channel .....................   Passed    0.01 sec\n      Start  91: power\n10/13 Test  #91: power ............................   Passed    0.00 sec\n      Start  92: power_quota_wire\n11/13 Test  #92: power_quota_wire .................   Passed    0.00 sec\n      Start  93: power_quota\n12/13 Test  #93: power_quota ......................   Passed    0.00 sec\n      Start 128: remote_commands\n13/13 Test #128: remote_commands ..................   Passed    0.30 sec\n\n100% tests passed, 0 tests failed out of 13\n\nTotal Test time (real) =   2.74 sec\n"
+    },
+    "sanitized-tests.log": {
+      "bytes": 1574,
+      "sha256": "9a78e4bc8d5e9fa11e3f2c4390918b9a904905e937185a288bce49548cf752c1",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized\n      Start  19: can_bridge\n 1/13 Test  #19: can_bridge .......................   Passed    0.40 sec\n      Start  20: can_clock_core\n 2/13 Test  #20: can_clock_core ...................   Passed    0.33 sec\n      Start  33: can_clock_network\n 3/13 Test  #33: can_clock_network ................   Passed    0.38 sec\n      Start  39: can_tunnel\n 4/13 Test  #39: can_tunnel .......................   Passed    0.49 sec\n      Start  51: device_registry\n 5/13 Test  #51: device_registry ..................   Passed    0.37 sec\n      Start  61: firmware_proof\n 6/13 Test  #61: firmware_proof ...................   Passed    0.35 sec\n      Start  62: firmware_target\n 7/13 Test  #62: firmware_target ..................   Passed    0.05 sec\n      Start  68: firmware_update\n 8/13 Test  #68: firmware_update ..................   Passed    0.37 sec\n      Start  69: flow_channel\n 9/13 Test  #69: flow_channel .....................   Passed    0.05 sec\n      Start  91: power\n10/13 Test  #91: power ............................   Passed    0.04 sec\n      Start  92: power_quota_wire\n11/13 Test  #92: power_quota_wire .................   Passed    0.05 sec\n      Start  93: power_quota\n12/13 Test  #93: power_quota ......................   Passed    0.05 sec\n      Start 128: remote_commands\n13/13 Test #128: remote_commands ..................   Passed    0.38 sec\n\n100% tests passed, 0 tests failed out of 13\n\nTotal Test time (real) =   3.32 sec\n"
+    },
+    "native-sanitized-tests.log": {
+      "bytes": 837,
+      "sha256": "3dfc5b6d509f7d4eb8d032fa59ba3aae71ab04eff590d9a4474420b248f19f39",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized\n    Start  20: can_threads\n1/6 Test  #20: can_threads ......................   Passed   16.68 sec\n    Start  51: registry_threads\n2/6 Test  #51: registry_threads .................   Passed    0.40 sec\n    Start  52: health_threads\n3/6 Test  #52: health_threads ...................   Passed    3.37 sec\n    Start  66: flow_threads\n4/6 Test  #66: flow_threads .....................   Passed    0.05 sec\n    Start  93: power_quota_threads\n5/6 Test  #93: power_quota_threads ..............   Passed    0.06 sec\n    Start 118: remote_threads\n6/6 Test #118: remote_threads ...................   Passed   10.33 sec\n\n100% tests passed, 0 tests failed out of 6\n\nTotal Test time (real) =  30.89 sec\n"
+    }
+  }
+}
