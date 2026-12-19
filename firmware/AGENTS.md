@@ -64,3 +64,11 @@ hardware, eFuse o a pubblicare: segui il perimetro autorizzato nella sessione.
 ## Collaudo fisico e ottimizzazione
 
 Per le prove leggere `tools/COLLAUDO_FUNZIONI.md`, la copertura di106ticket/256criteri e il modello `tools/collaudo_funzioni_plan.json`. Priorità: funzioni sulla scheda, CPU e RAM misurate sul dispositivo; i test host sono regressioni e non attestano funzioni fisiche. Legare ogni esito a immagine, variante, assetto e log; non dichiarare «tutto funzionante» con criteri aperti. Conservare fallimenti e stato di ripristino. La richiesta di documentazione non revoca una pausa né autorizza nuovi test hardware; usare il perimetro corrente della sessione. Le modifiche architetturali seguono sempre la conferma obbligatoria già descritta.
+
+
+### Iterazioni CPU rapide — istruzione utente del19 dicembre2026
+
+Durante l’ottimizzazione usare confronti fisici di **60 secondi per versione**, con riscaldamento dichiarato separatamente, stessa scheda, diagnostica/configurazione/carico e controlli di integrità. Non ripetere campagne da600s o suite complete a ogni tentativo: riservarle al consolidamento dopo un beneficio concreto o a un problema specifico da motivare. La durata breve della prova non cambia nessun timeout del firmware o protezione. Riportare il risultato come screening, non come qualifica di stabilità, worst case o di tutte le funzioni. L’utente esplicita «10 minuti per test è molto limitante, fai un minuto»; questa istruzione supera i tempi600s dei precedenti piani solo per le nuove iterazioni, senza riscrivere prove già eseguite. Conservare fallimenti e dati misurati; nessun consenso implicito ad altre ottimizzazioni architetturali.
+
+
+Per snellire ulteriormente la sessione CPU, riusare il riferimento a parità di scheda/configurazione/flag/carico; eseguire un solo caricamento del candidato e60s di misura. Mantenere la diagnosticaON soltanto nella sessione di banco e toglierla alla fine, senza doppio flash o readback completo per ogni tentativo. Nuovo riferimento e controlli più ampi quando cambia il banco o emergono anomalie; backup, reread e suite complete al checkpoint/consolidamento. I controlli di integrità/rollback dell’OTA non vengono saltati. Nessun consenso implicito a nuove modifiche architetturali.

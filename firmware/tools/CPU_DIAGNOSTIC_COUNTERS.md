@@ -48,3 +48,10 @@ Infine ripristinare l'immagine baseline SHA256 `343f6ff347fc20cc31d76bdb07a21c27
 ## Letture a10Hz dal19 dicembre2026
 
 Con DEC-POWER-10HZ le soglie sono valutate solo su nuovi campioni. Gli eventi F071/F072 contano i risvegli e le chiamate a `safety_supervisor_round`, comprese manutenzione e richieste; non contano le sole valutazioni delle soglie. Il decoder espone `safety_round_calls`; il vecchio campo JSON `safety_evaluations` resta come alias compatibile di queste chiamate, non come contatore di campioni nuovi. Le esportazioni storiche restano immutate e riferite al loro sorgente. La R1 non qualificata non diventa una misura ufficiale della produzione; la distinta proposta diagnostica R2 resta non approvata. Vedere [contratti e verifiche10Hz](POWER_10HZ_VALIDATION.md).
+
+
+## Procedura rapida per ottimizzazione —19 dicembre2026
+
+L’utente richiede60s per versione, riscaldamento dichiarato separatamente. Riusare il riferimento a parità di banco/config/carico e osservatore, caricare un solo candidato, verificare finestre integre/reset/errori e confrontare entrambi i core, task e RAM. Tenere l’osservatoreON durante la sessione eOFF alla fine; non ripetere backup/readback/suite complete a ogni tentativo. Riletture finali conservano la prova delle immagini, evitando resetSDK intermedi quando possibile. Un minuto è screening: non qualifica soak, picchi peggiori, tutti i servizi o rete multi-scheda.
+
+Core occupato =100×(tempo osservato−delta del contatoreIdle)/tempo osservato; task occupato =100×delta del suo contatoreRuntime/tempo osservato. Sono contatoriFreeRTOS della scheda, non stime da trafficoCAN o durata di un testPC. Interrupt/kernel possono influire sull’attribuzione e le finestre devono essere coerenti; task assente resta assente. [Primo esperimento e dati](CORE0_DISCOVERY_BOARD_2026-12-19.md).

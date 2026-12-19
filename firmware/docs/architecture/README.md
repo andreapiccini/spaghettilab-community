@@ -169,3 +169,15 @@ Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PR
 ### Eccezione approvata: misura dopo cambio VPORT
 
 [DEC-POWER-10HZ-REFRESH-20261219](PROPOSED_POWER_10HZ_REFRESH.md) è confermata con «Approvo l’eccezione». Il cambio tensione richiede una coppia monouso tramite Safety e accetta solo una tensione la cui acquisizione è iniziata dopo il cambio. Verifica10ms e soglie95–105% invariate, spegnimento su errore,10Hz a regime. Due funzioni Power, nessun nuovo formato/task/coda/heap; massimo32B statici aggiuntivi da verificare. Candidato in qualificazione; le regressioni precedenti di ROW-04 sono conservate, non mascherate allargando le scadenze.
+
+
+## DEC-CORE0-DISCOVERY-SCAN-20261219 — esperimento approvato
+
+Il19 dicembre2026 l’utente conferma «Approvo l’esperimento» al [piano](PROPOSED_CORE0_DISCOVERY_SCAN_2026-12-19.md). Cambiamento limitato ai giri privati della discovery: maschere locali32bit degli slot remoti `used`, acquisite sotto il mutex esistente, e rivalidazione dello slot sotto il lock originale prima di agire. Allocazione/identità dei peer restano di proprietàCAN; non vengono conservati puntatori oltre il lock, né introdotti task, code, memoria persistente o nuoveAPI. Snapshot rinnovati fra le fasi; `used` include anche LOST/detached dove necessario, senza sopprimere la relativa manutenzione. Frequenze e capacità restano quelle esistenti, nessuna nuova derogaD# o revisione del protocollo.
+
+Sorgente candidato9f2402e; staticdelta0 rispetto al riferimento, incrementi perframe entro32B (discovery+16B, summary+16B, helper32Bnuovo; cammino annidato fino+48B). Stack allocati invariati. [Prova fisica in corso](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md): non è ancora una qualificazione di rete multi-scheda, un risultatoCPU o una chiusura del requisito originale. La diagnostica resta temporanea eOFF di default. Rinvio del recuperoUSB/CAN non significa problema risolto.
+
+
+### Esito del primo esperimento Core0
+
+[Misura fisica](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md): Core0 82,06→65,42%, Core1 40,22→41,77%, staticdelta0B. Fonte9f2402e, conferma risorse e71casi unitari/2concorrenti sanitizzati; candidatoOFF164bb209 riletto esatto/SDK VALID e60s finali stabili. Beneficio su scheda singola, non qualifica multi-scheda, requisitoCPU<5% o intero firmware. Per successive iterazioni l’utente prescrive60s perversione, riferimento riusato e nessun doppio flash/rilettura a ogni tentativo; osservatore temporaneoON nella sessione eOFF alla fine. I tempi1ms del giroCAN restano invariati: non ogni blocco ha lavoro da rifare a quella cadenza. Nessun’altra variazione di tempi/servizi è approvata da questo risultato.

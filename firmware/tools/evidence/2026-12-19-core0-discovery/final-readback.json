@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": "After paired physical CPU segments and final OFF OTA: exact activeOFF and retained measured candidateON, SDKVALID journal for both; SDK reset outside measurement",
+  "active_off": {
+    "journal": {
+      "sequence": 6,
+      "state": 2,
+      "eligible": true,
+      "slot": 1
+    },
+    "image_sha256": "164bb2096451cb17be190fb298f47668206d3c1cca67473fb6cbcc0ab02a9728",
+    "bytes": 1440176
+  },
+  "retained_measured_candidate_on": {
+    "journal": {
+      "sequence": 5,
+      "state": 2,
+      "eligible": true,
+      "slot": 0
+    },
+    "image_sha256": "531524f0b9bd5d63eb85929395fc7d74f2f2b3c0571053e3d47e22403b9661ca",
+    "bytes": 1443200
+  },
+  "final_name": "candidate-off",
+  "journal_entries": [
+    {
+      "sequence": 5,
+      "state": 2,
+      "eligible": true,
+      "slot": 0
+    },
+    {
+      "sequence": 6,
+      "state": 2,
+      "eligible": true,
+      "slot": 1
+    }
+  ]
+}

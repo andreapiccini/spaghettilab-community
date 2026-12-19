@@ -1,0 +1,13 @@
+{
+  "scope": "Approved task CPU attribution:600s plus60s noFlow; temporary ON compared with exact current10Hz OFF; no inferred per-task values",
+  "started_utc": "2026-12-19T14:28:27Z",
+  "completed": false,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/measure_profile.py\", line 57, in <module>\n    r['info']=MessageToDict(c.hello(),preserving_proto_field_name=True,always_print_fields_with_no_presence=True);r['features']=c.optional_features\n                            ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n",
+  "prelude_bytes": 2185,
+  "prelude_sha256": "fd8d0fafa81341bc34c770b1b6998d1b8d7f320110931a762d5c1b2e9c9b1463",
+  "cpu_clock_line": null,
+  "new_boot_observed_in_prelude": false,
+  "samples_collected": 0,
+  "attempt": 2
+}

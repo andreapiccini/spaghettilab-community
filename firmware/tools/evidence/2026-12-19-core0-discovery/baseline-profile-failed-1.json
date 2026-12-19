@@ -1,0 +1,13 @@
+{
+  "scope": "Approved task CPU attribution:600s plus60s noFlow; temporary ON compared with exact current10Hz OFF; no inferred per-task values",
+  "started_utc": "2026-12-19T14:27:57Z",
+  "completed": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/measure_profile.py\", line 45, in <module>\n    assert json.loads((checks/'pair-audit.json').read_text())['completed'] and (checks/'image-audit.json').exists()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "prelude_bytes": null,
+  "prelude_sha256": null,
+  "cpu_clock_line": null,
+  "new_boot_observed_in_prelude": null,
+  "samples_collected": 0,
+  "attempt": 1
+}

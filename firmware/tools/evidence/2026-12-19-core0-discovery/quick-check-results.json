@@ -1,0 +1,110 @@
+{
+  "completed": true,
+  "scope": "Targeted regression only after measured physical benefit; these are correctness checks, not CPU simulation or complete qualification",
+  "steps": [
+    {
+      "name": "quick-unit-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "sim",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/firmware/build/sim/_deps/unity-src",
+        "-DCMAKE_C_COMPILER=/Library/Developer/CommandLineTools/usr/bin/clang",
+        "-DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
+      ],
+      "exit": 0,
+      "seconds": 1.8028092079912312
+    },
+    {
+      "name": "quick-unit-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_topology_discovery",
+        "test_can_bridge",
+        "test_topology_apply",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.188932291988749
+    },
+    {
+      "name": "quick-unit-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(topology_discovery|can_bridge|topology_apply)$"
+      ],
+      "exit": 0,
+      "seconds": 1.7648694170056842
+    },
+    {
+      "name": "quick-native-sanitized-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "twin",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/firmware/build/sim/_deps/unity-src",
+        "-DCMAKE_C_COMPILER=/Library/Developer/CommandLineTools/usr/bin/clang",
+        "-DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "exit": 0,
+      "seconds": 0.9663841250003316
+    },
+    {
+      "name": "quick-native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_discovery_threads",
+        "test_can_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.937507333990652
+    },
+    {
+      "name": "quick-native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(discovery_threads|can_threads)$"
+      ],
+      "exit": 0,
+      "seconds": 24.038831749989185
+    }
+  ],
+  "executed_unity_cases": {
+    "can_bridge": 32,
+    "topology_apply": 17,
+    "topology_discovery": 22
+  },
+  "native_sanitized_ctest_groups": [
+    "can_threads",
+    "discovery_threads"
+  ]
+}

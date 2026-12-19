@@ -43,3 +43,7 @@ Fonti primarie per il principio elettrico: [TI — sequenziamento e controllo de
 ## Rinvio esplicito del 19 dicembre
 
 L’utente dispone di un adattatore USB-UART ma chiede di rimandare la diagnosi alle prove multi-scheda e riprendere la riduzione CPU del core0. Recupero dopo reset/transitorio resta aperto: nessun criterio di ripartenza chiuso, nessuna modifica firmware o hardware attuata. Non attendere collegamento UART per il lavoro CPU indipendente. I segnali console dello schema risultano TXD0 su SPI_MOSI (U1 pin39) e RXD0 su SPI_MISO (U1 pin40); non è stato identificato/confermato un connettore esterno utilizzabile e non sono stati richiesti collegamenti aggiuntivi.
+
+## Riaccesso USB durante la campagna CPU su scheda singola
+
+Dopo l’installazione del riferimento con diagnostica CPU a743 (immagine esatta riletta, slot1/seq4/SDK VALID), la prima riapertura di Flow dopo il reset SDK non riceve Hello. Il candidato della scansione non era ancora stato caricato. Un ciclo fisico USB di cinque secondi confermato dall’utente rende accessibile il terzo tentativo di misura. È un caso anche su scheda singola: non attribuire tutti i fallimenti di riaccesso alla rete CAN o al ricongiungimento dei pogo. Causa aperta; non sono stati acquisiti console UART o transitori di tensione e non è stata modificata la logica di recupero. Il controller di prova conserva ora la connessione attraverso OTA e misure, rinviando le letture SDK a fine confronto.

@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-12-19T14:31:50Z",
+  "active_segment_started_board_us": 10218557,
+  "active_start_record": 77,
+  "pre_campaign_log_lost": 0,
+  "profile_coverage": {
+    "0": {
+      "windows": 298,
+      "sum_elapsed_us": 597640021,
+      "timestamp_span_ms": 595630,
+      "maximum_window_us": 2010090
+    },
+    "1": {
+      "windows": 290,
+      "sum_elapsed_us": 599299581,
+      "timestamp_span_ms": 597220,
+      "maximum_window_us": 2090557
+    },
+    "2": {
+      "windows": 285,
+      "sum_elapsed_us": 599313029,
+      "timestamp_span_ms": 597163,
+      "maximum_window_us": 2150752
+    },
+    "3": {
+      "windows": 285,
+      "sum_elapsed_us": 599313134,
+      "timestamp_span_ms": 597164,
+      "maximum_window_us": 2149928
+    }
+  },
+  "initial_boot_count": 60,
+  "final_boot_count": 60,
+  "prelude_sha256": "2795c7dfb60ffde8217dc17468d40e3483f2ee4cd82d48c1a32ecdb6d9575c74",
+  "cpu_clock_line": "I (849) cpu_start: cpu freq: 240000000 Hz",
+  "new_boot_observed_in_prelude": true,
+  "source_commit": "35083580fced10ad2f9211159a7208c9c2e510d6",
+  "image": {
+    "bytes": 1443056,
+    "sha256": "a7433b48af743d333755100fcb2f341c76e3d4b47e819fcdbd77c182b08f41a3",
+    "flow_version": "1.0.0"
+  },
+  "active_issues": [],
+  "record_artifacts": [
+    {
+      "file": "baseline-prelude-records.hex",
+      "raw_bytes": 1232,
+      "raw_sha256": "1f26d86df700a4b64860eb483f3d353ba024897c16fd1f40bc2a4d5dbe1a4b13"
+    },
+    {
+      "file": "baseline-active-records.hex",
+      "raw_bytes": 97008,
+      "raw_sha256": "ef5c023ce0899bc45b4a7a42b3bc8fe4ae75a4de88230331c2bd249d0ec502c7"
+    }
+  ]
+}

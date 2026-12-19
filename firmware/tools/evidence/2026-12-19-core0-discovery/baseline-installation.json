@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "scope": "Approved Core0 experiment; OTA using existing protections and30s End, separate clean-start and functional gates, exact SDKVALID readback outside CPU measurement",
+  "image_sha256": "a7433b48af743d333755100fcb2f341c76e3d4b47e819fcdbd77c182b08f41a3",
+  "image_bytes": 1443056,
+  "transfer_seconds": 127.82065220799996,
+  "clean_start_gate_passed": true,
+  "startup_watchdog_lines": [],
+  "functional_gate_passed": true,
+  "functional_seconds": 60.0283948329743,
+  "boot_count_before_check": 56,
+  "boot_count_after_check": 56,
+  "positive_boot_notice": true,
+  "readback_sha256": "a7433b48af743d333755100fcb2f341c76e3d4b47e819fcdbd77c182b08f41a3",
+  "selected": {
+    "sequence": 4,
+    "state": 2,
+    "eligible": true,
+    "slot": 1
+  },
+  "journal_entries": [
+    {
+      "sequence": 3,
+      "state": 2,
+      "eligible": true,
+      "slot": 0
+    },
+    {
+      "sequence": 4,
+      "state": 2,
+      "eligible": true,
+      "slot": 1
+    }
+  ],
+  "sdk_valid": true
+}

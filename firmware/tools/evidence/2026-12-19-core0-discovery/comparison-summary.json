@@ -1,0 +1,300 @@
+{
+  "scope": "Measured on physical single B at240MHz, matrix absent, EMPTY/Idle and isolated rows; paired temporary ON profiles, not multi-board qualification",
+  "profiles": {
+    "baseline": {
+      "completed": true,
+      "image": {
+        "bytes": 1443056,
+        "sha256": "a7433b48af743d333755100fcb2f341c76e3d4b47e819fcdbd77c182b08f41a3",
+        "flow_version": "1.0.0"
+      },
+      "core_busy_percent": [
+        82.05625644758008,
+        40.21790188712884
+      ],
+      "core_windows": 285,
+      "core_span_seconds": 599.313029,
+      "aggregate_status": {
+        "min": 60.0,
+        "max": 65.0,
+        "mean": 61.57142857142857,
+        "median": 62.0,
+        "p95": 62.0,
+        "samples": 301
+      },
+      "tasks": {
+        "safety": {
+          "busy_percent_of_one_core": 3.182038890540984,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "runtime": {
+          "busy_percent_of_one_core": 40.21488305977957,
+          "states": [
+            "valid"
+          ],
+          "core": 1,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "comm": {
+          "busy_percent_of_one_core": 13.963750208751474,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "can_app": {
+          "busy_percent_of_one_core": 57.511444760027565,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "system": {
+          "busy_percent_of_one_core": 1.5036750387652942,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "usb": {
+          "busy_percent_of_one_core": 0.640524590939467,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "can_hal": {
+          "busy_percent_of_one_core": 3.209505500341663,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "i2c_internal": {
+          "busy_percent_of_one_core": 0.6102813024618279,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "led": {
+          "busy_percent_of_one_core": 0.8388936792431451,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "esp_timer": {
+          "busy_percent_of_one_core": 0.5931680449372565,
+          "states": [
+            "valid"
+          ],
+          "core": null,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "timer_service": {
+          "busy_percent_of_one_core": 0.003300444939022478,
+          "states": [
+            "valid"
+          ],
+          "core": null,
+          "valid_windows": 285,
+          "valid_span_seconds": 599.313134
+        },
+        "fw_finalize": {
+          "busy_percent_of_one_core": null,
+          "states": [
+            "absent"
+          ],
+          "core": null,
+          "valid_windows": 0,
+          "valid_span_seconds": 0.0
+        }
+      },
+      "active_seconds": 600.0576990830014,
+      "noFlow_seconds": 60.02977845899295,
+      "boot_count_before": 60,
+      "boot_count_after": 60,
+      "archive_unchanged": true,
+      "issues": [],
+      "memory_worst_heap_used_percent": {
+        "min": 94.973564,
+        "max": 94.973564,
+        "samples": 571
+      }
+    },
+    "candidate": {
+      "completed": true,
+      "image": {
+        "bytes": 1443200,
+        "sha256": "531524f0b9bd5d63eb85929395fc7d74f2f2b3c0571053e3d47e22403b9661ca",
+        "flow_version": "1.0.0"
+      },
+      "core_busy_percent": [
+        65.42375767022818,
+        41.7699679233695
+      ],
+      "core_windows": 283,
+      "core_span_seconds": 596.918682,
+      "aggregate_status": {
+        "min": 53.0,
+        "max": 55.0,
+        "mean": 53.89036544850498,
+        "median": 54.0,
+        "p95": 55.0,
+        "samples": 301
+      },
+      "tasks": {
+        "safety": {
+          "busy_percent_of_one_core": 3.205443251487012,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "runtime": {
+          "busy_percent_of_one_core": 41.7673653805661,
+          "states": [
+            "valid"
+          ],
+          "core": 1,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "comm": {
+          "busy_percent_of_one_core": 14.222559162972594,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "can_app": {
+          "busy_percent_of_one_core": 41.056232815424636,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "system": {
+          "busy_percent_of_one_core": 1.3957038900624892,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "usb": {
+          "busy_percent_of_one_core": 0.6594099404126019,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "can_hal": {
+          "busy_percent_of_one_core": 2.785268585244419,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "i2c_internal": {
+          "busy_percent_of_one_core": 0.5983927495327784,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "led": {
+          "busy_percent_of_one_core": 0.8795055885193525,
+          "states": [
+            "valid"
+          ],
+          "core": 0,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "esp_timer": {
+          "busy_percent_of_one_core": 0.6178533573509662,
+          "states": [
+            "valid"
+          ],
+          "core": null,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "timer_service": {
+          "busy_percent_of_one_core": 0.003224727453361598,
+          "states": [
+            "valid"
+          ],
+          "core": null,
+          "valid_windows": 283,
+          "valid_span_seconds": 596.918663
+        },
+        "fw_finalize": {
+          "busy_percent_of_one_core": null,
+          "states": [
+            "absent"
+          ],
+          "core": null,
+          "valid_windows": 0,
+          "valid_span_seconds": 0.0
+        }
+      },
+      "active_seconds": 600.0865157090011,
+      "noFlow_seconds": 60.0221141250222,
+      "boot_count_before": 61,
+      "boot_count_after": 61,
+      "archive_unchanged": true,
+      "issues": [],
+      "memory_worst_heap_used_percent": {
+        "min": 94.973564,
+        "max": 94.973564,
+        "samples": 569
+      }
+    }
+  },
+  "core_reduction_pp": [
+    16.6324987773519,
+    -1.5520660362406602
+  ],
+  "core0_relative_reduction_percent": 20.269629029417423,
+  "criterion_core0_gain_over1pp": true,
+  "baseline_observer_aggregate_increase_pp": -0.12292358803986758,
+  "baseline_observer_within1pp": true,
+  "candidate_eligible_for_followup": true
+}

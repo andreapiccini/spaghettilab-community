@@ -71,5 +71,12 @@
     "baseline": "b7a825fc0844f013f6f5e0320de5d6f16e9c81ed69de4381dfac2b5e599db725",
     "candidate": "c9ba0253550183159656eed42dd1614305b63f71389bfe6fc1c860c4a8eaf35a"
   },
-  "baseline_observer_static_delta_bytes": 224
+  "baseline_observer_static_delta_bytes": 224,
+  "candidate_off_image": {
+    "bytes": 1440176,
+    "sha256": "164bb2096451cb17be190fb298f47668206d3c1cca67473fb6cbcc0ab02a9728",
+    "flow_version": "1.0.0"
+  },
+  "candidate_observer_static_delta_bytes": 224,
+  "candidate_off_cpu_and_can_observers_disabled": true
 }

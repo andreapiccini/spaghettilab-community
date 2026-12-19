@@ -250,3 +250,16 @@ La [eccezione refresh VPORT](docs/architecture/PROPOSED_POWER_10HZ_REFRESH.md) �
 ## Prove di miglioramento CPU: prima la scheda
 
 Il19 dicembre2026 l'utente dispone esplicitamente di fare modifica approvata, build/caricamento e confronto fisico prima, senza altre campagne simulate per stabilire se l'idea migliora. Solo dopo un beneficio misurato si completano regressioni e integrazione definitiva secondo la matrice. Applicare questa precedenza ai confronti prestazionali; non attestare una qualifica completa da un esperimento. Restano approvazioni architetturali, identità/backup, proprietà dei job, limiti/protezioni e ripristino. Riferimento: [procedura10Hz](tools/POWER_10HZ_VALIDATION.md).
+
+
+### Scansione discovery nel candidato CPU del19 dicembre
+
+La [decisione approvata](docs/architecture/PROPOSED_CORE0_DISCOVERY_SCAN_2026-12-19.md) usa maschere locali per evitare lock ripetuti su slot vuoti. Preservare proprietàCAN della membership, acquisizione protetta, rivalidazione dello slot e rinnovo fra fasi. Non sostituire `used` con `ready`/PRESENT: uno slotLOST o detached può richiedere manutenzione. Non conservare indirizzi o identità estratti dalla maschera come prova di lifetime. Capacità31peer, ordine e budgetRPC, timeout e confermeUID/full-version restano invariati. La prova su una scheda sola non qualifica il costo o tutte le transizioni con31peer: mantenere il limite esplicito nelle consegne e rieseguire la rete quando disponibile.
+
+
+### Durata delle iterazioni CPU
+
+Su richiesta esplicita del19 dicembre2026, i tentativi di ottimizzazione si confrontano sulla scheda in **60 secondi per versione**. Tenere uguali banco, immagine di riferimento, flag diagnostici, clock e carico; separare avvio/riscaldamento dal minuto misurato e controllare reset, errori, perdita dati e copertura delle finestre. Le campagne lunghe e le suite complete servono al consolidamento dopo un beneficio misurato, non a rallentare ogni iterazione. Uno screening breve non qualifica soak, picchi peggiori, carichi utente o rete multi-scheda. Le vecchie misure600s restano storiche; non ridurre timeout/protezioni del firmware per accorciare una prova. Per il recuperoUSB già aperto, conservare quando possibile la stessa connessione durante misura/OTA, rinviando le lettureSDK invasive al controllo finale.
+
+
+Per snellire ulteriormente la sessione CPU, riusare il riferimento a parità di scheda/configurazione/flag/carico; eseguire un solo caricamento del candidato e60s di misura. Mantenere la diagnosticaON soltanto nella sessione di banco e toglierla alla fine, senza doppio flash o readback completo per ogni tentativo. Nuovo riferimento e controlli più ampi quando cambia il banco o emergono anomalie; backup, reread e suite complete al checkpoint/consolidamento. I controlli di integrità/rollback dell’OTA non vengono saltati. Nessun consenso implicito a nuove modifiche architetturali.

@@ -36,3 +36,8 @@ Nessuna funzione o prestazione viene intenzionalmente ridotta. Rischi: foto dive
 6. Dopo beneficio fisico: test mirati (slot vuoti, nuovi peer, LOST/detached, sostituzione identità, cambio topologia/proof, ordine/budgetRPC) e controlli richiesti da CONTRIBUTING. La prova multi-scheda resta obbligatoria e aperta: nessun merge finale/main o chiusura ticket da un banco solo. Consolidamento e altre ottimizzazioni separati.
 
 L’approvazione richiesta riguarda soltanto questo esperimento, build/caricamento/misura e ripristino, entro i limiti sopra. Non comprende fix recuperoUSB/CAN, SDK/watchdog, riduzione frequenze o nuove politiche di rete.
+
+
+## Revisione del metodo di prova richiesta dall’utente
+
+Il19 dicembre2026, quando il primo confronto lungo del candidato è già quasi concluso, l’utente chiede «fai un minuto» per accelerare le iterazioni. Per i tentativi successivi i confronti diventano60s per versione; il riscaldamento è dichiarato a parte e restano integri controlli di dati, reset/errori, criterio di beneficio e ripristino. Le prove lunghe sono rinviate al consolidamento dopo un miglioramento concreto. Non cambia la logica del firmware, nessuna nuova modifica architetturale è approvata. Il confronto600s già raccolto in questa campagna viene conservato, non ripetuto né presentato come misura da60s.

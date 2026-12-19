@@ -1,5 +1,8 @@
 # Stato corrente dei ticket
 
+Aggiornamento19dicembre2026: primo esperimentoCore0 approvato misurato suB,82,06→65,42%; Core1 40,22→41,77%, RAMstatica invariata. CandidatoOFF164bb209 esatto/SDK VALID e60s finali stabili;71casi unitari/2concorrenti sanitizzati passati. Nessun criterio originale chiuso: CPU<5%, rete multi-scheda, nuovaCI e consolidamento restano aperti. Da ora prove rapide60s, riferimento riusato e consolidamento lungo separato. [Rapporto](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md).
+
+
 Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
 Le specifiche e gli hash originali sono conservati nello snapshot del manuale;
 le annotazioni successive nel Vault non ne sostituiscono il testo.

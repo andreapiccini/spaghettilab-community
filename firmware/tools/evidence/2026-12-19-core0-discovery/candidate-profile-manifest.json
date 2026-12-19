@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-12-19T14:46:18Z",
+  "active_segment_started_board_us": 74140669,
+  "active_start_record": 733,
+  "pre_campaign_log_lost": 0,
+  "profile_coverage": {
+    "0": {
+      "windows": 299,
+      "sum_elapsed_us": 599560039,
+      "timestamp_span_ms": 597560,
+      "maximum_window_us": 2010123
+    },
+    "1": {
+      "windows": 290,
+      "sum_elapsed_us": 599179997,
+      "timestamp_span_ms": 597120,
+      "maximum_window_us": 2090489
+    },
+    "2": {
+      "windows": 283,
+      "sum_elapsed_us": 596918682,
+      "timestamp_span_ms": 594811,
+      "maximum_window_us": 2161160
+    },
+    "3": {
+      "windows": 283,
+      "sum_elapsed_us": 596918663,
+      "timestamp_span_ms": 594812,
+      "maximum_window_us": 2161153
+    }
+  },
+  "initial_boot_count": 61,
+  "final_boot_count": 61,
+  "prelude_sha256": "1f37c3ea20d16f5f5e0b11382c80687a642e098ab770966e15e91713b006e733",
+  "cpu_clock_line": null,
+  "new_boot_observed_in_prelude": false,
+  "source_commit": "9f2402e",
+  "image": {
+    "bytes": 1443200,
+    "sha256": "531524f0b9bd5d63eb85929395fc7d74f2f2b3c0571053e3d47e22403b9661ca",
+    "flow_version": "1.0.0"
+  },
+  "active_issues": [],
+  "exact_final_readback_pending": false,
+  "measured_image_readback": {
+    "journal": {
+      "sequence": 5,
+      "state": 2,
+      "eligible": true,
+      "slot": 0
+    },
+    "image_sha256": "531524f0b9bd5d63eb85929395fc7d74f2f2b3c0571053e3d47e22403b9661ca",
+    "bytes": 1443200
+  },
+  "record_artifacts": [
+    {
+      "file": "candidate-prelude-records.hex",
+      "raw_bytes": 11728,
+      "raw_sha256": "51e82af4b6c3a92733b06e6c9a3aa4c8be7f429c25aa1c9bc50baff40b3192ba"
+    },
+    {
+      "file": "candidate-active-records.hex",
+      "raw_bytes": 96528,
+      "raw_sha256": "ec2d64f39b851fb7c89916977418403770f315f0c55d246529c61db622cb8e61"
+    }
+  ]
+}
