@@ -1,0 +1,25 @@
+{
+  "completed": false,
+  "scope": "Read-only bounded protocol probes after failed cold Hello and user-reported Idle; no firmware writes, no automatic port reopen between probes",
+  "events": [],
+  "attempts": [
+    {
+      "operation": "hello",
+      "start": 465822.281123958,
+      "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+      "seconds": 3.0082035830128007
+    },
+    {
+      "operation": "ping",
+      "start": 465827.298388791,
+      "error": "TimeoutError('ping: no reply; board state must be checked before retrying')",
+      "seconds": 3.013217625033576
+    },
+    {
+      "operation": "hello",
+      "start": 465832.318207291,
+      "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+      "seconds": 3.0212777499691583
+    }
+  ]
+}

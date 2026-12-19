@@ -1,5 +1,8 @@
 # Core0: attività e scelte da valutare —19 dicembre2026
 
+**Aggiornamento:** ora disponibili [misure fisiche per task](CPU_TASKS_BOARD_2026-12-19.md): core0 81,43%, core1 39,35%; CANapp57,02%, Comm14,17% della capacità di un core. Le frasi sotto sui numeri non ancora disponibili descrivono l’analisi iniziale, superata dalla misura. Il 19 dicembre l’utente rinvia il recupero multi-scheda e dà priorità alla riduzione Core0 su scheda singola. Rete rappresentativa ancora da qualificare.
+
+
 Il [confronto fisico](POWER_10HZ_BOARD_2026-12-19.md) misura CPU **complessiva**73,90→61,25%, non il solo core0. Non sono ancora disponibili percentuali aggiornate per core o per singola attività. Il guadagno12,65punti riguarda il pacchetto Power/Safety, non equivale al loro consumo totale residuo e non separa i due moduli. I valori per-core del18 dicembre appartengono alla R1 non qualificata e non possono essere attribuiti all'immagine79ab8ac8.
 
 ## Mappa verificata nel codice, non profiloCPU

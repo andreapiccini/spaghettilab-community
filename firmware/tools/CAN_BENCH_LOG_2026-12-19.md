@@ -116,3 +116,11 @@ Le osservazioni manuali precedenti includonoP≈3,15V/N≈1,6V durante impulsi e
 ### Ripristino B: verifica indipendente completata
 
 [Esito finale](evidence/2026-12-19-can-transition/final-restoration-verification.json):79ab riletto esatto, slot0/seq3SDKVALID; controllo60,008s senza variazione del contatoreavvii49,HAL_EMPTY invariato,16righe isolate eprogrammaEMPTY/Idle. Compare ancora all’avvio la segnalazioneSDK `task not found`, conservata come questione aperta; non è una prova di timeout o resetwatchdog e non è stata corretta/soppressa. La verifica finale supera lo stato«in attesa» delle note precedenti, **senza trasformare il retryOTA2 in clean-pass**. SchedaB lasciata sola suUSB con firmware normale, nessun jobhardware attivo.
+
+## Nuovo controllo di avvio e recupero dopo reset
+
+L’utente propone di gestire il riaggancio firmware dopo il transitorio e dichiara di aver preparato le schede unite aUSBspenta prima di alimentarle. Nuovo test sul gatewayB: Hello iniziale senza risposta; anche successivo probeHello/Ping/Hello sulla stessa apertura non riceve risposte, e il controllo remoto non è stato eseguito. Cattura passiva35s senza dati; consoleapp configurataUART0, quindi non dedurne assenza di attività o reset in assoluto. [Revisione del recupero e prove](CAN_RECOVERY_REVIEW_2026-12-19.md). Nessuna nuova scrittura o modificaarchitetturale, ultimo firmwareB fisicamente verificato79ab; disponibilità strumentoUART richiesta per distinguere startup incompleto e problema di sessione.
+
+## Rinvio a favore della CPU
+
+Utente: rinviare recupero/disconnessione e UART alle prove multi-scheda; priorità Core0 su scheda singola. Nessun nuovo test elettrico, collegamento UART o fix recupero eseguito. Prova coppia/cold-start ancora aperta, non qualificata.

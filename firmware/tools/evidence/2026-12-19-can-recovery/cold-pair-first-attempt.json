@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "B USB gateway and C joined before USB power per user; read-only discovery and remote Hello/status/rows, no user application",
+  "samples": [],
+  "logs": [],
+  "lost": [],
+  "boards": [],
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/can-transition-2026-12-19/collect_cold_pair.py\", line 26, in <module>\n    c=Client(p,flow_pb2,notify=note);d['info']=MessageToDict(c.hello(),preserving_proto_field_name=True);assert d['info']['unique_id']=='30962499065124';d['initial_black_box']=archive(c);d['gateway_initial_boot_count']=int.from_bytes(c.read_setting(0x0002),'little')\n                                                             ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n"
+}
