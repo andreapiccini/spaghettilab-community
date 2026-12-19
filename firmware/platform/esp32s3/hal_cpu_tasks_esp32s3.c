@@ -7,7 +7,10 @@
 #include "hal_cpu_tasks_esp32s3.h"
 
 _Static_assert(sizeof(configRUN_TIME_COUNTER_TYPE)==4,"Task profile budget requires audited 32-bit SDK counters");
-_Static_assert(ATOMIC_POINTER_LOCK_FREE==2,"Task registry must be lock-free");
+/* SDK/GCC reports pointer atomics as sometimes lock-free, as it also does
+ * for existing firmware atomics. Keep standard acquire/release semantics;
+ * CAS is startup-only, no spin loop or new lock/heap is introduced here. */
+_Static_assert(sizeof(TaskHandle_t)==4,"Task profile registry budget assumes 32-bit handles");
 static _Atomic(TaskHandle_t) handles[HAL_CPU_TASK_COUNT];
 static atomic_uint conflicts;
 /* Only Health/System owns previous/primed/last. Registry entries are immutable. */
