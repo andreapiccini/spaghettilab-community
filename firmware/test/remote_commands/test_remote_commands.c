@@ -322,9 +322,22 @@ static void test_old_queued_response_cannot_consume_the_live_request_or_poison_i
  device_registry_round();uint32_t values[2];TEST_ASSERT_FALSE(device_registry_take_result(173,values));
  response(peer,tid,123,ERR_OK);result(173,123,ERR_OK);
 }
+static void test_idle_covers_remote_inbox_even_with_empty_registry_and_retains_replay(void)
+{
+    device_registry_cancel_all();TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(NULL,0,42));
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_start());device_registry_round();
+    TEST_ASSERT_TRUE(device_registry_runtime_idle());
+    device_registry_remote_can_init();incoming_request(999,1,77,0);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());
+    TEST_ASSERT_FALSE(device_registry_runtime_idle());
+    device_registry_round();TEST_ASSERT_TRUE(incoming_result(0,0,DEV_UNKNOWN));
+    TEST_ASSERT_TRUE(device_registry_runtime_idle());
+    incoming_request(999,1,77,0);device_registry_round();TEST_ASSERT_TRUE(incoming_result(0,0,DEV_UNKNOWN));
+    TEST_ASSERT_TRUE(device_registry_runtime_idle());
+}
 int main(void)
 {
- UNITY_BEGIN();RUN_TEST(test_old_queued_response_cannot_consume_the_live_request_or_poison_its_session);RUN_TEST(test_remote_entry_node_cache_tracks_mapping_and_hides_lost_nodes);RUN_TEST(test_command_only_devices_become_ready_from_a_timely_success_on_either_board);RUN_TEST(test_reassembly_does_not_refresh_an_old_first_frame_deadline);RUN_TEST(test_old_rx_frames_and_pre_restart_requests_never_enter_a_new_driver_run);
+ UNITY_BEGIN();RUN_TEST(test_idle_covers_remote_inbox_even_with_empty_registry_and_retains_replay);RUN_TEST(test_old_queued_response_cannot_consume_the_live_request_or_poison_its_session);RUN_TEST(test_remote_entry_node_cache_tracks_mapping_and_hides_lost_nodes);RUN_TEST(test_command_only_devices_become_ready_from_a_timely_success_on_either_board);RUN_TEST(test_reassembly_does_not_refresh_an_old_first_frame_deadline);RUN_TEST(test_old_rx_frames_and_pre_restart_requests_never_enter_a_new_driver_run);
  RUN_TEST(test_resume_cutoff_rejects_an_inbox_that_arrived_before_pause);RUN_TEST(test_both_command_roles_fit_the_extra_nine_kib_startup_budget);RUN_TEST(test_lost_start_frame_does_not_fake_a_rejection_and_retry_executes_once);
  RUN_TEST(test_expired_inbox_cannot_overwrite_reused_cache_or_new_reply_permit);RUN_TEST(test_three_attempts_keep_same_wire_request_and_original_deadline);
  RUN_TEST(test_reply_retries_and_old_out_of_order_requests_never_execute_twice);

@@ -514,9 +514,23 @@ static void test_square_service_uses_direct_pin_and_returns_actual(void)
     float actual;memcpy(&actual,&ctx->locals[1],4);TEST_ASSERT_FLOAT_WITHIN(.01f,10000,actual);
     TEST_ASSERT_EQUAL(HAL_EMPTY,sim_get_pwm((PinRef){0,4},&hz,&duty));TEST_ASSERT_EQUAL(ERR_OK,generator_quiescent());
 }
+static void test_idle_requires_free_verified_rows_and_fault_callback_posts_wake(void)
+{
+    TEST_ASSERT_TRUE(row_manager_runtime_idle());
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_configure_row(2,ROW_MODE_INPUT,OWNER_FLOW,77));
+    TEST_ASSERT_FALSE(row_manager_runtime_idle());pump(20000);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(2).state);TEST_ASSERT_FALSE(row_manager_runtime_idle());
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_configure_row(2,ROW_MODE_FREE,OWNER_FLOW,78));pump(20000);
+    TEST_ASSERT_TRUE(row_manager_runtime_idle());
+    HalCompletion event;while(hal_queue_receive(runtime_q,&event,0)==ERR_OK){}
+    uint8_t fault[8]={0,0,4,0};
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_publish(TOPIC_SAFETY_FAULT,LOG_SOURCE_SAFETY_SUPERVISOR,fault,8));
+    TEST_ASSERT_FALSE(row_manager_runtime_idle());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(runtime_q,&event,0));TEST_ASSERT_EQUAL(HAL_OPERATION_WAKE,event.operation_id);
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_power_readback_uses_corrected_voltage_without_changing_existing_limits);RUN_TEST(test_calibrated_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_calibrated_reference_service_settles_publishes_and_stops);RUN_TEST(test_square_service_uses_direct_pin_and_returns_actual);RUN_TEST(test_reference_service_settles_publishes_and_stops);RUN_TEST(test_reference_stop_and_restart_barrier);RUN_TEST(test_late_reference_completion_cannot_leave_source_active);RUN_TEST(test_frequency_timeout_stop_and_restart_wait_for_terminal_notice);RUN_TEST(test_continuous_and_frequency_services_from_real_edges);RUN_TEST(test_capture_overflow_and_queue_pressure_are_not_lost);RUN_TEST(test_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_stop_cancels_capture_and_waiter_without_late_resume);RUN_TEST(test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers);
+    UNITY_BEGIN();RUN_TEST(test_idle_requires_free_verified_rows_and_fault_callback_posts_wake);RUN_TEST(test_power_readback_uses_corrected_voltage_without_changing_existing_limits);RUN_TEST(test_calibrated_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_calibrated_reference_service_settles_publishes_and_stops);RUN_TEST(test_square_service_uses_direct_pin_and_returns_actual);RUN_TEST(test_reference_service_settles_publishes_and_stops);RUN_TEST(test_reference_stop_and_restart_barrier);RUN_TEST(test_late_reference_completion_cannot_leave_source_active);RUN_TEST(test_frequency_timeout_stop_and_restart_wait_for_terminal_notice);RUN_TEST(test_continuous_and_frequency_services_from_real_edges);RUN_TEST(test_capture_overflow_and_queue_pressure_are_not_lost);RUN_TEST(test_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_stop_cancels_capture_and_waiter_without_late_resume);RUN_TEST(test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers);
     RUN_TEST(test_pulse_timeout_while_queued_and_capture_waits_for_cleanup);
     RUN_TEST(test_row_change_cancels_pulse_before_power_target_and_isolation);
     RUN_TEST(test_safety_fault_cancels_pulse);RUN_TEST(test_pin_syscalls_use_actual_rows_and_trap_bad_access);RUN_TEST(test_power_confirmation_event_and_settling);

@@ -41,6 +41,9 @@ ErrorCode hal_capture_edges(RowId id,uint32_t window,Edge *buffer,uint16_t max,C
 ErrorCode hal_capture_cancel(void) {capture_canceled=1;return ERR_OK;}
 ErrorCode hal_capture_quiescent(void) {return ERR_OK;}
 void meter_samples_init(void) {}
+uint8_t meter_samples_runtime_idle(void) {return 1;}
+uint8_t meter_capture_runtime_idle(void) {return 1;}
+uint8_t meter_recorder_runtime_idle(void) {return 1;}
 ErrorCode meter_recorder_init(HalQueue *queue) {(void)queue;return ERR_OK;}
 void meter_recorder_round(void) {}
 ErrorCode meter_capture_init(HalQueue *queue) {(void)queue;return ERR_OK;}
@@ -94,7 +97,8 @@ static void test_factory_gain_applies_once_to_mean_and_voltage_cache(void)
 static void test_busy_ownership_and_cancel(void)
 {
     float volts=-1;
-    TEST_ASSERT_EQUAL(ERR_OK,meter_reserve(3,METER_ADC));
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+    TEST_ASSERT_EQUAL(ERR_OK,meter_reserve(3,METER_ADC));TEST_ASSERT_FALSE(meter_runtime_idle());
     TEST_ASSERT_EQUAL(MEAS_BUSY,meter_measure_voltage(0,2,&volts));
     TEST_ASSERT_EQUAL(MEAS_BUSY,meter_reserve(3,METER_ADC));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,meter_release(0,METER_ADC));

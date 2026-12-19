@@ -225,9 +225,24 @@ static void test_download_cursor_wrap_and_zero_sentinel(void)
     expect_window(3*wrap+3,20,7,UINT32_MAX-1,ERR_OK,UINT32_MAX-1,2,5);
     expect_window(wrap+3,CAPACITY,0,0,ERR_OK,(uint32_t)(wrap+3-CAPACITY),0,CAPACITY);
 }
+static void test_idle_rejects_recorder_mailbox_before_runtime_starts_job(void)
+{
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+    memset(&tx,0,sizeof tx);tx.request_id=++ids;tx.which_body=sbb_Frame_recorder_tag;tx.body.recorder.start=0;
+    uint8_t raw[600],packet[600];uint16_t size,n;
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_encode(&tx,raw,sizeof raw,&size));
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_frame(raw,size,packet,sizeof packet,&n));
+    sim_usb_inject(packet,n);UsbEvent event;
+    while(hal_queue_receive(comm,&event,0)==ERR_OK)TEST_ASSERT_EQUAL(ERR_OK,flow_channel_on_usb(&event));
+    TEST_ASSERT_EQUAL(ERR_OK,meter_recorder_quiescent());
+    TEST_ASSERT_FALSE(meter_runtime_idle());
+    wanted=tx.request_id;answered=0;pump();
+    TEST_ASSERT_TRUE(answered);TEST_ASSERT_EQUAL(ERR_OK,rx.body.result.error);
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_download_cursor_initial_and_half_range_boundaries);RUN_TEST(test_download_cursor_wrap_and_zero_sentinel);RUN_TEST(test_partial_usb_download_keeps_every_record);RUN_TEST(test_user_topic_reuse_stops_trace_but_system_only_trace_survives);RUN_TEST(test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values);RUN_TEST(test_ring_wrap_and_absolute_cursor_clamping);
+    UNITY_BEGIN();RUN_TEST(test_idle_rejects_recorder_mailbox_before_runtime_starts_job);RUN_TEST(test_download_cursor_initial_and_half_range_boundaries);RUN_TEST(test_download_cursor_wrap_and_zero_sentinel);RUN_TEST(test_partial_usb_download_keeps_every_record);RUN_TEST(test_user_topic_reuse_stops_trace_but_system_only_trace_survives);RUN_TEST(test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values);RUN_TEST(test_ring_wrap_and_absolute_cursor_clamping);
     RUN_TEST(test_active_trace_and_transfer_lease_are_not_overwritten);RUN_TEST(test_recording_survives_link_loss_but_stale_download_is_cancelled);
     RUN_TEST(test_invalid_configuration_preserves_the_previous_frozen_trace);RUN_TEST(test_timestamp_wrap_uses_real_event_time_and_duration_uses_full_clock);
     RUN_TEST(test_new_publication_after_half_range_gap_is_still_recorded);

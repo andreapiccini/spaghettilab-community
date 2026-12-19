@@ -146,9 +146,22 @@ static void test_separate_trigger_row_is_not_leaked_in_payload(void)
     TEST_ASSERT_TRUE(complete);TEST_ASSERT_EQUAL(10,total);TEST_ASSERT_EQUAL(2,trigger);
     for(unsigned i=0;i<total;++i)TEST_ASSERT_EQUAL(4,samples[i]);
 }
+static void test_idle_rejects_claimed_capture_before_runtime_reserves_sampler(void)
+{
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_capture_tag;
+    tx.body.capture=(sbb_Capture){.rows=0,.rate_hz=1000,.duration_ms=10};
+    uint32_t id=send();capture_request=id;
+    TEST_ASSERT_EQUAL(0xffffffffu,results[id]);
+    TEST_ASSERT_EQUAL(ERR_OK,meter_quiescent()); /* no sampler reservation yet */
+    TEST_ASSERT_FALSE(meter_runtime_idle()); /* mailbox already owns the request */
+    sim_step(CONTEXT_RUNTIME);pump();
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,results[id]);
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_analog_trigger_and_payload_share_one_factory_gain_snapshot);RUN_TEST(test_separate_trigger_row_is_not_leaked_in_payload);RUN_TEST(test_reply_pressure_cannot_evict_samples_and_transmission_recovers);RUN_TEST(test_rising_edge_twenty_percent_and_busy);RUN_TEST(test_analog_capture_keeps_temporal_values);
+    UNITY_BEGIN();RUN_TEST(test_idle_rejects_claimed_capture_before_runtime_reserves_sampler);RUN_TEST(test_analog_trigger_and_payload_share_one_factory_gain_snapshot);RUN_TEST(test_separate_trigger_row_is_not_leaked_in_payload);RUN_TEST(test_reply_pressure_cannot_evict_samples_and_transmission_recovers);RUN_TEST(test_rising_edge_twenty_percent_and_busy);RUN_TEST(test_analog_capture_keeps_temporal_values);
     RUN_TEST(test_sampler_overrun_aborts_instead_of_sending_incomplete_data);
     RUN_TEST(test_disconnect_cancels_and_cannot_enqueue_into_new_session);
     RUN_TEST(test_invalid_parameters_and_row_change_release_resource);return UNITY_END();

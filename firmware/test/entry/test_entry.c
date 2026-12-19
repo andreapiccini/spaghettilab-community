@@ -27,6 +27,8 @@
 #include "internal_bus.h"
 #include "hal_radio.h"
 #include "device_registry.h"
+#include "meter.h"
+#include "debug_control.h"
 #include "can_ids.h"
 #include "scheduler_cases_sbp.h"
 
@@ -468,9 +470,41 @@ static void test_instruction_anchors_preserve_cross_segment_and_chapter_boundari
                           program_manager_verify(bytes,sizeof bytes,&at));
     }
 }
+static void test_full_runtime_wake_queue_cannot_hide_a_new_capture_mailbox(void)
+{
+    start_firmware();
+    sbb_Frame request={0};request.request_id=91;request.which_body=sbb_Frame_hello_tag;request.body.hello.protocol_version=1;
+    uint8_t raw[600],packet[600];uint16_t size,n;
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_encode(&request,raw,sizeof raw,&size));
+    TEST_ASSERT_EQUAL(ERR_OK,message_codec_frame(raw,size,packet,sizeof packet,&n));sim_usb_inject(packet,n);
+    for(unsigned i=0;i<500;++i){sim_advance_us(1000);for(unsigned c=0;c<5;++c)sim_step((ContextId)c);}
+    while(sim_usb_take(packet,sizeof packet)){}
+    TEST_ASSERT_TRUE(program_manager_runtime_idle());TEST_ASSERT_TRUE(device_registry_runtime_idle());
+    TEST_ASSERT_TRUE(row_manager_runtime_idle());TEST_ASSERT_TRUE(meter_runtime_idle());TEST_ASSERT_TRUE(debug_control_runtime_idle());
+    HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0},discard;
+    while(hal_queue_receive(queue_runtime,&discard,0)==ERR_OK){}
+    for(unsigned i=0;i<32;++i)TEST_ASSERT_EQUAL(ERR_OK,hal_queue_send(queue_runtime,&wake));
+    TEST_ASSERT_EQUAL(HAL_QUEUE_FULL,hal_queue_send(queue_runtime,&wake));
+    const sbb_Capture capture={.rows=0,.rate_hz=1000,.duration_ms=10};
+    TEST_ASSERT_EQUAL(ERR_OK,meter_capture(&capture,92));TEST_ASSERT_FALSE(meter_runtime_idle());
+    sim_step(CONTEXT_RUNTIME);for(unsigned i=0;i<8;++i)sim_step(CONTEXT_COMM);
+    TEST_ASSERT_TRUE(meter_runtime_idle());
+    uint8_t wire[4096];unsigned used=sim_usb_take(wire,sizeof wire),at=0,found=0;
+    while(at<used) {
+        unsigned end=at;while(end<used&&wire[end])++end;if(end==used)break;
+        if(end>at) {
+            TEST_ASSERT_EQUAL(ERR_OK,message_codec_unframe(wire+at,(uint16_t)(end-at),raw,sizeof raw,&size));
+            TEST_ASSERT_EQUAL(ERR_OK,message_codec_decode(raw,size,&request));
+            if(request.request_id==92){TEST_ASSERT_EQUAL(sbb_Frame_result_tag,request.which_body);
+                TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,request.body.result.error);found=1;}
+        }
+        at=end+1;
+    }
+    TEST_ASSERT_TRUE(found);
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_instruction_anchors_preserve_cross_segment_and_chapter_boundaries);RUN_TEST(test_maximum_graph_preserves_more_than_255_full_type_states);RUN_TEST(test_maximum_programs_fit_with_all_fixed_buffers_in_2mib);RUN_TEST(test_safe_boot_also_prevents_embedded_fixture_autostart);
+    UNITY_BEGIN();RUN_TEST(test_full_runtime_wake_queue_cannot_hide_a_new_capture_mailbox);RUN_TEST(test_instruction_anchors_preserve_cross_segment_and_chapter_boundaries);RUN_TEST(test_maximum_graph_preserves_more_than_255_full_type_states);RUN_TEST(test_maximum_programs_fit_with_all_fixed_buffers_in_2mib);RUN_TEST(test_safe_boot_also_prevents_embedded_fixture_autostart);
     RUN_TEST(test_comm_context_handles_hello_and_idle_timeout);
     RUN_TEST(test_runtime_routes_operation_completion);
     RUN_TEST(test_safety_receives_timer);

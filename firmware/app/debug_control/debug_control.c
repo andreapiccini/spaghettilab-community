@@ -25,7 +25,9 @@ static struct {
     uint32_t snapshot,serial,snapshot_pt;
 } debug;
 static void link_changed(uint8_t linked)
-{if(!linked)atomic_fetch_add(&debug.disconnect,1);(void)debug_schedule_boundary();}
+{if(!linked){atomic_fetch_add(&debug.disconnect,1);(void)debug_schedule_boundary();}
+ else scheduler_on_event(0); /* Entry polls debug before VM turns; no command-slot consumed by Hello. */
+}
 static void stopped(uint8_t pt,uint32_t pc,uint8_t id)
 {
     if(++debug.stop_serial==0)++debug.stop_serial;
