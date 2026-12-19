@@ -93,14 +93,12 @@ void registry_remote_round(void)
 {
  refresh_nodes();
  incoming_round();
- /* Empty slots share the lock; identity resolution still runs outside it. */
- hal_lock(registry.lock);
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  if(!outgoing[i].used)continue;
-  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  if(!saved.used)continue;
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];
-  if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch)continue;
+  if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}
   uint8_t current=t->epoch==registry.epoch&&registry_remote_generation_locked(t->token)==t->generation;
   uint8_t expired=(int64_t)(hal_time_us()-t->deadline)>=0;
   DeviceEntry *entry=registry_find(t->device);
@@ -114,8 +112,8 @@ void registry_remote_round(void)
   } else if(t->attempts<D35_CAN_RETRIES&&hal_time_us()>=t->next_retry) {
    (void)can_bridge_retry_command(t->peer.node,t->tid);t->attempts++;t->next_retry+=REMOTE_RETRY_US;
   }
+  hal_unlock(registry.lock);
  }
- hal_unlock(registry.lock);
  for(unsigned d=0;d<DEVICE_REGISTRY_MAX;d++) {
   hal_lock(registry.lock);
   if(d>=registry.count){hal_unlock(registry.lock);break;}
@@ -230,18 +228,16 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo
 }
 static void incoming_round(void)
 {
- /* Bound the shared empty scan to eight slots, with no callbacks or waits. */
- hal_lock(registry.lock);
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
-  if(!incoming[i].state)continue;
-  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
+  if(!saved.state)continue;
   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;
   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];
-  if(!r->state||r->generation!=saved.generation)continue;
+  if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}
   if(r->epoch!=registry.epoch||identity!=ERR_OK||!same_peer(&r->peer,&peer)||results[r->cache].serial!=r->cache_serial) {
    if(r->token)registry_remote_retire_locked(r->token);
    can_bridge_abandon_response(r->peer.node,CAN_DEVICE_COMMAND_SERVICE,r->tid,r->response_token);
-   memset(r,0,sizeof *r);continue;
+   memset(r,0,sizeof *r);hal_unlock(registry.lock);continue;
   }
   if(!registry.remote_accepting||r->received_at<registry.remote_accept_after||(int64_t)(hal_time_us()-r->deadline)>=0) {
    if(r->token)registry_remote_retire_locked(r->token);
@@ -259,6 +255,6 @@ static void incoming_round(void)
     if(err!=ERR_OK)can_bridge_abandon_response(r->peer.node,CAN_DEVICE_COMMAND_SERVICE,r->tid,r->response_token);
     memset(r,0,sizeof *r);}
   }
+  hal_unlock(registry.lock);
  }
- hal_unlock(registry.lock);
 }
