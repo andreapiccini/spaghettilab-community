@@ -89,6 +89,16 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
     return ERR_OK;
 }
 
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
+{
+    if(!level)return SYS_INVALID_VALUE;
+    if(!lock)return HAL_INVALID_PARAM;
+    hal_lock(lock);*level=(LogLevel)levels[level_slot(source)];hal_unlock(lock);
+    return ERR_OK;
+}
+#endif
+
 /* Backlog: LOG-01. */
 ErrorCode diagnostics_read_detailed(uint32_t from_index,LogRecord *records,uint16_t max,
                                     uint16_t *count,uint32_t *next_index,uint32_t *missed)

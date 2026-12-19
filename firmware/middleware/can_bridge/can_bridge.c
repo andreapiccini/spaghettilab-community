@@ -298,7 +298,7 @@ static int8_t send_frame(void *reference,CanardMicrosecond deadline,struct Canar
 }
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 /* Temporary elapsed-time samples, not pure CPU time. CAN owns this state. */
-static struct {uint64_t last;uint32_t wall[6],rounds,samples,sequence;} can_bridge_timing;
+static struct {uint64_t last;uint32_t wall[6],rounds,samples,sequence;uint8_t enabled;} can_bridge_timing;
 _Static_assert(sizeof can_bridge_timing<=48,"bounded temporary CAN timing state");
 static void can_bridge_timing_mark(unsigned phase,uint64_t *at)
 {
@@ -332,6 +332,16 @@ ErrorCode can_bridge_round(void)
  if(!bridge.lock)return HAL_INVALID_PARAM;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
  uint8_t timing_sample=(can_bridge_timing.rounds++&127u)==0;
+ /* The same-image bench gate changes observation only, never CAN work. */
+ if(timing_sample) {
+  LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,&level)==ERR_OK&&level>=LOG_INFO;
+  if(enabled!=can_bridge_timing.enabled) {
+   can_bridge_timing.enabled=enabled;can_bridge_timing.last=0;can_bridge_timing.samples=0;
+   for(unsigned i=0;i<6;i++)can_bridge_timing.wall[i]=0;
+   if(enabled)can_bridge_timing.rounds=1;
+  }
+  timing_sample=enabled;
+ }
  uint64_t timing_at=timing_sample?hal_time_us():0;
  if(timing_sample&&!can_bridge_timing.last)can_bridge_timing.last=timing_at;
 #endif

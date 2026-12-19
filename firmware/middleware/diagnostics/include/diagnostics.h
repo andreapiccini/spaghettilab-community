@@ -44,6 +44,12 @@ void diagnostics_log(LogLevel level, uint8_t source, uint16_t message_id,
 
 /** Highest level written for the source. Backlog: LOG-01. */
 ErrorCode diagnostics_set_level(uint8_t source, LogLevel level);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+/** Temporary read-only profile gate. Same source mapping as set_level;
+ * no NVS access. Output is unchanged on failure. */
+ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
+#endif
+
 
 /**
  * Copy up to max records in order, starting at index from_index (indexes
