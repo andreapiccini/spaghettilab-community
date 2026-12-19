@@ -69,6 +69,8 @@ HalQueue *queue_system;
 static atomic_uchar shutdown_requested,shutdown_done;
 static atomic_uint shutdown_result;
 static uint8_t safety_stopping,runtime_stopping;
+/* Runtime-owned scheduling hint, invalidated by every received event/error. */
+static uint8_t runtime_idle_cached;
 static uint64_t health_checked_at;
 static void topology_fatal(ErrorCode error) {(void)health_supervisor_force_restart(error,PART_COMM);}
 static ErrorCode shutdown_begin(void)
@@ -250,7 +252,7 @@ static uint8_t runtime_services_idle(void)
 }
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
 /* Bench only. This is not a production next-deadline policy. Runtime owns all fields. */
-static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors;uint8_t enabled,armed;} runtime_idle_wait;
+static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors,validations,reuses;uint8_t enabled,armed;} runtime_idle_wait;
 _Static_assert(sizeof runtime_idle_wait<=64,"bounded temporary idle wait observer");
 static uint32_t runtime_idle_wait_begin(uint32_t wait,uint8_t quiet)
 {
@@ -264,7 +266,7 @@ static uint32_t runtime_idle_wait_begin(uint32_t wait,uint8_t quiet)
     }
     if(!runtime_idle_wait.last)runtime_idle_wait.last=hal_time_us();
     ++runtime_idle_wait.rounds;
-    if(runtime_idle_wait.enabled&&quiet){++runtime_idle_wait.extended;return 2000u;}
+    if(runtime_idle_wait.enabled&&quiet){++runtime_idle_wait.extended;++runtime_idle_wait.reuses;return 2000u;}
     return wait;
 }
 static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
@@ -289,6 +291,8 @@ static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
         valid?(int32_t)runtime_idle_wait.timers:-1,valid?(int32_t)runtime_idle_wait.notices:-1);
     diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_WAKE_OPERATIONS,
         valid?(int32_t)runtime_idle_wait.owners:-1,valid?(int32_t)runtime_idle_wait.other:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_IDLE_HINT_COUNTS,
+        valid?(int32_t)runtime_idle_wait.validations:-1,valid?(int32_t)runtime_idle_wait.reuses:-1);
     uint8_t enabled=runtime_idle_wait.enabled,armed=runtime_idle_wait.armed;runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};
     runtime_idle_wait.enabled=enabled;runtime_idle_wait.armed=armed;runtime_idle_wait.last=now;
 }
@@ -301,16 +305,20 @@ static void round_runtime(void)
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
 #endif
     uint32_t runtime_wait=scheduler_wait_us();
-    uint8_t runtime_quiet=runtime_wait==1000u&&runtime_services_idle();
+    if(runtime_wait!=1000u||atomic_load_explicit(&shutdown_requested,memory_order_acquire))runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
-    runtime_wait=runtime_idle_wait_begin(runtime_wait,runtime_quiet);
+    runtime_wait=runtime_idle_wait_begin(runtime_wait,runtime_idle_cached);
+    uint8_t idle_allowed=runtime_idle_wait.enabled;
+    if(!idle_allowed)runtime_idle_cached=0;
 #else
-    if(runtime_quiet)runtime_wait=2000u;
+    uint8_t idle_allowed=1;
+    if(runtime_idle_cached)runtime_wait=2000u;
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(0,&runtime_at);
 #endif
     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
+    if(runtime_received!=HAL_TIMEOUT)runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
     runtime_idle_wait_end(runtime_received,&item);
 #endif
@@ -375,6 +383,19 @@ static void round_runtime(void)
     if(!stopping)(void)program_manager_runtime_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(11,&runtime_at);
+#endif
+    /* No pending deadline existed when armed. Concurrent producers publish
+     * then enqueue a wake; a full queue is already nonempty. No event is
+     * consumed here, and all module rounds above still run on each timeout. */
+    if(idle_allowed&&!runtime_idle_cached&&runtime_wait>=1000u&&
+       (runtime_received==ERR_OK||runtime_received==HAL_TIMEOUT)) {
+#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+        ++runtime_idle_wait.validations;
+#endif
+        runtime_idle_cached=runtime_services_idle();
+    }
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(0,&runtime_at); /* end-of-round policy, not ProgramManager work */
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample){++runtime_timing.samples;runtime_timing_report(runtime_at);}
@@ -549,7 +570,7 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     safety_profile.timers=safety_profile.power=safety_profile.other=safety_profile.timeouts=0;
 #endif
     last_led_error=ERR_OK;
-    safety_stopping=runtime_stopping=0;health_checked_at=0;
+    safety_stopping=runtime_stopping=runtime_idle_cached=0;health_checked_at=0;
     atomic_store(&shutdown_requested,0);atomic_store(&shutdown_done,0);atomic_store(&shutdown_result,HAL_BUSY);
     ErrorCode err = hal_queue_create(16, sizeof(HalCompletion), &queue_safety);
     if (err == ERR_OK) {

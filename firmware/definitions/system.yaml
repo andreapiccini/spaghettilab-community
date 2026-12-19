@@ -139,6 +139,8 @@ log_messages:
   - {id: 0xF091, name: runtime_wake_notices, args: [timers, notices]}
   - {id: 0xF092, name: runtime_wake_operations, args: [owner_tagged, untagged]}
 
+  - {id: 0xF093, name: runtime_idle_hint_counts, args: [validations, reuses]}
+
 # Units (u16 in topics). Only appended at the end (D64).
 units:
   - {id: 0,  name: none}
