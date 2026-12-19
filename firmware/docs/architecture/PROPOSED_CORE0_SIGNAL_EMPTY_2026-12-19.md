@@ -1,6 +1,6 @@
 # DEC-CORE0-SIGNAL-EMPTY-20261219 — proposta da approvare
 
-Stato: **NON APPROVATA, nessuna implementazione**. «Proosegui» autorizza l’analisi, non la nuova variazione della sincronizzazione/ammissione della coda. Serve conferma esplicita secondo AGENTS.md prima del codice. Il firmware attuale resta diagnosticoON9db31c9a, sourcef7a2bab, ultima misura boot_count66 e nessun nuovo processoUSB avviato.
+Stato: **APPROVATA; implementazione e screening rapido in corso**. Il19 dicembre2026 l’utente conferma «si» alla richiesta esplicita di approvare questo piano. «Proosegui» autorizza l’analisi, non la nuova variazione della sincronizzazione/ammissione della coda. La conferma autorizza soltanto il perimetro descritto sotto. Il firmware attuale resta diagnosticoON9db31c9a, sourcef7a2bab, ultima misura boot_count66 e nessun nuovo processoUSB avviato.
 
 ## Problema e requisito
 

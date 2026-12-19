@@ -69,6 +69,11 @@ void can_signals_round(void)
   hal_lock(bridge.lock);can_purge_signals_locked();hal_unlock(bridge.lock);
   signals.seen_epoch=epoch;signals.seen_mapping=mapping;
  }
+ /* Preserve mapping revocation above and the full path for pending loss
+  * reports. A later enqueue is picked up by the unchanged next CAN round. */
+ hal_lock(signals.lock);uint8_t work=signals.dropped!=0;
+ for(unsigned i=0;i<SIGNAL_QUEUE&&!work;i++)work=signals.queue[i].used;
+ hal_unlock(signals.lock);if(!work)return;
  uint64_t common_now;
  /* Retain bounded pending observations until a network epoch is available. */
  if(!can_clock_network_ready()||can_bridge_common_time(hal_time_us(),&common_now)!=ERR_OK)return;
