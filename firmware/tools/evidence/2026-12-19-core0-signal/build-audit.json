@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443248,
+    "sha256": "9db31c9ad39848cc16f07ffb104d99e709cb32bb60a396f0f3cdfe45a00c73cd",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443344,
+    "sha256": "3f28a7745fb368d45d502ff35e08b29008674f79aac93423de28ba885a49cee1",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "priority": 0,
+    "forward": 0,
+    "take": 0,
+    "nunavutCopyBits": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_Event_1_0_serialize_": 0,
+    "spaghetti_Value_1_0_serialize_": 0,
+    "can_signals_init": 0,
+    "can_signals_round": 0
+  },
+  "signals_round_stack": {
+    "before": 208,
+    "after": 208
+  },
+  "sdk_config_byte_identical": true
+}

@@ -1,0 +1,205 @@
+{
+  "scope": "Physical CPU screening: 60s and 0s noFlow, no inferred per-task values; long stability qualification is separate",
+  "started_utc": "2026-12-19T15:45:42Z",
+  "active_duration_seconds": 60.04125254199607,
+  "active_segment_started_board_us": 14108360,
+  "active_start_record": 121,
+  "pre_campaign_log_lost": 0,
+  "profile_coverage": {
+    "0": {
+      "windows": 29,
+      "sum_elapsed_us": 58140041,
+      "timestamp_span_ms": 56140,
+      "maximum_window_us": 2010021
+    },
+    "1": {
+      "windows": 28,
+      "sum_elapsed_us": 57910092,
+      "timestamp_span_ms": 55820,
+      "maximum_window_us": 2090343
+    },
+    "2": {
+      "windows": 28,
+      "sum_elapsed_us": 59073113,
+      "timestamp_span_ms": 56952,
+      "maximum_window_us": 2161581
+    },
+    "3": {
+      "windows": 28,
+      "sum_elapsed_us": 59072994,
+      "timestamp_span_ms": 56952,
+      "maximum_window_us": 2161540
+    }
+  },
+  "initial_boot_count": 68,
+  "final_boot_count": 68,
+  "initial_black_box": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "after_idle_black_box": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "cpu_load_percent_summary": {
+    "min": 48.0,
+    "max": 49.0,
+    "mean": 48.38709677419355,
+    "median": 48.0,
+    "p95": 49.0,
+    "samples": 31
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "final_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "issues": [],
+  "noFlow_test_performed": false,
+  "record_artifacts": [
+    {
+      "file": "prelude-records.txt",
+      "encoding": "16-byte log records as hexadecimal text",
+      "raw_bytes": 1936,
+      "raw_sha256": "2db89bc06085351283372a9894426ed37de9811a07fecafb0a5c9d2e356396ad"
+    },
+    {
+      "file": "active-records.txt",
+      "encoding": "16-byte log records as hexadecimal text",
+      "raw_bytes": 9792,
+      "raw_sha256": "9df11fd8820385e45bfa5cdf8c775af065139e2b4bc60f92dabc61ff63ff2b03"
+    }
+  ]
+}

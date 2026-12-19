@@ -186,3 +186,8 @@ Sorgente candidato9f2402e; staticdelta0 rispetto al riferimento, incrementi perf
 ## DEC-CORE0-CLOCK-SCAN-20261219 — screening approvato
 
 Approvazione esplicita «si» al piano della sola condizione locale. Fontef7a2bab: sotto il lock originale il loop125indirizzi è saltato soltanto quando known==verified sui16byte; per ogni differenza ricerca circolare invariata. Servizio1ms, protocolli, fencing/authority, timestamp, limiti e risorse preservati. RAMstatica0B nuova, stack+16B entro32B approvati. [Misura fisica60s](../../tools/CORE0_CLOCK_BOARD_2026-12-19.md): Core0 65,48→62,19%, Core1 41,83→38,07%;57casi normali e57sanitizzati passati. È un candidato di banco con diagnosticaON temporanea, non nuova qualifica completa o decisione sui periodi. ReadbackSDK finale e rete ancora aperti.
+
+
+## DEC-CORE0-SIGNAL-EMPTY-20261219 — screening approvato
+
+Approvazione esplicita «si». Source72c0e9b: solo il predicato di lavoro in signals.c, sotto il lock esistente dopo la revoca/mapping. Ritorno anticipato soltanto a coda vuota e senza drop; altrimenti percorso originale. Preservare questo ordine e il fallback per perdite differite,32slot, budget8, timestamp/epoch/priority e servizioCAN1ms. Nessuna nuova risorsa statica o variazione di stack. A traffico attivo si aggiunge un breve controllo protetto, da qualificare sotto carico. [Screening fisico60s](../../tools/CORE0_SIGNAL_BOARD_2026-12-19.md): Core0 62,19→58,84%, Core1 38,07→37,30%;73casi normali/73sanitizzati e un concorrente sanitizzato passati. Candidato diagnosticoON temporaneo, readback finale/rete/consolidamento ancora aperti.

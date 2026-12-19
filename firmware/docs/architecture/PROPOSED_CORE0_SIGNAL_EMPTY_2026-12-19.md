@@ -1,6 +1,6 @@
 # DEC-CORE0-SIGNAL-EMPTY-20261219 — proposta da approvare
 
-Stato: **APPROVATA; implementazione e screening rapido in corso**. Il19 dicembre2026 l’utente conferma «si» alla richiesta esplicita di approvare questo piano. «Proosegui» autorizza l’analisi, non la nuova variazione della sincronizzazione/ammissione della coda. La conferma autorizza soltanto il perimetro descritto sotto. Il firmware attuale resta diagnosticoON9db31c9a, sourcef7a2bab, ultima misura boot_count66 e nessun nuovo processoUSB avviato.
+Stato: **APPROVATA; implementata, screening rapido favorevole**. Il19 dicembre2026 l’utente conferma «si» alla richiesta esplicita di approvare questo piano. «Proosegui» autorizza l’analisi, non la nuova variazione della sincronizzazione/ammissione della coda. La conferma autorizza soltanto il perimetro descritto sotto. Il firmware attuale resta diagnosticoON9db31c9a, sourcef7a2bab, ultima misura boot_count66 e nessun nuovo processoUSB avviato.
 
 ## Problema e requisito
 
@@ -36,3 +36,8 @@ A coda attiva si aggiunge una breve acquisizione del mutex e una ricerca che si 
 5. Dopo beneficio, controlli breviCAN-02 normali e sanitizzati: clock non pronto/campione trattenuto, mapping/program change e dati vecchi, priorità/eviction/full queue, drop/report e publisher concorrente. Campagne complete e carico fisico multi-scheda rimandati al consolidamento. L’osservatore restaON durante la sessione e vaOFF alla fine; readback al checkpoint finale.
 
 L’approvazione richiesta riguarda solo questo predicato locale e il suo confronto rapido, non nuovi periodi, nuovi contesti o un ridimensionamento delle funzioni.
+
+
+## Esito dello screening
+
+Source72c0e9b, Core0 62,19→58,84% eCore1 38,07→37,30% nel confronto60s. RAMstatica0B nuova e stack invariato.73casi normali e73sanitizzati, inclusa nuova regressione del report differito a coda vuota, più can_threads sanitizzato superati. OsservatoreON conservato nella sessione; readback e qualifica rete al consolidamento. [Rapporto e stato attuale](../../tools/CORE0_SIGNAL_BOARD_2026-12-19.md).

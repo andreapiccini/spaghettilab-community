@@ -300,6 +300,33 @@ static void test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz(v
  sim_advance_us(10000);internal_bus_publish(0x200,OWNER_FLOW,(uint8_t *)&value,4);can_bridge_round();
  while(sim_can_take(&frame))TEST_ASSERT_NOT_EQUAL(1007,(frame.id>>8)&8191);
 }
+/* A second overflow is throttled while its samples drain. Once the queue
+ * is empty, the deferred loss report must still be emitted at its deadline. */
+static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
+{
+ warm_sender();
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_FLOW,100,0,NULL));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_set_sharing(0x200,TOPIC_ROLE_PUBLISHED,7));
+ for(unsigned batch=0;batch<2;batch++) {
+  for(unsigned i=0;i<33;i++) {
+   sim_advance_us(10001);int32_t value=(int32_t)(batch*33+i);
+   TEST_ASSERT_EQUAL(ERR_OK,internal_bus_publish(0x200,OWNER_FLOW,(uint8_t *)&value,4));
+  }
+  for(unsigned round=0;round<4;round++){TEST_ASSERT_EQUAL(ERR_OK,can_bridge_round());drain();}
+ }
+ LogRecord records[32];uint16_t count;uint32_t next;
+ TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read(0,records,32,&count,&next));unsigned reports=0;
+ for(unsigned i=0;i<count;i++)if(records[i].source==LOG_SOURCE_CAN_BRIDGE&&records[i].message_id==CAN_QUEUE_FULL) {
+  TEST_ASSERT_EQUAL(1,records[i].arg0);reports++;
+ }
+ TEST_ASSERT_EQUAL(1,reports); /* Second drop remains deferred, not forgotten. */
+ uint32_t from=next;sim_advance_us(1000001);TEST_ASSERT_EQUAL(ERR_OK,can_bridge_round());drain();
+ TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read(from,records,32,&count,&next));reports=0;
+ for(unsigned i=0;i<count;i++)if(records[i].source==LOG_SOURCE_CAN_BRIDGE&&records[i].message_id==CAN_QUEUE_FULL) {
+  TEST_ASSERT_EQUAL(1,records[i].arg0);reports++;
+ }
+ TEST_ASSERT_EQUAL(1,reports);
+}
 static void test_event_bytes_priority_and_mapping_validation(void)
 {
  warm_sender();
@@ -577,7 +604,7 @@ static void test_message_callback_timestamp_is_first_hal_frame_and_not_available
 }
 int main(void)
 {
- UNITY_BEGIN();RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
+ UNITY_BEGIN();RUN_TEST(test_signal_loss_report_survives_empty_queue_after_throttle);RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
  RUN_TEST(test_three_second_presence_loss_notifies_without_new_sample_or_watch_action);RUN_TEST(test_received_event_keeps_bytes_and_origin_wrap_without_echo);
  RUN_TEST(test_source_rebinding_and_forget_preserve_monitor_and_reject_old_fences);RUN_TEST(test_program_change_keeps_new_binding_installed_before_can_round);
  RUN_TEST(test_partial_transfer_before_relisten_cannot_finish_in_new_lifetime);
