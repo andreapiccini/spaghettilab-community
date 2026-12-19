@@ -20,11 +20,9 @@ typedef struct {
 typedef struct {
  HalLock *lock;CanSource sources[32];Listener listeners[INTERNAL_BUS_TOPICS];uint16_t channels[1000];
  uint32_t serial,epoch,mapping,dropped;uint64_t last_report,clock_checked;uint8_t reported;
-#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
  /* Mirrors sources[].node!=0, including the unbound invalidation interval.
   * Update only with the node replacement under receiver.lock. */
  uint32_t source_mask;
-#endif
 } ReceiverState;
 static ReceiverState *receiver_state;
 #define receiver (*receiver_state)
@@ -74,10 +72,8 @@ static ErrorCode bind_source(uint8_t board,uint8_t node,uint8_t force,uint8_t pr
  uint64_t since=at+1>source->since?at+1:source->since;
  uint32_t generation=next_token();*source=(CanSource){.since=since,.generation=generation,.node=node,
      .clock_proven=proven,.proof_ms=(uint16_t)(at/1000)};
-#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
  if(node)receiver.source_mask|=UINT32_C(1)<<board;
  else receiver.source_mask&=~(UINT32_C(1)<<board);
-#endif
  hal_unlock(receiver.lock);
  /* The unbound interval rejects new deliveries. Invalidate before publishing
   * the new source; callbacks may reenter binding safely while quality wakes. */
@@ -205,11 +201,7 @@ static void arrived(uint8_t node,uint16_t port,uint32_t token,const uint8_t *dat
  if(err!=ERR_OK)count_drop();
 }
 #if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
-#define RX_REFERENCE_NAME static __attribute__((noinline)) void receive_round_reference
-#else
-#define RX_REFERENCE_NAME void can_receive_round
-#endif
-RX_REFERENCE_NAME(void)
+static __attribute__((noinline)) void receive_round_reference(void)
 {
  if(!receiver_state||!receiver.lock)return;
  uint32_t expired=0;
@@ -277,9 +269,13 @@ RX_REFERENCE_NAME(void)
  if(dropped)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,BUS_NOT_OWNER,dropped>INT32_MAX?INT32_MAX:(int32_t)dropped,0);
 }
 
-#undef RX_REFERENCE_NAME
+#endif
 #if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
-static __attribute__((noinline)) void receive_round_optimized(void)
+#define RX_OPTIMIZED_NAME static __attribute__((noinline)) void receive_round_optimized
+#else
+#define RX_OPTIMIZED_NAME void can_receive_round
+#endif
+RX_OPTIMIZED_NAME(void)
 {
  if(!receiver_state||!receiver.lock)return;
  uint32_t expired=0;
@@ -352,6 +348,8 @@ static __attribute__((noinline)) void receive_round_optimized(void)
  if(dropped)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,BUS_NOT_OWNER,dropped>INT32_MAX?INT32_MAX:(int32_t)dropped,0);
 }
 
+#undef RX_OPTIMIZED_NAME
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
 /* Diagnostic-only selector: both algorithms remain on the CAN context.
  * No callbacks/logging under receiver.lock; production has no selector. */
 static struct {uint32_t rounds;uint8_t fast,seen;} receive_compare;
