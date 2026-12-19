@@ -194,11 +194,72 @@ static void runtime_profile_report(void)
     runtime_profile.last=now;runtime_profile.rounds=0;
 }
 #endif
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+/* Only Runtime writes this observer; never retains an application lock. */
+static struct {uint64_t last;uint32_t wall[12],rounds,samples,sequence,requested,wakes;uint8_t enabled;} runtime_timing;
+_Static_assert(sizeof runtime_timing<=80,"bounded temporary Runtime timing state");
+static uint8_t runtime_timing_begin(uint64_t *at)
+{
+    uint8_t sample=(runtime_timing.rounds++&15u)==0;
+    if(sample) {
+        LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_DEVICE_REGISTRY,&level)==ERR_OK&&level>=LOG_INFO;
+        if(enabled!=runtime_timing.enabled) {
+            runtime_timing.enabled=enabled;runtime_timing.last=0;runtime_timing.samples=0;runtime_timing.requested=runtime_timing.wakes=0;
+            for(unsigned i=0;i<12;i++)runtime_timing.wall[i]=0;
+            if(enabled)runtime_timing.rounds=1;
+        }
+        sample=enabled;
+    }
+    if(sample){*at=hal_time_us();if(!runtime_timing.last)runtime_timing.last=*at;}
+    return sample;
+}
+static void runtime_timing_mark(unsigned phase,uint64_t *at)
+{
+    uint64_t now=hal_time_us(),delta=now-*at;*at=now;
+    if(delta>UINT32_MAX-runtime_timing.wall[phase])runtime_timing.wall[phase]=UINT32_MAX;
+    else runtime_timing.wall[phase]+=(uint32_t)delta;
+}
+static void runtime_timing_report(uint64_t now)
+{
+    uint64_t span=now-runtime_timing.last;if(span<2000000u)return;
+    uint8_t valid=span<=INT32_MAX&&runtime_timing.rounds<=INT32_MAX&&runtime_timing.samples<=INT32_MAX&&runtime_timing.requested<=INT32_MAX&&runtime_timing.wakes<=INT32_MAX;
+    for(unsigned i=0;i<12;i++)if(runtime_timing.wall[i]>INT32_MAX)valid=0;
+    runtime_timing.sequence=(runtime_timing.sequence+1u)&0x07ffffffu;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_WINDOW,(int32_t)runtime_timing.sequence,valid?(int32_t)span:0);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_RATE,(int32_t)runtime_timing.sequence,16);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_COUNTS,valid?(int32_t)runtime_timing.rounds:-1,valid?(int32_t)runtime_timing.samples:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_WAIT,(int32_t)runtime_timing.sequence,valid?(int32_t)runtime_timing.requested:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_WAKES,(int32_t)runtime_timing.sequence,valid?(int32_t)runtime_timing.wakes:-1);
+    for(unsigned i=0;i<12;i++) {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_DEVICE_REGISTRY,LOG_MSG_RUNTIME_PHASE_WALL,(int32_t)(runtime_timing.sequence*16u+i),valid?(int32_t)runtime_timing.wall[i]:-1);
+        runtime_timing.wall[i]=0;
+    }
+    runtime_timing.last=now;runtime_timing.rounds=runtime_timing.samples=runtime_timing.requested=runtime_timing.wakes=0;
+}
+#endif
 static void round_runtime(void)
 {
     HalCompletion item;
     health_supervisor_heartbeat(PART_RUNTIME);
-    if (hal_queue_receive(queue_runtime, &item, scheduler_wait_us()) == ERR_OK) {
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
+#endif
+    uint32_t runtime_wait=scheduler_wait_us();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(0,&runtime_at);
+#endif
+    ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(1,&runtime_at);
+#endif
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample) {
+        if(runtime_wait>UINT32_MAX-runtime_timing.requested)runtime_timing.requested=UINT32_MAX;
+        else runtime_timing.requested+=runtime_wait;
+        if(runtime_received==ERR_OK&&runtime_timing.wakes<UINT32_MAX)++runtime_timing.wakes;
+    }
+#endif
+    if (runtime_received == ERR_OK) {
         route_completion(&item);
     }
     uint8_t stopping=atomic_load_explicit(&shutdown_requested,memory_order_acquire);
@@ -211,15 +272,48 @@ static void round_runtime(void)
         device_registry_cancel_all();meter_capture_cancel();(void)row_manager_detach_all();
     }
     if(!stopping)(void)internal_bus_dispatch_irq();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(2,&runtime_at);
+#endif
     (void)device_registry_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(3,&runtime_at);
+#endif
     if(!stopping)(void)debug_control_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(4,&runtime_at);
+#endif
     if(!stopping)(void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(5,&runtime_at);
+#endif
     (void)device_registry_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(6,&runtime_at);
+#endif
     (void)io_access_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(7,&runtime_at);
+#endif
     (void)meter_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(8,&runtime_at);
+#endif
     (void)generator_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(9,&runtime_at);
+#endif
     (void)row_manager_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(10,&runtime_at);
+#endif
     if(!stopping)(void)program_manager_runtime_round();
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample)runtime_timing_mark(11,&runtime_at);
+#endif
+#if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+    if(runtime_sample){++runtime_timing.samples;runtime_timing_report(runtime_at);}
+#endif
 #if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
     runtime_profile_report();
 #endif

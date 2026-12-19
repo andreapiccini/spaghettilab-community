@@ -39,6 +39,15 @@ if(SBB_DIAG_COMM_PROFILE)
   add_compile_definitions(SBB_DIAG_COMM_PROFILE=1)
 endif()
 
+# Temporary Runtime phase observer; no scheduling or service changes.
+option(SBB_DIAG_RUNTIME_PROFILE "Sample Runtime phases and queue waits" OFF)
+if(SBB_DIAG_RUNTIME_PROFILE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RX_COMPARE))
+  message(FATAL_ERROR "Runtime profile requires CPU and Runtime round observers")
+endif()
+if(SBB_DIAG_RUNTIME_PROFILE)
+  add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.
