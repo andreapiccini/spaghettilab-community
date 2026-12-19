@@ -1,6 +1,6 @@
 # CAN B–C: confronto senza riapertura USB — 19 dicembre 2026
 
-**Risultato:** B e C comunicano nella prima fase unite. Separando il peer, B continua a tentare invii senza ACK. Il ricongiungimento interrompe la USB: **terza fase incompleta**, non dichiarare superata l’intera sequenza senza riavvio. Ripristino del firmware normale registrato separatamente nelle evidenze finali.
+**Risultato:** B e C comunicano nella prima fase unite. Separando il peer, B continua a tentare invii senza ACK. Il ricongiungimento interrompe la USB: **terza fase incompleta**, non dichiarare superata l’intera sequenza senza riavvio. **Ripristino finale79ab verificato indipendentemente**: immagine esatta, SDKVALID e60s stabili; il messaggioSDKtasknotfound resta aperto e il precedente gateOTA fallito non è cancellato.
 
 ## Identità e metodo
 
@@ -50,3 +50,13 @@ Verificare il ripristino normale prima di altri gesti. Per una verifica funziona
 L’utente richiede esplicitamente di ripetere l’aggiornamento dopo il collegamento accidentale. Nuovo probe identità/Flow/righe superato; retry2 trasferisce interamente79ab in125,371s, Begin9,704s, End7,897s e seleziona il trial. Il preambolo mostra avvio del normale v1.0.0-225-g96d62e4-dirty, ma contiene `esp_task_wdt_reset(707): task not found`: il controllo conservativo interrompe la procedura prima della verifica60s. Questo tentativo resta **gateOTA non superato**, non è stato nascosto o ripetuto alla cieca.
 
 Il messaggio appartiene a un ramoSDK che ritornaESP_ERR_NOT_FOUND; da solo non è un timeout o un resetwatchdog dimostrato. [Caso storico investigato su altra immagine](SDK_WDT_IDLE_CALLER_2026-12-18.md), non prova del chiamante di questa nuova occorrenza. Nessuna patchSDK, soppressione log o protezione disabilitata. Richiesta schedaB sola per lettura indipendente di immagine/journal e controllo funzionale60s; il suo esito finale deve essere registrato separatamente dal gate fallito.
+
+## Verifica finale indipendente del ripristino — completata
+
+Dopo conferma«fsatto», B sola suUSB viene identificata MAC1c:29:04:c2:15:24 e letta tramiteROM, senza riscrivere firmware o journal. Immagine attiva esattamente79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c,1440048B, slot0/seq3/SDKVALID; CRCjournal validi. L’inattiva diagnostica resta slot1/seq2VALID. Il ripristino effettivo è quindi confermato; nessun ulteriore caricamento necessario.
+
+ControlloFlow separato60,008s con31Status: programmaEMPTY/Idle,16righe isolate e senza errori, features senza matrice. Contatoreavvii49 sia prima sia dopo il minuto; archivioHAL_EMPTY invariato. Le operazioniSDK/aperture e reset di recupero precedenti sono fuori dal confronto continuo iniziale: non leggere39→49 come dieci reset durante quel segmento.
+
+Nel preambolo del nuovo avvio ricompare `E (1264) task_wdt: esp_task_wdt_reset(707): task not found`. Nessun testo di timeoutTaskWDT/panic nel preambolo letto e nessun riavvio nel minuto osservato. Questo è **ripristino fisico e controllo funzionale superati con segnalazioneSDK presente**, non un bootprivo di errori né una correzioneSDK. Il gate conservativo del retryOTA2 rimane fallito, l’identità del chiamante della nuova occorrenza non è stata tracciata e la propostaSDKIdle-hook resta non approvata. Non sopprimere il messaggio, allargare watchdog o attribuirlo a un timeout dimostrato.
+
+[Evidenza finale](evidence/2026-12-19-can-transition/final-restoration-verification.json). Stato lasciato: USB sulla solaB, firmware normale79abOFF, programma fermo e righe isolate; nessun processo di test lasciato attivo. Preparare future coppie conUSBscollegata prima di alimentarle, fino alla verifica separata dell’hotplug.

@@ -242,3 +242,7 @@ L’utente conferma «si» alla [proposta](PROPOSED_CAN_DIAGNOSTIC_2026-12-19.md
 ### Esito diagnosticaCAN19dicembre
 
 [Misure e ripristino](../../tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md): immagineONad41 su prima scheda verificataSDKVALID,0TXok/0RX anche con secondaunita, erroribit e nessuna rotta remota. Ripristino79ab viaOTA con avvio60s verificato; nessun readbackROM finale. [Revisione elettrica](../../tools/CAN_SCHEMATIC_REVIEW_2026-12-19.md): nessuna causa dimostrata; misurare alimentazione dopoD6 e segnali/terminazioni. Precisato il commento dell’API: bus_errorsSDK si azzera anche inrecovery. Correzione solo documentale, nessuna variazione al codice eseguito dell’immagine4acf5d6. Punto3 e qualificazioneCAN ancora aperti.
+
+### Confronto continuo B–C e ripristino finale
+
+[Misure19dicembre](../../tools/CAN_TRANSITION_BOARD_2026-12-19.md): coppiaB–C comunica nella primafase; B sola senzaACK, contatoreavvii39 invariato fra unite/sola. Ricongiungimento perdeUSB, segmento finale incompleto. Ripristino79ab riletto esatto slot0/seq3SDKVALID e controllo60s stabile49→49; segnalazioneSDKtasknotfound ancora presente e gatecleanOTA2 fallito conservato. Nessuna modifica firmware/SDK/retry applicata. PropostaSDKIdle-hook non approvata, nessuna autorizzazione implicita a correggerla da questi esiti. La qualificazioneCAN completa/CPU sotto carico resta aperta.
