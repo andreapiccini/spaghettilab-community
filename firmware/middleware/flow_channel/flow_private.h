@@ -41,7 +41,3 @@ ErrorCode flow_reply_send(FlowChannel channel,FlowPriority priority,uint32_t epo
 ErrorCode flow_tx_boot_notice(FlowChannel channel,const sbb_Frame *frame,uint32_t epoch);
 
 void flow_tx_retire(FlowChannel channel,uint32_t request_id);
-
-#if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
-void flow_tx_epoch_compare_round(void);
-#endif
