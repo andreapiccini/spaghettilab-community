@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "scope": "One approved OTA plus startup handshake, followed by same-handle60s physical screen; no separate60s qualification or SDK readback",
+  "image_sha256": "28008221e22153df08ecc9ef9dd577088cc273988e5b4ab444d1918ca53e48f1",
+  "image_bytes": 1446480,
+  "readback_deferred": true,
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 115,
+  "firmware_begin_seconds": 12.398188874998596,
+  "last_chunk_sent": 2825,
+  "firmware_end_seconds": 7.080657750018872,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 112.82846245804103,
+  "startup_watchdog_lines": [
+    "E (1281) task_wdt: esp_task_wdt_reset(707): task not found"
+  ],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "screen_completed": true
+}

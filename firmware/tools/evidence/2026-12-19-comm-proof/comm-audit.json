@@ -1,0 +1,62 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1446480,
+    "sha256": "28008221e22153df08ecc9ef9dd577088cc273988e5b4ab444d1918ca53e48f1",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1446432,
+    "sha256": "103db9477cbd1023c4d5b7595b059bff9f390275568ff9b34a73775ba04d66e3",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "stack_deltas": {
+    "firmware_target.c": {
+      "same_peer": 0,
+      "file_reply": 0,
+      "repeat": 0,
+      "nunavutCopyBits": 0,
+      "nunavutGetU16": 0,
+      "uavcan_node_ExecuteCommand_Request_1_3_deserialize_": 0,
+      "uavcan_file_Error_1_0_deserialize_": 0,
+      "uavcan_primitive_Unstructured_1_0_deserialize_": 0,
+      "uavcan_file_Read_Response_1_1_deserialize_": 0,
+      "nunavutSetUxx": 0,
+      "uavcan_node_ExecuteCommand_Response_1_3_serialize_": 0,
+      "respond": 0,
+      "command": 0,
+      "uavcan_file_Path_2_0_serialize_": 0,
+      "uavcan_file_Read_Request_1_1_serialize_": 0,
+      "same_image": 0,
+      "firmware_target_init": 0,
+      "firmware_target_can_init": 0,
+      "firmware_target_failed": 0,
+      "firmware_target_round": 0,
+      "firmware_target_file_round": 0
+    },
+    "firmware_proof.c": {
+      "get32": 0,
+      "put32": 0,
+      "firmware_proof_encode": 0,
+      "firmware_proof_save": 0,
+      "firmware_proof_init": 0,
+      "firmware_proof_needs_round": 32,
+      "firmware_proof_round": 0,
+      "firmware_proof_query": 0
+    }
+  },
+  "all_existing_proof_function_bodies_byte_identical": true,
+  "proof_struct_text_unchanged": true
+}

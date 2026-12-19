@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1446432,
+    "sha256": "103db9477cbd1023c4d5b7595b059bff9f390275568ff9b34a73775ba04d66e3",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1445856,
+    "sha256": "ee4c3bc890f22aff77cc525c37504c4732122c666f5b501a54883b3f5f448f4f",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 56,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "existing_stack_deltas": {
+    "route_completion": 0,
+    "runtime_profile_report": 0,
+    "round_runtime": 0,
+    "led_error": 0,
+    "safety_profile_report": 0,
+    "part_ready": 0,
+    "context_runtime": 0,
+    "round_system": 0,
+    "context_system": 0,
+    "round_can": 0,
+    "context_can": 0,
+    "round_comm": 16,
+    "context_comm": 0,
+    "round_safety": 0,
+    "context_safety": 0,
+    "shutdown_poll": 0,
+    "shutdown_begin": 0,
+    "settings_changed": 0,
+    "topology_fatal": 0,
+    "remote_peer": 0,
+    "contexts_start": 0
+  },
+  "new_helpers": {
+    "comm_timing_mark": 32,
+    "comm_timing_report": 32,
+    "comm_timing_begin": 48
+  },
+  "extra_nested_frame_bound": 64,
+  "off_observer_data_delta_bytes": 0,
+  "off_helper_symbols_absent": true
+}

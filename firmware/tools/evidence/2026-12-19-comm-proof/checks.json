@@ -1,0 +1,96 @@
+{
+  "completed": true,
+  "scope": "Terminal proof maintenance caller guard correctness after measured ON benefit; fresh query/boot/slot/hash contracts and Firmware/Tunnel/Flow; not a CPU simulation; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_firmware_proof",
+        "test_firmware_target",
+        "test_firmware_update",
+        "test_can_tunnel",
+        "test_flow_channel",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.798789249965921
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(firmware_proof|firmware_target|firmware_update|can_tunnel|flow_channel)$"
+      ],
+      "exit": 0,
+      "seconds": 1.6437674579792656
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_firmware_proof",
+        "test_firmware_target",
+        "test_firmware_update",
+        "test_can_tunnel",
+        "test_flow_channel",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.370888000004925
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(firmware_proof|firmware_target|firmware_update|can_tunnel|flow_channel)$"
+      ],
+      "exit": 0,
+      "seconds": 1.964020958985202
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_threads",
+        "test_flow_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.3350930000306107
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_threads|flow_threads)$"
+      ],
+      "exit": 0,
+      "seconds": 17.02998645795742
+    }
+  ]
+}

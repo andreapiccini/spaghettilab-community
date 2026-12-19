@@ -85,9 +85,25 @@ static void test_unverified_active_slot_and_nvs_failure_prevent_record(void)
     TEST_ASSERT_EQUAL(ERR_OK,firmware_proof_init(&proof));TEST_ASSERT_EQUAL(HAL_BUSY,firmware_proof_round(&proof,1));
     writer.slot=0;writer.partition=PARTITION_FW_0;TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,firmware_proof_save(&writer));
 }
+/* Ending maintenance is not proof acceptance. A cached READY proof must
+ * still be rejected by the unchanged fresh boot/slot query. */
+static void test_terminal_work_signal_cannot_bypass_fresh_boot_query(void)
+{
+    record();boot(1);TEST_ASSERT_EQUAL(ERR_OK,firmware_proof_init(&proof));
+    TEST_ASSERT_TRUE(firmware_proof_needs_round(&proof));ErrorCode err;
+    do{err=firmware_proof_round(&proof,1);}while(err==HAL_BUSY);
+    TEST_ASSERT_EQUAL(ERR_OK,err);TEST_ASSERT_FALSE(firmware_proof_needs_round(&proof));
+    TEST_ASSERT_EQUAL(ERR_OK,firmware_proof_query(&proof,&image,output));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_boot_slot(0,0));sim_restart();memset(output,0xcc,sizeof output);
+    TEST_ASSERT_FALSE(firmware_proof_needs_round(&proof));
+    TEST_ASSERT_EQUAL(HAL_BUSY,firmware_proof_query(&proof,&image,output));
+    for(unsigned i=0;i<sizeof output;i++)TEST_ASSERT_EQUAL_HEX8(0xcc,output[i]);
+    /* The original explicit round contract also remains unchanged. */
+    TEST_ASSERT_EQUAL(HAL_BUSY,firmware_proof_round(&proof,1));
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_absent_record_cannot_prove_even_matching_flash);
+    UNITY_BEGIN();RUN_TEST(test_terminal_work_signal_cannot_bypass_fresh_boot_query);RUN_TEST(test_absent_record_cannot_prove_even_matching_flash);
     RUN_TEST(test_selected_but_not_running_and_trial_do_not_prove);RUN_TEST(test_full_readback_waits_for_health_and_is_bounded);
     RUN_TEST(test_rollback_cannot_prove_prefix_of_old_running_image);RUN_TEST(test_running_flash_corruption_fails_full_readback);
     RUN_TEST(test_invalid_torn_and_reserved_records_cannot_prove);RUN_TEST(test_unverified_active_slot_and_nvs_failure_prevent_record);

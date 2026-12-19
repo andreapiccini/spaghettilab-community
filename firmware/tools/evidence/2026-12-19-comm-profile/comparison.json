@@ -1,0 +1,66 @@
+{
+  "scope": "Same-image observer intrinsic cost only; no functional optimization selected; elapsed includes waits/IRQ",
+  "disabled": {
+    "core_busy_percent": [
+      52.68863705561321,
+      37.98950888691729
+    ],
+    "aggregate_percent": 45.33907297126525,
+    "tasks": {
+      "safety": 2.88476093034789,
+      "runtime": 37.987148964391004,
+      "comm": 14.662661583890065,
+      "can_app": 27.543455070098798,
+      "system": 1.4175775961734438,
+      "usb": 0.6063738364304153,
+      "can_hal": 3.4399510215362468,
+      "i2c_internal": 0.7078950304999826,
+      "led": 0.8511433849240757,
+      "esp_timer": 0.5726169221928008,
+      "timer_service": 0.0032329505197986955
+    }
+  },
+  "enabled": {
+    "core_busy_percent": [
+      52.71397564651394,
+      37.96886186015894
+    ],
+    "aggregate_percent": 45.34141875333644,
+    "tasks": {
+      "safety": 2.887570506278289,
+      "runtime": 37.96766404221488,
+      "comm": 14.712025154751032,
+      "can_app": 27.531630704777193,
+      "system": 1.41469603948754,
+      "usb": 0.6063596577626579,
+      "can_hal": 3.4342722086216484,
+      "i2c_internal": 0.6965432372731245,
+      "led": 0.8506255225059223,
+      "esp_timer": 0.5763142462257407,
+      "timer_service": 0.0032329802948160144
+    }
+  },
+  "incremental_observer_cost_pp": [
+    0.025338590900723545,
+    -0.02064702675835406
+  ],
+  "qualified_phase_mean_elapsed_us": {
+    "usb_dispatch": 55.879629629629626,
+    "safety_rows": 49.361111111111114,
+    "program_mode_firmware": 787.891975308642,
+    "can_comm": 755.0370370370371,
+    "topology_status": 427.4938271604938,
+    "settings": 208.32716049382717,
+    "flow_round": 555.8734567901234
+  },
+  "comm_windows": 27,
+  "comm_span_seconds": 57.727253,
+  "comm_samples": 324,
+  "settings_other_info_in_enabled_segment": 0,
+  "image_sha256": "103db9477cbd1023c4d5b7595b059bff9f390275568ff9b34a73775ba04d66e3",
+  "eligible": true,
+  "relative_to_previous_on_reference_pp": [
+    1.8812259508435076,
+    -0.05750166765160003
+  ]
+}
