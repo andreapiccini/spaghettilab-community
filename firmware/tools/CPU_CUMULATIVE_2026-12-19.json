@@ -1,0 +1,111 @@
+{
+  "scope": "Arithmetic of historical physical comparisons; not measured combination of all experiments and not additive independent causal contributions",
+  "initial_observed_core_busy_percent": [
+    82.05625644758008,
+    40.21790188712884
+  ],
+  "retained_trials": [
+    {
+      "name": "Discovery: slot remoti occupati",
+      "source": "2026-12-19-core0-discovery/comparison-summary.json",
+      "delta_pp": [
+        -16.6324987773519,
+        1.5520660362406602
+      ]
+    },
+    {
+      "name": "Clock: mappe dei peer",
+      "source": "2026-12-19-core0-clock/comparison.json",
+      "delta_pp": [
+        -3.234052616550777,
+        -3.6976033208213366
+      ]
+    },
+    {
+      "name": "Segnali: coda vuota e drop pendenti",
+      "source": "2026-12-19-core0-signal/comparison.json",
+      "delta_pp": [
+        -3.347361668117209,
+        -0.7757640323361272
+      ]
+    },
+    {
+      "name": "Richieste pendenti: lock e rivalidazione",
+      "source": "2026-12-19-core0-pending/comparison.json",
+      "delta_pp": [
+        -1.9381466788960893,
+        0.37245070304643946
+      ]
+    },
+    {
+      "name": "RicevitoreRX: nessun nodo configurato",
+      "source": "2026-12-19-core0-rx-compare/comparison.json",
+      "delta_pp": [
+        -4.980651708697678,
+        -1.224750717300033
+      ]
+    }
+  ],
+  "retained_delta_sum_pp": [
+    -30.13271144961365,
+    -3.773601331170397
+  ],
+  "nominal_retained_endpoint_percent": [
+    51.92354499796643,
+    36.44430055595844
+  ],
+  "last_measured_on_core_busy_percent": [
+    51.659650626291146,
+    38.003463580993284
+  ],
+  "measured_minus_nominal_pp": [
+    -0.26389437167528484,
+    1.5591630250348416
+  ],
+  "rejected_independent_trials": [
+    {
+      "name": "Topology idle",
+      "source": "2026-12-19-core0-topology-rejected/comparison.json",
+      "delta_pp": [
+        -0.13229277325784494,
+        0.3106065032128811
+      ]
+    },
+    {
+      "name": "Settings scan",
+      "source": "2026-12-19-core0-settings-rejected/comparison.json",
+      "delta_pp": [
+        0.7953003909778431,
+        0.5791697299592897
+      ]
+    },
+    {
+      "name": "Tunnel 5312B/giro, primo tentativo",
+      "source": "2026-12-19-core0-tunnel-rejected/comparison.json",
+      "delta_pp": [
+        -0.2765250707601652,
+        0.3245489869714788
+      ]
+    },
+    {
+      "name": "Clock peer dirty",
+      "source": "2026-12-19-core0-clock-peer-dirty-rejected/comparison.json",
+      "delta_pp": [
+        -0.9464644181750117,
+        0.31630653562167055
+      ]
+    }
+  ],
+  "nominal_endpoint_including_rejected_trials_percent": [
+    51.36356312675125,
+    37.97493231172376
+  ],
+  "excluded": [
+    "CPU240/compiler/Power10Hz: already in initial reference; no additional per-core causal measurements for Power10Hz",
+    "R1/R2/R3 observers: measurement variants, not functional gains",
+    "early RX-empty and first RX-mask: alternative/duplicate receive optimizations, not independent additions",
+    "pending TUNNEL-R2 retest: no result yet; never count5312bytes as CPU percent"
+  ],
+  "last_off_aggregate_percent": 45.96774193548387,
+  "off_core_percent_not_measured": true
+}
