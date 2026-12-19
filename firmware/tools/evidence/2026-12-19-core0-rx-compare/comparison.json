@@ -1,0 +1,363 @@
+{
+  "scope": "Same-image physical60s+60s reference and optimized RX; causal screen only, not product qualification",
+  "reference": {
+    "boot": 98,
+    "core_busy_percent": [
+      56.640302334988824,
+      39.22821429829332
+    ],
+    "aggregate_percent": 47.93425831664107,
+    "tasks": {
+      "safety": 2.942146037748021,
+      "runtime": 39.22478379128421,
+      "comm": 14.134680971431257,
+      "can_app": 32.51339005947463,
+      "system": 1.3688753858556002,
+      "usb": 0.6038635163026623,
+      "can_hal": 3.0781615192444693,
+      "i2c_internal": 0.5828409233459106,
+      "led": 0.7884345263351156,
+      "esp_timer": 0.6257132498998151,
+      "timer_service": 0.0032000851005681828
+    },
+    "runtime_rounds_per_second": 500.968809939087,
+    "runtime_windows": [
+      {
+        "time_ms": 17471,
+        "rounds": 1024,
+        "elapsed_us": 2044903
+      },
+      {
+        "time_ms": 19515,
+        "rounds": 1024,
+        "elapsed_us": 2044027
+      },
+      {
+        "time_ms": 21558,
+        "rounds": 1024,
+        "elapsed_us": 2043443
+      },
+      {
+        "time_ms": 23600,
+        "rounds": 1024,
+        "elapsed_us": 2041600
+      },
+      {
+        "time_ms": 25646,
+        "rounds": 1024,
+        "elapsed_us": 2045926
+      },
+      {
+        "time_ms": 27690,
+        "rounds": 1024,
+        "elapsed_us": 2044363
+      },
+      {
+        "time_ms": 29736,
+        "rounds": 1024,
+        "elapsed_us": 2045663
+      },
+      {
+        "time_ms": 31780,
+        "rounds": 1024,
+        "elapsed_us": 2044077
+      },
+      {
+        "time_ms": 33823,
+        "rounds": 1024,
+        "elapsed_us": 2042901
+      },
+      {
+        "time_ms": 35869,
+        "rounds": 1024,
+        "elapsed_us": 2046132
+      },
+      {
+        "time_ms": 37912,
+        "rounds": 1024,
+        "elapsed_us": 2043267
+      },
+      {
+        "time_ms": 39955,
+        "rounds": 1024,
+        "elapsed_us": 2043090
+      },
+      {
+        "time_ms": 41998,
+        "rounds": 1024,
+        "elapsed_us": 2042960
+      },
+      {
+        "time_ms": 44042,
+        "rounds": 1024,
+        "elapsed_us": 2043525
+      },
+      {
+        "time_ms": 46088,
+        "rounds": 1024,
+        "elapsed_us": 2046239
+      },
+      {
+        "time_ms": 48132,
+        "rounds": 1024,
+        "elapsed_us": 2043786
+      },
+      {
+        "time_ms": 50177,
+        "rounds": 1024,
+        "elapsed_us": 2045390
+      },
+      {
+        "time_ms": 52220,
+        "rounds": 1024,
+        "elapsed_us": 2042691
+      },
+      {
+        "time_ms": 54265,
+        "rounds": 1024,
+        "elapsed_us": 2045341
+      },
+      {
+        "time_ms": 56308,
+        "rounds": 1024,
+        "elapsed_us": 2042769
+      },
+      {
+        "time_ms": 58349,
+        "rounds": 1024,
+        "elapsed_us": 2041151
+      },
+      {
+        "time_ms": 60395,
+        "rounds": 1024,
+        "elapsed_us": 2045682
+      },
+      {
+        "time_ms": 62438,
+        "rounds": 1024,
+        "elapsed_us": 2043514
+      },
+      {
+        "time_ms": 64482,
+        "rounds": 1024,
+        "elapsed_us": 2043527
+      },
+      {
+        "time_ms": 66526,
+        "rounds": 1024,
+        "elapsed_us": 2043935
+      },
+      {
+        "time_ms": 68573,
+        "rounds": 1024,
+        "elapsed_us": 2047509
+      },
+      {
+        "time_ms": 70617,
+        "rounds": 1024,
+        "elapsed_us": 2043804
+      },
+      {
+        "time_ms": 72659,
+        "rounds": 1024,
+        "elapsed_us": 2041889
+      }
+    ],
+    "runtime_cpu_us_per_iteration_estimate": 782.9785610017033,
+    "phase_elapsed_us": {
+      "clock": 109.28809523809524,
+      "receive": 103.90714285714286,
+      "signals": 27.038095238095238,
+      "identity": 21.13809523809524,
+      "pending": 8.14047619047619,
+      "tx": 38.67619047619048
+    },
+    "duration_seconds": 60.03682199999457
+  },
+  "optimized": {
+    "boot": 98,
+    "core_busy_percent": [
+      51.659650626291146,
+      38.003463580993284
+    ],
+    "aggregate_percent": 44.83155710364221,
+    "tasks": {
+      "safety": 2.895478669766311,
+      "runtime": 38.002120310685086,
+      "comm": 13.906000937237554,
+      "can_app": 27.86334041904617,
+      "system": 1.350283329991783,
+      "usb": 0.5967500279177684,
+      "can_hal": 3.049531566692318,
+      "i2c_internal": 0.5765245722687069,
+      "led": 0.7918178656813957,
+      "esp_timer": 0.6271500344489933,
+      "timer_service": 0.003206330084890172
+    },
+    "runtime_rounds_per_second": 502.7152906249134,
+    "runtime_windows": [
+      {
+        "time_ms": 89128,
+        "rounds": 1024,
+        "elapsed_us": 2032416
+      },
+      {
+        "time_ms": 91162,
+        "rounds": 1024,
+        "elapsed_us": 2033610
+      },
+      {
+        "time_ms": 93205,
+        "rounds": 1024,
+        "elapsed_us": 2043069
+      },
+      {
+        "time_ms": 95243,
+        "rounds": 1024,
+        "elapsed_us": 2037903
+      },
+      {
+        "time_ms": 97273,
+        "rounds": 1024,
+        "elapsed_us": 2030007
+      },
+      {
+        "time_ms": 99310,
+        "rounds": 1024,
+        "elapsed_us": 2037060
+      },
+      {
+        "time_ms": 101352,
+        "rounds": 1024,
+        "elapsed_us": 2041967
+      },
+      {
+        "time_ms": 103393,
+        "rounds": 1024,
+        "elapsed_us": 2041042
+      },
+      {
+        "time_ms": 105426,
+        "rounds": 1024,
+        "elapsed_us": 2032916
+      },
+      {
+        "time_ms": 107460,
+        "rounds": 1024,
+        "elapsed_us": 2034119
+      },
+      {
+        "time_ms": 109496,
+        "rounds": 1024,
+        "elapsed_us": 2035891
+      },
+      {
+        "time_ms": 111533,
+        "rounds": 1024,
+        "elapsed_us": 2036995
+      },
+      {
+        "time_ms": 113568,
+        "rounds": 1024,
+        "elapsed_us": 2035536
+      },
+      {
+        "time_ms": 115610,
+        "rounds": 1024,
+        "elapsed_us": 2042066
+      },
+      {
+        "time_ms": 117650,
+        "rounds": 1024,
+        "elapsed_us": 2039460
+      },
+      {
+        "time_ms": 119692,
+        "rounds": 1024,
+        "elapsed_us": 2042369
+      },
+      {
+        "time_ms": 121731,
+        "rounds": 1024,
+        "elapsed_us": 2038582
+      },
+      {
+        "time_ms": 123770,
+        "rounds": 1024,
+        "elapsed_us": 2039021
+      },
+      {
+        "time_ms": 125816,
+        "rounds": 1024,
+        "elapsed_us": 2045996
+      },
+      {
+        "time_ms": 127855,
+        "rounds": 1024,
+        "elapsed_us": 2038996
+      },
+      {
+        "time_ms": 129896,
+        "rounds": 1024,
+        "elapsed_us": 2041320
+      },
+      {
+        "time_ms": 131927,
+        "rounds": 1024,
+        "elapsed_us": 2030899
+      },
+      {
+        "time_ms": 133957,
+        "rounds": 1024,
+        "elapsed_us": 2030204
+      },
+      {
+        "time_ms": 135996,
+        "rounds": 1024,
+        "elapsed_us": 2038569
+      },
+      {
+        "time_ms": 138024,
+        "rounds": 1024,
+        "elapsed_us": 2028022
+      },
+      {
+        "time_ms": 140055,
+        "rounds": 1024,
+        "elapsed_us": 2030970
+      },
+      {
+        "time_ms": 142091,
+        "rounds": 1024,
+        "elapsed_us": 2036007
+      },
+      {
+        "time_ms": 144126,
+        "rounds": 1024,
+        "elapsed_us": 2035001
+      },
+      {
+        "time_ms": 146167,
+        "rounds": 1024,
+        "elapsed_us": 2041196
+      }
+    ],
+    "runtime_cpu_us_per_iteration_estimate": 755.9372276790219,
+    "phase_elapsed_us": {
+      "clock": 98.3404761904762,
+      "receive": 49.58095238095238,
+      "signals": 29.747619047619047,
+      "identity": 22.985714285714284,
+      "pending": 7.652380952380953,
+      "tx": 26.954761904761906
+    },
+    "duration_seconds": 60.05313404102344
+  },
+  "core0_gain_pp": 4.980651708697678,
+  "core1_increase_pp": -1.224750717300033,
+  "aggregate_gain_pp": 3.102701212998859,
+  "runtime_iteration_rate_change_percent": 0.3486206428777061,
+  "runtime_cpu_per_iteration_change_percent": -3.453649265707359,
+  "promising_for_default_off_test": true,
+  "functional_candidate_selected": false
+}

@@ -15,3 +15,7 @@ L’utente interviene chiedendo perché Core0 eCore1 varino in verso opposto. È
 ## Chiarimento immediato dell’utente: delega ancora valida
 
 L’utente precisa «nono devo ancora uscire delega automatica ancora valida». La nota precedente di cessazione era una nostra interpretazione e viene superata da questa istruzione: la delega CPU/RAM continua; semplici domande e aggiornamenti durante il lavoro non equivalgono a una richiesta di arresto. Fermare l’approvazione automatica soltanto quando l’utente comunica esplicitamente di interrompere/rientrare nella verifica condivisa. Tutti gli altri limiti, filtro fisico e ripristino restano invariati.
+
+## StudioRX successivo: distinguere filtro storico e nuova domanda
+
+Il tentativoaf95ad2 resta fallito secondo il suo filtroCore1+1 eR3 è ripristinata. Nella stessa delega ancora esplicitamente valida, prima del codice viene registrato AUTO_CORE0_RX_COMPARE_2026-12-19: confronto stesso binario/boot e contatoregiriRuntime, con criterio consumo totale/Core0 eCore1<=50%. Non modifica retroattivamente il filtro del vecchio tentativo. Risultato56,6403→51,6597%Core0 e39,2282→38,0035%Core1, giriRuntime quasi invariati: si prosegue col consolidamento fisico defaultOFF nel piano AUTO_CORE0_RX_DEFAULT_OFF_2026-12-19. Nessuna selezione definitiva finché provaOFF e regressioni pertinenti non terminano.

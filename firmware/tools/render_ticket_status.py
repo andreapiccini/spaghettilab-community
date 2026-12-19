@@ -95,6 +95,7 @@ def render(audit):
     }
     lines = [
         '# Stato corrente dei ticket', '',
+        *(line for note in audit.get('status_updates', []) for line in (note, '')),
         'Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.',
         'Le specifiche e gli hash originali sono conservati nello snapshot del manuale;',
         'le annotazioni successive nel Vault non ne sostituiscono il testo.', '',

@@ -1,0 +1,81 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1444064,
+    "sha256": "3f7d46f9991a7f78d1d852bd58d2c4cf092f17f0438c41672539c1f97656dcd2",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1445744,
+    "sha256": "0d0795fda2de80148d48da05d39368c5f7d5337cd236f819bd58db0a773a937c",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 24,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "stack_deltas": {
+    "clock_sweep_locked": 0,
+    "next_token": 0,
+    "configured": 0,
+    "count_drop": 0,
+    "refresh_locked": 0,
+    "bind_source": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU16": 0,
+    "spaghetti_Event_1_0_deserialize_": 0,
+    "nunavutGetU32": 0,
+    "spaghetti_Value_1_0_deserialize_": 0,
+    "arrived": 0,
+    "can_receive_init": 0,
+    "can_bridge_bind_source": 0,
+    "can_bridge_unbind_source": 0,
+    "can_receive_clock_domain": 0,
+    "can_bridge_listen": 0,
+    "can_bridge_forget_all": 0
+  },
+  "receive_round_stack": {
+    "before": 928,
+    "comparison": {
+      "clock_sweep_locked": 32,
+      "next_token": 32,
+      "configured": 32,
+      "count_drop": 32,
+      "refresh_locked": 80,
+      "bind_source": 48,
+      "nunavutCopyBits": 32,
+      "nunavutGetU16": 48,
+      "spaghetti_Event_1_0_deserialize_": 32,
+      "nunavutGetU32": 48,
+      "spaghetti_Value_1_0_deserialize_": 32,
+      "arrived": 160,
+      "receive_round_optimized": 928,
+      "receive_round_reference": 928,
+      "can_receive_init": 32,
+      "can_bridge_bind_source": 64,
+      "can_bridge_unbind_source": 48,
+      "can_receive_clock_domain": 80,
+      "can_bridge_listen": 144,
+      "can_bridge_forget_all": 64,
+      "can_receive_round": 48
+    }
+  },
+  "layout": {
+    "baseline": {
+      "receiver_state": 9728,
+      "source_descriptor": 16
+    },
+    "candidate": {
+      "receiver_state": 9728,
+      "source_descriptor": 16
+    }
+  }
+}

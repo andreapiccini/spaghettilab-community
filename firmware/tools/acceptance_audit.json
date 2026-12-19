@@ -2453,6 +2453,12 @@
           ],
           "result": "not_met_on_available_board"
         }
+      },
+      "rx_cpu_followup_2026_12_19": {
+        "report": "tools/CORE0_RX_BOARD_2026-12-19.md",
+        "source_commit": "481261f",
+        "scope": "RX empty-node optimization and physical CPU screen; original acceptance rows unchanged and full ticket not proven",
+        "original_rows_changed": false
       }
     },
     {
@@ -14741,6 +14747,12 @@
           "Shared quota announcements are advisory under simultaneous requests; physical independent current safety remains necessary",
           "Common definition-of-done gates remain unproven"
         ]
+      },
+      "rx_cpu_followup_2026_12_19": {
+        "report": "tools/CORE0_RX_BOARD_2026-12-19.md",
+        "source_commit": "481261f",
+        "scope": "RX empty-node optimization and physical CPU screen; original acceptance rows unchanged and full ticket not proven",
+        "original_rows_changed": false
       }
     },
     {
@@ -20155,5 +20167,39 @@
     "restoration_final_state_verified": true,
     "strict_ota_gate_passed": false,
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
+  },
+  "status_updates": [
+    "RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).",
+    "SondaCAN R3 qualificata nel confronto stessaimmagine/boot93: attiva−ferma−0,0511/−0,0031punti,48B ON/0B OFF e tabellalog originale ripristinata. Tempi trascorsi, non CPU pura. [Rapporto](../../tools/CORE0_PHASE_BOARD_2026-12-19.md). Nuovo riferimento diagnosticoattivo55,8984/38,1264%; nessuna ottimizzazione funzionale o criterio originale chiuso.",
+    "SondaCAN R2 respinta: Core0 −2,09punti, Core1 +1,36 oltre il filtro;0aa ripristinato. [Rapporto](../../tools/CORE0_PHASE_R2_REJECTED_2026-12-19.md). R3 pianificata: confronto intrinseco nello stesso binario, senza qualificare retroattivamenteR1/R2. Nessun criterio originale chiuso.",
+    "SondaCAN R1 respinta per costoCore1 +2,73punti; dati completi ma osservatore non qualificato. Riferimento0aa ripristinato, controprova60s 56,83/37,67%. [Rapporto](../../tools/CORE0_PHASE_R1_REJECTED_2026-12-19.md). R2 ridotta pianificata; nessun criterio originale chiuso.",
+    "TUNNEL-COPY scartato: −0,28puntiCore0 e+0,32Core1, filtro non superato; riferimentoON0aa08206 ripristinato. [Rapporto](../../tools/CORE0_TUNNEL_REJECTED_2026-12-19.md). Prossimo passo: diagnostica campionata interna, nessun criterio originale chiuso.",
+    "SETTINGS-SCAN scartato: Core0 57,58% eCore1 38,07%. RiferimentoON0aa08206 ripristinato e controprova60s 56,75/37,59%. Nessuna impostazione modificata dalla prova funzionale, non eseguita perché manca beneficio. [Rapporto](../../tools/CORE0_SETTINGS_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.",
+    "TOPOLOGY-IDLE scartato: −0,13puntiCore0 e+0,31Core1, filtro non superato; riferimentoON0aa08206 ripristinato. [Rapporto](../../tools/CORE0_TOPOLOGY_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.",
+    "RX vuoto scartato: miglioramentoCore0 maCore1 oltre filtro; riferimentoON0aa08206 ripristinato e controprova60s 56,78/37,49%. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_REJECTED_2026-12-19.md).",
+    "Aggiornamento19dicembre2026: quarto esperimentoCore0, sourced02116b. Scansione delle richieste con callback fuori lock e rivalidazione perindice: Core0 58,84→56,90%, Core1 37,30→37,67%; statica0B e frame96B invariato. Screening60s e74casi normali/74sanitizzati più can_threads passati, compresa cancellazione/riuso rientrante. DiagnosticoON0aa08206, confermaOTA osservata, readback finale rinviato. Delega temporanea CPU/RAM fino al rientro dell’utente; nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_PENDING_BOARD_2026-12-19.md).",
+    "Aggiornamento19dicembre2026: terzo esperimento approvatoCore0, source72c0e9b. Screening60s: Core0 62,19→58,84%, Core1 38,07→37,30%; statica e stack invariati.73casi normali/73sanitizzati e can_threads sanitizzato passati. Installato diagnosticoON3f28a774; confermaOTA osservata, readback finale e costo pieno carico rinviati. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_SIGNAL_BOARD_2026-12-19.md).",
+    "\nAggiornamento19dicembre2026: secondo esperimento approvatoCore0, sourcef7a2bab. Screening60s: Core0 65,48→62,19%, Core1 41,83→38,07%; RAMstatica invariata, stack+16B.57casi clock normali e57sanitizzati passati. DiagnosticoON9db31c9a nel banco, confermaOTA osservata e readback finale rinviato. Nessun criterio originale chiuso; obiettivo operativo50%, requisitoCPU<5%, rete/clock fisico e consolidamento restano aperti. [Rapporto](../../tools/CORE0_CLOCK_BOARD_2026-12-19.md).",
+    "\nAggiornamento19dicembre2026: primo esperimentoCore0 approvato misurato suB,82,06→65,42%; Core1 40,22→41,77%, RAMstatica invariata. CandidatoOFF164bb209 esatto/SDK VALID e60s finali stabili;71casi unitari/2concorrenti sanitizzati passati. Nessun criterio originale chiuso: CPU<5%, rete multi-scheda, nuovaCI e consolidamento restano aperti. Da ora prove rapide60s, riferimento riusato e consolidamento lungo separato. [Rapporto](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md)."
+  ],
+  "rx_cpu_followup_2026_12_19": {
+    "status_note": "RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).",
+    "report": "tools/CORE0_RX_BOARD_2026-12-19.md",
+    "source_commit": "481261f",
+    "image_off_sha256": "3c601cb1612a48b77edf18e953649b01d5bd3a5c08d1f51f1cb4548a0c9f175d",
+    "same_image_on_core_busy_reference": [
+      56.640302334988824,
+      39.22821429829332
+    ],
+    "same_image_on_core_busy_optimized": [
+      51.659650626291146,
+      38.003463580993284
+    ],
+    "aggregate_off_reference": 49.25806451612903,
+    "aggregate_off_optimized": 45.96774193548387,
+    "static_delta_bytes": 0,
+    "physical_full_qualification": false,
+    "original_rows_changed": false,
+    "full_ticket_complete": false
   }
 }

@@ -1,0 +1,44 @@
+{
+  "scope": "Physical60s each with all temporary observers CPU/CAN/RX_COMPARE OFF; aggregate existing quantized health signal, no inferred per-core OFF values",
+  "reference": {
+    "aggregate_cpu": {
+      "mean": 49.25806451612903,
+      "min": 49.0,
+      "max": 50.0,
+      "median": 49.0,
+      "p95": 50.0,
+      "samples": 31
+    },
+    "boot_count": 100,
+    "duration_seconds": 60.0441308330046,
+    "image": {
+      "bytes": 1440320,
+      "sha256": "df57fe633018c88871687797fa8a1f4d4d37360576c09466e6666a8d57de599a",
+      "flow_version": "1.0.0"
+    }
+  },
+  "candidate": {
+    "aggregate_cpu": {
+      "mean": 45.96774193548387,
+      "min": 45.0,
+      "max": 47.0,
+      "median": 46.0,
+      "p95": 46.0,
+      "samples": 31
+    },
+    "boot_count": 102,
+    "duration_seconds": 60.03725166700315,
+    "image": {
+      "bytes": 1440448,
+      "sha256": "3c601cb1612a48b77edf18e953649b01d5bd3a5c08d1f51f1cb4548a0c9f175d",
+      "flow_version": "1.0.0"
+    }
+  },
+  "aggregate_gain_pp": 3.29032258064516,
+  "distribution_not_worse": true,
+  "repeat_required": false,
+  "eligible": true,
+  "targeted_correctness_passed": true,
+  "exact_sdk_readback_deferred": true,
+  "all_functions_qualified": false
+}

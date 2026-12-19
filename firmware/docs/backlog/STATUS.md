@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).
+
 SondaCAN R3 qualificata nel confronto stessaimmagine/boot93: attiva−ferma−0,0511/−0,0031punti,48B ON/0B OFF e tabellalog originale ripristinata. Tempi trascorsi, non CPU pura. [Rapporto](../../tools/CORE0_PHASE_BOARD_2026-12-19.md). Nuovo riferimento diagnosticoattivo55,8984/38,1264%; nessuna ottimizzazione funzionale o criterio originale chiuso.
 
 SondaCAN R2 respinta: Core0 −2,09punti, Core1 +1,36 oltre il filtro;0aa ripristinato. [Rapporto](../../tools/CORE0_PHASE_R2_REJECTED_2026-12-19.md). R3 pianificata: confronto intrinseco nello stesso binario, senza qualificare retroattivamenteR1/R2. Nessun criterio originale chiuso.
@@ -23,7 +25,6 @@ Aggiornamento19dicembre2026: secondo esperimento approvatoCore0, sourcef7a2bab. 
 
 
 Aggiornamento19dicembre2026: primo esperimentoCore0 approvato misurato suB,82,06→65,42%; Core1 40,22→41,77%, RAMstatica invariata. CandidatoOFF164bb209 esatto/SDK VALID e60s finali stabili;71casi unitari/2concorrenti sanitizzati passati. Nessun criterio originale chiuso: CPU<5%, rete multi-scheda, nuovaCI e consolidamento restano aperti. Da ora prove rapide60s, riferimento riusato e consolidamento lungo separato. [Rapporto](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md).
-
 
 Generato da `tools/acceptance_audit.json` con `tools/render_ticket_status.py`.
 Le specifiche e gli hash originali sono conservati nello snapshot del manuale;

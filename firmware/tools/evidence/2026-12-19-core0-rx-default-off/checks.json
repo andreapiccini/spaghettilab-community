@@ -1,0 +1,108 @@
+{
+  "completed": true,
+  "scope": "Optimized production RX path now compiled with diagnostic flags OFF; focused CAN receive generation/lease correctness after same-image physical benefit; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_can_clock_network",
+        "test_can_bridge",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.13346674997592345
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_clock_network|can_bridge)$"
+      ],
+      "exit": 0,
+      "seconds": 0.7762225829646923
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_can_clock_network",
+        "test_can_bridge",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.2628031659987755
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_clock_network|can_bridge)$"
+      ],
+      "exit": 0,
+      "seconds": 0.7947523330221884
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.24794329202268273
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^can_threads$"
+      ],
+      "exit": 0,
+      "seconds": 16.72746579203522
+    }
+  ],
+  "source_commit": "481261f",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "unit_results": {
+    "normal": [
+      "35 Tests 0 Failures 0 Ignored",
+      "40 Tests 0 Failures 0 Ignored"
+    ],
+    "normal_new_reentrancy_passed": true,
+    "normal_diagnostic_flags_off": true,
+    "sanitized": [
+      "35 Tests 0 Failures 0 Ignored",
+      "40 Tests 0 Failures 0 Ignored"
+    ],
+    "sanitized_new_reentrancy_passed": true,
+    "sanitized_diagnostic_flags_off": true,
+    "native_sanitized": [],
+    "native_sanitized_diagnostic_flags_off": true,
+    "native_sanitized_scope": "can_threads concurrency integration; new reentrancy case belongs to normal/sanitized can_bridge suites"
+  }
+}
