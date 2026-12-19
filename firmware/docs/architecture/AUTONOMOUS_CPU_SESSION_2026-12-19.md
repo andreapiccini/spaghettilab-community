@@ -7,3 +7,11 @@ Registrare prima di ogni tentativo perimetro/impatti/rischi e controlli. Una sol
 Preservare funzioni, capacità, scadenze/protezioni e interfacce. Preferire eliminazione di lavoro ripetuto e algoritmi equivalenti; niente rimozione di servizi, riduzione di prestazioni o CPU spostata semplicemente sull’altro core. Nessuna modifica elettrica, eFuse/chiavi/erase o release autorizzata da questa delega. La diagnostica può restareON nella sessione e vaOFF alla fine. Snapshot/readback completi al checkpoint, non a ogni tentativo; guardieOTA esistenti sempre attive. Nessun flash alla cieca dopo timeout.
 
 Riferimento all’inizio della sessione: B/UID30962499065124, ON3f28a774, runtime72c0e9b, Core0 58,8423% eCore1 37,2966%, boot_count68 stabile. Seguire sempre l’ultimo stato di RESUME: questi valori iniziali non identificano il firmware attivo dopo altri tentativi.
+
+## Rientro dell’utente e fine della delega automatica
+
+L’utente interviene chiedendo perché Core0 eCore1 varino in verso opposto. È stato comunicato che termina la delega automatica: nessun nuovo esperimento oltre quello già preparato. La varianteTOPOLOGY-IDLE source071a019 era già implementata e in compilazione prima del messaggio; si completa il suo confronto fisico e la selezione/ripristino con gli stessi criteri. Dopo questo checkpoint tornare alla verifica insieme e attendere decisione sulle nuove proposte. Nessuna dipendenza automatica fra le percentuali dei core; cache/memoria/concorrenza sono ipotesi, non cause isolate.
+
+## Chiarimento immediato dell’utente: delega ancora valida
+
+L’utente precisa «nono devo ancora uscire delega automatica ancora valida». La nota precedente di cessazione era una nostra interpretazione e viene superata da questa istruzione: la delega CPU/RAM continua; semplici domande e aggiornamenti durante il lavoro non equivalgono a una richiesta di arresto. Fermare l’approvazione automatica soltanto quando l’utente comunica esplicitamente di interrompere/rientrare nella verifica condivisa. Tutti gli altri limiti, filtro fisico e ripristino restano invariati.

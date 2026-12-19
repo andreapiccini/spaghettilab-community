@@ -1,0 +1,7 @@
+# Topologia senza condivisioni: variante scartata —19 dicembre2026
+
+Source071a019, pianoAUTO_CORE0_TOPOLOGY_IDLE. Controllo anticipato active/shared_count prima delle generazioniBus/discovery. Statica0B e frame64B invariato; SDKconfig byte-identico, immagine eISR superati.
+
+Screening fisico60,034s suB/UID30962499065124, USB sola, EMPTY/Idle/nopeer, CPU240MHz eCPUobserverON/CANOFF. Core0 56,7812→56,6489% (0,1323punti), Core1 37,4942→37,8048%. Miglioramento non significativo rispetto al filtro1punto; somma dei due core anche leggermente peggiore. Non mantenuta. Nessuna issue/errorePower nel segmento, boot_count76→76, archivio invariato e righe isolate. Non abbiamo una misura delle chiamate effettivamente saltate: non attribuire il risultato a una causa specifica o confondere EMPTY con l’assenza dimostrata di qualsiasi topologia salvata.
+
+CandidateONa2a4a162b31d2262f28134d4264c386c32807d37c7cf84406624e29309f18c1e,1443376B; al termine ripristinato il riferimentoON0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e tramiteOTA protetta, conferma di avvio osservata, EMPTY/Idle/righe isolate. Nessun nuovo readbackSDK o slot/seq attestato. Revert del solo apply.c; nessun controllo host aggiunto della variante non scelta e nessuna qualifica funzionale integrale. [Evidenze](evidence/2026-12-19-core0-topology-rejected/comparison.json), [ripristino](evidence/2026-12-19-core0-topology-rejected/bench-state.json). DiagnosticaON durante la sessione,OFF alla fine.

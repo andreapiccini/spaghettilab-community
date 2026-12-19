@@ -98,13 +98,9 @@ ErrorCode topology_discovery_topics_ready(void)
 void topology_apply_can_round(void)
 {
  if(!topology.lock||!can_ready())return;
- /* No bindings can be resolved without shared topics. Inspect the active
-  * plan under its lock; a later install changes revision for the next round. */
- hal_lock(topology.lock);uint32_t revision=topology.revision;
- uint8_t shared=topology.active&&topology.active->shared_count;hal_unlock(topology.lock);
- if(!shared)return;
  uint32_t epoch,sharing;internal_bus_sharing_generation(&epoch,&sharing);(void)sharing;
  hal_lock(discovery.lock);uint32_t generation=discovery.generation;hal_unlock(discovery.lock);
+ hal_lock(topology.lock);uint32_t revision=topology.revision;hal_unlock(topology.lock);
  uint64_t now=hal_time_us();
  if(epoch==topology.can_epoch&&generation==topology.can_discovery&&revision==topology.can_revision&&now<topology.can_next)return;
  topology.can_epoch=epoch;topology.can_discovery=generation;topology.can_revision=revision;topology.can_next=now+100000;

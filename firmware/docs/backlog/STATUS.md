@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+TOPOLOGY-IDLE scartato: −0,13puntiCore0 e+0,31Core1, filtro non superato; riferimentoON0aa08206 ripristinato. [Rapporto](../../tools/CORE0_TOPOLOGY_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
+
 RX vuoto scartato: miglioramentoCore0 maCore1 oltre filtro; riferimentoON0aa08206 ripristinato e controprova60s 56,78/37,49%. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_REJECTED_2026-12-19.md).
 
 Aggiornamento19dicembre2026: quarto esperimentoCore0, sourced02116b. Scansione delle richieste con callback fuori lock e rivalidazione perindice: Core0 58,84→56,90%, Core1 37,30→37,67%; statica0B e frame96B invariato. Screening60s e74casi normali/74sanitizzati più can_threads passati, compresa cancellazione/riuso rientrante. DiagnosticoON0aa08206, confermaOTA osservata, readback finale rinviato. Delega temporanea CPU/RAM fino al rientro dell’utente; nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_PENDING_BOARD_2026-12-19.md).

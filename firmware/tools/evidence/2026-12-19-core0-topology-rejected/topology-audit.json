@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443344,
+    "sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443376,
+    "sha256": "a2a4a162b31d2262f28134d4264c386c32807d37c7cf84406624e29309f18c1e",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "can_ready": 0,
+    "local_index": 0,
+    "same_ticket": 0,
+    "resolve": 0,
+    "install_plan": 0,
+    "rollback": 0,
+    "install": 0,
+    "snapshot_initial_registry": 0,
+    "publish": 0,
+    "decide": 0,
+    "topology_discovery_version": 0,
+    "topology_discovery_has_saved": 0,
+    "topology_discovery_bind_lifecycle": 0,
+    "topology_discovery_topics_ready": 0,
+    "topology_apply_can_round": 0,
+    "topology_apply_stage": 0,
+    "topology_apply_discard": 0,
+    "topology_apply_submit": 0,
+    "topology_discovery_apply": 0,
+    "receive": 0,
+    "topology_discovery_apply_result": 0,
+    "topology_apply_comm_round": 0,
+    "topology_apply_init": 0,
+    "topology_discovery_load_saved": 0,
+    "topology_discovery_expected": 0
+  },
+  "apply_round_stack": {
+    "before": 64,
+    "after": 64
+  },
+  "sdk_config_byte_identical": true
+}
