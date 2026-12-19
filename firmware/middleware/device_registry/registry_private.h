@@ -28,7 +28,9 @@ void registry_state_event(const DeviceEntry *entry);
 ErrorCode registry_enqueue_retry_locked(unsigned index);
 void registry_remove_retries_locked(unsigned index);
 
-void registry_reachability_round(void);
+uint8_t registry_reachability_round(uint8_t permit_idle);
+uint8_t registry_idle_locked(void);
+uint8_t registry_remote_idle_locked(void);
 
 ErrorCode registry_target_locked(uint16_t id,uint16_t command,DeviceEntry **entry);
 void registry_complete_locked(DeviceRequest *request,int32_t result,ErrorCode status);

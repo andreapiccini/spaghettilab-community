@@ -5,6 +5,10 @@
 #include "registry_private.h"
 #include "decisions.h"
 #include "error_codes.h"
+#if defined(SBB_DIAG_REGISTRY_IDLE_COMPARE) && SBB_DIAG_REGISTRY_IDLE_COMPARE
+#include "diagnostics.h"
+#include "system_tables.h"
+#endif
 static uint16_t u16(const uint8_t *p) {return (uint16_t)(p[0]|((uint16_t)p[1]<<8));}
 static uint8_t used(uint16_t t) {return (registry.token_bits[t>>3]>>(t&7))&1;}
 static void reserve(uint16_t t) {registry.token_bits[t>>3]|=(uint8_t)(1u<<(t&7));}
@@ -243,10 +247,44 @@ ErrorCode device_registry_quiescent(void)
     if(!registry.lock)return ERR_OK; /* standalone scheduler may have no registry */
     hal_lock(registry.lock);uint8_t quiet=registry_quiet_locked();hal_unlock(registry.lock);return quiet?ERR_OK:HAL_BUSY;
 }
+/* No state is discarded: posted results and replay records remain available. */
+uint8_t registry_idle_locked(void)
+{
+    if(registry.count||registry.wake_pending)return 0;
+    for(unsigned i=0;i<32;i++)if(registry.requests[i].state==REQUEST_READY)return 0;
+    return registry_remote_idle_locked();
+}
+#if defined(SBB_DIAG_REGISTRY_IDLE_COMPARE) && SBB_DIAG_REGISTRY_IDLE_COMPARE
+static struct {uint64_t last;uint32_t rounds,hits;uint8_t enabled;} registry_compare;
+_Static_assert(sizeof registry_compare<=32,"bounded bench-only registry selector");
+static uint8_t registry_idle_begin(void)
+{
+    if((registry_compare.rounds++&63u)==0) {
+        LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_INTERNAL_BUS,&level)==ERR_OK&&level>=LOG_INFO;
+        if(enabled!=registry_compare.enabled){registry_compare.enabled=enabled;registry_compare.last=0;registry_compare.hits=0;}
+        uint64_t now=hal_time_us();
+        if(!registry_compare.last)registry_compare.last=now;
+        else if(now-registry_compare.last>=2000000u) {
+            diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_REGISTRY_IDLE_PATH,enabled,(int32_t)registry_compare.hits);
+            registry_compare.last=now;registry_compare.hits=0;
+        }
+    }
+    return registry_compare.enabled;
+}
+#endif
 ErrorCode device_registry_round(void)
 {
     if(!registry.lock)return SYS_INVALID_VALUE;
-    registry_reachability_round();
+    uint8_t permit_idle=1;
+#if defined(SBB_DIAG_REGISTRY_IDLE_COMPARE) && SBB_DIAG_REGISTRY_IDLE_COMPARE
+    permit_idle=registry_idle_begin();
+#endif
+    if(registry_reachability_round(permit_idle)) {
+#if defined(SBB_DIAG_REGISTRY_IDLE_COMPARE) && SBB_DIAG_REGISTRY_IDLE_COMPARE
+        if(registry_compare.hits<INT32_MAX)++registry_compare.hits;
+#endif
+        return ERR_OK;
+    }
     registry_health_round();
     registry_remote_round();
     hal_lock(registry.lock);uint8_t first=registry.post_cursor;
