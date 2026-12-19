@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443344,
+    "sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443360,
+    "sha256": "24c7f5ca01ab921786275018e120ac2df24e7295a13b2e22681b19ba30cd93bf",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "find": 0,
+    "get32": 0,
+    "put32": 0,
+    "text_valid": 0,
+    "permitted": 0,
+    "defaults": 0,
+    "settings_generation": 0,
+    "settings_validate": 0,
+    "settings_init": 0,
+    "settings_read": 0,
+    "settings_authorize": 0,
+    "settings_write": 0,
+    "settings_comm_round": 0,
+    "settings_factory_reset": 0,
+    "settings_read_state": 0
+  },
+  "settings_round_stack": {
+    "before": 48,
+    "after": 48
+  },
+  "sdk_config_byte_identical": true
+}

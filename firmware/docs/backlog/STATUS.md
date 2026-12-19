@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+SETTINGS-SCAN scartato: Core0 57,58% eCore1 38,07%. RiferimentoON0aa08206 ripristinato e controprova60s 56,75/37,59%. Nessuna impostazione modificata dalla prova funzionale, non eseguita perché manca beneficio. [Rapporto](../../tools/CORE0_SETTINGS_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
+
 TOPOLOGY-IDLE scartato: −0,13puntiCore0 e+0,31Core1, filtro non superato; riferimentoON0aa08206 ripristinato. [Rapporto](../../tools/CORE0_TOPOLOGY_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.
 
 RX vuoto scartato: miglioramentoCore0 maCore1 oltre filtro; riferimentoON0aa08206 ripristinato e controprova60s 56,78/37,49%. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_REJECTED_2026-12-19.md).
