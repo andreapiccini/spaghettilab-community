@@ -1,0 +1,9 @@
+# Ricezione CAN vuota: variante scartata —19 dicembre2026
+
+Source0ddf1fc, pianoAUTO_CORE0_RX_EMPTY. La variante salta copia32sorgenti e lease senza lavoro, dopo expiry/epoch cleanup e soltanto se nessun bound/drop/mapping_changed. Statica0B e frame928B invariato; SDKconfig byte-identico e controlli immagine/ISR superati.
+
+Screening fisico60,039s suB/UID30962499065124, USB sola, EMPTY/Idle/nopeer, CPU240MHz eCPUobserverON/CANOFF. Core0 56,9042→54,0895%, Core1 37,6691→39,4043%. Nessun reset/issue/errorePower nel segmento; boot_count72 invariato. La somma migliora circa1,08punti della capacità di un core, ma Core1 peggiora1,7353punti, oltre il filtro predefinito1punto. Non selezionata: non abbassare il filtro dopo il risultato.
+
+RipristinatoON0aa08206 medianteOTA protetta, conferma di avvio osservata, EMPTY/Idle/righe isolate. Successiva controprova60s senza nuovo flash: Core0 56,7812%, Core1 37,4942%, boot_count74 stabile e nessuna issue. Il riferimento torna vicino al precedente: nessuna prova di un beneficio abbastanza robusto da accettare il compromessoRX. Il controlloA/B/A non isola se la differenza diCore1 sia causalmente dovuta al layout/cache/concorrenza; non inventare una spiegazione. Revert del solo receive.c; niente nuovi test funzionali della variante scartata, nessuna attestazione di rete/stabilità complessiva.
+
+CandidateONdf712132b1d55466361c545fb4a9a739bd9e4d8123342b2900e542be9aea5098,1443456B; non installato al termine. Runtime mantenuto d02116b, immagineON0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e. ReadbackSDK/journal rinviati, non dichiarare nuovo slot/seq o rilettura esatta. DiagnosticaON nella sessione eOFF alla fine. [Evidenze](evidence/2026-12-19-core0-rx-rejected/comparison.json), [ripristino](evidence/2026-12-19-core0-rx-rejected/bench-state.json), [controprova](evidence/2026-12-19-core0-rx-rejected/baseline-manifest.json). Nessun ticket chiuso; CPU<5%, consolidamento e rete fisica restano aperti.

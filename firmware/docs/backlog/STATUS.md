@@ -1,5 +1,9 @@
 # Stato corrente dei ticket
 
+RX vuoto scartato: miglioramentoCore0 maCore1 oltre filtro; riferimentoON0aa08206 ripristinato e controprova60s 56,78/37,49%. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_REJECTED_2026-12-19.md).
+
+Aggiornamento19dicembre2026: quarto esperimentoCore0, sourced02116b. Scansione delle richieste con callback fuori lock e rivalidazione perindice: Core0 58,84→56,90%, Core1 37,30→37,67%; statica0B e frame96B invariato. Screening60s e74casi normali/74sanitizzati più can_threads passati, compresa cancellazione/riuso rientrante. DiagnosticoON0aa08206, confermaOTA osservata, readback finale rinviato. Delega temporanea CPU/RAM fino al rientro dell’utente; nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_PENDING_BOARD_2026-12-19.md).
+
 Aggiornamento19dicembre2026: terzo esperimento approvatoCore0, source72c0e9b. Screening60s: Core0 62,19→58,84%, Core1 38,07→37,30%; statica e stack invariati.73casi normali/73sanitizzati e can_threads sanitizzato passati. Installato diagnosticoON3f28a774; confermaOTA osservata, readback finale e costo pieno carico rinviati. Nessun criterio originale chiuso. [Rapporto](../../tools/CORE0_SIGNAL_BOARD_2026-12-19.md).
 
 

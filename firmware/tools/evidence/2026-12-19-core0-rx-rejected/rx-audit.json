@@ -1,0 +1,50 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1443344,
+    "sha256": "0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e",
+    "flow_version": "1.0.0"
+  },
+  "candidate_image": {
+    "bytes": 1443456,
+    "sha256": "df712132b1d55466361c545fb4a9a739bd9e4d8123342b2900e542be9aea5098",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "stack_deltas": {
+    "clock_sweep_locked": 0,
+    "next_token": 0,
+    "configured": 0,
+    "count_drop": 0,
+    "refresh_locked": 0,
+    "bind_source": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU16": 0,
+    "spaghetti_Event_1_0_deserialize_": 0,
+    "nunavutGetU32": 0,
+    "spaghetti_Value_1_0_deserialize_": 0,
+    "arrived": 0,
+    "can_receive_init": 0,
+    "can_bridge_bind_source": 0,
+    "can_bridge_unbind_source": 0,
+    "can_receive_clock_domain": 0,
+    "can_bridge_listen": 0,
+    "can_bridge_forget_all": 0,
+    "can_receive_round": 0
+  },
+  "receive_round_stack": {
+    "before": 928,
+    "after": 928
+  },
+  "sdk_config_byte_identical": true
+}

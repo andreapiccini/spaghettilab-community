@@ -225,12 +225,7 @@ void can_receive_round(void)
  }
  uint8_t mapping_changed=epoch_changed||mapping!=receiver.mapping;receiver.mapping=mapping;
  CanSource sources[32];uint64_t last_seen[32];uint8_t new_loss[32]={0},any_loss=0;
- /* Expiry and epoch revocation above always run. With no source, mapping
-  * transition or pending loss report, the remaining snapshot has no work. */
- hal_lock(receiver.lock);uint8_t work=mapping_changed||receiver.dropped!=0;
- for(unsigned board=0;board<32&&!work;board++)work=receiver.sources[board].bound;
- if(!work){hal_unlock(receiver.lock);return;}
- memcpy(sources,receiver.sources,sizeof sources);hal_unlock(receiver.lock);
+ hal_lock(receiver.lock);memcpy(sources,receiver.sources,sizeof sources);hal_unlock(receiver.lock);
  hal_lock(bridge.lock);
  for(unsigned board=0;board<32;board++)last_seen[board]=sources[board].bound?bridge.peers[sources[board].node]:0;
  hal_unlock(bridge.lock);uint64_t now=hal_time_us()+1;
