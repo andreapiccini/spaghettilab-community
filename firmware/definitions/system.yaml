@@ -114,6 +114,11 @@ log_messages:
   - {id: 0xF07B, name: can_profile_tx, args: [tx_ok, tx_failed]}
   - {id: 0xF07C, name: can_profile_rx, args: [rx_valid, rx_dropped]}
 
+# Temporary sampled CAN elapsed-time profile, CPU diagnostic flag only.
+  - {id: 0xF07D, name: can_phase_window, args: [sequence_group, elapsed_us]}
+  - {id: 0xF07E, name: can_phase_counts, args: [rounds, samples]}
+  - {id: 0xF07F, name: can_phase_wall, args: [sequence_group_phase, sampled_wall_us]}
+
 # Units (u16 in topics). Only appended at the end (D64).
 units:
   - {id: 0,  name: none}

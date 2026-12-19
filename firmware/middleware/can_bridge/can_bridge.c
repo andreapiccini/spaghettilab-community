@@ -296,10 +296,55 @@ static int8_t send_frame(void *reference,CanardMicrosecond deadline,struct Canar
      hal_can_send_until(frame->extended_can_id,frame->payload.data,(uint8_t)frame->payload.size,deadline,0);
  return err==ERR_OK?1:err==HAL_QUEUE_FULL||err==HAL_BUSY||err==CAN_QUEUE_FULL?0:-1;
 }
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+/* Temporary elapsed-time samples, not pure CPU time. CAN owns this state. */
+static struct {uint64_t last,wall[6];uint32_t rounds,samples,sequence;} can_bridge_timing;
+_Static_assert(sizeof can_bridge_timing<=72,"bounded temporary CAN timing state");
+static void can_bridge_timing_mark(unsigned phase,uint64_t *at)
+{uint64_t now=hal_time_us();can_bridge_timing.wall[phase]+=now-*at;*at=now;}
+static void can_bridge_timing_report(uint64_t now)
+{
+ uint64_t span=now-can_bridge_timing.last;if(span<2000000u)return;
+ uint8_t valid=span<=INT32_MAX&&can_bridge_timing.rounds<=INT32_MAX&&can_bridge_timing.samples<=INT32_MAX;
+ for(unsigned i=0;i<6;i++)if(can_bridge_timing.wall[i]>INT32_MAX)valid=0;
+ can_bridge_timing.sequence=(can_bridge_timing.sequence+1u)&0x07ffffffu;
+ diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_WINDOW,
+  (int32_t)(can_bridge_timing.sequence*2u+1u),valid?(int32_t)span:0);
+ diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_COUNTS,
+  valid?(int32_t)can_bridge_timing.rounds:-1,valid?(int32_t)can_bridge_timing.samples:-1);
+ for(unsigned i=0;i<6;i++){
+  diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_WALL,
+   (int32_t)(can_bridge_timing.sequence*16u+8u+i),valid?(int32_t)can_bridge_timing.wall[i]:-1);
+  can_bridge_timing.wall[i]=0;
+ }
+ can_bridge_timing.last=now;can_bridge_timing.rounds=can_bridge_timing.samples=0;
+}
+#endif
 ErrorCode can_bridge_round(void)
 {
  if(!bridge.lock)return HAL_INVALID_PARAM;
- can_clock_network_round();can_receive_round();can_signals_round();can_identity_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ uint8_t timing_sample=(can_bridge_timing.rounds++&31u)==0;
+ uint64_t timing_at=timing_sample?hal_time_us():0;
+ if(timing_sample&&!can_bridge_timing.last)can_bridge_timing.last=timing_at;
+#endif
+ can_clock_network_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(0,&timing_at);}
+#endif
+ can_receive_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(1,&timing_at);}
+#endif
+ can_signals_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(2,&timing_at);}
+#endif
+ can_identity_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(3,&timing_at);}
+#endif
+
  /* Scan under one acquisition, but never retain the lock across a callback:
   * it may cancel/reuse later slots, which must be checked afresh in order. */
  hal_lock(bridge.lock);
@@ -310,11 +355,17 @@ ErrorCode can_bridge_round(void)
   }
  }
  hal_unlock(bridge.lock);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(4,&timing_at);}
+#endif
  uint64_t lost=0,failed=0;hal_lock(bridge.lock);
  lost=bridge.tx_evicted+bridge.tx_expired;bridge.tx_evicted=bridge.tx_expired=0;
  for(unsigned budget=0;budget<32;budget++)if(canardTxPoll(&bridge.tx,&bridge.instance,hal_time_us(),NULL,send_frame,&lost,&failed)<=0)break;
  hal_unlock(bridge.lock);
  if(lost||failed)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,CAN_QUEUE_FULL,(int32_t)lost,(int32_t)failed);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_bridge_timing_mark(5,&timing_at);++can_bridge_timing.samples;can_bridge_timing_report(timing_at);}
+#endif
  return ERR_OK;
 }
 

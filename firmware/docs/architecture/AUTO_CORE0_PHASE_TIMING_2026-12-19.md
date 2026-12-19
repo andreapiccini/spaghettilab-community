@@ -10,7 +10,7 @@ Sono **tempi trascorsi campionati**, inclusivi di eventuali attese di mutex, int
 
 ## Risorse e record
 
-Strutture solo CAN-owned, senza nuovi lock: gruppo3span massimo48B e gruppo6span massimo72B, totale120B statici interni soltanto con CPU profile ON. Zero nuovo heap, task, coda o stato persistente. Con OFF entrambi esclusi; verificare oggetti e sezioni, non aumentare stack allocati. Delta massimo per frame+32B, senza compromessi su watchdog/assertion/SDK.
+Strutture solo CAN-owned, senza nuovi lock: gruppo3span massimo48B e gruppo6span massimo72B, oggetti per120B, sezione statica con allineamento al massimo144B, soltanto con CPU profile ON. Zero nuovo heap, task, coda o stato persistente. Con OFF entrambi esclusi; verificare oggetti e sezioni, non aumentare stack allocati. Frame esistenti al massimo+32B, nuovi helper al massimo96B e incremento annidato massimo160B, senza compromessi su watchdog/assertion/SDK.
 
 Aggiungere in definitions/system.yaml tre messaggi sistema non usati0xF07D–F07F e rigenerare l’enum, senza modificare prodotti generati a mano. Nessun cambiamento ai16byte dei record o al protocolloFlow. F07D: arg0=sequence*2+group (0Entry,1Bridge), arg1=elapsed_us. F07E: giri totali e campionati per la finestra; segue il relativo header, prodotto nello stesso contesto CAN. F07F: arg0=sequence*16+group*8+phase, arg1=somma wall_us campionati. Sequenza27bit con rollover, span e somme limitati agli int32; in caso overflow span0 o payload negativo invalida la finestra, mai interpolare.
 

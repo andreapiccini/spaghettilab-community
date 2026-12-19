@@ -231,15 +231,54 @@ static void round_comm(void)
 }
 
 /* Backlog: CTX-01. can: can_bridge, topology_discovery, power budget. */
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+/* Temporary elapsed-time samples, not pure CPU time. CAN owns this state. */
+static struct {uint64_t last,wall[3];uint32_t rounds,samples,sequence;} can_context_timing;
+_Static_assert(sizeof can_context_timing<=48,"bounded temporary CAN timing state");
+static void can_context_timing_mark(unsigned phase,uint64_t *at)
+{uint64_t now=hal_time_us();can_context_timing.wall[phase]+=now-*at;*at=now;}
+static void can_context_timing_report(uint64_t now)
+{
+ uint64_t span=now-can_context_timing.last;if(span<2000000u)return;
+ uint8_t valid=span<=INT32_MAX&&can_context_timing.rounds<=INT32_MAX&&can_context_timing.samples<=INT32_MAX;
+ for(unsigned i=0;i<3;i++)if(can_context_timing.wall[i]>INT32_MAX)valid=0;
+ can_context_timing.sequence=(can_context_timing.sequence+1u)&0x07ffffffu;
+ diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_WINDOW,
+  (int32_t)(can_context_timing.sequence*2u+0u),valid?(int32_t)span:0);
+ diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_COUNTS,
+  valid?(int32_t)can_context_timing.rounds:-1,valid?(int32_t)can_context_timing.samples:-1);
+ for(unsigned i=0;i<3;i++){
+  diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_CAN_PHASE_WALL,
+   (int32_t)(can_context_timing.sequence*16u+0u+i),valid?(int32_t)can_context_timing.wall[i]:-1);
+  can_context_timing.wall[i]=0;
+ }
+ can_context_timing.last=now;can_context_timing.rounds=can_context_timing.samples=0;
+}
+#endif
 static void round_can(void)
 {
     health_supervisor_heartbeat(PART_CAN);
     CanFrame item;
     if (hal_queue_receive(queue_can, &item, WAIT_CAN_US) == ERR_OK&&item.id!=UINT32_MAX)
         (void)can_bridge_on_frame(&item);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ uint8_t timing_sample=(can_context_timing.rounds++&31u)==0;
+ uint64_t timing_at=timing_sample?hal_time_us():0;
+ if(timing_sample&&!can_context_timing.last)can_context_timing.last=timing_at;
+#endif
     (void)can_bridge_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_context_timing_mark(0,&timing_at);}
+#endif
     (void)topology_discovery_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_context_timing_mark(1,&timing_at);}
+#endif
     (void)power_can_round();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+ if(timing_sample){can_context_timing_mark(2,&timing_at);++can_context_timing.samples;can_context_timing_report(timing_at);}
+#endif
+
 }
 
 /* Backlog: CTX-01. system: led_manager (50 Hz), health_supervisor (100 ms,
