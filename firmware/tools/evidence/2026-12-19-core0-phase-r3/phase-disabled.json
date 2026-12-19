@@ -1,0 +1,17 @@
+{
+  "scope": "Sampled elapsed times include waits and interruptions; nested groups are not additive or pure CPU",
+  "windows": [],
+  "issues": [],
+  "warmup": [],
+  "groups_present": [],
+  "required_groups": [
+    1
+  ],
+  "complete": true,
+  "expected": false,
+  "active_issues": [],
+  "active_coverage": {},
+  "active_record_count": 0,
+  "inactive_prelude_issues": [],
+  "qualification": "Phase gate disabled: no phase records or windows in active segment; any retained partial prelude is preserved separately"
+}

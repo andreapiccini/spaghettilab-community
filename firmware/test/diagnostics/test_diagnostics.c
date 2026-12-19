@@ -107,9 +107,38 @@ static void test_reader_loss_is_not_the_same_as_total_overwrites(void)
     TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read_detailed(0,&record,1,&count,&next,&missed));TEST_ASSERT_EQUAL(4,missed);TEST_ASSERT_EQUAL(4,record.arg0);TEST_ASSERT_EQUAL(5,next);
     TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read_detailed(4099,&record,1,&count,&next,&missed));TEST_ASSERT_EQUAL(0,missed);TEST_ASSERT_EQUAL(4099,record.arg0);TEST_ASSERT_EQUAL(4100,next);
 }
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+static void test_profile_level_snapshot_matches_filter_and_preserves_ring(void)
+{
+    uint32_t oldest,next,overwritten,after_oldest,after_next,after_overwritten;
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_window(&oldest,&next,&overwritten));
+    LogLevel level=LOG_ERROR;
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,&level));
+    TEST_ASSERT_EQUAL(LOG_INFO,level);
+    uint8_t table[DIAGNOSTICS_LEVEL_SOURCES];memset(table,LOG_INFO,sizeof table);
+    table[LOG_SOURCE_CAN_BRIDGE]=LOG_WARNING;table[31]=LOG_DEBUG;
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_levels(table));
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,&level));
+    TEST_ASSERT_EQUAL(LOG_WARNING,level);
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_profile_level(0x80,&level));TEST_ASSERT_EQUAL(LOG_DEBUG,level);
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_profile_level(0xff,&level));TEST_ASSERT_EQUAL(LOG_DEBUG,level);
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_profile_level(LOG_SOURCE_HEALTH_SUPERVISOR,&level));TEST_ASSERT_EQUAL(LOG_INFO,level);
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_window(&after_oldest,&after_next,&after_overwritten));
+    TEST_ASSERT_EQUAL(oldest,after_oldest);TEST_ASSERT_EQUAL(next,after_next);TEST_ASSERT_EQUAL(overwritten,after_overwritten);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_atomic_level_table_rejects_invalid_tail_before_applying_prefix);
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    LogLevel initial=LOG_DEBUG;
+    if(diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,&initial)!=HAL_INVALID_PARAM||initial!=LOG_DEBUG)return 1;
+#endif
+    UNITY_BEGIN();
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+    RUN_TEST(test_profile_level_snapshot_matches_filter_and_preserves_ring);
+#endif
+    RUN_TEST(test_atomic_level_table_rejects_invalid_tail_before_applying_prefix);
     RUN_TEST(test_reader_loss_is_not_the_same_as_total_overwrites);
     RUN_TEST(test_debug_filtered_at_info);
     RUN_TEST(test_full_ring_overwrites_oldest);

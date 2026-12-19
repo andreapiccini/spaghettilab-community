@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+SondaCAN R3 qualificata nel confronto stessaimmagine/boot93: attiva−ferma−0,0511/−0,0031punti,48B ON/0B OFF e tabellalog originale ripristinata. Tempi trascorsi, non CPU pura. [Rapporto](../../tools/CORE0_PHASE_BOARD_2026-12-19.md). Nuovo riferimento diagnosticoattivo55,8984/38,1264%; nessuna ottimizzazione funzionale o criterio originale chiuso.
+
 SondaCAN R2 respinta: Core0 −2,09punti, Core1 +1,36 oltre il filtro;0aa ripristinato. [Rapporto](../../tools/CORE0_PHASE_R2_REJECTED_2026-12-19.md). R3 pianificata: confronto intrinseco nello stesso binario, senza qualificare retroattivamenteR1/R2. Nessun criterio originale chiuso.
 
 SondaCAN R1 respinta per costoCore1 +2,73punti; dati completi ma osservatore non qualificato. Riferimento0aa ripristinato, controprova60s 56,83/37,67%. [Rapporto](../../tools/CORE0_PHASE_R1_REJECTED_2026-12-19.md). R2 ridotta pianificata; nessun criterio originale chiuso.

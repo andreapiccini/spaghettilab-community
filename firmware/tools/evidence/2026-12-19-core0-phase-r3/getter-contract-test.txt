@@ -1,0 +1,29 @@
+Start testing: Dec 19 18:37 CET
+----------------------------------------------------------
+52/156 Testing: diagnostics
+52/156 Test: diagnostics
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-r3-2026-12-19/unit-profile/test/test_diagnostics"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-r3-2026-12-19/unit-profile/test
+"diagnostics" start time: Dec 19 18:37 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:139:test_profile_level_snapshot_matches_filter_and_preserves_ring:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:141:test_atomic_level_table_rejects_invalid_tail_before_applying_prefix:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:142:test_reader_loss_is_not_the_same_as_total_overwrites:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:143:test_debug_filtered_at_info:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:144:test_full_ring_overwrites_oldest:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:145:test_thousand_records_in_time_order:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/diagnostics/test_diagnostics.c:146:test_invalid_level_refused:PASS
+
+-----------------------
+7 Tests 0 Failures 0 Ignored 
+OK
+<end of output>
+Test time =   0.65 sec
+----------------------------------------------------------
+Test Passed.
+"diagnostics" end time: Dec 19 18:37 CET
+"diagnostics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 19 18:37 CET

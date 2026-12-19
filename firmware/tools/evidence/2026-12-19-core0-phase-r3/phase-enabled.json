@@ -1,0 +1,1257 @@
+{
+  "scope": "Sampled elapsed times include waits and interruptions; nested groups are not additive or pure CPU",
+  "windows": [
+    {
+      "group": 1,
+      "sequence": 8,
+      "time_ms": 89006,
+      "elapsed_us": 2087126,
+      "boot": 29,
+      "record": 958,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 859.0760691975472,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2060,
+          "mean_wall_us": 137.33333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1188,
+          "mean_wall_us": 79.2
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 318,
+          "mean_wall_us": 21.2
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 195,
+          "mean_wall_us": 13.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 125,
+          "mean_wall_us": 8.333333333333334
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 351,
+          "mean_wall_us": 23.4
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 9,
+      "time_ms": 91085,
+      "elapsed_us": 2079271,
+      "boot": 29,
+      "record": 988,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 862.3214578571047,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1860,
+          "mean_wall_us": 124.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 2428,
+          "mean_wall_us": 161.86666666666667
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 347,
+          "mean_wall_us": 23.133333333333333
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 264,
+          "mean_wall_us": 17.6
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 115,
+          "mean_wall_us": 7.666666666666667
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 1248,
+          "mean_wall_us": 83.2
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 10,
+      "time_ms": 93167,
+      "elapsed_us": 2081794,
+      "boot": 29,
+      "record": 1018,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 861.2763798915743,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2435,
+          "mean_wall_us": 162.33333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1309,
+          "mean_wall_us": 87.26666666666667
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 338,
+          "mean_wall_us": 22.533333333333335
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 230,
+          "mean_wall_us": 15.333333333333334
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 108,
+          "mean_wall_us": 7.2
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 424,
+          "mean_wall_us": 28.266666666666666
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 11,
+      "time_ms": 95241,
+      "elapsed_us": 2074299,
+      "boot": 29,
+      "record": 1048,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 864.3884030219366,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1275,
+          "mean_wall_us": 85.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1286,
+          "mean_wall_us": 85.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 362,
+          "mean_wall_us": 24.133333333333333
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 288,
+          "mean_wall_us": 19.2
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 120,
+          "mean_wall_us": 8.0
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 412,
+          "mean_wall_us": 27.466666666666665
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 12,
+      "time_ms": 97332,
+      "elapsed_us": 2090568,
+      "boot": 29,
+      "record": 1078,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 857.6616498482709,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2057,
+          "mean_wall_us": 137.13333333333333
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1051,
+          "mean_wall_us": 70.06666666666666
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 288,
+          "mean_wall_us": 19.2
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 212,
+          "mean_wall_us": 14.133333333333333
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 106,
+          "mean_wall_us": 7.066666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 318,
+          "mean_wall_us": 21.2
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 13,
+      "time_ms": 99408,
+      "elapsed_us": 2076320,
+      "boot": 29,
+      "record": 1108,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 863.5470447715188,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1424,
+          "mean_wall_us": 94.93333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1314,
+          "mean_wall_us": 87.6
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 305,
+          "mean_wall_us": 20.333333333333332
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 240,
+          "mean_wall_us": 16.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 108,
+          "mean_wall_us": 7.2
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 404,
+          "mean_wall_us": 26.933333333333334
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 14,
+      "time_ms": 101493,
+      "elapsed_us": 2085023,
+      "boot": 29,
+      "record": 1138,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 859.9425521924699,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2719,
+          "mean_wall_us": 181.26666666666668
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1360,
+          "mean_wall_us": 90.66666666666667
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 304,
+          "mean_wall_us": 20.266666666666666
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 226,
+          "mean_wall_us": 15.066666666666666
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 103,
+          "mean_wall_us": 6.866666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 379,
+          "mean_wall_us": 25.266666666666666
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 15,
+      "time_ms": 103576,
+      "elapsed_us": 2082561,
+      "boot": 29,
+      "record": 1168,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 860.9591747852764,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1725,
+          "mean_wall_us": 115.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1434,
+          "mean_wall_us": 95.6
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 338,
+          "mean_wall_us": 22.533333333333335
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 244,
+          "mean_wall_us": 16.266666666666666
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 115,
+          "mean_wall_us": 7.666666666666667
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 407,
+          "mean_wall_us": 27.133333333333333
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 16,
+      "time_ms": 105660,
+      "elapsed_us": 2084014,
+      "boot": 29,
+      "record": 1198,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 860.3589035390357,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1290,
+          "mean_wall_us": 86.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1181,
+          "mean_wall_us": 78.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 300,
+          "mean_wall_us": 20.0
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 225,
+          "mean_wall_us": 15.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 106,
+          "mean_wall_us": 7.066666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 346,
+          "mean_wall_us": 23.066666666666666
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 17,
+      "time_ms": 107732,
+      "elapsed_us": 2072161,
+      "boot": 29,
+      "record": 1213,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 865.2802557330247,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2468,
+          "mean_wall_us": 164.53333333333333
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1212,
+          "mean_wall_us": 80.8
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 284,
+          "mean_wall_us": 18.933333333333334
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 227,
+          "mean_wall_us": 15.133333333333333
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 129,
+          "mean_wall_us": 8.6
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 773,
+          "mean_wall_us": 51.53333333333333
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 18,
+      "time_ms": 109820,
+      "elapsed_us": 2087896,
+      "boot": 29,
+      "record": 1243,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 858.7592485449467,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1282,
+          "mean_wall_us": 85.46666666666667
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1251,
+          "mean_wall_us": 83.4
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 298,
+          "mean_wall_us": 19.866666666666667
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 245,
+          "mean_wall_us": 16.333333333333332
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 135,
+          "mean_wall_us": 9.0
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 403,
+          "mean_wall_us": 26.866666666666667
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 19,
+      "time_ms": 111899,
+      "elapsed_us": 2079434,
+      "boot": 29,
+      "record": 1273,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 862.2538633108817,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2080,
+          "mean_wall_us": 138.66666666666666
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1235,
+          "mean_wall_us": 82.33333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 289,
+          "mean_wall_us": 19.266666666666666
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 252,
+          "mean_wall_us": 16.8
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 110,
+          "mean_wall_us": 7.333333333333333
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 348,
+          "mean_wall_us": 23.2
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 20,
+      "time_ms": 113984,
+      "elapsed_us": 2084598,
+      "boot": 29,
+      "record": 1303,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 860.1178740457393,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1995,
+          "mean_wall_us": 133.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1541,
+          "mean_wall_us": 102.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 354,
+          "mean_wall_us": 23.6
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 261,
+          "mean_wall_us": 17.4
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 126,
+          "mean_wall_us": 8.4
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 446,
+          "mean_wall_us": 29.733333333333334
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 21,
+      "time_ms": 116073,
+      "elapsed_us": 2088994,
+      "boot": 29,
+      "record": 1333,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 858.3078745080168,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1523,
+          "mean_wall_us": 101.53333333333333
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1334,
+          "mean_wall_us": 88.93333333333334
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 322,
+          "mean_wall_us": 21.466666666666665
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 234,
+          "mean_wall_us": 15.6
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 107,
+          "mean_wall_us": 7.133333333333334
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 377,
+          "mean_wall_us": 25.133333333333333
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 22,
+      "time_ms": 118156,
+      "elapsed_us": 2083080,
+      "boot": 29,
+      "record": 1363,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 860.7446665514526,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1192,
+          "mean_wall_us": 79.46666666666667
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1099,
+          "mean_wall_us": 73.26666666666667
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 314,
+          "mean_wall_us": 20.933333333333334
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 221,
+          "mean_wall_us": 14.733333333333333
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 105,
+          "mean_wall_us": 7.0
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 371,
+          "mean_wall_us": 24.733333333333334
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 23,
+      "time_ms": 120237,
+      "elapsed_us": 2080903,
+      "boot": 29,
+      "record": 1393,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 861.645160778758,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1759,
+          "mean_wall_us": 117.26666666666667
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1844,
+          "mean_wall_us": 122.93333333333334
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 347,
+          "mean_wall_us": 23.133333333333333
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 261,
+          "mean_wall_us": 17.4
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 151,
+          "mean_wall_us": 10.066666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 508,
+          "mean_wall_us": 33.86666666666667
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 24,
+      "time_ms": 122326,
+      "elapsed_us": 2088905,
+      "boot": 29,
+      "record": 1423,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 858.3444436199827,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1752,
+          "mean_wall_us": 116.8
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1946,
+          "mean_wall_us": 129.73333333333332
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 327,
+          "mean_wall_us": 21.8
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 270,
+          "mean_wall_us": 18.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 118,
+          "mean_wall_us": 7.866666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 443,
+          "mean_wall_us": 29.533333333333335
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 25,
+      "time_ms": 124419,
+      "elapsed_us": 2093176,
+      "boot": 29,
+      "record": 1453,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 856.5930432987957,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2339,
+          "mean_wall_us": 155.93333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1511,
+          "mean_wall_us": 100.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 400,
+          "mean_wall_us": 26.666666666666668
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 299,
+          "mean_wall_us": 19.933333333333334
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 128,
+          "mean_wall_us": 8.533333333333333
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 576,
+          "mean_wall_us": 38.4
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 26,
+      "time_ms": 126493,
+      "elapsed_us": 2073830,
+      "boot": 29,
+      "record": 1483,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 864.5838858537103,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1729,
+          "mean_wall_us": 115.26666666666667
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1751,
+          "mean_wall_us": 116.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 365,
+          "mean_wall_us": 24.333333333333332
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 270,
+          "mean_wall_us": 18.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 125,
+          "mean_wall_us": 8.333333333333334
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 482,
+          "mean_wall_us": 32.13333333333333
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 27,
+      "time_ms": 128591,
+      "elapsed_us": 2098198,
+      "boot": 29,
+      "record": 1516,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 854.5428029194576,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2044,
+          "mean_wall_us": 136.26666666666668
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 3056,
+          "mean_wall_us": 203.73333333333332
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 381,
+          "mean_wall_us": 25.4
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 764,
+          "mean_wall_us": 50.93333333333333
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 134,
+          "mean_wall_us": 8.933333333333334
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 674,
+          "mean_wall_us": 44.93333333333333
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 28,
+      "time_ms": 130680,
+      "elapsed_us": 2088965,
+      "boot": 29,
+      "record": 1546,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 858.3197899438238,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1512,
+          "mean_wall_us": 100.8
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1338,
+          "mean_wall_us": 89.2
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 357,
+          "mean_wall_us": 23.8
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 251,
+          "mean_wall_us": 16.733333333333334
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 125,
+          "mean_wall_us": 8.333333333333334
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 1032,
+          "mean_wall_us": 68.8
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 29,
+      "time_ms": 132771,
+      "elapsed_us": 2090835,
+      "boot": 29,
+      "record": 1576,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 857.552126303606,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2445,
+          "mean_wall_us": 163.0
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1156,
+          "mean_wall_us": 77.06666666666666
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 367,
+          "mean_wall_us": 24.466666666666665
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 243,
+          "mean_wall_us": 16.2
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 133,
+          "mean_wall_us": 8.866666666666667
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 376,
+          "mean_wall_us": 25.066666666666666
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 30,
+      "time_ms": 134852,
+      "elapsed_us": 2081514,
+      "boot": 29,
+      "record": 1606,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 861.3922366123888,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1499,
+          "mean_wall_us": 99.93333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1338,
+          "mean_wall_us": 89.2
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 355,
+          "mean_wall_us": 23.666666666666668
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 245,
+          "mean_wall_us": 16.333333333333332
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 123,
+          "mean_wall_us": 8.2
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 410,
+          "mean_wall_us": 27.333333333333332
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 31,
+      "time_ms": 136936,
+      "elapsed_us": 2083491,
+      "boot": 29,
+      "record": 1636,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 860.5748716937102,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2354,
+          "mean_wall_us": 156.93333333333334
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1395,
+          "mean_wall_us": 93.0
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 321,
+          "mean_wall_us": 21.4
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 255,
+          "mean_wall_us": 17.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 111,
+          "mean_wall_us": 7.4
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 468,
+          "mean_wall_us": 31.2
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 32,
+      "time_ms": 139033,
+      "elapsed_us": 2097172,
+      "boot": 29,
+      "record": 1666,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 854.96087111596,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1593,
+          "mean_wall_us": 106.2
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1333,
+          "mean_wall_us": 88.86666666666666
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 344,
+          "mean_wall_us": 22.933333333333334
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 276,
+          "mean_wall_us": 18.4
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 116,
+          "mean_wall_us": 7.733333333333333
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 481,
+          "mean_wall_us": 32.06666666666667
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 33,
+      "time_ms": 141119,
+      "elapsed_us": 2085887,
+      "boot": 29,
+      "record": 1696,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 859.5863534314179,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1088,
+          "mean_wall_us": 72.53333333333333
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1058,
+          "mean_wall_us": 70.53333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 270,
+          "mean_wall_us": 18.0
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 195,
+          "mean_wall_us": 13.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 102,
+          "mean_wall_us": 6.8
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 290,
+          "mean_wall_us": 19.333333333333332
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 34,
+      "time_ms": 143198,
+      "elapsed_us": 2078557,
+      "boot": 29,
+      "record": 1726,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 862.6176717790274,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 2089,
+          "mean_wall_us": 139.26666666666668
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1301,
+          "mean_wall_us": 86.73333333333333
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 337,
+          "mean_wall_us": 22.466666666666665
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 233,
+          "mean_wall_us": 15.533333333333333
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 99,
+          "mean_wall_us": 6.6
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 424,
+          "mean_wall_us": 28.266666666666666
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "sequence": 35,
+      "time_ms": 145283,
+      "elapsed_us": 2085603,
+      "boot": 29,
+      "record": 1756,
+      "stride": 128,
+      "rounds": 1793,
+      "samples": 15,
+      "rounds_per_second": 859.7034047227588,
+      "phases": [
+        {
+          "name": "clock",
+          "sampled_wall_us": 1656,
+          "mean_wall_us": 110.4
+        },
+        {
+          "name": "receive",
+          "sampled_wall_us": 1324,
+          "mean_wall_us": 88.26666666666667
+        },
+        {
+          "name": "signals",
+          "sampled_wall_us": 352,
+          "mean_wall_us": 23.466666666666665
+        },
+        {
+          "name": "identity",
+          "sampled_wall_us": 270,
+          "mean_wall_us": 18.0
+        },
+        {
+          "name": "pending",
+          "sampled_wall_us": 121,
+          "mean_wall_us": 8.066666666666666
+        },
+        {
+          "name": "tx",
+          "sampled_wall_us": 450,
+          "mean_wall_us": 30.0
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "warmup": [],
+  "groups_present": [
+    1
+  ],
+  "required_groups": [
+    1
+  ],
+  "complete": true,
+  "expected": true,
+  "active_issues": [],
+  "active_coverage": {
+    "1": {
+      "windows": 28,
+      "span_seconds": 58.364175,
+      "rounds": 50204,
+      "samples": 420
+    }
+  },
+  "active_record_count": 261
+}

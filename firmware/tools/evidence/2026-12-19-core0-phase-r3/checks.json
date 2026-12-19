@@ -1,0 +1,18 @@
+{
+  "scope": "Contract checks after physical intrinsic qualification; not CPU simulations",
+  "decoder": {
+    "command": "python3 tools/test_can_phase_decode.py",
+    "tests": 11,
+    "exit": 0
+  },
+  "getter": {
+    "configured_cpu_profile": "ON",
+    "cmake_preset": "sim",
+    "target": "test_diagnostics",
+    "ctest_pattern": "^diagnostics$",
+    "ctest_exit": 0,
+    "unit_cases": 7,
+    "startup_uninitialized_output_check": "passed before Unity; output unchanged"
+  },
+  "sdk_audit": "phase-audit.json"
+}
