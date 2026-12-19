@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+GiroComm/CAN: Core0ON52,71→44,13%,Core1ON37,97→36,01%; driveridle eprimo tentativoCore1 scartati. Conferma ordinariaOFF2716e7ea CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessuna chiusura di criteri originali, readbackSDK/rete/worstcase/nuovaCI aperti. [Rapporto](../../tools/CPU_PASS_BOARD_2026-12-19.md).
+
 GuardiaTunnel vuoto approvata e mantenuta dopo provaOFF: CPUaggregata45,97→44,74%, memoria/frame invariati, regressioniTunnel/Flow+threadssanitizzati passate. USBrecuperata, nuovaOTA37bc confermata; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md).
 
 CLOCK-PEER-DIRTY scartato: Core0−0,95punti e media−0,32 sotto il filtro; RXOFF3c601cb1 ripristinato e confermato, tre filefunzionali revertiti. UltimaCPUaggregata qualificata della variante mantenuta45,97%; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md).

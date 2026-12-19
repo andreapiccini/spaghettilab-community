@@ -1,0 +1,11 @@
+# Core1: scansione registro remoto scartata —19 dicembre2026
+
+Primo tentativo Core1 dopo il giroCore0 richiesto. [Piano antecedente](../docs/architecture/AUTO_CORE1_REMOTE_SCAN_2026-12-19.md), source4af533a/ON67440d8c9e538906e1563eae5f34842a2e10b2a0b86fcaad56cceb90f225ddf6/1446496B. Riferimento quoteONfffc78c9, B/USB/nopeer/EMPTY/240MHz/identicaSDKconfig, CPU/RX_COMPARE/COMM_PROFILE ON eCAN_PROFILE OFF, livelli32INFO. Raggruppati lock sui cicli8inbox/8outgoing vuoti; nessun servizio, periodo, capacità o protezione ridotto.
+
+Core0 **44,1286→47,1262%**, Core1 **36,0092→39,0277%**, media+3,0080punti: criterioCPU fallito, **scartato**. Runtime533,29→730,59giri/s (+37,0%); questo mostra un cambiamento del lavoro effettuato al secondo, non soltanto una nuova ripartizione tra core. Le finestre CPU econtatoregiri sono distinte: nessuna attribuzione causale esatta o qualifica percarico utente. Non introdurre ritardi per nascondere l’aumentoCPU; prima di una nuova variante distinguere durata attiva per giro, attesa effettiva e throughput.
+
+60,035s nominali eflush separato,28finestreCPU complete59,289s; zeroissueCPU/fasi, errorePower, reset, perdita log, nuovo archivio o errore sulle16righe isolate. OTA76,30s confermata. RAMstatica0delta/frameesistenti0delta; RemoteTransfer56B/RemoteIncoming72B/RemoteResult56B invariati; SDKconfig/IRAM/immagine validi.
+
+Riferimento quoteONfffc78c9 ripristinato viaOTA con confermaavvio osservata, EMPTY/Idle/righeisolate; osservatori ancoraON. Sorgente remote.c tornato esattamente a ffc98c7 nel commit6270ebd. Nuovi casi resolver rientrante preparati solo nelwork ma non applicati/eseguiti dopo ilfallimentoCPU: nessuna attestazione di regressione per la variante scartata. NessunSDKreadback/slotseq nuovo. [Misura](evidence/2026-12-19-core1-remote-scan-rejected/comparison.json) · [Ripristino](evidence/2026-12-19-core1-remote-scan-rejected/bench-state.json).
+
+Passo successivo di consolidamento: defaultOFF della combinazione Comm+quote mantenuta, poi campagna Core1 guidata da tempi per giro e traffico/applicativo dichiarati. Non affermare che Core1 sia stato ottimizzato da questo tentativo, né chiudere CPU<5%, retefisica, worstcase o tutti i106ticket.

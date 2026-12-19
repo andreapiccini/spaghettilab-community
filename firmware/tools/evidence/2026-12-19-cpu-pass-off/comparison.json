@@ -1,0 +1,42 @@
+{
+  "scope": "Physical60s candidate with all CPU/CAN/RX_COMPARE/COMM_PROFILE flags OFF, reused same-board/config/EMPTY/nopeer OFF37bc reference; quantized aggregate existing health signal, no inferred per-core OFF values",
+  "reference": {
+    "aggregate_cpu": {
+      "mean": 44.74193548387097,
+      "min": 44.0,
+      "max": 45.0,
+      "median": 45.0,
+      "p95": 45.0,
+      "samples": 31
+    },
+    "boot_count": 112,
+    "duration_seconds": 60.03856083296705,
+    "image": {
+      "bytes": 1440576,
+      "sha256": "37bc5df390201b9cd3dcb4dd4e81ea610274f9672e70cb7b6bd4f866ff158ebc",
+      "flow_version": "1.0.0"
+    }
+  },
+  "candidate": {
+    "aggregate_cpu": {
+      "mean": 41.96774193548387,
+      "min": 41.0,
+      "max": 43.0,
+      "median": 42.0,
+      "p95": 43.0,
+      "samples": 31
+    },
+    "boot_count": 126,
+    "duration_seconds": 60.021914749988355,
+    "image": {
+      "bytes": 1440672,
+      "sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+      "flow_version": "1.0.0"
+    }
+  },
+  "aggregate_gain_pp": 2.774193548387096,
+  "distribution_not_worse": true,
+  "eligible": true,
+  "exact_sdk_readback_deferred": true,
+  "all_functions_qualified": false
+}

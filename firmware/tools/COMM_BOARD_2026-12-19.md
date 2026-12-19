@@ -25,3 +25,7 @@ Si evita la chiamata dalmanutentoreperiodico solo quando la provaFW è giàtermi
 firmware_proof/firmware_target/firmware_update/can_tunnel/flow_channel normali eASanUBSan piùcan_threads/flow_threads sanitizzati passati dopo beneficio. Nuovo caso: provaREADY, manutenzioneferma, cambio bootslot simulato; queryfresh rifiuta ancora e non sovrascrivel’output. È una regressione, non una simulazioneCPU. La nuovaOTA confermaavvio osservata, senza SDKreadback/journal o nuovo slot/seq attestati.
 
 CandidatoComm **mantenuto provvisoriamente nella sessioneON** dopo beneficio/regressioni, fallbackimmutabileON28008221 per ilpassodriverCAN. Prima della selezionedefinitiva serve il confrontoOFF dell’insieme: evitare doppioflashOFF a ogni tentativo come da richiestautente. Il prodottoOFFprecedente37bc/44,7419%aggregato resta disponibileperrecupero. ObiettivooperativoCore0 sotto50 superato in questobancoON, non certificazione dell’OFF/multischeda/applicativo o del requisitooriginaleCPU<5%. Nessun criteriooriginale chiuso.
+
+## Consolidamento successivo
+
+La combinazione mantenuta è stata verificata senza tutte le sonde temporanee: OFF2716e7ea, CPUaggregata44,7419→41,9677%, regressioni congiunte passate. [Rapporto e limiti](CPU_PASS_BOARD_2026-12-19.md). La precedente dicitura “provvisorioON” descrive il momento dello screening, non lo stato finale del banco.

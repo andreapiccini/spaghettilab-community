@@ -1,0 +1,294 @@
+{
+  "reference_previous_screen": {
+    "core_busy_percent": [
+      44.12863843183066,
+      36.00921749021014
+    ],
+    "core_span_seconds": 60.969742,
+    "core_windows": 29,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 2.8487340500614495,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 36.00530157996878,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 10.260875438407988,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 24.256366874661072,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.3518917389671392,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.4844828867509361,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 2.8699806522083597,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.6547017275731281,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.8039577135211758,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.5944964608596306,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0032114286709627096,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "reference_last60s": {
+    "core_busy_percent": [
+      44.125747330324785,
+      36.0102426811505
+    ],
+    "core_span_seconds": 58.829909,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 2.8486200271430056,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 36.007703499151596,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 10.260631292369087,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 24.254512871849887,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.3524094869531371,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.48419265247976245,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 2.8696331553506758,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.654198072683768,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.8039654808799657,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.594184360946185,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0032160523029373727,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "candidate60s": {
+    "core_busy_percent": [
+      47.12618770000209,
+      39.02765918040168
+    ],
+    "core_span_seconds": 59.289067,
+    "core_windows": 28,
+    "tasks": {
+      "safety": {
+        "busy_percent_of_one_core": 2.947589521716179,
+        "states": [
+          "valid"
+        ]
+      },
+      "runtime": {
+        "busy_percent_of_one_core": 39.02674596319029,
+        "states": [
+          "valid"
+        ]
+      },
+      "comm": {
+        "busy_percent_of_one_core": 10.67932103855584,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_app": {
+        "busy_percent_of_one_core": 25.779507713923834,
+        "states": [
+          "valid"
+        ]
+      },
+      "system": {
+        "busy_percent_of_one_core": 1.543150770812175,
+        "states": [
+          "valid"
+        ]
+      },
+      "usb": {
+        "busy_percent_of_one_core": 0.5217407701547176,
+        "states": [
+          "valid"
+        ]
+      },
+      "can_hal": {
+        "busy_percent_of_one_core": 3.4734929511908628,
+        "states": [
+          "valid"
+        ]
+      },
+      "i2c_internal": {
+        "busy_percent_of_one_core": 0.7270350993477342,
+        "states": [
+          "valid"
+        ]
+      },
+      "led": {
+        "busy_percent_of_one_core": 0.8950122334620396,
+        "states": [
+          "valid"
+        ]
+      },
+      "esp_timer": {
+        "busy_percent_of_one_core": 0.5559713904540372,
+        "states": [
+          "valid"
+        ]
+      },
+      "timer_service": {
+        "busy_percent_of_one_core": 0.0032434334976886615,
+        "states": [
+          "valid"
+        ]
+      },
+      "fw_finalize": {
+        "busy_percent_of_one_core": null,
+        "states": [
+          "absent"
+        ]
+      }
+    }
+  },
+  "active_seconds": 60.034837374987546,
+  "active_issues": [],
+  "image_sha256": "67440d8c9e538906e1563eae5f34842a2e10b2a0b86fcaad56cceb90f225ddf6",
+  "exact_sdk_readback_deferred": true,
+  "phase_reference_mean_elapsed_us": {
+    "clock": 85.7911111111111,
+    "receive": 41.784444444444446,
+    "signals": 25.07777777777778,
+    "identity": 19.76,
+    "pending": 9.626666666666667,
+    "tx": 21.393333333333334
+  },
+  "phase_candidate_mean_elapsed_us": {
+    "clock": 104.9448275862069,
+    "receive": 41.160919540229884,
+    "signals": 20.90344827586207,
+    "identity": 18.14712643678161,
+    "pending": 7.510344827586207,
+    "tx": 28.301149425287356
+  },
+  "core0_gain_vs_reference_pp": -2.997549268171433,
+  "core0_gain_vs_last60s_pp": -3.0004403696773068,
+  "core1_increase_vs_reference_pp": 3.018441690191537,
+  "runtime_reference": {
+    "rounds_per_second": 533.2930630056425,
+    "windows": 28,
+    "span_seconds": 60.484567
+  },
+  "runtime_candidate": {
+    "rounds_per_second": 730.585068722017,
+    "windows": 28,
+    "span_seconds": 58.867888
+  },
+  "comm_mean_elapsed_us": {
+    "usb_dispatch": 81.71225071225071,
+    "safety_rows": 42.1025641025641,
+    "program_mode_firmware": 166.991452991453,
+    "can_comm": 310.87179487179486,
+    "topology_status": 293.7692307692308,
+    "settings": 139.008547008547,
+    "flow_round": 791.7606837606837
+  },
+  "aggregate_gain_pp": -3.0079954791814814,
+  "core1_gain_vs_reference_pp": -3.018441690191537,
+  "core1_gain_vs_last60s_pp": -3.0174164992511763,
+  "eligible": false
+}

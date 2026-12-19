@@ -20169,6 +20169,7 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "GiroComm/CAN: Core0ON52,71→44,13%,Core1ON37,97→36,01%; driveridle eprimo tentativoCore1 scartati. Conferma ordinariaOFF2716e7ea CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessuna chiusura di criteri originali, readbackSDK/rete/worstcase/nuovaCI aperti. [Rapporto](../../tools/CPU_PASS_BOARD_2026-12-19.md).",
     "GuardiaTunnel vuoto approvata e mantenuta dopo provaOFF: CPUaggregata45,97→44,74%, memoria/frame invariati, regressioniTunnel/Flow+threadssanitizzati passate. USBrecuperata, nuovaOTA37bc confermata; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md).",
     "CLOCK-PEER-DIRTY scartato: Core0−0,95punti e media−0,32 sotto il filtro; RXOFF3c601cb1 ripristinato e confermato, tre filefunzionali revertiti. UltimaCPUaggregata qualificata della variante mantenuta45,97%; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md).",
     "RX: confronto stessaimmagine/boot98 Core0 56,64→51,66%, Core1 39,23→38,00%, giriRuntime quasi invariati. Conferma defaultOFF CPUaggregata49,26→45,97%, RAM/frame invariati e regressioni75normali/75sanitizzate+can_threads passate. Variante481261f/OFF3c601cb1 mantenuta sullaB; nessuna qualifica integrale o criterio originale chiuso. [Rapporto](../../tools/CORE0_RX_BOARD_2026-12-19.md).",
@@ -20220,5 +20221,32 @@
     "aggregate_candidate": 44.74193548387097,
     "report": "tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md",
     "original_rows_changed": false
+  },
+  "cpu_pass_followup_2026_12_19": {
+    "selected_changes": [
+      "Comm terminal proof maintenance guard",
+      "CAN empty quota inventory guard"
+    ],
+    "rejected_changes": [
+      "CAN driver idle event wait",
+      "Core1 remote registry lock batch"
+    ],
+    "source_commit": "6270ebde677e7c4ab0b46602175b2753569ef769",
+    "image_off_sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+    "on_reference_core_busy_percent": [
+      52.71397564651394,
+      37.96886186015894
+    ],
+    "on_retained_core_busy_percent": [
+      44.12863843183066,
+      36.00921749021014
+    ],
+    "off_aggregate_reference": 44.74193548387097,
+    "off_aggregate_retained": 41.96774193548387,
+    "report": "tools/CPU_PASS_BOARD_2026-12-19.md",
+    "static_delta_bytes": 0,
+    "physical_full_qualification": false,
+    "original_rows_changed": false,
+    "full_ticket_complete": false
   }
 }

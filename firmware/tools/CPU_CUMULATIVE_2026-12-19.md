@@ -1,5 +1,10 @@
 # Somma delle prove CPU — stato aggiornato19 dicembre2026
 
+## Aggiornamento: ultimo giro misurato
+
+Con gli stessi osservatori: **Core0 52,71→44,13%, Core1 37,97→36,01%**. Comm equote mantenuti, driveridle eprima provaCore1 scartati. Senza diagnostica: **CPUaggregata44,7419→41,9677%**. [Rapporto](CPU_PASS_BOARD_2026-12-19.md). Nessuna misura separata percoreOFF. Il resto di questa pagina e i campi aritmetici storici delJSON descrivono lo stadioTunnel precedente; ilJSON ha una sezione current_ordered_pass per l’ultimo giro. Non sommare contributi di confronti diversi come se fossero indipendenti.
+
+
 Ora sono mantenute **sei** ottimizzazioni: le cinque del riepilogo precedente più la guardiaFREE dei bufferTunnel, confermata nella versioneordinariaOFF. Ultimi valori osservati: **Core0 50,8327% eCore1 38,0264% con diagnosticaON**. Il binarioordinarioOFF37bc misura **44,7419% aggregato**, senza nuova misura percoreOFF. B/USB sola/nopeer/EMPTY/240MHz, senzaapplicativoutente: non qualifica scalabilità o worstcase.
 
 ## Contributi delle sei modifiche mantenute

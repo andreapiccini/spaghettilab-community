@@ -191,5 +191,34 @@
       0.3245489869714788
     ]
   },
-  "off_candidate_selected_sha256": "37bc5df390201b9cd3dcb4dd4e81ea610274f9672e70cb7b6bd4f866ff158ebc"
+  "off_candidate_selected_sha256": "37bc5df390201b9cd3dcb4dd4e81ea610274f9672e70cb7b6bd4f866ff158ebc",
+  "current_ordered_pass": {
+    "scope": "Measured matched observer pass, not an additive forecast of historic experiments",
+    "reference_core_busy_percent": [
+      52.71397564651394,
+      37.96886186015894
+    ],
+    "retained_core_busy_percent": [
+      44.12863843183066,
+      36.00921749021014
+    ],
+    "gain_pp": [
+      8.585337214683278,
+      1.9596443699487978
+    ],
+    "off_aggregate_reference": 44.74193548387097,
+    "off_aggregate_retained": 41.96774193548387,
+    "off_image_sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+    "per_core_off_not_measured": true,
+    "retained": [
+      "Comm guard",
+      "quota empty guard"
+    ],
+    "rejected": [
+      "CAN driver idle",
+      "Core1 batch lock"
+    ],
+    "report": "CPU_PASS_BOARD_2026-12-19.md"
+  },
+  "historical_top_level_arithmetic_scope": "Top-level retained_trials/nominal_endpoint/last_measured_on fields describe the earlier six-trial Tunnel stage; current_ordered_pass above is the latest matched measurement. Do not mix or sum the stages as independent contributions."
 }

@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "baseline_image": {
+    "bytes": 1440576,
+    "sha256": "37bc5df390201b9cd3dcb4dd4e81ea610274f9672e70cb7b6bd4f866ff158ebc",
+    "flow_version": "1.0.0"
+  },
+  "image": {
+    "bytes": 1440672,
+    "sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "absent_diagnostic_symbols": [
+    "runtime_profile",
+    "runtime_profile_report",
+    "receive_compare",
+    "receive_round_reference",
+    "receive_round_optimized",
+    "diagnostics_profile_level",
+    "can_bridge_timing",
+    "comm_timing",
+    "comm_timing_begin",
+    "comm_timing_mark",
+    "comm_timing_report"
+  ]
+}

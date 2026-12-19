@@ -1,0 +1,116 @@
+{
+  "completed": true,
+  "scope": "Consolidated retained Comm and quota changes with CAN/Tunnel/Flow/remote regressions after physical benefit; rejected driver and Core1 batch scans absent; not a CPU simulation; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_firmware_proof",
+        "test_firmware_target",
+        "test_firmware_update",
+        "test_can_tunnel",
+        "test_flow_channel",
+        "test_power_quota",
+        "test_power_quota_wire",
+        "test_power",
+        "test_can_bridge",
+        "test_can_clock_core",
+        "test_can_clock_network",
+        "test_remote_commands",
+        "test_device_registry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.4530222080065869
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(firmware_proof|firmware_target|firmware_update|can_tunnel|flow_channel|power_quota|power_quota_wire|power|can_bridge|can_clock_core|can_clock_network|remote_commands|device_registry)$"
+      ],
+      "exit": 0,
+      "seconds": 2.754659458005335
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_firmware_proof",
+        "test_firmware_target",
+        "test_firmware_update",
+        "test_can_tunnel",
+        "test_flow_channel",
+        "test_power_quota",
+        "test_power_quota_wire",
+        "test_power",
+        "test_can_bridge",
+        "test_can_clock_core",
+        "test_can_clock_network",
+        "test_remote_commands",
+        "test_device_registry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.4163147080107592
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(firmware_proof|firmware_target|firmware_update|can_tunnel|flow_channel|power_quota|power_quota_wire|power|can_bridge|can_clock_core|can_clock_network|remote_commands|device_registry)$"
+      ],
+      "exit": 0,
+      "seconds": 3.3306403330061585
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_threads",
+        "test_flow_threads",
+        "test_power_quota_threads",
+        "test_remote_threads",
+        "test_registry_threads",
+        "test_health_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.29242800001520663
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(can_threads|flow_threads|power_quota_threads|remote_threads|registry_threads|health_threads)$"
+      ],
+      "exit": 0,
+      "seconds": 30.902050542004872
+    }
+  ]
+}

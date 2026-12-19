@@ -1,0 +1,30 @@
+{
+  "completed": false,
+  "scope": "Consolidated retained Comm and quota changes with CAN/Tunnel/Flow/remote regressions after physical benefit; rejected driver and Core1 batch scans absent; not a CPU simulation; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_firmware_proof",
+        "test_firmware_target",
+        "test_firmware_update",
+        "test_can_tunnel",
+        "test_flow_channel",
+        "test_power_quota",
+        "test_power_quota_wire",
+        "test_power",
+        "test_can_bridge",
+        "test_can_clock",
+        "test_remote_commands",
+        "test_device_registry",
+        "-j4"
+      ],
+      "exit": 1,
+      "seconds": 0.040732958004809916
+    }
+  ]
+}

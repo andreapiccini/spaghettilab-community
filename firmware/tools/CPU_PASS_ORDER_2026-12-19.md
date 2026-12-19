@@ -23,3 +23,7 @@ CommON280 favorevole: Core0 52,7139756→45,9287388%,Core1 37,9688619→36,19725
 ## Passi1–4 completati, passo5 Core1
 
 CommON280 favorevole+regressioni; driveridle scartato con ripristinoComm confermato; quoteCANONfffc78c9 favorevole+regressioni:44,1286384/36,0092175%, mean−0,9941punti dalComm. RAM/frame invariati. [Report e riepilogoCore0](CAN_QUOTA_EMPTY_BOARD_2026-12-19.md). Passo5: pianoAUTO_CORE1_REMOTE_SCAN registrato prima di implementare; fallback immutabile quoteONfffc78c9. UnaOTA e60s, stessi osservatori. VerificaOFF combinata ancora dovuta.
+
+## Esito finale del giro
+
+Passi1–4 completati conComm equote mantenuti, driveridle scartato. Passo5Core1 eseguito: lockbatch scartato, ripristinoquoteONfffc confermato; nessun guadagno autonomoCore1 da questo tentativo. ConsolidamentoOFF2716e7ea sullaB confermato e60s: CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessun nuovo readbackSDK/CI/rete/worstcase. [Rapporto definitivo di questo giro](CPU_PASS_BOARD_2026-12-19.md). PerCore1 prossimo: tempi attivi/attese/giri per fase prima di nuove varianti, come inRESUME.

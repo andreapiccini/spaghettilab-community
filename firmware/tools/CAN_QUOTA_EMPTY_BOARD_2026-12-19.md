@@ -11,3 +11,7 @@ Candidato mantenuto **provvisoriamenteON**, controllo defaultOFF dell’insieme 
 ## Riepilogo del giroCore0
 
 A parità di osservatori il riferimento di inizioComm103db947 era52,7140/37,9689%; ultimo candidato44,1286/36,0092%: **−8,5853puntiCore0 e−1,9596Core1**. Commguard mantenuto e nuova guardiaquote mantenuta provvisoriamente; driveridle respinto. Non sommare di nuovo i precedenti guadagni già contenuti nel riferimento e non attribuire questi numeriON alla versioneOFF. Prossimo: primo giroCore1 sul registroremoto, poi verificaOFF dell’insieme.
+
+## Consolidamento successivo
+
+La combinazione mantenuta è stata verificata senza tutte le sonde temporanee: OFF2716e7ea, CPUaggregata44,7419→41,9677%, regressioni congiunte passate. [Rapporto e limiti](CPU_PASS_BOARD_2026-12-19.md). La precedente dicitura “provvisorioON” descrive il momento dello screening, non lo stato finale del banco.

@@ -1,0 +1,65 @@
+{
+  "completed": true,
+  "candidate_image": {
+    "bytes": 1446496,
+    "sha256": "67440d8c9e538906e1563eae5f34842a2e10b2a0b86fcaad56cceb90f225ddf6",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1446512,
+    "sha256": "fffc78c99506cca7c53cca42907e9569c07bfed5243e467684dc244dcb6e0fda",
+    "flow_version": "1.0.0"
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "stack_deltas": {
+    "same_peer": 0,
+    "refresh_nodes": 0,
+    "cached": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU32": 0,
+    "nunavutGetI32": 0,
+    "nunavutGetU16": 0,
+    "spaghetti_DeviceCommand_Response_1_0_deserialize_": 0,
+    "spaghetti_DeviceCommand_Request_1_0_deserialize_": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_DeviceCommand_Response_1_0_serialize_": 0,
+    "spaghetti_DeviceCommand_Request_1_0_serialize_": 0,
+    "wake_locked": 0,
+    "reply": 0,
+    "send_response_context": 0,
+    "incoming_round": 0,
+    "send_response": 0,
+    "replay_locked": 0,
+    "repeat": 0,
+    "request": 0,
+    "registry_remote_init": 0,
+    "device_registry_bind_remote": 0,
+    "registry_remote_reset_locked": 0,
+    "registry_remote_round": 0,
+    "device_registry_remote_can_init": 0,
+    "registry_remote_driver_reply_locked": 0
+  },
+  "layout": {
+    "baseline": {
+      "transfer": 56,
+      "incoming": 72,
+      "result": 56
+    },
+    "candidate": {
+      "transfer": 56,
+      "incoming": 72,
+      "result": 56
+    }
+  }
+}

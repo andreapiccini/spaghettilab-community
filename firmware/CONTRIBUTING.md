@@ -273,3 +273,10 @@ Preservare la maschera privata di `receive.c`: rispecchia `sources[].node!=0`, a
 ## BufferTunnel vuoti
 
 La guardiaFREE prima della copia diSlot è mantenuta dopo approvazioneutente e prova fisicaOFF. Controllo e copia devono rimanere sotto lo stesso mutex: perFREE rilasciare econtinue del solo slot, preservando la manutenzioneowner/epoch/controllo precedente e tutti gli slotoccupati. Nessun puntatore aSlot oltre il lock, nessuna eliminazione di buffer/capacità. Rieseguire can_tunnel/flow_channel normali eASanUBSan piùcan_threads/flow_threads, preservando timeout/ownership/backpressure/ACK e casi sessionevecchia; qualifica lunga e retefisica rimangono distinte. [ProvaOFF](tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md) · [Aree successive](tools/CORE0_NEXT_AREAS_2026-12-19.md). I5312B sono copie evitate per giro a vuoto, non RAM liberata o percentualeCPU garantita.
+
+
+### GuardieCPU da preservare nel giro Comm/CAN del19dicembre2026
+
+FirmwareProofneedsround è un suggerimento privato di manutenzione (WAIT/HASH), mai un’accettazione della prova: laquery deve restare fresca rispetto allo stato di boot. Preservare il caso READY→bootcambiato che rifiuta ancora laquery. Per lequoteCAN, peers_mask rispecchia node!=0 nello stesso lock: expiry della solaquota con identityviva mantiene record/bit, riserva euncertainty. Non trasformare ilramovuoto in esclusione dipeerLOST otimeout. Audit delpadding sulMCU e caso cleanup→nuovalifetime→expiry sono obbligatori quando cambiano questi percorsi.
+
+Il consumo di Runtime va confrontato insieme ai giri/s e alcarico dichiarato: alleggerire un giro può aumentare i giri/s e l’occupazione totale. Il tentativo di raggruppare lock remoti e quello driveridle sono stati scartati dopo misura fisica; non considerarli prerequisiti mantenuti. [Ordine, risultati e ripresa](tools/CPU_PASS_ORDER_2026-12-19.md). Nessun valoreON va attribuito alla versioneOFF senza nuova misura; il segnale ordinarioOFF è aggregato, non percore.
