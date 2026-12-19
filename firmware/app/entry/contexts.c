@@ -242,14 +242,16 @@ static void runtime_timing_report(uint64_t now)
 #endif
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
 /* Bench only. This is not a production next-deadline policy. Runtime owns all fields. */
-static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors;uint8_t enabled;} runtime_idle_wait;
+static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors;uint8_t enabled,armed;} runtime_idle_wait;
 _Static_assert(sizeof runtime_idle_wait<=64,"bounded temporary idle wait observer");
 static uint32_t runtime_idle_wait_begin(uint32_t wait)
 {
     if((runtime_idle_wait.rounds&63u)==0) {
-        LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_INTERNAL_BUS,&level)==ERR_OK&&level>=LOG_INFO;
+        LogLevel level;uint8_t observed=diagnostics_profile_level(LOG_SOURCE_INTERNAL_BUS,&level)==ERR_OK;
+        if(observed&&level<LOG_INFO)runtime_idle_wait.armed=1;
+        uint8_t enabled=runtime_idle_wait.armed&&observed&&level>=LOG_INFO;
         if(enabled!=runtime_idle_wait.enabled) {
-            runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};runtime_idle_wait.enabled=enabled;
+            uint8_t armed=runtime_idle_wait.armed;runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};runtime_idle_wait.enabled=enabled;runtime_idle_wait.armed=armed;
         }
     }
     if(!runtime_idle_wait.last)runtime_idle_wait.last=hal_time_us();
@@ -283,8 +285,8 @@ static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
         valid?(int32_t)runtime_idle_wait.timers:-1,valid?(int32_t)runtime_idle_wait.notices:-1);
     diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_WAKE_OPERATIONS,
         valid?(int32_t)runtime_idle_wait.owners:-1,valid?(int32_t)runtime_idle_wait.other:-1);
-    uint8_t enabled=runtime_idle_wait.enabled;runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};
-    runtime_idle_wait.enabled=enabled;runtime_idle_wait.last=now;
+    uint8_t enabled=runtime_idle_wait.enabled,armed=runtime_idle_wait.armed;runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};
+    runtime_idle_wait.enabled=enabled;runtime_idle_wait.armed=armed;runtime_idle_wait.last=now;
 }
 #endif
 static void round_runtime(void)
