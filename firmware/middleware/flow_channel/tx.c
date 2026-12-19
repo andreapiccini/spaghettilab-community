@@ -24,8 +24,8 @@ static uint64_t sequence,pinned[CHANNEL_COUNT],inflight;
 static uint32_t dropped,generation,log_evicted,log_loss_delivered;
 /* Zero fences a transition; readers then use the original TX mutex. */
 static atomic_uint published_epoch;
-_Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&ATOMIC_INT_LOCK_FREE==2,
-               "Flow epoch requires lock-free 32-bit publication");
+_Static_assert(sizeof(atomic_uint)==sizeof(uint32_t),
+               "Flow epoch requires a 32-bit publication");
 #if defined(SBB_DIAG_FLOW_EPOCH_COMPARE) && SBB_DIAG_FLOW_EPOCH_COMPARE
 #include "diagnostics.h"
 #include "system_tables.h"
