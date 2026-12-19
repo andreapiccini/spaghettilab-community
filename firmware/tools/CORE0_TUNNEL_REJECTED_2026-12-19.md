@@ -1,0 +1,9 @@
+# Copie di slot tunnel liberi: variante scartata —19 dicembre2026
+
+Source1ef1603, pianoAUTO_CORE0_TUNNEL_COPY. Verificato nel codice macchina che il vecchio percorso copiava664B per ciascuno degli8slot prima di esaminareFREE; il candidato verifica lo stato sotto lo stesso mutex e copia soltanto slot nonFREE. Statica0B e frame1488B invariato; SDKconfig byte-identico, immagine eISR superati.
+
+Screening fisico60,035s suB/UID30962499065124, USB sola, EMPTY/Idle/nopeer, CPU240MHz eCPUobserverON/CANOFF. Core0 56,7537→56,4771% (−0,2765punti), Core1 37,5886→37,9132% (+0,3245punti). Filtro1punto non superato e somma dei core lievemente peggiore; non mantenuta. TaskComm14,3296% eCANapp31,8892%; i5312B/giro dal codice non sono una misura del costoCPU. Nessuna issue/errorePower nel segmento, boot_count83→83, archivio invariato e righe isolate.
+
+CandidateON7bc10989405b100e8f09f4e2cfdd5c4e9ccbb7874071a23c0c747d95dce3b9ff,1443472B; al termine ripristinato il riferimentoON0aa08206dd85c4244760b82a75cd7f502d35fdba2a14e27870c3f2b9e2a5769e tramiteOTA protetta, conferma di avvio osservata, EMPTY/Idle/righe isolate. Nessun nuovo readbackSDK o slot/seq attestato. Revert del solo tunnel.c; non eseguiti i nuovi test host previsti soltanto dopo beneficioCPU. [Evidenze](evidence/2026-12-19-core0-tunnel-rejected/comparison.json), [ripristino](evidence/2026-12-19-core0-tunnel-rejected/bench-state.json). DiagnosticaON durante la sessione,OFF alla fine. Nessun ticket chiuso.
+
+Quattro tentativi recenti non mantenuti: RX, TOPOLOGY-IDLE, SETTINGS-SCAN eTUNNEL-COPY. Restano le quattro ottimizzazioni già confermate fino a d02116b. Prima di altri interventi funzionali conviene misurare i tempi dei sottopercorsiCAN con una sonda campionata temporanea e valutarne il costo: la riduzione del lavoro apparente non si è tradotta in guadagno complessivo. Nessuna causa di cache/concorrenza è isolata.
