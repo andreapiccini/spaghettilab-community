@@ -130,14 +130,18 @@ ErrorCode settings_write(uint16_t key,const uint8_t *value,uint16_t len,OwnerId 
 ErrorCode settings_comm_round(void)
 {
     if(!initialized)return HAL_INVALID_PARAM;
+    /* Keep the bounded clean scan under one acquisition. Publication may
+     * invoke readers/writers, so release first and recheck each later flag. */
+    hal_lock(cache_lock);
     for(unsigned i=0;i<setting_count;++i) {
-        hal_lock(cache_lock);uint8_t dirty=cache[i].dirty;cache[i].dirty=0;hal_unlock(cache_lock);
-        if(!dirty)continue;
+        if(!cache[i].dirty)continue;
+        cache[i].dirty=0;hal_unlock(cache_lock);
         uint8_t bytes[4];put32(bytes,setting_table[i].id,4);
         ErrorCode err=internal_bus_publish(TOPIC_SETTINGS_CHANGED,LOG_SOURCE_SETTINGS,bytes,4);
-        if(err!=ERR_OK) {hal_lock(cache_lock);cache[i].dirty=1;hal_unlock(cache_lock);return err;}
+        hal_lock(cache_lock);
+        if(err!=ERR_OK) {cache[i].dirty=1;hal_unlock(cache_lock);return err;}
     }
-    return ERR_OK;
+    hal_unlock(cache_lock);return ERR_OK;
 }
 
 ErrorCode settings_factory_reset(void)
