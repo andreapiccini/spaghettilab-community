@@ -20,9 +20,11 @@ typedef struct {
 typedef struct {
  HalLock *lock;CanSource sources[32];Listener listeners[INTERNAL_BUS_TOPICS];uint16_t channels[1000];
  uint32_t serial,epoch,mapping,dropped;uint64_t last_report,clock_checked;uint8_t reported;
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
  /* Mirrors sources[].node!=0, including the unbound invalidation interval.
   * Update only with the node replacement under receiver.lock. */
  uint32_t source_mask;
+#endif
 } ReceiverState;
 static ReceiverState *receiver_state;
 #define receiver (*receiver_state)
@@ -72,8 +74,10 @@ static ErrorCode bind_source(uint8_t board,uint8_t node,uint8_t force,uint8_t pr
  uint64_t since=at+1>source->since?at+1:source->since;
  uint32_t generation=next_token();*source=(CanSource){.since=since,.generation=generation,.node=node,
      .clock_proven=proven,.proof_ms=(uint16_t)(at/1000)};
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
  if(node)receiver.source_mask|=UINT32_C(1)<<board;
  else receiver.source_mask&=~(UINT32_C(1)<<board);
+#endif
  hal_unlock(receiver.lock);
  /* The unbound interval rejects new deliveries. Invalidate before publishing
   * the new source; callbacks may reenter binding safely while quality wakes. */
@@ -200,7 +204,82 @@ static void arrived(uint8_t node,uint16_t port,uint32_t token,const uint8_t *dat
  ErrorCode err=internal_bus_publish_received(listener.network,&listener.scope,value,length,origin,quality);
  if(err!=ERR_OK)count_drop();
 }
-void can_receive_round(void)
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
+#define RX_REFERENCE_NAME static __attribute__((noinline)) void receive_round_reference
+#else
+#define RX_REFERENCE_NAME void can_receive_round
+#endif
+RX_REFERENCE_NAME(void)
+{
+ if(!receiver_state||!receiver.lock)return;
+ uint32_t expired=0;
+ hal_lock(receiver.lock);clock_sweep_locked(hal_time_us());
+ for(unsigned board=0;board<32;board++)if(receiver.sources[board].clock_expired)expired|=UINT32_C(1)<<board;
+ hal_unlock(receiver.lock);
+ /* Expiry must also retire cached GOOD values and previously captured Bus
+  * scopes. Reuse the normal lifetime transition, outside the receiver lock:
+  * quality wake callbacks may reenter binding. A newer proof/rebind wins via
+  * the generation check and clears clock_expired in its replacement state. */
+ for(unsigned board=0;board<32;board++)if(expired&(UINT32_C(1)<<board)) {
+  hal_lock(receiver.lock);CanSource source=receiver.sources[board];hal_unlock(receiver.lock);
+  if(source.bound&&source.clock_expired)
+   (void)bind_source((uint8_t)board,source.node,1,0,hal_time_us(),source.generation);
+ }
+ uint32_t epoch,mapping;(void)internal_bus_sharing_generation(&epoch,&mapping);
+ uint8_t epoch_changed=epoch!=receiver.epoch;
+ if(epoch_changed) {
+  for(unsigned i=0;i<INTERNAL_BUS_TOPICS;i++) {
+   hal_lock(receiver.lock);Listener old=receiver.listeners[i];
+   uint8_t remove=old.enabled&&old.scope.program_epoch!=epoch;
+   if(remove){receiver.listeners[i].enabled=0;if(receiver.channels[old.scope.can_channel]==i+1)receiver.channels[old.scope.can_channel]=0;}
+   hal_unlock(receiver.lock);
+   if(remove)(void)can_bridge_unsubscribe_port((uint16_t)(1000+old.scope.can_channel),old.token);
+  }
+  receiver.epoch=epoch;
+ }
+ uint8_t mapping_changed=epoch_changed||mapping!=receiver.mapping;receiver.mapping=mapping;
+ CanSource sources[32];uint64_t last_seen[32];uint8_t new_loss[32]={0},any_loss=0;
+ hal_lock(receiver.lock);memcpy(sources,receiver.sources,sizeof sources);hal_unlock(receiver.lock);
+ hal_lock(bridge.lock);
+ for(unsigned board=0;board<32;board++)last_seen[board]=sources[board].bound?bridge.peers[sources[board].node]:0;
+ hal_unlock(bridge.lock);uint64_t now=hal_time_us()+1;
+ hal_lock(receiver.lock);
+ for(unsigned board=0;board<32;board++) {
+  CanSource *source=&sources[board];if(!source->bound||receiver.sources[board].generation!=source->generation)continue;
+  uint64_t last=last_seen[board]?last_seen[board]:source->since;uint8_t lost=now-last>=3000000;
+  new_loss[board]=lost&&!receiver.sources[board].lost;any_loss|=new_loss[board];receiver.sources[board].lost=lost;
+ }
+ hal_unlock(receiver.lock);
+ /* The common path is 32 small lease checks. Scan mappings only at a
+  * topology/lease transition, not 32*256 lock acquisitions on every frame. */
+ if(mapping_changed||any_loss)for(unsigned i=0;i<INTERNAL_BUS_TOPICS;i++) {
+  Listener listener;hal_lock(receiver.lock);listener=receiver.listeners[i];hal_unlock(receiver.lock);
+  if(!listener.enabled)continue;
+  unsigned board=listener.scope.source_board;
+  if(new_loss[board]&&listener.source_generation==sources[board].generation)(void)internal_bus_received_unreachable(listener.network,&listener.scope);
+  if(!mapping_changed)continue;
+  Topic topic;uint32_t current_epoch,version;
+  ErrorCode err=internal_bus_sharing_state(listener.network,&topic,&current_epoch,&version);
+  if(err==ERR_OK&&configured(&topic,&listener)&&current_epoch==listener.scope.program_epoch&&version==listener.scope.sharing_version)continue;
+  hal_lock(receiver.lock);Listener *current=&receiver.listeners[i];
+  uint8_t suspended=err==ERR_OK&&configured(&topic,&listener)&&!receiver.sources[board].bound;
+  if(!suspended&&current->enabled&&current->token==listener.token&&refresh_locked(current)!=ERR_OK) {
+   current->enabled=0;receiver.channels[current->scope.can_channel]=0;
+   (void)can_bridge_unsubscribe_port((uint16_t)(1000+current->scope.can_channel),current->token);
+  }
+  hal_unlock(receiver.lock);
+ }
+ now=hal_time_us();uint32_t dropped=0;hal_lock(receiver.lock);
+ if(receiver.dropped&&(!receiver.reported||now-receiver.last_report>=1000000)) {
+  dropped=receiver.dropped;receiver.dropped=0;receiver.last_report=now;receiver.reported=1;
+ }
+ hal_unlock(receiver.lock);
+ if(dropped)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,BUS_NOT_OWNER,dropped>INT32_MAX?INT32_MAX:(int32_t)dropped,0);
+}
+
+#undef RX_REFERENCE_NAME
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
+static __attribute__((noinline)) void receive_round_optimized(void)
 {
  if(!receiver_state||!receiver.lock)return;
  uint32_t expired=0;
@@ -272,3 +351,22 @@ void can_receive_round(void)
  hal_unlock(receiver.lock);
  if(dropped)diagnostics_log(LOG_WARNING,LOG_SOURCE_CAN_BRIDGE,BUS_NOT_OWNER,dropped>INT32_MAX?INT32_MAX:(int32_t)dropped,0);
 }
+
+/* Diagnostic-only selector: both algorithms remain on the CAN context.
+ * No callbacks/logging under receiver.lock; production has no selector. */
+static struct {uint32_t rounds;uint8_t fast,seen;} receive_compare;
+void can_receive_round(void)
+{
+ if((receive_compare.rounds++&127u)==0) {
+  LogLevel level;
+  if(diagnostics_profile_level(LOG_SOURCE_TOPOLOGY_DISCOVERY,&level)==ERR_OK) {
+   uint8_t fast=level>=LOG_INFO;
+   if(!receive_compare.seen||fast!=receive_compare.fast) {
+    receive_compare.fast=fast;receive_compare.seen=1;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_CAN_BRIDGE,LOG_MSG_RX_COMPARE_MODE,fast,1);
+   }
+  }
+ }
+ if(receive_compare.fast)receive_round_optimized();else receive_round_reference();
+}
+#endif

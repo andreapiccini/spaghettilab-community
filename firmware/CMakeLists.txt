@@ -21,6 +21,15 @@ if(SBB_DIAG_CAN_PROFILE)
   add_compile_definitions(SBB_DIAG_CAN_PROFILE=1)
 endif()
 
+# Temporary same-image RX experiment; never selected by product settings.
+option(SBB_DIAG_RX_COMPARE "Compare RX algorithms and count Runtime rounds on bench" OFF)
+if(SBB_DIAG_RX_COMPARE AND NOT SBB_DIAG_CPU_PROFILE)
+  message(FATAL_ERROR "RX comparison requires the CPU observer")
+endif()
+if(SBB_DIAG_RX_COMPARE)
+  add_compile_definitions(SBB_DIAG_RX_COMPARE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

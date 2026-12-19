@@ -177,6 +177,23 @@ static void route_completion(const HalCompletion *item)
 /* DEV-04: Entry binds middleware peers without a registry/discovery cycle. */
 static ErrorCode remote_peer(uint64_t uid,uint8_t node,DeviceRemotePeer *peer)
 {return topology_discovery_peer(uid,node,&peer->board,&peer->node,&peer->lifetime);}
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
+/* Runtime-owned and diagnostic-only: no new task, lock or scheduler policy. */
+static struct {uint64_t last;uint32_t rounds;} runtime_profile;
+static void runtime_profile_report(void)
+{
+    ++runtime_profile.rounds;
+    if((runtime_profile.rounds&127u)!=0)return;
+    uint64_t now=hal_time_us();
+    if(!runtime_profile.last){runtime_profile.last=now;runtime_profile.rounds=0;return;}
+    uint64_t span=now-runtime_profile.last;
+    if(span<2000000u)return;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_PROFILE_ROUNDS,
+        runtime_profile.rounds<=INT32_MAX?(int32_t)runtime_profile.rounds:0,
+        span<=INT32_MAX?(int32_t)span:0);
+    runtime_profile.last=now;runtime_profile.rounds=0;
+}
+#endif
 static void round_runtime(void)
 {
     HalCompletion item;
@@ -203,6 +220,9 @@ static void round_runtime(void)
     (void)generator_round();
     (void)row_manager_round();
     if(!stopping)(void)program_manager_runtime_round();
+#if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
+    runtime_profile_report();
+#endif
 }
 
 /* Backlog: CTX-01. comm: flow_channel, message_codec, settings,
