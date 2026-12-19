@@ -234,3 +234,7 @@ Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PR
 ### Prova fisica19dicembre e stato di consolidamento
 
 [Prova](../../tools/POWER_10HZ_BOARD_2026-12-19.md):73,90→61,25% complessivi,600s+60s senzaFlow, nessun reset. Misura successiva per attività: core0 81,43%, core1 39,35%, senza peer; [esiti](../../tools/CPU_TASKS_BOARD_2026-12-19.md). Fonte numericaD1 in definitions ancora storica: consolidarla prima della versione definitiva secondo la ripresa19dicembre, senza cambiare snapshot originali o reintrodurre1ms. Su istruzione utente le prove hardware precedono le simulazioni nelle ottimizzazioni; qualifica finale aperta. [Attribuzione task approvata e implementata](PROPOSED_CPU_TASK_ATTRIBUTION.md): nessuna ulteriore ottimizzazione da applicare prima della scelta dell'utente.
+
+## DEC-CAN-DIAG-20261219 — diagnostica approvata
+
+L’utente conferma «si» alla [proposta](PROPOSED_CAN_DIAGNOSTIC_2026-12-19.md): snapshotHAL solo lettura, cinque parole statiche entro32B, quattro record/s, flagCAN separatoOFF e mutuamente esclusivo col profiloCPU. Una solaUSB sul gateway con schede unite ai pogo; nessuna modifica funzionale CAN o ottimizzazione approvata. Implementazione/prova fisica in corso, esiti non ancora attestati.

@@ -109,6 +109,10 @@ log_messages:
   - {id: 0xF076, name: cpu_profile_error, args: [code, detail]}
   - {id: 0xF077, name: cpu_profile_overflow, args: [code, detail]}
   - {id: 0xF078, name: cpu_profile_task, args: [task_meta, cpu_us]}
+  - {id: 0xF079, name: can_profile_status, args: [state_or_negative, packed_errors_or_code]}
+  - {id: 0xF07A, name: can_profile_bus, args: [bus_errors, error_flags]}
+  - {id: 0xF07B, name: can_profile_tx, args: [tx_ok, tx_failed]}
+  - {id: 0xF07C, name: can_profile_rx, args: [rx_valid, rx_dropped]}
 
 # Units (u16 in topics). Only appended at the end (D64).
 units:

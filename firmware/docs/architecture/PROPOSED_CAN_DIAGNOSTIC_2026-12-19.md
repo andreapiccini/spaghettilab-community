@@ -1,6 +1,6 @@
 # DEC-CAN-DIAG-20261219 — proposta da approvare
 
-Stato: NON APPROVATA, nessuna implementazione. Punto3 del piano CPU: rete reale a due schede senza applicativo utente. Riferimenti HAL-09, CAN-01, CAN-04, TOP-01, HLT-02; strati HAL/Platform e diagnostica System.
+Stato: APPROVATA il19dicembre2026 con risposta «si» al piano collegato in chat; implementazione e prova fisica in corso. Punto3 del piano CPU: rete reale a due schede senza applicativo utente. Riferimenti HAL-09, CAN-01, CAN-04, TOP-01, HLT-02; strati HAL/Platform e diagnostica System.
 
 ## Banco e problema osservato
 

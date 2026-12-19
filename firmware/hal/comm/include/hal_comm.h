@@ -48,3 +48,21 @@ ErrorCode hal_can_tx_result(uint32_t token,uint64_t *timestamp_us,ErrorCode *sta
 /** Received frames arrive as CanFrame items. */
 ErrorCode hal_can_set_receiver(HalQueue *queue);
 ErrorCode hal_can_state(CanState *state);
+
+/** Temporary CAN observer. SDK-free, read-only, no controller initialization.
+ * OFF/SIM return HAL_NOT_SUPPORTED; not ready returns HAL_BUSY. Errors leave
+ * *snapshot unchanged. Five cumulative uint32 counters/masks wrap modulo2^32;
+ * SDK error counters/state are instantaneous, not deltas. Samples of software
+ * counters and SDK status are adjacent, not one atomic bus-wide instant.
+ * rx_valid counts valid extended data frames; rx_dropped includes absent/full
+ * receiver. tx_ok/failed count terminal HAL results, including deadline/abort
+ * failures, not admission or necessarily actual wire transmissions.
+ * error_flags bits0..4: arbitration lost, bit, form, stuff, ACK. Arbitration
+ * loss alone is normal contention, not evidence of a faulty physical bus.
+ */
+typedef struct {
+    uint32_t tx_ok,tx_failed,rx_valid,rx_dropped,error_flags,bus_errors;
+    uint16_t tx_errors,rx_errors;
+    uint8_t state,reserved[3];
+} HalCanDiagnostic;
+ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *snapshot);

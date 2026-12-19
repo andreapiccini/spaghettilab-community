@@ -219,3 +219,6 @@ void sim_usb_set_send_limit(uint16_t bytes_per_call)
 {
     USB_LOCK(); usb_send_limit = bytes_per_call; USB_UNLOCK();
 }
+
+ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *snapshot)
+{return snapshot?HAL_NOT_SUPPORTED:HAL_INVALID_PARAM;}

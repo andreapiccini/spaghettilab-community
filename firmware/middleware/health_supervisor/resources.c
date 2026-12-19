@@ -2,6 +2,7 @@
 #include <string.h>
 #include "resources_private.h"
 #include "hal_system.h"
+#include "hal_comm.h"
 #include "hal_platform_services.h"
 #include "internal_bus.h"
 #include "diagnostics.h"
@@ -37,6 +38,22 @@ static void cpu_profile_report(uint64_t now)
         uint32_t meta=id | ((uint32_t)t->state<<8) | ((uint32_t)(t->core+1)<<16);
         diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CPU_PROFILE_TASK,(int32_t)meta,(int32_t)t->cpu_us);
     }
+}
+#endif
+
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+_Static_assert(sizeof(HalCanDiagnostic)<=64,"CAN diagnostic stack snapshot budget");
+static void can_profile_report(void)
+{
+    HalCanDiagnostic s;ErrorCode err=hal_can_diagnostic_read(&s);
+    if(err!=ERR_OK) {
+        diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CAN_PROFILE_STATUS,-1,err);return;
+    }
+    uint32_t errors=(uint32_t)s.tx_errors|((uint32_t)s.rx_errors<<16);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CAN_PROFILE_STATUS,s.state,(int32_t)errors);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CAN_PROFILE_BUS,(int32_t)s.bus_errors,(int32_t)s.error_flags);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CAN_PROFILE_TX,(int32_t)s.tx_ok,(int32_t)s.tx_failed);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_HEALTH_SUPERVISOR,LOG_MSG_CAN_PROFILE_RX,(int32_t)s.rx_valid,(int32_t)s.rx_dropped);
 }
 #endif
 
@@ -92,6 +109,9 @@ ErrorCode health_resources_round(void)
     last_sample_error=ERR_OK;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     cpu_profile_report(now);
+#endif
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+    can_profile_report();
 #endif
     float a=used(available[0],capacity[0]),b=used(available[1],capacity[1]);
     unsigned pool=b>a;float memory=pool?b:a,load=cpu>100?100:(float)cpu;

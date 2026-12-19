@@ -12,6 +12,15 @@ if(SBB_DIAG_CPU_PROFILE)
   add_compile_definitions(SBB_DIAG_CPU_PROFILE=1)
 endif()
 
+# DEC-CAN-DIAG-20261219: isolated temporary observer, explicit opt-in.
+option(SBB_DIAG_CAN_PROFILE "Collect bounded CAN controller diagnostic records" OFF)
+if(SBB_DIAG_CAN_PROFILE AND SBB_DIAG_CPU_PROFILE)
+  message(FATAL_ERROR "CAN and CPU temporary observers must be used separately")
+endif()
+if(SBB_DIAG_CAN_PROFILE)
+  add_compile_definitions(SBB_DIAG_CAN_PROFILE=1)
+endif()
+
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # PRG-02/FND-02: regenerating metadata is required after its schema changes.

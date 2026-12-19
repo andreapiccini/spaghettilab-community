@@ -50,8 +50,23 @@ static uint64_t serial;
 static int active=-1,ready,starting,init_finished,recovering,recovered;
 static CanState state=CAN_BUS_OFF;
 static ErrorCode init_result;
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+/* Existing guard owns these five words in ISR/task context. No log in ISR. */
+static struct {uint32_t tx_ok,tx_failed,rx_valid,rx_dropped,error_flags;} can_diagnostic;
+static bool CAN_ISR_ATTR diagnostic_error(twai_node_handle_t handle,const twai_error_event_data_t *event,void *arg)
+{
+    (void)handle;(void)arg;
+    uint32_t bits=(event->err_flags.arb_lost?1u:0u)|(event->err_flags.bit_err?2u:0u)|
+        (event->err_flags.form_err?4u:0u)|(event->err_flags.stuff_err?8u:0u)|(event->err_flags.ack_err?16u:0u);
+    portENTER_CRITICAL_ISR(&guard);can_diagnostic.error_flags|=bits;portEXIT_CRITICAL_ISR(&guard);
+    return false;
+}
+#endif
 static void CAN_ISR_ATTR finish_locked(CanTxSlot *s,ErrorCode result,uint64_t at)
 {
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+    if(result==ERR_OK)can_diagnostic.tx_ok++;else can_diagnostic.tx_failed++;
+#endif
     s->result=result;s->at=result==ERR_OK?at:0;
     s->state=s->token?SLOT_DONE:SLOT_FREE;
 }
@@ -65,7 +80,12 @@ static bool CAN_ISR_ATTR rx_done(twai_node_handle_t handle,const twai_rx_done_ev
     if(twai_node_receive_from_isr(handle,&wire)!=ESP_OK||!wire.header.ide||wire.header.rtr||wire.header.dlc>8)return false;
     f.id=wire.header.id;f.len=(uint8_t)wire.header.dlc;
     BaseType_t wake=pdFALSE;portENTER_CRITICAL_ISR(&guard);
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+    can_diagnostic.rx_valid++;
+    if(!receiver||xQueueSendFromISR((QueueHandle_t)receiver,&f,&wake)!=pdTRUE)can_diagnostic.rx_dropped++;
+#else
     if(receiver)xQueueSendFromISR((QueueHandle_t)receiver,&f,&wake);
+#endif
     portEXIT_CRITICAL_ISR(&guard);return wake==pdTRUE;
 }
 static bool CAN_ISR_ATTR tx_done(twai_node_handle_t handle,const twai_tx_done_event_data_t *event,void *arg)
@@ -99,6 +119,9 @@ static ErrorCode create_driver(void)
         .flags={.no_receive_rtr=1}};
     esp_err_t err=twai_new_node_onchip(&config,&node);if(err!=ESP_OK)return err==ESP_ERR_NO_MEM?SYS_OUT_OF_MEMORY:HAL_IO;
     twai_event_callbacks_t callbacks={.on_rx_done=rx_done,.on_tx_done=tx_done,.on_state_change=state_changed};
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+    callbacks.on_error=diagnostic_error;
+#endif
     twai_mask_filter_config_t filter={.id=0,.mask=0,.is_ext=1};
     if(twai_node_register_event_callbacks(node,&callbacks,NULL)!=ESP_OK||
        twai_node_config_mask_filter(node,0,&filter)!=ESP_OK||twai_node_enable(node)!=ESP_OK) {
@@ -229,3 +252,27 @@ ErrorCode hal_can_set_receiver(HalQueue *queue)
 {portENTER_CRITICAL(&guard);receiver=queue;portEXIT_CRITICAL(&guard);return can_start();}
 ErrorCode hal_can_state(CanState *out)
 {if(!out)return HAL_INVALID_PARAM;portENTER_CRITICAL(&guard);*out=ready?state:CAN_BUS_OFF;portEXIT_CRITICAL(&guard);return ERR_OK;}
+
+ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *out)
+{
+    if(!out)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
+    HalCanDiagnostic sample={0};twai_node_handle_t observed;
+    portENTER_CRITICAL(&guard);
+    if(!ready){portEXIT_CRITICAL(&guard);return HAL_BUSY;}
+    /* Once ready this driver/handle is never deleted. Avoid project -> SDK
+     * nested locking here; ISR software counters are copied separately. */
+    observed=node;sample.tx_ok=can_diagnostic.tx_ok;sample.tx_failed=can_diagnostic.tx_failed;
+    sample.rx_valid=can_diagnostic.rx_valid;sample.rx_dropped=can_diagnostic.rx_dropped;
+    sample.error_flags=can_diagnostic.error_flags;
+    portEXIT_CRITICAL(&guard);
+    twai_node_status_t status;twai_node_record_t statistics;
+    if(twai_node_get_info(observed,&status,&statistics)!=ESP_OK)return HAL_IO;
+    sample.state=status.state==TWAI_ERROR_BUS_OFF?CAN_BUS_OFF:
+        status.state==TWAI_ERROR_PASSIVE?CAN_PASSIVE:CAN_ACTIVE;
+    sample.tx_errors=status.tx_error_count;sample.rx_errors=status.rx_error_count;
+    sample.bus_errors=statistics.bus_err_num;*out=sample;return ERR_OK;
+#else
+    return HAL_NOT_SUPPORTED;
+#endif
+}
