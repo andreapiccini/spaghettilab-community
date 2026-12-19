@@ -1,0 +1,45 @@
+{
+  "scope": "Measured baseline on the physical board, aggregate CPU; no per-core attribution",
+  "version": "0.0.0",
+  "sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+  "diagnostic_profile": false,
+  "active_seconds": 600.3080747080385,
+  "no_flow_seconds": 60.02784104197053,
+  "cpu_percent": {
+    "min": 73.0,
+    "max": 74.0,
+    "mean": 73.8970099667774,
+    "median": 74.0,
+    "p95": 74.0,
+    "samples": 301
+  },
+  "memory_worst_pool_percent": {
+    "samples": 574,
+    "min": 94.973564,
+    "max": 94.973564,
+    "mean": 94.973564
+  },
+  "archive_generation": 516,
+  "completed": true,
+  "empty_program_and_rows_isolated": true,
+  "one_hello_during_active_segment": true,
+  "automatic_reconnects": 0,
+  "private_full_result_sha256": "a592a19e1db1522f767226f3d9949ea63320e3ac20e5adde7eb355d210ebd63a",
+  "limitations": [
+    "No debugger/halt or diagnostic instrumentation",
+    "Only USB, no matrix or external loads/peers",
+    "RAM is worst-pool percentage, not exact internal free/DMA bytes or stack watermark"
+  ],
+  "fresh_preinstallation_readback": {
+    "backup_bytes": 4194304,
+    "backup_sha256": "132ba0cb656f4a7c3ee60662c487387c3ad5f8f091078bf4c7cf9428cd5dfb6c",
+    "selected": {
+      "sequence": 14,
+      "state": 2,
+      "eligible": true,
+      "slot": 1
+    },
+    "app_sha256": "343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c",
+    "sdk_valid": true
+  }
+}

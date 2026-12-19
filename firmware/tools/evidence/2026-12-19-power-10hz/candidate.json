@@ -1,0 +1,43 @@
+{
+  "scope": "Measured physical candidate; aggregate CPU only, not per-task or per-core attribution",
+  "source_commit": "96d62e46834d7557a38caa3da4c81cb071fe4c46",
+  "version": "1.0.0",
+  "sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+  "bytes": 1440048,
+  "diagnostic_profile": false,
+  "sdk_selected": {
+    "sequence": 15,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 0
+  },
+  "active_seconds": 600.0827399580157,
+  "no_flow_seconds": 60.02101841697004,
+  "cpu_percent": {
+    "min": 60.0,
+    "max": 69.0,
+    "mean": 61.245847176079735,
+    "median": 61.0,
+    "p95": 62.0,
+    "samples": 301
+  },
+  "memory_worst_pool_percent": {
+    "samples": 576,
+    "min": 94.973564,
+    "max": 94.973564,
+    "mean": 94.973564
+  },
+  "archive_generation": 516,
+  "completed": true,
+  "empty_program_and_rows_isolated": true,
+  "automatic_reconnects": 0,
+  "private_full_result_sha256": "2a5814340de01d4de18f3c9cd2b3486f83c6c7e8d8746c19cdbf1478f87787aa",
+  "limitations": [
+    "No debugger/halt or diagnostic instrumentation",
+    "No current per-core/task percentages",
+    "Only USB, no matrix or external loads/peers",
+    "RAM percentage is worst-pool use, not exact internal free/DMA bytes or stack watermark",
+    "Host sanitizer suite interrupted by user; native and remaining SDK profiles deferred; no final release qualification"
+  ]
+}

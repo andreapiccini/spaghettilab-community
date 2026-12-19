@@ -88,3 +88,8 @@ Conservare immagine baseline SHA343f6ff347fc20cc31d76bdb07a21c279a6ba028945c7701
 ripristinarla se emergono fault, avvio/OTA anomali o perdita di reattività.
 Il precedente End OTA oltre30s resta un fallimento da non ignorare. Non
 allargare scadenze di aggiornamento per promuovere il candidato.
+
+
+## Ordine delle prove aggiornato dall'utente il19 dicembre2026
+
+L'utente richiede esplicitamente, per valutare un miglioramento, di modificare, compilare, caricare sulla scheda e misurare prima, rimandando le simulazioni e l'integrazione definitiva a quando l'utilità è dimostrata. Questo aggiornamento supera l'ordine originario delle verifiche sopra, senza cambiare contratti, soglie, SDK, watchdog, limiti OTA o regole di approvazione architetturale. La prova fisica è un esperimento a programma vuoto/righe isolate, non accettazione definitiva. Suite normale156/156 già passata; sanitizzata interrotta su richiesta, native non iniziate. Preservare questi stati senza promuovere i controlli incompleti.

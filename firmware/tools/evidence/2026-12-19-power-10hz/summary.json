@@ -1,0 +1,35 @@
+{
+  "baseline_mean_percent": 73.8970099667774,
+  "candidate_mean_percent": 61.245847176079735,
+  "reduction_percentage_points": 12.651162790697668,
+  "relative_load_reduction_percent": 17.119992806725705,
+  "candidate_sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+  "source_commit": "96d62e46834d7557a38caa3da4c81cb071fe4c46",
+  "selected": {
+    "sequence": 15,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 0
+  },
+  "internal_static_delta_bytes": 16,
+  "refresh_static_delta_bytes": 24,
+  "normal_sim_groups_passed": 156,
+  "sanitizer_complete": false,
+  "native_complete": false,
+  "sdk_profiles_built": [
+    "board"
+  ],
+  "diagnostic_flag": false,
+  "final_qualification": false,
+  "original_cpu_below5_criterion_passed": false,
+  "no_original_ticket_closed": true,
+  "ota": {
+    "completed": true,
+    "transfer_seconds": 652.2107684999937,
+    "firmware_begin_seconds": 18.549654332979117,
+    "firmware_end_seconds": 27.597984292020556,
+    "post_boot_seconds": 60.02597654098645,
+    "boot_notice_observed": true
+  }
+}

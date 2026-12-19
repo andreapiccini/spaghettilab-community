@@ -229,3 +229,8 @@ Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PR
 ### Eccezione approvata: misura dopo cambio VPORT
 
 [DEC-POWER-10HZ-REFRESH-20261219](PROPOSED_POWER_10HZ_REFRESH.md) è confermata con «Approvo l’eccezione». Il cambio tensione richiede una coppia monouso tramite Safety e accetta solo una tensione la cui acquisizione è iniziata dopo il cambio. Verifica10ms e soglie95–105% invariate, spegnimento su errore,10Hz a regime. Due funzioni Power, nessun nuovo formato/task/coda/heap; massimo32B statici aggiuntivi da verificare. Candidato in qualificazione; le regressioni precedenti di ROW-04 sono conservate, non mascherate allargando le scadenze.
+
+
+### Prova fisica19dicembre e stato di consolidamento
+
+[Prova](../../tools/POWER_10HZ_BOARD_2026-12-19.md):73,90→61,25% complessivi,600s+60s senzaFlow, nessun reset. Nessuna nuova percentuale percore/task. Fonte numericaD1 in definitions ancora storica: consolidarla prima della versione definitiva secondo la ripresa19dicembre, senza cambiare snapshot originali o reintrodurre1ms. Su istruzione utente le prove hardware precedono le simulazioni nelle ottimizzazioni; qualifica finale aperta. [Proposta attribuzione task](PROPOSED_CPU_TASK_ATTRIBUTION.md), non approvata: nessuna ulteriore ottimizzazione da applicare prima della scelta dell'utente.

@@ -77,7 +77,10 @@ class Decoder:
             if owner==0:
                 timers,power=values[0xF071];other,timeouts=values[0xF072]
                 counts={'timers':timers,'power_completions':power,'other_events':other,'timeouts':timeouts}
-                counts['loops']=sum(counts.values());counts['safety_evaluations']=timers+power+other;window['counts']=counts
+                counts['loops']=sum(counts.values())
+                counts['safety_round_calls']=timers+power+other
+                # Legacy JSON alias: counts calls, not distinct-sample thresholds.
+                counts['safety_evaluations']=counts['safety_round_calls'];window['counts']=counts
                 window['per_second']={key:value*1000000/span for key,value in counts.items()}
             elif owner==1:
                 pairs,errors=values[0xF073];total,maximum=values[0xF074]

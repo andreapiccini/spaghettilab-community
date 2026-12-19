@@ -43,3 +43,8 @@ Il decoder controlla sorgenti, sequenze, cambio boot, duplicati, durate e dati m
 Conservare configurazione, sorgente, immagine e hash, controlli OFF/ON e budget statico massimo256B; SDK, stack, protezioni, capacità e tempi invariati. Eseguire i quattro profili board/bench/demo/usb_echo e le regressioni richieste dalla guida di contribuzione.
 Poi backup privato, confronto baseline/diagnostica 600s più60s senzaFlow, nessun debugger che fermi i core. Registrare CPU, memoria, archivio e stato operativo. Nuovo guasto, dati incoerenti o aumento CPU medio oltre1 punto richiedono interruzione della qualifica e ripristino.
 Infine ripristinare l'immagine baseline SHA256 `343f6ff347fc20cc31d76bdb07a21c279a6ba028945c77017451c93ef8d3673c`, verificarne hash, SDKVALID e continuità. Non promuovere ON a versione operativa permanente.
+
+
+## Letture a10Hz dal19 dicembre2026
+
+Con DEC-POWER-10HZ le soglie sono valutate solo su nuovi campioni. Gli eventi F071/F072 contano i risvegli e le chiamate a `safety_supervisor_round`, comprese manutenzione e richieste; non contano le sole valutazioni delle soglie. Il decoder espone `safety_round_calls`; il vecchio campo JSON `safety_evaluations` resta come alias compatibile di queste chiamate, non come contatore di campioni nuovi. Le esportazioni storiche restano immutate e riferite al loro sorgente. La R1 non qualificata non diventa una misura ufficiale della produzione; la distinta proposta diagnostica R2 resta non approvata. Vedere [contratti e verifiche10Hz](POWER_10HZ_VALIDATION.md).

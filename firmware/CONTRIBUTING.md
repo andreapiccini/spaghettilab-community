@@ -8,7 +8,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 
 | Documento | Uso |
 |---|---|
-| [Ripresa corrente](tools/RESUME_2026-12-18.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
+| [Ripresa corrente](tools/RESUME_2026-12-19.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
 | [Architettura corrente](docs/architecture/README.md) | Strati, contesti, invarianti e mappa del codice |
 | [Registro di implementazione](docs/architecture/IMPLEMENTATION_NOTES.md) | Precisazioni, differenze e decisioni ancora da approvare |
 | [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |
@@ -245,3 +245,8 @@ Preservare [DEC-POWER-10HZ-20261219](docs/architecture/PROPOSED_POWER_10HZ.md), 
 
 
 La [eccezione refresh VPORT](docs/architecture/PROPOSED_POWER_10HZ_REFRESH.md) è approvata separatamente: una richiesta coalescente avvisa Safety, senza bus nel chiamante né riuso di trasferimenti pendenti. `power_last_reading_after` verifica l'inizio della coppia, non soltanto il completamento: una tensione acquisita prima del cambio non è valida. Preservare5+5+10ms e95–105% di ROW-04; non trasformare la scadenza in attesa del prossimo polling100ms. Su errore il retry ordinario resta100ms. Budget statico aggiuntivo massimo32B; nessun nuovo layout di `PowerReading` o formato persistente/Flow.
+
+
+## Prove di miglioramento CPU: prima la scheda
+
+Il19 dicembre2026 l'utente dispone esplicitamente di fare modifica approvata, build/caricamento e confronto fisico prima, senza altre campagne simulate per stabilire se l'idea migliora. Solo dopo un beneficio misurato si completano regressioni e integrazione definitiva secondo la matrice. Applicare questa precedenza ai confronti prestazionali; non attestare una qualifica completa da un esperimento. Restano approvazioni architetturali, identità/backup, proprietà dei job, limiti/protezioni e ripristino. Riferimento: [procedura10Hz](tools/POWER_10HZ_VALIDATION.md).

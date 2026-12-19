@@ -20122,5 +20122,15 @@
     "archive_generation": 516,
     "restore_OTA_End_passed": false,
     "report_sha256": "0fb49525707666011c44e642da3e846e7498357246b5710e621a93b37f190d4b"
+  },
+  "power_10hz_followup_2026_12_19": {
+    "status_note": "Prova fisica19dicembre: CPU complessiva73,90→61,25% (−12,65punti, −17,12% del carico).600s+60s senzaFlow per entrambe, nessun reset; nessun dato aggiornato per core/task. Tempi10Hz/150ms e refreshVPORT approvati. Flag diagnosticoOFF; suite normale156/156, sanitizzata interrotta su istruzione utente, native e qualifica finale rinviate. FonteD1 numerica da consolidare prima della versione definitiva; snapshot originale e106ticket invariati.",
+    "source_commit": "96d62e46834d7557a38caa3da4c81cb071fe4c46",
+    "candidate_sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+    "report": "tools/POWER_10HZ_BOARD_2026-12-19.md",
+    "core0_review": "tools/CORE0_ACTIVITY_REVIEW_2026-12-19.md",
+    "proposed_diagnostic": "docs/architecture/PROPOSED_CPU_TASK_ATTRIBUTION.md",
+    "full_qualification": false,
+    "original_rows_changed": false
   }
 }

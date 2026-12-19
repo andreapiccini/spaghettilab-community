@@ -64,3 +64,8 @@ profili SDK interessati, layout e IRAM, poi confronto fisico600s+60s con
 contatori diagnostici OFF. Conservare fallimenti e sorgente/hash immagine.
 Baseline343 resta installata fino al superamento delle verifiche. Ripristino
 previsto dal piano principale; nessuna modifica alle protezioni OTA.
+
+
+## Ordine delle prove aggiornato dall'utente il19 dicembre2026
+
+L'utente richiede esplicitamente, per valutare un miglioramento, di modificare, compilare, caricare sulla scheda e misurare prima, rimandando le simulazioni e l'integrazione definitiva a quando l'utilità è dimostrata. Questo aggiornamento supera l'ordine originario delle verifiche sopra, senza cambiare contratti, soglie, SDK, watchdog, limiti OTA o regole di approvazione architetturale. La prova fisica è un esperimento a programma vuoto/righe isolate, non accettazione definitiva. Suite normale156/156 già passata; sanitizzata interrotta su richiesta, native non iniziate. Preservare questi stati senza promuovere i controlli incompleti.

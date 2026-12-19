@@ -11,7 +11,7 @@ class DecodeTests(unittest.TestCase):
  def test_valid_interleaved_sources(self):
   d=Decoder();d.feed(header(0)+header(1)+cpu()+rec(0xF073,2000,0,5)+rec(0xF071,2000,4000)+rec(0xF074,1000000,600,5)+rec(0xF072,4,0));r=d.finish();self.assertTrue(r['complete']);self.assertEqual([99,50],next(w for w in r['windows'] if w['owner']==2)['busy_percent']);self.assertEqual(6004,next(w for w in r['windows'] if w['owner']==0)['counts']['loops'])
  def test_timeouts_are_rounds_but_not_safety_evaluations(self):
-  d=Decoder();d.feed(header(0)+rec(0xF071,2,4)+rec(0xF072,3,1));counts=d.windows[0]['counts'];self.assertEqual(10,counts['loops']);self.assertEqual(9,counts['safety_evaluations'])
+  d=Decoder();d.feed(header(0)+rec(0xF071,2,4)+rec(0xF072,3,1));counts=d.windows[0]['counts'];self.assertEqual(10,counts['loops']);self.assertEqual(9,counts['safety_round_calls']);self.assertEqual(counts['safety_round_calls'],counts['safety_evaluations'])
  def test_missing_header_not_invented(self):
   d=Decoder();d.feed(rec(0xF071,2,4));self.assertFalse(d.finish()['complete']);self.assertTrue(d.issues)
  def test_missing_payload_and_sequence_gap(self):

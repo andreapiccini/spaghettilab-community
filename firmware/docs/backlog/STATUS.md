@@ -12,6 +12,8 @@ come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.
 
 [Guida di sviluppo](../../CONTRIBUTING.md) · [Architettura](../architecture/README.md) · [Prove finali](../../tools/FINAL_VERIFICATION.md) · [Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)
 
+Prova fisica19dicembre: CPU complessiva73,90→61,25% (−12,65punti, −17,12% del carico).600s+60s senzaFlow per entrambe, nessun reset; nessun dato aggiornato per core/task. Tempi10Hz/150ms e refreshVPORT approvati. Flag diagnosticoOFF; suite normale156/156, sanitizzata interrotta su istruzione utente, native e qualifica finale rinviate. FonteD1 numerica da consolidare prima della versione definitiva; snapshot originale e106ticket invariati. [Prova10Hz](../../tools/POWER_10HZ_BOARD_2026-12-19.md) · [Ripresa](../../tools/RESUME_2026-12-19.md).
+
 R1 CPU senza halt: software superato e dati fisici integri,ma osservatore respinto per aumentoCPU+1,279punti;anche EndOTA di ripristino fallito. Baseline343 recuperata tramiteSDK e verificata,seq14/archivio516. R2 proposta,non approvata. [RapportoCPU](../../tools/CPU_PROFILE_BOARD_2026-12-18.md) · [Ripresa corrente](../../tools/RESUME_2026-12-18.md).
 
 ## Cronologia delle verifiche precedenti

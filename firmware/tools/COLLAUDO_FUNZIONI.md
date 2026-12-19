@@ -1,3 +1,5 @@
+> Aggiornamento19dicembre2026: [ripresa corrente](RESUME_2026-12-19.md) e [prova10Hz](POWER_10HZ_BOARD_2026-12-19.md). Il testo sotto resta cronologia riferita alle proprie immagini.
+
 # Collaudo delle funzioni del firmware
 
 **Alla domanda «funzionano tutte le funzioni?» oggi la risposta è: non è ancora dimostrato.** Esistono implementazione e prove software, ma la qualificazione fisica è incompleta. La CPU a programma fermo è ancora troppo alta. Questo documento è la guida operativa unica per utente, developer e agente; gli esiti storici restano nelle prove collegate.
