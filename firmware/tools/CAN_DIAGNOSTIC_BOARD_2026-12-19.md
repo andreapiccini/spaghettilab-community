@@ -1,6 +1,6 @@
 # CAN reale — diagnostica del19dicembre2026
 
-Punto3 ancora aperto: il banco a due schede non comunica. Nessuna ottimizzazione CPU/DMA applicata. DEC-CAN-DIAG-20261219 approvata con «si», implementazione4acf5d6, flag separatoOFF e mutuamente esclusivo col profiloCPU. BuildSDKOFF/ON e controlliIRAM passati, configurazioneSDK identica, snapshot32B/cinque parole contatori20B; delta statico netto16B entro32B. Massimo4record/s, nessun task/coda/heap aggiunto.
+Punto3 ancora aperto. Questo rapporto riguarda le prime prove negative; la successiva coppia B–C comunica nei primi segmenti del [confronto continuo](CAN_TRANSITION_BOARD_2026-12-19.md), con interruzioneUSB al ricongiungimento. Nessuna ottimizzazione CPU/DMA applicata. DEC-CAN-DIAG-20261219 approvata con «si», implementazione4acf5d6, flag separatoOFF e mutuamente esclusivo col profiloCPU. BuildSDKOFF/ON e controlliIRAM passati, configurazioneSDK identica, snapshot32B/cinque parole contatori20B; delta statico netto16B entro32B. Massimo4record/s, nessun task/coda/heap aggiunto.
 
 ## Identità e recupero
 

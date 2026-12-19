@@ -1,6 +1,6 @@
 # Registro misure e prove CAN — 19 dicembre 2026
 
-Documento di riferimento per riprendere la diagnosi senza ripetere o perdere le prove già eseguite. **La comunicazione CAN non è ancora funzionante nel banco; causa non identificata.** Le quattro letture continue sono regolari nei punti misurati, ma non qualificano il funzionamento dei chip né escludono disturbi brevi.
+Documento di riferimento per riprendere la diagnosi senza ripetere o perdere le prove già eseguite. **Aggiornamento: la coppia B–C comunica nella prova successiva; il ricongiungimento a caldo interrompe la USB e la causa resta aperta.** Le prime prove negative riportate sotto rimangono storiche. Le quattro letture continue sono regolari nei punti misurati, ma non qualificano il funzionamento dei chip né escludono disturbi brevi.
 
 ## Assetto del banco
 
@@ -104,3 +104,11 @@ L’utente conferma«unite» dopo aver ricevuto l’istruzione di mettereC conA,
 **La sostituzione diB conC non ha ripristinato la comunicazione.** Non attribuire quindi il guasto solo aB né dichiarareA oC funzionanti sulCAN perché iLED sono accesi o si osserva attività isolata. La prova non include i contatori diagnosticiCAN sulla nuovaC: non trasferirle automaticamente l’errorebit misurato prima suA. Non è stato applicato alcun cambio di pin, bitrate o indirizzo per tentativi.
 
 Prossimo confronto manuale richiesto: scollegareUSB, separare le schede e ricollegare soloC; osservareTXD(U2pin1) eRXD(U2pin4) nella stessa cattura con riferimentoGND e trigger sulla discesaTXD. Attendere il risultato dell’utente. Nessun nuovo caricamento necessario; suC resta il firmware completo79ab. L’assetto fisico dopo questa richiesta non è ancora riconfermato.
+
+## Confronto continuo B–C — aggiornamento successivo
+
+[Rapporto completo](CAN_TRANSITION_BOARD_2026-12-19.md): identitàB eC verificate nell’inventario, USB suB. Diagnosticaad41 installata; con schede unite si osservano148TXriusciti/118RX in28,243s senza errori, mentre B sola restaPASSIVE e accumula384TXfalliti/0RX e circa3506eventiACKmancanti/s in28,408s. Contatoreavvii39 invariato ai quattro estremi dei due segmenti; nessuna riaperturaUSB fra essi. **Questa è evidenza di comunicazione della coppia B–C**, non del completamento di tutte le funzioni né di un guasto certo suA/B.
+
+Al ricongiungimento guidato la USB cade (utente conferma cavo non toccato): segmento finale non acquisito e confronto completo non superato. Successivo ripristino1 interrotto per collegamento accidentale dei pogo durante il trasferimento, dichiarato dall’utente. Retry2 trasferisce79ab e ne mostra l’avvio, ma il gate conservativo si ferma sul messaggioSDK `task not found`. Lettura indipendente finale e stabilità ancora da verificare prima di dichiarare ripristino concluso. Nessuna patchSDK o modifica di retry/cadenze applicata.
+
+Le osservazioni manuali precedenti includonoP≈3,15V/N≈1,6V durante impulsi eP=N≈2,435V a schede unite, non associate a unaUID verificata o tracce archiviate. Il valore comune di riposo non è prova di bus bloccato; i contatori della successiva coppia B–C dimostrano TX/RX. Non usare un’apparente traccia piatta per sostituire una cattura sincronizzata o i dati dei pacchetti.

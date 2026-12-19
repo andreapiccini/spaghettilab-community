@@ -1,0 +1,116 @@
+{
+  "qualified_joined_alone_only": true,
+  "rejoin_incomplete": true,
+  "data": {
+    "joined_initial": {
+      "snapshots": 28,
+      "first": {
+        "phase": "joined_initial",
+        "host_monotonic": 463841.773002375,
+        "time_ms": 63978,
+        "boot": 39,
+        "state": "active",
+        "tx_errors": 0,
+        "rx_errors": 0,
+        "bus_errors": 0,
+        "error_flags": 0,
+        "error_categories": [],
+        "tx_ok": 337,
+        "tx_failed": 0,
+        "rx_valid": 277,
+        "rx_dropped": 0
+      },
+      "last": {
+        "phase": "joined_initial",
+        "host_monotonic": 463870.018406583,
+        "time_ms": 92221,
+        "boot": 39,
+        "state": "active",
+        "tx_errors": 0,
+        "rx_errors": 0,
+        "bus_errors": 0,
+        "error_flags": 0,
+        "error_categories": [],
+        "tx_ok": 485,
+        "tx_failed": 0,
+        "rx_valid": 395,
+        "rx_dropped": 0
+      },
+      "span_seconds": 28.243,
+      "states": {
+        "active": 28
+      },
+      "delta_tx_ok": 148,
+      "delta_tx_failed": 0,
+      "delta_rx_valid": 118,
+      "sdk_bus_error_counter_nondecreasing": true,
+      "cpu_status_samples": [
+        61.0,
+        61.0,
+        62.0,
+        61.0,
+        61.0,
+        61.0
+      ],
+      "cpu_aggregate_sample_mean": 61.166666666666664,
+      "sdk_bus_error_events_per_s": 0.0
+    },
+    "alone": {
+      "snapshots": 28,
+      "first": {
+        "phase": "alone",
+        "host_monotonic": 463904.507017833,
+        "time_ms": 126710,
+        "boot": 39,
+        "state": "passive",
+        "tx_errors": 128,
+        "rx_errors": 0,
+        "bus_errors": 37599,
+        "error_flags": 16,
+        "error_categories": [
+          "missing_ack"
+        ],
+        "tx_ok": 610,
+        "tx_failed": 51,
+        "rx_valid": 496,
+        "rx_dropped": 0
+      },
+      "last": {
+        "phase": "alone",
+        "host_monotonic": 463932.911387416,
+        "time_ms": 155118,
+        "boot": 39,
+        "state": "passive",
+        "tx_errors": 128,
+        "rx_errors": 0,
+        "bus_errors": 137199,
+        "error_flags": 16,
+        "error_categories": [
+          "missing_ack"
+        ],
+        "tx_ok": 610,
+        "tx_failed": 435,
+        "rx_valid": 496,
+        "rx_dropped": 0
+      },
+      "span_seconds": 28.408,
+      "states": {
+        "passive": 28
+      },
+      "delta_tx_ok": 0,
+      "delta_tx_failed": 384,
+      "delta_rx_valid": 0,
+      "sdk_bus_error_counter_nondecreasing": true,
+      "cpu_status_samples": [
+        62.0,
+        62.0,
+        62.0,
+        62.0,
+        62.0,
+        62.0
+      ],
+      "cpu_aggregate_sample_mean": 62.0,
+      "sdk_bus_error_events_per_s": 3506.0546324978877
+    }
+  }
+}

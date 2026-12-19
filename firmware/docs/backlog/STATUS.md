@@ -12,6 +12,8 @@ come elenco di ticket chiusi. Il checkpoint storico 102/106 è superato.
 
 [Guida di sviluppo](../../CONTRIBUTING.md) · [Architettura](../architecture/README.md) · [Prove finali](../../tools/FINAL_VERIFICATION.md) · [Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)
 
+CoppiaB–C riconosciuta e TX/RX fisici osservati senza errori nella primafase; B sola ritenta senzaACK. Ricongiungimento interrompeUSB, confronto finale incompleto. Ripristino79ab trasferito ma gateSDKtasknotfound fallito, verifica indipendente finale in attesa di assettoBsolo. Nessun criterio originale chiuso. [ConfrontoB–C](../../tools/CAN_TRANSITION_BOARD_2026-12-19.md).
+
 Diagnostica CAN approvata e misurata fisicamente: banco2schede/unaUSB,0TXok/0RX, erroribit e nessun accesso remoto. Ripristino gateway79ab viaOTA verificato60s, archivio516 invariato. Causa aperta; non è qualificazione di rete o CPU sotto carico. [ProvaCAN](../../tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md).
 
 Diagnostica approvata, implementata e qualificata sulla scheda: core0 81,43%, core1 39,35%;224B statici, nessun incremento oltre1punto osservato, ripristinoOFF79ab esatto SDKVALID. Banco senza peer; rete reale e consolidamento ancora aperti. Nessun criterio originale chiuso. [CPU per attività](../../tools/CPU_TASKS_BOARD_2026-12-19.md).

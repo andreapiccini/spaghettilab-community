@@ -1,0 +1,170 @@
+{
+  "initial_info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "initial": {
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 66.0,
+      "slowest_turn_us": 0
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "image_sha256": "79ab8ac811048440c39da35c50db65d46bf649635d581f98702a01c3769afb5c",
+  "image_bytes": 1440048,
+  "completed": false,
+  "ota_result": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 125.37100345903309,
+  "firmware_begin_seconds": 9.703863250033464,
+  "firmware_end_seconds": 7.897099416004494,
+  "post_ota_app_version_lines": [
+    "I (870) app_init: App version:      v1.0.0-225-g96d62e4-dirty"
+  ],
+  "watchdog_text_during_ota_boot": true,
+  "error": "AssertionError('Unexpected watchdog in healthy OTA boot')",
+  "watchdog_message": "E (1276) task_wdt: esp_task_wdt_reset(707): task not found",
+  "interpretation": "Strict healthy-OTA gate failed on SDK watchdog message. Normal image startup is visible; message alone is not proof of watchdog timeout/reset. Current caller not diagnosed. Independent final restoration verification pending."
+}

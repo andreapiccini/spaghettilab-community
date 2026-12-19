@@ -1,0 +1,29 @@
+{
+  "board_mac": "1c:29:04:c2:15:24",
+  "backup_sha256": "1485bd678c160852ce1fc237412144e96694e9544673d2055f74361f180ae320",
+  "journal_entries": [
+    {
+      "sequence": 1,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 0
+    },
+    {
+      "sequence": 2,
+      "state": 2,
+      "crc_valid": true,
+      "eligible": true,
+      "slot": 1
+    }
+  ],
+  "selected": {
+    "sequence": 2,
+    "state": 2,
+    "crc_valid": true,
+    "eligible": true,
+    "slot": 1
+  },
+  "image_sha256": "ad41a6e72858f63f4ddf434250cb7dbaf8eb5359206b97ed6d15c1f5a2253d8d",
+  "expected_diagnostic_image": true
+}

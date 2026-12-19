@@ -20146,5 +20146,11 @@
     "schematic_review": "tools/CAN_SCHEMATIC_REVIEW_2026-12-19.md",
     "full_qualification": false,
     "original_rows_changed": false
+  },
+  "can_transition_followup_2026_12_19": {
+    "status_note": "CoppiaB–C riconosciuta e TX/RX fisici osservati senza errori nella primafase; B sola ritenta senzaACK. Ricongiungimento interrompeUSB, confronto finale incompleto. Ripristino79ab trasferito ma gateSDKtasknotfound fallito, verifica indipendente finale in attesa di assettoBsolo. Nessun criterio originale chiuso.",
+    "report": "tools/CAN_TRANSITION_BOARD_2026-12-19.md",
+    "full_qualification": false,
+    "original_rows_changed": false
   }
 }

@@ -111,6 +111,7 @@ def render(audit):
         '[Architettura](../architecture/README.md) · '
         '[Prove finali](../../tools/FINAL_VERIFICATION.md) · '
         '[Piano fisico](../../tools/PHYSICAL_ACCEPTANCE.md)', '',
+        audit.get('can_transition_followup_2026_12_19', {}).get('status_note', '') + ' [ConfrontoB–C](../../tools/CAN_TRANSITION_BOARD_2026-12-19.md).', '',
         audit.get('can_diag_followup_2026_12_19', {}).get('status_note', '') + ' [ProvaCAN](../../tools/CAN_DIAGNOSTIC_BOARD_2026-12-19.md).', '',
         audit.get('cpu_tasks_followup_2026_12_19', {}).get('status_note', '') + ' [CPU per attività](../../tools/CPU_TASKS_BOARD_2026-12-19.md).', '',
         audit.get('power_10hz_followup_2026_12_19', {}).get('status_note', '') + ' [Prova10Hz](../../tools/POWER_10HZ_BOARD_2026-12-19.md) · [Ripresa](../../tools/RESUME_2026-12-19.md).', '',
