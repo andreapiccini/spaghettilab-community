@@ -93,6 +93,7 @@ void can_identity_receive(const struct CanardRxTransfer *transfer)
   uavcan_node_Heartbeat_1_0 heartbeat;
   if(size!=uavcan_node_Heartbeat_1_0_SERIALIZATION_BUFFER_SIZE_BYTES_||uavcan_node_Heartbeat_1_0_deserialize_(&heartbeat,transfer->payload.data,&size)<0||m->remote_node_id<1||m->remote_node_id>125)return;
   hal_lock(bridge.lock);bridge.peers[m->remote_node_id]=hal_time_us()+1;
+  can_clock_network_peers_changed_locked();
   if(m->remote_node_id==bridge.node&&!bridge.probe_active) {
    bridge.probe_node=free_node();bridge.probe_active=bridge.probe_node!=0;bridge.probe_attempts=0;bridge.probe_deadline=hal_time_us()+identity_backoff(0x50);
   }
