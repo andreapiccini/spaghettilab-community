@@ -484,6 +484,37 @@ static void test_received_payload_requires_expected_owner_exact_encoding_and_qua
 static unsigned quality_wakes,quality_actions;
 static void quality_wake(uint8_t subscriber) {(void)subscriber;quality_wakes++;}
 static void quality_action(uint8_t local,const Event *event) {(void)local;(void)event;quality_actions++;}
+/* A quality wake may replace the source while an outer unbind is between
+ * invalidation and commit. Maintenance must retain the winning generation. */
+static uint8_t rebind_reader,rebind_next,rebind_pending;
+static ErrorCode rebind_result;
+static void rebind_quality_wake(uint8_t subscriber)
+{
+ if(subscriber!=rebind_reader||!rebind_pending)return;
+ rebind_pending=0;rebind_result=can_bridge_bind_source(3,rebind_next);
+}
+static void test_reentrant_unbind_preserves_winning_source_and_lease_maintenance(void)
+{
+ TEST_ASSERT_EQUAL(ERR_OK,can_bridge_bind_source(3,peer_node()));
+ receive_topic(0x200,7,3,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT);
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_PROTOTHREAD(1),SUBSCRIBER_PROTOTHREAD,NULL,&rebind_reader));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x200,rebind_reader,NULL));
+ inject_value(peer_node(),7,11,QUALITY_GOOD,0,0);
+ uint8_t local;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_find(0x200,&local));Event event;
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_take_delivery(rebind_reader,local,&event));
+ can_bridge_round();
+ rebind_next=1;while(rebind_next==node||rebind_next==peer_node())++rebind_next;
+ rebind_pending=1;rebind_result=HAL_IO;internal_bus_set_wake_hook(rebind_quality_wake);
+ TEST_ASSERT_EQUAL(HAL_BUSY,can_bridge_unbind_source(3));
+ TEST_ASSERT_EQUAL(0,rebind_pending);TEST_ASSERT_EQUAL(ERR_OK,rebind_result);
+ prove_clock_source(rebind_next);inject_presence(rebind_next,0);
+ uint64_t common;TEST_ASSERT_EQUAL(ERR_OK,can_bridge_common_time(hal_time_us(),&common));
+ inject_value(rebind_next,7,22,QUALITY_GOOD,(uint16_t)(common/1000),0);
+ Quality quality;uint64_t time;TEST_ASSERT_EQUAL(22,received_value(0x200,&quality,&time));TEST_ASSERT_EQUAL(QUALITY_GOOD,quality);
+ can_bridge_round();sim_advance_us(3000000);can_bridge_round();
+ TEST_ASSERT_EQUAL(22,received_value(0x200,&quality,&time));TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE,quality);
+ internal_bus_set_wake_hook(NULL);
+}
 static void test_three_second_presence_loss_notifies_without_new_sample_or_watch_action(void)
 {
  can_bridge_bind_source(3,peer_node());receive_topic(0x200,7,3,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT);
@@ -629,7 +660,7 @@ static void test_message_callback_timestamp_is_first_hal_frame_and_not_available
 }
 int main(void)
 {
- UNITY_BEGIN();RUN_TEST(test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_reuse);RUN_TEST(test_signal_loss_report_survives_empty_queue_after_throttle);RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
+ UNITY_BEGIN();RUN_TEST(test_reentrant_unbind_preserves_winning_source_and_lease_maintenance);RUN_TEST(test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_reuse);RUN_TEST(test_signal_loss_report_survives_empty_queue_after_throttle);RUN_TEST(test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callback);RUN_TEST(test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc);RUN_TEST(test_management_routes_have_exclusive_uid_node_and_identity_lifetimes);RUN_TEST(test_management_routes_expire_without_discovery_and_require_reconfirmation);RUN_TEST(test_device_command_startup_guard_does_not_consume_transfer_id);RUN_TEST(test_received_value_reaches_local_readers_without_can_echo);RUN_TEST(test_received_payload_requires_expected_owner_exact_encoding_and_quality);
  RUN_TEST(test_three_second_presence_loss_notifies_without_new_sample_or_watch_action);RUN_TEST(test_received_event_keeps_bytes_and_origin_wrap_without_echo);
  RUN_TEST(test_source_rebinding_and_forget_preserve_monitor_and_reject_old_fences);RUN_TEST(test_program_change_keeps_new_binding_installed_before_can_round);
  RUN_TEST(test_partial_transfer_before_relisten_cannot_finish_in_new_lifetime);
