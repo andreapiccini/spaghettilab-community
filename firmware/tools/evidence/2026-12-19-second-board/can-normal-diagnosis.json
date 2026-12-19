@@ -1,0 +1,271 @@
+{
+  "completed": true,
+  "logs": [
+    {
+      "time_ms": 70,
+      "code": 61441,
+      "source": 0,
+      "level": 2,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 7
+    },
+    {
+      "time_ms": 338,
+      "code": 61442,
+      "source": 22,
+      "level": 2,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "time_ms": 1108,
+      "code": 61449,
+      "source": 16,
+      "level": 1,
+      "boot": 7,
+      "arg0": 95,
+      "arg1": 1
+    },
+    {
+      "time_ms": 1110,
+      "code": 61446,
+      "source": 11,
+      "level": 2,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 10550,
+      "code": 3074,
+      "source": 12,
+      "level": 1,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "time_ms": 15554,
+      "code": 3074,
+      "source": 12,
+      "level": 1,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "time_ms": 16555,
+      "code": 3074,
+      "source": 12,
+      "level": 1,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "time_ms": 28571,
+      "code": 3074,
+      "source": 12,
+      "level": 1,
+      "boot": 7,
+      "arg0": 0,
+      "arg1": 1
+    }
+  ],
+  "scope": "Normal magnetic pogo CAN wiring, single USB gateway, read-only diagnosis",
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "initial_boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 1115596,
+        "source_index": 0
+      }
+    ]
+  },
+  "can_node_id": "2c",
+  "can_bitrate": 500000,
+  "observed_seconds": 30.00511500000721,
+  "final_boards": {
+    "snapshot": 2,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 31140794,
+        "source_index": 0
+      }
+    ]
+  },
+  "remote_hello_error": "hello: error 0x0b05: ",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ]
+}

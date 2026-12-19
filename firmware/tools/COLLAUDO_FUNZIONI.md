@@ -330,6 +330,8 @@ Ogni campagna collega i ticket originali; i valori esatti non ripetuti qui resta
 
 ### T19 — CAN, rete, topologia e dispositivi remoti
 
+**Banco pogo magnetici (precisazione utente19dicembre):** una solaUSB al gateway, alimentazione condivisa fra schede unite e terminazioni automatiche prima/ultima. Mai chiedere dueUSB contemporanee mentre unite. Gestire la remota viaCAN; perUSB individuale concordare prima separazione delle schede. Primo inventario fisico mostra un solo nodo: rete/tunnel non ancora qualificati.
+
 **Stato:** DA ESEGUIRE. **Ticket:** HAL-09, CAN-01, CAN-02, CAN-03, CAN-04, CAN-05, TOP-01, TOP-02, TOP-03, DEV-04, PWR-02.
 
 **Occorrente:** Almeno2schede compatibili, bus CAN cablato e terminato, sensore suA/LEDsuB; strumentazione e alimentazioni per quote corrente.
