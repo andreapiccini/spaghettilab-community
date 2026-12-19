@@ -134,6 +134,11 @@ log_messages:
   - {id: 0xF08D, name: flow_epoch_path, args: [atomic_snapshot, revision]}
   - {id: 0xF08E, name: registry_idle_path, args: [fastpath_allowed, fast_hits]}
 
+  - {id: 0xF08F, name: runtime_idle_wait_path, args: [extended_wait_allowed, extended_rounds]}
+  - {id: 0xF090, name: runtime_wake_counts, args: [timeouts, events]}
+  - {id: 0xF091, name: runtime_wake_notices, args: [timers, notices]}
+  - {id: 0xF092, name: runtime_wake_operations, args: [owner_tagged, untagged]}
+
 # Units (u16 in topics). Only appended at the end (D64).
 units:
   - {id: 0,  name: none}

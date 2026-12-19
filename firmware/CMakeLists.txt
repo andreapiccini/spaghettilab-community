@@ -47,6 +47,14 @@ endif()
 if(SBB_DIAG_RUNTIME_PROFILE)
   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
 endif()
+option(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE "Bench-only no-program Runtime wait comparison" OFF)
+if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
+  message(FATAL_ERROR "Runtime wait comparison requires CPU and Runtime observers")
+endif()
+if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE)
+  add_compile_definitions(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

@@ -237,6 +237,53 @@ static void runtime_timing_report(uint64_t now)
     runtime_timing.last=now;runtime_timing.rounds=runtime_timing.samples=runtime_timing.requested=runtime_timing.wakes=0;
 }
 #endif
+#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+/* Bench only. This is not a production next-deadline policy. Runtime owns all fields. */
+static struct {uint64_t last;uint32_t rounds,extended,timeouts,wakes,timers,notices,owners,other,errors;uint8_t enabled;} runtime_idle_wait;
+_Static_assert(sizeof runtime_idle_wait<=64,"bounded temporary idle wait observer");
+static uint32_t runtime_idle_wait_begin(uint32_t wait)
+{
+    if((runtime_idle_wait.rounds&63u)==0) {
+        LogLevel level;uint8_t enabled=diagnostics_profile_level(LOG_SOURCE_INTERNAL_BUS,&level)==ERR_OK&&level>=LOG_INFO;
+        if(enabled!=runtime_idle_wait.enabled) {
+            runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};runtime_idle_wait.enabled=enabled;
+        }
+    }
+    if(!runtime_idle_wait.last)runtime_idle_wait.last=hal_time_us();
+    ++runtime_idle_wait.rounds;
+    if(runtime_idle_wait.enabled&&wait==1000u&&!scheduler_execution_enabled()&&
+       !atomic_load_explicit(&shutdown_requested,memory_order_acquire)) {
+        uint8_t count=0;
+        if(interpreter_count(&count)==ERR_OK&&count==0){++runtime_idle_wait.extended;return 2000u;}
+    }
+    return wait;
+}
+static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
+{
+    if(result==HAL_TIMEOUT)++runtime_idle_wait.timeouts;
+    else if(result!=ERR_OK)++runtime_idle_wait.errors;
+    else {
+        ++runtime_idle_wait.wakes;
+        if(item->operation_id==HAL_OPERATION_TIMER)++runtime_idle_wait.timers;
+        else if(item->operation_id==HAL_OPERATION_WAKE)++runtime_idle_wait.notices;
+        else if(item->operation_id&OPERATION_OWNER_FLAG)++runtime_idle_wait.owners;
+        else ++runtime_idle_wait.other;
+    }
+    if((runtime_idle_wait.rounds&127u)!=0)return;
+    uint64_t now=hal_time_us();if(now-runtime_idle_wait.last<2000000u)return;
+    uint8_t valid=!runtime_idle_wait.errors&&runtime_idle_wait.rounds<=INT32_MAX;
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_IDLE_WAIT_PATH,
+        runtime_idle_wait.enabled,valid?(int32_t)runtime_idle_wait.extended:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_WAKE_COUNTS,
+        valid?(int32_t)runtime_idle_wait.timeouts:-1,valid?(int32_t)runtime_idle_wait.wakes:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_WAKE_NOTICES,
+        valid?(int32_t)runtime_idle_wait.timers:-1,valid?(int32_t)runtime_idle_wait.notices:-1);
+    diagnostics_log(LOG_INFO,LOG_SOURCE_SCHEDULER,LOG_MSG_RUNTIME_WAKE_OPERATIONS,
+        valid?(int32_t)runtime_idle_wait.owners:-1,valid?(int32_t)runtime_idle_wait.other:-1);
+    uint8_t enabled=runtime_idle_wait.enabled;runtime_idle_wait=(__typeof__(runtime_idle_wait)){0};
+    runtime_idle_wait.enabled=enabled;runtime_idle_wait.last=now;
+}
+#endif
 static void round_runtime(void)
 {
     HalCompletion item;
@@ -245,10 +292,16 @@ static void round_runtime(void)
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
 #endif
     uint32_t runtime_wait=scheduler_wait_us();
+#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+    runtime_wait=runtime_idle_wait_begin(runtime_wait);
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(0,&runtime_at);
 #endif
     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
+#if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+    runtime_idle_wait_end(runtime_received,&item);
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(1,&runtime_at);
 #endif
