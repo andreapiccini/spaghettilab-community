@@ -131,8 +131,40 @@ static void test_snapshot_age_boundary_is_independent_of_pair_deadline(void)
     TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
     sim_advance_us(1);TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
 }
+static void test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage(void)
+{
+    start();PowerReading p;
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,power_request_refresh(hal_time_us()+1));
+    TEST_ASSERT_EQUAL(ERR_OK,power_request_refresh(hal_time_us()));
+    step(100); /* Voltage read has started before the simulated change. */
+    uint64_t changed=hal_time_us();word(2,4000);
+    for(unsigned n=0;n<8;n++)TEST_ASSERT_EQUAL(ERR_OK,power_request_refresh(changed));
+    step(100); /* Old-voltage pair completes AFTER change: still not proof. */
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading_after(changed,&p));
+    step(100);step(100); /* The coalesced postchange pair really completes. */
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading_after(changed,&p));
+    TEST_ASSERT_FLOAT_WITHIN(.0001,5.0,p.volts);
+    uint64_t stamp=p.timestamp_us;
+    for(unsigned n=0;n<100;n++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading_after(changed,&p));
+    TEST_ASSERT_EQUAL_UINT64(stamp,p.timestamp_us); /* No backlog/burst. */
+}
+static void test_failed_refresh_does_not_create_a_retry_burst(void)
+{
+    start();PowerReading before,after;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+    TEST_ASSERT_EQUAL(ERR_OK,sim_remove_i2c_device(BUS_I2C_INTERNAL,0x40));
+    uint64_t changed=hal_time_us();TEST_ASSERT_EQUAL(ERR_OK,power_request_refresh(changed));
+    for(unsigned n=0;n<10;n++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,regs,sizeof regs));
+    for(unsigned n=0;n<100;n++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&after));
+    TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,after.timestamp_us);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading_after(changed,&after));
+    for(unsigned n=0;n<1000;n++)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading_after(changed,&after));
+}
 int main(void) {
-    UNITY_BEGIN(); RUN_TEST(test_ten_hz_retains_snapshot_without_catchup_burst); RUN_TEST(test_snapshot_age_boundary_is_independent_of_pair_deadline); RUN_TEST(test_configuration_and_signed_reading);
+    UNITY_BEGIN(); RUN_TEST(test_failed_refresh_does_not_create_a_retry_burst); RUN_TEST(test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage); RUN_TEST(test_ten_hz_retains_snapshot_without_catchup_burst); RUN_TEST(test_snapshot_age_boundary_is_independent_of_pair_deadline); RUN_TEST(test_configuration_and_signed_reading);
     RUN_TEST(test_factory_calibration); RUN_TEST(test_invalid_calibration_defaults);
     RUN_TEST(test_missing_sensor_and_stale_sample); RUN_TEST(test_failed_pairs_and_recovery);
     RUN_TEST(test_delayed_pair_is_not_fresh_data); RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);

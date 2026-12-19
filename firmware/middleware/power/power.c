@@ -35,6 +35,9 @@ static struct {
     uint16_t voltage;
     float current_gain, offset_ma, voltage_gain;
     uint64_t next_cycle, next_publish, cycle_started;
+    /* Both refresh request fields and reading_started are protected by p.lock. */
+    uint64_t refresh_not_before, reading_started;
+    uint8_t refresh_pending;
 } p;
 
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -94,16 +97,34 @@ ErrorCode power_init(HalQueue *queue)
     return err;
 }
 
-ErrorCode power_last_reading(PowerReading *reading)
+static ErrorCode reading_after(uint64_t not_before,PowerReading *reading)
 {
     if (!reading) return HAL_INVALID_PARAM;
     if (!p.lock) { memset(reading, 0, sizeof *reading); return reading->status = PWR_READING_FAILED; }
     hal_lock(p.lock);
     *reading = p.reading;
+    uint64_t started=p.reading_started;
     hal_unlock(p.lock);
-    if (reading->status != ERR_OK || hal_time_us() - reading->timestamp_us > POWER_READING_MAX_AGE_US)
+    if (reading->status != ERR_OK || started < not_before ||
+        hal_time_us() - reading->timestamp_us > POWER_READING_MAX_AGE_US)
         reading->status = PWR_READING_FAILED;
     return reading->status;
+}
+
+ErrorCode power_last_reading(PowerReading *reading) {return reading_after(0,reading);}
+ErrorCode power_last_reading_after(uint64_t not_before,PowerReading *reading)
+{return reading_after(not_before,reading);}
+ErrorCode power_request_refresh(uint64_t not_before)
+{
+    if(!p.lock || not_before>hal_time_us())return HAL_INVALID_PARAM;
+    hal_lock(p.lock);
+    if(!p.refresh_pending || not_before>p.refresh_not_before)p.refresh_not_before=not_before;
+    p.refresh_pending=1;
+    hal_unlock(p.lock);
+    /* A hint only: timer10ms is the fallback if the existing owner queue is full. */
+    HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
+    (void)hal_queue_send(p.queue,&wake);
+    return ERR_OK;
 }
 
 static void failure(void)
@@ -131,7 +152,17 @@ ErrorCode power_round(void)
     if(atomic_exchange(&calibration_changed,0)) {
         p.current_gain=calibration(0x60,1,.9f,1.1f);p.offset_ma=calibration(0x61,0,-10,10);p.voltage_gain=calibration(0x62,1,.9f,1.1f);
     }
-    if (p.pending || hal_time_us() < p.next_cycle) return ERR_OK;
+    if (p.pending) return ERR_OK;
+    uint8_t refresh=0;uint64_t now=hal_time_us();
+    if(p.phase==VOLTAGE) {
+        hal_lock(p.lock);
+        if(p.refresh_pending && now>=p.refresh_not_before) {
+            refresh=1;p.refresh_pending=0;
+        }
+        hal_unlock(p.lock);
+    }
+    if(!refresh && now<p.next_cycle)return ERR_OK;
+    if(refresh)p.next_cycle=now; /* Both registers belong to this immediate pair. */
     uint16_t tx_len = 1, rx_len = 2;
     if (p.phase == CONFIG || p.phase == CALIBRATION) {
         uint16_t value = p.phase == CONFIG ? 0x4097u : 2048u;
@@ -184,7 +215,7 @@ ErrorCode power_on_completion(const HalCompletion *item)
             signed_raw * 0.0000625f * p.current_gain + p.offset_ma * 0.001f,
             hal_time_us(), ERR_OK
         };
-        hal_lock(p.lock); p.reading = reading; hal_unlock(p.lock);
+        hal_lock(p.lock); p.reading = reading;p.reading_started=p.cycle_started;hal_unlock(p.lock);
         p.failures = 0;
         p.phase = VOLTAGE;
         p.next_cycle = p.cycle_started + PERIOD_US;

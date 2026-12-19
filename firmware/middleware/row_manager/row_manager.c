@@ -426,11 +426,12 @@ static void vport_round(void)
             if(err == ERR_OK) {
                 rm.vport.enabled_at=hal_time_us();rm.vport.deadline=hal_time_us()+10000;
                 rm.vport.stage=VP_VERIFY;
+                err=power_request_refresh(rm.vport.enabled_at);
             }
         }
     } else if(rm.vport.stage == VP_VERIFY) {
         PowerReading reading;uint8_t enabled=0;
-        err=power_last_reading(&reading);
+        err=power_last_reading_after(rm.vport.enabled_at,&reading);
         if(err == ERR_OK)err=hal_signal_read(SIGNAL_VPORT_EN,&enabled);
         uint32_t target=rm.vport.source == VPORT_5V ? 5000 : 3300;
         if(err == ERR_OK) {

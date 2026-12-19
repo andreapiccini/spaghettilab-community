@@ -562,7 +562,9 @@ ErrorCode safety_supervisor_set_user_limit(uint16_t ma)
     hal_lock(safety.io);hal_lock(safety.lock);
     ErrorCode err=safety.limit_stage!=LIMIT_IDLE || !safety.config_ready ? HAL_BUSY : ERR_OK;
     if(err==ERR_OK) {safety.limit_target=ma;safety.limit_error=ERR_OK;safety.limit_stage=LIMIT_PENDING;}
-    hal_unlock(safety.lock);hal_unlock(safety.io);return err;
+    hal_unlock(safety.lock);hal_unlock(safety.io);
+    if(err==ERR_OK)wake_requests();
+    return err;
 }
 ErrorCode safety_supervisor_limit_state(uint16_t *effective)
 {
@@ -585,7 +587,9 @@ ErrorCode safety_supervisor_comm_round(void)
         safety.limit_error=err;safety.limit_stage=LIMIT_ROLLBACK;
         safety.config_limit=safety.limit_old;safety.config_phase=1;safety.config_retry_at=0;
     }
-    hal_unlock(safety.lock);hal_unlock(safety.io);return err;
+    hal_unlock(safety.lock);hal_unlock(safety.io);
+    if(err!=ERR_OK)wake_requests(); /* Rollback configuration remains event-driven. */
+    return err;
 }
 
 uint32_t safety_supervisor_recheck_epoch(void)

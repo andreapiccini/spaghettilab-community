@@ -14,6 +14,14 @@ ErrorCode power_round(void);
 ErrorCode power_on_completion(const HalCompletion *completion);
 /** Thread-safe snapshot; invalid, failed or >150 ms old readings fail closed. */
 ErrorCode power_last_reading(PowerReading *reading);
+/** DEC-POWER-10HZ refresh exception: task-context, coalesced one-shot request.
+ * not_before must not be in the future. Only Safety starts I2C, after any
+ * current request really completes. ERR_OK admits a request, not a result.
+ * An unsuccessful attempt retains the ordinary 100 ms retry policy. */
+ErrorCode power_request_refresh(uint64_t not_before_us);
+/** Snapshot also requiring voltage acquisition START at/after not_before;
+ * completion time alone cannot validate a pair spanning a VPORT change. */
+ErrorCode power_last_reading_after(uint64_t not_before_us,PowerReading *reading);
 
 /** PWR-02: startup state, then CAN binding after can_bridge_init. */
 ErrorCode power_quota_init(void);

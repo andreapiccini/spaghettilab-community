@@ -164,3 +164,8 @@ Il percorso approvato di finalizzazione e rilettura è misurato nel [rapporto co
 ## DEC-POWER-10HZ-20261219 — tempi approvati
 
 Il19 dicembre2026 l'utente conferma esplicitamente «si» al [piano concreto](PROPOSED_POWER_10HZ.md): acquisizione V/I100ms, snapshot valido150ms, soglie su nuovi campioni con intervento al secondo sovraccarico consecutivo (circa100–200ms più jitter), manutenzione Safety10ms/attesa20ms. ISR/Alert hardware immediati e soglie elettriche invariate; heartbeat Safety50ms, watchdog, core, priorità e capacità invariati. La durata della coppia V/I resta limitata a3ms e la prima conversione attende1ms: non confondere queste scadenze con il periodo100ms. È una revisione esplicita di D1/PWR-01/SAF-01/CTX-01, non una prova dei vecchi criteri1ms/10ms. Nessuna migrazione di protocollo o storage. Implementazione candidata in qualificazione; nuova misura per-core e accettazione fisica delle protezioni sotto carico non ancora dimostrate. La R2 diagnostica del18 dicembre rimane distinta e non approvata.
+
+
+### Eccezione approvata: misura dopo cambio VPORT
+
+[DEC-POWER-10HZ-REFRESH-20261219](PROPOSED_POWER_10HZ_REFRESH.md) è confermata con «Approvo l’eccezione». Il cambio tensione richiede una coppia monouso tramite Safety e accetta solo una tensione la cui acquisizione è iniziata dopo il cambio. Verifica10ms e soglie95–105% invariate, spegnimento su errore,10Hz a regime. Due funzioni Power, nessun nuovo formato/task/coda/heap; massimo32B statici aggiuntivi da verificare. Candidato in qualificazione; le regressioni precedenti di ROW-04 sono conservate, non mascherate allargando le scadenze.
