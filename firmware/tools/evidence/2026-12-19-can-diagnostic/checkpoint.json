@@ -1,0 +1,290 @@
+{
+  "status": "SDK build passed; not installed/qualified physically",
+  "images": {
+    "off": {
+      "sha256": "203d5d8f50dcacb07ffc6beb64073aeee4d1d417b6045aa8ad6ffe359046550d",
+      "bytes": 1440048,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 4096,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 133311,
+        ".dram0.dummy": 118016,
+        ".dram0.data": 23072,
+        ".noinit": 0,
+        ".dram0.bss": 183360,
+        ".flash.text": 1090986,
+        ".flash_rodata_dummy": 1114112,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 191244,
+        ".flash.rodata_noload": 12111,
+        ".ext_ram.dummy": 1310688,
+        ".iram0.text_end": 61,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 91944,
+        ".debug_info": 5442123,
+        ".debug_abbrev": 573556,
+        ".debug_line": 3936389,
+        ".debug_frame": 235072,
+        ".debug_str": 668791,
+        ".debug_loc": 1557910,
+        ".debug_ranges": 101792,
+        ".debug_line_str": 10135,
+        ".debug_loclists": 80970,
+        ".debug_rnglists": 4038,
+        ".comment": 181,
+        ".xtensa.info": 56,
+        ".xt.prop": 2868,
+        ".xt.lit": 56
+      }
+    },
+    "on": {
+      "sha256": "ad41a6e72858f63f4ddf434250cb7dbaf8eb5359206b97ed6d15c1f5a2253d8d",
+      "bytes": 1440432,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 4096,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 133311,
+        ".dram0.dummy": 118016,
+        ".dram0.data": 23072,
+        ".noinit": 0,
+        ".dram0.bss": 183376,
+        ".flash.text": 1091378,
+        ".flash_rodata_dummy": 1114112,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 191244,
+        ".flash.rodata_noload": 12111,
+        ".ext_ram.dummy": 1310688,
+        ".iram0.text_end": 61,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 91960,
+        ".debug_info": 5443137,
+        ".debug_abbrev": 573675,
+        ".debug_line": 3937597,
+        ".debug_frame": 235120,
+        ".debug_str": 668852,
+        ".debug_loc": 1558216,
+        ".debug_ranges": 101808,
+        ".debug_line_str": 10135,
+        ".debug_loclists": 80970,
+        ".debug_rnglists": 4038,
+        ".comment": 181,
+        ".xtensa.info": 56,
+        ".xt.prop": 2868,
+        ".xt.lit": 56
+      }
+    },
+    "static_internal_delta_bytes": 16,
+    "completed": true
+  },
+  "audit": {
+    "passed": true,
+    "sdk_config_unchanged": true,
+    "source_commit_runtime": "4acf5d6",
+    "compiled_descriptor_parent": "9d2c4e7-dirty",
+    "static_internal_delta_bytes": 16,
+    "snapshot_bytes": 32,
+    "counter_storage_bytes": 20,
+    "source_sha256": {
+      "CMakeLists.txt": "4f1351d012b007e25882385eef424b069aed214a2bd2956be807e5ac255bbeb2",
+      "definitions/system.yaml": "f614173a67db7e6f66927b6e950d5f1a1728329ad089bff8a80b6ba703499060",
+      "hal/comm/include/hal_comm.h": "7b97519fd63bfde59635d370865e87f5bcd57a668558835b4ea489aafe447dde",
+      "middleware/health_supervisor/resources.c": "bbe4b1fbdf5dada21bd6f0c7c3d1a1c7551b9ce2e3b5ea66f0ade14dc716b53e",
+      "platform/esp32s3/hal_can_esp32s3.c": "41c14bfbd701a4055d0ae3888222c5dcda586a899110f250b2f10dcfd54657be",
+      "platform/sim/hal_comm_sim.c": "3770e65f379963adfcdd4e688464fc576236d378abde0e5da2c93cc978086700"
+    },
+    "backup_scope": "Private pre-initial-flash second-board backup; not a current full-flash backup. Restore exact79ab application via OTA preserving current settings. No ROM reset/separation performed for this experiment."
+  },
+  "interrupted_attempt": {
+    "completed": false,
+    "initial_info": {
+      "unique_id": "30962499065124",
+      "hardware": "backbone",
+      "firmware_version": "1.0.0",
+      "isa_major": 1,
+      "api_level": 1,
+      "max_package_bytes": 131072,
+      "max_protothreads": 32,
+      "max_topics": 192,
+      "protocol_version": 1,
+      "optional_hardware_known": true
+    },
+    "initial": {
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ]
+    },
+    "initial_black_box": {
+      "empty": true,
+      "code": "HAL_EMPTY"
+    },
+    "image_sha256": "ad41a6e72858f63f4ddf434250cb7dbaf8eb5359206b97ed6d15c1f5a2253d8d",
+    "image_bytes": 1440432,
+    "last_ack_index": 1118,
+    "last_firmware_chunk_index": 1118,
+    "firmware_begin_seconds": 5.197465292003471,
+    "firmware_end_seconds": null,
+    "error": "SerialException('read failed: [Errno 6] Device not configured')"
+  },
+  "interruption_explanation": "User explicitly reports accidental USB unplug during blue progress bars; replug returned rainbow. End was not issued.",
+  "retry_precheck": {
+    "completed": false,
+    "initial_info": null,
+    "initial": null,
+    "initial_black_box": null,
+    "image_sha256": "ad41a6e72858f63f4ddf434250cb7dbaf8eb5359206b97ed6d15c1f5a2253d8d",
+    "image_bytes": 1440432,
+    "last_ack_index": null,
+    "last_firmware_chunk_index": null,
+    "firmware_begin_seconds": null,
+    "firmware_end_seconds": null,
+    "error": "TimeoutError('hello: no reply; board state must be checked before retrying')"
+  },
+  "read_only_probe_after_8s_drain": "Hello timeout; no new firmware write",
+  "recovery_pending": "Requested USB unplug, separation of magnetic boards and USB reconnection of gateway only before ROM inspection. No SDK write/eFuse/key/whole-chip erase performed."
+}
