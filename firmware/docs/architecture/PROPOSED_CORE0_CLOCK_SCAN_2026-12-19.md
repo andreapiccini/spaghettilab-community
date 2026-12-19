@@ -1,6 +1,6 @@
 # DEC-CORE0-CLOCK-SCAN-20261219 — proposta da approvare
 
-Stato: **APPROVATA; implementazione e screening rapido in corso**. Il19 dicembre2026 l’utente risponde «si» alla richiesta esplicita di approvare questa prova. L’utente autorizza di proseguire l’analisi e chiede prima un obiettivo di occupazione Core 0. Le regole AGENTS.md richiedono un piano e conferma prima di interventi potenzialmente incidenti sul protocollo temporale. L’approvazione riguarda solo il perimetro descritto sotto.
+Stato: **APPROVATA; implementata, screening rapido favorevole**. Il19 dicembre2026 l’utente risponde «si» alla richiesta esplicita di approvare questa prova. L’utente autorizza di proseguire l’analisi e chiede prima un obiettivo di occupazione Core 0. Le regole AGENTS.md richiedono un piano e conferma prima di interventi potenzialmente incidenti sul protocollo temporale. L’approvazione riguarda solo il perimetro descritto sotto.
 
 ## Obiettivo operativo proposto, distinto dai requisiti
 
@@ -41,3 +41,8 @@ Rischio principale: saltare una verifica ancora dovuta o alterare selezione/fenc
 5. Dopo beneficio, controlli brevi pertinenti `can_clock_network`/`can_clock_core` per i casi sopra, normali e sanitizzati; campagne complete e rete al consolidamento. L’osservatore può restareON durante la sessione di banco e vaOFF alla fine. Rilettura delle immagini al checkpoint finale o per un’anomalia concreta; ripristino disponibileOFF164bb209/ON531524f0 e backup privato esistente. Non ritentare flash dopo un timeout senza verificare lo stato.
 
 L’approvazione richiesta riguarda solo questa condizione locale e il suo confronto rapido, non un nuovo scheduler, nuovi periodi o un alleggerimento delle funzioni.
+
+
+## Esito dello screening
+
+Fontef7a2bab; Core0 65,48→62,19% confrontando60s, RAMstatica0B e stack+16B.57casi clock normali e57sanitizzati passati dopo il beneficio fisico. OsservatoreON conservato nella sessione e readbackSDK rinviato: non è una qualifica completa o multi-scheda. [Rapporto e stato attuale](../../tools/CORE0_CLOCK_BOARD_2026-12-19.md).

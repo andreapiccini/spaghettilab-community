@@ -1,5 +1,8 @@
 # Stato corrente dei ticket
 
+Aggiornamento19dicembre2026: secondo esperimento approvatoCore0, sourcef7a2bab. Screening60s: Core0 65,48→62,19%, Core1 41,83→38,07%; RAMstatica invariata, stack+16B.57casi clock normali e57sanitizzati passati. DiagnosticoON9db31c9a nel banco, confermaOTA osservata e readback finale rinviato. Nessun criterio originale chiuso; obiettivo operativo50%, requisitoCPU<5%, rete/clock fisico e consolidamento restano aperti. [Rapporto](../../tools/CORE0_CLOCK_BOARD_2026-12-19.md).
+
+
 Aggiornamento19dicembre2026: primo esperimentoCore0 approvato misurato suB,82,06→65,42%; Core1 40,22→41,77%, RAMstatica invariata. CandidatoOFF164bb209 esatto/SDK VALID e60s finali stabili;71casi unitari/2concorrenti sanitizzati passati. Nessun criterio originale chiuso: CPU<5%, rete multi-scheda, nuovaCI e consolidamento restano aperti. Da ora prove rapide60s, riferimento riusato e consolidamento lungo separato. [Rapporto](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md).
 
 

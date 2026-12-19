@@ -181,3 +181,8 @@ Sorgente candidato9f2402e; staticdelta0 rispetto al riferimento, incrementi perf
 ### Esito del primo esperimento Core0
 
 [Misura fisica](../../tools/CORE0_DISCOVERY_BOARD_2026-12-19.md): Core0 82,06→65,42%, Core1 40,22→41,77%, staticdelta0B. Fonte9f2402e, conferma risorse e71casi unitari/2concorrenti sanitizzati; candidatoOFF164bb209 riletto esatto/SDK VALID e60s finali stabili. Beneficio su scheda singola, non qualifica multi-scheda, requisitoCPU<5% o intero firmware. Per successive iterazioni l’utente prescrive60s perversione, riferimento riusato e nessun doppio flash/rilettura a ogni tentativo; osservatore temporaneoON nella sessione eOFF alla fine. I tempi1ms del giroCAN restano invariati: non ogni blocco ha lavoro da rifare a quella cadenza. Nessun’altra variazione di tempi/servizi è approvata da questo risultato.
+
+
+## DEC-CORE0-CLOCK-SCAN-20261219 — screening approvato
+
+Approvazione esplicita «si» al piano della sola condizione locale. Fontef7a2bab: sotto il lock originale il loop125indirizzi è saltato soltanto quando known==verified sui16byte; per ogni differenza ricerca circolare invariata. Servizio1ms, protocolli, fencing/authority, timestamp, limiti e risorse preservati. RAMstatica0B nuova, stack+16B entro32B approvati. [Misura fisica60s](../../tools/CORE0_CLOCK_BOARD_2026-12-19.md): Core0 65,48→62,19%, Core1 41,83→38,07%;57casi normali e57sanitizzati passati. È un candidato di banco con diagnosticaON temporanea, non nuova qualifica completa o decisione sui periodi. ReadbackSDK finale e rete ancora aperti.

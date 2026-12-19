@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "scope": "One approved OTA plus startup handshake, followed by same-handle60s physical screen; no separate60s qualification or SDK readback",
+  "image_sha256": "9db31c9ad39848cc16f07ffb104d99e709cb32bb60a396f0f3cdfe45a00c73cd",
+  "image_bytes": 1443248,
+  "readback_deferred": true,
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 61.0,
+    "slowest_turn_us": 0
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 60.0,
+    "slowest_turn_us": 0
+  },
+  "boot_count_before_upload": 65,
+  "transfer_seconds": 125.54161312495125,
+  "firmware_begin_seconds": 12.27976825000951,
+  "firmware_end_seconds": 7.392852791992482,
+  "startup_watchdog_lines": [],
+  "sdk_confirmation_observed": true,
+  "screen_completed": true
+}
