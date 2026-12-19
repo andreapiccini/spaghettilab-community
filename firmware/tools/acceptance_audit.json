@@ -20169,6 +20169,7 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "GiroCore1: sonda delle12fasi qualificata nello stesso boot (+0,0844/+0,1982punti), circa501giri/s. Maschere tabelle remote scartate: giri713/s eCore1+1,1095punti, benché ilregistro passi248→126µs/giro. Sorgente ripristinato; ritornoOTA alla sonda non confermato, USB in timeout anche in sola lettura, richiesto ricollegamento prima di altri flash.160MHz eclock adattivo registrati come task futuri rinviati. Nessun criterio originale chiuso. [Sonda](../../tools/CORE1_PHASE_BOARD_2026-12-19.md) · [Tentativo e recupero](../../tools/CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md).",
     "GiroComm/CAN: Core0ON52,71→44,13%,Core1ON37,97→36,01%; driveridle eprimo tentativoCore1 scartati. Conferma ordinariaOFF2716e7ea CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessuna chiusura di criteri originali, readbackSDK/rete/worstcase/nuovaCI aperti. [Rapporto](../../tools/CPU_PASS_BOARD_2026-12-19.md).",
     "GuardiaTunnel vuoto approvata e mantenuta dopo provaOFF: CPUaggregata45,97→44,74%, memoria/frame invariati, regressioniTunnel/Flow+threadssanitizzati passate. USBrecuperata, nuovaOTA37bc confermata; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md).",
     "CLOCK-PEER-DIRTY scartato: Core0−0,95punti e media−0,32 sotto il filtro; RXOFF3c601cb1 ripristinato e confermato, tre filefunzionali revertiti. UltimaCPUaggregata qualificata della variante mantenuta45,97%; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_CLOCK_PEER_DIRTY_REJECTED_2026-12-19.md).",
@@ -20248,5 +20249,41 @@
     "physical_full_qualification": false,
     "original_rows_changed": false,
     "full_ticket_complete": false
+  },
+  "clock_tasks_deferred_2026_12_19": {
+    "requested_by_user": true,
+    "status": "deferred; optimize Core1 first at fixed240MHz",
+    "tasks": [
+      {
+        "id": "CPU-CLOCK-160",
+        "status": "todo_deferred"
+      },
+      {
+        "id": "CPU-CLOCK-DFS",
+        "status": "todo_deferred"
+      }
+    ],
+    "report": "tools/FUTURE_CLOCK_TASKS_2026-12-19.md",
+    "original_rows_changed": false
+  },
+  "runtime_phase_followup_2026_12_19": {
+    "observer_qualified": true,
+    "observer_image_sha256": "f504f18f58a9dacfa89bdabdca1c7614daea4cfe1ef4ea7ede4734bfbf43e1ec",
+    "incremental_cost_pp": [
+      0.08438984418310014,
+      0.19820770906022034
+    ],
+    "phase_reference_core_busy_percent": [
+      47.14902403738046,
+      39.13601339988765
+    ],
+    "runtime_rounds_per_second": 500.90874893569963,
+    "report": "tools/CORE1_PHASE_BOARD_2026-12-19.md",
+    "empty_masks_selected": false,
+    "restoration_confirmed": false,
+    "usb_recovery_required": true,
+    "rejection_report": "tools/CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md",
+    "original_rows_changed": false,
+    "physical_full_qualification": false
   }
 }

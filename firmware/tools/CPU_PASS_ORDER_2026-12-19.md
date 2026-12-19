@@ -27,3 +27,7 @@ CommON280 favorevole+regressioni; driveridle scartato con ripristinoComm conferm
 ## Esito finale del giro
 
 Passi1–4 completati conComm equote mantenuti, driveridle scartato. Passo5Core1 eseguito: lockbatch scartato, ripristinoquoteONfffc confermato; nessun guadagno autonomoCore1 da questo tentativo. ConsolidamentoOFF2716e7ea sullaB confermato e60s: CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessun nuovo readbackSDK/CI/rete/worstcase. [Rapporto definitivo di questo giro](CPU_PASS_BOARD_2026-12-19.md). PerCore1 prossimo: tempi attivi/attese/giri per fase prima di nuove varianti, come inRESUME.
+
+## Nuovo giro Core1 richiesto successivamente
+
+Task160/DFS registrati e rinviati,240MHz invariato. Sonda12fasi qualificata (+0,0844/+0,1982punti intrinseci), circa501giri/s; registro248µs/giro maggiore fase esclusa attesa. Maschere vuoto scartate:126µs/giro ma713giri/s eCore140,2455%; sorgente revertito. RitornoOTAsonda in timeout, controllo sola lettura in timeout; recuperoUSB richiesto prima di altroflash. [Stato vincolante di ripresa](RESUME_2026-12-19.md) · [Sonda](CORE1_PHASE_BOARD_2026-12-19.md) · [Tentativo](CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md). Nessuna nuova ottimizzazione funzionale mantenuta in questo giro, nessun criterio originale chiuso.

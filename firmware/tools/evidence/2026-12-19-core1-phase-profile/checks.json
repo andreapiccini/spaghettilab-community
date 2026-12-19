@@ -1,0 +1,91 @@
+{
+  "completed": true,
+  "scope": "Runtime observer defaultOFF path correctness after physical same-image cost qualification; Entry, Scheduler and health/watchdog; not a CPU simulation; these are correctness regressions, never simulated CPU measurements",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_entry",
+        "test_entry_health",
+        "test_scheduler",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.7560515829827636
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(entry|entry_health|scheduler)$"
+      ],
+      "exit": 0,
+      "seconds": 1.3849449589615688
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_entry",
+        "test_entry_health",
+        "test_scheduler",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.496862041996792
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(entry|entry_health|scheduler)$"
+      ],
+      "exit": 0,
+      "seconds": 1.378824082959909
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_entry_watchdog_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.4671602079761215
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(entry_watchdog_threads)$"
+      ],
+      "exit": 0,
+      "seconds": 3.3508699169615284
+    }
+  ]
+}

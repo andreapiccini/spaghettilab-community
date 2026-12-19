@@ -1,0 +1,63 @@
+{
+  "completed": true,
+  "scope": "One approved OTA plus startup handshake, followed by same-handle60s physical screen; no separate60s qualification or SDK readback",
+  "image_sha256": "193d666e5db442a0befbe89be91d4e0323cede0d44833a2a6345b9a8d76e09c9",
+  "image_bytes": 1447600,
+  "readback_deferred": true,
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 129,
+  "firmware_begin_seconds": 12.452204041997902,
+  "last_chunk_sent": 2827,
+  "firmware_end_seconds": 6.919478249968961,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 84.12758529098937,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-remote-empty-2026-12-19/screen.py\", line 46, in <module>\n    try:runpy.run_path(str(r/'measure_profile.py'),init_globals={'EXISTING_PORT':p,'ALLOW_DEFERRED_READBACK':True,'KEEP_PORT_OPEN':True})\n        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-remote-empty-2026-12-19/measure_profile.py\", line 173, in <module>\n    runpy.run_path(str(checks/'post_screen.py'),init_globals={'EXISTING_PORT':globals().get('EXISTING_PORT',p)})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-remote-empty-2026-12-19/post_screen.py\", line 14, in <module>\n    events=[];c=Client(p,flow_pb2,notify=lambda m:events.append(MessageToDict(m,preserving_proto_field_name=True)));assert str(c.hello().unique_id)=='30962499065124';v['status']=c.status();rows=c.read_rows();assert v['status']['program_state']==0 and v['status']['board_mode']==1 and not v['status']['running'];assert all(x['mode']==0 and x['state']==0 and x['last_error']==0 for x in rows)\n                                                                                                                               ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n"
+}

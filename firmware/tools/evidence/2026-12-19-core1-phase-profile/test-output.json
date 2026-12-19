@@ -1,0 +1,20 @@
+{
+  "scope": "Correctness regressions of defaultOFF Runtime observer path, not simulated CPU measurements",
+  "logs": {
+    "normal-tests.log": {
+      "bytes": 504,
+      "sha256": "43489c1e5976565ff39cb27e9b619ba6630e0cf5b2a2155efcf8a44ab4f7b21b",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit\n    Start  53: entry\n1/3 Test  #53: entry ............................   Passed    0.65 sec\n    Start  54: entry_health\n2/3 Test  #54: entry_health .....................   Passed    0.41 sec\n    Start 134: scheduler\n3/3 Test #134: scheduler ........................   Passed    0.29 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   1.37 sec\n"
+    },
+    "sanitized-tests.log": {
+      "bytes": 508,
+      "sha256": "a7bb94e27bb835a084a0857f60c9de029d30971b821df4755e4f03b78058f455",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized\n    Start  53: entry\n1/3 Test  #53: entry ............................   Passed    0.57 sec\n    Start  54: entry_health\n2/3 Test  #54: entry_health .....................   Passed    0.44 sec\n    Start 134: scheduler\n3/3 Test #134: scheduler ........................   Passed    0.35 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   1.37 sec\n"
+    },
+    "native-sanitized-tests.log": {
+      "bytes": 336,
+      "sha256": "b0f8d17858104251456737354aa88d36f2295d1f13b4413197c7caf8c2c45c52",
+      "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized\n    Start 56: entry_watchdog_threads\n1/1 Test #56: entry_watchdog_threads ...........   Passed    3.34 sec\n\n100% tests passed, 0 tests failed out of 1\n\nTotal Test time (real) =   3.34 sec\n"
+    }
+  }
+}

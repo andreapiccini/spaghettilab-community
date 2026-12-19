@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+GiroCore1: sonda delle12fasi qualificata nello stesso boot (+0,0844/+0,1982punti), circa501giri/s. Maschere tabelle remote scartate: giri713/s eCore1+1,1095punti, benché ilregistro passi248→126µs/giro. Sorgente ripristinato; ritornoOTA alla sonda non confermato, USB in timeout anche in sola lettura, richiesto ricollegamento prima di altri flash.160MHz eclock adattivo registrati come task futuri rinviati. Nessun criterio originale chiuso. [Sonda](../../tools/CORE1_PHASE_BOARD_2026-12-19.md) · [Tentativo e recupero](../../tools/CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md).
+
 GiroComm/CAN: Core0ON52,71→44,13%,Core1ON37,97→36,01%; driveridle eprimo tentativoCore1 scartati. Conferma ordinariaOFF2716e7ea CPUaggregata44,7419→41,9677%, RAMstatica invariata,13gruppi normali/13sanitizzati+6concorrenti passati. Nessuna chiusura di criteri originali, readbackSDK/rete/worstcase/nuovaCI aperti. [Rapporto](../../tools/CPU_PASS_BOARD_2026-12-19.md).
 
 GuardiaTunnel vuoto approvata e mantenuta dopo provaOFF: CPUaggregata45,97→44,74%, memoria/frame invariati, regressioniTunnel/Flow+threadssanitizzati passate. USBrecuperata, nuovaOTA37bc confermata; nessuna nuova attestazione percoreOFF o criterio originale chiuso. [Rapporto](../../tools/CORE0_TUNNEL_OFF_BOARD_2026-12-19.md).
