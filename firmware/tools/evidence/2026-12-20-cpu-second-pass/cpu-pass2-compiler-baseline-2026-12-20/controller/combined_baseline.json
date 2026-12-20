@@ -1,0 +1,6 @@
+{
+  "encoding": "ExactUTF8 local script, environment-specific; not portable entrypoint",
+  "bytes": 994,
+  "sha256": "f52b495b5777c2d2034ebb583c3652381be44612e002f6859238d4737726e029",
+  "source": "import json,sys,runpy,shutil\nfrom pathlib import Path\nfrom flow_cli import Client\nimport flow_pb2\nr=Path(__file__).resolve().parent;p=EXISTING_PORT;c=EXISTING_CLIENT\nrunpy.run_path(str(r/'armed_profile.py'),init_globals={'EXISTING_PORT':p,'EXISTING_CLIENT':c})\nload=r.parent/'cpu-pass2-userload-compiler-baseline-2026-12-20';(load/'candidate-install-1').mkdir(exist_ok=False);shutil.copy2(r/'candidate-install-1/result.json',load/'candidate-install-1/result.json')\nc=Client(p,flow_pb2,notify=lambda m:None);assert str(c.hello().unique_id)=='30962499065124'\nrunpy.run_path(str(load/'screen_persistent.py'),init_globals={'EXISTING_PORT':p,'EXISTING_CLIENT':c})\n(r/'combined-baseline.json').write_text(json.dumps({'completed':True,'scope':'Same new default-codegen reference:60s idle plus60s real MCU compute workload, per-task saturated attribution explicitly unqualified','idle':'candidate-profile-1/physical-test.json','load':str(load/'candidate-profile-1/physical-test.json')},indent=2)+'\\n')\n"
+}

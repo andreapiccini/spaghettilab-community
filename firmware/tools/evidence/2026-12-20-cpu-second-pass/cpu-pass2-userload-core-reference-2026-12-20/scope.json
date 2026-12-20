@@ -1,0 +1,10 @@
+{
+  "scope": "Separate workload experiment: core totals and compute throughput only, no firmware change or new upload; strict original per-task campaign remains FAILED",
+  "prior_failure": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-userload-reference-2026-12-20/candidate-profile-1/physical-test.json",
+  "task_attribution_claimed": false,
+  "unchanged_core_and_power_validity_checks": true,
+  "unknown_or_non_task_errors_remain_fatal": true,
+  "task_diagnostic_errors_retained_in_full": true,
+  "hardware_image_sha256": "82e40d83bdc4fa067d3a35d91848d7643f06cb2f4e80ec304f7ff48e98929b60",
+  "controller_downloads_trace_and_cleans_up_before_completion": true
+}

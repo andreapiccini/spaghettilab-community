@@ -1,0 +1,59 @@
+{
+  "completed": true,
+  "scope": "Local copy guard: same objects/states/lock boundaries, no new state or resource; audit before physical screen",
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "source_commit": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+  "source_diff": "diff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+  "remote_source_sha256": "7cd781b823e69c05b2c4c1408d8a158b95384eef63b205e9933635ec3d9939f2",
+  "candidate_image": {
+    "bytes": 1442640,
+    "sha256": "5d448be2707105132b15e720fe74da516c95018513234b262a1baa2299639fb8",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1442576,
+    "sha256": "ebd7a15beb03209863f630350313f3ca167688b5e9f9ddd5548a49fb54d7584c",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_byte_identical": true,
+  "stack_frame_deltas": {
+    "same_peer": 0,
+    "refresh_nodes": 0,
+    "cached": 0,
+    "nunavutCopyBits": 0,
+    "nunavutGetU32": 0,
+    "nunavutGetI32": 0,
+    "nunavutGetU16": 0,
+    "spaghetti_DeviceCommand_Response_1_0_deserialize_": 0,
+    "spaghetti_DeviceCommand_Request_1_0_deserialize_": 0,
+    "nunavutSetUxx": 0,
+    "spaghetti_DeviceCommand_Response_1_0_serialize_": 0,
+    "spaghetti_DeviceCommand_Request_1_0_serialize_": 0,
+    "wake_locked": 0,
+    "reply": 0,
+    "send_response_context": 0,
+    "incoming_round": 0,
+    "send_response": 0,
+    "replay_locked": 0,
+    "repeat": 0,
+    "request": 0,
+    "registry_remote_init": 0,
+    "device_registry_bind_remote": 0,
+    "registry_remote_reset_locked": 0,
+    "registry_remote_round": 0,
+    "device_registry_remote_can_init": 0,
+    "registry_remote_driver_reply_locked": 0,
+    "registry_remote_idle_locked": 0
+  },
+  "new_helpers": {}
+}

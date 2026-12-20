@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "scope": "Three native shared-state groups per profile after physical gain; first invalid target invocation retained separately, no simulated CPU claim",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "--target",
+        "test_registry_threads",
+        "test_remote_threads",
+        "test_health_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.3493027499644086
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(registry|remote|health)_threads$"
+      ],
+      "exit": 0,
+      "seconds": 14.254795624990948
+    },
+    {
+      "name": "asan_ubsan-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_registry_threads",
+        "test_remote_threads",
+        "test_health_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 1.1600766250048764
+    },
+    {
+      "name": "asan_ubsan-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(registry|remote|health)_threads$"
+      ],
+      "exit": 0,
+      "seconds": 14.885191250010394
+    }
+  ]
+}

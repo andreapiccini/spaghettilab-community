@@ -1,0 +1,20 @@
+{
+  "completed": false,
+  "scope": "Native shared-state correctness after ON and OFF physical benefit; no simulated CPU claim",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "--target",
+        "test_device_registry_threads",
+        "test_remote_commands_threads",
+        "-j4"
+      ],
+      "exit": 1,
+      "seconds": 0.9084146250388585
+    }
+  ]
+}

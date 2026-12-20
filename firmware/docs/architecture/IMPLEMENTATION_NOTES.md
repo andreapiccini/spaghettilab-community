@@ -314,3 +314,11 @@ R1 con predicati ripetuti è scartata: nessun beneficio nel prodotto ordinario. 
 Entry usa fino a 2 ms soltanto con un suggerimento privato di inattività, invalidato da ogni ricezione o errore e riarmato dopo tutti i predicati. Tutti i moduli eseguono il giro originale. Nuovi ingressi concorrenti devono pubblicare il lavoro e notificare; non introdurre scadenze silenziose. Safety, priorità, stack, buffer e SDK invariati. Un byte nell’oggetto; totale RAM statica del prodotto invariato nel layout provato. SafetyState usa una sottoscrizione aggiuntiva nel pool preallocato, riutilizzando il subscriber delle impostazioni delle righe.
 
 Sorgente prodotto db0e287, immagine ordinaria ebd7a15b: 35,6452% aggregato contro 41,8710% del riferimento fresco. Percentuali separate dei core non misurate con sonde OFF. Due vecchie prove di pausa Safety sono state adeguate alla revisione a 10 Hz: verificano misura oltre 150 ms, sensore raggiungibile, watchdog effettivo di Safety e cattura arrestata senza dati; i casi di sensore mancante/lento mantengono PWR_READING_FAILED. Fallimenti storici e diagnosi conservati, nessuna protezione modificata. Nessun criterio originale chiuso; applicativi, rete e collaudi elettrici restano aperti.
+
+
+## Checkpoint Performance — 20 dicembre2026
+
+L’utente chiede di fermare nuove ottimizzazioni e consolidare per i collaudi prima del freezev1. Copie remote vuote evitate mantenendo gli stessi lock; sei snapshot locali BoardMode inizializzati senza modificare stati/contratti. Performance-O2 solo progetto dà beneficio fisico; SDK protettoDebugOg invariato. Si prepara la candidata con tutte le sondeOFF. Default, qualifica integrale e tag attendono i gate fisici della nuova immagine. [Risultati, limiti e manutenzione](../../tools/CPU_CONSOLIDATION_2026-12-20.md).
+
+
+**Pausa richiesta successiva20dicembre:** nessuna immagineOFF nuova caricata; resta PerformanceON. Suite normaleO2 completa, ASan/UBSan interrotta, native complete e quattroSDK ancora da fare. [Ripresa esatta](../../tools/RESUME_2026-12-20.md).

@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "name": "candidate",
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0,
+      "seconds": 5.855652458034456
+    },
+    {
+      "step": "build",
+      "exit": 0,
+      "seconds": 32.32537274999777
+    },
+    {
+      "step": "image",
+      "exit": 0,
+      "seconds": 0.07683662499766797
+    },
+    {
+      "step": "check_alert_iram.py",
+      "exit": 0,
+      "seconds": 0.07038008299423382
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "exit": 0,
+      "seconds": 0.07525616599014029
+    },
+    {
+      "step": "stack-compile",
+      "exit": 0,
+      "seconds": 0.09343608398921788
+    }
+  ],
+  "scope": "Same approved SDK config, CPU240, all temporary observers CPU/CAN/RX_COMPARE/COMM_PROFILE OFF; physical experiment only",
+  "source_diff": "diff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+  "remote_source_sha256": "7cd781b823e69c05b2c4c1408d8a158b95384eef63b205e9933635ec3d9939f2",
+  "source_commit": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+  "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+  "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+  "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-remote-copy-off-2026-12-20/sdk-candidate",
+  "configuration_reused_unchanged": true,
+  "image": {
+    "bytes": 1442640,
+    "sha256": "5d448be2707105132b15e720fe74da516c95018513234b262a1baa2299639fb8",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_unchanged": true,
+  "macro_audit": {
+    "contexts.c": true,
+    "resources.c": true,
+    "hal_cpu_tasks_esp32s3.c": true,
+    "can_bridge.c": true
+  },
+  "sections": {
+    ".rtc.text": 0,
+    ".rtc.force_fast": 0,
+    ".rtc_noinit": 4096,
+    ".rtc.force_slow": 32,
+    ".rtc_reserved": 24,
+    ".iram0.vectors": 1028,
+    ".iram0.text": 133311,
+    ".dram0.dummy": 118016,
+    ".dram0.data": 23072,
+    ".noinit": 0,
+    ".dram0.bss": 183360,
+    ".flash.text": 1093582,
+    ".flash_rodata_dummy": 1114112,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 191244,
+    ".flash.rodata_noload": 12111,
+    ".ext_ram.dummy": 1310688,
+    ".iram0.text_end": 61,
+    ".iram0.data": 0,
+    ".iram0.bss": 0,
+    ".dram0.heap_start": 0,
+    ".debug_aranges": 92080,
+    ".debug_info": 5445671,
+    ".debug_abbrev": 573717,
+    ".debug_line": 3942724,
+    ".debug_frame": 235480,
+    ".debug_str": 669941,
+    ".debug_loc": 1559764,
+    ".debug_ranges": 102032,
+    ".debug_line_str": 10135,
+    ".debug_loclists": 80970,
+    ".debug_rnglists": 4038,
+    ".comment": 181,
+    ".xtensa.info": 56,
+    ".xt.prop": 2880,
+    ".xt.lit": 64
+  },
+  "stack_usage": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:32:13:clock_sweep_locked\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:40:17:next_token\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:43:16:configured\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:41:13:count_drop\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:46:18:refresh_locked\t80\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:65:18:bind_source\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:114:20:nunavutCopyBits\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:316:24:nunavutGetU16\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/spaghetti/Event_1_0.h:193:22:spaghetti_Event_1_0_deserialize_\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/nunavut/support/serialization.h:329:24:nunavutGetU32\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/lib/generated/include/spaghetti/Value_1_0.h:187:22:spaghetti_Value_1_0_deserialize_\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:175:13:arrived\t160\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:58:11:can_receive_init\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:95:11:can_bridge_bind_source\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:97:11:can_bridge_unbind_source\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:100:11:can_receive_clock_domain\t80\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:122:11:can_bridge_listen\t144\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:162:11:can_bridge_forget_all\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/can_bridge/receive.c:278:1:can_receive_round\t928\tstatic\n"
+}

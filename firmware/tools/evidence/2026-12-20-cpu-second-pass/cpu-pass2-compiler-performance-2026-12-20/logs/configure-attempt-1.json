@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF8 log with replacement for non-UTF8",
+  "original_bytes": 804,
+  "original_sha256": "c0f18f57ad098dcf7b87875214c885ba3cdf766597d894952cb5b65419a2084e",
+  "text": "Activating ESP-IDF 5.5\nSetting IDF_PATH to '/Users/andreapiccini/esp/esp-idf'.\n* Checking python version ... 3.15.2\n* Checking python dependencies ... OK\n* Deactivating the current ESP-IDF environment (if any) ... OK\n* Establishing a new ESP-IDF environment ... OK\n* Identifying shell ... zsh\n* Detecting outdated tools in system ... OK - no outdated tools found\n* Shell completion ... Autocompletion code generated\n-- Backbone firmware version: 1.0.0\n-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15 (found version \"3.15.2\") found components: Interpreter\ngen_definitions.py: PyYAML is required (pip install pyyaml)\nCMake Error at CMakeLists.txt:77 (message):\n  FND-02: definitions/ are not valid (see the line above)\n\n\n-- Configuring incomplete, errors occurred!\n"
+}

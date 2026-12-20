@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Read retained recorder after strict task-attribution diagnostic failure; no flash/program load/pin changes",
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 42.0,
+    "slowest_turn_us": 0
+  },
+  "boot": 168,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 0,
+    "record_bytes": 12,
+    "networks": [],
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "records": 0
+}

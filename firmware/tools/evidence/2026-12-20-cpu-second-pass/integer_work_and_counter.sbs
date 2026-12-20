@@ -1,0 +1,32 @@
+; Real MCU CPU work benchmark; no pins, physical bus, power or peer resources.
+; Two contexts: bounded integer compute and paced observation of its counter.
+.topic iterations 0x0202 value int none monitor 100
+.chapter compute protothread autostart
+    PUSH_I32 1
+    STORE_L 0
+work:
+    LOAD_L 0
+    PUSH_I32 17
+    MUL_I
+    PUSH_I32 31
+    ADD_I
+    STORE_L 0
+    LOAD_G 0
+    PUSH_I8 1
+    ADD_I
+    STORE_G 0
+    JMP work
+.chapter monitor protothread autostart
+    SYSCALL time_now
+    STORE_L 1
+observe:
+    PUSH_I32 iterations
+    LOAD_G 0
+    SYSCALL publish
+    LOAD_L 1
+    PUSH_I32 100000
+    ADD_I
+    DUP
+    STORE_L 1
+    SYSCALL wait_until
+    JMP observe

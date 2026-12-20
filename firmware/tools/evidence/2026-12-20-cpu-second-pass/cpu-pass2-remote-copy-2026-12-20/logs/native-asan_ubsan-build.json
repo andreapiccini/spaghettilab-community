@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF8 log with replacement for non-UTF8",
+  "original_bytes": 972,
+  "original_sha256": "ff1a0d52affbc40476413fcce1d7d533ac8c8bb4b53b70a2714e0028656059f0",
+  "text": "[0/2] Re-checking globbed directories...\n[1/2] Re-running CMake...\n-- Backbone firmware version: 1.0.0\n-- Configuring done (0.6s)\n-- Generating done (0.2s)\n-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized\n[0/4] Re-checking globbed directories...\n[1/8] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/remote.c.o\n[2/8] Linking C static library middleware/device_registry/libdevice_registry.a\n[3/8] Linking C executable test/test_health_threads\nld: warning: ignoring duplicate libraries: 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'\n[4/8] Linking C executable test/test_registry_threads\nld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'\n[5/8] Linking C executable test/test_remote_threads\nld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'\n"
+}

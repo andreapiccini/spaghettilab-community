@@ -1,0 +1,62 @@
+{
+  "scope": "Project-only PerformanceO2 vs sdk-defaultOg, identical functional C and protected SDK;60s idle plus60s actual MCU work each, not production selection",
+  "idle_reference": {
+    "core_busy_percent": [
+      44.28494602040953,
+      27.792550360055547
+    ],
+    "image_sha256": "e34742c3568aade9fe6424a4628517bf394df6319c0662fe113116c0a6413b14",
+    "boot": 169,
+    "power_errors": 0
+  },
+  "idle_performance": {
+    "core_busy_percent": [
+      38.95478461566178,
+      25.1613789310021
+    ],
+    "image_sha256": "2ed072fb4b1632e4819e1a202c8c812e4e9eeaad03fec021d684a6b8e13464ac",
+    "boot": 170,
+    "power_errors": 0
+  },
+  "load_reference": {
+    "core_busy_percent": [
+      57.46304777565529,
+      99.7691200507412
+    ],
+    "image_sha256": "e34742c3568aade9fe6424a4628517bf394df6319c0662fe113116c0a6413b14",
+    "boot": 169,
+    "power_errors": 0,
+    "iterations_per_second": 50053.573955307875,
+    "counter_records_in_cpu_window": 601,
+    "counter_span_us": 60001170,
+    "package_sha256": "2dc68bb0ceacb3c4e34f43309b0b712b952c791b9782f02571f29f64dc1e94f2",
+    "task_attribution_claimed": false,
+    "task_attribution_issues": 10,
+    "cleanup_completed": true
+  },
+  "load_performance": {
+    "core_busy_percent": [
+      52.57436241820959,
+      99.70383988757439
+    ],
+    "image_sha256": "2ed072fb4b1632e4819e1a202c8c812e4e9eeaad03fec021d684a6b8e13464ac",
+    "boot": 170,
+    "power_errors": 0,
+    "iterations_per_second": 60740.76029625132,
+    "counter_records_in_cpu_window": 601,
+    "counter_span_us": 60000138,
+    "package_sha256": "2dc68bb0ceacb3c4e34f43309b0b712b952c791b9782f02571f29f64dc1e94f2",
+    "task_attribution_claimed": false,
+    "task_attribution_issues": 8,
+    "cleanup_completed": true
+  },
+  "selected": false,
+  "pending": "Software optimized regressions, resource high-water, Size comparison, ordinaryOFF and final qualification",
+  "idle_delta_pp": [
+    -5.330161404747749,
+    -2.6311714290534454
+  ],
+  "load_core0_delta_pp": -4.888685357445702,
+  "useful_work_gain_percent": 21.351495001107978,
+  "eligible": true
+}

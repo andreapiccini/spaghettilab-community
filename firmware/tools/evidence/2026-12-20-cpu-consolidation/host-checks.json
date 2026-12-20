@@ -1,0 +1,79 @@
+{
+  "completed": false,
+  "scope": "Full O2 correctness consolidation; initial restricted environment could not bind localhost (EPERM); original logs retained, unchanged binaries rerun with local socket access",
+  "steps": [
+    {
+      "name": "sim-normal-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "-DCMAKE_C_FLAGS=-O2 -g"
+      ],
+      "exit": 0,
+      "seconds": 0.9442570840474218
+    },
+    {
+      "name": "sim-normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 5.247995958023239
+    },
+    {
+      "name": "sim-normal-rerun-local-network",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--rerun-failed",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "exit": 0,
+      "seconds": 58.07038229203317
+    },
+    {
+      "name": "sim-sanitized-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "-DCMAKE_C_FLAGS=-O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "exit": 0,
+      "seconds": 0.8931143340305425
+    },
+    {
+      "name": "sim-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 7.782687665952835
+    }
+  ],
+  "attempt_1_preserved": "host-checks-attempt-1.json",
+  "summaries": {
+    "sim-normal": {
+      "full_suite": 157,
+      "initial_restricted_run": "sim-normal-tests.log",
+      "rerun_failed": "sim-normal-rerun-local-network.log",
+      "note": "Union of full original run and unchanged failed cases repeated with socket permission; no source or threshold edits"
+    }
+  },
+  "loopback_bind_permitted": true,
+  "paused_by_user": true,
+  "pause_reason": "User requested immediate stop and resume tomorrow during full sanitized suite; partial suite is not a pass"
+}

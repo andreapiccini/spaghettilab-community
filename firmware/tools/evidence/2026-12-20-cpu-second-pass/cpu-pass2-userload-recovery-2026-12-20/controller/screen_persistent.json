@@ -1,0 +1,6 @@
+{
+  "encoding": "ExactUTF8 local script, environment-specific; not portable entrypoint",
+  "bytes": 1049,
+  "sha256": "96901df7c186944e632f6820b8521c2a065d116d549f08ef06b92dce39fce283",
+  "source": "import json,struct,hashlib,traceback\nfrom pathlib import Path\nr=Path(__file__).resolve().parent;c=EXISTING_CLIENT;v={'completed':False,'scope':'Read retained recorder after strict task-attribution diagnostic failure; no flash/program load/pin changes'}\ntry:\n v['status']=c.status();assert v['status']['program_state']==0 and not v['status']['running'];v['boot']=int.from_bytes(c.read_setting(2),'little')\n trace=c.read_recorder();raw=trace.pop('data');(r/'counter-records.bin').write_bytes(raw);v['trace']={**trace,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()};a=list(struct.iter_unpack('<IHHI',raw));v['records']=len(a)\n if len(a)>1:\n  assert all(n==0x0202 and flags==0 for t,n,flags,x in a);span=(a[-1][0]-a[0][0])&0xffffffff;count=(a[-1][3]-a[0][3])&0xffffffff;v['throughput']={'elapsed_us':span,'iterations':count,'iterations_per_second':count*1e6/span}\n v['completed']=True\nexcept BaseException as e:v['error']=repr(e);v['traceback']=traceback.format_exc();raise\nfinally:(r/'recovery.json').write_text(json.dumps(v,indent=2)+'\\n')\n"
+}

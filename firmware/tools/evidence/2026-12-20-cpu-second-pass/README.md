@@ -1,0 +1,7 @@
+# Secondo giro CPU — 20 dicembre 2026
+
+Prove fisiche di screening da60s: una sola scheda B, USB, nessuna periferica, rete CAN o carico elettrico. Ogni esito vale per hash, boot, sonde e condizioni registrati. I file *build/checks sono build o regressioni host, non prove fisiche. Copie guardate remote e Performance hanno beneficio misurato; Size è solo compilata, non misurata né selezionata. Non sommare delta di coorti diverse.
+
+Il primo profilo ometteva la sequenza di arming WARNING→INFO e fallisce; conservato, non prova della modalità R2. Il primo carico con attribuzione per-task rigorosa fallisce per errori F08 owner3; nessuna attestazione di attribuzione per-task sotto saturazione. Le campagne successive hanno uno scope distinto: solo percentuali per-core e lavoro utile, con problemi per-task conservati e dichiarati non qualificati. Il confronto delle iterazioni usa soltanto record nel medesimo intervallo CPU, non tutta la registrazione. Il carico non è un display, motore o test VM-07 ±1ms.
+
+I raw *records sono esadecimali senza perdita con lunghezza/hash; *manifest rimuove soltanto notifiche voluminose già rappresentate dai raw. I controller sono archivi esatti UTF8, non entrypoint portabili; i path/UID sono locali e non vanno eseguiti senza revisione. Nessun binario SDK o flash privata pubblicato. Gli errori iniziali di configurazione Python, warning O2 e path nm sono tentativi conservati, non superamenti né guasti di collaudo nascosti.

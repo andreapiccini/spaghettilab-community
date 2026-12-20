@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF8 log with replacement for non-UTF8",
+  "original_bytes": 814,
+  "original_sha256": "ed57be09fba36df8715fe37781ffc0c64c38f4f980a01f4ceb4b6ec9d6510336",
+  "text": "[0/2] Re-checking globbed directories...\n[1/6] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/remote.c.o\n[2/6] Linking C static library middleware/device_registry/libdevice_registry.a\n[3/6] Linking C executable test/test_remote_commands\nld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/can_bridge/libcan_bridge.a', 'middleware/device_registry/libdevice_registry.a', 'platform/sim/libplatform_sim.a'\n[4/6] Linking C executable test/test_device_registry\nld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'\n[5/6] Linking C executable test/test_entry\nld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'\n"
+}

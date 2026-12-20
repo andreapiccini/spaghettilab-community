@@ -1,3 +1,5 @@
+> Checkpoint20dicembre: priorità ottimizzazione sospesa per scelta dell’utente dopo beneficio misurato; consolidamento e collaudi prima del freezev1. [Stato corrente e prove da completare](CPU_CONSOLIDATION_2026-12-20.md). I conteggi e le CPU del17dicembre sotto sono storici.
+
 > Aggiornamento19dicembre2026: [ripresa corrente](RESUME_2026-12-19.md) e [prova10Hz](POWER_10HZ_BOARD_2026-12-19.md). Il testo sotto resta cronologia riferita alle proprie immagini.
 
 # Collaudo delle funzioni del firmware

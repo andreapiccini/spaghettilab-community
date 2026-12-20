@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "scope": "Local initialized-mode snapshots, unchanged state transitions/protections",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_mode_manager",
+        "test_firmware_update",
+        "test_entry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 2.4115434999694116
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(mode_manager|firmware_update|entry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.1434812499792315
+    },
+    {
+      "name": "asan_ubsan-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_mode_manager",
+        "test_firmware_update",
+        "test_entry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 4.09910391602898
+    },
+    {
+      "name": "asan_ubsan-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(mode_manager|firmware_update|entry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.246569457987789
+    }
+  ]
+}

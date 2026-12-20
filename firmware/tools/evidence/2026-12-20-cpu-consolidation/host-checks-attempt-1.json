@@ -1,0 +1,43 @@
+{
+  "completed": false,
+  "scope": "Full host correctness regressions with project C optimized O2; not MCU CPU or physical certification",
+  "steps": [
+    {
+      "name": "sim-normal-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "-DCMAKE_C_FLAGS=-O2 -g"
+      ],
+      "exit": 0,
+      "seconds": 0.9442570840474218
+    },
+    {
+      "name": "sim-normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 5.247995958023239
+    },
+    {
+      "name": "sim-normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "exit": 8,
+      "seconds": 351.1157025419525
+    }
+  ],
+  "error": "AssertionError('sim-normal-tests')"
+}

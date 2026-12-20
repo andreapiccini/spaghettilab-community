@@ -1,0 +1,75 @@
+{
+  "completed": false,
+  "scope": "Existing approved project-only Performance-O2, all SDK features/codegen/protections unchanged; no production selection",
+  "profile": "performance",
+  "source_base": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+  "source_diff": "diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt\nindex a8549dd..87209f1 100644\n--- a/firmware/CMakeLists.txt\n+++ b/firmware/CMakeLists.txt\n@@ -135,6 +135,9 @@ if(SBB_TARGET STREQUAL \"board\")\n       ${CMAKE_CURRENT_LIST_DIR}/platform/${SBB_MICRO})\n   include($ENV{IDF_PATH}/tools/cmake/project.cmake)\n   project(backbone)\n+  # Existing explicitly approved compiler profiles; default code generation unchanged.\n+  include(${CMAKE_CURRENT_LIST_DIR}/cmake/firmware_optimization.cmake)\n+  sbb_apply_firmware_optimization()\n   # HAL-03: every HAL family (header only) is implemented by the platform\n   # component; without this the linker does not find the HAL functions.\n   file(GLOB _hal_dirs LIST_DIRECTORIES true \"${CMAKE_CURRENT_LIST_DIR}/hal/*\")\ndiff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+  "steps": [
+    {
+      "step": "baseline-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=ON",
+        "-DSBB_DIAG_RX_COMPARE=ON",
+        "-DSBB_DIAG_COMM_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=ON",
+        "-DSBB_DIAG_CAN_PROFILE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.38988979201531
+    },
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "board",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_DIAG_CPU_PROFILE=ON",
+        "-DSBB_DIAG_RX_COMPARE=ON",
+        "-DSBB_DIAG_COMM_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=ON",
+        "-DSBB_DIAG_CAN_PROFILE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 6.052827832987532
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 1,
+      "seconds": 20.041510417009704
+    }
+  ],
+  "stage": "Performance configure/build",
+  "baseline_command_graph": {
+    "compared_with_actual_measured_image": "82e40d83bdc4fa067d3a35d91848d7643f06cb2f4e80ec304f7ff48e98929b60",
+    "identical": true,
+    "changed_units": [],
+    "units": 1241,
+    "response_file_unchanged": true,
+    "cache_reconfigured_only": true,
+    "cache_off_elf_not_used_as_measurement": true
+  },
+  "prior_failed_attempt": "candidate-build-attempt-1.json",
+  "helper_sha256": "4fde48c80a396af6f986cfb848a55fa294f33c6e9e99d7c0a49eed62e7ea05c7",
+  "helper_historical_commit": "52ff827",
+  "correction": "Use the same explicit dependency-equipped generator Python as the measured baseline; no dependency or firmware changes",
+  "error": "AssertionError('build')"
+}

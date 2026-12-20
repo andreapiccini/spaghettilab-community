@@ -1,0 +1,253 @@
+{
+  "completed": true,
+  "scope": "Approved project-only Size-Os, SDK Debug-Og unchanged; same functional C and instrumentation as baseline/Performance, no production selection",
+  "profile": "size",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "board",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=size",
+        "-DSBB_DIAG_CPU_PROFILE=ON",
+        "-DSBB_DIAG_RX_COMPARE=ON",
+        "-DSBB_DIAG_COMM_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_PROFILE=ON",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=ON",
+        "-DSBB_DIAG_CAN_PROFILE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.890014833013993
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 12.828992415976245
+    },
+    {
+      "step": "compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-size-2026-12-20/compiler-audit.json"
+      ],
+      "exit": 0,
+      "seconds": 3.92306133301463
+    },
+    {
+      "step": "check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.06699058401864022
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.07389558403519914
+    },
+    {
+      "step": "image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.0750907079782337
+    }
+  ],
+  "source_base": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+  "source_diff": "diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt\nindex a8549dd..87209f1 100644\n--- a/firmware/CMakeLists.txt\n+++ b/firmware/CMakeLists.txt\n@@ -135,6 +135,9 @@ if(SBB_TARGET STREQUAL \"board\")\n       ${CMAKE_CURRENT_LIST_DIR}/platform/${SBB_MICRO})\n   include($ENV{IDF_PATH}/tools/cmake/project.cmake)\n   project(backbone)\n+  # Existing explicitly approved compiler profiles; default code generation unchanged.\n+  include(${CMAKE_CURRENT_LIST_DIR}/cmake/firmware_optimization.cmake)\n+  sbb_apply_firmware_optimization()\n   # HAL-03: every HAL family (header only) is implemented by the platform\n   # component; without this the linker does not find the HAL functions.\n   file(GLOB _hal_dirs LIST_DIRECTORIES true \"${CMAKE_CURRENT_LIST_DIR}/hal/*\")\ndiff --git a/firmware/app/mode_manager/mode_manager.c b/firmware/app/mode_manager/mode_manager.c\nindex b0fff13..7fa2ec4 100644\n--- a/firmware/app/mode_manager/mode_manager.c\n+++ b/firmware/app/mode_manager/mode_manager.c\n@@ -68,7 +68,7 @@ static void exit_safe_round(void)\n         if(err==ERR_OK) {safe_delete_epoch=execution.delete_epoch;safe_exit_waiting=1;crash_safe=0;}\n     }\n     if(err!=ERR_OK) {\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         if(mode!=BOARD_MODE_SAFE) {\n             safe_exit_transition=1;ErrorCode rollback=mode_manager_request(BOARD_MODE_SAFE);safe_exit_transition=0;\n             if(rollback!=ERR_OK)(void)health_supervisor_force_restart(rollback,PART_COMM);\n@@ -179,7 +179,7 @@ ErrorCode mode_manager_current(BoardMode *mode)\n }\n static ErrorCode publish(void)\n {\n-    BoardMode mode;mode_manager_current(&mode);uint32_t value=(uint32_t)mode;\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);uint32_t value=(uint32_t)mode;\n     ErrorCode err=internal_bus_publish(TOPIC_BOARD_MODE,LOG_SOURCE_MODE_MANAGER,(const uint8_t *)&value,4);\n     hal_lock(lock);publish_pending=err!=ERR_OK;if(err==ERR_OK)published_at=hal_time_us();hal_unlock(lock);return err;\n }\n@@ -210,7 +210,7 @@ ErrorCode mode_manager_request(BoardMode mode)\n static ErrorCode boot(uint8_t saved)\n {\n     if(!lock)return HAL_INVALID_PARAM;\n-    BoardMode mode;mode_manager_current(&mode);\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n     if(mode!=BOARD_MODE_BOOT || boot_started)return PRG_STATE_NOT_ALLOWED;\n     boot_started=1;\n     ErrorCode crash_error=count_boot_crash();\n@@ -253,7 +253,7 @@ ErrorCode mode_manager_boot_local(void) {return boot(0);}\n static void firmware_round(void)\n {\n     if(atomic_exchange(&update_event,0)&&firmware_update_waiting_stop()&&!update_stop) {\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         ErrorCode err=mode==BOARD_MODE_IDLE||mode==BOARD_MODE_NORMAL||mode==BOARD_MODE_STANDBY||mode==BOARD_MODE_SAFE?\n             program_manager_update_begin():PRG_STATE_NOT_ALLOWED;\n         if(err==ERR_OK)update_stop=1;\n@@ -275,7 +275,7 @@ static void firmware_round(void)\n             if(err==HAL_BUSY)return;\n             update_stop=0;\n         }\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         if(mode==BOARD_MODE_UPDATING) {\n             ProgramExecution execution;if(program_manager_execution(&execution)!=ERR_OK)return;\n             update_transition=1;\n@@ -290,7 +290,7 @@ ErrorCode mode_manager_round(void)\n     if(!lock)return HAL_INVALID_PARAM;\n     firmware_round();exit_safe_round();\n     ProgramExecution execution;ErrorCode err=program_manager_execution(&execution);if(err!=ERR_OK)return err;\n-    BoardMode mode;mode_manager_current(&mode);\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n     if(mode==BOARD_MODE_BOOT && boot_pending && !execution.busy) {\n         err=mode_manager_request(execution.executing?BOARD_MODE_NORMAL:execution.loaded?BOARD_MODE_SAFE:BOARD_MODE_IDLE);\n         if(err==ERR_OK)boot_pending=0;\ndiff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+  "comparison_baseline_current": {
+    "completed": true,
+    "name": "candidate",
+    "steps": [
+      {
+        "step": "configure",
+        "exit": 0,
+        "seconds": 5.492882249993272
+      },
+      {
+        "step": "build",
+        "exit": 0,
+        "seconds": 30.90660491597373
+      },
+      {
+        "step": "image",
+        "exit": 0,
+        "seconds": 0.07532337500015274
+      },
+      {
+        "step": "check_alert_iram.py",
+        "exit": 0,
+        "seconds": 0.0710700000054203
+      },
+      {
+        "step": "check_sampler_iram.py",
+        "exit": 0,
+        "seconds": 0.07708420895505697
+      },
+      {
+        "step": "stack-compile",
+        "exit": 0,
+        "seconds": 0.09550633298931643
+      }
+    ],
+    "scope": "Fresh sdk-default reference with same functional C as compiler trials, including initialized mode snapshots; existing observers and protected SDK240 config",
+    "source_diff": "diff --git a/firmware/app/mode_manager/mode_manager.c b/firmware/app/mode_manager/mode_manager.c\nindex b0fff13..7fa2ec4 100644\n--- a/firmware/app/mode_manager/mode_manager.c\n+++ b/firmware/app/mode_manager/mode_manager.c\n@@ -68,7 +68,7 @@ static void exit_safe_round(void)\n         if(err==ERR_OK) {safe_delete_epoch=execution.delete_epoch;safe_exit_waiting=1;crash_safe=0;}\n     }\n     if(err!=ERR_OK) {\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         if(mode!=BOARD_MODE_SAFE) {\n             safe_exit_transition=1;ErrorCode rollback=mode_manager_request(BOARD_MODE_SAFE);safe_exit_transition=0;\n             if(rollback!=ERR_OK)(void)health_supervisor_force_restart(rollback,PART_COMM);\n@@ -179,7 +179,7 @@ ErrorCode mode_manager_current(BoardMode *mode)\n }\n static ErrorCode publish(void)\n {\n-    BoardMode mode;mode_manager_current(&mode);uint32_t value=(uint32_t)mode;\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);uint32_t value=(uint32_t)mode;\n     ErrorCode err=internal_bus_publish(TOPIC_BOARD_MODE,LOG_SOURCE_MODE_MANAGER,(const uint8_t *)&value,4);\n     hal_lock(lock);publish_pending=err!=ERR_OK;if(err==ERR_OK)published_at=hal_time_us();hal_unlock(lock);return err;\n }\n@@ -210,7 +210,7 @@ ErrorCode mode_manager_request(BoardMode mode)\n static ErrorCode boot(uint8_t saved)\n {\n     if(!lock)return HAL_INVALID_PARAM;\n-    BoardMode mode;mode_manager_current(&mode);\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n     if(mode!=BOARD_MODE_BOOT || boot_started)return PRG_STATE_NOT_ALLOWED;\n     boot_started=1;\n     ErrorCode crash_error=count_boot_crash();\n@@ -253,7 +253,7 @@ ErrorCode mode_manager_boot_local(void) {return boot(0);}\n static void firmware_round(void)\n {\n     if(atomic_exchange(&update_event,0)&&firmware_update_waiting_stop()&&!update_stop) {\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         ErrorCode err=mode==BOARD_MODE_IDLE||mode==BOARD_MODE_NORMAL||mode==BOARD_MODE_STANDBY||mode==BOARD_MODE_SAFE?\n             program_manager_update_begin():PRG_STATE_NOT_ALLOWED;\n         if(err==ERR_OK)update_stop=1;\n@@ -275,7 +275,7 @@ static void firmware_round(void)\n             if(err==HAL_BUSY)return;\n             update_stop=0;\n         }\n-        BoardMode mode;mode_manager_current(&mode);\n+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n         if(mode==BOARD_MODE_UPDATING) {\n             ProgramExecution execution;if(program_manager_execution(&execution)!=ERR_OK)return;\n             update_transition=1;\n@@ -290,7 +290,7 @@ ErrorCode mode_manager_round(void)\n     if(!lock)return HAL_INVALID_PARAM;\n     firmware_round();exit_safe_round();\n     ProgramExecution execution;ErrorCode err=program_manager_execution(&execution);if(err!=ERR_OK)return err;\n-    BoardMode mode;mode_manager_current(&mode);\n+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);\n     if(mode==BOARD_MODE_BOOT && boot_pending && !execution.busy) {\n         err=mode_manager_request(execution.executing?BOARD_MODE_NORMAL:execution.loaded?BOARD_MODE_SAFE:BOARD_MODE_IDLE);\n         if(err==ERR_OK)boot_pending=0;\ndiff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+    "remote_source_sha256": "7cd781b823e69c05b2c4c1408d8a158b95384eef63b205e9933635ec3d9939f2",
+    "source_commit": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+    "receive_sha256": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da",
+    "build_directory": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-phase-timing-2026-12-19/sdk-candidate",
+    "immutable_snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-baseline-2026-12-20/sdk-candidate",
+    "configuration_reused_unchanged": true,
+    "image": {
+      "bytes": 1449904,
+      "sha256": "e34742c3568aade9fe6424a4628517bf394df6319c0662fe113116c0a6413b14",
+      "flow_version": "1.0.0"
+    },
+    "sdk_config_unchanged": true,
+    "macro_audit": {
+      "contexts.c": true,
+      "resources.c": true,
+      "hal_cpu_tasks_esp32s3.c": true,
+      "can_bridge.c": true
+    },
+    "sections": {
+      ".rtc.text": 0,
+      ".rtc.force_fast": 0,
+      ".rtc_noinit": 4096,
+      ".rtc.force_slow": 32,
+      ".rtc_reserved": 24,
+      ".iram0.vectors": 1028,
+      ".iram0.text": 133999,
+      ".dram0.dummy": 118784,
+      ".dram0.data": 23072,
+      ".noinit": 0,
+      ".dram0.bss": 183848,
+      ".flash.text": 1100090,
+      ".flash_rodata_dummy": 1114112,
+      ".flash.appdesc": 256,
+      ".flash.rodata": 191308,
+      ".flash.rodata_noload": 12111,
+      ".ext_ram.dummy": 1310688,
+      ".iram0.text_end": 141,
+      ".iram0.data": 0,
+      ".iram0.bss": 0,
+      ".dram0.heap_start": 0,
+      ".debug_aranges": 92272,
+      ".debug_info": 5458169,
+      ".debug_abbrev": 574789,
+      ".debug_line": 3961568,
+      ".debug_frame": 236000,
+      ".debug_str": 670996,
+      ".debug_loc": 1564142,
+      ".debug_ranges": 102280,
+      ".debug_line_str": 10135,
+      ".debug_loclists": 80970,
+      ".debug_rnglists": 4038,
+      ".comment": 181,
+      ".xtensa.info": 56,
+      ".xt.prop": 2892,
+      ".xt.lit": 72
+    },
+    "stack_usage": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:219:13:runtime_timing_mark\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:429:13:comm_timing_mark\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:204:16:runtime_timing_begin\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:257:17:runtime_idle_wait_begin\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:414:16:comm_timing_begin\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:272:13:runtime_idle_wait_end\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:225:13:runtime_timing_report\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:186:13:runtime_profile_report\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:513:13:led_error\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:435:13:comm_timing_report\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:104:13:safety_profile_report\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:159:13:route_completion\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:244:16:runtime_services_idle\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:300:13:round_runtime\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:555:13:part_ready\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:560:13:context_runtime\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:518:13:round_system\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:563:13:context_system\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:499:13:round_can\t64\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:562:13:context_can\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:451:13:round_comm\t128\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:561:13:context_comm\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:124:13:round_safety\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:559:13:context_safety\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:92:18:shutdown_poll\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:76:18:shutdown_begin\t48\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:543:13:settings_changed\t80\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:75:13:topology_fatal\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:181:18:remote_peer\t32\tstatic\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/entry/contexts.c:564:11:contexts_start\t80\tstatic\n"
+  },
+  "stage": "Size build/protection checks complete; experimental image not yet installed",
+  "image": {
+    "bytes": 1393552,
+    "sha256": "52480fc62d35544c9fe5fda3e456394ed93c4838735941c4044660fa0a0a135a",
+    "flow_version": "1.0.0"
+  },
+  "sdk_config_unchanged": true,
+  "sections": {
+    ".rtc.text": 0,
+    ".rtc.force_fast": 0,
+    ".rtc_noinit": 4096,
+    ".rtc.force_slow": 32,
+    ".rtc_reserved": 24,
+    ".iram0.vectors": 1028,
+    ".iram0.text": 133991,
+    ".dram0.dummy": 118784,
+    ".dram0.data": 23072,
+    ".noinit": 0,
+    ".dram0.bss": 183832,
+    ".flash.text": 1045614,
+    ".flash_rodata_dummy": 1048576,
+    ".flash.appdesc": 256,
+    ".flash.rodata": 189436,
+    ".flash.rodata_noload": 12111,
+    ".ext_ram.dummy": 1245152,
+    ".iram0.text_end": 149,
+    ".iram0.data": 0,
+    ".iram0.bss": 0,
+    ".dram0.heap_start": 0,
+    ".debug_aranges": 89824,
+    ".debug_info": 5458686,
+    ".debug_abbrev": 591786,
+    ".debug_line": 3912154,
+    ".debug_frame": 228656,
+    ".debug_str": 671337,
+    ".debug_loc": 1517555,
+    ".debug_ranges": 117480,
+    ".debug_line_str": 10135,
+    ".debug_loclists": 80970,
+    ".debug_rnglists": 4038,
+    ".comment": 181,
+    ".xtensa.info": 56,
+    ".xt.prop": 2868,
+    ".xt.lit": 56
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": -16,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  }
+}

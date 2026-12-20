@@ -1,0 +1,12 @@
+{
+  "scope": "Read/review exact already explicitly approved compiler mechanism, not applied yet; no new runtime architecture or weakened SDK configuration",
+  "historical_source_commit": "52ff827ed69abb2093f030068335d4afd32ae5c3",
+  "approvals": [
+    "Approvo il confronto e la scelta qualificata",
+    "Approvo la revisione R2",
+    "Approvo il piano SDK Size"
+  ],
+  "current_baseline": "78792db plus local copy guard only if physically selected",
+  "all_other_sdk_features_and_protections_unchanged": true,
+  "tag_or_new_default_selected": false
+}

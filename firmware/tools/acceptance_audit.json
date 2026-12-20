@@ -20169,6 +20169,7 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "Pausa20dicembre richiesta dall’utente prima del consolidamento/caricamentoOFF. Sulla scheda resta Performance-O2 progetto/SDKDebugOg protetto con sondeON, hash2ed072fb4b16; USB rilasciata e nessun job attivo. ScreeningON Core0 44,2849→38,9548%, Core1 27,7926→25,1614%, lavoro utile+21,3515%.157gruppi normaliO2 passati (8di rete ripetuti con accesso loopback sugli stessi eseguibili); ASan/UBSan interrotta, native complete/quattroSDK/OFF/CI da fare. Nessun criterio originale chiuso. [Ripresa](../../tools/RESUME_2026-12-20.md).",
     "Core 1 R2 mantenuta nel banco vuoto: prodotto senza diagnostica 35,6452% aggregato contro il riferimento fresco 41,8710%, −6,2258 punti. Misura separata con diagnostica: Core 0 45,5497→43,1526%, Core 1 38,1095→27,4858%. Passati 156 gruppi per profilo normale/sanitizzato, 38 scenari nativi per profilo, comandi fisici FREE/cattura invalida e 8 casi decoder. Due prove native obsolete adeguate alla revisione 10 Hz; fallimenti e diagnosi conservati. RAM statica totale invariata, tutte le sei sonde disattivate e porta rilasciata. [Rapporto](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Nessun criterio originale chiuso; CPU <5%, rete, applicativi e collaudi fisici restano aperti.",
     "Core1 integrazioneR1 scartata: OFFcandidato42,2903% aggregato controOFF2716fresco41,8710%, stato sicuro e ripristino confermati; nessuna regressione nuova dichiarata dopo fallimento consumo. R2 esplicitamente approvata e in compilazione: suggerimento Runtime invalidato da eventi, massimo8B nuovi e attesa2ms invariata. [Rapporto](../../tools/CORE1_IDLE_INTEGRATION_R1_REJECTED_2026-12-20.md). Nessun criterio originale chiuso.",
     "Aggiornamento Core1R4:60s+60s fisici stesso binario/boot153: Core0 46,0690→43,6781%, Core1 37,3032→27,3595%, giri505,01→334,84/s con attesa1000→2000µs effettiva. Filtro consumo passato, solo banco vuoto: nessuna attesa2ms produttiva selezionata senza audit pending/deadline. OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e porta libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_IDLE_WAIT_BOARD_2026-12-19.md). Nessun criterio originale chiuso.",
@@ -20346,5 +20347,43 @@
     "native_fixture_correction": "Pre-existing 5 ms stale-cache injection failed on d5cf6ac and R2; corrected to exceed public 150 ms contract and require the existing Safety-stall watchdog, sensor responsiveness and safe capture cleanup; no product changes. Both normal and sanitized gap cases rerun; historical failures retained.",
     "historical_off_screen_pending_regressions_superseded": true,
     "native_fixture_sha256": "7a898ace1e1b15147f94d209e995d969bb429c79b45442ef8a92ff19bf4ab5c6"
+  },
+  "cpu_consolidation_pause_2026_12_20": {
+    "completed": false,
+    "paused_by_user": true,
+    "reason": "Immediate user pause before firmware consolidation upload; resume tomorrow",
+    "installed_last_confirmed_image_sha256": "2ed072fb4b1632e4819e1a202c8c812e4e9eeaad03fec021d684a6b8e13464ac",
+    "installed_profile": "Project-only PerformanceO2, protectedSDKDebugOg, temporary diagnostic flags ON",
+    "latest_installed_image_bytes": 1422288,
+    "last_verified_boot": 170,
+    "board_uid": "30962499065124",
+    "last_verified_status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 53.0,
+      "slowest_turn_us": 0
+    },
+    "usb_closed": true,
+    "no_background_jobs": true,
+    "off_image_not_built_or_uploaded_this_checkpoint": true,
+    "full_host_normal_groups_passed": 157,
+    "normal_pass_scope": "149 of157 initial restricted run plus8of8 unchanged failed cases repeated with local socket access",
+    "sanitized_suite_interrupted_not_passed": true,
+    "native_full_O2_suites_not_started": true,
+    "four_SDK_O2_OFF_builds_not_started": true,
+    "CI_not_started_for_this_checkpoint": true,
+    "default_profile": "sdk-default unchanged",
+    "main_not_updated": true,
+    "no_release_tag_created": true,
+    "next": [
+      "Finish O2 ASan/UBSan157groups; preserve partial attempt",
+      "Run O2 full native38groups normal and38sanitized",
+      "Build board/bench/demo/usb_echo PerformanceSDKprotected with all6diagnosticsOFF; audit IRAM/image/slot/static RAM/flags",
+      "Upload actual OFF board candidate through existing safe OTA, observe boot confirmation",
+      "Verify60s idle plus harmless real program lifecycle and FREE/error checks, then release USB",
+      "Measure new-image heap/stack, extended stability/noFlow, OTA durable journal and negative rollback/recovery",
+      "Update evidence/status/resume, verify CI; continue original physical functions and PRG01 before freeze"
+    ]
   }
 }

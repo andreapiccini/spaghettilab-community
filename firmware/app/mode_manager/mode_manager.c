@@ -68,7 +68,7 @@ static void exit_safe_round(void)
         if(err==ERR_OK) {safe_delete_epoch=execution.delete_epoch;safe_exit_waiting=1;crash_safe=0;}
     }
     if(err!=ERR_OK) {
-        BoardMode mode;mode_manager_current(&mode);
+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);
         if(mode!=BOARD_MODE_SAFE) {
             safe_exit_transition=1;ErrorCode rollback=mode_manager_request(BOARD_MODE_SAFE);safe_exit_transition=0;
             if(rollback!=ERR_OK)(void)health_supervisor_force_restart(rollback,PART_COMM);
@@ -179,7 +179,7 @@ ErrorCode mode_manager_current(BoardMode *mode)
 }
 static ErrorCode publish(void)
 {
-    BoardMode mode;mode_manager_current(&mode);uint32_t value=(uint32_t)mode;
+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);uint32_t value=(uint32_t)mode;
     ErrorCode err=internal_bus_publish(TOPIC_BOARD_MODE,LOG_SOURCE_MODE_MANAGER,(const uint8_t *)&value,4);
     hal_lock(lock);publish_pending=err!=ERR_OK;if(err==ERR_OK)published_at=hal_time_us();hal_unlock(lock);return err;
 }
@@ -210,7 +210,7 @@ ErrorCode mode_manager_request(BoardMode mode)
 static ErrorCode boot(uint8_t saved)
 {
     if(!lock)return HAL_INVALID_PARAM;
-    BoardMode mode;mode_manager_current(&mode);
+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);
     if(mode!=BOARD_MODE_BOOT || boot_started)return PRG_STATE_NOT_ALLOWED;
     boot_started=1;
     ErrorCode crash_error=count_boot_crash();
@@ -253,7 +253,7 @@ ErrorCode mode_manager_boot_local(void) {return boot(0);}
 static void firmware_round(void)
 {
     if(atomic_exchange(&update_event,0)&&firmware_update_waiting_stop()&&!update_stop) {
-        BoardMode mode;mode_manager_current(&mode);
+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);
         ErrorCode err=mode==BOARD_MODE_IDLE||mode==BOARD_MODE_NORMAL||mode==BOARD_MODE_STANDBY||mode==BOARD_MODE_SAFE?
             program_manager_update_begin():PRG_STATE_NOT_ALLOWED;
         if(err==ERR_OK)update_stop=1;
@@ -275,7 +275,7 @@ static void firmware_round(void)
             if(err==HAL_BUSY)return;
             update_stop=0;
         }
-        BoardMode mode;mode_manager_current(&mode);
+        BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);
         if(mode==BOARD_MODE_UPDATING) {
             ProgramExecution execution;if(program_manager_execution(&execution)!=ERR_OK)return;
             update_transition=1;
@@ -290,7 +290,7 @@ ErrorCode mode_manager_round(void)
     if(!lock)return HAL_INVALID_PARAM;
     firmware_round();exit_safe_round();
     ProgramExecution execution;ErrorCode err=program_manager_execution(&execution);if(err!=ERR_OK)return err;
-    BoardMode mode;mode_manager_current(&mode);
+    BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);
     if(mode==BOARD_MODE_BOOT && boot_pending && !execution.busy) {
         err=mode_manager_request(execution.executing?BOARD_MODE_NORMAL:execution.loaded?BOARD_MODE_SAFE:BOARD_MODE_IDLE);
         if(err==ERR_OK)boot_pending=0;

@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "scope": "New60s reference, unchanged product R2, existing observers; empty single board; not load/stability qualification",
+  "image_sha256": "42e83ccbe09034b2a0879653c632b74ad0231499cb5fb7badf0d13e0a1f475f3",
+  "boot": 164,
+  "core_busy_percent": [
+    45.11532462802383,
+    29.342030130450972
+  ],
+  "tasks_percent_of_one_core": {
+    "safety": 3.072960774948872,
+    "runtime": 29.339202134960324,
+    "comm": 10.355582016911944,
+    "can_app": 25.375159724277946,
+    "system": 1.3794571252910741,
+    "usb": 0.5341536652878288,
+    "can_hal": 2.425119087181896,
+    "i2c_internal": 0.5777638070977623,
+    "led": 0.7973424794932467,
+    "esp_timer": 0.59403308813652,
+    "timer_service": 0.0032627187233986053
+  },
+  "runtime_profile": {
+    "mean_elapsed_us": {
+      "wait_policy": 46.924619085805936,
+      "queue_wait": 2110.0537289494787,
+      "completion_shutdown_irq": 26.375300721732156,
+      "registry_before": 163.0408981555734,
+      "debug": 95.46672012830794,
+      "scheduler": 50.50521251002406,
+      "registry_after": 102.6439454691259,
+      "io": 34.27746591820369,
+      "meter": 64.86928628708901,
+      "generator": 17.985565356856455,
+      "rows": 140.3849238171612,
+      "program_manager": 100.8757016840417
+    },
+    "rounds_per_second": 334.1460791398032
+  },
+  "comm_profile": {
+    "mean_elapsed_us": {
+      "usb_dispatch": 38.294429708222815,
+      "safety_rows": 42.673740053050395,
+      "program_mode_firmware": 169.6233421750663,
+      "can_comm": 272.15119363395223,
+      "topology_status": 261.0185676392573,
+      "settings": 118.86737400530504,
+      "flow_round": 650.1538461538462
+    },
+    "rounds_per_second": 93.70055535785116
+  },
+  "can_elapsed_mean_us": {
+    "clock": 93.57931034482759,
+    "receive": 49.66436781609195,
+    "signals": 21.99080459770115,
+    "identity": 18.02758620689655,
+    "pending": 8.588505747126437,
+    "tx": 29.64367816091954
+  },
+  "idle_hint_totals": {
+    "extended_rounds": 19200,
+    "timeouts": 19090,
+    "events": 110,
+    "timers": 0,
+    "notices": 110,
+    "owner_tagged": 0,
+    "untagged": 0,
+    "validations": 110,
+    "reuses": 19200,
+    "timeout_percent": 99.42708333333333,
+    "validation_fraction": 0.005729166666666666,
+    "extended_fraction": 1.0
+  },
+  "power_errors": 0
+}

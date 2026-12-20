@@ -1,0 +1,55 @@
+{
+  "completed": true,
+  "scope": "User-requested temporary LED case demo via existing settings and harmless waiting program;100percent brightness, existing LED current cap retained; no firmware upload or electrical row activation",
+  "stages": [
+    {
+      "stage": "Rainbow at100percent requested brightness for5seconds",
+      "monotonic": 507495.411127625
+    },
+    {
+      "stage": "Green at100percent requested brightness",
+      "monotonic": 507500.52836425
+    },
+    {
+      "stage": "Cycle1: green",
+      "monotonic": 507505.678232958
+    },
+    {
+      "stage": "Cycle1: fade green-yellow-orange-red",
+      "monotonic": 507506.684543541
+    },
+    {
+      "stage": "Cycle2: green",
+      "monotonic": 507511.780778708
+    },
+    {
+      "stage": "Cycle2: fade green-yellow-orange-red",
+      "monotonic": 507512.797466541
+    },
+    {
+      "stage": "Cycle3: green",
+      "monotonic": 507517.857903333
+    },
+    {
+      "stage": "Cycle3: fade green-yellow-orange-red",
+      "monotonic": 507518.863997083
+    }
+  ],
+  "boot_before": 169,
+  "saved_settings_hex": {
+    "32": "0a",
+    "33": "c800",
+    "34": "202020ff00000000ff00ff00ffff00ff00ffff8000"
+  },
+  "current_cap_ma": 200,
+  "demo_sequence_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 169,
+  "restored_original_settings": true
+}

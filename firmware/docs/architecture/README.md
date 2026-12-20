@@ -1,4 +1,6 @@
 # Architettura corrente del firmware
+**Pausa20dicembre:** consolidamento interrotto dall’utente prima del nuovo caricamentoOFF. PerformanceON resta sulla scheda; defaultSDK protetto conservato fino ai gate finali. [Consolidamento CPU](../../tools/CPU_CONSOLIDATION_2026-12-20.md).
+
 **Aggiornamento corrente:** [attesa Runtime R2](RUNTIME_IDLE_WAIT.md) approvata e verificata nel banco senza applicativo, peer o carichi. [Ripresa](../../tools/RESUME_2026-12-20.md), [prove e limiti](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Prodotto senza diagnostica: 35,6452% aggregato. CPU sotto il 5% e collaudi fisici originali restano aperti. Le annotazioni precedenti sotto sono cronologia.
 
 

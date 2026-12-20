@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF8 log",
+  "original_bytes": 1087,
+  "original_sha256": "b7f3986afd984c87d145e488c20c8d6a20f8cb0614c314cb4dca2212ac3d2a59",
+  "text": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit\n    Start  99: radio_socket\n1/8 Test  #99: radio_socket .....................   Passed    0.02 sec\n    Start 113: radio_tcp_client\n2/8 Test #113: radio_tcp_client .................   Passed    5.17 sec\n    Start 115: radio_can_firmware_normal\n3/8 Test #115: radio_can_firmware_normal ........   Passed    6.56 sec\n    Start 116: radio_can_firmware_cut\n4/8 Test #116: radio_can_firmware_cut ...........   Passed    5.93 sec\n    Start 117: radio_can_firmware_corrupt\n5/8 Test #117: radio_can_firmware_corrupt .......   Passed    5.24 sec\n    Start 118: radio_can_firmware_hang\n6/8 Test #118: radio_can_firmware_hang ..........   Passed   19.87 sec\n    Start 119: radio_can_firmware_disconnect\n7/8 Test #119: radio_can_firmware_disconnect ....   Passed    6.37 sec\n    Start 120: radio_can_application\n8/8 Test #120: radio_can_application ............   Passed    8.88 sec\n\n100% tests passed, 0 tests failed out of 8\n\nTotal Test time (real) =  58.06 sec\n"
+}

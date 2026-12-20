@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "New build of unchanged approved R2 product sources, observers reused exactly; no new architecture or functional change",
+  "source_commit": "78792db94c0bfefb25dfb9aa97bcf3bb9b8f16ae",
+  "product_sources_equivalent_to": "db0e287",
+  "image": {
+    "bytes": 1449824,
+    "sha256": "42e83ccbe09034b2a0879653c632b74ad0231499cb5fb7badf0d13e0a1f475f3",
+    "flow_version": "1.0.0"
+  },
+  "sdk_configuration_unchanged": true,
+  "macro_audit": {
+    "contexts.c": true,
+    "resources.c": true,
+    "hal_cpu_tasks_esp32s3.c": true,
+    "can_bridge.c": true
+  },
+  "alert_sampler_iram_checks_passed": true,
+  "previous_resource_audits": "core1-idle-hint-r2-off-2026-12-20/audit-candidate.json and final-frame-audit.json; product C/H identical"
+}

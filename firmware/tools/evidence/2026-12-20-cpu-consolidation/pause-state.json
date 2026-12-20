@@ -1,0 +1,38 @@
+{
+  "completed": false,
+  "paused_by_user": true,
+  "reason": "Immediate user pause before firmware consolidation upload; resume tomorrow",
+  "installed_last_confirmed_image_sha256": "2ed072fb4b1632e4819e1a202c8c812e4e9eeaad03fec021d684a6b8e13464ac",
+  "installed_profile": "Project-only PerformanceO2, protectedSDKDebugOg, temporary diagnostic flags ON",
+  "latest_installed_image_bytes": 1422288,
+  "last_verified_boot": 170,
+  "board_uid": "30962499065124",
+  "last_verified_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 53.0,
+    "slowest_turn_us": 0
+  },
+  "usb_closed": true,
+  "no_background_jobs": true,
+  "off_image_not_built_or_uploaded_this_checkpoint": true,
+  "full_host_normal_groups_passed": 157,
+  "normal_pass_scope": "149 of157 initial restricted run plus8of8 unchanged failed cases repeated with local socket access",
+  "sanitized_suite_interrupted_not_passed": true,
+  "native_full_O2_suites_not_started": true,
+  "four_SDK_O2_OFF_builds_not_started": true,
+  "CI_not_started_for_this_checkpoint": true,
+  "default_profile": "sdk-default unchanged",
+  "main_not_updated": true,
+  "no_release_tag_created": true,
+  "next": [
+    "Finish O2 ASan/UBSan157groups; preserve partial attempt",
+    "Run O2 full native38groups normal and38sanitized",
+    "Build board/bench/demo/usb_echo PerformanceSDKprotected with all6diagnosticsOFF; audit IRAM/image/slot/static RAM/flags",
+    "Upload actual OFF board candidate through existing safe OTA, observe boot confirmation",
+    "Verify60s idle plus harmless real program lifecycle and FREE/error checks, then release USB",
+    "Measure new-image heap/stack, extended stability/noFlow, OTA durable journal and negative rollback/recovery",
+    "Update evidence/status/resume, verify CI; continue original physical functions and PRG01 before freeze"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "scope": "Experimental project-only O2, unchanged functional C and protected SDK; no production selection; compiled frames not physical watermarks",
+  "compiler_audit": {
+    "profile": "performance",
+    "project_flag": "-O2",
+    "sdk_optimization": "-Og",
+    "sdk_feature_configuration": "debug",
+    "sdk_config_matches_baseline": true,
+    "project_translation_units": 145,
+    "sdk_translation_units": 1095,
+    "project_assembly_units_unchanged": 0,
+    "sdk_c_cpp_units_optimized": 0,
+    "sdk_assembly_units_unchanged": 16,
+    "non_optimization_flags_match_baseline": false,
+    "empty_sdk_elf_anchors_identical_to_baseline": 1,
+    "sdk_task_wrapper_enabled": true,
+    "assertion_level": 2,
+    "wrapper_symbol_verified": true,
+    "physical_acceptance_proven": false
+  },
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "sdk_config_byte_identical": true,
+  "frame_audit_completed": true,
+  "maximum_individual_frame_bytes": 2656,
+  "maximum_existing_individual_frame_increase": 1408,
+  "frame_growth_note": "Inlining: radio round1536 incorporates old128+packet640+handshake816; individual frame growth is not total call-chain growth. Main contexts8192/Runtime16384 and workers4096 unchanged. Physical high-water qualification remains pending.",
+  "physical_stack_watermarks_pending": true,
+  "image": {
+    "bytes": 1422288,
+    "sha256": "2ed072fb4b1632e4819e1a202c8c812e4e9eeaad03fec021d684a6b8e13464ac",
+    "flow_version": "1.0.0"
+  },
+  "baseline_image": {
+    "bytes": 1449904,
+    "sha256": "e34742c3568aade9fe6424a4628517bf394df6319c0662fe113116c0a6413b14",
+    "flow_version": "1.0.0"
+  }
+}

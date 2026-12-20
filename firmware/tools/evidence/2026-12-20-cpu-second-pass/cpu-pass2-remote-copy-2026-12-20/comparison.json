@@ -1,0 +1,39 @@
+{
+  "scope": "60s physical screen of local empty-record copy guard; no full selection before regressions/load/OFF",
+  "reference": [
+    45.11532462802383,
+    29.342030130450972
+  ],
+  "candidate": [
+    43.55932119926964,
+    27.426554353929795
+  ],
+  "delta_pp": [
+    -1.5560034287541882,
+    -1.915475776521177
+  ],
+  "eligible": true,
+  "image_sha256": "82e40d83bdc4fa067d3a35d91848d7643f06cb2f4e80ec304f7ff48e98929b60",
+  "source_base": "78792db",
+  "source_diff": "diff --git a/firmware/middleware/device_registry/remote.c b/firmware/middleware/device_registry/remote.c\nindex c7972c6..ef837ae 100644\n--- a/firmware/middleware/device_registry/remote.c\n+++ b/firmware/middleware/device_registry/remote.c\n@@ -94,8 +94,9 @@ void registry_remote_round(void)\n  refresh_nodes();\n  incoming_round();\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.used)continue;\n+  hal_lock(registry.lock);\n+  if(!outgoing[i].used){hal_unlock(registry.lock);continue;}\n+  RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteTransfer *t=&outgoing[i];\n   if(!t->used||t->generation!=saved.generation||t->epoch!=saved.epoch){hal_unlock(registry.lock);continue;}\n@@ -229,8 +230,9 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo\n static void incoming_round(void)\n {\n  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {\n-  hal_lock(registry.lock);RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n-  if(!saved.state)continue;\n+  hal_lock(registry.lock);\n+  if(!incoming[i].state){hal_unlock(registry.lock);continue;}\n+  RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);\n   DeviceRemotePeer peer={0};ErrorCode identity=resolver?resolver(saved.peer.board,saved.peer.node,&peer):DEV_UNREACHABLE;\n   hal_lock(registry.lock);RemoteIncoming *r=&incoming[i];\n   if(!r->state||r->generation!=saved.generation){hal_unlock(registry.lock);continue;}\n",
+  "runtime_mean_elapsed_us": {
+    "wait_policy": 42.92490118577075,
+    "queue_wait": 2179.778656126482,
+    "completion_shutdown_irq": 22.76284584980237,
+    "registry_before": 156.6221343873518,
+    "debug": 89.60790513833992,
+    "scheduler": 44.92727272727273,
+    "registry_after": 98.41264822134387,
+    "io": 32.57707509881423,
+    "meter": 63.685375494071145,
+    "generator": 17.253754940711463,
+    "rows": 137.37391304347827,
+    "program_manager": 85.71699604743083
+  },
+  "rounds_per_second": 336.85918853895674,
+  "power_errors": 0,
+  "static_delta_bytes": 0,
+  "existing_max_frame_delta_bytes": 0,
+  "selected": false,
+  "pending": "targeted regressions, active program test and ordinary OFF qualification"
+}

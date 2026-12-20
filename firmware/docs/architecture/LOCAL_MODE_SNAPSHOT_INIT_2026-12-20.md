@@ -1,0 +1,9 @@
+# Inizializzazione locale degli snapshot BoardMode
+
+La compilazione Performance -O2 con tutti gli avvisi/protezioni invariati rifiuta sei snapshot BoardMode in mode_manager.c: i chiamanti privati ignorano il ritorno di mode_manager_current, quindi l’analisi conservativa non prova l’assegnazione del risultato in caso di lock non inizializzato.
+
+Classificazione: correzione locale compatibile di inizializzazione automatica, non modifica della macchina a stati o dei contratti. Inizializzare questi sei locali a BOARD_MODE_BOOT, che è già lo stato iniziale canonico; mantenere la chiamata al getter bloccato. Sui percorsi validi il getter sovrascrive sempre il locale e restituisce ERR_OK. Boot e round pubblici controllano già lock!=NULL; publish e handshake privati sono invocati soltanto durante startup/Comm del gestore inizializzato. L’init è startup-only, non concorrente alle transizioni. Nessun getter viene sostituito da letture globali non protette.
+
+Il ritorno HAL_INVALID_PARAM di mode_manager_current resta invariato; i chiamanti che già propagano l’errore continuano a farlo. Nessun nuovo fallback osservabile sui percorsi consentiti, nessuna nuova transizione/edge/errorcode/API, stato persistente, durata dei dati, lock o risorsa. Non si introduce BOARD_MODE_SAFE/BOOT come nuova politica di errore: il valore iniziale evita esclusivamente il locale indeterminato prima dell’assegnazione obbligatoria sul percorso valido. Se fosse necessario gestire l’init concorrente o cambiare un percorso d’errore operativo, fermare e proporre un nuovo piano.
+
+Avvisi Werror e controlli SDK rimangono attivi. Eseguire i test del gestore e chiamanti normali/sanitizzati, compilare Performance senza soppressioni; ricostruire il riferimento sdk-default con gli stessi sorgenti prima dei nuovi confronti fisici, conservando i precedenti dati come coorti storiche. Nessun tag o nuova scelta del profilo sulla sola compilazione.

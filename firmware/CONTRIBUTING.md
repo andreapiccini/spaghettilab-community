@@ -292,3 +292,8 @@ I tentativi FlowEpoch e RegistryIdle sono stati scartati; non reintrodurli come 
 Preservare [RUNTIME_IDLE_WAIT](docs/architecture/RUNTIME_IDLE_WAIT.md), revisione R2 approvata e [misurata sulla scheda](tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Ogni nuovo ingresso asincrono pubblica prima il lavoro e poi avvisa Runtime. Una nuova scadenza deve impedire il suggerimento di inattività o invalidarlo. Il flag appartiene a Runtime e non autorizza comandi, risultati o rilascio di risorse. Conservare i casi di mailbox prima della riserva, richieste remote con inventario vuoto, coda di risveglio piena e tutti i 16 posti comandi su Hello. I moduli continuano a girare e i limiti attivi restano invariati. Attese oltre 2 ms richiedono un nuovo piano.
 
 Per i contatori usare `tools/runtime_idle_hint_decode.py`: legge raw di 16 byte o archivi JSON esadecimali con verifica dell’hash. Conservare la modalità rigorosa per il banco vuoto. Nei controller persistenti usare nomi modulo unici o processi nuovi: cambiare sys.path non ricarica moduli già importati. Conservare manifest e fallimenti originali, producendo una rianalisi separata; un errore del decoder non giustifica un nuovo flash.
+
+
+### Checkpoint CPU20dicembre
+
+Leggere [consolidamento](tools/CPU_CONSOLIDATION_2026-12-20.md): la candidata usa esplicitamente `-DSBB_FIRMWARE_OPTIMIZATION=performance`, SDKDebugOg e tutte le sei sondeOFF. Il default resta sdk-default in attesa dei gate fisici; ricompilare senza l’opzione non riproduce la candidata. Preservare lock/ordine delle guardie remote e inizializzazione degli snapshot locali; non introdurre maschere/batching dei lock o saltare round. Ulteriori esperimenti sospesi per decisione dell’utente; priorità collaudi e Flow.

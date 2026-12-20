@@ -1,0 +1,64 @@
+{
+  "completed": true,
+  "scope": "Targeted correctness after physical gain, no simulated CPU claim",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_device_registry",
+        "test_remote_commands",
+        "test_entry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.5111472920398228
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(device_registry|remote_commands|entry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.2247460830258206
+    },
+    {
+      "name": "asan_ubsan-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_device_registry",
+        "test_remote_commands",
+        "test_entry",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.35148395801661536
+    },
+    {
+      "name": "asan_ubsan-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "^(device_registry|remote_commands|entry)$"
+      ],
+      "exit": 0,
+      "seconds": 1.2670806249952875
+    }
+  ]
+}

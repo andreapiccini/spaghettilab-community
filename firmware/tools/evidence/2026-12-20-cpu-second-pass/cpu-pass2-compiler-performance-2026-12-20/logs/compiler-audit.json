@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF8 log with replacement for non-UTF8",
+  "original_bytes": 582,
+  "original_sha256": "da8aac3f54a9873a82676d4fd06c13cd37d1d6dd48321de53c7b322bddf05e37",
+  "text": "{\n  \"profile\": \"performance\",\n  \"project_flag\": \"-O2\",\n  \"sdk_optimization\": \"-Og\",\n  \"sdk_feature_configuration\": \"debug\",\n  \"sdk_config_matches_baseline\": true,\n  \"project_translation_units\": 145,\n  \"sdk_translation_units\": 1095,\n  \"project_assembly_units_unchanged\": 0,\n  \"sdk_c_cpp_units_optimized\": 0,\n  \"sdk_assembly_units_unchanged\": 16,\n  \"non_optimization_flags_match_baseline\": false,\n  \"empty_sdk_elf_anchors_identical_to_baseline\": 1,\n  \"sdk_task_wrapper_enabled\": true,\n  \"assertion_level\": 2,\n  \"wrapper_symbol_verified\": true,\n  \"physical_acceptance_proven\": false\n}\n"
+}

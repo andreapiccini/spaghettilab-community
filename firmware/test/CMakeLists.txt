@@ -13,6 +13,10 @@ target_link_libraries(test_support PUBLIC unity common platform_sim settings hea
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
+# Protection/flag guards for the explicitly approved compiler profile mechanism.
+add_test(NAME compiler_profile_build_guard
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/test_compiler_profile.py)
+
 # Backlog: VM-00. Assemble a test program into a C header for one test:
 #   sbb_test_program(<test> <file.sbs>)
 # -> ${CMAKE_BINARY_DIR}/test/programs/<name>_sbp.h with "static const uint8_t
