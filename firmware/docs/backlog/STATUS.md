@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+21dicembre: utente richiede gestore unico timer/scadenze. AnalisiC1: separareVM e manutenzione richiede nuovi contratti concorrenti. Preparata varianteR1 con GPTimerCore1 e precedenza a punti sicuri,Runtime unico proprietario; da confermare perché differisce dalla separazione discussa. Nessun codice operativo/test fisico nuovo;25d53 resta ultimo riferimento verificato. [Piano](../architecture/PROPOSED_DEADLINE_TIMER_PRIORITY_R1_2026-12-21.md).
+
 21dicembre: diagnostica post-scheduler conclusa suB,stesso boot204/60sOFF+60sON;29finestre/2813giri senza perdite,costo incrementale−0,6718% lavoro utile. Righe118µs/registro77/programma71/misure70 dopo scheduler:tempi trascorsi,nonCPU esclusiva.1ms aperto,errori per-taskCPU conservati.25d53 ripristinata/confermata boot205,60s+funzionali passati,USB chiusa. Nessun criterio originale chiuso. [Prove](../../tools/evidence/2026-12-21-post-scheduler-results/README.md).
 
 21dicembre: dopo conferma ricollegamento, Flow ancoraHello timeout; JTAG fallisce descrittoreUSB, ROM chip_id con richiesta usb_reset non riceve dati. Nessuna nuova misura o scrittura flash/eFuse. Stato non identificato,ripristino25d53 pendente,porte chiuse; richiestiLED e collegamentoUSB. [Esiti](../../tools/evidence/2026-12-20-post-scheduler-profile/recovery-2026-12-21.json).

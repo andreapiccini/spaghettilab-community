@@ -418,3 +418,15 @@ per-taskCPU restano invalidi. WatermarkRuntime13112B,pausa separata0,1685s.
 Riferimento25d53 confermato,boot205,60s e funzionali passati; sorgenti operativi
 invariati. Nessuna tolleranza cambiata:1ms e collaudi restano aperti.
 [Rapporto](../../tools/evidence/2026-12-21-post-scheduler-results/README.md).
+
+
+## Gestore scadenze — obiettivo richiesto, varianteR1 da confermare
+
+Il21dicembre l’utente chiede di realizzare e provare il gestore unico timer/
+scadenze. La revisioneC1 mostra che una separazione immediata VM/manutenzione
+introdurrebbe accessi concorrenti non coperti dagli attuali contratti.
+PropostaR1: GPTimerCore1, flagISR e punti sicuri con precedenza limitata alle
+scadenze, mantenendo Runtime unico proprietario; budget e limiti nel
+[piano concreto](PROPOSED_DEADLINE_TIMER_PRIORITY_R1_2026-12-21.md).
+Questa variante è diversa dalla separazione dei task discussa: da confermare
+prima dell’implementazione. Nessun codice operativo o firmware modificato.
