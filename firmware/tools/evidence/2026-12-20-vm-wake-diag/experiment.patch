@@ -1,0 +1,700 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 87209f1..7c04e18 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -55,6 +55,16 @@ if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE)
+   add_compile_definitions(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=1)
+ endif()
+
++# DEC-VM-WAKE-LATENCY-DIAG: isolated read-only timing observer for PT0 bench.
++option(SBB_DIAG_VM_TIMING "Observe Runtime/scheduler timed VM wake latency" OFF)
++if(SBB_DIAG_VM_TIMING)
++  if(SBB_DIAG_CPU_PROFILE OR SBB_DIAG_CAN_PROFILE OR SBB_DIAG_RX_COMPARE OR
++     SBB_DIAG_COMM_PROFILE OR SBB_DIAG_RUNTIME_PROFILE OR SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE)
++    message(FATAL_ERROR "VM timing observer must run separately from other observers")
++  endif()
++  add_compile_definitions(SBB_DIAG_VM_TIMING=1)
++endif()
++
+
+ find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+diff --git a/firmware/app/entry/contexts.c b/firmware/app/entry/contexts.c
+index b1877b1..d364611 100644
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -11,6 +11,7 @@
+  * that create the modules (marked TODO with the ticket id).
+  */
+ #include "contexts.h"
++#include "vm_timing_probe.h"
+ #include "health_supervisor.h"
+ #include "hal_pin.h"
+ #include "hal_analog.h"
+@@ -316,8 +317,14 @@ static void round_runtime(void)
+ #endif
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+     if(runtime_sample)runtime_timing_mark(0,&runtime_at);
++#endif
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    vm_timing_probe_wait(runtime_wait);
+ #endif
+     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    vm_timing_probe_return(runtime_received);
++#endif
+     if(runtime_received!=HAL_TIMEOUT)runtime_idle_cached=0;
+ #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
+     runtime_idle_wait_end(runtime_received,&item);
+@@ -355,6 +362,9 @@ static void round_runtime(void)
+     if(!stopping)(void)debug_control_round();
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+     if(runtime_sample)runtime_timing_mark(4,&runtime_at);
++#endif
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    vm_timing_probe_scheduler();
+ #endif
+     if(!stopping)(void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+@@ -403,6 +413,9 @@ static void round_runtime(void)
+ #if defined(SBB_DIAG_RX_COMPARE) && SBB_DIAG_RX_COMPARE
+     runtime_profile_report();
+ #endif
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    vm_timing_probe_end();
++#endif
+ }
+
+ /* Backlog: CTX-01. comm: flow_channel, message_codec, settings,
+@@ -588,6 +601,9 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
+     if (err == ERR_OK) {
+         /* BUS-04: interrupt wake notices go to the runtime round. */
+         err = scheduler_init(queue_runtime);
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++        if(err==ERR_OK)vm_timing_probe_init();
++#endif
+         if (err == ERR_OK) err = hal_irq_set_notify(queue_runtime);
+     }
+     if (err == ERR_OK) err = settings_init();
+diff --git a/firmware/app/interpreter/include/interpreter.h b/firmware/app/interpreter/include/interpreter.h
+index 921d23a..05d6913 100644
+--- a/firmware/app/interpreter/include/interpreter.h
++++ b/firmware/app/interpreter/include/interpreter.h
+@@ -100,6 +100,13 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
+  */
+ ErrorCode interpreter_run_turn(uint8_t pt, TurnResult *result);
+
++/** Runtime-only timed variant (DEC-VM-TIMED-WAKE-20261220). May return READY
++ * before D10 when the absolute 64-bit deadline is reached, checked before the first instruction, then every eight complete instructions
++ * when far away and every instruction within256us (R2). A zero-instruction return preserves PC/stack/debug
++ * state and is not execution progress. Signed-difference clock comparisons
++ * require a deadline within half the clock range. No deadline sentinel. */
++ErrorCode interpreter_run_turn_until(uint8_t pt, uint64_t stop_us, TurnResult *result);
++
+ /** Resume a waiting context, pushing its deferred results atomically.
+  * Stack overflow is a normal VM trap. Backlog: SCH-02. */
+ ErrorCode interpreter_resume(uint8_t pt, const uint32_t *values, uint8_t count);
+diff --git a/firmware/app/interpreter/interpreter.c b/firmware/app/interpreter/interpreter.c
+index be7cd8f..4d93142 100644
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -275,6 +275,9 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
+ /* Backlog: VM-03. */
+ /* DBG-01: select once per turn. The fast instantiation contains no debug
+  * branch, table access or hook call at any instruction. */
++#define VM_STOP_PARAMETER
++#define VM_STOP_BEGIN
++#define VM_STOP_CHECK
+ #define VM_TURN_FUNCTION run_fast
+ #define VM_DEBUG_BEGIN
+ #define VM_DEBUG_ERROR
+@@ -297,6 +300,54 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
+ #undef VM_DEBUG_ERROR
+ #undef VM_DEBUG_AFTER
+ #undef VM_TURN_FUNCTION
++#undef VM_STOP_PARAMETER
++#undef VM_STOP_BEGIN
++#undef VM_STOP_CHECK
++/* Separate instantiations keep the legacy fast path free of clock reads and
++ * branches. Timed yields precede debug matching: a zero-op yield consumes no
++ * breakpoint skip and emits no synthetic Step/StoppedAt. */
++#define VM_STOP_PARAMETER , uint64_t stop_us
++#define VM_STOP_BEGIN uint8_t clock_left=0, clock_fine=0;
++/* R2: first read is unconditional. Far away, at most eight complete opcodes
++ * between reads; once within256us, every instruction until this turn ends.
++ * No clock sentinel, no partial opcode, no clock work on the legacy path. */
++#define VM_STOP_CHECK \
++    if (!clock_left) { \
++        const uint64_t now = hal_time_us(); \
++        if ((int64_t)(now - stop_us) >= 0) { \
++            ctx->state = PT_READY; *result = TURN_READY; return ERR_OK; \
++        } \
++        if ((int64_t)(stop_us - now) <= 256) clock_fine = 1; \
++        clock_left = clock_fine ? 1 : 8; \
++    } \
++    --clock_left;
++#define VM_TURN_FUNCTION run_timed_fast
++#define VM_DEBUG_BEGIN
++#define VM_DEBUG_ERROR
++#define VM_DEBUG_AFTER
++#define VM_DEBUG_CHECK
++#include "turn_loop.inc"
++#undef VM_DEBUG_CHECK
++#undef VM_DEBUG_BEGIN
++#undef VM_DEBUG_ERROR
++#undef VM_DEBUG_AFTER
++#undef VM_TURN_FUNCTION
++#define VM_TURN_FUNCTION run_timed_debug
++#define VM_DEBUG_BEGIN uint32_t debug_work=0;
++#define VM_DEBUG_ERROR (void)interpreter_debug_after(pt,ctx,TURN_ERROR);
++#define VM_DEBUG_AFTER if(interpreter_debug_after(pt,ctx,next)){*result=next==TURN_FINISHED?TURN_FINISHED:TURN_WAITING;return ERR_OK;} if(next==TURN_CONTINUE&&debug_work>=D10_INSTRUCTIONS_PER_TURN)next=TURN_READY;
++#define VM_DEBUG_CHECK if(interpreter_debug_match(pt,ctx,&debug_work)){*result=TURN_WAITING;return ERR_OK;}
++#include "turn_loop.inc"
++#undef VM_DEBUG_CHECK
++#undef VM_DEBUG_BEGIN
++#undef VM_DEBUG_ERROR
++#undef VM_DEBUG_AFTER
++#undef VM_TURN_FUNCTION
++#undef VM_STOP_PARAMETER
++#undef VM_STOP_BEGIN
++#undef VM_STOP_CHECK
++ErrorCode interpreter_run_turn_until(uint8_t pt,uint64_t stop_us,TurnResult *result)
++{ return vm_debug_active?run_timed_debug(pt,stop_us,result):run_timed_fast(pt,stop_us,result); }
+ ErrorCode interpreter_run_turn(uint8_t pt,TurnResult *result)
+ { return vm_debug_active?run_debug(pt,result):run_fast(pt,result); }
+
+diff --git a/firmware/app/interpreter/turn_loop.inc b/firmware/app/interpreter/turn_loop.inc
+index 2969cfa..bcef640 100644
+--- a/firmware/app/interpreter/turn_loop.inc
++++ b/firmware/app/interpreter/turn_loop.inc
+@@ -1,5 +1,5 @@
+ /* VM-03/DBG-01: same execution semantics; instantiated with/without debug. */
+-static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
++static ErrorCode VM_TURN_FUNCTION(uint8_t pt VM_STOP_PARAMETER, TurnResult *result)
+ {
+     if (result == NULL || pt >= context_count || contexts[pt].state != PT_READY) {
+         return SYS_INVALID_VALUE;
+@@ -9,6 +9,7 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
+     const uint32_t end = start + chapter_code_size(ctx->chapter);
+     ctx->state = PT_RUNNING;
+     ctx->instr_count = 0;
++    VM_STOP_BEGIN
+     VM_DEBUG_BEGIN
+     for (;;) {
+         if (ctx->instr_count >= D10_INSTRUCTIONS_PER_TURN) {
+@@ -16,6 +17,7 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
+             *result = TURN_READY;
+             return ERR_OK;
+         }
++        VM_STOP_CHECK
+         const uint32_t at = ctx->pc;
+         if (at < start || at >= end) {
+             *result = trap(pt, ctx, VM_OUT_OF_BOUNDS, at);
+diff --git a/firmware/app/scheduler/include/scheduler.h b/firmware/app/scheduler/include/scheduler.h
+index 767018b..033bc68 100644
+--- a/firmware/app/scheduler/include/scheduler.h
++++ b/firmware/app/scheduler/include/scheduler.h
+@@ -54,3 +54,13 @@ void scheduler_set_debug_pause_handler(void (*handler)(uint16_t id,uint32_t toke
+
+ /** TOP-02 Runtime: fence queued Start/Resume and turns until durable decision. */
+ void scheduler_configuration_hold(uint8_t held);
++
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++/** Diagnostic only, Runtime-owned PT0 observer. Does not consume work or log.
++ * valid distinguishes a real (possibly zero/wrapping) deadline. epoch is the
++ * interpreter identity, not scheduler command epoch. Stages0/1/2: entry,
++ * before turn, after turn. Compiled out of production OFF. */
++typedef void (*SchedulerTimingObserver)(uint8_t stage,uint8_t valid,
++    uint32_t epoch,uint64_t deadline_us,uint64_t at_us);
++void scheduler_set_timing_observer(SchedulerTimingObserver observer);
++#endif
+diff --git a/firmware/app/scheduler/scheduler.c b/firmware/app/scheduler/scheduler.c
+index 66fa30e..c8a5a48 100644
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -25,6 +25,10 @@ static void (*command_handler)(const RuntimeCommand *);
+ static void (*debug_handler)(void);
+ static void (*debug_pause_handler)(uint16_t,uint32_t);
+ static uint32_t program_epoch;
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++static SchedulerTimingObserver timing_observer;
++void scheduler_set_timing_observer(SchedulerTimingObserver observer) {timing_observer=observer;}
++#endif
+ static uint8_t (*run_guard)(void);
+ static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
+
+@@ -42,6 +46,9 @@ void scheduler_on_event(uint8_t subscriber)
+ ErrorCode scheduler_init(HalQueue *runtime_queue)
+ {
+     runtime = runtime_queue;
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    timing_observer=NULL;
++#endif
+     rows_bound = runtime_queue != NULL; /* standalone NULL initialization omits hardware ownership */
+     command_handler = NULL; debug_handler=NULL; debug_pause_handler=NULL; run_guard=NULL; program_epoch = 0;
+     cursor = paused = stopped = ran = configuration_held = 0;
+@@ -61,8 +68,9 @@ ErrorCode scheduler_make_ready(uint8_t pt)
+     return interpreter_resume(pt, NULL, 0);
+ }
+
+-static void wake_waits(void)
++static uint32_t wake_waits(void)
+ {
++    uint32_t timed = 0;
+     uint8_t count;
+     (void)interpreter_count(&count);
+     uint64_t now = hal_time_us();
+@@ -84,6 +92,7 @@ static void wake_waits(void)
+                    (int64_t)(now - ctx->wake_us) >= 0) {
+             if (ctx->wait_reason == WAIT_TIME) {
+                 (void)interpreter_resume(pt, NULL, 0);
++                timed |= UINT32_C(1) << pt;
+             } else if (ctx->wait_reason == WAIT_TOPIC) {
+                 result[1] = IO_TIMEOUT;
+                 (void)interpreter_resume(pt, result, 2);
+@@ -104,6 +113,40 @@ static void wake_waits(void)
+             }
+         }
+     }
++    return timed;
++}
++
++/* Runtime-owned, bounded local scan. Refresh only WAIT_TIME here: topic and
++ * operation completion/cancellation retain their original once-per-round
++ * paths. Served/paused timers cannot force another context into zero-op turns.
++ * D11 revision: expired timers first, round-robin within each ready class. */
++static uint8_t select_turn(uint8_t count, uint8_t first, uint32_t served,
++                           uint32_t *timed, uint64_t *deadline, uint8_t *limited)
++{
++    const uint64_t now = hal_time_us();
++    uint8_t ready = UINT8_MAX, due = UINT8_MAX;
++    *limited = 0;
++    for (uint8_t i = 0; i < count; i++) {
++        const uint8_t pt = (uint8_t)((first + i) % count);
++        const uint32_t bit = UINT32_C(1) << pt;
++        ProtothreadContext *ctx;
++        (void)interpreter_context(pt, &ctx);
++        if ((served & bit) || (ctx->debug_flags & 1u)) continue;
++        if (ctx->state == PT_WAITING && ctx->wait_reason == WAIT_TIME) {
++            if ((int64_t)(now - ctx->wake_us) >= 0) {
++                (void)interpreter_resume(pt, NULL, 0);
++                *timed |= bit;
++            } else if (!*limited || (int64_t)(ctx->wake_us - *deadline) < 0) {
++                *deadline = ctx->wake_us;
++                *limited = 1;
++            }
++        }
++        if (ctx->state == PT_READY) {
++            if (ready == UINT8_MAX) ready = pt;
++            if ((*timed & bit) && due == UINT8_MAX) due = pt;
++        }
++    }
++    return due != UINT8_MAX ? due : ready;
+ }
+
+ ErrorCode scheduler_wait_operation(uint8_t pt, uint32_t timeout_us, uint16_t *id)
+@@ -248,23 +291,44 @@ ErrorCode scheduler_round(void)
+     uint8_t slowest_pt = 0;
+     uint64_t slowest_us = 0;
+     drain_commands();
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++    uint64_t timing_deadline=0;
++    const uint32_t timing_epoch=interpreter_program_epoch();
++    ProtothreadContext *timing_ctx;
++    const uint8_t timing_valid=interpreter_context(0,&timing_ctx)==ERR_OK &&
++        timing_ctx->state==PT_WAITING && timing_ctx->wait_reason==WAIT_TIME &&
++        !(timing_ctx->debug_flags&1u);
++    if(timing_valid)timing_deadline=timing_ctx->wake_us;
++    if(timing_observer)timing_observer(0,timing_valid,timing_epoch,timing_deadline,start);
++#endif
+     if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || row_manager_detach_status() == ERR_OK)) {
+-        wake_waits();
++        uint32_t timed = wake_waits(), served = 0;
+         uint8_t count;
+         (void)interpreter_count(&count);
+         const uint8_t first = count ? cursor % count : 0;
+         uint32_t epoch = program_epoch;
+-        for (uint8_t i = 0; i < count && !paused && !stopped && epoch == program_epoch &&
++        for (uint8_t i = 0; i < count && !configuration_held && !paused && !stopped &&
++             epoch == program_epoch && (!run_guard || run_guard()) &&
+              (!rows_bound || row_manager_detach_status() == ERR_OK); i++) {
+-            const uint8_t pt = (uint8_t)((first + i) % count);
++            uint64_t deadline = 0;
++            uint8_t limited;
++            const uint8_t pt = select_turn(count, first, served, &timed, &deadline, &limited);
++            if (pt == UINT8_MAX) break;
++            served |= UINT32_C(1) << pt;
+             ProtothreadContext *ctx;
+             (void)interpreter_context(pt, &ctx);
+-            if (ctx->state != PT_READY || (ctx->debug_flags & 1u)) continue;
+             TurnResult result;
+             const uint64_t turn_start = hal_time_us();
+-            (void)interpreter_run_turn(pt, &result);
+-            ran = 1;
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++            if(pt==0 && timing_observer)timing_observer(1,timing_valid && timing_epoch==interpreter_program_epoch(),timing_epoch,timing_deadline,turn_start);
++#endif
++            if (limited) (void)interpreter_run_turn_until(pt, deadline, &result);
++            else (void)interpreter_run_turn(pt, &result);
++            if (ctx->instr_count) ran = 1;
+             uint64_t elapsed = hal_time_us() - turn_start;
++#if defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING
++            if(pt==0 && timing_observer)timing_observer(2,timing_valid && timing_epoch==interpreter_program_epoch() && ctx->instr_count!=0,timing_epoch,timing_deadline,turn_start+elapsed);
++#endif
+             if (elapsed > slowest_us) { slowest_us = elapsed; slowest_pt = pt; }
+             if (elapsed > ctx->turn_us_max)
+                 ctx->turn_us_max = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+diff --git a/firmware/definitions/system.yaml b/firmware/definitions/system.yaml
+index 96deee8..7ba8455 100644
+--- a/firmware/definitions/system.yaml
++++ b/firmware/definitions/system.yaml
+@@ -140,6 +140,10 @@ log_messages:
+   - {id: 0xF092, name: runtime_wake_operations, args: [owner_tagged, untagged]}
+
+   - {id: 0xF093, name: runtime_idle_hint_counts, args: [validations, reuses]}
++  - {id: 0xF094, name: vm_wake_header, args: [metadata, deadline_us_mod32]}
++  - {id: 0xF095, name: vm_wake_queue, args: [queue_begin_us_mod32, queue_end_us_mod32]}
++  - {id: 0xF096, name: vm_wake_scheduler, args: [maintenance_end_us_mod32, scheduler_begin_us_mod32]}
++  - {id: 0xF097, name: vm_wake_turn, args: [turn_begin_us_mod32, turn_end_us_mod32]}
+
+ # Units (u16 in topics). Only appended at the end (D64).
+ units:
+diff --git a/firmware/middleware/diagnostics/diagnostics.c b/firmware/middleware/diagnostics/diagnostics.c
+index 05cff4c..9eede7c 100644
+--- a/firmware/middleware/diagnostics/diagnostics.c
++++ b/firmware/middleware/diagnostics/diagnostics.c
+@@ -89,7 +89,7 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
+     return ERR_OK;
+ }
+
+-#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
++#if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) || (defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING)
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
+ {
+     if(!level)return SYS_INVALID_VALUE;
+diff --git a/firmware/middleware/diagnostics/include/diagnostics.h b/firmware/middleware/diagnostics/include/diagnostics.h
+index a4745d1..fc41c17 100644
+--- a/firmware/middleware/diagnostics/include/diagnostics.h
++++ b/firmware/middleware/diagnostics/include/diagnostics.h
+@@ -44,7 +44,7 @@ void diagnostics_log(LogLevel level, uint8_t source, uint16_t message_id,
+
+ /** Highest level written for the source. Backlog: LOG-01. */
+ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level);
+-#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
++#if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) || (defined(SBB_DIAG_VM_TIMING) && SBB_DIAG_VM_TIMING)
+ /** Temporary read-only profile gate. Same source mapping as set_level;
+  * no NVS access. Output is unchanged on failure. */
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
+diff --git a/firmware/test/CMakeLists.txt b/firmware/test/CMakeLists.txt
+index 87db78b..888698d 100644
+--- a/firmware/test/CMakeLists.txt
++++ b/firmware/test/CMakeLists.txt
+@@ -83,6 +83,11 @@ add_test(NAME cpu_profile_decode
+          WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
+ set_tests_properties(cpu_profile_decode PROPERTIES TIMEOUT 15)
+
++add_test(NAME vm_wake_decode
++         COMMAND ${Python3_EXECUTABLE} -m unittest -v test_vm_wake_decode.py
++         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
++set_tests_properties(vm_wake_decode PROPERTIES TIMEOUT 15)
++
+ # VM-07: ten simulated seconds, both counter programs.
+ if(NOT SBB_SIM_THREADS)
+   foreach(_demo counter loop_and_counter)
+diff --git a/firmware/test/interpreter/test.cmake b/firmware/test/interpreter/test.cmake
+index b7688e2..faceee3 100644
+--- a/firmware/test/interpreter/test.cmake
++++ b/firmware/test/interpreter/test.cmake
+@@ -26,3 +26,5 @@ add_dependencies(test_services program_interpreter_binding_traps)
+ sbb_test_program(interpreter test/programs/health_traps.sbs)
+ add_dependencies(test_services program_interpreter_health_traps)
+ sbb_test_program(interpreter test/programs/vm_acceptance.sbs)
++
++sbb_test_program(interpreter test/programs/timed_clock.sbs)
+diff --git a/firmware/test/interpreter/test_interpreter.c b/firmware/test/interpreter/test_interpreter.c
+index eff42b0..e3ffc7c 100644
+--- a/firmware/test/interpreter/test_interpreter.c
++++ b/firmware/test/interpreter/test_interpreter.c
+@@ -12,12 +12,15 @@
+ #include "internal_bus.h"
+ #include "system_tables.h"
+ #include "interpreter.h"
++#include "hal_platform_services.h"
++#include "sim_control.h"
+ #include "control_sbp.h"
+ #include "nops_sbp.h"
+ #include "three_protothreads_sbp.h"
+ #include "turns_sbp.h"
+ #include "too_many_protothreads_sbp.h"
+ #include "vm_acceptance_sbp.h"
++#include "timed_clock_sbp.h"
+
+ static uint8_t big_zone[4096];
+
+@@ -254,9 +257,116 @@ static void test_exact_pt2_division_trap_reports_full_position_and_isolates_heal
+     for(unsigned n=0;n<3;++n)TEST_ASSERT_EQUAL(TURN_READY,turn(3));
+     TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(2,&ctx));TEST_ASSERT_EQUAL(PT_ERROR,ctx->state);
+ }
++
++static void test_timed_zero_op_preserves_state_and_defers_trap(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(turns_sbp, sizeof turns_sbp));
++    ProtothreadContext *ctx;
++    interpreter_context(2, &ctx);
++    ctx->pc++; /* next byte is invalid, but must not be fetched after expiry */
++    ctx->stack[0] = 123; ctx->sp = 1; ctx->locals[0] = 77;
++    TurnResult result;
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(2, hal_time_us(), &result));
++    TEST_ASSERT_EQUAL(TURN_READY, result);
++    TEST_ASSERT_EQUAL(0, ctx->instr_count);
++    TEST_ASSERT_EQUAL(13, ctx->pc);
++    TEST_ASSERT_EQUAL(123, ctx->stack[0]); TEST_ASSERT_EQUAL(1, ctx->sp);
++    TEST_ASSERT_EQUAL(77, ctx->locals[0]); TEST_ASSERT_EQUAL(0, ctx->error_code);
++    TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
++    TEST_ASSERT_EQUAL(VM_INVALID_CODE, ctx->error_code);
++}
++static void test_timed_budget_and_uint64_max_are_not_sentinel(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(nops_sbp, sizeof nops_sbp));
++    ProtothreadContext *ctx; interpreter_context(0, &ctx); TurnResult result;
++    sim_advance_us(UINT64_MAX - 5);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, UINT64_MAX, &result));
++    TEST_ASSERT_EQUAL(TURN_READY, result); TEST_ASSERT_EQUAL(1000, ctx->pc);
++    sim_advance_us(5);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, UINT64_MAX, &result));
++    TEST_ASSERT_EQUAL(0, ctx->instr_count); TEST_ASSERT_EQUAL(1000, ctx->pc);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 4, &result));
++    TEST_ASSERT_EQUAL(2000, ctx->pc); /* a real future deadline across wrap */
++    sim_advance_us(5);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 4, &result));
++    TEST_ASSERT_EQUAL(0, ctx->instr_count); TEST_ASSERT_EQUAL(2000, ctx->pc);
++    TEST_ASSERT_EQUAL(TURN_FINISHED, turn(0));
++}
++static unsigned timed_step_hooks;
++static void timed_step_hook(uint8_t pt, uint32_t pc, uint8_t reason)
++{ (void)pt; (void)pc; if (reason == DEBUG_HOOK_STEP) timed_step_hooks++; }
++static void test_timed_zero_op_does_not_consume_step(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(turns_sbp, sizeof turns_sbp));
++    timed_step_hooks = 0; interpreter_set_debug_hook(timed_step_hook);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_debug_control(0, DEBUG_PAUSE));
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_debug_control(0, DEBUG_STEP));
++    TurnResult result; ProtothreadContext *ctx; interpreter_context(0, &ctx);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 0, &result));
++    TEST_ASSERT_EQUAL(0, ctx->pc); TEST_ASSERT_EQUAL(0, ctx->sp);
++    TEST_ASSERT_EQUAL(2, ctx->debug_flags); TEST_ASSERT_EQUAL(0, timed_step_hooks);
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 1, &result));
++    TEST_ASSERT_EQUAL(2, ctx->pc); TEST_ASSERT_EQUAL(1, ctx->sp);
++    TEST_ASSERT_EQUAL(1, ctx->debug_flags); TEST_ASSERT_EQUAL(1, timed_step_hooks);
++    interpreter_set_debug_hook(NULL);
++}
++
++static uint32_t clock_step, clock_publications;
++static void clock_publication(uint8_t topic, const Event *event)
++{
++    (void)topic;
++    TEST_ASSERT_EQUAL(42, event->data[0]);
++    ++clock_publications; sim_advance_us(clock_step);
++}
++static ProtothreadContext *clock_fixture(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(timed_clock_sbp, sizeof timed_clock_sbp));
++    uint8_t local, sub;
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0201, TOPIC_KIND_VALUE,
++        TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 100, 0, &local));
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW,
++        SUBSCRIBER_SYSTEM_ACTION, clock_publication, &sub));
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0201, sub, NULL));
++    clock_publications = 0;
++    ProtothreadContext *ctx; interpreter_context(0, &ctx); return ctx;
++}
++static void test_timed_r2_switches_to_fine_before_next_publication(void)
++{
++    ProtothreadContext *ctx = clock_fixture(); clock_step = 300;
++    TurnResult result;
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 500, &result));
++    TEST_ASSERT_EQUAL(TURN_READY, result); TEST_ASSERT_EQUAL(12, ctx->instr_count);
++    TEST_ASSERT_EQUAL(2, clock_publications); TEST_ASSERT_EQUAL(600, hal_time_us());
++    TEST_ASSERT_EQUAL(0, ctx->sp); TEST_ASSERT_EQUAL(10, ctx->pc);
++}
++static void test_timed_r2_exact256us_is_fine_and257us_has_eight_op_bound(void)
++{
++    ProtothreadContext *ctx = clock_fixture(); clock_step = 257; TurnResult result;
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 256, &result));
++    TEST_ASSERT_EQUAL(3, ctx->instr_count); TEST_ASSERT_EQUAL(1, clock_publications);
++    TEST_ASSERT_EQUAL(0, ctx->sp); TEST_ASSERT_EQUAL(10, ctx->pc);
++    interpreter_reset_context(0); clock_publications = 0; clock_step = 258;
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, hal_time_us() + 257, &result));
++    TEST_ASSERT_EQUAL(8, ctx->instr_count); TEST_ASSERT_EQUAL(1, clock_publications);
++    TEST_ASSERT_EQUAL(0, ctx->sp); TEST_ASSERT_EQUAL(15, ctx->pc);
++}
++static void test_timed_r2_fine_transition_across64bit_wrap(void)
++{
++    ProtothreadContext *ctx = clock_fixture(); clock_step = 300;
++    sim_advance_us(UINT64_MAX - 100); TurnResult result;
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn_until(0, 399, &result));
++    TEST_ASSERT_EQUAL(12, ctx->instr_count); TEST_ASSERT_EQUAL(2, clock_publications);
++    TEST_ASSERT_EQUAL(499, hal_time_us()); TEST_ASSERT_EQUAL(10, ctx->pc);
++}
+ int main(void)
+ {
+-    UNITY_BEGIN();RUN_TEST(test_exact_jnz_counter_reaches_ten);RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
++    UNITY_BEGIN();
++    RUN_TEST(test_timed_r2_switches_to_fine_before_next_publication);
++    RUN_TEST(test_timed_r2_exact256us_is_fine_and257us_has_eight_op_bound);
++    RUN_TEST(test_timed_r2_fine_transition_across64bit_wrap);
++    RUN_TEST(test_timed_zero_op_preserves_state_and_defers_trap);
++    RUN_TEST(test_timed_budget_and_uint64_max_are_not_sentinel);
++    RUN_TEST(test_timed_zero_op_does_not_consume_step);RUN_TEST(test_exact_jnz_counter_reaches_ten);RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
+     RUN_TEST(test_three_protothreads);
+     RUN_TEST(test_too_many_protothreads);
+     RUN_TEST(test_driver_instance_and_reset);
+diff --git a/firmware/test/scheduler/test.cmake b/firmware/test/scheduler/test.cmake
+index 6aa0c10..fcab58e 100644
+--- a/firmware/test/scheduler/test.cmake
++++ b/firmware/test/scheduler/test.cmake
+@@ -2,3 +2,5 @@
+ sbb_test_program(scheduler test/programs/scheduler_cases.sbs)
+ sbb_test_program(scheduler test/programs/services.sbs)
+ sbb_test_program(scheduler test/programs/vm_acceptance.sbs)
++
++sbb_test_program(scheduler test/programs/timed_round.sbs)
+diff --git a/firmware/test/scheduler/test_scheduler.c b/firmware/test/scheduler/test_scheduler.c
+index 8b33403..27ad9e0 100644
+--- a/firmware/test/scheduler/test_scheduler.c
++++ b/firmware/test/scheduler/test_scheduler.c
+@@ -13,6 +13,7 @@
+ #include "scheduler_cases_sbp.h"
+ #include "services_sbp.h"
+ #include "vm_acceptance_sbp.h"
++#include "timed_round_sbp.h"
+
+ static ErrorCode reply_status;
+ static uint32_t reply_token;
+@@ -284,9 +285,125 @@ static void test_exact_topic400_timeout_at_50ms_not_before(void)
+     sim_advance_us(1);TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(PT_READY,context(1)->state);
+     TEST_ASSERT_EQUAL(2,context(1)->sp);TEST_ASSERT_EQUAL(IO_TIMEOUT,context(1)->stack[1]);
+ }
++
++static uint8_t timed_hold, timed_guard;
++static void elapsed_publication(uint8_t topic, const Event *event)
++{
++    (void)topic; (void)event;
++    sim_advance_us(15);
++    if (timed_hold) scheduler_configuration_hold(1);
++    timed_guard = 0;
++}
++static uint8_t allow_turn(void) { return timed_guard; }
++static void timing_fixture(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(services_sbp, sizeof services_sbp));
++    for (uint8_t i = 0; i < 7; i++) if (i != 0 && i != 4) context(i)->state = PT_DONE;
++    context(0)->state = PT_WAITING; context(0)->wait_reason = WAIT_TIME;
++    context(0)->wake_us = hal_time_us() + 10;
++    uint8_t local, sub;
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0200, TOPIC_KIND_VALUE,
++        TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(4), 100, 0, &local));
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW,
++        SUBSCRIBER_SYSTEM_ACTION, elapsed_publication, &sub));
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
++    timed_hold = 0; timed_guard = 1;
++}
++static void test_timer_due_inside_instruction_runs_in_same_round(void)
++{
++    timing_fixture();
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(15, hal_time_us());
++    TEST_ASSERT_EQUAL(PT_DONE, context(0)->state);
++    TEST_ASSERT_EQUAL(15, context(0)->stack[0]);
++    TEST_ASSERT_EQUAL(3, context(4)->instr_count); /* complete publish, no next PUSH */
++    TEST_ASSERT_EQUAL(0, context(4)->sp);
++    TEST_ASSERT_EQUAL(PT_READY, context(4)->state);
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(PT_DONE, context(4)->state);
++    TEST_ASSERT_EQUAL(42, context(4)->stack[0]); /* published result retained */
++}
++static void test_timed_turn_rechecks_configuration_and_run_guard(void)
++{
++    timing_fixture(); timed_hold = 1;
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(0, context(0)->instr_count);
++    scheduler_configuration_hold(0); timed_hold = 0; timed_guard = 1; scheduler_set_run_guard(allow_turn);
++    /* Run the publisher from its beginning again, crossing a new timer. */
++    interpreter_reset_context(4); context(0)->wake_us = hal_time_us() + 10;
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(0, context(0)->instr_count);
++    timed_guard = 1; timed_hold = 0; scheduler_configuration_hold(0);
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(PT_DONE, context(0)->state);
++}
++static void test_paused_or_served_timer_does_not_starve_busy_context(void)
++{
++    cases(); context(2)->state = context(3)->state = PT_DONE;
++    context(1)->state = PT_WAITING; context(1)->wait_reason = WAIT_TIME;
++    context(1)->wake_us = 0; context(1)->debug_flags = 1;
++    scheduler_round(); TEST_ASSERT_EQUAL(1000, context(0)->instr_count);
++    context(1)->debug_flags = 0;
++    for (unsigned i = 0; i < 3; i++) {
++        context(1)->state = PT_WAITING; context(1)->wait_reason = WAIT_TIME;
++        context(1)->wake_us = hal_time_us();
++        scheduler_round();
++        TEST_ASSERT_EQUAL(1000, context(0)->instr_count);
++    }
++    TEST_ASSERT_EQUAL(800, context(0)->locals[0]);
++    TEST_ASSERT_EQUAL(3, context(1)->locals[0]);
++}
++
++static void test_zero_wait_and_all32_contexts_receive_one_turn(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(timed_round_sbp, sizeof timed_round_sbp));
++    for (unsigned i = 1; i < MAX_PROTOTHREADS; i++) {
++        uint8_t pt; TEST_ASSERT_EQUAL(ERR_OK, interpreter_add_instance(1, (uint16_t)i, &pt));
++        TEST_ASSERT_EQUAL(i, pt);
++    }
++    for (unsigned n = 1; n <= 4; n++) {
++        TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++        TEST_ASSERT_EQUAL(PT_WAITING, context(0)->state);
++        TEST_ASSERT_EQUAL(WAIT_TIME, context(0)->wait_reason);
++        for (uint8_t pt = 1; pt < MAX_PROTOTHREADS; pt++) {
++            TEST_ASSERT_EQUAL(n, context(pt)->locals[0]);
++            TEST_ASSERT_EQUAL(PT_READY, context(pt)->state);
++        }
++    }
++}
++static void change_program_during_turn(uint8_t topic, const Event *event)
++{ elapsed_publication(topic, event); scheduler_program_changed(); }
++static void test_timer_reselection_stops_on_program_epoch_change(void)
++{
++    timing_fixture();
++    uint8_t sub;
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SYSTEM,
++        SUBSCRIBER_SYSTEM_ACTION, change_program_during_turn, &sub));
++    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    TEST_ASSERT_EQUAL(0, context(0)->instr_count);
++    TEST_ASSERT_EQUAL(PT_WAITING, context(0)->state);
++}
++static void test_empty_round_and_due_timer_at_uint64_max(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
++    cases(); sim_advance_us(UINT64_MAX - 1);
++    context(1)->state = PT_WAITING; context(1)->wait_reason = WAIT_TIME;
++    context(1)->wake_us = UINT64_MAX;
++    scheduler_round(); TEST_ASSERT_EQUAL(0, context(1)->locals[0]);
++    sim_advance_us(1); scheduler_round();
++    TEST_ASSERT_EQUAL(1, context(1)->locals[0]);
++    TEST_ASSERT_EQUAL(PT_READY, context(1)->state);
++}
+ int main(void)
+ {
+-    UNITY_BEGIN();RUN_TEST(test_exact_topic400_event_at_20ms_resumes_waiter);RUN_TEST(test_exact_topic400_timeout_at_50ms_not_before);
++    UNITY_BEGIN();
++    RUN_TEST(test_zero_wait_and_all32_contexts_receive_one_turn);
++    RUN_TEST(test_timer_reselection_stops_on_program_epoch_change);
++    RUN_TEST(test_empty_round_and_due_timer_at_uint64_max);
++    RUN_TEST(test_timer_due_inside_instruction_runs_in_same_round);
++    RUN_TEST(test_timed_turn_rechecks_configuration_and_run_guard);
++    RUN_TEST(test_paused_or_served_timer_does_not_starve_busy_context);RUN_TEST(test_exact_topic400_event_at_20ms_resumes_waiter);RUN_TEST(test_exact_topic400_timeout_at_50ms_not_before);
+     RUN_TEST(test_operation_ids_recycle_after_completion);
+     RUN_TEST(test_stop_at_turn_boundary_and_slow_round_log);
+     RUN_TEST(test_filtered_delivery_keeps_accepted_sample);

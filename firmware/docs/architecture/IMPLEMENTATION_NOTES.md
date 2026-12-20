@@ -348,3 +348,18 @@ poi9/600oltre,max1308µs nello stesso programma. Calcolo utile−19,38%; non
 promossa, codice ordinario ripristinato. Prima di ulteriori revisioni localizzare
 il ritardo residuo; prova bytecode separata indica prevalentemente attesa prima
 del primo time_now, senza attribuzione esclusiva a manutenzione/lock/dispatch.
+
+
+## DEC-VM-WAKE-LATENCY-DIAG-20261220 — diagnosi approvata e conclusa
+
+L’utente conferma «ok procedi» al [piano mirato](PROPOSED_VM_WAKE_LATENCY_DIAGNOSTIC_2026-12-20.md).
+Solo variante bancoR2, nuovo flagVM_TIMING esclusivo/defaultOFF, callback
+Runtime-owned PT0 e quattro record/s; fino96Bstatic,+96B/frame e8KiBtesto
+rispetto25d53 comprendendoR2. Non approva cambi a scheduling/SDK/priorità,
+IRQ o tolleranza. Verifica perturbazione stessa immagine/boot gateOFF/ON,
+poi ripristino25d53 e livelli log. Conclusa:−1,8391% lavoro utile e+0,6452punti
+CPUaggregata,59intervalli validi,56deadline già passate prima della coda.
+Coda6–39µs,manutenzione precedente175–717µs; nessuna attribuzione esclusiva
+alla funzione successiva/precedente. Variante rimossa dal prodotto; patch e
+file nelle prove,decoder eIDlogF094–F097 conservati.25d53 ripristinata e
+confermata,boot190; VM07 e gli altri collaudi restano aperti.

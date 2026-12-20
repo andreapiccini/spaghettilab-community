@@ -83,6 +83,11 @@ add_test(NAME cpu_profile_decode
          WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
 set_tests_properties(cpu_profile_decode PROPERTIES TIMEOUT 15)
 
+add_test(NAME vm_wake_decode
+         COMMAND ${Python3_EXECUTABLE} -m unittest -v test_vm_wake_decode.py
+         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tools)
+set_tests_properties(vm_wake_decode PROPERTIES TIMEOUT 15)
+
 # VM-07: ten simulated seconds, both counter programs.
 if(NOT SBB_SIM_THREADS)
   foreach(_demo counter loop_and_counter)

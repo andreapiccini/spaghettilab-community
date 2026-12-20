@@ -1,8 +1,20 @@
 # DEC-VM-WAKE-LATENCY-DIAG-20261220 — proposta di sola diagnosi
 
-**NON APPROVATA, NON IMPLEMENTATA.** Non è un terzo cambio di scheduling.
-La richiesta di completare v1 non autorizza da sola il nuovo contratto di
-osservazione fra Entry e Scheduler.
+**APPROVATA il20dicembre2026 («ok procedi»), prova conclusa.**
+Variante bancoR2+sonda db7a29cd,stesso boot/carico:60s gateOFF e60s gateON.
+SondaON:−1,8391% lavoro utile,+0,6452puntiCPUaggregata,59intervalli validi.
+56scadenze già superate prima della coda; tutte le6riprese osservate oltre1ms
+sono in quel gruppo. Coda6–39µs,manutenzione precedente175–717µs.
+Non attribuire la parte precedente alla coda a una funzione specifica né i
+valori elapsed a CPU esclusiva. Sono peggiori campioni per intervallo, non
+una registrazione di tutti gli eventi. Budget88Bstatic,+2680Btesto; Runtime
+16377B osservabili/13032B watermark liberi, snapshot separato dalle misure.
+
+Codice bancoR2/sonda rimosso dalla produzione e conservato come patch+file.
+Restano decoder/test e IDlog append-onlyF094–F097, non nuovi servizi attivi.
+Ripristinata25d53,OTA/confermaavvio,60s e programma/cleanup passati,boot190.
+[Evidenze e limiti](../../tools/evidence/2026-12-20-vm-wake-diag/README.md).
+[Prossimo esperimento locale da approvare](PROPOSED_VM_REGISTRY_EMPTY_TIMING_2026-12-20.md).
 
 ## Perché misurare prima di cambiare ancora
 

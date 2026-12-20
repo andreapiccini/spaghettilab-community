@@ -140,6 +140,10 @@ log_messages:
   - {id: 0xF092, name: runtime_wake_operations, args: [owner_tagged, untagged]}
 
   - {id: 0xF093, name: runtime_idle_hint_counts, args: [validations, reuses]}
+  - {id: 0xF094, name: vm_wake_header, args: [metadata, deadline_us_mod32]}
+  - {id: 0xF095, name: vm_wake_queue, args: [queue_begin_us_mod32, queue_end_us_mod32]}
+  - {id: 0xF096, name: vm_wake_scheduler, args: [maintenance_end_us_mod32, scheduler_begin_us_mod32]}
+  - {id: 0xF097, name: vm_wake_turn, args: [turn_begin_us_mod32, turn_end_us_mod32]}
 
 # Units (u16 in topics). Only appended at the end (D64).
 units:

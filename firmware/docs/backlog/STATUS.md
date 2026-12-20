@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+DEC-VM-WAKE-LATENCY-DIAG approvata/conclusa: stessa immagine/boot,60sOFF+60sON; costo osservazione−1,8391% lavoro utile,+0,6452puntiCPUaggregata.59intervalli validi,56deadline già passate prima della coda; coda6–39µs,manutenzione precedente175–717µs. Sonda/R2 archiviata e codice operativo ripristinato; restano decoder eIDlog append-only.25d53 ripristinata/confermata,boot190; nessuna tolleranza o criterio originale modificato. [Prove](../../tools/evidence/2026-12-20-vm-wake-diag/README.md) · [Nuovo esperimento registro da approvare](../architecture/PROPOSED_VM_REGISTRY_EMPTY_TIMING_2026-12-20.md).
+
 DEC-VM-TIMED-WAKE-R2 approvata e provata:100/100entro1ms,max954µs; poi9/600oltre,max1308µs sullo stesso programma. Calcolo utile−19,38%; non promossa, codice ordinario e25d53 ripristinati. Diagnosi bytecode: ritardo prevalentemente precedente al primo time_now; anche timer-only sul riferimento7/100oltre,max1787µs. Nessuna tolleranza o criterio originale modificato. [Prove](../../tools/evidence/2026-12-20-vm-timed-r2/README.md) · [Diagnostica mirata da approvare](../architecture/PROPOSED_VM_WAKE_LATENCY_DIAGNOSTIC_2026-12-20.md).
 
 DEC-VM-TIMED-WAKE approvata e R1 provata:100/100ordinati ma1oltre±1000µs,max1005µs; calcolo utile−45,71% sul riferimentoOFF fresco. Non promossa: codice ordinario e25d53 ripristinati; nessuna tolleranza introdotta. [Prove](../../tools/evidence/2026-12-20-vm-timed-r1/README.md) · [R2 da approvare](../architecture/PROPOSED_VM_TIMED_WAKE_R2_2026-12-20.md).

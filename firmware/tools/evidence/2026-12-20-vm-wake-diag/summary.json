@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "promoted": false,
+  "image_sha256": "db7a29cdbddcc9e3ad1a7061ba84b04221e13b44a37515ce4e5dc49e8fdf0513",
+  "boot": 189,
+  "same_boot_through_cleanup": true,
+  "observer_throughput_change_percent": -1.8391182427484276,
+  "aggregate_cpu_delta_points": 0.6451612903225907,
+  "valid_observed_intervals": 59,
+  "deadline_interval_counts": {
+    "before_queue_begin": 56,
+    "maintenance_before": 2,
+    "scheduler_before_turn": 1
+  },
+  "late_before_vm_count": 6,
+  "late_before_vm_interval_counts": {
+    "before_queue_begin": 6
+  },
+  "elapsed_ranges_us": {
+    "queue": {
+      "min": 6,
+      "max": 39,
+      "mean": 17.16949152542373
+    },
+    "maintenance_before": {
+      "min": 175,
+      "max": 717,
+      "mean": 259.54237288135596
+    },
+    "scheduler_call": {
+      "min": 0,
+      "max": 5,
+      "mean": 1.1694915254237288
+    },
+    "scheduler_before_turn": {
+      "min": 87,
+      "max": 1329,
+      "mean": 185.28813559322035
+    },
+    "vm_turn": {
+      "min": 407,
+      "max": 716,
+      "mean": 569.9152542372881
+    }
+  },
+  "scope": "Worst observed dispatch per1s, not all events or exclusive CPU; before_queue_begin spans earlier Runtime work/preemption, not attributed to one function; diagnostics body perturbation qualified same-image, compiled fixed overhead not isolated"
+}

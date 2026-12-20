@@ -1,0 +1,13 @@
+; R2: time advances only in the test subscriber, after a whole publication.
+.topic ticks 0x0201 value int none publisher 100
+.chapter publisher protothread autostart
+again:
+    PUSH_I32 ticks
+    PUSH_I8 42
+    SYSCALL publish
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    JMP again
