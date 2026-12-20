@@ -392,3 +392,17 @@ nessuna promozioneR2,tolleranza o tag. Patch/test archiviati,logica operativa
 ripristinata. [Prove](../../tools/evidence/2026-12-20-vm-registry-results/README.md).
 La [proposta di misura successiva](PROPOSED_VM_POST_SCHEDULER_PROFILE_2026-12-20.md)
 usa profilatori esistenti con budget maggiore,ancora da approvare.
+
+
+## DEC-VM-POST-SCHEDULER-PROFILE-20261220 — misura approvata
+
+Il20dicembre l’utente conferma «si procedi» al piano di sola misura e alla
+pubblicazione dei dati diagnostici. CPU/RX/RUNTIME esistenti, VM ordinaria e
+registro sperimentale; nessuna modifica funzionale o tolleranza. Budget
+temporaneo2KiB statici/512B frame/32KiB testo. Prima delflash verificati
++384B statici,+6700B testo,config SDK invariata. Frame aggiuntivi massimi176B;
+le funzioni RX rinominate mantengono960B come la precedente can_receive_round,
+con wrapper separato entro512B: non sono960B aggiuntivi. Confronto60sOFF/60sON
+e ripristino25d53 previsti. OTA confermata; confronto non completo: errore lettore Mac corretto, poi
+USB non risponde. Porte chiuse, recupero fisico richiesto; diagnostica ancora
+installata e ripristino25d53 ancora da fare. Nessuna graduatoria attestata.

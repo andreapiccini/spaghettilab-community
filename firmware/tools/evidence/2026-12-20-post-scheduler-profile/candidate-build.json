@@ -1,0 +1,154 @@
+{
+  "completed": true,
+  "scope": "Approved post-scheduler existing profilers CPU/RX/RUNTIME ON; legacy VM, registry masks; Performance protectedSDK DebugOg240MHz; budget audit required before flash",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF",
+        "-U",
+        "SBB_DIAG_VM_TIMING",
+        "-DSBB_DIAG_CPU_PROFILE=ON",
+        "-DSBB_DIAG_RX_COMPARE=ON",
+        "-DSBB_DIAG_RUNTIME_PROFILE=ON"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/baseline-board",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-post-scheduler-profile-2026-12-20/compiler-audit.json"
+      ],
+      "exit": 1
+    },
+    {
+      "step": "baseline-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "performance-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "performance-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "compiler-audit-current-flags",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-post-scheduler-profile-2026-12-20/baseline-board",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-post-scheduler-profile-2026-12-20/compiler-audit.json"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.bin"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_commit": "b159014bb9d4467422f75b39c3a262c6fd2d1506",
+  "image": {
+    "bytes": 1421248,
+    "sha256": "cdfdfcd9912db21d8a5779888d0d676859dcd99f7410ab2b7cdffcbb008fa552",
+    "flow_version": "1.0.0"
+  }
+}

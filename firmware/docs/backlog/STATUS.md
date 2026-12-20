@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+DEC-VM-POST-SCHEDULER-PROFILE approvata, build+OTA diagnostica confermate;384B statici/6700B testo,SDK/IRAM/frame passati. Confronto incompleto per errore lettoreMac corretto e successivo timeoutUSB; porta chiusa,ricollegamento richiesto. Diagnostica ancora installata,ripristino25d53 da fare. Nessun nuovo criterio chiuso. [Checkpoint](../../tools/evidence/2026-12-20-post-scheduler-profile/README.md).
+
 DEC-VM-REGISTRY-EMPTY-TIMING conclusa: banco+7,44% lavoro utile, VM07 1/100oltre,max1116µs; ordinario solo registro+2,84%,14/100oltre,max1431µs. Requisito1ms invariato/non superato. Esperimenti archiviati, sorgenti operativi ripristinati;25d53 confermata boot196,60s+funzionali passati,USB chiusa. Nessun criterio originale chiuso. [Prove](../../tools/evidence/2026-12-20-vm-registry-results/README.md). Diagnosi post-scheduler proposta, non approvata.
 
 DEC-VM-REGISTRY-EMPTY-TIMING approvata: candidato1c00c8f3 preparato,9gruppi normali+9sanitizzati eSDK/IRAM/config/budget passati;8B aggiuntivi/96B complessivi,frame registro invariati. NON CARICATO:HelloUSB e unica verifica read-only falliti prima di azioni, porta chiusa; ricollegamento richiesto. Codice ordinario ripristinato, candidato/test archiviati. Nessun beneficio o criterio originale attestato. [Checkpoint](../../tools/evidence/2026-12-20-vm-registry-preflight/README.md).

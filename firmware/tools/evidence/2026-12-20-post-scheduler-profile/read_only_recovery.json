@@ -1,0 +1,6 @@
+{
+  "completed": false,
+  "scope": "Single read-only USB recovery check; no update,erase,reset or settings writes",
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "port_closed": true
+}

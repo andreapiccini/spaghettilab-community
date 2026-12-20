@@ -1,0 +1,60 @@
+{
+  "completed": false,
+  "scope": "Approved same-image same-boot ordinary VM registry plus CPU RX RUNTIME diagnostics;60s Runtime phase gate OFF then60s ON; elapsed times not exclusive CPU",
+  "segments": [],
+  "boot_before": 199,
+  "original_levels": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "boot_rx_mode_records": [
+    {
+      "stamp": 352,
+      "source": 12,
+      "fast": 1,
+      "version": 1,
+      "boot": 6
+    }
+  ],
+  "error": "AssertionError(('RX optimized path not verified', [{'stamp': 352, 'source': 12, 'fast': 1, 'version': 1, 'boot': 6}]))",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-post-scheduler-profile-2026-12-20/bench/screen_persistent.py\", line 36, in <module>\n    assert modes and modes[-1]['fast']==1 and modes[-1]['boot']==v['boot_before']%64,('RX optimized path not verified',modes)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('RX optimized path not verified', [{'stamp': 352, 'source': 12, 'fast': 1, 'version': 1, 'boot': 6}])\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 0.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 199,
+  "cleanup_completed": true
+}

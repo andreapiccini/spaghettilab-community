@@ -1,0 +1,25 @@
+{
+  "base_commit": "b159014bb9d4467422f75b39c3a262c6fd2d1506",
+  "image": {
+    "bytes": 1421248,
+    "sha256": "cdfdfcd9912db21d8a5779888d0d676859dcd99f7410ab2b7cdffcbb008fa552",
+    "flow_version": "1.0.0"
+  },
+  "flags_on": [
+    "CPU_PROFILE",
+    "RX_COMPARE",
+    "RUNTIME_PROFILE"
+  ],
+  "flags_off": [
+    "CAN_PROFILE",
+    "COMM_PROFILE",
+    "RUNTIME_IDLE_WAIT_COMPARE",
+    "VM_TIMING"
+  ],
+  "operational_change": "only archived registry mask experiment; ordinary VM, no timed R2",
+  "sources": {
+    "app/entry/contexts.c": "f856b2c9d7ab7b325d96bd8c11c6207e4f6cc3ed115b957f1a6e6c560c47e8d6",
+    "middleware/device_registry/remote.c": "e2482df52d11a4d604ec43cdd035c1f76b59265947fe04af359b4a8dc44c7a77",
+    "middleware/can_bridge/receive.c": "0ebba87fcec1a4a47113b5aacc4bcc658a38b8b680a363a57366a325135926da"
+  }
+}

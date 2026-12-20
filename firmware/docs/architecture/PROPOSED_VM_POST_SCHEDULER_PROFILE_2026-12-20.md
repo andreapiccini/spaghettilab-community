@@ -1,6 +1,6 @@
 # DEC-VM-POST-SCHEDULER-PROFILE-20261220 — proposta di sola misura
 
-**NON APPROVATA, NON ESEGUITA.** Nessun nuovo algoritmo o ordine di esecuzione.
+**APPROVATA dall’utente il20dicembre2026 («si procedi»), preparazione in corso.** Nessun nuovo algoritmo o ordine di esecuzione.
 Usare gli osservatori già implementati per separare i servizi che seguono lo
 scheduler, prima di proporre altre modifiche funzionali.
 
@@ -74,3 +74,10 @@ resta indistinto; solo dopo presentare un intervento funzionale mirato.
 Nessun consenso qui a ridurre servizi/cadenze,spostare lavoro,alterarepriorità,
 anticipare timer o cambiare il limite1ms. Ripristinare25d53,confermaavvio,
 60s/righe isolate,livelli originali eUSB rilasciata. Nessun tag automatico.
+
+
+## Checkpoint di esecuzione
+
+Build e OTA confermate, confronto non concluso per errore del lettore Mac e
+successivo timeoutUSB. Diagnostica ancora installata; riferimento non ancora
+ripristinato. [Stato verificabile](../../tools/evidence/2026-12-20-post-scheduler-profile/README.md).
