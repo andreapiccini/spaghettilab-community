@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "scope": "Real USB commands on consolidation Performance OFF after confirmed upload and60s screen; only FREE rows and invalid capture, no energized outputs; no CPU benchmark",
+  "steps": [
+    {
+      "command": "SetRowsFREE",
+      "row": 0,
+      "seconds": 0.018975624931044877,
+      "reply_id": 2907688733,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": "invalidCapture",
+      "expected_error": "SYS_INVALID_VALUE 0x0D02",
+      "response": "capture: error 0x0d02 at 0: ",
+      "seconds": 0.0028616659110412
+    },
+    {
+      "command": "SetRowsFREE",
+      "row": 1,
+      "seconds": 0.014287833939306438,
+      "reply_id": 2907688738,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": "LoadStartRun10s",
+      "package_sha256": "2dc68bb0ceacb3c4e34f43309b0b712b952c791b9782f02571f29f64dc1e94f2",
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0,
+          1
+        ],
+        "cpu_load": 73.0,
+        "slowest_turn_us": 1026
+      },
+      "scope": "Actual MCU compute and100ms monitor; no per-task/per-core timing or VM-07 claim"
+    }
+  ],
+  "boot_before": 196,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 75.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 196
+}

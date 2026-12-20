@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "scope": "Product OFF verification under approved registry plan; legacy scheduling, no R2 timed VM, only registry inventory change and compatible log catalog",
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 8,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "text_delta": 272,
+  "config_identical": true,
+  "remote_frame_deltas": {
+    "cached": 0,
+    "send_response_context": 0,
+    "replay_locked": 0,
+    "repeat": 0,
+    "request": -16,
+    "reply": 0,
+    "registry_remote_init": 0,
+    "device_registry_bind_remote": 0,
+    "registry_remote_reset_locked": 0,
+    "registry_remote_round": 0,
+    "device_registry_remote_can_init": 0,
+    "registry_remote_driver_reply_locked": 0,
+    "registry_remote_idle_locked": 0
+  },
+  "all_diagnostic_and_timed_variant_symbols_absent": true
+}

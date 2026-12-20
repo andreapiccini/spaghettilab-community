@@ -1,18 +1,23 @@
 # DEC-VM-REGISTRY-EMPTY-TIMING-20261220 — proposta da approvare
 
-**APPROVATA il20dicembre2026 («ok procedi»), preparata e NON ANCORA CARICATA.**
-Inventario scrittori completo;9gruppi normali+9sanitizzati passati, compresi due
-nuovi casi svuotamento→riattivazione outgoing/incoming dopo successo,timeout
-e invalidazione identità. BuildSDK/IRAM/config/budget passati: incremento8B
-sul riferimento strumentato,96B complessivi su25d53;frame del registro invariati.
-Immagine1c00c8f3,1417536B. Nessun beneficio temporale oCPU ancora misurato.
+**APPROVATA il20dicembre2026 («ok procedi»), prove concluse; non risolve1ms.**
+Dopo recuperoUSB,sorgenti/candidato congelati verificati e caricati.
+BancoR2+sonda+registro1c00c8f3:600eventi,18→5fuori1ms,max1571→1153µs,
+calcolo+7,44%;originaleVM071/100oltre,max1116µs. Idle29,98%aggregato.
 
-USB18fallisce aHello prima di azioni; unica verifica read-only fallisce anch’essa.
-Porta chiusa. Richiesto ricollegamentoUSB5s: non riprovare ilflash alla cieca.
-Codice sperimentale e test archiviati, logica ordinaria ripristinata mentre si
-attende il recupero. Non serve nuova approvazione del piano; serve recupero e
-identificazione della scheda prima della misura già autorizzata.
-[Checkpoint e ricostruzione](../../tools/evidence/2026-12-20-vm-registry-preflight/README.md).
+Verifica prodottoOFF prevista dal piano: solo maschere sullo scheduler
+ordinario,senzaR2nésonda,immagine5ffff431. Calcolo69703,20→71681,22iter/s
+(+2,84%),idle29,81%contro30,06%del riferimento(variazione piccola rispetto
+alla risoluzione1%). VM07originale14/100oltre,max1431µs: ancora non conforme.
+Confronti su boot diversi/finestre brevi,non worst-case o per-core.
+
+8gruppi normali ordinari,5nativi normali+5sanitizzati passati,oltre i9+9del
+preflight e4nativi della variantebanco. Statica ordinaria+8B,testo+272B,
+nessun aumento frame; nessun simboloR2/sonda. Mantenuta sola variazione privata
+per questo confronto,senza modificare altri contratti o codiceSDK.
+Codice/test conservati in patch; logica ordinaria ripristinata e ripristino
+hardware25d53 documentato nelle [prove](../../tools/evidence/2026-12-20-vm-registry-results/README.md).
+Nessuna tolleranza o chiusura del requisito originale.
 
 ## Dati e ipotesi
 

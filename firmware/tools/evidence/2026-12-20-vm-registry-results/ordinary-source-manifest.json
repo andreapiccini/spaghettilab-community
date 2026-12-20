@@ -1,0 +1,13 @@
+{
+  "base": "b2ba4d0cd501a29294cb68b217aeeda95b2c8022",
+  "image": {
+    "bytes": 1414848,
+    "sha256": "5ffff431c3339853733bc5b5bb1e7b07718ba9876717591f1a3441f3d96c4c60",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Registry-only ordinary candidate, no timed R2/probe; working source exact file hashes before rollback",
+  "source_files": {
+    "firmware/middleware/device_registry/remote.c": "e2482df52d11a4d604ec43cdd035c1f76b59265947fe04af359b4a8dc44c7a77",
+    "firmware/test/remote_commands/test_remote_commands.c": "2e178fc96295d0329efdf1fc07bd6912eb3f1c382b6fa45b74f3aee3cf630982"
+  }
+}

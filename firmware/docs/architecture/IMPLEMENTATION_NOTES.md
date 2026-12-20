@@ -378,3 +378,17 @@ ripristino25d53 obbligatorio se non migliora o regredisce. Preflight terminato:
 statica+8B/complessivi96B,frame registro0delta.1c00c8f3 costruita, non caricata:
 USBHello e verifica read-only falliti, porta chiusa, attesa ricollegamento.
 Codice candidato archiviato, logica ordinaria ripristinata; piano già approvato.
+
+
+### Esito registro vuoto —20dicembre2026
+
+Dopo il recuperoUSB,1c00banco migliora600eventi18→5outlier,max1571→1153µs,
++7,44%lavoro utile;VM07originale ancora1/100oltre,max1116µs. Verifica
+prodottoOFF del piano: soltanto maschere sulla logica ordinaria,5ffff431,
++2,84%lavoro utile,idle29,81%aggregato(simile30,06%);VM0714/100oltre,max1431µs.
+8gruppi ordinari e5nativi perprofilo normale/sanitizzato passati;static+8B,
+testo+272B,frame non aumentati. Prove promettenti ma nessuna soluzione1ms,
+nessuna promozioneR2,tolleranza o tag. Patch/test archiviati,logica operativa
+ripristinata. [Prove](../../tools/evidence/2026-12-20-vm-registry-results/README.md).
+La [proposta di misura successiva](PROPOSED_VM_POST_SCHEDULER_PROFILE_2026-12-20.md)
+usa profilatori esistenti con budget maggiore,ancora da approvare.

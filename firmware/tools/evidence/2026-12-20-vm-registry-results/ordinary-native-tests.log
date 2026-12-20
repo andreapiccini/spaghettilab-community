@@ -1,0 +1,15 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal
+    Start  21: can_threads
+1/5 Test  #21: can_threads ......................   Passed   16.67 sec
+    Start  52: registry_threads
+2/5 Test  #52: registry_threads .................   Passed    0.33 sec
+    Start  53: health_threads
+3/5 Test  #53: health_threads ...................   Passed    3.29 sec
+    Start  67: flow_threads
+4/5 Test  #67: flow_threads .....................   Passed    0.31 sec
+    Start 119: remote_threads
+5/5 Test #119: remote_threads ...................   Passed   10.22 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  30.84 sec

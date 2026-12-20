@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "promoted_as_timing_fix": false,
+  "bank": {
+    "image_sha256": "1c00c8f3badfccd008e56c159c83978fd7952f3916ece17ee98fd626388f2ce7",
+    "comparison": {
+      "before_late_600": 18,
+      "after_late_600": 5,
+      "before_max_us": 1571,
+      "after_max_us": 1153,
+      "throughput_change_percent": 7.4447990192113345
+    },
+    "original_vm07": {
+      "late_100": 1,
+      "max_us": 1116,
+      "criterion_passed": false
+    }
+  },
+  "ordinary": {
+    "image": {
+      "bytes": 1414848,
+      "sha256": "5ffff431c3339853733bc5b5bb1e7b07718ba9876717591f1a3441f3d96c4c60",
+      "flow_version": "1.0.0"
+    },
+    "iterations_per_second": 71681.2228974025,
+    "reference_iterations_per_second": 69703.20310901698,
+    "throughput_change_percent": 2.837774593072684,
+    "idle_mean_percent": 29.806451612903224,
+    "reference_idle_mean_percent": 30.06451612903226,
+    "original_vm07": {
+      "late_100": 14,
+      "max_us": 1431,
+      "criterion_passed": false
+    },
+    "scope": "Same board/clock/protectedSDK and original throughput package/all probesOFF; separate boots and short windows; idle delta near1% sampler resolution, not robust per-core gain"
+  },
+  "reference_restoration": {
+    "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+    "sdk_confirmation_observed": true,
+    "idle60s_and_functional_cleanup_pass": true,
+    "boot": 196
+  }
+}

@@ -1,0 +1,15 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized
+    Start  21: can_threads
+1/5 Test  #21: can_threads ......................   Passed   16.67 sec
+    Start  52: registry_threads
+2/5 Test  #52: registry_threads .................   Passed    0.46 sec
+    Start  53: health_threads
+3/5 Test  #53: health_threads ...................   Passed    3.35 sec
+    Start  67: flow_threads
+4/5 Test  #67: flow_threads .....................   Passed    0.35 sec
+    Start 119: remote_threads
+5/5 Test #119: remote_threads ...................   Passed   10.29 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  31.14 sec

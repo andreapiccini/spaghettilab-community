@@ -1,0 +1,4293 @@
+{
+  "completed": true,
+  "scope": "Approved registry-empty comparison,60s gateOFF with same R2+probe and same combined package; baseline reused on same board/config, different boots; no original VM07 or per-core acceptance",
+  "segments": [
+    {
+      "enabled": false,
+      "anchor_us": 33061692,
+      "end_us": 93095420,
+      "active_seconds": 60.033728,
+      "cpu_aggregate_mean": 74.93548387096774,
+      "samples": [
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 74.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 74.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 75.0,
+          "slowest_turn_us": 2516
+        }
+      ],
+      "counter_events": [
+        {
+          "value": 104,
+          "stamp": 33145518,
+          "due": 33145258,
+          "lateness_us": 260
+        },
+        {
+          "value": 105,
+          "stamp": 33245478,
+          "due": 33245258,
+          "lateness_us": 220
+        },
+        {
+          "value": 106,
+          "stamp": 33345470,
+          "due": 33345258,
+          "lateness_us": 212
+        },
+        {
+          "value": 107,
+          "stamp": 33445668,
+          "due": 33445258,
+          "lateness_us": 410
+        },
+        {
+          "value": 108,
+          "stamp": 33545467,
+          "due": 33545258,
+          "lateness_us": 209
+        },
+        {
+          "value": 109,
+          "stamp": 33645477,
+          "due": 33645258,
+          "lateness_us": 219
+        },
+        {
+          "value": 110,
+          "stamp": 33745462,
+          "due": 33745258,
+          "lateness_us": 204
+        },
+        {
+          "value": 111,
+          "stamp": 33845551,
+          "due": 33845258,
+          "lateness_us": 293
+        },
+        {
+          "value": 112,
+          "stamp": 33945456,
+          "due": 33945258,
+          "lateness_us": 198
+        },
+        {
+          "value": 113,
+          "stamp": 34045503,
+          "due": 34045258,
+          "lateness_us": 245
+        },
+        {
+          "value": 114,
+          "stamp": 34145490,
+          "due": 34145258,
+          "lateness_us": 232
+        },
+        {
+          "value": 115,
+          "stamp": 34245931,
+          "due": 34245258,
+          "lateness_us": 673
+        },
+        {
+          "value": 116,
+          "stamp": 34345494,
+          "due": 34345258,
+          "lateness_us": 236
+        },
+        {
+          "value": 117,
+          "stamp": 34445633,
+          "due": 34445258,
+          "lateness_us": 375
+        },
+        {
+          "value": 118,
+          "stamp": 34545692,
+          "due": 34545258,
+          "lateness_us": 434
+        },
+        {
+          "value": 119,
+          "stamp": 34645460,
+          "due": 34645258,
+          "lateness_us": 202
+        },
+        {
+          "value": 120,
+          "stamp": 34745866,
+          "due": 34745258,
+          "lateness_us": 608
+        },
+        {
+          "value": 121,
+          "stamp": 34845485,
+          "due": 34845258,
+          "lateness_us": 227
+        },
+        {
+          "value": 122,
+          "stamp": 34945482,
+          "due": 34945258,
+          "lateness_us": 224
+        },
+        {
+          "value": 123,
+          "stamp": 35045478,
+          "due": 35045258,
+          "lateness_us": 220
+        },
+        {
+          "value": 124,
+          "stamp": 35145481,
+          "due": 35145258,
+          "lateness_us": 223
+        },
+        {
+          "value": 125,
+          "stamp": 35245565,
+          "due": 35245258,
+          "lateness_us": 307
+        },
+        {
+          "value": 126,
+          "stamp": 35345701,
+          "due": 35345258,
+          "lateness_us": 443
+        },
+        {
+          "value": 127,
+          "stamp": 35445469,
+          "due": 35445258,
+          "lateness_us": 211
+        },
+        {
+          "value": 128,
+          "stamp": 35545638,
+          "due": 35545258,
+          "lateness_us": 380
+        },
+        {
+          "value": 129,
+          "stamp": 35645480,
+          "due": 35645258,
+          "lateness_us": 222
+        },
+        {
+          "value": 130,
+          "stamp": 35745469,
+          "due": 35745258,
+          "lateness_us": 211
+        },
+        {
+          "value": 131,
+          "stamp": 35845570,
+          "due": 35845258,
+          "lateness_us": 312
+        },
+        {
+          "value": 132,
+          "stamp": 35945818,
+          "due": 35945258,
+          "lateness_us": 560
+        },
+        {
+          "value": 133,
+          "stamp": 36045486,
+          "due": 36045258,
+          "lateness_us": 228
+        },
+        {
+          "value": 134,
+          "stamp": 36145474,
+          "due": 36145258,
+          "lateness_us": 216
+        },
+        {
+          "value": 135,
+          "stamp": 36245461,
+          "due": 36245258,
+          "lateness_us": 203
+        },
+        {
+          "value": 136,
+          "stamp": 36345481,
+          "due": 36345258,
+          "lateness_us": 223
+        },
+        {
+          "value": 137,
+          "stamp": 36445465,
+          "due": 36445258,
+          "lateness_us": 207
+        },
+        {
+          "value": 138,
+          "stamp": 36545476,
+          "due": 36545258,
+          "lateness_us": 218
+        },
+        {
+          "value": 139,
+          "stamp": 36645468,
+          "due": 36645258,
+          "lateness_us": 210
+        },
+        {
+          "value": 140,
+          "stamp": 36745449,
+          "due": 36745258,
+          "lateness_us": 191
+        },
+        {
+          "value": 141,
+          "stamp": 36845629,
+          "due": 36845258,
+          "lateness_us": 371
+        },
+        {
+          "value": 142,
+          "stamp": 36945859,
+          "due": 36945258,
+          "lateness_us": 601
+        },
+        {
+          "value": 143,
+          "stamp": 37045874,
+          "due": 37045258,
+          "lateness_us": 616
+        },
+        {
+          "value": 144,
+          "stamp": 37145470,
+          "due": 37145258,
+          "lateness_us": 212
+        },
+        {
+          "value": 145,
+          "stamp": 37245477,
+          "due": 37245258,
+          "lateness_us": 219
+        },
+        {
+          "value": 146,
+          "stamp": 37345473,
+          "due": 37345258,
+          "lateness_us": 215
+        },
+        {
+          "value": 147,
+          "stamp": 37445556,
+          "due": 37445258,
+          "lateness_us": 298
+        },
+        {
+          "value": 148,
+          "stamp": 37546257,
+          "due": 37545258,
+          "lateness_us": 999
+        },
+        {
+          "value": 149,
+          "stamp": 37645802,
+          "due": 37645258,
+          "lateness_us": 544
+        },
+        {
+          "value": 150,
+          "stamp": 37745616,
+          "due": 37745258,
+          "lateness_us": 358
+        },
+        {
+          "value": 151,
+          "stamp": 37845544,
+          "due": 37845258,
+          "lateness_us": 286
+        },
+        {
+          "value": 152,
+          "stamp": 37945478,
+          "due": 37945258,
+          "lateness_us": 220
+        },
+        {
+          "value": 153,
+          "stamp": 38045465,
+          "due": 38045258,
+          "lateness_us": 207
+        },
+        {
+          "value": 154,
+          "stamp": 38145488,
+          "due": 38145258,
+          "lateness_us": 230
+        },
+        {
+          "value": 155,
+          "stamp": 38245746,
+          "due": 38245258,
+          "lateness_us": 488
+        },
+        {
+          "value": 156,
+          "stamp": 38345697,
+          "due": 38345258,
+          "lateness_us": 439
+        },
+        {
+          "value": 157,
+          "stamp": 38446362,
+          "due": 38445258,
+          "lateness_us": 1104
+        },
+        {
+          "value": 158,
+          "stamp": 38545533,
+          "due": 38545258,
+          "lateness_us": 275
+        },
+        {
+          "value": 159,
+          "stamp": 38645461,
+          "due": 38645258,
+          "lateness_us": 203
+        },
+        {
+          "value": 160,
+          "stamp": 38745482,
+          "due": 38745258,
+          "lateness_us": 224
+        },
+        {
+          "value": 161,
+          "stamp": 38845513,
+          "due": 38845258,
+          "lateness_us": 255
+        },
+        {
+          "value": 162,
+          "stamp": 38945776,
+          "due": 38945258,
+          "lateness_us": 518
+        },
+        {
+          "value": 163,
+          "stamp": 39045485,
+          "due": 39045258,
+          "lateness_us": 227
+        },
+        {
+          "value": 164,
+          "stamp": 39145453,
+          "due": 39145258,
+          "lateness_us": 195
+        },
+        {
+          "value": 165,
+          "stamp": 39245459,
+          "due": 39245258,
+          "lateness_us": 201
+        },
+        {
+          "value": 166,
+          "stamp": 39345470,
+          "due": 39345258,
+          "lateness_us": 212
+        },
+        {
+          "value": 167,
+          "stamp": 39445663,
+          "due": 39445258,
+          "lateness_us": 405
+        },
+        {
+          "value": 168,
+          "stamp": 39545580,
+          "due": 39545258,
+          "lateness_us": 322
+        },
+        {
+          "value": 169,
+          "stamp": 39645462,
+          "due": 39645258,
+          "lateness_us": 204
+        },
+        {
+          "value": 170,
+          "stamp": 39745492,
+          "due": 39745258,
+          "lateness_us": 234
+        },
+        {
+          "value": 171,
+          "stamp": 39845468,
+          "due": 39845258,
+          "lateness_us": 210
+        },
+        {
+          "value": 172,
+          "stamp": 39945483,
+          "due": 39945258,
+          "lateness_us": 225
+        },
+        {
+          "value": 173,
+          "stamp": 40045729,
+          "due": 40045258,
+          "lateness_us": 471
+        },
+        {
+          "value": 174,
+          "stamp": 40145535,
+          "due": 40145258,
+          "lateness_us": 277
+        },
+        {
+          "value": 175,
+          "stamp": 40245728,
+          "due": 40245258,
+          "lateness_us": 470
+        },
+        {
+          "value": 176,
+          "stamp": 40345748,
+          "due": 40345258,
+          "lateness_us": 490
+        },
+        {
+          "value": 177,
+          "stamp": 40445476,
+          "due": 40445258,
+          "lateness_us": 218
+        },
+        {
+          "value": 178,
+          "stamp": 40546193,
+          "due": 40545258,
+          "lateness_us": 935
+        },
+        {
+          "value": 179,
+          "stamp": 40646150,
+          "due": 40645258,
+          "lateness_us": 892
+        },
+        {
+          "value": 180,
+          "stamp": 40746131,
+          "due": 40745258,
+          "lateness_us": 873
+        },
+        {
+          "value": 181,
+          "stamp": 40845474,
+          "due": 40845258,
+          "lateness_us": 216
+        },
+        {
+          "value": 182,
+          "stamp": 40945527,
+          "due": 40945258,
+          "lateness_us": 269
+        },
+        {
+          "value": 183,
+          "stamp": 41045451,
+          "due": 41045258,
+          "lateness_us": 193
+        },
+        {
+          "value": 184,
+          "stamp": 41145460,
+          "due": 41145258,
+          "lateness_us": 202
+        },
+        {
+          "value": 185,
+          "stamp": 41245473,
+          "due": 41245258,
+          "lateness_us": 215
+        },
+        {
+          "value": 186,
+          "stamp": 41345516,
+          "due": 41345258,
+          "lateness_us": 258
+        },
+        {
+          "value": 187,
+          "stamp": 41446032,
+          "due": 41445258,
+          "lateness_us": 774
+        },
+        {
+          "value": 188,
+          "stamp": 41545493,
+          "due": 41545258,
+          "lateness_us": 235
+        },
+        {
+          "value": 189,
+          "stamp": 41646041,
+          "due": 41645258,
+          "lateness_us": 783
+        },
+        {
+          "value": 190,
+          "stamp": 41745503,
+          "due": 41745258,
+          "lateness_us": 245
+        },
+        {
+          "value": 191,
+          "stamp": 41845474,
+          "due": 41845258,
+          "lateness_us": 216
+        },
+        {
+          "value": 192,
+          "stamp": 41945494,
+          "due": 41945258,
+          "lateness_us": 236
+        },
+        {
+          "value": 193,
+          "stamp": 42045470,
+          "due": 42045258,
+          "lateness_us": 212
+        },
+        {
+          "value": 194,
+          "stamp": 42145480,
+          "due": 42145258,
+          "lateness_us": 222
+        },
+        {
+          "value": 195,
+          "stamp": 42245484,
+          "due": 42245258,
+          "lateness_us": 226
+        },
+        {
+          "value": 196,
+          "stamp": 42345462,
+          "due": 42345258,
+          "lateness_us": 204
+        },
+        {
+          "value": 197,
+          "stamp": 42445486,
+          "due": 42445258,
+          "lateness_us": 228
+        },
+        {
+          "value": 198,
+          "stamp": 42545456,
+          "due": 42545258,
+          "lateness_us": 198
+        },
+        {
+          "value": 199,
+          "stamp": 42645766,
+          "due": 42645258,
+          "lateness_us": 508
+        },
+        {
+          "value": 200,
+          "stamp": 42745471,
+          "due": 42745258,
+          "lateness_us": 213
+        },
+        {
+          "value": 201,
+          "stamp": 42845482,
+          "due": 42845258,
+          "lateness_us": 224
+        },
+        {
+          "value": 202,
+          "stamp": 42945771,
+          "due": 42945258,
+          "lateness_us": 513
+        },
+        {
+          "value": 203,
+          "stamp": 43045526,
+          "due": 43045258,
+          "lateness_us": 268
+        },
+        {
+          "value": 204,
+          "stamp": 43145724,
+          "due": 43145258,
+          "lateness_us": 466
+        },
+        {
+          "value": 205,
+          "stamp": 43245509,
+          "due": 43245258,
+          "lateness_us": 251
+        },
+        {
+          "value": 206,
+          "stamp": 43346312,
+          "due": 43345258,
+          "lateness_us": 1054
+        },
+        {
+          "value": 207,
+          "stamp": 43445638,
+          "due": 43445258,
+          "lateness_us": 380
+        },
+        {
+          "value": 208,
+          "stamp": 43545454,
+          "due": 43545258,
+          "lateness_us": 196
+        },
+        {
+          "value": 209,
+          "stamp": 43645583,
+          "due": 43645258,
+          "lateness_us": 325
+        },
+        {
+          "value": 210,
+          "stamp": 43746033,
+          "due": 43745258,
+          "lateness_us": 775
+        },
+        {
+          "value": 211,
+          "stamp": 43845462,
+          "due": 43845258,
+          "lateness_us": 204
+        },
+        {
+          "value": 212,
+          "stamp": 43945475,
+          "due": 43945258,
+          "lateness_us": 217
+        },
+        {
+          "value": 213,
+          "stamp": 44045481,
+          "due": 44045258,
+          "lateness_us": 223
+        },
+        {
+          "value": 214,
+          "stamp": 44145464,
+          "due": 44145258,
+          "lateness_us": 206
+        },
+        {
+          "value": 215,
+          "stamp": 44245472,
+          "due": 44245258,
+          "lateness_us": 214
+        },
+        {
+          "value": 216,
+          "stamp": 44345477,
+          "due": 44345258,
+          "lateness_us": 219
+        },
+        {
+          "value": 217,
+          "stamp": 44445484,
+          "due": 44445258,
+          "lateness_us": 226
+        },
+        {
+          "value": 218,
+          "stamp": 44545475,
+          "due": 44545258,
+          "lateness_us": 217
+        },
+        {
+          "value": 219,
+          "stamp": 44645722,
+          "due": 44645258,
+          "lateness_us": 464
+        },
+        {
+          "value": 220,
+          "stamp": 44745666,
+          "due": 44745258,
+          "lateness_us": 408
+        },
+        {
+          "value": 221,
+          "stamp": 44845473,
+          "due": 44845258,
+          "lateness_us": 215
+        },
+        {
+          "value": 222,
+          "stamp": 44945561,
+          "due": 44945258,
+          "lateness_us": 303
+        },
+        {
+          "value": 223,
+          "stamp": 45046179,
+          "due": 45045258,
+          "lateness_us": 921
+        },
+        {
+          "value": 224,
+          "stamp": 45145462,
+          "due": 45145258,
+          "lateness_us": 204
+        },
+        {
+          "value": 225,
+          "stamp": 45245496,
+          "due": 45245258,
+          "lateness_us": 238
+        },
+        {
+          "value": 226,
+          "stamp": 45345495,
+          "due": 45345258,
+          "lateness_us": 237
+        },
+        {
+          "value": 227,
+          "stamp": 45445495,
+          "due": 45445258,
+          "lateness_us": 237
+        },
+        {
+          "value": 228,
+          "stamp": 45545480,
+          "due": 45545258,
+          "lateness_us": 222
+        },
+        {
+          "value": 229,
+          "stamp": 45645481,
+          "due": 45645258,
+          "lateness_us": 223
+        },
+        {
+          "value": 230,
+          "stamp": 45745468,
+          "due": 45745258,
+          "lateness_us": 210
+        },
+        {
+          "value": 231,
+          "stamp": 45845515,
+          "due": 45845258,
+          "lateness_us": 257
+        },
+        {
+          "value": 232,
+          "stamp": 45945599,
+          "due": 45945258,
+          "lateness_us": 341
+        },
+        {
+          "value": 233,
+          "stamp": 46045456,
+          "due": 46045258,
+          "lateness_us": 198
+        },
+        {
+          "value": 234,
+          "stamp": 46145488,
+          "due": 46145258,
+          "lateness_us": 230
+        },
+        {
+          "value": 235,
+          "stamp": 46245614,
+          "due": 46245258,
+          "lateness_us": 356
+        },
+        {
+          "value": 236,
+          "stamp": 46345470,
+          "due": 46345258,
+          "lateness_us": 212
+        },
+        {
+          "value": 237,
+          "stamp": 46445583,
+          "due": 46445258,
+          "lateness_us": 325
+        },
+        {
+          "value": 238,
+          "stamp": 46545429,
+          "due": 46545258,
+          "lateness_us": 171
+        },
+        {
+          "value": 239,
+          "stamp": 46645482,
+          "due": 46645258,
+          "lateness_us": 224
+        },
+        {
+          "value": 240,
+          "stamp": 46745458,
+          "due": 46745258,
+          "lateness_us": 200
+        },
+        {
+          "value": 241,
+          "stamp": 46845677,
+          "due": 46845258,
+          "lateness_us": 419
+        },
+        {
+          "value": 242,
+          "stamp": 46945906,
+          "due": 46945258,
+          "lateness_us": 648
+        },
+        {
+          "value": 243,
+          "stamp": 47046119,
+          "due": 47045258,
+          "lateness_us": 861
+        },
+        {
+          "value": 244,
+          "stamp": 47145588,
+          "due": 47145258,
+          "lateness_us": 330
+        },
+        {
+          "value": 245,
+          "stamp": 47245630,
+          "due": 47245258,
+          "lateness_us": 372
+        },
+        {
+          "value": 246,
+          "stamp": 47345778,
+          "due": 47345258,
+          "lateness_us": 520
+        },
+        {
+          "value": 247,
+          "stamp": 47445494,
+          "due": 47445258,
+          "lateness_us": 236
+        },
+        {
+          "value": 248,
+          "stamp": 47545496,
+          "due": 47545258,
+          "lateness_us": 238
+        },
+        {
+          "value": 249,
+          "stamp": 47646220,
+          "due": 47645258,
+          "lateness_us": 962
+        },
+        {
+          "value": 250,
+          "stamp": 47745462,
+          "due": 47745258,
+          "lateness_us": 204
+        },
+        {
+          "value": 251,
+          "stamp": 47845468,
+          "due": 47845258,
+          "lateness_us": 210
+        },
+        {
+          "value": 252,
+          "stamp": 47945477,
+          "due": 47945258,
+          "lateness_us": 219
+        },
+        {
+          "value": 253,
+          "stamp": 48045589,
+          "due": 48045258,
+          "lateness_us": 331
+        },
+        {
+          "value": 254,
+          "stamp": 48145472,
+          "due": 48145258,
+          "lateness_us": 214
+        },
+        {
+          "value": 255,
+          "stamp": 48245460,
+          "due": 48245258,
+          "lateness_us": 202
+        },
+        {
+          "value": 256,
+          "stamp": 48345479,
+          "due": 48345258,
+          "lateness_us": 221
+        },
+        {
+          "value": 257,
+          "stamp": 48445617,
+          "due": 48445258,
+          "lateness_us": 359
+        },
+        {
+          "value": 258,
+          "stamp": 48545902,
+          "due": 48545258,
+          "lateness_us": 644
+        },
+        {
+          "value": 259,
+          "stamp": 48645489,
+          "due": 48645258,
+          "lateness_us": 231
+        },
+        {
+          "value": 260,
+          "stamp": 48745842,
+          "due": 48745258,
+          "lateness_us": 584
+        },
+        {
+          "value": 261,
+          "stamp": 48845491,
+          "due": 48845258,
+          "lateness_us": 233
+        },
+        {
+          "value": 262,
+          "stamp": 48945883,
+          "due": 48945258,
+          "lateness_us": 625
+        },
+        {
+          "value": 263,
+          "stamp": 49045485,
+          "due": 49045258,
+          "lateness_us": 227
+        },
+        {
+          "value": 264,
+          "stamp": 49145469,
+          "due": 49145258,
+          "lateness_us": 211
+        },
+        {
+          "value": 265,
+          "stamp": 49245454,
+          "due": 49245258,
+          "lateness_us": 196
+        },
+        {
+          "value": 266,
+          "stamp": 49345480,
+          "due": 49345258,
+          "lateness_us": 222
+        },
+        {
+          "value": 267,
+          "stamp": 49445482,
+          "due": 49445258,
+          "lateness_us": 224
+        },
+        {
+          "value": 268,
+          "stamp": 49545595,
+          "due": 49545258,
+          "lateness_us": 337
+        },
+        {
+          "value": 269,
+          "stamp": 49645606,
+          "due": 49645258,
+          "lateness_us": 348
+        },
+        {
+          "value": 270,
+          "stamp": 49745622,
+          "due": 49745258,
+          "lateness_us": 364
+        },
+        {
+          "value": 271,
+          "stamp": 49845485,
+          "due": 49845258,
+          "lateness_us": 227
+        },
+        {
+          "value": 272,
+          "stamp": 49945491,
+          "due": 49945258,
+          "lateness_us": 233
+        },
+        {
+          "value": 273,
+          "stamp": 50045725,
+          "due": 50045258,
+          "lateness_us": 467
+        },
+        {
+          "value": 274,
+          "stamp": 50145467,
+          "due": 50145258,
+          "lateness_us": 209
+        },
+        {
+          "value": 275,
+          "stamp": 50245479,
+          "due": 50245258,
+          "lateness_us": 221
+        },
+        {
+          "value": 276,
+          "stamp": 50345546,
+          "due": 50345258,
+          "lateness_us": 288
+        },
+        {
+          "value": 277,
+          "stamp": 50445482,
+          "due": 50445258,
+          "lateness_us": 224
+        },
+        {
+          "value": 278,
+          "stamp": 50545516,
+          "due": 50545258,
+          "lateness_us": 258
+        },
+        {
+          "value": 279,
+          "stamp": 50645556,
+          "due": 50645258,
+          "lateness_us": 298
+        },
+        {
+          "value": 280,
+          "stamp": 50745692,
+          "due": 50745258,
+          "lateness_us": 434
+        },
+        {
+          "value": 281,
+          "stamp": 50845609,
+          "due": 50845258,
+          "lateness_us": 351
+        },
+        {
+          "value": 282,
+          "stamp": 50945537,
+          "due": 50945258,
+          "lateness_us": 279
+        },
+        {
+          "value": 283,
+          "stamp": 51045552,
+          "due": 51045258,
+          "lateness_us": 294
+        },
+        {
+          "value": 284,
+          "stamp": 51145459,
+          "due": 51145258,
+          "lateness_us": 201
+        },
+        {
+          "value": 285,
+          "stamp": 51245751,
+          "due": 51245258,
+          "lateness_us": 493
+        },
+        {
+          "value": 286,
+          "stamp": 51345469,
+          "due": 51345258,
+          "lateness_us": 211
+        },
+        {
+          "value": 287,
+          "stamp": 51445602,
+          "due": 51445258,
+          "lateness_us": 344
+        },
+        {
+          "value": 288,
+          "stamp": 51545742,
+          "due": 51545258,
+          "lateness_us": 484
+        },
+        {
+          "value": 289,
+          "stamp": 51645888,
+          "due": 51645258,
+          "lateness_us": 630
+        },
+        {
+          "value": 290,
+          "stamp": 51745480,
+          "due": 51745258,
+          "lateness_us": 222
+        },
+        {
+          "value": 291,
+          "stamp": 51845480,
+          "due": 51845258,
+          "lateness_us": 222
+        },
+        {
+          "value": 292,
+          "stamp": 51945561,
+          "due": 51945258,
+          "lateness_us": 303
+        },
+        {
+          "value": 293,
+          "stamp": 52045588,
+          "due": 52045258,
+          "lateness_us": 330
+        },
+        {
+          "value": 294,
+          "stamp": 52145922,
+          "due": 52145258,
+          "lateness_us": 664
+        },
+        {
+          "value": 295,
+          "stamp": 52245714,
+          "due": 52245258,
+          "lateness_us": 456
+        },
+        {
+          "value": 296,
+          "stamp": 52345466,
+          "due": 52345258,
+          "lateness_us": 208
+        },
+        {
+          "value": 297,
+          "stamp": 52445494,
+          "due": 52445258,
+          "lateness_us": 236
+        },
+        {
+          "value": 298,
+          "stamp": 52545470,
+          "due": 52545258,
+          "lateness_us": 212
+        },
+        {
+          "value": 299,
+          "stamp": 52645483,
+          "due": 52645258,
+          "lateness_us": 225
+        },
+        {
+          "value": 300,
+          "stamp": 52745475,
+          "due": 52745258,
+          "lateness_us": 217
+        },
+        {
+          "value": 301,
+          "stamp": 52845589,
+          "due": 52845258,
+          "lateness_us": 331
+        },
+        {
+          "value": 302,
+          "stamp": 52945582,
+          "due": 52945258,
+          "lateness_us": 324
+        },
+        {
+          "value": 303,
+          "stamp": 53045468,
+          "due": 53045258,
+          "lateness_us": 210
+        },
+        {
+          "value": 304,
+          "stamp": 53145475,
+          "due": 53145258,
+          "lateness_us": 217
+        },
+        {
+          "value": 305,
+          "stamp": 53245470,
+          "due": 53245258,
+          "lateness_us": 212
+        },
+        {
+          "value": 306,
+          "stamp": 53345649,
+          "due": 53345258,
+          "lateness_us": 391
+        },
+        {
+          "value": 307,
+          "stamp": 53445470,
+          "due": 53445258,
+          "lateness_us": 212
+        },
+        {
+          "value": 308,
+          "stamp": 53545488,
+          "due": 53545258,
+          "lateness_us": 230
+        },
+        {
+          "value": 309,
+          "stamp": 53645784,
+          "due": 53645258,
+          "lateness_us": 526
+        },
+        {
+          "value": 310,
+          "stamp": 53745589,
+          "due": 53745258,
+          "lateness_us": 331
+        },
+        {
+          "value": 311,
+          "stamp": 53845478,
+          "due": 53845258,
+          "lateness_us": 220
+        },
+        {
+          "value": 312,
+          "stamp": 53945480,
+          "due": 53945258,
+          "lateness_us": 222
+        },
+        {
+          "value": 313,
+          "stamp": 54045862,
+          "due": 54045258,
+          "lateness_us": 604
+        },
+        {
+          "value": 314,
+          "stamp": 54145793,
+          "due": 54145258,
+          "lateness_us": 535
+        },
+        {
+          "value": 315,
+          "stamp": 54245470,
+          "due": 54245258,
+          "lateness_us": 212
+        },
+        {
+          "value": 316,
+          "stamp": 54345934,
+          "due": 54345258,
+          "lateness_us": 676
+        },
+        {
+          "value": 317,
+          "stamp": 54445527,
+          "due": 54445258,
+          "lateness_us": 269
+        },
+        {
+          "value": 318,
+          "stamp": 54545462,
+          "due": 54545258,
+          "lateness_us": 204
+        },
+        {
+          "value": 319,
+          "stamp": 54645506,
+          "due": 54645258,
+          "lateness_us": 248
+        },
+        {
+          "value": 320,
+          "stamp": 54745467,
+          "due": 54745258,
+          "lateness_us": 209
+        },
+        {
+          "value": 321,
+          "stamp": 54846084,
+          "due": 54845258,
+          "lateness_us": 826
+        },
+        {
+          "value": 322,
+          "stamp": 54945516,
+          "due": 54945258,
+          "lateness_us": 258
+        },
+        {
+          "value": 323,
+          "stamp": 55045482,
+          "due": 55045258,
+          "lateness_us": 224
+        },
+        {
+          "value": 324,
+          "stamp": 55145473,
+          "due": 55145258,
+          "lateness_us": 215
+        },
+        {
+          "value": 325,
+          "stamp": 55245474,
+          "due": 55245258,
+          "lateness_us": 216
+        },
+        {
+          "value": 326,
+          "stamp": 55345467,
+          "due": 55345258,
+          "lateness_us": 209
+        },
+        {
+          "value": 327,
+          "stamp": 55445595,
+          "due": 55445258,
+          "lateness_us": 337
+        },
+        {
+          "value": 328,
+          "stamp": 55545465,
+          "due": 55545258,
+          "lateness_us": 207
+        },
+        {
+          "value": 329,
+          "stamp": 55645464,
+          "due": 55645258,
+          "lateness_us": 206
+        },
+        {
+          "value": 330,
+          "stamp": 55745468,
+          "due": 55745258,
+          "lateness_us": 210
+        },
+        {
+          "value": 331,
+          "stamp": 55845671,
+          "due": 55845258,
+          "lateness_us": 413
+        },
+        {
+          "value": 332,
+          "stamp": 55945746,
+          "due": 55945258,
+          "lateness_us": 488
+        },
+        {
+          "value": 333,
+          "stamp": 56045523,
+          "due": 56045258,
+          "lateness_us": 265
+        },
+        {
+          "value": 334,
+          "stamp": 56145479,
+          "due": 56145258,
+          "lateness_us": 221
+        },
+        {
+          "value": 335,
+          "stamp": 56245754,
+          "due": 56245258,
+          "lateness_us": 496
+        },
+        {
+          "value": 336,
+          "stamp": 56345451,
+          "due": 56345258,
+          "lateness_us": 193
+        },
+        {
+          "value": 337,
+          "stamp": 56446014,
+          "due": 56445258,
+          "lateness_us": 756
+        },
+        {
+          "value": 338,
+          "stamp": 56545476,
+          "due": 56545258,
+          "lateness_us": 218
+        },
+        {
+          "value": 339,
+          "stamp": 56645465,
+          "due": 56645258,
+          "lateness_us": 207
+        },
+        {
+          "value": 340,
+          "stamp": 56745605,
+          "due": 56745258,
+          "lateness_us": 347
+        },
+        {
+          "value": 341,
+          "stamp": 56845468,
+          "due": 56845258,
+          "lateness_us": 210
+        },
+        {
+          "value": 342,
+          "stamp": 56945463,
+          "due": 56945258,
+          "lateness_us": 205
+        },
+        {
+          "value": 343,
+          "stamp": 57045492,
+          "due": 57045258,
+          "lateness_us": 234
+        },
+        {
+          "value": 344,
+          "stamp": 57145700,
+          "due": 57145258,
+          "lateness_us": 442
+        },
+        {
+          "value": 345,
+          "stamp": 57245873,
+          "due": 57245258,
+          "lateness_us": 615
+        },
+        {
+          "value": 346,
+          "stamp": 57345629,
+          "due": 57345258,
+          "lateness_us": 371
+        },
+        {
+          "value": 347,
+          "stamp": 57445844,
+          "due": 57445258,
+          "lateness_us": 586
+        },
+        {
+          "value": 348,
+          "stamp": 57545515,
+          "due": 57545258,
+          "lateness_us": 257
+        },
+        {
+          "value": 349,
+          "stamp": 57645755,
+          "due": 57645258,
+          "lateness_us": 497
+        },
+        {
+          "value": 350,
+          "stamp": 57745525,
+          "due": 57745258,
+          "lateness_us": 267
+        },
+        {
+          "value": 351,
+          "stamp": 57845471,
+          "due": 57845258,
+          "lateness_us": 213
+        },
+        {
+          "value": 352,
+          "stamp": 57945480,
+          "due": 57945258,
+          "lateness_us": 222
+        },
+        {
+          "value": 353,
+          "stamp": 58045472,
+          "due": 58045258,
+          "lateness_us": 214
+        },
+        {
+          "value": 354,
+          "stamp": 58145466,
+          "due": 58145258,
+          "lateness_us": 208
+        },
+        {
+          "value": 355,
+          "stamp": 58245468,
+          "due": 58245258,
+          "lateness_us": 210
+        },
+        {
+          "value": 356,
+          "stamp": 58345473,
+          "due": 58345258,
+          "lateness_us": 215
+        },
+        {
+          "value": 357,
+          "stamp": 58445474,
+          "due": 58445258,
+          "lateness_us": 216
+        },
+        {
+          "value": 358,
+          "stamp": 58545418,
+          "due": 58545258,
+          "lateness_us": 160
+        },
+        {
+          "value": 359,
+          "stamp": 58645504,
+          "due": 58645258,
+          "lateness_us": 246
+        },
+        {
+          "value": 360,
+          "stamp": 58745478,
+          "due": 58745258,
+          "lateness_us": 220
+        },
+        {
+          "value": 361,
+          "stamp": 58845458,
+          "due": 58845258,
+          "lateness_us": 200
+        },
+        {
+          "value": 362,
+          "stamp": 58945466,
+          "due": 58945258,
+          "lateness_us": 208
+        },
+        {
+          "value": 363,
+          "stamp": 59045477,
+          "due": 59045258,
+          "lateness_us": 219
+        },
+        {
+          "value": 364,
+          "stamp": 59145897,
+          "due": 59145258,
+          "lateness_us": 639
+        },
+        {
+          "value": 365,
+          "stamp": 59245635,
+          "due": 59245258,
+          "lateness_us": 377
+        },
+        {
+          "value": 366,
+          "stamp": 59345578,
+          "due": 59345258,
+          "lateness_us": 320
+        },
+        {
+          "value": 367,
+          "stamp": 59445938,
+          "due": 59445258,
+          "lateness_us": 680
+        },
+        {
+          "value": 368,
+          "stamp": 59545939,
+          "due": 59545258,
+          "lateness_us": 681
+        },
+        {
+          "value": 369,
+          "stamp": 59645474,
+          "due": 59645258,
+          "lateness_us": 216
+        },
+        {
+          "value": 370,
+          "stamp": 59745480,
+          "due": 59745258,
+          "lateness_us": 222
+        },
+        {
+          "value": 371,
+          "stamp": 59845465,
+          "due": 59845258,
+          "lateness_us": 207
+        },
+        {
+          "value": 372,
+          "stamp": 59945709,
+          "due": 59945258,
+          "lateness_us": 451
+        },
+        {
+          "value": 373,
+          "stamp": 60045461,
+          "due": 60045258,
+          "lateness_us": 203
+        },
+        {
+          "value": 374,
+          "stamp": 60145435,
+          "due": 60145258,
+          "lateness_us": 177
+        },
+        {
+          "value": 375,
+          "stamp": 60245480,
+          "due": 60245258,
+          "lateness_us": 222
+        },
+        {
+          "value": 376,
+          "stamp": 60345519,
+          "due": 60345258,
+          "lateness_us": 261
+        },
+        {
+          "value": 377,
+          "stamp": 60445483,
+          "due": 60445258,
+          "lateness_us": 225
+        },
+        {
+          "value": 378,
+          "stamp": 60545489,
+          "due": 60545258,
+          "lateness_us": 231
+        },
+        {
+          "value": 379,
+          "stamp": 60645724,
+          "due": 60645258,
+          "lateness_us": 466
+        },
+        {
+          "value": 380,
+          "stamp": 60745483,
+          "due": 60745258,
+          "lateness_us": 225
+        },
+        {
+          "value": 381,
+          "stamp": 60845453,
+          "due": 60845258,
+          "lateness_us": 195
+        },
+        {
+          "value": 382,
+          "stamp": 60945518,
+          "due": 60945258,
+          "lateness_us": 260
+        },
+        {
+          "value": 383,
+          "stamp": 61045476,
+          "due": 61045258,
+          "lateness_us": 218
+        },
+        {
+          "value": 384,
+          "stamp": 61145481,
+          "due": 61145258,
+          "lateness_us": 223
+        },
+        {
+          "value": 385,
+          "stamp": 61245457,
+          "due": 61245258,
+          "lateness_us": 199
+        },
+        {
+          "value": 386,
+          "stamp": 61345621,
+          "due": 61345258,
+          "lateness_us": 363
+        },
+        {
+          "value": 387,
+          "stamp": 61445532,
+          "due": 61445258,
+          "lateness_us": 274
+        },
+        {
+          "value": 388,
+          "stamp": 61545450,
+          "due": 61545258,
+          "lateness_us": 192
+        },
+        {
+          "value": 389,
+          "stamp": 61645467,
+          "due": 61645258,
+          "lateness_us": 209
+        },
+        {
+          "value": 390,
+          "stamp": 61745472,
+          "due": 61745258,
+          "lateness_us": 214
+        },
+        {
+          "value": 391,
+          "stamp": 61845721,
+          "due": 61845258,
+          "lateness_us": 463
+        },
+        {
+          "value": 392,
+          "stamp": 61945833,
+          "due": 61945258,
+          "lateness_us": 575
+        },
+        {
+          "value": 393,
+          "stamp": 62045801,
+          "due": 62045258,
+          "lateness_us": 543
+        },
+        {
+          "value": 394,
+          "stamp": 62145493,
+          "due": 62145258,
+          "lateness_us": 235
+        },
+        {
+          "value": 395,
+          "stamp": 62246253,
+          "due": 62245258,
+          "lateness_us": 995
+        },
+        {
+          "value": 396,
+          "stamp": 62346189,
+          "due": 62345258,
+          "lateness_us": 931
+        },
+        {
+          "value": 397,
+          "stamp": 62445454,
+          "due": 62445258,
+          "lateness_us": 196
+        },
+        {
+          "value": 398,
+          "stamp": 62545470,
+          "due": 62545258,
+          "lateness_us": 212
+        },
+        {
+          "value": 399,
+          "stamp": 62645466,
+          "due": 62645258,
+          "lateness_us": 208
+        },
+        {
+          "value": 400,
+          "stamp": 62745474,
+          "due": 62745258,
+          "lateness_us": 216
+        },
+        {
+          "value": 401,
+          "stamp": 62845628,
+          "due": 62845258,
+          "lateness_us": 370
+        },
+        {
+          "value": 402,
+          "stamp": 62945717,
+          "due": 62945258,
+          "lateness_us": 459
+        },
+        {
+          "value": 403,
+          "stamp": 63045826,
+          "due": 63045258,
+          "lateness_us": 568
+        },
+        {
+          "value": 404,
+          "stamp": 63145900,
+          "due": 63145258,
+          "lateness_us": 642
+        },
+        {
+          "value": 405,
+          "stamp": 63245474,
+          "due": 63245258,
+          "lateness_us": 216
+        },
+        {
+          "value": 406,
+          "stamp": 63345479,
+          "due": 63345258,
+          "lateness_us": 221
+        },
+        {
+          "value": 407,
+          "stamp": 63445487,
+          "due": 63445258,
+          "lateness_us": 229
+        },
+        {
+          "value": 408,
+          "stamp": 63545596,
+          "due": 63545258,
+          "lateness_us": 338
+        },
+        {
+          "value": 409,
+          "stamp": 63645648,
+          "due": 63645258,
+          "lateness_us": 390
+        },
+        {
+          "value": 410,
+          "stamp": 63745482,
+          "due": 63745258,
+          "lateness_us": 224
+        },
+        {
+          "value": 411,
+          "stamp": 63845476,
+          "due": 63845258,
+          "lateness_us": 218
+        },
+        {
+          "value": 412,
+          "stamp": 63945463,
+          "due": 63945258,
+          "lateness_us": 205
+        },
+        {
+          "value": 413,
+          "stamp": 64045490,
+          "due": 64045258,
+          "lateness_us": 232
+        },
+        {
+          "value": 414,
+          "stamp": 64145508,
+          "due": 64145258,
+          "lateness_us": 250
+        },
+        {
+          "value": 415,
+          "stamp": 64245794,
+          "due": 64245258,
+          "lateness_us": 536
+        },
+        {
+          "value": 416,
+          "stamp": 64345448,
+          "due": 64345258,
+          "lateness_us": 190
+        },
+        {
+          "value": 417,
+          "stamp": 64445565,
+          "due": 64445258,
+          "lateness_us": 307
+        },
+        {
+          "value": 418,
+          "stamp": 64545486,
+          "due": 64545258,
+          "lateness_us": 228
+        },
+        {
+          "value": 419,
+          "stamp": 64645485,
+          "due": 64645258,
+          "lateness_us": 227
+        },
+        {
+          "value": 420,
+          "stamp": 64745486,
+          "due": 64745258,
+          "lateness_us": 228
+        },
+        {
+          "value": 421,
+          "stamp": 64845474,
+          "due": 64845258,
+          "lateness_us": 216
+        },
+        {
+          "value": 422,
+          "stamp": 64945468,
+          "due": 64945258,
+          "lateness_us": 210
+        },
+        {
+          "value": 423,
+          "stamp": 65045455,
+          "due": 65045258,
+          "lateness_us": 197
+        },
+        {
+          "value": 424,
+          "stamp": 65145569,
+          "due": 65145258,
+          "lateness_us": 311
+        },
+        {
+          "value": 425,
+          "stamp": 65245468,
+          "due": 65245258,
+          "lateness_us": 210
+        },
+        {
+          "value": 426,
+          "stamp": 65345685,
+          "due": 65345258,
+          "lateness_us": 427
+        },
+        {
+          "value": 427,
+          "stamp": 65445462,
+          "due": 65445258,
+          "lateness_us": 204
+        },
+        {
+          "value": 428,
+          "stamp": 65545459,
+          "due": 65545258,
+          "lateness_us": 201
+        },
+        {
+          "value": 429,
+          "stamp": 65645472,
+          "due": 65645258,
+          "lateness_us": 214
+        },
+        {
+          "value": 430,
+          "stamp": 65745475,
+          "due": 65745258,
+          "lateness_us": 217
+        },
+        {
+          "value": 431,
+          "stamp": 65845515,
+          "due": 65845258,
+          "lateness_us": 257
+        },
+        {
+          "value": 432,
+          "stamp": 65945528,
+          "due": 65945258,
+          "lateness_us": 270
+        },
+        {
+          "value": 433,
+          "stamp": 66045468,
+          "due": 66045258,
+          "lateness_us": 210
+        },
+        {
+          "value": 434,
+          "stamp": 66145460,
+          "due": 66145258,
+          "lateness_us": 202
+        },
+        {
+          "value": 435,
+          "stamp": 66245454,
+          "due": 66245258,
+          "lateness_us": 196
+        },
+        {
+          "value": 436,
+          "stamp": 66345469,
+          "due": 66345258,
+          "lateness_us": 211
+        },
+        {
+          "value": 437,
+          "stamp": 66445466,
+          "due": 66445258,
+          "lateness_us": 208
+        },
+        {
+          "value": 438,
+          "stamp": 66545458,
+          "due": 66545258,
+          "lateness_us": 200
+        },
+        {
+          "value": 439,
+          "stamp": 66645474,
+          "due": 66645258,
+          "lateness_us": 216
+        },
+        {
+          "value": 440,
+          "stamp": 66745467,
+          "due": 66745258,
+          "lateness_us": 209
+        },
+        {
+          "value": 441,
+          "stamp": 66845467,
+          "due": 66845258,
+          "lateness_us": 209
+        },
+        {
+          "value": 442,
+          "stamp": 66945732,
+          "due": 66945258,
+          "lateness_us": 474
+        },
+        {
+          "value": 443,
+          "stamp": 67045654,
+          "due": 67045258,
+          "lateness_us": 396
+        },
+        {
+          "value": 444,
+          "stamp": 67145800,
+          "due": 67145258,
+          "lateness_us": 542
+        },
+        {
+          "value": 445,
+          "stamp": 67245476,
+          "due": 67245258,
+          "lateness_us": 218
+        },
+        {
+          "value": 446,
+          "stamp": 67345764,
+          "due": 67345258,
+          "lateness_us": 506
+        },
+        {
+          "value": 447,
+          "stamp": 67445678,
+          "due": 67445258,
+          "lateness_us": 420
+        },
+        {
+          "value": 448,
+          "stamp": 67545491,
+          "due": 67545258,
+          "lateness_us": 233
+        },
+        {
+          "value": 449,
+          "stamp": 67645479,
+          "due": 67645258,
+          "lateness_us": 221
+        },
+        {
+          "value": 450,
+          "stamp": 67745467,
+          "due": 67745258,
+          "lateness_us": 209
+        },
+        {
+          "value": 451,
+          "stamp": 67845466,
+          "due": 67845258,
+          "lateness_us": 208
+        },
+        {
+          "value": 452,
+          "stamp": 67945614,
+          "due": 67945258,
+          "lateness_us": 356
+        },
+        {
+          "value": 453,
+          "stamp": 68045482,
+          "due": 68045258,
+          "lateness_us": 224
+        },
+        {
+          "value": 454,
+          "stamp": 68145693,
+          "due": 68145258,
+          "lateness_us": 435
+        },
+        {
+          "value": 455,
+          "stamp": 68245488,
+          "due": 68245258,
+          "lateness_us": 230
+        },
+        {
+          "value": 456,
+          "stamp": 68345603,
+          "due": 68345258,
+          "lateness_us": 345
+        },
+        {
+          "value": 457,
+          "stamp": 68445878,
+          "due": 68445258,
+          "lateness_us": 620
+        },
+        {
+          "value": 458,
+          "stamp": 68545591,
+          "due": 68545258,
+          "lateness_us": 333
+        },
+        {
+          "value": 459,
+          "stamp": 68646121,
+          "due": 68645258,
+          "lateness_us": 863
+        },
+        {
+          "value": 460,
+          "stamp": 68746237,
+          "due": 68745258,
+          "lateness_us": 979
+        },
+        {
+          "value": 461,
+          "stamp": 68845467,
+          "due": 68845258,
+          "lateness_us": 209
+        },
+        {
+          "value": 462,
+          "stamp": 68945470,
+          "due": 68945258,
+          "lateness_us": 212
+        },
+        {
+          "value": 463,
+          "stamp": 69045471,
+          "due": 69045258,
+          "lateness_us": 213
+        },
+        {
+          "value": 464,
+          "stamp": 69145716,
+          "due": 69145258,
+          "lateness_us": 458
+        },
+        {
+          "value": 465,
+          "stamp": 69246088,
+          "due": 69245258,
+          "lateness_us": 830
+        },
+        {
+          "value": 466,
+          "stamp": 69345697,
+          "due": 69345258,
+          "lateness_us": 439
+        },
+        {
+          "value": 467,
+          "stamp": 69445711,
+          "due": 69445258,
+          "lateness_us": 453
+        },
+        {
+          "value": 468,
+          "stamp": 69545739,
+          "due": 69545258,
+          "lateness_us": 481
+        },
+        {
+          "value": 469,
+          "stamp": 69645728,
+          "due": 69645258,
+          "lateness_us": 470
+        },
+        {
+          "value": 470,
+          "stamp": 69745768,
+          "due": 69745258,
+          "lateness_us": 510
+        },
+        {
+          "value": 471,
+          "stamp": 69845490,
+          "due": 69845258,
+          "lateness_us": 232
+        },
+        {
+          "value": 472,
+          "stamp": 69945480,
+          "due": 69945258,
+          "lateness_us": 222
+        },
+        {
+          "value": 473,
+          "stamp": 70045470,
+          "due": 70045258,
+          "lateness_us": 212
+        },
+        {
+          "value": 474,
+          "stamp": 70145474,
+          "due": 70145258,
+          "lateness_us": 216
+        },
+        {
+          "value": 475,
+          "stamp": 70245520,
+          "due": 70245258,
+          "lateness_us": 262
+        },
+        {
+          "value": 476,
+          "stamp": 70345472,
+          "due": 70345258,
+          "lateness_us": 214
+        },
+        {
+          "value": 477,
+          "stamp": 70445492,
+          "due": 70445258,
+          "lateness_us": 234
+        },
+        {
+          "value": 478,
+          "stamp": 70545484,
+          "due": 70545258,
+          "lateness_us": 226
+        },
+        {
+          "value": 479,
+          "stamp": 70645483,
+          "due": 70645258,
+          "lateness_us": 225
+        },
+        {
+          "value": 480,
+          "stamp": 70745440,
+          "due": 70745258,
+          "lateness_us": 182
+        },
+        {
+          "value": 481,
+          "stamp": 70845481,
+          "due": 70845258,
+          "lateness_us": 223
+        },
+        {
+          "value": 482,
+          "stamp": 70945473,
+          "due": 70945258,
+          "lateness_us": 215
+        },
+        {
+          "value": 483,
+          "stamp": 71045499,
+          "due": 71045258,
+          "lateness_us": 241
+        },
+        {
+          "value": 484,
+          "stamp": 71145469,
+          "due": 71145258,
+          "lateness_us": 211
+        },
+        {
+          "value": 485,
+          "stamp": 71245542,
+          "due": 71245258,
+          "lateness_us": 284
+        },
+        {
+          "value": 486,
+          "stamp": 71345804,
+          "due": 71345258,
+          "lateness_us": 546
+        },
+        {
+          "value": 487,
+          "stamp": 71445449,
+          "due": 71445258,
+          "lateness_us": 191
+        },
+        {
+          "value": 488,
+          "stamp": 71545512,
+          "due": 71545258,
+          "lateness_us": 254
+        },
+        {
+          "value": 489,
+          "stamp": 71645809,
+          "due": 71645258,
+          "lateness_us": 551
+        },
+        {
+          "value": 490,
+          "stamp": 71746057,
+          "due": 71745258,
+          "lateness_us": 799
+        },
+        {
+          "value": 491,
+          "stamp": 71846025,
+          "due": 71845258,
+          "lateness_us": 767
+        },
+        {
+          "value": 492,
+          "stamp": 71945506,
+          "due": 71945258,
+          "lateness_us": 248
+        },
+        {
+          "value": 493,
+          "stamp": 72046270,
+          "due": 72045258,
+          "lateness_us": 1012
+        },
+        {
+          "value": 494,
+          "stamp": 72145495,
+          "due": 72145258,
+          "lateness_us": 237
+        },
+        {
+          "value": 495,
+          "stamp": 72245768,
+          "due": 72245258,
+          "lateness_us": 510
+        },
+        {
+          "value": 496,
+          "stamp": 72345640,
+          "due": 72345258,
+          "lateness_us": 382
+        },
+        {
+          "value": 497,
+          "stamp": 72445462,
+          "due": 72445258,
+          "lateness_us": 204
+        },
+        {
+          "value": 498,
+          "stamp": 72545707,
+          "due": 72545258,
+          "lateness_us": 449
+        },
+        {
+          "value": 499,
+          "stamp": 72645476,
+          "due": 72645258,
+          "lateness_us": 218
+        },
+        {
+          "value": 500,
+          "stamp": 72745463,
+          "due": 72745258,
+          "lateness_us": 205
+        },
+        {
+          "value": 501,
+          "stamp": 72845706,
+          "due": 72845258,
+          "lateness_us": 448
+        },
+        {
+          "value": 502,
+          "stamp": 72945494,
+          "due": 72945258,
+          "lateness_us": 236
+        },
+        {
+          "value": 503,
+          "stamp": 73045493,
+          "due": 73045258,
+          "lateness_us": 235
+        },
+        {
+          "value": 504,
+          "stamp": 73145861,
+          "due": 73145258,
+          "lateness_us": 603
+        },
+        {
+          "value": 505,
+          "stamp": 73245531,
+          "due": 73245258,
+          "lateness_us": 273
+        },
+        {
+          "value": 506,
+          "stamp": 73345510,
+          "due": 73345258,
+          "lateness_us": 252
+        },
+        {
+          "value": 507,
+          "stamp": 73445575,
+          "due": 73445258,
+          "lateness_us": 317
+        },
+        {
+          "value": 508,
+          "stamp": 73545476,
+          "due": 73545258,
+          "lateness_us": 218
+        },
+        {
+          "value": 509,
+          "stamp": 73645415,
+          "due": 73645258,
+          "lateness_us": 157
+        },
+        {
+          "value": 510,
+          "stamp": 73745505,
+          "due": 73745258,
+          "lateness_us": 247
+        },
+        {
+          "value": 511,
+          "stamp": 73845468,
+          "due": 73845258,
+          "lateness_us": 210
+        },
+        {
+          "value": 512,
+          "stamp": 73945821,
+          "due": 73945258,
+          "lateness_us": 563
+        },
+        {
+          "value": 513,
+          "stamp": 74045474,
+          "due": 74045258,
+          "lateness_us": 216
+        },
+        {
+          "value": 514,
+          "stamp": 74145473,
+          "due": 74145258,
+          "lateness_us": 215
+        },
+        {
+          "value": 515,
+          "stamp": 74245962,
+          "due": 74245258,
+          "lateness_us": 704
+        },
+        {
+          "value": 516,
+          "stamp": 74345483,
+          "due": 74345258,
+          "lateness_us": 225
+        },
+        {
+          "value": 517,
+          "stamp": 74445520,
+          "due": 74445258,
+          "lateness_us": 262
+        },
+        {
+          "value": 518,
+          "stamp": 74545474,
+          "due": 74545258,
+          "lateness_us": 216
+        },
+        {
+          "value": 519,
+          "stamp": 74645818,
+          "due": 74645258,
+          "lateness_us": 560
+        },
+        {
+          "value": 520,
+          "stamp": 74745485,
+          "due": 74745258,
+          "lateness_us": 227
+        },
+        {
+          "value": 521,
+          "stamp": 74845475,
+          "due": 74845258,
+          "lateness_us": 217
+        },
+        {
+          "value": 522,
+          "stamp": 74945469,
+          "due": 74945258,
+          "lateness_us": 211
+        },
+        {
+          "value": 523,
+          "stamp": 75045479,
+          "due": 75045258,
+          "lateness_us": 221
+        },
+        {
+          "value": 524,
+          "stamp": 75145606,
+          "due": 75145258,
+          "lateness_us": 348
+        },
+        {
+          "value": 525,
+          "stamp": 75245457,
+          "due": 75245258,
+          "lateness_us": 199
+        },
+        {
+          "value": 526,
+          "stamp": 75345472,
+          "due": 75345258,
+          "lateness_us": 214
+        },
+        {
+          "value": 527,
+          "stamp": 75445451,
+          "due": 75445258,
+          "lateness_us": 193
+        },
+        {
+          "value": 528,
+          "stamp": 75545889,
+          "due": 75545258,
+          "lateness_us": 631
+        },
+        {
+          "value": 529,
+          "stamp": 75645486,
+          "due": 75645258,
+          "lateness_us": 228
+        },
+        {
+          "value": 530,
+          "stamp": 75745551,
+          "due": 75745258,
+          "lateness_us": 293
+        },
+        {
+          "value": 531,
+          "stamp": 75845523,
+          "due": 75845258,
+          "lateness_us": 265
+        },
+        {
+          "value": 532,
+          "stamp": 75945478,
+          "due": 75945258,
+          "lateness_us": 220
+        },
+        {
+          "value": 533,
+          "stamp": 76045572,
+          "due": 76045258,
+          "lateness_us": 314
+        },
+        {
+          "value": 534,
+          "stamp": 76145724,
+          "due": 76145258,
+          "lateness_us": 466
+        },
+        {
+          "value": 535,
+          "stamp": 76245526,
+          "due": 76245258,
+          "lateness_us": 268
+        },
+        {
+          "value": 536,
+          "stamp": 76345470,
+          "due": 76345258,
+          "lateness_us": 212
+        },
+        {
+          "value": 537,
+          "stamp": 76445472,
+          "due": 76445258,
+          "lateness_us": 214
+        },
+        {
+          "value": 538,
+          "stamp": 76545534,
+          "due": 76545258,
+          "lateness_us": 276
+        },
+        {
+          "value": 539,
+          "stamp": 76645536,
+          "due": 76645258,
+          "lateness_us": 278
+        },
+        {
+          "value": 540,
+          "stamp": 76745466,
+          "due": 76745258,
+          "lateness_us": 208
+        },
+        {
+          "value": 541,
+          "stamp": 76845465,
+          "due": 76845258,
+          "lateness_us": 207
+        },
+        {
+          "value": 542,
+          "stamp": 76945519,
+          "due": 76945258,
+          "lateness_us": 261
+        },
+        {
+          "value": 543,
+          "stamp": 77045481,
+          "due": 77045258,
+          "lateness_us": 223
+        },
+        {
+          "value": 544,
+          "stamp": 77145457,
+          "due": 77145258,
+          "lateness_us": 199
+        },
+        {
+          "value": 545,
+          "stamp": 77245468,
+          "due": 77245258,
+          "lateness_us": 210
+        },
+        {
+          "value": 546,
+          "stamp": 77345478,
+          "due": 77345258,
+          "lateness_us": 220
+        },
+        {
+          "value": 547,
+          "stamp": 77445471,
+          "due": 77445258,
+          "lateness_us": 213
+        },
+        {
+          "value": 548,
+          "stamp": 77545470,
+          "due": 77545258,
+          "lateness_us": 212
+        },
+        {
+          "value": 549,
+          "stamp": 77645782,
+          "due": 77645258,
+          "lateness_us": 524
+        },
+        {
+          "value": 550,
+          "stamp": 77745549,
+          "due": 77745258,
+          "lateness_us": 291
+        },
+        {
+          "value": 551,
+          "stamp": 77845809,
+          "due": 77845258,
+          "lateness_us": 551
+        },
+        {
+          "value": 552,
+          "stamp": 77945510,
+          "due": 77945258,
+          "lateness_us": 252
+        },
+        {
+          "value": 553,
+          "stamp": 78045651,
+          "due": 78045258,
+          "lateness_us": 393
+        },
+        {
+          "value": 554,
+          "stamp": 78145754,
+          "due": 78145258,
+          "lateness_us": 496
+        },
+        {
+          "value": 555,
+          "stamp": 78245468,
+          "due": 78245258,
+          "lateness_us": 210
+        },
+        {
+          "value": 556,
+          "stamp": 78345562,
+          "due": 78345258,
+          "lateness_us": 304
+        },
+        {
+          "value": 557,
+          "stamp": 78445866,
+          "due": 78445258,
+          "lateness_us": 608
+        },
+        {
+          "value": 558,
+          "stamp": 78545517,
+          "due": 78545258,
+          "lateness_us": 259
+        },
+        {
+          "value": 559,
+          "stamp": 78645473,
+          "due": 78645258,
+          "lateness_us": 215
+        },
+        {
+          "value": 560,
+          "stamp": 78745727,
+          "due": 78745258,
+          "lateness_us": 469
+        },
+        {
+          "value": 561,
+          "stamp": 78845480,
+          "due": 78845258,
+          "lateness_us": 222
+        },
+        {
+          "value": 562,
+          "stamp": 78945502,
+          "due": 78945258,
+          "lateness_us": 244
+        },
+        {
+          "value": 563,
+          "stamp": 79045927,
+          "due": 79045258,
+          "lateness_us": 669
+        },
+        {
+          "value": 564,
+          "stamp": 79146185,
+          "due": 79145258,
+          "lateness_us": 927
+        },
+        {
+          "value": 565,
+          "stamp": 79245463,
+          "due": 79245258,
+          "lateness_us": 205
+        },
+        {
+          "value": 566,
+          "stamp": 79345484,
+          "due": 79345258,
+          "lateness_us": 226
+        },
+        {
+          "value": 567,
+          "stamp": 79445619,
+          "due": 79445258,
+          "lateness_us": 361
+        },
+        {
+          "value": 568,
+          "stamp": 79545486,
+          "due": 79545258,
+          "lateness_us": 228
+        },
+        {
+          "value": 569,
+          "stamp": 79645484,
+          "due": 79645258,
+          "lateness_us": 226
+        },
+        {
+          "value": 570,
+          "stamp": 79745793,
+          "due": 79745258,
+          "lateness_us": 535
+        },
+        {
+          "value": 571,
+          "stamp": 79845477,
+          "due": 79845258,
+          "lateness_us": 219
+        },
+        {
+          "value": 572,
+          "stamp": 79945463,
+          "due": 79945258,
+          "lateness_us": 205
+        },
+        {
+          "value": 573,
+          "stamp": 80045647,
+          "due": 80045258,
+          "lateness_us": 389
+        },
+        {
+          "value": 574,
+          "stamp": 80145478,
+          "due": 80145258,
+          "lateness_us": 220
+        },
+        {
+          "value": 575,
+          "stamp": 80245592,
+          "due": 80245258,
+          "lateness_us": 334
+        },
+        {
+          "value": 576,
+          "stamp": 80345470,
+          "due": 80345258,
+          "lateness_us": 212
+        },
+        {
+          "value": 577,
+          "stamp": 80445636,
+          "due": 80445258,
+          "lateness_us": 378
+        },
+        {
+          "value": 578,
+          "stamp": 80546411,
+          "due": 80545258,
+          "lateness_us": 1153
+        },
+        {
+          "value": 579,
+          "stamp": 80645666,
+          "due": 80645258,
+          "lateness_us": 408
+        },
+        {
+          "value": 580,
+          "stamp": 80745458,
+          "due": 80745258,
+          "lateness_us": 200
+        },
+        {
+          "value": 581,
+          "stamp": 80845868,
+          "due": 80845258,
+          "lateness_us": 610
+        },
+        {
+          "value": 582,
+          "stamp": 80945492,
+          "due": 80945258,
+          "lateness_us": 234
+        },
+        {
+          "value": 583,
+          "stamp": 81046062,
+          "due": 81045258,
+          "lateness_us": 804
+        },
+        {
+          "value": 584,
+          "stamp": 81145688,
+          "due": 81145258,
+          "lateness_us": 430
+        },
+        {
+          "value": 585,
+          "stamp": 81246192,
+          "due": 81245258,
+          "lateness_us": 934
+        },
+        {
+          "value": 586,
+          "stamp": 81345472,
+          "due": 81345258,
+          "lateness_us": 214
+        },
+        {
+          "value": 587,
+          "stamp": 81445472,
+          "due": 81445258,
+          "lateness_us": 214
+        },
+        {
+          "value": 588,
+          "stamp": 81545851,
+          "due": 81545258,
+          "lateness_us": 593
+        },
+        {
+          "value": 589,
+          "stamp": 81645470,
+          "due": 81645258,
+          "lateness_us": 212
+        },
+        {
+          "value": 590,
+          "stamp": 81745942,
+          "due": 81745258,
+          "lateness_us": 684
+        },
+        {
+          "value": 591,
+          "stamp": 81846067,
+          "due": 81845258,
+          "lateness_us": 809
+        },
+        {
+          "value": 592,
+          "stamp": 81945465,
+          "due": 81945258,
+          "lateness_us": 207
+        },
+        {
+          "value": 593,
+          "stamp": 82045754,
+          "due": 82045258,
+          "lateness_us": 496
+        },
+        {
+          "value": 594,
+          "stamp": 82145435,
+          "due": 82145258,
+          "lateness_us": 177
+        },
+        {
+          "value": 595,
+          "stamp": 82245475,
+          "due": 82245258,
+          "lateness_us": 217
+        },
+        {
+          "value": 596,
+          "stamp": 82345870,
+          "due": 82345258,
+          "lateness_us": 612
+        },
+        {
+          "value": 597,
+          "stamp": 82445847,
+          "due": 82445258,
+          "lateness_us": 589
+        },
+        {
+          "value": 598,
+          "stamp": 82545662,
+          "due": 82545258,
+          "lateness_us": 404
+        },
+        {
+          "value": 599,
+          "stamp": 82646013,
+          "due": 82645258,
+          "lateness_us": 755
+        },
+        {
+          "value": 600,
+          "stamp": 82746005,
+          "due": 82745258,
+          "lateness_us": 747
+        },
+        {
+          "value": 601,
+          "stamp": 82845474,
+          "due": 82845258,
+          "lateness_us": 216
+        },
+        {
+          "value": 602,
+          "stamp": 82945475,
+          "due": 82945258,
+          "lateness_us": 217
+        },
+        {
+          "value": 603,
+          "stamp": 83045488,
+          "due": 83045258,
+          "lateness_us": 230
+        },
+        {
+          "value": 604,
+          "stamp": 83145523,
+          "due": 83145258,
+          "lateness_us": 265
+        },
+        {
+          "value": 605,
+          "stamp": 83245579,
+          "due": 83245258,
+          "lateness_us": 321
+        },
+        {
+          "value": 606,
+          "stamp": 83345462,
+          "due": 83345258,
+          "lateness_us": 204
+        },
+        {
+          "value": 607,
+          "stamp": 83445476,
+          "due": 83445258,
+          "lateness_us": 218
+        },
+        {
+          "value": 608,
+          "stamp": 83545478,
+          "due": 83545258,
+          "lateness_us": 220
+        },
+        {
+          "value": 609,
+          "stamp": 83645886,
+          "due": 83645258,
+          "lateness_us": 628
+        },
+        {
+          "value": 610,
+          "stamp": 83745651,
+          "due": 83745258,
+          "lateness_us": 393
+        },
+        {
+          "value": 611,
+          "stamp": 83845477,
+          "due": 83845258,
+          "lateness_us": 219
+        },
+        {
+          "value": 612,
+          "stamp": 83945784,
+          "due": 83945258,
+          "lateness_us": 526
+        },
+        {
+          "value": 613,
+          "stamp": 84046166,
+          "due": 84045258,
+          "lateness_us": 908
+        },
+        {
+          "value": 614,
+          "stamp": 84145719,
+          "due": 84145258,
+          "lateness_us": 461
+        },
+        {
+          "value": 615,
+          "stamp": 84245655,
+          "due": 84245258,
+          "lateness_us": 397
+        },
+        {
+          "value": 616,
+          "stamp": 84345588,
+          "due": 84345258,
+          "lateness_us": 330
+        },
+        {
+          "value": 617,
+          "stamp": 84445491,
+          "due": 84445258,
+          "lateness_us": 233
+        },
+        {
+          "value": 618,
+          "stamp": 84545516,
+          "due": 84545258,
+          "lateness_us": 258
+        },
+        {
+          "value": 619,
+          "stamp": 84645464,
+          "due": 84645258,
+          "lateness_us": 206
+        },
+        {
+          "value": 620,
+          "stamp": 84745845,
+          "due": 84745258,
+          "lateness_us": 587
+        },
+        {
+          "value": 621,
+          "stamp": 84845459,
+          "due": 84845258,
+          "lateness_us": 201
+        },
+        {
+          "value": 622,
+          "stamp": 84945473,
+          "due": 84945258,
+          "lateness_us": 215
+        },
+        {
+          "value": 623,
+          "stamp": 85045518,
+          "due": 85045258,
+          "lateness_us": 260
+        },
+        {
+          "value": 624,
+          "stamp": 85145646,
+          "due": 85145258,
+          "lateness_us": 388
+        },
+        {
+          "value": 625,
+          "stamp": 85245609,
+          "due": 85245258,
+          "lateness_us": 351
+        },
+        {
+          "value": 626,
+          "stamp": 85345478,
+          "due": 85345258,
+          "lateness_us": 220
+        },
+        {
+          "value": 627,
+          "stamp": 85445473,
+          "due": 85445258,
+          "lateness_us": 215
+        },
+        {
+          "value": 628,
+          "stamp": 85545471,
+          "due": 85545258,
+          "lateness_us": 213
+        },
+        {
+          "value": 629,
+          "stamp": 85645481,
+          "due": 85645258,
+          "lateness_us": 223
+        },
+        {
+          "value": 630,
+          "stamp": 85745657,
+          "due": 85745258,
+          "lateness_us": 399
+        },
+        {
+          "value": 631,
+          "stamp": 85845575,
+          "due": 85845258,
+          "lateness_us": 317
+        },
+        {
+          "value": 632,
+          "stamp": 85945979,
+          "due": 85945258,
+          "lateness_us": 721
+        },
+        {
+          "value": 633,
+          "stamp": 86045492,
+          "due": 86045258,
+          "lateness_us": 234
+        },
+        {
+          "value": 634,
+          "stamp": 86145982,
+          "due": 86145258,
+          "lateness_us": 724
+        },
+        {
+          "value": 635,
+          "stamp": 86245473,
+          "due": 86245258,
+          "lateness_us": 215
+        },
+        {
+          "value": 636,
+          "stamp": 86345998,
+          "due": 86345258,
+          "lateness_us": 740
+        },
+        {
+          "value": 637,
+          "stamp": 86445471,
+          "due": 86445258,
+          "lateness_us": 213
+        },
+        {
+          "value": 638,
+          "stamp": 86545467,
+          "due": 86545258,
+          "lateness_us": 209
+        },
+        {
+          "value": 639,
+          "stamp": 86645469,
+          "due": 86645258,
+          "lateness_us": 211
+        },
+        {
+          "value": 640,
+          "stamp": 86745699,
+          "due": 86745258,
+          "lateness_us": 441
+        },
+        {
+          "value": 641,
+          "stamp": 86845473,
+          "due": 86845258,
+          "lateness_us": 215
+        },
+        {
+          "value": 642,
+          "stamp": 86945846,
+          "due": 86945258,
+          "lateness_us": 588
+        },
+        {
+          "value": 643,
+          "stamp": 87045501,
+          "due": 87045258,
+          "lateness_us": 243
+        },
+        {
+          "value": 644,
+          "stamp": 87145486,
+          "due": 87145258,
+          "lateness_us": 228
+        },
+        {
+          "value": 645,
+          "stamp": 87245470,
+          "due": 87245258,
+          "lateness_us": 212
+        },
+        {
+          "value": 646,
+          "stamp": 87345467,
+          "due": 87345258,
+          "lateness_us": 209
+        },
+        {
+          "value": 647,
+          "stamp": 87445492,
+          "due": 87445258,
+          "lateness_us": 234
+        },
+        {
+          "value": 648,
+          "stamp": 87545475,
+          "due": 87545258,
+          "lateness_us": 217
+        },
+        {
+          "value": 649,
+          "stamp": 87645676,
+          "due": 87645258,
+          "lateness_us": 418
+        },
+        {
+          "value": 650,
+          "stamp": 87745468,
+          "due": 87745258,
+          "lateness_us": 210
+        },
+        {
+          "value": 651,
+          "stamp": 87845734,
+          "due": 87845258,
+          "lateness_us": 476
+        },
+        {
+          "value": 652,
+          "stamp": 87945440,
+          "due": 87945258,
+          "lateness_us": 182
+        },
+        {
+          "value": 653,
+          "stamp": 88045479,
+          "due": 88045258,
+          "lateness_us": 221
+        },
+        {
+          "value": 654,
+          "stamp": 88145478,
+          "due": 88145258,
+          "lateness_us": 220
+        },
+        {
+          "value": 655,
+          "stamp": 88245537,
+          "due": 88245258,
+          "lateness_us": 279
+        },
+        {
+          "value": 656,
+          "stamp": 88345827,
+          "due": 88345258,
+          "lateness_us": 569
+        },
+        {
+          "value": 657,
+          "stamp": 88445836,
+          "due": 88445258,
+          "lateness_us": 578
+        },
+        {
+          "value": 658,
+          "stamp": 88546098,
+          "due": 88545258,
+          "lateness_us": 840
+        },
+        {
+          "value": 659,
+          "stamp": 88646028,
+          "due": 88645258,
+          "lateness_us": 770
+        },
+        {
+          "value": 660,
+          "stamp": 88745478,
+          "due": 88745258,
+          "lateness_us": 220
+        },
+        {
+          "value": 661,
+          "stamp": 88845809,
+          "due": 88845258,
+          "lateness_us": 551
+        },
+        {
+          "value": 662,
+          "stamp": 88945474,
+          "due": 88945258,
+          "lateness_us": 216
+        },
+        {
+          "value": 663,
+          "stamp": 89045472,
+          "due": 89045258,
+          "lateness_us": 214
+        },
+        {
+          "value": 664,
+          "stamp": 89145505,
+          "due": 89145258,
+          "lateness_us": 247
+        },
+        {
+          "value": 665,
+          "stamp": 89245827,
+          "due": 89245258,
+          "lateness_us": 569
+        },
+        {
+          "value": 666,
+          "stamp": 89345602,
+          "due": 89345258,
+          "lateness_us": 344
+        },
+        {
+          "value": 667,
+          "stamp": 89446260,
+          "due": 89445258,
+          "lateness_us": 1002
+        },
+        {
+          "value": 668,
+          "stamp": 89545563,
+          "due": 89545258,
+          "lateness_us": 305
+        },
+        {
+          "value": 669,
+          "stamp": 89645469,
+          "due": 89645258,
+          "lateness_us": 211
+        },
+        {
+          "value": 670,
+          "stamp": 89745466,
+          "due": 89745258,
+          "lateness_us": 208
+        },
+        {
+          "value": 671,
+          "stamp": 89845475,
+          "due": 89845258,
+          "lateness_us": 217
+        },
+        {
+          "value": 672,
+          "stamp": 89945725,
+          "due": 89945258,
+          "lateness_us": 467
+        },
+        {
+          "value": 673,
+          "stamp": 90045455,
+          "due": 90045258,
+          "lateness_us": 197
+        },
+        {
+          "value": 674,
+          "stamp": 90146022,
+          "due": 90145258,
+          "lateness_us": 764
+        },
+        {
+          "value": 675,
+          "stamp": 90245582,
+          "due": 90245258,
+          "lateness_us": 324
+        },
+        {
+          "value": 676,
+          "stamp": 90345489,
+          "due": 90345258,
+          "lateness_us": 231
+        },
+        {
+          "value": 677,
+          "stamp": 90445503,
+          "due": 90445258,
+          "lateness_us": 245
+        },
+        {
+          "value": 678,
+          "stamp": 90545485,
+          "due": 90545258,
+          "lateness_us": 227
+        },
+        {
+          "value": 679,
+          "stamp": 90645795,
+          "due": 90645258,
+          "lateness_us": 537
+        },
+        {
+          "value": 680,
+          "stamp": 90745812,
+          "due": 90745258,
+          "lateness_us": 554
+        },
+        {
+          "value": 681,
+          "stamp": 90845469,
+          "due": 90845258,
+          "lateness_us": 211
+        },
+        {
+          "value": 682,
+          "stamp": 90945469,
+          "due": 90945258,
+          "lateness_us": 211
+        },
+        {
+          "value": 683,
+          "stamp": 91045479,
+          "due": 91045258,
+          "lateness_us": 221
+        },
+        {
+          "value": 684,
+          "stamp": 91146084,
+          "due": 91145258,
+          "lateness_us": 826
+        },
+        {
+          "value": 685,
+          "stamp": 91245471,
+          "due": 91245258,
+          "lateness_us": 213
+        },
+        {
+          "value": 686,
+          "stamp": 91345457,
+          "due": 91345258,
+          "lateness_us": 199
+        },
+        {
+          "value": 687,
+          "stamp": 91445465,
+          "due": 91445258,
+          "lateness_us": 207
+        },
+        {
+          "value": 688,
+          "stamp": 91545673,
+          "due": 91545258,
+          "lateness_us": 415
+        },
+        {
+          "value": 689,
+          "stamp": 91645480,
+          "due": 91645258,
+          "lateness_us": 222
+        },
+        {
+          "value": 690,
+          "stamp": 91745599,
+          "due": 91745258,
+          "lateness_us": 341
+        },
+        {
+          "value": 691,
+          "stamp": 91845502,
+          "due": 91845258,
+          "lateness_us": 244
+        },
+        {
+          "value": 692,
+          "stamp": 91945469,
+          "due": 91945258,
+          "lateness_us": 211
+        },
+        {
+          "value": 693,
+          "stamp": 92045480,
+          "due": 92045258,
+          "lateness_us": 222
+        },
+        {
+          "value": 694,
+          "stamp": 92145465,
+          "due": 92145258,
+          "lateness_us": 207
+        },
+        {
+          "value": 695,
+          "stamp": 92245527,
+          "due": 92245258,
+          "lateness_us": 269
+        },
+        {
+          "value": 696,
+          "stamp": 92345591,
+          "due": 92345258,
+          "lateness_us": 333
+        },
+        {
+          "value": 697,
+          "stamp": 92445497,
+          "due": 92445258,
+          "lateness_us": 239
+        },
+        {
+          "value": 698,
+          "stamp": 92545529,
+          "due": 92545258,
+          "lateness_us": 271
+        },
+        {
+          "value": 699,
+          "stamp": 92645695,
+          "due": 92645258,
+          "lateness_us": 437
+        },
+        {
+          "value": 700,
+          "stamp": 92745476,
+          "due": 92745258,
+          "lateness_us": 218
+        },
+        {
+          "value": 701,
+          "stamp": 92845660,
+          "due": 92845258,
+          "lateness_us": 402
+        },
+        {
+          "value": 702,
+          "stamp": 92945714,
+          "due": 92945258,
+          "lateness_us": 456
+        },
+        {
+          "value": 703,
+          "stamp": 93045480,
+          "due": 93045258,
+          "lateness_us": 222
+        }
+      ],
+      "timing_late_count": 5,
+      "timing_max_us": 1153,
+      "work_records": 600,
+      "iterations_per_second": 57398.31370716228,
+      "work_elapsed_us": 59900035,
+      "decoded": {
+        "scope": "worst observed PT0 dispatch per reporting interval; elapsed includes waits/IRQs; not all events or exclusive CPU",
+        "windows": [],
+        "issues": [],
+        "active_record_count": 0,
+        "warmup_orphans": 0
+      },
+      "active_observations": [],
+      "lost": 0,
+      "recorder": {
+        "capture_id": 65535,
+        "first_index": 0,
+        "records": 1220,
+        "record_bytes": 12,
+        "networks": [
+          256,
+          514
+        ],
+        "bytes": 14640,
+        "sha256": "af6335293d201693ca8ebc0fab0f28552c81fa890b2f1f259aae6ca8cd075c7d"
+      }
+    }
+  ],
+  "boot_before": 194,
+  "original_levels": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "package_sha256": "fa3c74f1461c4616e97986463dd3f1ff7977a49089148253d0ae879bc4154107",
+  "phase_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 46,
+    "state": 2,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [],
+    "locals": [
+      61,
+      28945258,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "globals": [
+      344751,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "phase_us_mod32": 22845258,
+  "reference": {
+    "iterations_per_second": 53421.21185121241,
+    "late_count": 18,
+    "max_us": 1571,
+    "image": "db7a29cd",
+    "scope": "Earlier60s OFF window, same board/clock/config/package/compiled observer, different boot"
+  },
+  "throughput_change_percent": 7.4447990192113345,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 194,
+  "cleanup_completed": true
+}
