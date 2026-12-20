@@ -5,7 +5,7 @@ index 921d23a..73c6b51 100644
 @@ -100,6 +100,13 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
   */
  ErrorCode interpreter_run_turn(uint8_t pt, TurnResult *result);
- 
+
 +/** Runtime-only timed variant (DEC-VM-TIMED-WAKE-20261220). May return READY
 + * before D10 when the absolute 64-bit deadline is reached, checked between
 + * complete instructions. A zero-instruction return preserves PC/stack/debug
@@ -68,7 +68,7 @@ index be7cd8f..f811dcb 100644
 +{ return vm_debug_active?run_timed_debug(pt,stop_us,result):run_timed_fast(pt,stop_us,result); }
  ErrorCode interpreter_run_turn(uint8_t pt,TurnResult *result)
  { return vm_debug_active?run_debug(pt,result):run_fast(pt,result); }
- 
+
 diff --git a/firmware/app/interpreter/turn_loop.inc b/firmware/app/interpreter/turn_loop.inc
 index 2969cfa..47850c6 100644
 --- a/firmware/app/interpreter/turn_loop.inc
@@ -95,7 +95,7 @@ index 66fa30e..03655e9 100644
 @@ -61,8 +61,9 @@ ErrorCode scheduler_make_ready(uint8_t pt)
      return interpreter_resume(pt, NULL, 0);
  }
- 
+
 -static void wake_waits(void)
 +static uint32_t wake_waits(void)
  {
@@ -150,7 +150,7 @@ index 66fa30e..03655e9 100644
 +    }
 +    return due != UINT8_MAX ? due : ready;
  }
- 
+
  ErrorCode scheduler_wait_operation(uint8_t pt, uint32_t timeout_us, uint16_t *id)
 @@ -249,21 +285,26 @@ ErrorCode scheduler_round(void)
      uint64_t slowest_us = 0;
@@ -284,7 +284,7 @@ index 8b33403..27ad9e0 100644
  #include "services_sbp.h"
  #include "vm_acceptance_sbp.h"
 +#include "timed_round_sbp.h"
- 
+
  static ErrorCode reply_status;
  static uint32_t reply_token;
 @@ -284,9 +285,125 @@ static void test_exact_topic400_timeout_at_50ms_not_before(void)
