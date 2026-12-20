@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+21dicembre: dopo conferma ricollegamento, Flow ancoraHello timeout; JTAG fallisce descrittoreUSB, ROM chip_id con richiesta usb_reset non riceve dati. Nessuna nuova misura o scrittura flash/eFuse. Stato non identificato,ripristino25d53 pendente,porte chiuse; richiestiLED e collegamentoUSB. [Esiti](../../tools/evidence/2026-12-20-post-scheduler-profile/recovery-2026-12-21.json).
+
 DEC-VM-POST-SCHEDULER-PROFILE approvata, build+OTA diagnostica confermate;384B statici/6700B testo,SDK/IRAM/frame passati. Confronto incompleto per errore lettoreMac corretto e successivo timeoutUSB; porta chiusa,ricollegamento richiesto. Diagnostica ancora installata,ripristino25d53 da fare. Nessun nuovo criterio chiuso. [Checkpoint](../../tools/evidence/2026-12-20-post-scheduler-profile/README.md).
 
 DEC-VM-REGISTRY-EMPTY-TIMING conclusa: banco+7,44% lavoro utile, VM07 1/100oltre,max1116µs; ordinario solo registro+2,84%,14/100oltre,max1431µs. Requisito1ms invariato/non superato. Esperimenti archiviati, sorgenti operativi ripristinati;25d53 confermata boot196,60s+funzionali passati,USB chiusa. Nessun criterio originale chiuso. [Prove](../../tools/evidence/2026-12-20-vm-registry-results/README.md). Diagnosi post-scheduler proposta, non approvata.

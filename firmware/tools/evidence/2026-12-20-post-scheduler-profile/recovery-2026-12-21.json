@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-21",
+  "scope": "Recovery after user-confirmed USB power cycle; no new timing window, no firmware/flash/eFuse writes",
+  "session_24": {
+    "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+    "port_closed": true
+  },
+  "usb_inventory": {
+    "vendor": 12346,
+    "product": 4097,
+    "serial_matches_known_board": true,
+    "other_serial_owner": false
+  },
+  "boot_capture": {
+    "bytes": 2184,
+    "sha256": "3390a3fd3b047d3b2b0ea17e1237ad11796629e4fc4098419cee459b346afe6b",
+    "reset_reason": "0x15 USB_UART_CHIP_RESET",
+    "loaded_app_offset": "0x20000",
+    "saved_pc": "0x403810a6",
+    "saved_pc_current_candidate_elf_symbol": "esp_cpu_wait_for_intr; not proof of cause or running image hash"
+  },
+  "jtag_probe": {
+    "operation": "init; targets; shutdown, no halt/reset/flash requested",
+    "exit": 1,
+    "error": "libusb_get_string_descriptor_ascii() failed with -1"
+  },
+  "rom_probe": {
+    "operation": "esptool4.14.0 before usb_reset after no_reset,connect_attempts1,chip_id",
+    "exit": 2,
+    "error": "Failed to connect to ESP32-S3: No serial data received",
+    "reset_request_attempted": true,
+    "chip_identity_not_read": true
+  },
+  "state": "USB identity enumerated; Flow/JTAG/ROM unavailable; diagnostic image last confirmed, current application not identified; reference restoration still pending",
+  "pending_user_questions": [
+    "LED pattern after reconnect",
+    "direct Mac port versus hub/adapter"
+  ],
+  "no_active_session": true
+}
