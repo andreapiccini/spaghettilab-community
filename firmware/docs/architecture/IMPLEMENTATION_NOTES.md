@@ -363,3 +363,18 @@ Coda6–39µs,manutenzione precedente175–717µs; nessuna attribuzione esclusiv
 alla funzione successiva/precedente. Variante rimossa dal prodotto; patch e
 file nelle prove,decoder eIDlogF094–F097 conservati.25d53 ripristinata e
 confermata,boot190; VM07 e gli altri collaudi restano aperti.
+
+
+## DEC-VM-REGISTRY-EMPTY-TIMING-20261220 — esperimento approvato
+
+L’utente conferma «ok procedi» al [piano](PROPOSED_VM_REGISTRY_EMPTY_TIMING_2026-12-20.md).
+Due inventari8bit privati sotto registry.lock; si salta soltanto il ciclo della
+tabella completamente vuota, tutti gli altri giri e servizi invariati. Nuovo
+criterio temporale/lavoro utile, non riqualifica il vecchio fallimentoCPU.
+Budget+8Bstatica/+32Bframe perregistro, combinato conR2+sonda solo di banco:
+max96Bstatica/+96Bframe/8KiBtesto rispetto25d53. Promozione e1ms non attestati;
+ripristino25d53 obbligatorio se non migliora o regredisce. Preflight terminato:
+9gruppi normali+9sanitizzati,2nuovi casi riattivazione,SDK/IRAM/config passati;
+statica+8B/complessivi96B,frame registro0delta.1c00c8f3 costruita, non caricata:
+USBHello e verifica read-only falliti, porta chiusa, attesa ricollegamento.
+Codice candidato archiviato, logica ordinaria ripristinata; piano già approvato.

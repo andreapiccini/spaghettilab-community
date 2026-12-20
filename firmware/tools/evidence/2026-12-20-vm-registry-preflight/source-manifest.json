@@ -1,0 +1,33 @@
+{
+  "base": "4106fc8044a4c10da79bc8d23203d9508c8e9a56",
+  "image": {
+    "bytes": 1417536,
+    "sha256": "1c00c8f3badfccd008e56c159c83978fd7952f3916ece17ee98fd626388f2ce7",
+    "flow_version": "1.0.0"
+  },
+  "source_diff_sha256": "2c4d12e65bbf80129dfcabeeb2db21dbf199f09d3147b07e318aa9188471ae4e",
+  "source_files": {
+    "firmware/CMakeLists.txt": "179c2172419ebb871254e2bb08b926212d35692061bd6ddcdfbd0c982dd21fd3",
+    "firmware/app/entry/contexts.c": "461e8b542646dd85ecd085b6ae0e670d0d958916e5f50fc6bc7b48170c3110f4",
+    "firmware/app/interpreter/include/interpreter.h": "47e0d06087453afab6eee1a669344ea28c0d5751fec28f3ee0b3da049fb22b7f",
+    "firmware/app/interpreter/interpreter.c": "dd4c1a4a5239fff5df3f4e42b8b33f16b3393162c9ed09e9d0385531847daa16",
+    "firmware/app/interpreter/turn_loop.inc": "1ce4c808d822557d07f68db8e52876390864d39061657a3a596258810bf2a705",
+    "firmware/app/scheduler/include/scheduler.h": "5e966c8b9a5d723c4fa7a49c6358799209fbbeafeb52eebbe4ec28726809d091",
+    "firmware/app/scheduler/scheduler.c": "9109dcc95f611510e9119b9c661b8c3c611d9138e581b1f324acc3a3f99aab15",
+    "firmware/middleware/device_registry/remote.c": "e2482df52d11a4d604ec43cdd035c1f76b59265947fe04af359b4a8dc44c7a77",
+    "firmware/middleware/diagnostics/diagnostics.c": "24b744590f9799f1942adfd7d4952bfefbc46445ce1527e84fa1e2315e669061",
+    "firmware/middleware/diagnostics/include/diagnostics.h": "c6b6fc2a96cf7bf21ff81b71943703f4fbcf9e63796b4dafa9d914f7d2b95cba",
+    "firmware/test/interpreter/test.cmake": "1e71e00c143f275cc59e6eae184fe8220fce710eb4e10de6785cc539908f2909",
+    "firmware/test/interpreter/test_interpreter.c": "4bb06562099b89dda1e7793478b6b1b3588e9355a170acd3587e0fe4afde2660",
+    "firmware/test/remote_commands/test_remote_commands.c": "2e178fc96295d0329efdf1fc07bd6912eb3f1c382b6fa45b74f3aee3cf630982",
+    "firmware/test/scheduler/test.cmake": "135f6f591d53b859ac014bcf350d1df4816ad03e390c21af66fa50e94da1134f",
+    "firmware/test/scheduler/test_scheduler.c": "268fb5fb95f2d777945b2af72716c85bb67ddbe9d604ba08393d404ecf5fd738",
+    "firmware/app/entry/vm_timing_probe.c": "d6fef2f21cec8ac84d3b45dc588e8fa105510899eb47ef09d157e54dd0284440",
+    "firmware/app/entry/vm_timing_probe.h": "c81dd7afa9485c0bee82a89519adcd5f22b60ab5efbb5274fec1d321082a952d",
+    "firmware/test/vm_timing/test_vm_timing.c": "1ed85703b837c6deccd1f94f6cdc609e5509bac06bece771f3b641c09bd36481",
+    "firmware/test/vm_timing/test.cmake": "dbfa4168c532edaa06d97bfe55e1fcd32f9474d2f085cbadf8bead917702ba2d",
+    "firmware/test/programs/timed_round.sbs": "7befbcf753ff8f528f1919bb0cc9c338cd72b08326fc7634726f295dc4d8348c",
+    "firmware/test/programs/timed_clock.sbs": "e75d9ccbd6a4217e2595cf70fe53702e232437607c448c35695c04def66e9f06"
+  },
+  "scope": "Approved/prepared candidate, not flashed or physically measured; source restored to ordinary logic while awaiting required USB recovery"
+}

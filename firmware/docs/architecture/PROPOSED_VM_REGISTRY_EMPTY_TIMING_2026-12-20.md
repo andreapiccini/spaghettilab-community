@@ -1,8 +1,18 @@
 # DEC-VM-REGISTRY-EMPTY-TIMING-20261220 — proposta da approvare
 
-**NON APPROVATA, NON IMPLEMENTATA.** Un solo esperimento per snellire lavoro
-vuoto nel registro dispositivi, prima di cambiare ancora ordine dei servizi,
-wakeupHAL o scheduler. Limite±1000µs invariato.
+**APPROVATA il20dicembre2026 («ok procedi»), preparata e NON ANCORA CARICATA.**
+Inventario scrittori completo;9gruppi normali+9sanitizzati passati, compresi due
+nuovi casi svuotamento→riattivazione outgoing/incoming dopo successo,timeout
+e invalidazione identità. BuildSDK/IRAM/config/budget passati: incremento8B
+sul riferimento strumentato,96B complessivi su25d53;frame del registro invariati.
+Immagine1c00c8f3,1417536B. Nessun beneficio temporale oCPU ancora misurato.
+
+USB18fallisce aHello prima di azioni; unica verifica read-only fallisce anch’essa.
+Porta chiusa. Richiesto ricollegamentoUSB5s: non riprovare ilflash alla cieca.
+Codice sperimentale e test archiviati, logica ordinaria ripristinata mentre si
+attende il recupero. Non serve nuova approvazione del piano; serve recupero e
+identificazione della scheda prima della misura già autorizzata.
+[Checkpoint e ricostruzione](../../tools/evidence/2026-12-20-vm-registry-preflight/README.md).
 
 ## Dati e ipotesi
 

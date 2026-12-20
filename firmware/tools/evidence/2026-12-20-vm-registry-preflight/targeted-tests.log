@@ -1,0 +1,23 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit
+    Start  49: debug_control
+1/9 Test  #49: debug_control ....................   Passed    0.40 sec
+    Start  52: device_registry
+2/9 Test  #52: device_registry ..................   Passed    0.29 sec
+    Start  78: interpreter
+3/9 Test  #78: interpreter ......................   Passed    0.31 sec
+    Start  89: mode_manager
+4/9 Test  #89: mode_manager .....................   Passed    0.28 sec
+    Start  96: program_manager
+5/9 Test  #96: program_manager ..................   Passed    1.18 sec
+    Start 129: remote_commands
+6/9 Test #129: remote_commands ..................   Passed    0.29 sec
+    Start 135: scheduler
+7/9 Test #135: scheduler ........................   Passed    0.27 sec
+    Start 150: vm_timing
+8/9 Test #150: vm_timing ........................   Passed    0.26 sec
+    Start 156: vm_wake_decode
+9/9 Test #156: vm_wake_decode ...................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   3.34 sec
