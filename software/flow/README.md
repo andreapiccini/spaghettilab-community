@@ -1,5 +1,9 @@
 # Flow
 
+Planned integration: [MCP, AI board control, voice and assistant notifications](docs/backlog/AI_MCP_VOICE.md)
+(AI-01–AI-06; proposal only, not implemented).
+
+
 A Docker Compose environment running a [React](https://react.dev/) +
 [Vite](https://vite.dev/) app with [React Flow](https://reactflow.dev/)
 (`@xyflow/react`) wired up — plus the npm workspace of ~25 backend packages
