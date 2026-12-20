@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "scope": "Approved timed VM candidate upload for actual VM07 timing screen, no-debug Performance, protections unchanged",
+  "image_sha256": "043d2be4b8f321535499b2027be2b98180d5d39283e4af600d1f1376803db99c",
+  "image_bytes": 1415936,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 31.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 180,
+  "firmware_begin_seconds": 11.510288374964148,
+  "last_chunk_sent": 2765,
+  "firmware_end_request_id": 2225772812,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 2225772812
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 2225772812
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.104053415998351,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 61.711955999955535,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true
+}

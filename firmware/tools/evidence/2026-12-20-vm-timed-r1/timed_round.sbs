@@ -1,0 +1,14 @@
+; DEC-VM-TIMED-WAKE: a zero-duration waiter plus31 device instances.
+.chapter timer protothread autostart
+again:
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again
+.chapter worker driver 5
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again

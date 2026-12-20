@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "criterion_passed": false,
+  "candidate_image": "043d2be4b8f321535499b2027be2b98180d5d39283e4af600d1f1376803db99c",
+  "restored_image": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "candidate_iterations_per_second": 37839.57354440909,
+  "baseline_iterations_per_second": 69703.20310901698,
+  "throughput_change_percent": -45.713293139158374,
+  "scope": "Same board,240MHz, ordinary six probesOFF, same integer+100ms counter package,101records/~10s, different boots; short screen not worst-case. R1 failed1/100\u00b11000us; no tolerance changed; baseline restored and confirmed."
+}

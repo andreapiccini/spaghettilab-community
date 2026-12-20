@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "scope": "Real MCU integer work with100ms paced counter,12s raw recording and10s analysis window, ordinary diagnosticsOFF; compute throughput not CPU percentage, no electrical outputs",
+  "boot_before": 181,
+  "package_sha256": "2dc68bb0ceacb3c4e34f43309b0b712b952c791b9782f02571f29f64dc1e94f2",
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 110,
+    "record_bytes": 12,
+    "networks": [
+      514
+    ],
+    "bytes": 1320,
+    "sha256": "56531782687c14b4cc5120909359e4c76d1ed064dcc81c79f4e509d79dbb056d"
+  },
+  "records": 101,
+  "elapsed_mcu_us": 9999822,
+  "compute_iterations": 378389,
+  "iterations_per_second": 37839.57354440909,
+  "status_under_load": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 72.0,
+    "slowest_turn_us": 2560
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 72.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 181,
+  "cleanup_completed": true
+}

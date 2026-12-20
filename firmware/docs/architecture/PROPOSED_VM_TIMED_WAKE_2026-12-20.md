@@ -1,8 +1,19 @@
 # DEC-VM-TIMED-WAKE-20261220 — proposta da approvare
 
-**Stato: NON APPROVATA, NON IMPLEMENTATA.** La richiesta di completare il tag
-non approva automaticamente questa revisione del contratto di esecuzione.
-Nessun codice di scheduler/interprete è stato cambiato durante queste prove.
+**Stato: approvata dall’utente il20dicembre2026 («ok prova!»), R1 provata e
+NON PROMOSSA.** L’esperimento è conservato come patch, codice ordinario
+ripristinato. La richiesta successiva «proviamo a risolvere prima e poi se mai
+la tolleranza» mantiene±1000µs invariato.
+
+R1:100/100valori ordinati,1oltrelimite,max1005µs; prima16/max1551µs.
+Calcolo utile37839,57 contro69703,20iter/s sul riferimentoOFF ripristinato:
+−45,71%, finestre brevi su boot diversi.11gruppi mirati passati, nessuna nuova
+RAM statica, testo+1372B; stack entro incremento64B confrontato con i percorsi
+equivalenti. Il primo checker dei frame confrontava erroneamente80B assoluti
+del nuovo ingresso col limite incrementale64B: ingresso legacy già80B, delta0.
+Non è stata cambiata la soglia per accettare un aumento oltre il budget.
+Riferimento25d53 ripristinato/confermato,60s e programma/cleanup passati,boot182.
+[Prove, patch e limiti](../../tools/evidence/2026-12-20-vm-timed-r1/README.md).
 
 ## Requisito e dati reali
 

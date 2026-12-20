@@ -322,3 +322,16 @@ L’utente chiede di fermare nuove ottimizzazioni e consolidare per i collaudi p
 
 
 **Pausa richiesta successiva20dicembre:** nessuna immagineOFF nuova caricata; resta PerformanceON. Suite normaleO2 completa, ASan/UBSan interrotta, native complete e quattroSDK ancora da fare. [Ripresa esatta](../../tools/RESUME_2026-12-20.md).
+
+
+## DEC-VM-TIMED-WAKE-20261220 — approvata, R1 non promossa
+
+Il20dicembre2026 l’utente conferma «ok prova!» al [piano concreto](PROPOSED_VM_TIMED_WAKE_2026-12-20.md).
+Revisione esplicita D11: timer scaduti prima degli altri pronti, ordine circolare
+in ciascun gruppo; massimo un turno per contesto/giro. Interprete Runtime-only
+può cedere tra istruzioni complete alla scadenza WAIT_TIME di un altro contesto
+non ancora servito. Legacy1000 istruzioni, attese topic/operazioni, comandi,
+protezioni, clock/core/risorse invariati. R1 fisica:1/100oltre±1000µs,max1005µs,
+calcolo utile−45,71% rispetto al riferimentoOFF fresco. Non promossa: codice
+e immagine ordinari ripristinati; patch/prove conservate. Limite1ms invariato
+su conferma successiva dell’utente. R2 richiede conferma del piano specifico.
