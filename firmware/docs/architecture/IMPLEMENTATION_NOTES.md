@@ -406,3 +406,15 @@ con wrapper separato entro512B: non sono960B aggiuntivi. Confronto60sOFF/60sON
 e ripristino25d53 previsti. OTA confermata; confronto non completo: errore lettore Mac corretto, poi
 USB non risponde. Porte chiuse, recupero fisico richiesto; diagnostica ancora
 installata e ripristino25d53 ancora da fare. Nessuna graduatoria attestata.
+
+
+### Esito finale della misura post-scheduler —21dicembre2026
+
+USB recuperata; misura completata stesso boot204,60sOFF+60sON. Righe118µs,
+registrodopo77µs,programma71µs,misure70µs,I/O31µs,generatore18µs medi
+per giro campionato. Nessuna attribuzione esclusivaCPU o certezza causale
+sugli outlier. Costo incrementale sonda−0,6718% lavoro utile; errori
+per-taskCPU restano invalidi. WatermarkRuntime13112B,pausa separata0,1685s.
+Riferimento25d53 confermato,boot205,60s e funzionali passati; sorgenti operativi
+invariati. Nessuna tolleranza cambiata:1ms e collaudi restano aperti.
+[Rapporto](../../tools/evidence/2026-12-21-post-scheduler-results/README.md).

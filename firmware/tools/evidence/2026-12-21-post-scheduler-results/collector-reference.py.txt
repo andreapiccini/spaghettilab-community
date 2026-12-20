@@ -1,0 +1,85 @@
+import json,time,struct,hashlib,traceback,sys,statistics
+from pathlib import Path
+r=Path(__file__).resolve().parent;w=r.parents[1];sys.path.insert(0,str(w/'cpu-diagnostic-counters/firmware/tools'))
+from runtime_phase_decode import decode
+c=EXISTING_CLIENT;previous=c.notify;raw_logs=bytearray();last_loss=0;loaded=False;recording=False;levels=None
+v={'completed':False,'scope':'Approved same-image same-boot ordinary VM registry plus CPU RX RUNTIME diagnostics;60s Runtime phase gate OFF then60s ON; elapsed times not exclusive CPU','segments':[]}
+u32=lambda x:x&0xffffffff
+signed=lambda x:(x+0x80000000)%0x100000000-0x80000000
+def save():(r/'result.json').write_text(json.dumps(v,indent=2)+'\n')
+def notify(m):
+ global last_loss
+ if m.WhichOneof('body')=='log':
+  assert m.log.lost>=last_loss,'Log lost counter decreased';last_loss=m.log.lost;raw_logs.extend(m.log.records)
+ if previous:previous(m)
+def wait(s):
+ end=time.monotonic()+s
+ while time.monotonic()<end:c.keepalive();c.receive()
+def safe():
+ s=c.status();rows=c.read_rows();assert s['program_state']==0 and s['board_mode']==1 and not s['running'];assert len(rows)==16 and all(x['mode']==0 and x['state']==0 and x['last_error']==0 for x in rows);return s
+try:
+ assert str(c.hello().unique_id)=='30962499065124';safe();v['boot_before']=int.from_bytes(c.read_setting(2),'little');levels=bytes(c.read_setting(0x0030));assert levels==bytes([2]*32);v['original_levels']=list(levels);c.notify=notify
+ # Verify existing RX selector from actual boot records before either timed window.
+ from flow_cli import unframe
+ import flow_pb2,base64
+ upload=json.loads((r.parent/'candidate-install-1/result.json').read_text());bootraw=bytearray()
+ for ev in upload.get('events',[])+upload.get('events_before_postboot_hello',[]):
+  if 'log' in ev:bootraw.extend(base64.b64decode(ev['log'].get('records','')))
+ raw=(r.parent/'candidate-install-1/private-after.bin').read_bytes()
+ for packet in raw.split(b'\0'):
+  try:
+   m=flow_pb2.Frame.FromString(unframe(packet))
+   if m.WhichOneof('body')=='log':bootraw.extend(m.log.records)
+  except Exception:pass
+ bootraw.extend(Path(SESSION_LOG_PATH).read_bytes())
+ initial_serial=Path(SESSION_LOG_PATH).parent/'startup-serial.bin'
+ if initial_serial.exists():
+  for packet in initial_serial.read_bytes().split(b'\0'):
+   try:
+    m=flow_pb2.Frame.FromString(unframe(packet))
+    if m.WhichOneof('body')=='log':bootraw.extend(m.log.records)
+   except Exception:pass
+ modes=[{'stamp':t,'source':source,'fast':a,'version':b,'boot':lb>>2} for t,code,source,lb,a,b in struct.iter_unpack('<IHBBii',bootraw) if code==0xf082]
+ v['boot_rx_mode_records']=modes
+ current_modes=[x for x in modes if x['boot']==v['boot_before']%64];assert current_modes and current_modes[-1]['fast']==1,('RX optimized path not verified',modes)
+ off=bytearray(levels);off[9]=1;off[13]=2;c.set_log_levels(off);wait(2)
+ package=r/'wake_and_work.sbp';v['package_sha256']=hashlib.sha256(package.read_bytes()).hexdigest();c.load(package);loaded=True;c.request('start',timeout=12);wait(1);ack=c.debug_control('pause',0);c.wait_stopped(0,after=ack.position,timeout=5,reason=2);snap=c.read_variables(0);v['phase_snapshot']=snap
+ lines=(r/'wake_and_work.sbs').read_text().splitlines();jump_line=next(i+1 for i,x in enumerate(lines) if x.strip()=='JMP loop');pc=next(int(x.split()[0]) for x in (r/'wake_and_work.map').read_text().splitlines() if int(x.split()[1])==jump_line);assert snap['position']==pc and snap['locals'][0]>0,snap
+ phase=u32(snap['locals'][1]-snap['locals'][0]*100000);v['phase_us_mod32']=phase;c.debug_control('resume',0);wait(2)
+ for enabled in (False,True):
+  changed=bytearray(levels);changed[9]=2 if enabled else 1;changed[13]=2;c.set_log_levels(changed);wait(2)
+  c.recorder([0x0100,0x0202],duration_s=62);recording=True;anchor=int(c.request('ping',expected='pong').time_us);log_start=len(raw_logs);loss_start=last_loss;start=time.monotonic();samples=[]
+  print({'stage':'observe_ON' if enabled else 'observe_OFF','seconds':60},flush=True)
+  for n in range(31):
+   status=c.status();assert status['running']==[0,1] and status['program_state']==4 and status['board_mode']==2;samples.append(status)
+   if n<30:
+    until=start+(n+1)*2
+    while time.monotonic()<until:c.keepalive();c.receive()
+  end_us=int(c.request('ping',expected='pong').time_us);wait(1);c.recorder(start=False);recording=False;trace=c.read_recorder(timeout=30);raw=trace.pop('data');label='on' if enabled else 'off';(r/(label+'-recorder.bin')).write_bytes(raw);logs=bytes(raw_logs[log_start:]);(r/(label+'-logs.bin')).write_bytes(logs)
+  # Select scheduled counter events by phase, not first observed timestamp.
+  counters=[];work=[]
+  for stamp,net,reserved,value in struct.iter_unpack('<IHHI',raw):
+   assert reserved==0 and net in (0x100,0x202)
+   if net==0x100:
+    due=u32(phase+(value-1)*100000);offset=signed(due-u32(anchor))
+    if 0<=offset<60000000:counters.append({'value':value,'stamp':stamp,'due':due,'lateness_us':signed(stamp-due)})
+   elif 0<=signed(stamp-u32(anchor))<60000000:work.append((stamp,value))
+  assert len(counters)==600 and all(b['value']==a['value']+1 for a,b in zip(counters,counters[1:]));assert len(work)>=590
+  elapsed=u32(work[-1][0]-work[0][0]);iterations=u32(work[-1][1]-work[0][1]);assert last_loss==loss_start,'Diagnostic records lost';decoded=decode(logs,anchor,end_us,v['boot_before'],enabled);assert not decoded['issues'],decoded['issues']
+  active=decoded['windows']
+  if enabled:assert len(active)>=20,('insufficient complete observed intervals',len(active))
+  segment={'enabled':enabled,'anchor_us':anchor,'end_us':end_us,'active_seconds':(end_us-anchor)/1e6,'cpu_aggregate_mean':statistics.mean(x['cpu_load'] for x in samples),'samples':samples,'counter_events':counters,'timing_late_count':sum(abs(x['lateness_us'])>1000 for x in counters),'timing_max_us':max(abs(x['lateness_us']) for x in counters),'work_records':len(work),'iterations_per_second':iterations*1e6/elapsed,'work_elapsed_us':elapsed,'decoded':decoded,'active_observations':active,'lost':last_loss-loss_start,'recorder':{**trace,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}};v['segments'].append(segment);save();print({k:segment[k] for k in ['enabled','cpu_aggregate_mean','timing_late_count','timing_max_us','iterations_per_second']},flush=True)
+ v['completed']=True;save()
+
+except BaseException as e:v['error']=repr(e);v['traceback']=traceback.format_exc();save();raise
+finally:
+ try:
+  if recording:c.recorder(start=False)
+  if loaded:
+   if c.status()['running']:c.request('stop',timeout=12)
+   c.request('delete',confirm=True,timeout=12)
+  if levels is not None:c.set_log_levels(levels);assert c.read_setting(0x0030)==levels
+  v['final_status']=safe();v['boot_after']=int.from_bytes(c.read_setting(2),'little');assert v['boot_after']==v['boot_before'];v['cleanup_completed']=True
+ except BaseException as e:v['cleanup_error']=repr(e);raise
+ finally:
+  c.notify=previous;(r/'all-logs.bin').write_bytes(raw_logs);save()

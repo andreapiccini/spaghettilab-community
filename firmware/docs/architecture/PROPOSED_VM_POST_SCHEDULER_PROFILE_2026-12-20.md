@@ -1,6 +1,6 @@
 # DEC-VM-POST-SCHEDULER-PROFILE-20261220 — proposta di sola misura
 
-**APPROVATA dall’utente il20dicembre2026 («si procedi»), preparazione in corso.** Nessun nuovo algoritmo o ordine di esecuzione.
+**APPROVATA dall’utente il20dicembre2026 («si procedi»), esecuzione conclusa il21dicembre2026.** Nessun nuovo algoritmo o ordine di esecuzione.
 Usare gli osservatori già implementati per separare i servizi che seguono lo
 scheduler, prima di proporre altre modifiche funzionali.
 
@@ -81,3 +81,17 @@ anticipare timer o cambiare il limite1ms. Ripristinare25d53,confermaavvio,
 Build e OTA confermate, confronto non concluso per errore del lettore Mac e
 successivo timeoutUSB. Diagnostica ancora installata; riferimento non ancora
 ripristinato. [Stato verificabile](../../tools/evidence/2026-12-20-post-scheduler-profile/README.md).
+
+
+## Esito finale21dicembre2026
+
+Recuperata USB, stesso boot204/carico60sOFF+60sON senza perdite.29finestre
+complete/2813giri campionati; costo incrementale−0,6718% lavoro utile. Dopo
+scheduler:righe117,71µs,registro76,52µs,programma71,25µs,misure70,46µs,
+I/O31,43µs,generatore17,77µs per giro campionato. Tempi trascorsi con sonda,
+IRQ/preemption inclusi,non CPU esclusiva o causa certa di ogni ritardo.
+Errori per-taskCPU conservati,non usati per percentuali. WatermarkRuntime
+13112B liberi nello snapshot separato,core poi ripresi. Riferimento25d53
+ripristinato/confermato,boot205,60s+funzionali passati.1ms ancora aperto.
+[Prove e riproduzione](../../tools/evidence/2026-12-21-post-scheduler-results/README.md).
+Nessun nuovo intervento funzionale approvato da questo esito.

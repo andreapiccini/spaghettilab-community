@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "scope": "Halted Runtime stack watermark snapshot AFTER completed timing/throughput and cleanup; read-only,no breakpoints or firmware calls; not timing qualification",
+  "image_sha256": "cdfdfcd9912db21d8a5779888d0d676859dcd99f7410ab2b7cdffcbb008fa552",
+  "elf_sha256": "25c7a38e9a68ed843fe1239a5a119fe38efb78a4c07e16e9072abd1a9371f35c",
+  "stack_bytes": 16377,
+  "free_watermark_bytes": 13112,
+  "halted_seconds": 0.1684655420249328,
+  "cores_resumed": true
+}

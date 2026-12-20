@@ -1,0 +1,73 @@
+{
+  "scope": "Short real-board same-image same-boot phase comparison; sampled elapsed includes IRQ and preemption, not pureCPU",
+  "boot": 204,
+  "segments": [
+    {
+      "enabled": false,
+      "throughput": 69777.54539341404,
+      "late_600": 181,
+      "max_us": 2118,
+      "lost": 0,
+      "phase_windows": 0,
+      "phase_samples": 0,
+      "mean_elapsed_us": {},
+      "post_scheduler_rank": [],
+      "phase_rounds_per_second_mean": null,
+      "independent_round_windows": 29,
+      "independent_rounds_per_second_mean": 767.6242194628795
+    },
+    {
+      "enabled": true,
+      "throughput": 69308.79814396445,
+      "late_600": 189,
+      "max_us": 2299,
+      "lost": 0,
+      "phase_windows": 29,
+      "phase_samples": 2813,
+      "mean_elapsed_us": {
+        "wait_policy": 36.18059011731248,
+        "queue_wait": 9.932811944543193,
+        "completion_shutdown_irq": 28.728403839317455,
+        "registry_before": 63.49448986846783,
+        "debug": 98.32029861357981,
+        "scheduler": 761.3032349804479,
+        "registry_after": 76.5232847493779,
+        "io": 31.425879843583363,
+        "meter": 70.46036260220406,
+        "generator": 17.77248489157483,
+        "rows": 117.71062922147173,
+        "program_manager": 71.24991112691077
+      },
+      "post_scheduler_rank": [
+        [
+          "rows",
+          117.71062922147173
+        ],
+        [
+          "registry_after",
+          76.5232847493779
+        ],
+        [
+          "program_manager",
+          71.24991112691077
+        ],
+        [
+          "meter",
+          70.46036260220406
+        ],
+        [
+          "io",
+          31.425879843583363
+        ],
+        [
+          "generator",
+          17.77248489157483
+        ]
+      ],
+      "phase_rounds_per_second_mean": 762.3372910964509,
+      "independent_round_windows": 30,
+      "independent_rounds_per_second_mean": 762.4142576539563
+    }
+  ],
+  "observer_throughput_change_percent": -0.6717737730766227
+}
