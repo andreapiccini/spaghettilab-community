@@ -1,7 +1,8 @@
 # Flow
 
-Planned integration: [MCP, AI board control, voice and assistant notifications](docs/backlog/AI_MCP_VOICE.md)
-(AI-01–AI-06; proposal only, not implemented).
+Future cross-project integration: [board capabilities exposed through MCP](../../firmware/docs/backlog/MCP_INTEGRATION.md).
+Flow is optional; direct firmware exposure and an independent bridge are alternatives to evaluate.
+Microphone/voice/notifications were examples, not separate requested features.
 
 
 A Docker Compose environment running a [React](https://react.dev/) +
