@@ -1,0 +1,1033 @@
+{
+  "completed": true,
+  "scope": "VM07 actual MCU counter+busy program; independent phase from paused VM locals,100scheduled100ms publications in10s window,\u00b11000us; does not use first observed publication to infer phase",
+  "criterion_passed": false,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 175,
+  "package_sha256": "cc22329e054bcc4eb173dcca05b27a4f46ce9bc7d14b8133f8a0e43da4413bd9",
+  "pause_ack_fence": 0,
+  "pause_stop": {
+    "protothread": 0,
+    "position": 36,
+    "reason": 2,
+    "sequence": 1
+  },
+  "snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 36,
+    "state": 2,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [],
+    "locals": [
+      61,
+      194014971,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "globals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "independent_phase_us_mod32": 187914971,
+  "window_anchor_us": 195072962,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 110,
+    "record_bytes": 12,
+    "networks": [
+      256
+    ],
+    "bytes": 1320,
+    "sha256": "b3090babad47f2dff95eb5fe90ffccbf3d66e7d3077ace343626f60a49aa816c"
+  },
+  "window_records": [
+    {
+      "value": 73,
+      "timestamp_us_mod32": 195115530,
+      "expected_us_mod32": 195114971,
+      "lateness_us": 559
+    },
+    {
+      "value": 74,
+      "timestamp_us_mod32": 195215930,
+      "expected_us_mod32": 195214971,
+      "lateness_us": 959
+    },
+    {
+      "value": 75,
+      "timestamp_us_mod32": 195315467,
+      "expected_us_mod32": 195314971,
+      "lateness_us": 496
+    },
+    {
+      "value": 76,
+      "timestamp_us_mod32": 195415809,
+      "expected_us_mod32": 195414971,
+      "lateness_us": 838
+    },
+    {
+      "value": 77,
+      "timestamp_us_mod32": 195515982,
+      "expected_us_mod32": 195514971,
+      "lateness_us": 1011
+    },
+    {
+      "value": 78,
+      "timestamp_us_mod32": 195615129,
+      "expected_us_mod32": 195614971,
+      "lateness_us": 158
+    },
+    {
+      "value": 79,
+      "timestamp_us_mod32": 195715586,
+      "expected_us_mod32": 195714971,
+      "lateness_us": 615
+    },
+    {
+      "value": 80,
+      "timestamp_us_mod32": 195815593,
+      "expected_us_mod32": 195814971,
+      "lateness_us": 622
+    },
+    {
+      "value": 81,
+      "timestamp_us_mod32": 195915721,
+      "expected_us_mod32": 195914971,
+      "lateness_us": 750
+    },
+    {
+      "value": 82,
+      "timestamp_us_mod32": 196015795,
+      "expected_us_mod32": 196014971,
+      "lateness_us": 824
+    },
+    {
+      "value": 83,
+      "timestamp_us_mod32": 196115731,
+      "expected_us_mod32": 196114971,
+      "lateness_us": 760
+    },
+    {
+      "value": 84,
+      "timestamp_us_mod32": 196215929,
+      "expected_us_mod32": 196214971,
+      "lateness_us": 958
+    },
+    {
+      "value": 85,
+      "timestamp_us_mod32": 196315215,
+      "expected_us_mod32": 196314971,
+      "lateness_us": 244
+    },
+    {
+      "value": 86,
+      "timestamp_us_mod32": 196415601,
+      "expected_us_mod32": 196414971,
+      "lateness_us": 630
+    },
+    {
+      "value": 87,
+      "timestamp_us_mod32": 196515458,
+      "expected_us_mod32": 196514971,
+      "lateness_us": 487
+    },
+    {
+      "value": 88,
+      "timestamp_us_mod32": 196615513,
+      "expected_us_mod32": 196614971,
+      "lateness_us": 542
+    },
+    {
+      "value": 89,
+      "timestamp_us_mod32": 196715876,
+      "expected_us_mod32": 196714971,
+      "lateness_us": 905
+    },
+    {
+      "value": 90,
+      "timestamp_us_mod32": 196815556,
+      "expected_us_mod32": 196814971,
+      "lateness_us": 585
+    },
+    {
+      "value": 91,
+      "timestamp_us_mod32": 196916206,
+      "expected_us_mod32": 196914971,
+      "lateness_us": 1235
+    },
+    {
+      "value": 92,
+      "timestamp_us_mod32": 197015215,
+      "expected_us_mod32": 197014971,
+      "lateness_us": 244
+    },
+    {
+      "value": 93,
+      "timestamp_us_mod32": 197115509,
+      "expected_us_mod32": 197114971,
+      "lateness_us": 538
+    },
+    {
+      "value": 94,
+      "timestamp_us_mod32": 197215395,
+      "expected_us_mod32": 197214971,
+      "lateness_us": 424
+    },
+    {
+      "value": 95,
+      "timestamp_us_mod32": 197315650,
+      "expected_us_mod32": 197314971,
+      "lateness_us": 679
+    },
+    {
+      "value": 96,
+      "timestamp_us_mod32": 197415391,
+      "expected_us_mod32": 197414971,
+      "lateness_us": 420
+    },
+    {
+      "value": 97,
+      "timestamp_us_mod32": 197516417,
+      "expected_us_mod32": 197514971,
+      "lateness_us": 1446
+    },
+    {
+      "value": 98,
+      "timestamp_us_mod32": 197615672,
+      "expected_us_mod32": 197614971,
+      "lateness_us": 701
+    },
+    {
+      "value": 99,
+      "timestamp_us_mod32": 197715544,
+      "expected_us_mod32": 197714971,
+      "lateness_us": 573
+    },
+    {
+      "value": 100,
+      "timestamp_us_mod32": 197816522,
+      "expected_us_mod32": 197814971,
+      "lateness_us": 1551
+    },
+    {
+      "value": 101,
+      "timestamp_us_mod32": 197915505,
+      "expected_us_mod32": 197914971,
+      "lateness_us": 534
+    },
+    {
+      "value": 102,
+      "timestamp_us_mod32": 198015260,
+      "expected_us_mod32": 198014971,
+      "lateness_us": 289
+    },
+    {
+      "value": 103,
+      "timestamp_us_mod32": 198115450,
+      "expected_us_mod32": 198114971,
+      "lateness_us": 479
+    },
+    {
+      "value": 104,
+      "timestamp_us_mod32": 198215672,
+      "expected_us_mod32": 198214971,
+      "lateness_us": 701
+    },
+    {
+      "value": 105,
+      "timestamp_us_mod32": 198316299,
+      "expected_us_mod32": 198314971,
+      "lateness_us": 1328
+    },
+    {
+      "value": 106,
+      "timestamp_us_mod32": 198415688,
+      "expected_us_mod32": 198414971,
+      "lateness_us": 717
+    },
+    {
+      "value": 107,
+      "timestamp_us_mod32": 198515737,
+      "expected_us_mod32": 198514971,
+      "lateness_us": 766
+    },
+    {
+      "value": 108,
+      "timestamp_us_mod32": 198616472,
+      "expected_us_mod32": 198614971,
+      "lateness_us": 1501
+    },
+    {
+      "value": 109,
+      "timestamp_us_mod32": 198715660,
+      "expected_us_mod32": 198714971,
+      "lateness_us": 689
+    },
+    {
+      "value": 110,
+      "timestamp_us_mod32": 198815444,
+      "expected_us_mod32": 198814971,
+      "lateness_us": 473
+    },
+    {
+      "value": 111,
+      "timestamp_us_mod32": 198915412,
+      "expected_us_mod32": 198914971,
+      "lateness_us": 441
+    },
+    {
+      "value": 112,
+      "timestamp_us_mod32": 199015700,
+      "expected_us_mod32": 199014971,
+      "lateness_us": 729
+    },
+    {
+      "value": 113,
+      "timestamp_us_mod32": 199116118,
+      "expected_us_mod32": 199114971,
+      "lateness_us": 1147
+    },
+    {
+      "value": 114,
+      "timestamp_us_mod32": 199215672,
+      "expected_us_mod32": 199214971,
+      "lateness_us": 701
+    },
+    {
+      "value": 115,
+      "timestamp_us_mod32": 199315906,
+      "expected_us_mod32": 199314971,
+      "lateness_us": 935
+    },
+    {
+      "value": 116,
+      "timestamp_us_mod32": 199415699,
+      "expected_us_mod32": 199414971,
+      "lateness_us": 728
+    },
+    {
+      "value": 117,
+      "timestamp_us_mod32": 199515941,
+      "expected_us_mod32": 199514971,
+      "lateness_us": 970
+    },
+    {
+      "value": 118,
+      "timestamp_us_mod32": 199615801,
+      "expected_us_mod32": 199614971,
+      "lateness_us": 830
+    },
+    {
+      "value": 119,
+      "timestamp_us_mod32": 199715628,
+      "expected_us_mod32": 199714971,
+      "lateness_us": 657
+    },
+    {
+      "value": 120,
+      "timestamp_us_mod32": 199816459,
+      "expected_us_mod32": 199814971,
+      "lateness_us": 1488
+    },
+    {
+      "value": 121,
+      "timestamp_us_mod32": 199915398,
+      "expected_us_mod32": 199914971,
+      "lateness_us": 427
+    },
+    {
+      "value": 122,
+      "timestamp_us_mod32": 200015804,
+      "expected_us_mod32": 200014971,
+      "lateness_us": 833
+    },
+    {
+      "value": 123,
+      "timestamp_us_mod32": 200115998,
+      "expected_us_mod32": 200114971,
+      "lateness_us": 1027
+    },
+    {
+      "value": 124,
+      "timestamp_us_mod32": 200215963,
+      "expected_us_mod32": 200214971,
+      "lateness_us": 992
+    },
+    {
+      "value": 125,
+      "timestamp_us_mod32": 200315626,
+      "expected_us_mod32": 200314971,
+      "lateness_us": 655
+    },
+    {
+      "value": 126,
+      "timestamp_us_mod32": 200415639,
+      "expected_us_mod32": 200414971,
+      "lateness_us": 668
+    },
+    {
+      "value": 127,
+      "timestamp_us_mod32": 200515518,
+      "expected_us_mod32": 200514971,
+      "lateness_us": 547
+    },
+    {
+      "value": 128,
+      "timestamp_us_mod32": 200615646,
+      "expected_us_mod32": 200614971,
+      "lateness_us": 675
+    },
+    {
+      "value": 129,
+      "timestamp_us_mod32": 200715323,
+      "expected_us_mod32": 200714971,
+      "lateness_us": 352
+    },
+    {
+      "value": 130,
+      "timestamp_us_mod32": 200815315,
+      "expected_us_mod32": 200814971,
+      "lateness_us": 344
+    },
+    {
+      "value": 131,
+      "timestamp_us_mod32": 200915122,
+      "expected_us_mod32": 200914971,
+      "lateness_us": 151
+    },
+    {
+      "value": 132,
+      "timestamp_us_mod32": 201015611,
+      "expected_us_mod32": 201014971,
+      "lateness_us": 640
+    },
+    {
+      "value": 133,
+      "timestamp_us_mod32": 201115699,
+      "expected_us_mod32": 201114971,
+      "lateness_us": 728
+    },
+    {
+      "value": 134,
+      "timestamp_us_mod32": 201215404,
+      "expected_us_mod32": 201214971,
+      "lateness_us": 433
+    },
+    {
+      "value": 135,
+      "timestamp_us_mod32": 201315595,
+      "expected_us_mod32": 201314971,
+      "lateness_us": 624
+    },
+    {
+      "value": 136,
+      "timestamp_us_mod32": 201415539,
+      "expected_us_mod32": 201414971,
+      "lateness_us": 568
+    },
+    {
+      "value": 137,
+      "timestamp_us_mod32": 201515676,
+      "expected_us_mod32": 201514971,
+      "lateness_us": 705
+    },
+    {
+      "value": 138,
+      "timestamp_us_mod32": 201615971,
+      "expected_us_mod32": 201614971,
+      "lateness_us": 1000
+    },
+    {
+      "value": 139,
+      "timestamp_us_mod32": 201716128,
+      "expected_us_mod32": 201714971,
+      "lateness_us": 1157
+    },
+    {
+      "value": 140,
+      "timestamp_us_mod32": 201815398,
+      "expected_us_mod32": 201814971,
+      "lateness_us": 427
+    },
+    {
+      "value": 141,
+      "timestamp_us_mod32": 201915965,
+      "expected_us_mod32": 201914971,
+      "lateness_us": 994
+    },
+    {
+      "value": 142,
+      "timestamp_us_mod32": 202015621,
+      "expected_us_mod32": 202014971,
+      "lateness_us": 650
+    },
+    {
+      "value": 143,
+      "timestamp_us_mod32": 202115585,
+      "expected_us_mod32": 202114971,
+      "lateness_us": 614
+    },
+    {
+      "value": 144,
+      "timestamp_us_mod32": 202215292,
+      "expected_us_mod32": 202214971,
+      "lateness_us": 321
+    },
+    {
+      "value": 145,
+      "timestamp_us_mod32": 202315155,
+      "expected_us_mod32": 202314971,
+      "lateness_us": 184
+    },
+    {
+      "value": 146,
+      "timestamp_us_mod32": 202415907,
+      "expected_us_mod32": 202414971,
+      "lateness_us": 936
+    },
+    {
+      "value": 147,
+      "timestamp_us_mod32": 202515622,
+      "expected_us_mod32": 202514971,
+      "lateness_us": 651
+    },
+    {
+      "value": 148,
+      "timestamp_us_mod32": 202615420,
+      "expected_us_mod32": 202614971,
+      "lateness_us": 449
+    },
+    {
+      "value": 149,
+      "timestamp_us_mod32": 202715967,
+      "expected_us_mod32": 202714971,
+      "lateness_us": 996
+    },
+    {
+      "value": 150,
+      "timestamp_us_mod32": 202815752,
+      "expected_us_mod32": 202814971,
+      "lateness_us": 781
+    },
+    {
+      "value": 151,
+      "timestamp_us_mod32": 202916087,
+      "expected_us_mod32": 202914971,
+      "lateness_us": 1116
+    },
+    {
+      "value": 152,
+      "timestamp_us_mod32": 203015436,
+      "expected_us_mod32": 203014971,
+      "lateness_us": 465
+    },
+    {
+      "value": 153,
+      "timestamp_us_mod32": 203115157,
+      "expected_us_mod32": 203114971,
+      "lateness_us": 186
+    },
+    {
+      "value": 154,
+      "timestamp_us_mod32": 203215642,
+      "expected_us_mod32": 203214971,
+      "lateness_us": 671
+    },
+    {
+      "value": 155,
+      "timestamp_us_mod32": 203315667,
+      "expected_us_mod32": 203314971,
+      "lateness_us": 696
+    },
+    {
+      "value": 156,
+      "timestamp_us_mod32": 203416145,
+      "expected_us_mod32": 203414971,
+      "lateness_us": 1174
+    },
+    {
+      "value": 157,
+      "timestamp_us_mod32": 203515521,
+      "expected_us_mod32": 203514971,
+      "lateness_us": 550
+    },
+    {
+      "value": 158,
+      "timestamp_us_mod32": 203615975,
+      "expected_us_mod32": 203614971,
+      "lateness_us": 1004
+    },
+    {
+      "value": 159,
+      "timestamp_us_mod32": 203716157,
+      "expected_us_mod32": 203714971,
+      "lateness_us": 1186
+    },
+    {
+      "value": 160,
+      "timestamp_us_mod32": 203816020,
+      "expected_us_mod32": 203814971,
+      "lateness_us": 1049
+    },
+    {
+      "value": 161,
+      "timestamp_us_mod32": 203915732,
+      "expected_us_mod32": 203914971,
+      "lateness_us": 761
+    },
+    {
+      "value": 162,
+      "timestamp_us_mod32": 204015657,
+      "expected_us_mod32": 204014971,
+      "lateness_us": 686
+    },
+    {
+      "value": 163,
+      "timestamp_us_mod32": 204115274,
+      "expected_us_mod32": 204114971,
+      "lateness_us": 303
+    },
+    {
+      "value": 164,
+      "timestamp_us_mod32": 204215672,
+      "expected_us_mod32": 204214971,
+      "lateness_us": 701
+    },
+    {
+      "value": 165,
+      "timestamp_us_mod32": 204316046,
+      "expected_us_mod32": 204314971,
+      "lateness_us": 1075
+    },
+    {
+      "value": 166,
+      "timestamp_us_mod32": 204415807,
+      "expected_us_mod32": 204414971,
+      "lateness_us": 836
+    },
+    {
+      "value": 167,
+      "timestamp_us_mod32": 204515621,
+      "expected_us_mod32": 204514971,
+      "lateness_us": 650
+    },
+    {
+      "value": 168,
+      "timestamp_us_mod32": 204615768,
+      "expected_us_mod32": 204614971,
+      "lateness_us": 797
+    },
+    {
+      "value": 169,
+      "timestamp_us_mod32": 204715157,
+      "expected_us_mod32": 204714971,
+      "lateness_us": 186
+    },
+    {
+      "value": 170,
+      "timestamp_us_mod32": 204815188,
+      "expected_us_mod32": 204814971,
+      "lateness_us": 217
+    },
+    {
+      "value": 171,
+      "timestamp_us_mod32": 204915334,
+      "expected_us_mod32": 204914971,
+      "lateness_us": 363
+    },
+    {
+      "value": 172,
+      "timestamp_us_mod32": 205015711,
+      "expected_us_mod32": 205014971,
+      "lateness_us": 740
+    }
+  ],
+  "expected_count": 100,
+  "observed_count": 100,
+  "ordered_values": true,
+  "outside_1000us": [
+    {
+      "value": 77,
+      "timestamp_us_mod32": 195515982,
+      "expected_us_mod32": 195514971,
+      "lateness_us": 1011
+    },
+    {
+      "value": 91,
+      "timestamp_us_mod32": 196916206,
+      "expected_us_mod32": 196914971,
+      "lateness_us": 1235
+    },
+    {
+      "value": 97,
+      "timestamp_us_mod32": 197516417,
+      "expected_us_mod32": 197514971,
+      "lateness_us": 1446
+    },
+    {
+      "value": 100,
+      "timestamp_us_mod32": 197816522,
+      "expected_us_mod32": 197814971,
+      "lateness_us": 1551
+    },
+    {
+      "value": 105,
+      "timestamp_us_mod32": 198316299,
+      "expected_us_mod32": 198314971,
+      "lateness_us": 1328
+    },
+    {
+      "value": 108,
+      "timestamp_us_mod32": 198616472,
+      "expected_us_mod32": 198614971,
+      "lateness_us": 1501
+    },
+    {
+      "value": 113,
+      "timestamp_us_mod32": 199116118,
+      "expected_us_mod32": 199114971,
+      "lateness_us": 1147
+    },
+    {
+      "value": 120,
+      "timestamp_us_mod32": 199816459,
+      "expected_us_mod32": 199814971,
+      "lateness_us": 1488
+    },
+    {
+      "value": 123,
+      "timestamp_us_mod32": 200115998,
+      "expected_us_mod32": 200114971,
+      "lateness_us": 1027
+    },
+    {
+      "value": 139,
+      "timestamp_us_mod32": 201716128,
+      "expected_us_mod32": 201714971,
+      "lateness_us": 1157
+    },
+    {
+      "value": 151,
+      "timestamp_us_mod32": 202916087,
+      "expected_us_mod32": 202914971,
+      "lateness_us": 1116
+    },
+    {
+      "value": 156,
+      "timestamp_us_mod32": 203416145,
+      "expected_us_mod32": 203414971,
+      "lateness_us": 1174
+    },
+    {
+      "value": 158,
+      "timestamp_us_mod32": 203615975,
+      "expected_us_mod32": 203614971,
+      "lateness_us": 1004
+    },
+    {
+      "value": 159,
+      "timestamp_us_mod32": 203716157,
+      "expected_us_mod32": 203714971,
+      "lateness_us": 1186
+    },
+    {
+      "value": 160,
+      "timestamp_us_mod32": 203816020,
+      "expected_us_mod32": 203814971,
+      "lateness_us": 1049
+    },
+    {
+      "value": 165,
+      "timestamp_us_mod32": 204316046,
+      "expected_us_mod32": 204314971,
+      "lateness_us": 1075
+    }
+  ],
+  "maximum_absolute_error_us": 1551,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 72.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 175,
+  "cleanup_completed": true
+}

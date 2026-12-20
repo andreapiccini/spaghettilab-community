@@ -1,0 +1,58 @@
+{
+  "completed": false,
+  "scope": "Halted snapshot after SDK finalize during second OTA, not a timing/stability qualification; no firmware API calls or resource policy changes",
+  "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "elf_sha256": "48a89584c6222f30b1031b5c6adb2f7969bed93b7a7349a2e269c9d9309a41a0",
+  "breakpoint": 1107581661,
+  "derived_offsets": {
+    "stack_offset": 48,
+    "end_offset": 72,
+    "name_offset": 52,
+    "tcb_bytes": 352,
+    "job_result_offset": 58,
+    "list_bytes": 20,
+    "list_next_offset": 12,
+    "item_next_offset": 4,
+    "item_owner_offset": 12,
+    "mmu_first": 1070413876,
+    "mmu_mutex": 1070413884,
+    "heap_head": 1070246264,
+    "heap_handle_offset": 28,
+    "heap_next_offset": 32,
+    "heap_free_offset": 4
+  },
+  "symbols": {
+    "finalize_worker": 1070362456,
+    "finalize_state": 1070362528,
+    "finalize_job": 1070362460,
+    "handles": 1070248664,
+    "pxReadyTasksLists": 1070246588,
+    "xDelayedTaskList1": 1070246568,
+    "xDelayedTaskList2": 1070246548,
+    "xSuspendedTaskList": 1070246456
+  },
+  "commands": [
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "bp 0x42045add 2 hw",
+      "reply": "breakpoint set at 0x42045add"
+    },
+    {
+      "command": "read_memory 0x3fcd383c 32 1",
+      "reply": "failed to read memory"
+    },
+    {
+      "command": "rbp 0x42045add",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "error": "ValueError(\"invalid literal for int() with base 0: 'failed'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/capture_resources.py\", line 36, in <module>\n    assert s is not None;s.settimeout(8);s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1);command('targets esp32s3.cpu0');answer=command(f'bp 0x{bp:x} {bp_width} hw');assert 'error' not in answer.lower(),answer;armed=True;v['mmu_mutex_before']=word(offsets['mmu_mutex']);deadline=time.monotonic()+180\n                                                                                                                                                                                                                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/capture_resources.py\", line 21, in word\n    def word(a):return words(a)[0]\n                       ~~~~~^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/capture_resources.py\", line 20, in words\n    def words(addr,n=1):return [int(x,0) for x in command(f'read_memory 0x{addr:x} 32 {n}').split()]\n                                ~~~^^^^^\nValueError: invalid literal for int() with base 0: 'failed'\n"
+}

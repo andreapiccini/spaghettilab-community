@@ -20169,6 +20169,7 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "Collaudi v1:157gruppi normali/157ASanUBSan+38nativi per profilo e quattroSDKPerformanceOFF completati;CI50669698419 riuscita su0010634.25d53OFF caricato e confermato,60sCPUaggregata30,1613%,programma reale10s e cleanup superati. Risorse4728/5120B,stackworker1456B liberi. VM-07 NON SUPERATO:100valori ordinati ma16fuori±1ms/max1551µs; ancheSDKdefault51fuori/max1976µs. CorrezioneDEC-VM-TIMED-WAKE-20261220 proposta, non approvata/implementata. Nessun criterio originale chiuso o tag creato. [Piano](../architecture/PROPOSED_VM_TIMED_WAKE_2026-12-20.md) · [Evidenze](../../tools/evidence/2026-12-20-v1-checkpoint/README.md).",
     "Pausa20dicembre richiesta dall’utente prima del consolidamento/caricamentoOFF. Sulla scheda resta Performance-O2 progetto/SDKDebugOg protetto con sondeON, hash2ed072fb4b16; USB rilasciata e nessun job attivo. ScreeningON Core0 44,2849→38,9548%, Core1 27,7926→25,1614%, lavoro utile+21,3515%.157gruppi normaliO2 passati (8di rete ripetuti con accesso loopback sugli stessi eseguibili); ASan/UBSan interrotta, native complete/quattroSDK/OFF/CI da fare. Nessun criterio originale chiuso. [Ripresa](../../tools/RESUME_2026-12-20.md).",
     "Core 1 R2 mantenuta nel banco vuoto: prodotto senza diagnostica 35,6452% aggregato contro il riferimento fresco 41,8710%, −6,2258 punti. Misura separata con diagnostica: Core 0 45,5497→43,1526%, Core 1 38,1095→27,4858%. Passati 156 gruppi per profilo normale/sanitizzato, 38 scenari nativi per profilo, comandi fisici FREE/cattura invalida e 8 casi decoder. Due prove native obsolete adeguate alla revisione 10 Hz; fallimenti e diagnosi conservati. RAM statica totale invariata, tutte le sei sonde disattivate e porta rilasciata. [Rapporto](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Nessun criterio originale chiuso; CPU <5%, rete, applicativi e collaudi fisici restano aperti.",
     "Core1 integrazioneR1 scartata: OFFcandidato42,2903% aggregato controOFF2716fresco41,8710%, stato sicuro e ripristino confermati; nessuna regressione nuova dichiarata dopo fallimento consumo. R2 esplicitamente approvata e in compilazione: suggerimento Runtime invalidato da eventi, massimo8B nuovi e attesa2ms invariata. [Rapporto](../../tools/CORE1_IDLE_INTEGRATION_R1_REJECTED_2026-12-20.md). Nessun criterio originale chiuso.",
@@ -20385,5 +20386,61 @@
       "Measure new-image heap/stack, extended stability/noFlow, OTA durable journal and negative rollback/recovery",
       "Update evidence/status/resume, verify CI; continue original physical functions and PRG01 before freeze"
     ]
+  },
+  "v1_consolidation_followup_2026_12_20": {
+    "scope": "Candidate checkpoint, not a release or complete original-ticket acceptance",
+    "source_commit": "001063443ab9e78d8efdd54e646993bf82e396f3",
+    "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+    "all_six_diagnostics_off": true,
+    "normal_groups": 157,
+    "asan_ubsan_groups": 157,
+    "native_normal_groups": 38,
+    "native_sanitized_groups": 38,
+    "sdk_profiles": [
+      "board",
+      "bench",
+      "demo",
+      "usb_echo"
+    ],
+    "ordinary_aggregate_cpu_mean_percent": 30.161290322580644,
+    "worker_internal_added_bytes": 4728,
+    "worker_budget_bytes": 5120,
+    "worker_stack_free_bytes": 1456,
+    "ci_run": 50669698419,
+    "ci_conclusion": "success",
+    "VM07_passed": false,
+    "VM07_control_comparison": {
+      "scope": "Descriptive physical functional control, same board/C/SDKconfig/clock/package, different boots and short100-publication windows; not proof of global worst-case or pure compiler causality",
+      "performance": {
+        "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+        "records": 100,
+        "outside_1000us": 16,
+        "max_absolute_error_us": 1551,
+        "ordered_values": true,
+        "boot": 175
+      },
+      "sdk_default": {
+        "image_sha256": "489db56766c70be9f963ef43b43af474266cdf7d300568ca5ccadb76ba65ecb7",
+        "records": 100,
+        "outside_1000us": 51,
+        "max_absolute_error_us": 1976,
+        "ordered_values": true,
+        "boot": 178
+      },
+      "VM07_not_passed_in_either": true,
+      "new_architecture_fix_not_approved_or_implemented": true
+    },
+    "architecture_proposal": "docs/architecture/PROPOSED_VM_TIMED_WAKE_2026-12-20.md",
+    "architecture_approved": false,
+    "architecture_implemented": false,
+    "tag_created": false,
+    "pending": [
+      "VM07 correction/decision",
+      "Extended stability and noFlow",
+      "Negative rollback and final SDK readback",
+      "Electrical/peripheral/radio/CAN combined tests",
+      "PRG01 and CPU<5% original criteria"
+    ],
+    "evidence": "tools/evidence/2026-12-20-v1-checkpoint/README.md"
   }
 }

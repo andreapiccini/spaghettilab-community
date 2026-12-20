@@ -1,0 +1,3567 @@
+{
+  "completed": true,
+  "scope": "Halted snapshot after SDK finalize during second OTA, not a timing/stability qualification; no firmware API calls or resource policy changes",
+  "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "elf_sha256": "48a89584c6222f30b1031b5c6adb2f7969bed93b7a7349a2e269c9d9309a41a0",
+  "breakpoint": 1107581661,
+  "derived_offsets": {
+    "stack_offset": 48,
+    "end_offset": 72,
+    "name_offset": 52,
+    "tcb_bytes": 352,
+    "job_result_offset": 58,
+    "list_bytes": 20,
+    "list_next_offset": 12,
+    "item_next_offset": 4,
+    "item_owner_offset": 12,
+    "mmu_first": 1070413876,
+    "mmu_mutex": 1070413884,
+    "heap_head": 1070246264,
+    "heap_handle_offset": 28,
+    "heap_next_offset": 32,
+    "heap_free_offset": 4
+  },
+  "symbols": {
+    "finalize_worker": 1070362456,
+    "finalize_state": 1070362528,
+    "finalize_job": 1070362460,
+    "handles": 1070248664,
+    "pxReadyTasksLists": 1070246588,
+    "xDelayedTaskList1": 1070246568,
+    "xDelayedTaskList2": 1070246548,
+    "xSuspendedTaskList": 1070246456
+  },
+  "commands": [
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "bp 0x42045add 2 hw",
+      "reply": "breakpoint set at 0x42045add"
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3fcd383c 32 1",
+      "reply": "0x3fce9a7c"
+    },
+    {
+      "command": "resume",
+      "reply": ""
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       running\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       running"
+    },
+    {
+      "command": "poll",
+      "reply": "background polling: on\nTAP: esp32s3.tap0 (enabled)"
+    },
+    {
+      "command": "targets",
+      "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       halted\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       halted"
+    },
+    {
+      "command": "reg pc",
+      "reply": "pc (/32): 0x42045add"
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3fcc6fa0 32 1",
+      "reply": "0x3"
+    },
+    {
+      "command": "read_memory 0x3fcc6f96 16 1",
+      "reply": "0x0"
+    },
+    {
+      "command": "read_memory 0x3fcc6f58 32 1",
+      "reply": "0x3fce39b8"
+    },
+    {
+      "command": "read_memory 0x3fce39e8 32 1",
+      "reply": "0x3fcd9dd0"
+    },
+    {
+      "command": "read_memory 0x3fce3a00 32 1",
+      "reply": "0x3fcdadc0"
+    },
+    {
+      "command": "dump_image {/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/resource-snapshot/private-fw-stack.bin} 0x3fcd9dd0 4081",
+      "reply": "dumped 4081 bytes in 0.037490s (106.304 KiB/s)"
+    },
+    {
+      "command": "read_memory 0x3fce39b4 32 1",
+      "reply": "0x160"
+    },
+    {
+      "command": "read_memory 0x3fcd9dcc 32 1",
+      "reply": "0x1000"
+    },
+    {
+      "command": "read_memory 0x3fcab2e8 32 1",
+      "reply": "0x3fce96e8"
+    },
+    {
+      "command": "read_memory 0x3fcab2ec 32 1",
+      "reply": "0x0"
+    },
+    {
+      "command": "read_memory 0x3fce96e8 32 1",
+      "reply": "0x3fce96a8"
+    },
+    {
+      "command": "read_memory 0x3fce96ec 32 1",
+      "reply": "0x1"
+    },
+    {
+      "command": "read_memory 0x3fce96a8 32 1",
+      "reply": "0x3c350000"
+    },
+    {
+      "command": "read_memory 0x3fce96e4 32 1",
+      "reply": "0xc"
+    },
+    {
+      "command": "read_memory 0x3fce96a4 32 1",
+      "reply": "0x14"
+    },
+    {
+      "command": "read_memory 0x3fcd3834 32 1",
+      "reply": "0x3fce9b5c"
+    },
+    {
+      "command": "read_memory 0x3fce9b5c 32 11",
+      "reply": "0x340000 0x340000 0x0 0x0 0x0 0x12 0x0 0x0 0x0 0x3fce4cdc 0x3fcd3834"
+    },
+    {
+      "command": "read_memory 0x3fce9b58 32 1",
+      "reply": "0x2c"
+    },
+    {
+      "command": "read_memory 0x3fce4cdc 32 11",
+      "reply": "0x340000 0x350000 0x3c340000 0x3c350000 0x10000 0x12 0x360000 0x370000 0x1 0x3fcd9da0 0x3fce9b80"
+    },
+    {
+      "command": "read_memory 0x3fce4cd8 32 1",
+      "reply": "0x2c"
+    },
+    {
+      "command": "read_memory 0x3fcd9da0 32 11",
+      "reply": "0x350000 0x4d0000 0x3c350000 0x3c4d0000 0x180000 0x12 0x20000 0x1a0000 0x1 0x3fce9b8c 0x3fce4d00"
+    },
+    {
+      "command": "read_memory 0x3fcd9d9c 32 1",
+      "reply": "0x2c"
+    },
+    {
+      "command": "read_memory 0x3fce9b8c 32 11",
+      "reply": "0x2000000 0x2000000 0x0 0x0 0x0 0x12 0x0 0x0 0x0 0x0 0x3fcd9dc4"
+    },
+    {
+      "command": "read_memory 0x3fce9b88 32 1",
+      "reply": "0x2c"
+    },
+    {
+      "command": "read_memory 0x3fcd383c 32 1",
+      "reply": "0x3fce9a7c"
+    },
+    {
+      "command": "read_memory 0x3fcaa978 32 1",
+      "reply": "0x3fce99f4"
+    },
+    {
+      "command": "read_memory 0x3fce99f4 32 3",
+      "reply": "0x0 0x808 0x6"
+    },
+    {
+      "command": "read_memory 0x3fce9a10 32 1",
+      "reply": "0x3fcdc7dc"
+    },
+    {
+      "command": "read_memory 0x3fcdc7e0 32 3",
+      "reply": "0xcf3 0xcf3 0x7feb"
+    },
+    {
+      "command": "read_memory 0x3fce9a14 32 1",
+      "reply": "0x3fcd7770"
+    },
+    {
+      "command": "read_memory 0x3fcd7770 32 3",
+      "reply": "0x1400 0x0 0x100006"
+    },
+    {
+      "command": "read_memory 0x3fcd778c 32 1",
+      "reply": "0x3c140000"
+    },
+    {
+      "command": "read_memory 0x3c140004 32 3",
+      "reply": "0x19bc4 0x19bc4 0x1fffec"
+    },
+    {
+      "command": "read_memory 0x3fcd7790 32 1",
+      "reply": "0x3fcd7738"
+    },
+    {
+      "command": "read_memory 0x3fcd7738 32 3",
+      "reply": "0x8000 0x0 0x1806"
+    },
+    {
+      "command": "read_memory 0x3fcd7754 32 1",
+      "reply": "0x600fe000"
+    },
+    {
+      "command": "read_memory 0x600fe004 32 3",
+      "reply": "0x1e6c 0x1e6c 0x1fd4"
+    },
+    {
+      "command": "read_memory 0x3fcd7758 32 1",
+      "reply": "0x3fcd76f0"
+    },
+    {
+      "command": "read_memory 0x3fcd76f0 32 3",
+      "reply": "0x10580e 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcd770c 32 1",
+      "reply": "0x3fce9710"
+    },
+    {
+      "command": "read_memory 0x3fce9714 32 3",
+      "reply": "0x4 0x4 0x5710"
+    },
+    {
+      "command": "read_memory 0x3fcd7710 32 1",
+      "reply": "0x3fcd7714"
+    },
+    {
+      "command": "read_memory 0x3fcd7714 32 3",
+      "reply": "0x0 0x10180e 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcd7730 32 1",
+      "reply": "0x3fcf0000"
+    },
+    {
+      "command": "read_memory 0x3fcf0004 32 3",
+      "reply": "0x1d18 0x1d18 0x7fec"
+    },
+    {
+      "command": "read_memory 0x3fcd7734 32 1",
+      "reply": "0x3fcd76cc"
+    },
+    {
+      "command": "read_memory 0x3fcd76cc 32 3",
+      "reply": "0x10580e 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcd76e8 32 1",
+      "reply": "0x3fcd7360"
+    },
+    {
+      "command": "read_memory 0x3fcd7364 32 3",
+      "reply": "0xd8 0x4 0x1239c"
+    },
+    {
+      "command": "read_memory 0x3fcd76ec 32 1",
+      "reply": "0x0"
+    },
+    {
+      "command": "rbp 0x42045add",
+      "reply": ""
+    },
+    {
+      "command": "resume",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "mmu_mutex_before": 1070504572,
+  "initial_halt_seconds": 0.00925120897591114,
+  "mmu_mutex_after": 1070504572,
+  "worker_tcb": 1070479800,
+  "worker_stack": 1070439888,
+  "worker_stack_end": 1070443968,
+  "worker_stack_free_bytes": 1456,
+  "private_stack_sha256": "e402935a713171ac987f2950c889fb5d95e50e9a68de67893d550792492f515f",
+  "worker_alloc_tcb_bytes": 352,
+  "worker_alloc_stack_bytes": 4096,
+  "static_conservative_bytes": 88,
+  "mapping_allocations": [
+    {
+      "address": 1070503656,
+      "bytes_with_header": 16
+    },
+    {
+      "address": 1070503592,
+      "bytes_with_header": 24
+    }
+  ],
+  "mmu_nodes": [
+    {
+      "address": 1070504796,
+      "virtual": 0,
+      "size": 0,
+      "physical": 0,
+      "bytes_with_header": 48
+    },
+    {
+      "address": 1070484700,
+      "virtual": 1010040832,
+      "size": 65536,
+      "physical": 3538944,
+      "bytes_with_header": 48
+    },
+    {
+      "address": 1070439840,
+      "virtual": 1010106368,
+      "size": 1572864,
+      "physical": 131072,
+      "bytes_with_header": 48
+    },
+    {
+      "address": 1070504844,
+      "virtual": 0,
+      "size": 0,
+      "physical": 0,
+      "bytes_with_header": 48
+    }
+  ],
+  "conservative_mapping_bytes": 184,
+  "total_added_internal_bytes": 4728,
+  "budget_bytes": 5120,
+  "heap_regions": [
+    {
+      "caps": [
+        0,
+        2056,
+        6
+      ],
+      "free_bytes": 3315,
+      "per_region_minimum_free_bytes": 3315,
+      "pool_size": 32747
+    },
+    {
+      "caps": [
+        5120,
+        0,
+        1048582
+      ],
+      "free_bytes": 105412,
+      "per_region_minimum_free_bytes": 105412,
+      "pool_size": 2097132
+    },
+    {
+      "caps": [
+        32768,
+        0,
+        6150
+      ],
+      "free_bytes": 7788,
+      "per_region_minimum_free_bytes": 7788,
+      "pool_size": 8148
+    },
+    {
+      "caps": [
+        1071118,
+        0,
+        0
+      ],
+      "free_bytes": 4,
+      "per_region_minimum_free_bytes": 4,
+      "pool_size": 22288
+    },
+    {
+      "caps": [
+        0,
+        1054734,
+        0
+      ],
+      "free_bytes": 7448,
+      "per_region_minimum_free_bytes": 7448,
+      "pool_size": 32748
+    },
+    {
+      "caps": [
+        1071118,
+        0,
+        0
+      ],
+      "free_bytes": 216,
+      "per_region_minimum_free_bytes": 4,
+      "pool_size": 74652
+    }
+  ],
+  "heap_pools": {
+    "internal": {
+      "free_bytes": 18771,
+      "conservative_sum_min_free_bytes": 18559,
+      "pool_size_bytes": 170583,
+      "note": "Sum of per-region minima is conservative, not a simultaneous global minimum"
+    },
+    "psram": {
+      "free_bytes": 105412,
+      "conservative_sum_min_free_bytes": 105412,
+      "pool_size_bytes": 2097132,
+      "note": "Sum of per-region minima is conservative, not a simultaneous global minimum"
+    }
+  },
+  "halted_seconds": 0.0796480419812724
+}

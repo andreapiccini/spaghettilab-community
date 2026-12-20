@@ -1,0 +1,702 @@
+{
+  "completed": true,
+  "scope": "Performance candidate for final physical acceptance; projectO2, SDKprotectedDebugOg, all six diagnostic flags OFF; default remains sdk-default until complete physical qualification",
+  "source_base": "001063443ab9e78d8efdd54e646993bf82e396f3",
+  "steps": [
+    {
+      "name": "board-baseline-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "board",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.977835790952668
+    },
+    {
+      "name": "board-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "board",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.230463916959707
+    },
+    {
+      "name": "board-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 33.91607249999652
+    },
+    {
+      "name": "board-compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/baseline-board",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/board-compiler-audit.json"
+      ],
+      "exit": 0,
+      "seconds": 4.055988750013057
+    },
+    {
+      "name": "board-check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.07279808400198817
+    },
+    {
+      "name": "board-check_sampler_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.0750698329648003
+    },
+    {
+      "name": "board-image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.07775295799365267
+    },
+    {
+      "name": "bench-baseline-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "bench",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 6.414277458970901
+    },
+    {
+      "name": "resumed-bench-baseline-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "bench",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.913363708008546
+    },
+    {
+      "name": "resumed-bench-generate-sdk-anchor",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "--target",
+        "_project_elf_src"
+      ],
+      "exit": 0,
+      "seconds": 1.3062749999808148
+    },
+    {
+      "name": "resumed-bench-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "bench",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.285527625004761
+    },
+    {
+      "name": "resumed-bench-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 30.658782958984375
+    },
+    {
+      "name": "resumed-bench-compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/baseline-bench",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/bench-compiler-audit.json"
+      ],
+      "exit": 0,
+      "seconds": 3.7834011249942705
+    },
+    {
+      "name": "resumed-bench-check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 1,
+      "seconds": 0.04690516705159098
+    },
+    {
+      "name": "profiles-bench-default-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default"
+      ],
+      "exit": 0,
+      "seconds": 4.942111000011209
+    },
+    {
+      "name": "profiles-bench-default-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-bench",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 8.782849124982022
+    },
+    {
+      "name": "profiles-bench-sampler",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-bench/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.06546724995132536
+    },
+    {
+      "name": "profiles-bench-image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-bench/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06277312501333654
+    },
+    {
+      "name": "profiles-demo-baseline-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "demo",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.770289207983296
+    },
+    {
+      "name": "profiles-demo-generate-sdk-anchor",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo",
+        "--target",
+        "_project_elf_src"
+      ],
+      "exit": 0,
+      "seconds": 1.1550562079646625
+    },
+    {
+      "name": "profiles-demo-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "demo",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.168728416960221
+    },
+    {
+      "name": "profiles-demo-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 33.15505033300724
+    },
+    {
+      "name": "profiles-demo-compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/baseline-demo",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/demo-compiler-audit.json"
+      ],
+      "exit": 0,
+      "seconds": 3.8175357499858364
+    },
+    {
+      "name": "profiles-demo-check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.06404749996727332
+    },
+    {
+      "name": "profiles-demo-check_sampler_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0,
+      "seconds": 0.0718795409775339
+    },
+    {
+      "name": "profiles-demo-image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-demo/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.07317504199454561
+    },
+    {
+      "name": "profiles-usb_echo-baseline-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "usb_echo",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 5.620048417011276
+    },
+    {
+      "name": "profiles-usb_echo-generate-sdk-anchor",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo",
+        "--target",
+        "_project_elf_src"
+      ],
+      "exit": 0,
+      "seconds": 1.1895009169820696
+    },
+    {
+      "name": "profiles-usb_echo-configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "usb_echo",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo",
+        "-DSDKCONFIG=/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo/sdkconfig",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF"
+      ],
+      "exit": 0,
+      "seconds": 4.921186874969862
+    },
+    {
+      "name": "profiles-usb_echo-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 30.25660662498558
+    },
+    {
+      "name": "profiles-usb_echo-compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/baseline-usb_echo",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/usb_echo-compiler-audit.json"
+      ],
+      "exit": 0,
+      "seconds": 3.85702754202066
+    },
+    {
+      "name": "profiles-usb_echo-image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/build-usb_echo/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06289962498703972
+    }
+  ],
+  "profiles": {
+    "board": {
+      "completed": true,
+      "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+      "bytes": 1414576,
+      "sdk_config_unchanged": true,
+      "diagnostics_off": true,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 4096,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 133311,
+        ".dram0.dummy": 118016,
+        ".dram0.data": 23072,
+        ".noinit": 0,
+        ".dram0.bss": 183360,
+        ".flash.text": 1067510,
+        ".flash_rodata_dummy": 1114112,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 189244,
+        ".flash.rodata_noload": 12111,
+        ".ext_ram.dummy": 1310688,
+        ".iram0.text_end": 61,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 88512,
+        ".debug_info": 5516501,
+        ".debug_abbrev": 593082,
+        ".debug_line": 4036466,
+        ".debug_frame": 224776,
+        ".debug_str": 670279,
+        ".debug_loc": 1657510,
+        ".debug_ranges": 154896,
+        ".debug_line_str": 10135,
+        ".debug_loclists": 80970,
+        ".debug_rnglists": 4038,
+        ".comment": 181,
+        ".xtensa.info": 56,
+        ".xt.prop": 2868,
+        ".xt.lit": 56
+      },
+      "snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-board"
+    },
+    "bench": {
+      "completed": true,
+      "image_sha256": "238cf315ae1450a11a1cdc02cadf27d0608b93b4807be09ed6e85bee0cbdb22c",
+      "bytes": 418816,
+      "sdk_config_unchanged": true,
+      "diagnostics_off": true,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 4096,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 87911,
+        ".dram0.dummy": 72704,
+        ".dram0.data": 14348,
+        ".noinit": 0,
+        ".dram0.bss": 65512,
+        ".flash.text": 231386,
+        ".flash_rodata_dummy": 262144,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 83736,
+        ".ext_ram.dummy": 393184,
+        ".iram0.text_end": 149,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 38192,
+        ".debug_info": 2963903,
+        ".debug_abbrev": 291919,
+        ".debug_line": 1601491,
+        ".debug_frame": 93680,
+        ".debug_str": 383223,
+        ".debug_loc": 622597,
+        ".debug_ranges": 44680,
+        ".debug_line_str": 8191,
+        ".debug_loclists": 53379,
+        ".debug_rnglists": 2481,
+        ".comment": 122,
+        ".xtensa.info": 56,
+        ".xt.prop": 2232,
+        ".xt.lit": 16
+      },
+      "snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-bench",
+      "alert_placement_not_applicable_console_profile": true,
+      "sampler_placement_passed": true
+    },
+    "demo": {
+      "completed": true,
+      "image_sha256": "942507b73d2528232623cf898c3b6b73771f36a910d6cd4bd3c21d169a4efa69",
+      "bytes": 1409456,
+      "sdk_config_unchanged": true,
+      "diagnostics_off": true,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 4096,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 133223,
+        ".dram0.dummy": 118016,
+        ".dram0.data": 22992,
+        ".noinit": 0,
+        ".dram0.bss": 183880,
+        ".flash.text": 1062910,
+        ".flash_rodata_dummy": 1114112,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 188892,
+        ".flash.rodata_noload": 12111,
+        ".ext_ram.dummy": 1310688,
+        ".iram0.text_end": 149,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 88560,
+        ".debug_info": 5506035,
+        ".debug_abbrev": 593878,
+        ".debug_line": 4036315,
+        ".debug_frame": 224792,
+        ".debug_str": 670827,
+        ".debug_loc": 1656151,
+        ".debug_ranges": 154952,
+        ".debug_line_str": 10135,
+        ".debug_loclists": 80970,
+        ".debug_rnglists": 4038,
+        ".comment": 181,
+        ".xtensa.info": 56,
+        ".xt.prop": 2868,
+        ".xt.lit": 56
+      },
+      "snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-demo"
+    },
+    "usb_echo": {
+      "completed": true,
+      "image_sha256": "d25d74895977ec1dfbd7f502a082ce30033a7edb06974c5ce386a50302f9700a",
+      "bytes": 241776,
+      "sdk_config_unchanged": true,
+      "diagnostics_off": true,
+      "sections": {
+        ".rtc.text": 0,
+        ".rtc.force_fast": 0,
+        ".rtc_noinit": 0,
+        ".rtc.force_slow": 32,
+        ".rtc_reserved": 24,
+        ".iram0.vectors": 1028,
+        ".iram0.text": 65339,
+        ".dram0.dummy": 50176,
+        ".dram0.data": 12904,
+        ".noinit": 0,
+        ".dram0.bss": 2816,
+        ".flash.text": 112798,
+        ".flash_rodata_dummy": 131072,
+        ".flash.appdesc": 256,
+        ".flash.rodata": 49300,
+        ".ext_ram.dummy": 196576,
+        ".iram0.text_end": 193,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.heap_start": 0,
+        ".debug_aranges": 27328,
+        ".debug_info": 1779899,
+        ".debug_abbrev": 185775,
+        ".debug_line": 1053196,
+        ".debug_frame": 67056,
+        ".debug_str": 241001,
+        ".debug_loc": 400550,
+        ".debug_ranges": 29000,
+        ".debug_line_str": 6184,
+        ".debug_loclists": 50915,
+        ".debug_rnglists": 1724,
+        ".comment": 122,
+        ".xtensa.info": 56
+      },
+      "snapshot": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-readiness-2026-12-20/sdk-usb_echo"
+    }
+  },
+  "controller_recovery": "Fresh-profile SDK empty ELF anchor is produced by _project_elf_src build target, not configure; original failed controller state preserved. No compiler/protection exceptions added.",
+  "bench_control_scope_note": "Initial generic alert checker applied to console bench incorrectly; absence reproduced in current SDKdefault. Full board alert checker passed and remains mandatory. Original failure retained."
+}

@@ -1,0 +1,151 @@
+{
+  "completed": true,
+  "scope": "Resume consolidation, O2 host correctness; prior157normal groups reused only after functional source equality check; no simulated CPU claim",
+  "steps": [
+    {
+      "name": "sim-sanitized-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "-DCMAKE_C_FLAGS=-O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "exit": 0,
+      "seconds": 0.8798309579724446
+    },
+    {
+      "name": "sim-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.04159283300396055
+    },
+    {
+      "name": "sim-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--no-tests=error",
+        "--output-on-failure"
+      ],
+      "exit": 0,
+      "seconds": 542.3744683330297
+    },
+    {
+      "name": "native-normal-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "-DCMAKE_C_FLAGS=-O2 -g"
+      ],
+      "exit": 0,
+      "seconds": 1.0044056249898858
+    },
+    {
+      "name": "native-normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 6.01165029197
+    },
+    {
+      "name": "native-normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-normal",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "_threads$"
+      ],
+      "exit": 0,
+      "seconds": 675.7075324589969
+    },
+    {
+      "name": "native-sanitized-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "-DCMAKE_C_FLAGS=-O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "exit": 0,
+      "seconds": 0.9665115840034559
+    },
+    {
+      "name": "native-sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 9.00682962499559
+    },
+    {
+      "name": "native-sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--no-tests=error",
+        "--output-on-failure",
+        "-R",
+        "_threads$"
+      ],
+      "exit": 0,
+      "seconds": 675.060961582989
+    },
+    {
+      "name": "includes",
+      "args": [
+        "/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "tools/check_includes.py"
+      ],
+      "exit": 0,
+      "seconds": 0.11802766600158066
+    }
+  ],
+  "source_commit": "001063443ab9e78d8efdd54e646993bf82e396f3",
+  "normal157_reference": {
+    "full": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-consolidation-2026-12-20/sim-normal-tests.log",
+    "rerun8": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-consolidation-2026-12-20/sim-normal-rerun-local-network.log",
+    "functional_changes_since": false,
+    "changed_paths": [
+      "firmware/docs/backlog/MCP_INTEGRATION.md",
+      "firmware/tools/RESUME_2026-12-20.md"
+    ]
+  },
+  "summaries": {
+    "sim-sanitized": [
+      "100% tests passed, 0 tests failed out of 157",
+      "Total Test time (real) = 542.35 sec"
+    ],
+    "native-normal": [
+      "100% tests passed, 0 tests failed out of 38",
+      "Total Test time (real) = 675.69 sec"
+    ],
+    "native-sanitized": [
+      "100% tests passed, 0 tests failed out of 38",
+      "Total Test time (real) = 675.04 sec"
+    ]
+  }
+}

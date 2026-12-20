@@ -1,0 +1,13 @@
+# Checkpoint v1 — corretta esecuzione software, timing ancora non conforme
+
+Sorgenti funzionali0010634.157gruppi normaliO2 riutilizzati dopo identità sorgenti (149+8con accesso loopback),157ASan/UBSan e38nativi per ciascun profilo completati. Quattro buildSDKPerformance/sondeOFF; default genericoSDKdefault conservato. Board eDemo: alert+samplerIRAM verificati. Bench console: samplerIRAM verificato; l’alertISR non viene armato/collegato né inPerformance né in una buildSDKdefault fresca; il primo checker generico applicato a quel profilo era non pertinente, non una protezione rimossa dall’ottimizzazione. SDKassertion/wrapper/config integri. Il fileancora vuotoSDK è generato dal suo target di build, non dalla sola configure: tentativo delcontroller conservato.
+
+ImmaginePerformanceOFF25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91: OTA/confermaavvio,60s/31campioni,30,1613%CPUaggregata,min30,max31; nessun esito per-coreOFF. Programma di calcolo reale10s,Stop/Delete,FREE/cattura invalida superati; boot175 invariato nel segmento,16righe isolate. Non prova stabilità600s,periferiche,carico massimo o tutti i criteri.
+
+Risorse durante una separataOTA diagnostica sullo stessohash:4728/5120B interni aggiuntivi conservativi; stackworker1456B liberi,minimo512 richiesto. SnapshotdopoSDK prima di pubblicareFINAL_DONE; letture a corefermi, breakpointtemporaneo rimosso e core ripresi. RAM disponibile nella fotografia:18771B interna e105412BPSRAM; somma conservativa dei minimi per regione18559/105412B (non minimo globale simultaneo). Non è un timing no-debug. Prime preparazioni fallite conservate: simbolo statico con suffisso,lettura richiesta con core in esecuzione,osservatore arrivato dopo upload; non dimostrano un difetto firmware. RawRAM/flash restano privati,hash nelmanifest.
+
+CI50669698419 sulcommit0010634 riuscita; binario e audit realmente scaricati/hash confrontati. Il binarioCI99f3a590 non è il binario fisico25d53: non trasferire automaticamente la qualifica del boot fra loro.
+
+VM-07 resta NON SUPERATO in entrambi i profili: [due prove reali](../2026-12-20-v1-timing-screen/README.md). [Piano da approvare](../../../docs/architecture/PROPOSED_VM_TIMED_WAKE_2026-12-20.md). Nessun nuovo codice scheduler o tag.600s/noFlow,rollback negativo/readbackfinale e collaudi elettrici/rete restano da completare; leggere la ripresa corrente per l’immagine realmente lasciata.
+
+Ripristino finale dopo il controlloSDKdefault: stessaPerformanceOFF25d53,OTA confermata,60s e programma10s con cleanup passati; boot179 invariato,EMPTY/Idle e16righe isolate. SessioneUSB13 chiusa regolarmente dal comando37; porta rilasciata. Evidenze restored-performance-*.json. Nessun tag né modifica main.

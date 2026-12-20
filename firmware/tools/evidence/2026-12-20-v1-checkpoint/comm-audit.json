@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "scope": "Performance ordinary candidate readiness after full O2 host regressions and four SDK builds; physical qualification and default promotion still pending",
+  "all_six_diagnostic_flags_off": true,
+  "sdk_config_unchanged": true,
+  "static_section_deltas_vs_ordinary_Og_copy_guard": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "compiler_audit": {
+    "profile": "performance",
+    "project_flag": "-O2",
+    "sdk_optimization": "-Og",
+    "sdk_feature_configuration": "debug",
+    "sdk_config_matches_baseline": true,
+    "project_translation_units": 145,
+    "sdk_translation_units": 1095,
+    "project_assembly_units_unchanged": 0,
+    "sdk_c_cpp_units_optimized": 0,
+    "sdk_assembly_units_unchanged": 16,
+    "non_optimization_flags_match_baseline": false,
+    "empty_sdk_elf_anchors_identical_to_baseline": 1,
+    "sdk_task_wrapper_enabled": true,
+    "assertion_level": 2,
+    "wrapper_symbol_verified": true,
+    "physical_acceptance_proven": false
+  },
+  "image": {
+    "bytes": 1414576,
+    "sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+    "flow_version": "1.0.0"
+  },
+  "source_base": "001063443ab9e78d8efdd54e646993bf82e396f3",
+  "physical_stack_watermarks_pending": true,
+  "full_physical_acceptance_pending": true
+}

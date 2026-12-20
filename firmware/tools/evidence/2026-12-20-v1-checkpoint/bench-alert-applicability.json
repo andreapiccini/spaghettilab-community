@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "scope": "Console bench does not start production Safety/arm its ISR, same absence in fresh current SDKdefault and Performance; no missing-production-ISR waiver",
+  "baseline_image_sha256": "6fb14c0494ec7f203bc9fec2b80c1ee5c16a80ebab40f2d942763cb1fae8a897",
+  "performance_image_sha256": "238cf315ae1450a11a1cdc02cadf27d0608b93b4807be09ed6e85bee0cbdb22c",
+  "safety_alert_isr_present_sdk_default": false,
+  "safety_alert_isr_present_performance": false,
+  "sampler_check_still_required": true,
+  "ordinary_board_and_demo_alert_checks_still_required": true
+}
