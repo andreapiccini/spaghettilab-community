@@ -1,0 +1,5835 @@
+{
+  "completed": true,
+  "scope": "Diagnostic bytecode only on unchanged R2 candidate; first time_now of each timed turn versus publication timestamp; extra topic/instructions, not original VM07 acceptance and not causal attribution among guards,maintenance,locks,IRQs",
+  "acceptance_claim": false,
+  "boot_before": 184,
+  "package_sha256": "89ea1397ae45a2250a8b1dc8cacdebe566ed0f335f134abf582059bf55236619",
+  "phase_snapshot": {
+    "snapshot": 2,
+    "protothread": 0,
+    "position": 51,
+    "state": 2,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [],
+    "locals": [
+      61,
+      222202166,
+      222102474,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "globals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "phase_us_mod32": 216102166,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 1222,
+    "record_bytes": 12,
+    "networks": [
+      256,
+      257
+    ],
+    "bytes": 14664,
+    "sha256": "b9ac1001f21d8e9b09a23e8f8b541d80945bfdfb60e11fc6f470d41b77dd347c"
+  },
+  "records": [
+    {
+      "counter": 73,
+      "due_us_mod32": 223302166,
+      "first_time_now_us_mod32": 223302302,
+      "publish_us_mod32": 223302471,
+      "before_first_time_now_us": 136,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 305
+    },
+    {
+      "counter": 74,
+      "due_us_mod32": 223402166,
+      "first_time_now_us_mod32": 223402747,
+      "publish_us_mod32": 223402845,
+      "before_first_time_now_us": 581,
+      "first_time_now_to_publish_us": 98,
+      "total_lateness_us": 679
+    },
+    {
+      "counter": 75,
+      "due_us_mod32": 223502166,
+      "first_time_now_us_mod32": 223502364,
+      "publish_us_mod32": 223502503,
+      "before_first_time_now_us": 198,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 337
+    },
+    {
+      "counter": 76,
+      "due_us_mod32": 223602166,
+      "first_time_now_us_mod32": 223602282,
+      "publish_us_mod32": 223602446,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 280
+    },
+    {
+      "counter": 77,
+      "due_us_mod32": 223702166,
+      "first_time_now_us_mod32": 223703107,
+      "publish_us_mod32": 223703198,
+      "before_first_time_now_us": 941,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 1032
+    },
+    {
+      "counter": 78,
+      "due_us_mod32": 223802166,
+      "first_time_now_us_mod32": 223802282,
+      "publish_us_mod32": 223802430,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 79,
+      "due_us_mod32": 223902166,
+      "first_time_now_us_mod32": 223902821,
+      "publish_us_mod32": 223902914,
+      "before_first_time_now_us": 655,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 748
+    },
+    {
+      "counter": 80,
+      "due_us_mod32": 224002166,
+      "first_time_now_us_mod32": 224002253,
+      "publish_us_mod32": 224002418,
+      "before_first_time_now_us": 87,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 252
+    },
+    {
+      "counter": 81,
+      "due_us_mod32": 224102166,
+      "first_time_now_us_mod32": 224102309,
+      "publish_us_mod32": 224102478,
+      "before_first_time_now_us": 143,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 312
+    },
+    {
+      "counter": 82,
+      "due_us_mod32": 224202166,
+      "first_time_now_us_mod32": 224203290,
+      "publish_us_mod32": 224203449,
+      "before_first_time_now_us": 1124,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 1283
+    },
+    {
+      "counter": 83,
+      "due_us_mod32": 224302166,
+      "first_time_now_us_mod32": 224302336,
+      "publish_us_mod32": 224302505,
+      "before_first_time_now_us": 170,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 339
+    },
+    {
+      "counter": 84,
+      "due_us_mod32": 224402166,
+      "first_time_now_us_mod32": 224402276,
+      "publish_us_mod32": 224402419,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 253
+    },
+    {
+      "counter": 85,
+      "due_us_mod32": 224502166,
+      "first_time_now_us_mod32": 224502277,
+      "publish_us_mod32": 224502432,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 86,
+      "due_us_mod32": 224602166,
+      "first_time_now_us_mod32": 224602343,
+      "publish_us_mod32": 224602482,
+      "before_first_time_now_us": 177,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 316
+    },
+    {
+      "counter": 87,
+      "due_us_mod32": 224702166,
+      "first_time_now_us_mod32": 224702846,
+      "publish_us_mod32": 224702938,
+      "before_first_time_now_us": 680,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 772
+    },
+    {
+      "counter": 88,
+      "due_us_mod32": 224802166,
+      "first_time_now_us_mod32": 224802278,
+      "publish_us_mod32": 224802442,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 89,
+      "due_us_mod32": 224902166,
+      "first_time_now_us_mod32": 224902292,
+      "publish_us_mod32": 224902440,
+      "before_first_time_now_us": 126,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 90,
+      "due_us_mod32": 225002166,
+      "first_time_now_us_mod32": 225002577,
+      "publish_us_mod32": 225002701,
+      "before_first_time_now_us": 411,
+      "first_time_now_to_publish_us": 124,
+      "total_lateness_us": 535
+    },
+    {
+      "counter": 91,
+      "due_us_mod32": 225102166,
+      "first_time_now_us_mod32": 225102571,
+      "publish_us_mod32": 225102664,
+      "before_first_time_now_us": 405,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 498
+    },
+    {
+      "counter": 92,
+      "due_us_mod32": 225202166,
+      "first_time_now_us_mod32": 225202276,
+      "publish_us_mod32": 225202432,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 93,
+      "due_us_mod32": 225302166,
+      "first_time_now_us_mod32": 225302266,
+      "publish_us_mod32": 225302436,
+      "before_first_time_now_us": 100,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 94,
+      "due_us_mod32": 225402166,
+      "first_time_now_us_mod32": 225402805,
+      "publish_us_mod32": 225402976,
+      "before_first_time_now_us": 639,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 810
+    },
+    {
+      "counter": 95,
+      "due_us_mod32": 225502166,
+      "first_time_now_us_mod32": 225502278,
+      "publish_us_mod32": 225502417,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 251
+    },
+    {
+      "counter": 96,
+      "due_us_mod32": 225602166,
+      "first_time_now_us_mod32": 225602664,
+      "publish_us_mod32": 225602766,
+      "before_first_time_now_us": 498,
+      "first_time_now_to_publish_us": 102,
+      "total_lateness_us": 600
+    },
+    {
+      "counter": 97,
+      "due_us_mod32": 225702166,
+      "first_time_now_us_mod32": 225703051,
+      "publish_us_mod32": 225703219,
+      "before_first_time_now_us": 885,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 1053
+    },
+    {
+      "counter": 98,
+      "due_us_mod32": 225802166,
+      "first_time_now_us_mod32": 225802769,
+      "publish_us_mod32": 225802866,
+      "before_first_time_now_us": 603,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 700
+    },
+    {
+      "counter": 99,
+      "due_us_mod32": 225902166,
+      "first_time_now_us_mod32": 225902402,
+      "publish_us_mod32": 225902545,
+      "before_first_time_now_us": 236,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 379
+    },
+    {
+      "counter": 100,
+      "due_us_mod32": 226002166,
+      "first_time_now_us_mod32": 226002282,
+      "publish_us_mod32": 226002431,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 101,
+      "due_us_mod32": 226102166,
+      "first_time_now_us_mod32": 226102339,
+      "publish_us_mod32": 226102501,
+      "before_first_time_now_us": 173,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 335
+    },
+    {
+      "counter": 102,
+      "due_us_mod32": 226202166,
+      "first_time_now_us_mod32": 226202513,
+      "publish_us_mod32": 226202608,
+      "before_first_time_now_us": 347,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 442
+    },
+    {
+      "counter": 103,
+      "due_us_mod32": 226302166,
+      "first_time_now_us_mod32": 226302360,
+      "publish_us_mod32": 226302499,
+      "before_first_time_now_us": 194,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 333
+    },
+    {
+      "counter": 104,
+      "due_us_mod32": 226402166,
+      "first_time_now_us_mod32": 226402274,
+      "publish_us_mod32": 226402428,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 105,
+      "due_us_mod32": 226502166,
+      "first_time_now_us_mod32": 226502636,
+      "publish_us_mod32": 226502764,
+      "before_first_time_now_us": 470,
+      "first_time_now_to_publish_us": 128,
+      "total_lateness_us": 598
+    },
+    {
+      "counter": 106,
+      "due_us_mod32": 226602166,
+      "first_time_now_us_mod32": 226602835,
+      "publish_us_mod32": 226602987,
+      "before_first_time_now_us": 669,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 821
+    },
+    {
+      "counter": 107,
+      "due_us_mod32": 226702166,
+      "first_time_now_us_mod32": 226702322,
+      "publish_us_mod32": 226702493,
+      "before_first_time_now_us": 156,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 327
+    },
+    {
+      "counter": 108,
+      "due_us_mod32": 226802166,
+      "first_time_now_us_mod32": 226802497,
+      "publish_us_mod32": 226802632,
+      "before_first_time_now_us": 331,
+      "first_time_now_to_publish_us": 135,
+      "total_lateness_us": 466
+    },
+    {
+      "counter": 109,
+      "due_us_mod32": 226902166,
+      "first_time_now_us_mod32": 226903045,
+      "publish_us_mod32": 226903140,
+      "before_first_time_now_us": 879,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 974
+    },
+    {
+      "counter": 110,
+      "due_us_mod32": 227002166,
+      "first_time_now_us_mod32": 227002600,
+      "publish_us_mod32": 227002701,
+      "before_first_time_now_us": 434,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 535
+    },
+    {
+      "counter": 111,
+      "due_us_mod32": 227102166,
+      "first_time_now_us_mod32": 227102594,
+      "publish_us_mod32": 227102686,
+      "before_first_time_now_us": 428,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 520
+    },
+    {
+      "counter": 112,
+      "due_us_mod32": 227202166,
+      "first_time_now_us_mod32": 227202277,
+      "publish_us_mod32": 227202435,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 113,
+      "due_us_mod32": 227302166,
+      "first_time_now_us_mod32": 227302292,
+      "publish_us_mod32": 227302450,
+      "before_first_time_now_us": 126,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 284
+    },
+    {
+      "counter": 114,
+      "due_us_mod32": 227402166,
+      "first_time_now_us_mod32": 227402491,
+      "publish_us_mod32": 227402594,
+      "before_first_time_now_us": 325,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 428
+    },
+    {
+      "counter": 115,
+      "due_us_mod32": 227502166,
+      "first_time_now_us_mod32": 227502272,
+      "publish_us_mod32": 227502428,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 116,
+      "due_us_mod32": 227602166,
+      "first_time_now_us_mod32": 227602270,
+      "publish_us_mod32": 227602431,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 117,
+      "due_us_mod32": 227702166,
+      "first_time_now_us_mod32": 227702638,
+      "publish_us_mod32": 227702736,
+      "before_first_time_now_us": 472,
+      "first_time_now_to_publish_us": 98,
+      "total_lateness_us": 570
+    },
+    {
+      "counter": 118,
+      "due_us_mod32": 227802166,
+      "first_time_now_us_mod32": 227802387,
+      "publish_us_mod32": 227802564,
+      "before_first_time_now_us": 221,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 398
+    },
+    {
+      "counter": 119,
+      "due_us_mod32": 227902166,
+      "first_time_now_us_mod32": 227902284,
+      "publish_us_mod32": 227902435,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 120,
+      "due_us_mod32": 228002166,
+      "first_time_now_us_mod32": 228002729,
+      "publish_us_mod32": 228002827,
+      "before_first_time_now_us": 563,
+      "first_time_now_to_publish_us": 98,
+      "total_lateness_us": 661
+    },
+    {
+      "counter": 121,
+      "due_us_mod32": 228102166,
+      "first_time_now_us_mod32": 228102281,
+      "publish_us_mod32": 228102454,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 288
+    },
+    {
+      "counter": 122,
+      "due_us_mod32": 228202166,
+      "first_time_now_us_mod32": 228202950,
+      "publish_us_mod32": 228203115,
+      "before_first_time_now_us": 784,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 949
+    },
+    {
+      "counter": 123,
+      "due_us_mod32": 228302166,
+      "first_time_now_us_mod32": 228302511,
+      "publish_us_mod32": 228302652,
+      "before_first_time_now_us": 345,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 486
+    },
+    {
+      "counter": 124,
+      "due_us_mod32": 228402166,
+      "first_time_now_us_mod32": 228402289,
+      "publish_us_mod32": 228402453,
+      "before_first_time_now_us": 123,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 125,
+      "due_us_mod32": 228502166,
+      "first_time_now_us_mod32": 228502436,
+      "publish_us_mod32": 228502582,
+      "before_first_time_now_us": 270,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 416
+    },
+    {
+      "counter": 126,
+      "due_us_mod32": 228602166,
+      "first_time_now_us_mod32": 228602790,
+      "publish_us_mod32": 228602883,
+      "before_first_time_now_us": 624,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 717
+    },
+    {
+      "counter": 127,
+      "due_us_mod32": 228702166,
+      "first_time_now_us_mod32": 228702271,
+      "publish_us_mod32": 228702421,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 128,
+      "due_us_mod32": 228802166,
+      "first_time_now_us_mod32": 228802269,
+      "publish_us_mod32": 228802447,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 129,
+      "due_us_mod32": 228902166,
+      "first_time_now_us_mod32": 228902745,
+      "publish_us_mod32": 228902842,
+      "before_first_time_now_us": 579,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 676
+    },
+    {
+      "counter": 130,
+      "due_us_mod32": 229002166,
+      "first_time_now_us_mod32": 229002272,
+      "publish_us_mod32": 229002428,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 131,
+      "due_us_mod32": 229102166,
+      "first_time_now_us_mod32": 229102379,
+      "publish_us_mod32": 229102523,
+      "before_first_time_now_us": 213,
+      "first_time_now_to_publish_us": 144,
+      "total_lateness_us": 357
+    },
+    {
+      "counter": 132,
+      "due_us_mod32": 229202166,
+      "first_time_now_us_mod32": 229202278,
+      "publish_us_mod32": 229202428,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 133,
+      "due_us_mod32": 229302166,
+      "first_time_now_us_mod32": 229302288,
+      "publish_us_mod32": 229302436,
+      "before_first_time_now_us": 122,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 134,
+      "due_us_mod32": 229402166,
+      "first_time_now_us_mod32": 229402274,
+      "publish_us_mod32": 229402432,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 135,
+      "due_us_mod32": 229502166,
+      "first_time_now_us_mod32": 229502357,
+      "publish_us_mod32": 229502518,
+      "before_first_time_now_us": 191,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 352
+    },
+    {
+      "counter": 136,
+      "due_us_mod32": 229602166,
+      "first_time_now_us_mod32": 229602286,
+      "publish_us_mod32": 229602439,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 137,
+      "due_us_mod32": 229702166,
+      "first_time_now_us_mod32": 229702274,
+      "publish_us_mod32": 229702437,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 138,
+      "due_us_mod32": 229802166,
+      "first_time_now_us_mod32": 229802587,
+      "publish_us_mod32": 229802756,
+      "before_first_time_now_us": 421,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 590
+    },
+    {
+      "counter": 139,
+      "due_us_mod32": 229902166,
+      "first_time_now_us_mod32": 229902266,
+      "publish_us_mod32": 229902395,
+      "before_first_time_now_us": 100,
+      "first_time_now_to_publish_us": 129,
+      "total_lateness_us": 229
+    },
+    {
+      "counter": 140,
+      "due_us_mod32": 230002166,
+      "first_time_now_us_mod32": 230002282,
+      "publish_us_mod32": 230002456,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 174,
+      "total_lateness_us": 290
+    },
+    {
+      "counter": 141,
+      "due_us_mod32": 230102166,
+      "first_time_now_us_mod32": 230102278,
+      "publish_us_mod32": 230102410,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 132,
+      "total_lateness_us": 244
+    },
+    {
+      "counter": 142,
+      "due_us_mod32": 230202166,
+      "first_time_now_us_mod32": 230202278,
+      "publish_us_mod32": 230202456,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 290
+    },
+    {
+      "counter": 143,
+      "due_us_mod32": 230302166,
+      "first_time_now_us_mod32": 230302505,
+      "publish_us_mod32": 230302640,
+      "before_first_time_now_us": 339,
+      "first_time_now_to_publish_us": 135,
+      "total_lateness_us": 474
+    },
+    {
+      "counter": 144,
+      "due_us_mod32": 230402166,
+      "first_time_now_us_mod32": 230403266,
+      "publish_us_mod32": 230403431,
+      "before_first_time_now_us": 1100,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 1265
+    },
+    {
+      "counter": 145,
+      "due_us_mod32": 230502166,
+      "first_time_now_us_mod32": 230502268,
+      "publish_us_mod32": 230502404,
+      "before_first_time_now_us": 102,
+      "first_time_now_to_publish_us": 136,
+      "total_lateness_us": 238
+    },
+    {
+      "counter": 146,
+      "due_us_mod32": 230602166,
+      "first_time_now_us_mod32": 230602284,
+      "publish_us_mod32": 230602440,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 147,
+      "due_us_mod32": 230702166,
+      "first_time_now_us_mod32": 230702371,
+      "publish_us_mod32": 230702513,
+      "before_first_time_now_us": 205,
+      "first_time_now_to_publish_us": 142,
+      "total_lateness_us": 347
+    },
+    {
+      "counter": 148,
+      "due_us_mod32": 230802166,
+      "first_time_now_us_mod32": 230802295,
+      "publish_us_mod32": 230802445,
+      "before_first_time_now_us": 129,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 149,
+      "due_us_mod32": 230902166,
+      "first_time_now_us_mod32": 230902286,
+      "publish_us_mod32": 230902451,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 285
+    },
+    {
+      "counter": 150,
+      "due_us_mod32": 231002166,
+      "first_time_now_us_mod32": 231002335,
+      "publish_us_mod32": 231002478,
+      "before_first_time_now_us": 169,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 312
+    },
+    {
+      "counter": 151,
+      "due_us_mod32": 231102166,
+      "first_time_now_us_mod32": 231102282,
+      "publish_us_mod32": 231102410,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 128,
+      "total_lateness_us": 244
+    },
+    {
+      "counter": 152,
+      "due_us_mod32": 231202166,
+      "first_time_now_us_mod32": 231202410,
+      "publish_us_mod32": 231202559,
+      "before_first_time_now_us": 244,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 393
+    },
+    {
+      "counter": 153,
+      "due_us_mod32": 231302166,
+      "first_time_now_us_mod32": 231302608,
+      "publish_us_mod32": 231302707,
+      "before_first_time_now_us": 442,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 541
+    },
+    {
+      "counter": 154,
+      "due_us_mod32": 231402166,
+      "first_time_now_us_mod32": 231402289,
+      "publish_us_mod32": 231402437,
+      "before_first_time_now_us": 123,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 155,
+      "due_us_mod32": 231502166,
+      "first_time_now_us_mod32": 231502464,
+      "publish_us_mod32": 231502598,
+      "before_first_time_now_us": 298,
+      "first_time_now_to_publish_us": 134,
+      "total_lateness_us": 432
+    },
+    {
+      "counter": 156,
+      "due_us_mod32": 231602166,
+      "first_time_now_us_mod32": 231602566,
+      "publish_us_mod32": 231602720,
+      "before_first_time_now_us": 400,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 554
+    },
+    {
+      "counter": 157,
+      "due_us_mod32": 231702166,
+      "first_time_now_us_mod32": 231702366,
+      "publish_us_mod32": 231702526,
+      "before_first_time_now_us": 200,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 360
+    },
+    {
+      "counter": 158,
+      "due_us_mod32": 231802166,
+      "first_time_now_us_mod32": 231802279,
+      "publish_us_mod32": 231802435,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 159,
+      "due_us_mod32": 231902166,
+      "first_time_now_us_mod32": 231902273,
+      "publish_us_mod32": 231902453,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 180,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 160,
+      "due_us_mod32": 232002166,
+      "first_time_now_us_mod32": 232002285,
+      "publish_us_mod32": 232002452,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 161,
+      "due_us_mod32": 232102166,
+      "first_time_now_us_mod32": 232102363,
+      "publish_us_mod32": 232102534,
+      "before_first_time_now_us": 197,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 368
+    },
+    {
+      "counter": 162,
+      "due_us_mod32": 232202166,
+      "first_time_now_us_mod32": 232202281,
+      "publish_us_mod32": 232202442,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 163,
+      "due_us_mod32": 232302166,
+      "first_time_now_us_mod32": 232302535,
+      "publish_us_mod32": 232302630,
+      "before_first_time_now_us": 369,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 464
+    },
+    {
+      "counter": 164,
+      "due_us_mod32": 232402166,
+      "first_time_now_us_mod32": 232402346,
+      "publish_us_mod32": 232402512,
+      "before_first_time_now_us": 180,
+      "first_time_now_to_publish_us": 166,
+      "total_lateness_us": 346
+    },
+    {
+      "counter": 165,
+      "due_us_mod32": 232502166,
+      "first_time_now_us_mod32": 232502282,
+      "publish_us_mod32": 232502438,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 166,
+      "due_us_mod32": 232602166,
+      "first_time_now_us_mod32": 232602276,
+      "publish_us_mod32": 232602421,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 145,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 167,
+      "due_us_mod32": 232702166,
+      "first_time_now_us_mod32": 232702276,
+      "publish_us_mod32": 232702453,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 168,
+      "due_us_mod32": 232802166,
+      "first_time_now_us_mod32": 232802515,
+      "publish_us_mod32": 232802643,
+      "before_first_time_now_us": 349,
+      "first_time_now_to_publish_us": 128,
+      "total_lateness_us": 477
+    },
+    {
+      "counter": 169,
+      "due_us_mod32": 232902166,
+      "first_time_now_us_mod32": 232902547,
+      "publish_us_mod32": 232902653,
+      "before_first_time_now_us": 381,
+      "first_time_now_to_publish_us": 106,
+      "total_lateness_us": 487
+    },
+    {
+      "counter": 170,
+      "due_us_mod32": 233002166,
+      "first_time_now_us_mod32": 233002287,
+      "publish_us_mod32": 233002443,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 277
+    },
+    {
+      "counter": 171,
+      "due_us_mod32": 233102166,
+      "first_time_now_us_mod32": 233102302,
+      "publish_us_mod32": 233102466,
+      "before_first_time_now_us": 136,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 300
+    },
+    {
+      "counter": 172,
+      "due_us_mod32": 233202166,
+      "first_time_now_us_mod32": 233202269,
+      "publish_us_mod32": 233202444,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 175,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 173,
+      "due_us_mod32": 233302166,
+      "first_time_now_us_mod32": 233302531,
+      "publish_us_mod32": 233302640,
+      "before_first_time_now_us": 365,
+      "first_time_now_to_publish_us": 109,
+      "total_lateness_us": 474
+    },
+    {
+      "counter": 174,
+      "due_us_mod32": 233402166,
+      "first_time_now_us_mod32": 233402357,
+      "publish_us_mod32": 233402515,
+      "before_first_time_now_us": 191,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 349
+    },
+    {
+      "counter": 175,
+      "due_us_mod32": 233502166,
+      "first_time_now_us_mod32": 233502377,
+      "publish_us_mod32": 233502538,
+      "before_first_time_now_us": 211,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 372
+    },
+    {
+      "counter": 176,
+      "due_us_mod32": 233602166,
+      "first_time_now_us_mod32": 233602272,
+      "publish_us_mod32": 233602432,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 177,
+      "due_us_mod32": 233702166,
+      "first_time_now_us_mod32": 233702276,
+      "publish_us_mod32": 233702441,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 275
+    },
+    {
+      "counter": 178,
+      "due_us_mod32": 233802166,
+      "first_time_now_us_mod32": 233802381,
+      "publish_us_mod32": 233802550,
+      "before_first_time_now_us": 215,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 384
+    },
+    {
+      "counter": 179,
+      "due_us_mod32": 233902166,
+      "first_time_now_us_mod32": 233902408,
+      "publish_us_mod32": 233902569,
+      "before_first_time_now_us": 242,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 403
+    },
+    {
+      "counter": 180,
+      "due_us_mod32": 234002166,
+      "first_time_now_us_mod32": 234002274,
+      "publish_us_mod32": 234002450,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 176,
+      "total_lateness_us": 284
+    },
+    {
+      "counter": 181,
+      "due_us_mod32": 234102166,
+      "first_time_now_us_mod32": 234102948,
+      "publish_us_mod32": 234103041,
+      "before_first_time_now_us": 782,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 875
+    },
+    {
+      "counter": 182,
+      "due_us_mod32": 234202166,
+      "first_time_now_us_mod32": 234202566,
+      "publish_us_mod32": 234202661,
+      "before_first_time_now_us": 400,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 495
+    },
+    {
+      "counter": 183,
+      "due_us_mod32": 234302166,
+      "first_time_now_us_mod32": 234302547,
+      "publish_us_mod32": 234302637,
+      "before_first_time_now_us": 381,
+      "first_time_now_to_publish_us": 90,
+      "total_lateness_us": 471
+    },
+    {
+      "counter": 184,
+      "due_us_mod32": 234402166,
+      "first_time_now_us_mod32": 234402475,
+      "publish_us_mod32": 234402654,
+      "before_first_time_now_us": 309,
+      "first_time_now_to_publish_us": 179,
+      "total_lateness_us": 488
+    },
+    {
+      "counter": 185,
+      "due_us_mod32": 234502166,
+      "first_time_now_us_mod32": 234502523,
+      "publish_us_mod32": 234502614,
+      "before_first_time_now_us": 357,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 448
+    },
+    {
+      "counter": 186,
+      "due_us_mod32": 234602166,
+      "first_time_now_us_mod32": 234602652,
+      "publish_us_mod32": 234602816,
+      "before_first_time_now_us": 486,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 650
+    },
+    {
+      "counter": 187,
+      "due_us_mod32": 234702166,
+      "first_time_now_us_mod32": 234702278,
+      "publish_us_mod32": 234702427,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 261
+    },
+    {
+      "counter": 188,
+      "due_us_mod32": 234802166,
+      "first_time_now_us_mod32": 234802567,
+      "publish_us_mod32": 234802670,
+      "before_first_time_now_us": 401,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 504
+    },
+    {
+      "counter": 189,
+      "due_us_mod32": 234902166,
+      "first_time_now_us_mod32": 234903270,
+      "publish_us_mod32": 234903432,
+      "before_first_time_now_us": 1104,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 1266
+    },
+    {
+      "counter": 190,
+      "due_us_mod32": 235002166,
+      "first_time_now_us_mod32": 235002286,
+      "publish_us_mod32": 235002439,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 191,
+      "due_us_mod32": 235102166,
+      "first_time_now_us_mod32": 235102282,
+      "publish_us_mod32": 235102465,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 183,
+      "total_lateness_us": 299
+    },
+    {
+      "counter": 192,
+      "due_us_mod32": 235202166,
+      "first_time_now_us_mod32": 235202277,
+      "publish_us_mod32": 235202440,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 193,
+      "due_us_mod32": 235302166,
+      "first_time_now_us_mod32": 235302275,
+      "publish_us_mod32": 235302430,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 194,
+      "due_us_mod32": 235402166,
+      "first_time_now_us_mod32": 235402321,
+      "publish_us_mod32": 235402478,
+      "before_first_time_now_us": 155,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 312
+    },
+    {
+      "counter": 195,
+      "due_us_mod32": 235502166,
+      "first_time_now_us_mod32": 235502749,
+      "publish_us_mod32": 235502900,
+      "before_first_time_now_us": 583,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 734
+    },
+    {
+      "counter": 196,
+      "due_us_mod32": 235602166,
+      "first_time_now_us_mod32": 235602606,
+      "publish_us_mod32": 235602701,
+      "before_first_time_now_us": 440,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 535
+    },
+    {
+      "counter": 197,
+      "due_us_mod32": 235702166,
+      "first_time_now_us_mod32": 235702272,
+      "publish_us_mod32": 235702436,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 198,
+      "due_us_mod32": 235802166,
+      "first_time_now_us_mod32": 235802275,
+      "publish_us_mod32": 235802440,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 199,
+      "due_us_mod32": 235902166,
+      "first_time_now_us_mod32": 235902507,
+      "publish_us_mod32": 235902604,
+      "before_first_time_now_us": 341,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 438
+    },
+    {
+      "counter": 200,
+      "due_us_mod32": 236002166,
+      "first_time_now_us_mod32": 236002816,
+      "publish_us_mod32": 236002984,
+      "before_first_time_now_us": 650,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 818
+    },
+    {
+      "counter": 201,
+      "due_us_mod32": 236102166,
+      "first_time_now_us_mod32": 236102370,
+      "publish_us_mod32": 236102518,
+      "before_first_time_now_us": 204,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 352
+    },
+    {
+      "counter": 202,
+      "due_us_mod32": 236202166,
+      "first_time_now_us_mod32": 236202578,
+      "publish_us_mod32": 236202671,
+      "before_first_time_now_us": 412,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 505
+    },
+    {
+      "counter": 203,
+      "due_us_mod32": 236302166,
+      "first_time_now_us_mod32": 236302272,
+      "publish_us_mod32": 236302430,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 204,
+      "due_us_mod32": 236402166,
+      "first_time_now_us_mod32": 236402396,
+      "publish_us_mod32": 236402553,
+      "before_first_time_now_us": 230,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 387
+    },
+    {
+      "counter": 205,
+      "due_us_mod32": 236502166,
+      "first_time_now_us_mod32": 236502281,
+      "publish_us_mod32": 236502440,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 206,
+      "due_us_mod32": 236602166,
+      "first_time_now_us_mod32": 236602280,
+      "publish_us_mod32": 236602440,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 207,
+      "due_us_mod32": 236702166,
+      "first_time_now_us_mod32": 236702510,
+      "publish_us_mod32": 236702678,
+      "before_first_time_now_us": 344,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 512
+    },
+    {
+      "counter": 208,
+      "due_us_mod32": 236802166,
+      "first_time_now_us_mod32": 236802541,
+      "publish_us_mod32": 236802638,
+      "before_first_time_now_us": 375,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 472
+    },
+    {
+      "counter": 209,
+      "due_us_mod32": 236902166,
+      "first_time_now_us_mod32": 236902269,
+      "publish_us_mod32": 236902417,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 251
+    },
+    {
+      "counter": 210,
+      "due_us_mod32": 237002166,
+      "first_time_now_us_mod32": 237002282,
+      "publish_us_mod32": 237002449,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 211,
+      "due_us_mod32": 237102166,
+      "first_time_now_us_mod32": 237102608,
+      "publish_us_mod32": 237102764,
+      "before_first_time_now_us": 442,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 598
+    },
+    {
+      "counter": 212,
+      "due_us_mod32": 237202166,
+      "first_time_now_us_mod32": 237202358,
+      "publish_us_mod32": 237202508,
+      "before_first_time_now_us": 192,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 342
+    },
+    {
+      "counter": 213,
+      "due_us_mod32": 237302166,
+      "first_time_now_us_mod32": 237302273,
+      "publish_us_mod32": 237302424,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 214,
+      "due_us_mod32": 237402166,
+      "first_time_now_us_mod32": 237402271,
+      "publish_us_mod32": 237402417,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 251
+    },
+    {
+      "counter": 215,
+      "due_us_mod32": 237502166,
+      "first_time_now_us_mod32": 237502285,
+      "publish_us_mod32": 237502437,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 216,
+      "due_us_mod32": 237602166,
+      "first_time_now_us_mod32": 237602272,
+      "publish_us_mod32": 237602421,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 217,
+      "due_us_mod32": 237702166,
+      "first_time_now_us_mod32": 237702781,
+      "publish_us_mod32": 237702946,
+      "before_first_time_now_us": 615,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 780
+    },
+    {
+      "counter": 218,
+      "due_us_mod32": 237802166,
+      "first_time_now_us_mod32": 237802286,
+      "publish_us_mod32": 237802439,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 219,
+      "due_us_mod32": 237902166,
+      "first_time_now_us_mod32": 237902275,
+      "publish_us_mod32": 237902435,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 220,
+      "due_us_mod32": 238002166,
+      "first_time_now_us_mod32": 238002279,
+      "publish_us_mod32": 238002437,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 221,
+      "due_us_mod32": 238102166,
+      "first_time_now_us_mod32": 238102271,
+      "publish_us_mod32": 238102395,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 124,
+      "total_lateness_us": 229
+    },
+    {
+      "counter": 222,
+      "due_us_mod32": 238202166,
+      "first_time_now_us_mod32": 238202471,
+      "publish_us_mod32": 238202641,
+      "before_first_time_now_us": 305,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 475
+    },
+    {
+      "counter": 223,
+      "due_us_mod32": 238302166,
+      "first_time_now_us_mod32": 238302460,
+      "publish_us_mod32": 238302597,
+      "before_first_time_now_us": 294,
+      "first_time_now_to_publish_us": 137,
+      "total_lateness_us": 431
+    },
+    {
+      "counter": 224,
+      "due_us_mod32": 238402166,
+      "first_time_now_us_mod32": 238402283,
+      "publish_us_mod32": 238402455,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 172,
+      "total_lateness_us": 289
+    },
+    {
+      "counter": 225,
+      "due_us_mod32": 238502166,
+      "first_time_now_us_mod32": 238502649,
+      "publish_us_mod32": 238502786,
+      "before_first_time_now_us": 483,
+      "first_time_now_to_publish_us": 137,
+      "total_lateness_us": 620
+    },
+    {
+      "counter": 226,
+      "due_us_mod32": 238602166,
+      "first_time_now_us_mod32": 238602930,
+      "publish_us_mod32": 238603040,
+      "before_first_time_now_us": 764,
+      "first_time_now_to_publish_us": 110,
+      "total_lateness_us": 874
+    },
+    {
+      "counter": 227,
+      "due_us_mod32": 238702166,
+      "first_time_now_us_mod32": 238702285,
+      "publish_us_mod32": 238702443,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 277
+    },
+    {
+      "counter": 228,
+      "due_us_mod32": 238802166,
+      "first_time_now_us_mod32": 238802481,
+      "publish_us_mod32": 238802642,
+      "before_first_time_now_us": 315,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 476
+    },
+    {
+      "counter": 229,
+      "due_us_mod32": 238902166,
+      "first_time_now_us_mod32": 238902287,
+      "publish_us_mod32": 238902448,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 282
+    },
+    {
+      "counter": 230,
+      "due_us_mod32": 239002166,
+      "first_time_now_us_mod32": 239002273,
+      "publish_us_mod32": 239002431,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 231,
+      "due_us_mod32": 239102166,
+      "first_time_now_us_mod32": 239102282,
+      "publish_us_mod32": 239102435,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 232,
+      "due_us_mod32": 239202166,
+      "first_time_now_us_mod32": 239202510,
+      "publish_us_mod32": 239202611,
+      "before_first_time_now_us": 344,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 445
+    },
+    {
+      "counter": 233,
+      "due_us_mod32": 239302166,
+      "first_time_now_us_mod32": 239302285,
+      "publish_us_mod32": 239302444,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 234,
+      "due_us_mod32": 239402166,
+      "first_time_now_us_mod32": 239402277,
+      "publish_us_mod32": 239402449,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 172,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 235,
+      "due_us_mod32": 239502166,
+      "first_time_now_us_mod32": 239502277,
+      "publish_us_mod32": 239502442,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 236,
+      "due_us_mod32": 239602166,
+      "first_time_now_us_mod32": 239602277,
+      "publish_us_mod32": 239602429,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 237,
+      "due_us_mod32": 239702166,
+      "first_time_now_us_mod32": 239702270,
+      "publish_us_mod32": 239702439,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 238,
+      "due_us_mod32": 239802166,
+      "first_time_now_us_mod32": 239802520,
+      "publish_us_mod32": 239802627,
+      "before_first_time_now_us": 354,
+      "first_time_now_to_publish_us": 107,
+      "total_lateness_us": 461
+    },
+    {
+      "counter": 239,
+      "due_us_mod32": 239902166,
+      "first_time_now_us_mod32": 239902568,
+      "publish_us_mod32": 239902740,
+      "before_first_time_now_us": 402,
+      "first_time_now_to_publish_us": 172,
+      "total_lateness_us": 574
+    },
+    {
+      "counter": 240,
+      "due_us_mod32": 240002166,
+      "first_time_now_us_mod32": 240002275,
+      "publish_us_mod32": 240002438,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 241,
+      "due_us_mod32": 240102166,
+      "first_time_now_us_mod32": 240102665,
+      "publish_us_mod32": 240102773,
+      "before_first_time_now_us": 499,
+      "first_time_now_to_publish_us": 108,
+      "total_lateness_us": 607
+    },
+    {
+      "counter": 242,
+      "due_us_mod32": 240202166,
+      "first_time_now_us_mod32": 240202344,
+      "publish_us_mod32": 240202512,
+      "before_first_time_now_us": 178,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 346
+    },
+    {
+      "counter": 243,
+      "due_us_mod32": 240302166,
+      "first_time_now_us_mod32": 240302325,
+      "publish_us_mod32": 240302503,
+      "before_first_time_now_us": 159,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 337
+    },
+    {
+      "counter": 244,
+      "due_us_mod32": 240402166,
+      "first_time_now_us_mod32": 240402277,
+      "publish_us_mod32": 240402427,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 261
+    },
+    {
+      "counter": 245,
+      "due_us_mod32": 240502166,
+      "first_time_now_us_mod32": 240502254,
+      "publish_us_mod32": 240502399,
+      "before_first_time_now_us": 88,
+      "first_time_now_to_publish_us": 145,
+      "total_lateness_us": 233
+    },
+    {
+      "counter": 246,
+      "due_us_mod32": 240602166,
+      "first_time_now_us_mod32": 240602669,
+      "publish_us_mod32": 240602808,
+      "before_first_time_now_us": 503,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 642
+    },
+    {
+      "counter": 247,
+      "due_us_mod32": 240702166,
+      "first_time_now_us_mod32": 240702480,
+      "publish_us_mod32": 240702577,
+      "before_first_time_now_us": 314,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 411
+    },
+    {
+      "counter": 248,
+      "due_us_mod32": 240802166,
+      "first_time_now_us_mod32": 240802280,
+      "publish_us_mod32": 240802429,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 249,
+      "due_us_mod32": 240902166,
+      "first_time_now_us_mod32": 240902277,
+      "publish_us_mod32": 240902426,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 260
+    },
+    {
+      "counter": 250,
+      "due_us_mod32": 241002166,
+      "first_time_now_us_mod32": 241002274,
+      "publish_us_mod32": 241002449,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 175,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 251,
+      "due_us_mod32": 241102166,
+      "first_time_now_us_mod32": 241102464,
+      "publish_us_mod32": 241102578,
+      "before_first_time_now_us": 298,
+      "first_time_now_to_publish_us": 114,
+      "total_lateness_us": 412
+    },
+    {
+      "counter": 252,
+      "due_us_mod32": 241202166,
+      "first_time_now_us_mod32": 241202287,
+      "publish_us_mod32": 241202452,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 253,
+      "due_us_mod32": 241302166,
+      "first_time_now_us_mod32": 241302535,
+      "publish_us_mod32": 241302636,
+      "before_first_time_now_us": 369,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 470
+    },
+    {
+      "counter": 254,
+      "due_us_mod32": 241402166,
+      "first_time_now_us_mod32": 241402279,
+      "publish_us_mod32": 241402440,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 255,
+      "due_us_mod32": 241502166,
+      "first_time_now_us_mod32": 241502496,
+      "publish_us_mod32": 241502651,
+      "before_first_time_now_us": 330,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 485
+    },
+    {
+      "counter": 256,
+      "due_us_mod32": 241602166,
+      "first_time_now_us_mod32": 241602513,
+      "publish_us_mod32": 241602638,
+      "before_first_time_now_us": 347,
+      "first_time_now_to_publish_us": 125,
+      "total_lateness_us": 472
+    },
+    {
+      "counter": 257,
+      "due_us_mod32": 241702166,
+      "first_time_now_us_mod32": 241702258,
+      "publish_us_mod32": 241702416,
+      "before_first_time_now_us": 92,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 250
+    },
+    {
+      "counter": 258,
+      "due_us_mod32": 241802166,
+      "first_time_now_us_mod32": 241802276,
+      "publish_us_mod32": 241802429,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 259,
+      "due_us_mod32": 241902166,
+      "first_time_now_us_mod32": 241902281,
+      "publish_us_mod32": 241902438,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 260,
+      "due_us_mod32": 242002166,
+      "first_time_now_us_mod32": 242002572,
+      "publish_us_mod32": 242002663,
+      "before_first_time_now_us": 406,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 497
+    },
+    {
+      "counter": 261,
+      "due_us_mod32": 242102166,
+      "first_time_now_us_mod32": 242102308,
+      "publish_us_mod32": 242102454,
+      "before_first_time_now_us": 142,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 288
+    },
+    {
+      "counter": 262,
+      "due_us_mod32": 242202166,
+      "first_time_now_us_mod32": 242202279,
+      "publish_us_mod32": 242202440,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 263,
+      "due_us_mod32": 242302166,
+      "first_time_now_us_mod32": 242302274,
+      "publish_us_mod32": 242302415,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 249
+    },
+    {
+      "counter": 264,
+      "due_us_mod32": 242402166,
+      "first_time_now_us_mod32": 242402297,
+      "publish_us_mod32": 242402416,
+      "before_first_time_now_us": 131,
+      "first_time_now_to_publish_us": 119,
+      "total_lateness_us": 250
+    },
+    {
+      "counter": 265,
+      "due_us_mod32": 242502166,
+      "first_time_now_us_mod32": 242502500,
+      "publish_us_mod32": 242502591,
+      "before_first_time_now_us": 334,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 425
+    },
+    {
+      "counter": 266,
+      "due_us_mod32": 242602166,
+      "first_time_now_us_mod32": 242602286,
+      "publish_us_mod32": 242602446,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 280
+    },
+    {
+      "counter": 267,
+      "due_us_mod32": 242702166,
+      "first_time_now_us_mod32": 242702477,
+      "publish_us_mod32": 242702581,
+      "before_first_time_now_us": 311,
+      "first_time_now_to_publish_us": 104,
+      "total_lateness_us": 415
+    },
+    {
+      "counter": 268,
+      "due_us_mod32": 242802166,
+      "first_time_now_us_mod32": 242802283,
+      "publish_us_mod32": 242802422,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 256
+    },
+    {
+      "counter": 269,
+      "due_us_mod32": 242902166,
+      "first_time_now_us_mod32": 242902270,
+      "publish_us_mod32": 242902431,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 270,
+      "due_us_mod32": 243002166,
+      "first_time_now_us_mod32": 243002615,
+      "publish_us_mod32": 243002720,
+      "before_first_time_now_us": 449,
+      "first_time_now_to_publish_us": 105,
+      "total_lateness_us": 554
+    },
+    {
+      "counter": 271,
+      "due_us_mod32": 243102166,
+      "first_time_now_us_mod32": 243103089,
+      "publish_us_mod32": 243103177,
+      "before_first_time_now_us": 923,
+      "first_time_now_to_publish_us": 88,
+      "total_lateness_us": 1011
+    },
+    {
+      "counter": 272,
+      "due_us_mod32": 243202166,
+      "first_time_now_us_mod32": 243202547,
+      "publish_us_mod32": 243202650,
+      "before_first_time_now_us": 381,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 484
+    },
+    {
+      "counter": 273,
+      "due_us_mod32": 243302166,
+      "first_time_now_us_mod32": 243302279,
+      "publish_us_mod32": 243302443,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 277
+    },
+    {
+      "counter": 274,
+      "due_us_mod32": 243402166,
+      "first_time_now_us_mod32": 243402273,
+      "publish_us_mod32": 243402448,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 175,
+      "total_lateness_us": 282
+    },
+    {
+      "counter": 275,
+      "due_us_mod32": 243502166,
+      "first_time_now_us_mod32": 243502274,
+      "publish_us_mod32": 243502433,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 276,
+      "due_us_mod32": 243602166,
+      "first_time_now_us_mod32": 243602286,
+      "publish_us_mod32": 243602441,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 275
+    },
+    {
+      "counter": 277,
+      "due_us_mod32": 243702166,
+      "first_time_now_us_mod32": 243702561,
+      "publish_us_mod32": 243702666,
+      "before_first_time_now_us": 395,
+      "first_time_now_to_publish_us": 105,
+      "total_lateness_us": 500
+    },
+    {
+      "counter": 278,
+      "due_us_mod32": 243802166,
+      "first_time_now_us_mod32": 243802283,
+      "publish_us_mod32": 243802442,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 279,
+      "due_us_mod32": 243902166,
+      "first_time_now_us_mod32": 243902305,
+      "publish_us_mod32": 243902451,
+      "before_first_time_now_us": 139,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 285
+    },
+    {
+      "counter": 280,
+      "due_us_mod32": 244002166,
+      "first_time_now_us_mod32": 244002583,
+      "publish_us_mod32": 244002682,
+      "before_first_time_now_us": 417,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 516
+    },
+    {
+      "counter": 281,
+      "due_us_mod32": 244102166,
+      "first_time_now_us_mod32": 244102558,
+      "publish_us_mod32": 244102651,
+      "before_first_time_now_us": 392,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 485
+    },
+    {
+      "counter": 282,
+      "due_us_mod32": 244202166,
+      "first_time_now_us_mod32": 244202420,
+      "publish_us_mod32": 244202591,
+      "before_first_time_now_us": 254,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 425
+    },
+    {
+      "counter": 283,
+      "due_us_mod32": 244302166,
+      "first_time_now_us_mod32": 244303102,
+      "publish_us_mod32": 244303195,
+      "before_first_time_now_us": 936,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 1029
+    },
+    {
+      "counter": 284,
+      "due_us_mod32": 244402166,
+      "first_time_now_us_mod32": 244402369,
+      "publish_us_mod32": 244402530,
+      "before_first_time_now_us": 203,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 364
+    },
+    {
+      "counter": 285,
+      "due_us_mod32": 244502166,
+      "first_time_now_us_mod32": 244502282,
+      "publish_us_mod32": 244502435,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 286,
+      "due_us_mod32": 244602166,
+      "first_time_now_us_mod32": 244602565,
+      "publish_us_mod32": 244602660,
+      "before_first_time_now_us": 399,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 494
+    },
+    {
+      "counter": 287,
+      "due_us_mod32": 244702166,
+      "first_time_now_us_mod32": 244702373,
+      "publish_us_mod32": 244702538,
+      "before_first_time_now_us": 207,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 372
+    },
+    {
+      "counter": 288,
+      "due_us_mod32": 244802166,
+      "first_time_now_us_mod32": 244802313,
+      "publish_us_mod32": 244802449,
+      "before_first_time_now_us": 147,
+      "first_time_now_to_publish_us": 136,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 289,
+      "due_us_mod32": 244902166,
+      "first_time_now_us_mod32": 244902300,
+      "publish_us_mod32": 244902464,
+      "before_first_time_now_us": 134,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 298
+    },
+    {
+      "counter": 290,
+      "due_us_mod32": 245002166,
+      "first_time_now_us_mod32": 245002363,
+      "publish_us_mod32": 245002526,
+      "before_first_time_now_us": 197,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 360
+    },
+    {
+      "counter": 291,
+      "due_us_mod32": 245102166,
+      "first_time_now_us_mod32": 245102559,
+      "publish_us_mod32": 245102652,
+      "before_first_time_now_us": 393,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 486
+    },
+    {
+      "counter": 292,
+      "due_us_mod32": 245202166,
+      "first_time_now_us_mod32": 245202274,
+      "publish_us_mod32": 245202425,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 259
+    },
+    {
+      "counter": 293,
+      "due_us_mod32": 245302166,
+      "first_time_now_us_mod32": 245302279,
+      "publish_us_mod32": 245302432,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 294,
+      "due_us_mod32": 245402166,
+      "first_time_now_us_mod32": 245402272,
+      "publish_us_mod32": 245402422,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 256
+    },
+    {
+      "counter": 295,
+      "due_us_mod32": 245502166,
+      "first_time_now_us_mod32": 245502461,
+      "publish_us_mod32": 245502628,
+      "before_first_time_now_us": 295,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 462
+    },
+    {
+      "counter": 296,
+      "due_us_mod32": 245602166,
+      "first_time_now_us_mod32": 245602324,
+      "publish_us_mod32": 245602478,
+      "before_first_time_now_us": 158,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 312
+    },
+    {
+      "counter": 297,
+      "due_us_mod32": 245702166,
+      "first_time_now_us_mod32": 245702812,
+      "publish_us_mod32": 245702903,
+      "before_first_time_now_us": 646,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 737
+    },
+    {
+      "counter": 298,
+      "due_us_mod32": 245802166,
+      "first_time_now_us_mod32": 245802277,
+      "publish_us_mod32": 245802432,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 299,
+      "due_us_mod32": 245902166,
+      "first_time_now_us_mod32": 245902274,
+      "publish_us_mod32": 245902438,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 300,
+      "due_us_mod32": 246002166,
+      "first_time_now_us_mod32": 246002280,
+      "publish_us_mod32": 246002436,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 301,
+      "due_us_mod32": 246102166,
+      "first_time_now_us_mod32": 246102283,
+      "publish_us_mod32": 246102445,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 302,
+      "due_us_mod32": 246202166,
+      "first_time_now_us_mod32": 246202272,
+      "publish_us_mod32": 246202446,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 174,
+      "total_lateness_us": 280
+    },
+    {
+      "counter": 303,
+      "due_us_mod32": 246302166,
+      "first_time_now_us_mod32": 246302268,
+      "publish_us_mod32": 246302421,
+      "before_first_time_now_us": 102,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 304,
+      "due_us_mod32": 246402166,
+      "first_time_now_us_mod32": 246402285,
+      "publish_us_mod32": 246402445,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 305,
+      "due_us_mod32": 246502166,
+      "first_time_now_us_mod32": 246502827,
+      "publish_us_mod32": 246502918,
+      "before_first_time_now_us": 661,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 752
+    },
+    {
+      "counter": 306,
+      "due_us_mod32": 246602166,
+      "first_time_now_us_mod32": 246602406,
+      "publish_us_mod32": 246602575,
+      "before_first_time_now_us": 240,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 409
+    },
+    {
+      "counter": 307,
+      "due_us_mod32": 246702166,
+      "first_time_now_us_mod32": 246702266,
+      "publish_us_mod32": 246702407,
+      "before_first_time_now_us": 100,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 241
+    },
+    {
+      "counter": 308,
+      "due_us_mod32": 246802166,
+      "first_time_now_us_mod32": 246802370,
+      "publish_us_mod32": 246802531,
+      "before_first_time_now_us": 204,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 365
+    },
+    {
+      "counter": 309,
+      "due_us_mod32": 246902166,
+      "first_time_now_us_mod32": 246902649,
+      "publish_us_mod32": 246902781,
+      "before_first_time_now_us": 483,
+      "first_time_now_to_publish_us": 132,
+      "total_lateness_us": 615
+    },
+    {
+      "counter": 310,
+      "due_us_mod32": 247002166,
+      "first_time_now_us_mod32": 247002274,
+      "publish_us_mod32": 247002413,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 247
+    },
+    {
+      "counter": 311,
+      "due_us_mod32": 247102166,
+      "first_time_now_us_mod32": 247102270,
+      "publish_us_mod32": 247102426,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 260
+    },
+    {
+      "counter": 312,
+      "due_us_mod32": 247202166,
+      "first_time_now_us_mod32": 247202278,
+      "publish_us_mod32": 247202449,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 313,
+      "due_us_mod32": 247302166,
+      "first_time_now_us_mod32": 247302402,
+      "publish_us_mod32": 247302569,
+      "before_first_time_now_us": 236,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 403
+    },
+    {
+      "counter": 314,
+      "due_us_mod32": 247402166,
+      "first_time_now_us_mod32": 247402284,
+      "publish_us_mod32": 247402431,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 147,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 315,
+      "due_us_mod32": 247502166,
+      "first_time_now_us_mod32": 247502816,
+      "publish_us_mod32": 247502909,
+      "before_first_time_now_us": 650,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 743
+    },
+    {
+      "counter": 316,
+      "due_us_mod32": 247602166,
+      "first_time_now_us_mod32": 247602283,
+      "publish_us_mod32": 247602433,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 317,
+      "due_us_mod32": 247702166,
+      "first_time_now_us_mod32": 247702269,
+      "publish_us_mod32": 247702436,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 318,
+      "due_us_mod32": 247802166,
+      "first_time_now_us_mod32": 247802526,
+      "publish_us_mod32": 247802648,
+      "before_first_time_now_us": 360,
+      "first_time_now_to_publish_us": 122,
+      "total_lateness_us": 482
+    },
+    {
+      "counter": 319,
+      "due_us_mod32": 247902166,
+      "first_time_now_us_mod32": 247902274,
+      "publish_us_mod32": 247902433,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 320,
+      "due_us_mod32": 248002166,
+      "first_time_now_us_mod32": 248002548,
+      "publish_us_mod32": 248002643,
+      "before_first_time_now_us": 382,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 477
+    },
+    {
+      "counter": 321,
+      "due_us_mod32": 248102166,
+      "first_time_now_us_mod32": 248102278,
+      "publish_us_mod32": 248102429,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 322,
+      "due_us_mod32": 248202166,
+      "first_time_now_us_mod32": 248202358,
+      "publish_us_mod32": 248202499,
+      "before_first_time_now_us": 192,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 333
+    },
+    {
+      "counter": 323,
+      "due_us_mod32": 248302166,
+      "first_time_now_us_mod32": 248302273,
+      "publish_us_mod32": 248302404,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 131,
+      "total_lateness_us": 238
+    },
+    {
+      "counter": 324,
+      "due_us_mod32": 248402166,
+      "first_time_now_us_mod32": 248402279,
+      "publish_us_mod32": 248402435,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 325,
+      "due_us_mod32": 248502166,
+      "first_time_now_us_mod32": 248502721,
+      "publish_us_mod32": 248502815,
+      "before_first_time_now_us": 555,
+      "first_time_now_to_publish_us": 94,
+      "total_lateness_us": 649
+    },
+    {
+      "counter": 326,
+      "due_us_mod32": 248602166,
+      "first_time_now_us_mod32": 248602368,
+      "publish_us_mod32": 248602534,
+      "before_first_time_now_us": 202,
+      "first_time_now_to_publish_us": 166,
+      "total_lateness_us": 368
+    },
+    {
+      "counter": 327,
+      "due_us_mod32": 248702166,
+      "first_time_now_us_mod32": 248702274,
+      "publish_us_mod32": 248702419,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 145,
+      "total_lateness_us": 253
+    },
+    {
+      "counter": 328,
+      "due_us_mod32": 248802166,
+      "first_time_now_us_mod32": 248802475,
+      "publish_us_mod32": 248802629,
+      "before_first_time_now_us": 309,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 463
+    },
+    {
+      "counter": 329,
+      "due_us_mod32": 248902166,
+      "first_time_now_us_mod32": 248902320,
+      "publish_us_mod32": 248902481,
+      "before_first_time_now_us": 154,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 315
+    },
+    {
+      "counter": 330,
+      "due_us_mod32": 249002166,
+      "first_time_now_us_mod32": 249002435,
+      "publish_us_mod32": 249002560,
+      "before_first_time_now_us": 269,
+      "first_time_now_to_publish_us": 125,
+      "total_lateness_us": 394
+    },
+    {
+      "counter": 331,
+      "due_us_mod32": 249102166,
+      "first_time_now_us_mod32": 249102409,
+      "publish_us_mod32": 249102540,
+      "before_first_time_now_us": 243,
+      "first_time_now_to_publish_us": 131,
+      "total_lateness_us": 374
+    },
+    {
+      "counter": 332,
+      "due_us_mod32": 249202166,
+      "first_time_now_us_mod32": 249202597,
+      "publish_us_mod32": 249202695,
+      "before_first_time_now_us": 431,
+      "first_time_now_to_publish_us": 98,
+      "total_lateness_us": 529
+    },
+    {
+      "counter": 333,
+      "due_us_mod32": 249302166,
+      "first_time_now_us_mod32": 249302548,
+      "publish_us_mod32": 249302642,
+      "before_first_time_now_us": 382,
+      "first_time_now_to_publish_us": 94,
+      "total_lateness_us": 476
+    },
+    {
+      "counter": 334,
+      "due_us_mod32": 249402166,
+      "first_time_now_us_mod32": 249402279,
+      "publish_us_mod32": 249402444,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 335,
+      "due_us_mod32": 249502166,
+      "first_time_now_us_mod32": 249502277,
+      "publish_us_mod32": 249502444,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 336,
+      "due_us_mod32": 249602166,
+      "first_time_now_us_mod32": 249602678,
+      "publish_us_mod32": 249602785,
+      "before_first_time_now_us": 512,
+      "first_time_now_to_publish_us": 107,
+      "total_lateness_us": 619
+    },
+    {
+      "counter": 337,
+      "due_us_mod32": 249702166,
+      "first_time_now_us_mod32": 249702313,
+      "publish_us_mod32": 249702472,
+      "before_first_time_now_us": 147,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 306
+    },
+    {
+      "counter": 338,
+      "due_us_mod32": 249802166,
+      "first_time_now_us_mod32": 249802272,
+      "publish_us_mod32": 249802437,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 339,
+      "due_us_mod32": 249902166,
+      "first_time_now_us_mod32": 249902468,
+      "publish_us_mod32": 249902593,
+      "before_first_time_now_us": 302,
+      "first_time_now_to_publish_us": 125,
+      "total_lateness_us": 427
+    },
+    {
+      "counter": 340,
+      "due_us_mod32": 250002166,
+      "first_time_now_us_mod32": 250003177,
+      "publish_us_mod32": 250003293,
+      "before_first_time_now_us": 1011,
+      "first_time_now_to_publish_us": 116,
+      "total_lateness_us": 1127
+    },
+    {
+      "counter": 341,
+      "due_us_mod32": 250102166,
+      "first_time_now_us_mod32": 250102440,
+      "publish_us_mod32": 250102585,
+      "before_first_time_now_us": 274,
+      "first_time_now_to_publish_us": 145,
+      "total_lateness_us": 419
+    },
+    {
+      "counter": 342,
+      "due_us_mod32": 250202166,
+      "first_time_now_us_mod32": 250202460,
+      "publish_us_mod32": 250202623,
+      "before_first_time_now_us": 294,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 457
+    },
+    {
+      "counter": 343,
+      "due_us_mod32": 250302166,
+      "first_time_now_us_mod32": 250302290,
+      "publish_us_mod32": 250302433,
+      "before_first_time_now_us": 124,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 344,
+      "due_us_mod32": 250402166,
+      "first_time_now_us_mod32": 250402558,
+      "publish_us_mod32": 250402664,
+      "before_first_time_now_us": 392,
+      "first_time_now_to_publish_us": 106,
+      "total_lateness_us": 498
+    },
+    {
+      "counter": 345,
+      "due_us_mod32": 250502166,
+      "first_time_now_us_mod32": 250502271,
+      "publish_us_mod32": 250502424,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 346,
+      "due_us_mod32": 250602166,
+      "first_time_now_us_mod32": 250602287,
+      "publish_us_mod32": 250602457,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 291
+    },
+    {
+      "counter": 347,
+      "due_us_mod32": 250702166,
+      "first_time_now_us_mod32": 250702536,
+      "publish_us_mod32": 250702629,
+      "before_first_time_now_us": 370,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 463
+    },
+    {
+      "counter": 348,
+      "due_us_mod32": 250802166,
+      "first_time_now_us_mod32": 250802278,
+      "publish_us_mod32": 250802455,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 289
+    },
+    {
+      "counter": 349,
+      "due_us_mod32": 250902166,
+      "first_time_now_us_mod32": 250902287,
+      "publish_us_mod32": 250902447,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 350,
+      "due_us_mod32": 251002166,
+      "first_time_now_us_mod32": 251002305,
+      "publish_us_mod32": 251002464,
+      "before_first_time_now_us": 139,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 298
+    },
+    {
+      "counter": 351,
+      "due_us_mod32": 251102166,
+      "first_time_now_us_mod32": 251102278,
+      "publish_us_mod32": 251102455,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 289
+    },
+    {
+      "counter": 352,
+      "due_us_mod32": 251202166,
+      "first_time_now_us_mod32": 251202288,
+      "publish_us_mod32": 251202398,
+      "before_first_time_now_us": 122,
+      "first_time_now_to_publish_us": 110,
+      "total_lateness_us": 232
+    },
+    {
+      "counter": 353,
+      "due_us_mod32": 251302166,
+      "first_time_now_us_mod32": 251302596,
+      "publish_us_mod32": 251302689,
+      "before_first_time_now_us": 430,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 523
+    },
+    {
+      "counter": 354,
+      "due_us_mod32": 251402166,
+      "first_time_now_us_mod32": 251402275,
+      "publish_us_mod32": 251402424,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 355,
+      "due_us_mod32": 251502166,
+      "first_time_now_us_mod32": 251502548,
+      "publish_us_mod32": 251502641,
+      "before_first_time_now_us": 382,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 475
+    },
+    {
+      "counter": 356,
+      "due_us_mod32": 251602166,
+      "first_time_now_us_mod32": 251602277,
+      "publish_us_mod32": 251602438,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 357,
+      "due_us_mod32": 251702166,
+      "first_time_now_us_mod32": 251702272,
+      "publish_us_mod32": 251702434,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 358,
+      "due_us_mod32": 251802166,
+      "first_time_now_us_mod32": 251802279,
+      "publish_us_mod32": 251802437,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 359,
+      "due_us_mod32": 251902166,
+      "first_time_now_us_mod32": 251902454,
+      "publish_us_mod32": 251902592,
+      "before_first_time_now_us": 288,
+      "first_time_now_to_publish_us": 138,
+      "total_lateness_us": 426
+    },
+    {
+      "counter": 360,
+      "due_us_mod32": 252002166,
+      "first_time_now_us_mod32": 252002272,
+      "publish_us_mod32": 252002423,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 257
+    },
+    {
+      "counter": 361,
+      "due_us_mod32": 252102166,
+      "first_time_now_us_mod32": 252102564,
+      "publish_us_mod32": 252102694,
+      "before_first_time_now_us": 398,
+      "first_time_now_to_publish_us": 130,
+      "total_lateness_us": 528
+    },
+    {
+      "counter": 362,
+      "due_us_mod32": 252202166,
+      "first_time_now_us_mod32": 252202494,
+      "publish_us_mod32": 252202590,
+      "before_first_time_now_us": 328,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 424
+    },
+    {
+      "counter": 363,
+      "due_us_mod32": 252302166,
+      "first_time_now_us_mod32": 252302274,
+      "publish_us_mod32": 252302414,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 140,
+      "total_lateness_us": 248
+    },
+    {
+      "counter": 364,
+      "due_us_mod32": 252402166,
+      "first_time_now_us_mod32": 252402696,
+      "publish_us_mod32": 252402795,
+      "before_first_time_now_us": 530,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 629
+    },
+    {
+      "counter": 365,
+      "due_us_mod32": 252502166,
+      "first_time_now_us_mod32": 252502282,
+      "publish_us_mod32": 252502444,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 366,
+      "due_us_mod32": 252602166,
+      "first_time_now_us_mod32": 252602282,
+      "publish_us_mod32": 252602447,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 367,
+      "due_us_mod32": 252702166,
+      "first_time_now_us_mod32": 252702552,
+      "publish_us_mod32": 252702658,
+      "before_first_time_now_us": 386,
+      "first_time_now_to_publish_us": 106,
+      "total_lateness_us": 492
+    },
+    {
+      "counter": 368,
+      "due_us_mod32": 252802166,
+      "first_time_now_us_mod32": 252802278,
+      "publish_us_mod32": 252802462,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 184,
+      "total_lateness_us": 296
+    },
+    {
+      "counter": 369,
+      "due_us_mod32": 252902166,
+      "first_time_now_us_mod32": 252902328,
+      "publish_us_mod32": 252902431,
+      "before_first_time_now_us": 162,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 370,
+      "due_us_mod32": 253002166,
+      "first_time_now_us_mod32": 253002273,
+      "publish_us_mod32": 253002433,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 371,
+      "due_us_mod32": 253102166,
+      "first_time_now_us_mod32": 253102272,
+      "publish_us_mod32": 253102428,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 372,
+      "due_us_mod32": 253202166,
+      "first_time_now_us_mod32": 253202270,
+      "publish_us_mod32": 253202439,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 373,
+      "due_us_mod32": 253302166,
+      "first_time_now_us_mod32": 253302276,
+      "publish_us_mod32": 253302429,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 374,
+      "due_us_mod32": 253402166,
+      "first_time_now_us_mod32": 253402279,
+      "publish_us_mod32": 253402440,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 375,
+      "due_us_mod32": 253502166,
+      "first_time_now_us_mod32": 253502518,
+      "publish_us_mod32": 253502611,
+      "before_first_time_now_us": 352,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 445
+    },
+    {
+      "counter": 376,
+      "due_us_mod32": 253602166,
+      "first_time_now_us_mod32": 253602282,
+      "publish_us_mod32": 253602459,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 293
+    },
+    {
+      "counter": 377,
+      "due_us_mod32": 253702166,
+      "first_time_now_us_mod32": 253702548,
+      "publish_us_mod32": 253702644,
+      "before_first_time_now_us": 382,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 478
+    },
+    {
+      "counter": 378,
+      "due_us_mod32": 253802166,
+      "first_time_now_us_mod32": 253802330,
+      "publish_us_mod32": 253802486,
+      "before_first_time_now_us": 164,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 320
+    },
+    {
+      "counter": 379,
+      "due_us_mod32": 253902166,
+      "first_time_now_us_mod32": 253902282,
+      "publish_us_mod32": 253902408,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 126,
+      "total_lateness_us": 242
+    },
+    {
+      "counter": 380,
+      "due_us_mod32": 254002166,
+      "first_time_now_us_mod32": 254002600,
+      "publish_us_mod32": 254002704,
+      "before_first_time_now_us": 434,
+      "first_time_now_to_publish_us": 104,
+      "total_lateness_us": 538
+    },
+    {
+      "counter": 381,
+      "due_us_mod32": 254102166,
+      "first_time_now_us_mod32": 254102278,
+      "publish_us_mod32": 254102452,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 174,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 382,
+      "due_us_mod32": 254202166,
+      "first_time_now_us_mod32": 254202348,
+      "publish_us_mod32": 254202521,
+      "before_first_time_now_us": 182,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 355
+    },
+    {
+      "counter": 383,
+      "due_us_mod32": 254302166,
+      "first_time_now_us_mod32": 254302422,
+      "publish_us_mod32": 254302558,
+      "before_first_time_now_us": 256,
+      "first_time_now_to_publish_us": 136,
+      "total_lateness_us": 392
+    },
+    {
+      "counter": 384,
+      "due_us_mod32": 254402166,
+      "first_time_now_us_mod32": 254402296,
+      "publish_us_mod32": 254402442,
+      "before_first_time_now_us": 130,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 385,
+      "due_us_mod32": 254502166,
+      "first_time_now_us_mod32": 254502272,
+      "publish_us_mod32": 254502449,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 386,
+      "due_us_mod32": 254602166,
+      "first_time_now_us_mod32": 254602284,
+      "publish_us_mod32": 254602437,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 387,
+      "due_us_mod32": 254702166,
+      "first_time_now_us_mod32": 254702277,
+      "publish_us_mod32": 254702446,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 280
+    },
+    {
+      "counter": 388,
+      "due_us_mod32": 254802166,
+      "first_time_now_us_mod32": 254802610,
+      "publish_us_mod32": 254802703,
+      "before_first_time_now_us": 444,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 537
+    },
+    {
+      "counter": 389,
+      "due_us_mod32": 254902166,
+      "first_time_now_us_mod32": 254902293,
+      "publish_us_mod32": 254902448,
+      "before_first_time_now_us": 127,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 282
+    },
+    {
+      "counter": 390,
+      "due_us_mod32": 255002166,
+      "first_time_now_us_mod32": 255002389,
+      "publish_us_mod32": 255002538,
+      "before_first_time_now_us": 223,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 372
+    },
+    {
+      "counter": 391,
+      "due_us_mod32": 255102166,
+      "first_time_now_us_mod32": 255102279,
+      "publish_us_mod32": 255102432,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 392,
+      "due_us_mod32": 255202166,
+      "first_time_now_us_mod32": 255203074,
+      "publish_us_mod32": 255203242,
+      "before_first_time_now_us": 908,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 1076
+    },
+    {
+      "counter": 393,
+      "due_us_mod32": 255302166,
+      "first_time_now_us_mod32": 255302374,
+      "publish_us_mod32": 255302517,
+      "before_first_time_now_us": 208,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 351
+    },
+    {
+      "counter": 394,
+      "due_us_mod32": 255402166,
+      "first_time_now_us_mod32": 255402279,
+      "publish_us_mod32": 255402431,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 395,
+      "due_us_mod32": 255502166,
+      "first_time_now_us_mod32": 255502280,
+      "publish_us_mod32": 255502447,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 396,
+      "due_us_mod32": 255602166,
+      "first_time_now_us_mod32": 255602281,
+      "publish_us_mod32": 255602441,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 275
+    },
+    {
+      "counter": 397,
+      "due_us_mod32": 255702166,
+      "first_time_now_us_mod32": 255702776,
+      "publish_us_mod32": 255702866,
+      "before_first_time_now_us": 610,
+      "first_time_now_to_publish_us": 90,
+      "total_lateness_us": 700
+    },
+    {
+      "counter": 398,
+      "due_us_mod32": 255802166,
+      "first_time_now_us_mod32": 255802566,
+      "publish_us_mod32": 255802659,
+      "before_first_time_now_us": 400,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 493
+    },
+    {
+      "counter": 399,
+      "due_us_mod32": 255902166,
+      "first_time_now_us_mod32": 255902275,
+      "publish_us_mod32": 255902423,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 257
+    },
+    {
+      "counter": 400,
+      "due_us_mod32": 256002166,
+      "first_time_now_us_mod32": 256002277,
+      "publish_us_mod32": 256002455,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 289
+    },
+    {
+      "counter": 401,
+      "due_us_mod32": 256102166,
+      "first_time_now_us_mod32": 256102274,
+      "publish_us_mod32": 256102430,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 402,
+      "due_us_mod32": 256202166,
+      "first_time_now_us_mod32": 256202275,
+      "publish_us_mod32": 256202421,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 403,
+      "due_us_mod32": 256302166,
+      "first_time_now_us_mod32": 256302595,
+      "publish_us_mod32": 256302688,
+      "before_first_time_now_us": 429,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 522
+    },
+    {
+      "counter": 404,
+      "due_us_mod32": 256402166,
+      "first_time_now_us_mod32": 256403237,
+      "publish_us_mod32": 256403390,
+      "before_first_time_now_us": 1071,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 1224
+    },
+    {
+      "counter": 405,
+      "due_us_mod32": 256502166,
+      "first_time_now_us_mod32": 256502268,
+      "publish_us_mod32": 256502430,
+      "before_first_time_now_us": 102,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 406,
+      "due_us_mod32": 256602166,
+      "first_time_now_us_mod32": 256602486,
+      "publish_us_mod32": 256602621,
+      "before_first_time_now_us": 320,
+      "first_time_now_to_publish_us": 135,
+      "total_lateness_us": 455
+    },
+    {
+      "counter": 407,
+      "due_us_mod32": 256702166,
+      "first_time_now_us_mod32": 256702291,
+      "publish_us_mod32": 256702436,
+      "before_first_time_now_us": 125,
+      "first_time_now_to_publish_us": 145,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 408,
+      "due_us_mod32": 256802166,
+      "first_time_now_us_mod32": 256802282,
+      "publish_us_mod32": 256802452,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 409,
+      "due_us_mod32": 256902166,
+      "first_time_now_us_mod32": 256902603,
+      "publish_us_mod32": 256902773,
+      "before_first_time_now_us": 437,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 607
+    },
+    {
+      "counter": 410,
+      "due_us_mod32": 257002166,
+      "first_time_now_us_mod32": 257002532,
+      "publish_us_mod32": 257002657,
+      "before_first_time_now_us": 366,
+      "first_time_now_to_publish_us": 125,
+      "total_lateness_us": 491
+    },
+    {
+      "counter": 411,
+      "due_us_mod32": 257102166,
+      "first_time_now_us_mod32": 257102738,
+      "publish_us_mod32": 257102833,
+      "before_first_time_now_us": 572,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 667
+    },
+    {
+      "counter": 412,
+      "due_us_mod32": 257202166,
+      "first_time_now_us_mod32": 257202278,
+      "publish_us_mod32": 257202432,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 413,
+      "due_us_mod32": 257302166,
+      "first_time_now_us_mod32": 257302719,
+      "publish_us_mod32": 257302812,
+      "before_first_time_now_us": 553,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 646
+    },
+    {
+      "counter": 414,
+      "due_us_mod32": 257402166,
+      "first_time_now_us_mod32": 257402272,
+      "publish_us_mod32": 257402423,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 257
+    },
+    {
+      "counter": 415,
+      "due_us_mod32": 257502166,
+      "first_time_now_us_mod32": 257502531,
+      "publish_us_mod32": 257502622,
+      "before_first_time_now_us": 365,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 456
+    },
+    {
+      "counter": 416,
+      "due_us_mod32": 257602166,
+      "first_time_now_us_mod32": 257602280,
+      "publish_us_mod32": 257602444,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 417,
+      "due_us_mod32": 257702166,
+      "first_time_now_us_mod32": 257702304,
+      "publish_us_mod32": 257702434,
+      "before_first_time_now_us": 138,
+      "first_time_now_to_publish_us": 130,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 418,
+      "due_us_mod32": 257802166,
+      "first_time_now_us_mod32": 257802289,
+      "publish_us_mod32": 257802456,
+      "before_first_time_now_us": 123,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 290
+    },
+    {
+      "counter": 419,
+      "due_us_mod32": 257902166,
+      "first_time_now_us_mod32": 257902281,
+      "publish_us_mod32": 257902411,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 130,
+      "total_lateness_us": 245
+    },
+    {
+      "counter": 420,
+      "due_us_mod32": 258002166,
+      "first_time_now_us_mod32": 258002413,
+      "publish_us_mod32": 258002561,
+      "before_first_time_now_us": 247,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 395
+    },
+    {
+      "counter": 421,
+      "due_us_mod32": 258102166,
+      "first_time_now_us_mod32": 258102510,
+      "publish_us_mod32": 258102625,
+      "before_first_time_now_us": 344,
+      "first_time_now_to_publish_us": 115,
+      "total_lateness_us": 459
+    },
+    {
+      "counter": 422,
+      "due_us_mod32": 258202166,
+      "first_time_now_us_mod32": 258202280,
+      "publish_us_mod32": 258202456,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 176,
+      "total_lateness_us": 290
+    },
+    {
+      "counter": 423,
+      "due_us_mod32": 258302166,
+      "first_time_now_us_mod32": 258302929,
+      "publish_us_mod32": 258303046,
+      "before_first_time_now_us": 763,
+      "first_time_now_to_publish_us": 117,
+      "total_lateness_us": 880
+    },
+    {
+      "counter": 424,
+      "due_us_mod32": 258402166,
+      "first_time_now_us_mod32": 258402293,
+      "publish_us_mod32": 258402451,
+      "before_first_time_now_us": 127,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 285
+    },
+    {
+      "counter": 425,
+      "due_us_mod32": 258502166,
+      "first_time_now_us_mod32": 258502273,
+      "publish_us_mod32": 258502453,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 180,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 426,
+      "due_us_mod32": 258602166,
+      "first_time_now_us_mod32": 258602302,
+      "publish_us_mod32": 258602426,
+      "before_first_time_now_us": 136,
+      "first_time_now_to_publish_us": 124,
+      "total_lateness_us": 260
+    },
+    {
+      "counter": 427,
+      "due_us_mod32": 258702166,
+      "first_time_now_us_mod32": 258702269,
+      "publish_us_mod32": 258702422,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 256
+    },
+    {
+      "counter": 428,
+      "due_us_mod32": 258802166,
+      "first_time_now_us_mod32": 258802539,
+      "publish_us_mod32": 258802639,
+      "before_first_time_now_us": 373,
+      "first_time_now_to_publish_us": 100,
+      "total_lateness_us": 473
+    },
+    {
+      "counter": 429,
+      "due_us_mod32": 258902166,
+      "first_time_now_us_mod32": 258902284,
+      "publish_us_mod32": 258902442,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 430,
+      "due_us_mod32": 259002166,
+      "first_time_now_us_mod32": 259002924,
+      "publish_us_mod32": 259003079,
+      "before_first_time_now_us": 758,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 913
+    },
+    {
+      "counter": 431,
+      "due_us_mod32": 259102166,
+      "first_time_now_us_mod32": 259102277,
+      "publish_us_mod32": 259102410,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 133,
+      "total_lateness_us": 244
+    },
+    {
+      "counter": 432,
+      "due_us_mod32": 259202166,
+      "first_time_now_us_mod32": 259202272,
+      "publish_us_mod32": 259202423,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 257
+    },
+    {
+      "counter": 433,
+      "due_us_mod32": 259302166,
+      "first_time_now_us_mod32": 259302724,
+      "publish_us_mod32": 259302828,
+      "before_first_time_now_us": 558,
+      "first_time_now_to_publish_us": 104,
+      "total_lateness_us": 662
+    },
+    {
+      "counter": 434,
+      "due_us_mod32": 259402166,
+      "first_time_now_us_mod32": 259402386,
+      "publish_us_mod32": 259402536,
+      "before_first_time_now_us": 220,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 370
+    },
+    {
+      "counter": 435,
+      "due_us_mod32": 259502166,
+      "first_time_now_us_mod32": 259502380,
+      "publish_us_mod32": 259502549,
+      "before_first_time_now_us": 214,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 383
+    },
+    {
+      "counter": 436,
+      "due_us_mod32": 259602166,
+      "first_time_now_us_mod32": 259602274,
+      "publish_us_mod32": 259602425,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 259
+    },
+    {
+      "counter": 437,
+      "due_us_mod32": 259702166,
+      "first_time_now_us_mod32": 259702280,
+      "publish_us_mod32": 259702433,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 438,
+      "due_us_mod32": 259802166,
+      "first_time_now_us_mod32": 259802282,
+      "publish_us_mod32": 259802423,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 257
+    },
+    {
+      "counter": 439,
+      "due_us_mod32": 259902166,
+      "first_time_now_us_mod32": 259902302,
+      "publish_us_mod32": 259902459,
+      "before_first_time_now_us": 136,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 293
+    },
+    {
+      "counter": 440,
+      "due_us_mod32": 260002166,
+      "first_time_now_us_mod32": 260002380,
+      "publish_us_mod32": 260002541,
+      "before_first_time_now_us": 214,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 375
+    },
+    {
+      "counter": 441,
+      "due_us_mod32": 260102166,
+      "first_time_now_us_mod32": 260102895,
+      "publish_us_mod32": 260102986,
+      "before_first_time_now_us": 729,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 820
+    },
+    {
+      "counter": 442,
+      "due_us_mod32": 260202166,
+      "first_time_now_us_mod32": 260202282,
+      "publish_us_mod32": 260202455,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 289
+    },
+    {
+      "counter": 443,
+      "due_us_mod32": 260302166,
+      "first_time_now_us_mod32": 260302297,
+      "publish_us_mod32": 260302404,
+      "before_first_time_now_us": 131,
+      "first_time_now_to_publish_us": 107,
+      "total_lateness_us": 238
+    },
+    {
+      "counter": 444,
+      "due_us_mod32": 260402166,
+      "first_time_now_us_mod32": 260402277,
+      "publish_us_mod32": 260402430,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 445,
+      "due_us_mod32": 260502166,
+      "first_time_now_us_mod32": 260502686,
+      "publish_us_mod32": 260502827,
+      "before_first_time_now_us": 520,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 661
+    },
+    {
+      "counter": 446,
+      "due_us_mod32": 260602166,
+      "first_time_now_us_mod32": 260602279,
+      "publish_us_mod32": 260602431,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 447,
+      "due_us_mod32": 260702166,
+      "first_time_now_us_mod32": 260702494,
+      "publish_us_mod32": 260702593,
+      "before_first_time_now_us": 328,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 427
+    },
+    {
+      "counter": 448,
+      "due_us_mod32": 260802166,
+      "first_time_now_us_mod32": 260802521,
+      "publish_us_mod32": 260802663,
+      "before_first_time_now_us": 355,
+      "first_time_now_to_publish_us": 142,
+      "total_lateness_us": 497
+    },
+    {
+      "counter": 449,
+      "due_us_mod32": 260902166,
+      "first_time_now_us_mod32": 260902272,
+      "publish_us_mod32": 260902435,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 450,
+      "due_us_mod32": 261002166,
+      "first_time_now_us_mod32": 261003072,
+      "publish_us_mod32": 261003160,
+      "before_first_time_now_us": 906,
+      "first_time_now_to_publish_us": 88,
+      "total_lateness_us": 994
+    },
+    {
+      "counter": 451,
+      "due_us_mod32": 261102166,
+      "first_time_now_us_mod32": 261102304,
+      "publish_us_mod32": 261102457,
+      "before_first_time_now_us": 138,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 291
+    },
+    {
+      "counter": 452,
+      "due_us_mod32": 261202166,
+      "first_time_now_us_mod32": 261202271,
+      "publish_us_mod32": 261202430,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 453,
+      "due_us_mod32": 261302166,
+      "first_time_now_us_mod32": 261302382,
+      "publish_us_mod32": 261302551,
+      "before_first_time_now_us": 216,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 385
+    },
+    {
+      "counter": 454,
+      "due_us_mod32": 261402166,
+      "first_time_now_us_mod32": 261402462,
+      "publish_us_mod32": 261402568,
+      "before_first_time_now_us": 296,
+      "first_time_now_to_publish_us": 106,
+      "total_lateness_us": 402
+    },
+    {
+      "counter": 455,
+      "due_us_mod32": 261502166,
+      "first_time_now_us_mod32": 261502294,
+      "publish_us_mod32": 261502450,
+      "before_first_time_now_us": 128,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 284
+    },
+    {
+      "counter": 456,
+      "due_us_mod32": 261602166,
+      "first_time_now_us_mod32": 261602560,
+      "publish_us_mod32": 261602723,
+      "before_first_time_now_us": 394,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 557
+    },
+    {
+      "counter": 457,
+      "due_us_mod32": 261702166,
+      "first_time_now_us_mod32": 261702662,
+      "publish_us_mod32": 261702762,
+      "before_first_time_now_us": 496,
+      "first_time_now_to_publish_us": 100,
+      "total_lateness_us": 596
+    },
+    {
+      "counter": 458,
+      "due_us_mod32": 261802166,
+      "first_time_now_us_mod32": 261802268,
+      "publish_us_mod32": 261802420,
+      "before_first_time_now_us": 102,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 254
+    },
+    {
+      "counter": 459,
+      "due_us_mod32": 261902166,
+      "first_time_now_us_mod32": 261902425,
+      "publish_us_mod32": 261902594,
+      "before_first_time_now_us": 259,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 428
+    },
+    {
+      "counter": 460,
+      "due_us_mod32": 262002166,
+      "first_time_now_us_mod32": 262002284,
+      "publish_us_mod32": 262002445,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 461,
+      "due_us_mod32": 262102166,
+      "first_time_now_us_mod32": 262102286,
+      "publish_us_mod32": 262102457,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 291
+    },
+    {
+      "counter": 462,
+      "due_us_mod32": 262202166,
+      "first_time_now_us_mod32": 262202544,
+      "publish_us_mod32": 262202677,
+      "before_first_time_now_us": 378,
+      "first_time_now_to_publish_us": 133,
+      "total_lateness_us": 511
+    },
+    {
+      "counter": 463,
+      "due_us_mod32": 262302166,
+      "first_time_now_us_mod32": 262302278,
+      "publish_us_mod32": 262302424,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 464,
+      "due_us_mod32": 262402166,
+      "first_time_now_us_mod32": 262402541,
+      "publish_us_mod32": 262402666,
+      "before_first_time_now_us": 375,
+      "first_time_now_to_publish_us": 125,
+      "total_lateness_us": 500
+    },
+    {
+      "counter": 465,
+      "due_us_mod32": 262502166,
+      "first_time_now_us_mod32": 262502375,
+      "publish_us_mod32": 262502526,
+      "before_first_time_now_us": 209,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 360
+    },
+    {
+      "counter": 466,
+      "due_us_mod32": 262602166,
+      "first_time_now_us_mod32": 262602658,
+      "publish_us_mod32": 262602754,
+      "before_first_time_now_us": 492,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 588
+    },
+    {
+      "counter": 467,
+      "due_us_mod32": 262702166,
+      "first_time_now_us_mod32": 262702273,
+      "publish_us_mod32": 262702422,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 256
+    },
+    {
+      "counter": 468,
+      "due_us_mod32": 262802166,
+      "first_time_now_us_mod32": 262802351,
+      "publish_us_mod32": 262802504,
+      "before_first_time_now_us": 185,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 338
+    },
+    {
+      "counter": 469,
+      "due_us_mod32": 262902166,
+      "first_time_now_us_mod32": 262902280,
+      "publish_us_mod32": 262902436,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 470,
+      "due_us_mod32": 263002166,
+      "first_time_now_us_mod32": 263002274,
+      "publish_us_mod32": 263002431,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 471,
+      "due_us_mod32": 263102166,
+      "first_time_now_us_mod32": 263102274,
+      "publish_us_mod32": 263102431,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 472,
+      "due_us_mod32": 263202166,
+      "first_time_now_us_mod32": 263202274,
+      "publish_us_mod32": 263202452,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 473,
+      "due_us_mod32": 263302166,
+      "first_time_now_us_mod32": 263302276,
+      "publish_us_mod32": 263302437,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 474,
+      "due_us_mod32": 263402166,
+      "first_time_now_us_mod32": 263402523,
+      "publish_us_mod32": 263402653,
+      "before_first_time_now_us": 357,
+      "first_time_now_to_publish_us": 130,
+      "total_lateness_us": 487
+    },
+    {
+      "counter": 475,
+      "due_us_mod32": 263502166,
+      "first_time_now_us_mod32": 263502277,
+      "publish_us_mod32": 263502436,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 270
+    },
+    {
+      "counter": 476,
+      "due_us_mod32": 263602166,
+      "first_time_now_us_mod32": 263602790,
+      "publish_us_mod32": 263602885,
+      "before_first_time_now_us": 624,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 719
+    },
+    {
+      "counter": 477,
+      "due_us_mod32": 263702166,
+      "first_time_now_us_mod32": 263702561,
+      "publish_us_mod32": 263702652,
+      "before_first_time_now_us": 395,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 486
+    },
+    {
+      "counter": 478,
+      "due_us_mod32": 263802166,
+      "first_time_now_us_mod32": 263802378,
+      "publish_us_mod32": 263802543,
+      "before_first_time_now_us": 212,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 377
+    },
+    {
+      "counter": 479,
+      "due_us_mod32": 263902166,
+      "first_time_now_us_mod32": 263902514,
+      "publish_us_mod32": 263902618,
+      "before_first_time_now_us": 348,
+      "first_time_now_to_publish_us": 104,
+      "total_lateness_us": 452
+    },
+    {
+      "counter": 480,
+      "due_us_mod32": 264002166,
+      "first_time_now_us_mod32": 264002356,
+      "publish_us_mod32": 264002523,
+      "before_first_time_now_us": 190,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 357
+    },
+    {
+      "counter": 481,
+      "due_us_mod32": 264102166,
+      "first_time_now_us_mod32": 264102288,
+      "publish_us_mod32": 264102444,
+      "before_first_time_now_us": 122,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 482,
+      "due_us_mod32": 264202166,
+      "first_time_now_us_mod32": 264202289,
+      "publish_us_mod32": 264202465,
+      "before_first_time_now_us": 123,
+      "first_time_now_to_publish_us": 176,
+      "total_lateness_us": 299
+    },
+    {
+      "counter": 483,
+      "due_us_mod32": 264302166,
+      "first_time_now_us_mod32": 264302367,
+      "publish_us_mod32": 264302527,
+      "before_first_time_now_us": 201,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 361
+    },
+    {
+      "counter": 484,
+      "due_us_mod32": 264402166,
+      "first_time_now_us_mod32": 264402354,
+      "publish_us_mod32": 264402511,
+      "before_first_time_now_us": 188,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 345
+    },
+    {
+      "counter": 485,
+      "due_us_mod32": 264502166,
+      "first_time_now_us_mod32": 264502289,
+      "publish_us_mod32": 264502428,
+      "before_first_time_now_us": 123,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 486,
+      "due_us_mod32": 264602166,
+      "first_time_now_us_mod32": 264602285,
+      "publish_us_mod32": 264602448,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 282
+    },
+    {
+      "counter": 487,
+      "due_us_mod32": 264702166,
+      "first_time_now_us_mod32": 264702286,
+      "publish_us_mod32": 264702435,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 488,
+      "due_us_mod32": 264802166,
+      "first_time_now_us_mod32": 264802275,
+      "publish_us_mod32": 264802421,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 489,
+      "due_us_mod32": 264902166,
+      "first_time_now_us_mod32": 264902281,
+      "publish_us_mod32": 264902454,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 288
+    },
+    {
+      "counter": 490,
+      "due_us_mod32": 265002166,
+      "first_time_now_us_mod32": 265002282,
+      "publish_us_mod32": 265002449,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 491,
+      "due_us_mod32": 265102166,
+      "first_time_now_us_mod32": 265102628,
+      "publish_us_mod32": 265102719,
+      "before_first_time_now_us": 462,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 553
+    },
+    {
+      "counter": 492,
+      "due_us_mod32": 265202166,
+      "first_time_now_us_mod32": 265202564,
+      "publish_us_mod32": 265202657,
+      "before_first_time_now_us": 398,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 491
+    },
+    {
+      "counter": 493,
+      "due_us_mod32": 265302166,
+      "first_time_now_us_mod32": 265302984,
+      "publish_us_mod32": 265303120,
+      "before_first_time_now_us": 818,
+      "first_time_now_to_publish_us": 136,
+      "total_lateness_us": 954
+    },
+    {
+      "counter": 494,
+      "due_us_mod32": 265402166,
+      "first_time_now_us_mod32": 265402276,
+      "publish_us_mod32": 265402434,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 495,
+      "due_us_mod32": 265502166,
+      "first_time_now_us_mod32": 265502271,
+      "publish_us_mod32": 265502433,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 496,
+      "due_us_mod32": 265602166,
+      "first_time_now_us_mod32": 265602634,
+      "publish_us_mod32": 265602725,
+      "before_first_time_now_us": 468,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 559
+    },
+    {
+      "counter": 497,
+      "due_us_mod32": 265702166,
+      "first_time_now_us_mod32": 265702287,
+      "publish_us_mod32": 265702435,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 498,
+      "due_us_mod32": 265802166,
+      "first_time_now_us_mod32": 265802279,
+      "publish_us_mod32": 265802439,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 499,
+      "due_us_mod32": 265902166,
+      "first_time_now_us_mod32": 265902529,
+      "publish_us_mod32": 265902628,
+      "before_first_time_now_us": 363,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 462
+    },
+    {
+      "counter": 500,
+      "due_us_mod32": 266002166,
+      "first_time_now_us_mod32": 266002379,
+      "publish_us_mod32": 266002542,
+      "before_first_time_now_us": 213,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 376
+    },
+    {
+      "counter": 501,
+      "due_us_mod32": 266102166,
+      "first_time_now_us_mod32": 266102276,
+      "publish_us_mod32": 266102428,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 502,
+      "due_us_mod32": 266202166,
+      "first_time_now_us_mod32": 266202291,
+      "publish_us_mod32": 266202447,
+      "before_first_time_now_us": 125,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 503,
+      "due_us_mod32": 266302166,
+      "first_time_now_us_mod32": 266302586,
+      "publish_us_mod32": 266302683,
+      "before_first_time_now_us": 420,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 517
+    },
+    {
+      "counter": 504,
+      "due_us_mod32": 266402166,
+      "first_time_now_us_mod32": 266402328,
+      "publish_us_mod32": 266402445,
+      "before_first_time_now_us": 162,
+      "first_time_now_to_publish_us": 117,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 505,
+      "due_us_mod32": 266502166,
+      "first_time_now_us_mod32": 266502277,
+      "publish_us_mod32": 266502421,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 144,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 506,
+      "due_us_mod32": 266602166,
+      "first_time_now_us_mod32": 266602359,
+      "publish_us_mod32": 266602530,
+      "before_first_time_now_us": 193,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 364
+    },
+    {
+      "counter": 507,
+      "due_us_mod32": 266702166,
+      "first_time_now_us_mod32": 266702615,
+      "publish_us_mod32": 266702716,
+      "before_first_time_now_us": 449,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 550
+    },
+    {
+      "counter": 508,
+      "due_us_mod32": 266802166,
+      "first_time_now_us_mod32": 266802278,
+      "publish_us_mod32": 266802435,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 509,
+      "due_us_mod32": 266902166,
+      "first_time_now_us_mod32": 266902272,
+      "publish_us_mod32": 266902432,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 510,
+      "due_us_mod32": 267002166,
+      "first_time_now_us_mod32": 267002620,
+      "publish_us_mod32": 267002713,
+      "before_first_time_now_us": 454,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 547
+    },
+    {
+      "counter": 511,
+      "due_us_mod32": 267102166,
+      "first_time_now_us_mod32": 267102325,
+      "publish_us_mod32": 267102483,
+      "before_first_time_now_us": 159,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 317
+    },
+    {
+      "counter": 512,
+      "due_us_mod32": 267202166,
+      "first_time_now_us_mod32": 267202286,
+      "publish_us_mod32": 267202457,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 291
+    },
+    {
+      "counter": 513,
+      "due_us_mod32": 267302166,
+      "first_time_now_us_mod32": 267302272,
+      "publish_us_mod32": 267302440,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 514,
+      "due_us_mod32": 267402166,
+      "first_time_now_us_mod32": 267402285,
+      "publish_us_mod32": 267402427,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 142,
+      "total_lateness_us": 261
+    },
+    {
+      "counter": 515,
+      "due_us_mod32": 267502166,
+      "first_time_now_us_mod32": 267502270,
+      "publish_us_mod32": 267502428,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 262
+    },
+    {
+      "counter": 516,
+      "due_us_mod32": 267602166,
+      "first_time_now_us_mod32": 267602279,
+      "publish_us_mod32": 267602432,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 517,
+      "due_us_mod32": 267702166,
+      "first_time_now_us_mod32": 267702559,
+      "publish_us_mod32": 267702650,
+      "before_first_time_now_us": 393,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 484
+    },
+    {
+      "counter": 518,
+      "due_us_mod32": 267802166,
+      "first_time_now_us_mod32": 267802464,
+      "publish_us_mod32": 267802611,
+      "before_first_time_now_us": 298,
+      "first_time_now_to_publish_us": 147,
+      "total_lateness_us": 445
+    },
+    {
+      "counter": 519,
+      "due_us_mod32": 267902166,
+      "first_time_now_us_mod32": 267902274,
+      "publish_us_mod32": 267902435,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 520,
+      "due_us_mod32": 268002166,
+      "first_time_now_us_mod32": 268002817,
+      "publish_us_mod32": 268002970,
+      "before_first_time_now_us": 651,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 804
+    },
+    {
+      "counter": 521,
+      "due_us_mod32": 268102166,
+      "first_time_now_us_mod32": 268102282,
+      "publish_us_mod32": 268102432,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 522,
+      "due_us_mod32": 268202166,
+      "first_time_now_us_mod32": 268202280,
+      "publish_us_mod32": 268202429,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 263
+    },
+    {
+      "counter": 523,
+      "due_us_mod32": 268302166,
+      "first_time_now_us_mod32": 268302275,
+      "publish_us_mod32": 268302435,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 524,
+      "due_us_mod32": 268402166,
+      "first_time_now_us_mod32": 268402532,
+      "publish_us_mod32": 268402666,
+      "before_first_time_now_us": 366,
+      "first_time_now_to_publish_us": 134,
+      "total_lateness_us": 500
+    },
+    {
+      "counter": 525,
+      "due_us_mod32": 268502166,
+      "first_time_now_us_mod32": 268502282,
+      "publish_us_mod32": 268502437,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 526,
+      "due_us_mod32": 268602166,
+      "first_time_now_us_mod32": 268602739,
+      "publish_us_mod32": 268602835,
+      "before_first_time_now_us": 573,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 669
+    },
+    {
+      "counter": 527,
+      "due_us_mod32": 268702166,
+      "first_time_now_us_mod32": 268702562,
+      "publish_us_mod32": 268702709,
+      "before_first_time_now_us": 396,
+      "first_time_now_to_publish_us": 147,
+      "total_lateness_us": 543
+    },
+    {
+      "counter": 528,
+      "due_us_mod32": 268802166,
+      "first_time_now_us_mod32": 268802702,
+      "publish_us_mod32": 268802798,
+      "before_first_time_now_us": 536,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 632
+    },
+    {
+      "counter": 529,
+      "due_us_mod32": 268902166,
+      "first_time_now_us_mod32": 268902301,
+      "publish_us_mod32": 268902468,
+      "before_first_time_now_us": 135,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 302
+    },
+    {
+      "counter": 530,
+      "due_us_mod32": 269002166,
+      "first_time_now_us_mod32": 269002391,
+      "publish_us_mod32": 269002559,
+      "before_first_time_now_us": 225,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 393
+    },
+    {
+      "counter": 531,
+      "due_us_mod32": 269102166,
+      "first_time_now_us_mod32": 269102286,
+      "publish_us_mod32": 269102456,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 170,
+      "total_lateness_us": 290
+    },
+    {
+      "counter": 532,
+      "due_us_mod32": 269202166,
+      "first_time_now_us_mod32": 269202491,
+      "publish_us_mod32": 269202592,
+      "before_first_time_now_us": 325,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 426
+    },
+    {
+      "counter": 533,
+      "due_us_mod32": 269302166,
+      "first_time_now_us_mod32": 269302300,
+      "publish_us_mod32": 269302449,
+      "before_first_time_now_us": 134,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 534,
+      "due_us_mod32": 269402166,
+      "first_time_now_us_mod32": 269402417,
+      "publish_us_mod32": 269402569,
+      "before_first_time_now_us": 251,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 403
+    },
+    {
+      "counter": 535,
+      "due_us_mod32": 269502166,
+      "first_time_now_us_mod32": 269502435,
+      "publish_us_mod32": 269502578,
+      "before_first_time_now_us": 269,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 412
+    },
+    {
+      "counter": 536,
+      "due_us_mod32": 269602166,
+      "first_time_now_us_mod32": 269602314,
+      "publish_us_mod32": 269602480,
+      "before_first_time_now_us": 148,
+      "first_time_now_to_publish_us": 166,
+      "total_lateness_us": 314
+    },
+    {
+      "counter": 537,
+      "due_us_mod32": 269702166,
+      "first_time_now_us_mod32": 269702913,
+      "publish_us_mod32": 269703005,
+      "before_first_time_now_us": 747,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 839
+    },
+    {
+      "counter": 538,
+      "due_us_mod32": 269802166,
+      "first_time_now_us_mod32": 269802660,
+      "publish_us_mod32": 269802756,
+      "before_first_time_now_us": 494,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 590
+    },
+    {
+      "counter": 539,
+      "due_us_mod32": 269902166,
+      "first_time_now_us_mod32": 269902894,
+      "publish_us_mod32": 269902998,
+      "before_first_time_now_us": 728,
+      "first_time_now_to_publish_us": 104,
+      "total_lateness_us": 832
+    },
+    {
+      "counter": 540,
+      "due_us_mod32": 270002166,
+      "first_time_now_us_mod32": 270002270,
+      "publish_us_mod32": 270002430,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 264
+    },
+    {
+      "counter": 541,
+      "due_us_mod32": 270102166,
+      "first_time_now_us_mod32": 270102279,
+      "publish_us_mod32": 270102438,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 542,
+      "due_us_mod32": 270202166,
+      "first_time_now_us_mod32": 270202272,
+      "publish_us_mod32": 270202441,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 275
+    },
+    {
+      "counter": 543,
+      "due_us_mod32": 270302166,
+      "first_time_now_us_mod32": 270302559,
+      "publish_us_mod32": 270302661,
+      "before_first_time_now_us": 393,
+      "first_time_now_to_publish_us": 102,
+      "total_lateness_us": 495
+    },
+    {
+      "counter": 544,
+      "due_us_mod32": 270402166,
+      "first_time_now_us_mod32": 270402486,
+      "publish_us_mod32": 270402609,
+      "before_first_time_now_us": 320,
+      "first_time_now_to_publish_us": 123,
+      "total_lateness_us": 443
+    },
+    {
+      "counter": 545,
+      "due_us_mod32": 270502166,
+      "first_time_now_us_mod32": 270502685,
+      "publish_us_mod32": 270502828,
+      "before_first_time_now_us": 519,
+      "first_time_now_to_publish_us": 143,
+      "total_lateness_us": 662
+    },
+    {
+      "counter": 546,
+      "due_us_mod32": 270602166,
+      "first_time_now_us_mod32": 270602371,
+      "publish_us_mod32": 270602503,
+      "before_first_time_now_us": 205,
+      "first_time_now_to_publish_us": 132,
+      "total_lateness_us": 337
+    },
+    {
+      "counter": 547,
+      "due_us_mod32": 270702166,
+      "first_time_now_us_mod32": 270702809,
+      "publish_us_mod32": 270702900,
+      "before_first_time_now_us": 643,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 734
+    },
+    {
+      "counter": 548,
+      "due_us_mod32": 270802166,
+      "first_time_now_us_mod32": 270802490,
+      "publish_us_mod32": 270802587,
+      "before_first_time_now_us": 324,
+      "first_time_now_to_publish_us": 97,
+      "total_lateness_us": 421
+    },
+    {
+      "counter": 549,
+      "due_us_mod32": 270902166,
+      "first_time_now_us_mod32": 270902560,
+      "publish_us_mod32": 270902651,
+      "before_first_time_now_us": 394,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 485
+    },
+    {
+      "counter": 550,
+      "due_us_mod32": 271002166,
+      "first_time_now_us_mod32": 271003013,
+      "publish_us_mod32": 271003108,
+      "before_first_time_now_us": 847,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 942
+    },
+    {
+      "counter": 551,
+      "due_us_mod32": 271102166,
+      "first_time_now_us_mod32": 271102298,
+      "publish_us_mod32": 271102452,
+      "before_first_time_now_us": 132,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 286
+    },
+    {
+      "counter": 552,
+      "due_us_mod32": 271202166,
+      "first_time_now_us_mod32": 271202423,
+      "publish_us_mod32": 271202567,
+      "before_first_time_now_us": 257,
+      "first_time_now_to_publish_us": 144,
+      "total_lateness_us": 401
+    },
+    {
+      "counter": 553,
+      "due_us_mod32": 271302166,
+      "first_time_now_us_mod32": 271302439,
+      "publish_us_mod32": 271302559,
+      "before_first_time_now_us": 273,
+      "first_time_now_to_publish_us": 120,
+      "total_lateness_us": 393
+    },
+    {
+      "counter": 554,
+      "due_us_mod32": 271402166,
+      "first_time_now_us_mod32": 271402555,
+      "publish_us_mod32": 271402671,
+      "before_first_time_now_us": 389,
+      "first_time_now_to_publish_us": 116,
+      "total_lateness_us": 505
+    },
+    {
+      "counter": 555,
+      "due_us_mod32": 271502166,
+      "first_time_now_us_mod32": 271502761,
+      "publish_us_mod32": 271502854,
+      "before_first_time_now_us": 595,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 688
+    },
+    {
+      "counter": 556,
+      "due_us_mod32": 271602166,
+      "first_time_now_us_mod32": 271602271,
+      "publish_us_mod32": 271602424,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 557,
+      "due_us_mod32": 271702166,
+      "first_time_now_us_mod32": 271702381,
+      "publish_us_mod32": 271702545,
+      "before_first_time_now_us": 215,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 379
+    },
+    {
+      "counter": 558,
+      "due_us_mod32": 271802166,
+      "first_time_now_us_mod32": 271802876,
+      "publish_us_mod32": 271802972,
+      "before_first_time_now_us": 710,
+      "first_time_now_to_publish_us": 96,
+      "total_lateness_us": 806
+    },
+    {
+      "counter": 559,
+      "due_us_mod32": 271902166,
+      "first_time_now_us_mod32": 271902283,
+      "publish_us_mod32": 271902442,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 276
+    },
+    {
+      "counter": 560,
+      "due_us_mod32": 272002166,
+      "first_time_now_us_mod32": 272002277,
+      "publish_us_mod32": 272002435,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 561,
+      "due_us_mod32": 272102166,
+      "first_time_now_us_mod32": 272102498,
+      "publish_us_mod32": 272102633,
+      "before_first_time_now_us": 332,
+      "first_time_now_to_publish_us": 135,
+      "total_lateness_us": 467
+    },
+    {
+      "counter": 562,
+      "due_us_mod32": 272202166,
+      "first_time_now_us_mod32": 272203180,
+      "publish_us_mod32": 272203292,
+      "before_first_time_now_us": 1014,
+      "first_time_now_to_publish_us": 112,
+      "total_lateness_us": 1126
+    },
+    {
+      "counter": 563,
+      "due_us_mod32": 272302166,
+      "first_time_now_us_mod32": 272302649,
+      "publish_us_mod32": 272302750,
+      "before_first_time_now_us": 483,
+      "first_time_now_to_publish_us": 101,
+      "total_lateness_us": 584
+    },
+    {
+      "counter": 564,
+      "due_us_mod32": 272402166,
+      "first_time_now_us_mod32": 272402693,
+      "publish_us_mod32": 272402785,
+      "before_first_time_now_us": 527,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 619
+    },
+    {
+      "counter": 565,
+      "due_us_mod32": 272502166,
+      "first_time_now_us_mod32": 272502273,
+      "publish_us_mod32": 272502434,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 566,
+      "due_us_mod32": 272602166,
+      "first_time_now_us_mod32": 272602421,
+      "publish_us_mod32": 272602569,
+      "before_first_time_now_us": 255,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 403
+    },
+    {
+      "counter": 567,
+      "due_us_mod32": 272702166,
+      "first_time_now_us_mod32": 272702446,
+      "publish_us_mod32": 272702601,
+      "before_first_time_now_us": 280,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 435
+    },
+    {
+      "counter": 568,
+      "due_us_mod32": 272802166,
+      "first_time_now_us_mod32": 272802350,
+      "publish_us_mod32": 272802511,
+      "before_first_time_now_us": 184,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 345
+    },
+    {
+      "counter": 569,
+      "due_us_mod32": 272902166,
+      "first_time_now_us_mod32": 272902400,
+      "publish_us_mod32": 272902548,
+      "before_first_time_now_us": 234,
+      "first_time_now_to_publish_us": 148,
+      "total_lateness_us": 382
+    },
+    {
+      "counter": 570,
+      "due_us_mod32": 273002166,
+      "first_time_now_us_mod32": 273002286,
+      "publish_us_mod32": 273002463,
+      "before_first_time_now_us": 120,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 297
+    },
+    {
+      "counter": 571,
+      "due_us_mod32": 273102166,
+      "first_time_now_us_mod32": 273102285,
+      "publish_us_mod32": 273102446,
+      "before_first_time_now_us": 119,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 280
+    },
+    {
+      "counter": 572,
+      "due_us_mod32": 273202166,
+      "first_time_now_us_mod32": 273202498,
+      "publish_us_mod32": 273202590,
+      "before_first_time_now_us": 332,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 424
+    },
+    {
+      "counter": 573,
+      "due_us_mod32": 273302166,
+      "first_time_now_us_mod32": 273302271,
+      "publish_us_mod32": 273302413,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 142,
+      "total_lateness_us": 247
+    },
+    {
+      "counter": 574,
+      "due_us_mod32": 273402166,
+      "first_time_now_us_mod32": 273402275,
+      "publish_us_mod32": 273402437,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 575,
+      "due_us_mod32": 273502166,
+      "first_time_now_us_mod32": 273502294,
+      "publish_us_mod32": 273502467,
+      "before_first_time_now_us": 128,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 301
+    },
+    {
+      "counter": 576,
+      "due_us_mod32": 273602166,
+      "first_time_now_us_mod32": 273602297,
+      "publish_us_mod32": 273602438,
+      "before_first_time_now_us": 131,
+      "first_time_now_to_publish_us": 141,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 577,
+      "due_us_mod32": 273702166,
+      "first_time_now_us_mod32": 273702688,
+      "publish_us_mod32": 273702782,
+      "before_first_time_now_us": 522,
+      "first_time_now_to_publish_us": 94,
+      "total_lateness_us": 616
+    },
+    {
+      "counter": 578,
+      "due_us_mod32": 273802166,
+      "first_time_now_us_mod32": 273802310,
+      "publish_us_mod32": 273802484,
+      "before_first_time_now_us": 144,
+      "first_time_now_to_publish_us": 174,
+      "total_lateness_us": 318
+    },
+    {
+      "counter": 579,
+      "due_us_mod32": 273902166,
+      "first_time_now_us_mod32": 273902274,
+      "publish_us_mod32": 273902432,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 580,
+      "due_us_mod32": 274002166,
+      "first_time_now_us_mod32": 274002658,
+      "publish_us_mod32": 274002782,
+      "before_first_time_now_us": 492,
+      "first_time_now_to_publish_us": 124,
+      "total_lateness_us": 616
+    },
+    {
+      "counter": 581,
+      "due_us_mod32": 274102166,
+      "first_time_now_us_mod32": 274102373,
+      "publish_us_mod32": 274102507,
+      "before_first_time_now_us": 207,
+      "first_time_now_to_publish_us": 134,
+      "total_lateness_us": 341
+    },
+    {
+      "counter": 582,
+      "due_us_mod32": 274202166,
+      "first_time_now_us_mod32": 274202279,
+      "publish_us_mod32": 274202439,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 583,
+      "due_us_mod32": 274302166,
+      "first_time_now_us_mod32": 274302780,
+      "publish_us_mod32": 274302873,
+      "before_first_time_now_us": 614,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 707
+    },
+    {
+      "counter": 584,
+      "due_us_mod32": 274402166,
+      "first_time_now_us_mod32": 274402460,
+      "publish_us_mod32": 274402627,
+      "before_first_time_now_us": 294,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 461
+    },
+    {
+      "counter": 585,
+      "due_us_mod32": 274502166,
+      "first_time_now_us_mod32": 274502309,
+      "publish_us_mod32": 274502464,
+      "before_first_time_now_us": 143,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 298
+    },
+    {
+      "counter": 586,
+      "due_us_mod32": 274602166,
+      "first_time_now_us_mod32": 274602277,
+      "publish_us_mod32": 274602440,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 587,
+      "due_us_mod32": 274702166,
+      "first_time_now_us_mod32": 274702554,
+      "publish_us_mod32": 274702649,
+      "before_first_time_now_us": 388,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 483
+    },
+    {
+      "counter": 588,
+      "due_us_mod32": 274802166,
+      "first_time_now_us_mod32": 274802272,
+      "publish_us_mod32": 274802445,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 173,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 589,
+      "due_us_mod32": 274902166,
+      "first_time_now_us_mod32": 274902280,
+      "publish_us_mod32": 274902444,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 590,
+      "due_us_mod32": 275002166,
+      "first_time_now_us_mod32": 275002279,
+      "publish_us_mod32": 275002434,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 591,
+      "due_us_mod32": 275102166,
+      "first_time_now_us_mod32": 275102509,
+      "publish_us_mod32": 275102604,
+      "before_first_time_now_us": 343,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 438
+    },
+    {
+      "counter": 592,
+      "due_us_mod32": 275202166,
+      "first_time_now_us_mod32": 275203067,
+      "publish_us_mod32": 275203159,
+      "before_first_time_now_us": 901,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 993
+    },
+    {
+      "counter": 593,
+      "due_us_mod32": 275302166,
+      "first_time_now_us_mod32": 275302281,
+      "publish_us_mod32": 275302441,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 275
+    },
+    {
+      "counter": 594,
+      "due_us_mod32": 275402166,
+      "first_time_now_us_mod32": 275402956,
+      "publish_us_mod32": 275403121,
+      "before_first_time_now_us": 790,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 955
+    },
+    {
+      "counter": 595,
+      "due_us_mod32": 275502166,
+      "first_time_now_us_mod32": 275502281,
+      "publish_us_mod32": 275502421,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 140,
+      "total_lateness_us": 255
+    },
+    {
+      "counter": 596,
+      "due_us_mod32": 275602166,
+      "first_time_now_us_mod32": 275602272,
+      "publish_us_mod32": 275602424,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 258
+    },
+    {
+      "counter": 597,
+      "due_us_mod32": 275702166,
+      "first_time_now_us_mod32": 275702539,
+      "publish_us_mod32": 275702631,
+      "before_first_time_now_us": 373,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 465
+    },
+    {
+      "counter": 598,
+      "due_us_mod32": 275802166,
+      "first_time_now_us_mod32": 275802278,
+      "publish_us_mod32": 275802445,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 167,
+      "total_lateness_us": 279
+    },
+    {
+      "counter": 599,
+      "due_us_mod32": 275902166,
+      "first_time_now_us_mod32": 275902272,
+      "publish_us_mod32": 275902431,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 600,
+      "due_us_mod32": 276002166,
+      "first_time_now_us_mod32": 276002381,
+      "publish_us_mod32": 276002528,
+      "before_first_time_now_us": 215,
+      "first_time_now_to_publish_us": 147,
+      "total_lateness_us": 362
+    },
+    {
+      "counter": 601,
+      "due_us_mod32": 276102166,
+      "first_time_now_us_mod32": 276102372,
+      "publish_us_mod32": 276102514,
+      "before_first_time_now_us": 206,
+      "first_time_now_to_publish_us": 142,
+      "total_lateness_us": 348
+    },
+    {
+      "counter": 602,
+      "due_us_mod32": 276202166,
+      "first_time_now_us_mod32": 276202591,
+      "publish_us_mod32": 276202727,
+      "before_first_time_now_us": 425,
+      "first_time_now_to_publish_us": 136,
+      "total_lateness_us": 561
+    },
+    {
+      "counter": 603,
+      "due_us_mod32": 276302166,
+      "first_time_now_us_mod32": 276302282,
+      "publish_us_mod32": 276302435,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 604,
+      "due_us_mod32": 276402166,
+      "first_time_now_us_mod32": 276402283,
+      "publish_us_mod32": 276402438,
+      "before_first_time_now_us": 117,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 605,
+      "due_us_mod32": 276502166,
+      "first_time_now_us_mod32": 276502291,
+      "publish_us_mod32": 276502454,
+      "before_first_time_now_us": 125,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 288
+    },
+    {
+      "counter": 606,
+      "due_us_mod32": 276602166,
+      "first_time_now_us_mod32": 276602288,
+      "publish_us_mod32": 276602466,
+      "before_first_time_now_us": 122,
+      "first_time_now_to_publish_us": 178,
+      "total_lateness_us": 300
+    },
+    {
+      "counter": 607,
+      "due_us_mod32": 276702166,
+      "first_time_now_us_mod32": 276702280,
+      "publish_us_mod32": 276702444,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 164,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 608,
+      "due_us_mod32": 276802166,
+      "first_time_now_us_mod32": 276802331,
+      "publish_us_mod32": 276802503,
+      "before_first_time_now_us": 165,
+      "first_time_now_to_publish_us": 172,
+      "total_lateness_us": 337
+    },
+    {
+      "counter": 609,
+      "due_us_mod32": 276902166,
+      "first_time_now_us_mod32": 276902294,
+      "publish_us_mod32": 276902459,
+      "before_first_time_now_us": 128,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 293
+    },
+    {
+      "counter": 610,
+      "due_us_mod32": 277002166,
+      "first_time_now_us_mod32": 277002279,
+      "publish_us_mod32": 277002435,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 611,
+      "due_us_mod32": 277102166,
+      "first_time_now_us_mod32": 277102272,
+      "publish_us_mod32": 277102431,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 265
+    },
+    {
+      "counter": 612,
+      "due_us_mod32": 277202166,
+      "first_time_now_us_mod32": 277202517,
+      "publish_us_mod32": 277202619,
+      "before_first_time_now_us": 351,
+      "first_time_now_to_publish_us": 102,
+      "total_lateness_us": 453
+    },
+    {
+      "counter": 613,
+      "due_us_mod32": 277302166,
+      "first_time_now_us_mod32": 277302268,
+      "publish_us_mod32": 277302426,
+      "before_first_time_now_us": 102,
+      "first_time_now_to_publish_us": 158,
+      "total_lateness_us": 260
+    },
+    {
+      "counter": 614,
+      "due_us_mod32": 277402166,
+      "first_time_now_us_mod32": 277402279,
+      "publish_us_mod32": 277402434,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 615,
+      "due_us_mod32": 277502166,
+      "first_time_now_us_mod32": 277502366,
+      "publish_us_mod32": 277502547,
+      "before_first_time_now_us": 200,
+      "first_time_now_to_publish_us": 181,
+      "total_lateness_us": 381
+    },
+    {
+      "counter": 616,
+      "due_us_mod32": 277602166,
+      "first_time_now_us_mod32": 277602287,
+      "publish_us_mod32": 277602439,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 617,
+      "due_us_mod32": 277702166,
+      "first_time_now_us_mod32": 277702274,
+      "publish_us_mod32": 277702435,
+      "before_first_time_now_us": 108,
+      "first_time_now_to_publish_us": 161,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 618,
+      "due_us_mod32": 277802166,
+      "first_time_now_us_mod32": 277802278,
+      "publish_us_mod32": 277802440,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 619,
+      "due_us_mod32": 277902166,
+      "first_time_now_us_mod32": 277902269,
+      "publish_us_mod32": 277902400,
+      "before_first_time_now_us": 103,
+      "first_time_now_to_publish_us": 131,
+      "total_lateness_us": 234
+    },
+    {
+      "counter": 620,
+      "due_us_mod32": 278002166,
+      "first_time_now_us_mod32": 278002294,
+      "publish_us_mod32": 278002449,
+      "before_first_time_now_us": 128,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 621,
+      "due_us_mod32": 278102166,
+      "first_time_now_us_mod32": 278102807,
+      "publish_us_mod32": 278102897,
+      "before_first_time_now_us": 641,
+      "first_time_now_to_publish_us": 90,
+      "total_lateness_us": 731
+    },
+    {
+      "counter": 622,
+      "due_us_mod32": 278202166,
+      "first_time_now_us_mod32": 278202578,
+      "publish_us_mod32": 278202681,
+      "before_first_time_now_us": 412,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 515
+    },
+    {
+      "counter": 623,
+      "due_us_mod32": 278302166,
+      "first_time_now_us_mod32": 278302425,
+      "publish_us_mod32": 278302564,
+      "before_first_time_now_us": 259,
+      "first_time_now_to_publish_us": 139,
+      "total_lateness_us": 398
+    },
+    {
+      "counter": 624,
+      "due_us_mod32": 278402166,
+      "first_time_now_us_mod32": 278402284,
+      "publish_us_mod32": 278402389,
+      "before_first_time_now_us": 118,
+      "first_time_now_to_publish_us": 105,
+      "total_lateness_us": 223
+    },
+    {
+      "counter": 625,
+      "due_us_mod32": 278502166,
+      "first_time_now_us_mod32": 278502740,
+      "publish_us_mod32": 278502838,
+      "before_first_time_now_us": 574,
+      "first_time_now_to_publish_us": 98,
+      "total_lateness_us": 672
+    },
+    {
+      "counter": 626,
+      "due_us_mod32": 278602166,
+      "first_time_now_us_mod32": 278602288,
+      "publish_us_mod32": 278602438,
+      "before_first_time_now_us": 122,
+      "first_time_now_to_publish_us": 150,
+      "total_lateness_us": 272
+    },
+    {
+      "counter": 627,
+      "due_us_mod32": 278702166,
+      "first_time_now_us_mod32": 278702291,
+      "publish_us_mod32": 278702447,
+      "before_first_time_now_us": 125,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 281
+    },
+    {
+      "counter": 628,
+      "due_us_mod32": 278802166,
+      "first_time_now_us_mod32": 278802277,
+      "publish_us_mod32": 278802454,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 177,
+      "total_lateness_us": 288
+    },
+    {
+      "counter": 629,
+      "due_us_mod32": 278902166,
+      "first_time_now_us_mod32": 278902342,
+      "publish_us_mod32": 278902499,
+      "before_first_time_now_us": 176,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 333
+    },
+    {
+      "counter": 630,
+      "due_us_mod32": 279002166,
+      "first_time_now_us_mod32": 279002765,
+      "publish_us_mod32": 279002854,
+      "before_first_time_now_us": 599,
+      "first_time_now_to_publish_us": 89,
+      "total_lateness_us": 688
+    },
+    {
+      "counter": 631,
+      "due_us_mod32": 279102166,
+      "first_time_now_us_mod32": 279102281,
+      "publish_us_mod32": 279102453,
+      "before_first_time_now_us": 115,
+      "first_time_now_to_publish_us": 172,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 632,
+      "due_us_mod32": 279202166,
+      "first_time_now_us_mod32": 279202280,
+      "publish_us_mod32": 279202440,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 633,
+      "due_us_mod32": 279302166,
+      "first_time_now_us_mod32": 279302711,
+      "publish_us_mod32": 279302804,
+      "before_first_time_now_us": 545,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 638
+    },
+    {
+      "counter": 634,
+      "due_us_mod32": 279402166,
+      "first_time_now_us_mod32": 279402277,
+      "publish_us_mod32": 279402409,
+      "before_first_time_now_us": 111,
+      "first_time_now_to_publish_us": 132,
+      "total_lateness_us": 243
+    },
+    {
+      "counter": 635,
+      "due_us_mod32": 279502166,
+      "first_time_now_us_mod32": 279502536,
+      "publish_us_mod32": 279502654,
+      "before_first_time_now_us": 370,
+      "first_time_now_to_publish_us": 118,
+      "total_lateness_us": 488
+    },
+    {
+      "counter": 636,
+      "due_us_mod32": 279602166,
+      "first_time_now_us_mod32": 279602464,
+      "publish_us_mod32": 279602599,
+      "before_first_time_now_us": 298,
+      "first_time_now_to_publish_us": 135,
+      "total_lateness_us": 433
+    },
+    {
+      "counter": 637,
+      "due_us_mod32": 279702166,
+      "first_time_now_us_mod32": 279702276,
+      "publish_us_mod32": 279702414,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 138,
+      "total_lateness_us": 248
+    },
+    {
+      "counter": 638,
+      "due_us_mod32": 279802166,
+      "first_time_now_us_mod32": 279802275,
+      "publish_us_mod32": 279802432,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 639,
+      "due_us_mod32": 279902166,
+      "first_time_now_us_mod32": 279902582,
+      "publish_us_mod32": 279902684,
+      "before_first_time_now_us": 416,
+      "first_time_now_to_publish_us": 102,
+      "total_lateness_us": 518
+    },
+    {
+      "counter": 640,
+      "due_us_mod32": 280002166,
+      "first_time_now_us_mod32": 280002278,
+      "publish_us_mod32": 280002427,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 149,
+      "total_lateness_us": 261
+    },
+    {
+      "counter": 641,
+      "due_us_mod32": 280102166,
+      "first_time_now_us_mod32": 280102273,
+      "publish_us_mod32": 280102425,
+      "before_first_time_now_us": 107,
+      "first_time_now_to_publish_us": 152,
+      "total_lateness_us": 259
+    },
+    {
+      "counter": 642,
+      "due_us_mod32": 280202166,
+      "first_time_now_us_mod32": 280202287,
+      "publish_us_mod32": 280202461,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 174,
+      "total_lateness_us": 295
+    },
+    {
+      "counter": 643,
+      "due_us_mod32": 280302166,
+      "first_time_now_us_mod32": 280302668,
+      "publish_us_mod32": 280302795,
+      "before_first_time_now_us": 502,
+      "first_time_now_to_publish_us": 127,
+      "total_lateness_us": 629
+    },
+    {
+      "counter": 644,
+      "due_us_mod32": 280402166,
+      "first_time_now_us_mod32": 280402278,
+      "publish_us_mod32": 280402433,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 155,
+      "total_lateness_us": 267
+    },
+    {
+      "counter": 645,
+      "due_us_mod32": 280502166,
+      "first_time_now_us_mod32": 280502500,
+      "publish_us_mod32": 280502594,
+      "before_first_time_now_us": 334,
+      "first_time_now_to_publish_us": 94,
+      "total_lateness_us": 428
+    },
+    {
+      "counter": 646,
+      "due_us_mod32": 280602166,
+      "first_time_now_us_mod32": 280602565,
+      "publish_us_mod32": 280602664,
+      "before_first_time_now_us": 399,
+      "first_time_now_to_publish_us": 99,
+      "total_lateness_us": 498
+    },
+    {
+      "counter": 647,
+      "due_us_mod32": 280702166,
+      "first_time_now_us_mod32": 280702282,
+      "publish_us_mod32": 280702453,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 171,
+      "total_lateness_us": 287
+    },
+    {
+      "counter": 648,
+      "due_us_mod32": 280802166,
+      "first_time_now_us_mod32": 280802340,
+      "publish_us_mod32": 280802505,
+      "before_first_time_now_us": 174,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 339
+    },
+    {
+      "counter": 649,
+      "due_us_mod32": 280902166,
+      "first_time_now_us_mod32": 280902546,
+      "publish_us_mod32": 280902697,
+      "before_first_time_now_us": 380,
+      "first_time_now_to_publish_us": 151,
+      "total_lateness_us": 531
+    },
+    {
+      "counter": 650,
+      "due_us_mod32": 281002166,
+      "first_time_now_us_mod32": 281002275,
+      "publish_us_mod32": 281002437,
+      "before_first_time_now_us": 109,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 271
+    },
+    {
+      "counter": 651,
+      "due_us_mod32": 281102166,
+      "first_time_now_us_mod32": 281102279,
+      "publish_us_mod32": 281102439,
+      "before_first_time_now_us": 113,
+      "first_time_now_to_publish_us": 160,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 652,
+      "due_us_mod32": 281202166,
+      "first_time_now_us_mod32": 281202492,
+      "publish_us_mod32": 281202613,
+      "before_first_time_now_us": 326,
+      "first_time_now_to_publish_us": 121,
+      "total_lateness_us": 447
+    },
+    {
+      "counter": 653,
+      "due_us_mod32": 281302166,
+      "first_time_now_us_mod32": 281302278,
+      "publish_us_mod32": 281302432,
+      "before_first_time_now_us": 112,
+      "first_time_now_to_publish_us": 154,
+      "total_lateness_us": 266
+    },
+    {
+      "counter": 654,
+      "due_us_mod32": 281402166,
+      "first_time_now_us_mod32": 281402276,
+      "publish_us_mod32": 281402439,
+      "before_first_time_now_us": 110,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 655,
+      "due_us_mod32": 281502166,
+      "first_time_now_us_mod32": 281502271,
+      "publish_us_mod32": 281502418,
+      "before_first_time_now_us": 105,
+      "first_time_now_to_publish_us": 147,
+      "total_lateness_us": 252
+    },
+    {
+      "counter": 656,
+      "due_us_mod32": 281602166,
+      "first_time_now_us_mod32": 281602615,
+      "publish_us_mod32": 281602720,
+      "before_first_time_now_us": 449,
+      "first_time_now_to_publish_us": 105,
+      "total_lateness_us": 554
+    },
+    {
+      "counter": 657,
+      "due_us_mod32": 281702166,
+      "first_time_now_us_mod32": 281702595,
+      "publish_us_mod32": 281702687,
+      "before_first_time_now_us": 429,
+      "first_time_now_to_publish_us": 92,
+      "total_lateness_us": 521
+    },
+    {
+      "counter": 658,
+      "due_us_mod32": 281802166,
+      "first_time_now_us_mod32": 281802282,
+      "publish_us_mod32": 281802444,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 278
+    },
+    {
+      "counter": 659,
+      "due_us_mod32": 281902166,
+      "first_time_now_us_mod32": 281902322,
+      "publish_us_mod32": 281902478,
+      "before_first_time_now_us": 156,
+      "first_time_now_to_publish_us": 156,
+      "total_lateness_us": 312
+    },
+    {
+      "counter": 660,
+      "due_us_mod32": 282002166,
+      "first_time_now_us_mod32": 282002267,
+      "publish_us_mod32": 282002413,
+      "before_first_time_now_us": 101,
+      "first_time_now_to_publish_us": 146,
+      "total_lateness_us": 247
+    },
+    {
+      "counter": 661,
+      "due_us_mod32": 282102166,
+      "first_time_now_us_mod32": 282102270,
+      "publish_us_mod32": 282102435,
+      "before_first_time_now_us": 104,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 662,
+      "due_us_mod32": 282202166,
+      "first_time_now_us_mod32": 282202610,
+      "publish_us_mod32": 282202701,
+      "before_first_time_now_us": 444,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 535
+    },
+    {
+      "counter": 663,
+      "due_us_mod32": 282302166,
+      "first_time_now_us_mod32": 282302318,
+      "publish_us_mod32": 282302483,
+      "before_first_time_now_us": 152,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 317
+    },
+    {
+      "counter": 664,
+      "due_us_mod32": 282402166,
+      "first_time_now_us_mod32": 282402282,
+      "publish_us_mod32": 282402439,
+      "before_first_time_now_us": 116,
+      "first_time_now_to_publish_us": 157,
+      "total_lateness_us": 273
+    },
+    {
+      "counter": 665,
+      "due_us_mod32": 282502166,
+      "first_time_now_us_mod32": 282502280,
+      "publish_us_mod32": 282502449,
+      "before_first_time_now_us": 114,
+      "first_time_now_to_publish_us": 169,
+      "total_lateness_us": 283
+    },
+    {
+      "counter": 666,
+      "due_us_mod32": 282602166,
+      "first_time_now_us_mod32": 282602823,
+      "publish_us_mod32": 282602918,
+      "before_first_time_now_us": 657,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 752
+    },
+    {
+      "counter": 667,
+      "due_us_mod32": 282702166,
+      "first_time_now_us_mod32": 282702272,
+      "publish_us_mod32": 282702435,
+      "before_first_time_now_us": 106,
+      "first_time_now_to_publish_us": 163,
+      "total_lateness_us": 269
+    },
+    {
+      "counter": 668,
+      "due_us_mod32": 282802166,
+      "first_time_now_us_mod32": 282802287,
+      "publish_us_mod32": 282802440,
+      "before_first_time_now_us": 121,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 274
+    },
+    {
+      "counter": 669,
+      "due_us_mod32": 282902166,
+      "first_time_now_us_mod32": 282902547,
+      "publish_us_mod32": 282902642,
+      "before_first_time_now_us": 381,
+      "first_time_now_to_publish_us": 95,
+      "total_lateness_us": 476
+    },
+    {
+      "counter": 670,
+      "due_us_mod32": 283002166,
+      "first_time_now_us_mod32": 283002312,
+      "publish_us_mod32": 283002434,
+      "before_first_time_now_us": 146,
+      "first_time_now_to_publish_us": 122,
+      "total_lateness_us": 268
+    },
+    {
+      "counter": 671,
+      "due_us_mod32": 283102166,
+      "first_time_now_us_mod32": 283102698,
+      "publish_us_mod32": 283102798,
+      "before_first_time_now_us": 532,
+      "first_time_now_to_publish_us": 100,
+      "total_lateness_us": 632
+    },
+    {
+      "counter": 672,
+      "due_us_mod32": 283202166,
+      "first_time_now_us_mod32": 283202637,
+      "publish_us_mod32": 283202740,
+      "before_first_time_now_us": 471,
+      "first_time_now_to_publish_us": 103,
+      "total_lateness_us": 574
+    }
+  ],
+  "summary": {
+    "before_first_time_now_us": {
+      "min": 87,
+      "max": 1124,
+      "mean": 254.06166666666667
+    },
+    "first_time_now_to_publish_us": {
+      "min": 88,
+      "max": 184,
+      "mean": 141.95166666666665
+    },
+    "total_lateness_us": {
+      "min": 223,
+      "max": 1283,
+      "mean": 396.0133333333333
+    }
+  },
+  "late_records": [
+    {
+      "counter": 77,
+      "due_us_mod32": 223702166,
+      "first_time_now_us_mod32": 223703107,
+      "publish_us_mod32": 223703198,
+      "before_first_time_now_us": 941,
+      "first_time_now_to_publish_us": 91,
+      "total_lateness_us": 1032
+    },
+    {
+      "counter": 82,
+      "due_us_mod32": 224202166,
+      "first_time_now_us_mod32": 224203290,
+      "publish_us_mod32": 224203449,
+      "before_first_time_now_us": 1124,
+      "first_time_now_to_publish_us": 159,
+      "total_lateness_us": 1283
+    },
+    {
+      "counter": 97,
+      "due_us_mod32": 225702166,
+      "first_time_now_us_mod32": 225703051,
+      "publish_us_mod32": 225703219,
+      "before_first_time_now_us": 885,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 1053
+    },
+    {
+      "counter": 144,
+      "due_us_mod32": 230402166,
+      "first_time_now_us_mod32": 230403266,
+      "publish_us_mod32": 230403431,
+      "before_first_time_now_us": 1100,
+      "first_time_now_to_publish_us": 165,
+      "total_lateness_us": 1265
+    },
+    {
+      "counter": 189,
+      "due_us_mod32": 234902166,
+      "first_time_now_us_mod32": 234903270,
+      "publish_us_mod32": 234903432,
+      "before_first_time_now_us": 1104,
+      "first_time_now_to_publish_us": 162,
+      "total_lateness_us": 1266
+    },
+    {
+      "counter": 271,
+      "due_us_mod32": 243102166,
+      "first_time_now_us_mod32": 243103089,
+      "publish_us_mod32": 243103177,
+      "before_first_time_now_us": 923,
+      "first_time_now_to_publish_us": 88,
+      "total_lateness_us": 1011
+    },
+    {
+      "counter": 283,
+      "due_us_mod32": 244302166,
+      "first_time_now_us_mod32": 244303102,
+      "publish_us_mod32": 244303195,
+      "before_first_time_now_us": 936,
+      "first_time_now_to_publish_us": 93,
+      "total_lateness_us": 1029
+    },
+    {
+      "counter": 340,
+      "due_us_mod32": 250002166,
+      "first_time_now_us_mod32": 250003177,
+      "publish_us_mod32": 250003293,
+      "before_first_time_now_us": 1011,
+      "first_time_now_to_publish_us": 116,
+      "total_lateness_us": 1127
+    },
+    {
+      "counter": 392,
+      "due_us_mod32": 255202166,
+      "first_time_now_us_mod32": 255203074,
+      "publish_us_mod32": 255203242,
+      "before_first_time_now_us": 908,
+      "first_time_now_to_publish_us": 168,
+      "total_lateness_us": 1076
+    },
+    {
+      "counter": 404,
+      "due_us_mod32": 256402166,
+      "first_time_now_us_mod32": 256403237,
+      "publish_us_mod32": 256403390,
+      "before_first_time_now_us": 1071,
+      "first_time_now_to_publish_us": 153,
+      "total_lateness_us": 1224
+    },
+    {
+      "counter": 562,
+      "due_us_mod32": 272202166,
+      "first_time_now_us_mod32": 272203180,
+      "publish_us_mod32": 272203292,
+      "before_first_time_now_us": 1014,
+      "first_time_now_to_publish_us": 112,
+      "total_lateness_us": 1126
+    }
+  ],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 73.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 184,
+  "cleanup_completed": true
+}

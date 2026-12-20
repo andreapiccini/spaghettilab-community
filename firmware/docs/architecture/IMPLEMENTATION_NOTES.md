@@ -335,3 +335,16 @@ protezioni, clock/core/risorse invariati. R1 fisica:1/100oltre±1000µs,max1005�
 calcolo utile−45,71% rispetto al riferimentoOFF fresco. Non promossa: codice
 e immagine ordinari ripristinati; patch/prove conservate. Limite1ms invariato
 su conferma successiva dell’utente. R2 richiede conferma del piano specifico.
+
+
+## DEC-VM-TIMED-WAKE-R2-20261220 — approvata, non promossa
+
+L’utente conferma «ok procedi» al [secondo piano](PROPOSED_VM_TIMED_WAKE_R2_2026-12-20.md).
+Stessi contratti R1, controllo immediato poi ogni8istruzioni lontano dalla
+scadenza, ogni istruzione negli ultimi256µs. Limite±1000µs e protezioni invariati;
+budget0static/heap/task/code,+64B/frame,+8KiBtesto rispetto alla baseline,
+non sommati aR1. R1 resta respinta e conservata. R2:100/100entro1ms,max954µs,
+poi9/600oltre,max1308µs nello stesso programma. Calcolo utile−19,38%; non
+promossa, codice ordinario ripristinato. Prima di ulteriori revisioni localizzare
+il ritardo residuo; prova bytecode separata indica prevalentemente attesa prima
+del primo time_now, senza attribuzione esclusiva a manutenzione/lock/dispatch.

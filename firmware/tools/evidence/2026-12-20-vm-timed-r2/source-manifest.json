@@ -1,0 +1,10 @@
+{
+  "base": "d9feef9d72402fcd297656cc028ac3cd22d2a97c",
+  "diff_sha256": "06b72127c7e3a4dc2d94c5c2adc58c7433362bcf2425537e1fab46a1813458e3",
+  "image_sha256": "cef2f3dae593536fd58e3795828f573d1177cdb2278318b05dd78e8ffdba1f3f",
+  "untracked_fixtures": [
+    "test/programs/timed_round.sbs",
+    "test/programs/timed_clock.sbs"
+  ],
+  "scope": "working tree R2 built before commit; source.diff plus fixtures preserve functional changes"
+}

@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "promoted": false,
+  "original_1000us_limit_unchanged": true,
+  "short": {
+    "expected": 100,
+    "observed": 100,
+    "outside": 0,
+    "max_us": 954
+  },
+  "long_same_program": {
+    "expected": 600,
+    "observed": 600,
+    "outside": 9,
+    "max_us": 1308
+  },
+  "candidate_iterations_per_second": 56192.17866905014,
+  "reference_iterations_per_second": 69703.20310901698,
+  "change_percent": -19.38364929777383,
+  "scope": "Same board/clock/protectedSDK/six probesOFF,short throughput windows on different boots; no global worst-case claim;R2source restored,hardware restored and SDK-confirmed,60s plus functional cleanup pass,boot185 unchanged",
+  "timer_only_diagnostic": {
+    "image": "25d53",
+    "records": 100,
+    "outside_1000us": 7,
+    "max_total_lateness_us": 1787,
+    "max_before_first_time_now_us": 1685,
+    "scope": "Different diagnostic bytecode with extra topic; no busy context; not original VM07 acceptance"
+  }
+}

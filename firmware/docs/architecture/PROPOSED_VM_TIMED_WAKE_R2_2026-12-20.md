@@ -1,7 +1,15 @@
 # DEC-VM-TIMED-WAKE-R2-20261220 — controllo dell’ora adattato alla distanza
 
-**NON APPROVATA, NON IMPLEMENTATA.** Sostituisce soltanto la politica di controllo
-dell’ora della R1 sperimentale; mantiene il limite originale±1000µs.
+**APPROVATA il20dicembre2026 («ok procedi»), provata e NON PROMOSSA.**
+Limite±1000µs invariato. Candidata cef2f3da:100/100 entro1ms,max954µs; nella
+finestra successiva dello stesso programma600/600ordinati,9oltre,max1308µs.
+Calcolo utile56192,18contro69703,20iter/s del riferimentoOFF:−19,38%.
+11gruppi normali+11sanitizzati passati,statica0B,text+1516B,frame entro budget.
+Codice ordinario ripristinato; ripristino fisico e prova timer-only documentati
+nelle [evidenze](../../tools/evidence/2026-12-20-vm-timed-r2/README.md).
+Una prova bytecode separata indica che negli eventi peggiori gran parte del
+ritardo precede il primo time_now; non distingue ancora dispatch/guardie,
+manutenzione,lock o IRQ e non è il programma originale di accettazione.
 
 ## Motivo e prove
 
