@@ -1,0 +1,11 @@
+{
+  "scope": "Controller failure after both complete physical segments, recovered only from original raw records; no new CPU campaign",
+  "physical_segments_completed": true,
+  "postprocess_failure": "KeyError validation_fraction from retained earlier wake_decode module in persistent runner",
+  "strict_reparse": "work/core1-idle-hint-r2-2026-12-20/hint-reparse.json",
+  "original_manifest_preserved": true,
+  "new_boot_after_reopen": 160,
+  "measured_boot": 159,
+  "cause_of_reboot_not_established": true,
+  "functional_followup": "work/core1-idle-hint-r2-functional-2026-12-20/checks.json"
+}

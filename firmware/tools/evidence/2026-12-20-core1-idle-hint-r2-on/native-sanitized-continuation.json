@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "steps": [
+    {
+      "name": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "twin",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/venv/bin/python",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/Users/andreapiccini/Documents/Codex/2026-12-12/new-chat/work/firmware/build/sim/_deps/unity-src",
+        "-DCMAKE_C_COMPILER=/Library/Developer/CommandLineTools/usr/bin/clang",
+        "-DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "exit": 0,
+      "seconds": 0.8310045420075767
+    },
+    {
+      "name": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 8.356209209014196
+    },
+    {
+      "name": "unaffected-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "threads$",
+        "-E",
+        "^can_capture_safety_gap_"
+      ],
+      "exit": 0,
+      "seconds": 573.3147545000538
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "scope": "Final OFF source db0e287 compared with original d5cf6ac; exact target commands, no source changes",
+  "files": {
+    "app/entry/contexts.c": {
+      "existing_frame_deltas": {
+        "route_completion": 0,
+        "round_runtime": 0,
+        "part_ready": 0,
+        "context_runtime": 0,
+        "led_error": 0,
+        "round_system": 0,
+        "context_system": 0,
+        "round_can": 0,
+        "context_can": 0,
+        "round_comm": 0,
+        "context_comm": 0,
+        "round_safety": 0,
+        "context_safety": 0,
+        "shutdown_poll": 0,
+        "shutdown_begin": 0,
+        "settings_changed": 0,
+        "topology_fatal": 0,
+        "remote_peer": 0,
+        "contexts_start": 0
+      },
+      "new_helpers": {
+        "runtime_services_idle": 48
+      }
+    },
+    "app/debug_control/debug_control.c": {
+      "existing_frame_deltas": {
+        "stopped": 0,
+        "clear_session_debug": 0,
+        "make_reply": 0,
+        "variables": 0,
+        "execute": 0,
+        "debug_schedule_boundary": 0,
+        "link_changed": 0,
+        "receive": 0,
+        "debug_control_init": 0,
+        "debug_control_round": 0,
+        "runtime_boundary": 0,
+        "debug_control_reconfigure": 0
+      },
+      "new_helpers": {
+        "debug_control_runtime_idle": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "completed": true,
+  "scope": "Functional ownership/wake regressions after physical R2 CPU benefit; not simulated performance evidence",
+  "steps": [
+    {
+      "name": "normal-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--target",
+        "test_entry",
+        "test_entry_health",
+        "test_scheduler",
+        "test_row_manager",
+        "test_capture_flow",
+        "test_recorder",
+        "test_meter",
+        "test_remote_commands",
+        "test_program_manager",
+        "test_program_verify",
+        "test_debug_control",
+        "test_watchpoints",
+        "test_io_runtime",
+        "test_device_registry",
+        "test_firmware_update",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.12286858301376924
+    },
+    {
+      "name": "normal-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(entry|entry_health|scheduler|row_manager|capture_flow|recorder|meter|remote_commands|program_manager|program_verify|debug_control|watchpoints|io_runtime|device_registry|firmware_update)$"
+      ],
+      "exit": 0,
+      "seconds": 4.239382750005461
+    },
+    {
+      "name": "sanitized-build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--target",
+        "test_entry",
+        "test_entry_health",
+        "test_scheduler",
+        "test_row_manager",
+        "test_capture_flow",
+        "test_recorder",
+        "test_meter",
+        "test_remote_commands",
+        "test_program_manager",
+        "test_program_verify",
+        "test_debug_control",
+        "test_watchpoints",
+        "test_io_runtime",
+        "test_device_registry",
+        "test_firmware_update",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 3.6873507919954136
+    },
+    {
+      "name": "sanitized-tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-clock-2026-12-19/quick-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^(entry|entry_health|scheduler|row_manager|capture_flow|recorder|meter|remote_commands|program_manager|program_verify|debug_control|watchpoints|io_runtime|device_registry|firmware_update)$"
+      ],
+      "exit": 0,
+      "seconds": 7.947834833001252
+    }
+  ],
+  "groups": [
+    "entry",
+    "entry_health",
+    "scheduler",
+    "row_manager",
+    "capture_flow",
+    "recorder",
+    "meter",
+    "remote_commands",
+    "program_manager",
+    "program_verify",
+    "debug_control",
+    "watchpoints",
+    "io_runtime",
+    "device_registry",
+    "firmware_update"
+  ]
+}

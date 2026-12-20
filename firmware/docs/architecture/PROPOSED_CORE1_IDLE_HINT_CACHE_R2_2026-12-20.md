@@ -1,4 +1,6 @@
 # DEC-CORE1-IDLE-HINT-CACHE-R2 — proposta, non implementare senza conferma
+**Esito:** revisione esplicitamente approvata e mantenuta nel banco senza applicativo, peer o carichi. [Contratto corrente](RUNTIME_IDLE_WAIT.md), [prove e limiti](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Il piano originale sotto resta storico.
+
 
 ## Motivo misurato e ambito
 

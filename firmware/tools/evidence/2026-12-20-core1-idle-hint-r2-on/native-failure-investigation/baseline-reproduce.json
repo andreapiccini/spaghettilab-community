@@ -1,0 +1,5 @@
+{
+  "bytes": 863,
+  "sha256": "b31cd12c312d66fda202fde264060f742eec8e590d96d4f3286ce0720353417b",
+  "stdout": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/native-failure-investigation/baseline-build\n    Start 34: can_capture_safety_gap_digital_threads\n1/1 Test #34: can_capture_safety_gap_digital_threads ...***Failed   83.06 sec\nbackbone firmware 0.0.0\n0 514 0\nCAPTURE_I2C_FAULT_BEGIN analog=0 kind=2 at=3104510\nSAFETY_GAP_SENSOR_PROBE valid=1 cache_age=27870 engine_sleep=553\nCAN tunnel native failure at 268: role=2 id=0 result=77 samples=0 chunks=0 receipt=1\nMaximum HAL engine host sleep: 553 firmware us; monitor fault seen=0 age=0 status=0x0000\nNative active-capture I2C fault case failed\n\n\n0% tests passed, 1 tests failed out of 1\n\nTotal Test time (real) =  83.07 sec\n\nThe following tests FAILED:\n\t 34 - can_capture_safety_gap_digital_threads (Failed)\nErrors while running CTest\n"
+}

@@ -220,5 +220,26 @@
     ],
     "report": "CPU_PASS_BOARD_2026-12-19.md"
   },
-  "historical_top_level_arithmetic_scope": "Top-level retained_trials/nominal_endpoint/last_measured_on fields describe the earlier six-trial Tunnel stage; current_ordered_pass above is the latest matched measurement. Do not mix or sum the stages as independent contributions."
+  "historical_top_level_arithmetic_scope": "Top-level retained_trials/nominal_endpoint/last_measured_on fields describe the earlier six-trial Tunnel stage; current_ordered_pass above is the latest matched measurement. Do not mix or sum the stages as independent contributions.",
+  "runtime_idle_hint_r2_selected": {
+    "scope": "Measured R2 cohort, not arithmetic added to older trials or old observer layouts",
+    "on_image_sha256": "24dbd6058be6d92d6597b32316bf23d5df623fb08d73fe131eb21de7eed77f9a",
+    "same_image_original": [
+      45.5497450020193,
+      38.10946342704228
+    ],
+    "same_image_hint": [
+      43.15261297928979,
+      27.485805716723124
+    ],
+    "delta_pp": [
+      -2.397132022729508,
+      -10.623657710319154
+    ],
+    "ordinary_image_sha256": "ebd7a15beb03209863f630350313f3ca167688b5e9f9ddd5548a49fb54d7584c",
+    "ordinary_aggregate_cpu_percent": 35.645161290322584,
+    "fresh_reference_aggregate_cpu_percent": 41.87096774193548,
+    "ordinary_gain_pp": 6.225806451612897,
+    "off_per_core_not_measured": true
+  }
 }

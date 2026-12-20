@@ -1,3 +1,14 @@
+# Stato corrente dopo R2
+
+| Core | Obiettivo operativo | Occupato con diagnostica R2 | Libero |
+|---|---|---:|---:|
+| Core 0 | Sotto il 50% nel banco | 43,15% | 56,85% |
+| Core 1 | Ridurre il lavoro di base senza applicativo | 27,49% | 72,51% |
+
+Valori ON, immagine 24dbd605/source 2825ae4, stesso binario e avvio. Il prodotto finale senza diagnostica, ebd7a15b/source db0e287, include la correzione Hello ed è misurato separatamente a **35,65% aggregato**, contro il riferimento fresco 41,87%. Percentuali separate dei core non attestate per OFF. CPU sotto il 5% e margini con applicativo, rete e carichi restano aperti. [Rapporto e limiti](CORE1_IDLE_HINT_BOARD_2026-12-20.md).
+
+## Storico iniziale e prove intermedie
+
 # Obiettivi e misure per core
 
 Aggiornamento19 dicembre2026, prima del nuovo giro Core1. Banco: singola scheda, nessun applicativo utente, nessun peerCAN,240MHz. Valori medi diagnostici, non garanzie sotto carico.

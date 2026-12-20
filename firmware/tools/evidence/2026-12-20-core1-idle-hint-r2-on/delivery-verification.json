@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_includes.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/render_ticket_status.py",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "Ticket documentation matches the acceptance audit; no runtime claim.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/test_runtime_idle_hint_decode.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+    }
+  ],
+  "modified_markdown_links_valid": true,
+  "original_ticket_criteria_preserved": true,
+  "usb_owner_closed": true,
+  "lsof_port_owner_exit_expected_1": 1,
+  "fixture_source_sha256": "7a898ace1e1b15147f94d209e995d969bb429c79b45442ef8a92ff19bf4ab5c6"
+}

@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "stage": "completed",
+  "steps": [
+    {
+      "name": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--target",
+        "test_can_tunnel_threads",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.5229576249839738
+    },
+    {
+      "name": "tests",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-native-sanitized",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-R",
+        "^can_capture_safety_gap_"
+      ],
+      "exit": 0,
+      "seconds": 104.63441079098266
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "scope": "One approved OTA plus startup handshake, followed by same-handle60s physical screen; no separate60s qualification or SDK readback",
+  "image_sha256": "24dbd6058be6d92d6597b32316bf23d5df623fb08d73fe131eb21de7eed77f9a",
+  "image_bytes": 1449808,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 42.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 158,
+  "firmware_begin_seconds": 11.804480833001435,
+  "last_chunk_sent": 2831,
+  "firmware_end_request_id": 975125359,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 975125359
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 975125359
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 6.718010917014908,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 75.6920481660054,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/screen_persistent.py\", line 53, in <module>\n    runpy.run_path(str(r/'same_image.py'),init_globals={'EXISTING_PORT':p})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/same_image.py\", line 33, in <module>\n    assert d['completed'];print('Same-image comparison complete; original32-byte log table restored',flush=True);runpy.run_path(str(r/'post_screen.py'),init_globals={'EXISTING_PORT':p})\n                                                                                                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-idle-hint-r2-2026-12-20/post_screen.py\", line 3, in <module>\n    r=Path(__file__).resolve().parent;p=EXISTING_PORT;assert subprocess.run([sys.executable,str(r/'compare.py')]).returncode==0;measured=json.loads((r/'comparison.json').read_text());comparison=measured;v={'screen_eligible':comparison['eligible'],'new_candidate_retained':False,'functional_candidate_pending_off_qualification':comparison['eligible'],'scope':'Diagnostic candidate decision; final restored/retained image and observer flags explicitly recorded; no SDK readback or new baseline campaign','functional_change_selected':False,'diagnostic_candidate_pending_off_qualification':comparison['eligible']}\n                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

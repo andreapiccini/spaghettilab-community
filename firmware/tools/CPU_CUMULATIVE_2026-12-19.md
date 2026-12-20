@@ -1,4 +1,8 @@
 # Somma delle prove CPU — stato aggiornato19 dicembre2026
+## Aggiornamento R2 del 20 dicembre
+
+Ultimo confronto coerente: Core 0 **45,55→43,15%**, Core 1 **38,11→27,49%** con diagnostica nella stessa immagine. Prodotto ordinario **41,87→35,65% aggregato**, senza nuova misura separata per core. [Rapporto R2](CORE1_IDLE_HINT_BOARD_2026-12-20.md). Il JSON contiene il gruppo `runtime_idle_hint_r2_selected`; non sommare questi delta alle tabelle storiche sotto.
+
 
 ## Aggiornamento: ultimo giro misurato
 

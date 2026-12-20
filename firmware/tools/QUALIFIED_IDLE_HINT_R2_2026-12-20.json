@@ -1,0 +1,56 @@
+{
+  "selected": true,
+  "scope": "Qualified idle/no-app/no-peer CPU screening plus complete required software regressions; no full physical-function or worst-case acceptance",
+  "source_commit": "db0e287",
+  "on_measurement_source_commit": "2825ae4",
+  "on_image_sha256": "24dbd6058be6d92d6597b32316bf23d5df623fb08d73fe131eb21de7eed77f9a",
+  "ordinary_image_sha256": "ebd7a15beb03209863f630350313f3ca167688b5e9f9ddd5548a49fb54d7584c",
+  "ordinary_image_bytes": 1442576,
+  "all_six_diagnostic_flags_off": true,
+  "ordinary_aggregate_cpu_percent": 35.645161290322584,
+  "fresh_reference_aggregate_cpu_percent": 41.87096774193548,
+  "ordinary_gain_pp": 6.225806451612897,
+  "on_original_core_busy_percent": [
+    45.5497450020193,
+    38.10946342704228
+  ],
+  "on_hint_core_busy_percent": [
+    43.15261297928979,
+    27.485805716723124
+  ],
+  "on_core_delta_pp": [
+    -2.397132022729508,
+    -10.623657710319154
+  ],
+  "original_tickets_closed": 0,
+  "all_functions_proven": false,
+  "original_cpu_under_5_proven": false,
+  "new_sdk_readback_or_slot_seq_attested": false,
+  "physical_final_boot": 161,
+  "physical_final_rows_isolated": true,
+  "port_closed": true,
+  "matrix_variant": "U77/CH446 absent normally; capabilities remain disabled",
+  "clock_mhz": 240,
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "hint_object_bytes": 1,
+  "tests": {
+    "targeted_normal_and_sanitized": 15,
+    "remaining_per_profile": 141,
+    "total_per_sim_profile": 156,
+    "native_per_profile": 38,
+    "portable_decoder_unit_cases": 8
+  },
+  "native_fixture_correction": "Pre-existing 5 ms stale-cache injection failed on d5cf6ac and R2; corrected to exceed public 150 ms contract and require the existing Safety-stall watchdog, sensor responsiveness and safe capture cleanup; no product changes. Both normal and sanitized gap cases rerun; historical failures retained.",
+  "historical_off_screen_pending_regressions_superseded": true,
+  "native_fixture_sha256": "7a898ace1e1b15147f94d209e995d969bb429c79b45442ef8a92ff19bf4ab5c6"
+}

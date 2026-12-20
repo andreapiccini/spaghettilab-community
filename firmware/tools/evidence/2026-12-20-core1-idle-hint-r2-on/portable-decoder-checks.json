@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "scope": "Portable decoder tested against original physical raw records; no new board run",
+  "tool_sha256": "84a7f1a6aa22861cb2c8849a2eaac886a642b4eb3a3273adb9c4c06736509252",
+  "unit_cases": 8,
+  "profiles": {
+    "baseline": {
+      "matches_strict_reparse": true,
+      "raw_sha256": "10b4b1527dd3889777e16459231d36fae1eae8d043c7570a83ab387cb83a8456"
+    },
+    "candidate": {
+      "matches_strict_reparse": true,
+      "raw_sha256": "eb8a38dffbf22502e30e1781926a1ccc1d05b8e62683399e6550a82b19222471"
+    }
+  }
+}

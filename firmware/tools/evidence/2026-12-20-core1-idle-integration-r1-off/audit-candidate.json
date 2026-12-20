@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "all_six_diagnostic_flags_off": true,
+  "sdk_config_byte_identical": true,
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 0,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0,
+    ".rtc_noinit": 0,
+    ".rtc_reserved": 0,
+    ".rtc.force_slow": 0,
+    ".rtc.force_fast": 0
+  },
+  "candidate_image": {
+    "bytes": 1442464,
+    "sha256": "81d1b469a6ca974f283213089859ec508fb962e14ee14be6ec144b88589dccb5",
+    "flow_version": "1.0.0"
+  },
+  "scope": "OFF physical benefit screen before host regressions; no selection until those also pass"
+}

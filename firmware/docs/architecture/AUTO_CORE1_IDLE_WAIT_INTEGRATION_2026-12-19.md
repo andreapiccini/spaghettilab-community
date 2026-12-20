@@ -1,4 +1,6 @@
 # DEC-CORE1-IDLE-WAIT-INTEGRATION-20261219 — piano antecedente al codice
+**Esito:** R1 da sola scartata per assenza di beneficio ordinario; predicati e notifiche sono riutilizzati dalla R2 esplicitamente approvata. [Contratto corrente](RUNTIME_IDLE_WAIT.md), [prove R2](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Non riapplicare R1 da sola.
+
 
 Delega CPU/RAM corrente ancora valida; utente chiede di proseguire dopo R4. CTX-01/SCH-01/02, PRG, ROW, DEV, MEAS e DBG. Impatto esplicito: Entry può attendere2ms anziché1ms **solo in inattività verificata**; nuovi contratti readonly Runtime tra Entry e proprietari dei servizi e notifiche mancanti. D83/D85, appartenenza ai contesti e proprietà invariati. Revisione normativa solo se il candidato supera scheda, regressioni e provaOFF. Non applicare10–20ms né pretendereCPU<5% in questo piano.
 

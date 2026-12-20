@@ -1,4 +1,6 @@
 # Architettura corrente del firmware
+**Aggiornamento corrente:** [attesa Runtime R2](RUNTIME_IDLE_WAIT.md) approvata e verificata nel banco senza applicativo, peer o carichi. [Ripresa](../../tools/RESUME_2026-12-20.md), [prove e limiti](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Prodotto senza diagnostica: 35,6452% aggregato. CPU sotto il 5% e collaudi fisici originali restano aperti. Le annotazioni precedenti sotto sono cronologia.
+
 
 Mappa iniziale del 16 dicembre 2026 sul sorgente del commit
 `2b0065767f33ed7ba0e3af33976c1c7b99b44a56`, integrata dalla revisione approvata

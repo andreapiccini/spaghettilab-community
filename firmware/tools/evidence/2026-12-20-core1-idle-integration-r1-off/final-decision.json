@@ -1,0 +1,9 @@
+{
+  "selected": false,
+  "candidate_mean_aggregate": 42.29032258064516,
+  "fresh_reference_mean_aggregate": 41.87096774193548,
+  "candidate_minus_reference_pp": 0.4193548387096797,
+  "reason": "No net OFF benefit; no candidate-specific host regressions applied/run; guarded predicates retained only as experimental base for explicitly approved R2",
+  "restored_image_sha256": "2716e7eaff649078942ad70e2d4db136a10b6d8b2827846b06001958d3cb315e",
+  "restore_boot_confirmation_observed": true
+}

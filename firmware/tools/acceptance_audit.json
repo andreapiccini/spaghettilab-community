@@ -20169,6 +20169,8 @@
     "final_restoration_evidence": "tools/evidence/2026-12-19-can-transition/final-restoration-verification.json"
   },
   "status_updates": [
+    "Core 1 R2 mantenuta nel banco vuoto: prodotto senza diagnostica 35,6452% aggregato contro il riferimento fresco 41,8710%, −6,2258 punti. Misura separata con diagnostica: Core 0 45,5497→43,1526%, Core 1 38,1095→27,4858%. Passati 156 gruppi per profilo normale/sanitizzato, 38 scenari nativi per profilo, comandi fisici FREE/cattura invalida e 8 casi decoder. Due prove native obsolete adeguate alla revisione 10 Hz; fallimenti e diagnosi conservati. RAM statica totale invariata, tutte le sei sonde disattivate e porta rilasciata. [Rapporto](../../tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Nessun criterio originale chiuso; CPU <5%, rete, applicativi e collaudi fisici restano aperti.",
+    "Core1 integrazioneR1 scartata: OFFcandidato42,2903% aggregato controOFF2716fresco41,8710%, stato sicuro e ripristino confermati; nessuna regressione nuova dichiarata dopo fallimento consumo. R2 esplicitamente approvata e in compilazione: suggerimento Runtime invalidato da eventi, massimo8B nuovi e attesa2ms invariata. [Rapporto](../../tools/CORE1_IDLE_INTEGRATION_R1_REJECTED_2026-12-20.md). Nessun criterio originale chiuso.",
     "Aggiornamento Core1R4:60s+60s fisici stesso binario/boot153: Core0 46,0690→43,6781%, Core1 37,3032→27,3595%, giri505,01→334,84/s con attesa1000→2000µs effettiva. Filtro consumo passato, solo banco vuoto: nessuna attesa2ms produttiva selezionata senza audit pending/deadline. OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e porta libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_IDLE_WAIT_BOARD_2026-12-19.md). Nessun criterio originale chiuso.",
     "Aggiornamento Core1 attese19dicembre2026: conteggio fisico originale99,6228% timeout (29584) e112wake. Tentativo R3 non entra nei2ms per guard su stopped inizializzato0 anche senza programmi; validatore ferma la prova, nessun beneficio attestato. R4 corretto compilato/audit passato ma non caricato: USB read-only in timeout, recupero fisico richiesto. [Rapporto](../../tools/CORE1_IDLE_WAIT_BOARD_2026-12-19.md). Nessun criterio originale chiuso.",
     "Aggiornamento19dicembre2026: Core1 FlowEpoch e RegistryIdle scartati dopo confronti fisici60+60s nello stesso binario/boot. Registry Core0 46,2753→46,2444%, Core1 37,0953→36,2317%, giri501,20→772,34/s; beneficio sotto il filtro predefinito. Nessuna modifica Core1 selezionata, logiche ripristinate; ID F08D/F08E riservati. Timeout OTA conservato, successiva conferma avvio osservata. Prodotto OFF2716 ripristinato con conferma avvio, Idle/16righe isolate e USB libera; nessun nuovo benchmark OFF. [Rapporto](../../tools/CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md). Nessun criterio originale chiuso.",
@@ -20288,5 +20290,61 @@
     "rejection_report": "tools/CORE1_REMOTE_EMPTY_REJECTED_2026-12-19.md",
     "original_rows_changed": false,
     "physical_full_qualification": false
+  },
+  "runtime_idle_hint_followup_2026_12_20": {
+    "selected": true,
+    "scope": "Qualified idle/no-app/no-peer CPU screening plus complete required software regressions; no full physical-function or worst-case acceptance",
+    "source_commit": "db0e287",
+    "on_measurement_source_commit": "2825ae4",
+    "on_image_sha256": "24dbd6058be6d92d6597b32316bf23d5df623fb08d73fe131eb21de7eed77f9a",
+    "ordinary_image_sha256": "ebd7a15beb03209863f630350313f3ca167688b5e9f9ddd5548a49fb54d7584c",
+    "ordinary_image_bytes": 1442576,
+    "all_six_diagnostic_flags_off": true,
+    "ordinary_aggregate_cpu_percent": 35.645161290322584,
+    "fresh_reference_aggregate_cpu_percent": 41.87096774193548,
+    "ordinary_gain_pp": 6.225806451612897,
+    "on_original_core_busy_percent": [
+      45.5497450020193,
+      38.10946342704228
+    ],
+    "on_hint_core_busy_percent": [
+      43.15261297928979,
+      27.485805716723124
+    ],
+    "on_core_delta_pp": [
+      -2.397132022729508,
+      -10.623657710319154
+    ],
+    "original_tickets_closed": 0,
+    "all_functions_proven": false,
+    "original_cpu_under_5_proven": false,
+    "new_sdk_readback_or_slot_seq_attested": false,
+    "physical_final_boot": 161,
+    "physical_final_rows_isolated": true,
+    "port_closed": true,
+    "matrix_variant": "U77/CH446 absent normally; capabilities remain disabled",
+    "clock_mhz": 240,
+    "static_section_deltas": {
+      ".dram0.data": 0,
+      ".dram0.bss": 0,
+      ".noinit": 0,
+      ".rtc.data": 0,
+      ".rtc.bss": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 0,
+      ".rtc.force_slow": 0,
+      ".rtc.force_fast": 0
+    },
+    "hint_object_bytes": 1,
+    "tests": {
+      "targeted_normal_and_sanitized": 15,
+      "remaining_per_profile": 141,
+      "total_per_sim_profile": 156,
+      "native_per_profile": 38,
+      "portable_decoder_unit_cases": 8
+    },
+    "native_fixture_correction": "Pre-existing 5 ms stale-cache injection failed on d5cf6ac and R2; corrected to exceed public 150 ms contract and require the existing Safety-stall watchdog, sensor responsiveness and safe capture cleanup; no product changes. Both normal and sanitized gap cases rerun; historical failures retained.",
+    "historical_off_screen_pending_regressions_superseded": true,
+    "native_fixture_sha256": "7a898ace1e1b15147f94d209e995d969bb429c79b45442ef8a92ff19bf4ab5c6"
   }
 }

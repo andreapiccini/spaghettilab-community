@@ -1,0 +1,54 @@
+{
+  "completed": true,
+  "scope": "Real USB commands on final OFF R2 image ebd7a15b after confirmed upload and60s screen; only FREE rows and invalid capture, no energized outputs; no CPU benchmark",
+  "steps": [
+    {
+      "command": "SetRowsFREE",
+      "row": 0,
+      "seconds": 0.016118083032779396,
+      "reply_id": 1692472213,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": "invalidCapture",
+      "expected_error": "SYS_INVALID_VALUE 0x0D02",
+      "response": "capture: error 0x0d02 at 0: ",
+      "seconds": 0.003693082951940596
+    },
+    {
+      "command": "SetRowsFREE",
+      "row": 1,
+      "seconds": 0.015732041967567056,
+      "reply_id": 1692472217,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "boot_before": 161,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 161
+}

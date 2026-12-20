@@ -10,6 +10,7 @@
 #include "message_codec.h"
 #include "row_manager.h"
 #include "safety_supervisor.h"
+#include "health_supervisor.h"
 #include "hal_platform_services.h"
 #include "hal_system.h"
 #include "hal_sampler.h"
@@ -40,7 +41,8 @@ static uint8_t sensor_register=4,sensor_readback[2];
 static atomic_uint monitor_fault_age,monitor_fault_status,monitor_fault_seen;
 static void observe_monitor_fault(uint8_t local,const Event *event)
 {
- (void)local;if(event->len<2 || (uint16_t)(event->data[0]|((uint16_t)event->data[1]<<8))!=PWR_READING_FAILED)return;
+ (void)local;ErrorCode expected=fault_kind==FAULT_SAFETY_GAP?SYS_WATCHDOG:PWR_READING_FAILED;
+ if(event->len<2 || (uint16_t)(event->data[0]|((uint16_t)event->data[1]<<8))!=expected)return;
  PowerReading reading={0};ErrorCode status=power_last_reading(&reading);uint64_t now=hal_time_us();
  uint64_t age=now>=reading.timestamp_us?now-reading.timestamp_us:UINT64_MAX;
  atomic_store(&monitor_fault_age,age>UINT32_MAX?UINT32_MAX:(uint32_t)age);
@@ -177,7 +179,12 @@ static void tick(void)
   CHECK(size>=2);unsigned len=(unsigned)transfers[kind].bytes[0]|((unsigned)transfers[kind].bytes[1]<<8);CHECK(len<=600&&size==len+2);
   on_tunnel(kind,transfers[kind].bytes+2,len,tail&31);if(failed)return;
  }
- CHECK(!sim_watchdog_fired()&&!sim_restart_requested());
+ CHECK(!sim_watchdog_fired());
+ if(sim_restart_requested()) {
+  HealthResetCause cause;
+  CHECK(fault_capture&&fault_injected&&fault_kind==FAULT_SAFETY_GAP&&
+        health_supervisor_peek_reset(&cause)==ERR_OK&&cause.cause==SYS_WATCHDOG&&cause.part==PART_SAFETY);
+ }
 }
 static int wait_flag(uint8_t *flag,uint32_t timeout)
 {
@@ -239,10 +246,18 @@ static int endpoint_i2c_fault(uint8_t analog,uint8_t kind,uint8_t terminal)
  fault_injected=1;
  if(kind==FAULT_SAFETY_GAP) {
   PowerReading reading={0};if(power_last_reading(&reading)!=ERR_OK){fail_at(__LINE__);return 0;}
-  sim_context_pause(CONTEXT_SAFETY,1);deadline=hal_time_us()+20000;
+  /* DEC-POWER-10HZ permits a 150 ms-old snapshot. The former 5 ms
+   * fixture no longer induced a fault. Derive the injection from the
+   * public product contract; do not change the product threshold. */
+  /* A whole-Safety stall also misses its existing 50 ms heartbeat.
+   * Health is polled every 100 ms and may intervene before the 150 ms
+   * Power deadline. Keep that protection enabled: this scenario requires
+   * the real Safety-stall watchdog cause, plus independently stale data.
+   * Missing/delayed-device scenarios still require PWR_READING_FAILED. */
+  sim_context_pause(CONTEXT_SAFETY,1);deadline=hal_time_us()+POWER_READING_MAX_AGE_US+20000u;
   while(hal_time_us()<deadline) {
    (void)power_last_reading(&reading);
-   if(hal_time_us()-reading.timestamp_us>=5000)break;
+   if(hal_time_us()-reading.timestamp_us>POWER_READING_MAX_AGE_US)break;
    tick();delay_us(500);
   }
   /* Read the real HAL device while only its policy consumer is paused. This
@@ -250,8 +265,11 @@ static int endpoint_i2c_fault(uint8_t analog,uint8_t kind,uint8_t terminal)
   HalCompletion probe;ErrorCode err=hal_bus_transfer(BUS_I2C_INTERNAL,0x40,&sensor_register,1,sensor_readback,2,(Completion){fault_probe_queue,0x7ffd});
   if(err==ERR_OK)err=hal_queue_receive(fault_probe_queue,&probe,10000);
   uint64_t age=hal_time_us()-reading.timestamp_us;
-  uint8_t valid=err==ERR_OK&&probe.operation_id==0x7ffd&&probe.status==ERR_OK&&probe.length==2&&sensor_readback[0]==6&&sensor_readback[1]==0x40&&age>=5000;
+  uint8_t valid=err==ERR_OK&&probe.operation_id==0x7ffd&&probe.status==ERR_OK&&probe.length==2&&sensor_readback[0]==6&&sensor_readback[1]==0x40&&age>POWER_READING_MAX_AGE_US&&power_last_reading(&reading)==PWR_READING_FAILED;
   printf("SAFETY_GAP_SENSOR_PROBE valid=%u cache_age=%llu engine_sleep=%llu\n",valid,(unsigned long long)age,(unsigned long long)sim_max_engine_sleep_us());fflush(stdout);
+  HealthResetCause cause={0};deadline=hal_time_us()+200000;
+  while(health_supervisor_peek_reset(&cause)!=ERR_OK&&hal_time_us()<deadline&&!failed){tick();delay_us(500);}
+  valid=valid&&!failed&&health_supervisor_peek_reset(&cause)==ERR_OK&&cause.cause==SYS_WATCHDOG&&cause.part==PART_SAFETY;
   sim_context_pause(CONTEXT_SAFETY,0);
   if(!valid){fail_at(__LINE__);return 0;}
  } else {
@@ -262,7 +280,7 @@ static int endpoint_i2c_fault(uint8_t analog,uint8_t kind,uint8_t terminal)
  while(hal_time_us()<deadline&&!failed) {
   tick();uint8_t inhibited=0,count=0;Intervention records[16];
   if(hal_safety_output_state(&inhibited)!=ERR_OK||safety_supervisor_history(records,16,&count)!=ERR_OK){fail_at(__LINE__);return 0;}
-  for(unsigned i=0;i<count;++i)if(records[i].code==PWR_READING_FAILED&&(records[i].rows&4)&&inhibited&&sim_get_signal(SIGNAL_VPORT_EN)==0)observed=1;
+  for(unsigned i=0;i<count;++i)if(records[i].code==(kind==FAULT_SAFETY_GAP?SYS_WATCHDOG:PWR_READING_FAILED)&&(records[i].rows&4)&&inhibited&&sim_get_signal(SIGNAL_VPORT_EN)==0)observed=1;
   if(observed&&atomic_load(&monitor_fault_seen))break;delay_us(500);
  }
  if(!observed||failed||samples_done||sample_count){fail_at(__LINE__);return 0;}
@@ -271,8 +289,12 @@ static int endpoint_i2c_fault(uint8_t analog,uint8_t kind,uint8_t terminal)
   while(hal_time_us()<deadline&&!failed&&!capture_error){tick();delay_us(500);}
   if(failed||!capture_error||hal_sampler_quiescent()!=ERR_OK){fail_at(__LINE__);return 0;}
  }
- if(!atomic_load(&monitor_fault_seen)||atomic_load(&monitor_fault_status)!=PWR_READING_FAILED||
-    (kind==FAULT_SAFETY_GAP&&(atomic_load(&monitor_fault_age)<5000||capture_error!=MEAS_ROW_NOT_READY))){fail_at(__LINE__);return 0;}
+ if(!atomic_load(&monitor_fault_seen)){fail_at(__LINE__);return 0;}
+ if(kind==FAULT_SAFETY_GAP) {
+  HealthResetCause cause;
+  if(health_supervisor_peek_reset(&cause)!=ERR_OK||cause.cause!=SYS_WATCHDOG||cause.part!=PART_SAFETY||
+     (capture_error!=MEAS_ROW_NOT_READY&&capture_error!=IO_TIMEOUT)){fail_at(__LINE__);return 0;}
+ } else if(atomic_load(&monitor_fault_status)!=PWR_READING_FAILED){fail_at(__LINE__);return 0;}
  printf("CAPTURE_I2C_FAULT_OBSERVED analog=%u kind=%u terminal=%u error=0x%04x monitor_age=%u engine_sleep=%llu\n",analog,kind,terminal,capture_error,
   atomic_load(&monitor_fault_age),(unsigned long long)sim_max_engine_sleep_us());
  puts("CAPTURE_I2C_RESET_BEGIN");fflush(stdout);sim_reset();

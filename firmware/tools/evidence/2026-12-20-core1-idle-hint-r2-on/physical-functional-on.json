@@ -1,0 +1,54 @@
+{
+  "completed": true,
+  "scope": "Real USB commands on R2 after fresh read-only recovery, separate boot from CPU comparison; only FREE rows and invalid capture, no energized outputs; no CPU benchmark",
+  "steps": [
+    {
+      "command": "SetRowsFREE",
+      "row": 0,
+      "seconds": 0.025910292053595185,
+      "reply_id": 768436678,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 41.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": "invalidCapture",
+      "expected_error": "SYS_INVALID_VALUE 0x0D02",
+      "response": "capture: error 0x0d02 at 0: ",
+      "seconds": 0.004130500019527972
+    },
+    {
+      "command": "SetRowsFREE",
+      "row": 1,
+      "seconds": 0.025806999998167157,
+      "reply_id": 768436682,
+      "safe_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 41.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "boot_before": 160,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 160
+}

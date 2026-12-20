@@ -8,7 +8,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 
 | Documento | Uso |
 |---|---|
-| [Ripresa corrente](tools/RESUME_2026-12-19.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
+| [Ripresa corrente](tools/RESUME_2026-12-20.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
 | [Architettura corrente](docs/architecture/README.md) | Strati, contesti, invarianti e mappa del codice |
 | [Registro di implementazione](docs/architecture/IMPLEMENTATION_NOTES.md) | Precisazioni, differenze e decisioni ancora da approvare |
 | [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |
@@ -281,8 +281,14 @@ FirmwareProofneedsround è un suggerimento privato di manutenzione (WAIT/HASH), 
 
 Il consumo di Runtime va confrontato insieme ai giri/s e alcarico dichiarato: alleggerire un giro può aumentare i giri/s e l’occupazione totale. Il tentativo di raggruppare lock remoti e quello driveridle sono stati scartati dopo misura fisica; non considerarli prerequisiti mantenuti. [Ordine, risultati e ripresa](tools/CPU_PASS_ORDER_2026-12-19.md). Nessun valoreON va attribuito alla versioneOFF senza nuova misura; il segnale ordinarioOFF è aggregato, non percore.
 
-La sonda delle fasiRuntime aggiunge il quinto flag temporaneo `SBB_DIAG_RUNTIME_PROFILE`, defaultOFF e subordinato aCPU_PROFILE/RX_COMPARE. Quando si chiude il banco disattivare esplicitamente **CPU_PROFILE, CAN_PROFILE, RX_COMPARE, COMM_PROFILE e RUNTIME_PROFILE**: le cacheSDK conservano le scelte precedenti. Verificare assenza di dati/helper temporanei e non attribuire le percentuali del binario strumentato alla versione ordinaria. Il decoderRuntime verifica anche ordine dei record, richiesta di attesa e risvegli; i tempi di fase includonoIRQ/preemption e la coda rappresenta attesa del task. [Risultati e limiti](tools/CORE1_PHASE_BOARD_2026-12-19.md).
+La sonda delle fasiRuntime aggiunge il quinto flag temporaneo `SBB_DIAG_RUNTIME_PROFILE`, defaultOFF e subordinato aCPU_PROFILE/RX_COMPARE. Quando si chiude il banco disattivare esplicitamente **CPU_PROFILE, CAN_PROFILE, RX_COMPARE, COMM_PROFILE, RUNTIME_PROFILE e RUNTIME_IDLE_WAIT_COMPARE**: le cacheSDK conservano le scelte precedenti. Verificare assenza di dati/helper temporanei e non attribuire le percentuali del binario strumentato alla versione ordinaria. Il decoderRuntime verifica anche ordine dei record, richiesta di attesa e risvegli; i tempi di fase includonoIRQ/preemption e la coda rappresenta attesa del task. [Risultati e limiti](tools/CORE1_PHASE_BOARD_2026-12-19.md).
 
 ### Lezioni del giro Core1 del19 dicembre2026
 
 I tentativi FlowEpoch e RegistryIdle sono stati scartati; non reintrodurli come ottimizzazioni qualificate. F08D/F08E sono ID storici riservati, non funzionalità produttive attive. [Risultati](tools/CORE1_REGISTRY_IDLE_REJECTED_2026-12-19.md): il minor costo per giro ha aumentato i giri/s, riducendo il beneficio totale. Confrontare CPU percore e giri/s nello stesso binario/boot; i tempi lordi delle fasi non equivalgono a consumo CPU esclusivo. Prima di cambiare attese/risvegli occorre un piano che preservi deadline, completamenti e servizi. La delega automatica riguarda questa sessione, non autorizza modifiche architetturali future senza conferma del piano da parte dell’utente.
+
+### Attesa Runtime a riposo
+
+Preservare [RUNTIME_IDLE_WAIT](docs/architecture/RUNTIME_IDLE_WAIT.md), revisione R2 approvata e [misurata sulla scheda](tools/CORE1_IDLE_HINT_BOARD_2026-12-20.md). Ogni nuovo ingresso asincrono pubblica prima il lavoro e poi avvisa Runtime. Una nuova scadenza deve impedire il suggerimento di inattività o invalidarlo. Il flag appartiene a Runtime e non autorizza comandi, risultati o rilascio di risorse. Conservare i casi di mailbox prima della riserva, richieste remote con inventario vuoto, coda di risveglio piena e tutti i 16 posti comandi su Hello. I moduli continuano a girare e i limiti attivi restano invariati. Attese oltre 2 ms richiedono un nuovo piano.
+
+Per i contatori usare `tools/runtime_idle_hint_decode.py`: legge raw di 16 byte o archivi JSON esadecimali con verifica dell’hash. Conservare la modalità rigorosa per il banco vuoto. Nei controller persistenti usare nomi modulo unici o processi nuovi: cambiare sys.path non ricarica moduli già importati. Conservare manifest e fallimenti originali, producendo una rianalisi separata; un errore del decoder non giustifica un nuovo flash.
