@@ -35,6 +35,22 @@ static struct {
     uint64_t deadline;
     HealthResetCause fault;
 } health;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Aligned32bit owner publications. System samples at100ms; wrap subtraction
+ * is bounded by the unchanged watchdog, never a torn64bit cross-core read. */
+static atomic_uint runtime_stamp,service_stamp;
+static uint8_t service_registered,runtime_fast_heartbeat;
+ErrorCode health_supervisor_service_register(void)
+{
+    if(!health.lock)return HAL_INVALID_PARAM;
+    hal_lock(health.lock);
+    ErrorCode err=health.armed||health.state||service_registered?PRG_STATE_NOT_ALLOWED:ERR_OK;
+    if(err==ERR_OK){atomic_store(&service_stamp,(uint32_t)hal_time_us());service_registered=1;}
+    hal_unlock(health.lock);return err;
+}
+void health_supervisor_service_heartbeat(void)
+{atomic_store_explicit(&service_stamp,(uint32_t)hal_time_us(),memory_order_release);}
+#endif
 static void put(uint8_t *bytes,uint64_t value,unsigned n) {for(unsigned i=0;i<n;++i)bytes[i]=(uint8_t)(value>>(8*i));}
 static uint64_t get(const uint8_t *bytes,unsigned n) {uint64_t value=0;for(unsigned i=0;i<n;++i)value|=(uint64_t)bytes[i]<<(8*i);return value;}
 /* Caller owns health.lock, or startup has not created any context yet. */
@@ -80,6 +96,9 @@ ErrorCode health_supervisor_init(void)
 {
     /* Startup only: no concurrent readers/writers exist during reinit. */
     memset(&health,0,sizeof health);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    service_registered=runtime_fast_heartbeat=0;atomic_init(&runtime_stamp,0);atomic_init(&service_stamp,0);
+#endif
 #if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
     atomic_init(&health.state,0);
 #endif
@@ -91,12 +110,19 @@ ErrorCode health_supervisor_register(PartId part,uint32_t max_ms)
 {
     if((unsigned)part>=PART_COUNT || !max_ms || !health.lock)return SYS_INVALID_VALUE;
     hal_lock(health.lock);ErrorCode err=health.armed || health.state?PRG_STATE_NOT_ALLOWED:health.parts[part].registered?SYS_INVALID_VALUE:ERR_OK;
-    if(err==ERR_OK) {health.parts[part].registered=1;health.parts[part].max=(uint64_t)max_ms*1000;health.parts[part].last=hal_time_us();}
+    if(err==ERR_OK) {health.parts[part].registered=1;health.parts[part].max=(uint64_t)max_ms*1000;health.parts[part].last=hal_time_us();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        if(part==PART_RUNTIME){runtime_fast_heartbeat=health.parts[part].max<=INT32_MAX;atomic_store(&runtime_stamp,(uint32_t)health.parts[part].last);}
+#endif
+    }
     hal_unlock(health.lock);return err;
 }
 void health_supervisor_heartbeat(PartId part)
 {
     if((unsigned)part>=PART_COUNT || !health.lock)return;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(part==PART_RUNTIME&&runtime_fast_heartbeat){atomic_store_explicit(&runtime_stamp,(uint32_t)hal_time_us(),memory_order_release);return;}
+#endif
     hal_lock(health.lock);
     if(health.parts[part].registered) {uint64_t now=hal_time_us();if(now>=health.parts[part].last)health.parts[part].last=now;}
     hal_unlock(health.lock);
@@ -151,8 +177,22 @@ ErrorCode health_supervisor_round(void)
         hal_lock(health.lock);health.armed=1;hal_unlock(health.lock);
     }
     hal_lock(health.lock);uint64_t now=hal_time_us();PartId missing=PART_COUNT;
-    for(PartId part=PART_SAFETY;part<PART_COUNT;++part)if(health.parts[part].registered && now>=health.parts[part].last && now-health.parts[part].last>health.parts[part].max) {missing=part;break;}
+    for(PartId part=PART_SAFETY;part<PART_COUNT;++part)if(health.parts[part].registered) {
+        uint8_t late=now>=health.parts[part].last&&now-health.parts[part].last>health.parts[part].max;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        if(part==PART_RUNTIME&&runtime_fast_heartbeat)late=(uint32_t)((uint32_t)now-atomic_load_explicit(&runtime_stamp,memory_order_acquire))>health.parts[part].max;
+#endif
+        if(late){missing=part;break;}
+    }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    uint8_t service_late=service_registered&&(uint32_t)((uint32_t)now-atomic_load_explicit(&service_stamp,memory_order_acquire))>500000u;
+    if(service_late&&missing==PART_COUNT)missing=PART_RUNTIME;
+#endif
     hal_unlock(health.lock);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(service_late)diagnostics_log(LOG_ERROR,LOG_SOURCE_HEALTH_SUPERVISOR,SYS_WATCHDOG,PART_RUNTIME,1);
+#endif
+
     if(missing!=PART_COUNT)return trip(SYS_WATCHDOG,missing);
     ErrorCode err=hal_watchdog_feed();return err==ERR_OK?health_resources_round():trip(err,PART_SYSTEM);
 }

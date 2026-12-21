@@ -34,3 +34,10 @@ uint8_t health_supervisor_is_stopping(void);
 
 /** FW-02: the System watchdog has actually been armed, without a latched fault. */
 uint8_t health_supervisor_started(void);
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/** Startup registration; private Runtime subpart,500ms. No persistent ID change. */
+ErrorCode health_supervisor_service_register(void);
+/** Service context only. Another context must not fabricate its progress. */
+void health_supervisor_service_heartbeat(void);
+#endif

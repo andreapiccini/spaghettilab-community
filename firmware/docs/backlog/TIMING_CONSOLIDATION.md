@@ -1,5 +1,13 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+**R2 approvata21dicembre:** risposta «Si approva procedi.».
+[Primo incremento](../architecture/RUNTIME_R2_IMPLEMENTATION.md) implementato/defaultOFF:
+risveglio diretto,frammenti con budget logico/debug,worker con supervisione,
+preparazione telemetria su copie e guardia modalità. Migrazione periferiche
+NON completata. Gate host/SDK in corso,nessuna nuova precisione MCU attestata;
+sessione35 sul riferimento prima dell’OTA. Non richiedere nuovamente questo piano.
+
+
 **Progetto aggiornato21dicembre:** l’obiettivo non è un limite fisso del10%:
 l’utente chiede di ridurre le attese strutturali, considerando anche10µs su1ms,
 e consente lavoro di sistema sulcore0 se migliora le misure. Nessuna precisione

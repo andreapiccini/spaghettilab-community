@@ -38,6 +38,11 @@ static ErrorCode topology_boot_error;
 void mode_manager_set_topology_error(ErrorCode error) {topology_boot_error=error;}
 static HalLock *lock;
 static BoardMode current;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Derived admission only, published while holding the authoritative mode lock.
+ * Never expose NORMAL while the corresponding transition is still incomplete. */
+static atomic_uint runtime_mode_admitted;
+#endif
 static uint8_t changing,publish_pending,boot_pending,boot_started;
 static uint64_t published_at;
 static uint32_t safe_delete_epoch;
@@ -45,6 +50,15 @@ static uint8_t crash_count,normal_tracking,crash_safe;
 static uint8_t safe_exit_waiting,safe_exit_transition;
 static struct {uint32_t id,epoch;FlowChannel channel;uint8_t pending;} safe_exit;
 static uint64_t normal_since,crash_retry_at;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void mode_unlock(void)
+{
+    atomic_store_explicit(&runtime_mode_admitted,current==BOARD_MODE_NORMAL&&!changing,memory_order_release);
+    hal_unlock(lock);
+}
+#else
+#define mode_unlock() hal_unlock(lock)
+#endif
 static ErrorCode clear_crashes(void)
 {
     uint8_t zero=0;
@@ -119,7 +133,11 @@ static ErrorCode start_allowed(void)
 }
 static uint8_t may_run(void)
 {
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    return !health_supervisor_is_stopping()&&!firmware_update_active()&&atomic_load_explicit(&runtime_mode_admitted,memory_order_acquire);
+#else
     BoardMode mode;return !health_supervisor_is_stopping() && !firmware_update_active() && mode_manager_current(&mode)==ERR_OK && mode==BOARD_MODE_NORMAL;
+#endif
 }
 static ErrorCode request_allowed(const sbb_Frame *request)
 {
@@ -160,6 +178,9 @@ static ErrorCode request_allowed(const sbb_Frame *request)
 }
 ErrorCode mode_manager_init(void)
 {
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    atomic_init(&runtime_mode_admitted,0);
+#endif
     atomic_store(&update_event,0);update_stop=update_transition=firmware_confirmed=0;
     safe_exit.pending=safe_exit_waiting=safe_exit_transition=0;
     topology_boot_error=ERR_OK;lock=NULL;current=BOARD_MODE_BOOT;changing=boot_pending=boot_started=0;publish_pending=1;published_at=0;safe_delete_epoch=0;crash_count=normal_tracking=crash_safe=0;normal_since=crash_retry_at=0;
@@ -175,13 +196,13 @@ ErrorCode mode_manager_init(void)
 ErrorCode mode_manager_current(BoardMode *mode)
 {
     if(!mode || !lock)return HAL_INVALID_PARAM;
-    hal_lock(lock);*mode=current;hal_unlock(lock);return ERR_OK;
+    hal_lock(lock);*mode=current;mode_unlock();return ERR_OK;
 }
 static ErrorCode publish(void)
 {
     BoardMode mode=BOARD_MODE_BOOT;(void)mode_manager_current(&mode);uint32_t value=(uint32_t)mode;
     ErrorCode err=internal_bus_publish(TOPIC_BOARD_MODE,LOG_SOURCE_MODE_MANAGER,(const uint8_t *)&value,4);
-    hal_lock(lock);publish_pending=err!=ERR_OK;if(err==ERR_OK)published_at=hal_time_us();hal_unlock(lock);return err;
+    hal_lock(lock);publish_pending=err!=ERR_OK;if(err==ERR_OK)published_at=hal_time_us();mode_unlock();return err;
 }
 ErrorCode mode_manager_request(BoardMode mode)
 {
@@ -194,18 +215,18 @@ ErrorCode mode_manager_request(BoardMode mode)
     uint8_t update_edge=update_transition&&((updating&&(previous==BOARD_MODE_STANDBY||previous==BOARD_MODE_SAFE))||
         (previous==BOARD_MODE_UPDATING&&(mode==BOARD_MODE_IDLE||mode==BOARD_MODE_STANDBY)));
     uint8_t safe_rollback=safe_exit_transition && previous==BOARD_MODE_STANDBY && mode==BOARD_MODE_SAFE;
-    if(changing || (!allowed[previous][mode]&&!update_edge&&!safe_rollback)) {hal_unlock(lock);return changing?HAL_BUSY:PRG_STATE_NOT_ALLOWED;}
+    if(changing || (!allowed[previous][mode]&&!update_edge&&!safe_rollback)) {mode_unlock();return changing?HAL_BUSY:PRG_STATE_NOT_ALLOWED;}
     if((mode==BOARD_MODE_NORMAL && !execution.executing) ||
        (mode!=BOARD_MODE_NORMAL && (execution.executing || (execution.busy&&!updating))) ||
        ((mode==BOARD_MODE_IDLE || mode==BOARD_MODE_RECOVERY || mode==BOARD_MODE_UPDATING) && execution.loaded&&!updating)) {
-        hal_unlock(lock);return HAL_BUSY;
+        mode_unlock();return HAL_BUSY;
     }
-    changing=1;hal_unlock(lock);
+    changing=1;mode_unlock();
     err=led_manager_show_mode(mode,0);
-    if(err!=ERR_OK) {hal_lock(lock);changing=0;hal_unlock(lock);return err;}
-    hal_lock(lock);current=mode;if(mode!=BOARD_MODE_STANDBY)safe_exit_waiting=0;publish_pending=1;normal_tracking=mode==BOARD_MODE_NORMAL;normal_since=hal_time_us();if(mode==BOARD_MODE_SAFE)safe_delete_epoch=execution.delete_epoch;hal_unlock(lock);
+    if(err!=ERR_OK) {hal_lock(lock);changing=0;mode_unlock();return err;}
+    hal_lock(lock);current=mode;if(mode!=BOARD_MODE_STANDBY)safe_exit_waiting=0;publish_pending=1;normal_tracking=mode==BOARD_MODE_NORMAL;normal_since=hal_time_us();if(mode==BOARD_MODE_SAFE)safe_delete_epoch=execution.delete_epoch;mode_unlock();
     diagnostics_log(LOG_INFO,LOG_SOURCE_MODE_MANAGER,0xf002,previous,mode);
-    (void)publish();hal_lock(lock);changing=0;hal_unlock(lock);return ERR_OK;
+    (void)publish();hal_lock(lock);changing=0;mode_unlock();return ERR_OK;
 }
 static ErrorCode boot(uint8_t saved)
 {
@@ -320,7 +341,7 @@ ErrorCode mode_manager_round(void)
             if(err==ERR_OK)err=cleared;
         }
     }
-    hal_lock(lock);uint8_t due=publish_pending || hal_time_us()-published_at>=1000000;hal_unlock(lock);
+    hal_lock(lock);uint8_t due=publish_pending || hal_time_us()-published_at>=1000000;mode_unlock();
     if(due)(void)publish();
     return err;
 }

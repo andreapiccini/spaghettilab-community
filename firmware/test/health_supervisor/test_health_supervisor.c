@@ -107,9 +107,33 @@ static void test_admission_guard_is_sticky_and_visible_before_cleanup(void)
     TEST_ASSERT_TRUE(health_supervisor_is_stopping());TEST_ASSERT_FALSE(health_supervisor_started());
     TEST_ASSERT_TRUE(sim_restart_requested());
 }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void test_service_and_executor_watchdogs_are_independent(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(PART_RUNTIME,500));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());
+    for(unsigned n=0;n<5;++n){sim_advance_us(100000);health_supervisor_heartbeat(PART_RUNTIME);TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());}
+    sim_advance_us(1);health_supervisor_heartbeat(PART_RUNTIME);
+    TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());TEST_ASSERT_EQUAL(1,begins);
+}
+static void test_service_progress_does_not_fabricate_executor_heartbeat(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(PART_RUNTIME,500));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());
+    for(unsigned n=0;n<5;++n){sim_advance_us(100000);health_supervisor_service_heartbeat();TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());}
+    sim_advance_us(1);health_supervisor_service_heartbeat();
+    TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());TEST_ASSERT_EQUAL(1,begins);
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RUN_TEST(test_service_and_executor_watchdogs_are_independent);
+    RUN_TEST(test_service_progress_does_not_fabricate_executor_heartbeat);
+#endif
     RUN_TEST(test_admission_guard_is_sticky_and_visible_before_cleanup);RUN_TEST(test_startup_failure_inhibits_outputs_without_cleanup_binding);RUN_TEST(test_registration_and_exact_timeout_boundary);RUN_TEST(test_one_hour_alive_has_no_restart_or_hardware_expiry);
     RUN_TEST(test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip);RUN_TEST(test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause);
     RUN_TEST(test_cleanup_failure_is_recorded_and_restart_is_not_delayed);RUN_TEST(test_stalled_system_hardware_watchdog_and_long_uptime);

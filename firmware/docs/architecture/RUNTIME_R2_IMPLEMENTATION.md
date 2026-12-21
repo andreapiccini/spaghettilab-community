@@ -1,0 +1,78 @@
+# R2 — primo incremento implementato, prove fisiche da eseguire
+
+21 dicembre 2026. [Piano approvato](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md):
+risposta esplicita «Si approva procedi.» Tutto rimane sperimentale e disattivato
+di default. Nessun main/tag o criterio originale chiuso. Non confondere questo
+primo incremento con la migrazione completa di tutti i servizi.
+
+## Perimetro del primo incremento
+
+- HAL: attesa Runtime combinata per dati e avvisi; notifica diretta del timer,
+  dei produttori della coda e dell’IRQ GPIO. I dati restano nelle code o nel
+  ring IRQ. Solo il destinatario Runtime usa la propria notification slot0;
+  i worker delle periferiche hanno notification slot appartenenti ai loro task.
+  Future chiamate SDK eseguite da Runtime non devono consumare la stessa slot.
+- Esecutore: batch limitato dei contesti scaduti, una visita per contesto,
+  frammento16, poi frammento ordinario con cursore equo. Controlli fra istruzioni
+  e syscall completate; nessuna VM nell’ISR. Turni logici D10 debitati senza
+  azzerarli a ogni frammento, compreso il budget delle condizioni di debug.
+- Primo lavoro migrato: preparazione del riepilogo di telemetria, usando copie
+  di stato e dei massimi temporali di tutti i32contesti. Runtime continua a
+  produrre il dato, decide loaded/executing e pubblica subito i cambiamenti di
+  lifecycle. Il worker non legge la VM e non decide l’ammissione.
+- Nuovo modulo `runtime_services`: due code da32descrittori16B e due buffer
+  privati di telemetria coalescibile. I due buffer non riducono la capacità IO:
+  nessuna operazione IO è ancora migrata. Nessun nuovo errore pubblico se sono
+  occupati; Runtime riprova il riepilogo più recente. Buffer non riusati fino
+  all’ack; epoch invalidata su lifecycle, risposte vecchie scartate e ritirate.
+- Un worker privato con stack8KiB/priorità2, collocabile sulcore1 per il controllo
+  e sulcore0 per il confronto. ID dei cinque contesti originali invariati.
+  Il nuovo ruolo non deve essere registrato come task diagnosticoI2C(id5).
+- Supervisione: heartbeat reale del worker, sottoparte Runtime500ms distinta
+  dall’esecutore. System conserva watchdog e cleanup. Per il Runtime500ms,
+  progresso pubblicato in un valore atomico32bit; le registrazioni con tempi
+  molto lunghi conservano il percorso64bit protetto. Nessun heartbeat delegato.
+- Guardia modalità: riepilogo derivato atomico, pubblicato sotto il lock di
+  ModeManager, chiuso durante transizioni incomplete. Stato autorevole e getter
+  generici restano protetti. Stop, aggiornamento e barriera righe restano verificati.
+
+DeviceRegistry, IO, Meter, Generator, RowManager, debug e commit dei programmi
+restano nei loro percorsi correnti: NON sono già trasferiti al worker. Le
+migrazioni successive richiedono attribuzione e risultati; non spostare interi
+round o aggiungere puntatori VM nei descrittori.
+
+## Compilazione
+
+`SBB_EXPERIMENT_RUNTIME_R2=ON` richiede deadline timer, atomic stop e row admission
+snapshot ON; rifiuta Burst ON. `SBB_RUNTIME_SERVICE_CORE=0|1` sceglie solo il
+worker, non modifica la mappatura dei gruppi esistenti.
+`SBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16` è il primo prototipo;8 resta il confronto
+successivo previsto dal piano. L’opzione urgenti Burst non seleziona R2.
+
+I backend SIM deterministico e pthread implementano i contratti, non provano
+latenza MCU. Il backend pthread attiva il motore delle scadenze anche senza
+un timer periodico estraneo. I fixture deterministici devono far avanzare il
+nuovo contesto di servizio: non disabilitare la sua supervisione per adattare
+un fixture che pianificava soltanto i cinque contesti precedenti.
+
+## Verifiche e stato
+
+Preflight corrente:12gruppi ASan/UBSan, più il caso specifico sulle condizioni
+di debug frammentate;12gruppi normali con esperimentiOFF. Prove pthread reali
+su2000richieste con annullamenti/riuso buffer e risveglio senza evento in coda,
+più supervisione di avvio. Ultimo rerun dei pthread e build risorse devono essere
+legati agli hash finali prima del flash. Fallimenti intermedi preservati nel work:
+fixture capacità non pianificava il worker; test di notifica mostrava motore
+SIM non avviato dal solo timer dedicato. Corretti senza ridurre capacità o tempi.
+
+Primo audit:1328Bdata/BSS e13588Btesto aggiuntivi, inclusi1280BIRAM, contro25d53.
+Le integrazioni finali IRQ richiedono il nuovo audit dell’artefatto. Tetti R2:
+4KiBdata/BSS,12KiBheapiniziale,64KiBtesto/4KiBIRAM,frame≤+256B. Stack/TCB/code
+vanno verificati sulla scheda: i contatori di differenza heap sono misure di
+inizializzazione, non un’attribuzione esclusiva di eventuali allocazioni concorrenti.
+
+Nessun risultato di timing fisico R2 ancora attestato in questo checkpoint.
+Scheda nella sessione35, immagine di riferimento25d53, prima dell’OTA. Dopo i
+confronti ripristinare25d53 esatta, confermaSDK,60s+funzionali/StopDelete,
+livelliINFO/righeisolate/USBchiusa. Non chiedere di nuovo l’approvazione dello
+stesso piano; nuovi impatti fuori perimetro richiedono una revisione.

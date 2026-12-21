@@ -16,6 +16,12 @@
 #include "meter.h"
 #include "generator.h"
 #include "system_tables.h"
+#include "runtime_services.h"
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Runtime-owned admission cache; telemetry output never owns these decisions. */
+static uint8_t status_valid,status_loaded,status_executing;
+static uint32_t status_generation,status_alive;
+#endif
 static uint8_t trial;
 static ErrorCode (*topics_ready)(void);
 void program_manager_set_topics_ready(ErrorCode (*ready)(void)) {topics_ready=ready;}
@@ -211,6 +217,9 @@ static void restore(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind)
 /* PRG-03: callbacks are registered at startup before threads launch. */
 ErrorCode program_runtime_init(void)
 {
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    status_valid=0;status_generation=status_alive=0;status_loaded=status_executing=0;
+#endif
     topics_ready=NULL;attached_bytes=NULL;attached_size=0;trial=0;pending=replay=0;atomic_store(&trial_state,0);atomic_store(&trial_start_low,0);
     uint8_t sub;ErrorCode err=internal_bus_add_subscriber(LOG_SOURCE_PROGRAM_MANAGER,SUBSCRIBER_SYSTEM_ACTION,fault,&sub);
     if(err==ERR_OK)err=internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR,sub,NULL);
@@ -294,6 +303,37 @@ ErrorCode program_manager_runtime_round(void)
             } else if(active==2)restore(trial_token,PRG_TRIAL_FAILED,previous_slot,PM_FAILED);
         }
     }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RuntimeStatusInput input={0};uint8_t count;
+    (void)interpreter_count(&count);input.count=count;
+    for(uint8_t pt=0;pt<count;++pt) {
+        ProtothreadContext *ctx;(void)interpreter_context(pt,&ctx);
+        if(ctx->state!=PT_DONE&&ctx->state!=PT_ERROR)input.alive_mask|=UINT32_C(1)<<pt;
+        input.turn_max[pt]=ctx->turn_us_max;
+    }
+    uint8_t loaded=count!=0,executing=loaded&&scheduler_execution_enabled();
+    uint32_t epoch=runtime_services_generation();
+    RuntimeStatusOutput output;uint8_t have=runtime_services_status_take(&output);
+    uint8_t changed=!status_valid||status_generation!=epoch||status_alive!=input.alive_mask||status_loaded!=loaded||status_executing!=executing;
+    ErrorCode posted=runtime_services_status_submit(&input);
+    if(changed||posted==HAL_NOT_SUPPORTED) {
+        /* Lifecycle publication is immediate, not held behind worker telemetry.
+         * This bounded fallback also keeps standalone fixtures functional. */
+        uint8_t n=0,running[16];uint32_t slowest=0;
+        for(uint8_t pt=0;pt<count;++pt) {
+            if((input.alive_mask&(UINT32_C(1)<<pt))&&n<16)running[n++]=pt;
+            if(input.turn_max[pt]>slowest)slowest=input.turn_max[pt];
+        }
+        hal_lock(manager.lock);manager.loaded=loaded;manager.executing=executing;
+        manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;hal_unlock(manager.lock);
+        status_valid=1;status_generation=epoch;status_alive=input.alive_mask;status_loaded=loaded;status_executing=executing;
+    } else if(have&&output.alive_mask==input.alive_mask) {
+        hal_lock(manager.lock);
+        if(output.slowest>manager.slowest)manager.slowest=output.slowest;
+        manager.running_count=output.count;memcpy(manager.running,output.running,output.count);
+        hal_unlock(manager.lock);
+    }
+#else
     uint8_t count,n=0,running[16];uint32_t slowest=0;
     (void)interpreter_count(&count);
     for(uint8_t pt=0;pt<count;pt++) {
@@ -302,6 +342,7 @@ ErrorCode program_manager_runtime_round(void)
         if(ctx->turn_us_max>slowest)slowest=ctx->turn_us_max;
     }
     (void)hal_lock(manager.lock);manager.loaded=count!=0;manager.executing=count!=0 && scheduler_execution_enabled();manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;(void)hal_unlock(manager.lock);
+#endif
     return ERR_OK;
 }
 

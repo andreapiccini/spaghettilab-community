@@ -415,9 +415,48 @@ static void test_burst_epoch_change_between_turns_never_runs_retired_contexts(vo
     TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_FALSE(hal_deadline_active());
 }
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget(void)
+{
+    cases();ProtothreadContext before=*context(0);TurnResult result;
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&result));ProtothreadContext expected=*context(0);TEST_ASSERT_EQUAL(1000,expected.instr_count);
+    *context(0)=before;uint8_t open=0;unsigned calls=0;
+    do {TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,16,0,&open));TEST_ASSERT_LESS_OR_EQUAL(1000,context(0)->instr_count);TEST_ASSERT_LESS_THAN(64,++calls);}while(open);
+    TEST_ASSERT_EQUAL_MEMORY(&expected,context(0),sizeof expected);TEST_ASSERT_EQUAL(63,calls);
+}
+static void test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume(void)
+{
+    cases();HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(q));
+    ProtothreadContext before=*context(0);TurnResult result;uint8_t open=0;TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()));
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(0)->instr_count);TEST_ASSERT_TRUE(open);
+    hal_deadline_cancel();TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));TEST_ASSERT_FALSE(open);ProtothreadContext actual=*context(0);
+    *context(0)=before;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&result));TEST_ASSERT_EQUAL_MEMORY(&actual,context(0),sizeof actual);
+}
+static void test_explicit_yield_closes_logical_turn_instead_of_carrying_credit(void)
+{
+    cases();TurnResult result;uint8_t open=0;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(1,&result,16,0,&open));TEST_ASSERT_EQUAL(TURN_READY,result);TEST_ASSERT_FALSE(open);TEST_ASSERT_EQUAL(1,context(1)->locals[0]);
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(1,&result,16,0,&open));TEST_ASSERT_FALSE(open);TEST_ASSERT_EQUAL(2,context(1)->locals[0]);
+}
+static void test_executor_visits_all_32_due_contexts_and_does_not_run_early(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_burst_sbp,sizeof deadline_burst_sbp));
+    for(uint8_t pt=0;pt<32;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));context(pt)->wake_us=hal_time_us()+100;}
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());for(uint8_t pt=0;pt<32;++pt)TEST_ASSERT_EQUAL(0,context(pt)->locals[0]);
+    sim_advance_us(100);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    for(uint8_t pt=0;pt<32;++pt){TEST_ASSERT_GREATER_OR_EQUAL(1,context(pt)->locals[0]);TEST_ASSERT_LESS_OR_EQUAL(2,context(pt)->locals[0]);}
+    RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());for(uint8_t pt=0;pt<32;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RUN_TEST(test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget);
+    RUN_TEST(test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume);
+    RUN_TEST(test_explicit_yield_closes_logical_turn_instead_of_carrying_credit);
+    RUN_TEST(test_executor_visits_all_32_due_contexts_and_does_not_run_early);
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
     RUN_TEST(test_burst_never_waits_early_or_runs_without_credit);
     RUN_TEST(test_burst_shares_credit_and_prioritizes_oldest_absolute_deadline);

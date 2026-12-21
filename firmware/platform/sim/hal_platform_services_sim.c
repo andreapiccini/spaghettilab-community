@@ -72,12 +72,18 @@ extern void sim_deadline_reset(void);
 extern uint64_t sim_deadline_next(void);
 extern void sim_deadline_tick(void);
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void runtime_binding_reset(void);
+#endif
 void sim_services_reset(int power_on)
 {
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     sim_deadline_reset();
 #endif
     (void)power_on;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    runtime_binding_reset();
+#endif
     for (unsigned i = 0; i < queue_count; i++) {
         free(queues[i]->items);
         free(queues[i]);
@@ -96,6 +102,22 @@ void sim_services_reset(int power_on)
     op_seq = 0;
     now_us = 0;
 }
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static HalQueue *runtime_events;
+static uint8_t runtime_signaled;
+static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;}
+ErrorCode hal_runtime_bind(HalQueue *q)
+{if(!q)return HAL_INVALID_PARAM;if(runtime_events&&runtime_events!=q)return HAL_BUSY;runtime_events=q;runtime_signaled=0;return ERR_OK;}
+uint8_t hal_runtime_deadline_signal(void){runtime_signaled=1;return 0;}
+ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t us)
+{
+    if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
+    ErrorCode err=hal_queue_receive(q,item,us);
+    if(err==HAL_TIMEOUT&&runtime_signaled){runtime_signaled=0;return HAL_EMPTY;}
+    return err;
+}
+#endif
 
 /* Backlog: HAL-02. */
 ErrorCode hal_context_create(ContextRound round, ContextId id,

@@ -70,3 +70,8 @@ ErrorCode scheduler_deadline_checkpoint(void);
  * Credits are consumed only when VM actually runs; no wait/poll for new work. */
 #define SCHEDULER_DEADLINE_PASS_CREDITS 7u
 ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits);
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/** One bounded due group and one fair ordinary fragment; Runtime only. */
+ErrorCode scheduler_executor_checkpoint(void);
+#endif

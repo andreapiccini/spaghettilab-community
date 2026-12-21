@@ -6,7 +6,7 @@ set(_deadline_burst_defines)
 if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
   list(APPEND _deadline_burst_defines SBB_EXPERIMENT_DEADLINE_BURST_BUDGET=1)
 endif()
-sbb_module(REQUIRES common generated platform_services comm system radio diagnostics
+sbb_module(REQUIRES runtime_services common generated platform_services comm system radio diagnostics
            firmware_update internal_bus interpreter scheduler flow_channel program_manager power safety_supervisor row_manager led_manager io_access device_registry meter generator settings mode_manager health_supervisor debug_control can_bridge topology_discovery
            DEFINES FW_VERSION="${FW_VERSION}" ${_deadline_burst_defines})
 

@@ -1,4 +1,12 @@
 /* VM-03/DBG-01: same execution semantics; instantiated with/without debug. */
+#ifndef VM_TURN_INIT
+#define VM_TURN_INIT ctx->instr_count=0;
+#define VM_TURN_DEFAULT_INIT
+#endif
+#ifndef VM_TURN_EXHAUSTED
+#define VM_TURN_EXHAUSTED
+#define VM_TURN_DEFAULT_EXHAUSTED
+#endif
 static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMETERS)
 {
     if (result == NULL || pt >= context_count || contexts[pt].state != PT_READY) {
@@ -11,10 +19,11 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
     if(pt==0)hal_deadline_trace_resume(); /* Before the first instruction after wait. */
 #endif
     ctx->state = PT_RUNNING;
-    ctx->instr_count = 0;
+    VM_TURN_INIT
     VM_DEBUG_BEGIN
     for (;;) {
         if (ctx->instr_count >= VM_TURN_LIMIT) {
+            VM_TURN_EXHAUSTED
             ctx->state = PT_READY;
             *result = TURN_READY;
             return ERR_OK;
@@ -76,3 +85,12 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
     }
 }
 
+
+#ifdef VM_TURN_DEFAULT_INIT
+#undef VM_TURN_INIT
+#undef VM_TURN_DEFAULT_INIT
+#endif
+#ifdef VM_TURN_DEFAULT_EXHAUSTED
+#undef VM_TURN_EXHAUSTED
+#undef VM_TURN_DEFAULT_EXHAUSTED
+#endif

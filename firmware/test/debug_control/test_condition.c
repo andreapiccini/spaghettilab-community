@@ -118,9 +118,27 @@ static void test_sixteen_unconditional_log_points_also_have_a_work_bound(void)
         TEST_ASSERT_FALSE(contexts[0].debug_flags&1);
     }
 }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void test_fragments_preserve_the_condition_work_budget_across_interruptions(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(debug_stress_sbp,sizeof debug_stress_sbp));
+    Breakpoint bp={.id=0,.protothread=0,.pc=0,.condition_len=64,.log_only=1};
+    bp.condition[0]=OP_PUSH_I8;bp.condition[1]=1;memset(bp.condition+2,OP_NEG_I,62);
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_breakpoint(&bp));TurnResult result;
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&result));ProtothreadContext expected=contexts[0];
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(debug_stress_sbp,sizeof debug_stress_sbp));
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_breakpoint(&bp));uint8_t open=0;unsigned fragments=0;
+    do {TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,16,0,&open));TEST_ASSERT_LESS_THAN(64,++fragments);}while(open);
+    TEST_ASSERT_GREATER_THAN(1,fragments);TEST_ASSERT_EQUAL_MEMORY(&expected,&contexts[0],sizeof expected);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_sixteen_unconditional_log_points_also_have_a_work_bound);RUN_TEST(test_locals_globals_and_live_context_are_read_only);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RUN_TEST(test_fragments_preserve_the_condition_work_budget_across_interruptions);
+#endif
+RUN_TEST(test_sixteen_unconditional_log_points_also_have_a_work_bound);RUN_TEST(test_locals_globals_and_live_context_are_read_only);
     RUN_TEST(test_forward_branches_end_and_all_reachable_stack_depths);RUN_TEST(test_invalid_opcodes_targets_and_side_effects_are_refused);
     RUN_TEST(test_eight_cell_limit_every_branch_and_byte_limit);RUN_TEST(test_package_constant_and_buffer_indices_are_checked);
     RUN_TEST(test_signed_wrap_float_conversion_and_failed_math_do_not_trap_vm);RUN_TEST(test_condition_work_yields_between_real_instructions_without_stalling);return UNITY_END();

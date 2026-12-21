@@ -171,3 +171,10 @@ ErrorCode interpreter_debug_watch_pause(uint8_t pt);
 /** Runtime only, unchanged ISA; bounded priority turn or safe flag polling. */
 ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt);
 #endif
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/** Runtime-owned continuation byte, cleared on program replacement/reset.
+ * Budget/pending preserves logical instr_count; explicit yield/wait/trap closes.
+ * No new ISA or callback and no concurrent access to the context. */
+ErrorCode interpreter_run_fragment(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt,uint8_t *continuation);
+#endif

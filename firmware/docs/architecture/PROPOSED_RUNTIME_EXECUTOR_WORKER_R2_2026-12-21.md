@@ -1,4 +1,9 @@
-# DEC-RUNTIME-EXECUTOR-WORKER-R2-20261221 — progetto da confermare
+# DEC-RUNTIME-EXECUTOR-WORKER-R2-20261221 — approvato, implementazione in corso
+
+**Approvazione esplicita, 21 dicembre 2026:** «Si approva procedi.»
+Il perimetro è quello di questo piano: implementazione incrementale, budget
+indicati, confronto fisico dei core e nessuna promozione automatica.
+
 
 ## Richiesta e stato
 
@@ -8,10 +13,9 @@ progettando sul tempo minimo di 1 ms, preservando tutte le funzioni. Il 10%
 di ridurre ulteriormente i ritardi evitabili. Consente di valutare lavoro di
 sistema sul core 0 se migliora realmente il comportamento del core 1.
 
-Questa è una proposta concreta da confermare prima del codice, secondo
-AGENTS.md. L’autorizzazione alla progettazione e alla valutazione del core 0
-non è un’approvazione automatica di task, code, priorità o nuovi budget.
-Nessun firmware modificato o caricato in questa fase.
+Il piano concreto è stato confermato prima del codice secondo AGENTS.md.
+La conferma include task, contratti, arbitraggio e budget descritti sotto;
+non autorizza estensioni indefinite o modifiche di sicurezza.
 
 Requisiti: TIM-01..05, CTX-01, SCH-01..04, VM-05/07, DBG/PRG/IO/MEAS e HLT.
 Decisioni interessate: C1/C2, D10/D11/D12, D83/D84/D85/D86. Fonti:

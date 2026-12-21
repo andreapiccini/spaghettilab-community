@@ -18,10 +18,17 @@ typedef enum {
     CONTEXT_COMM,
     CONTEXT_CAN,
     CONTEXT_SYSTEM
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    , CONTEXT_SERVICE /* Appended private role; existing IDs remain stable. */
+#endif
 } ContextId;
 
 /** Number of contexts. */
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+#define CONTEXT_COUNT 6
+#else
 #define CONTEXT_COUNT 5
+#endif
 
 typedef enum { GROUP_SYSTEM, GROUP_USER } ContextGroup;
 
@@ -47,6 +54,18 @@ ErrorCode hal_big_alloc(uint32_t size, void **ptr);
 uint64_t hal_time_us(void);
 /** Every period a HalCompletion with operation_id HAL_OPERATION_TIMER. */
 ErrorCode hal_timer_start(uint32_t period_us, HalQueue *queue);
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/** Startup-only queue binding. Runtime remains the sole receiver. */
+ErrorCode hal_runtime_bind(HalQueue *queue);
+/** Wait for data OR a persistent deadline notification, never two waits.
+ * HAL_EMPTY denotes an advisory wake without a data item; caller rechecks time.
+ * Only Runtime may call; timeout follows the existing HAL tick convention. */
+ErrorCode hal_runtime_receive(HalQueue *queue,void *item,uint32_t timeout_us);
+/** ISR-only, IRAM-safe: returns whether the driver should request a yield.
+ * Does not yield itself, allocate, acquire locks, or run user code. */
+uint8_t hal_runtime_deadline_signal(void);
+#endif
 
 /** PRG-02: release verifier scratch allocated by hal_big_alloc. */
 ErrorCode hal_big_free(void *ptr);

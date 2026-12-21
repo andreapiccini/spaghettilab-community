@@ -29,10 +29,14 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
 #endif
     atomic_store_explicit(&active,0,memory_order_release);
     atomic_store_explicit(&pending,1,memory_order_release);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    return hal_runtime_deadline_signal()!=0; /* Driver yields once; pending persists. */
+#else
     BaseType_t woken=pdFALSE;
     const HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
     (void)xQueueSendFromISR((QueueHandle_t)deadline_queue,&wake,&woken);
     return woken==pdTRUE; /* SDK performs the yield once. Full queue stays ready. */
+#endif
 }
 static void initialize_core1(void *arg)
 {

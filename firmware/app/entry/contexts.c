@@ -28,6 +28,7 @@
 #include "hal_system.h"
 #include "internal_bus.h"
 #include "scheduler.h"
+#include "runtime_services.h"
 #include "interpreter.h"
 #include "debug_control.h"
 #include "can_bridge.h"
@@ -246,6 +247,9 @@ static uint8_t runtime_services_idle(void)
     uint8_t count=0;
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire)||
        interpreter_count(&count)!=ERR_OK||count)return 0;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(!runtime_services_worker_idle())return 0;
+#endif
     return program_manager_runtime_idle()&&device_registry_runtime_idle()&&
         row_manager_runtime_idle()&&meter_runtime_idle()&&io_access_runtime_idle()&&
         generator_quiescent()==ERR_OK&&debug_control_runtime_idle();
@@ -312,6 +316,8 @@ static void deadline_checkpoint(void)
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire))return;
 #if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
     ErrorCode err=scheduler_deadline_checkpoint_budget(credits);
+#elif defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    ErrorCode err=scheduler_executor_checkpoint();
 #else
     ErrorCode err=scheduler_deadline_checkpoint();
 #endif
@@ -350,7 +356,11 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(0);
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    ErrorCode runtime_received=hal_runtime_receive(queue_runtime,&item,runtime_wait);
+#else
     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
+#endif
     if(runtime_received!=HAL_TIMEOUT)runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
     runtime_idle_wait_end(runtime_received,&item);
@@ -695,6 +705,10 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     if (err == ERR_OK) err = generator_bind_queue(queue_runtime);
     if (err == ERR_OK) err = device_registry_init();
     if (err == ERR_OK) err = device_registry_bind_queue(queue_runtime);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(err==ERR_OK)err=hal_runtime_bind(queue_runtime);
+    if(err==ERR_OK)err=runtime_services_init(queue_runtime);
+#endif
     if (err == ERR_OK) err = program_manager_init();
     if (err == ERR_OK) err = settings_register_factory(program_manager_factory_begin,program_manager_factory_poll,program_manager_factory_finish);
     if (err == ERR_OK) err = settings_flow_init();
@@ -744,6 +758,9 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     if(err==ERR_OK)err=health_supervisor_register(PART_COMM,2000);
     if(err==ERR_OK)err=health_supervisor_register(PART_SYSTEM,1000);
     if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_RUNTIME,500);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_service_register();
+#endif
     if(err==ERR_OK && startup_mode!=BOARD_MODE_RECOVERY)err=health_supervisor_register(PART_CAN,2000);
     /* D83 plus approved DEC-SYSTEM-FAIRNESS-20261216: System shares
      * priority3 with Comm/CAN; Safety5 and I2C4 retain precedence. */
@@ -763,6 +780,10 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
         err = hal_context_create(context_system, CONTEXT_SYSTEM, GROUP_SYSTEM, 3,
                                  STACK_BYTES);
     }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY)
+        err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192u);
+#endif
     if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
         err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER, 1,
                                  STACK_RUNTIME_BYTES);

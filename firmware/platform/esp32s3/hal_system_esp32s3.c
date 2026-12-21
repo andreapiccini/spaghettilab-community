@@ -201,6 +201,10 @@ static void IRAM_ATTR irq_immediate(void *arg)
             const HalCompletion wake = {HAL_OPERATION_WAKE, ERR_OK, 0};
             BaseType_t woken = pdFALSE;
             (void)xQueueSendFromISR((QueueHandle_t)queue, &wake, &woken);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+            /* The IRQ ring is Runtime-owned; notify its combined wait too. */
+            if(hal_runtime_deadline_signal())woken=pdTRUE;
+#endif
             if (woken) {
                 portYIELD_FROM_ISR();
             }

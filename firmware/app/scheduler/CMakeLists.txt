@@ -8,5 +8,5 @@ if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
   list(APPEND _row_admission_defines SBB_EXPERIMENT_DEADLINE_BURST_BUDGET=1
        SBB_DEADLINE_URGENT_INSTRUCTIONS=${SBB_DEADLINE_URGENT_INSTRUCTIONS})
 endif()
-sbb_module(REQUIRES common generated platform_services interpreter internal_bus
+sbb_module(REQUIRES runtime_services common generated platform_services interpreter internal_bus
            diagnostics row_manager io_access device_registry meter generator DEFINES ${_row_admission_defines})

@@ -1,0 +1,6 @@
+if(SBB_SIM_THREADS AND SBB_EXPERIMENT_RUNTIME_R2)
+  add_executable(test_runtime_services_threads ${CMAKE_CURRENT_LIST_DIR}/test_threads.c)
+  target_link_libraries(test_runtime_services_threads PRIVATE runtime_services test_support unity platform_sim)
+  add_test(NAME runtime_services_threads COMMAND test_runtime_services_threads)
+  set_tests_properties(runtime_services_threads PROPERTIES TIMEOUT 15)
+endif()

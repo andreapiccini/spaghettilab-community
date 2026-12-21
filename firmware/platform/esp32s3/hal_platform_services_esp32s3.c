@@ -7,6 +7,8 @@
  * i contesti sul micro" (D83): the trust group decides the core.
  */
 #include <stdlib.h>
+#include <stdatomic.h>
+#include "esp_attr.h"
 
 #include "esp_heap_caps.h"
 #include "esp_timer.h"
@@ -30,7 +32,53 @@ static const char *const context_name[CONTEXT_COUNT] = {
     [CONTEXT_COMM] = "comm",
     [CONTEXT_CAN] = "can",
     [CONTEXT_SYSTEM] = "system",
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    [CONTEXT_SERVICE] = "services",
+#endif
 };
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Bound once before contexts start. Runtime alone publishes its own handle.
+ * Notification index0 belongs to this HAL wait on Runtime; peripheral drivers
+ * use their own worker tasks, not Runtime's notification slot. */
+volatile uint32_t sbb_runtime_service_task_heap_bytes;
+static HalQueue *runtime_events;
+static atomic_uintptr_t runtime_receiver;
+ErrorCode hal_runtime_bind(HalQueue *queue)
+{
+    if(!queue)return HAL_INVALID_PARAM;
+    if(runtime_events&&runtime_events!=queue)return HAL_BUSY;
+    runtime_events=queue;return ERR_OK;
+}
+uint8_t IRAM_ATTR hal_runtime_deadline_signal(void)
+{
+    TaskHandle_t task=(TaskHandle_t)atomic_load_explicit(&runtime_receiver,memory_order_acquire);
+    BaseType_t woken=pdFALSE;
+    if(task)(void)xTaskNotifyFromISR(task,1u,eSetBits,&woken);
+    return woken==pdTRUE;
+}
+static void runtime_notify(void)
+{
+    TaskHandle_t task=(TaskHandle_t)atomic_load_explicit(&runtime_receiver,memory_order_acquire);
+    if(task)(void)xTaskNotify(task,1u,eSetBits);
+}
+ErrorCode hal_runtime_receive(HalQueue *queue,void *item,uint32_t timeout_us)
+{
+    if(!queue||queue!=runtime_events||!item)return HAL_INVALID_PARAM;
+    TaskHandle_t self=xTaskGetCurrentTaskHandle();
+    uintptr_t owner=atomic_load_explicit(&runtime_receiver,memory_order_acquire);
+    if(owner&&owner!=(uintptr_t)self)return HAL_BUSY;
+    atomic_store_explicit(&runtime_receiver,(uintptr_t)self,memory_order_release);
+    if(xQueueReceive((QueueHandle_t)queue,item,0)==pdTRUE)return ERR_OK;
+    if(hal_deadline_pending())return HAL_EMPTY;
+    TickType_t ticks=timeout_us?(TickType_t)(((uint64_t)timeout_us*configTICK_RATE_HZ+999999u)/1000000u):0;
+    uint32_t bits=0;
+    /* Clear only on EXIT: a producer between the queue test and wait persists. */
+    BaseType_t notified=xTaskNotifyWait(0,UINT32_MAX,&bits,ticks);
+    if(xQueueReceive((QueueHandle_t)queue,item,0)==pdTRUE)return ERR_OK;
+    return notified==pdTRUE||hal_deadline_pending()?HAL_EMPTY:HAL_TIMEOUT;
+}
+#endif
 
 /* Task body: call the round function forever. */
 static void context_task(void *arg)
@@ -50,14 +98,30 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
         (unsigned)group > GROUP_USER) {
         return HAL_INVALID_PARAM;
     }
+    BaseType_t core=group_core[group];
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(id==CONTEXT_SERVICE)core=SBB_RUNTIME_SERVICE_CORE;
+#endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    size_t before_service=id==CONTEXT_SERVICE?heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT):0;
+#endif
     TaskHandle_t handle = NULL;
     BaseType_t ok = xTaskCreatePinnedToCore(
         context_task, context_name[id], stack_bytes, (void *)round,
-        tskIDLE_PRIORITY + priority, &handle, group_core[group]);
+        tskIDLE_PRIORITY + priority, &handle, core);
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     _Static_assert((unsigned)CONTEXT_SAFETY==(unsigned)HAL_CPU_TASK_SAFETY && (unsigned)CONTEXT_RUNTIME==(unsigned)HAL_CPU_TASK_RUNTIME &&
         (unsigned)CONTEXT_COMM==(unsigned)HAL_CPU_TASK_COMM && (unsigned)CONTEXT_CAN==(unsigned)HAL_CPU_TASK_CAN_APP &&
         (unsigned)CONTEXT_SYSTEM==(unsigned)HAL_CPU_TASK_SYSTEM,"Context diagnostic ID map changed");
+#endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(id==CONTEXT_SERVICE) {
+        extern volatile uint32_t sbb_runtime_service_task_heap_bytes;
+        size_t after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+        sbb_runtime_service_task_heap_bytes=before_service>after?(uint32_t)(before_service-after):0;
+        /* Context role5 must NOT overwrite the existing I2C diagnostic task5.
+         * Total per-core accounting includes this worker through idle counts. */
+    } else
 #endif
     if(ok==pdPASS)SBB_CPU_TASK_REGISTER((unsigned)id,handle);
     return ok == pdPASS ? ERR_OK : SYS_OUT_OF_MEMORY;
@@ -88,11 +152,17 @@ ErrorCode hal_queue_send(HalQueue *queue, const void *item)
     if (xPortInIsrContext()) {
         BaseType_t woken = pdFALSE;
         ok = xQueueSendFromISR((QueueHandle_t)queue, item, &woken);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        if(queue==runtime_events && hal_runtime_deadline_signal())woken=pdTRUE;
+#endif
         if (woken) {
             portYIELD_FROM_ISR();
         }
     } else {
         ok = xQueueSend((QueueHandle_t)queue, item, 0);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        if(queue==runtime_events)runtime_notify(); /* Full is already readable. */
+#endif
     }
     return ok == pdTRUE ? ERR_OK : HAL_QUEUE_FULL;
 }
@@ -174,7 +244,11 @@ uint64_t hal_time_us(void)
 static void timer_callback(void *arg)
 {
     HalCompletion tick = {HAL_OPERATION_TIMER, ERR_OK, 0};
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    (void)hal_queue_send((HalQueue *)arg,&tick); /* Also wakes a bound Runtime. */
+#else
     (void)xQueueSend((QueueHandle_t)arg, &tick, 0); /* queue full: tick lost */
+#endif
 }
 
 /* Backlog: HAL-03. Periodic esp_timer sending HAL_OPERATION_TIMER. */

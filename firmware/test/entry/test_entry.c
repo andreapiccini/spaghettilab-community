@@ -278,7 +278,15 @@ static void capacity_witness(uint8_t local,uint8_t peer)
 }
 static void capacity_received_and_radio(void)
 {
-    for(unsigned i=0;i<3200;i++){sim_advance_us(1000);for(unsigned n=0;n<4;n++){sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);}sim_step(CONTEXT_CAN);sim_step(CONTEXT_COMM);sim_step(CONTEXT_SYSTEM);}
+    for(unsigned i=0;i<3200;i++) {
+        sim_advance_us(1000);
+        for(unsigned n=0;n<4;n++){sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);}
+        sim_step(CONTEXT_CAN);sim_step(CONTEXT_COMM);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        sim_step(CONTEXT_SERVICE); /* The real new context must make progress. */
+#endif
+        sim_step(CONTEXT_SYSTEM);
+    }
     uint8_t local;TEST_ASSERT_EQUAL(ERR_OK,can_bridge_node_id(&local));uint8_t peer=local==1?2:1;
     TEST_ASSERT_EQUAL(ERR_OK,can_bridge_bind_source(0,peer));capacity_witness(local,peer);
     for(unsigned i=0;i<192;i++) {

@@ -146,6 +146,9 @@ ErrorCode sim_set_clock_divisor(uint8_t divisor)
     for(unsigned i=0;i<CONTEXT_COUNT;i++)if(contexts[i].used)return HAL_BUSY;
     clock_divisor=divisor;return ERR_OK;
 }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void runtime_binding_reset(void);
+#endif
 void sim_services_reset(int power_on)
 {
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
@@ -170,6 +173,9 @@ void sim_services_reset(int power_on)
         pthread_join(engine, NULL);
         if(trace)fprintf(stderr,"SIM reset joined engine\n");
     }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    runtime_binding_reset();
+#endif
     for (unsigned i = 0; i < queue_count; i++) {
         pthread_mutex_destroy(&queues[i]->mutex);
         pthread_cond_destroy(&queues[i]->available);
@@ -201,6 +207,34 @@ ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup grou
 }
 void sim_step(ContextId id) { (void)id; /* Threads own the rounds in this mode. */ }
 void sim_advance_us(uint64_t us) { sleep_us(us*clock_divisor); }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static HalQueue *runtime_events;
+static uint8_t runtime_signaled; /* Protected by runtime_events->mutex. */
+static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;}
+ErrorCode hal_runtime_bind(HalQueue *q)
+{if(!q)return HAL_INVALID_PARAM;if(runtime_events&&runtime_events!=q)return HAL_BUSY;runtime_events=q;runtime_signaled=0;return ERR_OK;}
+uint8_t hal_runtime_deadline_signal(void)
+{
+    HalQueue *q=runtime_events;if(!q)return 0;
+    pthread_mutex_lock(&q->mutex);runtime_signaled=1;
+    pthread_cond_signal(&q->available);pthread_mutex_unlock(&q->mutex);return 0;
+}
+ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t timeout_us)
+{
+    if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
+    struct timespec deadline;clock_gettime(CLOCK_REALTIME,&deadline);
+    uint64_t ns=(uint64_t)deadline.tv_nsec+(uint64_t)timeout_us*clock_divisor*1000u;
+    deadline.tv_sec+=(time_t)(ns/1000000000u);deadline.tv_nsec=(long)(ns%1000000000u);
+    pthread_mutex_lock(&q->mutex);
+    while(!q->count&&!runtime_signaled&&timeout_us&&atomic_load(&running))
+        if(pthread_cond_timedwait(&q->available,&q->mutex,&deadline)!=0)break;
+    ErrorCode err=HAL_TIMEOUT;
+    if(q->count){memcpy(item,q->items+q->head*q->item_size,q->item_size);q->head=(q->head+1u)%q->slots;--q->count;err=ERR_OK;}
+    else if(runtime_signaled){runtime_signaled=0;err=HAL_EMPTY;}
+    pthread_mutex_unlock(&q->mutex);return err;
+}
+#endif
+
 ErrorCode hal_queue_create(uint16_t slots, uint16_t size, HalQueue **queue)
 {
     if (slots == 0 || size == 0 || queue == NULL) return HAL_INVALID_PARAM;

@@ -37,6 +37,30 @@ if(NOT SBB_EXPERIMENT_DEADLINE_BURST_BUDGET AND NOT SBB_DEADLINE_URGENT_INSTRUCT
   message(FATAL_ERROR "Nonstandard urgent quantum requires the burst experiment")
 endif()
 
+# DEC-RUNTIME-EXECUTOR-WORKER-R2-20261221: explicitly approved experimental branch.
+option(SBB_EXPERIMENT_RUNTIME_R2 "Separate Runtime execution from bounded service work" OFF)
+set(SBB_RUNTIME_SERVICE_CORE "0" CACHE STRING "Experimental service worker affinity,0 or1")
+set_property(CACHE SBB_RUNTIME_SERVICE_CORE PROPERTY STRINGS 0 1)
+set(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS "16" CACHE STRING "R2 deadline fragment and polling interval,16 or8")
+set_property(CACHE SBB_RUNTIME_FRAGMENT_INSTRUCTIONS PROPERTY STRINGS 16 8)
+if(NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS MATCHES "^(16|8)$")
+  message(FATAL_ERROR "RuntimeR2 fragment must be16or8")
+endif()
+if(NOT SBB_RUNTIME_SERVICE_CORE MATCHES "^[01]$")
+  message(FATAL_ERROR "Service worker core must be0or1")
+endif()
+if(SBB_EXPERIMENT_RUNTIME_R2)
+  if(NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
+      OR NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+    message(FATAL_ERROR "RuntimeR2 requires deadline timer, atomic stop and row admission snapshot")
+  endif()
+  if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
+    message(FATAL_ERROR "RuntimeR2 replaces the Burst policy; select only one")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_RUNTIME_R2=1 SBB_RUNTIME_SERVICE_CORE=${SBB_RUNTIME_SERVICE_CORE}
+      SBB_RUNTIME_FRAGMENT_INSTRUCTIONS=${SBB_RUNTIME_FRAGMENT_INSTRUCTIONS})
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)

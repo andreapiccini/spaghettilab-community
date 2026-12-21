@@ -370,6 +370,51 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
     return run_fast_deadline(pt,result,limit,preempt);
 }
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Same instruction loop and services, with a resumable logical D10 turn.
+ * YIELD/wait/trap/debug close the fragment normally. Only a safe budget/pending
+ * suspension keeps the logical count, so no instruction or budget is repeated. */
+#define VM_TURN_PARAMETERS , uint16_t limit, uint8_t preempt, uint8_t *continuation
+#define VM_TURN_INIT if(!*continuation)ctx->instr_count=0; uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
+#define VM_TURN_LIMIT stop
+#define VM_TURN_EXHAUSTED *continuation=ctx->instr_count<D10_INSTRUCTIONS_PER_TURN;
+#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u)) && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#define VM_TURN_FUNCTION run_fast_fragment
+#define VM_DEBUG_BEGIN
+#define VM_DEBUG_ERROR
+#define VM_DEBUG_AFTER
+#define VM_DEBUG_CHECK
+#include "turn_loop.inc"
+#undef VM_TURN_FUNCTION
+#undef VM_DEBUG_BEGIN
+#undef VM_DEBUG_ERROR
+#undef VM_DEBUG_AFTER
+#undef VM_DEBUG_CHECK
+static uint32_t fragment_debug_work[MAX_PROTOTHREADS];
+#undef VM_TURN_INIT
+#define VM_TURN_INIT if(!*continuation){ctx->instr_count=0;fragment_debug_work[pt]=0;} uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
+#define VM_TURN_FUNCTION run_debug_fragment
+#define VM_DEBUG_BEGIN uint32_t debug_work=fragment_debug_work[pt];
+#define VM_DEBUG_ERROR (void)interpreter_debug_after(pt,ctx,TURN_ERROR);
+#define VM_DEBUG_AFTER fragment_debug_work[pt]=debug_work; if(interpreter_debug_after(pt,ctx,next)){*continuation=0;*result=next==TURN_FINISHED?TURN_FINISHED:TURN_WAITING;return ERR_OK;} if(next==TURN_CONTINUE&&debug_work>=D10_INSTRUCTIONS_PER_TURN)next=TURN_READY;
+#define VM_DEBUG_CHECK if(interpreter_debug_match(pt,ctx,&debug_work)){fragment_debug_work[pt]=debug_work;*continuation=0;*result=TURN_WAITING;return ERR_OK;}
+#include "turn_loop.inc"
+#undef VM_TURN_FUNCTION
+#undef VM_TURN_PARAMETERS
+#undef VM_TURN_LIMIT
+#undef VM_TURN_INIT
+#undef VM_TURN_EXHAUSTED
+#undef VM_TURN_POLL
+#undef VM_DEBUG_BEGIN
+#undef VM_DEBUG_ERROR
+#undef VM_DEBUG_AFTER
+#undef VM_DEBUG_CHECK
+ErrorCode interpreter_run_fragment(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt,uint8_t *continuation)
+{
+    if(!continuation||!limit||limit>D10_INSTRUCTIONS_PER_TURN)return SYS_INVALID_VALUE;
+    return vm_debug_active?run_debug_fragment(pt,result,limit,preempt,continuation):run_fast_fragment(pt,result,limit,preempt,continuation);
+}
+#endif
 ErrorCode interpreter_run_turn(uint8_t pt,TurnResult *result)
 { return vm_debug_active?run_debug(pt,result):run_fast(pt,result); }
 

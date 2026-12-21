@@ -18,8 +18,18 @@ void sim_deadline_tick(void){if(armed&&(int64_t)(hal_time_us()-target)>=0){armed
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
 atomic_store(&trace_irq_phase,atomic_load(&trace_phase));atomic_store(&trace_irq,(uint32_t)hal_time_us());
 #endif
-HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(queue,&wake);}}
-ErrorCode hal_deadline_init(HalQueue *q){if(!q)return HAL_INVALID_PARAM;queue=q;target=0;armed=pending=0;return ERR_OK;}
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+(void)hal_runtime_deadline_signal();
+#else
+HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(queue,&wake);
+#endif
+}}
+ErrorCode hal_deadline_init(HalQueue *q){if(!q)return HAL_INVALID_PARAM;
+#if defined(SBB_SIM_THREADS) && defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* A direct deadline wait must not depend on an unrelated periodic timer. */
+extern ErrorCode sim_system_start_clock(void);ErrorCode err=sim_system_start_clock();if(err!=ERR_OK)return err;
+#endif
+queue=q;target=0;armed=pending=0;return ERR_OK;}
 ErrorCode hal_deadline_arm(uint64_t at){if(!queue)return HAL_INVALID_PARAM;if(armed&&target==at)return ERR_OK;target=at;armed=1;pending=0;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
 deadline_trace_arm(at,hal_time_us());deadline_trace_armed(at);

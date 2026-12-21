@@ -4,9 +4,11 @@
 #include "meter.h"
 #include "generator.h"
 #include <limits.h>
+#include <string.h>
 #include <stddef.h>
 #include <stdatomic.h>
 #include "scheduler.h"
+#include "runtime_services.h"
 #include "decisions.h"
 #include "diagnostics.h"
 #include "error_codes.h"
@@ -33,6 +35,23 @@ static void (*debug_pause_handler)(uint16_t,uint32_t);
 static uint32_t program_epoch;
 static uint8_t (*run_guard)(void);
 static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
+
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+/* Only Runtime owns these ledgers; no duplicate program/PC/stack state. */
+static uint8_t logical_open[MAX_PROTOTHREADS];
+static uint32_t logical_us[MAX_PROTOTHREADS];
+static ErrorCode r2_run(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt)
+{
+    if(!logical_open[pt])logical_us[pt]=0;
+    uint64_t start=hal_time_us();
+    ErrorCode err=interpreter_run_fragment(pt,result,limit,preempt,&logical_open[pt]);
+    uint64_t span=hal_time_us()-start,total=(uint64_t)logical_us[pt]+span;
+    logical_us[pt]=total>UINT32_MAX?UINT32_MAX:(uint32_t)total;
+    ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+    if(logical_us[pt]>ctx->turn_us_max)ctx->turn_us_max=logical_us[pt];
+    return err;
+}
+#endif
 
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static uint64_t urgent_time[MAX_PROTOTHREADS];
@@ -66,6 +85,9 @@ ErrorCode scheduler_init(HalQueue *runtime_queue)
     rows_bound = runtime_queue != NULL; /* standalone NULL initialization omits hardware ownership */
     command_handler = NULL; debug_handler=NULL; debug_pause_handler=NULL; run_guard=NULL; program_epoch = 0;
     cursor = paused = stopped = ran = configuration_held = 0;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    memset(logical_open,0,sizeof logical_open);memset(logical_us,0,sizeof logical_us);
+#endif
     ErrorCode err = hal_queue_create(16, sizeof(SchedulerQueuedCommand), &commands);
     if (err == ERR_OK) err = internal_bus_set_wake_hook(scheduler_on_event);
     return err;
@@ -202,11 +224,17 @@ static ErrorCode execute(SchedulerCommand command)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
         hal_deadline_trace_cancel();
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        runtime_services_invalidate();
+#endif
         paused = 1;device_registry_pause(1);meter_pause(1);
     } else if (command == CMD_STOP) {
         if (stopped) return PRG_STATE_NOT_ALLOWED;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
         hal_deadline_trace_cancel();
+#endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        runtime_services_invalidate();
 #endif
         meter_capture_cancel();
         for (uint8_t pt = 0; pt < count; pt++) {
@@ -227,14 +255,25 @@ static ErrorCode execute(SchedulerCommand command)
         return rows_bound ? row_manager_detach_all() : ERR_OK;
     } else if (command == CMD_RESUME_ALL) {
         if (!paused || stopped) return PRG_STATE_NOT_ALLOWED;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        runtime_services_invalidate();
+#endif
         paused = 0;device_registry_pause(0);meter_pause(0); /* resume without rewinding suspended waits */
     } else {
         if (!stopped && ran) return PRG_STATE_NOT_ALLOWED;
         if(io_access_quiescent()!=ERR_OK || device_registry_quiescent()!=ERR_OK || meter_quiescent()!=ERR_OK || generator_quiescent()!=ERR_OK)return HAL_BUSY;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        runtime_services_invalidate();
+#endif
         for (uint8_t pt = 0; pt < count; pt++) {
             uint8_t enabled;
             (void)interpreter_autostart(pt, &enabled);
-            if (enabled) (void)interpreter_reset_context(pt);
+            if (enabled) {
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+                logical_open[pt]=0;logical_us[pt]=0;
+#endif
+                (void)interpreter_reset_context(pt);
+            }
         }
         (void)device_registry_start();meter_pause(0);stopped = 0;
     }
@@ -293,6 +332,10 @@ ErrorCode scheduler_round(void)
     if(deadline_failed)return HAL_IO;
     ErrorCode deadline_result=scheduler_deadline_refresh();
     if(deadline_result!=ERR_OK)return deadline_result;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    deadline_result=scheduler_executor_checkpoint();
+    if(deadline_result!=ERR_OK)return deadline_result;
+#endif
 #endif
     if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
         wake_waits();
@@ -313,12 +356,16 @@ ErrorCode scheduler_round(void)
             if (ctx->state != PT_READY || (ctx->debug_flags & 1u)) continue;
             TurnResult result;
             const uint64_t turn_start = hal_time_us();
-#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+            urgent_mask&=~(UINT32_C(1)<<pt);
+            (void)r2_run(pt,&result,D10_INSTRUCTIONS_PER_TURN,deadline_ready&&hal_deadline_active());
+#elif defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
             urgent_mask&=~(UINT32_C(1)<<pt);
             if(deadline_ready&&hal_deadline_active())(void)interpreter_run_deadline_turn(pt,&result,D10_INSTRUCTIONS_PER_TURN,1);
-            else
-#endif
+            else (void)interpreter_run_turn(pt, &result);
+#else
             (void)interpreter_run_turn(pt, &result);
+#endif
             ran = 1;
             uint64_t elapsed = hal_time_us() - turn_start;
             if (elapsed > slowest_us) { slowest_us = elapsed; slowest_pt = pt; }
@@ -329,6 +376,10 @@ ErrorCode scheduler_round(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
             deadline_result=scheduler_deadline_refresh();
             if(deadline_result!=ERR_OK)return deadline_result;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+            deadline_result=scheduler_executor_checkpoint();
+            if(deadline_result!=ERR_OK)return deadline_result;
+#endif
 #endif
         }
     }
@@ -368,6 +419,10 @@ void scheduler_program_changed(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_cancel();
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    runtime_services_invalidate();
+    memset(logical_open,0,sizeof logical_open);memset(logical_us,0,sizeof logical_us);
+#endif
     program_epoch++;cursor=paused=ran=0;stopped=1;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     urgent_mask=0;hal_deadline_cancel();
@@ -386,6 +441,9 @@ uint8_t scheduler_globally_paused(void) {return paused;}
 ErrorCode scheduler_pause_all(void) {return execute(CMD_PAUSE_ALL);}
 
 void scheduler_configuration_hold(uint8_t held) {configuration_held=held!=0;
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(held)runtime_services_invalidate();
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     if(held){urgent_mask=0;hal_deadline_cancel();
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
@@ -423,6 +481,51 @@ ErrorCode scheduler_deadline_refresh(void)
     if(err!=ERR_OK)deadline_failed=1;
     return err;
 }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+ErrorCode scheduler_executor_checkpoint(void)
+{
+    if(!deadline_ready)return ERR_OK;
+    if(!deadline_failed&&!hal_deadline_pending()&&!urgent_mask&&!atomic_load_explicit(&deadline_commands_pending,memory_order_acquire))return ERR_OK;
+    drain_commands();uint32_t epoch=program_epoch,served=0;
+    if(!deadline_allowed()){hal_deadline_cancel();urgent_mask=0;return deadline_failed?HAL_IO:ERR_OK;}
+    hal_deadline_ack();wake_waits();
+    uint8_t count;interpreter_count(&count);
+    for(unsigned n=0;n<count;++n) {
+        drain_commands();
+        if(!deadline_allowed()||epoch!=program_epoch)break;
+        uint8_t chosen=UINT8_MAX;
+        for(uint8_t i=0;i<count;++i) {
+            uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+            if((served&(UINT32_C(1)<<pt))||!(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
+            if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
+        }
+        if(chosen==UINT8_MAX)break;
+        served|=UINT32_C(1)<<chosen;urgent_mask&=~(UINT32_C(1)<<chosen);urgent_cursor=(uint8_t)((chosen+1u)%count);
+        TurnResult result;ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
+        if(err!=ERR_OK)return err;
+        if(epoch!=program_epoch)break;
+        wake_waits(); /* Newly due peers join this batch; same PT only once. */
+    }
+    drain_commands();
+    /* One ordinary fragment between groups. Prefer work not in this group;
+     * fallback keeps progress when all live contexts are deadline-driven. */
+    if(served&&epoch==program_epoch&&deadline_allowed()) {
+        uint8_t chosen=UINT8_MAX;
+        for(unsigned pass=0;pass<2&&chosen==UINT8_MAX;++pass)
+            for(uint8_t i=0;i<count;++i) {
+                uint8_t pt=(uint8_t)((cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+                if(ctx->state!=PT_READY||(ctx->debug_flags&1u)||(!pass&&(served&(UINT32_C(1)<<pt))))continue;
+                chosen=pt;break;
+            }
+        if(chosen!=UINT8_MAX) {
+            TurnResult result;urgent_mask&=~(UINT32_C(1)<<chosen);cursor=(uint8_t)((chosen+1u)%count);
+            ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
+            if(err!=ERR_OK)return err;
+        }
+    }
+    drain_commands();return scheduler_deadline_refresh();
+}
+#endif
 /* Keep the bounded burst in one stack frame. The approved margin applies to
  * the whole added call chain, not just each function frame independently. */
 static inline __attribute__((always_inline)) ErrorCode deadline_checkpoint_one(uint32_t served,uint8_t *selected,uint16_t quantum)
@@ -444,6 +547,9 @@ static inline __attribute__((always_inline)) ErrorCode deadline_checkpoint_one(u
         *selected=chosen;
         urgent_mask&=~(UINT32_C(1)<<chosen);urgent_cursor=(uint8_t)((chosen+1u)%count);
         TurnResult result;uint64_t start=hal_time_us();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        logical_open[chosen]=0;logical_us[chosen]=0;
+#endif
         (void)interpreter_run_deadline_turn(chosen,&result,quantum,0);ran=1;
         ProtothreadContext *ctx;interpreter_context(chosen,&ctx);uint64_t elapsed=hal_time_us()-start;
         if(elapsed>ctx->turn_us_max)ctx->turn_us_max=elapsed>UINT32_MAX?UINT32_MAX:(uint32_t)elapsed;
