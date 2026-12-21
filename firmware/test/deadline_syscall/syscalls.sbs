@@ -1,0 +1,7 @@
+.chapter normal protothread autostart
+    PUSH_I8 1
+    SYSCALL wait_ms
+    HALT
+.chapter failed protothread autostart
+    SYSCALL 65535
+    HALT

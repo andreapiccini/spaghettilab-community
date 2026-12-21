@@ -1,0 +1,143 @@
+{
+  "completed": true,
+  "scope": "Approved64B syscall supplement against actual R2core0 442603e2; frame growth32B; IRAM physical footprint incl alignment256B; no MCU timing claim",
+  "elf_sha256": "b0e0db219e62432d6295fc2cf7b2cba5acf0eff48e14aab96975c731d38fde46",
+  "static_bytes": 64,
+  "iram_allocated_delta": 256,
+  "iram_instruction_delta": 260,
+  "iram_padding_delta": -4,
+  "aliased_dram_reservation_delta": 256,
+  "text_delta": 948,
+  "frames": {
+    "interpreter": {
+      "off": {
+        "trap.isra": 48,
+        "interpreter_init": 32,
+        "interpreter_set_big_zone": 32,
+        "interpreter_reset_context": 32,
+        "interpreter_load": 96,
+        "interpreter_context": 32,
+        "interpreter_count": 32,
+        "interpreter_driver_info": 32,
+        "interpreter_add_instance": 32,
+        "interpreter_run_deadline_turn": 80,
+        "interpreter_run_fragment": 96,
+        "interpreter_run_turn": 80,
+        "interpreter_resume": 48,
+        "interpreter_autostart": 32,
+        "interpreter_begin_operation": 32,
+        "interpreter_release_operation": 32,
+        "interpreter_unload": 32
+      },
+      "on": {
+        "trap.isra": 48,
+        "interpreter_init": 32,
+        "interpreter_set_big_zone": 32,
+        "interpreter_reset_context": 32,
+        "interpreter_load": 96,
+        "interpreter_context": 32,
+        "interpreter_count": 32,
+        "interpreter_driver_info": 32,
+        "interpreter_add_instance": 32,
+        "interpreter_run_deadline_turn": 96,
+        "interpreter_run_fragment": 96,
+        "interpreter_run_turn": 80,
+        "interpreter_resume": 48,
+        "interpreter_autostart": 32,
+        "interpreter_begin_operation": 32,
+        "interpreter_release_operation": 32,
+        "interpreter_unload": 32
+      },
+      "growth": {
+        "trap.isra": 0,
+        "interpreter_init": 0,
+        "interpreter_set_big_zone": 0,
+        "interpreter_reset_context": 0,
+        "interpreter_load": 0,
+        "interpreter_context": 0,
+        "interpreter_count": 0,
+        "interpreter_driver_info": 0,
+        "interpreter_add_instance": 0,
+        "interpreter_run_deadline_turn": 16,
+        "interpreter_run_fragment": 0,
+        "interpreter_run_turn": 0,
+        "interpreter_resume": 0,
+        "interpreter_autostart": 0,
+        "interpreter_begin_operation": 0,
+        "interpreter_release_operation": 0,
+        "interpreter_unload": 0
+      }
+    },
+    "hal_deadline_esp32s3": {
+      "off": {
+        "alarm_callback": 32,
+        "initialize_core1": 64,
+        "hal_deadline_trace_request": 48,
+        "hal_deadline_trace_poll": 96,
+        "hal_deadline_trace_lock_begin": 32,
+        "hal_deadline_trace_lock_end": 32,
+        "hal_deadline_trace_phase": 32,
+        "hal_deadline_trace_cancel": 32,
+        "hal_deadline_trace_wait": 64,
+        "hal_deadline_trace_ready": 32,
+        "hal_deadline_trace_resume": 112,
+        "hal_deadline_init": 32,
+        "hal_deadline_cancel": 32,
+        "hal_deadline_arm": 64,
+        "hal_deadline_ack": 32,
+        "hal_deadline_pending": 32,
+        "hal_deadline_active": 32
+      },
+      "on": {
+        "initialize_core1": 64,
+        "alarm_callback": 32,
+        "hal_deadline_syscall_enter": 32,
+        "hal_deadline_syscall_exit": 32,
+        "hal_deadline_trace_request": 48,
+        "hal_deadline_trace_poll": 96,
+        "hal_deadline_trace_lock_begin": 32,
+        "hal_deadline_trace_lock_end": 32,
+        "hal_deadline_trace_phase": 32,
+        "hal_deadline_trace_cancel": 32,
+        "hal_deadline_trace_wait": 64,
+        "hal_deadline_trace_ready": 32,
+        "hal_deadline_trace_resume": 144,
+        "hal_deadline_init": 32,
+        "hal_deadline_cancel": 32,
+        "hal_deadline_arm": 64,
+        "hal_deadline_ack": 32,
+        "hal_deadline_pending": 32,
+        "hal_deadline_active": 32
+      },
+      "growth": {
+        "initialize_core1": 0,
+        "alarm_callback": 0,
+        "hal_deadline_trace_request": 0,
+        "hal_deadline_trace_poll": 0,
+        "hal_deadline_trace_lock_begin": 0,
+        "hal_deadline_trace_lock_end": 0,
+        "hal_deadline_trace_phase": 0,
+        "hal_deadline_trace_cancel": 0,
+        "hal_deadline_trace_wait": 0,
+        "hal_deadline_trace_ready": 0,
+        "hal_deadline_trace_resume": 32,
+        "hal_deadline_init": 0,
+        "hal_deadline_cancel": 0,
+        "hal_deadline_arm": 0,
+        "hal_deadline_ack": 0,
+        "hal_deadline_pending": 0,
+        "hal_deadline_active": 0
+      }
+    }
+  },
+  "irq_callees": [
+    [
+      "40377234",
+      "esp_timer_get_time"
+    ],
+    [
+      "40377450",
+      "hal_runtime_deadline_signal"
+    ]
+  ]
+}

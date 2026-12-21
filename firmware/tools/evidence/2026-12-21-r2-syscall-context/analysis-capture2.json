@@ -1,0 +1,17 @@
+{
+  "scope": "IRQ context only, separate diagnostic ON; does NOT identify all intervening work or prove causality of entire delay",
+  "valid": true,
+  "inside_syscall": false,
+  "pt0_wait_marked_armed": false,
+  "irq_minus_due_us": -52,
+  "ready_minus_due_us": 174,
+  "vm_minus_due_us": 1163,
+  "ready_to_vm_us": 989,
+  "phase": 13,
+  "irq_phase": 11,
+  "valid_resume_records": 1000,
+  "invalid_resume_records": 0,
+  "invalid_irq_publications_lifetime": 0,
+  "image_sha256": "1dd355fd4adc19c7c986c2d1d4b86908631c013d33981c60d073a10adc5450f8",
+  "finding": "outside a syscall at sampled IRQ; later syscall or scheduler work NOT excluded"
+}

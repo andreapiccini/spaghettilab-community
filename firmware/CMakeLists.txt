@@ -121,6 +121,14 @@ if(SBB_DIAG_DEADLINE_TRACE)
   add_compile_definitions(SBB_DIAG_DEADLINE_TRACE=1)
 endif()
 
+option(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE "Bench-only IRQ-correlated VM syscall context" OFF)
+if(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_DIAG_DEADLINE_TRACE)
+    message(FATAL_ERROR "Syscall context trace requires Runtime R2 and deadline trace")
+  endif()
+  add_compile_definitions(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

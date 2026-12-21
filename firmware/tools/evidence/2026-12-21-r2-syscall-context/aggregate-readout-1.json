@@ -1,0 +1,70 @@
+{
+  "completed": true,
+  "scope": "Idle-only Runtime and worker watermark snapshot; aggregate watermark only,no RAM dump,no breakpoints or firmware calls; not timing qualification",
+  "image_sha256": "1dd355fd4adc19c7c986c2d1d4b86908631c013d33981c60d073a10adc5450f8",
+  "elf_sha256": "b0e0db219e62432d6295fc2cf7b2cba5acf0eff48e14aab96975c731d38fde46",
+  "stacks": {
+    "services": {
+      "stack_bytes": 4085,
+      "free_watermark_bytes": 3188
+    },
+    "runtime": {
+      "stack_bytes": 16377,
+      "free_watermark_bytes": 13256
+    }
+  },
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 14403,
+  "sbb_runtime_service_internal_largest": 7680,
+  "lock_trace": {
+    "count": 24600,
+    "invalid": 0,
+    "max_us": 205,
+    "begin_us": 18052914,
+    "end_us": 18053119,
+    "lock": 1070507064,
+    "caller_pc": 1107382226,
+    "irq_before": 18052370,
+    "irq_after": 18052370,
+    "deadline_us": 18052377,
+    "first_us": 15510546,
+    "last_us": 18930772,
+    "applied_request": 5,
+    "enabled": 1
+  },
+  "resume_trace": {
+    "current.deadline_us": 18930139,
+    "current.entered_us": 18929148,
+    "current.armed_us": 18929303,
+    "current.ready_us": 18930327,
+    "current.irq_entry": 18926859,
+    "current.flags": 0,
+    "worst.deadline_us": 16732388,
+    "worst.entered_us": 16731405,
+    "worst.armed_us": 0,
+    "worst.irq_us": 16732232,
+    "worst.ready_us": 16732653,
+    "worst.resume_us": 16733540,
+    "worst.phase": 13,
+    "worst.irq_phase": 4,
+    "worst.flags": 13,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "syscall_trace": {
+    "version": 1,
+    "irq_us": 16732232,
+    "deadline_us": 16732388,
+    "context_meta": 0,
+    "vm_pc": 0,
+    "flags": 1,
+    "invalid_irq_samples": 0
+  },
+  "tasks_enumerated": 17,
+  "halted_seconds": 0.2378120830981061,
+  "cores_resumed": true
+}

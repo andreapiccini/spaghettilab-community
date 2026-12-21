@@ -1,5 +1,16 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+**Checkpoint21dicembre — sonda syscall approvata e provata:** nuova opzione
+SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE defaultOFF,64Bstatici/256BIRAMallocata,
+nessuna modifica di scheduling/protezioni. Due catture18s,1000riprese valide
+ciascuna; **causa non attribuita**. Ready→VM887/989µs; all’IRQ osservato fuori
+syscall,timerPT0 non marcato armato. Non escludere lavoro successivo all’IRQ.
+[Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
+Riferimento25d53 esatto/SDKboot273,60s+funzionali/INFO/righeisolate e USBchiusa.
+[Proposta finestra completa](PROPOSED_R2_CRITICAL_WINDOW_TRACE_2026-12-21.md)
+da approvare prima del codice. Le annotazioni precedenti sotto sono cronologia.
+
+
 **Checkpoint21dicembre — revisione worker4KiB approvata e verificata:** avvio
 riuscito,stacklibero3188/3172B,32contesti e lifecycle fisici verificati. Falso
 watchdog atomicoR2 corretto,uscitaSafe esplicitamente autorizzata. Confronto

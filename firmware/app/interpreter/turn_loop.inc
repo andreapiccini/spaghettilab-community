@@ -63,7 +63,13 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
             err = run_control(ctx, code, operands, &next);
             break;
         case OP_SYSCALL:
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+            hal_deadline_syscall_enter(pt,at,rd16(operands));
+#endif
             err = run_service(ctx, rd16(operands), &next);
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+            hal_deadline_syscall_exit(); /* Before all error/wait/debug exits. */
+#endif
             break;
         default:
             err = run_local(ctx, code, operands);

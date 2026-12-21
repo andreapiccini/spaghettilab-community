@@ -118,3 +118,18 @@ void hal_deadline_trace_resume(void);
 void hal_deadline_trace_cancel(void);
 void hal_deadline_trace_phase(uint32_t phase);
 #endif
+
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+/** Version1, separate from the existing trace. meta: ((pt+1)<<16)|service;
+ * meta=0 means outside a syscall, pc is the VM byte offset, never native RAM.
+ * flags:1 coherent matching IRQ,2 inside syscall. flags0 => no attribution.
+ * invalid_irq_samples is cumulative since boot, not reset by log-level gates.
+ * Runtime alone publishes enter/exit; ISR snapshots once, never retries.
+ * Record belongs to the SAME worst PT0 resume and is joined by IRQ/deadline. */
+typedef struct {
+    uint32_t version,irq_us,deadline_us,context_meta,vm_pc,flags,invalid_irq_samples;
+} HalDeadlineSyscallTrace;
+extern volatile HalDeadlineSyscallTrace sbb_deadline_syscall_trace;
+void hal_deadline_syscall_enter(uint8_t pt,uint32_t pc,uint16_t service);
+void hal_deadline_syscall_exit(void);
+#endif

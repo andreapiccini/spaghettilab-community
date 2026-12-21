@@ -1,0 +1,119 @@
+
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-syscall-trace-2026-12-21/sdk-board/backbone.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+40377480 <alarm_callback>:
+40377480:	004136        	entry	a1, 32
+40377483:	f4b081        	l32r	a8, 40374744 <_iram_text_start+0x340> (3fcaba04 <trace_phase>)
+40377486:	0020c0        	memw
+40377489:	002892        	l32i	a9, a8, 0
+4037748c:	0020c0        	memw
+4037748f:	0020c0        	memw
+40377492:	f4ad81        	l32r	a8, 40374748 <_iram_text_start+0x344> (3fcaba00 <trace_irq_phase>)
+40377495:	0020c0        	memw
+40377498:	006892        	s32i	a9, a8, 0
+4037749b:	f4ac71        	l32r	a7, 4037474c <_iram_text_start+0x348> (3fcab9f4 <syscall_publication>)
+4037749e:	0020c0        	memw
+403774a1:	0020c0        	memw
+403774a4:	002762        	l32i	a6, a7, 0
+403774a7:	0020c0        	memw
+403774aa:	ffd8a5        	call8	40377234 <esp_timer_get_time>
+403774ad:	0020c0        	memw
+403774b0:	f4a881        	l32r	a8, 40374750 <_iram_text_start+0x34c> (3fcaba08 <trace_irq>)
+403774b3:	0020c0        	memw
+403774b6:	08a9      	s32i.n	a10, a8, 0
+403774b8:	f4a781        	l32r	a8, 40374754 <_iram_text_start+0x350> (3fcaba0c <trace_request>)
+403774bb:	0020c0        	memw
+403774be:	0888      	l32i.n	a8, a8, 0
+403774c0:	04b080        	extui	a11, a8, 0, 1
+403774c3:	02e807        	bbsi	a8, 0, 403774c9 <alarm_callback+0x49>
+403774c6:	002f46        	j	40377587 <alarm_callback+0x107>
+403774c9:	33e607        	bbsi	a6, 0, 40377500 <alarm_callback+0x80>
+403774cc:	0020c0        	memw
+403774cf:	f4a281        	l32r	a8, 40374758 <_iram_text_start+0x354> (3fcab9f8 <syscall_publication+0x4>)
+403774d2:	0020c0        	memw
+403774d5:	08d8      	l32i.n	a13, a8, 0
+403774d7:	0020c0        	memw
+403774da:	0020c0        	memw
+403774dd:	f49f81        	l32r	a8, 4037475c <_iram_text_start+0x358> (3fcab9fc <syscall_publication+0x8>)
+403774e0:	0020c0        	memw
+403774e3:	08c8      	l32i.n	a12, a8, 0
+403774e5:	0020c0        	memw
+403774e8:	0020c0        	memw
+403774eb:	0020c0        	memw
+403774ee:	0788      	l32i.n	a8, a7, 0
+403774f0:	0020c0        	memw
+403774f3:	099687        	bne	a6, a8, 40377500 <alarm_callback+0x80>
+403774f6:	380c      	movi.n	a8, 3
+403774f8:	93b8d0        	movnez	a11, a8, a13
+403774fb:	000a06        	j	40377527 <alarm_callback+0xa7>
+403774fe:	910000        	srl	a0, a0
+40377501:	f498      	l32i.n	a9, a4, 60
+40377503:	0020c0        	memw
+40377506:	0020c0        	memw
+40377509:	002982        	l32i	a8, a9, 0
+4037750c:	0020c0        	memw
+4037750f:	0e0826        	beqi	a8, -1, 40377521 <alarm_callback+0xa1>
+40377512:	0020c0        	memw
+40377515:	01c882        	addi	a8, a8, 1
+40377518:	0020c0        	memw
+4037751b:	006982        	s32i	a8, a9, 0
+4037751e:	0020c0        	memw
+40377521:	0c0c      	movi.n	a12, 0
+40377523:	0cdd      	mov.n	a13, a12
+40377525:	0cbd      	mov.n	a11, a12
+40377527:	f48f91        	l32r	a9, 40374764 <_iram_text_start+0x360> (3fcab9f0 <syscall_irq_seq>)
+4037752a:	0020c0        	memw
+4037752d:	0020c0        	memw
+40377530:	0988      	l32i.n	a8, a9, 0
+40377532:	0020c0        	memw
+40377535:	0020c0        	memw
+40377538:	e81b      	addi.n	a14, a8, 1
+4037753a:	0020c0        	memw
+4037753d:	09e9      	s32i.n	a14, a9, 0
+4037753f:	0020c0        	memw
+40377542:	0020c0        	memw
+40377545:	f488e1        	l32r	a14, 40374768 <_iram_text_start+0x364> (3fcab9ec <syscall_irq_time>)
+40377548:	882b      	addi.n	a8, a8, 2
+4037754a:	0020c0        	memw
+4037754d:	0ea9      	s32i.n	a10, a14, 0
+4037754f:	0020c0        	memw
+40377552:	0020c0        	memw
+40377555:	f485a1        	l32r	a10, 4037476c <_iram_text_start+0x368> (3fcab9e8 <syscall_irq_meta>)
+40377558:	0020c0        	memw
+4037755b:	0ad9      	s32i.n	a13, a10, 0
+4037755d:	0020c0        	memw
+40377560:	0020c0        	memw
+40377563:	f483a1        	l32r	a10, 40374770 <_iram_text_start+0x36c> (3fcab9e4 <syscall_irq_pc>)
+40377566:	0020c0        	memw
+40377569:	0ac9      	s32i.n	a12, a10, 0
+4037756b:	0020c0        	memw
+4037756e:	0020c0        	memw
+40377571:	f480a1        	l32r	a10, 40374774 <_iram_text_start+0x370> (3fcab9e0 <syscall_irq_flags>)
+40377574:	0020c0        	memw
+40377577:	0ab9      	s32i.n	a11, a10, 0
+40377579:	0020c0        	memw
+4037757c:	0020c0        	memw
+4037757f:	0020c0        	memw
+40377582:	0989      	s32i.n	a8, a9, 0
+40377584:	0020c0        	memw
+40377587:	0020c0        	memw
+4037758a:	f47b81        	l32r	a8, 40374778 <_iram_text_start+0x374> (3fcab928 <active>)
+4037758d:	090c      	movi.n	a9, 0
+4037758f:	0020c0        	memw
+40377592:	0899      	s32i.n	a9, a8, 0
+40377594:	0020c0        	memw
+40377597:	f47981        	l32r	a8, 4037477c <_iram_text_start+0x378> (3fcab92c <pending>)
+4037759a:	190c      	movi.n	a9, 1
+4037759c:	0020c0        	memw
+4037759f:	0899      	s32i.n	a9, a8, 0
+403775a1:	ffeae5        	call8	40377450 <hal_runtime_deadline_signal>
+403775a4:	120c      	movi.n	a2, 1
+403775a6:	832aa0        	moveqz	a2, a10, a10
+403775a9:	f01d      	retw.n
+
+Disassembly of section .flash.text:

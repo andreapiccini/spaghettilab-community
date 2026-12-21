@@ -1,5 +1,12 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+Checkpoint21dicembre: TIMING-R2-DIAG-01 approvato/implementato e provato,
+contratto della sonda verificato,attribuzione causale inconclusiva. Nessun
+criterio temporale chiuso. [Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
+Nuovo TIMING-R2-DIAG-02: [finestra critica](../architecture/PROPOSED_R2_CRITICAL_WINDOW_TRACE_2026-12-21.md),
+contratti/budget/compatibilità/accettazione definiti;da approvare prima del codice.
+
+
 Aggiornamento21dicembre — revisione worker4KiB approvata e misurata: avvio e
 margine stack risolti per il carico telemetria, falso watchdogR2 corretto.
 Confronto core1/core0 non risolve tutti gli outlier e non chiudeVM-07/v1.

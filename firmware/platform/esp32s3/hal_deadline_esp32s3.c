@@ -1,6 +1,8 @@
 /* DEC-DEADLINE-TIMER-PRIORITY-R1: one-shot on user core, no user code in ISR. */
 #include "hal_platform_services.h"
 #include "error_codes.h"
+#include "esp_attr.h"
+#define SBB_SYSCALL_TRACE_IRAM IRAM_ATTR
 #include "../deadline_trace.inc"
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 #include <stdatomic.h>
@@ -25,7 +27,14 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
     (void)timer;(void)event;(void)arg;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     atomic_store_explicit(&trace_irq_phase,atomic_load_explicit(&trace_phase,memory_order_acquire),memory_order_release);
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+    uint32_t syscall_before=atomic_load(&syscall_publication.sequence);
+    uint32_t when=(uint32_t)esp_timer_get_time();
+    atomic_store_explicit(&trace_irq,when,memory_order_release);
+    syscall_trace_irq(when,syscall_before);
+#else
     atomic_store_explicit(&trace_irq,(uint32_t)esp_timer_get_time(),memory_order_release);
+#endif
 #endif
     atomic_store_explicit(&active,0,memory_order_release);
     atomic_store_explicit(&pending,1,memory_order_release);

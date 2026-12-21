@@ -1,6 +1,9 @@
 # Stato corrente dei ticket
 
 
+Aggiornamento21dicembre2026: sonda syscallR2 esplicitamente approvata e implementata/defaultOFF. ON/OFFSDK,audit64Bstatici/256BIRAMfisica,4gruppiASan/UBSan+2pthread+2OFF passati. Due catture18s con1000recordvalidi ciascuna,causa inconclusiva: fuori syscallIRQ,timerPT0 nonmarcatoarmato,Ready→VM887/989µs; nessuna modifica scheduling o criteriochiuso. Nuova finestracritica proposta da approvare. Riferimento esatto25d53/SDKboot273,60s+funzionali/INFO/righeisolate e USBchiusa. [Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
+
+
 Aggiornamento21dicembre2026: workerR2 4KiB approvato e avviato; falso watchdog atomico corretto(stamp prima dell’ora),uscitaSafe esplicita,archivio conservato.60s core1/core0 e32contesti fisici riusciti,stackworker3188/3172B liberi. Timing concorrente ancora fallito:3superamenti sucore1,1sucore0(max+1271µs sul1ms),nessun anticipo; nessuna adozione. Sonda syscall proposta da approvare; ipotesi active/pending ritirata senza flash. Riferimento esatto25d53/SDKboot270,60s+funzionali/INFO/righeisolate e USBchiusa verificati. [Prove](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
 
 Aggiornamento21dicembre2026: backlog aggiuntivo FLOW-REC-01..09 per riconnessione Flow/configurazione/artefatto attivo/manifesto versionato/descrittori/ripresa osservazioni/associazione progetto e download opzionali. Verificato supportoInfo/Boards/TopologyDiff/Status e limiti del codice7ddf4ee; GET piano applicato e manifesto non presenti nei percorsi esaminati. FonteFlow copiata conprovenienza; nessuna implementazione o nuovo contratto approvato.106ticket/256criteri originali invariati; lavoroR2 prosegue separatamente. [Ticket](FLOW_RECONNECTION.md).

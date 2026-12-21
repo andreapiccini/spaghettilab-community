@@ -1,4 +1,4 @@
-# DEC-R2-SYSCALL-CONTEXT-TRACE-20261221 — da approvare
+# DEC-R2-SYSCALL-CONTEXT-TRACE-20261221 — approvato
 
 ## Problema e dati
 
@@ -75,4 +75,20 @@ GPIO/strumentazioneesterna (banco aggiuntivo),migrazione o variazioni di priorit
 senza attribuzione (non proposta). Dopo i dati proporre separatamente la modifica
 funzionale necessaria, se esce dal pianoR2 già approvato.
 
-**Stato: proposta non implementata, in attesa di conferma esplicita.**
+**Approvazione esplicita21dicembre2026:** «approvo, ma prima dimmi…»,
+seguita dopo il chiarimento da «ok prosegui». Implementazione nel solo
+perimetro diagnostico descritto, senza nuova modifica di scheduling.
+
+
+## Esito dell’implementazione approvata
+
+FlagdefaultOFF implementato. ON/OFFSDK e audit64Bstatici/256BIRAMallocata,
+frame+16Interprete/+32callback; IRQsenzahelperatomici/lock.4gruppi ASan/UBSan,
+2pthread e2OFF pertinenti passati. Due catture18s sul dispositivo:1000riprese
+valide ciascuna,zero pubblicazioniIRQ incoerenti. Nei peggiori campioni il codice
+è fuori da una syscall all’IRQ; timerPT0 non marcato armato in quel campione.
+Ready→VM887/989µs. **Attribuzione causale inconclusiva**,nessuna correzione di
+scheduling giustificata. [Prove complete](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
+Riferimento25d53 esatto/SDKboot273,60s+funzionali,INFO/righeisolate,USBchiusa.
+[Nuova finestra critica](PROPOSED_R2_CRITICAL_WINDOW_TRACE_2026-12-21.md) proposta
+separatamente e NON implementata; richiede conferma per il nuovo contratto.

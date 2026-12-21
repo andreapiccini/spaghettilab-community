@@ -1,5 +1,13 @@
 # R2 — worker4KiB avviato, confronto fisico concluso, timing aperto
 
+Nuovo checkpoint: [sonda syscall](PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md)
+approvata,implementata/defaultOFF e provata.4gruppi ASan/UBSan,2pthread,2OFF e
+buildSDKON/OFF.2catture18s reali,1000recordvalidi ciascuna,causa non identificata;
+nessuna modifica funzionale. [Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
+Riferimento25d53 esatto/SDKboot273,60s+funzionali/USBchiusa. Nuova finestra critica
+solo proposta,da confermare; non implementarla usando l’approvazione della prima sonda.
+
+
 Aggiornamento21dicembre: revisione4KiB approvata («si approvo+»). Primo avvio
 riuscito; individuato e corretto il falso watchdog del nuovo controllo atomico
 (ordine stamp→ora). UscitaSafe esplicitamente autorizzata, archivio conservato.

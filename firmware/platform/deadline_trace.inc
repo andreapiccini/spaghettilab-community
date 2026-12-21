@@ -4,6 +4,7 @@
 #include <stdatomic.h>
 #include <limits.h>
 static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase;
+#include "syscall_trace.inc"
 volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
 static uint32_t trace_short_target;
 static uint8_t trace_short;
@@ -25,7 +26,11 @@ void hal_deadline_trace_poll(void)
 {
     unsigned request=atomic_load_explicit(&trace_request,memory_order_acquire);
     if(request==sbb_deadline_lock_trace.applied_request)return;
-    if(request&1u){sbb_deadline_lock_trace=(HalDeadlineLockTrace){.applied_request=request,.enabled=1};sbb_deadline_resume_trace=(HalDeadlineResumeTrace){0};}
+    if(request&1u){
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+        syscall_trace_reset();
+#endif
+        sbb_deadline_lock_trace=(HalDeadlineLockTrace){.applied_request=request,.enabled=1};sbb_deadline_resume_trace=(HalDeadlineResumeTrace){0};}
     else if(sbb_deadline_lock_trace.enabled)hal_deadline_trace_cancel();
     if(!(request&1u)){sbb_deadline_lock_trace.applied_request=request;sbb_deadline_lock_trace.enabled=0;}
 }
@@ -107,6 +112,9 @@ void hal_deadline_trace_resume(void)
     if(sbb_deadline_resume_trace.count==1||elapsed>sbb_deadline_resume_trace.worst.resume_us-sbb_deadline_resume_trace.worst.deadline_us){
         sbb_deadline_resume_trace.worst=(HalDeadlineResumeRecord){.deadline_us=c.deadline_us,.entered_us=c.entered_us,.armed_us=c.armed_us,
             .irq_us=irq,.ready_us=c.ready_us,.resume_us=now,.phase=atomic_load_explicit(&trace_phase,memory_order_acquire),.irq_phase=irq_phase,.flags=c.flags};
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+        syscall_trace_record(irq,c.deadline_us,(c.flags&8u)!=0);
+#endif
     }
 }
 #endif

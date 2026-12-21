@@ -1,0 +1,82 @@
+{
+  "completed": false,
+  "scope": "Approved executor-worker R2, worker core0 comparison, direct wake,16-instruction fragments, trace compiled; physical/resource gates pending, not adopted",
+  "steps": [
+    {
+      "step": "baseline-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "build-final",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 1
+    }
+  ],
+  "source_commit": "1cd99e10831d4eb66b3267c32afe0a5e8fd78036",
+  "source_files": {
+    "firmware/platform/syscall_trace.inc": "0beada771a6c1dc06c5b340b7d244bcdca05d8bd35242b1d6a12cc698912ed5f",
+    "firmware/platform/syscall_trace_private.h": "962d253a81eed82bcdbfee1470b19697de3915180e12067d84eb44960c980f06",
+    "firmware/test/deadline_syscall/test.cmake": "2b072597d40d92a6bd245a728dd97267607399473733d1d3e186cc28eb8e942a",
+    "firmware/test/deadline_syscall/test_deadline_syscall.c": "c496b2faaf02f7affdb675b8ed2a3457687ae96b9262193323498c574cbba5bc",
+    "firmware/CMakeLists.txt": "fd9f4fac38498a3c5bd775f035263416f308718cd874aef48ac174fa22993fad",
+    "firmware/app/interpreter/turn_loop.inc": "56cc59f155e4f84818c06092652f233b3ac7870c479f3cb62452664d030f9c3b",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "3faa0d675914fbab59562fdccdc7bf6eb62489fbd5ed969eea3c8f3aaf6f0cfd",
+    "firmware/platform/deadline_trace.inc": "09ce5f4ba20aff796f17017c68607adb445c4962b5f48f6291d43df11b01d142",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "5da9d297618059035961a309bcff91d64d07f5c2c93e76b6d521f18ce83ead99",
+    "firmware/platform/sim/hal_deadline_sim.c": "35fcb262a96bc6c3d8134d41854c09aed0c61b20c439e6d45f70d635dfeae742",
+    "firmware/test/CMakeLists.txt": "58e52857d3410e55a21b6e6311b212d133792666f283e348a04c8730699b841a"
+  },
+  "r2": {
+    "service_core": 0,
+    "fragment_instructions": 16,
+    "direct_wake": true,
+    "worker_stack_bytes": 4096,
+    "migration": "telemetry preparation only; other Runtime services retain their owners"
+  },
+  "error": "AssertionError('build-final')"
+}
