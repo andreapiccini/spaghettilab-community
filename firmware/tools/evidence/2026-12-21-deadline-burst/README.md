@@ -35,3 +35,15 @@ Durante OTA, USB scomparsa al chunk1744, prima di FirmwareEnd/conferma SDK. Inst
 Entrambe le build: +464B data/BSS e +11000B testo rispetto25d53, inclusi512B IRAM; catena Runtime aggiuntiva16B entro64 approvati; SDK config identica. Nessun nuovo task/coda/heap previsto dal Burst. Nessuna nuova misura heap o watermark MCU: non trasferire quelle del genitore. Il primo audit per-frame incompleto è conservato nel preflight precedente, non torna valido con questi risultati.
 
 Dopo il recupero verificare UID/Idle/isolamento e stato firmware prima di ritentare16 con directory di output nuova. Non richiedere nuovamente l’approvazione dello stesso piano. Una variante per volta, stessi pacchetti/flag,60s; se necessario8 già nel perimetro. Nuovi budget/politiche o cambi di protezioni richiedono un nuovo piano approvato. Infine ripristino esatto25d53, conferma SDK,60s più comandi/programma10s/StopDelete, livelli INFO e porta chiusa. Mai eseguire i controllori dentro le evidenze: copiarli in una directory vuota.
+
+## Recupero successivo al ricollegamento
+
+L’utente ha ricollegato la scheda. Porta cambiata1101→101, identitàUSB corretta.
+Il primo tentativo sul vecchio nome non ha aperto il dispositivo. Sessione33
+sul nome effettivo:5s di lettura passiva senza byte, un soloHello termina in
+timeout, porta chiusa. Nessun caricamento, reset o scrittura flash. Un singolo
+controllo JTAG fallisce prima di init con errore di lettura descrittoreUSB;
+la periferica resta enumerata nel registro. Non è una diagnosi di cavo guasto
+né un’attribuzione al firmware: servono ulteriori verifiche. Richiesto collegamento
+diretto a un’altra portaMac e altro cavo dati se disponibile; attendere risposta.
+Esito e chiusura in recovery-after-replug.json e session33-closure.json.

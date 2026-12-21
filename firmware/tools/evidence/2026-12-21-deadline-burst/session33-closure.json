@@ -1,0 +1,9 @@
+{
+  "completed": false,
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "actions": [],
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-bench-session-burst33-2026-12-21/session_33.py\", line 22, in <module>\n    c=fresh();d['startup_samples']=[];deadline=time.monotonic()+15;started=time.monotonic()\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core1-bench-session-burst33-2026-12-21/session_33.py\", line 15, in fresh\n    v=Client(p,flow_pb2,notify=collect);assert str(v.hello().unique_id)=='30962499065124';return v\n                                                   ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n",
+  "requires_attention": true,
+  "port_closed": true
+}

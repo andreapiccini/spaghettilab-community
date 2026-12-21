@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "scope": "Recovery after explicit user unplug/replug; no firmware upload or flash write",
+  "expected_uid": "30962499065124",
+  "observed_usb_serial": "1C:29:04:C2:15:24",
+  "observed_port": "/dev/cu.usbmodem101",
+  "session32": "Old1101 path no longer present; open failed; no device command",
+  "session33": "Actual101 opened,5s passive settle, one Hello timed out; no response or startup bytes; port closed",
+  "openocd": "One init/targets/shutdown attempt failed before init: libusb_get_string_descriptor_ascii() failed with -1; no halt/reset/flash commands issued",
+  "registry_after": "Device still enumerated with expected USB serial",
+  "firmware_action": false,
+  "last_confirmed_image": "b1d98b3906ad0f173ba78d751478765b0d8742265d2d62746d702ba9df0c3554",
+  "current_running_image_verified": false,
+  "reference_restored": false,
+  "next_action": "User asked to connect directly to another Mac USB port, different data cable if available; check identity/state before further OTA"
+}
