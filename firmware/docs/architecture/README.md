@@ -1,11 +1,12 @@
 # Architettura corrente del firmware
 
-**Ultimo stato21dicembre:** [gestore scadenzeR1](DEADLINE_SCHEDULING.md)
-implementato/provato come esperimento defaultOFF. Priorità utente:consolidare
-1ms,µs futuri; garanzia generale1ms ancora non dimostrata (outlier noto).
-Riferimento25d53 sulla scheda,boot210,60s+funzionali passati,USB chiusa.
-[Rapporto](../../tools/evidence/2026-12-21-deadline-r1/README.md).
-I checkpoint sotto sono cronologia.
+**Ultimo stato21dicembre:** [R1](DEADLINE_SCHEDULING.md) defaultOFF;
+specializzazioneVM+9,13% lavoro utile rispettoR1B, ancora−14,63%contro25d53.
+Outlier1ms restano:4/1000riprese oltre1ms nel caso a scadenza nota.
+[Risultati](../../tools/evidence/2026-12-21-deadline-vm-specialized/README.md).
+25d53 ripristinata/confermata boot217,60s+funzionali passati,USB chiusa.
+[Sonda diagnostica proposta](PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md)
+da confermare, non implementata. I checkpoint sotto sono cronologia.
 
 **Stato corrente21dicembre2026:** misura post-scheduler conclusa e riferimento
 25d53 ripristinato/confermato,boot205; nessuna modifica funzionale adottata

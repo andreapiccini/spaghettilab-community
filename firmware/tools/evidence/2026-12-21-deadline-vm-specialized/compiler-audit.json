@@ -1,0 +1,18 @@
+{
+  "profile": "performance",
+  "project_flag": "-O2",
+  "sdk_optimization": "-Og",
+  "sdk_feature_configuration": "debug",
+  "sdk_config_matches_baseline": true,
+  "project_translation_units": 146,
+  "sdk_translation_units": 1095,
+  "project_assembly_units_unchanged": 0,
+  "sdk_c_cpp_units_optimized": 0,
+  "sdk_assembly_units_unchanged": 16,
+  "non_optimization_flags_match_baseline": false,
+  "empty_sdk_elf_anchors_identical_to_baseline": 1,
+  "sdk_task_wrapper_enabled": true,
+  "assertion_level": 2,
+  "wrapper_symbol_verified": true,
+  "physical_acceptance_proven": false
+}

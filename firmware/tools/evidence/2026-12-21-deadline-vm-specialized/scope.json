@@ -1,0 +1,1 @@
+{"scope":"Local implementation optimization within approved R1: specialize identical interpreter loops for fixed1000/poll64 and64/no-poll paths, preserving generic/debug paths, public API,32contexts, timing contracts,guards and all resource ceilings. No new state/task/queue/heap or SDK change; physical comparison required. Firmware currently reference25d53."}

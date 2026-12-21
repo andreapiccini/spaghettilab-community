@@ -1,0 +1,65 @@
+{
+  "completed": true,
+  "port_closed": true,
+  "session": 28,
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": true,
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 44.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": true,
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": true,
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 4,
+      "action": "run",
+      "completed": true,
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 5,
+      "action": "stop",
+      "completed": true,
+      "status_after": null
+    }
+  ],
+  "restored_image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "boot_after": 217,
+  "final_state": "Empty/Idle, rows isolated; no active bench session",
+  "readback_deferred": true
+}

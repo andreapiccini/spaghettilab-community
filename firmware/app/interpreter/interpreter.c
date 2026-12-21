@@ -332,10 +332,39 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
 #undef VM_TURN_PARAMETERS
 #undef VM_TURN_LIMIT
 #undef VM_TURN_POLL
+/* Constant-policy versions of the same loop. No per-instruction dynamic
+ * budget/preemption policy branch on the normal timed or priority paths. */
+#define VM_TURN_PARAMETERS
+#define VM_TURN_LIMIT D10_INSTRUCTIONS_PER_TURN
+#define VM_TURN_POLL if(ctx->instr_count && !(ctx->instr_count&63u) && hal_deadline_pending()) {ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#define VM_TURN_FUNCTION run_fast_preempt
+#define VM_DEBUG_BEGIN
+#define VM_DEBUG_ERROR
+#define VM_DEBUG_AFTER
+#define VM_DEBUG_CHECK
+#include "turn_loop.inc"
+#undef VM_TURN_FUNCTION
+#undef VM_TURN_LIMIT
+#undef VM_TURN_POLL
+#define VM_TURN_FUNCTION run_fast_priority
+#define VM_TURN_LIMIT 64u
+#define VM_TURN_POLL
+#include "turn_loop.inc"
+#undef VM_TURN_FUNCTION
+#undef VM_TURN_LIMIT
+#undef VM_TURN_POLL
+#undef VM_TURN_PARAMETERS
+#undef VM_DEBUG_CHECK
+#undef VM_DEBUG_AFTER
+#undef VM_DEBUG_ERROR
+#undef VM_DEBUG_BEGIN
 ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt)
 {
     if(!limit||limit>D10_INSTRUCTIONS_PER_TURN)return SYS_INVALID_VALUE;
-    return vm_debug_active?run_debug_deadline(pt,result,limit,preempt):run_fast_deadline(pt,result,limit,preempt);
+    if(vm_debug_active)return run_debug_deadline(pt,result,limit,preempt);
+    if(preempt && limit==D10_INSTRUCTIONS_PER_TURN)return run_fast_preempt(pt,result);
+    if(!preempt && limit==64u)return run_fast_priority(pt,result);
+    return run_fast_deadline(pt,result,limit,preempt);
 }
 #endif
 ErrorCode interpreter_run_turn(uint8_t pt,TurnResult *result)

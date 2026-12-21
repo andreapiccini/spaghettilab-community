@@ -1,0 +1,23 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-deadline-timer-r1-2026-12-21/sim-sanitized
+    Start  49: debug_control
+1/9 Test  #49: debug_control ....................   Passed    0.50 sec
+    Start  54: entry
+2/9 Test  #54: entry ............................   Passed    0.53 sec
+    Start  78: interpreter
+3/9 Test  #78: interpreter ......................   Passed    0.37 sec
+    Start  79: io_access
+4/9 Test  #79: io_access ........................   Passed    0.05 sec
+    Start  88: meter
+5/9 Test  #88: meter ............................   Passed    0.04 sec
+    Start  89: mode_manager
+6/9 Test  #89: mode_manager .....................   Passed    0.37 sec
+    Start  96: program_manager
+7/9 Test  #96: program_manager ..................   Passed    2.50 sec
+    Start 132: row_manager
+8/9 Test #132: row_manager ......................   Passed    0.40 sec
+    Start 135: scheduler
+9/9 Test #135: scheduler ........................   Passed    0.39 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   5.18 sec

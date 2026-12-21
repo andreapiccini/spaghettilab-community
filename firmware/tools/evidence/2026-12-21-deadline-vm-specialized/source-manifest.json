@@ -1,0 +1,14 @@
+{
+  "base_commit": "1989c5eb7b4d5ad75fc94751b1b5c98066151cc8",
+  "image": {
+    "bytes": 1423472,
+    "sha256": "051ef91f687695d151dd141500dd9f8ae59512b7fb016d28959a935dc4d99203",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Fixed-policy private loop specialization only; public API/budget/IRQ interval/guards unchanged",
+  "sources": {
+    "firmware/app/interpreter/interpreter.c": "db9bd5923a5146cc879a64daf7a1af9da5b91b8d62d39d206194c325b0d906c5"
+  },
+  "reference_evidence": "firmware/tools/evidence/2026-12-21-deadline-r1",
+  "reuse": "Same board/clock/config/packages/diagnostic flags, different boots; no new baseline flash"
+}

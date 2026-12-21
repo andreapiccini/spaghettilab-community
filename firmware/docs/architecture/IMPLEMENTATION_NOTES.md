@@ -445,3 +445,20 @@ tolleranze implicitamente.312Bdati,316BcodiceIRAM,248Bheapnetto;13256Bwatermark
 Runtime nel carico provato.25d53 ripristinata/confermata boot210,60s+funzionali
 passati,USB chiusa. [Architettura](DEADLINE_SCHEDULING.md),
 [prove](../../tools/evidence/2026-12-21-deadline-r1/README.md).
+
+
+## R1 — specializzazione locale e outlier,21dicembre
+
+Nel seguito già autorizzato diR1, specializzati i cicliVM con politica costante
+usando turn_loop.inc invariato, senza nuovi stati/API/guardie/limiti. Banco:
+37050,70iter/s,+9,13%controR1B,−14,63%contro25d53. Candidato051ef91fboot216,
+312Bdati invariati,8284Btesto totale aggiuntivo incl316BIRAM,heap248B.
+9gruppi normaliON+9ASan/UBSanON passati. R1sempre defaultOFF/non qualificata.
+Scadenza assoluta nota:4/1000riprese oltre1ms,max+1411µs; ultima lettura prima
+del syscall in anticipo, ma resta un tratto non osservato. Causa non attribuita.
+25d53 ripristinata/confermata boot217,60s+funzionali,sessione28/USB chiuse.
+[Prove](../../tools/evidence/2026-12-21-deadline-vm-specialized/README.md).
+Nuova propostaDEC-DEADLINE-OUTLIER-TRACE-20261221: nuovi contratti diagnostici
+HAL/Runtime, massimo160Bnuovi entro512Btotali; **da confermare e non implementata**.
+[Piano](PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md). Nessuna nuova tolleranza,
+priorità/task o promozione main/tag autorizzata; criteri originali aperti.

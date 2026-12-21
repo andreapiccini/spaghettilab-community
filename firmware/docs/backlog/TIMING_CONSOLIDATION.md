@@ -11,3 +11,16 @@ Richiesta utente: tenere aperta l’evoluzione futura e concentrarsi ora sul mil
 | TIM-05 | Qualifica dei segnali temporizzati inhardware | Stimoli/misure esterne e driver delle periferiche; nessuna promessa di precisione di un pin dal solo delayVM |
 
 Stato: R1 implementato solo come esperimento defaultOFF, riferimento25d53 ripristinato. Primo screening1ms superato nel casoVM07breve, controesempio presente in altra prova: **non esiste ancora una garanzia generale1ms**. Nessuna approvazione qui a separare task, cambiare priorità/sicurezza, introdurre busywait o abilitareR1 inmain/tag. Nuovi impatti architetturali seguonoAGENTS.md e un piano concreto.
+
+
+## Aggiornamento21dicembre — TIM-01/TIM-02 ancora aperti
+
+Specializzazione localeVM:37050,70iter/s,+9,13%controR1B; perdita rispetto
+riferimento ridotta da21,77%a14,63%. Non adozione automatica oCPU per-core.
+Nuovo caso wait_ms1 fino2517µs; scadenza assoluta relativa nota4/1000riprese
+oltre1ms,max+1411µs. Ultima lettura prima del syscall in anticipo, ma il breve
+tratto d’ingresso resta non osservato: causa ancora da individuare.
+[Prove](../../tools/evidence/2026-12-21-deadline-vm-specialized/README.md).
+TIM-01: [sonda proposta](../architecture/PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md)
+NON approvata/implementata. Riferimento25d53 confermato boot217,60s+funzionali,
+USB chiusa. Nessuno dei256criteri o106ticket originali modificato/chiuso.

@@ -1,0 +1,70 @@
+.topic before 0x0320 value int none monitor 100
+.topic after 0x0321 value int none monitor 100
+.topic sequence 0x0322 value int none monitor 100
+.chapter monitor protothread autostart
+    PUSH_I32 10000000
+    SYSCALL wait_us
+    PUSH_I32 1000
+    STORE_L 0
+    SYSCALL time_now
+    STORE_L 1
+loop:
+    LOAD_L 1
+    PUSH_I32 1000
+    ADD_I
+    STORE_L 1
+    SYSCALL time_now
+    LOAD_L 1
+    SUB_I
+    STORE_L 2
+    LOAD_L 1
+    SYSCALL wait_until
+    SYSCALL time_now
+    LOAD_L 1
+    SUB_I
+    STORE_L 3
+    PUSH_I32 before
+    LOAD_L 2
+    SYSCALL publish
+    PUSH_I32 after
+    LOAD_L 3
+    SYSCALL publish
+    PUSH_I32 sequence
+    LOAD_L 0
+    SYSCALL publish
+    LOAD_L 0
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 0
+    JNZ loop
+    HALT
+.chapter compute protothread autostart
+.topic iterations 0x0202 value int none compute 100
+    PUSH_I32 1
+    STORE_L 0
+    PUSH_I32 1000
+    STORE_L 2
+work:
+    LOAD_L 0
+    PUSH_I32 17
+    MUL_I
+    PUSH_I32 31
+    ADD_I
+    STORE_L 0
+    LOAD_L 1
+    PUSH_I8 1
+    ADD_I
+    STORE_L 1
+    LOAD_L 2
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 2
+    JNZ work
+    PUSH_I32 iterations
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I32 1000
+    STORE_L 2
+    JMP work
