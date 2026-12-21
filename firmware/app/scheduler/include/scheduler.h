@@ -63,3 +63,10 @@ ErrorCode scheduler_deadline_refresh(void);
 /** Runtime safe boundary, at most one64-instruction timed priority turn. */
 ErrorCode scheduler_deadline_checkpoint(void);
 #endif
+
+/** Experimental Runtime-only shared budget: reset once per Runtime pass.
+ * At most seven turns of64 instructions total, one visit per PT/checkpoint;
+ * earlier deadlines first, all admission/lifecycle guards before every turn.
+ * Credits are consumed only when VM actually runs; no wait/poll for new work. */
+#define SCHEDULER_DEADLINE_PASS_CREDITS 7u
+ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits);

@@ -4,7 +4,12 @@ Priorità utente: consolidare il comportamento al millisecondo perV1, conservand
 
 ## Stato operativo
 
-Riferimento25d53 sulla scheda,boot217,60s+funzionali passati. Il codiceR1 è presente ma l’opzioneSBB_EXPERIMENT_DEADLINE_TIMER è defaultOFF; non è qualificato/promosso. CacheSDK di banco possono conservarlaON: per un prodotto ordinario usare una build nuova o configurare esplicitamenteOFF, non affidarsi al default di una cache precedente. Nessun tag/main aggiornato da questa prova.
+Ultima immagine confermatadff642dd,boot224,ultima puliziaStop/Delete/16righe isolate.
+USBpoi non risponde:stato attuale non interrogabile,25d53 NON ripristinata a fine
+sessione. NuovoBurst approvato/b1d98b39 pronto ma NON caricato.
+[Ripresa corrente](../../tools/RESUME_2026-12-20.md). R1/health/row/trace/Burst
+sono tutti defaultOFF,cacheSDK possono conservarliON: non confondere banco e
+prodotto. Nessun main/tag/default modificato.
 
 ## Invarianti da mantenere
 
@@ -34,3 +39,14 @@ precedente anticipata ma prima di alcune istruzioni del syscall. Nessun
 anticipo osservato; causa non attribuita. [Prove](../../tools/evidence/2026-12-21-deadline-vm-specialized/README.md).
 R1 e specializzazione restano sperimentaliOFF. [Sonda successiva](PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md)
 richiede conferma prima di implementare i nuovi contratti diagnostici.
+
+
+## Checkpoint successivo: più attese ancora aperte
+
+[Snapshotrighe](../../tools/evidence/2026-12-21-row-admission/README.md):singolo
+1ms1000+1000passati,max981/859µs;VM07originale600passati,max968µs. Ma trewait_ms
+1/10/100+calcolo falliscono,max1652/1574/1025µs. Nel casoC correlatoReady+426µs,
+VM+1672µs:1246µs dopoReady. Nessuna garanzia generale1ms o precisioneGPIO.
+[Contratti di ammissione/Burst](EXPERIMENTAL_ADMISSION_AND_BURST.md).
+Burst approvato7crediti/448istruzioni massime,generic quantum64prima,16/8solo
+se necessario; attualmente soltanto preflightsoftware/SDK,NON provaMCU.

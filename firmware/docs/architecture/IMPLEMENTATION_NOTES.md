@@ -462,3 +462,24 @@ Nuova propostaDEC-DEADLINE-OUTLIER-TRACE-20261221: nuovi contratti diagnostici
 HAL/Runtime, massimo160Bnuovi entro512Btotali; **da confermare e non implementata**.
 [Piano](PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md). Nessuna nuova tolleranza,
 priorità/task o promozione main/tag autorizzata; criteri originali aperti.
+
+
+## Scadenze concorrenti — approvazioni21dicembre e stato reale
+
+DEC-DEADLINE-OUTLIER-TRACE fase1/2 approvata ed eseguita: localizzati intervalli
+attorno ai lock, senza attribuzione esclusiva a contesa. Healthstopatomic
+approvata/provata ma non risolve,nessuna adozione. Rowadmissionsnapshot
+approvata/provata:publisher a ogni unlockRuntime/Comm,query soloScheduler,
+nessun bypassD85. Singolo1ms e600VM07 passano,tre attese concorrenti no.
+[Rapporto](../../tools/evidence/2026-12-21-row-admission/README.md).
+DEC-DEADLINE-BURST-BUDGET esplicitamente approvata:7crediti per passaggio,
+stessi448istruzioni prioritarie,64prima e16/8solo se necessario;Stop/lifecycle
+anche senza crediti,32contesti,nessun nuovo task/coda. Implementata/defaultOFF,
+solo preflightb1d98b39passato. Primo controllo stackper-frame incompleto,
+catena+80B oltre64;invalidato e helperinlineporta catena+16B. Nessun limite
+allargato. Prima immagine22fa34fc NON inviata:HelloUSBfallisceprima diBegin.
+Nuovo candidato NON caricato,nessuna misuraCPU/heap/stackMCU trasferibile.
+Ultima confermatadff642ddboot224;USBnoninterrogabile,sessione29chiusa,25d53NON
+ripristinata a fine sessione. Attendere ricollegamento5s richiesto,poi riprendere
+piano già approvato. [Preflight](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md).
+Nessun default/main/tag/criterio originale modificato o garanzia generale1ms.

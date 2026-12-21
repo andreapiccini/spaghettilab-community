@@ -1,6 +1,6 @@
-# DEC-DEADLINE-BURST-BUDGET-20261221 — piano da confermare
+# DEC-DEADLINE-BURST-BUDGET-20261221 — approvato, preflight in corso
 
-**Approvato il21dicembre2026:** risposta esplicita «Approvo il piano per le scadenze concorrenti». Implementare prima64istruzioni,16/8solo se necessario, variante defaultOFF. Nuovo comportamento dello schedulingR1: serve conferma specifica ai sensiAGENTS.md. Le precedenti approvazioni delle sonde/health/righe non autorizzano questa politica. Sorgenti e prove del percorso precedente restano conservati.
+**Approvato il21dicembre2026:** risposta esplicita «Approvo il piano per le scadenze concorrenti». Implementare prima64istruzioni,16/8solo se necessario, variante defaultOFF. Nuovo comportamento dello schedulingR1: conferma specifica ottenuta ai sensiAGENTS.md. Le precedenti approvazioni delle sonde/health/righe non autorizzano questa politica. Sorgenti e prove del percorso precedente restano conservati.
 
 ## Problema misurato e requisito
 
@@ -37,3 +37,10 @@ Concentrare i crediti anticipa lavoro prima della manutenzione: massimo448istruz
 SDK/config/protezioni/frame/IRAM/checksum/budget prima dell’OTA. SchedaB solaUSB come riferimento, una variante alla volta, un solo flash e60s di screening pervariante con stessa diagnostica/carico e warmup dichiarato; riferimento dff642dd riusato con boot diverso. Caso concorrente e caso singolo, recordgrezzi/campioni validi, non scartare fallimenti. Con beneficio reale,VM07originale600eventi/60s e prove1/10/100ms/multiscadenza/lifecycle; snapshotGDB solo dopoStopDelete/fuori finestre. Separare costo fisso/dinamico della sonda e lavoro utile; non chiamarloCPUpercore. Solo variante con beneficio verificato e nessuna regressione funzionale può proseguire versoadozione, nessun default/main/tag implicito.
 
 Ripristino finale25d53 esatto/SDKconferma/60s+comandi/programma10s/StopDelete,16righe isolate,livelliINFO/USBchiusa. Conservare casi falliti e hash; nessun erase/eFuse/dumpRAMNVS pubblicato. I256criteri/106ticket originali e i collaudi delle periferiche rimangono separati.
+
+
+Checkpoint: codiceimplementato64/defaultOFF,6nuovicasischeduler32contesti.
+Prima catena stack+80B oltre64,incompletezza del controllo per-frame invalidata;
+helperinlinefa+16Bdi catena con limiti invariati. Nuovo candidatob1d98b39 pronto,
+NON caricato:USBHello fallisceprima diFirmwareBegin. [Preflight/stato](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md).
+Attendere ricollegamento richiesto,poi proseguire senza ripetere l’approvazione.

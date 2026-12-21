@@ -24,3 +24,18 @@ tratto d’ingresso resta non osservato: causa ancora da individuare.
 TIM-01: [sonda proposta](../architecture/PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md)
 NON approvata/implementata. Riferimento25d53 confermato boot217,60s+funzionali,
 USB chiusa. Nessuno dei256criteri o106ticket originali modificato/chiuso.
+
+
+## Aggiornamento21dicembre — singolo passa,concorrenza aperta
+
+TIM-01:snapshotrighe migliora il caso singolo,ma tre attese1/10/100ms+calcolo
+restano fallite. La sonda localizza1246µs fraReady eVM,non un guastoIRQ.
+TIM-02:+2,85%lavoroutileOFF su dff642dd controe8294575 nello stesso programma;
+nonCPU percore,non sommare programmi diversi o accettare tacitamente costoR1.
+TIM-03:VM07originale600/600entro±1ms,max968µs,ma **nessuna chiusura generale**
+con multiscadenza fallita (29/1000,26/200,1/50oltre1ms).
+[Prove](../../tools/evidence/2026-12-21-row-admission/README.md).
+Burst7crediti già approvato,corretto b1d98b39 pronto/NONcaricato,USBdarecuperare;
+16/8solo se64non migliora.25d53NONripristinata a fine sessione,porta chiusa.
+[Ripresa](../../tools/RESUME_2026-12-20.md),[preflight](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md).
+Tutti defaultOFF,nessuna adozione/main/tag o modifica ai256criteri/106ticket.

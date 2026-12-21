@@ -1,0 +1,353 @@
+; Bounded concurrent deadline fixture,32contexts, no physical timing proof.
+.chapter p0 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_0:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_0
+.chapter p1 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_1:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_1
+.chapter p2 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_2:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_2
+.chapter p3 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_3:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_3
+.chapter p4 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_4:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_4
+.chapter p5 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_5:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_5
+.chapter p6 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_6:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_6
+.chapter p7 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_7:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_7
+.chapter p8 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_8:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_8
+.chapter p9 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_9:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_9
+.chapter p10 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_10:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_10
+.chapter p11 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_11:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_11
+.chapter p12 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_12:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_12
+.chapter p13 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_13:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_13
+.chapter p14 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_14:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_14
+.chapter p15 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_15:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_15
+.chapter p16 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_16:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_16
+.chapter p17 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_17:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_17
+.chapter p18 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_18:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_18
+.chapter p19 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_19:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_19
+.chapter p20 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_20:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_20
+.chapter p21 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_21:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_21
+.chapter p22 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_22:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_22
+.chapter p23 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_23:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_23
+.chapter p24 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_24:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_24
+.chapter p25 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_25:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_25
+.chapter p26 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_26:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_26
+.chapter p27 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_27:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_27
+.chapter p28 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_28:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_28
+.chapter p29 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_29:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_29
+.chapter p30 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_30:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_30
+.chapter p31 protothread autostart
+    PUSH_I8 0
+    SYSCALL wait_us
+again_31:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 0
+    SYSCALL wait_us
+    JMP again_31

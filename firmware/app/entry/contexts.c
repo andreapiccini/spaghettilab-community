@@ -298,19 +298,32 @@ static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
 }
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
+#define runtime_deadline_checkpoint() deadline_checkpoint(&deadline_credits)
+static void deadline_checkpoint(uint8_t *credits)
+#else
+#define runtime_deadline_checkpoint() deadline_checkpoint()
 static void deadline_checkpoint(void)
+#endif
 {
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(13);
 #endif
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire))return;
+#if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
+    ErrorCode err=scheduler_deadline_checkpoint_budget(credits);
+#else
     ErrorCode err=scheduler_deadline_checkpoint();
+#endif
     if(err!=ERR_OK){diagnostics_log(LOG_ERROR,LOG_SOURCE_SCHEDULER,err,0,0);(void)shutdown_begin();(void)scheduler_stop_all();}
 }
 #endif
 static void round_runtime(void)
 {
     HalCompletion item;
+#if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
+    uint8_t deadline_credits=SCHEDULER_DEADLINE_PASS_CREDITS;
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_poll();hal_deadline_trace_phase(12);
 #endif
@@ -369,7 +382,7 @@ static void round_runtime(void)
     }
     if(!stopping)(void)internal_bus_dispatch_irq();
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(2,&runtime_at);
@@ -403,7 +416,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(6,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(6);
@@ -413,7 +426,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(7,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(7);
@@ -423,7 +436,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(8,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(8);
@@ -433,7 +446,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(9,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(9);
@@ -443,7 +456,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(10,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(10);
@@ -453,7 +466,7 @@ static void round_runtime(void)
     if(runtime_sample)runtime_timing_mark(11,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    deadline_checkpoint();
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(11);

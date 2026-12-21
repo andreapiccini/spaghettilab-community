@@ -23,6 +23,20 @@ option(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT "Read row isolation admission witho
 # Only row_manager and scheduler need this private define; keep SDK units
 # unchanged and reuse their objects between qualified bench variants.
 
+# DEC-DEADLINE-BURST-BUDGET-20261221: reuse seven priority turns per Runtime pass.
+option(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET "Share a bounded priority credit budget across deadline checkpoints" OFF)
+set(SBB_DEADLINE_URGENT_INSTRUCTIONS "64" CACHE STRING "Experimental urgent quantum:64,16 or8 instructions")
+set_property(CACHE SBB_DEADLINE_URGENT_INSTRUCTIONS PROPERTY STRINGS 64 16 8)
+if(NOT SBB_DEADLINE_URGENT_INSTRUCTIONS MATCHES "^(64|16|8)$")
+  message(FATAL_ERROR "Urgent quantum must be64,16or8")
+endif()
+if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET AND NOT SBB_EXPERIMENT_DEADLINE_TIMER)
+  message(FATAL_ERROR "Deadline burst requires deadline timerR1")
+endif()
+if(NOT SBB_EXPERIMENT_DEADLINE_BURST_BUDGET AND NOT SBB_DEADLINE_URGENT_INSTRUCTIONS STREQUAL "64")
+  message(FATAL_ERROR "Nonstandard urgent quantum requires the burst experiment")
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)

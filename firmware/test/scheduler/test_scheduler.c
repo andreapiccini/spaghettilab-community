@@ -13,6 +13,7 @@
 #include "scheduler_cases_sbp.h"
 #include "services_sbp.h"
 #include "vm_acceptance_sbp.h"
+#include "deadline_burst_sbp.h"
 
 static ErrorCode reply_status;
 static uint32_t reply_token;
@@ -353,9 +354,78 @@ static void test_diagnostic_wait_cannot_survive_stop_program_change_or_unload(vo
     TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.current.flags);TEST_ASSERT_EQUAL(3,sbb_deadline_resume_trace.canceled);
 }
 #endif
+
+#if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
+static unsigned burst_sum(void)
+{unsigned sum=0;for(uint8_t pt=0;pt<32;++pt)sum+=context(pt)->locals[0];return sum;}
+static void burst_fixture(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_burst_sbp,sizeof deadline_burst_sbp));
+    uint8_t count;interpreter_count(&count);TEST_ASSERT_EQUAL(32,count);
+    for(uint8_t pt=0;pt<32;++pt){TurnResult turn;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&turn));TEST_ASSERT_EQUAL(TURN_WAITING,turn);context(pt)->wake_us=hal_time_us()+100;}
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+}
+static void test_burst_never_waits_early_or_runs_without_credit(void)
+{
+    burst_fixture();uint8_t credits=7;uint64_t before=hal_time_us();TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));
+    TEST_ASSERT_EQUAL(before,hal_time_us());TEST_ASSERT_EQUAL(7,credits);TEST_ASSERT_EQUAL(0,burst_sum());
+    sim_advance_us(100);credits=8;TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,scheduler_deadline_checkpoint_budget(NULL));
+    credits=0;TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(0,burst_sum());
+}
+static void test_burst_shares_credit_and_prioritizes_oldest_absolute_deadline(void)
+{
+    burst_fixture();for(uint8_t pt=2;pt<32;++pt)context(pt)->wake_us=hal_time_us()+2000;context(1)->wake_us=hal_time_us()+50;
+    scheduler_deadline_refresh();sim_advance_us(100);uint8_t credits=1;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(0,credits);TEST_ASSERT_EQUAL(1,context(1)->locals[0]);TEST_ASSERT_EQUAL(0,context(0)->locals[0]);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(1,burst_sum());
+    credits=1;TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(1,context(0)->locals[0]);TEST_ASSERT_EQUAL(2,burst_sum());
+}
+static void test_burst_visits_each_context_once_and_does_not_starve_32_waiters(void)
+{
+    burst_fixture();sim_advance_us(100);uint8_t credits=7;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(0,credits);TEST_ASSERT_EQUAL(7,burst_sum());
+    for(uint8_t pt=0;pt<32;++pt){TEST_ASSERT_LESS_OR_EQUAL(1,context(pt)->locals[0]);TEST_ASSERT_LESS_OR_EQUAL(SBB_DEADLINE_URGENT_INSTRUCTIONS,context(pt)->instr_count);}
+    for(unsigned pass=0;pass<4;++pass){credits=7;TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));}
+    for(uint8_t pt=0;pt<32;++pt)TEST_ASSERT_GREATER_OR_EQUAL(1,context(pt)->locals[0]);
+    TEST_ASSERT_LESS_OR_EQUAL(35,burst_sum());
+}
+static void test_burst_zero_credit_still_processes_stop_and_retires_waiters(void)
+{
+    burst_fixture();sim_advance_us(100);RuntimeCommand stop={.kind=CMD_STOP};scheduler_post_command(&stop);uint8_t credits=0;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(0,burst_sum());TEST_ASSERT_FALSE(hal_deadline_active());
+    for(uint8_t pt=0;pt<32;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
+}
+static void test_burst_pause_configuration_and_debug_guards_remain_effective(void)
+{
+    burst_fixture();sim_advance_us(100);RuntimeCommand pause={.kind=CMD_PAUSE_ALL};scheduler_post_command(&pause);uint8_t credits=7;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(7,credits);TEST_ASSERT_EQUAL(0,burst_sum());
+    RuntimeCommand resume={.kind=CMD_RESUME_ALL};scheduler_post_command(&resume);context(0)->debug_flags|=1;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(0,context(0)->locals[0]);TEST_ASSERT_EQUAL(7,burst_sum());
+    scheduler_configuration_hold(1);credits=7;TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(7,burst_sum());TEST_ASSERT_EQUAL(7,credits);
+}
+static uint8_t retire_after_first_burst_turn(void)
+{
+    if(burst_sum()){scheduler_program_changed();return 0;}
+    return 1;
+}
+static void test_burst_epoch_change_between_turns_never_runs_retired_contexts(void)
+{
+    burst_fixture();sim_advance_us(100);scheduler_set_run_guard(retire_after_first_burst_turn);uint8_t credits=7;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint_budget(&credits));TEST_ASSERT_EQUAL(1,burst_sum());TEST_ASSERT_EQUAL(6,credits);
+    TEST_ASSERT_FALSE(scheduler_execution_enabled());TEST_ASSERT_FALSE(hal_deadline_active());
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
+    RUN_TEST(test_burst_never_waits_early_or_runs_without_credit);
+    RUN_TEST(test_burst_shares_credit_and_prioritizes_oldest_absolute_deadline);
+    RUN_TEST(test_burst_visits_each_context_once_and_does_not_starve_32_waiters);
+    RUN_TEST(test_burst_zero_credit_still_processes_stop_and_retires_waiters);
+    RUN_TEST(test_burst_pause_configuration_and_debug_guards_remain_effective);
+    RUN_TEST(test_burst_epoch_change_between_turns_never_runs_retired_contexts);
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     RUN_TEST(test_diagnostic_wait_cannot_survive_stop_program_change_or_unload);
 #endif

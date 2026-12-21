@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "scope": "Approved health stop atomic plus deadline trace/R1; other diagnostic flags OFF, no old masks or timed-R2; latency test follows boot confirmation",
+  "image_sha256": "22fa34fcb619e66da59907eede5b16a610319e269a06e6a3dab26da658264be3",
+  "image_bytes": 1426272,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": null,
+  "boot_count_before_upload": null,
+  "firmware_begin_seconds": null,
+  "last_chunk_sent": null,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')"
+}

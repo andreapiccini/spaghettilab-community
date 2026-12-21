@@ -1,12 +1,14 @@
 # Architettura corrente del firmware
 
-**Ultimo stato21dicembre:** [R1](DEADLINE_SCHEDULING.md) defaultOFF;
-specializzazioneVM+9,13% lavoro utile rispettoR1B, ancora−14,63%contro25d53.
-Outlier1ms restano:4/1000riprese oltre1ms nel caso a scadenza nota.
-[Risultati](../../tools/evidence/2026-12-21-deadline-vm-specialized/README.md).
-25d53 ripristinata/confermata boot217,60s+funzionali passati,USB chiusa.
-[Sonda diagnostica proposta](PROPOSED_DEADLINE_OUTLIER_TRACE_2026-12-21.md)
-da confermare, non implementata. I checkpoint sotto sono cronologia.
+**Ultimo stato21dicembre:** [ripresa corrente](../../tools/RESUME_2026-12-20.md)
+prevale sui checkpoint sotto. Snapshotrighe passa singolo1ms eVM07originale600,
+ma tre attese concorrenti restano fallite. [Prove](../../tools/evidence/2026-12-21-row-admission/README.md).
+[Burst approvato](PROPOSED_DEADLINE_BURST_BUDGET_2026-12-21.md),candidato corretto
+b1d98b39 pronto ma NON caricato;USBda recuperare. Ultima immagine confermatadff642dd,
+boot224;25d53 NON ripristinata a fine sessione. Porta chiusa.
+[Contratti sperimentali](EXPERIMENTAL_ADMISSION_AND_BURST.md),
+[preflight](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md).
+Tutti flag defaultOFF,nessun main/tag o garanzia generale1ms.
 
 **Stato corrente21dicembre2026:** misura post-scheduler conclusa e riferimento
 25d53 ripristinato/confermato,boot205; nessuna modifica funzionale adottata

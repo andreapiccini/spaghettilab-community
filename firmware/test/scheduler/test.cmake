@@ -2,3 +2,9 @@
 sbb_test_program(scheduler test/programs/scheduler_cases.sbs)
 sbb_test_program(scheduler test/programs/services.sbs)
 sbb_test_program(scheduler test/programs/vm_acceptance.sbs)
+
+sbb_test_program(scheduler test/programs/deadline_burst.sbs)
+if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
+  target_compile_definitions(test_scheduler PRIVATE SBB_EXPERIMENT_DEADLINE_BURST_BUDGET=1
+      SBB_DEADLINE_URGENT_INSTRUCTIONS=${SBB_DEADLINE_URGENT_INSTRUCTIONS})
+endif()

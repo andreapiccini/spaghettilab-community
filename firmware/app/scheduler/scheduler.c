@@ -423,8 +423,11 @@ ErrorCode scheduler_deadline_refresh(void)
     if(err!=ERR_OK)deadline_failed=1;
     return err;
 }
-ErrorCode scheduler_deadline_checkpoint(void)
+/* Keep the bounded burst in one stack frame. The approved margin applies to
+ * the whole added call chain, not just each function frame independently. */
+static inline __attribute__((always_inline)) ErrorCode deadline_checkpoint_one(uint32_t served,uint8_t *selected,uint16_t quantum)
 {
+    *selected=UINT8_MAX;
     if(!deadline_ready)return ERR_OK;
     if(!deadline_failed&&!hal_deadline_pending()&&!urgent_mask&&!atomic_load_explicit(&deadline_commands_pending,memory_order_acquire))return ERR_OK;
     drain_commands();
@@ -434,13 +437,14 @@ ErrorCode scheduler_deadline_checkpoint(void)
     uint8_t count;interpreter_count(&count);uint8_t chosen=UINT8_MAX;
     for(uint8_t i=0;i<count;++i) {
         uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
-        if(!(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||ctx->debug_flags&1u)continue;
+        if((served&(UINT32_C(1)<<pt))||!(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||ctx->debug_flags&1u)continue;
         if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
     }
     if(chosen!=UINT8_MAX) {
+        *selected=chosen;
         urgent_mask&=~(UINT32_C(1)<<chosen);urgent_cursor=(uint8_t)((chosen+1u)%count);
         TurnResult result;uint64_t start=hal_time_us();
-        (void)interpreter_run_deadline_turn(chosen,&result,64,0);ran=1;
+        (void)interpreter_run_deadline_turn(chosen,&result,quantum,0);ran=1;
         ProtothreadContext *ctx;interpreter_context(chosen,&ctx);uint64_t elapsed=hal_time_us()-start;
         if(elapsed>ctx->turn_us_max)ctx->turn_us_max=elapsed>UINT32_MAX?UINT32_MAX:(uint32_t)elapsed;
         if(elapsed>D12_SLOW_ROUND_US)diagnostics_log(LOG_WARNING,LOG_SOURCE_SCHEDULER,0xF004,chosen,(int32_t)elapsed);
@@ -448,4 +452,35 @@ ErrorCode scheduler_deadline_checkpoint(void)
     }
     return scheduler_deadline_refresh();
 }
+ErrorCode scheduler_deadline_checkpoint(void)
+{
+    uint8_t selected;return deadline_checkpoint_one(0,&selected,64);
+}
+ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits)
+{
+    if(!credits||*credits>SCHEDULER_DEADLINE_PASS_CREDITS)return SYS_INVALID_VALUE;
+    if(!*credits){
+        if(!deadline_ready)return ERR_OK;
+        if(atomic_load_explicit(&deadline_commands_pending,memory_order_acquire))drain_commands();
+        return scheduler_deadline_refresh(); /* Lifecycle still progresses without VM credit. */
+    }
+    uint32_t served=0,epoch=program_epoch;
+    while(*credits){
+        uint8_t selected;
+#if defined(SBB_DEADLINE_URGENT_INSTRUCTIONS)
+        const uint16_t quantum=SBB_DEADLINE_URGENT_INSTRUCTIONS;
+#else
+        const uint16_t quantum=64;
+#endif
+        ErrorCode err=deadline_checkpoint_one(served,&selected,quantum);
+        if(selected!=UINT8_MAX){--*credits;served|=UINT32_C(1)<<selected;}
+        if(err!=ERR_OK)return err;
+        if(selected==UINT8_MAX||epoch!=program_epoch)break;
+    }
+    return ERR_OK;
+}
+#endif
+
+#if !defined(SBB_EXPERIMENT_DEADLINE_TIMER) || !SBB_EXPERIMENT_DEADLINE_TIMER
+ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits){(void)credits;return HAL_NOT_SUPPORTED;}
 #endif

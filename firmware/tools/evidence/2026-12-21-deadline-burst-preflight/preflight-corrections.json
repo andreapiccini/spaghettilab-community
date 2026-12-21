@@ -1,0 +1,15 @@
+{
+  "initial_image": "22fa34fc",
+  "initial_stack_chain_delta_bytes": 80,
+  "approved_max_delta_bytes": 64,
+  "initial_per_frame_audit_invalidated": true,
+  "reason": "The initial check covered frames separately and missed nested Budget64+one64 versus old checkpoint48. USB Hello also failed before any FirmwareBegin; no first image uploaded.",
+  "correction": "Inline the private helper so the full budget path has one frame. Final Budget64 minus old checkpoint48, Runtime frame unchanged, gives16B extra. Same limits and SDK protections, no resource budget widened.",
+  "final_image": {
+    "bytes": 1426240,
+    "sha256": "b1d98b3906ad0f173ba78d751478765b0d8742265d2d62746d702ba9df0c3554",
+    "flow_version": "1.0.0"
+  },
+  "final_stack_chain_delta_bytes": 16,
+  "final_image_uploaded": false
+}

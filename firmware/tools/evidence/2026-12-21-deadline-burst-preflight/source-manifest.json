@@ -1,0 +1,21 @@
+{
+  "base_commit": "f66139bf86fa7b0235e666a169943b96cf1cf0b7",
+  "image": {
+    "bytes": 1426240,
+    "sha256": "b1d98b3906ad0f173ba78d751478765b0d8742265d2d62746d702ba9df0c3554",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Approved burst64, seven shared credits; helper inlined to respect complete Runtime stack-chain budget; NOT FLASHED",
+  "urgent_instructions": 64,
+  "sources": {
+    "firmware/CMakeLists.txt": "d940895d95f818c9708ef4cd8e1228d631381afd66d9e2d10b061456edc7c682",
+    "firmware/app/entry/CMakeLists.txt": "98558f21e0317028248519f0ae186a216e6307e4447e9be7fdd5f3935bb4e5a2",
+    "firmware/app/entry/contexts.c": "084e79a8c531fbd376393dc9e25943dc0599be6039ac3836b5a341604ef65edc",
+    "firmware/app/scheduler/CMakeLists.txt": "69e44733bdd6e4ab69bc6fb25ff98a7f3965621e2d3ea947e743ed277685eacb",
+    "firmware/app/scheduler/include/scheduler.h": "5440ecae8c57789f62a27591cdbe9c0d05cb34699d442006e89b01eb9bce247d",
+    "firmware/app/scheduler/scheduler.c": "81de985f5540edd8c64d9c2e504e9f9b0955f512d13d3b1b4a82b44044697c3e",
+    "firmware/test/scheduler/test.cmake": "045c1c759af9d6d82c55be41deca74f605f71359bf35de62f0f368d98ac502cd",
+    "firmware/test/scheduler/test_scheduler.c": "3881f1d007ad137529985856a30de75d9a2f5273311a51c25606299c78f58b0e",
+    "firmware/test/programs/deadline_burst.sbs": "c269af44f5f848aff01b4df7e42bb1a1c82d2e3d8e0af8511320a778b3288080"
+  }
+}

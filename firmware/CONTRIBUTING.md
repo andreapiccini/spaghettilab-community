@@ -109,6 +109,18 @@ test usa `cmake --build build/twin`.
 - Radio spenta all'avvio, priorità USB, autenticazione prima di dispatch/dedup/
   keepalive. Nessuna chiave in chiaro di ripiego o programmazione eFuse automatica.
 
+### Esperimenti temporali e riepiloghi di ammissione
+
+Leggere [contratti e stato](docs/architecture/EXPERIMENTAL_ADMISSION_AND_BURST.md)
+prima di modificareScheduler/RowManager/health. I flag sono defaultOFF e le
+cache di banco possono conservarliON. Non promuovere con dati concorrenti
+falliti o solo testsoftware. Il publisherrow_unlock è parte del contratto
+sperimentale: nuovi percorsi sotto rm.lock devono aggiornare lo stesso risultato
+prima del rilascio,compresoComm; nessuna lettura diretta non sincronizzata dei
+campi o cache periodica. Non trasferire al candidato non caricato le misure
+MCU di un’immagine precedente. Il budget dello stack riguarda anche la catena
+di chiamate: verificare i frame singoli non basta.
+
 ## Ambiente riproducibile e comandi di base
 
 Da radice, con Python 3.11+, CMake compatibile con preset v3 e Ninja:
