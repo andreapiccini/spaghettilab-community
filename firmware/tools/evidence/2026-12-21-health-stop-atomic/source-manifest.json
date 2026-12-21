@@ -1,0 +1,18 @@
+{
+  "base_commit": "2e5a9d2c6172ebdf840beb6c0a8ec9728cf75aa5",
+  "image": {
+    "bytes": 1424032,
+    "sha256": "5bff3c79b5fc6ed484b0ece79e503f91001e13dabc7b6c38fd3859a2f9f8dfc4",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Approved DEC-HEALTH-STOP-ATOMIC-20261221, same deadline trace/R1 and program as525040ec; other guards unchanged",
+  "sources": {
+    "firmware/CMakeLists.txt": "691d4fe54ba6f3adf57f6fb09ee145afa3a19307d8d9f804e08fa6bcf6eea737",
+    "firmware/middleware/health_supervisor/health_supervisor.c": "7773b918b7fcb86244441d0c4ac5a2d37c77febea502aeea692dd0b0391704ed",
+    "firmware/middleware/health_supervisor/include/health_supervisor.h": "96650c4f8ba0af104ea03eaf5a9c56dee12a38b90359c6cc18605e7ca6c560bf",
+    "firmware/test/health_supervisor/test_health_supervisor.c": "3ee318056706d8f582092b7577373b35463fcdd1c023fbc6b4aca4615a4159f3"
+  },
+  "regression_sources": {
+    "firmware/test/mode_manager/test_mode_manager.c": "16f9b93cff4e83b97dae056c6f9572ce5f32e8fa2953a2041d06dc9dbb24cc3b"
+  }
+}

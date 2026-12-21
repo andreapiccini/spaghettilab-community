@@ -27,7 +27,9 @@ ErrorCode health_supervisor_clear_reset(void);
 /** Comm factory reset; serialized with a fault capsule, refused after trip. */
 ErrorCode health_supervisor_clear_retained(void);
 
-/** Concurrent admission guard; stays true until reset once a fault is latched. */
+/** Concurrent admission guard; stays true until reset once a fault is latched.
+ * The experimental atomic variant reads the same authoritative sticky state;
+ * this boolean does not grant access to the separately locked fault capsule. */
 uint8_t health_supervisor_is_stopping(void);
 
 /** FW-02: the System watchdog has actually been armed, without a latched fault. */

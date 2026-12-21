@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "scope": "Halted Runtime stack watermark snapshot AFTER completed timing/throughput and cleanup; read-only,no breakpoints or firmware calls; not timing qualification",
+  "image_sha256": "5bff3c79b5fc6ed484b0ece79e503f91001e13dabc7b6c38fd3859a2f9f8dfc4",
+  "elf_sha256": "6ced8a16e210787ae0a3d12226ffc92361723ac74ca44417746487bcd3440bd7",
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "stack_bytes": 16377,
+  "free_watermark_bytes": 13256,
+  "halted_seconds": 0.177247624960728,
+  "cores_resumed": true,
+  "lock_trace": {
+    "count": 47393,
+    "invalid": 0,
+    "max_us": 830,
+    "begin_us": 65582363,
+    "end_us": 65583193,
+    "lock": 1070511728,
+    "caller_pc": 1107460883,
+    "irq_before": 65581115,
+    "irq_after": 65581115,
+    "deadline_us": 65581114,
+    "first_us": 65222706,
+    "last_us": 67083097,
+    "applied_request": 9,
+    "enabled": 1
+  }
+}

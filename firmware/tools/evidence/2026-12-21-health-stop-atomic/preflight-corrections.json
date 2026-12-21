@@ -1,0 +1,6 @@
+{
+  "scope": "Before flash only; no SDK flags/protection changed",
+  "initial_assertion": "ATOMIC_INT_LOCK_FREE==2 incorrectly required all atomic operations (including RMW) to be always hardware lock-free. Protected SDK keeps -mdisable-hardware-atomics. Actual32bit load/store inline code verified in object and linked bytes; no helper calls, ABI assertions retained.",
+  "audit_artifact": "Dump-only objcopy invocation rewrote local audit ELF/object copies during analysis. Original source was rebuilt, SDK snapshots refreshed and original image SHA5bff3c79 reproduced; final audit uses explicit scratch outputs. No board image changed during this audit correction.",
+  "linked_disassembly": "ELF property mapping displayed data instead of mnemonics. Actual object decoded; linked function bytes matched with only two validated literal relocations, internal branch unchanged."
+}

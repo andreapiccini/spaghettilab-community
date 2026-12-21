@@ -86,9 +86,31 @@ static void test_startup_failure_inhibits_outputs_without_cleanup_binding(void)
     HealthResetCause cause;TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_peek_reset(&cause));
     TEST_ASSERT_FALSE(cause.isolated);TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED,cause.cleanup_error);
 }
+
+static ErrorCode begin_checks_admission(void)
+{
+    ++begins;
+    TEST_ASSERT_TRUE(health_supervisor_is_stopping());
+    TEST_ASSERT_FALSE(health_supervisor_started());
+    return ERR_OK;
+}
+static void test_admission_guard_is_sticky_and_visible_before_cleanup(void)
+{
+    TEST_ASSERT_FALSE(health_supervisor_is_stopping());TEST_ASSERT_FALSE(health_supervisor_started());
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_set_cleanup(begin_checks_admission,poll));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(PART_RUNTIME,1));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_round());TEST_ASSERT_TRUE(health_supervisor_started());
+    sim_advance_us(1001);TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());
+    TEST_ASSERT_TRUE(health_supervisor_is_stopping());TEST_ASSERT_EQUAL(1,begins);
+    health_supervisor_heartbeat(PART_RUNTIME);TEST_ASSERT_TRUE(health_supervisor_is_stopping());
+    cleanup=ERR_OK;TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_round());
+    TEST_ASSERT_TRUE(health_supervisor_is_stopping());TEST_ASSERT_FALSE(health_supervisor_started());
+    TEST_ASSERT_TRUE(sim_restart_requested());
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_startup_failure_inhibits_outputs_without_cleanup_binding);RUN_TEST(test_registration_and_exact_timeout_boundary);RUN_TEST(test_one_hour_alive_has_no_restart_or_hardware_expiry);
+    UNITY_BEGIN();
+    RUN_TEST(test_admission_guard_is_sticky_and_visible_before_cleanup);RUN_TEST(test_startup_failure_inhibits_outputs_without_cleanup_binding);RUN_TEST(test_registration_and_exact_timeout_boundary);RUN_TEST(test_one_hour_alive_has_no_restart_or_hardware_expiry);
     RUN_TEST(test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip);RUN_TEST(test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause);
     RUN_TEST(test_cleanup_failure_is_recorded_and_restart_is_not_delayed);RUN_TEST(test_stalled_system_hardware_watchdog_and_long_uptime);
     RUN_TEST(test_capsule_crc_and_startup_clear_are_independent_of_future_blackbox);return UNITY_END();

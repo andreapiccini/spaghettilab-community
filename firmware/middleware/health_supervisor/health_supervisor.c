@@ -15,11 +15,23 @@
 #include "error_codes.h"
 #define RESET_MAGIC 0x31525348u /* HSR1 */
 #define CLEANUP_US 500000u
+#if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
+/* SDK disables hardware RMW atomics, so ATOMIC_INT_LOCK_FREE is only1.
+ * This state uses loads/stores only. Audit the target object/ELF to require
+ * direct aligned32bit accesses and no atomic helper calls; retain SDK flags. */
+_Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&_Alignof(atomic_uint)>=4,
+               "Stop state requires an aligned32bit atomic word");
+#endif
 static struct {
     HalLock *lock;
     struct {uint8_t registered;uint64_t last,max;} parts[PART_COUNT];
     HealthCleanup begin,poll;
-    uint8_t armed,state;
+    uint8_t armed;
+#if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
+    atomic_uint state; /* Authoritative sticky state, not a cached copy. */
+#else
+    uint8_t state;
+#endif
     uint64_t deadline;
     HealthResetCause fault;
 } health;
@@ -66,7 +78,12 @@ ErrorCode health_supervisor_clear_retained(void)
 }
 ErrorCode health_supervisor_init(void)
 {
-    memset(&health,0,sizeof health);ErrorCode err=hal_lock_create(&health.lock);
+    /* Startup only: no concurrent readers/writers exist during reinit. */
+    memset(&health,0,sizeof health);
+#if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
+    atomic_init(&health.state,0);
+#endif
+    ErrorCode err=hal_lock_create(&health.lock);
     if(err==ERR_OK)err=health_resources_init();
     return err;
 }
@@ -153,7 +170,13 @@ ErrorCode health_supervisor_force_restart(ErrorCode cause,PartId part)
 uint8_t health_supervisor_is_stopping(void)
 {
     if(!health.lock)return 0;
+#if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
+    /* Other health data still require health.lock. State publication is sticky
+     * and fail-closed; observing stop does not expose a partially built fault. */
+    return atomic_load_explicit(&health.state,memory_order_acquire)!=0;
+#else
     hal_lock(health.lock);uint8_t stopping=health.state!=0;hal_unlock(health.lock);return stopping;
+#endif
 }
 
 uint8_t health_supervisor_started(void)

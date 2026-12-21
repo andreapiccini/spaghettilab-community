@@ -15,6 +15,7 @@
 #include "sim_control.h"
 #include "hal_radio.h"
 #include "error_codes.h"
+#include "health_supervisor.h"
 static ProgramExecution execution;
 static ProgramStartGuard guard;
 static uint8_t (*run_guard)(void);
@@ -182,9 +183,29 @@ static void test_recovery_allows_radio_status_stop_revoke_but_no_enable_or_pair(
         uint8_t on;TEST_ASSERT_EQUAL(ERR_OK,hal_radio_status(&on));TEST_ASSERT_FALSE(on);
     }
 }
+
+static unsigned guarded_dispatches;
+static void must_remain_blocked(FlowChannel channel,const sbb_Frame *request)
+{(void)channel;(void)request;++guarded_dispatches;}
+static void test_health_stop_still_blocks_start_execution_and_unsafe_flow_requests(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_init());reach(BOARD_MODE_NORMAL);
+    TEST_ASSERT_EQUAL(ERR_OK,guard());TEST_ASSERT_TRUE(run_guard());
+    const uint16_t tags[]={sbb_Frame_start_tag,sbb_Frame_firmware_begin_tag,sbb_Frame_set_rows_tag};
+    for(unsigned i=0;i<3;++i)TEST_ASSERT_EQUAL(ERR_OK,flow_channel_register(tags[i],must_remain_blocked));
+    guarded_dispatches=0;memset(&radio_request_frame,0,sizeof radio_request_frame);
+    radio_request_frame.request_id=1;radio_request_frame.which_body=sbb_Frame_hello_tag;radio_request_frame.body.hello.protocol_version=1;exchange_mode_frame();
+    TEST_ASSERT_EQUAL(SYS_WATCHDOG,health_supervisor_force_restart(SYS_WATCHDOG,PART_RUNTIME));
+    TEST_ASSERT_TRUE(health_supervisor_is_stopping());TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,guard());TEST_ASSERT_FALSE(run_guard());
+    for(unsigned i=0;i<3;++i){
+        memset(&radio_request_frame,0,sizeof radio_request_frame);radio_request_frame.request_id=i+2;radio_request_frame.which_body=tags[i];exchange_mode_frame();
+        TEST_ASSERT_EQUAL(sbb_Frame_result_tag,radio_reply_frame.which_body);TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED,radio_reply_frame.body.result.error);
+    }
+    TEST_ASSERT_EQUAL(0,guarded_dispatches);
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_recovery_allows_radio_status_stop_revoke_but_no_enable_or_pair);RUN_TEST(test_delete_cannot_auto_exit_repeated_crash_safe_mode);RUN_TEST(test_crashes_clear_only_after_sixty_continuous_normal_seconds);
+    UNITY_BEGIN();RUN_TEST(test_health_stop_still_blocks_start_execution_and_unsafe_flow_requests);RUN_TEST(test_recovery_allows_radio_status_stop_revoke_but_no_enable_or_pair);RUN_TEST(test_delete_cannot_auto_exit_repeated_crash_safe_mode);RUN_TEST(test_crashes_clear_only_after_sixty_continuous_normal_seconds);
     RUN_TEST(test_failed_increment_stays_safe_and_failed_clear_retries);RUN_TEST(test_running_trial_enters_normal_before_commit);RUN_TEST(test_all_canonical_transitions_and_self_loops);RUN_TEST(test_empty_boot_publishes_idle_and_logs_transition);
     RUN_TEST(test_queued_boot_is_not_a_running_program);RUN_TEST(test_safe_flag_consumed_and_cannot_exit_by_polling);
     RUN_TEST(test_failed_flag_clear_stays_safe);RUN_TEST(test_cannot_relabel_running_program_as_safe_or_updating);

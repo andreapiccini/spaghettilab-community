@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "scope": "Actual protected-SDK object and linked ELF bytes: health state only uses aligned32bit C11 loads/stores; no RMW operations or blocking helper calls",
+  "image_sha256": "5bff3c79b5fc6ed484b0ece79e503f91001e13dabc7b6c38fd3859a2f9f8dfc4",
+  "sdk_hardware_rmw_disabled_preserved": true,
+  "health_object_atomic_helpers": false,
+  "admission_query_calls": false,
+  "object_query_disassembly": "<health_supervisor_is_stopping>:\n   0:\t004136        \tentry\ta1, 32\n   3:\t000081        \tl32r\ta8, fffc0004 <health_supervisor_is_stopping+0xfffc0004>\n   6:\t020c      \tmovi.n\ta2, 0\n   8:\t0888      \tl32i.n\ta8, a8, 0\n   a:\te88c      \tbeqz.n\ta8, 1c <health_supervisor_is_stopping+0x1c>\n   c:\t000081        \tl32r\ta8, fffc000c <health_supervisor_is_stopping+0xfffc000c>\n   f:\t120c      \tmovi.n\ta2, 1\n  11:\t0020c0        \tmemw\n  14:\t0888      \tl32i.n\ta8, a8, 0\n  16:\t0020c0        \tmemw\n  19:\t832880        \tmoveqz\ta2, a8, a8\n  1c:\tf01d      \tretw.n\n\nDisassembly of section .text.health_supervisor_started:\n",
+  "linked_function_bytes_match_object_except_validated_l32r_literal_relocations": true,
+  "literal_relocation_offsets": [
+    3,
+    12
+  ],
+  "function_bytes": 30,
+  "note": "ATOMIC_INT_LOCK_FREE=1 describes full operation set under SDK flags, not these inline loads/stores. Initial overbroad static assertion rejected build; ABI assertions and real object/link-byte audit retained SDK flags. Linked ELF disassembler property mapping printed data, so decoded object was matched to actual linked bytes with only checked literal relocations masked."
+}

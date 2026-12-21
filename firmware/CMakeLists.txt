@@ -12,6 +12,12 @@ if(SBB_EXPERIMENT_DEADLINE_TIMER)
   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_TIMER=1)
 endif()
 
+# DEC-HEALTH-STOP-ATOMIC-20261221: qualify on hardware before default adoption.
+option(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC "Read authoritative health stop state without waiting for its mutex" OFF)
+if(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC)
+  add_compile_definitions(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC=1)
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)
