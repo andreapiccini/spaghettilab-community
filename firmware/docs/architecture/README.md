@@ -1,14 +1,15 @@
 # Architettura corrente del firmware
 
-**Checkpoint21dicembre — avvio R2 bloccato:** due prove fisiche respinte dal
-rollbackSDK per RAM interna; il secondo errore identifica il nuovo worker8KiB.
-Nessun timing R2 misurato e nessuna promozione. [Stato](RUNTIME_R2_IMPLEMENTATION.md),
-[evidenze/ripristino](../../tools/evidence/2026-12-21-runtime-r2-startup/README.md).
-[Proposta worker4KiB](PROPOSED_RUNTIME_R2_WORKER_STACK_4K_2026-12-21.md) da approvare,
-non implementata; stack esistenti invariati. [Backlog riconnessione Flow](../backlog/FLOW_RECONNECTION.md)
-registrato separatamente, senza implementazione. Le annotazioni precedenti sotto
-sono cronologia e non certificano la disponibilità dell’ultima variante.
-
+**Checkpoint21dicembre — revisione worker4KiB approvata e verificata:** avvio
+riuscito,stacklibero3188/3172B,32contesti e lifecycle fisici verificati. Falso
+watchdog atomicoR2 corretto,uscitaSafe esplicitamente autorizzata. Confronto
+core1/core0 non elimina tutti gli outlier (3contro1oltre+1ms,maxfast+1271µs);
+nessuna adozione. [Prove](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
+Riferimento25d53 esatto/SDKboot270,60s+funzionali/StopDelete/INFO/righeisolate,
+USBchiusa. [Prossima sonda syscall](PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md)
+da approvare,non implementata. Ipotesi active/pending ritirata,mai caricata.
+[Backlog riconnessione Flow](../backlog/FLOW_RECONNECTION.md) registrato separatamente.
+Annotazioni precedenti sotto storiche,non stato finale.
 
 **R2 approvata21dicembre:** risposta «Si approva procedi.».
 [Primo incremento](RUNTIME_R2_IMPLEMENTATION.md) implementato/defaultOFF:

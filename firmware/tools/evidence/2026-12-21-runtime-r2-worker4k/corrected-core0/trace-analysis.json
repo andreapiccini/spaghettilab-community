@@ -1,0 +1,14 @@
+{
+  "scope": "Separate18s diagnostic ON, different bytecode, not matched performance comparison or proof of all outlier causes",
+  "irq_minus_due_us": -7,
+  "ready_minus_due_us": 715,
+  "vm_minus_due_us": 796,
+  "ready_to_vm_us": 81,
+  "phase": 4,
+  "irq_phase": 4,
+  "valid_records": 1000,
+  "invalid_records": 0,
+  "canceled_records": 0,
+  "max_lock_other_deadline_us": 245,
+  "hypothesis_withdrawn": "HAL active already includes pending; always-poll variant was NOT flashed"
+}

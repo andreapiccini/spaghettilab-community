@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "initial_boot_count": 258,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 4,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "error": "RuntimeError('status: error 0x0b01: ')",
+  "requires_attention": true,
+  "port_closed": true
+}

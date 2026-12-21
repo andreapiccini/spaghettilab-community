@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "Approved R2 4KiB worker core1 control; direct wake and16-instruction fragments; install only, no timing claim",
+  "image_sha256": "8f355c5f0ee398b628d5f53aa5f30dd33be0843528ef205decd8994b4b6284c4",
+  "image_bytes": 1429216,
+  "boot_count_before_upload": 246,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 62.70944975002203,
+  "sdk_confirmation_observed": true,
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  }
+}

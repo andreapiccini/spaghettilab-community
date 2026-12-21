@@ -1,0 +1,13 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+    Start  54: entry
+1/4 Test  #54: entry ............................   Passed    0.64 sec
+    Start  74: health_supervisor
+2/4 Test  #74: health_supervisor ................   Passed    0.08 sec
+    Start  78: interpreter
+3/4 Test  #78: interpreter ......................   Passed    0.05 sec
+    Start 136: scheduler
+4/4 Test #136: scheduler ........................   Passed    0.36 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.14 sec

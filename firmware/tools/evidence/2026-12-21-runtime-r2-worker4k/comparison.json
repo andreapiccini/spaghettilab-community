@@ -1,0 +1,124 @@
+{
+  "core1": {
+    "single_stats_us": {
+      "min": 68,
+      "median": 189.0,
+      "p95": 358,
+      "p99": 437,
+      "max": 560
+    },
+    "single_over1ms": 0,
+    "multi_groups": [
+      {
+        "name": "fast",
+        "requested_ms": 1,
+        "samples": 1000,
+        "extra_us": {
+          "min": 60,
+          "median": 229.0,
+          "p95": 447,
+          "p99": 710,
+          "max": 1036
+        },
+        "early": 0,
+        "over1ms": 2
+      },
+      {
+        "name": "medium",
+        "requested_ms": 10,
+        "samples": 200,
+        "extra_us": {
+          "min": 38,
+          "median": 200.5,
+          "p95": 682,
+          "p99": 894,
+          "max": 1086
+        },
+        "early": 0,
+        "over1ms": 1
+      },
+      {
+        "name": "slow",
+        "requested_ms": 100,
+        "samples": 50,
+        "extra_us": {
+          "min": 94,
+          "median": 246.0,
+          "p95": 511,
+          "p99": 825,
+          "max": 825
+        },
+        "early": 0,
+        "over1ms": 0
+      }
+    ],
+    "multi_timing_passed": false,
+    "compute_iterations_per_second": 30750.48800557538,
+    "image": {
+      "bytes": 1429232,
+      "sha256": "5397b33689a51721ee7b27be8f0f88be075aac8f87adf23e4df8af6eccdb35cd",
+      "flow_version": "1.0.0"
+    }
+  },
+  "core0": {
+    "single_stats_us": {
+      "min": 67,
+      "median": 206.5,
+      "p95": 387,
+      "p99": 450,
+      "max": 637
+    },
+    "single_over1ms": 0,
+    "multi_groups": [
+      {
+        "name": "fast",
+        "requested_ms": 1,
+        "samples": 1000,
+        "extra_us": {
+          "min": 49,
+          "median": 229.0,
+          "p95": 472,
+          "p99": 688,
+          "max": 1271
+        },
+        "early": 0,
+        "over1ms": 1
+      },
+      {
+        "name": "medium",
+        "requested_ms": 10,
+        "samples": 200,
+        "extra_us": {
+          "min": 56,
+          "median": 208.0,
+          "p95": 606,
+          "p99": 823,
+          "max": 945
+        },
+        "early": 0,
+        "over1ms": 0
+      },
+      {
+        "name": "slow",
+        "requested_ms": 100,
+        "samples": 50,
+        "extra_us": {
+          "min": 74,
+          "median": 244.0,
+          "p95": 516,
+          "p99": 667,
+          "max": 667
+        },
+        "early": 0,
+        "over1ms": 0
+      }
+    ],
+    "multi_timing_passed": false,
+    "compute_iterations_per_second": 30713.913402771457,
+    "image": {
+      "bytes": 1429216,
+      "sha256": "442603e23aa03e275f03c61f472d79a186b19d34473ae4dc76b02720a0b1f771",
+      "flow_version": "1.0.0"
+    }
+  }
+}

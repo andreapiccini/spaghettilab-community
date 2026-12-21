@@ -1,5 +1,14 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+Aggiornamento21dicembre — revisione worker4KiB approvata e misurata: avvio e
+margine stack risolti per il carico telemetria, falso watchdogR2 corretto.
+Confronto core1/core0 non risolve tutti gli outlier e non chiudeVM-07/v1.
+[Prove](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
+Prossimo ticketTIMING-R2-DIAG-01: [attribuzione syscall](../architecture/PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md),
+contratto/budget/compatibilità/accettazione definiti; **da approvare prima del codice**.
+Nessuna modifica di priorità,capacità o frequenze per aggirare il ritardo.
+
+
 **R2 approvata21dicembre:** risposta «Si approva procedi.».
 [Primo incremento](../architecture/RUNTIME_R2_IMPLEMENTATION.md) implementato/defaultOFF:
 risveglio diretto,frammenti con budget logico/debug,worker con supervisione,

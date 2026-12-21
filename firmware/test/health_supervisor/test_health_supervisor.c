@@ -108,6 +108,23 @@ static void test_admission_guard_is_sticky_and_visible_before_cleanup(void)
     TEST_ASSERT_TRUE(sim_restart_requested());
 }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+#include "../../middleware/health_supervisor/atomic_heartbeat_private.h"
+static atomic_uint racing_stamp;
+static uint64_t clock_publishing_after_sample(void)
+{
+    /* Timer sampled100; another core publishes101 before the reader continues. */
+    atomic_store_explicit(&racing_stamp,101,memory_order_release);return 100;
+}
+static uint64_t boundary_time;
+static uint64_t fixed_clock(void){return boundary_time;}
+static void test_atomic_heartbeat_orders_snapshot_before_clock_and_preserves_timeout(void)
+{
+    atomic_init(&racing_stamp,99);
+    TEST_ASSERT_FALSE(health_atomic_heartbeat_late(&racing_stamp,500000,clock_publishing_after_sample));
+    atomic_store(&racing_stamp,0xfffffff0u);boundary_time=UINT64_C(0x100000010);
+    TEST_ASSERT_FALSE(health_atomic_heartbeat_late(&racing_stamp,32,fixed_clock));
+    ++boundary_time;TEST_ASSERT_TRUE(health_atomic_heartbeat_late(&racing_stamp,32,fixed_clock));
+}
 static void test_service_and_executor_watchdogs_are_independent(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_register(PART_RUNTIME,500));
@@ -131,6 +148,7 @@ int main(void)
 {
     UNITY_BEGIN();
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RUN_TEST(test_atomic_heartbeat_orders_snapshot_before_clock_and_preserves_timeout);
     RUN_TEST(test_service_and_executor_watchdogs_are_independent);
     RUN_TEST(test_service_progress_does_not_fabricate_executor_heartbeat);
 #endif

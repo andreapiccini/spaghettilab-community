@@ -1,0 +1,62 @@
+{
+  "completed": true,
+  "scope": "Idle-only Runtime and worker watermark snapshot; aggregate watermark only, no RAM dump, no firmware calls; not timing qualification",
+  "image_sha256": "8f355c5f0ee398b628d5f53aa5f30dd33be0843528ef205decd8994b4b6284c4",
+  "elf_sha256": "579f406c9ae4871fd23198ebf39355562a681463c5d4d769163550250d230ed2",
+  "stacks": {
+    "runtime": {
+      "stack_bytes": 16377,
+      "free_watermark_bytes": 14360
+    },
+    "services": {
+      "stack_bytes": 4085,
+      "free_watermark_bytes": 3188
+    }
+  },
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 14759,
+  "sbb_runtime_service_internal_largest": 7680,
+  "lock_trace": {
+    "count": 0,
+    "invalid": 0,
+    "max_us": 0,
+    "begin_us": 0,
+    "end_us": 0,
+    "lock": 0,
+    "caller_pc": 0,
+    "irq_before": 0,
+    "irq_after": 0,
+    "deadline_us": 0,
+    "first_us": 0,
+    "last_us": 0,
+    "applied_request": 0,
+    "enabled": 0
+  },
+  "resume_trace": {
+    "current.deadline_us": 0,
+    "current.entered_us": 0,
+    "current.armed_us": 0,
+    "current.ready_us": 0,
+    "current.irq_entry": 0,
+    "current.flags": 0,
+    "worst.deadline_us": 0,
+    "worst.entered_us": 0,
+    "worst.armed_us": 0,
+    "worst.irq_us": 0,
+    "worst.ready_us": 0,
+    "worst.resume_us": 0,
+    "worst.phase": 0,
+    "worst.irq_phase": 0,
+    "worst.flags": 0,
+    "count": 0,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "tasks_enumerated": 17,
+  "halted_seconds": 0.24586700007785112,
+  "cores_resumed": true,
+  "phase": "before timing, after confirmed installation and Idle check"
+}

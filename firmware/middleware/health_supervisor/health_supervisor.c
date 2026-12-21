@@ -50,6 +50,8 @@ ErrorCode health_supervisor_service_register(void)
 }
 void health_supervisor_service_heartbeat(void)
 {atomic_store_explicit(&service_stamp,(uint32_t)hal_time_us(),memory_order_release);}
+#include "atomic_heartbeat_private.h"
+
 #endif
 static void put(uint8_t *bytes,uint64_t value,unsigned n) {for(unsigned i=0;i<n;++i)bytes[i]=(uint8_t)(value>>(8*i));}
 static uint64_t get(const uint8_t *bytes,unsigned n) {uint64_t value=0;for(unsigned i=0;i<n;++i)value|=(uint64_t)bytes[i]<<(8*i);return value;}
@@ -180,12 +182,12 @@ ErrorCode health_supervisor_round(void)
     for(PartId part=PART_SAFETY;part<PART_COUNT;++part)if(health.parts[part].registered) {
         uint8_t late=now>=health.parts[part].last&&now-health.parts[part].last>health.parts[part].max;
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-        if(part==PART_RUNTIME&&runtime_fast_heartbeat)late=(uint32_t)((uint32_t)now-atomic_load_explicit(&runtime_stamp,memory_order_acquire))>health.parts[part].max;
+        if(part==PART_RUNTIME&&runtime_fast_heartbeat)late=health_atomic_heartbeat_late(&runtime_stamp,(uint32_t)health.parts[part].max,hal_time_us);
 #endif
         if(late){missing=part;break;}
     }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-    uint8_t service_late=service_registered&&(uint32_t)((uint32_t)now-atomic_load_explicit(&service_stamp,memory_order_acquire))>500000u;
+    uint8_t service_late=service_registered&&health_atomic_heartbeat_late(&service_stamp,500000u,hal_time_us);
     if(service_late&&missing==PART_COUNT)missing=PART_RUNTIME;
 #endif
     hal_unlock(health.lock);

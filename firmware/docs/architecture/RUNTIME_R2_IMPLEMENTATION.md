@@ -1,4 +1,15 @@
-# R2 — primo incremento implementato, avvio fisico bloccato dalla RAM
+# R2 — worker4KiB avviato, confronto fisico concluso, timing aperto
+
+Aggiornamento21dicembre: revisione4KiB approvata («si approvo+»). Primo avvio
+riuscito; individuato e corretto il falso watchdog del nuovo controllo atomico
+(ordine stamp→ora). UscitaSafe esplicitamente autorizzata, archivio conservato.
+Corretto core1:60s stabili inSafe,60s timing,32contesti fisici e lifecycle riusciti.
+Timing: singolo1000campioni max+560µs; concorrente2/1000,1/200,0/50oltre+1ms,
+nessun anticipo. Nessuna precisione≤100µs o risoluzione completa attestata.
+Worker3188B liberi dopo carico (richiesti≥2048B), Runtime13096B. Confronto core0:1/1000oltre+1ms(max+1271µs),mediana singolo206,5µs;
+nessun vincitore uniforme. Riferimento25d53 esatto boot270,60s+funzionali e USBchiusa; [evidenze](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
+Resto del testo sotto descrive anche i fallimenti precedenti, non lo stato finale.
+
 
 21 dicembre 2026. [Piano approvato](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md):
 risposta esplicita «Si approva procedi.» Tutto rimane sperimentale e disattivato
@@ -25,7 +36,7 @@ primo incremento con la migrazione completa di tutti i servizi.
   nessuna operazione IO è ancora migrata. Nessun nuovo errore pubblico se sono
   occupati; Runtime riprova il riepilogo più recente. Buffer non riusati fino
   all’ack; epoch invalidata su lifecycle, risposte vecchie scartate e ritirate.
-- Un worker privato con stack8KiB/priorità2, collocabile sulcore1 per il controllo
+- Un worker privato con stack4KiB/priorità2 (revisione approvata; originariamente8KiB), collocabile sulcore1 per il controllo
   e sulcore0 per il confronto. ID dei cinque contesti originali invariati.
   Il nuovo ruolo non deve essere registrato come task diagnosticoI2C(id5).
 - Supervisione: heartbeat reale del worker, sottoparte Runtime500ms distinta
@@ -55,25 +66,31 @@ un timer periodico estraneo. I fixture deterministici devono far avanzare il
 nuovo contesto di servizio: non disabilitare la sua supervisione per adattare
 un fixture che pianificava soltanto i cinque contesti precedenti.
 
-## Verifiche e stato
+## Verifiche e stato attuali
 
-Ultimo preflight della correzione di avvio:13gruppi ASan/UBSan,2gruppi pthread
-ASan/UBSan e6gruppi pertinenti con esperimentiOFF superati. Sono regressioni host,
-non misure di latenza. Nessuna riduzione di soglie/capacità per adattare i fixture.
+Ultimo sorgente:4gruppi ASan/UBSan,2pthread ASan/UBSan e2gruppiOFF pertinenti
+superati. Il test deterministico dell’ordine stamp/orologio fallisce sulla
+versione precedente e passa su quella corretta, mantenendo confine e wrap.
+Sono regressioni host; i tempi vengono esclusivamente dalle prove MCU.
+
+Corretto4KiB: avvio/SDK,60s core1 ecore0,32contesti,Pause/Resume/Stop/Delete,
+INFO/righeisolate/archivio e margine stack verificati. Entrambe le varianti
+falliscono ancora almeno un caso concorrente oltre+1ms; nessun anticipo o
+variante adottata. Memoria osservata aggiuntiva5928B task/code/timer contro12KiB;
+non è attribuzione esclusiva di allocazioni concorrenti o worstcase.
+
+[Rapporto completo](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
+Riferimento esatto25d53 confermatoSDK boot270,60s+funzionali e USBchiusa.
+[Prossima sonda syscall](PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md) da
+approvare prima del codice. Non ripetere approvazioni R2/4KiB/uscitaSafe già date.
+La variantealways-poll non dimostrata è stata ritirata e non è stata caricata.
+
+## Cronologia del precedente tentativo8KiB
 
 Due immagini MCU hanno fallito l’avvio e sono state respinte dal rollbackSDK.
-Il secondo tentativo alloca prima Runtime16KiB: il log attribuisce l’errore0x0D03
-all’allocazione del nuovo worker8KiB. Il riordino non risolve la mancanza di RAM.
-L’ammissione VM resta chiusa fino al primo progresso reale del worker; una notifica
-iniziale risveglia Runtime senza busy loop. Queste ultime correzioni sono provate
-su host; non confonderle con un’immagine MCU misurata.
-
-Audit del secondo binario:1328Bdata/BSS,13712Btesto inclusi1280BIRAM aggiuntivi,
-configurazioneSDK invariata. Il tetto heap non è verificato sul dispositivo,
-perché il nuovo task non viene creato. Nessun confronto timing/core R2 effettuato.
-Nel secondo archivio `isolation_confirmed=false`: non attestare cleanup R2 riuscito;
-le16righe isolate sono state verificate successivamente sul riferimento.
-
-[Evidenze e ripristino](../../tools/evidence/2026-12-21-runtime-r2-startup/README.md).
-[Proposta worker4KiB](PROPOSED_RUNTIME_R2_WORKER_STACK_4K_2026-12-21.md) ancora da
-approvare, non implementata. Tutti gli stack esistenti restano invariati.
+Il secondo log0x0D03 identifica l’allocazione worker8192B; il suo archivio ha
+`isolation_confirmed=false`, quindi non prova cleanupR2 riuscito. Le prove e i
+preflight13ASan/UBSan,2pthread/6OFF di quel checkpoint sono conservati nel
+[rapporto storico](../../tools/evidence/2026-12-21-runtime-r2-startup/README.md).
+Non attribuire dati o assenza di timing di quel tentativo ai successivi4KiB.
+Tutti gli stack già esistenti sono rimasti invariati.

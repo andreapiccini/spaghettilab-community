@@ -1,5 +1,14 @@
 # Scadenze e attese — stato del21dicembre2026
 
+Aggiornamento21dicembre: revisioneR2 worker4KiB approvata e provata; avvio e
+margine stack verificati, falso watchdog del nuovo controllo atomico corretto
+senza cambiare500ms. Confronto core1/core0 e32contesti fisici completati,ma
+restano superamenti concorrenti oltre+1ms. Nessuna adozione o precisione≤100µs
+attestata. [Prove](../../tools/evidence/2026-12-21-runtime-r2-worker4k/README.md).
+Riferimento25d53 esatto/SDKboot270,60s+funzionali,USBchiusa. [Nuova sonda syscall](PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md)
+da approvare prima del codice. Le annotazioni precedenti sotto sono cronologia.
+
+
 **R2 approvata21dicembre:** risposta «Si approva procedi.».
 [Primo incremento](RUNTIME_R2_IMPLEMENTATION.md) implementato/defaultOFF:
 risveglio diretto,frammenti con budget logico/debug,worker con supervisione,

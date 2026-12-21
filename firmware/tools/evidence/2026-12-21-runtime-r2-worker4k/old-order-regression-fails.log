@@ -1,0 +1,28 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+    Start 74: health_supervisor
+1/1 Test #74: health_supervisor ................***Failed    0.49 sec
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:123:test_atomic_heartbeat_orders_snapshot_before_clock_and_preserves_timeout:FAIL: Expected FALSE Was TRUE
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:152:test_service_and_executor_watchdogs_are_independent:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:153:test_service_progress_does_not_fabricate_executor_heartbeat:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_admission_guard_is_sticky_and_visible_before_cleanup:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_startup_failure_inhibits_outputs_without_cleanup_binding:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_registration_and_exact_timeout_boundary:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_one_hour_alive_has_no_restart_or_hardware_expiry:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:156:test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:156:test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:157:test_cleanup_failure_is_recorded_and_restart_is_not_delayed:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:157:test_stalled_system_hardware_watchdog_and_long_uptime:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:158:test_capsule_crc_and_startup_clear_are_independent_of_future_blackbox:PASS
+
+-----------------------
+12 Tests 1 Failures 0 Ignored
+FAIL
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.50 sec
+
+The following tests FAILED:
+	 74 - health_supervisor (Failed)
+Errors while running CTest

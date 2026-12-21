@@ -42,6 +42,8 @@ static const char *const context_name[CONTEXT_COUNT] = {
  * Notification index0 belongs to this HAL wait on Runtime; peripheral drivers
  * use their own worker tasks, not Runtime's notification slot. */
 volatile uint32_t sbb_runtime_service_task_heap_bytes;
+/* Startup-only bench snapshots; no periodic scan or SDK configuration change. */
+volatile uint32_t sbb_runtime_service_internal_free, sbb_runtime_service_internal_largest;
 static HalQueue *runtime_events;
 static atomic_uintptr_t runtime_receiver;
 ErrorCode hal_runtime_bind(HalQueue *queue)
@@ -119,6 +121,8 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
         extern volatile uint32_t sbb_runtime_service_task_heap_bytes;
         size_t after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
         sbb_runtime_service_task_heap_bytes=before_service>after?(uint32_t)(before_service-after):0;
+        sbb_runtime_service_internal_free=(uint32_t)after;
+        sbb_runtime_service_internal_largest=(uint32_t)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
         /* Context role5 must NOT overwrite the existing I2C diagnostic task5.
          * Total per-core accounting includes this worker through idle counts. */
     } else
