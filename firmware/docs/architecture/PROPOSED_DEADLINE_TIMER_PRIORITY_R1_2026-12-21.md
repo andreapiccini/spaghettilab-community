@@ -1,6 +1,6 @@
 # DEC-DEADLINE-TIMER-PRIORITY-R1-20261221
 
-Stato: obiettivo di cambiamento architetturale richiesto dall’utente («facciamo questo cambio di architettura e proviamolo»). **Variante concreta R1 proposta, da confermare prima dell’implementazione.** Nessun codice operativo modificato o nuovo caricamento effettuato da questo piano.
+Stato: obiettivo di cambiamento architetturale richiesto dall’utente («facciamo questo cambio di architettura e proviamolo»). **R1 APPROVATA** il21dicembre2026 («ok proedi e proviamolo»). Implementazione e prova richieste, con particolare attenzione a1µs e1ms; aggiungere100µs senza cambiare i criteri. Nessun risultato o precisione ancora attestati.
 
 ## Obiettivo e vincolo emerso
 
@@ -12,7 +12,7 @@ Separare VM e manutenzione in task concorrenti richiederebbe ulteriori contratti
 
 ## Prima variante da realizzare
 
-1. Un GPTimer dedicato con risoluzione1MHz, senza modificare il clock globale hal_time_us né i timer periodici Safety/System. Allarme one-shot, nessun tick hardware ogniµs. La tabella autorevole resta nei16contestiVM: scansione limitata per scegliere la prossima scadenza, non una seconda copia di tutte le macchine a stati.
+1. Un GPTimer dedicato con risoluzione1MHz, senza modificare il clock globale hal_time_us né i timer periodici Safety/System. Allarme one-shot, nessun tick hardware ogniµs. La tabella autorevole resta nei32contestiVM (MAX_PROTOTHREADS attuale): scansione limitata per scegliere la prossima scadenza, non una seconda copia di tutte le macchine a stati.
 2. ISR e gestione del timer sul core1, per non aggiungere interrupt controllabili dal programma sul coreSafety. Inizializzazione prima dei programmi, usando il servizioIPC già fornito dall’SDK per registrare il driver sul core1; non creare nuovi taskIPC. Se questo non è ottenibile con l’SDK/configurazione attuali, fermare il tentativo prima delflash e rivedere il piano.
 3. ISR minima: flag atomico persistente e notifica alla codaRuntime già esistente. NessunaVM, scansione dei contesti, callback utente, mutex applicativo, allocazione o log nell’ISR. Coda piena non deve perdere la scadenza: la coda è già pronta e il flag resta impostato. Il driver restituisce correttamente la richiesta di rischedulazione prevista dall’SDK; non aggiungere yield duplicati.
 4. Runtime riprende dalla coda e controlla le scadenze prima del normale lavoro. Aggiungere controlli fra servizi e fra istruzioniVM sicure, mai durante una syscall, lock o aggiornamento parziale di dati. Quando l’allarme è armato, percorsoVM temporizzato che consulta il flag al massimo ogni64istruzioni; senza scadenze, conservare il percorso ordinario senza controlli aggiuntivi per istruzione. Niente lettura dell’orologio a ogni istruzione.
@@ -49,3 +49,22 @@ Banco iniziale: solaB/USB, identificazione e sessione persistente, unaOTA candid
 Misurare anche avanzamento dei servizi e verificaPower/righe, fairness degli altri programmi, stack e heap senza debugger durante i tempi. Nessuna nuova qualifica CAN/periferiche o worstcase implicita dal banco vuoto. Se il meccanismo non migliora i ritardi o degrada funzioni/protezioni, ritirarlo; quantificare qualsiasi perdita di throughput, non accettarla tacitamente come compromesso.
 
 A fine tentativo: ripristino esatto25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91, confermaSDK,60s finali e prova funzionale/StopDelete, righe isolate e livelli ripristinati; chiudere la portaUSB. Conservare tentativi falliti, hash, log e stato dei ticket originali. SeUSB non risponde, fermare il trasferimento e identificare lo stato prima di ritentare.
+
+Precisazione pre-implementazione: interpreter.h definisce MAX_PROTOTHREADS32, non16come inizialmente descritto. Preservare32contesti, inclusi quelli driver; stesso budget512B e nessuna riduzione della capacità esistente.
+
+## Esito e priorità aggiornata
+
+R1 implementata/provata suB. PrimaA e secondaB (solo cancellazione inattiva
+senza chiamataSDK ripetuta) hanno completato60sattivi a immagine,30solo+30
+con calcolo,1000campioni per richiesta/condizione. B:mediane sotto carico
+261µs perwait_us1,306,5µs per100,1336,5µs per1000,1329µs perwait_ms1.
+Massimo2283µs sulwait_us1000,quindi ritardo aggiuntivo1283µs: non soddisfa
+una garanzia universale1ms. VM07breve100/100entro±1ms,max750µs,non600.
+Costo calcolo−21,77%,non accettato tacitamente. Budget misurato:312Bdata/BSS,
+7312Btesto di cui316IRAM; delta nettoheap248B,IRQcore1,watermarkRuntime13256B.
+Riferimento25d53 confermato/ripristinato boot210,60s+funzionali passati,USB
+chiusa. Esperimento defaultOFF,non promosso. [Rapporto](../../tools/evidence/2026-12-21-deadline-r1/README.md).
+
+L’utente sceglie di concentrarsi ora sul millisecondo e mantenere aperta
+l’evoluzioneµs. [Contratti da preservare](DEADLINE_SCHEDULING.md),
+[seguito](../backlog/TIMING_CONSOLIDATION.md). Nessuna nuova tolleranza approvata.

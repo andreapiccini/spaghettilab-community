@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+21dicembre: R1 timer/core1+punti sicuri approvata/implementata/provata,defaultOFF.1000campioni per richiesta/condizione; carico mediana261µs per1µs,1329µs perwait_ms1. Outlierwait_us1000=2283µs,calcolo−21,77%;nessuna garanzia generale1ms. VM07breve100/100entro±1ms,max750µs,non600. Priorità utente ora1ms,µs futuri; nessuna tolleranza allargata/criterio chiuso.25d53 ripristinata boot210,60s+funzionali passati,USB chiusa. [Prove](../../tools/evidence/2026-12-21-deadline-r1/README.md).
+
 21dicembre: utente richiede gestore unico timer/scadenze. AnalisiC1: separareVM e manutenzione richiede nuovi contratti concorrenti. Preparata varianteR1 con GPTimerCore1 e precedenza a punti sicuri,Runtime unico proprietario; da confermare perché differisce dalla separazione discussa. Nessun codice operativo/test fisico nuovo;25d53 resta ultimo riferimento verificato. [Piano](../architecture/PROPOSED_DEADLINE_TIMER_PRIORITY_R1_2026-12-21.md).
 
 21dicembre: diagnostica post-scheduler conclusa suB,stesso boot204/60sOFF+60sON;29finestre/2813giri senza perdite,costo incrementale−0,6718% lavoro utile. Righe118µs/registro77/programma71/misure70 dopo scheduler:tempi trascorsi,nonCPU esclusiva.1ms aperto,errori per-taskCPU conservati.25d53 ripristinata/confermata boot205,60s+funzionali passati,USB chiusa. Nessun criterio originale chiuso. [Prove](../../tools/evidence/2026-12-21-post-scheduler-results/README.md).

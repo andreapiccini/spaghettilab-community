@@ -1,5 +1,12 @@
 # Architettura corrente del firmware
 
+**Ultimo stato21dicembre:** [gestore scadenzeR1](DEADLINE_SCHEDULING.md)
+implementato/provato come esperimento defaultOFF. Priorità utente:consolidare
+1ms,µs futuri; garanzia generale1ms ancora non dimostrata (outlier noto).
+Riferimento25d53 sulla scheda,boot210,60s+funzionali passati,USB chiusa.
+[Rapporto](../../tools/evidence/2026-12-21-deadline-r1/README.md).
+I checkpoint sotto sono cronologia.
+
 **Stato corrente21dicembre2026:** misura post-scheduler conclusa e riferimento
 25d53 ripristinato/confermato,boot205; nessuna modifica funzionale adottata
 dall’esperimento,1ms ancora aperto. [Risultati](../../tools/evidence/2026-12-21-post-scheduler-results/README.md)

@@ -1,5 +1,5 @@
 /* VM-03/DBG-01: same execution semantics; instantiated with/without debug. */
-static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
+static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMETERS)
 {
     if (result == NULL || pt >= context_count || contexts[pt].state != PT_READY) {
         return SYS_INVALID_VALUE;
@@ -11,11 +11,12 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result)
     ctx->instr_count = 0;
     VM_DEBUG_BEGIN
     for (;;) {
-        if (ctx->instr_count >= D10_INSTRUCTIONS_PER_TURN) {
+        if (ctx->instr_count >= VM_TURN_LIMIT) {
             ctx->state = PT_READY;
             *result = TURN_READY;
             return ERR_OK;
         }
+        VM_TURN_POLL
         const uint32_t at = ctx->pc;
         if (at < start || at >= end) {
             *result = trap(pt, ctx, VM_OUT_OF_BOUNDS, at);

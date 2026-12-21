@@ -166,3 +166,8 @@ ErrorCode interpreter_debug_snapshot(uint8_t pt,InterpreterVariables *snapshot);
 
 /** DBG-04: pause this live PT with watchpoint reason; never cancels waits. */
 ErrorCode interpreter_debug_watch_pause(uint8_t pt);
+
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+/** Runtime only, unchanged ISA; bounded priority turn or safe flag polling. */
+ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt);
+#endif

@@ -67,8 +67,16 @@ static unsigned big_count;
 
 /* Backlog: HAL-02. power_on is 1 for sim_reset, 0 for sim_restart; both
  * clear volatile state (time restarts at 0 after a restart too). */
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+extern void sim_deadline_reset(void);
+extern uint64_t sim_deadline_next(void);
+extern void sim_deadline_tick(void);
+#endif
 void sim_services_reset(int power_on)
 {
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    sim_deadline_reset();
+#endif
     (void)power_on;
     for (unsigned i = 0; i < queue_count; i++) {
         free(queues[i]->items);
@@ -284,6 +292,9 @@ void sim_advance_us(uint64_t us)
     const uint64_t target = now_us + us;
     for (;;) {
         uint64_t next = target;
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+        if(sim_deadline_next()<next)next=sim_deadline_next();
+#endif
         int op = next_op();
         if (op >= 0 && ops[op].due_us < next) {
             next = ops[op].due_us;
@@ -294,6 +305,9 @@ void sim_advance_us(uint64_t us)
             }
         }
         now_us = next;
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+        sim_deadline_tick();
+#endif
         sim_capture_tick(now_us);sim_sampler_tick(now_us);sim_analog_finite_tick(now_us);
         sim_system_tick(now_us);
         int fired = 0;

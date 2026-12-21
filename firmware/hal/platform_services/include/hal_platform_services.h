@@ -57,3 +57,14 @@ ErrorCode hal_queue_wait_startup(HalQueue *queue,void *item,uint32_t timeout_us)
 
 /** PRG-02: yield a bounded CPU job to other contexts (one scheduler tick). */
 void hal_context_cooperate(void);
+
+/** DEC-DEADLINE-TIMER-PRIORITY-R1: singleton, startup init, Runtime arms/cancels.
+ * ISR only latches pending and notifies the supplied queue; no VM pointers.
+ * Absolute times use hal_time_us. Pending is an advisory hint, never permission
+ * to execute before an actual deadline. OFF backend returns NOT_SUPPORTED. */
+ErrorCode hal_deadline_init(HalQueue *queue);
+ErrorCode hal_deadline_arm(uint64_t absolute_us);
+void hal_deadline_cancel(void);
+void hal_deadline_ack(void);
+uint8_t hal_deadline_pending(void);
+uint8_t hal_deadline_active(void);

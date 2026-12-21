@@ -54,3 +54,12 @@ void scheduler_set_debug_pause_handler(void (*handler)(uint16_t id,uint32_t toke
 
 /** TOP-02 Runtime: fence queued Start/Resume and turns until durable decision. */
 void scheduler_configuration_hold(uint8_t held);
+
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+/** Startup only. ISR stays on core1; Runtime exclusively owns all VM state. */
+ErrorCode scheduler_deadline_start(HalQueue *queue);
+/** Runtime: recompute earliest finite wait; no execution inside a service. */
+ErrorCode scheduler_deadline_refresh(void);
+/** Runtime safe boundary, at most one64-instruction timed priority turn. */
+ErrorCode scheduler_deadline_checkpoint(void);
+#endif

@@ -1,0 +1,468 @@
+{
+  "completed": true,
+  "scope": "Real MCU delay call-span probe:1000samples each1us,100us,1000us,wait_ms1 and clock-pair;30s solo+30s concurrent =60s active total per image. Includes VM timestamp/syscall overhead, not isolated ISR latency. No energized outputs.",
+  "image_label": "candidate",
+  "segments": [
+    {
+      "condition": "solo",
+      "active_seconds": 30.027186,
+      "anchor_us": 54438769,
+      "end_us": 84465955,
+      "package_sha256": "1d9041070abeed4255db7e9da2cbfe70354de0ed214edd04b229c1b714329538",
+      "stats": [
+        {
+          "name": "wait_us_1",
+          "requested_us": 1,
+          "samples": 1000,
+          "elapsed_min_us": 65,
+          "elapsed_median_us": 253.5,
+          "elapsed_p95_us": 604,
+          "elapsed_p99_us": 753,
+          "elapsed_max_us": 860,
+          "elapsed_mean_us": 288.478,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_us_100",
+          "requested_us": 100,
+          "samples": 1000,
+          "elapsed_min_us": 126,
+          "elapsed_median_us": 289.0,
+          "elapsed_p95_us": 632,
+          "elapsed_p99_us": 768,
+          "elapsed_max_us": 1206,
+          "elapsed_mean_us": 325.081,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_us_1000",
+          "requested_us": 1000,
+          "samples": 1000,
+          "elapsed_min_us": 1079,
+          "elapsed_median_us": 1245.0,
+          "elapsed_p95_us": 1518,
+          "elapsed_p99_us": 1630,
+          "elapsed_max_us": 2220,
+          "elapsed_mean_us": 1273.104,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_ms_1",
+          "requested_us": 1000,
+          "samples": 1000,
+          "elapsed_min_us": 1077,
+          "elapsed_median_us": 1254.0,
+          "elapsed_p95_us": 1505,
+          "elapsed_p99_us": 1631,
+          "elapsed_max_us": 2289,
+          "elapsed_mean_us": 1277.578,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "clock_pair_no_wait",
+          "requested_us": 0,
+          "samples": 1000,
+          "elapsed_min_us": 2,
+          "elapsed_median_us": 3.0,
+          "elapsed_p95_us": 5,
+          "elapsed_p99_us": 10,
+          "elapsed_max_us": 2162,
+          "elapsed_mean_us": 6.287,
+          "call_span_below_request": 0
+        }
+      ],
+      "aggregate_cpu_mean": 49.1875,
+      "status_samples": [
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 236
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 236
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 43.0,
+          "slowest_turn_us": 236
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 61.0,
+          "slowest_turn_us": 654
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 84.0,
+          "slowest_turn_us": 1131
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 71.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [],
+          "cpu_load": 44.0,
+          "slowest_turn_us": 5823
+        }
+      ],
+      "iterations_per_second": null,
+      "work_records": 0,
+      "recorder": {
+        "capture_id": 65535,
+        "first_index": 0,
+        "records": 5000,
+        "record_bytes": 12,
+        "networks": [
+          256,
+          257,
+          258,
+          259,
+          260
+        ],
+        "bytes": 60000,
+        "sha256": "136ef878cdee435c0eee92d5c00d52f4eb6ca8f296295c413288fd9b7e76e635"
+      }
+    },
+    {
+      "condition": "loaded",
+      "active_seconds": 30.025789,
+      "anchor_us": 91384497,
+      "end_us": 121410286,
+      "package_sha256": "34facd8371134ca137746f39765eabbb12752e561f263e55f653ebb93b3df2bd",
+      "stats": [
+        {
+          "name": "wait_us_1",
+          "requested_us": 1,
+          "samples": 1000,
+          "elapsed_min_us": 67,
+          "elapsed_median_us": 251.0,
+          "elapsed_p95_us": 641,
+          "elapsed_p99_us": 757,
+          "elapsed_max_us": 1545,
+          "elapsed_mean_us": 298.151,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_us_100",
+          "requested_us": 100,
+          "samples": 1000,
+          "elapsed_min_us": 130,
+          "elapsed_median_us": 292.0,
+          "elapsed_p95_us": 628,
+          "elapsed_p99_us": 744,
+          "elapsed_max_us": 809,
+          "elapsed_mean_us": 336.409,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_us_1000",
+          "requested_us": 1000,
+          "samples": 1000,
+          "elapsed_min_us": 1071,
+          "elapsed_median_us": 1336.0,
+          "elapsed_p95_us": 1591,
+          "elapsed_p99_us": 1665,
+          "elapsed_max_us": 2453,
+          "elapsed_mean_us": 1332.861,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "wait_ms_1",
+          "requested_us": 1000,
+          "samples": 1000,
+          "elapsed_min_us": 1073,
+          "elapsed_median_us": 1337.5,
+          "elapsed_p95_us": 1603,
+          "elapsed_p99_us": 1674,
+          "elapsed_max_us": 2300,
+          "elapsed_mean_us": 1340.397,
+          "call_span_below_request": 0
+        },
+        {
+          "name": "clock_pair_no_wait",
+          "requested_us": 0,
+          "samples": 1000,
+          "elapsed_min_us": 2,
+          "elapsed_median_us": 3.0,
+          "elapsed_p95_us": 5,
+          "elapsed_p99_us": 8,
+          "elapsed_max_us": 2616,
+          "elapsed_mean_us": 7.412,
+          "call_span_below_request": 0
+        }
+      ],
+      "aggregate_cpu_mean": 76.875,
+      "status_samples": [
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 1283
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 77.0,
+          "slowest_turn_us": 1405
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 1533
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 78.0,
+          "slowest_turn_us": 1533
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 82.0,
+          "slowest_turn_us": 1533
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 81.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        },
+        {
+          "program_state": 4,
+          "board_mode": 2,
+          "running": [
+            1
+          ],
+          "cpu_load": 76.0,
+          "slowest_turn_us": 6373
+        }
+      ],
+      "iterations_per_second": 33058.25484972271,
+      "work_records": 992,
+      "recorder": {
+        "capture_id": 65535,
+        "first_index": 0,
+        "records": 5992,
+        "record_bytes": 12,
+        "networks": [
+          256,
+          257,
+          258,
+          259,
+          260,
+          514
+        ],
+        "bytes": 71904,
+        "sha256": "83605e94efb8f4b3e028883eda66461e71aaac48c2435ce440a19500a6c1e73a"
+      }
+    }
+  ],
+  "boot_before": 208,
+  "boot_after": 208,
+  "cleanup_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 0
+  },
+  "log_loss_last": 0
+}

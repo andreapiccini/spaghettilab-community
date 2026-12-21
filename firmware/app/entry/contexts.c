@@ -297,12 +297,23 @@ static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
     runtime_idle_wait.enabled=enabled;runtime_idle_wait.armed=armed;runtime_idle_wait.last=now;
 }
 #endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+static void deadline_checkpoint(void)
+{
+    if(atomic_load_explicit(&shutdown_requested,memory_order_acquire))return;
+    ErrorCode err=scheduler_deadline_checkpoint();
+    if(err!=ERR_OK){diagnostics_log(LOG_ERROR,LOG_SOURCE_SCHEDULER,err,0,0);(void)shutdown_begin();(void)scheduler_stop_all();}
+}
+#endif
 static void round_runtime(void)
 {
     HalCompletion item;
     health_supervisor_heartbeat(PART_RUNTIME);
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
+#endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    if(scheduler_deadline_refresh()!=ERR_OK){(void)shutdown_begin();(void)scheduler_stop_all();}
 #endif
     uint32_t runtime_wait=scheduler_wait_us();
     if(runtime_wait!=1000u||atomic_load_explicit(&shutdown_requested,memory_order_acquire))runtime_idle_cached=0;
@@ -345,6 +356,9 @@ static void round_runtime(void)
         device_registry_cancel_all();meter_capture_cancel();(void)row_manager_detach_all();
     }
     if(!stopping)(void)internal_bus_dispatch_irq();
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(2,&runtime_at);
 #endif
@@ -364,25 +378,43 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(6,&runtime_at);
 #endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
+#endif
     (void)io_access_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(7,&runtime_at);
+#endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
 #endif
     (void)meter_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(8,&runtime_at);
 #endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
+#endif
     (void)generator_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(9,&runtime_at);
+#endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
 #endif
     (void)row_manager_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(10,&runtime_at);
 #endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
+#endif
     if(!stopping)(void)program_manager_runtime_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(11,&runtime_at);
+#endif
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    deadline_checkpoint();
 #endif
     /* No pending deadline existed when armed. Concurrent producers publish
      * then enqueue a wake; a full queue is already nonempty. No event is
@@ -589,6 +621,9 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
         /* BUS-04: interrupt wake notices go to the runtime round. */
         err = scheduler_init(queue_runtime);
         if (err == ERR_OK) err = hal_irq_set_notify(queue_runtime);
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+        if (err == ERR_OK) err = scheduler_deadline_start(queue_runtime);
+#endif
     }
     if (err == ERR_OK) err = settings_init();
     if (err == ERR_OK) err = power_init(queue_safety);

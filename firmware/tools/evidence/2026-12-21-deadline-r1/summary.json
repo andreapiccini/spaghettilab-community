@@ -1,0 +1,111 @@
+{
+  "scope": "Measured call spans include VM timestamp/syscall overhead; separate boots, same board/config/packages;60s active total per image,30solo+30loaded",
+  "comparisons": [
+    {
+      "condition": "solo",
+      "reference_boot": 207,
+      "candidate_boot": 209,
+      "rows": [
+        {
+          "name": "wait_us_1",
+          "requested_us": 1,
+          "reference_median_us": 862.5,
+          "candidate_median_us": 263.5,
+          "candidate_p99_us": 756,
+          "candidate_max_us": 1149,
+          "candidate_max_call_span_excess_us": 1148
+        },
+        {
+          "name": "wait_us_100",
+          "requested_us": 100,
+          "reference_median_us": 870.5,
+          "candidate_median_us": 300.5,
+          "candidate_p99_us": 754,
+          "candidate_max_us": 1438,
+          "candidate_max_call_span_excess_us": 1338
+        },
+        {
+          "name": "wait_us_1000",
+          "requested_us": 1000,
+          "reference_median_us": 1726.0,
+          "candidate_median_us": 1260.0,
+          "candidate_p99_us": 1651,
+          "candidate_max_us": 1996,
+          "candidate_max_call_span_excess_us": 996
+        },
+        {
+          "name": "wait_ms_1",
+          "requested_us": 1000,
+          "reference_median_us": 1731.5,
+          "candidate_median_us": 1259.0,
+          "candidate_p99_us": 1609,
+          "candidate_max_us": 1891,
+          "candidate_max_call_span_excess_us": 891
+        },
+        {
+          "name": "clock_pair_no_wait",
+          "requested_us": 0,
+          "reference_median_us": 3.0,
+          "candidate_median_us": 3.0,
+          "candidate_p99_us": 10,
+          "candidate_max_us": 1492,
+          "candidate_max_call_span_excess_us": 1492
+        }
+      ],
+      "throughput_change_percent": null
+    },
+    {
+      "condition": "loaded",
+      "reference_boot": 207,
+      "candidate_boot": 209,
+      "rows": [
+        {
+          "name": "wait_us_1",
+          "requested_us": 1,
+          "reference_median_us": 1491.5,
+          "candidate_median_us": 261.0,
+          "candidate_p99_us": 772,
+          "candidate_max_us": 1212,
+          "candidate_max_call_span_excess_us": 1211
+        },
+        {
+          "name": "wait_us_100",
+          "requested_us": 100,
+          "reference_median_us": 1480.5,
+          "candidate_median_us": 306.5,
+          "candidate_p99_us": 795,
+          "candidate_max_us": 1757,
+          "candidate_max_call_span_excess_us": 1657
+        },
+        {
+          "name": "wait_us_1000",
+          "requested_us": 1000,
+          "reference_median_us": 1505.0,
+          "candidate_median_us": 1336.5,
+          "candidate_p99_us": 1682,
+          "candidate_max_us": 2283,
+          "candidate_max_call_span_excess_us": 1283
+        },
+        {
+          "name": "wait_ms_1",
+          "requested_us": 1000,
+          "reference_median_us": 1493.0,
+          "candidate_median_us": 1329.0,
+          "candidate_p99_us": 1659,
+          "candidate_max_us": 1906,
+          "candidate_max_call_span_excess_us": 906
+        },
+        {
+          "name": "clock_pair_no_wait",
+          "requested_us": 0,
+          "reference_median_us": 3.0,
+          "candidate_median_us": 3.0,
+          "candidate_p99_us": 10,
+          "candidate_max_us": 2479,
+          "candidate_max_call_span_excess_us": 2479
+        }
+      ],
+      "throughput_change_percent": -21.772726939694998
+    }
+  ]
+}

@@ -430,3 +430,18 @@ scadenze, mantenendo Runtime unico proprietario; budget e limiti nel
 [piano concreto](PROPOSED_DEADLINE_TIMER_PRIORITY_R1_2026-12-21.md).
 Questa variante è diversa dalla separazione dei task discussa: da confermare
 prima dell’implementazione. Nessun codice operativo o firmware modificato.
+
+
+## R1 scadenze — approvata, implementata e provata
+
+Conferma utente «ok proedi e proviamolo», prove1µs/100µs/1ms; conservati32
+contesti effettivi, non16. GPTimer/core1+punti sicuri, nessun task/coda nuovi.
+Sorgenti con opzione sperimentale defaultOFF. R1B migliora le mediane ma
+non raggiunge precisioneµs; costo calcolo−21,77%,outlier1000→2283µs.
+VM07breve100/100entro±1ms,max750µs;600 e qualifica generale restano aperti.
+Sotto nuovo obiettivo utente, consolidare il millisecondo e lasciareµs come
+evoluzione separata, preservando unità/API. Non promuovereR1 né allargare
+tolleranze implicitamente.312Bdati,316BcodiceIRAM,248Bheapnetto;13256Bwatermark
+Runtime nel carico provato.25d53 ripristinata/confermata boot210,60s+funzionali
+passati,USB chiusa. [Architettura](DEADLINE_SCHEDULING.md),
+[prove](../../tools/evidence/2026-12-21-deadline-r1/README.md).

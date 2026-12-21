@@ -1,0 +1,52 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/core0-single-2026-12-19/quick-unit
+    Start  49: debug_control
+1/9 Test  #49: debug_control ....................   Passed    0.40 sec
+    Start  54: entry
+2/9 Test  #54: entry ............................   Passed    0.37 sec
+    Start  78: interpreter
+3/9 Test  #78: interpreter ......................   Passed    0.00 sec
+    Start  79: io_access
+4/9 Test  #79: io_access ........................   Passed    0.00 sec
+    Start  88: meter
+5/9 Test  #88: meter ............................   Passed    0.00 sec
+    Start  89: mode_manager
+6/9 Test  #89: mode_manager .....................   Passed    0.16 sec
+    Start  96: program_manager
+7/9 Test  #96: program_manager ..................   Passed    1.18 sec
+    Start 132: row_manager
+8/9 Test #132: row_manager ......................   Passed    0.33 sec
+    Start 135: scheduler
+9/9 Test #135: scheduler ........................***Failed    0.29 sec
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:347:test_deadline_never_early_and_only_one_priority_resume:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:348:test_deadline_full_queue_cannot_hide_expiry:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:349:test_deadline_stop_precedes_expired_user_work:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:326:test_deadline_pause_resume_keeps_absolute_wait:FAIL: Expected 1 Was 0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:351:test_deadline_stale_notification_cannot_restart_retired_program:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:352:test_deadline_vm_preemption_keeps_pc_and_stack:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:354:test_exact_topic400_event_at_20ms_resumes_waiter:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:354:test_exact_topic400_timeout_at_50ms_not_before:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:355:test_operation_ids_recycle_after_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:356:test_stop_at_turn_boundary_and_slow_round_log:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:357:test_filtered_delivery_keeps_accepted_sample:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:358:test_fairness_and_infinite_loop:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:359:test_time_boundary_and_wrap:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:360:test_topic_delivery:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:361:test_topic_timeout:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:362:test_operations_and_late_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:363:test_pause_stop_start:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:364:test_overflow_is_trap:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:365:test_idle_publish_notifies_runtime:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:366:test_selected_event_preserves_other_topics:PASS
+
+-----------------------
+20 Tests 1 Failures 0 Ignored 
+FAIL
+
+
+89% tests passed, 1 tests failed out of 9
+
+Total Test time (real) =   2.76 sec
+
+The following tests FAILED:
+	135 - scheduler (Failed)
+Errors while running CTest

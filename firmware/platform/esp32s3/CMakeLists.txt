@@ -9,6 +9,10 @@ if(DEFINED IDF_VERSION_MAJOR)
 endif()
 file(GLOB _hal_srcs "${CMAKE_CURRENT_LIST_DIR}/hal_*_esp32s3.c")
 file(GLOB _bench_srcs "${CMAKE_CURRENT_LIST_DIR}/bench/*.c")
+set(_deadline_requires)
+if(SBB_EXPERIMENT_DEADLINE_TIMER)
+  list(APPEND _deadline_requires esp_driver_gptimer esp_system)
+endif()
 set(_usb_echo_src)
 if(SBB_USB_ECHO)
   list(APPEND _usb_echo_src usb_echo.c)
@@ -18,7 +22,7 @@ idf_component_register(SRCS ${_usb_echo_src} main_esp32s3.c pulse_symbols.c samp
                             ${_bench_srcs}
                        INCLUDE_DIRS bench . ../radio_core
                        REQUIRES entry common generated platform_services
-                                system comm esp_timer efuse checksum
+                                system comm esp_timer efuse checksum ${_deadline_requires}
                                 esp_driver_usb_serial_jtag esp_driver_twai storage nvs_flash
                                 esp_partition app_update pin analog backbone
                                 esp_driver_gpio esp_adc bus esp_driver_i2c

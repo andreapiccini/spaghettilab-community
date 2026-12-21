@@ -6,6 +6,12 @@
 cmake_minimum_required(VERSION 3.16)
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/version.cmake)   # FND-05
 
+# DEC-DEADLINE-TIMER-PRIORITY-R1-20261221: bench opt-in, no implicit promotion.
+option(SBB_EXPERIMENT_DEADLINE_TIMER "Use hardware deadline wake and safe priority checkpoints" OFF)
+if(SBB_EXPERIMENT_DEADLINE_TIMER)
+  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_TIMER=1)
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)

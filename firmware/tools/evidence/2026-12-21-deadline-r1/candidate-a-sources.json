@@ -1,0 +1,25 @@
+{
+  "base": "80e6af7",
+  "image": {
+    "bytes": 1422464,
+    "sha256": "a9004b3f9198e202d81fe91b9f34fc289a97555fe107014c8e083a0d16ba46ad",
+    "flow_version": "1.0.0"
+  },
+  "sources": {
+    "firmware/CMakeLists.txt": "4c55ac29930cacafef42455e8a0071b6b78b620ca14bd36f7a50e82619e827e0",
+    "firmware/app/entry/contexts.c": "6f547844c07df899491f1d71178cf289ba31356a9071f40554dc254aee6dc6ea",
+    "firmware/app/interpreter/include/interpreter.h": "87855e594691b75240fb99c1c3a5646fc14abe087b5f9e366a31207c09cfc9ae",
+    "firmware/app/interpreter/interpreter.c": "12b773b4133ee459ff76aa6c8abba4bf0a8aca668ccc59d4414784827e391710",
+    "firmware/app/interpreter/turn_loop.inc": "c0cf864db0fcde29128bff3d394d2f4b3339043e432657d9cb383aeec8518f1b",
+    "firmware/app/scheduler/include/scheduler.h": "35c1d977954a930217c7e129605324b41575649787d3d65fd2881d5e45ac99c2",
+    "firmware/app/scheduler/scheduler.c": "cf0d2945c865348aac3aeaefc5256b1879a68b2d70a3aa92db46d31b8638e05b",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "d3021229f14d52b4e49e9b1e318af52f64a32e393b346ba73e2485b1982abb65",
+    "firmware/platform/esp32s3/CMakeLists.txt": "d5c1d90bb8ed0279c49d993d7823a7d5895f712e771486f6a8135a143a5b8dcf",
+    "firmware/platform/sim/hal_platform_services_sim.c": "b40b5bb242f886e58e530a0591934de2b8eb55602e8ca25203d86d41e646f161",
+    "firmware/platform/sim/hal_platform_services_threads.c": "305de08afa8beeff820d80e5c1f4e9acfd041810e06298d9eb40e0419d492ad9",
+    "firmware/test/scheduler/test_scheduler.c": "8de6aab4f523763a17c7fdb2f38569bfbb95d7e9533c94b5baf8ffdafefde46f",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "3eb6fc17ac5960f6a3dd4d06f81b48712c7a0755f6e94ed9109a39b082fec788",
+    "firmware/platform/sim/hal_deadline_sim.c": "59496fdd49c2570cc7636620206b6094412437723acf7b51b65dddf45e11acd9"
+  },
+  "scope": "Approved experimental R1 ON, diagnosticsOFF; no new native waveform claims"
+}

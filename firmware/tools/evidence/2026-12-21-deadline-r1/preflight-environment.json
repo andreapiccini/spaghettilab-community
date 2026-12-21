@@ -1,0 +1,6 @@
+{
+  "appleclang17_asan": "Initialization spin before main in libasan/dyld; stopped, not firmware test execution. Same tests passed with established AppleClang21, no sanitizer disabled.",
+  "first_fresh_host_config": "System Python lacked PyYAML; no tests discovered, not considered a pass. Reconfigured with established venv.",
+  "probe_start_handshake": "D16 trial acknowledgement5s: initial500ms fixture warmup lost early samples; extended fixture warmup10s, same programs for reference and both candidates. Firmware timing limits unchanged.",
+  "probe_ownership": "Two loaded fixture Starts correctly rejected PRG_TRIAL_FAILED after IO_NOT_DECLARED: compute was publishing topic owned by monitor. Fixed fixture topic ownership only; all failed attempts cleaned up before next upload."
+}

@@ -275,6 +275,9 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
 /* Backlog: VM-03. */
 /* DBG-01: select once per turn. The fast instantiation contains no debug
  * branch, table access or hook call at any instruction. */
+#define VM_TURN_PARAMETERS
+#define VM_TURN_LIMIT D10_INSTRUCTIONS_PER_TURN
+#define VM_TURN_POLL
 #define VM_TURN_FUNCTION run_fast
 #define VM_DEBUG_BEGIN
 #define VM_DEBUG_ERROR
@@ -297,6 +300,44 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
 #undef VM_DEBUG_ERROR
 #undef VM_DEBUG_AFTER
 #undef VM_TURN_FUNCTION
+#undef VM_TURN_PARAMETERS
+#undef VM_TURN_LIMIT
+#undef VM_TURN_POLL
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#define VM_TURN_PARAMETERS , uint16_t limit, uint8_t preempt
+#define VM_TURN_LIMIT limit
+#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&63u) && hal_deadline_pending()) {ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#define VM_TURN_FUNCTION run_fast_deadline
+#define VM_DEBUG_BEGIN
+#define VM_DEBUG_ERROR
+#define VM_DEBUG_AFTER
+#define VM_DEBUG_CHECK
+#include "turn_loop.inc"
+#undef VM_DEBUG_CHECK
+#undef VM_DEBUG_BEGIN
+#undef VM_DEBUG_ERROR
+#undef VM_DEBUG_AFTER
+#undef VM_TURN_FUNCTION
+#define VM_TURN_FUNCTION run_debug_deadline
+#define VM_DEBUG_BEGIN uint32_t debug_work=0;
+#define VM_DEBUG_ERROR (void)interpreter_debug_after(pt,ctx,TURN_ERROR);
+#define VM_DEBUG_AFTER if(interpreter_debug_after(pt,ctx,next)){*result=next==TURN_FINISHED?TURN_FINISHED:TURN_WAITING;return ERR_OK;} if(next==TURN_CONTINUE&&debug_work>=D10_INSTRUCTIONS_PER_TURN)next=TURN_READY;
+#define VM_DEBUG_CHECK if(interpreter_debug_match(pt,ctx,&debug_work)){*result=TURN_WAITING;return ERR_OK;}
+#include "turn_loop.inc"
+#undef VM_DEBUG_CHECK
+#undef VM_DEBUG_BEGIN
+#undef VM_DEBUG_ERROR
+#undef VM_DEBUG_AFTER
+#undef VM_TURN_FUNCTION
+#undef VM_TURN_PARAMETERS
+#undef VM_TURN_LIMIT
+#undef VM_TURN_POLL
+ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt)
+{
+    if(!limit||limit>D10_INSTRUCTIONS_PER_TURN)return SYS_INVALID_VALUE;
+    return vm_debug_active?run_debug_deadline(pt,result,limit,preempt):run_fast_deadline(pt,result,limit,preempt);
+}
+#endif
 ErrorCode interpreter_run_turn(uint8_t pt,TurnResult *result)
 { return vm_debug_active?run_debug(pt,result):run_fast(pt,result); }
 

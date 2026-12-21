@@ -119,6 +119,9 @@ static void *engine_main(void *unused)
             else ops[best].due=hal_time_us()+100;
         }
         pthread_mutex_unlock(&engine_mutex);
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+        extern void sim_deadline_tick(void);sim_deadline_tick();
+#endif
         sim_system_tick(hal_time_us());
         sim_capture_tick(hal_time_us());sim_sampler_tick(hal_time_us());sim_analog_finite_tick(hal_time_us());
         uint64_t before_sleep=hal_time_us();sleep_us(100);
@@ -145,6 +148,9 @@ ErrorCode sim_set_clock_divisor(uint8_t divisor)
 }
 void sim_services_reset(int power_on)
 {
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    extern void sim_deadline_reset(void);sim_deadline_reset();
+#endif
     (void)power_on;
     atomic_store(&running, 0);
     for (unsigned i = 0; i < queue_count; i++) {

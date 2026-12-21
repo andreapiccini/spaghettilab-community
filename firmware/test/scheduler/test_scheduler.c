@@ -284,9 +284,74 @@ static void test_exact_topic400_timeout_at_50ms_not_before(void)
     sim_advance_us(1);TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(PT_READY,context(1)->state);
     TEST_ASSERT_EQUAL(2,context(1)->sp);TEST_ASSERT_EQUAL(IO_TIMEOUT,context(1)->stack[1]);
 }
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+static HalQueue *deadline_fixture(uint32_t delay)
+{
+    cases();uint8_t count;interpreter_count(&count);
+    for(uint8_t pt=0;pt<count;++pt)context(pt)->state=PT_DONE;
+    context(1)->state=PT_WAITING;context(1)->wait_reason=WAIT_TIME;context(1)->wake_us=hal_time_us()+delay;
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());return q;
+}
+static void test_deadline_never_early_and_only_one_priority_resume(void)
+{
+    (void)deadline_fixture(1000);sim_advance_us(999);
+    TEST_ASSERT_FALSE(hal_deadline_pending());TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    TEST_ASSERT_EQUAL(PT_WAITING,context(1)->state);sim_advance_us(1);
+    TEST_ASSERT_TRUE(hal_deadline_pending());TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    TEST_ASSERT_EQUAL(1,context(1)->locals[0]);TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    TEST_ASSERT_EQUAL(1,context(1)->locals[0]);
+}
+static void test_deadline_full_queue_cannot_hide_expiry(void)
+{
+    HalQueue *q=deadline_fixture(100);HalCompletion filler={42,ERR_OK,0};
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_send(q,&filler));sim_advance_us(100);
+    TEST_ASSERT_TRUE(hal_deadline_pending());TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    TEST_ASSERT_EQUAL(1,context(1)->locals[0]);
+}
+static void test_deadline_stop_precedes_expired_user_work(void)
+{
+    (void)deadline_fixture(1);sim_advance_us(1);
+    RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    TEST_ASSERT_EQUAL(PT_DONE,context(1)->state);TEST_ASSERT_EQUAL(0,context(1)->locals[0]);
+    TEST_ASSERT_FALSE(hal_deadline_active());
+}
+static void test_deadline_pause_resume_keeps_absolute_wait(void)
+{
+    (void)deadline_fixture(1);RuntimeCommand pause={.kind=CMD_PAUSE_ALL};
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&pause));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());
+    sim_advance_us(100);TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());TEST_ASSERT_EQUAL(0,context(1)->locals[0]);
+    RuntimeCommand resume={.kind=CMD_RESUME_ALL};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&resume));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());TEST_ASSERT_EQUAL(1,context(1)->locals[0]);
+}
+static void test_deadline_stale_notification_cannot_restart_retired_program(void)
+{
+    (void)deadline_fixture(1);sim_advance_us(1);scheduler_program_changed();
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_checkpoint());TEST_ASSERT_EQUAL(0,context(1)->locals[0]);TEST_ASSERT_FALSE(hal_deadline_active());
+}
+static void test_deadline_vm_preemption_keeps_pc_and_stack(void)
+{
+    cases();HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(q));
+    ProtothreadContext before=*context(0);TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()));
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_deadline_turn(0,&result,1000,1));
+    TEST_ASSERT_EQUAL(64,context(0)->instr_count);ProtothreadContext interrupted=*context(0);
+    *context(0)=before;hal_deadline_cancel();TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_deadline_turn(0,&result,64,0));
+    TEST_ASSERT_EQUAL_MEMORY(&interrupted,context(0),sizeof interrupted);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_exact_topic400_event_at_20ms_resumes_waiter);RUN_TEST(test_exact_topic400_timeout_at_50ms_not_before);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    RUN_TEST(test_deadline_never_early_and_only_one_priority_resume);
+    RUN_TEST(test_deadline_full_queue_cannot_hide_expiry);
+    RUN_TEST(test_deadline_stop_precedes_expired_user_work);
+    RUN_TEST(test_deadline_pause_resume_keeps_absolute_wait);
+    RUN_TEST(test_deadline_stale_notification_cannot_restart_retired_program);
+    RUN_TEST(test_deadline_vm_preemption_keeps_pc_and_stack);
+#endif
+RUN_TEST(test_exact_topic400_event_at_20ms_resumes_waiter);RUN_TEST(test_exact_topic400_timeout_at_50ms_not_before);
     RUN_TEST(test_operation_ids_recycle_after_completion);
     RUN_TEST(test_stop_at_turn_boundary_and_slow_round_log);
     RUN_TEST(test_filtered_delivery_keeps_accepted_sample);
