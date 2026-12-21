@@ -1,5 +1,15 @@
 # Architettura corrente del firmware
 
+**Progetto aggiornato21dicembre:** l’obiettivo non è un limite fisso del10%:
+l’utente chiede di ridurre le attese strutturali, considerando anche10µs su1ms,
+e consente lavoro di sistema sulcore0 se migliora le misure. Nessuna precisione
+attestata. [Proposta completaR2](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md):
+esecutorecore1/workerdi servizio,proprietà unicaVM,risveglio diretto,frammenti,
+cancellazioni,supervisione,budget e confronto dei core. Nuovo piano da confermare
+prima del codice; nessun task spostato o nuovo test hardware effettuato.
+Riferimento25d53/boot237 eUSBchiusa sono l’ultimo stato verificato.
+
+
 **Obiettivo aggiuntivo21dicembre:** l’utente chiede di puntare al10% su1ms,
 cioè **100µs**,senza anticipi:durataobiettivo1000–1100µs. Non ottenuto né
 garantito. Il ritardo tipico attuale221–277µs richiede lavorare anche sul

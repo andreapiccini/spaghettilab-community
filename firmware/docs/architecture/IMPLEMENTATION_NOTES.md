@@ -1,5 +1,15 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+**Progetto aggiornato21dicembre:** l’obiettivo non è un limite fisso del10%:
+l’utente chiede di ridurre le attese strutturali, considerando anche10µs su1ms,
+e consente lavoro di sistema sulcore0 se migliora le misure. Nessuna precisione
+attestata. [Proposta completaR2](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md):
+esecutorecore1/workerdi servizio,proprietà unicaVM,risveglio diretto,frammenti,
+cancellazioni,supervisione,budget e confronto dei core. Nuovo piano da confermare
+prima del codice; nessun task spostato o nuovo test hardware effettuato.
+Riferimento25d53/boot237 eUSBchiusa sono l’ultimo stato verificato.
+
+
 **Ultimo stato21dicembre — prove concluse:** Burst16 è migliore di64/8
 nel concorrente, ma resta fallito (3/1000,1/200,0/50oltre+1ms). Singolo1ms e
 VM07originale600 passano;nessuna garanzia generale1ms. Diagnosi:1196µs fraReady

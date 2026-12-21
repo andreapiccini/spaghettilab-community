@@ -1,5 +1,24 @@
 # Obiettivo di progetto: massimo 100 µs aggiuntivi su un’attesa da 1 ms
 
+## Direzione aggiornata — progettazione R2 del 21 dicembre
+
+L’utente precisa che 100 µs non è una soglia definitiva: vuole eliminare le
+attese strutturali, considerando anche 10 µs (1% di 1 ms) e mirando al minor
+ritardo possibile. Misurare il comportamento sul minimo di 1 ms, senza anticipi;
+non trasformare percentuali indicative in garanzie o nuove tolleranze.
+Consente di valutare lavoro di sistema sul core 0 se migliora realmente il core 1.
+
+Il [progetto R2](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md) ora propone
+Runtime esecutore sul core 1 e un worker di servizio sul core 0, richieste e
+risultati correlati, proprietà unica della VM e controllo finale locale.
+Include risveglio diretto, nuova politica dei frammenti con addebito al turno,
+supervisione del worker, confronto dei core e budget espliciti. È una proposta
+completa da confermare prima dell’implementazione; nessun codice o nuovo test
+hardware in questo aggiornamento. La vecchia sonda non è l’intera soluzione.
+Il testo sotto documenta il bersaglio iniziale del10%, ora superato da questa
+direzione di progetto. I criteri originali restano invariati.
+
+
 21 dicembre 2026. L’utente richiede di procedere verso un cambiamento
 architetturale, se necessario, preservando gli altri servizi e puntando a un
 ritardo del 10% su 1 ms. L’unità coerente è **100 microsecondi**, non 100
