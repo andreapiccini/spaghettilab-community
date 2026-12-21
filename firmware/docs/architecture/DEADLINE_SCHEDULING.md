@@ -1,5 +1,14 @@
 # Scadenze e attese — stato del21dicembre2026
 
+**Obiettivo aggiuntivo21dicembre:** l’utente chiede di puntare al10% su1ms,
+cioè **100µs**,senza anticipi:durataobiettivo1000–1100µs. Non ottenuto né
+garantito. Il ritardo tipico attuale221–277µs richiede lavorare anche sul
+percorso ordinario,oltre aglioutlier. [Bersaglio e percorso di progetto](DEADLINE_100US_DESIGN_TARGET.md).
+Sono ammesse modifiche architetturali da proporre,non una riscrittura generica:
+sonda di ammissione e pianoR2 da confermare esplicitamente prima del codice.
+Stato hardware invariato:riferimento25d53 confermato boot237,USBchiusa.
+
+
 **Ultimo stato21dicembre — prove concluse:** Burst16 è migliore di64/8
 nel concorrente, ma resta fallito (3/1000,1/200,0/50oltre+1ms). Singolo1ms e
 VM07originale600 passano;nessuna garanzia generale1ms. Diagnosi:1196µs fraReady
