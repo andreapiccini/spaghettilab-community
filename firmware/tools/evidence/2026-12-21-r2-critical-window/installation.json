@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "Approved R2 4KiB worker plus corrected heartbeat ordering core0 comparison; direct wake and16-instruction fragments; install only, no timing claim",
+  "image_sha256": "56208880a7d73de113f6d2dd5371b8fff4a3d7a047ed1dfd85ad1ca08206345e",
+  "image_bytes": 1431456,
+  "boot_count_before_upload": 274,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 63.074980042059906,
+  "sdk_confirmation_observed": true,
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 49.0,
+    "slowest_turn_us": 0
+  }
+}

@@ -1,0 +1,13 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+    Start  48: critical_window
+1/4 Test  #48: critical_window ..................   Passed    0.50 sec
+    Start  49: deadline_syscall
+2/4 Test  #49: deadline_syscall .................   Passed    0.34 sec
+    Start  80: interpreter
+3/4 Test  #80: interpreter ......................   Passed    0.35 sec
+    Start 138: scheduler
+4/4 Test #138: scheduler ........................   Passed    0.36 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.57 sec

@@ -4,6 +4,7 @@
 #include <stdatomic.h>
 #include <limits.h>
 static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase;
+#include "critical_window_trace.inc"
 #include "syscall_trace.inc"
 volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
 static uint32_t trace_short_target;
@@ -29,6 +30,9 @@ void hal_deadline_trace_poll(void)
     if(request&1u){
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
         syscall_trace_reset();
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+        critical_reset();
+#endif
 #endif
         sbb_deadline_lock_trace=(HalDeadlineLockTrace){.applied_request=request,.enabled=1};sbb_deadline_resume_trace=(HalDeadlineResumeTrace){0};}
     else if(sbb_deadline_lock_trace.enabled)hal_deadline_trace_cancel();
@@ -68,12 +72,20 @@ static void trace_increment(volatile uint32_t *value)
 }
 void hal_deadline_trace_phase(uint32_t phase)
 {
-    if(sbb_deadline_lock_trace.enabled)atomic_store_explicit(&trace_phase,phase,memory_order_release);
+    if(sbb_deadline_lock_trace.enabled){
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+        critical_phase(phase);
+#endif
+        atomic_store_explicit(&trace_phase,phase,memory_order_release);
+    }
 }
 void hal_deadline_trace_cancel(void)
 {
     if(sbb_deadline_resume_trace.current.flags&1u)trace_increment(&sbb_deadline_resume_trace.canceled);
     sbb_deadline_resume_trace.current.flags=0;
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    critical_cancel();
+#endif
 }
 void hal_deadline_trace_wait(uint64_t at)
 {
@@ -83,12 +95,18 @@ void hal_deadline_trace_wait(uint64_t at)
     if(delta>2000||delta< -2000)return; /* Exclude startup/lifecycle long waits. */
     sbb_deadline_resume_trace.current=(HalDeadlineWaitSample){.deadline_us=(uint32_t)at,.entered_us=(uint32_t)now,
         .irq_entry=atomic_load_explicit(&trace_irq,memory_order_acquire),.flags=1};
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    critical_wait((uint32_t)at,(uint32_t)now);
+#endif
 }
 static void deadline_trace_armed(uint64_t at)
 {
     if((sbb_deadline_resume_trace.current.flags&1u)&&sbb_deadline_resume_trace.current.deadline_us==(uint32_t)at&&
        !(sbb_deadline_resume_trace.current.flags&2u)){
         sbb_deadline_resume_trace.current.armed_us=(uint32_t)hal_time_us();sbb_deadline_resume_trace.current.flags|=2u;
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+        critical_armed(sbb_deadline_resume_trace.current.armed_us);
+#endif
     }
 }
 void hal_deadline_trace_ready(void)
@@ -96,6 +114,9 @@ void hal_deadline_trace_ready(void)
     if(!(sbb_deadline_resume_trace.current.flags&1u))return;
     if(sbb_deadline_resume_trace.current.flags&4u){trace_increment(&sbb_deadline_resume_trace.invalid);return;}
     sbb_deadline_resume_trace.current.ready_us=(uint32_t)hal_time_us();sbb_deadline_resume_trace.current.flags|=4u;
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    critical_ready(sbb_deadline_resume_trace.current.ready_us);
+#endif
 }
 void hal_deadline_trace_resume(void)
 {
@@ -103,7 +124,15 @@ void hal_deadline_trace_resume(void)
     if(!(c.flags&1u))return;
     uint32_t now=(uint32_t)hal_time_us(),elapsed=now-c.deadline_us;
     sbb_deadline_resume_trace.current.flags=0;
-    if(!(c.flags&4u)||elapsed>=0x80000000u||now-c.entered_us>=0x80000000u||c.ready_us-c.entered_us>=0x80000000u||c.ready_us-c.deadline_us>=0x80000000u){trace_increment(&sbb_deadline_resume_trace.invalid);return;}
+    if(!(c.flags&4u)||elapsed>=0x80000000u||now-c.entered_us>=0x80000000u||c.ready_us-c.entered_us>=0x80000000u||c.ready_us-c.deadline_us>=0x80000000u){
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+        critical_invalid();critical_cancel();
+#endif
+        trace_increment(&sbb_deadline_resume_trace.invalid);return;
+    }
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    critical_finish(now);
+#endif
     uint32_t irq=atomic_load_explicit(&trace_irq,memory_order_acquire);
     uint32_t irq_phase=atomic_load_explicit(&trace_irq_phase,memory_order_acquire);
     uint32_t irq_check=atomic_load_explicit(&trace_irq,memory_order_acquire);

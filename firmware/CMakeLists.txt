@@ -129,6 +129,14 @@ if(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE)
   add_compile_definitions(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=1)
 endif()
 
+option(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE "Bench-only complete PT0 wait-window attribution" OFF)
+if(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_DIAG_DEADLINE_TRACE OR NOT SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE)
+    message(FATAL_ERROR "Critical-window trace requires Runtime R2, deadline and syscall observers")
+  endif()
+  add_compile_definitions(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

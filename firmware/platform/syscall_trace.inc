@@ -13,13 +13,20 @@ _Static_assert(sizeof(syscall_publication)+sizeof(syscall_irq_seq)+sizeof(syscal
  sizeof(syscall_irq_invalid)+sizeof(sbb_deadline_syscall_trace)<=64,"syscall trace64B budget");
 void hal_deadline_syscall_enter(uint8_t pt,uint32_t pc,uint16_t service)
 {
-    if(atomic_load_explicit(&trace_request,memory_order_acquire)&1u)
+    if(atomic_load_explicit(&trace_request,memory_order_acquire)&1u){
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+        critical_syscall_begin(pt,pc,service);
+#endif
         syscall_publish(&syscall_publication,((uint32_t)pt+1u)<<16|service,pc);
+    }
 }
 void hal_deadline_syscall_exit(void)
 {
     /* Clear even if Comm disabled the gate while the syscall was running. */
     if(atomic_load(&syscall_publication.meta))syscall_publish(&syscall_publication,0,0);
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    critical_syscall_end();
+#endif
 }
 static void syscall_trace_reset(void)
 {

@@ -1,0 +1,319 @@
+.chapter pt0 protothread autostart
+loop0:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop0
+
+.chapter pt1 protothread autostart
+loop1:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop1
+
+.chapter pt2 protothread autostart
+loop2:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop2
+
+.chapter pt3 protothread autostart
+loop3:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop3
+
+.chapter pt4 protothread autostart
+loop4:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop4
+
+.chapter pt5 protothread autostart
+loop5:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop5
+
+.chapter pt6 protothread autostart
+loop6:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop6
+
+.chapter pt7 protothread autostart
+loop7:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop7
+
+.chapter pt8 protothread autostart
+loop8:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop8
+
+.chapter pt9 protothread autostart
+loop9:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop9
+
+.chapter pt10 protothread autostart
+loop10:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop10
+
+.chapter pt11 protothread autostart
+loop11:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop11
+
+.chapter pt12 protothread autostart
+loop12:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop12
+
+.chapter pt13 protothread autostart
+loop13:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop13
+
+.chapter pt14 protothread autostart
+loop14:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop14
+
+.chapter pt15 protothread autostart
+loop15:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop15
+
+.chapter pt16 protothread autostart
+loop16:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop16
+
+.chapter pt17 protothread autostart
+loop17:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop17
+
+.chapter pt18 protothread autostart
+loop18:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop18
+
+.chapter pt19 protothread autostart
+loop19:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop19
+
+.chapter pt20 protothread autostart
+loop20:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop20
+
+.chapter pt21 protothread autostart
+loop21:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop21
+
+.chapter pt22 protothread autostart
+loop22:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop22
+
+.chapter pt23 protothread autostart
+loop23:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop23
+
+.chapter pt24 protothread autostart
+loop24:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop24
+
+.chapter pt25 protothread autostart
+loop25:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop25
+
+.chapter pt26 protothread autostart
+loop26:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop26
+
+.chapter pt27 protothread autostart
+loop27:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop27
+
+.chapter pt28 protothread autostart
+loop28:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop28
+
+.chapter pt29 protothread autostart
+loop29:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop29
+
+.chapter pt30 protothread autostart
+loop30:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop30
+
+.chapter pt31 protothread autostart
+loop31:
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    JMP loop31

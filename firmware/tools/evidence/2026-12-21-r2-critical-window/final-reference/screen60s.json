@@ -1,0 +1,786 @@
+{
+  "completed": true,
+  "scope": "B single board 60s aggregate CPU, no extra noFlow phase; all temporary observers OFF; no per-core instrumentation, no firmware/persistent writes",
+  "samples": [
+    {
+      "seconds": 0.01419470808468759,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014187249937094748
+    },
+    {
+      "seconds": 2.0313359160209075,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01460833300370723
+    },
+    {
+      "seconds": 4.020225708023645,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01258679199963808
+    },
+    {
+      "seconds": 6.030715083004907,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 31.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012361041037365794
+    },
+    {
+      "seconds": 8.03609916602727,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01214954094029963
+    },
+    {
+      "seconds": 10.031145375105552,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014937166939489543
+    },
+    {
+      "seconds": 12.025719583034515,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012267709011211991
+    },
+    {
+      "seconds": 14.030654791044071,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.015047374996356666
+    },
+    {
+      "seconds": 16.03508825006429,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01188758306670934
+    },
+    {
+      "seconds": 18.023146583000198,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013083417084999382
+    },
+    {
+      "seconds": 20.037338125053793,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013396458933129907
+    },
+    {
+      "seconds": 22.015565666020848,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012410124996677041
+    },
+    {
+      "seconds": 24.02416837506462,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011688292026519775
+    },
+    {
+      "seconds": 26.021211708080955,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013150834012776613
+    },
+    {
+      "seconds": 28.02922908309847,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012547416030429304
+    },
+    {
+      "seconds": 30.025814416003413,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01450833398848772
+    },
+    {
+      "seconds": 32.01415229099803,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01148116693366319
+    },
+    {
+      "seconds": 34.02676875004545,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013368207961320877
+    },
+    {
+      "seconds": 36.02299908304121,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011890833964571357
+    },
+    {
+      "seconds": 38.02823333302513,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.016405041911639273
+    },
+    {
+      "seconds": 40.02720379107632,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012799625052139163
+    },
+    {
+      "seconds": 42.02176570799202,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.015218166983686388
+    },
+    {
+      "seconds": 44.0328688750742,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012757332995533943
+    },
+    {
+      "seconds": 46.02485429099761,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013124207966029644
+    },
+    {
+      "seconds": 48.02476395806298,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01305220799986273
+    },
+    {
+      "seconds": 50.038002916029654,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014907542034052312
+    },
+    {
+      "seconds": 52.02422183309682,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013314292067661881
+    },
+    {
+      "seconds": 54.028748333104886,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013020999962463975
+    },
+    {
+      "seconds": 56.022862415993586,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014146915986202657
+    },
+    {
+      "seconds": 58.02302995801438,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013098750030621886
+    },
+    {
+      "seconds": 60.01971866609529,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.016471375012770295
+    }
+  ],
+  "started_utc": "2026-12-21T16:37:39Z",
+  "automatic_reconnects": 0,
+  "installed_image_reference": {
+    "completed": true,
+    "scope": "User-requested consolidation install: Performance projectO2, protectedSDK, all six probesOFF; OTA confirmation,60s ordinary aggregate screen and safe USB commands; broader physical gates remain open",
+    "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+    "image_bytes": 1414576,
+    "readback_deferred": true,
+    "persistent_connection": true,
+    "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+    "info_before": {
+      "unique_id": "30962499065124",
+      "hardware": "backbone",
+      "firmware_version": "1.0.0",
+      "isa_major": 1,
+      "api_level": 1,
+      "max_package_bytes": 131072,
+      "max_protothreads": 32,
+      "max_topics": 192,
+      "protocol_version": 1,
+      "optional_hardware_known": true
+    },
+    "can_phase_source_level": 2,
+    "status_before": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 33.0,
+      "slowest_turn_us": 0
+    },
+    "archive_before": {
+      "generation": 19,
+      "boot_count": 265,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": 1,
+      "isolation_confirmed": true,
+      "cleanup_error": 0,
+      "total_records": 7,
+      "data_sha256": "71c14c290fcf851c08000d0f268bb3443d824336adb77e03ce677bbe63b69e6d"
+    },
+    "boot_count_before_upload": 277,
+    "firmware_begin_seconds": 11.910037791938521,
+    "last_chunk_sent": 2762,
+    "firmware_end_request_id": 3204611639,
+    "firmware_end_retries": [
+      {
+        "attempt": 1,
+        "same_request_id": 3204611639
+      },
+      {
+        "attempt": 2,
+        "same_request_id": 3204611639
+      }
+    ],
+    "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+    "firmware_end_seconds": 5.451746250037104,
+    "ota": {
+      "remote_confirmed": 0,
+      "gateway_trial_selected": true
+    },
+    "transfer_seconds": 82.74718016700353,
+    "info_after": {
+      "unique_id": "30962499065124",
+      "hardware": "backbone",
+      "firmware_version": "1.0.0",
+      "isa_major": 1,
+      "api_level": 1,
+      "max_package_bytes": 131072,
+      "max_protothreads": 32,
+      "max_topics": 192,
+      "protocol_version": 1,
+      "optional_hardware_known": true
+    },
+    "startup_status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 43.0,
+      "slowest_turn_us": 0
+    },
+    "sdk_confirmation_observed": true
+  },
+  "warmup": "8s active keepalive on same connection",
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 11056400,
+        "source_index": 0
+      }
+    ]
+  },
+  "log_levels_before_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "rows_before": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count_before": 278,
+  "archive_before": {
+    "generation": 19,
+    "boot_count": 265,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 7,
+    "data_sha256": "71c14c290fcf851c08000d0f268bb3443d824336adb77e03ce677bbe63b69e6d"
+  },
+  "ping_anchor_us": 16103061,
+  "active_seconds": 60.024511208059266,
+  "boot_count_after_active": 278,
+  "active_complete": true,
+  "noFlow_seconds": 3.4999102354049683e-06,
+  "final_info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "rows_after": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count_after": 278,
+  "archive_after": {
+    "generation": 19,
+    "boot_count": 265,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 7,
+    "data_sha256": "71c14c290fcf851c08000d0f268bb3443d824336adb77e03ce677bbe63b69e6d"
+  },
+  "log_levels_after_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "aggregate_cpu": {
+    "mean": 30.032258064516128,
+    "min": 30.0,
+    "max": 31.0,
+    "median": 30.0,
+    "p95": 30.0,
+    "samples": 31
+  }
+}

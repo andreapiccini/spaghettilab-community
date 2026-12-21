@@ -1,4 +1,4 @@
-# DEC-R2-CRITICAL-WINDOW-TRACE-20261221 — da approvare
+# DEC-R2-CRITICAL-WINDOW-TRACE-20261221 — approvato
 
 ## Risultato che motiva la proposta
 
@@ -69,4 +69,5 @@ misurato. Se il perimetro non basta,fermarsi e proporre revisione.
 Alternative: ripetere la sola fotografiaIRQ(non copre il trattoReady→VM),
 strumentazioneesterna(banco aggiuntivo),cambiare priorità o migrare servizi senza
 attribuzione(non proposto). Dopo l’attribuzione concordare la correzione concreta
-se non rientra già nel pianoR2 approvato. **Proposta non implementata.**
+se non rientra già nel pianoR2 approvato. **Approvazione esplicita21dicembre2026:** «approvo».
+Implementazione solo diagnostica nel perimetro descritto.

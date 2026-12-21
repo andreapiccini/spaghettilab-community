@@ -51,8 +51,14 @@ static ErrorCode r2_run(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t pre
 {
     if(!logical_open[pt])logical_us[pt]=0;
     uint64_t start=hal_time_us();
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    hal_critical_window_fragment_begin(pt,start);
+#endif
     ErrorCode err=interpreter_run_fragment(pt,result,limit,preempt,&logical_open[pt]);
     uint64_t span=hal_time_us()-start,total=(uint64_t)logical_us[pt]+span;
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    hal_critical_window_fragment_end(start+span);
+#endif
     logical_us[pt]=total>UINT32_MAX?UINT32_MAX:(uint32_t)total;
     ProtothreadContext *ctx;interpreter_context(pt,&ctx);
     if(logical_us[pt]>ctx->turn_us_max)ctx->turn_us_max=logical_us[pt];
@@ -438,6 +444,9 @@ void scheduler_program_changed(void)
     memset(logical_open,0,sizeof logical_open);memset(logical_us,0,sizeof logical_us);
 #endif
     program_epoch++;cursor=paused=ran=0;stopped=1;
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+    hal_critical_window_program(program_epoch);
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     urgent_mask=0;hal_deadline_cancel();
 #endif

@@ -133,3 +133,29 @@ extern volatile HalDeadlineSyscallTrace sbb_deadline_syscall_trace;
 void hal_deadline_syscall_enter(uint8_t pt,uint32_t pc,uint16_t service);
 void hal_deadline_syscall_exit(void);
 #endif
+
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+/** Runtime-only observer, version1. All times low32us; intervals <2^31us.
+ * flags:1 complete valid window (private current: active),2 ready,4 armed,
+ * 8 saturated counters/bins,16 invalid/dropped interval. Counts:low16 other
+ * fragments,high16 syscalls. phase_us is non-overlapping top-level time;
+ * fragment/syscall durations are NESTED subsets, never additive to phases.
+ * fragment end = fragment_begin_us+fragment_max_us, both clipped to window.
+ * Epoch is the Scheduler program identity; retired worst evidence remains
+ * readable after Delete but cannot become the next program's worst sample. */
+typedef struct {
+    uint32_t id,program_epoch,deadline_us,ready_us,resume_us,armed_us,flags;
+    uint16_t phase_us[14];
+    uint32_t other_vm_us,fragment_max_us,fragment_pt,fragment_begin_us;
+    uint32_t syscall_pre_us,syscall_post_us,syscall_max_us,syscall_meta,syscall_pc;
+    uint32_t syscall_begin_us,syscall_end_us,counts;
+} HalCriticalWindowSample;
+typedef struct {
+    uint32_t version,current_epoch,invalid,canceled;
+    HalCriticalWindowSample worst;
+} HalCriticalWindowTrace;
+extern volatile HalCriticalWindowTrace sbb_critical_window_trace;
+void hal_critical_window_program(uint32_t epoch);
+void hal_critical_window_fragment_begin(uint8_t pt,uint64_t start_us);
+void hal_critical_window_fragment_end(uint64_t end_us);
+#endif

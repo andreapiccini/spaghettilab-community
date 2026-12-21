@@ -11,6 +11,9 @@ static atomic_uchar armed,pending;
 void sim_deadline_reset(void){
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+#if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
+critical_reset();critical_live.serial=0;sbb_critical_window_trace.current_epoch=0;
+#endif
 syscall_publication.sequence=syscall_publication.meta=syscall_publication.pc=0;
 syscall_irq_seq=syscall_irq_time=syscall_irq_meta=syscall_irq_pc=syscall_irq_flags=syscall_irq_invalid=0;
 sbb_deadline_syscall_trace=(HalDeadlineSyscallTrace){0};

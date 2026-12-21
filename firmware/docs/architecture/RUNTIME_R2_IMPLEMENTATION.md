@@ -1,5 +1,26 @@
 # R2 — worker4KiB avviato, confronto fisico concluso, timing aperto
 
+## Checkpoint21dicembre — finestra misurata, Q8 escluso
+
+Sonda finestra critica approvata («approvo»),implementata/defaultOFF e provata.
+929µs extra:225 fino aReady,704 fino alla ripresa;526 nel frammento di un altro
+contesto,con396µs di syscall annidate (massima publish289µs). Tempi di parete,
+non CPU esclusiva. [Prove e contratto](../../tools/evidence/2026-12-21-r2-critical-window/README.md).
+256B statici/zero nuova IRAM; nessuna modifica della politica di scheduling.
+
+Confronto Q8 già previsto daR2: relativo0/1250oltre+1ms,ma VM07originale
+**432/600fuori±1ms,max2479µs**; controlloQ16 **0/600,max684µs**.
+**Q8 non adottato.** [Confronto completo](../../tools/evidence/2026-12-21-r2-quantum8/README.md).
+La continuazione dopo8istruzioni perde l'urgenza prima della nona,publish.
+[Nuovo piano](PROPOSED_R2_DEADLINE_CONTINUATION_2026-12-21.md) da approvare:
+conservare precedenza nello stesso turno logico senza saltare servizi o limiti.
+Nessuna implementazione di questa nuova politica,nessuna promessa10/100µs.
+
+25d53 esatto ripristinato/confermatoSDK boot278,60s+funzionali/StopDelete/INFO e
+16righe isolate;sessione44completata,USBchiusa. R2/sonde defaultOFF,nessun main/tag,
+criterio originale o nuova CI chiusi. I checkpoint sotto sono cronologia.
+
+
 Nuovo checkpoint: [sonda syscall](PROPOSED_R2_SYSCALL_CONTEXT_TRACE_2026-12-21.md)
 approvata,implementata/defaultOFF e provata.4gruppi ASan/UBSan,2pthread,2OFF e
 buildSDKON/OFF.2catture18s reali,1000recordvalidi ciascuna,causa non identificata;

@@ -1,5 +1,26 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+## Ultimo checkpoint21dicembre — TIMING-R2-DIAG-02 completato nel proprio perimetro
+
+Finestra critica approvata e misurata:929µs,di cui526 nel frammento di altro PT;
+396µs syscall annidate,maxpublish289µs. Non CPUesclusiva. Nessun criterio originale
+chiuso. [Prove e limiti](../../tools/evidence/2026-12-21-r2-critical-window/README.md).
+
+TIMING-R2-Q8: confronto già autorizzatoR2 eseguito; relativo0/1250oltre+1ms,
+ma VM07originale432/600fuori±1ms,max2479µs. Q16control600/600,max684µs.
+**Q8 escluso.** [Evidenza](../../tools/evidence/2026-12-21-r2-quantum8/README.md).
+
+Nuovo **TIMING-R2-CONT-01**: conservare precedenza della continuazione dello stesso
+turno logico al confine dei frammenti. [Piano e contratti](../architecture/PROPOSED_R2_DEADLINE_CONTINUATION_2026-12-21.md).
+Compatibilità:nessuna ISA/Flow/slot/clock o timeout cambiato; D10=1000 eD85 invariati.
+Limite:8Bstatici,frame+32B,testo8KiB,zeroheap/task/IRAMentroR2. Fairness,32contesti,
+Wait/Yield/Pause/Stop/Swap/debug e nessun tagobsoleto; test ripresa e evento osservabile
+entrambi necessari. **Da approvare prima del codice**,non coperto dalle sonde.
+
+Riferimento25d53/SDKboot278,60s+funzionali passati,Idle/16righeisolate,USBchiusa.
+Le annotazioni precedenti sotto sono cronologia.
+
+
 Checkpoint21dicembre: TIMING-R2-DIAG-01 approvato/implementato e provato,
 contratto della sonda verificato,attribuzione causale inconclusiva. Nessun
 criterio temporale chiuso. [Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).

@@ -1,5 +1,7 @@
 # Stato corrente dei ticket
 
+Aggiornamento21dicembre2026: finestra critica R2 approvata e verificata (256B statici,zero nuova IRAM);929µs extra,526 nel frammento di altro contesto,396 syscall annidate,maxpublish289µs. Q8 già previsto dal piano passa relativo0/1250oltre+1ms ma fallisce VM07originale432/600,max2479µs; Q16control0/600,max684µs. Q8 escluso. Nuova continuazione prioritaria proposta,non approvata/implementata. Riferimento25d53 esatto/SDKboot278,60s+funzionali e USBchiusa. Nessun criterio originale/tag o nuova CI chiuso. [Prove](../../tools/evidence/2026-12-21-r2-critical-window/README.md) · [Confronto](../../tools/evidence/2026-12-21-r2-quantum8/README.md) · [Piano](../architecture/PROPOSED_R2_DEADLINE_CONTINUATION_2026-12-21.md).
+
 
 Aggiornamento21dicembre2026: sonda syscallR2 esplicitamente approvata e implementata/defaultOFF. ON/OFFSDK,audit64Bstatici/256BIRAMfisica,4gruppiASan/UBSan+2pthread+2OFF passati. Due catture18s con1000recordvalidi ciascuna,causa inconclusiva: fuori syscallIRQ,timerPT0 nonmarcatoarmato,Ready→VM887/989µs; nessuna modifica scheduling o criteriochiuso. Nuova finestracritica proposta da approvare. Riferimento esatto25d53/SDKboot273,60s+funzionali/INFO/righeisolate e USBchiusa. [Prove](../../tools/evidence/2026-12-21-r2-syscall-context/README.md).
 
