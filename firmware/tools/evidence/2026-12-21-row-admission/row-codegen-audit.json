@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "scope": "Actual row admission query has direct aligned32bit load, no calls; row module retains its preexisting RMW fault-mask helpers, no new load/store helpers",
+  "image_sha256": "dff642dd52425afb84f0b73af28fe961951db1d7d7c7b5c3fe412fffeed7f21d",
+  "sdk_hardware_rmw_disabled_preserved": true,
+  "row_object_load_store_helpers": false,
+  "admission_query_calls": false,
+  "object_query_disassembly": "<row_manager_runtime_detach_status>:\n   0:\t004136        \tentry\ta1, 32\n   3:\t000081        \tl32r\ta8, fffc0004 <row_manager_runtime_detach_status+0xfffc0004>\n   6:\t0888      \tl32i.n\ta8, a8, 0\n   8:\t089c      \tbeqz.n\ta8, 1c <row_manager_runtime_detach_status+0x1c>\n   a:\t000081        \tl32r\ta8, fffc000c <row_manager_runtime_detach_status+0xfffc000c>\n   d:\t0020c0        \tmemw\n  10:\t0828      \tl32i.n\ta2, a8, 0\n  12:\t0020c0        \tmemw\n  15:\tf42020        \textui\ta2, a2, 0, 16\n  18:\t0000c6        \tj\t1f <row_manager_runtime_detach_status+0x1f>\n  1b:\t00          \t.byte\t00\n  1c:\t000021        \tl32r\ta2, fffc001c <row_manager_runtime_detach_status+0xfffc001c>\n  1f:\tf01d      \tretw.n\n\nDisassembly of section .text.row_manager_on_completion:\n\nDisassembly of section .text.row_manager_cancel_operation:\n\nDisassembly of section .text.row_manager_complete_operation:\n\nDisassembly of section .text.row_manager_set_vport:\n\nDisassembly of section .text.row_manager_round:\n\nDisassembly of section .text.row_manager_vport_state:\n\nDisassembly of section .text.row_manager_comm_round:\n\nDisassembly of section .text.row_manager_note_voltage:\n\nDisassembly of section .text.row_manager_voltage:\n\nDisassembly of section .text.row_manager_runtime_idle:\n",
+  "linked_function_bytes_match_object_except_validated_l32r_literal_relocations": true,
+  "literal_relocation_offsets": [
+    3,
+    10,
+    28
+  ],
+  "function_bytes": 33,
+  "note": "Protected SDK hardware RMW disabled unchanged. New query uses only load/store32bit; existing row fault-mask RMW helpers remain. Linked ELF property mapping displays data; decoded object is matched to actual linked bytes with only validated L32R literal relocations, internal branches unchanged."
+}

@@ -1,0 +1,140 @@
+.topic fast_extra 0x0410 value int none fast 100
+.topic fast_sequence 0x0411 value int none fast 100
+.topic fast_after 0x0412 value int none fast 100
+.chapter fast protothread autostart
+    PUSH_I32 10000000
+    SYSCALL wait_us
+    PUSH_I32 1000
+    STORE_L 0
+loop_fast:
+    SYSCALL time_now
+    STORE_L 1
+    PUSH_I32 1
+    SYSCALL wait_ms
+    SYSCALL time_now
+    DUP
+    STORE_L 3
+    LOAD_L 1
+    SUB_I
+    PUSH_I32 1000
+    SUB_I
+    STORE_L 2
+    PUSH_I32 fast_extra
+    LOAD_L 2
+    SYSCALL publish
+    PUSH_I32 fast_after
+    LOAD_L 3
+    SYSCALL publish
+    PUSH_I32 fast_sequence
+    LOAD_L 0
+    SYSCALL publish
+    LOAD_L 0
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 0
+    JNZ loop_fast
+    HALT
+.topic medium_extra 0x0420 value int none medium 100
+.topic medium_sequence 0x0421 value int none medium 100
+.topic medium_after 0x0422 value int none medium 100
+.chapter medium protothread autostart
+    PUSH_I32 10000000
+    SYSCALL wait_us
+    PUSH_I32 200
+    STORE_L 0
+loop_medium:
+    SYSCALL time_now
+    STORE_L 1
+    PUSH_I32 10
+    SYSCALL wait_ms
+    SYSCALL time_now
+    DUP
+    STORE_L 3
+    LOAD_L 1
+    SUB_I
+    PUSH_I32 10000
+    SUB_I
+    STORE_L 2
+    PUSH_I32 medium_extra
+    LOAD_L 2
+    SYSCALL publish
+    PUSH_I32 medium_after
+    LOAD_L 3
+    SYSCALL publish
+    PUSH_I32 medium_sequence
+    LOAD_L 0
+    SYSCALL publish
+    LOAD_L 0
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 0
+    JNZ loop_medium
+    HALT
+.topic slow_extra 0x0430 value int none slow 100
+.topic slow_sequence 0x0431 value int none slow 100
+.topic slow_after 0x0432 value int none slow 100
+.chapter slow protothread autostart
+    PUSH_I32 10000000
+    SYSCALL wait_us
+    PUSH_I32 50
+    STORE_L 0
+loop_slow:
+    SYSCALL time_now
+    STORE_L 1
+    PUSH_I32 100
+    SYSCALL wait_ms
+    SYSCALL time_now
+    DUP
+    STORE_L 3
+    LOAD_L 1
+    SUB_I
+    PUSH_I32 100000
+    SUB_I
+    STORE_L 2
+    PUSH_I32 slow_extra
+    LOAD_L 2
+    SYSCALL publish
+    PUSH_I32 slow_after
+    LOAD_L 3
+    SYSCALL publish
+    PUSH_I32 slow_sequence
+    LOAD_L 0
+    SYSCALL publish
+    LOAD_L 0
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 0
+    JNZ loop_slow
+    HALT
+.chapter compute protothread autostart
+.topic iterations 0x0202 value int none compute 100
+    PUSH_I32 1
+    STORE_L 0
+    PUSH_I32 1000
+    STORE_L 2
+work:
+    LOAD_L 0
+    PUSH_I32 17
+    MUL_I
+    PUSH_I32 31
+    ADD_I
+    STORE_L 0
+    LOAD_L 1
+    PUSH_I8 1
+    ADD_I
+    STORE_L 1
+    LOAD_L 2
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 2
+    JNZ work
+    PUSH_I32 iterations
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I32 1000
+    STORE_L 2
+    JMP work

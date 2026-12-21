@@ -1,0 +1,18 @@
+{
+  "base_commit": "c4f81b2410dbed0009979e7989088c9c7b3dbf04",
+  "image": {
+    "bytes": 1426112,
+    "sha256": "dff642dd52425afb84f0b73af28fe961951db1d7d7c7b5c3fe412fffeed7f21d",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Approved row admission snapshot experiment, all other paths held constant from e8294575",
+  "sources": {
+    "firmware/CMakeLists.txt": "8ffcfe749f1a044b81a5d92e44d58549edabd9e3d07a82b0ddcfc5cbff0f1be5",
+    "firmware/app/scheduler/CMakeLists.txt": "05ed904268715d11a75ad2290764b9b00defe95ee3035be8b88ba2d89cc81094",
+    "firmware/app/scheduler/scheduler.c": "d5d7843af577becd45b608980f5169053e902afc89929dfdaf8a5a5a32652568",
+    "firmware/middleware/row_manager/CMakeLists.txt": "b53c91f2186021daa59a000296c2aa1114c2a877daf9075681c08593d4b2c101",
+    "firmware/middleware/row_manager/include/row_manager.h": "543704da4318400217695aeff0089fc82896e6bbd851dba9bd5e5d2ffdc09ab5",
+    "firmware/middleware/row_manager/row_manager.c": "b0ae1226c7f558d207fa20698698994a209d60e89784c3bd2578fce8a202d35a",
+    "firmware/test/row_manager/test_row_manager.c": "14c2b21f4db082eb124bb3e6b80f329f973e2726a921841c7e8dd51c01cd0a34"
+  }
+}

@@ -50,6 +50,27 @@ static struct {
         ErrorCode error;
     } vport;
 } rm;
+/* Original result/precedence; caller owns rm.lock. */
+#define detach_status_locked() (rm.barrier||rm.vport.stage!=VP_IDLE?HAL_BUSY:rm.detach_error)
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+static atomic_uint runtime_admission=ATOMIC_VAR_INIT(HAL_INVALID_PARAM);
+_Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&_Alignof(atomic_uint)>=4,
+               "Admission snapshot requires aligned32bit loads/stores");
+static inline void admission_busy(void)
+{atomic_store_explicit(&runtime_admission,HAL_BUSY,memory_order_release);}
+#endif
+/* Every existing unlock publishes the same composite result while its fields
+ * are protected. Covers Runtime writers, Comm commit and future locked paths.
+ * Readers can conservatively retain BUSY until the actual transition finishes. */
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+static inline void row_unlock(void)
+{
+    atomic_store_explicit(&runtime_admission,detach_status_locked(),memory_order_release);
+    hal_unlock(rm.lock);
+}
+#else
+#define row_unlock() hal_unlock(rm.lock)
+#endif
 static void wake_runtime(void)
 {
     if(rm.queue){const HalCompletion event={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(rm.queue,&event);}
@@ -68,13 +89,13 @@ static ErrorCode setting_vport_begin(const uint8_t *value,uint16_t len)
     if(len!=1 || value[0]>1 || !rm.lock)return SYS_INVALID_VALUE;
     hal_lock(rm.lock);ErrorCode err=rm.setting.stage || rm.barrier || rm.vport.stage!=VP_IDLE?HAL_BUSY:ERR_OK;
     if(err==ERR_OK) {rm.setting.stage=1;rm.setting.source=value[0];rm.setting.flow=1;rm.setting.result=HAL_BUSY;}
-    hal_unlock(rm.lock);if(err==ERR_OK)wake_runtime();return err;
+    row_unlock();if(err==ERR_OK)wake_runtime();return err;
 }
 static ErrorCode setting_vport_poll(void)
 {
     hal_lock(rm.lock);ErrorCode err=rm.setting.stage==3?rm.setting.result:HAL_BUSY;
     if(rm.setting.stage==3)rm.setting.stage=0;
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 static void settings_changed(uint8_t local,const Event *event)
 {
@@ -83,6 +104,9 @@ static void settings_changed(uint8_t local,const Event *event)
 }
 ErrorCode row_manager_init(void)
 {
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+    admission_busy(); /* Startup only; no consumers until init is complete. */
+#endif
     memset(&rm,0,sizeof rm);atomic_store(&fault_rows,0);atomic_store(&source_changed,0);
     ErrorCode err=hal_lock_create(&rm.lock);
     if(err == ERR_OK)err=hal_queue_create(32,sizeof(HalCompletion),&rm.local);
@@ -113,7 +137,7 @@ ErrorCode row_manager_row_state(RowId row,RowStatus *out)
 {
     if(row >= 16)return ROW_UNKNOWN;
     if(!out || !rm.lock)return HAL_INVALID_PARAM;
-    hal_lock(rm.lock);*out=rm.rows[row];hal_unlock(rm.lock);return ERR_OK;
+    hal_lock(rm.lock);*out=rm.rows[row];row_unlock();return ERR_OK;
 }
 ErrorCode row_manager_mode_supported(RowMode mode)
 {
@@ -144,11 +168,14 @@ ErrorCode row_manager_configure_row(RowId row,RowMode mode,OwnerId who,uint16_t 
         if(mode != ROW_MODE_FREE)(void)safety_supervisor_note_row(row,1);
         rm.voltage_at[row]=0;s->requested=mode;s->owner=who;s->state=ROW_STATE_CHANGING;s->last_error=ERR_OK;
     }
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 static ErrorCode detach_rows(uint16_t mask,uint8_t preserve)
 {
     if(!rm.lock)return HAL_INVALID_PARAM;
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+    admission_busy(); /* Publish refusal before a new detach is observable. */
+#endif
     hal_lock(rm.lock);
     for(unsigned row=0;row<16;row++)if(mask&(1u<<row))rm.voltage_at[row]=0;
     if(!preserve) {
@@ -174,14 +201,24 @@ static ErrorCode detach_rows(uint16_t mask,uint8_t preserve)
             c->stage=SEND_OFF;
         s->state=c->locked ? ROW_STATE_LOCKED : ROW_STATE_CHANGING;
     }
-    hal_unlock(rm.lock);return ERR_OK;
+    row_unlock();return ERR_OK;
 }
 ErrorCode row_manager_detach(uint16_t mask) {return detach_rows(mask,0);}
 ErrorCode row_manager_detach_all(void) { return row_manager_detach(0xffff); }
 ErrorCode row_manager_detach_status(void)
 {
     if(!rm.lock)return HAL_INVALID_PARAM;
-    hal_lock(rm.lock);ErrorCode err=rm.barrier || rm.vport.stage != VP_IDLE ? HAL_BUSY : rm.detach_error;hal_unlock(rm.lock);return err;
+    hal_lock(rm.lock);ErrorCode err=detach_status_locked();row_unlock();return err;
+}
+ErrorCode row_manager_runtime_detach_status(void)
+{
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+    if(!rm.lock)return HAL_INVALID_PARAM;
+    /* Runtime admission only, not permission to read the other row fields. */
+    return (ErrorCode)atomic_load_explicit(&runtime_admission,memory_order_acquire);
+#else
+    return row_manager_detach_status();
+#endif
 }
 static GateState wanted(RowMode mode)
 {
@@ -241,7 +278,7 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
         }
         break;
     }
-    hal_unlock(rm.lock);return ERR_OK;
+    row_unlock();return ERR_OK;
 }
 static void finish(unsigned row,ErrorCode error,uint8_t isolated)
 {
@@ -284,7 +321,7 @@ ErrorCode row_manager_round(void)
             rm.restore_pending &= (uint16_t)~(1u<<row);
             rm.changes[row].locked=1;rm.changes[row].error=ROW_LOCKED;
         }
-        hal_unlock(rm.lock);(void)detach_rows((uint16_t)faults,1);
+        row_unlock();(void)detach_rows((uint16_t)faults,1);
     }
     uint32_t verify=safety_supervisor_recheck_epoch();
     if(verify!=rm.recheck_seen) {
@@ -358,7 +395,7 @@ ErrorCode row_manager_round(void)
             }
         }
     }
-    hal_unlock(rm.lock);
+    row_unlock();
     for(unsigned i=0;i<count;++i)(void)internal_bus_publish(TOPIC_ROW_CHANGED,LOG_SOURCE_ROW_MANAGER,events[i],6);
     recovery_round();
     return ERR_OK;
@@ -376,7 +413,7 @@ ErrorCode row_manager_cancel_operation(uint16_t id,uint8_t received)
             if(received)c->caller=0; /* no duplicate terminal notice */
         }
     }
-    hal_unlock(rm.lock);
+    row_unlock();
     return mask ? row_manager_detach(mask) : ERR_OK;
 }
 
@@ -385,13 +422,16 @@ void row_manager_complete_operation(uint16_t id)
     if(!rm.lock || !id)return;
     hal_lock(rm.lock);
     for(unsigned row=0;row<16;++row)if(rm.last_caller[row] == id)rm.last_caller[row]=0;
-    hal_unlock(rm.lock);
+    row_unlock();
 }
 
 /* ROW-04: all source-changing operations run in runtime; flash only in comm. */
 ErrorCode row_manager_set_vport(VportSource source,uint8_t enabled)
 {
     if((unsigned)source > VPORT_5V || enabled > 1 || !rm.lock)return HAL_INVALID_PARAM;
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+    admission_busy(); /* Every return below republishes the actual result. */
+#endif
     hal_lock(rm.lock);
     ErrorCode err=rm.barrier || rm.vport.stage != VP_IDLE ? HAL_BUSY : ERR_OK;
     for(unsigned row=0;err == ERR_OK && row<16;++row)
@@ -402,7 +442,7 @@ ErrorCode row_manager_set_vport(VportSource source,uint8_t enabled)
         rm.vport.deadline=hal_time_us()+5000;rm.vport.stage=VP_OFF_DELAY;
         ++rm.vport.generation;rm.vport.error=HAL_BUSY;
     }
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 ErrorCode row_manager_vport_state(VportSource *source,uint8_t *enabled)
 {
@@ -410,7 +450,7 @@ ErrorCode row_manager_vport_state(VportSource *source,uint8_t *enabled)
     hal_lock(rm.lock);
     *source=rm.vport.source;ErrorCode err=hal_signal_read(SIGNAL_VPORT_EN,enabled);
     if(err == ERR_OK)err=rm.vport.stage != VP_IDLE ? HAL_BUSY : rm.vport.error;
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 static void vport_fail(ErrorCode err)
 {
@@ -454,17 +494,17 @@ ErrorCode row_manager_comm_round(void)
 {
     if(!rm.lock)return HAL_INVALID_PARAM;
     hal_lock(rm.lock);
-    if(rm.vport.stage != VP_COMMIT) {hal_unlock(rm.lock);return ERR_OK;}
+    if(rm.vport.stage != VP_COMMIT) {row_unlock();return ERR_OK;}
     rm.vport.stage=VP_COMMITTING;
     uint8_t source=(uint8_t)rm.vport.source;uint32_t generation=rm.vport.generation;
-    hal_unlock(rm.lock);
+    row_unlock();
     ErrorCode err=settings_write(0x10,&source,1,LOG_SOURCE_ROW_MANAGER);
     hal_lock(rm.lock);
     if(rm.vport.stage == VP_COMMITTING && rm.vport.generation == generation) {
         if(err != ERR_OK)vport_fail(err);
         else {rm.vport.error=ERR_OK;rm.vport.stage=VP_IDLE;}
     }
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 
 /* SAF-04: only runtime clears local locks and replays the saved desired modes.
@@ -487,7 +527,7 @@ static void recovery_round(void)
         }
     }
     uint16_t pending=rm.recovery_seen==epoch ? rm.restore_pending : 0;
-    hal_unlock(rm.lock);
+    row_unlock();
     for(unsigned row=0;row<16;++row) {
         if(unlocked & (1u<<row)) {
             uint8_t event[6]={(uint8_t)row,ROW_STATE_FREE,ROW_MODE_FREE,0,0,0};
@@ -496,7 +536,7 @@ static void recovery_round(void)
         if(pending & (1u<<row)) {
             ErrorCode err=row_manager_configure_row(row,rm.saved_modes[row],rm.saved_owners[row],0);
             if(err==ERR_OK) {
-                hal_lock(rm.lock);rm.restore_pending &= (uint16_t)~(1u<<row);hal_unlock(rm.lock);
+                hal_lock(rm.lock);rm.restore_pending &= (uint16_t)~(1u<<row);row_unlock();
             }
         }
     }
@@ -513,33 +553,33 @@ static void setting_vport_round(void)
         else if(!rm.setting.stage && rm.vport.stage==VP_IDLE) {
             rm.setting.stage=1;rm.setting.source=source;rm.setting.flow=0;rm.setting.result=HAL_BUSY;atomic_store(&source_changed,0);
         }
-        hal_unlock(rm.lock);
+        row_unlock();
     }
     hal_lock(rm.lock);uint8_t stage=rm.setting.stage,source=rm.setting.source;
-    hal_unlock(rm.lock);
+    row_unlock();
     ErrorCode err=HAL_BUSY;
     if(stage==1) {
         uint8_t enabled=0;err=hal_signal_read(SIGNAL_VPORT_EN,&enabled);
         if(err==ERR_OK)err=row_manager_set_vport((VportSource)source,enabled);
-        if(err==ERR_OK) {hal_lock(rm.lock);rm.setting.stage=2;hal_unlock(rm.lock);return;}
+        if(err==ERR_OK) {hal_lock(rm.lock);rm.setting.stage=2;row_unlock();return;}
         /* HAL_BUSY means no physical job accepted: keep the queued phase,
          * never infer success from another idle controller's state. */
     } else if(stage==2) {VportSource current;uint8_t enabled;err=row_manager_vport_state(&current,&enabled);}
     else return;
-    if(err!=HAL_BUSY) {hal_lock(rm.lock);rm.setting.result=err;rm.setting.stage=rm.setting.flow?3:0;hal_unlock(rm.lock);}
+    if(err!=HAL_BUSY) {hal_lock(rm.lock);rm.setting.result=err;rm.setting.stage=rm.setting.flow?3:0;row_unlock();}
 }
 
 void row_manager_note_voltage(RowId row,float volts)
 {
     if(row>=16||!rm.lock||!isfinite(volts)||volts<0)return;
-    hal_lock(rm.lock);rm.volts[row]=volts;rm.voltage_at[row]=hal_time_us()+1;hal_unlock(rm.lock);
+    hal_lock(rm.lock);rm.volts[row]=volts;rm.voltage_at[row]=hal_time_us()+1;row_unlock();
 }
 ErrorCode row_manager_voltage(RowId row,float *volts)
 {
     if(row>=16||!rm.lock||!volts)return HAL_INVALID_PARAM;
     hal_lock(rm.lock);uint64_t at=rm.voltage_at[row],now=hal_time_us();ErrorCode err=HAL_BUSY;
     if(at&&now>=at-1&&now-(at-1)<=100000){*volts=rm.volts[row];err=ERR_OK;}
-    hal_unlock(rm.lock);return err;
+    row_unlock();return err;
 }
 
 uint8_t row_manager_runtime_idle(void)
@@ -557,5 +597,5 @@ uint8_t row_manager_runtime_idle(void)
         if(c->stage!=IDLE||c->locked||row->mode!=ROW_MODE_FREE||row->requested!=ROW_MODE_FREE||
            row->state!=ROW_STATE_FREE||row->owner||row->last_error!=ERR_OK)idle=0;
     }
-    hal_unlock(rm.lock);return idle;
+    row_unlock();return idle;
 }

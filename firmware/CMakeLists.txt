@@ -18,6 +18,11 @@ if(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC)
   add_compile_definitions(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC=1)
 endif()
 
+# DEC-ROW-ADMISSION-SNAPSHOT-20261221: Runtime-only derived admission result.
+option(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT "Read row isolation admission without waiting for the row mutex" OFF)
+# Only row_manager and scheduler need this private define; keep SDK units
+# unchanged and reuse their objects between qualified bench variants.
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)

@@ -25,6 +25,11 @@ ErrorCode row_manager_detach(uint16_t rows_mask);
 ErrorCode row_manager_detach_all(void);
 /** HAL_BUSY until every selected row was read back Hi-Z; otherwise final status. */
 ErrorCode row_manager_detach_status(void);
+/** Runtime/Scheduler only: same isolation result, no access to row internals.
+ * Experimental snapshot publishes BUSY before new detach/VPORT work and OK
+ * only after existing readback/commit gates; other contexts keep the locked
+ * query. Startup/reinit require no concurrent consumers. OFF uses old query. */
+ErrorCode row_manager_runtime_detach_status(void);
 ErrorCode row_manager_on_completion(const HalCompletion *completion);
 ErrorCode row_manager_round(void);
 

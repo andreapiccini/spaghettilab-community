@@ -21,6 +21,11 @@ typedef struct {
     uint32_t token;
     SchedulerReply reply;
 } SchedulerQueuedCommand;
+#if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
+#define scheduler_rows_detach_status row_manager_runtime_detach_status
+#else
+#define scheduler_rows_detach_status row_manager_detach_status
+#endif
 static HalQueue *commands, *runtime;
 static void (*command_handler)(const RuntimeCommand *);
 static void (*debug_handler)(void);
@@ -259,7 +264,7 @@ static void drain_commands(void)
 
 uint32_t scheduler_wait_us(void)
 {
-    if(rows_bound && row_manager_detach_status() != ERR_OK)return 1000;
+    if(rows_bound && scheduler_rows_detach_status() != ERR_OK)return 1000;
     uint32_t wait = 1000u;
     if (paused || stopped) return wait;
     uint8_t count;
@@ -289,7 +294,7 @@ ErrorCode scheduler_round(void)
     ErrorCode deadline_result=scheduler_deadline_refresh();
     if(deadline_result!=ERR_OK)return deadline_result;
 #endif
-    if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || row_manager_detach_status() == ERR_OK)) {
+    if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
         wake_waits();
         uint8_t count;
         (void)interpreter_count(&count);
@@ -301,7 +306,7 @@ ErrorCode scheduler_round(void)
 #endif
         uint32_t epoch = program_epoch;
         for (uint8_t i = 0; i < count && !paused && !stopped && epoch == program_epoch &&
-             (!rows_bound || row_manager_detach_status() == ERR_OK); i++) {
+             (!rows_bound || scheduler_rows_detach_status() == ERR_OK); i++) {
             const uint8_t pt = (uint8_t)((first + i) % count);
             ProtothreadContext *ctx;
             (void)interpreter_context(pt, &ctx);
@@ -394,7 +399,7 @@ void scheduler_configuration_hold(uint8_t held) {configuration_held=held!=0;
 static uint8_t deadline_allowed(void)
 {
     return !deadline_failed&&!configuration_held&&!paused&&!stopped&&(!run_guard||run_guard())&&
-        (!rows_bound||row_manager_detach_status()==ERR_OK);
+        (!rows_bound||scheduler_rows_detach_status()==ERR_OK);
 }
 ErrorCode scheduler_deadline_start(HalQueue *queue)
 {

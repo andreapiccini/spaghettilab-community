@@ -35,6 +35,13 @@ static uint8_t regs[16];
 static HalCompletion result;
 static unsigned results;
 static uint8_t inject_hal_failure;
+static void admission_matches_locked_result(void)
+{
+    /* Read the snapshot FIRST: the old locked query republishes on unlock and
+     * must not hide a missing publication in the code under test. */
+    ErrorCode snapshot=row_manager_runtime_detach_status();
+    ErrorCode locked=row_manager_detach_status();TEST_ASSERT_EQUAL(locked,snapshot);
+}
 static void pump(unsigned us)
 {
     for(unsigned n=0;n<us;n+=100) {
@@ -52,7 +59,7 @@ static void pump(unsigned us)
             }
             else {result=c;results++;scheduler_operation_done(c.operation_id,c.status,c.length);}
         }
-        io_access_round();generator_round();row_manager_round();
+        io_access_round();generator_round();row_manager_round();admission_matches_locked_result();
     }
 }
 void setUp(void)
@@ -68,6 +75,7 @@ void setUp(void)
     TEST_ASSERT_EQUAL(ERR_OK,power_init(safety_q));
     TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_init(safety_q));
     TEST_ASSERT_EQUAL(ERR_OK,row_manager_init());row_manager_set_queue(runtime_q);
+    TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());
     TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_detach_status());
     pump(150000);TEST_ASSERT_EQUAL(ERR_OK,row_manager_detach_status());
 }
@@ -528,9 +536,34 @@ static void test_idle_requires_free_verified_rows_and_fault_callback_posts_wake(
     TEST_ASSERT_FALSE(row_manager_runtime_idle());
     TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(runtime_q,&event,0));TEST_ASSERT_EQUAL(HAL_OPERATION_WAKE,event.operation_id);
 }
+
+static void test_admission_snapshot_preserves_barrier_error_and_idempotent_detach(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_runtime_detach_status());
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_detach(1u<<2));TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_detach((1u<<2)|(1u<<3)));TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());
+    sim_override_gate_readback(2,GATES_VCC,1);pump(150000);
+    TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,row_manager_runtime_detach_status());admission_matches_locked_result();
+    pump(10000);TEST_ASSERT_EQUAL(ROW_CHANGE_FAILED,row_manager_runtime_detach_status());
+    sim_override_gate_readback(2,GATES_HIZ,0);TEST_ASSERT_EQUAL(ERR_OK,row_manager_detach_all());
+    TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());pump(150000);TEST_ASSERT_EQUAL(ERR_OK,row_manager_runtime_detach_status());
+}
+static void test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_source_cut(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_set_vport(VPORT_5V,0));TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());
+    pump(11000);TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_comm_round());TEST_ASSERT_EQUAL(ERR_OK,row_manager_runtime_detach_status());admission_matches_locked_result();
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_set_vport(VPORT_3V3,0));pump(11000);
+    TEST_ASSERT_EQUAL(HAL_BUSY,row_manager_runtime_detach_status());sim_storage_fail_next(0,0,1);
+    TEST_ASSERT_EQUAL(HAL_IO,row_manager_comm_round());
+    /* Original D85 result after failed VPORT commit is detach_error, while
+     * vport_state reports HAL_IO and the actual source is inhibited. */
+    admission_matches_locked_result();TEST_ASSERT_EQUAL(ERR_OK,row_manager_runtime_detach_status());
+    VportSource source;uint8_t enabled;TEST_ASSERT_EQUAL(HAL_IO,row_manager_vport_state(&source,&enabled));TEST_ASSERT_FALSE(enabled);
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_idle_requires_free_verified_rows_and_fault_callback_posts_wake);RUN_TEST(test_power_readback_uses_corrected_voltage_without_changing_existing_limits);RUN_TEST(test_calibrated_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_calibrated_reference_service_settles_publishes_and_stops);RUN_TEST(test_square_service_uses_direct_pin_and_returns_actual);RUN_TEST(test_reference_service_settles_publishes_and_stops);RUN_TEST(test_reference_stop_and_restart_barrier);RUN_TEST(test_late_reference_completion_cannot_leave_source_active);RUN_TEST(test_frequency_timeout_stop_and_restart_wait_for_terminal_notice);RUN_TEST(test_continuous_and_frequency_services_from_real_edges);RUN_TEST(test_capture_overflow_and_queue_pressure_are_not_lost);RUN_TEST(test_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_stop_cancels_capture_and_waiter_without_late_resume);RUN_TEST(test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers);
+    UNITY_BEGIN();RUN_TEST(test_admission_snapshot_preserves_barrier_error_and_idempotent_detach);RUN_TEST(test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_source_cut);RUN_TEST(test_idle_requires_free_verified_rows_and_fault_callback_posts_wake);RUN_TEST(test_power_readback_uses_corrected_voltage_without_changing_existing_limits);RUN_TEST(test_calibrated_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_calibrated_reference_service_settles_publishes_and_stops);RUN_TEST(test_square_service_uses_direct_pin_and_returns_actual);RUN_TEST(test_reference_service_settles_publishes_and_stops);RUN_TEST(test_reference_stop_and_restart_barrier);RUN_TEST(test_late_reference_completion_cannot_leave_source_active);RUN_TEST(test_frequency_timeout_stop_and_restart_wait_for_terminal_notice);RUN_TEST(test_continuous_and_frequency_services_from_real_edges);RUN_TEST(test_capture_overflow_and_queue_pressure_are_not_lost);RUN_TEST(test_measurement_syscalls_publish_and_preserve_operational_errors);RUN_TEST(test_stop_cancels_capture_and_waiter_without_late_resume);RUN_TEST(test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers);
     RUN_TEST(test_pulse_timeout_while_queued_and_capture_waits_for_cleanup);
     RUN_TEST(test_row_change_cancels_pulse_before_power_target_and_isolation);
     RUN_TEST(test_safety_fault_cancels_pulse);RUN_TEST(test_pin_syscalls_use_actual_rows_and_trap_bad_access);RUN_TEST(test_power_confirmation_event_and_settling);

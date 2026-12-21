@@ -1,0 +1,41 @@
+{
+  "scope": "Diagnostic followup has added after-read publications, not same package/cost as original multiOFF. Closest after-read follows Runtime VM entry41us; next sample1479us later, no ambiguity in this local match.",
+  "sample": {
+    "index": 327,
+    "extra_us": 1718,
+    "after_us": 518425746,
+    "before_us": 518423028
+  },
+  "runtime_trace": {
+    "current.deadline_us": 519669241,
+    "current.entered_us": 519668252,
+    "current.armed_us": 0,
+    "current.ready_us": 519669561,
+    "current.irq_entry": 519667050,
+    "current.flags": 0,
+    "worst.deadline_us": 518424033,
+    "worst.entered_us": 518423040,
+    "worst.armed_us": 0,
+    "worst.irq_us": 518423965,
+    "worst.ready_us": 518424459,
+    "worst.resume_us": 518425705,
+    "worst.phase": 4,
+    "worst.irq_phase": 2,
+    "worst.flags": 13,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "runtime_offsets_from_actual_deadline_us": {
+    "worst.entered_us": -993,
+    "worst.irq_us": -68,
+    "worst.ready_us": 426,
+    "worst.resume_us": 1672
+  },
+  "ready_to_vm_entry_us": 1246,
+  "actual_selected_deadline_vs_program_before_plus_1000_us": 5,
+  "vm_entry_to_time_read_us": 41,
+  "irq_generation_proven": false,
+  "arm_for_this_deadline_observed": false,
+  "note": "No specific PT0 arm recorded, another PT deadline may be the global timer minimum. Fresh IRQ alone does not certify target generation. Lock maximum782us on another deadline is not attributed to this case."
+}
