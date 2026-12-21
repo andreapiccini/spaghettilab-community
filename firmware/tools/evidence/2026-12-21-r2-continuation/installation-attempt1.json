@@ -1,0 +1,63 @@
+{
+  "completed": false,
+  "scope": "Approved R2 4KiB worker plus corrected heartbeat ordering core0 comparison; direct wake and8-instruction fragments with approved persistent deadline continuation; install only, no timing claim",
+  "image_sha256": "13e328f051aa00eb3f1f8f81d10d49429a6233b36d75f92c4e6ef31375990dbc",
+  "image_bytes": 1429248,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 19,
+    "boot_count": 265,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 7,
+    "data_sha256": "71c14c290fcf851c08000d0f268bb3443d824336adb77e03ce677bbe63b69e6d"
+  },
+  "boot_count_before_upload": 279,
+  "firmware_begin_seconds": 11.766063125105575,
+  "last_chunk_sent": 2791,
+  "firmware_end_request_id": 2140315732,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 2140315732
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 2140315732
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.169067292008549,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 62.39678820804693,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-continuation-2026-12-21/screen_off_persistent.py\", line 49, in <module>\n    d['events_before_postboot_hello']=d['events'];d['events']=[];c=Observed(p,flow_pb2,notify=lambda m:d['events'].append(MessageToDict(m,preserving_proto_field_name=True)));d['info_after']=MessageToDict(c.hello(),preserving_proto_field_name=True);assert d['info_after']['unique_id']=='30962499065124';d['startup_status']=safe(c)\n                                                                                                                                                                                                            ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-continuation-2026-12-21/screen_off_persistent.py\", line 35, in request\n    try:return super().request(body,*args,**fields)\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n"
+}

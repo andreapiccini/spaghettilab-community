@@ -61,6 +61,15 @@ if(SBB_EXPERIMENT_RUNTIME_R2)
       SBB_RUNTIME_FRAGMENT_INSTRUCTIONS=${SBB_RUNTIME_FRAGMENT_INSTRUCTIONS})
 endif()
 
+# DEC-R2-DEADLINE-CONTINUATION-20261221: approved, experimental/default OFF.
+option(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION "Keep due logical turns urgent across fragments" OFF)
+if(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
+    message(FATAL_ERROR "Deadline continuation requires RuntimeR2")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=1)
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)

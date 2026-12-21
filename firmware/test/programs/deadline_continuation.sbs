@@ -1,0 +1,55 @@
+; R2 continuation regression: deadline callback exceeds a fragment.
+.chapter timed protothread autostart
+    PUSH_I8 100
+    SYSCALL wait_us
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 100
+    SYSCALL wait_us
+forever:
+    JMP forever
+.chapter busy protothread autostart
+busy:
+    JMP busy

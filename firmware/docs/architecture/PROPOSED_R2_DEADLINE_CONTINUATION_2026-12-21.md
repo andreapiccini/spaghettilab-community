@@ -1,4 +1,4 @@
-# DEC-R2-DEADLINE-CONTINUATION-20261221 — da approvare
+# DEC-R2-DEADLINE-CONTINUATION-20261221 — approvato
 
 ## Problema dimostrato e requisito
 
@@ -88,4 +88,4 @@ ottimizzareInternalBus richiede dati/contratti specifici e resta separato.
 
 Obiettivo: ridurre i ritardi preservando le funzioni. Non è promessa di10/100µs
 su ogni programma o sotto ogni carico; callback lunghe e sovraccarico richiedono
-un’analisi distinta. **Proposta non implementata,attende conferma esplicita.**
+un’analisi distinta. **Approvazione esplicita21dicembre2026: «si!».** Implementazione sperimentale in corso; nessuna adozione automatica.

@@ -8,3 +8,5 @@ if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
   target_compile_definitions(test_scheduler PRIVATE SBB_EXPERIMENT_DEADLINE_BURST_BUDGET=1
       SBB_DEADLINE_URGENT_INSTRUCTIONS=${SBB_DEADLINE_URGENT_INSTRUCTIONS})
 endif()
+
+sbb_test_program(scheduler test/programs/deadline_continuation.sbs)

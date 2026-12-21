@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-continuation-2026-12-21/screen_off_persistent.py"
+    }
+  ],
+  "port_closed": true,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "requires_attention": true,
+  "initial_boot_count": 279
+}

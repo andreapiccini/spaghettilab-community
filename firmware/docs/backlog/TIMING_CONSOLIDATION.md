@@ -1,5 +1,23 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+## Checkpoint21dicembre — continuazione approvata, USB da recuperare
+
+DEC-R2-DEADLINE-CONTINUATION approvato esplicitamente «si!»,implementato/defaultOFF.
+Riusa gli stati esistenti per mantenere l'urgenza dello stesso turno tra frammenti;
+Wait/Yield/D10/debug e lifecycle la ritirano. Turno logico1000istruzioni e servizio
+ordinario preservati. [Contratto,prove e ripresa](../../tools/evidence/2026-12-21-r2-continuation/README.md).
+4gruppi ASan/UBSan e2OFF passati,SDKON/OFF e audit:0Bstatici/stack/IRAM,+28Btesto
+controQ8. **Nessuna prestazione fisica nuova attestata.**
+
+ON13e328f0 trasferito finoaFirmwareEnd,ma Hello postriavvio timeout e confermaSDK
+non osservata. Secondo tentativo sola lettura fallito;sessioni46/47USBchiuse.
+Richiesto scollegamento5s/ricollegamento all'utente. Immagine avviata da verificare,
+**25d53 non ripristinata dopo questo upload**. Non dire che la scheda è sul riferimento.
+Poi ripresa60s+VM07originale,32contesti/watermark e ripristinoesatto. Nessun'altra
+approvazione di questo piano necessaria. Nessun main/tag o criteriooriginale chiuso.
+Le annotazioni precedenti sotto sono cronologia,non stato hardware attuale.
+
+
 ## Ultimo checkpoint21dicembre — TIMING-R2-DIAG-02 completato nel proprio perimetro
 
 Finestra critica approvata e misurata:929µs,di cui526 nel frammento di altro PT;

@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "actions": [],
+  "port_closed": true,
+  "error": "SerialException(1, \"could not open port /dev/cu.usbmodem1101: [Errno 1] Operation not permitted: '/dev/cu.usbmodem1101'\")",
+  "requires_attention": true
+}

@@ -15,6 +15,7 @@
 #include "services_sbp.h"
 #include "vm_acceptance_sbp.h"
 #include "deadline_burst_sbp.h"
+#include "deadline_continuation_sbp.h"
 
 static ErrorCode reply_status;
 static uint32_t reply_token;
@@ -458,9 +459,47 @@ static void test_executor_cannot_run_until_service_context_really_started(void)
     runtime_services_round();TEST_ASSERT_TRUE(runtime_services_worker_ready());TEST_ASSERT_EQUAL(0,scheduler_wait_us());TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_GREATER_THAN(0,context(0)->locals[0]);
 }
 #endif
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+static void continuation_fixture(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_continuation_sbp,sizeof deadline_continuation_sbp));
+    TurnResult turn;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&turn));TEST_ASSERT_EQUAL(TURN_WAITING,turn);
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+}
+static void test_continuation_survives_round_without_full_busy_turn_and_wait_releases_it(void)
+{
+    continuation_fixture();TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(PT_WAITING,context(0)->state);
+    sim_advance_us(100);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(0)->instr_count);
+    uint16_t before=context(1)->instr_count;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
+    TEST_ASSERT_EQUAL(2*SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(0)->instr_count);
+    TEST_ASSERT_EQUAL(before+SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(1)->instr_count);
+    for(unsigned n=0;n<8&&context(0)->state==PT_READY;++n)TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(1,context(0)->locals[0]);TEST_ASSERT_EQUAL(PT_WAITING,context(0)->state);
+    uint32_t pc=context(0)->pc;TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(pc,context(0)->pc);
+    sim_advance_us(100);for(unsigned n=0;n<130;++n)TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(1000,context(0)->instr_count);TEST_ASSERT_FALSE(hal_deadline_active());
+}
+static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
+{
+    continuation_fixture();sim_advance_us(100);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    uint32_t pc=context(0)->pc;uint16_t instructions=context(0)->instr_count;
+    RuntimeCommand pause={.kind=CMD_PAUSE_ALL},resume={.kind=CMD_RESUME_ALL};
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&pause));TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_FALSE(hal_deadline_active());TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&resume));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(pc,context(0)->pc);TEST_ASSERT_EQUAL(instructions,context(0)->instr_count);
+    command(CMD_STOP);TEST_ASSERT_EQUAL(PT_DONE,context(0)->state);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_FALSE(hal_deadline_active());
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+    RUN_TEST(test_continuation_survives_round_without_full_busy_turn_and_wait_releases_it);
+    RUN_TEST(test_pause_withdraws_urgency_without_rewinding_continuation);
+#endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     RUN_TEST(test_executor_cannot_run_until_service_context_really_started);
     RUN_TEST(test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget);
