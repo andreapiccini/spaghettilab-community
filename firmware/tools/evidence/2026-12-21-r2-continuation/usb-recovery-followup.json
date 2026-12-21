@@ -1,0 +1,16 @@
+{
+  "scope": "Physical USB recovery after user power cycle and port change; no new firmware writes or tests",
+  "power_cycle_confirmed_by_user": true,
+  "session48_hello": "timeout",
+  "session48_port_closed": true,
+  "jtag_identification": "failed before target halt/read: libusb_get_string_descriptor_ascii() failed with -1",
+  "firmware_identity_observed": false,
+  "port_changed_by_user": true,
+  "user_led_observation": "rainbow",
+  "session49_native_ports_after_10s": [],
+  "session49_serial_opened": false,
+  "os_usb_tree_after_change": "No USB devices below the three host controllers",
+  "next_user_action_requested": "Return to previous USB port; allow accessory if macOS asks",
+  "timing_tests_executed": false,
+  "reference_restored": false
+}

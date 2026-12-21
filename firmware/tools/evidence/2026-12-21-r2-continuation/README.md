@@ -1,80 +1,115 @@
-# R2 — continuazione prioritaria, implementata; prova fisica in attesa
+# R2 — continuazione prioritaria provata, non adottata
 
-21 dicembre2026. **DEC-R2-DEADLINE-CONTINUATION approvato esplicitamente «si!»**
-dopo il piano pubblicato in0cdb921. Variante sperimentale/defaultOFF. Nessuna
-adozione,main/tag o nuova qualifica delle funzioni del prodotto.
+21 dicembre2026. DEC-R2-DEADLINE-CONTINUATION approvato «si!» dopo il piano0cdb921,
+implementato in8e58cf1/defaultOFF. Prove reali completate suB30962499065124,solaUSB,
+nessun peer/carico/matrice,240MHz,worker core0/4KiB,esecutore core1. **Entrambi i
+quantum falliscono il requisito combinato:nessuna adozione.**
 
-## Comportamento e compatibilità
+## Contratto implementato
 
-SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION richiedeR2. Riusa urgent_mask,
-urgent_time e logical_open del solo Runtime. Un contesto già ammesso per una
-scadenza conserva la precedenza fra frammenti dello stesso turno logico;
-Wait,Yield,Halt/errore,debugstop o esaurimentoD10=1000 la rilasciano. Pause/Stop,
-configurazione/programma/fault ritirano i tag. Resume non riavvolge PC o budget.
-Ogni gruppo serve ciascun contesto al massimo una volta; resta un frammento
-ordinario tra gruppi. scheduler_round non inserisce un turno busy pieno mentre
-resta una continuazione urgente. Fuori da tale intervallo il turno ordinario
-mantieneD10,non viene limitato globalmente a8. EDF e cursori pari rimangono.
+SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION richiedeR2. Riusa urgent_mask/urgent_time
+e logical_open del solo Runtime:scadenza conservata nella continuazione dello
+stesso turno logico;Wait/Yield/Halt/errore,debugstop oD10=1000 la rilasciano.
+Pause/Stop/configurazione/fault/cambio programma ritirano i tag. Resume conserva
+PC/budget. EDF/cursori pari,una visita per contesto per gruppo e un frammento
+ordinario tra gruppi. scheduler_round evita il turno busy pieno mentre restano
+continuazioni urgenti. Fuori da queste il turno ordinario conservaD10.
+Nessun nuovo task,core,priorità,clock,ISA,Flow,slot,buffer o protezione cambiati.
 
-Nessun nuovo task,core,priorità,clock,ISA,Flow,slot o dato persistente. Nessuna
-preemption dentro syscall; servizi e protezioni invariati. Una syscall lunga o
-un sovraccarico restano limiti: nessuna promessa generale10/100µs o1ms.
+## Confronti fisici,sonde nuove compilateOFF
 
-## Software e risorse
+Stessi pacchetti noti,30s singolo+30s concorrente per versione; VM07originale
+600eventi/60s con fase indipendente dal programma in pausa,±1000µs invariati.
+Il controllo periodico è stato completato anche dopo il fallimento relativo
+per verificare la specifica regressione di publish alla nona istruzione.
 
-- Quattro gruppi ASan/UBSan passati:Scheduler,Interpreter,debug_control,entry.
-  Nuove regressioni:continuazione oltre un frammento senza turno busy pieno,
-  progresso ordinario,Wait,chiusuraD10 e Pause/Resume/Stop senza rewind.
-  Restano i test32scadenze,debug/limiti/epoch e gli altri confini esistenti.
-- Due gruppi OFF passati:Scheduler eInterpreter. Sono controlli di correttezza,
-  non simulazioni usate per dichiarare prestazioni MCU.
-- SDKON eOFF,profilo Performance progetto/SDKprotetto,guardieIRAM e immagine
-  valide. Contro Q8precedente:**0B RAMstatica,0Bframeesistenti,0BIRAM,+28Btesto**.
-  Risorse R2complessive1336Bstatici/13776Btesto(1280IRAM) contro25d53.
-- Primo testPause falliva perché l'helper di prova eseguiva anche scheduler_round
-  suResume:era atteso un PCfermo dopo aver autorizzato lavoro ordinario. Corretto
-  solo il test usando i comandi al checkpoint;prima/finale log conservati.
+| Variante | Singolo1ms:oltre+1ms / maxextra | Concorrente1/10/100ms:oltre+1ms | Periodico100ms:oltre±1ms / maxerrore |
+|---|---|---|---|
+| R2Q16prima,442603 |0/1000 /637µs|1/1000,0/200,0/50|0/600 /684µs |
+| R2Q8prima,dbe921 |0/1000 /475µs|0/1000,0/200,0/50|432/600 /2479µs |
+| Q8continuazione,13e328 |0/1000 /977µs|5/1000,8/200,0/50|30/600 /1299µs |
+| Q16continuazione,bb22b1 |1/1000 /1644µs|4/1000,4/200,0/50|0/600 /698µs |
 
-Manifest registra base0cdb921 e hash dei sorgenti modificati; gli artefatti non
-sono una build del solo commit0cdb921. Stesse sonde nuove compilateOFF,vecchia
-deadline_trace presente/gateOFF previsto durante il confronto fisico.
+Nessun anticipo o campione perso/fuori ordine. Max concorrenti Q8:1212/1166/899µs;
+Q16:1253/1248/824µs. Mediane singole259/298,5µs contro196/206,5µs precedenti.
+La precedenza conservata riduce il problema periodico diQ8 ma peggiora lo
+screening relativo;Q16preserva il periodico senza risolvere le altre attese.
+Non attribuire ogni nuovo outlier alla publish misurata nella cattura precedente.
 
-| Variante | SHA-256 immagine | Dimensione |
-|---|---|---:|
-| ON,Q8,worker core0/4KiB |`13e328f051aa00eb3f1f8f81d10d49429a6233b36d75f92c4e6ef31375990dbc`|1429248B |
-| ContinuazioneOFF,R2Q8 |`dd9ec8030b138b92cc90bcf42762b9753d7fcba0a30255091bcef2355bf74d69`|1429216B |
+Calcolo:Q8nuovo30112,888iter/s contro30942,294prima (circa−2,68%);
+Q16nuovo30671,090contro30713,913(circa−0,14%). Singoli screening,non differenze
+statisticamente qualificate né percentualiCPU per-core. Nessuna perdita accettata
+tacitamente. [Q8relativo](screen.json),[Q8periodico](vm07/result.json),
+[Q16prove complete](../2026-12-21-r2-continuation-q16/README.md).
 
-## Stato reale della scheda e blocco
+## Software,risorse e limiti di qualifica
 
-BancoB30962499065124,solaUSB,nessun peer/carico/matrice. Sessione45 negata dal
-sistema all'aperturaUSB,nessun accesso. Sessione46 autorizzata:accesso riuscito,
-Idle/16righe isolate,boot279,archivio precedente conservato prima dell'OTA.
-TrasferimentoON completato fino alchunk2791,FirmwareEnd ha selezionato il trial.
-**Hello dopo il riavvio è scaduto; SDKconfirmation non osservata.**
-Sessione46 chiusa per errore; sessione47 ha tentato soltanto riapertura/Hello,
-ancora timeout,porta poi chiusa. Nessun altro upload né cancellazione eseguita.
-Non attribuire il problema USB al candidato o dichiararlo estraneo senza prove.
+4gruppi ASan/UBSan per8e16:Scheduler,Interpreter,debug_control,entry;2gruppiOFF
+Scheduler/Interpreter passati. Nuovi test coprono continuazione/progresso busy,
+Wait/D10 ePause/Resume/Stop. Il primo testPause falliva per l'helper che eseguiva
+anche un round ordinario suResume; corretto il test usando il checkpoint,prima
+e dopo conservati. Queste prove sono correttezza,non precisione simulata MCU.
+Log del primo fallimento normalizzato soltanto per spazi finali.
 
-**Nessuna prova temporale,capacità32,watermark o funzionale fisica del candidato
-eseguita. Il riferimento25d53 non è stato ripristinato dopo questo upload.**
-Ultimo riferimento confermato prima di questa sessione:boot278. Stato immagine
-corrente non identificato:potrebbe essere candidata/trial o rollback,da verificare.
-Non trasferire il risultato dei test Q8/Q16 precedenti a questa versione.
+SDKON8/16 econtinuazioneOFF8,guardieIRAM/profilo/immagine passate. SDK protetto
+invariato;Performance−O2 solo progetto. Incremento della modifica contro ciascun
+R2genitore:**0Bstatici,0Bframeesistenti,0BIRAM,+28Btesto**. TotaleR2contro25d53:
+1336Bstatici/13776Btesto(inclusi1280IRAM),entro tetti approvati.
 
-Richiesto all'utente scollegamentoUSB5s/ricollegamento; in attesa. Poi:
-1. Una sola connessione proprietaria,Hello/UID/boot/modo/righe/archivio e stato
-   dell'immagine/conferma; nessun nuovo upload finché il firmware non è identificato.
-2. Se serve,ripetere installazione dell'esattoON in un nuovo tentativo separato,
-   mantenendo il fallimento1 e le protezioni di verifica/rollback.
-3.60s sugli stessi pacchetti relativo1/10/100ms+calcolo;VM07originale600eventi60s,
-   stessa fase indipendente e±1000µs. Entrambi necessari,nessuna soglia cambiata.
-4.32contesti,lifecycle e watermarkworker≥2KiB,assenza fault/riavvii/archivio nuovo.
-5. Ripristino25d53esatto,confermaSDK,60s+funzionali/StopDelete/INFO/righeisolate,
-   chiudereUSB e pubblicare gli esiti anche se negativi. Ripristino già preparato
-   inwork/v1-r2-continuation-final-reference-2026-12-21,senza risultati riusati.
+Q8ON13e328f051aa00eb3f1f8f81d10d49429a6233b36d75f92c4e6ef31375990dbc,
+1429248B;OFFdd9ec8030b138b92cc90bcf42762b9753d7fcba0a30255091bcef2355bf74d69,
+1429216B. Manifest base0cdb921+hashsorgenti;Q16base8e58cf1. Nessuna nuova build
+ricavata solo cambiando gli hash dei documenti. [Audit](continuation-resource-audit.json).
 
-CacheSDK shared attualmente continuazioneOFF/R2Q8,non il riferimento prodotto.
-Ricostruire usando flag/hash espliciti. Nessuna nuova approvazione architetturale
-necessaria per riprendere questo piano già approvato. Nuovo perimetro segueAGENTS.
+Capacità32e watermark fisici di queste due immagini **non eseguiti**: i candidati
+sono già esclusi dalle prove temporali,non serve estendere la qualifica di una
+variante fallita. Non trasferire i watermark delle immagini precedenti come
+misura nuova. Lifecycle provato nei controller:Pause/Resume/Stop/Delete,ritorno
+Idle,INFO/righeisolate;boot e archivio invariati dentro ogni finestra di misura.
 
-Il log del primo test è normalizzato soltanto per gli spazi a fine riga; esito e diagnostica conservati.
+## RecuperoUSB e identificazione effettiva
+
+Primo upload13e328 seleziona trial ma Hello fallisce;riaperture47/48 eJTAGfalliscono.
+Dopo cambioporta non si enumera un device,ritorno alla precedente recupera USB.
+Utente osserva arcobaleno. Sessione50:UID/Idle/16righe isolate,boot285. Lettura
+**del solo hash pubblico appdescriptor** viaJTAG corrisponde al candidato
+ELF137cbd1f7b270d6861199103be7a885605704e60a9082d59221ca7072ea7b70f;
+nessun dump/funzione firmware,halt/ripresa0,008s fuori dalle catture.
+
+La confermaSDK del primo upload non è stata ricevuta:è **dedotta** dalla presenza
+dell'esatta immagine dopo successivi riavvii/powercycle senza nuova selezioneOTA,
+con CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y (un pending non confermato viene
+rifiutato al boot successivo). Non dichiarare una notifica o lettura diretta
+statoSDK mai osservate. [Prova di recupero](recovery-ready.json). I controller
+prestazionali usano tale prova esplicita,senza alterare soglie/pacchetti/firmware.
+Q16successivo ha invece fornito direttamente la notificaSDK,boot286.
+
+Ripristino25d53:trasferimento finito,nuovo Hello timeout;sessione51 eJTAG falliti.
+Ricollegamento utente recupera sessione52,boot289. Hashappdescriptor esatto
+ELF48a89584c6222f30b1031b5c6adb2f7969bed93b7a7349a2e269c9d9309a41a0.
+Conferma anche qui dedotta da sopravvivenza al reboot conrollbackSDK attivo,
+non notifica ricevuta. **60s e funzionali10s finali passati**,archivio invariato,
+Stop/Delete,INFO/16righe isolate. Sessione52 completata,portaUSBchiusa.
+[Prove finali](final-reference/). ProblemaUSB separato,causa non attribuita:
+[ticket](../../../docs/backlog/USB_POST_OTA_RECOVERY.md).
+
+## Ripresa
+
+Riferimento prodotto25d53esatto installato,nessun nuovo main/tag o criteriooriginale
+chiuso,nessuna nuova CI attestata. R2/continuazione/sonde defaultOFF. CacheSDK
+condivisa contiene Q16sperimentale,non flasharla come produzione.
+
+Il solo cambio di scheduling non basta. [Proposta successiva](../../../docs/architecture/PROPOSED_R2_PUBLISH_COST_TRACE_2026-12-21.md):
+misurare validazione,lock,corpo bus,callback,hookremoti e risvegli nella stessa
+finestra;nuovi contratti diagnostici/192Bstatici,**da approvare prima del codice**.
+Nessuna nuova ottimizzazione o migrazione servizi implementata.
+
+## Riproduzione dei pacchetti
+
+Sorgenti `.sbs` dei tre carichi conservati nelle rispettive cartelle. Ricompilati
+con `tools/asm/asm.py` e confrontati byte per byte con entrambi gli input fisici:
+[hash e comandi](program-inputs.json). Generare gli `.sbp` in una cartella scratch.
+I controller sono prove di banco con `EXISTING_CLIENT` iniettato e una sola
+connessione proprietaria; i percorsiSDK/Mac nei manifest sono storici e vanno
+adattati. Non eseguirli alla cieca né riusare i risultati esistenti: verificare
+assetto,immagine/flag,UID,Idle/righeisolate,permessi della sessione e archivio.

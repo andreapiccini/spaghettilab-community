@@ -1,5 +1,28 @@
 # Scadenze e attese — stato del21dicembre2026
 
+## Checkpoint21dicembre — continuazione provata ed esclusa, riferimento recuperato
+
+PianoDEC-R2-DEADLINE-CONTINUATION approvato «si!»,implementato/defaultOFF e provato
+fisicamente con8e16istruzioni. Q8:relativo5/1000+8/200+0/50oltre+1ms,periodico
+30/600fuori±1ms. Q16:singolo1/1000oltre+1ms,concorrente4/1000+4/200+0/50;
+periodico600/600entro±1ms,max698µs. **Nessuna variante adottata**,timing aperto.
+[Prove complete](../../tools/evidence/2026-12-21-r2-continuation/README.md).
+4gruppi ASan/UBSan perquantum,2OFF,SDK/audit passati,0Bstatici/stack/IRAM,+28Btesto.
+32contesti/watermark delle nuove immagini non eseguiti:già escluse dai tempi.
+
+USBrecuperata dopo ricollegamenti;Riferimento25d53esatto identificato daappdescriptor
+boot289,confermaSDK dedotta da sopravvivenza ai reboot conrollbackabilitato,
+notifica non ricevuta.60s+funzionali10s,StopDelete/INFO/16righeisolate e archivio
+invariato;sessione52completata,USBchiusa. [ProblemaUSB](../backlog/USB_POST_OTA_RECOVERY.md),
+causa non attribuita. Nessun main/tag,criteriooriginale o nuova CI chiusi.
+
+Nuova [diagnosi del costo publish](PROPOSED_R2_PUBLISH_COST_TRACE_2026-12-21.md),
+contratti/task ownership/budget192B definiti,**da approvare prima del codice**.
+Non riaprire l'approvazione della continuazione già completata. CacheSDKshared
+Q16sperimentale,non produzione; usare artefatti/hash espliciti.
+Le annotazioni precedenti sotto sono cronologia,non stato hardware attuale.
+
+
 ## Checkpoint21dicembre — continuazione approvata, USB da recuperare
 
 DEC-R2-DEADLINE-CONTINUATION approvato esplicitamente «si!»,implementato/defaultOFF.

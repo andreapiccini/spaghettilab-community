@@ -1,0 +1,23 @@
+[
+  {
+    "source": "bench/relative.sbs",
+    "package_sha256": "ab9363fdd7b557954ed2ae1562bdf279b1548a07785544ea7546966085e13af6",
+    "bytes": 347,
+    "reproduction": "python3 tools/asm/asm.py SOURCE -o scratch/relative.sbp",
+    "both_physical_inputs_match": true
+  },
+  {
+    "source": "multi/multi.sbs",
+    "package_sha256": "a9f4db4cf4b47992a8316e82b2e954b459f1a8ad387e91d4f9e72b9b5f3c726a",
+    "bytes": 518,
+    "reproduction": "python3 tools/asm/asm.py SOURCE -o scratch/multi.sbp",
+    "both_physical_inputs_match": true
+  },
+  {
+    "source": "vm07/loop_and_counter.sbs",
+    "package_sha256": "cc22329e054bcc4eb173dcca05b27a4f46ce9bc7d14b8133f8a0e43da4413bd9",
+    "bytes": 166,
+    "reproduction": "python3 tools/asm/asm.py SOURCE -o scratch/loop_and_counter.sbp",
+    "both_physical_inputs_match": true
+  }
+]

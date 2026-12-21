@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "scope": "Identify public running app descriptor and code PCs only after post-OTA USB failure; no dump,no firmware calls,no flash writes; program deleted/stopped before OTA,sole USB empty board",
+  "hash_address": 1007747248,
+  "error": "AssertionError('OpenOCD exited')",
+  "cores_resumed": true
+}

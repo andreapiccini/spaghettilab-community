@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "scope": "Identify public running app descriptor and code PCs only after post-OTA USB failure; no dump,no firmware calls,no flash writes; program deleted/stopped before OTA,sole USB empty board",
+  "hash_address": 1007747248,
+  "running_app_elf_sha256": "137cbd1f7b270d6861199103be7a885605704e60a9082d59221ca7072ea7b70f",
+  "cores": {
+    "0": {
+      "pc": "pc (/32): 0x42022ea9"
+    },
+    "1": {
+      "pc": "pc (/32): 0x403811ce"
+    }
+  },
+  "halted_seconds": 0.007852041046135128,
+  "cores_resumed": true
+}

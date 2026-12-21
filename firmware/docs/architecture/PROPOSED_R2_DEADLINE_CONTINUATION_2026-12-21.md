@@ -88,4 +88,4 @@ ottimizzareInternalBus richiede dati/contratti specifici e resta separato.
 
 Obiettivo: ridurre i ritardi preservando le funzioni. Non è promessa di10/100µs
 su ogni programma o sotto ogni carico; callback lunghe e sovraccarico richiedono
-un’analisi distinta. **Approvazione esplicita21dicembre2026: «si!».** Implementazione sperimentale in corso; nessuna adozione automatica.
+un’analisi distinta. **Approvazione esplicita21dicembre2026: «si!».** Implementata e provata con8e16:entrambe escluse,nessuna adozione. [Esiti](../../tools/evidence/2026-12-21-r2-continuation/README.md).

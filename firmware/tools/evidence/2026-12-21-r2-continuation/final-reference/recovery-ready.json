@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "running_app_elf_sha256": "48a89584c6222f30b1031b5c6adb2f7969bed93b7a7349a2e269c9d9309a41a0",
+  "boot": 289,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "rows_isolated": true,
+  "archive": {
+    "generation": 19,
+    "boot_count": 265,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 7,
+    "data_sha256": "71c14c290fcf851c08000d0f268bb3443d824336adb77e03ce677bbe63b69e6d"
+  },
+  "sdk_confirmation_notification_observed": false,
+  "sdk_boot_confirmation_inferred": true,
+  "inference": "Exact reference app descriptor survives subsequent boots/power cycle without another OTA selection; SDK rollback enabled rejects a pending-unconfirmed image on its next boot. Not a replayed notification or direct flash state read.",
+  "screen_completed": true
+}
