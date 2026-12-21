@@ -1,0 +1,691 @@
+{
+  "completed": true,
+  "scope": "B single board 60s aggregate CPU, no extra noFlow phase; all temporary observers OFF; no per-core instrumentation, no firmware/persistent writes",
+  "samples": [
+    {
+      "seconds": 0.01218524994328618,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012177874916233122
+    },
+    {
+      "seconds": 2.0373192919651046,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013057000003755093
+    },
+    {
+      "seconds": 4.021615542005748,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013016041950322688
+    },
+    {
+      "seconds": 6.016198207973503,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 31.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011745958006940782
+    },
+    {
+      "seconds": 8.028082750039175,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014385291957296431
+    },
+    {
+      "seconds": 10.034471582970582,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.010367499897256494
+    },
+    {
+      "seconds": 12.020724999951199,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011400541989132762
+    },
+    {
+      "seconds": 14.022502833046019,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01250866602640599
+    },
+    {
+      "seconds": 16.021388499997556,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01208474999293685
+    },
+    {
+      "seconds": 18.024831583024934,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012700750026851892
+    },
+    {
+      "seconds": 20.016916332999244,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014125041081570089
+    },
+    {
+      "seconds": 22.01933883293532,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011949457926675677
+    },
+    {
+      "seconds": 24.01840695797,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01106974994763732
+    },
+    {
+      "seconds": 26.02771779196337,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014972959063015878
+    },
+    {
+      "seconds": 28.035031832987443,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014252833090722561
+    },
+    {
+      "seconds": 30.026072792010382,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014490125002339482
+    },
+    {
+      "seconds": 32.02612054196652,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013120749965310097
+    },
+    {
+      "seconds": 34.033652542042546,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01292516605462879
+    },
+    {
+      "seconds": 36.01637862494681,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01429895800538361
+    },
+    {
+      "seconds": 38.03196049993858,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.01086604199372232
+    },
+    {
+      "seconds": 40.02791395795066,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.0153202919755131
+    },
+    {
+      "seconds": 42.01781770796515,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012283083982765675
+    },
+    {
+      "seconds": 44.03259470802732,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.013005707995034754
+    },
+    {
+      "seconds": 46.03152758302167,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012906749965623021
+    },
+    {
+      "seconds": 48.03678441699594,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.014610875048674643
+    },
+    {
+      "seconds": 50.01752337499056,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.012498290976509452
+    },
+    {
+      "seconds": 52.03081620798912,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011984124896116555
+    },
+    {
+      "seconds": 54.01296170800924,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011897000018507242
+    },
+    {
+      "seconds": 56.012567208032124,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.010571999941021204
+    },
+    {
+      "seconds": 58.013455000007525,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011136958026327193
+    },
+    {
+      "seconds": 60.023100374965,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "request_group_seconds": 0.011088207946158946
+    }
+  ],
+  "started_utc": "2026-12-21T01:27:22Z",
+  "automatic_reconnects": 0,
+  "warmup": "8s active keepalive on same connection",
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 11044024,
+        "source_index": 0
+      }
+    ]
+  },
+  "log_levels_before_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "rows_before": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count_before": 220,
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "ping_anchor_us": 16074723,
+  "active_seconds": 60.02495524997357,
+  "boot_count_after_active": 220,
+  "active_complete": true,
+  "noFlow_seconds": 1.8338905647397041e-06,
+  "final_info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "rows_after": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count_after": 220,
+  "archive_after": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "log_levels_after_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "aggregate_cpu": {
+    "mean": 30.032258064516128,
+    "min": 30.0,
+    "max": 31.0,
+    "median": 30.0,
+    "p95": 30.0,
+    "samples": 31
+  }
+}

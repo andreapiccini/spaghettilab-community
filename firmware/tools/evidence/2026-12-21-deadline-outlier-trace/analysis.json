@@ -1,0 +1,42 @@
+{
+  "scope": "Single worst interval around xSemaphoreTake, including possible descheduling/interrupts/observer overhead; not exclusive mutex contention or owner attribution",
+  "on_sample": {
+    "index": 406,
+    "before_us": -997,
+    "after_us": 1924,
+    "after_time": 81083164,
+    "deadline_us": 81081240,
+    "publication_stamp": 81083586
+  },
+  "lock_trace": {
+    "count": 50619,
+    "invalid": 0,
+    "max_us": 1398,
+    "begin_us": 81081284,
+    "end_us": 81082682,
+    "lock": 1070505500,
+    "caller_pc": 1107412278,
+    "irq_before": 81081229,
+    "irq_after": 81081229,
+    "deadline_us": 81081240,
+    "first_us": 80328767,
+    "last_us": 82189011,
+    "applied_request": 9,
+    "enabled": 1
+  },
+  "exact_deadline_match": true,
+  "caller": "health_supervisor_is_stopping",
+  "source": "firmware/middleware/health_supervisor/health_supervisor.c:156",
+  "elf_sha256": "d054ca352c6463a668e1c452ad53aa0f22d790470b5d3e6cc35243b5c9dbfda8",
+  "offsets_from_deadline_us": {
+    "begin_us": 44,
+    "end_us": 1442,
+    "irq_before": -11,
+    "irq_after": -11
+  },
+  "after_read_minus_lock_end_us": 482,
+  "throughput_off": 38458.09820238718,
+  "throughput_on": 38531.759160291884,
+  "throughput_delta_percent": 0.19153562278888536,
+  "irq_correlation": "advisory timestamp, alarm generation not proven"
+}

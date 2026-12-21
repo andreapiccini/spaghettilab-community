@@ -308,6 +308,9 @@ static void deadline_checkpoint(void)
 static void round_runtime(void)
 {
     HalCompletion item;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_poll();
+#endif
     health_supervisor_heartbeat(PART_RUNTIME);
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);

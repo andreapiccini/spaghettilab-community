@@ -1,0 +1,6 @@
+{
+  "scope": "Failures before flash; not physical failures or pass claims",
+  "host_compile": "Fake SDK lacked xPortGetCoreID when observer ON; modeled core1 in existing test shim, then11groups passed normal/ASan and11groups productionOFF",
+  "compiler_audit": "Old comparison snapshot lacked the new diagnostic define in empty ELF anchor; auditor correctly failed. Fresh actual sdk-default configuration with same trace define captured, then Performance configured and unchanged auditor passed. SDKconfig byte-identical. No audit weakened.",
+  "compiler_error": "SDK/assembly optimization changed from baseline Debug: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/project_elf_src_esp32s3.c\n"
+}

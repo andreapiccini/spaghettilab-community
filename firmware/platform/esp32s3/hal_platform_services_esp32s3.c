@@ -134,7 +134,15 @@ ErrorCode hal_lock(HalLock *lock)
     if (lock == NULL) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    HalDeadlineLockSample sample={0};
+    if(xPortGetCoreID()==1)hal_deadline_trace_lock_begin(&sample);
+#endif
     xSemaphoreTake((SemaphoreHandle_t)lock, portMAX_DELAY);
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(sample.active)hal_deadline_trace_lock_end(&sample,(uint32_t)(uintptr_t)lock,
+        (uint32_t)(uintptr_t)__builtin_return_address(0));
+#endif
     return ERR_OK;
 }
 

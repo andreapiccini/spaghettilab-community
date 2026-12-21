@@ -68,3 +68,21 @@ void hal_deadline_cancel(void);
 void hal_deadline_ack(void);
 uint8_t hal_deadline_pending(void);
 uint8_t hal_deadline_active(void);
+
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+/** Temporary bench observer. Level requests may come from Comm; poll/reset and
+ * lock sampling belong only to Runtime. IRQ writes only an atomic timestamp.
+ * No task/queue/allocation; all time values are low32 microseconds. The IRQ
+ * samples are advisory: they do not prove alarm-generation correlation. */
+typedef struct {
+    uint32_t count,invalid,max_us,begin_us,end_us,lock,caller_pc;
+    uint32_t irq_before,irq_after,deadline_us,first_us,last_us;
+    uint32_t applied_request,enabled;
+} HalDeadlineLockTrace;
+typedef struct {uint32_t active,begin_us,irq_before,deadline_us;} HalDeadlineLockSample;
+extern volatile HalDeadlineLockTrace sbb_deadline_lock_trace;
+void hal_deadline_trace_request(uint8_t on);
+void hal_deadline_trace_poll(void);
+void hal_deadline_trace_lock_begin(HalDeadlineLockSample *sample);
+void hal_deadline_trace_lock_end(const HalDeadlineLockSample *sample,uint32_t lock,uint32_t caller_pc);
+#endif

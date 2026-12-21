@@ -1,6 +1,6 @@
 # DEC-DEADLINE-OUTLIER-TRACE-20261221 — sonda proposta
 
-**Da confermare, non implementata.** L’utente richiede di continuare suR1 e risolvere gli outlier, valutando anche piccoli cambi architetturali. La specializzazione localeVM è indipendente e già confrontata; questa proposta aggiunge contratti diagnostici condivisi, non modifica ancora lo scheduling.
+**Approvata il21dicembre2026:** dopo la richiesta esplicita di conferma al piano e il chiarimento dei risultati, l’utente conferma «ok puoi prosegure per risolverlo?». Implementare prima la fase1; fase2 solo se inconclusiva. L’utente richiede di continuare suR1 e risolvere gli outlier, valutando anche piccoli cambi architetturali. La specializzazione localeVM è indipendente e già confrontata; questa proposta aggiunge contratti diagnostici condivisi, non modifica ancora lo scheduling.
 
 ## Dati e obiettivo
 
@@ -46,3 +46,7 @@ Regressioni mirate su gateOFF, campioni unici/coerenti,StatsOverflow,wrap32, can
 ## Ripristino e decisione successiva
 
 Ripristino25d53 esatta, confermaSDK,60s+funzionali/StopDelete, righe isolate e livelli ripristinati; USB chiusa. Nessun dumpRAM/NVS/flash pubblicato. Conservare fallimenti e hash. Nessun tag/main o criterio originale chiuso. L’eventuale intervento funzionale sostenuto dai dati avrà il proprio piano se cambia architettura; non è approvato da questa sola misura.
+
+Dettaglio fase1: «allarme breve» classificato alla nuova armatura con scadenza positiva entro2000µs; la classificazione resta fino al ritiro, anche dopoIRQ. Conteggi limitati e invalidazione su overflow/intervalli ambigui≥2^31µs. Il gate atomico conserva la sequenzaOFF→ON anche fra due giriRuntime; gli snapshot dei contatori si prendono a core fermi fuori dalle finestre.
+
+Esito fase1: [rapporto fisico](../../tools/evidence/2026-12-21-deadline-outlier-trace/README.md), intervallo1398µs attorno al lock del supervisore sulla scadenza del campione tardivo. Non esclude descheduling. Fase2 non implementata; nuovo piano funzionaleDEC-HEALTH-STOP-ATOMIC approvato separatamente dall’utente. Ripristino intermedio25d53/SDK/boot220/60s+funzionali,USB mantenuta per la prova successiva autorizzata.

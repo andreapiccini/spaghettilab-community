@@ -61,6 +61,17 @@ if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE)
   add_compile_definitions(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=1)
 endif()
 
+# DEC-DEADLINE-OUTLIER-TRACE-20261221: isolated bounded observer, opt-in.
+option(SBB_DIAG_DEADLINE_TRACE "Trace short-deadline mutex waits on the bench" OFF)
+if(SBB_DIAG_DEADLINE_TRACE)
+  if(NOT SBB_EXPERIMENT_DEADLINE_TIMER OR SBB_DIAG_CPU_PROFILE OR SBB_DIAG_CAN_PROFILE
+      OR SBB_DIAG_RX_COMPARE OR SBB_DIAG_COMM_PROFILE OR SBB_DIAG_RUNTIME_PROFILE
+      OR SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE)
+    message(FATAL_ERROR "Deadline trace requires deadline R1 alone, all other observers OFF")
+  endif()
+  add_compile_definitions(SBB_DIAG_DEADLINE_TRACE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

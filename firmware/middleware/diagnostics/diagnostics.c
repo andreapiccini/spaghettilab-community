@@ -85,7 +85,11 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
         return SYS_INVALID_VALUE;
     }
     if(!lock)return HAL_INVALID_PARAM;
-    hal_lock(lock);levels[level_slot(source)] = (uint8_t)level;hal_unlock(lock);
+    hal_lock(lock);levels[level_slot(source)] = (uint8_t)level;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(source==7u)hal_deadline_trace_request(level>=LOG_INFO);
+#endif
+    hal_unlock(lock);
     return ERR_OK;
 }
 
@@ -128,7 +132,11 @@ ErrorCode diagnostics_set_levels(const uint8_t bytes[DIAGNOSTICS_LEVEL_SOURCES])
     if(!bytes)return SYS_INVALID_VALUE;
     for(unsigned i=0;i<DIAGNOSTICS_LEVEL_SOURCES;++i)if(bytes[i]>LOG_DEBUG)return SYS_INVALID_VALUE;
     if(!lock)return HAL_INVALID_PARAM;
-    hal_lock(lock);memcpy(levels,bytes,sizeof levels);hal_unlock(lock);return ERR_OK;
+    hal_lock(lock);memcpy(levels,bytes,sizeof levels);
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_request(bytes[7]>=LOG_INFO);
+#endif
+    hal_unlock(lock);return ERR_OK;
 }
 
 /* Backlog: LOG-01. */
@@ -150,7 +158,8 @@ ErrorCode diagnostics_reload_levels(void)
     uint8_t valid=err==ERR_OK && size==sizeof bytes;
     for(unsigned i=0;valid && i<sizeof bytes;++i)if(bytes[i]>LOG_DEBUG)valid=0;
     if(!valid)memset(bytes,LOG_INFO,sizeof bytes);
-    hal_lock(lock);memcpy(levels,bytes,sizeof levels);hal_unlock(lock);return ERR_OK;
+    hal_lock(lock);memcpy(levels,bytes,sizeof levels);
+    hal_unlock(lock);return ERR_OK;
 }
 
 ErrorCode diagnostics_init(uint8_t boot_count) {return initialize(boot_count);}

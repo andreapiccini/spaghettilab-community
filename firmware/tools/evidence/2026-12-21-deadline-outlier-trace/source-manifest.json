@@ -1,0 +1,21 @@
+{
+  "base_commit": "a461d8f1f66d147b733f8c536ad4c0f35f0bade0",
+  "image": {
+    "bytes": 1423952,
+    "sha256": "525040ec460769505a8e3b844555f457c66a7ceda7e53e4499c36f73c10884ee",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Approved DEC-DEADLINE-OUTLIER-TRACE-20261221 phase1 only; no scheduling change",
+  "sources": {
+    "firmware/CMakeLists.txt": "92cb60ee0f358599c8c6baadeb3011a94912c99452469c2593a8f132cd256cee",
+    "firmware/app/entry/contexts.c": "ab96e00ea66b5fab89c3f505cb70985ee52d31e65579cce923b2561d6f490a7a",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "beb84fed9864c07f6998b237ed29e3f6f222bdf7a5f930e76424b5cc54b83efa",
+    "firmware/middleware/diagnostics/diagnostics.c": "d1b4bb62649928808a6ba24e3ead4d1d53d7f4501093f152e4737c499e6dbdfe",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "8f9e1d0b5763bb81f988a4268079abbff9620a27d69c896ed0566cc3a3f7bfac",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "85b19a13d8e15c5e9cacb09a063a26f721cca489136d0030621d2f0e64c72412",
+    "firmware/platform/sim/hal_deadline_sim.c": "9b19dc9b11e94d788dbafc22096344fe863d83fafe93c6e5efd9470ec8a479ee",
+    "firmware/test/diagnostics/test_diagnostics.c": "6abcc899574dc1ac143df759856f9c0fee1bb11acbff4a5cb81ae764846ecda9",
+    "firmware/test/platform_services_hal/fake/freertos/task.h": "a0ed198d1d34fd0332f916ebd6013ed37f6fe6c7901af72333006dc0332994a4",
+    "firmware/platform/deadline_trace.inc": "28f14b72d7afe79d1b971c26cc936ad7294349ed884045cac3ddf43b9046e65a"
+  }
+}

@@ -1,12 +1,14 @@
 /* DEC-DEADLINE-TIMER-PRIORITY-R1: one-shot on user core, no user code in ISR. */
 #include "hal_platform_services.h"
 #include "error_codes.h"
+#include "../deadline_trace.inc"
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 #include <stdatomic.h>
 #include "driver/gptimer.h"
 #include "esp_ipc.h"
 #include "esp_heap_caps.h"
 #include "esp_cpu.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "esp_attr.h"
@@ -21,6 +23,9 @@ static esp_err_t initialized;
 static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
 {
     (void)timer;(void)event;(void)arg;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    atomic_store_explicit(&trace_irq,(uint32_t)esp_timer_get_time(),memory_order_release);
+#endif
     atomic_store_explicit(&active,0,memory_order_release);
     atomic_store_explicit(&pending,1,memory_order_release);
     BaseType_t woken=pdFALSE;
@@ -55,6 +60,9 @@ ErrorCode hal_deadline_init(HalQueue *queue)
 }
 void hal_deadline_cancel(void)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    trace_short=0;
+#endif
     /* Runtime-only target: a retired alarm needs no repeated SDK/lock work. */
     if(!target&&!atomic_load_explicit(&active,memory_order_acquire)&&!atomic_load_explicit(&pending,memory_order_acquire))return;
     if(deadline_timer&&initialized==ESP_OK)(void)gptimer_set_alarm_action(deadline_timer,NULL);
@@ -69,6 +77,9 @@ ErrorCode hal_deadline_arm(uint64_t absolute_us)
     uint64_t count=0;
     if(gptimer_get_raw_count(deadline_timer,&count)!=ESP_OK)return HAL_IO;
     uint64_t now=hal_time_us();
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    deadline_trace_arm(absolute_us,now);
+#endif
     if((int64_t)(absolute_us-now)<=0){atomic_store(&pending,1);return ERR_OK;}
     /* Independent counters: an early interrupt is rechecked by Runtime. */
     gptimer_alarm_config_t alarm={.alarm_count=count+(absolute_us-now)};

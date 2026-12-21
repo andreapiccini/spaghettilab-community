@@ -11,6 +11,7 @@
 #include "diagnostics.h"
 #include "error_codes.h"
 #include "system_tables.h"
+#include "hal_platform_services.h"
 
 void setUp(void)
 {
@@ -128,6 +129,82 @@ static void test_profile_level_snapshot_matches_filter_and_preserves_ring(void)
     TEST_ASSERT_EQUAL(oldest,after_oldest);TEST_ASSERT_EQUAL(next,after_next);TEST_ASSERT_EQUAL(overwritten,after_overwritten);
 }
 #endif
+
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+static void trace_on(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(7,LOG_WARNING));
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(7,LOG_INFO));
+    hal_deadline_trace_poll();TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.enabled);
+}
+static void trace_timer(uint32_t delay)
+{
+    HalQueue *q=NULL;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(8,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(q));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()+delay));
+}
+static void trace_sample(uint32_t delay)
+{
+    HalDeadlineLockSample sample;hal_deadline_trace_lock_begin(&sample);
+    sim_advance_us(delay);hal_deadline_trace_lock_end(&sample,11,22);
+}
+static void test_trace_gate_requires_explicit_off_and_runtime_apply(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(7,LOG_INFO));hal_deadline_trace_poll();
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.enabled);
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(31,LOG_WARNING));
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(7,LOG_INFO));hal_deadline_trace_poll();
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.enabled);
+    trace_on();uint32_t prior=sbb_deadline_lock_trace.applied_request;
+    trace_timer(1000);trace_sample(7);TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.count);
+    trace_on();TEST_ASSERT_NOT_EQUAL(prior,sbb_deadline_lock_trace.applied_request);
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.count);
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_level(7,LOG_WARNING));
+    TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.enabled); /* Comm cannot reset data. */
+    hal_deadline_trace_poll();TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.enabled);
+    trace_sample(7);TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.count);
+}
+static void test_trace_bulk_validation_preserves_gate_and_levels(void)
+{
+    uint8_t table[32];memset(table,LOG_INFO,sizeof table);table[7]=LOG_WARNING;
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_levels(table));hal_deadline_trace_poll();
+    table[7]=LOG_INFO;table[31]=4;
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,diagnostics_set_levels(table));hal_deadline_trace_poll();
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.enabled);
+    table[31]=LOG_INFO;TEST_ASSERT_EQUAL(ERR_OK,diagnostics_set_levels(table));hal_deadline_trace_poll();
+    TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.enabled);
+}
+static void test_trace_long_startup_alarm_not_reclassified_and_cancel_excludes(void)
+{
+    trace_on();trace_timer(10000);sim_advance_us(9000);trace_sample(5);
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.count);
+    TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()+1000));trace_sample(0);
+    TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.count);TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.max_us);
+    hal_deadline_cancel();trace_sample(25);TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.count);
+}
+static void test_trace_records_worst_wait_and_advisory_irq(void)
+{
+    trace_on();trace_timer(1000);uint32_t start=(uint32_t)hal_time_us();
+    trace_sample(1100);TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.count);
+    TEST_ASSERT_EQUAL(1100,sbb_deadline_lock_trace.max_us);
+    TEST_ASSERT_EQUAL(start,sbb_deadline_lock_trace.begin_us);
+    TEST_ASSERT_EQUAL(start+1100,sbb_deadline_lock_trace.end_us);
+    TEST_ASSERT_EQUAL(start+1000,sbb_deadline_lock_trace.deadline_us);
+    TEST_ASSERT_EQUAL(11,sbb_deadline_lock_trace.lock);TEST_ASSERT_EQUAL(22,sbb_deadline_lock_trace.caller_pc);
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.irq_before);
+    TEST_ASSERT_NOT_EQUAL(0,sbb_deadline_lock_trace.irq_after);
+    trace_sample(1);TEST_ASSERT_EQUAL(2,sbb_deadline_lock_trace.count);
+    TEST_ASSERT_EQUAL(1100,sbb_deadline_lock_trace.max_us);
+}
+static void test_trace_wrap_and_counter_saturation_are_explicit(void)
+{
+    trace_on();sim_advance_us(UINT32_MAX-10u);trace_timer(1000);trace_sample(25);
+    TEST_ASSERT_EQUAL(25,sbb_deadline_lock_trace.max_us);
+    TEST_ASSERT_EQUAL(0,sbb_deadline_lock_trace.invalid);
+    sbb_deadline_lock_trace.count=UINT32_MAX;trace_sample(1);
+    TEST_ASSERT_EQUAL(UINT32_MAX,sbb_deadline_lock_trace.count);TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.invalid);
+}
+#endif
 int main(void)
 {
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -135,6 +212,13 @@ int main(void)
     if(diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE,&initial)!=HAL_INVALID_PARAM||initial!=LOG_DEBUG)return 1;
 #endif
     UNITY_BEGIN();
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    RUN_TEST(test_trace_gate_requires_explicit_off_and_runtime_apply);
+    RUN_TEST(test_trace_bulk_validation_preserves_gate_and_levels);
+    RUN_TEST(test_trace_long_startup_alarm_not_reclassified_and_cancel_excludes);
+    RUN_TEST(test_trace_records_worst_wait_and_advisory_irq);
+    RUN_TEST(test_trace_wrap_and_counter_saturation_are_explicit);
+#endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     RUN_TEST(test_profile_level_snapshot_matches_filter_and_preserves_ring);
 #endif
