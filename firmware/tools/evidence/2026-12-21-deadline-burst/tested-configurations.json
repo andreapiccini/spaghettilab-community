@@ -1,0 +1,22 @@
+{
+  "16": {
+    "source_commit": "ee7721fcdbc46267e62030bea42f35847f233c98",
+    "image": {
+      "bytes": 1426240,
+      "sha256": "8f9bfd889aeb9981b24d23bec930b761f32e36aa243ea1e3ed1d44c16866c4f3",
+      "flow_version": "1.0.0"
+    },
+    "urgent_quantum": 16,
+    "SDKconfig_sha256": "32330fdd69af4a30eaaac29ca48642477dc16c8ccc581203379e7e648caac984"
+  },
+  "8": {
+    "source_commit": "92cdffb5cb2b3352d1197c3eccc5bcd87a7584bd",
+    "image": {
+      "bytes": 1426240,
+      "sha256": "f9b898740654cfb0f5ce20fcb746e375392c806aac5e13cfc7928ec7cf565493",
+      "flow_version": "1.0.0"
+    },
+    "urgent_quantum": 8,
+    "SDKconfig_sha256": "32330fdd69af4a30eaaac29ca48642477dc16c8ccc581203379e7e648caac984"
+  }
+}

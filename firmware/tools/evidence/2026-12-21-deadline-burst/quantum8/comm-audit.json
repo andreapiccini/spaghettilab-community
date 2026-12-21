@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "scope": "Approved health stop atomic plus deadline trace/R1; no previous masks or timed-R2; deadline traceON only, hardware wake and safe checkpointsON, Performance protectedSDK DebugOg240MHz; host/resource gates required before flash",
+  "sdk_config_unchanged": true,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": true,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1426240,
+    "sha256": "f9b898740654cfb0f5ce20fcb746e375392c806aac5e13cfc7928ec7cf565493",
+    "flow_version": "1.0.0"
+  },
+  "clarified_configuration": {
+    "R1": true,
+    "health_stop_atomic": true,
+    "row_admission_snapshot": true,
+    "deadline_trace_compiled": true,
+    "deadline_trace_capture_gate": "OFF",
+    "burst": true,
+    "urgent_quantum": 8,
+    "clock_MHz": 240,
+    "SDK": "protected DebugOg unchanged",
+    "project": "PerformanceO2"
+  }
+}

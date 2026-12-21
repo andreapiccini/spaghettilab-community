@@ -1,5 +1,18 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+**Ultimo stato21dicembre — prove concluse:** Burst16 è migliore di64/8
+nel concorrente, ma resta fallito (3/1000,1/200,0/50oltre+1ms). Singolo1ms e
+VM07originale600 passano;nessuna garanzia generale1ms. Diagnosi:1196µs fraReady
+eVM in un caso,causa interna ancora da distinguere. **Riferimento25d53 esatto
+ripristinato/confermato boot237**,60s+funzionali passati,INFO/16righeisolate,
+USBchiusa. [Prove](../../tools/evidence/2026-12-21-deadline-burst/README.md),
+[ripresa corrente](../../tools/RESUME_2026-12-20.md).
+Nuova [sonda di ammissione](PROPOSED_DEADLINE_ADMISSION_TRACE_2026-12-21.md)
+proposta,NONapprovata; nessun’altra politica implementata. Tutti defaultOFF,
+nessuna adozione/main/tag o criterio originale chiuso. Questo stato prevale
+sui checkpoint storici sotto.
+
+
 **Aggiornamento operativo21dicembre:** Burst64 caricato/confermato e misurato:
 singolo1000/1000 entro+1ms(max877µs), concorrente ancora fallito
 (15/1000,19/200,1/50 oltre+1ms). Nessuna adozione. Build16 valida ma upload

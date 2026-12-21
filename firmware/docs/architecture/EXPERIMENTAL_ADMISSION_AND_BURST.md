@@ -1,5 +1,18 @@
 # Ammissione non bloccante e scadenze concorrenti — contratti sperimentali
 
+**Ultimo stato21dicembre — prove concluse:** Burst16 è migliore di64/8
+nel concorrente, ma resta fallito (3/1000,1/200,0/50oltre+1ms). Singolo1ms e
+VM07originale600 passano;nessuna garanzia generale1ms. Diagnosi:1196µs fraReady
+eVM in un caso,causa interna ancora da distinguere. **Riferimento25d53 esatto
+ripristinato/confermato boot237**,60s+funzionali passati,INFO/16righeisolate,
+USBchiusa. [Prove](../../tools/evidence/2026-12-21-deadline-burst/README.md),
+[ripresa corrente](../../tools/RESUME_2026-12-20.md).
+Nuova [sonda di ammissione](PROPOSED_DEADLINE_ADMISSION_TRACE_2026-12-21.md)
+proposta,NONapprovata; nessun’altra politica implementata. Tutti defaultOFF,
+nessuna adozione/main/tag o criterio originale chiuso. Questo stato prevale
+sui checkpoint storici sotto.
+
+
 Tutti i flag sotto sono defaultOFF, non adottati inmain/tag. [Ripresa corrente](../../tools/RESUME_2026-12-20.md) e [preflight](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md) descrivono lo stato reale: candidatoBurst pronto ma NON caricato,USBda recuperare,25d53NONripristinata a fine sessione. Caso singolo/VM07600passano su dff642dd; multiscadenza ancora fallita. Non dedurre una garanzia generale1ms o precisioneGPIO.
 
 ## Healthstop: una sola fonte dello stato
