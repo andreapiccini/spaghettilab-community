@@ -61,6 +61,12 @@ static SimOp ops[SIM_MAX_OPS];
 static uint32_t op_seq;
 static ContextRound rounds[CONTEXT_COUNT];
 static uint8_t paused_contexts[CONTEXT_COUNT];
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+static int publish_trace_context=-1;
+static uint8_t publish_trace_bound;
+uint8_t hal_runtime_trace_owner(void)
+{return publish_trace_bound&&(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME);}
+#endif
 static void *big_blocks[512];
 static uint32_t big_sizes[512],big_used,big_peak,big_limit;
 static unsigned big_count;
@@ -106,13 +112,20 @@ void sim_services_reset(int power_on)
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static HalQueue *runtime_events;
 static uint8_t runtime_signaled;
-static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;}
+static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+publish_trace_bound=0;publish_trace_context=-1;
+#endif
+}
 ErrorCode hal_runtime_bind(HalQueue *q)
 {if(!q)return HAL_INVALID_PARAM;if(runtime_events&&runtime_events!=q)return HAL_BUSY;runtime_events=q;runtime_signaled=0;return ERR_OK;}
 uint8_t hal_runtime_deadline_signal(void){runtime_signaled=1;return 0;}
 ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t us)
 {
     if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    if(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME)publish_trace_bound=1;
+#endif
     ErrorCode err=hal_queue_receive(q,item,us);
     if(err==HAL_TIMEOUT&&runtime_signaled){runtime_signaled=0;return HAL_EMPTY;}
     return err;
@@ -138,7 +151,13 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
 void sim_step(ContextId id)
 {
     if ((unsigned)id < CONTEXT_COUNT && rounds[id] != NULL && !paused_contexts[id]) {
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+        int previous=publish_trace_context;publish_trace_context=(int)id;
+#endif
         rounds[id]();
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+        publish_trace_context=previous;
+#endif
     }
 }
 

@@ -286,7 +286,15 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
     uint64_t overflow = 0; /* bit per subscriber whose queue was full */
     Event event = {0};Topic remote_topic={0};RemoteHook forward=NULL;RemoteObserver observe_remote=NULL;
     ErrorCode err = ERR_OK;
+
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_bus_begin();
+#endif
     (void)hal_lock(lock);
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_phase(2);
+#endif
+
     uint8_t local = 0;
     Topic *topic = find_topic(network, &local);
     if (topic == NULL) {
@@ -343,6 +351,10 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
     }
     const WakeHook hook = wake_hook;
     (void)hal_unlock(lock);
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_phase(3);
+#endif
+
     if (err == BUS_NOT_OWNER) {
         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);
     }
@@ -350,8 +362,16 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
         actions[i](local, &event);
     }
     for(unsigned i=0;i<observer_count;i++)observers[i](local,&event,&observation);
+
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_phase(4);
+#endif
     if(forward)forward(local,&remote_topic);
     if(observe_remote)observe_remote(local,&remote_topic,&observation);
+
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_phase(5);
+#endif
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++) {
         if (overflow & (1ull << i)) {
             diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL,
@@ -361,6 +381,10 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
             hook((uint8_t)i);
         }
     }
+
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    hal_publish_trace_bus_end();
+#endif
     return err;
 }
 

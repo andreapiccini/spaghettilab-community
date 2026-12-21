@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "scope": "Only new publish observerOFF; existing window/syscall/R2 stayON; not a production image and not uploaded",
+  "image": {
+    "bytes": 1431456,
+    "sha256": "0b21fb21243981c379593d66b34d6ac717b48a93fe29129260629f2668dbf3bd",
+    "flow_version": "1.0.0"
+  },
+  "removed_symbols": [
+    "publish_current",
+    "publish_max",
+    "publish_live",
+    "sbb_publish_cost_trace",
+    "hal_runtime_trace_owner",
+    "hal_publish_trace_bus_begin",
+    "hal_publish_trace_phase",
+    "hal_publish_trace_bus_end"
+  ]
+}

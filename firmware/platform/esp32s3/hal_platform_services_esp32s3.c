@@ -46,6 +46,14 @@ volatile uint32_t sbb_runtime_service_task_heap_bytes;
 volatile uint32_t sbb_runtime_service_internal_free, sbb_runtime_service_internal_largest;
 static HalQueue *runtime_events;
 static atomic_uintptr_t runtime_receiver;
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+uint8_t hal_runtime_trace_owner(void)
+{
+    if(xPortInIsrContext())return 0;
+    uintptr_t owner=atomic_load_explicit(&runtime_receiver,memory_order_acquire);
+    return owner&&owner==(uintptr_t)xTaskGetCurrentTaskHandle();
+}
+#endif
 ErrorCode hal_runtime_bind(HalQueue *queue)
 {
     if(!queue)return HAL_INVALID_PARAM;

@@ -1,0 +1,150 @@
+{
+  "completed": true,
+  "scope": "Approved publish-cost diagnostic on unchanged R2, worker core0 comparison, direct wake,16-instruction fragments, trace compiled; physical/resource gates pending, not adopted",
+  "steps": [
+    {
+      "step": "baseline-configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=ON",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_FIRMWARE_OPTIMIZATION=sdk-default"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=ON",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "build-final",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j4"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "compiler-audit",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_compiler_profile.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "--baseline",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-publish-cost-off-2026-12-21/baseline-board",
+        "--require-elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--output",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-publish-cost-off-2026-12-21/compiler-audit.json"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "check_alert_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_alert_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "check_sampler_iram.py",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "tools/check_sampler_iram.py",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.elf",
+        "--nm",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-nm",
+        "--objdump",
+        "/Users/andreapiccini/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/backbone.bin"
+      ],
+      "exit": 0
+    }
+  ],
+  "source_commit": "6d1f052eac7204f55185cb5baf878a39e89cea45",
+  "source_files": {
+    "firmware/platform/publish_cost_trace.inc": "107ccb4e41531a680d1f8f961309eeeb9175f47450506d837da78ddfb48cc8c6",
+    "firmware/test/publish_cost/test.cmake": "3d11a2b1b72ecd2f5835b4cd67e491206569724537ad63550f92030f82f3bac7",
+    "firmware/test/publish_cost/test_publish_cost.c": "cd379d6634eed351cd971dc0d4b428fc1ca5ebe5474af03a53346109bcd151ec",
+    "firmware/CMakeLists.txt": "9f57c0714ad4c01deb377cb71afd2a3af0059ee310eff323f948a14893ed16d9",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "90547594c315eca99b9267df00a2c641be927f30e5ac77f9bd09a52666a248ec",
+    "firmware/middleware/internal_bus/internal_bus.c": "b70197d72ea430f305014ddb90d659a1a7bf511546b75b9474711e40b7946e5b",
+    "firmware/platform/critical_window_trace.inc": "e4e9b70267efcad689b7bd04ff8a2ea6acf088b78de0f4b0e7690af8d8c1f073",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "5f405cabd5955f8c94e482173cd3c6f29cf021655fb0a2eb3bb78b8324159a41",
+    "firmware/platform/sim/hal_deadline_sim.c": "6032247814e165f11ec5f095078a24d5afb5672facd773766fa395cfa756365c",
+    "firmware/platform/sim/hal_platform_services_sim.c": "88853d1715082ea391aa5970a11e6f4fdae6d5c1611158bc5f0bdd29f4ac989d",
+    "firmware/platform/sim/hal_platform_services_threads.c": "d59fbd08ad035b032c36a112d4c00995117c7fb02c1074772a3bd4520c29c493",
+    "firmware/test/CMakeLists.txt": "374c090c5d0f0e524e255967b69f22d9644d36ed22675f2b037dd79f1fa6afc5"
+  },
+  "r2": {
+    "service_core": 0,
+    "fragment_instructions": 16,
+    "direct_wake": true,
+    "worker_stack_bytes": 4096,
+    "migration": "telemetry preparation only; other Runtime services retain their owners"
+  },
+  "image": {
+    "bytes": 1431456,
+    "sha256": "0b21fb21243981c379593d66b34d6ac717b48a93fe29129260629f2668dbf3bd",
+    "flow_version": "1.0.0"
+  }
+}

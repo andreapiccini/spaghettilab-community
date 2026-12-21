@@ -210,7 +210,19 @@ void sim_advance_us(uint64_t us) { sleep_us(us*clock_divisor); }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static HalQueue *runtime_events;
 static uint8_t runtime_signaled; /* Protected by runtime_events->mutex. */
-static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;}
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+static atomic_uintptr_t publish_trace_receiver;
+uint8_t hal_runtime_trace_owner(void)
+{
+ uintptr_t owner=atomic_load_explicit(&publish_trace_receiver,memory_order_acquire);
+ return owner&&owner==(uintptr_t)pthread_self();
+}
+#endif
+static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+ atomic_store(&publish_trace_receiver,0);
+#endif
+}
 ErrorCode hal_runtime_bind(HalQueue *q)
 {if(!q)return HAL_INVALID_PARAM;if(runtime_events&&runtime_events!=q)return HAL_BUSY;runtime_events=q;runtime_signaled=0;return ERR_OK;}
 uint8_t hal_runtime_deadline_signal(void)
@@ -222,6 +234,10 @@ uint8_t hal_runtime_deadline_signal(void)
 ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t timeout_us)
 {
     if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+    uintptr_t empty=0;
+    (void)atomic_compare_exchange_strong(&publish_trace_receiver,&empty,(uintptr_t)pthread_self());
+#endif
     struct timespec deadline;clock_gettime(CLOCK_REALTIME,&deadline);
     uint64_t ns=(uint64_t)deadline.tv_nsec+(uint64_t)timeout_us*clock_divisor*1000u;
     deadline.tv_sec+=(time_t)(ns/1000000000u);deadline.tv_nsec=(long)(ns%1000000000u);

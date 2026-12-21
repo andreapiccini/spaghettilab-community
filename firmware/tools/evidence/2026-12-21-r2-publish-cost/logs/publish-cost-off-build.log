@@ -1,0 +1,98 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Backbone firmware version: 1.0.0
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+[0/4] Re-checking globbed directories...
+[1/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_analog_stream_sim.c.o
+[2/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_capture_sim.c.o
+[3/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_bus_sim.c.o
+[4/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_comm_sim.c.o
+[5/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_deadline_sim.c.o
+[6/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_platform_services_threads.c.o
+[7/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_pin_sim.c.o
+[8/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_misc_sim.c.o
+[9/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_platform_services_sim.c.o
+[10/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_radio_sim.c.o
+[11/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_radio_secret_sim.c.o
+[12/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_pulse_sim.c.o
+[13/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_rows_sim.c.o
+[14/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_sampler_sim.c.o
+[15/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_system_sim.c.o
+[16/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_storage_sim.c.o
+[17/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/sim_control.c.o
+[18/91] Building C object middleware/diagnostics/CMakeFiles/diagnostics.dir/diagnostics.c.o
+[19/91] Building C object platform/sim/CMakeFiles/platform_sim.dir/__/radio_core/radio_core.c.o
+[20/91] Building C object middleware/diagnostics/CMakeFiles/diagnostics.dir/black_box.c.o
+[21/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/black_box.c.o
+[22/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/bridge.c.o
+[23/91] Building C object middleware/internal_bus/CMakeFiles/internal_bus.dir/internal_bus.c.o
+[24/91] Linking C static library platform/sim/libplatform_sim.a
+[25/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/logs.c.o
+[26/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/flow_channel.c.o
+[27/91] Linking C static library middleware/diagnostics/libdiagnostics.a
+[28/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/radio_flow.c.o
+[29/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/radio_pairing.c.o
+[30/91] Building C object middleware/health_supervisor/CMakeFiles/health_supervisor.dir/health_supervisor.c.o
+[31/91] Building C object middleware/health_supervisor/CMakeFiles/health_supervisor.dir/resources.c.o
+[32/91] Linking C static library middleware/internal_bus/libinternal_bus.a
+[33/91] Linking C static library middleware/health_supervisor/libhealth_supervisor.a
+[34/91] Building C object middleware/settings/CMakeFiles/settings.dir/settings_flow.c.o
+[35/91] Building C object middleware/settings/CMakeFiles/settings.dir/settings.c.o
+[36/91] Building C object middleware/flow_channel/CMakeFiles/flow_channel.dir/tx.c.o
+[37/91] Linking C static library middleware/flow_channel/libflow_channel.a
+[38/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/command_rpc.c.o
+[39/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/can_bridge.c.o
+[40/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/management.c.o
+[41/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/clock_network.c.o
+[42/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/identity.c.o
+[43/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/signals.c.o
+[44/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/tunnel_history.c.o
+[45/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/receive.c.o
+[46/91] Linking C static library middleware/settings/libsettings.a
+[47/91] Building C object middleware/power/CMakeFiles/power.dir/power.c.o
+[48/91] Building C object middleware/can_bridge/CMakeFiles/can_bridge.dir/tunnel.c.o
+[49/91] Building C object middleware/power/CMakeFiles/power.dir/power_quota.c.o
+[50/91] Linking C static library middleware/can_bridge/libcan_bridge.a
+[51/91] Building C object middleware/safety_supervisor/CMakeFiles/safety_supervisor.dir/safety_supervisor.c.o
+[52/91] Linking C static library middleware/power/libpower.a
+[53/91] Building C object middleware/meter/CMakeFiles/meter.dir/capture.c.o
+[54/91] Building C object middleware/meter/CMakeFiles/meter.dir/continuous.c.o
+[55/91] Linking C static library middleware/safety_supervisor/libsafety_supervisor.a
+[56/91] Building C object middleware/row_manager/CMakeFiles/row_manager.dir/row_manager.c.o
+[57/91] Linking C static library middleware/row_manager/librow_manager.a
+[58/91] Building C object middleware/meter/CMakeFiles/meter.dir/recorder.c.o
+[59/91] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/device_registry.c.o
+[60/91] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/commands.c.o
+[61/91] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/health.c.o
+[62/91] Building C object middleware/generator/CMakeFiles/generator.dir/generator.c.o
+[63/91] Building C object middleware/io_access/CMakeFiles/io_access.dir/io_access.c.o
+[64/91] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/remote.c.o
+[65/91] Building C object middleware/io_access/CMakeFiles/io_access.dir/io_bus.c.o
+[66/91] Linking C static library middleware/meter/libmeter.a
+[67/91] Building C object middleware/io_access/CMakeFiles/io_access.dir/io_pulse.c.o
+[68/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/services.c.o
+[69/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/svc_dev.c.o
+[70/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/interpreter.c.o
+[71/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/svc_io.c.o
+[72/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/svc_bus.c.o
+[73/91] Building C object app/interpreter/CMakeFiles/interpreter.dir/svc_time.c.o
+[74/91] Linking C static library middleware/device_registry/libdevice_registry.a
+[75/91] Building C object middleware/runtime_services/CMakeFiles/runtime_services.dir/runtime_services.c.o
+[76/91] Linking C static library middleware/io_access/libio_access.a
+[77/91] Linking C static library middleware/generator/libgenerator.a
+[78/91] Linking C static library middleware/runtime_services/libruntime_services.a
+[79/91] Building C object test/CMakeFiles/test_support.dir/support/test_support.c.o
+[80/91] Linking C static library app/interpreter/libinterpreter.a
+[81/91] Linking C static library test/libtest_support.a
+[82/91] Building C object app/scheduler/CMakeFiles/scheduler.dir/scheduler.c.o
+[83/91] Linking C static library app/scheduler/libscheduler.a
+[84/91] Building C object test/CMakeFiles/test_scheduler.dir/scheduler/test_scheduler.c.o
+[85/91] Linking C executable test/test_interpreter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[86/91] Building C object test/CMakeFiles/test_internal_bus.dir/internal_bus/test_internal_bus.c.o
+[87/91] Linking C executable test/test_internal_bus
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[88/91] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

@@ -146,6 +146,14 @@ if(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE)
   add_compile_definitions(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE=1)
 endif()
 
+option(SBB_DIAG_R2_PUBLISH_COST_TRACE "Bench-only phases of publish in the matching wait window" OFF)
+if(SBB_DIAG_R2_PUBLISH_COST_TRACE)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_DIAG_R2_CRITICAL_WINDOW_TRACE)
+    message(FATAL_ERROR "Publish cost trace requires RuntimeR2 and critical-window trace")
+  endif()
+  add_compile_definitions(SBB_DIAG_R2_PUBLISH_COST_TRACE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

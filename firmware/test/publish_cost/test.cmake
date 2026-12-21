@@ -1,0 +1,1 @@
+target_link_libraries(test_publish_cost PRIVATE internal_bus diagnostics platform_sim)

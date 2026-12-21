@@ -159,3 +159,27 @@ void hal_critical_window_program(uint32_t epoch);
 void hal_critical_window_fragment_begin(uint8_t pt,uint64_t start_us);
 void hal_critical_window_fragment_end(uint64_t end_us);
 #endif
+
+#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+/** Version1, same waitID/epoch as critical_window.worst. No topic data.
+ * flags:1 completed,2 nested bus publish included in outer callback phase,
+ * 4 saturated bins,8 invalid/incomplete interval. flags0 => no overlapping
+ * publish for the retained window. Times are clipped low32us wall time,
+ * nested within the existing syscall/window, never additive to them.
+ * phase_us:0validation,1lock wait,2locked body,3callbacks/post-unlock,
+ * 4remote hooks,5wake/overflow,6service return,7reserved.
+ * Only the registered Runtime task writes; read with Runtime stopped. */
+typedef struct {
+    uint32_t wait_id,program_epoch,context_meta,vm_pc,begin_us,end_us,flags;
+    uint16_t phase_us[8];
+} HalPublishCostSample;
+typedef struct {
+    uint32_t version,current_epoch,invalid,canceled;
+    HalPublishCostSample worst;
+} HalPublishCostTrace;
+extern volatile HalPublishCostTrace sbb_publish_cost_trace;
+uint8_t hal_runtime_trace_owner(void);
+void hal_publish_trace_bus_begin(void);
+void hal_publish_trace_phase(uint8_t phase);
+void hal_publish_trace_bus_end(void);
+#endif

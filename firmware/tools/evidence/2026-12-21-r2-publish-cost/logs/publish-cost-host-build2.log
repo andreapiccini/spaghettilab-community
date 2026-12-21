@@ -1,0 +1,16 @@
+[0/2] Re-checking globbed directories...
+[1/10] Building C object test/CMakeFiles/test_publish_cost.dir/publish_cost/test_publish_cost.c.o
+[2/10] Building C object platform/sim/CMakeFiles/platform_sim.dir/hal_deadline_sim.c.o
+[3/10] Linking C static library platform/sim/libplatform_sim.a
+[4/10] Linking C executable test/test_internal_bus
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[5/10] Linking C executable test/test_critical_window
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'platform/sim/libplatform_sim.a'
+[6/10] Linking C executable test/test_deadline_syscall
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[7/10] Linking C executable test/test_interpreter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[8/10] Linking C executable test/test_publish_cost
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[9/10] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

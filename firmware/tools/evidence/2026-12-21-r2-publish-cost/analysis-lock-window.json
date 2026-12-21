@@ -1,0 +1,24 @@
+{
+  "image_sha256": "a782e37d66f7e2366eee0923ce9ea7b47b07076279848c9705edda7df439fd6b",
+  "window_id": 202,
+  "epoch": 1,
+  "window_us": 1511,
+  "deadline_to_ready_us": 1399,
+  "ready_to_resume_us": 112,
+  "row_manager_phase_us": 1201,
+  "checkpoint_phase_us": 310,
+  "lock_acquisition_us": 1001,
+  "lock_begin_relative_us": 62,
+  "lock_end_relative_us": 1063,
+  "lock_interval_is_in_same_window": true,
+  "caller_native_pc": "0x42029d7c",
+  "caller_inline_chain": [
+    "vport_round:row_manager.c:461",
+    "row_manager_round:row_manager.c:333"
+  ],
+  "source_mutex_acquisition_line": 332,
+  "other_vm_us": 0,
+  "syscall_us": 0,
+  "publish_present": false,
+  "limits": "Acquisition wall time includes waiting/preemption; owner/holder and its exclusive CPU time are not identified. No publish phase attribution for this window."
+}

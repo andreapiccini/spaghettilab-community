@@ -1,4 +1,4 @@
-# DEC-R2-PUBLISH-COST-TRACE-20261221 — da approvare
+# DEC-R2-PUBLISH-COST-TRACE-20261221 — approvato
 
 ## Requisito e motivo
 
@@ -93,6 +93,13 @@ Alternativa:ulteriori cambi di quantum senza attribuzione,già insufficienti;
 profilo hardware esterno richiede strumenti/contratti diversi. Il piano sceglie
 la diagnosi locale riproducibile e non implementa preventivamente una soluzione.
 
-**Proposta non implementata. AGENTS.md: «Riprendi solo dopo conferma esplicita
- dell'utente a quel piano».** La precedente approvazione copre la continuazione,
-non questi nuovi contratti diagnostici.
+**Approvazione esplicita21dicembre2026:** «si prosegui». Implementazione solo
+diagnostica nel perimetro descritto; nessuna correzione funzionale approvata qui.
+
+## Esito21dicembre
+
+Implementata/defaultOFF e provata. Nel worstid202 non compare publish;non è
+possibile quantificare le fasi in questa cattura. Acquisizione rm.lock1001µs
+correlata alla stessa finestra1511µs. [Prove e limiti](../../tools/evidence/2026-12-21-r2-publish-cost/README.md).
+Riferimento25d53/SDKboot292,60s+funzionali passati,USBchiusa. Nessuna correzione
+funzionale adottata. Nuova sonda lock-owner solo proposta,non approvata.

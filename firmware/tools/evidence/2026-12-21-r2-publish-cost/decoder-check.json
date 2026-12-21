@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "actual_absent_record_decoded": true,
+  "synthetic_valid70us": true,
+  "rejected": [
+    "wrong_wait",
+    "bad_sum",
+    "bad_version",
+    "other_epoch",
+    "outside_window"
+  ],
+  "scope": "Decoder functional checks,not MCU timing or a second physical capture"
+}

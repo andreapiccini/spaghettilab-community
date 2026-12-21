@@ -1,5 +1,33 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+## Checkpoint21dicembre — sonda publish provata, attesa lock righe correlata
+
+DEC-R2-PUBLISH-COST-TRACE approvata «si prosegui»,implementata/defaultOFF e provata.
+Una cattura18s:nel peggior wait1511µs extra,1399 fino aReady/112dopo;1201 in
+RowManager,310 incheckpoint. Acquisizione mutex1001µs da+62a+1063,**stessafinestra**,
+callerinline row_manager_round→vport_round,hal_lock(rm.lock). Nessun altroVM,
+syscall o publish sovrapposto:le fasi publish non sono quantificate da questa
+cattura,non prendere dati da un altro wait. [Prove](../../tools/evidence/2026-12-21-r2-publish-cost/README.md).
+164Boggetti/BSSnetta+160,testo+1272,zeroIRAM,frame≤+32;6ASanUBSan/3nativi/3OFF
+pertinenti eSDKON/OFF passati. Nessun miglioramento funzionale oCPU attestato.
+
+Riferimento25d53 esatto/SDKboot292,60s+funzionali10s,archivio invariato,StopDelete,
+INFO/16righeisolate;sessione53completata,USBchiusa. Nessun main/tag,criteriooriginale
+o nuova CI chiusi. CacheSDK condivisa nuova sondaOFF maR2/finestra/syscallON,
+non baselineprodotto. Le annotazioni sotto sono cronologia.
+
+Nuova [diagnosi del proprietario del lock](../architecture/PROPOSED_R2_ROW_LOCK_OWNER_TRACE_2026-12-21.md),
+contratti concorrenti/budget256B definiti,**da approvare prima del codice**.
+Non attribuire1001µs allaCPU oI2C:detentore e istante di rilascio non identificati.
+Nessuna migrazione,skip di manutenzione o variazione dei controlli implementata.
+
+TIMING-R2-DIAG-03:sonda implementata e provata,attribuzione publish assente nel
+worst,contributo1001µs acquisizioneRowManager correlato. Nessun criterio originale
+chiuso. TIMING-R2-DIAG-04:proprietario/rilascio/ripresa rm.lock,nuovi contratti,
+compatibilità/limiti256B e criteri nel piano,da approvare. Nessuna modifica di
+funzioni,frequenze,capacità o protezioni per far passare il timing.
+
+
 ## Checkpoint21dicembre — continuazione provata ed esclusa, riferimento recuperato
 
 PianoDEC-R2-DEADLINE-CONTINUATION approvato «si!»,implementato/defaultOFF e provato

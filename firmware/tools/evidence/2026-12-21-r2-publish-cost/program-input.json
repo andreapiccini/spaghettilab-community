@@ -1,0 +1,7 @@
+{
+  "source": "diagnostic-trace/multi.sbs",
+  "package_sha256": "44693d6c65f24650ec65656a200965aed148dcfa2f6b761a9c43665a8d5dfd17",
+  "bytes": 593,
+  "reproduction": "python3 tools/asm/asm.py SOURCE -o scratch/multi.sbp",
+  "physical_input_matches_recompiled_source": true
+}
