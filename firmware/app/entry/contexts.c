@@ -300,6 +300,9 @@ static void runtime_idle_wait_end(ErrorCode result,const HalCompletion *item)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static void deadline_checkpoint(void)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(13);
+#endif
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire))return;
     ErrorCode err=scheduler_deadline_checkpoint();
     if(err!=ERR_OK){diagnostics_log(LOG_ERROR,LOG_SOURCE_SCHEDULER,err,0,0);(void)shutdown_begin();(void)scheduler_stop_all();}
@@ -309,7 +312,7 @@ static void round_runtime(void)
 {
     HalCompletion item;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-    hal_deadline_trace_poll();
+    hal_deadline_trace_poll();hal_deadline_trace_phase(12);
 #endif
     health_supervisor_heartbeat(PART_RUNTIME);
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -331,6 +334,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(0,&runtime_at);
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(0);
+#endif
     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
     if(runtime_received!=HAL_TIMEOUT)runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
@@ -345,6 +351,9 @@ static void round_runtime(void)
         else runtime_timing.requested+=runtime_wait;
         if(runtime_received==ERR_OK&&runtime_timing.wakes<UINT32_MAX)++runtime_timing.wakes;
     }
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(1);
 #endif
     if (runtime_received == ERR_OK) {
         route_completion(&item);
@@ -365,17 +374,29 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(2,&runtime_at);
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(2);
+#endif
     (void)device_registry_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(3,&runtime_at);
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(3);
 #endif
     if(!stopping)(void)debug_control_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(4,&runtime_at);
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(4);
+#endif
     if(!stopping)(void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(5,&runtime_at);
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(2);
 #endif
     (void)device_registry_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -384,12 +405,18 @@ static void round_runtime(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(6);
+#endif
     (void)io_access_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(7,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(7);
 #endif
     (void)meter_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -398,12 +425,18 @@ static void round_runtime(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(8);
+#endif
     (void)generator_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(9,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(9);
 #endif
     (void)row_manager_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -412,12 +445,18 @@ static void round_runtime(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
 #endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(10);
+#endif
     if(!stopping)(void)program_manager_runtime_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(11,&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     deadline_checkpoint();
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_phase(11);
 #endif
     /* No pending deadline existed when armed. Concurrent producers publish
      * then enqueue a wake; a full queue is already nonempty. No event is

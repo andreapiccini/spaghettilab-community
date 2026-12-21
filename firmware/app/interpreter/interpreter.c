@@ -194,6 +194,9 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
 /* Backlog: VM-01. */
 ErrorCode interpreter_reset_context(uint8_t pt)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(pt==0)hal_deadline_trace_cancel();
+#endif
     if (pt >= MAX_PROTOTHREADS || package.chapters == NULL) {
         return SYS_INVALID_VALUE;
     }
@@ -384,6 +387,9 @@ ErrorCode interpreter_resume(uint8_t pt, const uint32_t *values, uint8_t count)
         memcpy(ctx->result, values, count * sizeof *values);
         memcpy(ctx->stack + ctx->sp, values, count * sizeof *values);
     }
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_deadline_trace_ready();
+#endif
     ctx->sp += count;
     ctx->result_count = count;
     ctx->wait_reason = WAIT_NONE;
@@ -436,6 +442,9 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_cancel();
+#endif
     interpreter_debug_new_program();
     (void)io_access_load(NULL,0);
     memset(&package,0,sizeof package);memset(contexts,0,sizeof contexts);

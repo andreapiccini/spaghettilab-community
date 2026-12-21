@@ -10,19 +10,19 @@ static atomic_uint_fast64_t target;
 static atomic_uchar armed,pending;
 void sim_deadline_reset(void){
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-trace_request=trace_irq=0;trace_short=0;trace_short_target=0;sbb_deadline_lock_trace=(HalDeadlineLockTrace){0};
+trace_request=trace_irq=trace_phase=trace_irq_phase=0;sbb_deadline_resume_trace=(HalDeadlineResumeTrace){0};trace_short=0;trace_short_target=0;sbb_deadline_lock_trace=(HalDeadlineLockTrace){0};
 #endif
 queue=NULL;target=0;armed=pending=0;}
 uint64_t sim_deadline_next(void){return armed?target:UINT64_MAX;}
 void sim_deadline_tick(void){if(armed&&(int64_t)(hal_time_us()-target)>=0){armed=0;pending=1;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-atomic_store(&trace_irq,(uint32_t)hal_time_us());
+atomic_store(&trace_irq_phase,atomic_load(&trace_phase));atomic_store(&trace_irq,(uint32_t)hal_time_us());
 #endif
 HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(queue,&wake);}}
 ErrorCode hal_deadline_init(HalQueue *q){if(!q)return HAL_INVALID_PARAM;queue=q;target=0;armed=pending=0;return ERR_OK;}
 ErrorCode hal_deadline_arm(uint64_t at){if(!queue)return HAL_INVALID_PARAM;if(armed&&target==at)return ERR_OK;target=at;armed=1;pending=0;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-deadline_trace_arm(at,hal_time_us());
+deadline_trace_arm(at,hal_time_us());deadline_trace_armed(at);
 #endif
 sim_deadline_tick();return ERR_OK;}
 void hal_deadline_cancel(void){armed=pending=0;

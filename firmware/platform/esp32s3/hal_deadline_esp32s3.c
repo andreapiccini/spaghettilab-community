@@ -24,6 +24,7 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
 {
     (void)timer;(void)event;(void)arg;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    atomic_store_explicit(&trace_irq_phase,atomic_load_explicit(&trace_phase,memory_order_acquire),memory_order_release);
     atomic_store_explicit(&trace_irq,(uint32_t)esp_timer_get_time(),memory_order_release);
 #endif
     atomic_store_explicit(&active,0,memory_order_release);
@@ -85,6 +86,9 @@ ErrorCode hal_deadline_arm(uint64_t absolute_us)
     gptimer_alarm_config_t alarm={.alarm_count=count+(absolute_us-now)};
     atomic_store_explicit(&active,1,memory_order_release);
     if(gptimer_set_alarm_action(deadline_timer,&alarm)!=ESP_OK){hal_deadline_cancel();return HAL_IO;}
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    deadline_trace_armed(absolute_us);
+#endif
     return ERR_OK;
 }
 void hal_deadline_ack(void){atomic_store_explicit(&pending,0,memory_order_release);}

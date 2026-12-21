@@ -194,9 +194,15 @@ static ErrorCode execute(SchedulerCommand command)
     if (command == CMD_DEBUG) return PRG_STATE_NOT_ALLOWED;
     if (command == CMD_PAUSE_ALL) {
         if (paused || stopped) return PRG_STATE_NOT_ALLOWED;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+        hal_deadline_trace_cancel();
+#endif
         paused = 1;device_registry_pause(1);meter_pause(1);
     } else if (command == CMD_STOP) {
         if (stopped) return PRG_STATE_NOT_ALLOWED;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+        hal_deadline_trace_cancel();
+#endif
         meter_capture_cancel();
         for (uint8_t pt = 0; pt < count; pt++) {
             ProtothreadContext *ctx;
@@ -354,6 +360,9 @@ ErrorCode scheduler_stop_all(void) { return execute(CMD_STOP); }
 ErrorCode scheduler_start_all(void) { return execute(CMD_START); }
 void scheduler_program_changed(void)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_cancel();
+#endif
     program_epoch++;cursor=paused=ran=0;stopped=1;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     urgent_mask=0;hal_deadline_cancel();
@@ -373,7 +382,11 @@ ErrorCode scheduler_pause_all(void) {return execute(CMD_PAUSE_ALL);}
 
 void scheduler_configuration_hold(uint8_t held) {configuration_held=held!=0;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    if(held){urgent_mask=0;hal_deadline_cancel();}
+    if(held){urgent_mask=0;hal_deadline_cancel();
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    hal_deadline_trace_cancel();
+#endif
+    }
 #endif
 }
 

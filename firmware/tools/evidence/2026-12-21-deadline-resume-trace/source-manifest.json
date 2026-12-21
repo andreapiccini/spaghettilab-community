@@ -1,0 +1,22 @@
+{
+  "base_commit": "2b8740c4821f576a06462dc3f097ee1e3c3c06fb",
+  "image": {
+    "bytes": 1425120,
+    "sha256": "e8294575f7d61a16c05bbea5fceca2a7e4013a4c3f6e725c41d8ea771fe29d94",
+    "flow_version": "1.0.0"
+  },
+  "scope": "Approved deadline trace phase2, health atomic/R1 remain experimentalON only; no functional change in this phase",
+  "sources": {
+    "firmware/app/entry/contexts.c": "e185db55a7f6f2fb4fadde45883fa3e92fcae6c532dabe3679b7aa34c3b33878",
+    "firmware/app/interpreter/interpreter.c": "d510ccf88341205473749cbc8139e6a74daa1e5417c333f9424813ecda62b109",
+    "firmware/app/interpreter/svc_time.c": "9c4817e86b4427c04cdf18501a8dfba226d225928293cc2f12d42c9d006b22bc",
+    "firmware/app/interpreter/turn_loop.inc": "4c1507d6967b6c0f6d8026bd4714e045085963d40cebb9dae8d4d558b07e6203",
+    "firmware/app/scheduler/scheduler.c": "ae666f6d6722249fe3a0bbc2463e67968f480001e688ebfe8b2461071fbc744a",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "a7b0e6f0175163e93638f27a9d87bb74b73c7daf883c75798f347f07cc46004b",
+    "firmware/platform/deadline_trace.inc": "66d14ed3daa8a0f02936b3efb2599d3a9cfa3a90b7b95a994e5a7506b69cfc1e",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "6868de68cd046c81a3e6863ce200eb4e39db776dffa3b562f622448ab7798b81",
+    "firmware/platform/sim/hal_deadline_sim.c": "d12684bb12c51857935596e6069a7d3c82514fe204324383df298ca9773ac644",
+    "firmware/test/diagnostics/test_diagnostics.c": "2dbaa40d0ba2e78baa631e00a398ae1a2cee1111946c9fe2e5d3b9c5439a314d",
+    "firmware/test/scheduler/test_scheduler.c": "fd4f8ac31e94645a70059ba92039be2dbe1f21ece353e0adbe96d418c63f3ac0"
+  }
+}

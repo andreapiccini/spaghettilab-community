@@ -7,6 +7,9 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
     ProtothreadContext *ctx = &contexts[pt];
     const uint32_t start = chapter_code_offset(ctx->chapter);
     const uint32_t end = start + chapter_code_size(ctx->chapter);
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(pt==0)hal_deadline_trace_resume(); /* Before the first instruction after wait. */
+#endif
     ctx->state = PT_RUNNING;
     ctx->instr_count = 0;
     VM_DEBUG_BEGIN

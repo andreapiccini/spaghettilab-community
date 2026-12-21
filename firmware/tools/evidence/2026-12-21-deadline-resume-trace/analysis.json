@@ -1,0 +1,50 @@
+{
+  "scope": "Worst actual Runtime wait correlated to same requested deadline and worst mutex interval; elapsed includes interruptions and observer cost, not exclusive CPU or contention",
+  "sample": {
+    "index": 592,
+    "before_us": -973,
+    "after_us": 1206,
+    "after_time": 65936381,
+    "deadline_us": 65935175,
+    "publication_stamp": 65936794
+  },
+  "runtime_offsets_us": {
+    "worst.entered_us": -932,
+    "worst.armed_us": -647,
+    "worst.irq_us": -8,
+    "worst.ready_us": 1050,
+    "worst.resume_us": 1113
+  },
+  "vm_after_read_offset_us": 1206,
+  "lock_offsets_us": {
+    "begin_us": 98,
+    "end_us": 648
+  },
+  "lock_elapsed_us": 550,
+  "lock_caller": "row_manager_detach_status",
+  "lock_source": "firmware/middleware/row_manager/row_manager.c:184",
+  "lock_end_to_ready_us": 402,
+  "ready_to_vm_entry_us": 63,
+  "vm_entry_to_time_read_us": 93,
+  "coherent_fresh_irq_in_window": true,
+  "irq_generation_proven": false,
+  "count": 1000,
+  "invalid": 0,
+  "canceled": 0,
+  "phase_map": {
+    "0": "Runtime queue wait",
+    "1": "completion routing and IRQ dispatch",
+    "2": "device_registry before/after scheduler",
+    "3": "debug_control",
+    "4": "scheduler",
+    "6": "io_access",
+    "7": "meter",
+    "8": "generator",
+    "9": "row_manager",
+    "10": "program_manager",
+    "11": "idle validation",
+    "12": "heartbeat/round entry",
+    "13": "deadline checkpoint"
+  },
+  "dynamic_gate_throughput_delta_percent": 0.008297566952686353
+}

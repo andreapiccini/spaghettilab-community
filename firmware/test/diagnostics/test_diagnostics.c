@@ -205,6 +205,41 @@ static void test_trace_wrap_and_counter_saturation_are_explicit(void)
     TEST_ASSERT_EQUAL(UINT32_MAX,sbb_deadline_lock_trace.count);TEST_ASSERT_EQUAL(1,sbb_deadline_lock_trace.invalid);
 }
 #endif
+
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+static void test_resume_trace_correlates_runtime_steps_once(void)
+{
+    trace_on();uint32_t start=(uint32_t)hal_time_us();hal_deadline_trace_wait(hal_time_us()+1000);trace_timer(1000);
+    hal_deadline_trace_phase(9);sim_advance_us(1005);hal_deadline_trace_ready();sim_advance_us(10);
+    hal_deadline_trace_phase(13);hal_deadline_trace_resume();
+    TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.count);TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.invalid);
+    TEST_ASSERT_EQUAL(start+1000,sbb_deadline_resume_trace.worst.deadline_us);
+    TEST_ASSERT_EQUAL(start+1005,sbb_deadline_resume_trace.worst.ready_us);
+    TEST_ASSERT_EQUAL(start+1015,sbb_deadline_resume_trace.worst.resume_us);
+    TEST_ASSERT_EQUAL(15,sbb_deadline_resume_trace.worst.flags);
+    TEST_ASSERT_EQUAL(9,sbb_deadline_resume_trace.worst.irq_phase);TEST_ASSERT_EQUAL(13,sbb_deadline_resume_trace.worst.phase);
+    hal_deadline_trace_resume();TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.count);
+}
+static void test_resume_trace_cancels_and_marks_incomplete_and_early_samples(void)
+{
+    trace_on();hal_deadline_trace_wait(hal_time_us()+10000000);TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.current.flags);
+    hal_deadline_trace_wait(hal_time_us()+1000);hal_deadline_trace_cancel();TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.canceled);
+    hal_deadline_trace_resume();TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.count);
+    hal_deadline_trace_wait(hal_time_us()+1000);hal_deadline_trace_resume();TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.invalid);
+    hal_deadline_trace_wait(hal_time_us()+1000);hal_deadline_trace_ready();sim_advance_us(1001);hal_deadline_trace_resume();
+    TEST_ASSERT_EQUAL(2,sbb_deadline_resume_trace.invalid);TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.count);
+    trace_on();TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.invalid);TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.canceled);
+}
+static void test_resume_trace_wrap_and_counter_saturation_are_not_valid_new_samples(void)
+{
+    trace_on();sim_advance_us(UINT32_MAX-500u);hal_deadline_trace_wait(hal_time_us()+1000);trace_timer(1000);
+    sim_advance_us(1000);hal_deadline_trace_ready();sim_advance_us(1);hal_deadline_trace_resume();
+    TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.count);TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.invalid);
+    TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.worst.resume_us-sbb_deadline_resume_trace.worst.deadline_us);
+    sbb_deadline_resume_trace.count=UINT32_MAX;hal_deadline_trace_wait(hal_time_us()+1);sim_advance_us(1);hal_deadline_trace_ready();hal_deadline_trace_resume();
+    TEST_ASSERT_EQUAL(UINT32_MAX,sbb_deadline_resume_trace.count);TEST_ASSERT_EQUAL(UINT32_MAX,sbb_deadline_resume_trace.invalid);
+}
+#endif
 int main(void)
 {
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -213,6 +248,9 @@ int main(void)
 #endif
     UNITY_BEGIN();
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    RUN_TEST(test_resume_trace_correlates_runtime_steps_once);
+    RUN_TEST(test_resume_trace_cancels_and_marks_incomplete_and_early_samples);
+    RUN_TEST(test_resume_trace_wrap_and_counter_saturation_are_not_valid_new_samples);
     RUN_TEST(test_trace_gate_requires_explicit_off_and_runtime_apply);
     RUN_TEST(test_trace_bulk_validation_preserves_gate_and_levels);
     RUN_TEST(test_trace_long_startup_alarm_not_reclassified_and_cancel_excludes);

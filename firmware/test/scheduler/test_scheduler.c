@@ -340,9 +340,25 @@ static void test_deadline_vm_preemption_keeps_pc_and_stack(void)
     TEST_ASSERT_EQUAL_MEMORY(&interrupted,context(0),sizeof interrupted);
 }
 #endif
+
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+static void test_diagnostic_wait_cannot_survive_stop_program_change_or_unload(void)
+{
+    cases();diagnostics_set_level(7,LOG_WARNING);diagnostics_set_level(7,LOG_INFO);hal_deadline_trace_poll();
+    hal_deadline_trace_wait(hal_time_us()+1000);command(CMD_STOP);
+    TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.current.flags);TEST_ASSERT_EQUAL(1,sbb_deadline_resume_trace.canceled);
+    hal_deadline_trace_wait(hal_time_us()+1000);scheduler_program_changed();
+    TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.current.flags);TEST_ASSERT_EQUAL(2,sbb_deadline_resume_trace.canceled);
+    hal_deadline_trace_wait(hal_time_us()+1000);TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());
+    TEST_ASSERT_EQUAL(0,sbb_deadline_resume_trace.current.flags);TEST_ASSERT_EQUAL(3,sbb_deadline_resume_trace.canceled);
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    RUN_TEST(test_diagnostic_wait_cannot_survive_stop_program_change_or_unload);
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     RUN_TEST(test_deadline_never_early_and_only_one_priority_resume);
     RUN_TEST(test_deadline_full_queue_cannot_hide_expiry);

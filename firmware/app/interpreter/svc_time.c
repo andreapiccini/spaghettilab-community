@@ -13,6 +13,9 @@ static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *resu
 {
     ctx->wait_reason = WAIT_TIME;
     ctx->wake_us = wake;
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    if(pt_of(ctx)==0)hal_deadline_trace_wait(wake);
+#endif
     ctx->result_count = 0;
     *result = TURN_WAITING;
 }
