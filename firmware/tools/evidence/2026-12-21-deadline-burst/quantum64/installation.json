@@ -1,0 +1,76 @@
+{
+  "completed": true,
+  "scope": "Approved health stop atomic plus deadline trace/R1; other diagnostic flags OFF, no old masks or timed-R2; latency test follows boot confirmation",
+  "image_sha256": "b1d98b3906ad0f173ba78d751478765b0d8742265d2d62746d702ba9df0c3554",
+  "image_bytes": 1426240,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "empty": true,
+    "error": "HAL_EMPTY 0x0F09"
+  },
+  "boot_count_before_upload": 228,
+  "firmware_begin_seconds": 11.985593999968842,
+  "last_chunk_sent": 2785,
+  "firmware_end_request_id": 396917083,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 396917083
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 396917083
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.3295167500618845,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 73.37679558398668,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "screen_completed": true
+}

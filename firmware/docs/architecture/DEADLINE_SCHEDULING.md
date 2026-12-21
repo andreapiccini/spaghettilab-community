@@ -1,5 +1,16 @@
 # Scadenze e attese — stato del21dicembre2026
 
+**Aggiornamento operativo21dicembre:** Burst64 caricato/confermato e misurato:
+singolo1000/1000 entro+1ms(max877µs), concorrente ancora fallito
+(15/1000,19/200,1/50 oltre+1ms). Nessuna adozione. Build16 valida ma upload
+interrotto al chunk1744 per perditaUSB, prima di conferma; nessuna prova16.
+Sessione31/porta chiuse, recupero USB richiesto. Ultima immagine confermata
+Burst64;25d53 NON ripristinata a fine sessione. Stato e procedura nella
+[ripresa corrente](../../tools/RESUME_2026-12-20.md),
+[prove](../../tools/evidence/2026-12-21-deadline-burst/README.md).
+Questo aggiornamento prevale sui checkpoint storici sotto. Tutti defaultOFF.
+
+
 Priorità utente: consolidare il comportamento al millisecondo perV1, conservando la possibilità di precisione maggiore in futuro. Non è approvata una nuova tolleranza: i criteri originali restano invariati. [ProveR1](../../tools/evidence/2026-12-21-deadline-r1/README.md).
 
 ## Stato operativo

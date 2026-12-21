@@ -1,5 +1,16 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+**Aggiornamento operativo21dicembre:** Burst64 caricato/confermato e misurato:
+singolo1000/1000 entro+1ms(max877µs), concorrente ancora fallito
+(15/1000,19/200,1/50 oltre+1ms). Nessuna adozione. Build16 valida ma upload
+interrotto al chunk1744 per perditaUSB, prima di conferma; nessuna prova16.
+Sessione31/porta chiuse, recupero USB richiesto. Ultima immagine confermata
+Burst64;25d53 NON ripristinata a fine sessione. Stato e procedura nella
+[ripresa corrente](../../tools/RESUME_2026-12-20.md),
+[prove](../../tools/evidence/2026-12-21-deadline-burst/README.md).
+Questo aggiornamento prevale sui checkpoint storici sotto. Tutti defaultOFF.
+
+
 Ricognizione iniziale del 16 dicembre 2026, baseline codice `2b00657`. Le tabelle
 IMP/OPEN mantengono le osservazioni di quel checkpoint; non approvano differenze
 storiche. Le decisioni esplicitamente confermate riportate sotto integrano i

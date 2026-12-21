@@ -1,5 +1,11 @@
 # Scadenze concorrenti — Burst64 pronto, NON caricato
 
+**Checkpoint storico superato:** dopo il ricollegamento Burst64 è stato caricato
+e misurato;16 ha avuto un caricamento interrotto. Vedere il
+[rapporto successivo](../2026-12-21-deadline-burst/README.md) e la
+[ripresa corrente](../../RESUME_2026-12-20.md). Il testo sotto descrive solo il preflight.
+
+
 DEC-DEADLINE-BURST-BUDGET-20261221 approvato esplicitamente («Approvo il piano per le scadenze concorrenti»). Implementato con flag sperimentale defaultOFF. Sette crediti locali per giroRuntime,quantum64; max448istruzioni prioritarie come prima. Ognicheckpoint può servire piùPTscaduti, una visita perPT/checkpoint, ordine per scadenza/parità equa. Stop/Pause/configurazione/debug/D85/epoch prima di ogni turno; anche con zero crediti si processano i comandi e si aggiorna la scadenza. Nessun nuovo task/coda/timer/allocazione. Wrapper singolocheckpoint64 invariato.16/8 approvati solo se64non migliora, NON provati.
 
 ## Stato hardware: accesso USB da recuperare

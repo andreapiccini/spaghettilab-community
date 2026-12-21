@@ -1,0 +1,8 @@
+[0/2] Re-checking globbed directories...
+[1/6] Building C object app/scheduler/CMakeFiles/scheduler.dir/scheduler.c.o
+[2/6] Building C object test/CMakeFiles/test_scheduler.dir/scheduler/test_scheduler.c.o
+[3/6] Linking C static library app/scheduler/libscheduler.a
+[4/6] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[5/6] Linking C executable test/test_entry
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

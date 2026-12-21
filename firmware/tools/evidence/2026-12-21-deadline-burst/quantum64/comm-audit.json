@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "scope": "Approved DEC-DEADLINE-BURST-BUDGET-20261221 quantum64; seven shared credits, final stack-chain delta16B; row/health/R1/trace2 held constant; awaiting USB recovery before flash",
+  "sdk_config_unchanged": true,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": true,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1426240,
+    "sha256": "b1d98b3906ad0f173ba78d751478765b0d8742265d2d62746d702ba9df0c3554",
+    "flow_version": "1.0.0"
+  },
+  "clarified_configuration": {
+    "R1": true,
+    "health_stop_atomic": true,
+    "row_admission_snapshot": true,
+    "deadline_trace_compiled": true,
+    "deadline_trace_capture_gate": "OFF",
+    "burst": true,
+    "urgent_quantum": 64,
+    "clock_MHz": 240,
+    "SDK": "protected DebugOg unchanged",
+    "project": "PerformanceO2",
+    "source_commit": "ee7721f"
+  }
+}
