@@ -38,6 +38,13 @@ static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
 
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 /* Only Runtime owns these ledgers; no duplicate program/PC/stack state. */
+static uint8_t r2_service_allowed(void)
+{
+    ErrorCode state=runtime_services_admission();
+    /* NULL-queue standalone fixtures omit hardware ownership, as for rows.
+     * An initialized but not started worker NEVER grants admission. */
+    return state==ERR_OK||(!rows_bound&&state==HAL_NOT_SUPPORTED);
+}
 static uint8_t logical_open[MAX_PROTOTHREADS];
 static uint32_t logical_us[MAX_PROTOTHREADS];
 static ErrorCode r2_run(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt)
@@ -303,6 +310,9 @@ static void drain_commands(void)
 
 uint32_t scheduler_wait_us(void)
 {
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(!r2_service_allowed())return 1000u; /* Startup waits for the worker notice. */
+#endif
     if(rows_bound && scheduler_rows_detach_status() != ERR_OK)return 1000;
     uint32_t wait = 1000u;
     if (paused || stopped) return wait;
@@ -337,7 +347,11 @@ ErrorCode scheduler_round(void)
     if(deadline_result!=ERR_OK)return deadline_result;
 #endif
 #endif
-    if (!configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
+    if (
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        r2_service_allowed() &&
+#endif
+        !configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
         wake_waits();
         uint8_t count;
         (void)interpreter_count(&count);
@@ -456,7 +470,11 @@ void scheduler_configuration_hold(uint8_t held) {configuration_held=held!=0;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static uint8_t deadline_allowed(void)
 {
-    return !deadline_failed&&!configuration_held&&!paused&&!stopped&&(!run_guard||run_guard())&&
+    return
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        r2_service_allowed()&&
+#endif
+        !deadline_failed&&!configuration_held&&!paused&&!stopped&&(!run_guard||run_guard())&&
         (!rows_bound||scheduler_rows_detach_status()==ERR_OK);
 }
 ErrorCode scheduler_deadline_start(HalQueue *queue)

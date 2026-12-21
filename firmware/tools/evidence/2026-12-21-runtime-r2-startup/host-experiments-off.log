@@ -1,0 +1,17 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+    Start  54: entry
+1/6 Test  #54: entry ............................   Passed    0.44 sec
+    Start  74: health_supervisor
+2/6 Test  #74: health_supervisor ................   Passed    0.03 sec
+    Start  89: mode_manager
+3/6 Test  #89: mode_manager .....................   Passed    0.00 sec
+    Start  96: program_manager
+4/6 Test  #96: program_manager ..................   Passed    1.17 sec
+    Start 133: runtime_services
+5/6 Test #133: runtime_services .................   Passed    0.29 sec
+    Start 136: scheduler
+6/6 Test #136: scheduler ........................   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   2.23 sec

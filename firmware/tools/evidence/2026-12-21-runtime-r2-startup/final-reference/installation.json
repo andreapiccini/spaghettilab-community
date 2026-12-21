@@ -1,0 +1,82 @@
+{
+  "completed": true,
+  "scope": "User-requested consolidation install: Performance projectO2, protectedSDK, all six probesOFF; OTA confirmation,60s ordinary aggregate screen and safe USB commands; broader physical gates remain open",
+  "image_sha256": "25d53db13ff2003e28ef440d1a884c195ded4618c10176d44f564645d5506b91",
+  "image_bytes": 1414576,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 2,
+    "boot_count": 242,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "607f659816bd12e2b824738720564a17ff913fc6d4eb06fc338eff7cb05e7294"
+  },
+  "boot_count_before_upload": 244,
+  "firmware_begin_seconds": 11.856598834041506,
+  "last_chunk_sent": 2762,
+  "firmware_end_request_id": 3101905430,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3101905430
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3101905430
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.323966832947917,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 94.00344566605054,
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "screen_completed": true
+}

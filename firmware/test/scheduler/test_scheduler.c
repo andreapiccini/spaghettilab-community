@@ -3,6 +3,7 @@
 #include "unity.h"
 #include "test_support.h"
 #include "scheduler.h"
+#include "runtime_services.h"
 #include "diagnostics.h"
 #include "error_codes.h"
 #include "hal_platform_services.h"
@@ -448,10 +449,20 @@ static void test_executor_visits_all_32_due_contexts_and_does_not_run_early(void
     RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());for(uint8_t pt=0;pt<32;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
 }
 #endif
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+static void test_executor_cannot_run_until_service_context_really_started(void)
+{
+    cases();HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,runtime_services_init(q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(0,context(0)->locals[0]);
+    TEST_ASSERT_GREATER_THAN(0,scheduler_wait_us()); /* Not a startup busy-wait. */
+    runtime_services_round();TEST_ASSERT_TRUE(runtime_services_worker_ready());TEST_ASSERT_EQUAL(0,scheduler_wait_us());TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_GREATER_THAN(0,context(0)->locals[0]);
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    RUN_TEST(test_executor_cannot_run_until_service_context_really_started);
     RUN_TEST(test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget);
     RUN_TEST(test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume);
     RUN_TEST(test_explicit_yield_closes_logical_turn_instead_of_carrying_credit);

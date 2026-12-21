@@ -78,7 +78,11 @@ static void board_sensor(void)
     power_regs[8]=6;power_regs[9]=0x40;
     TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power_regs,sizeof power_regs));
 }
-static void start_firmware(void) {board_sensor();sim_add_backbone_expanders();firmware_start();}
+static void start_firmware(void) {board_sensor();sim_add_backbone_expanders();firmware_start();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+sim_step(CONTEXT_SERVICE);
+#endif
+}
 void setUp(void)
 {
     test_reset_all();input_len=request_id=last_result_id=0;last_result=0xffff;
@@ -448,6 +452,9 @@ static void test_explicit_demo_is_not_overridden_by_saved_program(void)
     install_good();sim_restart();input_len=0;
     board_sensor();sim_add_backbone_expanders();firmware_start_package(trial_crash_sbp,sizeof trial_crash_sbp);
     uint64_t boot_ready=hal_time_us();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    sim_step(CONTEXT_SERVICE);
+#endif
     drive(100000);pump();
     ProtothreadContext *ctx;interpreter_context(0,&ctx);
     TEST_ASSERT_UINT64_WITHIN(100000,1000000,ctx->wake_us-boot_ready); /* demo, not saved 100 ms counter */

@@ -780,14 +780,21 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
         err = hal_context_create(context_system, CONTEXT_SYSTEM, GROUP_SYSTEM, 3,
                                  STACK_BYTES);
     }
-#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-    if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY)
-        err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192u);
-#endif
+    /* Allocate the existing16KiB stack before the new8KiB worker. Runtime's
+     * R2 admission remains closed until the real worker has made progress. */
     if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
         err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER, 1,
                                  STACK_RUNTIME_BYTES);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        if(err!=ERR_OK)diagnostics_log(LOG_ERROR,LOG_SOURCE_SYSTEM,err,CONTEXT_RUNTIME,STACK_RUNTIME_BYTES);
+#endif
     }
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY) {
+        err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192u);
+        if(err!=ERR_OK)diagnostics_log(LOG_ERROR,LOG_SOURCE_SYSTEM,err,CONTEXT_SERVICE,8192);
+    }
+#endif
     if(err==ERR_OK)firmware_update_startup_ready();
     return err;
 }

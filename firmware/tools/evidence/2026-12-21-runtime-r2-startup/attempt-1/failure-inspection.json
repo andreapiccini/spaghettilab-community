@@ -1,0 +1,196 @@
+{
+  "completed": true,
+  "scope": "Read-only inspection after automatic SDK rollback; no firmware or settings writes",
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "boot_count": 241,
+  "archive": {
+    "generation": 1,
+    "boot_count": 239,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 4,
+    "data_sha256": "65abd4cdf56e8cc66bd664c77d9aef729f3db916809614c95a0331f46719f344"
+  },
+  "records": [
+    {
+      "timestamp_ms": 72,
+      "message_id": 61441,
+      "source": 0,
+      "level_boot": 190,
+      "level": 2,
+      "boot_mod64": 47,
+      "arg0": 3,
+      "arg1": 239
+    },
+    {
+      "timestamp_ms": 344,
+      "message_id": 61442,
+      "source": 22,
+      "level_boot": 190,
+      "level": 2,
+      "boot_mod64": 47,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "timestamp_ms": 358,
+      "message_id": 61448,
+      "source": 4,
+      "level_boot": 188,
+      "level": 0,
+      "boot_mod64": 47,
+      "arg0": 3332,
+      "arg1": 0
+    },
+    {
+      "timestamp_ms": 382,
+      "message_id": 3331,
+      "source": 16,
+      "level_boot": 188,
+      "level": 0,
+      "boot_mod64": 47,
+      "arg0": 4,
+      "arg1": 0
+    }
+  ],
+  "record_layout": "Canonical16B:time32,message16,source8,level_boot8,arg0i32,arg1i32"
+}

@@ -1,4 +1,4 @@
-# R2 — primo incremento implementato, prove fisiche da eseguire
+# R2 — primo incremento implementato, avvio fisico bloccato dalla RAM
 
 21 dicembre 2026. [Piano approvato](PROPOSED_RUNTIME_EXECUTOR_WORKER_R2_2026-12-21.md):
 risposta esplicita «Si approva procedi.» Tutto rimane sperimentale e disattivato
@@ -57,22 +57,23 @@ un fixture che pianificava soltanto i cinque contesti precedenti.
 
 ## Verifiche e stato
 
-Preflight corrente:12gruppi ASan/UBSan, più il caso specifico sulle condizioni
-di debug frammentate;12gruppi normali con esperimentiOFF. Prove pthread reali
-su2000richieste con annullamenti/riuso buffer e risveglio senza evento in coda,
-più supervisione di avvio. Ultimo rerun dei pthread e build risorse devono essere
-legati agli hash finali prima del flash. Fallimenti intermedi preservati nel work:
-fixture capacità non pianificava il worker; test di notifica mostrava motore
-SIM non avviato dal solo timer dedicato. Corretti senza ridurre capacità o tempi.
+Ultimo preflight della correzione di avvio:13gruppi ASan/UBSan,2gruppi pthread
+ASan/UBSan e6gruppi pertinenti con esperimentiOFF superati. Sono regressioni host,
+non misure di latenza. Nessuna riduzione di soglie/capacità per adattare i fixture.
 
-Primo audit:1328Bdata/BSS e13588Btesto aggiuntivi, inclusi1280BIRAM, contro25d53.
-Le integrazioni finali IRQ richiedono il nuovo audit dell’artefatto. Tetti R2:
-4KiBdata/BSS,12KiBheapiniziale,64KiBtesto/4KiBIRAM,frame≤+256B. Stack/TCB/code
-vanno verificati sulla scheda: i contatori di differenza heap sono misure di
-inizializzazione, non un’attribuzione esclusiva di eventuali allocazioni concorrenti.
+Due immagini MCU hanno fallito l’avvio e sono state respinte dal rollbackSDK.
+Il secondo tentativo alloca prima Runtime16KiB: il log attribuisce l’errore0x0D03
+all’allocazione del nuovo worker8KiB. Il riordino non risolve la mancanza di RAM.
+L’ammissione VM resta chiusa fino al primo progresso reale del worker; una notifica
+iniziale risveglia Runtime senza busy loop. Queste ultime correzioni sono provate
+su host; non confonderle con un’immagine MCU misurata.
 
-Nessun risultato di timing fisico R2 ancora attestato in questo checkpoint.
-Scheda nella sessione35, immagine di riferimento25d53, prima dell’OTA. Dopo i
-confronti ripristinare25d53 esatta, confermaSDK,60s+funzionali/StopDelete,
-livelliINFO/righeisolate/USBchiusa. Non chiedere di nuovo l’approvazione dello
-stesso piano; nuovi impatti fuori perimetro richiedono una revisione.
+Audit del secondo binario:1328Bdata/BSS,13712Btesto inclusi1280BIRAM aggiuntivi,
+configurazioneSDK invariata. Il tetto heap non è verificato sul dispositivo,
+perché il nuovo task non viene creato. Nessun confronto timing/core R2 effettuato.
+Nel secondo archivio `isolation_confirmed=false`: non attestare cleanup R2 riuscito;
+le16righe isolate sono state verificate successivamente sul riferimento.
+
+[Evidenze e ripristino](../../tools/evidence/2026-12-21-runtime-r2-startup/README.md).
+[Proposta worker4KiB](PROPOSED_RUNTIME_R2_WORKER_STACK_4K_2026-12-21.md) ancora da
+approvare, non implementata. Tutti gli stack esistenti restano invariati.

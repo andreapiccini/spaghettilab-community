@@ -1,5 +1,15 @@
 # Architettura corrente del firmware
 
+**Checkpoint21dicembre — avvio R2 bloccato:** due prove fisiche respinte dal
+rollbackSDK per RAM interna; il secondo errore identifica il nuovo worker8KiB.
+Nessun timing R2 misurato e nessuna promozione. [Stato](RUNTIME_R2_IMPLEMENTATION.md),
+[evidenze/ripristino](../../tools/evidence/2026-12-21-runtime-r2-startup/README.md).
+[Proposta worker4KiB](PROPOSED_RUNTIME_R2_WORKER_STACK_4K_2026-12-21.md) da approvare,
+non implementata; stack esistenti invariati. [Backlog riconnessione Flow](../backlog/FLOW_RECONNECTION.md)
+registrato separatamente, senza implementazione. Le annotazioni precedenti sotto
+sono cronologia e non certificano la disponibilità dell’ultima variante.
+
+
 **R2 approvata21dicembre:** risposta «Si approva procedi.».
 [Primo incremento](RUNTIME_R2_IMPLEMENTATION.md) implementato/defaultOFF:
 risveglio diretto,frammenti con budget logico/debug,worker con supervisione,

@@ -12,9 +12,10 @@ static RuntimeStatusInput input(void)
 {RuntimeStatusInput in={0};in.count=32;in.alive_mask=UINT32_MAX;for(unsigned i=0;i<32;++i)in.turn_max[i]=10+i;return in;}
 static void test_worker_uses_copied_data_and_preserves_32_contexts(void)
 {
+ TEST_ASSERT_FALSE(runtime_services_worker_ready());
  RuntimeStatusInput in=input();TEST_ASSERT_EQUAL(ERR_OK,runtime_services_status_submit(&in));memset(&in,0,sizeof in);
  RuntimeStatusOutput out;TEST_ASSERT_FALSE(runtime_services_status_take(&out));runtime_services_round();TEST_ASSERT_TRUE(runtime_services_status_take(&out));
- TEST_ASSERT_EQUAL(UINT32_MAX,out.alive_mask);TEST_ASSERT_EQUAL(16,out.count);TEST_ASSERT_EQUAL(41,out.slowest);for(unsigned i=0;i<16;++i)TEST_ASSERT_EQUAL(i,out.running[i]);TEST_ASSERT_TRUE(runtime_services_worker_idle());
+ TEST_ASSERT_EQUAL(UINT32_MAX,out.alive_mask);TEST_ASSERT_EQUAL(16,out.count);TEST_ASSERT_TRUE(runtime_services_worker_ready());TEST_ASSERT_EQUAL(41,out.slowest);for(unsigned i=0;i<16;++i)TEST_ASSERT_EQUAL(i,out.running[i]);TEST_ASSERT_TRUE(runtime_services_worker_idle());
 }
 static void test_backpressure_retains_inflight_buffers_and_retries_latest(void)
 {

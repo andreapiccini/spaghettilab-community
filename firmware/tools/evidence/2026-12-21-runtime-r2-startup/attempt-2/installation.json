@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "scope": "Approved R2 core1 control, large stack allocated first; direct wake and16-instruction fragments; no timing claim before confirmation",
+  "image_sha256": "563921aea0e586dad9a4343db7b92d785f4327c0ac24f01c121bfcd95d8ec28e",
+  "image_bytes": 1429184,
+  "boot_count_before_upload": 241,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 95.24733433395158,
+  "sdk_confirmation_observed": false,
+  "error": "AssertionError()"
+}

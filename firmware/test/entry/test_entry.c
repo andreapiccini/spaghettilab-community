@@ -40,7 +40,11 @@ static void board_sensor(void)
     power_regs[8]=6;power_regs[9]=0x40;
     TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,power_regs,sizeof power_regs));
 }
-static void start_firmware(void) {board_sensor();sim_add_backbone_expanders();firmware_start();}
+static void start_firmware(void) {board_sensor();sim_add_backbone_expanders();firmware_start();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    sim_step(CONTEXT_SERVICE);
+#endif
+}
 void setUp(void)
 {
     test_reset_all();

@@ -1,0 +1,14 @@
+{
+  "scope": "Latest startup admission/wake fixes: host checks only, NOT an SDK image or physical timing qualification",
+  "files": {
+    "firmware/app/entry/contexts.c": "62879f7da5b562174b5260cd7c2e352fb1a3e4fbc2d8a02ab6bea4c0ddd4af92",
+    "firmware/app/scheduler/scheduler.c": "cfc25dea3cf5f7b4d28ebeaa9cfc64b407d08a261ddfcb51d7ea2a5aaff3963e",
+    "firmware/middleware/runtime_services/runtime_services.c": "2e089c214c757ab25d10d6c11c2efe3af3621c207246bbb2c39b7570035203e7",
+    "firmware/middleware/runtime_services/include/runtime_services.h": "266bb098396596954a974e42305f1adee6046ec17ef94fd2afcec05f643894dc",
+    "firmware/test/entry/test_entry.c": "6bae15863bf9c08af3d856e61b8a5c371a0a1184a170b83ff9a82c9580fe5e59",
+    "firmware/test/program_manager/test_program_manager.c": "91d19df9c7905c6b6f6764c9f7655afbf40bb2f15da4f65cc8571e27632b7d7c",
+    "firmware/test/runtime_services/test_runtime_services.c": "1c4b5409911601e5db5b23ae03f4a70219df587214d5f09423615b01c717a24b",
+    "firmware/test/runtime_services/test_threads.c": "30b73bdf55db61ec8f57d7700ec37d0fd5526746fb9b6f21080282205537922f",
+    "firmware/test/scheduler/test_scheduler.c": "c6665f281de6ef80ad8f77274d0fc9d5e41ec64323148af147b096e7af948b0e"
+  }
+}

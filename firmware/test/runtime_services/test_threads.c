@@ -24,6 +24,7 @@ static void test_real_worker_cancellation_and_buffer_reuse_are_correlated(void)
 static void test_deadline_notification_wakes_wait_without_an_enqueued_event(void)
 {
  TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());TEST_ASSERT_EQUAL(ERR_OK,hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192));
+ HalCompletion startup;TEST_ASSERT_EQUAL(ERR_OK,hal_runtime_receive(runtime,&startup,200000));TEST_ASSERT_EQUAL(HAL_OPERATION_WAKE,startup.operation_id);TEST_ASSERT_TRUE(runtime_services_worker_ready());
  TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(runtime));TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()+20000));HalCompletion c;
  TEST_ASSERT_EQUAL(HAL_EMPTY,hal_runtime_receive(runtime,&c,200000));TEST_ASSERT_TRUE(hal_deadline_pending());hal_deadline_cancel();
  TEST_ASSERT_EQUAL(HAL_TIMEOUT,hal_queue_receive(runtime,&c,0));

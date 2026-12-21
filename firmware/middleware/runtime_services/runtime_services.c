@@ -13,7 +13,7 @@ volatile uint32_t sbb_runtime_service_queue_heap_bytes;
 static StatusSlot status_slot[2];
 static RuntimeStatusInput last_status;
 static HalQueue *requests,*completions,*runtime_queue;
-static atomic_uint generation;
+static atomic_uint generation,worker_started;
 static uint32_t sequence,last_epoch;
 static uint8_t used,last_valid,ready;
 /* Only the worker accesses this pending reply; a full queue never frees it. */
@@ -24,7 +24,7 @@ ErrorCode runtime_services_init(HalQueue *runtime)
 {
     if(!runtime)return HAL_INVALID_PARAM;
     ready=used=last_valid=pending_valid=0;sequence=last_epoch=0;
-    atomic_init(&generation,1);runtime_queue=runtime;
+    atomic_init(&generation,1);atomic_init(&worker_started,0);runtime_queue=runtime;
     memset(status_slot,0,sizeof status_slot);memset(&last_status,0,sizeof last_status);
     uint32_t before=0,after=0,psram=0;
     (void)hal_memory_free(&before,&psram);
@@ -73,10 +73,19 @@ uint8_t runtime_services_status_take(RuntimeStatusOutput *out)
     }
     return have;
 }
+uint8_t runtime_services_worker_ready(void)
+{return ready&&atomic_load_explicit(&worker_started,memory_order_acquire)!=0;}
+ErrorCode runtime_services_admission(void)
+{return !ready?HAL_NOT_SUPPORTED:runtime_services_worker_ready()?ERR_OK:HAL_BUSY;}
 uint8_t runtime_services_worker_idle(void){return ready&&!used;}
 void runtime_services_round(void)
 {
     health_supervisor_service_heartbeat();
+    if(ready&&!atomic_load_explicit(&worker_started,memory_order_relaxed)) {
+        atomic_store_explicit(&worker_started,1,memory_order_release);
+        const HalCompletion started={HAL_OPERATION_WAKE,ERR_OK,0};
+        (void)hal_queue_send(runtime_queue,&started);
+    }
     if(!ready){hal_context_cooperate();return;}
     if(!pending_valid) {
         if(hal_queue_receive(requests,&pending,20000)!=ERR_OK)return;

@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "scope": "Approved health stop atomic plus deadline trace/R1; other diagnostic flags OFF, no old masks or timed-R2; latency test follows boot confirmation",
+  "image_sha256": "3ce8be94b919fec9815536967348f1df5aed21123e4973e5dfc66f32bf785a51",
+  "image_bytes": 1429056,
+  "boot_count_before_upload": 238,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 62.24968849995639,
+  "sdk_confirmation_observed": false,
+  "error": "AssertionError()"
+}

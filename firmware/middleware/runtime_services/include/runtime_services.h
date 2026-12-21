@@ -23,4 +23,8 @@ uint32_t runtime_services_generation(void);
 /** Worker only; waits when no work, persists a result on completion backpressure. */
 void runtime_services_round(void);
 uint8_t runtime_services_worker_idle(void);
+/** Admission stays closed until the real worker has entered its first round. */
+uint8_t runtime_services_worker_ready(void);
+/** ERR_OK=started,HAL_BUSY=initializing,NOT_SUPPORTED=module not initialized. */
+ErrorCode runtime_services_admission(void);
 #endif

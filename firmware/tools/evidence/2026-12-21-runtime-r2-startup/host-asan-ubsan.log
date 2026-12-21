@@ -1,0 +1,31 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+      Start  48: debug_condition
+ 1/13 Test  #48: debug_condition ..................   Passed    0.06 sec
+      Start  49: debug_control
+ 2/13 Test  #49: debug_control ....................   Passed    0.07 sec
+      Start  52: device_registry
+ 3/13 Test  #52: device_registry ..................   Passed    0.05 sec
+      Start  54: entry
+ 4/13 Test  #54: entry ............................   Passed    0.60 sec
+      Start  74: health_supervisor
+ 5/13 Test  #74: health_supervisor ................   Passed    0.08 sec
+      Start  78: interpreter
+ 6/13 Test  #78: interpreter ......................   Passed    0.05 sec
+      Start  79: io_access
+ 7/13 Test  #79: io_access ........................   Passed    0.05 sec
+      Start  88: meter
+ 8/13 Test  #88: meter ............................   Passed    0.04 sec
+      Start  89: mode_manager
+ 9/13 Test  #89: mode_manager .....................   Passed    0.05 sec
+      Start  96: program_manager
+10/13 Test  #96: program_manager ..................   Passed    2.56 sec
+      Start 132: row_manager
+11/13 Test #132: row_manager ......................   Passed    0.09 sec
+      Start 133: runtime_services
+12/13 Test #133: runtime_services .................   Passed    0.36 sec
+      Start 136: scheduler
+13/13 Test #136: scheduler ........................   Passed    0.38 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   4.47 sec
