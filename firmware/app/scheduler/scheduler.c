@@ -568,6 +568,12 @@ ErrorCode scheduler_executor_checkpoint(void)
     /* One ordinary fragment between groups. Prefer work not in this group;
      * fallback keeps progress when all live contexts are deadline-driven. */
     if(served&&epoch==program_epoch&&deadline_allowed()) {
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+        /* The consumed alarm cannot interrupt ordinary work. Arm its successor
+         * before that work, which still gets at least one instruction. */
+        ErrorCode refresh=scheduler_deadline_refresh();
+        if(refresh!=ERR_OK)return refresh;
+#endif
         uint8_t chosen=UINT8_MAX;
         for(unsigned pass=0;pass<2&&chosen==UINT8_MAX;++pass)
             for(uint8_t i=0;i<count;++i) {
@@ -581,7 +587,11 @@ ErrorCode scheduler_executor_checkpoint(void)
             urgent_mask&=~(UINT32_C(1)<<chosen);
 #endif
             cursor=(uint8_t)((chosen+1u)%count);
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+            ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,hal_deadline_active());ran=1;
+#else
             ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
+#endif
             if(err!=ERR_OK)return err;
         }
     }

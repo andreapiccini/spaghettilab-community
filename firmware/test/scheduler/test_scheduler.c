@@ -430,7 +430,16 @@ static void test_fragment_preemption_uses_sixteen_instructions_and_preserves_res
 {
     cases();HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(q));
     ProtothreadContext before=*context(0);TurnResult result;uint8_t open=0;TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()));
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(0)->instr_count);TEST_ASSERT_TRUE(open);
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+    TEST_ASSERT_EQUAL(1,context(0)->instr_count);TEST_ASSERT_TRUE(open);
+    /* A pending alarm must not suspend an already open turn without progress. */
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,16,1,&open));
+    TEST_ASSERT_EQUAL(2,context(0)->instr_count);
+#else
+    TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(0)->instr_count);
+#endif
+    TEST_ASSERT_TRUE(open);
     hal_deadline_cancel();TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));TEST_ASSERT_FALSE(open);ProtothreadContext actual=*context(0);
     *context(0)=before;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&result));TEST_ASSERT_EQUAL_MEMORY(&actual,context(0),sizeof actual);
 }

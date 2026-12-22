@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "scope": "One normal MCU debug reset on stopped board; no flash write or firmware call; existing serial kept open",
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 300,
+  "running_app_elf_sha256": "48a89584c6222f30b1031b5c6adb2f7969bed93b7a7349a2e269c9d9309a41a0",
+  "normal_reset_requested": true,
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 44.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 301,
+  "final": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "stable_seconds": 10,
+  "cores_resumed": true
+}

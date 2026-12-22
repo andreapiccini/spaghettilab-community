@@ -1,5 +1,23 @@
 # FW-USB-RECOVERY-01 — accesso USB intermittente dopo aggiornamento
 
+## Dati nuovi22dicembre — trasporto,sessione e reset distinti
+
+Durante il primo restore25d53 dopo il candidato412213 la scheda risponde ancora
+ai ping conCOM_INVALID_MESSAGE/IDvalidi,ma non concludeFirmwareEnd. Il codice
+rifiuta i comandi diversi daHello quando linked=0:non chiamare questo caso
+«USB assente». La causa del ritiro della sessione non è ancora attribuita.
+Riaperture60..65 riportanoROM USB_UART_CHIP_RESET. La nuova sessione66 mantiene
+la porta aperta e,onerror,prova una sola nuovaHello/status di lettura,senza replay,
+Start,reset o deployautomatico. Il drain precedente unbyte/5ms era limitato a200B/s;
+ora drena i byte disponibili entro4096,helper tools/usb_bench_drain.py. Non basta
+per dichiarare risolti tutti i guasti:anche una cattura senza debugger è fallita.
+Probe completo528ms e successivo archivio watchdogRuntime boot302 suggeriscono
+anche interferenza del banco;limitarne in futuro la pausa e usare aggregati
+conservativi. Archivio watchdogRuntime21/boot309 distinto,durante ripristino:
+nessuna prova che sia lo stesso problema. Escludere l'altro adattatore/camera.
+Stato e ripresa nel checkpoint corrente del timing;nessun requisito D47 allargato.
+
+
 ## Ultimo checkpoint22dicembre — ritorno temporaneo USB, recupero fallito
 
 Dopo il primo salvataggio a8092ab è ricomparsa /dev/cu.usbmodem101. Sessione56

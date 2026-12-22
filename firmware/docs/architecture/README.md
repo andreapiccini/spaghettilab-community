@@ -1,5 +1,40 @@
 # Architettura corrente del firmware
 
+## Checkpoint22dicembre — safepoints provati e scartati; ripristino in corso
+
+Sonda row-owner8310 caricata/SDKconfermata boot302,18s completati. Lock massimo
+27µs inwait344,non ilworst335:994µs,609in altroVM,462di syscall annidate.
+Precedente lock1001µs non riprodotto;proprietario non attribuito. Probe528ms può
+aver disturbato heartbeat500ms;archivegeneration20/boot302/SYS_WATCHDOG Runtime.
+[Prove sonda](../../tools/evidence/2026-12-21-r2-row-lock/README.md).
+
+Nuovo esperimentoDEC-R2-DEADLINE-SAFEPOINTS autorizzato dalla delega,defaultOFF.
+60s/versione sulla scheda:singolo max758→689µs,ma concorrente1ms1→8/1000oltre+1ms,
+max1018→4597µs;compute−4,86%. **Scartato**,nessuna adozione o precisione nuova.
+4gruppi ASan/UBSanON+2OFF,SDKON/OFF e auditbudget passati;0Bstatici,+20Btesto,
+zeroIRAM. VM07/32contesti non eseguiti sulla variante già esclusa.
+[Confronto completo](../../tools/evidence/2026-12-22-r2-safepoints/README.md).
+
+Primo ripristino25d53:FirmwareEnd timeout,**non attestato**;identità letta ancora
+candidato412213/ELFbb9e,halt solo7,35ms. Archivio nuovo generation21/boot309,
+SYS_WATCHDOG/PART_RUNTIME,isolamento non confermato nel record. Non riscrivere il
+fallimento come restore riuscito. Secondo ripristino esatto25d53 in corso nella
+sessione66 (cartella locale v1-r2-safepoints-final-reference2-2026-12-22):verificare
+esito/confermaSDK,identità,60s+funzionali prima di dichiarare la scheda ripristinata.
+
+USB:ricevuti COM_INVALID_MESSAGE conIDvalidi dopo perdita della sessioneFlow,
+quindi trasporto attivo in quel fallimento. Nuovo server su errore prova una sola
+Hello/status di lettura a porta aperta,mai replay di mutazioni o Start automatico.
+Drain corretto dei byte pronti;non prova di soluzione universale. Riaperture60..65
+conROM USB_UART_CHIP_RESET:anche l'apertura/chiusura seriale può riavviare il micro.
+AltroUSBseriale=camera diClaude,esplicitamente escluso dall'utente. Selezionare
+solo303a:1001/seriale1C:29:04:C2:15:24 e verificareHelloUID30962499065124.
+
+Nessun main/tag,CI nuova o criterio originale chiuso. Delega timing ancora valida;
+prossime modifiche con piano scritto prima del codice e misure sulla scheda.
+Le annotazioni precedenti sotto sono cronologia,non stato hardware corrente.
+
+
 ## Checkpoint21dicembre — sonda publish provata, attesa lock righe correlata
 
 DEC-R2-PUBLISH-COST-TRACE approvata «si prosegui»,implementata/defaultOFF e provata.

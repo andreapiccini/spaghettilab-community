@@ -62,6 +62,14 @@ if(SBB_EXPERIMENT_RUNTIME_R2)
 endif()
 
 # DEC-R2-DEADLINE-CONTINUATION-20261221: approved, experimental/default OFF.
+option(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS "Observe deadlines at ordinary VM instruction boundaries" OFF)
+if(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
+    message(FATAL_ERROR "Deadline safepoints require RuntimeR2")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=1)
+endif()
+
 option(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION "Keep due logical turns urgent across fragments" OFF)
 if(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION)
   if(NOT SBB_EXPERIMENT_RUNTIME_R2)

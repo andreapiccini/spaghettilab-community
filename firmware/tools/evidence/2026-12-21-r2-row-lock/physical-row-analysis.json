@@ -1,0 +1,16 @@
+{
+  "present": true,
+  "invalid": 0,
+  "canceled": 0,
+  "scope": "instrumented wall time; not exclusive CPU or OFF performance",
+  "wait_id": 344,
+  "program_epoch": 1,
+  "retired": true,
+  "same_as_global_worst": false,
+  "deadline_to_resume_us": 556,
+  "ready_to_resume_us": 92,
+  "acquire_wall_us": 27,
+  "holder_release_matched": false,
+  "holder": "unattributed",
+  "waiter_pc": "0x42029d49"
+}

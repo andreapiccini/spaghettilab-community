@@ -1,0 +1,7 @@
+{
+  "scope": "Functional checks only, not physical performance",
+  "runs": {
+    "on": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized\n    Start  48: critical_window\n1/4 Test  #48: critical_window ..................   Passed    0.64 sec\n    Start  80: interpreter\n2/4 Test  #80: interpreter ......................   Passed    0.34 sec\n    Start 135: row_manager\n3/4 Test #135: row_manager ......................   Passed    0.39 sec\n    Start 139: scheduler\n4/4 Test #139: scheduler ........................   Passed    0.35 sec\n\n100% tests passed, 0 tests failed out of 4\n\nTotal Test time (real) =   1.73 sec\n",
+    "off": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized\n    Start  80: interpreter\n1/2 Test  #80: interpreter ......................   Passed    0.46 sec\n    Start 139: scheduler\n2/2 Test #139: scheduler ........................   Passed    0.36 sec\n\n100% tests passed, 0 tests failed out of 2\n\nTotal Test time (real) =   0.84 sec\n"
+  }
+}

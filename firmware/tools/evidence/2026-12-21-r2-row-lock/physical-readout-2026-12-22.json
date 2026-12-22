@@ -1,0 +1,151 @@
+{
+  "completed": true,
+  "scope": "Idle-only Runtime and worker watermark snapshot; aggregate watermark only,no RAM dump,no breakpoints or firmware calls; not timing qualification",
+  "image_sha256": "8310afaa82a1d4ad051b71acb1e662ed46ae636be4d5d7f4fb9d24fd517c68d0",
+  "elf_sha256": "a565e4e2327a6c66b17149c64bd5473f102795cc709738cff984a4bb1dc56c66",
+  "running_app_elf_sha256": "a565e4e2327a6c66b17149c64bd5473f102795cc709738cff984a4bb1dc56c66",
+  "stacks": {
+    "safety": {
+      "stack_bytes": 8189,
+      "free_watermark_bytes": 6364
+    },
+    "runtime": {
+      "stack_bytes": 16377,
+      "free_watermark_bytes": 13256
+    },
+    "comm": {
+      "stack_bytes": 8185,
+      "free_watermark_bytes": 3272
+    },
+    "can": {
+      "stack_bytes": 8181,
+      "free_watermark_bytes": 6244
+    },
+    "system": {
+      "stack_bytes": 8189,
+      "free_watermark_bytes": 6316
+    },
+    "services": {
+      "stack_bytes": 4085,
+      "free_watermark_bytes": 3172
+    }
+  },
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 13899,
+  "sbb_runtime_service_internal_largest": 7680,
+  "lock_trace": {
+    "count": 21779,
+    "invalid": 0,
+    "max_us": 646,
+    "begin_us": 28692734,
+    "end_us": 28693380,
+    "lock": 1070507064,
+    "caller_pc": 1107385330,
+    "irq_before": 28692103,
+    "irq_after": 28692103,
+    "deadline_us": 28692109,
+    "first_us": 25458997,
+    "last_us": 29354358,
+    "applied_request": 5,
+    "enabled": 1
+  },
+  "resume_trace": {
+    "current.deadline_us": 29353570,
+    "current.entered_us": 29352581,
+    "current.armed_us": 29352896,
+    "current.ready_us": 29353753,
+    "current.irq_entry": 29349932,
+    "current.flags": 0,
+    "worst.deadline_us": 26754134,
+    "worst.entered_us": 26753151,
+    "worst.armed_us": 0,
+    "worst.irq_us": 26754090,
+    "worst.ready_us": 26754331,
+    "worst.resume_us": 26755128,
+    "worst.phase": 13,
+    "worst.irq_phase": 2,
+    "worst.flags": 13,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "syscall_trace": {
+    "version": 1,
+    "irq_us": 26754090,
+    "deadline_us": 26754134,
+    "context_meta": 0,
+    "vm_pc": 0,
+    "flags": 1,
+    "invalid_irq_samples": 1
+  },
+  "critical_window": {
+    "version": 1,
+    "current_epoch": 2,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "id": 335,
+      "program_epoch": 1,
+      "deadline_us": 26754134,
+      "ready_us": 26754331,
+      "resume_us": 26755128,
+      "armed_us": 0,
+      "flags": 3,
+      "phase_us": [
+        0,
+        0,
+        111,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        883
+      ],
+      "other_vm_us": 609,
+      "fragment_max_us": 609,
+      "fragment_pt": 1,
+      "fragment_begin_us": 26754369,
+      "syscall_pre_us": 0,
+      "syscall_post_us": 462,
+      "syscall_max_us": 332,
+      "syscall_meta": 132096,
+      "syscall_pc": 139,
+      "syscall_begin_us": 26754512,
+      "syscall_end_us": 26754844,
+      "counts": 196609
+    }
+  },
+  "row_lock": {
+    "version": 1,
+    "current_epoch": 2,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "wait_id": 344,
+      "program_epoch": 1,
+      "deadline_us": 26792692,
+      "ready_us": 26793156,
+      "resume_us": 26793248,
+      "wait_begin_us": 26792724,
+      "wait_end_us": 26792751,
+      "holder_begin_us": 0,
+      "holder_release_us": 0,
+      "holder_pc": 0,
+      "holder_meta": 0,
+      "waiter_pc": 1107467593,
+      "flags": 9
+    }
+  },
+  "tasks_enumerated": 17,
+  "halted_seconds": 0.5280101660173386,
+  "cores_resumed": true
+}

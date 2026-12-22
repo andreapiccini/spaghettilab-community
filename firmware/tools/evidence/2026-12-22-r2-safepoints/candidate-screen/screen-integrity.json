@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "boot": 309,
+  "archive_before_after": {
+    "generation": 20,
+    "boot_count": 302,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 23,
+    "data_sha256": "8b132e2d7f7f2d7d228bad29533e35791b13e5a92c3ec7b822aaa104b0cf050c"
+  },
+  "levels_info_restored": true,
+  "scope": "Same-image60s timing window, after idle-only stack check; no debugger halt inside capture"
+}

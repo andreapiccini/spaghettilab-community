@@ -1,5 +1,30 @@
 # Proprietario del lock righe — diagnostica pronta, prova fisica bloccata
 
+## Esito fisico22dicembre — sonda provata, proprietario non attribuito
+
+Immagine8310 caricata eSDKconfermata boot302. Cattura18s:1250campioni completi,
+nessun anticipo,2/1000+2/200+0/50oltre+1ms. FinestraPT0id335:994µs extra,
+197finoReady/797dopo,609in altroVM,462di syscall annidate. Row-witnessid344:
+27µs,detentore non attribuito;NON usarlo come causa della diversa finestra335.
+Il precedente blocco1001µs non riprodotto. [Aggregati](physical-readout-2026-12-22.json),
+[analisi](physical-row-analysis.json),[cattura](physical-18s.json).
+
+Primo probe fermato per nomiCANduplicati (driver e taskapp),core ripresi.
+Secondo usa gli handle diagnostici registrati,non il solo nome;6stack entro margini:
+Safety6364,Runtime13256,Comm3272,CAN6244,System6316,worker3172B liberi.
+Task4456+queue1224+timer248≤12KiB. ExactELF verificato. Halt528ms:supera il
+contratto heartbeat500ms;successivo archivegeneration20/SYS_WATCHDOG/PART_RUNTIME
+boot302 è coerente con un disturbo della sonda,non prova di tutti i faultUSB.
+Non ripetere scansioni integrali lunghe;usare prefissi limitati e riportare
+soltanto limiti inferiori conservativi. Seconda cattura non iniziata per Hello
+USBtimeout. Recupero con un normale reset,poi handshake;resetbuslibusb non ripetuto.
+
+Il normale riavvio a seriale aperta è verificato boot300→301 sul riferimento;
+identità esatta25d53 letta. Questo non garantisce il recupero di qualsiasi fault.
+Dati precedenti sotto sono cronologia:«non caricata» descrive lo stato precedente
+alla ripresa,non l'esito fisico di questa sezione. Timing rimane aperto.
+
+
 ## Ultimo checkpoint22dicembre — ritorno temporaneo USB, recupero fallito
 
 Dopo il primo salvataggio a8092ab è ricomparsa /dev/cu.usbmodem101. Sessione56

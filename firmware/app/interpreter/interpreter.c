@@ -375,10 +375,16 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
  * YIELD/wait/trap/debug close the fragment normally. Only a safe budget/pending
  * suspension keeps the logical count, so no instruction or budget is repeated. */
 #define VM_TURN_PARAMETERS , uint16_t limit, uint8_t preempt, uint8_t *continuation
-#define VM_TURN_INIT if(!*continuation)ctx->instr_count=0; uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+#define VM_FRAGMENT_START uint32_t fragment_start=ctx->instr_count;
+#define VM_TURN_POLL if(preempt && ctx->instr_count!=fragment_start && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#else
+#define VM_FRAGMENT_START
+#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u)) && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#endif
+#define VM_TURN_INIT if(!*continuation)ctx->instr_count=0; VM_FRAGMENT_START uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
 #define VM_TURN_LIMIT stop
 #define VM_TURN_EXHAUSTED *continuation=ctx->instr_count<D10_INSTRUCTIONS_PER_TURN;
-#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u)) && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
 #define VM_TURN_FUNCTION run_fast_fragment
 #define VM_DEBUG_BEGIN
 #define VM_DEBUG_ERROR
@@ -392,7 +398,7 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
 #undef VM_DEBUG_CHECK
 static uint32_t fragment_debug_work[MAX_PROTOTHREADS];
 #undef VM_TURN_INIT
-#define VM_TURN_INIT if(!*continuation){ctx->instr_count=0;fragment_debug_work[pt]=0;} uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
+#define VM_TURN_INIT if(!*continuation){ctx->instr_count=0;fragment_debug_work[pt]=0;} VM_FRAGMENT_START uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
 #define VM_TURN_FUNCTION run_debug_fragment
 #define VM_DEBUG_BEGIN uint32_t debug_work=fragment_debug_work[pt];
 #define VM_DEBUG_ERROR (void)interpreter_debug_after(pt,ctx,TURN_ERROR);
@@ -404,6 +410,7 @@ static uint32_t fragment_debug_work[MAX_PROTOTHREADS];
 #undef VM_TURN_LIMIT
 #undef VM_TURN_INIT
 #undef VM_TURN_EXHAUSTED
+#undef VM_FRAGMENT_START
 #undef VM_TURN_POLL
 #undef VM_DEBUG_BEGIN
 #undef VM_DEBUG_ERROR
