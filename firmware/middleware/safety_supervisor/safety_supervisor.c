@@ -67,10 +67,19 @@ static void settings_changed(uint8_t local,const Event *event)
 {
     (void)local;if(event->len==4 && event->data[0]==SETTING_USER_CURRENT_LIMIT_MA && !event->data[1])atomic_store(&limit_changed,1);
 }
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+static atomic_uint recovery_epoch_hint;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"Aligned recovery hint");
+uint32_t safety_supervisor_recovery_epoch_hint(void)
+{return atomic_load_explicit(&recovery_epoch_hint,memory_order_acquire);}
+#endif
 ErrorCode safety_supervisor_init(HalQueue *queue)
 {
     if (!queue) return HAL_INVALID_PARAM;
     memset(&safety, 0, sizeof safety);
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    atomic_store_explicit(&recovery_epoch_hint,0,memory_order_relaxed);
+#endif
     uint16_t fixed, matrix, user = 300, length = 0;
     ErrorCode err = hal_board_limits(&fixed, &matrix);
     if (err != ERR_OK) return err;
@@ -542,6 +551,9 @@ ErrorCode safety_supervisor_recover(OwnerId who)
         safety.recoveries[safety.recovery_head]=now;safety.recovery_head=(safety.recovery_head+1)%3;
         if(safety.recovery_count<3)safety.recovery_count++;
         ++safety.recovery_epoch;
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+        atomic_store_explicit(&recovery_epoch_hint,safety.recovery_epoch,memory_order_release);
+#endif
     } else if(attempted)(void)hal_safety_output_inhibit();
     hal_unlock(safety.lock);hal_unlock(safety.io);
     if(err==ERR_OK)publish_state();

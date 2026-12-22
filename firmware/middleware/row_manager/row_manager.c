@@ -50,6 +50,10 @@ static struct {
         ErrorCode error;
     } vport;
 } rm;
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+/* Only Runtime recovery_round owns this cache; init precedes all contexts. */
+static uint32_t recovery_done_epoch;
+#endif
 /* Original result/precedence; caller owns rm.lock. */
 #define detach_status_locked() (rm.barrier||rm.vport.stage!=VP_IDLE?HAL_BUSY:rm.detach_error)
 #if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
@@ -110,6 +114,9 @@ static void settings_changed(uint8_t local,const Event *event)
 }
 ErrorCode row_manager_init(void)
 {
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    recovery_done_epoch=0;
+#endif
 #if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
     atomic_store_explicit(&comm_commit_pending,0,memory_order_relaxed);
 #endif
@@ -528,6 +535,9 @@ ErrorCode row_manager_comm_round(void)
  */
 static void recovery_round(void)
 {
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    if(safety_supervisor_recovery_epoch_hint()==recovery_done_epoch)return;
+#endif
     uint32_t epoch;uint8_t ready;
     if(safety_supervisor_recovery_state(&epoch,&ready)!=ERR_OK || !ready || !epoch)return;
     uint16_t unlocked=0;
@@ -543,6 +553,9 @@ static void recovery_round(void)
         }
     }
     uint16_t pending=rm.recovery_seen==epoch ? rm.restore_pending : 0;
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    if(rm.recovery_seen==epoch && !rm.restore_pending)recovery_done_epoch=epoch;
+#endif
     row_unlock();
     for(unsigned row=0;row<16;++row) {
         if(unlocked & (1u<<row)) {

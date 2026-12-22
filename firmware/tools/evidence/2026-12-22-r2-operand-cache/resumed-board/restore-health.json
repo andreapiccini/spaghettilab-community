@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "scope": "Read-only10s health after exact qualified e10 ordinary OTA restore; no timing precision claim",
+  "image_sha256": "e10acd7f1641dcf2282c7453581cb46148552060d146aec14f9f638315683604",
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot": 345,
+  "archive": {
+    "generation": 22,
+    "boot_count": 311,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "f652aed4959305e64cefe23e95bb925d4b9a3aac1ffae88d7eb3f95f210d7f31"
+  },
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "stable_seconds": 10
+}

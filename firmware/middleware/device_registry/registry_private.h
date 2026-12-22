@@ -54,3 +54,10 @@ void registry_health_driver_reply_locked(uint8_t driver,ErrorCode status,uint64_
 
 /** Caller owns registry.lock; terminal replay cache is not discarded. */
 uint8_t registry_remote_idle_locked(void);
+
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+/** Caller owns registry.lock; conservative scheduling hint, not admission. */
+void registry_mark_work_locked(void);
+#else
+#define registry_mark_work_locked() ((void)0)
+#endif

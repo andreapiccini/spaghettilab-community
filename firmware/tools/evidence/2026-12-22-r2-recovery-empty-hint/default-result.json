@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "steps": [
+    {
+      "step": "configure",
+      "exit": 0
+    },
+    {
+      "step": "build",
+      "exit": 0
+    },
+    {
+      "step": "ctest",
+      "exit": 0
+    }
+  ]
+}

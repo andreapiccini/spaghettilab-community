@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off",
+        "-j4",
+        "--target",
+        "test_io_access",
+        "test_watchpoints",
+        "test_device_registry",
+        "test_remote_commands",
+        "test_debug_control"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off",
+        "-R",
+        "^(io_access|watchpoints|device_registry|remote_commands|debug_control)$",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Private host control only, never firmware",
+  "target": "io_access",
+  "control": "retry index omitted",
+  "expected_failure": "test_all_resource_slots_retry_in_order_and_reload_discards_pending:FAIL",
+  "exit": 2,
+  "control_source_sha256": "a46fb66b79c6be626052a25c267e375b45f57decbc8ae78236dfed9ec3f4d4a6"
+}

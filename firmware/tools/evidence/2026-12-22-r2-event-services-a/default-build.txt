@@ -1,0 +1,24 @@
+[0/2] Re-checking globbed directories...
+[1/19] Building C object app/debug_control/CMakeFiles/debug_control.dir/debug_control.c.o
+[2/19] Building C object middleware/io_access/CMakeFiles/io_access.dir/io_access.c.o
+[3/19] Building C object app/debug_control/CMakeFiles/debug_control.dir/watchpoints.c.o
+[4/19] Linking C static library middleware/io_access/libio_access.a
+[5/19] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/remote.c.o
+[6/19] Building C object app/mode_manager/CMakeFiles/mode_manager.dir/mode_manager.c.o
+[7/19] Building C object app/entry/CMakeFiles/entry.dir/contexts.c.o
+[8/19] Linking C static library middleware/device_registry/libdevice_registry.a
+[9/19] Linking C static library app/mode_manager/libmode_manager.a
+[10/19] Linking C static library app/debug_control/libdebug_control.a
+[11/19] Building C object test/CMakeFiles/test_io_access.dir/io_access/test_io_access.c.o
+[12/19] Linking C static library app/entry/libentry.a
+[13/19] Linking C executable test/test_device_registry
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[14/19] Linking C executable test/test_debug_control
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/debug_control/libdebug_control.a', 'app/interpreter/libinterpreter.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[15/19] Linking C executable test/test_io_access
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[16/19] Linking C executable test/test_remote_commands
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/can_bridge/libcan_bridge.a', 'middleware/device_registry/libdevice_registry.a', 'platform/sim/libplatform_sim.a'
+[17/19] Building C object test/CMakeFiles/test_watchpoints.dir/watchpoints/test_watchpoints.c.o
+[18/19] Linking C executable test/test_watchpoints
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

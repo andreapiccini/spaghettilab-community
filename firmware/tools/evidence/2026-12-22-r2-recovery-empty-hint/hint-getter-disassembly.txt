@@ -1,0 +1,132 @@
+
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-recovery-empty-hint-2026-12-22/candidate-safety.c.o:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal.setting_limit_poll:
+
+Disassembly of section .literal.publish_state:
+
+Disassembly of section .literal.intervene:
+
+Disassembly of section .literal.settings_changed:
+
+Disassembly of section .literal.safety_supervisor_allow_change$part$0:
+
+Disassembly of section .literal.gate_permission:
+
+Disassembly of section .literal.safety_supervisor_recovery_epoch_hint:
+
+Disassembly of section .literal.safety_supervisor_init:
+
+Disassembly of section .literal.safety_supervisor_state:
+
+Disassembly of section .literal.safety_supervisor_allow_change:
+
+Disassembly of section .literal.safety_supervisor_lock_rows:
+
+Disassembly of section .literal.safety_supervisor_request_gates:
+
+Disassembly of section .literal.safety_supervisor_request_read:
+
+Disassembly of section .literal.safety_supervisor_vport:
+
+Disassembly of section .literal.safety_supervisor_note_row:
+
+Disassembly of section .literal.safety_supervisor_locked_rows:
+
+Disassembly of section .literal.safety_supervisor_history:
+
+Disassembly of section .literal.safety_supervisor_on_completion:
+
+Disassembly of section .literal.safety_supervisor_on_alert:
+
+Disassembly of section .literal.safety_supervisor_recover:
+
+Disassembly of section .literal.safety_supervisor_recovery_state:
+
+Disassembly of section .literal.safety_supervisor_set_user_limit:
+
+Disassembly of section .literal.setting_limit_begin:
+
+Disassembly of section .literal.safety_supervisor_round:
+
+Disassembly of section .literal.safety_supervisor_limit_state:
+
+Disassembly of section .literal.safety_supervisor_comm_round:
+
+Disassembly of section .literal.safety_supervisor_recheck_epoch:
+
+Disassembly of section .literal.safety_supervisor_startup_fault:
+
+Disassembly of section .literal.safety_supervisor_shutdown_begin:
+
+Disassembly of section .literal.safety_supervisor_shutdown_poll:
+
+Disassembly of section .text.setting_limit_poll:
+
+Disassembly of section .text.publish_state:
+
+Disassembly of section .text.intervene:
+
+Disassembly of section .text.settings_changed:
+
+Disassembly of section .text.safety_supervisor_allow_change$part$0:
+
+Disassembly of section .text.gate_permission:
+
+Disassembly of section .text.safety_supervisor_recovery_epoch_hint:
+
+00000000 <safety_supervisor_recovery_epoch_hint>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <safety_supervisor_recovery_epoch_hint+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.safety_supervisor_recovery_epoch_hint
+   6:	0020c0        	memw
+   9:	0828      	l32i.n	a2, a8, 0
+   b:	0020c0        	memw
+   e:	f01d      	retw.n
+
+Disassembly of section .text.safety_supervisor_init:
+
+Disassembly of section .text.safety_supervisor_state:
+
+Disassembly of section .text.safety_supervisor_allow_change:
+
+Disassembly of section .text.safety_supervisor_lock_rows:
+
+Disassembly of section .text.safety_supervisor_request_gates:
+
+Disassembly of section .text.safety_supervisor_request_read:
+
+Disassembly of section .text.safety_supervisor_vport:
+
+Disassembly of section .text.safety_supervisor_note_row:
+
+Disassembly of section .text.safety_supervisor_locked_rows:
+
+Disassembly of section .text.safety_supervisor_history:
+
+Disassembly of section .text.safety_supervisor_on_completion:
+
+Disassembly of section .text.safety_supervisor_on_alert:
+
+Disassembly of section .text.safety_supervisor_recover:
+
+Disassembly of section .text.safety_supervisor_recovery_state:
+
+Disassembly of section .text.safety_supervisor_set_user_limit:
+
+Disassembly of section .text.setting_limit_begin:
+
+Disassembly of section .text.safety_supervisor_round:
+
+Disassembly of section .text.safety_supervisor_limit_state:
+
+Disassembly of section .text.safety_supervisor_comm_round:
+
+Disassembly of section .text.safety_supervisor_recheck_epoch:
+
+Disassembly of section .text.safety_supervisor_startup_fault:
+
+Disassembly of section .text.safety_supervisor_shutdown_begin:
+
+Disassembly of section .text.safety_supervisor_shutdown_poll:

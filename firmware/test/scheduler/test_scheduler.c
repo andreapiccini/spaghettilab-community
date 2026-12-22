@@ -527,7 +527,7 @@ static void post_wake_publication(uint8_t topic,const Event *event)
     TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
     ++post_wake_publications;
 }
-static void test_newly_discovered_expiry_uses_q16_before_ordinary_callback(void)
+static void test_newly_discovered_expiry_uses_fragment_before_ordinary_callback(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_post_wake_sbp,sizeof deadline_post_wake_sbp));
     for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));}
@@ -557,7 +557,7 @@ static void test_new_wait_of_served_context_is_admitted_without_extra_turns(void
     /* Three urgent slots: timed, publisher, timed's NEW expired wait. */
     TEST_ASSERT_EQUAL(2,context(0)->locals[0]);TEST_ASSERT_EQUAL(PT_WAITING,context(0)->state);
     TEST_ASSERT_EQUAL(230,context(0)->wake_us);TEST_ASSERT_EQUAL(PT_DONE,context(1)->state);
-    TEST_ASSERT_EQUAL(16,context(2)->instr_count); /* Original ordinary slot. */
+    TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(2)->instr_count); /* Same ordinary slot, configured quantum. */
     RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));
     TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
     for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
@@ -596,7 +596,7 @@ static void test_first_step_precedes_peer_publication_and_keeps_ordinary_progres
 {
     first_step_fixture();TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
     TEST_ASSERT_EQUAL(2,first_step_publications);
-    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(16,context(pt)->instr_count);
+    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,context(pt)->instr_count);
     for(unsigned n=0;n<80;++n)TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
     for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_LESS_OR_EQUAL(1000,context(pt)->instr_count);
 }
@@ -677,7 +677,7 @@ int main(void)
 #endif
 #endif
 #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
-    RUN_TEST(test_newly_discovered_expiry_uses_q16_before_ordinary_callback);
+    RUN_TEST(test_newly_discovered_expiry_uses_fragment_before_ordinary_callback);
 #endif
 #if defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) && SBB_EXPERIMENT_R2_DEADLINE_REENTRY
     RUN_TEST(test_new_wait_of_served_context_is_admitted_without_extra_turns);

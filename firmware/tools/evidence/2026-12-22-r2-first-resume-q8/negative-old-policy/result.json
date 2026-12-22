@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "scope": "Private Q8 host oracle: disable first-resume policy in Scheduler only; all other source/flags unchanged, never firmware",
+  "expected_failures_observed": [
+    "test_first_step_precedes_peer_publication_and_keeps_ordinary_progress:FAIL"
+  ],
+  "exit": 4,
+  "control": "first-resume branch disabled",
+  "source_sha256": {
+    "scheduler": "94244c387f47cac83b45397b330c7f559fff1fdd68f14dceca2616fd5a870e30"
+  }
+}

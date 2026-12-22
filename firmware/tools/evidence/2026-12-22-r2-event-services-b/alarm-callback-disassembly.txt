@@ -1,0 +1,26 @@
+
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-event-services-b-2026-12-22/sdk-board/backbone.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+4037744c <alarm_callback>:
+4037744c:	004136        	entry	a1, 32
+4037744f:	0020c0        	memw
+40377452:	f4bc81        	l32r	a8, 40374744 <_iram_text_start+0x340> (3fcab828 <active>)
+40377455:	090c      	movi.n	a9, 0
+40377457:	0020c0        	memw
+4037745a:	0899      	s32i.n	a9, a8, 0
+4037745c:	0020c0        	memw
+4037745f:	f4ba81        	l32r	a8, 40374748 <_iram_text_start+0x344> (3fcab82c <pending>)
+40377462:	190c      	movi.n	a9, 1
+40377464:	0020c0        	memw
+40377467:	0899      	s32i.n	a9, a8, 0
+40377469:	fffb25        	call8	4037741c <hal_runtime_deadline_signal>
+4037746c:	120c      	movi.n	a2, 1
+4037746e:	832aa0        	moveqz	a2, a10, a10
+40377471:	f01d      	retw.n
+
+Disassembly of section .flash.text:

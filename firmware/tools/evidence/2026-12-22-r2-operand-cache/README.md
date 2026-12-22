@@ -1,5 +1,9 @@
 # Operand cache — non qualificato, USB da recuperare
 
+**Aggiornamento:** ripresa fisica e variante scartata, riferimentoe10 ripristinato
+con SDKboot345; vedere [nuove prove](resumed-board/README.md). Lo stato USB
+non verificato descritto sotto è lo storico del checkpoint precedente.
+
 Piano DEC-R2-OPERAND-CACHE registrato prima del codice. Copia privata256B di
 operand_bytes canonici inDRAM,compresi invalidi,riempita ad ogniLoad prima dei
 contesti. Loopnormale/debug condivisi;ISA,verifier,D10,controlli e timer invariati.

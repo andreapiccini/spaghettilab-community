@@ -1,0 +1,219 @@
+{
+  "completed": true,
+  "scope": "Same e10 plus only event-services-A; no SDK config change, changed-module frames audited vs exact e892d47, activation publication precedes Bus cut",
+  "elf_sha256": "2daa11721e5b03003ac98055d765e8ae99ee2cd307ca774e5592a9f27a805716",
+  "added_flags": [
+    "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=1"
+  ],
+  "removed_flags": [],
+  "symbols": {
+    "active_watches": "3fcc3988 00000004 b active_watches",
+    "pending_bits": "3fcb5cb8 00000020 b pending_bits",
+    "pending_words": "3fcb5cb4 00000001 b pending_words"
+  },
+  "frames": {
+    "debug_control": {
+      "control": {
+        "stopped": 32,
+        "debug_control_round$part$0": 320,
+        "runtime_boundary": 32,
+        "debug_schedule_boundary": 48,
+        "link_changed": 32,
+        "receive": 224,
+        "debug_control_init": 48,
+        "debug_control_round": 32,
+        "debug_control_reconfigure": 32,
+        "debug_control_runtime_idle": 32
+      },
+      "candidate": {
+        "stopped": 32,
+        "debug_control_round$part$0": 320,
+        "debug_schedule_boundary": 48,
+        "link_changed": 32,
+        "receive": 224,
+        "debug_control_init": 48,
+        "debug_control_reconfigure": 32,
+        "debug_control_runtime_idle": 32,
+        "debug_control_round": 32,
+        "runtime_boundary": 32
+      },
+      "growth": {
+        "stopped": 0,
+        "debug_control_round$part$0": 0,
+        "debug_schedule_boundary": 0,
+        "link_changed": 0,
+        "receive": 0,
+        "debug_control_init": 0,
+        "debug_control_reconfigure": 0,
+        "debug_control_runtime_idle": 0,
+        "debug_control_round": 0,
+        "runtime_boundary": 0
+      },
+      "new": {}
+    },
+    "watchpoints": {
+      "control": {
+        "copy": 32,
+        "pause_all": 144,
+        "published": 64,
+        "report_error$part$0": 32,
+        "debug_watch_init": 32,
+        "debug_watch_add": 144,
+        "debug_watch_remove": 32,
+        "debug_watch_clear": 48,
+        "debug_watch_round": 160,
+        "debug_watch_runtime_idle": 32
+      },
+      "candidate": {
+        "copy": 32,
+        "pause_all": 144,
+        "published": 64,
+        "report_error$part$0": 32,
+        "debug_watch_init": 32,
+        "debug_watch_add": 128,
+        "debug_watch_remove": 64,
+        "debug_watch_clear": 48,
+        "debug_watch_round": 160,
+        "debug_watch_runtime_idle": 32
+      },
+      "growth": {
+        "copy": 0,
+        "pause_all": 0,
+        "published": 0,
+        "report_error$part$0": 0,
+        "debug_watch_init": 0,
+        "debug_watch_add": -16,
+        "debug_watch_remove": 32,
+        "debug_watch_clear": 0,
+        "debug_watch_round": 0,
+        "debug_watch_runtime_idle": 0
+      },
+      "new": {}
+    },
+    "io_access": {
+      "control": {
+        "declared": 32,
+        "row_declared": 32,
+        "find": 32,
+        "next": 48,
+        "io_runtime_queue": 32,
+        "io_access_init": 32,
+        "io_access_load": 32,
+        "io_access_check_row": 48,
+        "io_access_acquire": 32,
+        "io_access_release": 32,
+        "io_access_round": 48,
+        "io_access_cancel_wait": 32,
+        "io_access_pin_write": 48,
+        "io_access_pin_read": 48,
+        "io_access_pin_voltage": 80,
+        "io_access_cancel_pt": 48,
+        "io_access_on_completion": 32,
+        "io_access_cancel_operation": 32,
+        "io_access_set_deadline": 32,
+        "io_access_quiescent": 32,
+        "io_access_runtime_idle": 32
+      },
+      "candidate": {
+        "pending_remove": 32,
+        "declared": 32,
+        "row_declared": 32,
+        "find": 32,
+        "next": 48,
+        "io_runtime_queue": 32,
+        "io_access_init": 32,
+        "io_access_load": 32,
+        "io_access_check_row": 48,
+        "io_access_acquire": 48,
+        "io_access_release": 32,
+        "io_access_round": 64,
+        "io_access_cancel_wait": 32,
+        "io_access_pin_write": 48,
+        "io_access_pin_read": 48,
+        "io_access_pin_voltage": 80,
+        "io_access_cancel_pt": 48,
+        "io_access_on_completion": 32,
+        "io_access_cancel_operation": 32,
+        "io_access_set_deadline": 32,
+        "io_access_quiescent": 32,
+        "io_access_runtime_idle": 32
+      },
+      "growth": {
+        "declared": 0,
+        "row_declared": 0,
+        "find": 0,
+        "next": 0,
+        "io_runtime_queue": 0,
+        "io_access_init": 0,
+        "io_access_load": 0,
+        "io_access_check_row": 0,
+        "io_access_acquire": 16,
+        "io_access_release": 0,
+        "io_access_round": 16,
+        "io_access_cancel_wait": 0,
+        "io_access_pin_write": 0,
+        "io_access_pin_read": 0,
+        "io_access_pin_voltage": 0,
+        "io_access_cancel_pt": 0,
+        "io_access_on_completion": 0,
+        "io_access_cancel_operation": 0,
+        "io_access_set_deadline": 0,
+        "io_access_quiescent": 0,
+        "io_access_runtime_idle": 0
+      },
+      "new": {
+        "pending_remove": 32
+      }
+    },
+    "remote": {
+      "control": {
+        "cached": 32,
+        "send_response_context": 48,
+        "replay_locked": 32,
+        "repeat": 48,
+        "request": 112,
+        "reply": 48,
+        "registry_remote_init": 32,
+        "device_registry_bind_remote": 32,
+        "registry_remote_reset_locked": 32,
+        "registry_remote_round": 144,
+        "device_registry_remote_can_init": 32,
+        "registry_remote_driver_reply_locked": 48,
+        "registry_remote_idle_locked": 32
+      },
+      "candidate": {
+        "cached": 32,
+        "send_response_context": 48,
+        "replay_locked": 32,
+        "repeat": 48,
+        "request": 112,
+        "reply": 48,
+        "registry_remote_init": 32,
+        "device_registry_bind_remote": 32,
+        "registry_remote_reset_locked": 32,
+        "registry_remote_round": 144,
+        "device_registry_remote_can_init": 32,
+        "registry_remote_driver_reply_locked": 48,
+        "registry_remote_idle_locked": 32
+      },
+      "growth": {
+        "cached": 0,
+        "send_response_context": 0,
+        "replay_locked": 0,
+        "repeat": 0,
+        "request": 0,
+        "reply": 0,
+        "registry_remote_init": 0,
+        "device_registry_bind_remote": 0,
+        "registry_remote_reset_locked": 0,
+        "registry_remote_round": 0,
+        "device_registry_remote_can_init": 0,
+        "registry_remote_driver_reply_locked": 0,
+        "registry_remote_idle_locked": 0
+      },
+      "new": {}
+    }
+  },
+  "watch_activation_order_checked": true,
+  "sdk_config_identical": true
+}

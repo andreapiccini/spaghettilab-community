@@ -1,5 +1,78 @@
 # Consolidamento temporale — priorità21dicembre2026
 
+## Diagnosi timer senza compute — boot355
+
+Stesso e10,stesso codice del protothread temporizzato e raccolta60s;solo flag
+autostart del compute spento nel package (oltre alCRC).32200attese,mediaextra
+219,620µs,max1576,13oltre+1000,zeroanticipi/giàscadute. Il compute non è mai stato
+eseguito,verificato da statoDONE/locali0. Boot/archivio invariati,Stop/Delete,
+INFO e16righe isolate ripristinati. [Prova portabile](../../tools/evidence/2026-12-22-r2-timer-only-diagnostic/README.md).
+
+Questo carico più leggero NON sostituisce il confronto concorrente da173,220µs,
+non promuove una variante né attesta maggioreCPUlibera. Il confronto orienta
+verso il percorso di risveglio,ma non attribuisce causalmente la differenza di
+46,4µs al solo cambio di contesto:anche l’ordine dei giri cambia senza compute.
+Separare prossimamente scadenza hardware→task in esecuzione e task→prima
+istruzione utente. Restano aperti anche servizi e contesa;non dichiarare che
+l’intero ritardo è già localizzato nel risveglio. Nessun nuovo profilo selezionato.
+
+## Decisioni22dicembre — eliminazione lavoro inattivo e Q8
+
+La richiesta esplicita dell’utente privilegia **media e distribuzione dei ritardi**,
+con picchi riportati separatamente. Non sostituisce i criteri originali dei ticket.
+Piani prima del codice e funzionalità/capacità/permessi/protezioni conservati.
+
+| Profilo,stessoasset sostenuto60s | Campioni | Media extraµs | Max extraµs | Oltre+1000µs |
+|---|---:|---:|---:|---:|
+| e10,riferimento,due raccolte | 53150 | 173,220 | 942 | 0 |
+| ServiziA:remoto/watch/debug/I/O inattivi | 28012 | 200,778 | 864 | 0 |
+| ServiziA+B:anche registryvuoto | 31449 | 197,133 | 1243 | 1 |
+| e10con first-resumeQ8 anzichéQ16 | 26743 | 173,733 | 1315 | 2 |
+
+Zeroanticipi in tutte. **Nessuna nuova variante selezionata**:A/B/Q8 non offrono
+una media inferiore;più giri non significano meno latenza oCPUlibera. Non sommare
+riduzioni teoriche.19gruppi ASan/UBSan per profilo,6nativi;controlliOFF/Q16 e
+negativi privati mirati. A/B defaultOFF,Q16 defaultconservato. Watch fisicoA+B
+Add→pause→Remove→reuse eassenza ripausa verificati;il primo script chiedeva
+snapshot da running ed è stato corretto dopo il rifiuto previsto0x0906,con prova
+fallita conservata. Nessuna funzione disabilitata per il banco vuoto.
+
+Q8upload completato,Hello postOTA fallito;dopo powercycle utente lettohashELF
+esattoQ8alboot353,normalereset354 e10s salute prima delconfronto. La ricevutaOTA
+originaria resta fallita,non trasformata in successo. Ripristino ordinario esatto
+e10SDKconfermato,boot355 e10s salute/righeisolate;archivio22/boot311 invariato.
+CacheSDK locale contiene ancoraQ8:usare solo immaginefrozen di ripristino,non
+flashare la cache come riferimento. Nessunmain/tag/release/CI/criterio chiuso.
+
+La separazione completa esecutore/servizi e il trasferimento delle elaborazioni
+acquisizioni sulCore0 **restano da implementare**,con piano di ownership,
+barriere diStop/Unload e completamenti generazionali;il workerR2 prepara ancora
+soltanto telemetria. Prossimo dato diagnostico:stesso bytecode timed su e10,
+solo autostartcompute spento;è carico piùleggero,non criterio per promuovere
+una variante. Non sostituisce il confronto concorrente precedente.
+
+
+## Direzione concordata — separare esecutore e servizi
+
+L'utente approva la modifica architetturale ma chiede prima l'elenco dei servizi
+che condividono il turno. [Audit del codice](../architecture/RUNTIME_SERVICE_AUDIT_2026-12-22.md): righe stabili senza
+riletture ADC/I2C continue; restano scansioni, mutex, registry chiamato due volte,
+32 lock remoti a vuoto e8watchpoint controllati sotto lock per giro,227postiI/O.
+Contatori strutturali, non attribuzione cronometrata dei170µs. Valutare media e
+distribuzione prima, picchi separati; non classificare solo dal limite2ms.
+Nuova architettura non implementata; prima definire ownership/code/risorse,
+conservando tutte le funzioni. Nessuna nuova riduzione automatica delle frequenze.
+
+Ultimo riferimento ripristinato e10/SDKboot349,10s salute e altra prova sostenuta:
+26584attese,media+173,198µs,max+942µs,zeroanticipi/oltre+1ms. Con la prima prova:
+53150attese,zerooltre+1ms. Recoveryempty eTimerCore0 esclusi senza media migliore
+misurata (179,31/173,78µs); AtomicRecheck solo piano,non implementato. SDKcache
+riconfigurata aconfige10e flagscartatiOFF,NON ricostruita:nonflashare il binario
+rimasto nella cache. Sessione75successivamente persa conErrno6,portachiusa;
+nessun recupero/caricamento/Start eseguito durante questa spiegazione.
+Questi dati non garantiscono worstcase né chiudono i criteri originali.
+
+
 ## Checkpoint autonomo — USB da recuperare, 22 dicembre
 
 La variante operand-cache ef5ea4/ELF334129 è compilata e supera14gruppi ASan/UBSan,

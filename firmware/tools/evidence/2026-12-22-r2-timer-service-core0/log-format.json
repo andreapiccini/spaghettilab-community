@@ -1,0 +1,254 @@
+[
+  {
+    "source": "candidate-swap-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-swap-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-interpreter-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-interpreter-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-health_supervisor-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-health_supervisor-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "image.log",
+    "source_sha256": "4af82f084404162f85b4daee2b13d76c8f594722e88f60b4bf33b3ade08f9f5a",
+    "published": "image.txt",
+    "published_sha256": "4af82f084404162f85b4daee2b13d76c8f594722e88f60b4bf33b3ade08f9f5a",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-scheduler-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-scheduler-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "configure.log",
+    "source_sha256": "217066c8d90cfb17450f4410cc68245aa208d0a731dccf804ac67bde7f8785f9",
+    "published": "configure.txt",
+    "published_sha256": "9d5ee33cdf6ece29135e2d2440c75663b273c969acd70130f7ad1f45b97ba804",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-scheduler-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-scheduler-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "check_sampler_iram.py.log",
+    "source_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "published": "check_sampler_iram.py.txt",
+    "published_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-mode_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-mode_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-row_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-row_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "build-final.log",
+    "source_sha256": "a603976e82423ad9d109405835bc597159d107825c071db964a6b9b18220aa4f",
+    "published": "build-final.txt",
+    "published_sha256": "a603976e82423ad9d109405835bc597159d107825c071db964a6b9b18220aa4f",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "host-configure.log",
+    "source_sha256": "a6424f0ab6bd98487d9da2312bd9feb1b7dc8cbd4b4e7df3d179be8db0eb30ac",
+    "published": "host-configure.txt",
+    "published_sha256": "a6424f0ab6bd98487d9da2312bd9feb1b7dc8cbd4b4e7df3d179be8db0eb30ac",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "control-scheduler-compile.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-scheduler-compile.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-row_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-row_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-runtime_services-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-runtime_services-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "control-interpreter-compile.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-interpreter-compile.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-contexts-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-contexts-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "check_alert_iram.py.log",
+    "source_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "published": "check_alert_iram.py.txt",
+    "published_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-contexts-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-contexts-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-hal_platform_services_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_platform_services_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "cache-restored-configure.log",
+    "source_sha256": "217066c8d90cfb17450f4410cc68245aa208d0a731dccf804ac67bde7f8785f9",
+    "published": "cache-restored-configure.txt",
+    "published_sha256": "9d5ee33cdf6ece29135e2d2440c75663b273c969acd70130f7ad1f45b97ba804",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-hal_deadline_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_deadline_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-hal_platform_services_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-hal_platform_services_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "compiler-audit.log",
+    "source_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "published": "compiler-audit.txt",
+    "published_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-swap-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-swap-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-health_supervisor-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-health_supervisor-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-interpreter-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-interpreter-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "host-ctest.log",
+    "source_sha256": "4820c3f8ef1abe149b8987803ecc73a2d570310592564fd8bed5ffee990d1112",
+    "published": "host-ctest.txt",
+    "published_sha256": "4820c3f8ef1abe149b8987803ecc73a2d570310592564fd8bed5ffee990d1112",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-svc_time-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-svc_time-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "candidate-mode_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-mode_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "control-row_manager-compile.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-row_manager-compile.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "host-build.log",
+    "source_sha256": "4e608a23733da39092e320532a32ffa0fce3b09ec1e8889441abe5ca36c309a2",
+    "published": "host-build.txt",
+    "published_sha256": "4e608a23733da39092e320532a32ffa0fce3b09ec1e8889441abe5ca36c309a2",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "control-safety_supervisor-compile.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-safety_supervisor-compile.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "baseline-configure.log",
+    "source_sha256": "6a093f4501a8857eb6dbd3a08a3967c36dd561382514d02f35151d76355af7b5",
+    "published": "baseline-configure.txt",
+    "published_sha256": "146870d72d4dd249835d08bd9a8c309675b15762a47f3cdfbcec7ceafbd75324",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "alarm-callback-disassembly.txt",
+    "source_sha256": "41964975fc644fed2196c9078470ddf9f400322b7b4184cd350e3d2b3ce553c3",
+    "published": "alarm-callback-disassembly.txt",
+    "published_sha256": "41964975fc644fed2196c9078470ddf9f400322b7b4184cd350e3d2b3ce553c3",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  },
+  {
+    "source": "resource-summary.txt",
+    "source_sha256": "6ac8ee1e1f8cd0005babf456c0e30251374926368059c90fa4bcf49696d5b4dd",
+    "published": "resource-summary.txt",
+    "published_sha256": "6ac8ee1e1f8cd0005babf456c0e30251374926368059c90fa4bcf49696d5b4dd",
+    "format": "text; trailing whitespace/blank EOF stripped"
+  }
+]

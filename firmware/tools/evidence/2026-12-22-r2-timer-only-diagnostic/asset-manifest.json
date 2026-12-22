@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Diagnostic only: same timed VM bytecode/data, same compute bytecode but its autostart disabled; not a new selected firmware timing comparison",
+  "package_sha256": "f649fcb3040ad3643ef5a8710206a6cbe37cdbef0d2bd7c03d7b52d389379cdb",
+  "original_package_sha256": "b2e427c85a385118dc714e66a46271b528b9b22e1862547e3a164743e126a477",
+  "changed_byte_offsets": [
+    12,
+    13,
+    14,
+    15,
+    97
+  ],
+  "only_crc_and_compute_autostart_changed": true
+}

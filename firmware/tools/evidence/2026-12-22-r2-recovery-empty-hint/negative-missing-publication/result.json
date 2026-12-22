@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "scope": "Private host control missing successful epoch publication, all other modules/flags/tests unchanged; never firmware",
+  "expected_failures_observed": [
+    "test_recovery_restores_saved_mode_only_after_verified_isolation:FAIL",
+    "test_recovery_hint_retries_busy_rows_and_observes_next_epoch:FAIL"
+  ],
+  "exit": 4,
+  "original_source_sha256": "705f29b34877d5ad4a3c343e37c8f589dc03d90c89985c85389c8464b9f19b41",
+  "mutant_source_sha256": "8c4e6ec725b8e753327e37410caf49b2fde7bc5eccb9478bb68ecdcc8a5a4aef"
+}

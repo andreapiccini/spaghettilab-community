@@ -167,6 +167,9 @@ static void clear_session_debug(void)
 ErrorCode debug_control_round(void)
 {
     if(!debug.commands)return ERR_OK;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    if(debug_control_runtime_idle())return ERR_OK;
+#endif
     uint32_t epoch=flow_channel_epoch(),program=internal_bus_program_epoch(),vm=interpreter_program_epoch(),disconnect=atomic_load(&debug.disconnect);
     if(epoch!=debug.epoch||program!=debug.program||vm!=debug.vm||disconnect!=debug.observed_disconnect) {
         clear_session_debug();

@@ -1,0 +1,14 @@
+[0/2] Re-checking globbed directories...
+[1/10] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/device_registry.c.o
+[2/10] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/health.c.o
+[3/10] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/commands.c.o
+[4/10] Building C object middleware/device_registry/CMakeFiles/device_registry.dir/remote.c.o
+[5/10] Linking C static library middleware/device_registry/libdevice_registry.a
+[6/10] Linking C executable test/test_remote_commands
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/can_bridge/libcan_bridge.a', 'middleware/device_registry/libdevice_registry.a', 'platform/sim/libplatform_sim.a'
+[7/10] Linking C executable test/test_device_registry
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[8/10] Linking C executable test/test_debug_control
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/debug_control/libdebug_control.a', 'app/interpreter/libinterpreter.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[9/10] Linking C executable test/test_watchpoints
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

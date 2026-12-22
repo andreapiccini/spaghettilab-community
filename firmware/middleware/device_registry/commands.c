@@ -2,6 +2,7 @@
  * Token low bits identify the driver; high bits are a generation. Tokens
  * handed to a driver stay reserved across caller timeout until retired. */
 #include <string.h>
+#include <stdatomic.h>
 #include "registry_private.h"
 #include "decisions.h"
 #include "error_codes.h"
@@ -39,6 +40,7 @@ ErrorCode registry_target_locked(uint16_t id,uint16_t command,DeviceEntry **out)
 }
 static void wake(void)
 {
+    registry_mark_work_locked();
     const HalCompletion c={HAL_OPERATION_WAKE,ERR_OK,0};
     registry.wake_pending=!registry.runtime || hal_queue_send(registry.runtime,&c)!=ERR_OK;
 }
@@ -246,6 +248,10 @@ ErrorCode device_registry_quiescent(void)
 ErrorCode device_registry_round(void)
 {
     if(!registry.lock)return SYS_INVALID_VALUE;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+    extern atomic_uint registry_work_needed;
+    if(!atomic_load_explicit(&registry_work_needed,memory_order_acquire))return ERR_OK;
+#endif
     registry_reachability_round();
     registry_health_round();
     registry_remote_round();
@@ -256,6 +262,12 @@ ErrorCode device_registry_round(void)
         post(r);if(r->state==REQUEST_POSTED)registry.post_cursor=(uint8_t)((i+1)%32);
     }
     if(registry.wake_pending)wake();
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+    /* A producer arriving after this release re-publishes work under this
+     * same mutex, then retains the original Runtime wake. */
+    if(!registry.count && !registry.wake_pending && registry_remote_idle_locked() && registry_quiet_locked())
+        atomic_store_explicit(&registry_work_needed,0,memory_order_release);
+#endif
     hal_unlock(registry.lock);return ERR_OK;
 }
 

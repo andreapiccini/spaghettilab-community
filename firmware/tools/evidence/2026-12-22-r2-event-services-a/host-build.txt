@@ -1,0 +1,7 @@
+[0/2] Re-checking globbed directories...
+[1/5] Building C object test/CMakeFiles/test_io_access.dir/io_access/test_io_access.c.o
+[2/5] Linking C executable test/test_io_access
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[3/5] Building C object test/CMakeFiles/test_watchpoints.dir/watchpoints/test_watchpoints.c.o
+[4/5] Linking C executable test/test_watchpoints
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

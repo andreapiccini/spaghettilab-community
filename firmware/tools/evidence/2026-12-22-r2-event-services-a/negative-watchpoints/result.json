@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Private host control only, never firmware",
+  "target": "watchpoints",
+  "control": "exact e892d47 Watchpoints implementation",
+  "expected_failure": "test_last_remove_releases_stale_hits_before_new_watch_activation:FAIL",
+  "exit": 1,
+  "control_source_sha256": "b5c597f16e728cf0ce10717ccc2c2666acf47929ac17004ec9589595d7c3217b"
+}

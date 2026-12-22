@@ -30,9 +30,13 @@ typedef struct {
 /* Allocate only when the first server request arrives; keep internal RAM for
  * tasks/interrupt paths. Live replay tombstones survive package Stop/Start. */
 static RemoteResult *results;static uint32_t result_serial;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+static void incoming_round(uint8_t active);
+#else
 static void incoming_round(void);
+#endif
 static void wake_locked(void)
-{if(registry.runtime){HalCompletion c={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(registry.runtime,&c);}}
+{registry_mark_work_locked();if(registry.runtime){HalCompletion c={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(registry.runtime,&c);}}
 void registry_remote_init(void) {node_refresh_at=0;memset(outgoing,0,sizeof outgoing);memset(incoming,0,sizeof incoming);results=NULL;incoming_serial=result_serial=0;}
 void device_registry_bind_remote(DevicePeerResolver resolver)
 {
@@ -92,8 +96,24 @@ static void refresh_nodes(void)
 void registry_remote_round(void)
 {
  refresh_nodes();
- incoming_round();
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+ /* Snapshot work, not authorization. New admissions retain their wake and
+  * every visited entry still revalidates the authoritative state below. */
+ uint8_t in_mask=0,out_mask=0;
+ hal_lock(registry.lock);
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
+  if(incoming[i].state)in_mask|=(uint8_t)(1u<<i);
+  if(outgoing[i].used)out_mask|=(uint8_t)(1u<<i);
+ }
+ hal_unlock(registry.lock);
+ incoming_round(in_mask);
+#else
+ incoming_round();
+#endif
+ for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+  if(!(out_mask&(1u<<i)))continue;
+#endif
   hal_lock(registry.lock);
   if(!outgoing[i].used){hal_unlock(registry.lock);continue;}
   RemoteTransfer saved=outgoing[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);
@@ -227,9 +247,16 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token,int32_t value,ErrorCo
  }
  return 0;
 }
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+static void incoming_round(uint8_t active)
+#else
 static void incoming_round(void)
+#endif
 {
  for(unsigned i=0;i<REMOTE_TRANSFERS;i++) {
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+  if(!(active&(1u<<i)))continue;
+#endif
   hal_lock(registry.lock);
   if(!incoming[i].state){hal_unlock(registry.lock);continue;}
   RemoteIncoming saved=incoming[i];DevicePeerResolver resolver=registry.peer;hal_unlock(registry.lock);

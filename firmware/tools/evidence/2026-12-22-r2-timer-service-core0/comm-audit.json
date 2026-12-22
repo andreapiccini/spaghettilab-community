@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "scope": "Same actual project flags e10; Interpreter/Scheduler/RowManager/Safety code+literal sections match exact e10 source (8b0ca2a plus saved overlay); only3 SDK affinity config changes allowed",
+  "sdk_config_unchanged": false,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": false,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1428656,
+    "sha256": "0ef091d0ba2eca77e1ca5e6ce695c7d7d9e6589a6287ec0dad179aeadd236596",
+    "flow_version": "1.0.0"
+  },
+  "compiled_diagnostic_flags": [],
+  "sdk_config_exact_whitelist": "sdkconfig-diff.json"
+}

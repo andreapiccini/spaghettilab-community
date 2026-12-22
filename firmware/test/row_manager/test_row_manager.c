@@ -300,6 +300,25 @@ static void test_recovery_restores_saved_mode_only_after_verified_isolation(void
     TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(2).state);TEST_ASSERT_EQUAL(ROW_MODE_POWER,status(2).mode);
     TEST_ASSERT_EQUAL(OWNER_FLOW,status(2).owner);TEST_ASSERT_EQUAL(GATES_VCC,sim_get_gates(2));
 }
+static void test_recovery_hint_retries_busy_rows_and_observes_next_epoch(void)
+{
+    row_manager_configure_row(2,ROW_MODE_OUTPUT,OWNER_FLOW,0);pump(20000);
+    sim_trigger_alert();pump(150000);sim_clear_alert();pump(3000);
+    TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_recover(OWNER_FLOW));
+    /* A different row starts changing before Runtime sees the new epoch. */
+    TEST_ASSERT_EQUAL(ERR_OK,row_manager_configure_row(7,ROW_MODE_OUTPUT,OWNER_FLOW,0));
+    pump(20000);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(2).state);
+    TEST_ASSERT_EQUAL(ROW_MODE_OUTPUT,status(2).mode);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(7).state);
+    pump(3000); /* Cache may now remember this completed recovery. */
+    sim_trigger_alert();pump(150000);sim_clear_alert();pump(3000);
+    TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_recover(OWNER_FLOW));pump(20000);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(2).state);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED,status(7).state);
+    TEST_ASSERT_EQUAL(PIN_OUTPUT,sim_get_row_pin_mode(2));
+    TEST_ASSERT_EQUAL(PIN_OUTPUT,sim_get_row_pin_mode(7));
+}
 static void test_user_detach_discards_old_restore_intent(void)
 {
     row_manager_configure_row(2,ROW_MODE_OUTPUT,OWNER_FLOW,0);pump(20000);
@@ -589,6 +608,7 @@ int main(void)
     RUN_TEST(test_vport_refuses_connected_row_and_detach_cancels_switch);
     RUN_TEST(test_disabled_source_is_persisted_and_boot_stays_disabled);RUN_TEST(test_shared_expander_failure_invalidates_other_active_rows);RUN_TEST(test_persistent_hal_failure_finishes_barrier_with_error);RUN_TEST(test_recovery_restores_saved_mode_only_after_verified_isolation);
     RUN_TEST(test_user_detach_discards_old_restore_intent);
+    RUN_TEST(test_recovery_hint_retries_busy_rows_and_observes_next_epoch);
     RUN_TEST(test_recovery_rechecks_failed_isolation_after_hardware_recovers);
     RUN_TEST(test_limit_change_during_row_transition_waits_for_commit);return UNITY_END();
 }

@@ -324,6 +324,9 @@ static void fault_and_settle(void)
 }
 static void test_recovery_checks_cause_and_needs_physical_confirmation(void)
 {
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    TEST_ASSERT_EQUAL_UINT32(0,safety_supervisor_recovery_epoch_hint());
+#endif
     current(100);run(3);HalQueue *q=replies(4);
     GateRequest r={2,GATE_REQUEST_GATES,GATES_VCC,{q,130}};safety_supervisor_request_gates(&r);run(1);
     sim_trigger_alert();run(5);
@@ -332,7 +335,15 @@ static void test_recovery_checks_cause_and_needs_physical_confirmation(void)
     TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW)); /* no runtime proof yet */
     acknowledge_isolation();current(400);run(100);
     TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW)); /* current still high */
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    TEST_ASSERT_EQUAL_UINT32(0,safety_supervisor_recovery_epoch_hint());
+#endif
     current(100);run(100);TEST_ASSERT_EQUAL(ERR_OK,safety_supervisor_recover(OWNER_FLOW));
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+    TEST_ASSERT_EQUAL_UINT32(1,safety_supervisor_recovery_epoch_hint());
+    TEST_ASSERT_EQUAL(SAF_RECOVER_REFUSED,safety_supervisor_recover(OWNER_FLOW));
+    TEST_ASSERT_EQUAL_UINT32(1,safety_supervisor_recovery_epoch_hint());
+#endif
     uint16_t mask;safety_supervisor_locked_rows(&mask);TEST_ASSERT_EQUAL(0,mask);state(SAFETY_NORMAL);
     TEST_ASSERT_EQUAL(1,sim_get_signal(SIGNAL_VPORT_EN));
 }

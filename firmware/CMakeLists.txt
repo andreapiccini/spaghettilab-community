@@ -99,31 +99,31 @@ endif()
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
 option(SBB_EXPERIMENT_R2_DEADLINE_REENTRY "Admit a newly expired wait of an already served context" OFF)
 if(SBB_EXPERIMENT_R2_DEADLINE_REENTRY)
-  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS MATCHES "^(16|8)$"
       OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
       OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
-    message(FATAL_ERROR "Deadline reentry requires R2/Q16 without other dispatch experiments")
+    message(FATAL_ERROR "Deadline reentry requires R2/Q16orQ8 without other dispatch experiments")
   endif()
   add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_REENTRY=1)
 endif()
 
 option(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH "Dispatch fresh expirations before the ordinary VM loop" OFF)
 if(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
-  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS MATCHES "^(16|8)$"
       OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
       OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
-    message(FATAL_ERROR "Post-wake dispatch requires R2/Q16 without other dispatch experiments")
+    message(FATAL_ERROR "Post-wake dispatch requires R2/Q16orQ8 without other dispatch experiments")
   endif()
   add_compile_definitions(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=1)
 endif()
 
 option(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH "Prioritize new deadline resumes between bounded continuations" OFF)
 if(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
-  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS MATCHES "^(16|8)$"
       OR NOT SBB_EXPERIMENT_R2_DEADLINE_REENTRY OR NOT SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
       OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
       OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
-    message(FATAL_ERROR "First-resume dispatch requires R2/Q16/reentry/post-wake without older dispatch variants")
+    message(FATAL_ERROR "First-resume dispatch requires R2/Q16orQ8/reentry/post-wake without older dispatch variants")
   endif()
   add_compile_definitions(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=1)
 endif()
@@ -147,6 +147,27 @@ if(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT)
 endif()
 
 # Isolate instruction polling from the rejected combined scheduler change.
+option(SBB_EXPERIMENT_R2_EVENT_SERVICES_B "Experimental empty-registry wake hint" OFF)
+if(SBB_EXPERIMENT_R2_EVENT_SERVICES_B)
+    if(NOT SBB_EXPERIMENT_R2_EVENT_SERVICES_A)
+        message(FATAL_ERROR "Event services B requires group A")
+    endif()
+    add_compile_definitions(SBB_EXPERIMENT_R2_EVENT_SERVICES_B=1)
+endif()
+option(SBB_EXPERIMENT_R2_EVENT_SERVICES_A "Experimental active-only debug, remote transactions and IO retries" OFF)
+if(SBB_EXPERIMENT_R2_EVENT_SERVICES_A)
+    if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+        message(FATAL_ERROR "Event services A requires R2 first-resume")
+    endif()
+    add_compile_definitions(SBB_EXPERIMENT_R2_EVENT_SERVICES_A=1)
+endif()
+option(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT "Experimental empty recovery hint, full checks retained for work" OFF)
+if(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT)
+    if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+        message(FATAL_ERROR "Recovery hint requires R2 first-resume")
+    endif()
+    add_compile_definitions(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=1)
+endif()
 option(SBB_EXPERIMENT_R2_OPERAND_CACHE "Experimental private DRAM VM operand-length cache" OFF)
 if(SBB_EXPERIMENT_R2_OPERAND_CACHE)
     if(NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)

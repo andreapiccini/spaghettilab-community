@@ -1,0 +1,16 @@
+{
+  "image_sha256": "53e66d411f0287a08afc791d11a193a1828b6b48c56fc1516e2fafe08bb792bf",
+  "elf_sha256": "0d0b15d7e4c3a070105d378b922673e560024a1f6e8d21e2fc19c8c98241edb7",
+  "boot": 346,
+  "asset": {
+    "scope": "Additional sustained60s VM wait test, not the fixed-count benchmark",
+    "duration_us": 60000000,
+    "requested_per_call_us": 1000,
+    "package_sha256": "b2e427c85a385118dc714e66a46271b528b9b22e1862547e3a164743e126a477",
+    "source_sha256": "9e8d947ade5f72136236c83e53a8681521c28cfd75738e59e6c2340b20a233b6",
+    "compute_code_identical_to_original": true,
+    "compute_code_bytes": 68,
+    "compute_code_sha256": "636d45bc866523887bde961855d464634c42ff668605e47ec4a05f0530f92f55",
+    "statistics": "local aggregates; no per-sample recorder, no p99 or GPIO accuracy claim"
+  }
+}

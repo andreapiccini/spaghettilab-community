@@ -40,6 +40,10 @@ ErrorCode safety_supervisor_limit_state(uint16_t *effective_ma);
 ErrorCode safety_supervisor_comm_round(void);
 ErrorCode safety_supervisor_recovery_state(uint32_t *epoch,uint8_t *ready);
 
+#if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
+/** Derived work hint only. NEVER authorizes recovery, power or execution. */
+uint32_t safety_supervisor_recovery_epoch_hint(void);
+#endif
 uint32_t safety_supervisor_recheck_epoch(void);
 
 /** Startup fault: inhibit supplies and queue isolation in Safety even when

@@ -1,0 +1,131 @@
+.topic work 0x0202 value int none compute 100
+.chapter timed protothread autostart
+    PUSH_I32 2147483647
+    STORE_L 4
+    PUSH_I32 -2147483648
+    STORE_L 5
+    SYSCALL time_now
+    STORE_L 1
+measure:
+    SYSCALL time_now
+    PUSH_I32 1000
+    ADD_I
+    STORE_L 2
+    SYSCALL time_now
+    LOAD_L 2
+    SUB_I
+    STORE_L 15
+    LOAD_L 2
+    SYSCALL wait_until
+    SYSCALL time_now
+    DUP
+    STORE_L 10
+    LOAD_L 2
+    SUB_I
+    STORE_L 3
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 6
+    LOAD_L 3
+    ADD_I
+    STORE_L 6
+    LOAD_L 3
+    LOAD_L 4
+    LT_I
+    JZ not_min
+    LOAD_L 3
+    STORE_L 4
+not_min:
+    LOAD_L 5
+    LOAD_L 3
+    LT_I
+    JZ not_max
+    LOAD_L 3
+    STORE_L 5
+    LOAD_L 10
+    STORE_L 9
+not_max:
+    PUSH_I32 1000
+    LOAD_L 3
+    LT_I
+    JZ not_over_1000
+    LOAD_L 7
+    PUSH_I8 1
+    ADD_I
+    STORE_L 7
+not_over_1000:
+    LOAD_L 3
+    PUSH_I8 0
+    LT_I
+    JZ not_early
+    LOAD_L 8
+    PUSH_I8 1
+    ADD_I
+    STORE_L 8
+not_early:
+    PUSH_I8 100
+    LOAD_L 3
+    LT_I
+    JZ not_over_100
+    LOAD_L 12
+    PUSH_I8 1
+    ADD_I
+    STORE_L 12
+not_over_100:
+    PUSH_I8 10
+    LOAD_L 3
+    LT_I
+    JZ not_over_10
+    LOAD_L 13
+    PUSH_I8 1
+    ADD_I
+    STORE_L 13
+not_over_10:
+    LOAD_L 15
+    PUSH_I8 0
+    LT_I
+    JNZ not_already_due
+    LOAD_L 14
+    PUSH_I8 1
+    ADD_I
+    STORE_L 14
+not_already_due:
+    LOAD_L 10
+    LOAD_L 1
+    SUB_I
+    DUP
+    STORE_L 11
+    PUSH_I32 60000000
+    LT_I
+    JNZ measure
+    HALT
+.chapter compute protothread
+    PUSH_I32 1
+    STORE_L 0
+    PUSH_I32 1000
+    STORE_L 2
+busy:
+    LOAD_L 0
+    PUSH_I32 17
+    MUL_I
+    PUSH_I32 31
+    ADD_I
+    STORE_L 0
+    LOAD_L 1
+    PUSH_I8 1
+    ADD_I
+    STORE_L 1
+    LOAD_L 2
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 2
+    JNZ busy
+    PUSH_I32 514
+    LOAD_L 1
+    SYSCALL publish
+    PUSH_I32 1000
+    STORE_L 2
+    JMP busy

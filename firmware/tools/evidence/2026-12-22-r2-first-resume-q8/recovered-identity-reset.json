@@ -1,0 +1,181 @@
+{
+  "completed": true,
+  "scope": "Targeted nativeUSB debug identity; reset only if public image identity matches candidate or qualified e10; no flash/memory write/function call",
+  "commands": [
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3c1100b0 8 32",
+      "reply": "0x1e 0x2f 0x6a 0xfd 0xa0 0x41 0x31 0x42 0xee 0x4a 0xa3 0x43 0x52 0x5b 0x37 0x76 0x32 0x6c 0xd1 0xa1 0xe0 0x8b 0x1 0x6e 0x41 0x7e 0x45 0x2e 0x31 0xd 0xa5 0xa6"
+    },
+    {
+      "command": "reset run",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "boot_before": 353,
+  "running_app_elf_sha256": "1e2f6afda0413142ee4aa343525b3776326cd1a1e08b016e417e452e310da5a6",
+  "normal_reset_requested": true,
+  "probe_seconds": 0.161659250035882,
+  "cleanup_error": "RuntimeError('debug closed')",
+  "cores_resumed": true,
+  "boot_after": 354,
+  "health_samples": [
+    {
+      "host_at": 633444.695015916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633445.744720666,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 48.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633446.77151425,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 50.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633447.790933,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 50.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633448.807687375,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633449.820550291,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633450.849696458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633451.87826125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633452.898726083,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 633453.923997916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "health_seconds": 10,
+  "levels": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "archive": {
+    "generation": 22,
+    "boot_count": 311,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "f652aed4959305e64cefe23e95bb925d4b9a3aac1ffae88d7eb3f95f210d7f31"
+  }
+}

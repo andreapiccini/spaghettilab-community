@@ -1,0 +1,17 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/native
+    Start  53: registry_threads
+1/6 Test  #53: registry_threads .................   Passed    1.22 sec
+    Start  54: health_threads
+2/6 Test  #54: health_threads ...................   Passed    3.33 sec
+    Start 120: remote_threads
+3/6 Test #120: remote_threads ...................   Passed   10.26 sec
+    Start 124: row_threads
+4/6 Test #124: row_threads ......................   Passed    0.46 sec
+    Start 128: runtime_services_threads
+5/6 Test #128: runtime_services_threads .........   Passed    0.60 sec
+    Start 152: watch_threads
+6/6 Test #152: watch_threads ....................   Passed    0.32 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  16.20 sec

@@ -1,5 +1,6 @@
 /** DEV-01. The middleware owns no interpreter and interprets no class id. */
 #include <string.h>
+#include <stdatomic.h>
 #include "device_registry.h"
 #include "registry_private.h"
 #include "hal_platform_services.h"
@@ -8,6 +9,13 @@
 #include "error_codes.h"
 _Static_assert(sizeof(Command)==12,"driver command layout must be 12 bytes");
 RegistryState registry;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+atomic_uint registry_work_needed;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"Aligned registry work hint");
+void registry_mark_work_locked(void)
+{atomic_store_explicit(&registry_work_needed,1,memory_order_release);}
+#endif
+
 DeviceEntry *registry_find(uint16_t id)
 {
     for(unsigned i=0;i<registry.count;++i)if(registry.entries[i].device_id==id)return &registry.entries[i];
@@ -15,6 +23,9 @@ DeviceEntry *registry_find(uint16_t id)
 }
 ErrorCode device_registry_init(void)
 {
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+    atomic_store_explicit(&registry_work_needed,0,memory_order_relaxed);
+#endif
     memset(&registry,0,sizeof registry);registry.epoch=1;registry_remote_init();ErrorCode err=hal_lock_create(&registry.lock);
     if(err==ERR_OK)err=registry_health_init();
     return err;
@@ -43,6 +54,7 @@ ErrorCode device_registry_build(const DeviceDescription *devices,uint8_t count,u
         }
     }
     hal_lock(registry.lock);if(++registry.epoch==0)++registry.epoch;registry_health_detach_locked();memset(registry.entries,0,sizeof registry.entries);registry.count=count;
+    if(count)registry_mark_work_locked();
     memset(registry.remote_known,0,sizeof registry.remote_known);memset(registry.remote_reachable,0,sizeof registry.remote_reachable);memset(registry.remote_dirty,0,sizeof registry.remote_dirty);memset(registry.remote_lost,0,sizeof registry.remote_lost);
     for(unsigned i=0;i<count;++i) {
         const DeviceDescription *d=&devices[i];

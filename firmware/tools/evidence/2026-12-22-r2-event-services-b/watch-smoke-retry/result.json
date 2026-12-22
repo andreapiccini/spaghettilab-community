@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "scope": "Physical known math-only program: dormant-to-active watch, pause, remove/reuse, resume with no GPIO/ADC action",
+  "cycles": [
+    {
+      "watch": {
+        "watchpoint": 16,
+        "generation": 3
+      },
+      "stop": {
+        "protothread": 1,
+        "position": 229,
+        "reason": 3,
+        "sequence": 7
+      },
+      "compute_increments": 155001
+    },
+    {
+      "watch": {
+        "watchpoint": 16,
+        "generation": 4
+      },
+      "stop": {
+        "protothread": 1,
+        "position": 219,
+        "reason": 3,
+        "sequence": 9
+      },
+      "compute_increments": 156000
+    }
+  ],
+  "boot": 351,
+  "inactive_watch_did_not_repause": true,
+  "explicit_pause_after_removal": {
+    "protothread": 1,
+    "position": 226,
+    "reason": 2,
+    "sequence": 10
+  },
+  "final": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 80.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

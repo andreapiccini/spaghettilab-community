@@ -20,6 +20,25 @@ typedef struct {
     Waiter wait[WAITERS];
 } Shared;
 static Shared slots[SHARED_SLOTS];
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+#define PENDING_WORDS ((SHARED_SLOTS+31u)/32u)
+static uint32_t pending_bits[PENDING_WORDS];
+static uint8_t pending_words;
+static void pending_remove(Shared *s)
+{
+    unsigned i=(unsigned)(s-slots),w=i/32u;
+    pending_bits[w]&=~(UINT32_C(1)<<(i%32u));
+    if(!pending_bits[w])pending_words&=(uint8_t)~(1u<<w);
+}
+static void pending_add(Shared *s)
+{
+    unsigned i=(unsigned)(s-slots),w=i/32u;
+    pending_bits[w]|=UINT32_C(1)<<(i%32u);pending_words|=(uint8_t)(1u<<w);
+}
+#else
+#define pending_remove(s) ((void)0)
+#define pending_add(s) ((void)0)
+#endif
 static const uint8_t *declarations;
 static uint16_t n_declarations;
 static HalQueue *runtime;
@@ -55,6 +74,9 @@ ErrorCode io_access_load(const uint8_t *resources,uint16_t count)
        the program's physical cancellation/isolation barrier. */
     io_bus_detach_all();io_pulse_detach_all();
     memset(slots,0,sizeof slots);declarations=resources;n_declarations=count;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    memset(pending_bits,0,sizeof pending_bits);pending_words=0;
+#endif
     return ERR_OK;
 }
 ErrorCode io_access_check_row(uint8_t pt,uint16_t chapter,RowId row,RowMode needed)
@@ -83,14 +105,15 @@ static Shared *find(ResourceKind kind,uint8_t a,uint16_t b,int create)
 }
 static void notify(Shared *s)
 {
+    if(s->pending)pending_add(s);
     if(s->pending && runtime) {
         const HalCompletion c={.operation_id=s->grant,.status=ERR_OK};
-        if(hal_queue_send(runtime,&c)==ERR_OK)s->pending=0;
+        if(hal_queue_send(runtime,&c)==ERR_OK){s->pending=0;pending_remove(s);}
     }
 }
 static void next(Shared *s)
 {
-    s->holder=FREE;s->grant=0;s->pending=0;
+    pending_remove(s);s->holder=FREE;s->grant=0;s->pending=0;
     if(s->n) {
         s->holder=s->wait[0].pt;s->grant=s->wait[0].id;s->pending=1;
         --s->n;memmove(s->wait,s->wait+1,s->n*sizeof s->wait[0]);notify(s);
@@ -102,7 +125,7 @@ ErrorCode io_access_acquire(uint8_t pt,uint16_t chapter,ResourceKind kind,uint8_
     if(!declared(kind,a,b,chapter))return IO_NOT_DECLARED;
     Shared *s=find(kind,a,b,1);if(!s)return PRG_LIMITS;
     if(s->holder==FREE) {s->holder=pt;return ERR_OK;}
-    if(s->holder==pt) {s->grant=0;s->pending=0;return ERR_OK;}
+    if(s->holder==pt) {pending_remove(s);s->grant=0;s->pending=0;return ERR_OK;}
     if(!runtime)return SYS_INVALID_VALUE;
     for(unsigned i=0;i<s->n;++i)if(s->wait[i].pt==pt)
         return s->wait[i].id==id ? IO_BUSY : SYS_INVALID_VALUE;
@@ -118,7 +141,19 @@ ErrorCode io_access_release(uint8_t pt,ResourceKind kind,uint8_t a,uint16_t b)
 ErrorCode io_access_round(void)
 {
     io_pulse_round();
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    uint8_t words=pending_words;
+    for(unsigned w=0;w<PENDING_WORDS;++w)if(words&(1u<<w)) {
+        uint32_t bits=pending_bits[w];
+        while(bits) {
+            unsigned bit=(unsigned)__builtin_ctz(bits);bits&=bits-1u;
+            Shared *s=&slots[w*32u+bit];
+            if(s->pending)notify(s);else pending_remove(s);
+        }
+    }
+#else
     for(unsigned i=0;i<SHARED_SLOTS;++i)if(slots[i].pending)notify(&slots[i]);
+#endif
     return ERR_OK;
 }
 uint8_t io_access_cancel_wait(uint16_t id)

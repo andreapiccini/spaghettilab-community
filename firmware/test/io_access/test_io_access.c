@@ -118,6 +118,41 @@ static void test_backpressure_and_wait_cancellation(void)
     TEST_ASSERT_EQUAL(2,io_access_cancel_wait(3)); /* delivered grant, retry not run */
     TEST_ASSERT_EQUAL(ERR_OK,io_access_acquire(4,0,RES_BUS,BUS_SPI_EXP,0,4));
 }
+static void test_all_resource_slots_retry_in_order_and_reload_discards_pending(void)
+{
+    uint8_t declarations[227*8]={0};
+    const uint8_t buses[3]={BUS_I2C_USER,BUS_SPI_EXP,BUS_UART_EXP};
+    for(unsigned i=0;i<227;++i) {
+        uint8_t *d=&declarations[i*8];d[4]=d[5]=0xff;
+        if(i<16){d[0]=RES_ROW;d[1]=(uint8_t)i;d[2]=ROW_MODE_INPUT;}
+        else if(i<19){d[0]=RES_BUS;d[1]=buses[i-16];}
+        else if(i<35){d[0]=RES_PULSE;d[1]=(uint8_t)(i-19);}
+        else {d[0]=RES_SUBSCRIBE;d[2]=(uint8_t)(i-35);}
+    }
+    TEST_ASSERT_EQUAL(ERR_OK,io_access_load(declarations,227));
+    HalCompletion c={99,ERR_OK,0};TEST_ASSERT_EQUAL(ERR_OK,hal_queue_send(queue,&c));
+    for(unsigned i=0;i<227;++i) {
+        const uint8_t *d=&declarations[i*8];uint16_t b=d[2]|((uint16_t)d[3]<<8);
+        TEST_ASSERT_EQUAL(ERR_OK,io_access_acquire(0,0,(ResourceKind)d[0],d[1],b,(uint16_t)(1000+i)));
+        TEST_ASSERT_EQUAL(IO_BUSY,io_access_acquire(1,0,(ResourceKind)d[0],d[1],b,(uint16_t)(2000+i)));
+        TEST_ASSERT_EQUAL(ERR_OK,io_access_release(0,(ResourceKind)d[0],d[1],b));
+    }
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&c,0));TEST_ASSERT_EQUAL(99,c.operation_id);
+    for(unsigned i=0;i<227;++i) {
+        TEST_ASSERT_EQUAL(ERR_OK,io_access_round());
+        TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&c,0));
+        TEST_ASSERT_EQUAL(2000+i,c.operation_id);
+    }
+    TEST_ASSERT_EQUAL(ERR_OK,io_access_round());TEST_ASSERT_EQUAL(HAL_TIMEOUT,hal_queue_receive(queue,&c,0));
+    /* A new package must not inherit an index or notification from the old one. */
+    c=(HalCompletion){99,ERR_OK,0};TEST_ASSERT_EQUAL(ERR_OK,hal_queue_send(queue,&c));
+    TEST_ASSERT_EQUAL(IO_BUSY,io_access_acquire(2,0,RES_SUBSCRIBE,0,191,3000));
+    TEST_ASSERT_EQUAL(ERR_OK,io_access_release(1,RES_SUBSCRIBE,0,191));
+    TEST_ASSERT_EQUAL(ERR_OK,io_access_load(resources,sizeof resources/8));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&c,0));
+    TEST_ASSERT_EQUAL(ERR_OK,io_access_round());
+    TEST_ASSERT_EQUAL(HAL_TIMEOUT,hal_queue_receive(queue,&c,0));
+}
 static void test_waiter_bounds_duplicates_and_reload(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK,io_access_acquire(0,0,RES_PULSE,3,0,1));
@@ -301,6 +336,6 @@ int main(void)
     RUN_TEST(test_unload_and_late_completion_leave_new_data_untouched);
     RUN_TEST(test_no_ack_deadline_and_completion_backpressure);RUN_TEST(test_row_permissions_and_current_state);
     RUN_TEST(test_pin_reads_voltage_and_power_write_refused);
-    RUN_TEST(test_bus_fifo_across_addresses);RUN_TEST(test_backpressure_and_wait_cancellation);
+    RUN_TEST(test_bus_fifo_across_addresses);RUN_TEST(test_backpressure_and_wait_cancellation);RUN_TEST(test_all_resource_slots_retry_in_order_and_reload_discards_pending);
     RUN_TEST(test_waiter_bounds_duplicates_and_reload);return UNITY_END();
 }

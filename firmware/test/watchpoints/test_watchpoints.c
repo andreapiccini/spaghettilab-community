@@ -16,6 +16,7 @@
 #include "sim_control.h"
 #include "error_codes.h"
 #include "debug_points_sbp.h"
+#include "../../app/debug_control/debug_private.h"
 static sbb_Frame tx,rx,decoded;static uint32_t ids,wanted;static uint8_t answered;
 static uint8_t wire[8192],power[16];static unsigned used,stops;
 static uint32_t capture_request,capture_watch,capture_generation,blocks,total,trigger,capture_id;
@@ -192,9 +193,28 @@ static void test_timeout_cancels_owned_capture_and_releases_all_watch_ids(void)
         TEST_ASSERT_GREATER_THAN(old_generation,rx.body.result.watch_generation);
     }
 }
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+static void test_last_remove_releases_stale_hits_before_new_watch_activation(void)
+{
+    const sbb_Watchpoint point={.network=0x200,.compare=1,.value=30,.action=1};
+    uint32_t id,old_token,new_token;
+    TEST_ASSERT_EQUAL(ERR_OK,debug_watch_add(&point,flow_channel_epoch(),internal_bus_program_epoch(),interpreter_program_epoch(),&id,&old_token));
+    for(unsigned i=0;i<32;++i)real(31); /* Fill hit queue without a Runtime round. */
+    TEST_ASSERT_EQUAL(ERR_OK,debug_watch_remove(id));
+    TEST_ASSERT_EQUAL(ERR_OK,debug_watch_add(&point,flow_channel_epoch(),internal_bus_program_epoch(),interpreter_program_epoch(),&id,&new_token));
+    TEST_ASSERT_NOT_EQUAL(old_token,new_token);real(31);debug_watch_round();
+    TEST_ASSERT_EQUAL(1,count_log(LOG_MSG_WATCHPOINT_HIT,id,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,debug_watch_remove(id));real(31);debug_watch_round();
+    TEST_ASSERT_EQUAL(1,count_log(LOG_MSG_WATCHPOINT_HIT,id,NULL));
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_timeout_cancels_owned_capture_and_releases_all_watch_ids);RUN_TEST(test_validation_capacity_unique_ids_and_reuse);RUN_TEST(test_numeric_and_raw_change_comparisons);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    RUN_TEST(test_last_remove_releases_stale_hits_before_new_watch_activation);
+#endif
+RUN_TEST(test_timeout_cancels_owned_capture_and_releases_all_watch_ids);RUN_TEST(test_validation_capacity_unique_ids_and_reuse);RUN_TEST(test_numeric_and_raw_change_comparisons);
     RUN_TEST(test_pause_all_is_deferred_and_independent_of_global_pause);RUN_TEST(test_signal_31_starts_an_unsolicited_analog_capture_with_saved_parameters);
     RUN_TEST(test_capture_preserves_rising_trigger_pretrigger_and_separate_row);RUN_TEST(test_removal_cancels_only_its_own_capture_and_old_generation_cannot_cancel_new);
     RUN_TEST(test_overflow_is_reported_and_pause_survives_scheduler_pressure);RUN_TEST(test_old_program_and_disconnected_events_do_not_fire);return UNITY_END();

@@ -1,0 +1,22 @@
+{
+  "completed": false,
+  "scope": "Physical fourPT workload:1/10/100ms waits and compute;30s capture,1000/200/50samples. Call span includes timestamp/setup; lifecycle outside window. No GPIO timing claim.",
+  "groups": [],
+  "boot_before": 344,
+  "package_sha256": "a9f4db4cf4b47992a8316e82b2e954b459f1a8ad387e91d4f9e72b9b5f3c726a",
+  "initial_running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 1514
+  },
+  "anchor_us": 85755708,
+  "error": "SerialException('read failed: [Errno 6] Device not configured')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/lib/python3.15/site-packages/serial/serialposix.py\", line 575, in read\n    buf = os.read(self.fd, size - len(read))\nOSError: [Errno 6] Device not configured\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-operand-cache-2026-12-22/screen/multi/controller.py\", line 16, in <module>\n    topics=[0x410,0x411,0x420,0x421,0x430,0x431,0x202];c.recorder(topics,duration_s=32);recording=True;v['anchor_us']=int(c.request('ping',expected='pong').time_us);print('Physical multi-wait capture30s started',flush=True);wait(30);c.recorder(start=False);recording=False;trace=c.read_recorder(timeout=30);raw=trace.pop('data');(r/'records.bin').write_bytes(raw);g={x:[] for x in topics}\n                                                                                                                                                                                                                                ~~~~^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-operand-cache-2026-12-22/screen/multi/controller.py\", line 8, in wait\n    while time.monotonic()<until:c.keepalive();c.receive()\n                                               ~~~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/../runtime-usb-preflight-session74-2026-12-22/session_74.py\", line 30, in receive\n    begin=time.monotonic();message=super().receive();end=time.monotonic()\n                                   ~~~~~~~~~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 371, in receive\n    try:byte = self.serial.read(1)\n               ~~~~~~~~~~~~~~~~^^^\n  File \"/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/lib/python3.15/site-packages/serial/serialposix.py\", line 581, in read\n    raise SerialException('read failed: {}'.format(e))\nserial.serialutil.SerialException: read failed: [Errno 6] Device not configured\n"
+}

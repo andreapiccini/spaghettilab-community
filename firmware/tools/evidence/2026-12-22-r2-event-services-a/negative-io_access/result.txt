@@ -1,0 +1,23 @@
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:331:test_pulse_byte_buffers_at_every_unaligned_offset:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:331:test_voltage_uses_current_factory_adc_gain:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:331:test_pulse_staging_allocation_failure_releases_reservation:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:331:test_pulse_staging_lifetime_matches_physical_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:331:test_pulse_limit_permissions_and_receive_fixture:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:332:test_pulse_send_cancellation_and_notice_backpressure:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:333:test_pulse_timeout_and_unload_cannot_write_program_buffer:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:333:test_completion_backpressure_never_repeats_receive:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:334:test_spi_uart_and_allocation_failure_release_bus:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:334:test_transfer_stages_bytes_and_copies_only_on_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:335:test_timeout_detaches_rx_and_does_not_release_next_owner:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:336:test_unload_and_late_completion_leave_new_data_untouched:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:337:test_no_ack_deadline_and_completion_backpressure:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:337:test_row_permissions_and_current_state:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:338:test_pin_reads_voltage_and_power_write_refused:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:339:test_bus_fifo_across_addresses:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:116:test_backpressure_and_wait_cancellation:FAIL: Expected 0 Was 3844
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:143:test_all_resource_slots_retry_in_order_and_reload_discards_pending:FAIL: Expected 0 Was 3844
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/io_access/test_io_access.c:340:test_waiter_bounds_duplicates_and_reload:PASS
+
+-----------------------
+19 Tests 2 Failures 0 Ignored
+FAIL

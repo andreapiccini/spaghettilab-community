@@ -18,3 +18,12 @@ superato qui resta ±1ms; sotto100µs, worstcase e criteri originali rimangono a
 assemblare col tool della repo e verificare SHA prima del Load. Controller è
 archivio della sessione con percorsi locali, non eseguire alla cieca. Nessun raw
 RAM/flash/NVS o segreto pubblicato. Nessun nuovo firmware caricato per questa prova.
+
+## Ripetizione indipendente dopo i confronti del servizio timer
+
+Stesso e10,SDKboot349,identico asset:26584attese in60s,media173,1978258µs extra,
+min54,max942,zero anticipi/oltre+1000µs/giàscadute. Cleanup/INFO/righe e archivio
+conservati. Due prove sostenute:53150campioni,somma9206623µs,media pesata
+173,2196237µs,max942. Dati in repeat-after-timer. Il limite storico viene
+riportato,ma la scelta sperimentale corrente considera prima media/distribuzione,
+come richiesto dall'utente; nessuna garanzia universale o criterio originale chiuso.

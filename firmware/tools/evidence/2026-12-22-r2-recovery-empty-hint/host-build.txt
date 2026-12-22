@@ -1,0 +1,4 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building C object test/CMakeFiles/test_row_manager.dir/row_manager/test_row_manager.c.o
+[2/3] Linking C executable test/test_row_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'app/scheduler/libscheduler.a', 'middleware/row_manager/librow_manager.a', 'platform/sim/libplatform_sim.a'

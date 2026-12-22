@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Exact standard SDK TimerSvc pin only; every other config key must match e10",
+  "diff": {
+    "CONFIG_FREERTOS_TIMER_TASK_AFFINITY_CPU0": {
+      "before": null,
+      "after": "y"
+    },
+    "CONFIG_FREERTOS_TIMER_TASK_NO_AFFINITY": {
+      "before": "y",
+      "after": null
+    },
+    "CONFIG_FREERTOS_TIMER_SERVICE_TASK_CORE_AFFINITY": {
+      "before": "0x7FFFFFFF",
+      "after": "0x0"
+    }
+  },
+  "keys_before": 1983,
+  "keys_after": 1983,
+  "before_sha256": "32330fdd69af4a30eaaac29ca48642477dc16c8ccc581203379e7e648caac984",
+  "after_sha256": "0ca1879d04a2bb34bdad171204bcae5e5f783db9d3d1b37f7755ce82851e7a65"
+}

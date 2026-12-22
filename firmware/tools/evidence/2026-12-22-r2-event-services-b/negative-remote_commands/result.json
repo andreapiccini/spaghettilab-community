@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Private host control only, never firmware",
+  "target": "remote_commands",
+  "control": "registry work publication omitted",
+  "expected_failure": "test_idle_covers_remote_inbox_even_with_empty_registry_and_retains_replay:FAIL",
+  "exit": 24,
+  "control_source_sha256": "f1310b2209ad12cd4049926ace5e89d1d12c71a6489f13c8ef9956a98a1a9c4d"
+}

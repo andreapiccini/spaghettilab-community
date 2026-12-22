@@ -1,5 +1,20 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+## Esperimenti22dicembre:stato e contratti
+
+Richiesta utente:media piùbassa,non solo numero sotto2ms. Audit dei servizi in
+[RUNTIME_SERVICE_AUDIT_2026-12-22.md](RUNTIME_SERVICE_AUDIT_2026-12-22.md).
+Piani prima del codice: [serviziA](PROPOSED_R2_EVENT_SERVICES_A_2026-12-22.md),
+[serviziB](PROPOSED_R2_EVENT_SERVICES_B_2026-12-22.md),
+[Q8](PROPOSED_R2_FIRST_RESUME_Q8_2026-12-22.md). Nessun nuovo profilo selezionato:
+medie fisiche200,778/197,133/173,733µs controe10 173,220µs. DefaultA/B OFF,Q16
+conservato;nessuna adozione implicita né criteri originali chiusi. Source Recovery
+EmptyHint anch’esso defaultOFF e non selezionato. TimerSvcCore0 scartato,SDK
+config del riferimento conservata. La migrazione completa dei servizi non è
+stata realizzata da questi hint:workerR2 sempre solo telemetria. Dati e ripresa
+nel [consolidamento](../backlog/TIMING_CONSOLIDATION.md).
+
+
 ## Checkpoint autonomo — USB da recuperare, 22 dicembre
 
 La variante operand-cache ef5ea4/ELF334129 è compilata e supera14gruppi ASan/UBSan,

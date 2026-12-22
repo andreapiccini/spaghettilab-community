@@ -1,6 +1,7 @@
 /** Signal observers defer every VM/measurement action to Runtime. DBG-04.
  * Watch ids 16..23 share RemoveBreakpoint with breakpoint ids 0..15. */
 #include <math.h>
+#include <stdatomic.h>
 #include <string.h>
 #include "debug_private.h"
 #include "interpreter.h"
@@ -24,6 +25,10 @@ typedef struct {
 } Watch;
 typedef struct {uint32_t token;uint8_t slot;} Hit;
 static struct {HalLock *lock;HalQueue *events;uint8_t subscriber;uint32_t serial;Watch points[WATCHES];} watches;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+static atomic_uint active_watches;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"Aligned active watch hint");
+#endif
 static int valid_scope(const Watch *w)
 {return w->epoch==flow_channel_epoch()&&w->program==internal_bus_program_epoch()&&w->vm==interpreter_program_epoch();}
 static int match(const Watch *w,const Event *event,const PublishObservation *previous)
@@ -38,6 +43,9 @@ static int match(const Watch *w,const Event *event,const PublishObservation *pre
 static void published(uint8_t local,const Event *event,const PublishObservation *observation)
 {
     uint8_t wake=0;if(!event||event->len>8)return;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    if(!atomic_load_explicit(&active_watches,memory_order_acquire))return;
+#endif
     hal_lock(watches.lock);
     for(unsigned i=0;i<WATCHES;i++) {
         Watch *w=&watches.points[i];
@@ -82,6 +90,9 @@ static void pause_all(uint16_t id,uint32_t token)
 }
 ErrorCode debug_watch_init(void)
 {
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    atomic_store_explicit(&active_watches,0,memory_order_relaxed);
+#endif
     memset(&watches,0,sizeof watches);ErrorCode err=hal_lock_create(&watches.lock);
     if(err==ERR_OK)err=hal_queue_create(EVENT_SLOTS,sizeof(Hit),&watches.events);
     if(err==ERR_OK)err=internal_bus_add_observer(LOG_SOURCE_DEBUG_CONTROL,published,&watches.subscriber);
@@ -107,6 +118,12 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request,uint32_t epoch,uint32_t 
     /* Bus never calls observers under its lock: Watch -> cursor lock is
      * acyclic and makes activation atomic with the publication boundary. */
     uint64_t cut;uint32_t current;hal_lock(watches.lock);
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    /* Publish BEFORE the Bus cut. A post-cut publication synchronizes through
+     * the Bus lock and cannot bypass this watch via an old empty hint. */
+    uint32_t before=atomic_load_explicit(&active_watches,memory_order_relaxed);
+    atomic_store_explicit(&active_watches,before|(1u<<slot),memory_order_release);
+#endif
     err=internal_bus_observation_cursor(&cut,&current);
     if(err==ERR_OK&&current!=program)err=PRG_STATE_NOT_ALLOWED;
     if(err==ERR_OK) {
@@ -116,6 +133,9 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request,uint32_t epoch,uint32_t 
             .compare=(uint8_t)request->compare,.action=(uint8_t)request->action};
         *id=FIRST_ID+slot;*generation=watches.serial;
     }
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    if(err!=ERR_OK)atomic_store_explicit(&active_watches,before,memory_order_release);
+#endif
     hal_unlock(watches.lock);
     if(err!=ERR_OK&&!already)(void)internal_bus_unsubscribe((uint16_t)request->network,watches.subscriber);
     return err;
@@ -125,10 +145,20 @@ ErrorCode debug_watch_remove(uint32_t id)
     if(id<FIRST_ID||id>=FIRST_ID+WATCHES)return DBG_INVALID_POSITION;
     unsigned slot=id-FIRST_ID;Watch removed;uint8_t keep=0;
     hal_lock(watches.lock);removed=watches.points[slot];watches.points[slot].enabled=0;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    uint32_t remaining=atomic_load_explicit(&active_watches,memory_order_relaxed)&~(1u<<slot);
+    atomic_store_explicit(&active_watches,remaining,memory_order_release);
+#endif
     for(unsigned i=0;i<WATCHES;i++)if(watches.points[i].enabled&&watches.points[i].network==removed.network)keep=1;
     hal_unlock(watches.lock);if(!removed.enabled)return DBG_INVALID_POSITION;
     if(!keep)(void)internal_bus_unsubscribe(removed.network,watches.subscriber);
-    meter_capture_cancel_watch((uint8_t)id,removed.token);return ERR_OK;
+    meter_capture_cancel_watch((uint8_t)id,removed.token);
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    /* Runtime alone adds/removes watches. Disabled producers cannot enqueue
+     * fresh hits; discard only invalid old generations before reusing capacity. */
+    if(!remaining){Hit old;while(hal_queue_receive(watches.events,&old,0)==ERR_OK){}}
+#endif
+    return ERR_OK;
 }
 void debug_watch_clear(void)
 {
@@ -148,7 +178,14 @@ static void request_pause(unsigned slot,uint32_t token)
 void debug_watch_round(void)
 {
     if(!watches.events)return;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    uint32_t active=atomic_load_explicit(&active_watches,memory_order_acquire);
+    if(!active)return;
+#endif
     for(unsigned i=0;i<WATCHES;i++) {
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+        if(!(active&(1u<<i)))continue;
+#endif
         Watch w;hal_lock(watches.lock);w=watches.points[i];hal_unlock(watches.lock);if(!w.enabled)continue;
         if(w.pause_pending)request_pause(i,w.token);
         uint64_t now=hal_time_us();uint32_t dropped=0;hal_lock(watches.lock);Watch *live=&watches.points[i];
@@ -168,7 +205,11 @@ void debug_watch_round(void)
 uint8_t debug_watch_runtime_idle(void)
 {
     if(!watches.lock)return 0;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+    return atomic_load_explicit(&active_watches,memory_order_acquire)==0;
+#else
     hal_lock(watches.lock);uint8_t idle=1;
     for(unsigned i=0;i<WATCHES;++i)if(watches.points[i].enabled)idle=0;
     hal_unlock(watches.lock);return idle;
+#endif
 }

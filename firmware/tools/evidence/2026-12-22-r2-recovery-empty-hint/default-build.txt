@@ -1,0 +1,13 @@
+[0/2] Re-checking globbed directories...
+[1/11] Building C object app/interpreter/CMakeFiles/interpreter.dir/svc_rows.c.o
+[2/11] Building C object middleware/safety_supervisor/CMakeFiles/safety_supervisor.dir/safety_supervisor.c.o
+[3/11] Building C object test/CMakeFiles/test_row_manager.dir/row_manager/test_row_manager.c.o
+[4/11] Building C object middleware/row_manager/CMakeFiles/row_manager.dir/row_manager.c.o
+[5/11] Linking C static library middleware/safety_supervisor/libsafety_supervisor.a
+[6/11] Building C object test/CMakeFiles/test_safety_supervisor.dir/safety_supervisor/test_safety_supervisor.c.o
+[7/11] Linking C static library middleware/row_manager/librow_manager.a
+[8/11] Linking C executable test/test_safety_supervisor
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[9/11] Linking C static library app/interpreter/libinterpreter.a
+[10/11] Linking C executable test/test_row_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'app/scheduler/libscheduler.a', 'middleware/row_manager/librow_manager.a', 'platform/sim/libplatform_sim.a'

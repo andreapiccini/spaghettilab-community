@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "scope": "Same actual project flags e10; Interpreter/Scheduler/RowManager/Safety code+literal sections match exact e10 source (8b0ca2a plus saved overlay); only3 SDK affinity config changes allowed",
+  "added_flags": [],
+  "removed_flags": [],
+  "application_code_sections": {
+    "app/interpreter": {
+      "sections_identical": 34,
+      "source_sha256": "0b57b211f34794e38724cfb2562d49bf378e3e249bf7a2eccad1a2ef7a45e993"
+    },
+    "app/scheduler": {
+      "sections_identical": 64,
+      "source_sha256": "5775ad2bbd44435fd4ca3a0e50775dd4b587c778a1bcea9038360ac8fc315a7a"
+    },
+    "middleware/row_manager": {
+      "sections_identical": 50,
+      "source_sha256": "a33981af1adf66bb99ccc93854971ddfd5a70945e064470323e2af5fa964f43b"
+    },
+    "middleware/safety_supervisor": {
+      "sections_identical": 58,
+      "source_sha256": "853e4958698d52d609d76a875257633cea4de7939af5d6cea164ea9e8e6f94e1"
+    }
+  },
+  "sdk_diff_reference": "sdkconfig-diff.json"
+}

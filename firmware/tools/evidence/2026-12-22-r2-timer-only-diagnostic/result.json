@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "scope": "Physical60s sustained1ms absolute-target-per-call waits, local VM aggregates, compute autostart disabled for diagnostic only; no recorder, no GPIO accuracy or CPU-free claim",
+  "package_sha256": "f649fcb3040ad3643ef5a8710206a6cbe37cdbef0d2bd7c03d7b52d389379cdb",
+  "criterion_passed": false,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 355,
+  "archive_before": {
+    "generation": 22,
+    "boot_count": 311,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "f652aed4959305e64cefe23e95bb925d4b9a3aac1ffae88d7eb3f95f210d7f31"
+  },
+  "crash_counter_before": 0,
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 78.0,
+    "slowest_turn_us": 557
+  },
+  "host_guard_elapsed_s": 62.021524582989514,
+  "timed_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 192,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      32200,
+      29498453,
+      89499627,
+      302,
+      77,
+      1576,
+      7071768,
+      13,
+      0,
+      52947836,
+      89499929,
+      60001476,
+      32143,
+      32200,
+      0,
+      4294966307
+    ]
+  },
+  "timing": {
+    "samples": 32200,
+    "min_extra_us": 77,
+    "mean_extra_us": 219.6201242236025,
+    "max_extra_us": 1576,
+    "sum_extra_us": 7071768,
+    "early_count": 0,
+    "over_10us": 32200,
+    "over_100us": 32143,
+    "over_1000us": 13,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001476,
+    "max_at_us_mod32": 52947836,
+    "max_at_from_start_us": 23449383
+  },
+  "compute_not_started": true,
+  "crash_counter_after": 0,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 56.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 355,
+  "archive_after": {
+    "generation": 22,
+    "boot_count": 311,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "f652aed4959305e64cefe23e95bb925d4b9a3aac1ffae88d7eb3f95f210d7f31"
+  },
+  "cleanup_completed": true,
+  "levels_restored": true
+}

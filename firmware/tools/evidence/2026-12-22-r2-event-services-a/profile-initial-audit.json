@@ -1,0 +1,6 @@
+{
+  "completed": false,
+  "reason": "Audit additionally capped all historical Debug frames at256B although plan bounds frame GROWTH32B; unchanged legacy receive/round frames are larger. Corrected to growth<=32B and new functions<=256B; no firmware or stack size change",
+  "candidate_stack_file": "candidate-debug_control.su",
+  "control_stack_file": "control-debug_control.su"
+}

@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "scope": "Same e10 plus only recovery-empty hint, aligned DRAM symbols, plain Runtime-only cache, new acquire getter has no helper/lock/call; Safety frames compared with exact e892d47 source",
+  "added_flags": [
+    "-DSBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=1"
+  ],
+  "removed_flags": [],
+  "symbols": {
+    "recovery_epoch_hint": "3fcb5644 00000004 b recovery_epoch_hint",
+    "recovery_done_epoch": "3fcb581c 00000004 b recovery_done_epoch"
+  },
+  "safety_frame_growth": {
+    "setting_limit_poll": 0,
+    "publish_state": 0,
+    "intervene": 0,
+    "settings_changed": 0,
+    "safety_supervisor_allow_change$part$0": 0,
+    "gate_permission": 0,
+    "safety_supervisor_init": 0,
+    "safety_supervisor_state": 0,
+    "safety_supervisor_allow_change": 0,
+    "safety_supervisor_lock_rows": 0,
+    "safety_supervisor_request_gates": 0,
+    "safety_supervisor_request_read": 0,
+    "safety_supervisor_vport": 0,
+    "safety_supervisor_note_row": 0,
+    "safety_supervisor_locked_rows": 0,
+    "safety_supervisor_history": 0,
+    "safety_supervisor_on_completion": 0,
+    "safety_supervisor_on_alert": 0,
+    "safety_supervisor_recover": 0,
+    "safety_supervisor_recovery_state": 0,
+    "safety_supervisor_set_user_limit": 0,
+    "setting_limit_begin": 0,
+    "safety_supervisor_round": 0,
+    "safety_supervisor_limit_state": 0,
+    "safety_supervisor_comm_round": 0,
+    "safety_supervisor_recheck_epoch": 0,
+    "safety_supervisor_startup_fault": 0,
+    "safety_supervisor_shutdown_begin": 0,
+    "safety_supervisor_shutdown_poll": 0
+  },
+  "new_frames": {
+    "safety_supervisor_recovery_epoch_hint": 32
+  },
+  "sdk_config_identical": true
+}

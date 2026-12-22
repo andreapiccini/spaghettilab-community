@@ -1,0 +1,12 @@
+{
+  "base_commit": "e892d47",
+  "files": {
+    "CMakeLists.txt": "d4a9d6a1e4e54844e2397f63ad12371b7ed738ffca056b9ed98ed5c0a500100a",
+    "middleware/safety_supervisor/safety_supervisor.c": "705f29b34877d5ad4a3c343e37c8f589dc03d90c89985c85389c8464b9f19b41",
+    "middleware/safety_supervisor/include/safety_supervisor.h": "863d8538cfc90bcee69c5329b45392dd2d70a88847b14d29e8cfbcff1ca71aa5",
+    "middleware/row_manager/row_manager.c": "632ee2f6ea55490d6bf9f0e5c0941c0f830c78483ace8d98cfe75231f6e83bd7",
+    "test/safety_supervisor/test_safety_supervisor.c": "d079a776c48caec0075f361548f9c9ff71457fd9a90ff530793915eb1e5918c8",
+    "test/row_manager/test_row_manager.c": "d4b12540451663aa9380f5c4069e0bf596d93bf51d6a82c1c58672b38475c47a"
+  },
+  "scope": "DefaultOFF feature source, exact candidate inputs also bound by candidate-build source hashes"
+}

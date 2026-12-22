@@ -1,0 +1,24 @@
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:206:test_last_remove_releases_stale_hits_before_new_watch_activation:FAIL: Expected 1 Was 0
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:217:test_timeout_cancels_owned_capture_and_releases_all_watch_ids:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:217:test_validation_capacity_unique_ids_and_reuse:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:217:test_numeric_and_raw_change_comparisons:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:218:test_pause_all_is_deferred_and_independent_of_global_pause:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:218:test_signal_31_starts_an_unsolicited_analog_capture_with_saved_parameters:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:219:test_capture_preserves_rising_trigger_pretrigger_and_separate_row:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:219:test_removal_cancels_only_its_own_capture_and_old_generation_cannot_cancel_new:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:220:test_overflow_is_reported_and_pause_survives_scheduler_pressure:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:220:test_old_program_and_disconnected_events_do_not_fire:PASS
+
+-----------------------
+10 Tests 1 Failures 0 Ignored
+FAIL

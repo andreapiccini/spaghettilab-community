@@ -1,0 +1,359 @@
+[
+  {
+    "source": "default-configure.log",
+    "sha256_original": "31b5d42b604080d4b8ea92118d37d01976c3bfeb7bc047982a1cc1a5dd27aa39",
+    "published": "default-configure.txt",
+    "sha256_published": "31b5d42b604080d4b8ea92118d37d01976c3bfeb7bc047982a1cc1a5dd27aa39",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-debug_control-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-debug_control-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-swap-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-swap-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-interpreter-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-interpreter-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-debug_control-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-debug_control-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-health_supervisor-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-health_supervisor-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "image.log",
+    "sha256_original": "e24d6b8eb5f29ce5773d215d9fef32bbb42b35f19905abb11b43a719569f9935",
+    "published": "image.txt",
+    "sha256_published": "e24d6b8eb5f29ce5773d215d9fef32bbb42b35f19905abb11b43a719569f9935",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "native-configure.log",
+    "sha256_original": "fb572e85c9bb75a80714ff3bf4e7005254aa67c00e74690e36e789c062fc436b",
+    "published": "native-configure.txt",
+    "sha256_published": "fb572e85c9bb75a80714ff3bf4e7005254aa67c00e74690e36e789c062fc436b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-scheduler-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-scheduler-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-commands-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-commands-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "configure.log",
+    "sha256_original": "f61b8858f6d907089215190a9667c0aca043206e4d2a06d765a2ddf041904d09",
+    "published": "configure.txt",
+    "sha256_published": "c6828e1cbdec5416f635f900e9a90ca83cc98a089a7371267ff952d7b12f8bc8",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "default-build.log",
+    "sha256_original": "715a1d54c91cf3730fb32e00c6ab83b2a61b07a76bda7e1d9d6da4d8c1075f19",
+    "published": "default-build.txt",
+    "sha256_published": "715a1d54c91cf3730fb32e00c6ab83b2a61b07a76bda7e1d9d6da4d8c1075f19",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-scheduler-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-scheduler-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "default-ctest.log",
+    "sha256_original": "3301d25e3f882d730773039a53185d2e7c86248389ad0acdeb4638f2e9e4c67b",
+    "published": "default-ctest.txt",
+    "sha256_published": "3301d25e3f882d730773039a53185d2e7c86248389ad0acdeb4638f2e9e4c67b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "check_sampler_iram.py.log",
+    "sha256_original": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "published": "check_sampler_iram.py.txt",
+    "sha256_published": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-mode_manager-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-mode_manager-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-row_manager-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-row_manager-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-io_access-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-io_access-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "build-final.log",
+    "sha256_original": "e75c9730a8d720abc6a756ce95367559a0067d44b24b0df543c5fbb791ff2070",
+    "published": "build-final.txt",
+    "sha256_published": "e75c9730a8d720abc6a756ce95367559a0067d44b24b0df543c5fbb791ff2070",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-remote-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-remote-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "host-configure.log",
+    "sha256_original": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "published": "host-configure.txt",
+    "sha256_published": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-device_registry-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-device_registry-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-row_manager-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-row_manager-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-runtime_services-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-runtime_services-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-contexts-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-contexts-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "check_alert_iram.py.log",
+    "sha256_original": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "published": "check_alert_iram.py.txt",
+    "sha256_published": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-contexts-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-contexts-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-remote-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-remote-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-watchpoints-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-watchpoints-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-hal_platform_services_esp32s3-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_platform_services_esp32s3-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-hal_deadline_esp32s3-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_deadline_esp32s3-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-hal_platform_services_esp32s3-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-hal_platform_services_esp32s3-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "compiler-audit.log",
+    "sha256_original": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "published": "compiler-audit.txt",
+    "sha256_published": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "native-ctest.log",
+    "sha256_original": "3c5e5b79cf484b605e98bf8736a677b290e0eab734294db7bef8ce393289ed3a",
+    "published": "native-ctest.txt",
+    "sha256_published": "3c5e5b79cf484b605e98bf8736a677b290e0eab734294db7bef8ce393289ed3a",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-swap-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-swap-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-health_supervisor-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-health_supervisor-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-watchpoints-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-watchpoints-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-interpreter-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-interpreter-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "host-ctest.log",
+    "sha256_original": "b1dea323f9b7254b54737b9ca631f226f77b21d3e27d1e5b9eba358b64950195",
+    "published": "host-ctest.txt",
+    "sha256_published": "b1dea323f9b7254b54737b9ca631f226f77b21d3e27d1e5b9eba358b64950195",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-svc_time-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-svc_time-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-mode_manager-stack.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-mode_manager-stack.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-io_access-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-io_access-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "candidate-device_registry-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-device_registry-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "host-build.log",
+    "sha256_original": "45ffd978b2522e7812afe9dd0a210dccb885e5c49f5583763b06b27784ec4f11",
+    "published": "host-build.txt",
+    "sha256_published": "45ffd978b2522e7812afe9dd0a210dccb885e5c49f5583763b06b27784ec4f11",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "control-commands-compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "control-commands-compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "baseline-configure.log",
+    "sha256_original": "6a093f4501a8857eb6dbd3a08a3967c36dd561382514d02f35151d76355af7b5",
+    "published": "baseline-configure.txt",
+    "sha256_published": "146870d72d4dd249835d08bd9a8c309675b15762a47f3cdfbcec7ceafbd75324",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "native-build.log",
+    "sha256_original": "7de4eb84703fc844cd8cacd5247b5df24be8ed0408de8c10d9403fb10414c3ee",
+    "published": "native-build.txt",
+    "sha256_published": "7de4eb84703fc844cd8cacd5247b5df24be8ed0408de8c10d9403fb10414c3ee",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "alarm-callback-disassembly.txt",
+    "sha256_original": "30c96dfcafbc80987634eb237cdadf4af727ab69369777e398649e88fef0bc76",
+    "published": "alarm-callback-disassembly.txt",
+    "sha256_published": "30c96dfcafbc80987634eb237cdadf4af727ab69369777e398649e88fef0bc76",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "negative-remote_commands/compile.log",
+    "sha256_original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "negative-remote_commands/compile.txt",
+    "sha256_published": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "negative-remote_commands/result.log",
+    "sha256_original": "30c412ba3cececb45d09f32db296ae2b5d534db7e898f9041f6dceed8335602e",
+    "published": "negative-remote_commands/result.txt",
+    "sha256_published": "34e5163c93d6c2f2a677eceb83d5f6227cfecc18d9c7adcdecee3af66a0bcc54",
+    "normalization": "trailing whitespace and blank EOF removed"
+  },
+  {
+    "source": "negative-remote_commands/link.log",
+    "sha256_original": "537849204cd6c7fb782e1bbf15ccb45e470d95ef22be58d90b89ad912941833d",
+    "published": "negative-remote_commands/link.txt",
+    "sha256_published": "537849204cd6c7fb782e1bbf15ccb45e470d95ef22be58d90b89ad912941833d",
+    "normalization": "trailing whitespace and blank EOF removed"
+  }
+]
