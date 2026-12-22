@@ -35,6 +35,9 @@ static void (*debug_pause_handler)(uint16_t,uint32_t);
 static uint32_t program_epoch;
 static uint8_t (*run_guard)(void);
 static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
+#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+static uint8_t deadline_allowed(void);
+#endif
 
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 /* Only Runtime owns these ledgers; no duplicate program/PC/stack state. */
@@ -370,7 +373,8 @@ ErrorCode scheduler_round(void)
     if(deadline_failed)return HAL_IO;
     ErrorCode deadline_result=scheduler_deadline_refresh();
     if(deadline_result!=ERR_OK)return deadline_result;
-#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2 && \
+    (!defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) || !SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
     deadline_result=scheduler_executor_checkpoint();
     if(deadline_result!=ERR_OK)return deadline_result;
 #endif
@@ -381,6 +385,14 @@ ErrorCode scheduler_round(void)
 #endif
         !configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
         wake_waits();
+#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+        /* Dispatch the expirations we just discovered through the bounded
+         * urgent path, before the ordinary D10 loop. Same checkpoint, moved. */
+        uint32_t dispatch_epoch=program_epoch;
+        deadline_result=scheduler_executor_checkpoint();
+        if(deadline_result!=ERR_OK)return deadline_result;
+        if(dispatch_epoch!=program_epoch||!deadline_allowed())return ERR_OK;
+#endif
         uint8_t count;
         (void)interpreter_count(&count);
         uint8_t first = count ? cursor % count : 0;
@@ -544,13 +556,48 @@ ErrorCode scheduler_executor_checkpoint(void)
     if(!deadline_allowed()){hal_deadline_cancel();urgent_mask=0;return deadline_failed?HAL_IO:ERR_OK;}
     hal_deadline_ack();wake_waits();
     uint8_t count;interpreter_count(&count);
+#if defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
+    uint32_t remainder=0;uint8_t first_left=count;
+    /* At most count first steps plus count continuations: <=count*16
+     * instructions. A NEW wait may reuse a PT, never an old ready turn. */
+    for(unsigned n=0;n<2u*count;++n) {
+        drain_commands();
+        if(!deadline_allowed()||epoch!=program_epoch)break;
+        uint8_t chosen=UINT8_MAX,fresh=0;
+        for(unsigned pass=0;pass<2&&chosen==UINT8_MAX;++pass) {
+            uint32_t eligible=pass?remainder:first_left?urgent_mask:0;
+            for(uint8_t i=0;i<count;++i) {
+                uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+                if(!(eligible&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u)||(pass&&!logical_open[pt]))continue;
+                if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
+            }
+            if(chosen!=UINT8_MAX)fresh=!pass;
+        }
+        if(chosen==UINT8_MAX)break;
+        uint32_t bit=UINT32_C(1)<<chosen;served|=bit;remainder&=~bit;
+        if(fresh){urgent_mask&=~bit;--first_left;}
+        urgent_cursor=(uint8_t)((chosen+1u)%count);
+        TurnResult result;ErrorCode err=r2_run(chosen,&result,fresh?1:SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u,0);ran=1;
+        if(err!=ERR_OK)return err;
+        if(epoch!=program_epoch)break;
+        if(fresh&&result==TURN_READY&&logical_open[chosen])remainder|=bit;
+        wake_waits();
+    }
+#else
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+    uint32_t remainder=0;
+#endif
     for(unsigned n=0;n<count;++n) {
         drain_commands();
         if(!deadline_allowed()||epoch!=program_epoch)break;
         uint8_t chosen=UINT8_MAX;
         for(uint8_t i=0;i<count;++i) {
             uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
-            if((served&(UINT32_C(1)<<pt))||!(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
+            if(
+#if !defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) || !SBB_EXPERIMENT_R2_DEADLINE_REENTRY
+               (served&(UINT32_C(1)<<pt))||
+#endif
+               !(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
             if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
         }
         if(chosen==UINT8_MAX)break;
@@ -559,11 +606,43 @@ ErrorCode scheduler_executor_checkpoint(void)
         urgent_mask&=~(UINT32_C(1)<<chosen);
 #endif
         urgent_cursor=(uint8_t)((chosen+1u)%count);
-        TurnResult result;ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
+        TurnResult result;
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+        ErrorCode err=r2_run(chosen,&result,1,0);ran=1;
+#else
+        ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
+#endif
+        if(err!=ERR_OK)return err;
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+        if(result==TURN_READY&&logical_open[chosen])remainder|=UINT32_C(1)<<chosen;
+#endif
+        if(epoch!=program_epoch)break;
+        /* Reentry admits a NEW expired wait, not an unfinished ready turn.
+         * The count-bounded loop and total instruction budget stay unchanged. */
+        wake_waits();
+    }
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+    /* Finish the SAME bounded fragment only after every due peer's first step.
+     * No additional logical credit, no retained VM state outside Runtime. */
+    for(unsigned n=0;n<count&&remainder;++n) {
+        drain_commands();
+        if(!deadline_allowed()||epoch!=program_epoch)break;
+        uint8_t chosen=UINT8_MAX;
+        for(uint8_t i=0;i<count;++i) {
+            uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
+            if(!(remainder&(UINT32_C(1)<<pt))||!logical_open[pt]||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
+            if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
+        }
+        if(chosen==UINT8_MAX)break;
+        remainder&=~(UINT32_C(1)<<chosen);
+        urgent_cursor=(uint8_t)((chosen+1u)%count);
+        TurnResult result;ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u,0);ran=1;
         if(err!=ERR_OK)return err;
         if(epoch!=program_epoch)break;
-        wake_waits(); /* Newly due peers join this batch; same PT only once. */
+        wake_waits();
     }
+#endif
+#endif
     drain_commands();
     /* One ordinary fragment between groups. Prefer work not in this group;
      * fallback keeps progress when all live contexts are deadline-driven. */

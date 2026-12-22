@@ -514,6 +514,8 @@ static void test_subscriber_and_subscription_limits_preserve_existing_pairs(void
     TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x3000,ids[0],NULL));
     publish_int(0x3000,42);uint8_t changed=0;
     TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(ids[0],0x3000,&changed));TEST_ASSERT_EQUAL(1,changed);
+    publish_int(0x3005,77);changed=0;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(ids[15],0x3005,&changed));TEST_ASSERT_EQUAL(1,changed);
 }
 static void test_invalid_filter_does_not_replace_an_existing_subscription(void)
 {
@@ -527,9 +529,47 @@ static void test_invalid_filter_does_not_replace_an_existing_subscription(void)
     publish_real(0x012c,OWNER_A,20.3f,ERR_OK);TEST_ASSERT_EQUAL(1,woken[x]);
     publish_real(0x012c,OWNER_A,20.6f,ERR_OK);TEST_ASSERT_EQUAL(2,woken[x]);
 }
+static uint8_t index_order[8],index_order_count;
+static void index_action_a(uint8_t topic,const Event *event)
+{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=1;}
+static void index_action_b(uint8_t topic,const Event *event)
+{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=2;}
+static void index_action_c(uint8_t topic,const Event *event)
+{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=3;}
+static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement(void)
+{
+    uint8_t a,b,c,local;
+    declare_300();
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x012d,TOPIC_KIND_VALUE,TOPIC_FORMAT_REAL,UNIT_DEGC,OWNER_A,0,0,&local));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(10,SUBSCRIBER_SYSTEM_ACTION,index_action_a,&a));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(11,SUBSCRIBER_SYSTEM_ACTION,index_action_b,&b));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(12,SUBSCRIBER_SYSTEM_ACTION,index_action_c,&c));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,a,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012d,b,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,c,NULL));
+    index_order_count=0;publish_real(0x012c,OWNER_A,1,ERR_OK);
+    const uint8_t ac[]={1,3};TEST_ASSERT_EQUAL(2,index_order_count);TEST_ASSERT_EQUAL_MEMORY(ac,index_order,2);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_unsubscribe(0x012d,b));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,b,NULL)); /* Reuse slot1, not append after slot2. */
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,c,NULL)); /* Filter update, no duplicate. */
+    index_order_count=0;publish_real(0x012c,OWNER_A,2,ERR_OK);
+    const uint8_t abc[]={1,2,3};TEST_ASSERT_EQUAL(3,index_order_count);TEST_ASSERT_EQUAL_MEMORY(abc,index_order,3);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_unsubscribe(0x012c,a));
+    index_order_count=0;publish_real(0x012c,OWNER_A,3,ERR_OK);
+    const uint8_t bc[]={2,3};TEST_ASSERT_EQUAL(2,index_order_count);TEST_ASSERT_EQUAL_MEMORY(bc,index_order,2);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(TOPIC_VPORT_VOLTAGE,c,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_remove_user_topics());
+    declare_300();TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,a,NULL));
+    index_order_count=0;publish_real(0x012c,OWNER_A,4,ERR_OK);
+    TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(1,index_order[0]);
+    index_order_count=0;publish_real(TOPIC_VPORT_VOLTAGE,LOG_SOURCE_POWER,5,ERR_OK);
+    TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(3,index_order[0]);
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
+    /* Also runs with the index OFF: expected behavior comes from the original implementation. */
+    UNITY_BEGIN();RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
+    RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
     RUN_TEST(test_system_topics_declared);
     RUN_TEST(test_owner_publishes);
     RUN_TEST(test_not_owner_refused);

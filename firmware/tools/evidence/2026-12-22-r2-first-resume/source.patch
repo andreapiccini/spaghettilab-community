@@ -1,0 +1,519 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -64,0 +65,8 @@
++option(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND "Keep R2 service heartbeat schedulable during SDK finalization" OFF)
++if(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
++    message(FATAL_ERROR "Background finalization requires RuntimeR2")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=1)
++endif()
++
+@@ -80,0 +89,10 @@
++# DEC-R2-DEADLINE-FIRST-STEP-20261222: approved 1+15 dispatch experiment.
++option(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP "Resume all due contexts before completing urgent fragments" OFF)
++if(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
++      OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
++    message(FATAL_ERROR "First-step dispatch requires R2/Q16 without continuation or safepoints")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=1)
++endif()
++
+@@ -81,0 +100,36 @@
++option(SBB_EXPERIMENT_R2_DEADLINE_REENTRY "Admit a newly expired wait of an already served context" OFF)
++if(SBB_EXPERIMENT_R2_DEADLINE_REENTRY)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
++      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
++      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
++    message(FATAL_ERROR "Deadline reentry requires R2/Q16 without other dispatch experiments")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_REENTRY=1)
++endif()
++
++option(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH "Dispatch fresh expirations before the ordinary VM loop" OFF)
++if(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
++      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
++      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
++    message(FATAL_ERROR "Post-wake dispatch requires R2/Q16 without other dispatch experiments")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=1)
++endif()
++
++option(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH "Prioritize new deadline resumes between bounded continuations" OFF)
++if(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
++      OR NOT SBB_EXPERIMENT_R2_DEADLINE_REENTRY OR NOT SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
++      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
++      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
++    message(FATAL_ERROR "First-resume dispatch requires R2/Q16/reentry/post-wake without older dispatch variants")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=1)
++endif()
++
++option(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX "Visit only subscriptions of the published topic" OFF)
++if(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX)
++  add_compile_definitions(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1)
++endif()
++
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -37,0 +38,3 @@
++#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
++static uint8_t deadline_allowed(void);
++#endif
+@@ -373 +376,2 @@
+-#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
++#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2 && \
++    (!defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) || !SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
+@@ -383,0 +388,8 @@
++#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
++        /* Dispatch the expirations we just discovered through the bounded
++         * urgent path, before the ordinary D10 loop. Same checkpoint, moved. */
++        uint32_t dispatch_epoch=program_epoch;
++        deadline_result=scheduler_executor_checkpoint();
++        if(deadline_result!=ERR_OK)return deadline_result;
++        if(dispatch_epoch!=program_epoch||!deadline_allowed())return ERR_OK;
++#endif
+@@ -546,0 +559,31 @@
++#if defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
++    uint32_t remainder=0;uint8_t first_left=count;
++    /* At most count first steps plus count continuations: <=count*16
++     * instructions. A NEW wait may reuse a PT, never an old ready turn. */
++    for(unsigned n=0;n<2u*count;++n) {
++        drain_commands();
++        if(!deadline_allowed()||epoch!=program_epoch)break;
++        uint8_t chosen=UINT8_MAX,fresh=0;
++        for(unsigned pass=0;pass<2&&chosen==UINT8_MAX;++pass) {
++            uint32_t eligible=pass?remainder:first_left?urgent_mask:0;
++            for(uint8_t i=0;i<count;++i) {
++                uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
++                if(!(eligible&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u)||(pass&&!logical_open[pt]))continue;
++                if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
++            }
++            if(chosen!=UINT8_MAX)fresh=!pass;
++        }
++        if(chosen==UINT8_MAX)break;
++        uint32_t bit=UINT32_C(1)<<chosen;served|=bit;remainder&=~bit;
++        if(fresh){urgent_mask&=~bit;--first_left;}
++        urgent_cursor=(uint8_t)((chosen+1u)%count);
++        TurnResult result;ErrorCode err=r2_run(chosen,&result,fresh?1:SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u,0);ran=1;
++        if(err!=ERR_OK)return err;
++        if(epoch!=program_epoch)break;
++        if(fresh&&result==TURN_READY&&logical_open[chosen])remainder|=bit;
++        wake_waits();
++    }
++#else
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
++    uint32_t remainder=0;
++#endif
+@@ -553 +596,5 @@
+-            if((served&(UINT32_C(1)<<pt))||!(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
++            if(
++#if !defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) || !SBB_EXPERIMENT_R2_DEADLINE_REENTRY
++               (served&(UINT32_C(1)<<pt))||
++#endif
++               !(urgent_mask&(UINT32_C(1)<<pt))||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
+@@ -562 +609,31 @@
+-        TurnResult result;ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
++        TurnResult result;
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
++        ErrorCode err=r2_run(chosen,&result,1,0);ran=1;
++#else
++        ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS,0);ran=1;
++#endif
++        if(err!=ERR_OK)return err;
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
++        if(result==TURN_READY&&logical_open[chosen])remainder|=UINT32_C(1)<<chosen;
++#endif
++        if(epoch!=program_epoch)break;
++        /* Reentry admits a NEW expired wait, not an unfinished ready turn.
++         * The count-bounded loop and total instruction budget stay unchanged. */
++        wake_waits();
++    }
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
++    /* Finish the SAME bounded fragment only after every due peer's first step.
++     * No additional logical credit, no retained VM state outside Runtime. */
++    for(unsigned n=0;n<count&&remainder;++n) {
++        drain_commands();
++        if(!deadline_allowed()||epoch!=program_epoch)break;
++        uint8_t chosen=UINT8_MAX;
++        for(uint8_t i=0;i<count;++i) {
++            uint8_t pt=(uint8_t)((urgent_cursor+i)%count);ProtothreadContext *ctx;interpreter_context(pt,&ctx);
++            if(!(remainder&(UINT32_C(1)<<pt))||!logical_open[pt]||ctx->state!=PT_READY||(ctx->debug_flags&1u))continue;
++            if(chosen==UINT8_MAX||(int64_t)(urgent_time[pt]-urgent_time[chosen])<0)chosen=pt;
++        }
++        if(chosen==UINT8_MAX)break;
++        remainder&=~(UINT32_C(1)<<chosen);
++        urgent_cursor=(uint8_t)((chosen+1u)%count);
++        TurnResult result;ErrorCode err=r2_run(chosen,&result,SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u,0);ran=1;
+@@ -565,2 +642,4 @@
+-        wake_waits(); /* Newly due peers join this batch; same PT only once. */
+-    }
++        wake_waits();
++    }
++#endif
++#endif
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -89,0 +90,27 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++/* Lock-owned derived index. Ascending physical slot order preserves callback
++ * order even when registration reuses a hole. The large tables stay in PSRAM. */
++#define SUBSCRIPTION_NONE UINT16_MAX
++static uint16_t subscription_head[INTERNAL_BUS_TOPICS];
++static uint16_t subscription_next[INTERNAL_BUS_SUBSCRIPTIONS];
++_Static_assert(INTERNAL_BUS_SUBSCRIPTIONS<UINT16_MAX,"subscription sentinel");
++_Static_assert(sizeof subscription_head+sizeof subscription_next==1024,"subscription index budget");
++static void subscription_index_rebuild(void)
++{
++    memset(subscription_head,0xff,sizeof subscription_head);
++    memset(subscription_next,0xff,sizeof subscription_next);
++    for(unsigned n=INTERNAL_BUS_SUBSCRIPTIONS;n>0;--n) {
++        unsigned i=n-1;const Subscription *s=&subscriptions[i];
++        if(!s->used)continue;
++        subscription_next[i]=subscription_head[s->topic];
++        subscription_head[s->topic]=(uint16_t)i;
++    }
++}
++static void subscription_index_insert(uint16_t index,uint8_t topic)
++{
++    uint16_t *link=&subscription_head[topic];
++    while(*link!=SUBSCRIPTION_NONE&&*link<index)link=&subscription_next[*link];
++    subscription_next[index]=*link;*link=index;
++}
++#endif
++
+@@ -179,0 +207,3 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++    subscription_index_rebuild();
++#endif
+@@ -326,0 +357,3 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++        for(unsigned i=subscription_head[local];i!=SUBSCRIPTION_NONE;i=subscription_next[i]) {
++#else
+@@ -327,0 +361 @@
++#endif
+@@ -508,0 +543,3 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++                subscription_index_insert((uint16_t)(target-subscriptions),local);
++#endif
+@@ -585,0 +623,3 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++                subscription_index_rebuild();
++#endif
+@@ -834,0 +875,3 @@
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++    subscription_index_rebuild();
++#endif
+--- a/firmware/platform/esp32s3/hal_boot_finalize_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_boot_finalize_esp32s3.c
+@@ -24 +24,8 @@
+-    return xTaskCreatePinnedToCore(finalize_task,"hal_fw",4096,NULL,3,
++#if defined(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND) && SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND
++    /* A CPU-bound SDK verification must not starve the priority2 R2 heartbeat.
++     * The SDK job, protections, stack, core and 30s owner deadline stay intact. */
++    const unsigned priority=1;
++#else
++    const unsigned priority=3;
++#endif
++    return xTaskCreatePinnedToCore(finalize_task,"hal_fw",4096,NULL,priority,
+--- a/firmware/test/entry_health/test_entry_health.c
++++ b/firmware/test/entry_health/test_entry_health.c
+@@ -27,2 +27,6 @@
+-        const ContextId ids[]={CONTEXT_SAFETY,CONTEXT_RUNTIME,CONTEXT_COMM,CONTEXT_CAN,CONTEXT_SYSTEM};
+-        for(unsigned i=0;i<5;++i)if(ids[i]!=missing)sim_step(ids[i]);
++        const ContextId ids[]={CONTEXT_SAFETY,CONTEXT_RUNTIME,CONTEXT_COMM,CONTEXT_CAN,CONTEXT_SYSTEM
++#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
++            ,CONTEXT_SERVICE /* Exercise the real R2 worker, not a fake heartbeat. */
++#endif
++        };
++        for(unsigned i=0;i<sizeof ids/sizeof ids[0];++i)if(ids[i]!=missing)sim_step(ids[i]);
+--- a/firmware/test/internal_bus/test_internal_bus.c
++++ b/firmware/test/internal_bus/test_internal_bus.c
+@@ -516,0 +517,2 @@
++    publish_int(0x3005,77);changed=0;
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(ids[15],0x3005,&changed));TEST_ASSERT_EQUAL(1,changed);
+@@ -529,0 +532,36 @@
++static uint8_t index_order[8],index_order_count;
++static void index_action_a(uint8_t topic,const Event *event)
++{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=1;}
++static void index_action_b(uint8_t topic,const Event *event)
++{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=2;}
++static void index_action_c(uint8_t topic,const Event *event)
++{(void)topic;(void)event;TEST_ASSERT_LESS_THAN(sizeof index_order,index_order_count);index_order[index_order_count++]=3;}
++static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement(void)
++{
++    uint8_t a,b,c,local;
++    declare_300();
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x012d,TOPIC_KIND_VALUE,TOPIC_FORMAT_REAL,UNIT_DEGC,OWNER_A,0,0,&local));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(10,SUBSCRIBER_SYSTEM_ACTION,index_action_a,&a));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(11,SUBSCRIBER_SYSTEM_ACTION,index_action_b,&b));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(12,SUBSCRIBER_SYSTEM_ACTION,index_action_c,&c));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,a,NULL));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012d,b,NULL));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,c,NULL));
++    index_order_count=0;publish_real(0x012c,OWNER_A,1,ERR_OK);
++    const uint8_t ac[]={1,3};TEST_ASSERT_EQUAL(2,index_order_count);TEST_ASSERT_EQUAL_MEMORY(ac,index_order,2);
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_unsubscribe(0x012d,b));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,b,NULL)); /* Reuse slot1, not append after slot2. */
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,c,NULL)); /* Filter update, no duplicate. */
++    index_order_count=0;publish_real(0x012c,OWNER_A,2,ERR_OK);
++    const uint8_t abc[]={1,2,3};TEST_ASSERT_EQUAL(3,index_order_count);TEST_ASSERT_EQUAL_MEMORY(abc,index_order,3);
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_unsubscribe(0x012c,a));
++    index_order_count=0;publish_real(0x012c,OWNER_A,3,ERR_OK);
++    const uint8_t bc[]={2,3};TEST_ASSERT_EQUAL(2,index_order_count);TEST_ASSERT_EQUAL_MEMORY(bc,index_order,2);
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(TOPIC_VPORT_VOLTAGE,c,NULL));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_remove_user_topics());
++    declare_300();TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,a,NULL));
++    index_order_count=0;publish_real(0x012c,OWNER_A,4,ERR_OK);
++    TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(1,index_order[0]);
++    index_order_count=0;publish_real(TOPIC_VPORT_VOLTAGE,LOG_SOURCE_POWER,5,ERR_OK);
++    TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(3,index_order[0]);
++}
+@@ -532 +570,3 @@
+-    UNITY_BEGIN();RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
++    /* Also runs with the index OFF: expected behavior comes from the original implementation. */
++    UNITY_BEGIN();RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
++    RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
+--- a/firmware/test/scheduler/test.cmake
++++ b/firmware/test/scheduler/test.cmake
+@@ -12,0 +13,6 @@
++
++sbb_test_program(scheduler test/programs/deadline_first_step.sbs)
++
++sbb_test_program(scheduler test/programs/deadline_reentry.sbs)
++
++sbb_test_program(scheduler test/programs/deadline_post_wake.sbs)
+--- a/firmware/test/scheduler/test_scheduler.c
++++ b/firmware/test/scheduler/test_scheduler.c
+@@ -18,0 +19,3 @@
++#include "deadline_first_step_sbp.h"
++#include "deadline_reentry_sbp.h"
++#include "deadline_post_wake_sbp.h"
+@@ -470,0 +474,118 @@
++#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
++static unsigned post_wake_guards,post_wake_publications;
++static uint8_t post_wake_cross_deadline(void)
++{
++    if(++post_wake_guards==2){hal_deadline_cancel();sim_advance_us(100);}
++    return 1;
++}
++static void post_wake_publication(uint8_t topic,const Event *event)
++{
++    (void)topic;(void)event;
++    TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
++    ++post_wake_publications;
++}
++static void test_newly_discovered_expiry_uses_q16_before_ordinary_callback(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_post_wake_sbp,sizeof deadline_post_wake_sbp));
++    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));}
++    uint8_t local,sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x0200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(1),100,0,&local));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,post_wake_publication,&sub));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
++    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
++    post_wake_guards=post_wake_publications=0;scheduler_set_run_guard(post_wake_cross_deadline);
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
++    TEST_ASSERT_EQUAL(1,post_wake_publications);TEST_ASSERT_GREATER_THAN(0,context(2)->instr_count);
++}
++#endif
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) && SBB_EXPERIMENT_R2_DEADLINE_REENTRY
++static void reentry_delay(uint8_t topic,const Event *event)
++{(void)topic;(void)event;sim_advance_us(60);}
++static void test_new_wait_of_served_context_is_admitted_without_extra_turns(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_reentry_sbp,sizeof deadline_reentry_sbp));
++    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(TURN_WAITING,result);}
++    uint8_t local,sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x0200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(1),100,0,&local));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,reentry_delay,&sub));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
++    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());sim_advance_us(150);
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
++    /* Three urgent slots: timed, publisher, timed's NEW expired wait. */
++    TEST_ASSERT_EQUAL(2,context(0)->locals[0]);TEST_ASSERT_EQUAL(PT_WAITING,context(0)->state);
++    TEST_ASSERT_EQUAL(230,context(0)->wake_us);TEST_ASSERT_EQUAL(PT_DONE,context(1)->state);
++    TEST_ASSERT_EQUAL(16,context(2)->instr_count); /* Original ordinary slot. */
++    RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
++    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
++}
++#endif
++#if (defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) || \
++    (defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
++static uint32_t first_step_pc[2];
++static unsigned first_step_publications;
++static unsigned first_step_action;
++static void first_step_publication(uint8_t topic,const Event *event)
++{
++    (void)topic;(void)event;
++    /* On the old policy PT0 published while PT1 was still at its wake PC. */
++    TEST_ASSERT_GREATER_THAN(first_step_pc[0],context(0)->pc);
++    TEST_ASSERT_GREATER_THAN(first_step_pc[1],context(1)->pc);
++    ++first_step_publications;
++    if(first_step_action==1)
++        TEST_ASSERT_EQUAL(ERR_OK,scheduler_command(CMD_STOP,77,reply));
++}
++static void first_step_fixture(void)
++{
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_first_step_sbp,sizeof deadline_first_step_sbp));
++    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(TURN_WAITING,result);first_step_pc[pt]=context(pt)->pc;}
++    first_step_publications=first_step_action=0;
++    uint8_t local;
++    for(uint8_t pt=0;pt<2;++pt)
++        TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare((uint16_t)(0x0200+pt),TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(pt),100,0,&local));
++    uint8_t sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,first_step_publication,&sub));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0201,sub,NULL));
++    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());sim_advance_us(100);
++}
++static void test_first_step_precedes_peer_publication_and_keeps_ordinary_progress(void)
++{
++    first_step_fixture();TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
++    TEST_ASSERT_EQUAL(2,first_step_publications);
++    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(16,context(pt)->instr_count);
++    for(unsigned n=0;n<80;++n)TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
++    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_LESS_OR_EQUAL(1000,context(pt)->instr_count);
++}
++static void test_first_step_stop_prevents_second_peer_remainder(void)
++{
++    first_step_fixture();first_step_action=1;TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
++    TEST_ASSERT_EQUAL(1,first_step_publications);TEST_ASSERT_EQUAL(ERR_OK,reply_status);
++    TEST_ASSERT_EQUAL(1,context(1)->instr_count);TEST_ASSERT_EQUAL(0,context(2)->instr_count);
++    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
++}
++static uint8_t first_step_gate(void)
++{
++    if(context(0)->pc>first_step_pc[0]&&context(1)->pc>first_step_pc[1]) {
++        if(first_step_action==2)TEST_ASSERT_EQUAL(ERR_OK,scheduler_pause_all());
++        if(first_step_action==3)scheduler_program_changed();
++        return 0;
++    }
++    return 1;
++}
++static void test_first_step_pause_between_passes_never_rewinds_or_publishes(void)
++{
++    first_step_fixture();first_step_action=2;scheduler_set_run_guard(first_step_gate);
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(0,first_step_publications);
++    for(uint8_t pt=0;pt<2;++pt){TEST_ASSERT_EQUAL(1,context(pt)->instr_count);TEST_ASSERT_EQUAL(first_step_pc[pt]+1,context(pt)->pc);}
++    TEST_ASSERT_TRUE(scheduler_globally_paused());scheduler_set_run_guard(NULL);
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_command(CMD_RESUME_ALL,77,reply));TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
++    TEST_ASSERT_EQUAL(2,first_step_publications);
++}
++static void test_first_step_epoch_change_discards_local_remainders(void)
++{
++    first_step_fixture();first_step_action=3;scheduler_set_run_guard(first_step_gate);
++    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(0,first_step_publications);
++    TEST_ASSERT_EQUAL(0,context(2)->instr_count);TEST_ASSERT_FALSE(scheduler_execution_enabled());
++}
++#endif
+@@ -507,0 +629,13 @@
++#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
++    RUN_TEST(test_newly_discovered_expiry_uses_q16_before_ordinary_callback);
++#endif
++#if defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) && SBB_EXPERIMENT_R2_DEADLINE_REENTRY
++    RUN_TEST(test_new_wait_of_served_context_is_admitted_without_extra_turns);
++#endif
++#if (defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) || \
++    (defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
++    RUN_TEST(test_first_step_precedes_peer_publication_and_keeps_ordinary_progress);
++    RUN_TEST(test_first_step_stop_prevents_second_peer_remainder);
++    RUN_TEST(test_first_step_pause_between_passes_never_rewinds_or_publishes);
++    RUN_TEST(test_first_step_epoch_change_discards_local_remainders);
++#endif
+--- /dev/null
++++ b/firmware/test/programs/deadline_first_step.sbs
+@@ -0,0 +1,24 @@
++; First-step dispatch ordering regression; no host timing claim.
++.topic first 0x0200 value int none p0 100
++.topic second 0x0201 value int none p1 100
++.chapter p0 protothread autostart
++    PUSH_I8 100
++    SYSCALL wait_us
++    NOP
++    PUSH_I32 first
++    PUSH_I8 1
++    SYSCALL publish
++forever0:
++    JMP forever0
++.chapter p1 protothread autostart
++    PUSH_I8 100
++    SYSCALL wait_us
++    NOP
++    PUSH_I32 second
++    PUSH_I8 1
++    SYSCALL publish
++forever1:
++    JMP forever1
++.chapter ordinary protothread autostart
++forever2:
++    JMP forever2
+--- /dev/null
++++ b/firmware/test/programs/deadline_reentry.sbs
+@@ -0,0 +1,22 @@
++.topic delayed 0x0200 value int none publisher 100
++.chapter timed protothread autostart
++    PUSH_I8 100
++    SYSCALL wait_us
++again:
++    LOAD_L 0
++    PUSH_I8 1
++    ADD_I
++    STORE_L 0
++    PUSH_I8 20
++    SYSCALL wait_us
++    JMP again
++.chapter publisher protothread autostart
++    PUSH_I32 150
++    SYSCALL wait_us
++    PUSH_I32 delayed
++    PUSH_I8 1
++    SYSCALL publish
++    HALT
++.chapter compute protothread autostart
++busy:
++    JMP busy
+--- /dev/null
++++ b/firmware/test/programs/deadline_post_wake.sbs
+@@ -0,0 +1,37 @@
++.topic delayed 0x0200 value int none publisher 100
++.chapter timed protothread autostart
++    PUSH_I8 100
++    SYSCALL wait_us
++    PUSH_I8 1
++    STORE_L 0
++    HALT
++.chapter publisher protothread autostart
++    PUSH_I8 90
++    SYSCALL wait_us
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    NOP
++    PUSH_I32 delayed
++    PUSH_I8 1
++    SYSCALL publish
++    HALT
++.chapter compute protothread autostart
++busy:
++    JMP busy

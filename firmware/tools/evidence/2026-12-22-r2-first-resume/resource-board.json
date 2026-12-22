@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "scope": "Idle-only public identity,registered task metadata and conservative untouched-prefix lower bounds; no raw stack bytes or firmware calls",
+  "elf_sha256": "98dbe4eee61249c15b24d4051d4e96255a9c33f1991b720462a7c8da5f2186bd",
+  "running_app_elf_sha256": "98dbe4eee61249c15b24d4051d4e96255a9c33f1991b720462a7c8da5f2186bd",
+  "stacks": {
+    "safety": {
+      "stack_bytes": 8189,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "runtime": {
+      "stack_bytes": 16377,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "comm": {
+      "stack_bytes": 8185,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "can": {
+      "stack_bytes": 8181,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "system": {
+      "stack_bytes": 8189,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "services": {
+      "stack_bytes": 4085,
+      "free_watermark_lower_bound_bytes": 2048,
+      "scan_cap_bytes": 2048
+    }
+  },
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 13759,
+  "sbb_runtime_service_internal_largest": 7680,
+  "sbb_deadline_heap_bytes": 248,
+  "halted_seconds": 0.08411737508140504,
+  "cores_resumed": true,
+  "counter_note": "Internal free/largest are recorded at worker creation, not current live free heap; stack results are conservative prefix lower bounds, not exact watermarks"
+}

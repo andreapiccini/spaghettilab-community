@@ -1,0 +1,24 @@
+; First-step dispatch ordering regression; no host timing claim.
+.topic first 0x0200 value int none p0 100
+.topic second 0x0201 value int none p1 100
+.chapter p0 protothread autostart
+    PUSH_I8 100
+    SYSCALL wait_us
+    NOP
+    PUSH_I32 first
+    PUSH_I8 1
+    SYSCALL publish
+forever0:
+    JMP forever0
+.chapter p1 protothread autostart
+    PUSH_I8 100
+    SYSCALL wait_us
+    NOP
+    PUSH_I32 second
+    PUSH_I8 1
+    SYSCALL publish
+forever1:
+    JMP forever1
+.chapter ordinary protothread autostart
+forever2:
+    JMP forever2

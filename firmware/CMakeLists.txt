@@ -62,6 +62,14 @@ if(SBB_EXPERIMENT_RUNTIME_R2)
 endif()
 
 # DEC-R2-DEADLINE-CONTINUATION-20261221: approved, experimental/default OFF.
+option(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND "Keep R2 service heartbeat schedulable during SDK finalization" OFF)
+if(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
+    message(FATAL_ERROR "Background finalization requires RuntimeR2")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=1)
+endif()
+
 option(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS "Observe deadlines at ordinary VM instruction boundaries" OFF)
 if(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
   if(NOT SBB_EXPERIMENT_RUNTIME_R2)
@@ -78,7 +86,61 @@ if(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION)
   add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=1)
 endif()
 
+# DEC-R2-DEADLINE-FIRST-STEP-20261222: approved 1+15 dispatch experiment.
+option(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP "Resume all due contexts before completing urgent fragments" OFF)
+if(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+      OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "First-step dispatch requires R2/Q16 without continuation or safepoints")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=1)
+endif()
+
 # DEC-CPU-DIAGNOSTIC-20261218: temporary observer, never enabled implicitly.
+option(SBB_EXPERIMENT_R2_DEADLINE_REENTRY "Admit a newly expired wait of an already served context" OFF)
+if(SBB_EXPERIMENT_R2_DEADLINE_REENTRY)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "Deadline reentry requires R2/Q16 without other dispatch experiments")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_DEADLINE_REENTRY=1)
+endif()
+
+option(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH "Dispatch fresh expirations before the ordinary VM loop" OFF)
+if(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "Post-wake dispatch requires R2/Q16 without other dispatch experiments")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=1)
+endif()
+
+option(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH "Prioritize new deadline resumes between bounded continuations" OFF)
+if(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_FRAGMENT_INSTRUCTIONS STREQUAL "16"
+      OR NOT SBB_EXPERIMENT_R2_DEADLINE_REENTRY OR NOT SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+      OR SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP OR SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "First-resume dispatch requires R2/Q16/reentry/post-wake without older dispatch variants")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=1)
+endif()
+
+option(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET "Use a preceding time sample for the hardware alarm target" OFF)
+if(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET)
+  if(NOT SBB_EXPERIMENT_DEADLINE_TIMER)
+    message(FATAL_ERROR "Deadline clock bracket requires the deadline timer")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=1)
+endif()
+
+option(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX "Visit only subscriptions of the published topic" OFF)
+if(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX)
+  add_compile_definitions(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1)
+endif()
+
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)
 if(SBB_DIAG_CPU_PROFILE)
   add_compile_definitions(SBB_DIAG_CPU_PROFILE=1)

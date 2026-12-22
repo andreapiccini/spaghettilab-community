@@ -1,0 +1,12 @@
+{
+  "scope": "Single diagnostic worst witness only; not all IRQs and not exclusive CPU",
+  "wait_id": 832,
+  "program_epoch": 9,
+  "deadline_us": 509936892,
+  "irq_us": 509936907,
+  "associated_irq": true,
+  "irq_minus_deadline_us": 15,
+  "deadline_to_ready_us": 722,
+  "ready_to_resume_us": 108,
+  "total_to_resume_entry_us": 830
+}

@@ -10,3 +10,9 @@ if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
 endif()
 
 sbb_test_program(scheduler test/programs/deadline_continuation.sbs)
+
+sbb_test_program(scheduler test/programs/deadline_first_step.sbs)
+
+sbb_test_program(scheduler test/programs/deadline_reentry.sbs)
+
+sbb_test_program(scheduler test/programs/deadline_post_wake.sbs)

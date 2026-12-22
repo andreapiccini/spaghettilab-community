@@ -1,0 +1,191 @@
+{
+  "completed": false,
+  "scope": "Idle-only timer critical-window and row-lock aggregate witnesses; no stack, flash, NVS or raw RAM dump; resume within200ms",
+  "elf_sha256": "26d397196f330ff06b47955eff3363196d1e47251b8e390bdd6d3de89cfcacac",
+  "commands": [
+    {
+      "command": "proc sbb_prefix_unused {base bound} {set free 0; while {$free < $bound} {set count 128; if {$bound-$free < 128} {set count [expr {$bound-$free}]}; foreach byte [read_memory [expr {$base+$free}] 8 $count] {if {$byte != 165} {return $free}; incr free}}; return $free}",
+      "reply": "sbb_prefix_unused"
+    },
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3c1100b0 8 32",
+      "reply": "0x26 0xd3 0x97 0x19 0x6f 0x33 0xf 0xf0 0x6b 0x47 0x95 0x5e 0xff 0x33 0x63 0x19 0x6d 0x1e 0x47 0x25 0x1b 0x8e 0x39 0xb 0xdd 0x6d 0x3d 0xe8 0x9c 0xfc 0xac 0xac"
+    },
+    {
+      "command": "read_memory 0x3fcab950 32 14",
+      "reply": "0x4d03 0x0 0x33d 0x1f73ce95 0x1f73d1d2 0x3fcea4bc 0x42015bf6 0x1f73cb97 0x1f73cb97 0x1f73cb9e 0x1f4d60a3 0x1f8b5949 0xd 0x1"
+    },
+    {
+      "command": "read_memory 0x3fcab990 32 18",
+      "reply": "0x1f8b56e3 0x1f8b530f 0x1f8b542a 0x1f8b5793 0x1f8b44f8 0x0 0x1f6feb24 0x1f6fe750 0x0 0x1f6fe3b8 0x1f6fece6 0x1f6ff1a0 0x4 0xa 0x5 0x3e8 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcab930 32 1",
+      "reply": "0xf8"
+    },
+    {
+      "command": "read_memory 0x3fca58d8 32 1",
+      "reply": "0x1"
+    },
+    {
+      "command": "read_memory 0x3fcab9d8 32 7",
+      "reply": "0x1 0x1f6fe3b8 0x1f6feb24 0x0 0x0 0x0 0x1"
+    },
+    {
+      "command": "read_memory 0x3fcabafc 32 4",
+      "reply": "0x1 0x6 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcabb0c 32 7",
+      "reply": "0x22d 0x5 0x1f6feb24 0x1f6fece6 0x1f6ff1a0 0x0 0x3"
+    },
+    {
+      "command": "read_memory 0x3fcabb28 16 14",
+      "reply": "0x0 0x0 0xf8 0x97 0xd3 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x41a"
+    },
+    {
+      "command": "read_memory 0x3fcabb44 32 12",
+      "reply": "0x297 0x181 0x2 0x1f6feb24 0x143 0xc6 0xcb 0x30400 0xe2 0x1f6feb24 0x1f6febef 0x50002"
+    },
+    {
+      "command": "read_memory 0x3fcaba18 32 4",
+      "reply": "0x1 0x6 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcaba28 32 13",
+      "reply": "0xce 0x5 0x1f5a1d0d 0x1f5a1ef0 0x1f5a1f31 0x1f5a1d22 0x1f5a1d3e 0x0 0x0 0x0 0x0 0x42029d4d 0x9"
+    },
+    {
+      "command": "resume",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "running_app_elf_sha256": "26d397196f330ff06b47955eff3363196d1e47251b8e390bdd6d3de89cfcacac",
+  "lock_trace": {
+    "count": 19715,
+    "invalid": 0,
+    "max_us": 829,
+    "begin_us": 527683221,
+    "end_us": 527684050,
+    "lock": 1070507196,
+    "caller_pc": 1107385334,
+    "irq_before": 527682455,
+    "irq_after": 527682455,
+    "deadline_us": 527682462,
+    "first_us": 525164707,
+    "last_us": 529226057,
+    "applied_request": 13,
+    "enabled": 1
+  },
+  "resume_trace": {
+    "current.deadline_us": 529225443,
+    "current.entered_us": 529224463,
+    "current.armed_us": 529224746,
+    "current.ready_us": 529225619,
+    "current.irq_entry": 529220856,
+    "current.flags": 0,
+    "worst.deadline_us": 527428388,
+    "worst.entered_us": 527427408,
+    "worst.armed_us": 0,
+    "worst.irq_us": 527426488,
+    "worst.ready_us": 527428838,
+    "worst.resume_us": 527430048,
+    "worst.phase": 4,
+    "worst.irq_phase": 10,
+    "worst.flags": 5,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "syscall_trace": {
+    "version": 1,
+    "irq_us": 527426488,
+    "deadline_us": 527428388,
+    "context_meta": 0,
+    "vm_pc": 0,
+    "flags": 0,
+    "invalid_irq_samples": 1
+  },
+  "critical_window": {
+    "version": 1,
+    "current_epoch": 6,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "id": 557,
+      "program_epoch": 5,
+      "deadline_us": 527428388,
+      "ready_us": 527428838,
+      "resume_us": 527430048,
+      "armed_us": 0,
+      "flags": 3,
+      "phase_us": [
+        0,
+        0,
+        248,
+        151,
+        211,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1050
+      ],
+      "other_vm_us": 663,
+      "fragment_max_us": 385,
+      "fragment_pt": 2,
+      "fragment_begin_us": 527428388,
+      "syscall_pre_us": 323,
+      "syscall_post_us": 198,
+      "syscall_max_us": 203,
+      "syscall_meta": 197632,
+      "syscall_pc": 226,
+      "syscall_begin_us": 527428388,
+      "syscall_end_us": 527428591,
+      "counts": 327682
+    }
+  },
+  "row_lock": {
+    "version": 1,
+    "current_epoch": 6,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "wait_id": 206,
+      "program_epoch": 5,
+      "deadline_us": 525999373,
+      "ready_us": 525999856,
+      "resume_us": 525999921,
+      "wait_begin_us": 525999394,
+      "wait_end_us": 525999422,
+      "holder_begin_us": 0,
+      "holder_release_us": 0,
+      "holder_pc": 0,
+      "holder_meta": 0,
+      "waiter_pc": 1107467597,
+      "flags": 9
+    }
+  },
+  "halted_seconds": 0.012496334034949541,
+  "error": "KeyError('sbb_runtime_service_task_heap_bytes')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/../v1-r2-first-step-2026-12-22/read_trace.py\", line 43, in <module>\n    command('shutdown');s.close();s=None;server.wait(timeout=10);d['completed']=d['sbb_runtime_service_task_heap_bytes']+d['sbb_runtime_service_queue_heap_bytes']+d['sbb_deadline_heap_bytes']<=12288;assert d['completed'];save();print({k:v for k,v in d.items() if k!='commands'},flush=True)\n                                                                                ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'sbb_runtime_service_task_heap_bytes'\n",
+  "cores_resumed": true
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Transport handle lost after all valid captures/cleanup; same native device reappeared. Read-only reopen, no reset, deploy or automatic VMStart",
+  "native_usb_serial": "1C:29:04:C2:15:24",
+  "uid": "30962499065124",
+  "previous_session_error": "SerialException read failed [Errno6] Device not configured",
+  "before_boot": 325,
+  "after_boot": 325,
+  "after_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 37.0,
+    "slowest_turn_us": 0
+  },
+  "archive_after": {
+    "generation": 22,
+    "boot_count": 311,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "f652aed4959305e64cefe23e95bb925d4b9a3aac1ffae88d7eb3f95f210d7f31"
+  },
+  "usb_stable_seconds": 10,
+  "cause": "unattributed; unchanged MCU boot and archive, not evidence of firmware restart"
+}

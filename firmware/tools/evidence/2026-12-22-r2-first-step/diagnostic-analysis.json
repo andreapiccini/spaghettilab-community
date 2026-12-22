@@ -1,0 +1,28 @@
+{
+  "scope": "Captured diagnostic ON; aggregate read succeeded; original harness completed=false because a removed stack/heap gate was still referenced after resume. Error preserved, no extra device read. Not OFF timing evidence.",
+  "readout_validated_offline": true,
+  "wait_id": 557,
+  "program_epoch": 5,
+  "deadline_to_ready_us": 450,
+  "ready_to_resume_us": 1210,
+  "total_us": 1660,
+  "phase_us": [
+    0,
+    0,
+    248,
+    151,
+    211,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1050
+  ],
+  "other_vm_us": 663,
+  "row_witness_same_window": false,
+  "halt_seconds": 0.012496334034949541
+}

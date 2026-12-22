@@ -1,0 +1,35 @@
+{
+  "scope": "Public host-log copies only: trailing line spaces normalized for Git. Original test output and numerical outcomes unchanged; suffix list permits exact reconstruction of original bytes. Private originals retained.",
+  "files": {
+    "host-control-same-failure.txt": {
+      "original_sha256": "13ee35fd6af652cf4dc45d701bab3a60a61a6d7d4f00377aca831102378de6e5",
+      "normalized_sha256": "e0f6fec3abcdc6a55a51f415027e2d7528b3317cb0d1aad5a08dcd3f76e125c1",
+      "trailing_whitespace_removed": [
+        {
+          "line": 18,
+          "removed_suffix": " "
+        }
+      ]
+    },
+    "host-initial-failure.txt": {
+      "original_sha256": "88465246884a9806a5d18fa2f288542a6194e0db31f1cc94bd828f2f763c91a8",
+      "normalized_sha256": "d85f5837f60b79ca148fd61a06a69daae1bdf21e4cb27393e30bbe81798772eb",
+      "trailing_whitespace_removed": [
+        {
+          "line": 24,
+          "removed_suffix": " "
+        }
+      ]
+    },
+    "old-policy-regression.txt": {
+      "original_sha256": "8901b9e2f8d12d5bdd73cab58f586811e1a32fbf8eed156cff9364eb9c997f0c",
+      "normalized_sha256": "275620a03812c65a29dd4677935d91793b654cb524082f3e07cff4e55c2daf97",
+      "trailing_whitespace_removed": [
+        {
+          "line": 31,
+          "removed_suffix": " "
+        }
+      ]
+    }
+  }
+}

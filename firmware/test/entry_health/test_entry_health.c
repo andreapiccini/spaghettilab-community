@@ -24,8 +24,12 @@ static void drive(unsigned ms,ContextId missing)
 {
     for(unsigned n=0;n<ms*10 && !sim_restart_requested();++n) {
         sim_advance_us(100);
-        const ContextId ids[]={CONTEXT_SAFETY,CONTEXT_RUNTIME,CONTEXT_COMM,CONTEXT_CAN,CONTEXT_SYSTEM};
-        for(unsigned i=0;i<5;++i)if(ids[i]!=missing)sim_step(ids[i]);
+        const ContextId ids[]={CONTEXT_SAFETY,CONTEXT_RUNTIME,CONTEXT_COMM,CONTEXT_CAN,CONTEXT_SYSTEM
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+            ,CONTEXT_SERVICE /* Exercise the real R2 worker, not a fake heartbeat. */
+#endif
+        };
+        for(unsigned i=0;i<sizeof ids/sizeof ids[0];++i)if(ids[i]!=missing)sim_step(ids[i]);
     }
 }
 static void test_runtime_stall_cuts_outputs_and_confirms_gate_readback(void)

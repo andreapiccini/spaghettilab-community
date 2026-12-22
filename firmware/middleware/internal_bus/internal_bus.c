@@ -87,6 +87,33 @@ static RemoteHook remote_hook;static RemoteObserver remote_observer;
 static uint32_t sharing_versions[INTERNAL_BUS_TOPICS],sharing_serial;
 static uint32_t program_epoch;static uint64_t publication_serial;
 
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+/* Lock-owned derived index. Ascending physical slot order preserves callback
+ * order even when registration reuses a hole. The large tables stay in PSRAM. */
+#define SUBSCRIPTION_NONE UINT16_MAX
+static uint16_t subscription_head[INTERNAL_BUS_TOPICS];
+static uint16_t subscription_next[INTERNAL_BUS_SUBSCRIPTIONS];
+_Static_assert(INTERNAL_BUS_SUBSCRIPTIONS<UINT16_MAX,"subscription sentinel");
+_Static_assert(sizeof subscription_head+sizeof subscription_next==1024,"subscription index budget");
+static void subscription_index_rebuild(void)
+{
+    memset(subscription_head,0xff,sizeof subscription_head);
+    memset(subscription_next,0xff,sizeof subscription_next);
+    for(unsigned n=INTERNAL_BUS_SUBSCRIPTIONS;n>0;--n) {
+        unsigned i=n-1;const Subscription *s=&subscriptions[i];
+        if(!s->used)continue;
+        subscription_next[i]=subscription_head[s->topic];
+        subscription_head[s->topic]=(uint16_t)i;
+    }
+}
+static void subscription_index_insert(uint16_t index,uint8_t topic)
+{
+    uint16_t *link=&subscription_head[topic];
+    while(*link!=SUBSCRIPTION_NONE&&*link<index)link=&subscription_next[*link];
+    subscription_next[index]=*link;*link=index;
+}
+#endif
+
 /* Backlog: BUS-01. Binary search; returns the position in the index where
  * network is or would be inserted, *found tells which. */
 static uint16_t index_position(uint16_t network, bool *found)
@@ -177,6 +204,9 @@ ErrorCode internal_bus_init(void)
     atomic_store_explicit(&cold,created,memory_order_release);
     memset(topics, 0, sizeof topics);
     memset(subscriptions, 0, sizeof subscriptions);
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+    subscription_index_rebuild();
+#endif
     memset(subscribers, 0, sizeof subscribers);
     topic_count = 0;
     program_epoch = 0;publication_serial=0;
@@ -324,7 +354,11 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
         if(topic->role==TOPIC_ROLE_PUBLISHED) {
             remote_topic=*topic;forward=remote_hook;observe_remote=remote_observer;
         }
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+        for(unsigned i=subscription_head[local];i!=SUBSCRIPTION_NONE;i=subscription_next[i]) {
+#else
         for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIPTIONS; i++) {
+#endif
             Subscription *s = &subscriptions[i];
             if (!s->used || s->topic != local) {
                 continue;
@@ -506,6 +540,9 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
             if (target != NULL) {
                 *target = (Subscription){.used = 1, .topic = local,
                                          .subscriber = subscriber};
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+                subscription_index_insert((uint16_t)(target-subscriptions),local);
+#endif
             }
         }
         if (target == NULL) {
@@ -583,6 +620,9 @@ ErrorCode internal_bus_unsubscribe(uint16_t network, uint8_t subscriber)
             Subscription *s = &subscriptions[i];
             if (s->used && s->topic == local && s->subscriber == subscriber) {
                 s->used = 0;
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+                subscription_index_rebuild();
+#endif
                 break;
             }
         }
@@ -832,6 +872,9 @@ ErrorCode internal_bus_remove_user_topics(void)
         index_network[kept]=index_network[i];index_local[kept++]=index_local[i];
     }
     topic_count=(uint16_t)kept;program_epoch++;
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+    subscription_index_rebuild();
+#endif
     (void)hal_unlock(lock);return ERR_OK;
 }
 uint32_t internal_bus_program_epoch(void)

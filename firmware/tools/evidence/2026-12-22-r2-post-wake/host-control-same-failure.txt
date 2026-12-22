@@ -1,0 +1,28 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+    Start 57: entry_health
+1/1 Test #57: entry_health .....................***Failed    0.46 sec
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:74:test_busy_generator_stop_trips_health_while_all_contexts_are_alive:FAIL: Expected FALSE Was TRUE
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:102:test_runtime_stall_cuts_outputs_and_confirms_gate_readback:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:103:test_stalled_safety_cannot_claim_isolation:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:103:test_gate_failure_prevents_confirmed_shutdown:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:104:test_system_stall_expires_real_watchdog:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:94:test_healthy_and_recovery_only_register_created_contexts:FAIL: Expected FALSE Was TRUE
+
+-----------------------
+6 Tests 2 Failures 0 Ignored
+FAIL
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.46 sec
+
+The following tests FAILED:
+	 57 - entry_health (Failed)
+Errors while running CTest

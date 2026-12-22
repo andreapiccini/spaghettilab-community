@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "scope": "Physical fourPT workload:1/10/100ms waits and compute;30s capture,1000/200/50samples. Call span includes timestamp/setup; lifecycle outside window. No GPIO timing claim.",
+  "groups": [
+    {
+      "name": "fast",
+      "requested_ms": 1,
+      "samples": 1000,
+      "extra_us": {
+        "min": 68,
+        "median": 279.0,
+        "p95": 534,
+        "p99": 817,
+        "max": 1291
+      },
+      "early": 0,
+      "over1ms": 2
+    },
+    {
+      "name": "medium",
+      "requested_ms": 10,
+      "samples": 200,
+      "extra_us": {
+        "min": 54,
+        "median": 247.0,
+        "p95": 646,
+        "p99": 875,
+        "max": 1085
+      },
+      "early": 0,
+      "over1ms": 2
+    },
+    {
+      "name": "slow",
+      "requested_ms": 100,
+      "samples": 50,
+      "extra_us": {
+        "min": 75,
+        "median": 255.0,
+        "p95": 548,
+        "p99": 1183,
+        "max": 1183
+      },
+      "early": 0,
+      "over1ms": 1
+    }
+  ],
+  "boot_before": 324,
+  "package_sha256": "a9f4db4cf4b47992a8316e82b2e954b459f1a8ad387e91d4f9e72b9b5f3c726a",
+  "initial_running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_load": 81.0,
+    "slowest_turn_us": 1481
+  },
+  "anchor_us": 72786737,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 3318,
+    "record_bytes": 12,
+    "networks": [
+      514,
+      1040,
+      1041,
+      1056,
+      1057,
+      1072,
+      1073
+    ],
+    "bytes": 39816,
+    "sha256": "0e3f598eee2ec82e1e41624d7707535ef4257de5598d1f5fea5dcb6e4032cee7"
+  },
+  "timing_passed": false,
+  "pause_ack_fence": 0,
+  "pause_stop": {
+    "protothread": 3,
+    "position": 263,
+    "reason": 2,
+    "sequence": 1
+  },
+  "debug_lifecycle": {
+    "paused_stable": true,
+    "resumed_compute_progressed": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 84.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 324,
+  "cleanup_completed": true,
+  "levels_restored": true
+}

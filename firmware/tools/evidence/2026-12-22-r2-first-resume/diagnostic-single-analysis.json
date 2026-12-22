@@ -1,0 +1,12 @@
+{
+  "scope": "Exact same absolute deadline matched between critical witness and after-time record; diagnosticON,not comparisonOFF",
+  "wait_id": 65,
+  "program_epoch": 5,
+  "deadline_us": 455331064,
+  "irq_minus_deadline_us": -5,
+  "deadline_to_ready_us": 485,
+  "ready_to_resume_entry_us": 104,
+  "resume_entry_to_time_read_us": 181,
+  "measured_extra_us": 770,
+  "note": "181us after resume-entry includes observer bookkeeping,VM/service path and possible preemption; not exclusively attributed to instrumentation. Separate1093us OFF peak not reproduced."
+}

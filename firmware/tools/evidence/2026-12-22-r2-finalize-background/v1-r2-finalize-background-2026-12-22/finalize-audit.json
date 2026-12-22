@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Same8310 runtime profile; finalizer priority3 to1; compiler register allocation changes4B text; no MCU qualification",
+  "static_delta": 0,
+  "text_delta": 4,
+  "iram_delta": 0,
+  "frames_on_off": {
+    "on": {
+      "finalize_task": 48,
+      "hal_boot_finalize_start": 80,
+      "hal_boot_finalize_poll": 48,
+      "hal_boot_slot": 48
+    },
+    "off": {
+      "finalize_task": 48,
+      "hal_boot_finalize_start": 80,
+      "hal_boot_finalize_poll": 48,
+      "hal_boot_slot": 48
+    }
+  },
+  "image_sha256": "1faafe094983c867f579b54ac34614bf0ac515c8f207b78c47fd205de78358fc"
+}

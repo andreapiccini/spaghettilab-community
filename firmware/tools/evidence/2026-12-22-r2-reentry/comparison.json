@@ -1,0 +1,89 @@
+{
+  "scope": "Same60s assets/configuration/controls with one dispatch-policy change; observed wall-time extra after deadline, not guaranteed maximum",
+  "rows": [
+    {
+      "workload": "single1ms",
+      "control": {
+        "min": 64,
+        "median": 238.0,
+        "p95": 403,
+        "p99": 504,
+        "max": 648
+      },
+      "candidate": {
+        "min": 73,
+        "median": 245.0,
+        "p95": 414,
+        "p99": 507,
+        "max": 577
+      },
+      "control_over1ms": 0,
+      "candidate_over1ms": 0,
+      "early": 0
+    },
+    {
+      "workload": "concurrent1ms",
+      "control": {
+        "min": 45,
+        "median": 270.0,
+        "p95": 536,
+        "p99": 742,
+        "max": 1059
+      },
+      "candidate": {
+        "min": 68,
+        "median": 277.0,
+        "p95": 528,
+        "p99": 725,
+        "max": 927
+      },
+      "control_over1ms": 1,
+      "candidate_over1ms": 0,
+      "early": 0
+    },
+    {
+      "workload": "concurrent10ms",
+      "control": {
+        "min": 46,
+        "median": 219.5,
+        "p95": 616,
+        "p99": 971,
+        "max": 1148
+      },
+      "candidate": {
+        "min": 48,
+        "median": 230.0,
+        "p95": 548,
+        "p99": 882,
+        "max": 1071
+      },
+      "control_over1ms": 2,
+      "candidate_over1ms": 1,
+      "early": 0
+    },
+    {
+      "workload": "concurrent100ms",
+      "control": {
+        "min": 55,
+        "median": 297.5,
+        "p95": 589,
+        "p99": 763,
+        "max": 763
+      },
+      "candidate": {
+        "min": 75,
+        "median": 268.0,
+        "p95": 533,
+        "p99": 580,
+        "max": 580
+      },
+      "control_over1ms": 0,
+      "candidate_over1ms": 0,
+      "early": 0
+    }
+  ],
+  "compute_control": 27761.82251559884,
+  "compute_candidate": 27150.84200631514,
+  "compute_change_percent": -2.2007939462202253,
+  "all_candidate_no_early_or_over1ms": false
+}

@@ -16,6 +16,9 @@
 #include "vm_acceptance_sbp.h"
 #include "deadline_burst_sbp.h"
 #include "deadline_continuation_sbp.h"
+#include "deadline_first_step_sbp.h"
+#include "deadline_reentry_sbp.h"
+#include "deadline_post_wake_sbp.h"
 
 static ErrorCode reply_status;
 static uint32_t reply_token;
@@ -468,6 +471,124 @@ static void test_executor_cannot_run_until_service_context_really_started(void)
     runtime_services_round();TEST_ASSERT_TRUE(runtime_services_worker_ready());TEST_ASSERT_EQUAL(0,scheduler_wait_us());TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_GREATER_THAN(0,context(0)->locals[0]);
 }
 #endif
+#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+static unsigned post_wake_guards,post_wake_publications;
+static uint8_t post_wake_cross_deadline(void)
+{
+    if(++post_wake_guards==2){hal_deadline_cancel();sim_advance_us(100);}
+    return 1;
+}
+static void post_wake_publication(uint8_t topic,const Event *event)
+{
+    (void)topic;(void)event;
+    TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
+    ++post_wake_publications;
+}
+static void test_newly_discovered_expiry_uses_q16_before_ordinary_callback(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_post_wake_sbp,sizeof deadline_post_wake_sbp));
+    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));}
+    uint8_t local,sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x0200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(1),100,0,&local));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,post_wake_publication,&sub));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+    post_wake_guards=post_wake_publications=0;scheduler_set_run_guard(post_wake_cross_deadline);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
+    TEST_ASSERT_EQUAL(1,post_wake_publications);TEST_ASSERT_GREATER_THAN(0,context(2)->instr_count);
+}
+#endif
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) && SBB_EXPERIMENT_R2_DEADLINE_REENTRY
+static void reentry_delay(uint8_t topic,const Event *event)
+{(void)topic;(void)event;sim_advance_us(60);}
+static void test_new_wait_of_served_context_is_admitted_without_extra_turns(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_reentry_sbp,sizeof deadline_reentry_sbp));
+    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(TURN_WAITING,result);}
+    uint8_t local,sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x0200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(1),100,0,&local));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,reentry_delay,&sub));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());sim_advance_us(150);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    /* Three urgent slots: timed, publisher, timed's NEW expired wait. */
+    TEST_ASSERT_EQUAL(2,context(0)->locals[0]);TEST_ASSERT_EQUAL(PT_WAITING,context(0)->state);
+    TEST_ASSERT_EQUAL(230,context(0)->wake_us);TEST_ASSERT_EQUAL(PT_DONE,context(1)->state);
+    TEST_ASSERT_EQUAL(16,context(2)->instr_count); /* Original ordinary slot. */
+    RuntimeCommand stop={.kind=CMD_STOP};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&stop));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
+}
+#endif
+#if (defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) || \
+    (defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+static uint32_t first_step_pc[2];
+static unsigned first_step_publications;
+static unsigned first_step_action;
+static void first_step_publication(uint8_t topic,const Event *event)
+{
+    (void)topic;(void)event;
+    /* On the old policy PT0 published while PT1 was still at its wake PC. */
+    TEST_ASSERT_GREATER_THAN(first_step_pc[0],context(0)->pc);
+    TEST_ASSERT_GREATER_THAN(first_step_pc[1],context(1)->pc);
+    ++first_step_publications;
+    if(first_step_action==1)
+        TEST_ASSERT_EQUAL(ERR_OK,scheduler_command(CMD_STOP,77,reply));
+}
+static void first_step_fixture(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_first_step_sbp,sizeof deadline_first_step_sbp));
+    for(uint8_t pt=0;pt<2;++pt){TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(TURN_WAITING,result);first_step_pc[pt]=context(pt)->pc;}
+    first_step_publications=first_step_action=0;
+    uint8_t local;
+    for(uint8_t pt=0;pt<2;++pt)
+        TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare((uint16_t)(0x0200+pt),TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(pt),100,0,&local));
+    uint8_t sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,first_step_publication,&sub));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0201,sub,NULL));
+    HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(q));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());sim_advance_us(100);
+}
+static void test_first_step_precedes_peer_publication_and_keeps_ordinary_progress(void)
+{
+    first_step_fixture();TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(2,first_step_publications);
+    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(16,context(pt)->instr_count);
+    for(unsigned n=0;n<80;++n)TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
+    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_LESS_OR_EQUAL(1000,context(pt)->instr_count);
+}
+static void test_first_step_stop_prevents_second_peer_remainder(void)
+{
+    first_step_fixture();first_step_action=1;TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(1,first_step_publications);TEST_ASSERT_EQUAL(ERR_OK,reply_status);
+    TEST_ASSERT_EQUAL(1,context(1)->instr_count);TEST_ASSERT_EQUAL(0,context(2)->instr_count);
+    for(uint8_t pt=0;pt<3;++pt)TEST_ASSERT_EQUAL(PT_DONE,context(pt)->state);
+}
+static uint8_t first_step_gate(void)
+{
+    if(context(0)->pc>first_step_pc[0]&&context(1)->pc>first_step_pc[1]) {
+        if(first_step_action==2)TEST_ASSERT_EQUAL(ERR_OK,scheduler_pause_all());
+        if(first_step_action==3)scheduler_program_changed();
+        return 0;
+    }
+    return 1;
+}
+static void test_first_step_pause_between_passes_never_rewinds_or_publishes(void)
+{
+    first_step_fixture();first_step_action=2;scheduler_set_run_guard(first_step_gate);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(0,first_step_publications);
+    for(uint8_t pt=0;pt<2;++pt){TEST_ASSERT_EQUAL(1,context(pt)->instr_count);TEST_ASSERT_EQUAL(first_step_pc[pt]+1,context(pt)->pc);}
+    TEST_ASSERT_TRUE(scheduler_globally_paused());scheduler_set_run_guard(NULL);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_command(CMD_RESUME_ALL,77,reply));TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
+    TEST_ASSERT_EQUAL(2,first_step_publications);
+}
+static void test_first_step_epoch_change_discards_local_remainders(void)
+{
+    first_step_fixture();first_step_action=3;scheduler_set_run_guard(first_step_gate);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_EQUAL(0,first_step_publications);
+    TEST_ASSERT_EQUAL(0,context(2)->instr_count);TEST_ASSERT_FALSE(scheduler_execution_enabled());
+}
+#endif
 #if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
 static void continuation_fixture(void)
 {
@@ -505,6 +626,19 @@ static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+    RUN_TEST(test_newly_discovered_expiry_uses_q16_before_ordinary_callback);
+#endif
+#if defined(SBB_EXPERIMENT_R2_DEADLINE_REENTRY) && SBB_EXPERIMENT_R2_DEADLINE_REENTRY
+    RUN_TEST(test_new_wait_of_served_context_is_admitted_without_extra_turns);
+#endif
+#if (defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) || \
+    (defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+    RUN_TEST(test_first_step_precedes_peer_publication_and_keeps_ordinary_progress);
+    RUN_TEST(test_first_step_stop_prevents_second_peer_remainder);
+    RUN_TEST(test_first_step_pause_between_passes_never_rewinds_or_publishes);
+    RUN_TEST(test_first_step_epoch_change_discards_local_remainders);
+#endif
 #if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
     RUN_TEST(test_continuation_survives_round_without_full_busy_turn_and_wait_releases_it);
     RUN_TEST(test_pause_withdraws_urgency_without_rewinding_continuation);

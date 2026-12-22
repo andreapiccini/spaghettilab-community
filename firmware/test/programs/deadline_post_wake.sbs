@@ -1,0 +1,37 @@
+.topic delayed 0x0200 value int none publisher 100
+.chapter timed protothread autostart
+    PUSH_I8 100
+    SYSCALL wait_us
+    PUSH_I8 1
+    STORE_L 0
+    HALT
+.chapter publisher protothread autostart
+    PUSH_I8 90
+    SYSCALL wait_us
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    PUSH_I32 delayed
+    PUSH_I8 1
+    SYSCALL publish
+    HALT
+.chapter compute protothread autostart
+busy:
+    JMP busy

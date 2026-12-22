@@ -1,0 +1,15 @@
+{
+  "scope": "Public host-log copies only: trailing line spaces normalized for Git. Original test output and numerical outcomes unchanged; suffix list permits exact reconstruction of original bytes. Private originals retained.",
+  "files": {
+    "host-initial-failure.txt": {
+      "original_sha256": "2467470ad98c8fc10d4dfceac6b64caff2be6bfabc0294c8d0b10a7de337d539",
+      "normalized_sha256": "a37476cdc71bc4ef54186b0652bc515c814877f4d167a9a72b39c92c32077c61",
+      "trailing_whitespace_removed": [
+        {
+          "line": 40,
+          "removed_suffix": " "
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Public host-log copies only: trailing line spaces normalized for Git. Original test output and numerical outcomes unchanged; suffix list permits exact reconstruction of original bytes. Private originals retained.",
+  "files": {
+    "legacy-regression.txt": {
+      "original_sha256": "6f8c258ecdd6852d25f4209a4085b09b2b4ccb781afa13a2b13e69c7d8448727",
+      "normalized_sha256": "d2d6ab3b9bda3e500a687d4ea14a6172478627407c1853f4ef6ede31f69c7e51",
+      "trailing_whitespace_removed": [
+        {
+          "line": 9,
+          "removed_suffix": " "
+        }
+      ]
+    }
+  }
+}

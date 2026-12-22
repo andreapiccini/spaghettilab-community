@@ -1,0 +1,10 @@
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:55:test_counter_translation_never_schedules_before_absolute_deadline:FAIL: Expected 1995 to be greater than or equal to 2000
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:60:test_due_wait_needs_no_counter_read_or_spurious_driver_failure:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:90:test_deadline_crossed_while_sampling_is_pending_without_programming:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:71:test_deadline_crossed_while_programming_cannot_lose_wakeup:FAIL: Expected TRUE Was FALSE
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:92:test_cancel_and_idempotent_arm_retain_existing_contract:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:93:test_real_sdk_errors_remain_failures_and_cancel_failed_programming:PASS
+
+-----------------------
+6 Tests 3 Failures 0 Ignored
+FAIL

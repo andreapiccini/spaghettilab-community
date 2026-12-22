@@ -1,5 +1,40 @@
 # Registro di implementazione e differenze rispetto al manuale
 
+## Checkpoint22dicembre — clock qualificato, variante senza osservatori in caricamento
+
+Nuova politica first-resume migliora i concorrenti; due60sa1ebab tutti i concorrenti
+entro+1ms,ma un singoloassoluto a+1093µs nella ripetizione: problema non chiuso.
+Clock-bracket78e4eb/ELFb24abd,SDKboot328:2250campioni senzaoltre+1ms,VM07originale
+600/600entro±1ms,max890µs e32/32contesti avanzano. Picchi concorrenti817/698/572µs,
+ma mediana singolo286µs contro242: non dichiarare calo generalizzato o garanzia.
+[Prove clock](../../tools/evidence/2026-12-22-deadline-clock-bracket/README.md). Vecchiofirst-step/post-wake isolato scartati;
+indicebus non conclusivo,nuova prova preparata ma NON caricata.
+
+Il targethardware ora usaµsPRIMA del count e un tick1µs di guardia;pending se la
+deadline è passata durante campionamento/programmazione. No busywait o nuova
+soglia. UnitSDK6casi passati,vecchioalgoritmo3fallimenti attesi. WitnessIRQ−5µs
+nel controllo,+15µs nel candidato: una finestra,non tutti gliIRQ. FonteSDK5.5.4
+verificata localmente;0RAM/IRAM/stack,+64Btesto.10ASanUBSanON+3OFF passati.
+R2heapMCU5928B,prefissi>=512B/worker>=2048B su78e4eb,sonda94,6ms/core ripresi.
+Freeheap èsnapshotstartup,non disponibilità live o qualifica di tutte le periferiche.
+
+Reset normale328→329 e10s salutari dopo debugger. Candidato senza osservatori
+cc2f2e/ELF01af11 compilato,auditpassati,OTA in corso nella sessione71,comando10:
+NON dire già caricato/confermato finché mancaresult. Stessa politica funzionale
+R2/Q16/first-resume/reentry/post-wake/clock-bracket/finalizer1ON,indice e vecchie
+politicheOFF. Tutti SBB_DIAG_* assenti dallecompile_commands;logging/debugVM/
+recorder regolari restano. Recupera720Bstatici,256BIRAM,5604Btesto contro78e4eb;
+servono nuovi tempi MCU.[Piano consolidamento](CONSOLIDATE_R2_TIMING_WITHOUT_OBSERVERS_2026-12-22.md).
+
+Fonte e default restano sperimentaliOFF; nessuna adozione prodotto/main/tag o
+criteriooriginale chiuso. Riferimento25d53 ultimo restore ordinarioSDKboot317;
+NON ripristinato dopo questi esperimenti. Board attuale da verificare al termine
+OTA,unaBsoloUSB;seriale1C:29:04:C2:15:24/UID30962499065124. Camera diClaude esclusa.
+Sessione71 mantieneUSB. PrecedenteErrno6 recuperato readonly,boot325/archivio22
+invariati;nessun reset o replay nel recupero. Nessuna richiesta fisica pendente.
+I checkpoint sotto sono cronologia,non stato hardware corrente.
+
+
 ## Checkpoint21dicembre — sonda publish provata, attesa lock righe correlata
 
 DEC-R2-PUBLISH-COST-TRACE approvata «si prosegui»,implementata/defaultOFF e provata.

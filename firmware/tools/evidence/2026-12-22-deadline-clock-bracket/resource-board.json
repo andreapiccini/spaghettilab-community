@@ -1,0 +1,157 @@
+{
+  "completed": true,
+  "scope": "Idle-only public identity,registered task metadata and conservative untouched-prefix lower bounds; no raw stack bytes or firmware calls",
+  "elf_sha256": "b24abd0ea8dc2909f689ea2c3a2f01f914fda9c93bccaac29dd4ab4d4d17f9a4",
+  "running_app_elf_sha256": "b24abd0ea8dc2909f689ea2c3a2f01f914fda9c93bccaac29dd4ab4d4d17f9a4",
+  "stacks": {
+    "safety": {
+      "stack_bytes": 8189,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "runtime": {
+      "stack_bytes": 16377,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "comm": {
+      "stack_bytes": 8185,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "can": {
+      "stack_bytes": 8181,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "system": {
+      "stack_bytes": 8189,
+      "free_watermark_lower_bound_bytes": 512,
+      "scan_cap_bytes": 512
+    },
+    "services": {
+      "stack_bytes": 4085,
+      "free_watermark_lower_bound_bytes": 2048,
+      "scan_cap_bytes": 2048
+    }
+  },
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 13899,
+  "sbb_runtime_service_internal_largest": 7680,
+  "sbb_deadline_heap_bytes": 248,
+  "lock_trace": {
+    "count": 16909,
+    "invalid": 0,
+    "max_us": 656,
+    "begin_us": 509362811,
+    "end_us": 509363467,
+    "lock": 1070507064,
+    "caller_pc": 1107385398,
+    "irq_before": 509362105,
+    "irq_after": 509362105,
+    "deadline_us": 509362089,
+    "first_us": 506686407,
+    "last_us": 510595425,
+    "applied_request": 21,
+    "enabled": 1
+  },
+  "resume_trace": {
+    "current.deadline_us": 510594188,
+    "current.entered_us": 510593236,
+    "current.armed_us": 510593555,
+    "current.ready_us": 510594593,
+    "current.irq_entry": 510590419,
+    "current.flags": 0,
+    "worst.deadline_us": 509936892,
+    "worst.entered_us": 509935921,
+    "worst.armed_us": 509936073,
+    "worst.irq_us": 509936907,
+    "worst.ready_us": 509937614,
+    "worst.resume_us": 509937722,
+    "worst.phase": 4,
+    "worst.irq_phase": 4,
+    "worst.flags": 15,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "syscall_trace": {
+    "version": 1,
+    "irq_us": 509936907,
+    "deadline_us": 509936892,
+    "context_meta": 132096,
+    "vm_pc": 162,
+    "flags": 3,
+    "invalid_irq_samples": 0
+  },
+  "critical_window": {
+    "version": 1,
+    "current_epoch": 10,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "id": 832,
+      "program_epoch": 9,
+      "deadline_us": 509936892,
+      "ready_us": 509937614,
+      "resume_us": 509937722,
+      "armed_us": 509936073,
+      "flags": 7,
+      "phase_us": [
+        0,
+        0,
+        0,
+        0,
+        830,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "other_vm_us": 417,
+      "fragment_max_us": 417,
+      "fragment_pt": 1,
+      "fragment_begin_us": 509936892,
+      "syscall_pre_us": 317,
+      "syscall_post_us": 0,
+      "syscall_max_us": 317,
+      "syscall_meta": 132096,
+      "syscall_pc": 162,
+      "syscall_begin_us": 509936892,
+      "syscall_end_us": 509937209,
+      "counts": 65537
+    }
+  },
+  "row_lock": {
+    "version": 1,
+    "current_epoch": 10,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "wait_id": 272,
+      "program_epoch": 9,
+      "deadline_us": 507746409,
+      "ready_us": 507746851,
+      "resume_us": 507746936,
+      "wait_begin_us": 507746411,
+      "wait_end_us": 507746444,
+      "holder_begin_us": 0,
+      "holder_release_us": 0,
+      "holder_pc": 0,
+      "holder_meta": 0,
+      "waiter_pc": 1107467661,
+      "flags": 9
+    }
+  },
+  "halted_seconds": 0.09457574994303286,
+  "cores_resumed": true,
+  "counter_note": "free/largest captured at worker creation; prefix values are lower bounds, not exact watermarks"
+}

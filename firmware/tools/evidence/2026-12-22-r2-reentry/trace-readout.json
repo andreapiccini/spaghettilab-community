@@ -1,0 +1,189 @@
+{
+  "completed": true,
+  "scope": "Idle-only timer critical-window and row-lock aggregate witnesses; no stack, flash, NVS or raw RAM dump; resume within200ms",
+  "elf_sha256": "04fda5ff11595493eb3dbd11fe7adc148c0b2d558046fa42a37c786211d3f1b5",
+  "commands": [
+    {
+      "command": "proc sbb_prefix_unused {base bound} {set free 0; while {$free < $bound} {set count 128; if {$bound-$free < 128} {set count [expr {$bound-$free}]}; foreach byte [read_memory [expr {$base+$free}] 8 $count] {if {$byte != 165} {return $free}; incr free}}; return $free}",
+      "reply": "sbb_prefix_unused"
+    },
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3c1100b0 8 32",
+      "reply": "0x4 0xfd 0xa5 0xff 0x11 0x59 0x54 0x93 0xeb 0x3d 0xbd 0x11 0xfe 0x7a 0xdc 0x14 0x8c 0xb 0x2d 0x55 0x80 0x46 0xfa 0x42 0xa3 0x7c 0x78 0x62 0x11 0xd3 0xf1 0xb5"
+    },
+    {
+      "command": "read_memory 0x3fcab950 32 14",
+      "reply": "0x541f 0x0 0x3ad 0x14199d3b 0x1419a0e8 0x3fcea4bc 0x42015bf2 0x14199b2f 0x14199b2f 0x14199b3d 0x140ff50b 0x144bc4e8 0x15 0x1"
+    },
+    {
+      "command": "read_memory 0x3fcab990 32 18",
+      "reply": "0x144bc11a 0x144bbd3b 0x144bbda5 0x144bc1fa 0x144bb6d7 0x0 0x1435673a 0x1435636b 0x0 0x14356715 0x143567d5 0x14356ae1 0x4 0x4 0xd 0x3e8 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcab930 32 1",
+      "reply": "0xf8"
+    },
+    {
+      "command": "read_memory 0x3fca58d8 32 1",
+      "reply": "0x1"
+    },
+    {
+      "command": "read_memory 0x3fcab9d8 32 7",
+      "reply": "0x1 0x14356715 0x1435673a 0x0 0x0 0x1 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcabafc 32 4",
+      "reply": "0x1 0xa 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcabb0c 32 7",
+      "reply": "0x276 0x9 0x1435673a 0x143567d5 0x14356ae1 0x0 0x3"
+    },
+    {
+      "command": "read_memory 0x3fcabb28 16 14",
+      "reply": "0x0 0x0 0x0 0x0 0x3a7 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcabb44 32 12",
+      "reply": "0x287 0x287 0x1 0x14356809 0x0 0x1e2 0x161 0x20400 0x8b 0x143568ab 0x14356a0c 0x30001"
+    },
+    {
+      "command": "read_memory 0x3fcaba18 32 4",
+      "reply": "0x1 0xa 0x0 0x0"
+    },
+    {
+      "command": "read_memory 0x3fcaba28 32 13",
+      "reply": "0x2de 0x9 0x143bb15f 0x143bb30a 0x143bb348 0x143bb164 0x143bb182 0x0 0x0 0x0 0x0 0x42029d49 0x9"
+    },
+    {
+      "command": "resume",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "running_app_elf_sha256": "04fda5ff11595493eb3dbd11fe7adc148c0b2d558046fa42a37c786211d3f1b5",
+  "lock_trace": {
+    "count": 21535,
+    "invalid": 0,
+    "max_us": 941,
+    "begin_us": 337222971,
+    "end_us": 337223912,
+    "lock": 1070507196,
+    "caller_pc": 1107385330,
+    "irq_before": 337222447,
+    "irq_after": 337222447,
+    "deadline_us": 337222461,
+    "first_us": 336590091,
+    "last_us": 340509928,
+    "applied_request": 21,
+    "enabled": 1
+  },
+  "resume_trace": {
+    "current.deadline_us": 340508954,
+    "current.entered_us": 340507963,
+    "current.armed_us": 340508069,
+    "current.ready_us": 340509178,
+    "current.irq_entry": 340506327,
+    "current.flags": 0,
+    "worst.deadline_us": 339044154,
+    "worst.entered_us": 339043179,
+    "worst.armed_us": 0,
+    "worst.irq_us": 339044117,
+    "worst.ready_us": 339044309,
+    "worst.resume_us": 339045089,
+    "worst.phase": 4,
+    "worst.irq_phase": 4,
+    "worst.flags": 13,
+    "count": 1000,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "deadline_heap_bytes": 248,
+  "deadline_irq_core": 1,
+  "syscall_trace": {
+    "version": 1,
+    "irq_us": 339044117,
+    "deadline_us": 339044154,
+    "context_meta": 0,
+    "vm_pc": 0,
+    "flags": 1,
+    "invalid_irq_samples": 0
+  },
+  "critical_window": {
+    "version": 1,
+    "current_epoch": 10,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "id": 630,
+      "program_epoch": 9,
+      "deadline_us": 339044154,
+      "ready_us": 339044309,
+      "resume_us": 339045089,
+      "armed_us": 0,
+      "flags": 3,
+      "phase_us": [
+        0,
+        0,
+        0,
+        0,
+        935,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "other_vm_us": 647,
+      "fragment_max_us": 647,
+      "fragment_pt": 1,
+      "fragment_begin_us": 339044361,
+      "syscall_pre_us": 0,
+      "syscall_post_us": 482,
+      "syscall_max_us": 353,
+      "syscall_meta": 132096,
+      "syscall_pc": 139,
+      "syscall_begin_us": 339044523,
+      "syscall_end_us": 339044876,
+      "counts": 196609
+    }
+  },
+  "row_lock": {
+    "version": 1,
+    "current_epoch": 10,
+    "invalid": 0,
+    "canceled": 0,
+    "worst": {
+      "wait_id": 734,
+      "program_epoch": 9,
+      "deadline_us": 339456351,
+      "ready_us": 339456778,
+      "resume_us": 339456840,
+      "wait_begin_us": 339456356,
+      "wait_end_us": 339456386,
+      "holder_begin_us": 0,
+      "holder_release_us": 0,
+      "holder_pc": 0,
+      "holder_meta": 0,
+      "waiter_pc": 1107467593,
+      "flags": 9
+    }
+  },
+  "halted_seconds": 0.015898458077572286,
+  "cores_resumed": true
+}

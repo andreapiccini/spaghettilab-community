@@ -21,7 +21,14 @@ static void finalize_task(void *unused)
 static ErrorCode finalize_ensure_worker(void)
 {
     if(finalize_worker)return ERR_OK;
-    return xTaskCreatePinnedToCore(finalize_task,"hal_fw",4096,NULL,3,
+#if defined(SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND) && SBB_EXPERIMENT_R2_FINALIZE_BACKGROUND
+    /* A CPU-bound SDK verification must not starve the priority2 R2 heartbeat.
+     * The SDK job, protections, stack, core and 30s owner deadline stay intact. */
+    const unsigned priority=1;
+#else
+    const unsigned priority=3;
+#endif
+    return xTaskCreatePinnedToCore(finalize_task,"hal_fw",4096,NULL,priority,
         &finalize_worker,0)==pdPASS?ERR_OK:SYS_OUT_OF_MEMORY;
 }
 static void finalize_notify(void){xTaskNotifyGive(finalize_worker);}
