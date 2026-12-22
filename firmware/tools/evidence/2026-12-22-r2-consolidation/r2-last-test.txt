@@ -1,0 +1,388 @@
+Start testing: Dec 22 05:10 CET
+----------------------------------------------------------
+48/160 Testing: deadline_clock_hal
+48/160 Test: deadline_clock_hal
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_deadline_clock_hal"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"deadline_clock_hal" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:88:test_counter_translation_never_schedules_before_absolute_deadline:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:89:test_due_wait_needs_no_counter_read_or_spurious_driver_failure:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:90:test_deadline_crossed_while_sampling_is_pending_without_programming:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:91:test_deadline_crossed_while_programming_cannot_lose_wakeup:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:92:test_cancel_and_idempotent_arm_retain_existing_contract:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/deadline_clock_hal/test_deadline_clock_hal.c:93:test_real_sdk_errors_remain_failures_and_cancel_failed_programming:PASS
+
+-----------------------
+6 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"deadline_clock_hal" end time: Dec 22 05:10 CET
+"deadline_clock_hal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/160 Testing: entry_health
+56/160 Test: entry_health
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_entry_health"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"entry_health" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:106:test_busy_generator_stop_trips_health_while_all_contexts_are_alive:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:106:test_runtime_stall_cuts_outputs_and_confirms_gate_readback:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:107:test_stalled_safety_cannot_claim_isolation:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:107:test_gate_failure_prevents_confirmed_shutdown:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:108:test_system_stall_expires_real_watchdog:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry_health/test_entry_health.c:108:test_healthy_and_recovery_only_register_created_contexts:PASS
+
+-----------------------
+6 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"entry_health" end time: Dec 22 05:10 CET
+"entry_health" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/160 Testing: flow_channel
+71/160 Test: flow_channel
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_flow_channel"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"flow_channel" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:631:test_shared_frame_lease_copies_bytes_and_releases_on_every_outcome:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:632:test_firmware_targets_are_staged_locally_without_changing_other_routing:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:633:test_explicit_firmware_board_plan_survives_local_dispatch:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:634:test_new_local_hello_resets_a_logical_session_without_physical_usb_detach:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:635:test_foreign_hello_cannot_take_over_an_active_can_controller:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:636:test_reverse_notification_receipts_survive_partial_delivery_and_do_not_ack_local_debug:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:637:test_reverse_notification_receipts_are_bounded_and_report_queue_eviction:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:638:test_foreign_admission_pressure_cannot_release_local_deferred_request:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:639:test_blocked_usb_and_preserved_resync_delimiter_do_not_stall_tunnel:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:640:test_virtual_controller_owns_upload_sequence_and_reset_discards_it:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:641:test_foreign_requests_preserve_bytes_and_scope_dedup_by_destination:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:642:test_tunnel_transport_failures_are_retryable_and_old_epoch_replies_are_rejected:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:643:test_virtual_controller_dispatch_dedup_and_owner_reset:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:644:test_virtual_controller_validation_and_explicit_usb_takeover:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:645:test_tunnel_notification_delivery_is_acknowledged_and_source_labelled:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:646:test_link_quality_stays_fresh_during_pings:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:647:test_duplicate_while_reply_is_pending:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:648:test_disconnect_after_partial_output_resynchronizes:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:649:test_cached_reply_survives_queue_rejection:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:650:test_hello_info_and_split_stream:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:651:test_bad_packet_and_overflow_resynchronize:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:652:test_handshake_required_and_wrong_version:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:653:test_handler_duplicate_and_remote_target:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:654:test_unknown_handler:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:655:test_ping_and_link_timeout:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:656:test_physical_disconnect_clears_reply_cache:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:657:test_full_notification_queue_delivers_reply_and_drops_exactly_one:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:657:test_priority_and_partial_write:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:658:test_partial_packet_is_not_preempted:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:659:test_chunks_missing_crc_and_repeated_ack:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:660:test_chunk_handler_failure_does_not_advance:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:661:test_values_batches_events_and_unsubscribe:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:662:test_subscription_limit_and_owned_write:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:663:test_safety_fault_is_automatically_forwarded_and_session_scoped:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/flow_channel/test_flow_channel.c:664:test_optional_hardware_info_distinguishes_unknown_absent_present:PASS
+
+-----------------------
+35 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"flow_channel" end time: Dec 22 05:10 CET
+"flow_channel" time elapsed: 00:00:00
+----------------------------------------------------------
+
+75/160 Testing: health_supervisor
+75/160 Test: health_supervisor
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_health_supervisor"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"health_supervisor" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:151:test_atomic_heartbeat_orders_snapshot_before_clock_and_preserves_timeout:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:152:test_service_and_executor_watchdogs_are_independent:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:153:test_service_progress_does_not_fabricate_executor_heartbeat:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_admission_guard_is_sticky_and_visible_before_cleanup:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_startup_failure_inhibits_outputs_without_cleanup_binding:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_registration_and_exact_timeout_boundary:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:155:test_one_hour_alive_has_no_restart_or_hardware_expiry:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:156:test_inactive_parts_need_no_heartbeat_and_new_heartbeat_cannot_undo_trip:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:156:test_unconfirmed_cleanup_is_bounded_and_factory_cannot_erase_cause:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:157:test_cleanup_failure_is_recorded_and_restart_is_not_delayed:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:157:test_stalled_system_hardware_watchdog_and_long_uptime:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/health_supervisor/test_health_supervisor.c:158:test_capsule_crc_and_startup_clear_are_independent_of_future_blackbox:PASS
+
+-----------------------
+12 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"health_supervisor" end time: Dec 22 05:10 CET
+"health_supervisor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+76/160 Testing: internal_bus
+76/160 Test: internal_bus
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_internal_bus"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"internal_bus" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:571:test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_subscriber_and_subscription_limits_preserve_existing_pairs:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_invalid_filter_does_not_replace_an_existing_subscription:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_psram_table_failure_does_not_publish_partial_bus:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_unresolved_received_owner_is_fenced_across_program_replacement:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_filtered_value_quality_recovers_without_replacing_filtered_data:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_publication_boundary_distinguishes_equal_time_and_topic_reuse:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:573:test_system_topics_declared:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:574:test_owner_publishes:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:575:test_not_owner_refused:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:576:test_unknown_topic:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:577:test_changed_once:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:578:test_table_full:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:579:test_already_declared:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:580:test_event_reaches_every_queue:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:581:test_full_queue_drops_oldest:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:582:test_events_in_order:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:583:test_unsubscribe_stops_delivery:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:584:test_deadband:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:585:test_max_rate:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:586:test_threshold:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:587:test_negative_filter_refused:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:588:test_dispatch_irq_keeps_order_and_time:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:589:test_dispatch_irq_empty:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:590:test_quality_stale_then_good:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:591:test_source_lost_unreachable:PASS
+
+-----------------------
+27 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"internal_bus" end time: Dec 22 05:10 CET
+"internal_bus" time elapsed: 00:00:00
+----------------------------------------------------------
+
+79/160 Testing: interpreter
+79/160 Test: interpreter
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_interpreter"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"interpreter" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:259:test_exact_jnz_counter_reaches_ten:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:259:test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:260:test_three_protothreads:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:261:test_too_many_protothreads:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:262:test_driver_instance_and_reset:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:263:test_big_buffer_needs_zone:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:264:test_truncated_package_refused:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:265:test_turn_instruction_budget:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:266:test_turn_yield:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:267:test_turn_traps:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:268:test_turn_error_is_isolated:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:269:test_jnz_loop_and_call:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:270:test_call_nesting:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:271:test_ret_without_caller:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/interpreter/test_interpreter.c:272:test_trap_event_and_log:PASS
+
+-----------------------
+15 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"interpreter" end time: Dec 22 05:10 CET
+"interpreter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+91/160 Testing: platform_services_hal
+91/160 Test: platform_services_hal
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_platform_services_hal"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"platform_services_hal" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:88:test_create_failure_owns_no_handle:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:88:test_failed_start_deletes_only_fresh_handle:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:88:test_success_keeps_timer_and_publishes_actual_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:88:test_full_u32_timeout_rounds_up_without_overflow:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:90:test_runtime_deadline_in_wait_gap_is_not_lost:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:90:test_runtime_queue_in_wait_gap_returns_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:90:test_runtime_pending_skips_wait_and_rejects_another_owner:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/platform_services_hal/test_platform_services_hal.c:90:test_runtime_full_timeout_keeps_u32_rounding:PASS
+
+-----------------------
+8 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"platform_services_hal" end time: Dec 22 05:10 CET
+"platform_services_hal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+133/160 Testing: row_manager
+133/160 Test: row_manager
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_row_manager"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"row_manager" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_admission_snapshot_preserves_barrier_error_and_idempotent_detach:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_source_cut:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_idle_requires_free_verified_rows_and_fault_callback_posts_wake:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_power_readback_uses_corrected_voltage_without_changing_existing_limits:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_calibrated_measurement_syscalls_publish_and_preserve_operational_errors:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_calibrated_reference_service_settles_publishes_and_stops:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_square_service_uses_direct_pin_and_returns_actual:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_reference_service_settles_publishes_and_stops:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_reference_stop_and_restart_barrier:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_late_reference_completion_cannot_leave_source_active:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_frequency_timeout_stop_and_restart_wait_for_terminal_notice:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_continuous_and_frequency_services_from_real_edges:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_capture_overflow_and_queue_pressure_are_not_lost:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_measurement_syscalls_publish_and_preserve_operational_errors:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_stop_cancels_capture_and_waiter_without_late_resume:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:576:test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:577:test_pulse_timeout_while_queued_and_capture_waits_for_cleanup:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:578:test_row_change_cancels_pulse_before_power_target_and_isolation:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:579:test_safety_fault_cancels_pulse:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:579:test_pin_syscalls_use_actual_rows_and_trap_bad_access:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:579:test_power_confirmation_event_and_settling:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:580:test_wrong_voltage_returns_to_hiz_and_fault:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:580:test_ground_voltage_validation:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:581:test_detach_cancels_active_request_and_blocks_new_configuration:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:582:test_fault_callback_is_runtime_deferred_and_locks:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:582:test_invalid_and_busy_requests:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:583:test_row_syscall_uses_one_result_and_checks_declaration:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:584:test_output_is_disabled_before_power_change:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:585:test_failed_isolation_is_not_reported_as_success:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:586:test_operation_timeout_pushes_only_one_result:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:586:test_net_connection_excludes_other_drivers_and_detaches:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:587:test_net_change_cancelled_in_flight_cannot_leave_matrix_connected:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:587:test_vport_sequence_and_comm_only_persistence:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:588:test_vport_wrong_voltage_and_commit_failure_disable:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:589:test_vport_refuses_connected_row_and_detach_cancels_switch:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:590:test_disabled_source_is_persisted_and_boot_stays_disabled:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:590:test_shared_expander_failure_invalidates_other_active_rows:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:590:test_persistent_hal_failure_finishes_barrier_with_error:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:590:test_recovery_restores_saved_mode_only_after_verified_isolation:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:591:test_user_detach_discards_old_restore_intent:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:592:test_recovery_rechecks_failed_isolation_after_hardware_recovers:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:593:test_limit_change_during_row_transition_waits_for_commit:PASS
+
+-----------------------
+42 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"row_manager" end time: Dec 22 05:10 CET
+"row_manager" time elapsed: 00:00:00
+----------------------------------------------------------
+
+134/160 Testing: runtime_services
+134/160 Test: runtime_services
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_runtime_services"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"runtime_services" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_worker_uses_copied_data_and_preserves_32_contexts:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_backpressure_retains_inflight_buffers_and_retries_latest:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_epoch_invalidation_retires_old_jobs_without_reusing_their_buffers:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_full_runtime_queue_does_not_lose_completion_or_reorder_data:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_deadline_notice_persists_without_queue_data_and_bind_is_exclusive:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/runtime_services/test_runtime_services.c:48:test_identical_telemetry_coalesces_but_new_generation_republishes:PASS
+
+-----------------------
+6 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"runtime_services" end time: Dec 22 05:10 CET
+"runtime_services" time elapsed: 00:00:00
+----------------------------------------------------------
+
+137/160 Testing: scheduler
+137/160 Test: scheduler
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test/test_scheduler"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized/test
+"scheduler" start time: Dec 22 05:10 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:630:test_newly_discovered_expiry_uses_q16_before_ordinary_callback:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:633:test_new_wait_of_served_context_is_admitted_without_extra_turns:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:637:test_first_step_precedes_peer_publication_and_keeps_ordinary_progress:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:638:test_first_step_stop_prevents_second_peer_remainder:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:639:test_first_step_pause_between_passes_never_rewinds_or_publishes:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:640:test_first_step_epoch_change_discards_local_remainders:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:647:test_executor_cannot_run_until_service_context_really_started:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:648:test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:649:test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:650:test_explicit_yield_closes_logical_turn_instead_of_carrying_credit:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:651:test_executor_visits_all_32_due_contexts_and_does_not_run_early:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:665:test_deadline_never_early_and_only_one_priority_resume:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:666:test_deadline_full_queue_cannot_hide_expiry:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:667:test_deadline_stop_precedes_expired_user_work:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:668:test_deadline_pause_resume_keeps_absolute_wait:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:669:test_deadline_stale_notification_cannot_restart_retired_program:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:670:test_deadline_vm_preemption_keeps_pc_and_stack:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:672:test_exact_topic400_event_at_20ms_resumes_waiter:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:672:test_exact_topic400_timeout_at_50ms_not_before:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:673:test_operation_ids_recycle_after_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:674:test_stop_at_turn_boundary_and_slow_round_log:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:675:test_filtered_delivery_keeps_accepted_sample:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:676:test_fairness_and_infinite_loop:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:677:test_time_boundary_and_wrap:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:678:test_topic_delivery:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:679:test_topic_timeout:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:680:test_operations_and_late_completion:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:681:test_pause_stop_start:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:682:test_overflow_is_trap:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:683:test_idle_publish_notifies_runtime:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:684:test_selected_event_preserves_other_topics:PASS
+
+-----------------------
+31 Tests 0 Failures 0 Ignored
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"scheduler" end time: Dec 22 05:10 CET
+"scheduler" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 05:10 CET

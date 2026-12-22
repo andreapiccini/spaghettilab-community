@@ -1,0 +1,5 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building C object test/CMakeFiles/test_platform_services_hal.dir/__/platform/esp32s3/hal_platform_services_esp32s3.c.o
+[2/4] Building C object test/CMakeFiles/test_platform_services_hal.dir/platform_services_hal/test_platform_services_hal.c.o
+[3/4] Linking C executable test/test_platform_services_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

@@ -1,0 +1,10 @@
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:120:test_real_tcp_fragmented_rx_matches_byte_stream:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:120:test_real_tcp_partial_tx_and_backpressure_preserve_all_bytes:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:121:test_real_tcp_rx_full_retains_pending_suffix:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:121:test_real_reconnect_does_not_inherit_queued_tx_or_late_data:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:122:test_disable_closes_old_listener_and_client:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:122:test_address_loss_preserves_disconnect_and_restarts_listener:PASS
+
+-----------------------
+6 Tests 0 Failures 0 Ignored
+OK

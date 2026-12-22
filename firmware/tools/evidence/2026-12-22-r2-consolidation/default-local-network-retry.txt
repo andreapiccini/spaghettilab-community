@@ -1,0 +1,21 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+    Start 100: radio_socket
+1/8 Test #100: radio_socket .....................   Passed    0.03 sec
+    Start 114: radio_tcp_client
+2/8 Test #114: radio_tcp_client .................   Passed    6.07 sec
+    Start 116: radio_can_firmware_normal
+3/8 Test #116: radio_can_firmware_normal ........   Passed    5.72 sec
+    Start 117: radio_can_firmware_cut
+4/8 Test #117: radio_can_firmware_cut ...........   Passed    5.11 sec
+    Start 118: radio_can_firmware_corrupt
+5/8 Test #118: radio_can_firmware_corrupt .......   Passed    4.30 sec
+    Start 119: radio_can_firmware_hang
+6/8 Test #119: radio_can_firmware_hang ..........   Passed   17.46 sec
+    Start 120: radio_can_firmware_disconnect
+7/8 Test #120: radio_can_firmware_disconnect ....   Passed    5.60 sec
+    Start 121: radio_can_application
+8/8 Test #121: radio_can_application ............   Passed    7.81 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  52.11 sec

@@ -1,0 +1,675 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+        Start   1: sim_entry
+  1/160 Test   #1: sim_entry ..........................   Passed    0.41 sec
+        Start   2: compiler_profile_build_guard
+  2/160 Test   #2: compiler_profile_build_guard .......   Passed    8.24 sec
+        Start   3: adc_gpio
+  3/160 Test   #3: adc_gpio ...........................   Passed    0.29 sec
+        Start   4: bench_bus
+  4/160 Test   #4: bench_bus ..........................   Passed    0.29 sec
+        Start   5: bench_can_receiver_error
+  5/160 Test   #5: bench_can_receiver_error ...........   Passed    0.27 sec
+        Start   6: bench_can
+  6/160 Test   #6: bench_can ..........................   Passed    0.00 sec
+        Start   7: bench_console
+  7/160 Test   #7: bench_console ......................   Passed    0.27 sec
+        Start   8: bench_diagnostics
+  8/160 Test   #8: bench_diagnostics ..................   Passed    0.29 sec
+        Start   9: bench_hal
+  9/160 Test   #9: bench_hal ..........................   Passed    0.26 sec
+        Start  10: bench_leds
+ 10/160 Test  #10: bench_leds .........................   Passed    0.28 sec
+        Start  11: bench_storage_runtime
+ 11/160 Test  #11: bench_storage_runtime ..............   Passed    0.27 sec
+        Start  12: bench_storage
+ 12/160 Test  #12: bench_storage ......................   Passed    0.28 sec
+        Start  13: bench_timer
+ 13/160 Test  #13: bench_timer ........................   Passed    0.28 sec
+        Start  14: black_box
+ 14/160 Test  #14: black_box ..........................   Passed    0.27 sec
+        Start  15: black_box_flow
+ 15/160 Test  #15: black_box_flow .....................   Passed    0.29 sec
+        Start  16: bsp_backbone
+ 16/160 Test  #16: bsp_backbone .......................   Passed    0.28 sec
+        Start  17: bus_hal_i2c_cache
+ 17/160 Test  #17: bus_hal_i2c_cache ..................   Passed    0.27 sec
+        Start  18: bus_hal
+ 18/160 Test  #18: bus_hal ............................   Passed    0.00 sec
+        Start  19: can_collision_processes
+ 19/160 Test  #19: can_collision_processes ............   Passed    2.69 sec
+        Start  20: can_bridge
+ 20/160 Test  #20: can_bridge .........................   Passed    0.30 sec
+        Start  21: can_clock_core
+ 21/160 Test  #21: can_clock_core .....................   Passed    0.28 sec
+        Start  22: can_clock_network_processes
+ 22/160 Test  #22: can_clock_network_processes ........   Passed    8.53 sec
+        Start  23: can_clock_isolated_reboot
+ 23/160 Test  #23: can_clock_isolated_reboot ..........   Passed    7.43 sec
+        Start  24: can_clock_independent_domains
+ 24/160 Test  #24: can_clock_independent_domains ......   Passed    5.18 sec
+        Start  25: can_clock_data_proof
+ 25/160 Test  #25: can_clock_data_proof ...............   Passed    8.29 sec
+        Start  26: can_clock_data_reverse
+ 26/160 Test  #26: can_clock_data_reverse .............   Passed    8.53 sec
+        Start  27: can_clock_data_partition
+ 27/160 Test  #27: can_clock_data_partition ...........   Passed    8.49 sec
+        Start  28: can_clock_independent_data
+ 28/160 Test  #28: can_clock_independent_data .........   Passed   11.70 sec
+        Start  29: can_clock_independent_mixed_data
+ 29/160 Test  #29: can_clock_independent_mixed_data ...   Passed   11.79 sec
+        Start  30: can_clock_mixed_proof
+ 30/160 Test  #30: can_clock_mixed_proof ..............   Passed    8.08 sec
+        Start  31: can_clock_mixed_reverse
+ 31/160 Test  #31: can_clock_mixed_reverse ............   Passed    8.70 sec
+        Start  32: can_clock_mixed_partition
+ 32/160 Test  #32: can_clock_mixed_partition ..........   Passed    8.55 sec
+        Start  33: can_clock_mixed_source_reboot
+ 33/160 Test  #33: can_clock_mixed_source_reboot ......   Passed   10.01 sec
+        Start  34: can_clock_network
+ 34/160 Test  #34: can_clock_network ..................   Passed    0.39 sec
+        Start  35: can_completion
+ 35/160 Test  #35: can_completion .....................   Passed    0.27 sec
+        Start  36: can_driver
+ 36/160 Test  #36: can_driver .........................   Passed    0.28 sec
+        Start  37: can_example_network
+ 37/160 Test  #37: can_example_network ................   Passed    4.32 sec
+        Start  38: remote_led_network
+ 38/160 Test  #38: remote_led_network .................   Passed    3.56 sec
+        Start  39: can_example
+ 39/160 Test  #39: can_example ........................   Passed    0.31 sec
+        Start  40: can_tunnel
+ 40/160 Test  #40: can_tunnel .........................   Passed    0.33 sec
+        Start  41: canard_sparse
+ 41/160 Test  #41: canard_sparse ......................   Passed    0.30 sec
+        Start  42: capture_flow
+ 42/160 Test  #42: capture_flow .......................   Passed    0.37 sec
+        Start  43: capture_ring
+ 43/160 Test  #43: capture_ring .......................   Passed    0.30 sec
+        Start  44: checksum
+ 44/160 Test  #44: checksum ...........................   Passed    0.30 sec
+        Start  45: context_priorities
+ 45/160 Test  #45: context_priorities .................   Passed    0.28 sec
+        Start  46: cpu_profile
+ 46/160 Test  #46: cpu_profile ........................   Passed    0.28 sec
+        Start  47: crash_policy
+ 47/160 Test  #47: crash_policy .......................   Passed    0.31 sec
+        Start  48: deadline_clock_hal
+ 48/160 Test  #48: deadline_clock_hal .................   Passed    0.00 sec
+        Start  49: debug_condition
+ 49/160 Test  #49: debug_condition ....................   Passed    0.29 sec
+        Start  50: debug_control
+ 50/160 Test  #50: debug_control ......................   Passed    0.31 sec
+        Start  51: debug_cost
+ 51/160 Test  #51: debug_cost .........................   Passed    0.32 sec
+        Start  52: device_commands
+ 52/160 Test  #52: device_commands ....................   Passed    0.31 sec
+        Start  53: device_registry
+ 53/160 Test  #53: device_registry ....................   Passed    0.30 sec
+        Start  54: diagnostics
+ 54/160 Test  #54: diagnostics ........................   Passed    0.27 sec
+        Start  55: entry
+ 55/160 Test  #55: entry ..............................   Passed    0.37 sec
+        Start  56: entry_health
+ 56/160 Test  #56: entry_health .......................   Passed    0.05 sec
+        Start  57: firmware_readback
+ 57/160 Test  #57: firmware_readback ..................   Passed    0.28 sec
+        Start  58: firmware_usb
+ 58/160 Test  #58: firmware_usb .......................   Passed    0.56 sec
+        Start  59: firmware_boot
+ 59/160 Test  #59: firmware_boot ......................   Passed    0.30 sec
+        Start  60: firmware_manifest
+ 60/160 Test  #60: firmware_manifest ..................   Passed    0.27 sec
+        Start  61: firmware_plan
+ 61/160 Test  #61: firmware_plan ......................   Passed    0.29 sec
+        Start  62: firmware_master
+ 62/160 Test  #62: firmware_master ....................   Passed    0.30 sec
+        Start  63: firmware_proof
+ 63/160 Test  #63: firmware_proof .....................   Passed    0.31 sec
+        Start  64: firmware_target
+ 64/160 Test  #64: firmware_target ....................   Passed    0.28 sec
+        Start  65: firmware_network
+ 65/160 Test  #65: firmware_network ...................   Passed    3.63 sec
+        Start  66: firmware_network_cut
+ 66/160 Test  #66: firmware_network_cut ...............   Passed    3.50 sec
+        Start  67: firmware_network_corrupt
+ 67/160 Test  #67: firmware_network_corrupt ...........   Passed    2.57 sec
+        Start  68: firmware_network_hang
+ 68/160 Test  #68: firmware_network_hang ..............   Passed   14.08 sec
+        Start  69: firmware_network_disconnect
+ 69/160 Test  #69: firmware_network_disconnect ........   Passed    3.65 sec
+        Start  70: firmware_update
+ 70/160 Test  #70: firmware_update ....................   Passed    0.31 sec
+        Start  71: flow_channel
+ 71/160 Test  #71: flow_channel .......................   Passed    0.30 sec
+        Start  72: generated
+ 72/160 Test  #72: generated ..........................   Passed    0.26 sec
+        Start  73: generator
+ 73/160 Test  #73: generator ..........................   Passed    0.28 sec
+        Start  74: hal_headers
+ 74/160 Test  #74: hal_headers ........................   Passed    0.27 sec
+        Start  75: health_supervisor
+ 75/160 Test  #75: health_supervisor ..................   Passed    0.32 sec
+        Start  76: internal_bus
+ 76/160 Test  #76: internal_bus .......................   Passed    0.28 sec
+        Start  77: ops_local
+ 77/160 Test  #77: ops_local ..........................   Passed    0.29 sec
+        Start  78: services
+ 78/160 Test  #78: services ...........................   Passed    0.28 sec
+        Start  79: interpreter
+ 79/160 Test  #79: interpreter ........................   Passed    0.00 sec
+        Start  80: io_access
+ 80/160 Test  #80: io_access ..........................   Passed    0.28 sec
+        Start  81: io_runtime
+ 81/160 Test  #81: io_runtime .........................   Passed    0.29 sec
+        Start  82: led_hal
+ 82/160 Test  #82: led_hal ............................   Passed    0.29 sec
+        Start  83: led_manager
+ 83/160 Test  #83: led_manager ........................   Passed    0.29 sec
+        Start  84: log_flow
+ 84/160 Test  #84: log_flow ...........................   Passed    0.29 sec
+        Start  85: log_services
+ 85/160 Test  #85: log_services .......................   Passed    0.27 sec
+        Start  86: manual_rows
+ 86/160 Test  #86: manual_rows ........................   Passed    0.30 sec
+        Start  87: matrix_variant
+ 87/160 Test  #87: matrix_variant .....................   Passed    0.37 sec
+        Start  88: message_codec
+ 88/160 Test  #88: message_codec ......................   Passed    0.28 sec
+        Start  89: meter
+ 89/160 Test  #89: meter ..............................   Passed    0.26 sec
+        Start  90: mode_manager
+ 90/160 Test  #90: mode_manager .......................   Passed    0.27 sec
+        Start  91: platform_services_hal
+ 91/160 Test  #91: platform_services_hal ..............   Passed    0.00 sec
+        Start  92: platform_sim
+ 92/160 Test  #92: platform_sim .......................   Passed    0.27 sec
+        Start  93: power
+ 93/160 Test  #93: power ..............................   Passed    0.27 sec
+        Start  94: power_quota_wire
+ 94/160 Test  #94: power_quota_wire ...................   Passed    0.27 sec
+        Start  95: power_quota
+ 95/160 Test  #95: power_quota ........................   Passed    0.27 sec
+        Start  96: program_verify
+ 96/160 Test  #96: program_verify .....................   Passed    0.28 sec
+        Start  97: program_manager
+ 97/160 Test  #97: program_manager ....................   Passed    1.14 sec
+        Start  98: pulse_hal
+ 98/160 Test  #98: pulse_hal ..........................   Passed    0.31 sec
+        Start  99: pulse_symbols
+ 99/160 Test  #99: pulse_symbols ......................   Passed    0.27 sec
+        Start 100: radio_socket
+100/160 Test #100: radio_socket .......................***Failed    0.26 sec
+TCP loopback setup: Operation not permitted
+TCP loopback setup: Operation not permitted
+TCP loopback setup: Operation not permitted
+TCP loopback setup: Operation not permitted
+TCP loopback setup: Operation not permitted
+TCP loopback setup: Operation not permitted
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_real_tcp_fragmented_rx_matches_byte_stream:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_real_tcp_partial_tx_and_backpressure_preserve_all_bytes:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_real_tcp_rx_full_retains_pending_suffix:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_real_reconnect_does_not_inherit_queued_tx_or_late_data:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_disable_closes_old_listener_and_client:FAIL: Expected 0 Was 3848
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio/test_socket.c:23:test_address_loss_preserves_disconnect_and_restarts_listener:FAIL: Expected 0 Was 3848
+
+-----------------------
+6 Tests 6 Failures 0 Ignored
+FAIL
+
+        Start 101: radio
+101/160 Test #101: radio ..............................   Passed    0.27 sec
+        Start 102: radio_ble_client_profile
+102/160 Test #102: radio_ble_client_profile ...........   Passed    0.05 sec
+        Start 103: radio_ble_transport
+103/160 Test #103: radio_ble_transport ................   Passed    0.17 sec
+        Start 104: radio_ble
+104/160 Test #104: radio_ble ..........................   Passed    0.29 sec
+        Start 105: radio_sdk_policy
+105/160 Test #105: radio_sdk_policy ...................   Passed    0.28 sec
+        Start 106: radio_credentials
+106/160 Test #106: radio_credentials ..................   Passed    0.28 sec
+        Start 107: radio_flow
+107/160 Test #107: radio_flow .........................   Passed    0.28 sec
+        Start 108: radio_pairing_client
+108/160 Test #108: radio_pairing_client ...............   Passed    0.07 sec
+        Start 109: radio_pairing_cross_language
+109/160 Test #109: radio_pairing_cross_language .......   Passed    0.35 sec
+        Start 110: radio_pairing
+110/160 Test #110: radio_pairing ......................   Passed    0.28 sec
+        Start 111: radio_auth_client
+111/160 Test #111: radio_auth_client ..................   Passed    0.07 sec
+        Start 112: radio_auth_cross_language
+112/160 Test #112: radio_auth_cross_language ..........   Passed    0.34 sec
+        Start 113: radio_security
+113/160 Test #113: radio_security .....................   Passed    0.28 sec
+        Start 114: radio_tcp_client
+114/160 Test #114: radio_tcp_client ...................***Failed    0.40 sec
+FFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_actual_rows_capture_512_and_duplicate_reply_counter (__main__.TcpFlowTests.test_actual_rows_capture_512_and_duplicate_reply_counter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 36, in test_actual_rows_capture_512_and_duplicate_reply_counter
+    self.start()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_actual_rows_capture_512_and_duplicate_reply_counter (__main__.TcpFlowTests.test_actual_rows_capture_512_and_duplicate_reply_counter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_application_disconnect_clears_keys_and_requires_explicit_new_client (__main__.TcpFlowTests.test_application_disconnect_clears_keys_and_requires_explicit_new_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 103, in test_application_disconnect_clears_keys_and_requires_explicit_new_client
+    self.start();client=self.connect();client.hello()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_application_disconnect_clears_keys_and_requires_explicit_new_client (__main__.TcpFlowTests.test_application_disconnect_clears_keys_and_requires_explicit_new_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_cli_rows_uses_stdin_code_over_actual_tcp (__main__.TcpFlowTests.test_cli_rows_uses_stdin_code_over_actual_tcp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 84, in test_cli_rows_uses_stdin_code_over_actual_tcp
+    self.start();script=Path(__file__).resolve().parents[2]/'tools'/'flow_cli.py'
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_cli_rows_uses_stdin_code_over_actual_tcp (__main__.TcpFlowTests.test_cli_rows_uses_stdin_code_over_actual_tcp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_existing_usb_owner_is_retried_only_before_authentication (__main__.TcpFlowTests.test_existing_usb_owner_is_retried_only_before_authentication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 59, in test_existing_usb_owner_is_retried_only_before_authentication
+    self.start('usb-owned')
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_existing_usb_owner_is_retried_only_before_authentication (__main__.TcpFlowTests.test_existing_usb_owner_is_retried_only_before_authentication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_factory_revoke_failure_reports_error_and_reconnect_stays_usable (__main__.TcpFlowTests.test_factory_revoke_failure_reports_error_and_reconnect_stays_usable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 75, in test_factory_revoke_failure_reports_error_and_reconnect_stays_usable
+    self.start('erase-fail')
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_factory_revoke_failure_reports_error_and_reconnect_stays_usable (__main__.TcpFlowTests.test_factory_revoke_failure_reports_error_and_reconnect_stays_usable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_local_ota_signed_ack_precedes_simulated_trial_restart (__main__.TcpFlowTests.test_local_ota_signed_ack_precedes_simulated_trial_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 94, in test_local_ota_signed_ack_precedes_simulated_trial_restart
+    self.start()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_local_ota_signed_ack_precedes_simulated_trial_restart (__main__.TcpFlowTests.test_local_ota_signed_ack_precedes_simulated_trial_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_multichunk_real_loader_and_reconnect_with_fresh_keys (__main__.TcpFlowTests.test_multichunk_real_loader_and_reconnect_with_fresh_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 52, in test_multichunk_real_loader_and_reconnect_with_fresh_keys
+    self.start()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_multichunk_real_loader_and_reconnect_with_fresh_keys (__main__.TcpFlowTests.test_multichunk_real_loader_and_reconnect_with_fresh_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_real_factory_barrier_sends_signed_ack_before_restart (__main__.TcpFlowTests.test_real_factory_barrier_sends_signed_ack_before_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 68, in test_real_factory_barrier_sends_signed_ack_before_restart
+    self.start()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_real_factory_barrier_sends_signed_ack_before_restart (__main__.TcpFlowTests.test_real_factory_barrier_sends_signed_ack_before_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+======================================================================
+FAIL: test_wrong_code_and_uid_never_open_application_session (__main__.TcpFlowTests.test_wrong_code_and_uid_never_open_application_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 62, in test_wrong_code_and_uid_never_open_application_session
+    self.start()
+    ~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 22, in start
+    if not line:self.fail('firmware TCP fixture exited: '+self.proc.stderr.read())
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: firmware TCP fixture exited:
+
+======================================================================
+FAIL: test_wrong_code_and_uid_never_open_application_session (__main__.TcpFlowTests.test_wrong_code_and_uid_never_open_application_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_tcp.py", line 32, in finish
+    self.assertEqual(self.proc.returncode,0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 0
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.322s
+
+FAILED (failures=18)
+
+        Start 115: radio_ble_client
+115/160 Test #115: radio_ble_client ...................   Passed    0.85 sec
+        Start 116: radio_can_firmware_normal
+116/160 Test #116: radio_can_firmware_normal ..........***Failed    1.81 sec
+Network failure: 3501300 [] [] [(100, (0, 0, 0), {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, (0, 0, 0), {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, (0, 0, 0), {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 149, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 105, in main
+    client=network.open_radio(cli,proto) if args.radio_dir else cli.Client(Serial(network),proto,clock=network.clock,notify=lambda _:None)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 117: radio_can_firmware_cut
+117/160 Test #117: radio_can_firmware_cut .............***Failed    1.49 sec
+Network failure: 3501300 [] [] [(100, (0, 0, 0), {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, (0, 0, 0), {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, (0, 0, 0), {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 149, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 105, in main
+    client=network.open_radio(cli,proto) if args.radio_dir else cli.Client(Serial(network),proto,clock=network.clock,notify=lambda _:None)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 118: radio_can_firmware_corrupt
+118/160 Test #118: radio_can_firmware_corrupt .........***Failed    1.48 sec
+Network failure: 3501300 [] [] [(100, (0, 0, 0), {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, (0, 0, 0), {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, (0, 0, 0), {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 149, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 105, in main
+    client=network.open_radio(cli,proto) if args.radio_dir else cli.Client(Serial(network),proto,clock=network.clock,notify=lambda _:None)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 119: radio_can_firmware_hang
+119/160 Test #119: radio_can_firmware_hang ............***Failed    1.50 sec
+Network failure: 3501300 [] [] [(100, (0, 0, 0), {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, (0, 0, 0), {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, (0, 0, 0), {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 149, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 105, in main
+    client=network.open_radio(cli,proto) if args.radio_dir else cli.Client(Serial(network),proto,clock=network.clock,notify=lambda _:None)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 120: radio_can_firmware_disconnect
+120/160 Test #120: radio_can_firmware_disconnect ......***Failed    1.48 sec
+Network failure: 3501300 [] [] [(100, (0, 0, 0), {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, (0, 0, 0), {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, (0, 0, 0), {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 149, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 105, in main
+    client=network.open_radio(cli,proto) if args.radio_dir else cli.Client(Serial(network),proto,clock=network.clock,notify=lambda _:None)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 121: radio_can_application
+121/160 Test #121: radio_can_application ..............***Failed    1.47 sec
+Radio application failure: 3501300 [(100, {'now': 3545200, 'node': 49, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1995031, 'peak': 1995031}, ['backbone firmware 1.0.0']), (200, {'now': 3395200, 'node': 68, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0']), (300, {'now': 3245200, 'node': 69, 'mode': 0, 'level': 0, 'gates': 0, 'temperature': 0, 'temperature_quality': 2, 'led': 0, 'led_quality': 2, 'source_quality': 0, 'source_quality_quality': 2, 'temperature_at': 0, 'led_at': 0, 'used': 1988583, 'peak': 1988583}, ['backbone firmware 1.0.0'])]
+Traceback (most recent call last):
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_can_application.py", line 114, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_can_application.py", line 39, in main
+    client=open_client();old_session=client.auth.session;client.apply_topology(topology)
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/test_can_application.py", line 36, in open_client
+    client=network.open_radio(cli,proto,board=board,notify=notifications.append)
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/radio_stream/radio_network.py", line 48, in open_radio
+    self.a.usb.clear();self.command(self.a,'TCP_LISTEN');assert self.a.radio_port
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_network.py", line 55, in command
+    b.command(command);self.collect(b)
+    ~~~~~~~~~^^^^^^^^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 75, in command
+    self.proc.stdin.write(value.encode() + b'\n'); self.proc.stdin.flush(); self.read_response()
+                                                                            ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off/firmware-peer/test_network_peer.py", line 40, in read_response
+    raise RuntimeError(f'board {self.role} exited: {self.proc.poll()} {self.proc.stderr.read().decode()}')
+RuntimeError: board A exited: 14
+
+        Start 122: ble_can_firmware_normal
+122/160 Test #122: ble_can_firmware_normal ............   Passed   15.84 sec
+        Start 123: ble_can_firmware_cut
+123/160 Test #123: ble_can_firmware_cut ...............   Passed   11.16 sec
+        Start 124: ble_can_firmware_corrupt
+124/160 Test #124: ble_can_firmware_corrupt ...........   Passed    7.50 sec
+        Start 125: ble_can_firmware_hang
+125/160 Test #125: ble_can_firmware_hang ..............   Passed   96.96 sec
+        Start 126: ble_can_firmware_disconnect
+126/160 Test #126: ble_can_firmware_disconnect ........   Passed    6.10 sec
+        Start 127: ble_can_application
+127/160 Test #127: ble_can_application ................   Passed   34.09 sec
+        Start 128: radio_stream
+128/160 Test #128: radio_stream .......................   Passed    0.42 sec
+        Start 129: recorder
+129/160 Test #129: recorder ...........................   Passed    0.33 sec
+        Start 130: remote_commands
+130/160 Test #130: remote_commands ....................   Passed    0.31 sec
+        Start 131: resources
+131/160 Test #131: resources ..........................   Passed    0.27 sec
+        Start 132: row_adc
+132/160 Test #132: row_adc ............................   Passed    0.27 sec
+        Start 133: row_manager
+133/160 Test #133: row_manager ........................   Passed    0.31 sec
+        Start 134: runtime_services
+134/160 Test #134: runtime_services ...................   Passed    0.28 sec
+        Start 135: safety_supervisor
+135/160 Test #135: safety_supervisor ..................   Passed    0.28 sec
+        Start 136: sampler
+136/160 Test #136: sampler ............................   Passed    0.27 sec
+        Start 137: scheduler
+137/160 Test #137: scheduler ..........................   Passed    0.01 sec
+        Start 138: settings
+138/160 Test #138: settings ...........................   Passed    0.27 sec
+        Start 139: settings_flow
+139/160 Test #139: settings_flow ......................   Passed    0.30 sec
+        Start 140: startup_check
+140/160 Test #140: startup_check ......................   Passed    0.27 sec
+        Start 141: storage_finalize
+141/160 Test #141: storage_finalize ...................   Passed    0.26 sec
+        Start 142: system
+142/160 Test #142: system .............................   Passed    0.33 sec
+        Start 143: topology_apply
+143/160 Test #143: topology_apply .....................   Passed    0.56 sec
+        Start 144: topology_discovery
+144/160 Test #144: topology_discovery .................   Passed    0.29 sec
+        Start 145: topology_plan
+145/160 Test #145: topology_plan ......................   Passed    0.28 sec
+        Start 146: topology_store
+146/160 Test #146: topology_store .....................   Passed    0.27 sec
+        Start 147: usb_echo_client
+147/160 Test #147: usb_echo_client ....................   Passed    0.08 sec
+        Start 148: usb_echo_entry
+148/160 Test #148: usb_echo_entry .....................   Passed    0.29 sec
+        Start 149: usb_echo
+149/160 Test #149: usb_echo ...........................   Passed    0.27 sec
+        Start 150: usb_hal
+150/160 Test #150: usb_hal ............................   Passed    0.27 sec
+        Start 151: usb_link_hal
+151/160 Test #151: usb_link_hal .......................   Passed    0.28 sec
+        Start 152: watchpoints
+152/160 Test #152: watchpoints ........................   Passed    0.39 sec
+        Start 153: gen_definitions
+153/160 Test #153: gen_definitions ....................   Passed    0.45 sec
+        Start 154: asm_tests
+154/160 Test #154: asm_tests ..........................   Passed    0.04 sec
+        Start 155: diagnostic_reset_fence
+155/160 Test #155: diagnostic_reset_fence .............   Passed    0.03 sec
+        Start 156: cpu_profile_decode
+156/160 Test #156: cpu_profile_decode .................   Passed    0.03 sec
+        Start 157: vm_wake_decode
+157/160 Test #157: vm_wake_decode .....................   Passed    0.03 sec
+        Start 158: twin_counter
+158/160 Test #158: twin_counter .......................   Passed    0.37 sec
+        Start 159: twin_loop_and_counter
+159/160 Test #159: twin_loop_and_counter ..............   Passed    0.14 sec
+        Start 160: flow_cli
+160/160 Test #160: flow_cli ...........................   Passed    3.20 sec
+
+95% tests passed, 8 tests failed out of 160
+
+Total Test time (real) = 370.86 sec
+
+The following tests FAILED:
+	100 - radio_socket (Failed)
+	114 - radio_tcp_client (Failed)
+	116 - radio_can_firmware_normal (Failed)
+	117 - radio_can_firmware_cut (Failed)
+	118 - radio_can_firmware_corrupt (Failed)
+	119 - radio_can_firmware_hang (Failed)
+	120 - radio_can_firmware_disconnect (Failed)
+	121 - radio_can_application (Failed)
+Errors while running CTest

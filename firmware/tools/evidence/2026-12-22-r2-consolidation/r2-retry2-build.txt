@@ -1,0 +1,25 @@
+[0/2] Re-checking globbed directories...
+[1/15] Building C object test/CMakeFiles/test_platform_services_hal.dir/platform_services_hal/test_platform_services_hal.c.o
+[2/15] Building C object test/CMakeFiles/test_runtime_services.dir/runtime_services/test_runtime_services.c.o
+[3/15] Linking C executable test/test_deadline_clock_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[4/15] Linking C executable test/test_entry_health
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'middleware/safety_supervisor/libsafety_supervisor.a', 'platform/sim/libplatform_sim.a'
+[5/15] Linking C executable test/test_flow_channel
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[6/15] Linking C executable test/test_health_supervisor
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'platform/sim/libplatform_sim.a'
+[7/15] Building C object test/CMakeFiles/test_row_manager.dir/row_manager/test_row_manager.c.o
+[8/15] Linking C executable test/test_internal_bus
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[9/15] Linking C executable test/test_interpreter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[10/15] Building C object test/CMakeFiles/test_scheduler.dir/scheduler/test_scheduler.c.o
+[11/15] Linking C executable test/test_platform_services_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[12/15] Linking C executable test/test_row_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'app/scheduler/libscheduler.a', 'middleware/row_manager/librow_manager.a', 'platform/sim/libplatform_sim.a'
+[13/15] Linking C executable test/test_runtime_services
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[14/15] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

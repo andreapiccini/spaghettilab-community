@@ -1,0 +1,11 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Backbone firmware version: 1.0.0
+-- Configuring done (0.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+[0/4] Re-checking globbed directories...
+[1/6] Building C object middleware/row_manager/CMakeFiles/row_manager.dir/row_manager.c.o
+[2/6] Linking C static library middleware/row_manager/librow_manager.a
+[3/6] Linking C executable test/test_row_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'app/scheduler/libscheduler.a', 'middleware/row_manager/librow_manager.a', 'platform/sim/libplatform_sim.a'

@@ -30,7 +30,7 @@ arrotondamento dell'intero intervallo uint32. I contatori heap fake NON sono
 memoria MCU o prova di RTOS reale. Due errori di scrittura del nuovo test corretti:
 nome campo `length` e osservazione dei tick della notifica separata dal successivo
 poll della coda a zero tick. Fallimenti iniziali conservati, non attribuiti al target.
-Esito finale `r2-fixture-final-ctest.log`:10/10, con8casi platform passati.
+Esito finale `r2-fixture-final-ctest.txt`:10/10, con8casi platform passati.
 
 I log sono testo leggibile; rimossi solo spazi finali per Git, con hash originali
 e suffissi esatti ricostruibili in log-format.json. Originali privati conservati.
@@ -38,4 +38,4 @@ Nessun raw dispositivo, stack, NVS o USB. Non confondere fake SDK, sanitizer,
 compilazione target, misure fisiche e CI. Regressioni native precedenti restano
 storiche: nessuna nuova esecuzione nativa attestata qui.
 
-Controllo negativo privato: stesso HAL reale, alterato solo clear-on-entry della notifica; il nuovo caso del gap fallisce come previsto. Mutante mai incluso nel firmware o fra i CTest positivi. `negative-wake.json` conserva gli hash sorgente e `negative-wake.log` il fallimento atteso. `r2-last-test.log` contiene gli esiti Unity dei dieci gruppi, senza nuove esecuzioni.
+Controllo negativo privato: stesso HAL reale, alterato solo clear-on-entry della notifica; il nuovo caso del gap fallisce come previsto. Mutante mai incluso nel firmware o fra i CTest positivi. `negative-wake.json` conserva gli hash sorgente e `negative-wake.txt` il fallimento atteso. `r2-last-test.txt` contiene gli esiti Unity dei dieci gruppi, senza nuove esecuzioni.

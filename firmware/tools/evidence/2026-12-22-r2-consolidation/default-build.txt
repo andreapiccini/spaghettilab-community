@@ -1,0 +1,291 @@
+[0/2] Re-checking globbed directories...
+[1/180] Building C object test/CMakeFiles/test_can_example.dir/can_example/test_can_example.c.o
+[2/180] Building C object test/CMakeFiles/test_deadline_clock_hal_legacy.dir/deadline_clock_hal/test_deadline_clock_hal.c.o
+[3/180] Building C object test/CMakeFiles/can_example_board.dir/can_example/board.c.o
+[4/180] Building C object test/CMakeFiles/test_debug_condition.dir/debug_control/test_condition.c.o
+[5/180] Building C object test/CMakeFiles/test_device_commands.dir/device_commands/test_device_commands.c.o
+[6/180] Building C object test/CMakeFiles/test_can_clock_network.dir/can_clock_network/test_can_clock_network.c.o
+[7/180] Building C object test/CMakeFiles/test_debug_cost.dir/debug_cost/test_debug_cost.c.o
+[8/180] Building C object test/CMakeFiles/test_generated.dir/generated/test_generated.c.o
+[9/180] Building C object test/CMakeFiles/firmware_network_board.dir/can_example/board.c.o
+[10/180] Building C object test/CMakeFiles/test_log_services.dir/log_services/test_log_services.c.o
+[11/180] Building C object test/CMakeFiles/test_io_runtime.dir/io_runtime/test_io_runtime.c.o
+[12/180] Building C object test/CMakeFiles/test_internal_bus.dir/internal_bus/test_internal_bus.c.o
+[13/180] Building C object test/CMakeFiles/test_platform_sim.dir/platform_sim/test_platform_sim.c.o
+[14/180] Building C object test/CMakeFiles/test_power.dir/power/test_power.c.o
+[15/180] Building C object test/CMakeFiles/test_power_quota.dir/power_quota/test_power_quota.c.o
+[16/180] Building C object test/CMakeFiles/test_power_quota_wire.dir/power_quota/test_wire.c.o
+[17/180] Building C object test/CMakeFiles/test_pulse_hal.dir/__/platform/esp32s3/pulse_symbols.c.o
+[18/180] Building C object test/CMakeFiles/test_program_verify.dir/program_manager/test_verify.c.o
+[19/180] Building C object test/CMakeFiles/test_pulse_symbols.dir/pulse_symbols/test_pulse_symbols.c.o
+[20/180] Building C object test/CMakeFiles/test_pulse_hal.dir/pulse_hal/test_pulse_hal.c.o
+[21/180] Building C object test/CMakeFiles/test_pulse_symbols.dir/__/platform/esp32s3/pulse_symbols.c.o
+[22/180] Building C object test/CMakeFiles/test_program_manager.dir/program_manager/test_program_manager.c.o
+[23/180] Building C object test/CMakeFiles/test_radio.dir/radio/test_radio.c.o
+[24/180] Building C object test/CMakeFiles/test_radio_socket.dir/radio/test_socket.c.o
+[25/180] Building C object test/CMakeFiles/test_radio_credentials.dir/radio_credentials/test_radio_credentials.c.o
+[26/180] Building C object test/CMakeFiles/test_radio_sdk_policy.dir/radio_credentials/test_sdk_policy.c.o
+[27/180] Building C object test/CMakeFiles/test_radio_sdk_policy.dir/__/platform/esp32s3/hal_radio_secret_esp32s3.c.o
+[28/180] Building C object test/CMakeFiles/test_radio_ble.dir/radio_ble/test_radio_ble.c.o
+[29/180] Building C object test/CMakeFiles/test_radio_flow.dir/radio_flow/test_radio_flow.c.o
+[30/180] Building C object test/CMakeFiles/radio_pairing_peer.dir/radio_pairing/peer.c.o
+[31/180] Building C object test/CMakeFiles/test_radio_pairing.dir/radio_pairing/test_radio_pairing.c.o
+[32/180] Building C object test/CMakeFiles/radio_security_peer.dir/radio_security/peer.c.o
+[33/180] Building C object test/CMakeFiles/test_radio_security.dir/radio_security/test_radio_security.c.o
+[34/180] Building C object test/CMakeFiles/radio_tcp_peer.dir/radio_stream/tcp_peer.c.o
+[35/180] Building C object test/CMakeFiles/test_radio_stream.dir/radio_stream/test_radio_stream.c.o
+[36/180] Building C object test/CMakeFiles/radio_ble_peer.dir/radio_stream/ble_peer.c.o
+[37/180] Building C object test/CMakeFiles/radio_network_board.dir/can_example/board.c.o
+[38/180] Building C object test/CMakeFiles/test_resources.dir/resources/test_resources.c.o
+[39/180] Building C object test/CMakeFiles/test_recorder.dir/recorder/test_recorder.c.o
+[40/180] Building C object test/CMakeFiles/test_recorder.dir/recorder/callback_boundary.c.o
+[41/180] Building C object test/CMakeFiles/test_runtime_services.dir/runtime_services/test_runtime_services.c.o
+[42/180] Building C object test/CMakeFiles/test_remote_commands.dir/remote_commands/test_remote_commands.c.o
+[43/180] Building C object test/CMakeFiles/test_row_adc.dir/row_adc/test_row_adc.c.o
+[44/180] Building C object test/CMakeFiles/test_settings.dir/settings/test_settings.c.o
+[45/180] Building C object test/CMakeFiles/test_sampler.dir/sampler/test_sampler.c.o
+[46/180] Building C object test/CMakeFiles/test_safety_supervisor.dir/safety_supervisor/test_safety_supervisor.c.o
+[47/180] Building C object test/CMakeFiles/test_settings_flow.dir/settings_flow/test_settings_flow.c.o
+[48/180] Building C object test/CMakeFiles/test_system.dir/system/test_system.c.o
+[49/180] Building C object test/CMakeFiles/test_storage_finalize.dir/storage_finalize/test_storage_finalize.c.o
+[50/180] Building C object test/CMakeFiles/test_system.dir/programs/tmp102_topology.c.o
+[51/180] Building C object test/CMakeFiles/test_system.dir/system/test_tmp102.c.o
+[52/180] Building C object test/CMakeFiles/test_startup_check.dir/startup_check/test_startup_check.c.o
+[53/180] Building C object test/CMakeFiles/test_topology_store.dir/topology_store/test_topology_store.c.o
+[54/180] Building C object test/CMakeFiles/test_topology_plan.dir/topology_plan/test_topology_plan.c.o
+[55/180] Building C object test/CMakeFiles/test_usb_echo.dir/__/platform/esp32s3/usb_echo.c.o
+[56/180] Building C object test/CMakeFiles/test_usb_echo.dir/usb_echo/test_usb_echo.c.o
+[57/180] Building C object test/CMakeFiles/test_topology_apply.dir/topology_apply/test_topology_apply.c.o
+[58/180] Building C object test/CMakeFiles/test_usb_echo_entry.dir/__/platform/esp32s3/main_esp32s3.c.o
+[59/180] Building C object test/CMakeFiles/test_usb_echo_entry.dir/usb_echo/test_entry.c.o
+[60/180] Building C object test/CMakeFiles/test_topology_discovery.dir/topology_discovery/test_topology_discovery.c.o
+[61/180] Building C object test/CMakeFiles/test_usb_hal.dir/__/platform/esp32s3/hal_comm_esp32s3.c.o
+[62/180] Building C object test/CMakeFiles/test_usb_hal.dir/usb_hal/test_usb_hal.c.o
+[63/180] Building C object test/CMakeFiles/test_usb_link_hal.dir/usb_link_hal/test_usb_link_hal.c.o
+[64/180] Building C object test/CMakeFiles/flow_cli_codec_peer.dir/flow_cli/codec_peer.c.o
+[65/180] Building C object test/CMakeFiles/test_watchpoints.dir/watchpoints/test_watchpoints.c.o
+[66/180] Linking C executable platform/sim/backbone_sim
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[67/180] Linking C executable platform/sim/backbone_twin
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[68/180] Linking C executable test/test_adc_gpio
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[69/180] Linking C executable test/test_bench_bus
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[70/180] Linking C executable test/test_bench_console
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[71/180] Linking C executable test/test_bench_can
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[72/180] Linking C executable test/test_bench_diagnostics
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[73/180] Linking C executable test/test_bench_storage
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[74/180] Linking C executable test/test_bench_leds
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[75/180] Linking C executable test/test_bench_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[76/180] Linking C executable test/test_bench_storage_runtime
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[77/180] Linking C executable test/test_black_box
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/checksum/libchecksum.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'platform/sim/libplatform_sim.a'
+[78/180] Linking C executable test/test_bench_timer
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[79/180] Linking C executable test/test_black_box_flow
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[80/180] Linking C executable test/test_bsp_backbone
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[81/180] Linking C executable test/test_bus_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[82/180] Linking C executable test/test_can_bridge
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[83/180] Linking C executable test/test_can_clock_core
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[84/180] Linking C executable test/test_can_clock_network
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[85/180] Linking C executable test/test_can_driver
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[86/180] Linking C executable test/test_can_example
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/device_registry/libdevice_registry.a', 'platform/sim/libplatform_sim.a'
+[87/180] Linking C executable test/test_can_completion
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[88/180] Linking C executable test/can_example_board
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[89/180] Linking C executable test/test_canard_sparse
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[90/180] Linking C executable test/test_capture_ring
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[91/180] Linking C executable test/test_capture_flow
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[92/180] Linking C executable test/test_can_tunnel
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/can_bridge/libcan_bridge.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[93/180] Linking C executable test/test_checksum
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/checksum/libchecksum.a', 'platform/sim/libplatform_sim.a'
+[94/180] Linking C executable test/test_context_priorities
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[95/180] Linking C executable test/test_cpu_profile
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'platform/sim/libplatform_sim.a'
+[96/180] Linking C executable test/test_crash_policy
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'middleware/settings/libsettings.a', 'platform/sim/libplatform_sim.a'
+[97/180] Linking C executable test/test_deadline_clock_hal_legacy
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[98/180] Linking C executable test/test_debug_condition
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[99/180] Linking C executable test/test_debug_control
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/debug_control/libdebug_control.a', 'app/interpreter/libinterpreter.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[100/180] Linking C executable test/test_debug_cost
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[101/180] Linking C executable test/test_diagnostics
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'platform/sim/libplatform_sim.a'
+[102/180] Linking C executable test/test_device_commands
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/device_registry/libdevice_registry.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[103/180] Linking C executable test/test_entry
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[104/180] Linking C executable test/test_device_registry
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[105/180] Linking C executable test/test_firmware_readback
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/checksum/libchecksum.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[106/180] Linking C executable test/test_firmware_update
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[107/180] Linking C executable test/test_firmware_boot
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[108/180] Linking C executable test/test_firmware_usb
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[109/180] Linking C executable test/test_firmware_plan
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[110/180] Linking C executable test/test_firmware_manifest
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[111/180] Linking C executable test/test_firmware_master
+ld: warning: ignoring duplicate libraries: 'lib/checksum/libchecksum.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[112/180] Linking C executable test/test_firmware_proof
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[113/180] Linking C executable test/test_flow_channel
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[114/180] Linking C executable test/test_firmware_target
+ld: warning: ignoring duplicate libraries: 'lib/checksum/libchecksum.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[115/180] Linking C executable test/firmware_network_board
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[116/180] Linking C executable test/firmware_image_artifact
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[117/180] Linking C executable test/test_generated
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[118/180] Linking C executable test/test_generator
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[119/180] Linking C executable test/test_hal_headers
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[120/180] Linking C executable test/test_health_supervisor
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'platform/sim/libplatform_sim.a'
+[121/180] Linking C executable test/test_ops_local
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[122/180] Linking C executable test/test_internal_bus
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[123/180] Linking C executable test/test_io_access
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[124/180] Linking C executable test/test_services
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/generated/libgenerated.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[125/180] Linking C executable test/test_led_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[126/180] Linking C executable test/test_io_runtime
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/io_access/libio_access.a', 'platform/sim/libplatform_sim.a'
+[127/180] Linking C executable test/test_log_flow
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[128/180] Linking C executable test/test_led_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[129/180] Linking C executable test/test_log_services
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/generated/libgenerated.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[130/180] Linking C executable test/test_manual_rows
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[131/180] Linking C executable test/test_matrix_variant
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[132/180] Linking C executable test/test_message_codec
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[133/180] Linking C executable test/test_meter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[134/180] Linking C executable test/test_platform_sim
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[135/180] Linking C executable test/test_power
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[136/180] Linking C executable test/test_mode_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[137/180] Linking C executable test/test_power_quota_wire
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[138/180] Linking C executable test/test_power_quota
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[139/180] Linking C executable test/test_program_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/program_manager/libprogram_manager.a', 'platform/sim/libplatform_sim.a'
+[140/180] Linking C executable test/test_program_verify
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[141/180] Linking C executable test/test_radio_socket
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[142/180] Linking C executable test/test_pulse_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[143/180] Linking C executable test/test_pulse_symbols
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[144/180] Linking C executable test/test_radio
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[145/180] Linking C executable test/test_radio_sdk_policy
+[146/180] Linking C executable test/test_radio_credentials
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[147/180] Linking C executable test/test_radio_ble
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[148/180] Linking C executable test/test_radio_flow
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[149/180] Linking C executable test/test_radio_security
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[150/180] Linking C executable test/radio_pairing_peer
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[151/180] Linking C executable test/test_radio_pairing
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[152/180] Linking C executable test/radio_security_peer
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[153/180] Linking C executable test/radio_ble_peer
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[154/180] Linking C executable test/test_radio_stream
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/flow_channel/libflow_channel.a', 'platform/sim/libplatform_sim.a'
+[155/180] Linking C executable test/radio_tcp_peer
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[156/180] Linking C executable test/radio_network_board
+ld: warning: ignoring duplicate libraries: 'platform/sim/libplatform_sim.a'
+[157/180] Linking C executable test/test_row_adc
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[158/180] Linking C executable test/test_resources
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/health_supervisor/libhealth_supervisor.a', 'platform/sim/libplatform_sim.a'
+[159/180] Linking C executable test/test_remote_commands
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'middleware/can_bridge/libcan_bridge.a', 'middleware/device_registry/libdevice_registry.a', 'platform/sim/libplatform_sim.a'
+[160/180] Linking C executable test/test_recorder
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/diagnostics/libdiagnostics.a', 'middleware/flow_channel/libflow_channel.a', 'middleware/internal_bus/libinternal_bus.a', 'platform/sim/libplatform_sim.a'
+[161/180] Linking C executable test/test_runtime_services
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[162/180] Linking C executable test/test_safety_supervisor
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[163/180] Linking C executable test/test_row_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/interpreter/libinterpreter.a', 'app/scheduler/libscheduler.a', 'middleware/row_manager/librow_manager.a', 'platform/sim/libplatform_sim.a'
+[164/180] Linking C executable test/test_sampler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[165/180] Linking C executable test/test_storage_finalize
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'lib/generated/libgenerated.a', 'platform/sim/libplatform_sim.a'
+[166/180] Linking C executable test/test_settings
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[167/180] Linking C executable test/test_startup_check
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/settings/libsettings.a', 'platform/sim/libplatform_sim.a'
+[168/180] Linking C executable test/test_settings_flow
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'middleware/settings/libsettings.a', 'platform/sim/libplatform_sim.a'
+[169/180] Linking C executable test/test_topology_plan
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[170/180] Linking C executable test/test_topology_discovery
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[171/180] Linking C executable test/test_topology_apply
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[172/180] Linking C executable test/test_system
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[173/180] Linking C executable test/test_usb_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[174/180] Linking C executable test/test_topology_store
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[175/180] Linking C executable test/test_usb_echo
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[176/180] Linking C executable test/test_usb_echo_entry
+[177/180] Linking C executable test/flow_cli_codec_peer
+[178/180] Linking C executable test/test_usb_link_hal
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'bsp/backbone/libbackbone.a', 'platform/sim/libplatform_sim.a'
+[179/180] Linking C executable test/test_watchpoints
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
