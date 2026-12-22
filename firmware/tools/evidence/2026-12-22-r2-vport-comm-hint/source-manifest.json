@@ -1,0 +1,12 @@
+{
+  "base_commit": "8b0ca2a2614f93f5046a17d199376e33f3afd23d",
+  "files": {
+    "CMakeLists.txt": "a53db0c6e7efc2105aff3331dcef7702e0457ff42aee77d1c7ac500ae222d01e",
+    "middleware/row_manager/row_manager.c": "a33981af1adf66bb99ccc93854971ddfd5a70945e064470323e2af5fa964f43b",
+    "platform/esp32s3/CMakeLists.txt": "fdd648971c85172c15ba9f6312f08df6707d2fdfda4eef70c008aebce3b3735b",
+    "platform/esp32s3/r2_hot_code.lf": "912a718818a8b540d86bbfca7ecf99ce3d16c86f68042bf03f76413c9078d906",
+    "test/platform_services_hal/fake/services_sdk.h": "653509a3e196cabbf60c88a7bbd905c8e05ab5561b3c39b69f6908d3252c0244",
+    "test/platform_services_hal/test_platform_services_hal.c": "ad2456ad3c32c4b201c5de8e82705f31913860db5661c28b116c1e2a91e50f6a"
+  },
+  "scope": "Exact source overlay; IRAM option exists but is OFF in this candidate"
+}

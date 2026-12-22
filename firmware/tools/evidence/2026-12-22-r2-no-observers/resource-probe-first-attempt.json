@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "scope": "Idle-only public identity,registered task metadata and conservative untouched-prefix lower bounds; no raw stack bytes or firmware calls",
+  "error": "AssertionError('OpenOCD exited')",
+  "cores_resumed": true,
+  "reason": "OpenOCD could not bind local Tcl socket under restricted host permissions; no halt/read/reset was executed. Authorized retry used exact target and succeeded."
+}

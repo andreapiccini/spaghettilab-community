@@ -59,6 +59,9 @@ _Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&_Alignof(atomic_uint)>=4,
 static inline void admission_busy(void)
 {atomic_store_explicit(&runtime_admission,HAL_BUSY,memory_order_release);}
 #endif
+#if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
+static atomic_uint comm_commit_pending;
+#endif
 /* Every existing unlock publishes the same composite result while its fields
  * are protected. Covers Runtime writers, Comm commit and future locked paths.
  * Readers can conservatively retain BUSY until the actual transition finishes. */
@@ -66,6 +69,9 @@ static inline void admission_busy(void)
 static inline void row_unlock(void)
 {
     atomic_store_explicit(&runtime_admission,detach_status_locked(),memory_order_release);
+#if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
+    atomic_store_explicit(&comm_commit_pending,rm.vport.stage==VP_COMMIT,memory_order_release);
+#endif
     hal_unlock(rm.lock);
 }
 #else
@@ -104,6 +110,9 @@ static void settings_changed(uint8_t local,const Event *event)
 }
 ErrorCode row_manager_init(void)
 {
+#if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
+    atomic_store_explicit(&comm_commit_pending,0,memory_order_relaxed);
+#endif
 #if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
     admission_busy(); /* Startup only; no consumers until init is complete. */
 #endif
@@ -496,6 +505,10 @@ static void vport_round(void)
 ErrorCode row_manager_comm_round(void)
 {
     if(!rm.lock)return HAL_INVALID_PARAM;
+#if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
+    /* A hint is never permission: the original locked check remains below. */
+    if(!atomic_load_explicit(&comm_commit_pending,memory_order_acquire))return ERR_OK;
+#endif
     hal_lock(rm.lock);
     if(rm.vport.stage != VP_COMMIT) {row_unlock();return ERR_OK;}
     rm.vport.stage=VP_COMMITTING;

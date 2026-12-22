@@ -1,0 +1,194 @@
+{
+  "completed": true,
+  "scope": "Physical32autostart VM contexts,1ms waits and local increments for10s; pause/read all32 confirms execution beyond truncated16Status; no timing accuracy claim",
+  "snapshots": [
+    {
+      "protothread": 0,
+      "position": 7,
+      "increments": 7333
+    },
+    {
+      "protothread": 1,
+      "position": 20,
+      "increments": 7335
+    },
+    {
+      "protothread": 2,
+      "position": 37,
+      "increments": 7336
+    },
+    {
+      "protothread": 3,
+      "position": 52,
+      "increments": 7337
+    },
+    {
+      "protothread": 4,
+      "position": 67,
+      "increments": 7338
+    },
+    {
+      "protothread": 5,
+      "position": 82,
+      "increments": 7339
+    },
+    {
+      "protothread": 6,
+      "position": 97,
+      "increments": 7340
+    },
+    {
+      "protothread": 7,
+      "position": 110,
+      "increments": 7342
+    },
+    {
+      "protothread": 8,
+      "position": 127,
+      "increments": 7343
+    },
+    {
+      "protothread": 9,
+      "position": 142,
+      "increments": 7344
+    },
+    {
+      "protothread": 10,
+      "position": 155,
+      "increments": 7346
+    },
+    {
+      "protothread": 11,
+      "position": 170,
+      "increments": 7347
+    },
+    {
+      "protothread": 12,
+      "position": 187,
+      "increments": 7348
+    },
+    {
+      "protothread": 13,
+      "position": 200,
+      "increments": 7351
+    },
+    {
+      "protothread": 14,
+      "position": 217,
+      "increments": 7352
+    },
+    {
+      "protothread": 15,
+      "position": 230,
+      "increments": 7354
+    },
+    {
+      "protothread": 16,
+      "position": 245,
+      "increments": 7355
+    },
+    {
+      "protothread": 17,
+      "position": 262,
+      "increments": 7356
+    },
+    {
+      "protothread": 18,
+      "position": 275,
+      "increments": 7359
+    },
+    {
+      "protothread": 19,
+      "position": 290,
+      "increments": 7360
+    },
+    {
+      "protothread": 20,
+      "position": 305,
+      "increments": 7362
+    },
+    {
+      "protothread": 21,
+      "position": 322,
+      "increments": 7363
+    },
+    {
+      "protothread": 22,
+      "position": 337,
+      "increments": 7365
+    },
+    {
+      "protothread": 23,
+      "position": 352,
+      "increments": 7367
+    },
+    {
+      "protothread": 24,
+      "position": 365,
+      "increments": 7369
+    },
+    {
+      "protothread": 25,
+      "position": 380,
+      "increments": 7372
+    },
+    {
+      "protothread": 26,
+      "position": 395,
+      "increments": 7375
+    },
+    {
+      "protothread": 27,
+      "position": 410,
+      "increments": 7377
+    },
+    {
+      "protothread": 28,
+      "position": 425,
+      "increments": 7380
+    },
+    {
+      "protothread": 29,
+      "position": 440,
+      "increments": 7382
+    },
+    {
+      "protothread": 30,
+      "position": 455,
+      "increments": 7383
+    },
+    {
+      "protothread": 31,
+      "position": 470,
+      "increments": 7386
+    }
+  ],
+  "boot_before": 336,
+  "package_sha256": "d88926aa125a93ae95c400a31e02a75e71700ffb776d45d15706e242a6adf4a1",
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cpu_load": 71.0,
+    "slowest_turn_us": 236
+  },
+  "boot_after": 336,
+  "cleanup_completed": true
+}

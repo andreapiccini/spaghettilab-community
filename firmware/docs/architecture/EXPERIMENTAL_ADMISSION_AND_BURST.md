@@ -38,3 +38,17 @@ Concentrare i crediti può ritardare la manutenzione fino a448istruzioni nello s
 Tetto512Bdati statici rispetto25d53,heapiniziale≤4096B,frame≤+256B,testo≤24KiB. Burstaggiunge≤16Bstatici e≤64Balla catenaRuntime. Candidato corretto:b1d98b39,464Bdati totali,11000Btesto incl512BIRAM,catena+16B; NON misure di heap/watermarkMCU della nuova immagine. Prima catena+80Binvalidata,nessunflash,nessuna soglia ampliata.
 
 FlagROWsoloRowManager/Scheduler,Burstsoloentry/Scheduler con sbb_module(DEFINES),SDKinvariato e riusato. Non fare dipendere moduli terzi dai defineprivati. Cache di banco conservano esperimentiON: usare build nuove o disattivare esplicitamente tutti i flag,con quantum64 seBurstOFF. Piani e prove collegati nella [ripresa](../../tools/RESUME_2026-12-20.md); nuovi cambi di politica,contratti o budget seguono sempreAGENTS.md.
+
+
+## Esperimento Vport Comm hint — 22 dicembre, default OFF
+
+DEC-R2-VPORT-COMM-HINT usa lo stesso publisher row_unlock, soltanto con R2 e
+snapshot righe abilitati. Quando selezionato, ogni rilascio del mutex deve anche
+pubblicare se lo stato Vport è VP_COMMIT. Comm usa il bit soltanto per saltare
+il caso vuoto, poi ricontrolla sotto mutex prima di qualsiasi persistenza.
+Nessun campo RowManager letto senza lock e nessuna nuova autorità. Nuovi
+scrittori dello stato Vport devono rispettare entrambi i publisher; non sostituire
+row_unlock con hal_unlock diretto. Inizializzazione prima dei contesti, percorso
+NVS/errore/annullamento e frequenza Comm invariati. Piano e limiti in
+[PROPOSED_R2_VPORT_COMM_HINT_2026-12-22.md](PROPOSED_R2_VPORT_COMM_HINT_2026-12-22.md).
+Non è ancora una modifica adottata o una prova fisica di precisione.

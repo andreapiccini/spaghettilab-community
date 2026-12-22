@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Private negative oracle only; same real HAL source with one intentional lost-wake bug, never firmware or passing CTest",
+  "mutation": "Clear notifications on entry instead of only exit, losing event injected after queue poll",
+  "expected_failure_observed": true,
+  "exit": 1,
+  "control_source_sha256": "0ce001e5239e0d934b76799b870f04cbc3058a0ba59dffa00a0e1c59a95220b8",
+  "mutated_source_sha256": "1ab5c3ef2ea67581eb4d80a4d669e92f158c80baf21efe6b3aa5652b2593edca"
+}

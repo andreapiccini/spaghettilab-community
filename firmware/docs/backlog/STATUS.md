@@ -1,5 +1,16 @@
 # Stato corrente dei ticket
 
+Aggiornamento 22 dicembre: riferimento sperimentale Vport Comm hint e10acd,
+SDKboot337 dopo reset e due60s /4500campioni senza anticipi o oltre+1ms.
+Compute+5%circa controcc2f,singolo mediana188/184µs,VM07originale600/600,
+32/32contesti,risorseMCU5928B e prefissi verificati. Non è garanzia sotto100µs
+o collaudo elettrico Vport. Indice e IRAM scartati per nuovi picchi; fonte e dati
+conservati. Consolidamento default152/160,ottoTCP negati poi8/8 passati;
+10gruppi R2 ASan/UBSan e2nativi sul nuovo hint passati. Prossimo piano ordinary
+IRQ preempt scritto prima del codice,non implementato al checkpoint. DefaultOFF,
+nessunmain/tag/nuovaCI o criteriooriginale chiuso. Vedere
+[stato timing](TIMING_CONSOLIDATION.md).
+
 Aggiornamento21dicembre2026:sonda publish approvata e provata,6ASanUBSan/3nativi/3OFF eSDKON/OFF passati,164Bstrutture/BSS+160B,testo+1272B,zeroIRAM. Worst1511µs:1201RowManager/310checkpoint,1001µs acquisizione mutex da+62a+1063 nella stessa finestra;Ready+1399/VM+112. Nessuna publish sovrapposta,le sue fasi NON quantificate. Detentore/CPUesclusiva non identificati. Nuova sonda proprietario/rilascio proposta,non approvata. Riferimento25d53/SDKboot292,60s+funzionali/INFO/righeisolate,archivio invariato eUSBchiusa. Nessun criteriooriginale/main/tag o nuova CI chiuso. [Prove](../../tools/evidence/2026-12-21-r2-publish-cost/README.md) · [Piano](../architecture/PROPOSED_R2_ROW_LOCK_OWNER_TRACE_2026-12-21.md).
 
 Aggiornamento21dicembre2026:continuazioneR2 provata fisicamente8/16,entrambe escluse. Q8concorrente5/1000+8/200+0/50oltre+1ms,VM07originale30/600,max1299µs. Q16singolo1/1000,max1644µs,concorrente4/1000+4/200+0/50;VM07originale0/600,max698µs.4gruppi ASan/UBSan perquantum,2OFF eSDK/audit passati,0Bstatici/stack/IRAM,+28Btesto. Riferimento25d53 identificato boot289,conferma dedotta da rebootconrollbackSDK,notifica non ricevuta;60s+funzionali/INFO/righeisolate,archivio invariato eUSBchiusa. RecuperoUSB intermittente registrato separatamente. Nuova sonda publish proposta,non approvata. Nessun criteriooriginale/tag o nuova CI chiuso. [Prove](../../tools/evidence/2026-12-21-r2-continuation/README.md) · [Piano](../architecture/PROPOSED_R2_PUBLISH_COST_TRACE_2026-12-21.md).

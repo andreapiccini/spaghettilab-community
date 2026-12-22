@@ -1,5 +1,65 @@
 # Architettura corrente del firmware
 
+
+
+## Checkpoint 22 dicembre — riferimento sperimentale senza osservatori
+
+Immagine cc2f2e / ELF 01af11, SDK boot 330. Due screening da 60 s con 4500
+campioni: nessuno anticipato o oltre +1 ms. Singolo 1 ms: mediane 203,5/211 µs,
+picchi 530/556 µs. Concorrenti 1 ms: mediane 203/205 µs, picchi 669/670 µs.
+Sono ritardi **aggiuntivi**, non durate totali. VM07 originale: 600/600 eventi,
+max 958 µs entro ±1 ms; 32/32 contesti verificati, almeno 7234 incrementi.
+Throughput compute circa +18% contro clock con osservatori: non è CPU libera.
+[Prove e limiti](../../tools/evidence/2026-12-22-r2-no-observers/README.md). Il raro +1093 µs non ricompare in queste finestre;
+non è dimostrata l'eliminazione universale e l'obiettivo sotto 100 µs resta aperto.
+Funzioni, debug Flow, recorder, logging e protezioni sono conservati. Tutti gli
+osservatori temporanei sono compilati OFF.
+
+Nuove risorse MCU: heap iniziale R2 5928 B, prefissi liberi Runtime almeno 512 B
+e worker almeno 2048 B. Altri ruoli non rimisurati. Free 14723 / largest 7680 B
+sono snapshot di startup, non heap live. Sonda di 77,8 ms e core ripresi, poi
+reset normale 330→331 e 10 s salutari prima della ripetizione. Archivio 22 / boot
+311 conservato; righe libere e isolate, nessun errore; INFO ripristinato.
+
+Indice bus R2 provato e **scartato**: immagine 5975205, compute +6,1%, ma
+un timer 10 ms a +1563 µs. Nessuna adozione. Ripristino ordinario esatto cc2f
+confermato dal SDK, boot 333; controllo readonly di 10 s salutare, archivio
+invariato. cc2f è il riferimento sperimentale corrente, 25d53 resta il prodotto
+storico non caricato ora. Sessione 71 mantiene la USB, nessun intervento fisico
+pendente. Consolidamento funzionale host in corso, non nuova prova di prestazione.
+Consolidamento host: default 152/160, gli otto TCP locali negati poi 8/8 passati
+con accesso locale autorizzato; 10 gruppi mirati R2 ASan/UBSan passati. Banco
+SDK esteso per le notifiche; il controllo negativo con perdita volontaria del
+risveglio fallisce come previsto. Nessun C target cambiato per questa estensione.
+
+Esperimento IRAM 9e42e6 / ELF4aadb5, SDKboot334: singolo mediana165µs,
+max468; concorrente1ms mediana172,5µs ma un evento a+1255µs. **Scartato**,
+nessuna adozione nonostante mediana e compute migliori. Ripristino ordinario
+cc2f confermato, boot335; salute readonly10s, righe isolate, INFO e archivio invariati.
+
+Vport Comm hint e10acd / ELFe3564f qualificato e selezionato come nuovo
+riferimento sperimentale: due60s,4500campioni senza anticipi/oltre+1ms,compute
+circa+5%,singolo mediana188/184µs;concorrenti simili. VM07originale600/600,max910µs;
+32/32contesti. Nuova sonda77,1ms:heapiniziale5928B,prefissi Runtime>=512B/worker
+>=2048B,altri ruoli non rimisurati. Free14867/largest7680sono snapshotstartup,
+nonheaplive. Reset336→337 e10s salutari prima della ripetizione. INFO,archivio22/
+boot311 e16righe isolate conservati. Host10ASan/UBSan,native2 e RowManagerOFF1
+passati; negativo privato che omette il publisher perde i commit e fallisce4casi.
+
+Salta soltanto il mutex Comm nel caso vuoto, con indicatore atomico pubblicato
+da row_unlock; controlli originali sotto lock per il lavoro vero. Frequenze e
+protezioni invariate. +8Bstatici con padding,+792Btesto,noIRAM controcc2f. Non è
+prova elettrica Vport né garanzia sotto100µs. cc2f resta fallback sperimentale;
+25d53èil prodotto storico,NON caricato. Scheda corrente e10,boot337,sessione71
+USB mantenuta senza richieste fisiche. Indice,IRAM e osservatori OFF.
+
+Prossimo piano registrato: controllo IRQ fra istruzioni ordinarie e armamento
+prima del frammento ordinario del checkpoint. Non implementato al checkpoint;
+confronto solo controe10qualificato. Non interrompe a metà syscall o mutex.
+Default sperimentaliOFF; nessun main,tag,nuovaCI o criterio originale chiuso.
+I checkpoint sotto sono cronologia.
+
+
 ## Checkpoint22dicembre — clock qualificato, variante senza osservatori in caricamento
 
 Nuova politica first-resume migliora i concorrenti; due60sa1ebab tutti i concorrenti

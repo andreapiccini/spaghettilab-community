@@ -1,0 +1,8 @@
+{
+  "completed": true,
+  "scope": "Private negative oracle only; same actual RowManager with intentionally missing publication of commit readiness; never firmware or positive CTest",
+  "expected_failure_observed": true,
+  "exit": 4,
+  "control_source_sha256": "a33981af1adf66bb99ccc93854971ddfd5a70945e064470323e2af5fa964f43b",
+  "mutated_source_sha256": "680ce7eccda1ce59ba86a5cd42f6aceb1c2841cc0ed76d3360ace1cac713cfc9"
+}

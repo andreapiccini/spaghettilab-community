@@ -13,6 +13,8 @@
 #define portMAX_DELAY UINT32_MAX
 #define portYIELD_FROM_ISR() ((void)0)
 #define MALLOC_CAP_SPIRAM 1
+#define MALLOC_CAP_INTERNAL 2
+#define MALLOC_CAP_8BIT 4
 #define ESP_TIMER_TASK 0
 typedef int BaseType_t;
 typedef unsigned UBaseType_t;
@@ -22,6 +24,7 @@ typedef void *QueueHandle_t;
 typedef void *SemaphoreHandle_t;
 typedef void (*TaskFunction_t)(void *);
 typedef void *esp_timer_handle_t;
+typedef enum {eSetBits} eNotifyAction;
 typedef struct {void (*callback)(void *);void *arg;int dispatch_method;const char *name;} esp_timer_create_args_t;
 int esp_timer_create(const esp_timer_create_args_t *,esp_timer_handle_t *);
 int esp_timer_start_periodic(esp_timer_handle_t,uint64_t);
@@ -29,6 +32,12 @@ int esp_timer_delete(esp_timer_handle_t);
 int64_t esp_timer_get_time(void);
 BaseType_t xQueueSend(QueueHandle_t,const void *,TickType_t);
 BaseType_t xQueueReceive(QueueHandle_t,void *,TickType_t);
+TaskHandle_t xTaskGetCurrentTaskHandle(void);
+BaseType_t xTaskNotify(TaskHandle_t,uint32_t,eNotifyAction);
+BaseType_t xTaskNotifyFromISR(TaskHandle_t,uint32_t,eNotifyAction,BaseType_t *);
+BaseType_t xTaskNotifyWait(uint32_t,uint32_t,uint32_t *,TickType_t);
+size_t heap_caps_get_free_size(unsigned);
+size_t heap_caps_get_largest_free_block(unsigned);
 static inline QueueHandle_t xQueueCreate(unsigned n,unsigned size){(void)n;(void)size;return (void *)1;}
 static inline BaseType_t xQueueSendFromISR(QueueHandle_t q,const void *p,BaseType_t *wake){*wake=0;return xQueueSend(q,p,0);}
 static inline BaseType_t xPortInIsrContext(void){return 0;}

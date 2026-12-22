@@ -1,0 +1,218 @@
+{
+  "r2-retry-configure.log": {
+    "original_sha256": "e31a6fc8824051a61e8c17b92b76c8455de968b4dbdf0554780aca977ebb365c",
+    "normalized_sha256": "e31a6fc8824051a61e8c17b92b76c8455de968b4dbdf0554780aca977ebb365c",
+    "removed_suffixes": []
+  },
+  "r2-retry-build.log": {
+    "original_sha256": "16cd2fb58942d79bd926dbdee8ca27b989f2e7089d7cec9bbde62bbbde956d94",
+    "normalized_sha256": "620e706c67074215a5d193f935df539f6cc4f9f29eb49dd892dc832013b5f179",
+    "removed_suffixes": [
+      {
+        "line": 173,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "r2-build.log": {
+    "original_sha256": "3cdbd4e70534c3a6ecbd03dba4171c7b6afa9e7049dc732a42897642e113c5df",
+    "normalized_sha256": "074620c2e7e041bad801442199ee42f163b02c3cb5725bf24994e3081c7aeefa",
+    "removed_suffixes": [
+      {
+        "line": 175,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "default-local-network-retry.log": {
+    "original_sha256": "9a260b232cbb689ee0517be289304e46e14cc37c8cfcea56e6103d5e8026cfa3",
+    "normalized_sha256": "9a260b232cbb689ee0517be289304e46e14cc37c8cfcea56e6103d5e8026cfa3",
+    "removed_suffixes": []
+  },
+  "default-build.log": {
+    "original_sha256": "c9febb50da6bda8078af28897a12e0377a3144fa0a124c5ed5cb917c3e6d1ce0",
+    "normalized_sha256": "c9febb50da6bda8078af28897a12e0377a3144fa0a124c5ed5cb917c3e6d1ce0",
+    "removed_suffixes": []
+  },
+  "default-ctest.log": {
+    "original_sha256": "371edc7ada5d053305b929554cdb9af1465f10d9634776e5feafa52d140bed52",
+    "normalized_sha256": "c12ad4c157fca3859d7a5a9f45981ef705b07fe1c6fb422af202848ca8199dcb",
+    "removed_suffixes": [
+      {
+        "line": 216,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 258,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 279,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 300,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 321,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 342,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 363,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 384,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 405,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 426,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 465,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 488,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 511,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 534,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 557,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 581,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "r2-configure.log": {
+    "original_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "normalized_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "removed_suffixes": []
+  },
+  "default-fixture-final-build.log": {
+    "original_sha256": "10ce1bc3357358acaac2edf4e4832151459f4e60f85bd61d3f5730476ba40093",
+    "normalized_sha256": "10ce1bc3357358acaac2edf4e4832151459f4e60f85bd61d3f5730476ba40093",
+    "removed_suffixes": []
+  },
+  "r2-retry2-build.log": {
+    "original_sha256": "cc93620409121bfb45cdc68dc044eef509f9789d8ffc70a7795dd467e59b6f76",
+    "normalized_sha256": "cc93620409121bfb45cdc68dc044eef509f9789d8ffc70a7795dd467e59b6f76",
+    "removed_suffixes": []
+  },
+  "r2-fixture-final-build.log": {
+    "original_sha256": "29785bd57c2190cae7e47e9ab292c8cafee35eb16a1593bef18bd16c70127431",
+    "normalized_sha256": "29785bd57c2190cae7e47e9ab292c8cafee35eb16a1593bef18bd16c70127431",
+    "removed_suffixes": []
+  },
+  "r2-retry2-ctest.log": {
+    "original_sha256": "85bf238bf465bcc6971be4cf3cf99841bf1c3c432b9cfddf3ecc7c57b3ccd786",
+    "normalized_sha256": "76e225dabc039505b503ee88882314f755e2e0e4be78091cf22032f87efac4e6",
+    "removed_suffixes": [
+      {
+        "line": 26,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "r2-fixture-final-ctest.log": {
+    "original_sha256": "55f8d1fde4eb8f801296ae8ce575743fde39eee62f5e67fb01196003a34bf8e7",
+    "normalized_sha256": "55f8d1fde4eb8f801296ae8ce575743fde39eee62f5e67fb01196003a34bf8e7",
+    "removed_suffixes": []
+  },
+  "radio-socket-authorized-retry.log": {
+    "original_sha256": "14e7d88ac9a7a86afb469b378e105f302d41adb60fdfe02986b798262997cbc5",
+    "normalized_sha256": "5b4a016e546d503e774a7d65670c139b62962a4e9f49f20ff755fb841ef3c716",
+    "removed_suffixes": [
+      {
+        "line": 9,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "default-fixture-final-ctest.log": {
+    "original_sha256": "e22701e8c4db7d2afd06104b967bc15d9207ee308347bbca095fb7fc79d2f938",
+    "normalized_sha256": "e22701e8c4db7d2afd06104b967bc15d9207ee308347bbca095fb7fc79d2f938",
+    "removed_suffixes": []
+  },
+  "r2-retry2-configure.log": {
+    "original_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "normalized_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "removed_suffixes": []
+  },
+  "negative-wake.log": {
+    "original_sha256": "82dfc9e7d26720c0b964c8ca32c6521d80fbcb3176d835da4f06d3f9d4b8896c",
+    "normalized_sha256": "ea88d3d585166eb14223cfd893811f422a00ab2c8f7283e5b048ca5323d6ddcb",
+    "removed_suffixes": [
+      {
+        "line": 11,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "r2-last-test.log": {
+    "original_sha256": "56e1c87ccb364d1b25c07f0d7bf3f7e995727f42d6ff1aa894ba54bc8779db57",
+    "normalized_sha256": "584be0acb7b221a12a6f8839eab89c25554241142cb46727c50cc507155b9f4e",
+    "removed_suffixes": [
+      {
+        "line": 18,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 50,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 104,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 135,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 181,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 215,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 242,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 303,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 328,
+        "suffix_hex": "20"
+      },
+      {
+        "line": 378,
+        "suffix_hex": "20"
+      }
+    ]
+  }
+}

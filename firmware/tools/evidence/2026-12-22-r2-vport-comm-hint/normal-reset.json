@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "scope": "One normal MCU debug reset on stopped board; no flash write or firmware call; existing serial kept open",
+  "commands": [
+    {
+      "command": "targets esp32s3.cpu0",
+      "reply": ""
+    },
+    {
+      "command": "halt",
+      "reply": ""
+    },
+    {
+      "command": "read_memory 0x3c1100b0 8 32",
+      "reply": "0xe3 0x56 0x4f 0x34 0xdd 0x7a 0xbc 0x9b 0x41 0xc9 0xdc 0x2d 0x2 0xd5 0xc2 0xad 0x68 0x1d 0xa 0xa3 0x94 0xe5 0xf3 0xc3 0x1d 0xf2 0x5d 0xf6 0x91 0xa 0x2d 0xfc"
+    },
+    {
+      "command": "reset run",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 336,
+  "running_app_elf_sha256": "e3564f34dd7abc9b41c9dc2d02d5c2ad681d0aa394e5f3c31df25df6910a2dfc",
+  "normal_reset_requested": true,
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 47.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 337,
+  "final": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "stable_seconds": 10,
+  "cores_resumed": true
+}

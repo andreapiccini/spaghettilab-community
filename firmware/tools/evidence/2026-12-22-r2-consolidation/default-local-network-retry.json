@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Same defaultOFF build; rerun only8failed localhost networking cases with permitted loopback, retain original152/160 result; no source or threshold changes",
+  "exit": 0,
+  "args": [
+    "ctest",
+    "--test-dir",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off",
+    "--rerun-failed",
+    "--output-on-failure",
+    "--no-tests=error",
+    "-j1"
+  ]
+}

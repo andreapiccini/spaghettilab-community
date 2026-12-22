@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "New placement option rejects missing R2 policy at configuration; no SDK or MCU action",
+  "exit": 1,
+  "args": [
+    "cmake",
+    "-S",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+    "-B",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-r2-hot-code-iram-2026-12-22/invalid-off-guard",
+    "-DSBB_EXPERIMENT_RUNTIME_R2=OFF",
+    "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=ON"
+  ]
+}

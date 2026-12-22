@@ -1,0 +1,5 @@
+{
+  "completed": false,
+  "scope": "Pre-upload only, no hardware action",
+  "reason": "Whole-object assertion of no atomic helpers was too broad: existing fault flags already use __atomic_exchange_4 and __atomic_fetch_or_4. Compare actual helper set against unchanged baseline source; new hint load/store must add no helpers."
+}

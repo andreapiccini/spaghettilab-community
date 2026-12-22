@@ -1,0 +1,9 @@
+{
+  "scope": "Pre-upload audits, no hardware action",
+  "placement_first_check": "A map keyed only by symbol name confused two local SDK copies of spimem_flash_ll_get_source_freq_mhz; compare function-name/location multiplicity instead",
+  "text_first_check": "An extra local <=1024B delta gate was stricter than the plan. Actual +1288B total text vs cc2f; global +13732B vs production below approved64KiB. Review code identity/placement and account for linker relaxation before allowing OTA",
+  "iram_delta_vs_cc2f": 2304,
+  "iram_total_vs_production": 3584,
+  "static_delta_vs_cc2f": 0,
+  "actual_sdk_config_identical": true
+}

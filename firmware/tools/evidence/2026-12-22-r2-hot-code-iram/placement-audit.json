@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "scope": "Platform-only ldgen mapping; compare cc2f symbol placement and actual flags, plus selected unrelocated code against last index build (unused macro only)",
+  "moved_functions": {
+    "interpreter_run_fragment": {
+      "before": "0x42030da8",
+      "after": "0x4038d4d8",
+      "before_bytes": 1278,
+      "after_bytes": 1318
+    },
+    "scheduler_executor_checkpoint": {
+      "before": "0x420356a0",
+      "after": "0x40392ad8",
+      "before_bytes": 676,
+      "after_bytes": 720
+    }
+  },
+  "same_actual_sbb_compile_flags": true,
+  "object_sections": {
+    "interpreter": {
+      ".text.interpreter_run_fragment": {
+        "bytes": 1318,
+        "sha256": "9f8549b73b605f06f715c14ee8c6f8fd3cec1fd72bb79e0c0227b0655bf6ef96",
+        "identical": true
+      },
+      ".literal.interpreter_run_fragment": {
+        "bytes": 96,
+        "sha256": "0a693a8b912d651426f938c8690f53a221ca7d89866185ecd032599658c415d1",
+        "identical": true
+      }
+    },
+    "scheduler": {
+      ".text.scheduler_executor_checkpoint": {
+        "bytes": 720,
+        "sha256": "ff549581ed7e1186af5f373eb364968d51d84394c6265c5369acc627f361a1ff",
+        "identical": true
+      },
+      ".literal.scheduler_executor_checkpoint": {
+        "bytes": 124,
+        "sha256": "e8fdf27054fc69f75bb6eb82a145c0d7ab377cadbc0990ba2c052d79ca52b863",
+        "identical": true
+      }
+    }
+  }
+}

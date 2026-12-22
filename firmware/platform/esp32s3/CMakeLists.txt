@@ -14,6 +14,10 @@ if(SBB_EXPERIMENT_DEADLINE_TIMER)
   list(APPEND _deadline_requires esp_driver_gptimer esp_system)
 endif()
 set(_usb_echo_src)
+set(_timing_ldfragments)
+if(SBB_EXPERIMENT_R2_HOT_CODE_IRAM)
+  list(APPEND _timing_ldfragments r2_hot_code.lf)
+endif()
 if(SBB_USB_ECHO)
   list(APPEND _usb_echo_src usb_echo.c)
 endif()
@@ -21,6 +25,7 @@ idf_component_register(SRCS ${_usb_echo_src} main_esp32s3.c pulse_symbols.c samp
                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
                             ${_bench_srcs}
                        INCLUDE_DIRS bench . ../radio_core
+                       LDFRAGMENTS ${_timing_ldfragments}
                        REQUIRES entry common generated platform_services
                                 system comm esp_timer efuse checksum ${_deadline_requires}
                                 esp_driver_usb_serial_jtag esp_driver_twai storage nvs_flash

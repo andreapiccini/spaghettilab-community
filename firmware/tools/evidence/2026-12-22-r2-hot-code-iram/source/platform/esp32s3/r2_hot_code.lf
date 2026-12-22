@@ -1,0 +1,11 @@
+# Placement experiment only. These remain ordinary Runtime functions;
+# their callees/data may use flash/PSRAM, so they are not cache-off safe.
+[mapping:sbb_r2_interpreter_hot]
+archive: libinterpreter.a
+entries:
+    interpreter:interpreter_run_fragment (noflash_text)
+
+[mapping:sbb_r2_scheduler_hot]
+archive: libscheduler.a
+entries:
+    scheduler:scheduler_executor_checkpoint (noflash_text)

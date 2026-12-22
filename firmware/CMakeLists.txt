@@ -136,9 +136,25 @@ if(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET)
   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=1)
 endif()
 
+# DEC-R2-HOT-CODE-IRAM-20261222: placement only, no Application SDK dependency.
+option(SBB_EXPERIMENT_R2_HOT_CODE_IRAM "Place two selected R2 hot functions in internal instruction RAM" OFF)
+if(SBB_EXPERIMENT_R2_HOT_CODE_IRAM AND
+    (NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH))
+  message(FATAL_ERROR "R2 hot-code placement requires the qualified R2 first-resume policy")
+endif()
+
 option(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX "Visit only subscriptions of the published topic" OFF)
 if(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX)
   add_compile_definitions(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1)
+endif()
+
+# DEC-R2-VPORT-COMM-HINT-20261222: avoid acquiring the row mutex for no work.
+option(SBB_EXPERIMENT_R2_VPORT_COMM_HINT "Publish whether Vport persistence has work for Comm" OFF)
+if(SBB_EXPERIMENT_R2_VPORT_COMM_HINT)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+    message(FATAL_ERROR "Vport Comm hint requires R2 and the row admission publisher")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_VPORT_COMM_HINT=1)
 endif()
 
 option(SBB_DIAG_CPU_PROFILE "Collect bounded CPU/Safety/Power diagnostic records" OFF)

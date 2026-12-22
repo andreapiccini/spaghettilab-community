@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "scope": "Same actual selected cc2f flags plus only Vport Comm hint, IRAM experiment off, aligned internal32bit atomic load/store without new helper calls",
+  "added_sbb_flags": [
+    "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=1"
+  ],
+  "comm_commit_pending_bytes": 4,
+  "comm_commit_pending_address": "0x3fcb5810",
+  "existing_atomic_helpers_unchanged": [
+    "__atomic_exchange_4",
+    "__atomic_fetch_or_4"
+  ],
+  "hot_functions_flash": {
+    "interpreter_run_fragment": "0x42031094",
+    "scheduler_executor_checkpoint": "0x4203598c"
+  },
+  "elf_sha256": "e3564f34dd7abc9b41c9dc2d02d5c2ad681d0aa394e5f3c31df25df6910a2dfc"
+}
