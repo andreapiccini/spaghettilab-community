@@ -109,6 +109,9 @@ ErrorCode row_manager_init(void)
 #endif
     memset(&rm,0,sizeof rm);atomic_store(&fault_rows,0);atomic_store(&source_changed,0);
     ErrorCode err=hal_lock_create(&rm.lock);
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    if(err==ERR_OK)(void)hal_row_lock_trace_watch(rm.lock); /* Startup-only diagnostic; never changes init result. */
+#endif
     if(err == ERR_OK)err=hal_queue_create(32,sizeof(HalCompletion),&rm.local);
     uint8_t sub;
     if(err == ERR_OK)err=internal_bus_add_subscriber(LOG_SOURCE_ROW_MANAGER,SUBSCRIBER_SYSTEM_ACTION,fault,&sub);

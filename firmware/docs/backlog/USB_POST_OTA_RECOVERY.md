@@ -1,5 +1,17 @@
 # FW-USB-RECOVERY-01 — accesso USB intermittente dopo aggiornamento
 
+## Aggiornamento22dicembre2026 — dispositivo non enumerato
+
+Dopo il ricollegamento indicato dall'utente nessun dispositivo ESP né porta nativa
+visibili nel bus del Mac. Nessun upload dopo il riferimento verificato25d53/boot292.
+Il reset mirato libusb non è stato eseguito: controllo identità fallito prima
+anche dell'apertura handle. Controllo UI degli avvisi OS interrotto per errore del
+servizio, quindi nessuna conclusione sulle autorizzazioni. Non attribuire la causa
+al firmware o al Mac senza dati. Utente assente: nuovo vincolo di recupero automatico
+verificato prima dei caricamenti; nessun reset cieco o cambio globale di sicurezza.
+[Stato e ripresa](../../tools/evidence/2026-12-21-r2-row-lock/README.md).
+
+
 Estensione del backlog,21dicembre2026. Non sostituisce i106ticket/256criteri
 originali e non costituisce una modifica approvata dei contratti USB/Flow.
 

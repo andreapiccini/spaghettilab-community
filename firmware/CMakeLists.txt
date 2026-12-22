@@ -154,6 +154,14 @@ if(SBB_DIAG_R2_PUBLISH_COST_TRACE)
   add_compile_definitions(SBB_DIAG_R2_PUBLISH_COST_TRACE=1)
 endif()
 
+option(SBB_DIAG_R2_ROW_LOCK_TRACE "Bench-only row mutex holder/release/wait correlation" OFF)
+if(SBB_DIAG_R2_ROW_LOCK_TRACE)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_DIAG_R2_CRITICAL_WINDOW_TRACE OR SBB_DIAG_R2_PUBLISH_COST_TRACE)
+    message(FATAL_ERROR "Row lock trace requires RuntimeR2/window and publish observerOFF")
+  endif()
+  add_compile_definitions(SBB_DIAG_R2_ROW_LOCK_TRACE=1)
+endif()
+
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 

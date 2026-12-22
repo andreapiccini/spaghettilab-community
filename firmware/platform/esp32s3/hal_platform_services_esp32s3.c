@@ -46,7 +46,17 @@ volatile uint32_t sbb_runtime_service_task_heap_bytes;
 volatile uint32_t sbb_runtime_service_internal_free, sbb_runtime_service_internal_largest;
 static HalQueue *runtime_events;
 static atomic_uintptr_t runtime_receiver;
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+static atomic_uintptr_t row_trace_tasks[CONTEXT_COUNT];
+uint32_t hal_row_lock_trace_context(void)
+{
+ uintptr_t self=(uintptr_t)xTaskGetCurrentTaskHandle();uint32_t meta=(uint32_t)xPortGetCoreID()<<8;
+ for(unsigned i=0;i<CONTEXT_COUNT;++i)
+  if(atomic_load_explicit(&row_trace_tasks[i],memory_order_acquire)==self)return meta|(i+1u);
+ return meta|(hal_runtime_trace_owner()?(CONTEXT_RUNTIME+1u):0u);
+}
+#endif
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
 uint8_t hal_runtime_trace_owner(void)
 {
     if(xPortInIsrContext())return 0;
@@ -119,6 +129,9 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
     BaseType_t ok = xTaskCreatePinnedToCore(
         context_task, context_name[id], stack_bytes, (void *)round,
         tskIDLE_PRIORITY + priority, &handle, core);
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    if(ok==pdPASS)atomic_store_explicit(&row_trace_tasks[id],(uintptr_t)handle,memory_order_release);
+#endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     _Static_assert((unsigned)CONTEXT_SAFETY==(unsigned)HAL_CPU_TASK_SAFETY && (unsigned)CONTEXT_RUNTIME==(unsigned)HAL_CPU_TASK_RUNTIME &&
         (unsigned)CONTEXT_COMM==(unsigned)HAL_CPU_TASK_COMM && (unsigned)CONTEXT_CAN==(unsigned)HAL_CPU_TASK_CAN_APP &&
@@ -220,7 +233,13 @@ ErrorCode hal_lock(HalLock *lock)
     HalDeadlineLockSample sample={0};
     if(xPortGetCoreID()==1)hal_deadline_trace_lock_begin(&sample);
 #endif
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+    BaseType_t taken=xSemaphoreTake((SemaphoreHandle_t)lock,portMAX_DELAY);
+    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==pdTRUE);
+#else
     xSemaphoreTake((SemaphoreHandle_t)lock, portMAX_DELAY);
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     if(sample.active)hal_deadline_trace_lock_end(&sample,(uint32_t)(uintptr_t)lock,
         (uint32_t)(uintptr_t)__builtin_return_address(0));
@@ -233,6 +252,9 @@ ErrorCode hal_unlock(HalLock *lock)
     if (lock == NULL) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_unlock(lock);
+#endif
     xSemaphoreGive((SemaphoreHandle_t)lock);
     return ERR_OK;
 }

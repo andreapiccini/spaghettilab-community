@@ -178,8 +178,36 @@ typedef struct {
     HalPublishCostSample worst;
 } HalPublishCostTrace;
 extern volatile HalPublishCostTrace sbb_publish_cost_trace;
-uint8_t hal_runtime_trace_owner(void);
+
 void hal_publish_trace_bus_begin(void);
 void hal_publish_trace_phase(uint8_t phase);
 void hal_publish_trace_bus_end(void);
+#endif
+
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+uint8_t hal_runtime_trace_owner(void);
+#endif
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+/** Version1, independent maximum watched-mutex acquisition overlapping PT0 wait.
+ * Own waitID/epoch AND complete deadline/ready/resume witness: may differ from
+ * critical_window.worst; never associate different IDs as the same event.
+ * flags:1 completed,2 coherent active holder at begin,4 matched release,
+ * 8 unknown/ambiguous holder,16 invalid time. All times low32us,<2^31us.
+ * holder_meta:low8 context+1(0 unknown),next8 core(255 unknown in native).
+ * Acquisition/hold/release intervals are wall time, not exclusive CPU. */
+typedef struct {
+    uint32_t wait_id,program_epoch,deadline_us,ready_us,resume_us;
+    uint32_t wait_begin_us,wait_end_us,holder_begin_us,holder_release_us;
+    uint32_t holder_pc,holder_meta,waiter_pc,flags;
+} HalRowLockWaitSample;
+typedef struct {
+    uint32_t version,current_epoch,invalid,canceled;
+    HalRowLockWaitSample worst;
+} HalRowLockTrace;
+extern volatile HalRowLockTrace sbb_row_lock_trace;
+ErrorCode hal_row_lock_trace_watch(HalLock *lock);
+uint32_t hal_row_lock_trace_context(void);
+void hal_row_lock_trace_take_begin(HalLock *lock,uint32_t pc);
+void hal_row_lock_trace_take_end(HalLock *lock,uint32_t pc,uint8_t acquired);
+void hal_row_lock_trace_unlock(HalLock *lock);
 #endif

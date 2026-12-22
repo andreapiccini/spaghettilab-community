@@ -61,9 +61,17 @@ static SimOp ops[SIM_MAX_OPS];
 static uint32_t op_seq;
 static ContextRound rounds[CONTEXT_COUNT];
 static uint8_t paused_contexts[CONTEXT_COUNT];
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
 static int publish_trace_context=-1;
 static uint8_t publish_trace_bound;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+uint32_t hal_row_lock_trace_context(void)
+{
+ int id=publish_trace_context;
+ if(id<0&&publish_trace_bound)id=CONTEXT_RUNTIME;
+ return (id==CONTEXT_RUNTIME?0x100u:0u)|(id>=0?(uint32_t)id+1u:0u);
+}
+#endif
 uint8_t hal_runtime_trace_owner(void)
 {return publish_trace_bound&&(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME);}
 #endif
@@ -113,7 +121,10 @@ void sim_services_reset(int power_on)
 static HalQueue *runtime_events;
 static uint8_t runtime_signaled;
 static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+ extern void sim_row_lock_trace_reset(void);sim_row_lock_trace_reset();
+#endif
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
 publish_trace_bound=0;publish_trace_context=-1;
 #endif
 }
@@ -123,7 +134,7 @@ uint8_t hal_runtime_deadline_signal(void){runtime_signaled=1;return 0;}
 ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t us)
 {
     if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
     if(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME)publish_trace_bound=1;
 #endif
     ErrorCode err=hal_queue_receive(q,item,us);
@@ -151,11 +162,11 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
 void sim_step(ContextId id)
 {
     if ((unsigned)id < CONTEXT_COUNT && rounds[id] != NULL && !paused_contexts[id]) {
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
         int previous=publish_trace_context;publish_trace_context=(int)id;
 #endif
         rounds[id]();
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
         publish_trace_context=previous;
 #endif
     }
@@ -242,7 +253,13 @@ ErrorCode hal_lock(HalLock *lock)
     if (lock == NULL) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+#endif
     lock->taken = 1;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),1);
+#endif
     return ERR_OK;
 }
 
@@ -251,6 +268,9 @@ ErrorCode hal_unlock(HalLock *lock)
     if (lock == NULL) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_unlock(lock);
+#endif
     lock->taken = 0;
     return ERR_OK;
 }

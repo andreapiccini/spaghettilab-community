@@ -24,6 +24,8 @@
 #include "error_codes.h"
 #include "interpreter.h"
 #include "scheduler.h"
+#include "runtime_services.h"
+#include "health_supervisor.h"
 #include "diagnostics.h"
 #include "row_services_sbp.h"
 #include "pin_services_sbp.h"
@@ -68,6 +70,14 @@ void setUp(void)
     diagnostics_init(0);internal_bus_init();interpreter_init();scheduler_init(NULL);
     hal_queue_create(32,sizeof(HalCompletion),&safety_q);
     hal_queue_create(32,sizeof(HalCompletion),&runtime_q);io_access_init(runtime_q);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    /* The integration fixture with a bound runtime queue must start the real
+     * worker as Entry does. Do not bypass the production admission guard. */
+    TEST_ASSERT_EQUAL(ERR_OK,runtime_services_init(runtime_q));
+    TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,4096));
+    sim_step(CONTEXT_SERVICE);
+#endif
     HalQueue *comm_q;hal_queue_create(16,sizeof(UsbEvent),&comm_q);flow_channel_init(comm_q);meter_init(runtime_q);generator_init();generator_bind_queue(runtime_q);
     regs[4]=0x0a;regs[5]=0x50; /* 3.3 V */
     regs[8]=0x06;regs[9]=0x40; /* 100 mA */

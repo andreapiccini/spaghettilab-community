@@ -4,6 +4,9 @@
 #include <stdatomic.h>
 #include <stddef.h>
 #include "../deadline_trace.inc"
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+void sim_row_lock_trace_reset(void){row_trace_platform_reset();}
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static _Atomic(HalQueue *) queue;
 static atomic_uint_fast64_t target;

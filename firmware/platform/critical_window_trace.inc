@@ -29,6 +29,7 @@ static uint32_t critical_clip(uint32_t begin,uint32_t end,uint32_t *clipped)
     *clipped=begin;return end-begin;
 }
 #include "publish_cost_trace.inc"
+#include "row_lock_trace.inc"
 static void critical_phase_flush(uint32_t now)
 {
     uint32_t begin=0,span=critical_clip(critical_live.phase_at,now,&begin);
@@ -50,6 +51,9 @@ static void critical_phase(uint32_t phase)
 static void critical_cancel(void)
 {
     if(critical_active())critical_increment(&sbb_critical_window_trace.canceled);
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    row_trace_cancel(critical_active());
+#endif
     critical_current.flags&=~1u;
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     publish_cost_cancel();
@@ -59,6 +63,9 @@ void hal_critical_window_program(uint32_t epoch)
 {
     if(sbb_critical_window_trace.current_epoch!=epoch)critical_cancel();
     sbb_critical_window_trace.current_epoch=epoch;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    sbb_row_lock_trace.current_epoch=epoch;
+#endif
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     sbb_publish_cost_trace.current_epoch=epoch;
 #endif
@@ -72,6 +79,9 @@ static void critical_reset(void)
     volatile unsigned char *p=(volatile unsigned char *)&sbb_critical_window_trace;
     for(unsigned i=0;i<sizeof sbb_critical_window_trace;++i)p[i]=0;
     sbb_critical_window_trace.version=1;sbb_critical_window_trace.current_epoch=epoch;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    row_trace_reset(epoch);
+#endif
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     publish_cost_reset(epoch);
 #endif
@@ -85,6 +95,9 @@ static void critical_wait(uint32_t due,uint32_t now)
     critical_current.program_epoch=sbb_critical_window_trace.current_epoch;
     critical_current.deadline_us=due;critical_current.flags=1;
     critical_live.phase_at=now;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    row_trace_wait();
+#endif
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     publish_cost_wait();
 #endif
@@ -159,6 +172,9 @@ static void critical_finish(uint32_t now)
      * its later end. In practice the live fragment is PT0 and is excluded. */
     critical_fragment_account(now);critical_syscall_account(now);
     critical_current.resume_us=now;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    row_trace_finish(now);
+#endif
     if(!sbb_critical_window_trace.worst.id||
        sbb_critical_window_trace.worst.program_epoch!=critical_current.program_epoch||
        now-critical_current.deadline_us>sbb_critical_window_trace.worst.resume_us-sbb_critical_window_trace.worst.deadline_us) {

@@ -1,0 +1,1 @@
+target_link_libraries(test_row_lock_trace PRIVATE diagnostics platform_sim)

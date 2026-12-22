@@ -79,3 +79,23 @@ Per snellire ulteriormente la sessione CPU, riusare il riferimento a parità di 
 Il19 dicembre2026 l’utente approva DEC-CORE0-PENDING-LOCK e dispone: «approvo anche le prossime modifiche in automatico ... finché non ti interrompo considera approvate le modifiche che pensi, una modifica entra solo se migliora il consumo». Per la sessione corrente questa istruzione esplicita sostituisce la richiesta di conferma preventiva per ogni nuovo pianoCPU/RAM. Resta necessario registrare prima perimetro/impatti/rischi, preservare funzioni, capacità, scadenze/protezioni e misurare una variante alla volta sulla scheda60s. Tenere solo benefici misurati con dati integri e controlli funzionali pertinenti; ripristinare i tentativi non migliorativi o regressivi. Non autorizza pubblicazioni di release, modifiche elettriche, eFuse/chiavi/erase o soppressione di protezioni. L’utente interromperà al ritorno: in quel momento cessare l’approvazione automatica e riprendere la verifica insieme. Non estendere questa delega a future sessioni dopo l’interruzione.
 
 Chiarimento successivo dell’utente nella stessa sessione: «delega automatica ancora valida», dopo una domanda di spiegazione. Una domanda non ne termina la validità. Attendere una comunicazione esplicita di interruzione/rientro alla verifica condivisa; nel frattempo continuare nel perimetroCPU/RAM già autorizzato.
+
+
+### Delega esplicita sul timing — 21 dicembre2026
+
+Dopo DEC-R2-ROW-LOCK-OWNER-TRACE l'utente dispone: «Sì, approvo e continua con
+le modifiche. Considerale approvate da qui in avanti perché sarò fuori casa ...
+Vorrei che risolvessi questo problema del tempo aggiuntivo e poi lo ottimizzassi
+il più possibile ... anche con cambi architetturali che ti approvo adesso ...
+documentati e ragionati ... quello che deve fare il sistema deve rimanere sempre
+lo stesso». Questa autorizzazione esplicita sostituisce la richiesta di ulteriore
+conferma per gli interventi necessari sul timing nella sessione autonoma corrente,
+compresi nuovi contratti/architettura. Prima del codice registrare comunque un
+piano concreto,risorse,rischi,compatibilità,verifiche e ripristino; poi misurare
+sulla scheda e conservare soltanto modifiche qualificate senza regressioni.
+Preservare funzioni,capacità,permessi,protezioni,isolamento e verifiche fisiche;
+nessuna tolleranza allargata per promuovere i test. Prove comparative60s,diagnosi
+brevi dichiarate,consolidamento dopo beneficio. Non estendere a hardware/eFuse/
+chiavi/erase o release/main/tag. Se manca un intervento fisico,registrare il
+blocco e lo stato verificabile senza inventare esiti; non reiterare prove cieche.
+La delega resta valida finché l'utente la revoca o cambia il perimetro.

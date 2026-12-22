@@ -43,6 +43,11 @@ static void *big_blocks[512];
 static uint32_t big_sizes[512],big_used,big_peak,big_limit;
 static unsigned queue_count, lock_count, big_count, timer_count;
 static Context contexts[CONTEXT_COUNT];
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+static _Thread_local uint8_t row_trace_context=255;
+uint32_t hal_row_lock_trace_context(void)
+{return 0xff00u|(row_trace_context<CONTEXT_COUNT?(row_trace_context+1u):hal_runtime_trace_owner()?(CONTEXT_RUNTIME+1u):0u);}
+#endif
 static Timer timers[MAX_TIMERS];
 static Op ops[MAX_OPS];
 static uint32_t sequence;
@@ -71,6 +76,9 @@ uint64_t hal_time_us(void)
 static void *context_main(void *arg)
 {
     Context *ctx = arg;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    row_trace_context=(uint8_t)(((Context *)arg)-contexts);
+#endif
 #ifdef __APPLE__
     /* Preserve the intended Safety/worker ordering on macOS too. Background
      * QoS can coalesce a 1 ms wait past the actual 3 ms power freshness limit.
@@ -151,7 +159,7 @@ static void runtime_binding_reset(void);
 #endif
 void sim_services_reset(int power_on)
 {
-#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER && (!defined(SBB_DIAG_R2_ROW_LOCK_TRACE) || !SBB_DIAG_R2_ROW_LOCK_TRACE)
     extern void sim_deadline_reset(void);sim_deadline_reset();
 #endif
     (void)power_on;
@@ -173,6 +181,9 @@ void sim_services_reset(int power_on)
         pthread_join(engine, NULL);
         if(trace)fprintf(stderr,"SIM reset joined engine\n");
     }
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    extern void sim_deadline_reset(void);sim_deadline_reset();
+#endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     runtime_binding_reset();
 #endif
@@ -210,7 +221,7 @@ void sim_advance_us(uint64_t us) { sleep_us(us*clock_divisor); }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static HalQueue *runtime_events;
 static uint8_t runtime_signaled; /* Protected by runtime_events->mutex. */
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
 static atomic_uintptr_t publish_trace_receiver;
 uint8_t hal_runtime_trace_owner(void)
 {
@@ -219,7 +230,10 @@ uint8_t hal_runtime_trace_owner(void)
 }
 #endif
 static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+ row_trace_context=255;extern void sim_row_lock_trace_reset(void);sim_row_lock_trace_reset();
+#endif
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
  atomic_store(&publish_trace_receiver,0);
 #endif
 }
@@ -234,7 +248,7 @@ uint8_t hal_runtime_deadline_signal(void)
 ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t timeout_us)
 {
     if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
     uintptr_t empty=0;
     (void)atomic_compare_exchange_strong(&publish_trace_receiver,&empty,(uintptr_t)pthread_self());
 #endif
@@ -318,11 +332,21 @@ ErrorCode hal_lock_create(HalLock **lock)
 ErrorCode hal_lock(HalLock *lock)
 {
     if (!lock) return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+    int taken=pthread_mutex_lock(&lock->mutex);
+    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==0);
+    return taken==0?ERR_OK:HAL_IO;
+#else
     return pthread_mutex_lock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
+#endif
 }
 ErrorCode hal_unlock(HalLock *lock)
 {
     if (!lock) return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_unlock(lock);
+#endif
     return pthread_mutex_unlock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
 }
 ErrorCode hal_big_alloc(uint32_t size, void **ptr)

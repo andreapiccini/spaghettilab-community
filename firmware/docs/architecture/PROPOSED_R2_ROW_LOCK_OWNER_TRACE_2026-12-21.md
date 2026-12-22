@@ -1,4 +1,4 @@
-# DEC-R2-ROW-LOCK-OWNER-TRACE-20261221 — da approvare
+# DEC-R2-ROW-LOCK-OWNER-TRACE-20261221 — approvato
 
 ## Problema misurato e requisito
 
@@ -89,5 +89,17 @@ Alternative:spostare subito il gestore o evitare il lock senza identificare il
 proprietario modificano contratti e rischiano di perdere verifiche;ulteriori
 quantum non risolvono una chiamata già bloccata. Non sono implementati qui.
 
-**Proposta non implementata:attende conferma esplicita ai sensi diAGENTS.md.**
-L'approvazione della diagnosi publish non approva questi nuovi contratti.
+**Approvazione esplicita21dicembre2026:** «Sì, approvo e continua con le modifiche».
+L'utente approva anche i successivi interventi architetturali necessari al timing
+nella sessione autonoma,con piani documentati e funzioni/protezioni conservate.
+
+Precisazione implementativa:il reset del backend nativo attende la terminazione
+dei task/engine prima di azzerare la diagnostica condivisa; il gate Runtime
+azzera solo i propri candidati e non lo stato del detentore che può essere attivo.
+Nessun nuovo lock,task o modifica del comportamento MCU per tale verifica.
+
+Controllo preliminare:due test di integrazioneRowManager falliscono anche con la
+nuova sondaOFF inR2,perché il fixture lega la codaRuntime ma non inizializza/avvia
+il worker richiesto dalla guardia esistente. Correzione del solo fixture:stesso
+avvioService diEntry,senza bypass o modifica delle aspettative di timeout/cancel.
+I logON/OFF precedenti sono conservati.

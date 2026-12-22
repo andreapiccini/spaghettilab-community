@@ -1,0 +1,19 @@
+{
+  "scope": "Functional host checks only; no physical timing evidence",
+  "runs": {
+    "host-sanitizers.log": {
+      "groups_passed": 6,
+      "stdout": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized\n    Start  48: critical_window\n1/6 Test  #48: critical_window ..................   Passed    0.46 sec\n    Start  77: internal_bus\n2/6 Test  #77: internal_bus .....................   Passed    0.37 sec\n    Start  80: interpreter\n3/6 Test  #80: interpreter ......................   Passed    0.37 sec\n    Start 134: row_lock_trace\n4/6 Test #134: row_lock_trace ...................   Passed    0.37 sec\n    Start 135: row_manager\n5/6 Test #135: row_manager ......................   Passed    0.43 sec\n    Start 139: scheduler\n6/6 Test #139: scheduler ........................   Passed    0.39 sec\n\n100% tests passed, 0 tests failed out of 6\n\nTotal Test time (real) =   2.41 sec\n"
+    },
+    "native-threads.log": {
+      "groups_passed": 3,
+      "stdout": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/native\n    Start  76: bus_log_threads\n1/3 Test  #76: bus_log_threads ..................   Passed    0.46 sec\n    Start 126: row_lock_trace\n2/3 Test #126: row_lock_trace ...................   Passed    0.45 sec\n    Start 131: runtime_services_threads\n3/3 Test #131: runtime_services_threads .........   Passed    0.68 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   1.59 sec\n"
+    },
+    "host-off.log": {
+      "groups_passed": 3,
+      "stdout": "Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off\n    Start  78: interpreter\n1/3 Test  #78: interpreter ......................   Passed    0.40 sec\n    Start 132: row_manager\n2/3 Test #132: row_manager ......................   Passed    0.38 sec\n    Start 136: scheduler\n3/3 Test #136: scheduler ........................   Passed    0.31 sec\n\n100% tests passed, 0 tests failed out of 3\n\nTotal Test time (real) =   1.11 sec\n"
+    }
+  },
+  "decoder_checks": "matched owner, retired epoch, different global wait, low32 wrap, unknown, absent, invalid release; all passed",
+  "full_off_host_build": "Failed on platform_services_hal fake target: esp_attr.h missing. Selected three targets and tests passed."
+}
