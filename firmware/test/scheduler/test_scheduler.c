@@ -19,6 +19,7 @@
 #include "deadline_first_step_sbp.h"
 #include "deadline_reentry_sbp.h"
 #include "deadline_post_wake_sbp.h"
+#include "deadline_ordinary_irq_sbp.h"
 
 static ErrorCode reply_status;
 static uint32_t reply_token;
@@ -38,6 +39,46 @@ static ProtothreadContext *context(uint8_t pt)
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(pt, &ctx));
     return ctx;
 }
+#if (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+static unsigned ordinary_irq_publications,ordinary_irq_expected;
+static uint8_t ordinary_irq_require_arm;
+static void ordinary_irq_publication(uint8_t topic,const Event *event)
+{
+    (void)topic;(void)event;
+    if(++ordinary_irq_publications==1) {
+        if(ordinary_irq_require_arm)TEST_ASSERT_TRUE(hal_deadline_active());
+        sim_advance_us(100); /* IRQ becomes pending inside the first syscall. */
+    } else TEST_ASSERT_EQUAL(ordinary_irq_expected,context(0)->locals[0]);
+}
+static void ordinary_irq_fixture(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(deadline_ordinary_irq_sbp,sizeof deadline_ordinary_irq_sbp));
+    TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(0,&result));TEST_ASSERT_EQUAL(TURN_WAITING,result);
+    uint8_t local,sub;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x0200,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(1),100,0,&local));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,ordinary_irq_publication,&sub));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x0200,sub,NULL));
+    HalQueue *queue;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&queue));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(queue));TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+    ordinary_irq_publications=ordinary_irq_require_arm=0;
+}
+static void test_ordinary_irq_stops_after_syscall_before_another_publication(void)
+{
+    ordinary_irq_fixture();ordinary_irq_expected=1;
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());
+    TEST_ASSERT_EQUAL(2,ordinary_irq_publications);TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
+}
+#if defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT
+static void test_checkpoint_arms_new_wait_before_ordinary_fragment(void)
+{
+    ordinary_irq_fixture();ordinary_irq_expected=2;ordinary_irq_require_arm=1;
+    sim_advance_us(100);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(1,ordinary_irq_publications);TEST_ASSERT_EQUAL(1,context(0)->locals[0]);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());
+    TEST_ASSERT_EQUAL(2,ordinary_irq_publications);TEST_ASSERT_EQUAL(2,context(0)->locals[0]);
+}
+#endif
+#endif
 static void cases(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(scheduler_cases_sbp, sizeof scheduler_cases_sbp));
@@ -429,12 +470,14 @@ static void test_fragments_preserve_full_turn_state_and_do_not_restart_instructi
     do {TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,16,0,&open));TEST_ASSERT_LESS_OR_EQUAL(1000,context(0)->instr_count);TEST_ASSERT_LESS_THAN(64,++calls);}while(open);
     TEST_ASSERT_EQUAL_MEMORY(&expected,context(0),sizeof expected);TEST_ASSERT_EQUAL(63,calls);
 }
-static void test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume(void)
+static void test_fragment_preemption_obeys_policy_and_preserves_resume(void)
 {
     cases();HalQueue *q;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(1,sizeof(HalCompletion),&q));TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(q));
     ProtothreadContext before=*context(0);TurnResult result;uint8_t open=0;TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()));
     TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,1000,1,&open));
-#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+#if (defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) || \
+    (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
     TEST_ASSERT_EQUAL(1,context(0)->instr_count);TEST_ASSERT_TRUE(open);
     /* A pending alarm must not suspend an already open turn without progress. */
     TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_fragment(0,&result,16,1,&open));
@@ -626,6 +669,13 @@ static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
 int main(void)
 {
     UNITY_BEGIN();
+#if (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+    RUN_TEST(test_ordinary_irq_stops_after_syscall_before_another_publication);
+#if defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT
+    RUN_TEST(test_checkpoint_arms_new_wait_before_ordinary_fragment);
+#endif
+#endif
 #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
     RUN_TEST(test_newly_discovered_expiry_uses_q16_before_ordinary_callback);
 #endif
@@ -646,7 +696,7 @@ int main(void)
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     RUN_TEST(test_executor_cannot_run_until_service_context_really_started);
     RUN_TEST(test_fragments_preserve_full_turn_state_and_do_not_restart_instruction_budget);
-    RUN_TEST(test_fragment_preemption_uses_sixteen_instructions_and_preserves_resume);
+    RUN_TEST(test_fragment_preemption_obeys_policy_and_preserves_resume);
     RUN_TEST(test_explicit_yield_closes_logical_turn_instead_of_carrying_credit);
     RUN_TEST(test_executor_visits_all_32_due_contexts_and_does_not_run_early);
 #endif

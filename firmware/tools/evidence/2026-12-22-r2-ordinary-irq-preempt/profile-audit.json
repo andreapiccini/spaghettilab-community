@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "scope": "Same actual qualified e10 flags plus only ordinary IRQ preempt; no Vport changes, no observers/index/IRAM, no additional static state",
+  "added_sbb_flags": [
+    "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=1"
+  ],
+  "unchanged_row_manager_sha256": "a33981af1adf66bb99ccc93854971ddfd5a70945e064470323e2af5fa964f43b",
+  "hot_functions_flash": {
+    "interpreter_run_fragment": "0x42031094",
+    "scheduler_executor_checkpoint": "0x42035994"
+  },
+  "elf_sha256": "2e75d372eca8b04fe8766f936d94c1bf7df0fcb0b44a6521510be32c0c7d7f8a"
+}

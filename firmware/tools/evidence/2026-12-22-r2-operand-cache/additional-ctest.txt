@@ -1,0 +1,40 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+    Start  50: debug_control
+1/4 Test  #50: debug_control ....................   Passed    0.47 sec
+    Start  51: debug_cost
+2/4 Test  #51: debug_cost .......................   Passed    0.38 sec
+    Start  97: program_manager
+3/4 Test  #97: program_manager ..................   Passed    2.40 sec
+    Start 152: watchpoints
+4/4 Test #152: watchpoints ......................***Failed    0.61 sec
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:185:test_timeout_cancels_owned_capture_and_releases_all_watch_ids:FAIL: Expected 0 Was 2310
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:191:test_validation_capacity_unique_ids_and_reuse:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:191:test_numeric_and_raw_change_comparisons:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:192:test_pause_all_is_deferred_and_independent_of_global_pause:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:192:test_signal_31_starts_an_unsolicited_analog_capture_with_saved_parameters:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:193:test_capture_preserves_rising_trigger_pretrigger_and_separate_row:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:193:test_removal_cancels_only_its_own_capture_and_old_generation_cannot_cancel_new:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:194:test_overflow_is_reported_and_pause_survives_scheduler_pressure:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/watchpoints/test_watchpoints.c:194:test_old_program_and_disconnected_events_do_not_fire:PASS
+
+-----------------------
+9 Tests 1 Failures 0 Ignored
+FAIL
+
+
+75% tests passed, 1 tests failed out of 4
+
+Total Test time (real) =   3.86 sec
+
+The following tests FAILED:
+	152 - watchpoints (Failed)
+Errors while running CTest

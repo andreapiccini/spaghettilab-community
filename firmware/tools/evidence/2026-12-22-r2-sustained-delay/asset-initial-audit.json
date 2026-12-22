@@ -1,0 +1,4 @@
+{
+  "scope": "Pre-load helper correction only, no hardware action",
+  "reason": "First comparison used section1(devices), not section7(code); disassembler source confirms7. Actual compute instruction bytes unchanged."
+}

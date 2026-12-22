@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Ordinary IRQ preemption vs e10; same no-observer/indexOFF/IRAMOFF policy; physical qualification pending",
+  "sdk_config_unchanged": true,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": false,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1428672,
+    "sha256": "15b6c52790b0198f24c08257e062d0a9fd2998524963dd359843fca9dd2c3d9f",
+    "flow_version": "1.0.0"
+  },
+  "compiled_diagnostic_flags": []
+}

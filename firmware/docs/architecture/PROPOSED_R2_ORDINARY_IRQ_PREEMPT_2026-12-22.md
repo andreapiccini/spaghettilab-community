@@ -78,3 +78,7 @@ polarità/pin e strumenti già indicati nel piano di collaudo.
 ## Riferimento scelto prima del codice
 
 La ripetizione Vport è positiva: e10acd/ELFe3564f selezionato,4500campioni entro+1ms,VM07originale600/600,32/32,risorse e reset337 salutari. Il nuovo confronto aggiungerà SOLO il flag ordinary IRQ preempt; hintON,indice/IRAM/osservatoriOFF. Nessuna implementazione di questa proposta al checkpoint di scelta.
+
+## Esito fisico
+
+15b6c5/SDKboot338,60s:singolo max527µs,ma concorrenti1msmax3708(1oltre) e10msmax8105(6oltre). Scartato,nessuna adozione;VM07/32non ripetuti. Ripristino e10richiesto. Non attribuire la causa dei picchi senza nuova prova. Dati in tools/evidence/2026-12-22-r2-ordinary-irq-preempt/.

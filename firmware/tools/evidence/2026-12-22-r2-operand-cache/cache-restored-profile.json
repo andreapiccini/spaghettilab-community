@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "scope": "CMake cache only restored to qualified e10 flags; NO build, flash or runtime identity assertion; frozen candidate SDK artifacts preserved",
+  "flags_off": [
+    "SBB_EXPERIMENT_R2_OPERAND_CACHE",
+    "SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT",
+    "SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY"
+  ],
+  "sdk_config_still_identical_to_e10": true
+}

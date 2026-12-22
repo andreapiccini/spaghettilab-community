@@ -136,6 +136,33 @@ if(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET)
   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=1)
 endif()
 
+# DEC-R2-ORDINARY-IRQ-PREEMPT-20261222: instruction boundaries, never mid-syscall.
+option(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT "React to pending IRQ between ordinary VM instructions" OFF)
+if(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
+      OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "Ordinary IRQ preemption requires R2 first-resume without the old safepoints variant")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=1)
+endif()
+
+# Isolate instruction polling from the rejected combined scheduler change.
+option(SBB_EXPERIMENT_R2_OPERAND_CACHE "Experimental private DRAM VM operand-length cache" OFF)
+if(SBB_EXPERIMENT_R2_OPERAND_CACHE)
+    if(NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)
+        message(FATAL_ERROR "R2 operand cache requires first-resume dispatch")
+    endif()
+    add_compile_definitions(SBB_EXPERIMENT_R2_OPERAND_CACHE=1)
+endif()
+option(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY "Poll pending at ordinary instruction boundaries without scheduler rearm changes" OFF)
+if(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
+      OR SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT OR SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS)
+    message(FATAL_ERROR "Instruction-only IRQ polling requires R2 first-resume without combined or old safepoints")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=1)
+endif()
+
 # DEC-R2-HOT-CODE-IRAM-20261222: placement only, no Application SDK dependency.
 option(SBB_EXPERIMENT_R2_HOT_CODE_IRAM "Place two selected R2 hot functions in internal instruction RAM" OFF)
 if(SBB_EXPERIMENT_R2_HOT_CODE_IRAM AND

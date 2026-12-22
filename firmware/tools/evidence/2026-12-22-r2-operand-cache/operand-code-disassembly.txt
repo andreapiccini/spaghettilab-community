@@ -1,0 +1,3546 @@
+
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work/esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/interpreter.c.obj:     file format elf32-xtensa-le
+
+
+Disassembly of section .literal.trap$isra$0:
+
+00000000 <.literal.trap$isra$0>:
+	...
+			0: R_XTENSA_32	meter_cancel_pt
+			4: R_XTENSA_32	generator_cancel_pt
+			8: R_XTENSA_32	internal_bus_publish
+			c: R_XTENSA_32	diagnostics_log
+
+Disassembly of section .literal.interpreter_init:
+
+00000000 <.literal.interpreter_init>:
+   0:	00001000
+	...
+			4: R_XTENSA_32	.bss.pending_operations
+			8: R_XTENSA_32	.bss.next_operation
+			c: R_XTENSA_32	package
+  10:	00002500
+	...
+			14: R_XTENSA_32	contexts
+			18: R_XTENSA_32	context_count
+			1c: R_XTENSA_32	io_access_load
+			20: R_XTENSA_32	memset
+			24: R_XTENSA_32	memset
+			28: R_XTENSA_32	memset
+			2c: R_XTENSA_32	interpreter_debug_new_program
+			30: R_XTENSA_32	interpreter_set_debug_hook
+
+Disassembly of section .literal.interpreter_set_big_zone:
+
+00000000 <.literal.interpreter_set_big_zone>:
+	...
+			0: R_XTENSA_32	.bss.big_zone
+			4: R_XTENSA_32	.bss.big_zone_size
+
+Disassembly of section .literal.interpreter_reset_context:
+
+00000000 <.literal.interpreter_reset_context>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	package
+			8: R_XTENSA_32	contexts
+			c: R_XTENSA_32	memset
+			10: R_XTENSA_32	interpreter_debug_reset
+
+Disassembly of section .literal.interpreter_load:
+
+00000000 <.literal.interpreter_load>:
+   0:	00000904
+   4:	00000907
+	...
+			8: R_XTENSA_32	context_count
+			c: R_XTENSA_32	package
+			10: R_XTENSA_32	.rodata.entry_size
+			14: R_XTENSA_32	buffers
+			18: R_XTENSA_32	.bss.big_zone_size
+			1c: R_XTENSA_32	.bss.big_zone
+  20:	000c0000
+	...
+			24: R_XTENSA_32	fast_buffers
+			28: R_XTENSA_32	opcode_table+0x1
+			2c: R_XTENSA_32	.bss.operand_lengths
+			30: R_XTENSA_32	globals
+  34:	00002500
+	...
+			38: R_XTENSA_32	contexts
+			3c: R_XTENSA_32	pt_subscriber
+			40: R_XTENSA_32	interpreter_debug_new_program
+			44: R_XTENSA_32	memset
+			48: R_XTENSA_32	memset
+			4c: R_XTENSA_32	memset
+			50: R_XTENSA_32	memset
+			54: R_XTENSA_32	memset
+			58: R_XTENSA_32	io_access_load
+			5c: R_XTENSA_32	memset
+			60: R_XTENSA_32	memset
+			64: R_XTENSA_32	memset
+			68: R_XTENSA_32	interpreter_reset_context
+
+Disassembly of section .literal.interpreter_context:
+
+00000000 <.literal.interpreter_context>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	context_count
+			8: R_XTENSA_32	contexts
+
+Disassembly of section .literal.interpreter_count:
+
+00000000 <.literal.interpreter_count>:
+   0:	00000d02
+   4:	00000000
+			4: R_XTENSA_32	context_count
+
+Disassembly of section .literal.interpreter_driver_info:
+
+00000000 <.literal.interpreter_driver_info>:
+   0:	00000d02
+   4:	00000000
+			4: R_XTENSA_32	package
+
+Disassembly of section .literal.interpreter_add_instance:
+
+00000000 <.literal.interpreter_add_instance>:
+   0:	00000d02
+   4:	00000907
+	...
+			8: R_XTENSA_32	package
+			c: R_XTENSA_32	context_count
+			10: R_XTENSA_32	contexts
+			14: R_XTENSA_32	interpreter_reset_context
+
+Disassembly of section .literal.interpreter_run_deadline_turn:
+
+00000000 <.literal.interpreter_run_deadline_turn>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	vm_debug_active
+			8: R_XTENSA_32	context_count
+			c: R_XTENSA_32	contexts
+			10: R_XTENSA_32	package
+  14:	00000803
+  18:	00000000
+			18: R_XTENSA_32	.bss.operand_lengths
+  1c:	00000801
+	...
+			20: R_XTENSA_32	hal_deadline_pending
+			24: R_XTENSA_32	interpreter_debug_match
+			28: R_XTENSA_32	.text.trap$isra$0
+			2c: R_XTENSA_32	interpreter_debug_after
+			30: R_XTENSA_32	run_control
+			34: R_XTENSA_32	run_service
+			38: R_XTENSA_32	run_local
+			3c: R_XTENSA_32	interpreter_debug_after
+			40: R_XTENSA_32	hal_deadline_pending
+			44: R_XTENSA_32	.text.trap$isra$0
+			48: R_XTENSA_32	.text.trap$isra$0
+			4c: R_XTENSA_32	run_control
+			50: R_XTENSA_32	run_service
+			54: R_XTENSA_32	run_local
+			58: R_XTENSA_32	.text.trap$isra$0
+			5c: R_XTENSA_32	.text.trap$isra$0
+			60: R_XTENSA_32	.text.trap$isra$0
+			64: R_XTENSA_32	run_control
+			68: R_XTENSA_32	run_service
+			6c: R_XTENSA_32	run_local
+			70: R_XTENSA_32	.text.trap$isra$0
+			74: R_XTENSA_32	hal_deadline_pending
+			78: R_XTENSA_32	.text.trap$isra$0
+			7c: R_XTENSA_32	.text.trap$isra$0
+			80: R_XTENSA_32	run_control
+			84: R_XTENSA_32	run_service
+			88: R_XTENSA_32	run_local
+			8c: R_XTENSA_32	.text.trap$isra$0
+
+Disassembly of section .literal.interpreter_run_fragment:
+
+00000000 <.literal.interpreter_run_fragment>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	vm_debug_active
+			8: R_XTENSA_32	context_count
+			c: R_XTENSA_32	contexts
+			10: R_XTENSA_32	package
+			14: R_XTENSA_32	.bss.fragment_debug_work
+  18:	00000803
+  1c:	00000000
+			1c: R_XTENSA_32	.bss.operand_lengths
+  20:	00000801
+	...
+			24: R_XTENSA_32	hal_deadline_pending
+			28: R_XTENSA_32	interpreter_debug_match
+			2c: R_XTENSA_32	.text.trap$isra$0
+			30: R_XTENSA_32	interpreter_debug_after
+			34: R_XTENSA_32	run_control
+			38: R_XTENSA_32	run_service
+			3c: R_XTENSA_32	run_local
+			40: R_XTENSA_32	interpreter_debug_after
+			44: R_XTENSA_32	hal_deadline_pending
+			48: R_XTENSA_32	.text.trap$isra$0
+			4c: R_XTENSA_32	.text.trap$isra$0
+			50: R_XTENSA_32	run_control
+			54: R_XTENSA_32	run_service
+			58: R_XTENSA_32	run_local
+			5c: R_XTENSA_32	.text.trap$isra$0
+
+Disassembly of section .literal.interpreter_run_turn:
+
+00000000 <.literal.interpreter_run_turn>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	vm_debug_active
+			8: R_XTENSA_32	context_count
+			c: R_XTENSA_32	contexts
+			10: R_XTENSA_32	package
+  14:	00000803
+  18:	00000000
+			18: R_XTENSA_32	.bss.operand_lengths
+  1c:	00000801
+	...
+			20: R_XTENSA_32	interpreter_debug_match
+			24: R_XTENSA_32	.text.trap$isra$0
+			28: R_XTENSA_32	interpreter_debug_after
+			2c: R_XTENSA_32	run_control
+			30: R_XTENSA_32	run_service
+			34: R_XTENSA_32	run_local
+			38: R_XTENSA_32	interpreter_debug_after
+			3c: R_XTENSA_32	.text.trap$isra$0
+			40: R_XTENSA_32	.text.trap$isra$0
+			44: R_XTENSA_32	run_control
+			48: R_XTENSA_32	run_service
+			4c: R_XTENSA_32	run_local
+			50: R_XTENSA_32	.text.trap$isra$0
+
+Disassembly of section .literal.interpreter_resume:
+
+00000000 <.literal.interpreter_resume>:
+   0:	00000d02
+   4:	00000802
+	...
+			8: R_XTENSA_32	context_count
+			c: R_XTENSA_32	contexts
+			10: R_XTENSA_32	.text.trap$isra$0
+			14: R_XTENSA_32	memcpy
+			18: R_XTENSA_32	memcpy
+
+Disassembly of section .literal.interpreter_autostart:
+
+00000000 <.literal.interpreter_autostart>:
+   0:	00000d02
+	...
+			4: R_XTENSA_32	context_count
+			8: R_XTENSA_32	contexts
+   c:	0000ffff
+  10:	00000000
+			10: R_XTENSA_32	package
+
+Disassembly of section .literal.interpreter_begin_operation:
+
+00000000 <.literal.interpreter_begin_operation>:
+   0:	00007fff
+   4:	00000906
+   8:	00000d02
+   c:	00000907
+	...
+			10: R_XTENSA_32	context_count
+			14: R_XTENSA_32	contexts
+			18: R_XTENSA_32	.bss.next_operation
+			1c: R_XTENSA_32	.bss.pending_operations
+			20: R_XTENSA_32	hal_time_us
+
+Disassembly of section .literal.interpreter_release_operation:
+
+00000000 <.literal.interpreter_release_operation>:
+   0:	00000d02
+   4:	00000000
+			4: R_XTENSA_32	.bss.pending_operations
+
+Disassembly of section .literal.interpreter_unload:
+
+00000000 <.literal.interpreter_unload>:
+   0:	00000000
+			0: R_XTENSA_32	package
+   4:	00002500
+	...
+			8: R_XTENSA_32	contexts
+			c: R_XTENSA_32	pt_subscriber
+			10: R_XTENSA_32	globals
+			14: R_XTENSA_32	context_count
+			18: R_XTENSA_32	interpreter_debug_new_program
+			1c: R_XTENSA_32	io_access_load
+			20: R_XTENSA_32	memset
+			24: R_XTENSA_32	memset
+			28: R_XTENSA_32	memset
+			2c: R_XTENSA_32	memset
+
+Disassembly of section .text.trap$isra$0:
+
+00000000 <trap$isra$0>:
+   0:	006136        	entry	a1, 48
+   3:	20a220        	or	a10, a2, a2
+   6:	000081        	l32r	a8, fffc0008 <trap$isra$0+0xfffc0008>
+			6: R_XTENSA_SLOT0_OP	.literal.trap$isra$0
+			6: R_XTENSA_ASM_EXPAND	meter_cancel_pt
+   9:	0008e0        	callx8	a8
+   c:	20a220        	or	a10, a2, a2
+   f:	000081        	l32r	a8, fffc0010 <trap$isra$0+0xfffc0010>
+			f: R_XTENSA_SLOT0_OP	.literal.trap$isra$0+0x4
+			f: R_XTENSA_ASM_EXPAND	generator_cancel_pt
+  12:	0008e0        	callx8	a8
+  15:	4a0c      	movi.n	a10, 4
+  17:	41e850        	srli	a14, a5, 8
+  1a:	41f840        	srli	a15, a4, 8
+  1d:	f59050        	extui	a9, a5, 16, 16
+  20:	758850        	extui	a8, a5, 24, 8
+  23:	8c5342        	s16i	a4, a3, 0x118
+  26:	476352        	s32i	a5, a3, 0x11c
+  29:	0443a2        	s8i	a10, a3, 4
+  2c:	01cd      	mov.n	a12, a1
+  2e:	8d0c      	movi.n	a13, 8
+  30:	3b1c      	movi.n	a11, 19
+  32:	030c      	movi.n	a3, 0
+  34:	6a0c      	movi.n	a10, 6
+  36:	0541e2        	s8i	a14, a1, 5
+  39:	004122        	s8i	a2, a1, 0
+  3c:	014132        	s8i	a3, a1, 1
+  3f:	024142        	s8i	a4, a1, 2
+  42:	0341f2        	s8i	a15, a1, 3
+  45:	044152        	s8i	a5, a1, 4
+  48:	064192        	s8i	a9, a1, 6
+  4b:	074182        	s8i	a8, a1, 7
+  4e:	000081        	l32r	a8, fffc0050 <trap$isra$0+0xfffc0050>
+			4e: R_XTENSA_SLOT0_OP	.literal.trap$isra$0+0x8
+			4e: R_XTENSA_ASM_EXPAND	internal_bus_publish
+  51:	0008e0        	callx8	a8
+  54:	05ed      	mov.n	a14, a5
+  56:	02dd      	mov.n	a13, a2
+  58:	04cd      	mov.n	a12, a4
+  5a:	3b1c      	movi.n	a11, 19
+  5c:	0a0c      	movi.n	a10, 0
+  5e:	000081        	l32r	a8, fffc0060 <trap$isra$0+0xfffc0060>
+			5e: R_XTENSA_SLOT0_OP	.literal.trap$isra$0+0xc
+			5e: R_XTENSA_ASM_EXPAND	diagnostics_log
+  61:	0008e0        	callx8	a8
+  64:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_init:
+
+00000000 <interpreter_init>:
+   0:	004136        	entry	a1, 32
+   3:	0b0c      	movi.n	a11, 0
+   5:	0bad      	mov.n	a10, a11
+   7:	000081        	l32r	a8, fffc0008 <interpreter_init+0xfffc0008>
+			7: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x1c
+			7: R_XTENSA_ASM_EXPAND	io_access_load
+   a:	0008e0        	callx8	a8
+   d:	0000c1        	l32r	a12, fffc0010 <interpreter_init+0xfffc0010>
+			d: R_XTENSA_SLOT0_OP	.literal.interpreter_init
+  10:	0000a1        	l32r	a10, fffc0010 <interpreter_init+0xfffc0010>
+			10: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x4
+  13:	00a0b2        	movi	a11, 0
+  16:	000081        	l32r	a8, fffc0018 <interpreter_init+0xfffc0018>
+			16: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x20
+			16: R_XTENSA_ASM_EXPAND	memset
+  19:	0008e0        	callx8	a8
+  1c:	000081        	l32r	a8, fffc001c <interpreter_init+0xfffc001c>
+			1c: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x8
+  1f:	190c      	movi.n	a9, 1
+  21:	0000a1        	l32r	a10, fffc0024 <interpreter_init+0xfffc0024>
+			21: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0xc
+  24:	005892        	s16i	a9, a8, 0
+  27:	cc3c      	movi.n	a12, 60
+  29:	0b0c      	movi.n	a11, 0
+  2b:	000081        	l32r	a8, fffc002c <interpreter_init+0xfffc002c>
+			2b: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x24
+			2b: R_XTENSA_ASM_EXPAND	memset
+  2e:	0008e0        	callx8	a8
+  31:	0000c1        	l32r	a12, fffc0034 <interpreter_init+0xfffc0034>
+			31: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x10
+  34:	0000a1        	l32r	a10, fffc0034 <interpreter_init+0xfffc0034>
+			34: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x14
+  37:	00a0b2        	movi	a11, 0
+  3a:	000081        	l32r	a8, fffc003c <interpreter_init+0xfffc003c>
+			3a: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x28
+			3a: R_XTENSA_ASM_EXPAND	memset
+  3d:	0008e0        	callx8	a8
+  40:	000081        	l32r	a8, fffc0040 <interpreter_init+0xfffc0040>
+			40: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x18
+  43:	090c      	movi.n	a9, 0
+  45:	004892        	s8i	a9, a8, 0
+  48:	000081        	l32r	a8, fffc0048 <interpreter_init+0xfffc0048>
+			48: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x2c
+			48: R_XTENSA_ASM_EXPAND	interpreter_debug_new_program
+  4b:	0008e0        	callx8	a8
+  4e:	0a0c      	movi.n	a10, 0
+  50:	000081        	l32r	a8, fffc0050 <interpreter_init+0xfffc0050>
+			50: R_XTENSA_SLOT0_OP	.literal.interpreter_init+0x30
+			50: R_XTENSA_ASM_EXPAND	interpreter_set_debug_hook
+  53:	0008e0        	callx8	a8
+  56:	020c      	movi.n	a2, 0
+  58:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_set_big_zone:
+
+00000000 <interpreter_set_big_zone>:
+   0:	004136        	entry	a1, 32
+   3:	000091        	l32r	a9, fffc0004 <interpreter_set_big_zone+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.interpreter_set_big_zone
+   6:	028d      	mov.n	a8, a2
+   8:	020c      	movi.n	a2, 0
+   a:	833280        	moveqz	a3, a2, a8
+   d:	0989      	s32i.n	a8, a9, 0
+   f:	000081        	l32r	a8, fffc0010 <interpreter_set_big_zone+0xfffc0010>
+			f: R_XTENSA_SLOT0_OP	.literal.interpreter_set_big_zone+0x4
+  12:	0839      	s32i.n	a3, a8, 0
+  14:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_reset_context:
+
+00000000 <interpreter_reset_context>:
+   0:	004136        	entry	a1, 32
+   3:	747020        	extui	a7, a2, 0, 8
+   6:	f81c      	movi.n	a8, 31
+   8:	000021        	l32r	a2, fffc0008 <interpreter_reset_context+0xfffc0008>
+			8: R_XTENSA_SLOT0_OP	.literal.interpreter_reset_context
+   b:	613877        	bltu	a8, a7, 70 <interpreter_reset_context+0x70>
+			b: R_XTENSA_SLOT0_OP	.text.interpreter_reset_context+0x70
+   e:	000051        	l32r	a5, fffc0010 <interpreter_reset_context+0xfffc0010>
+			e: R_XTENSA_SLOT0_OP	.literal.interpreter_reset_context+0x4
+  11:	2588      	l32i.n	a8, a5, 8
+  13:	059816        	beqz	a8, 70 <interpreter_reset_context+0x70>
+			13: R_XTENSA_SLOT0_OP	.text.interpreter_reset_context+0x70
+  16:	0000a1        	l32r	a10, fffc0018 <interpreter_reset_context+0xfffc0018>
+			16: R_XTENSA_SLOT0_OP	.literal.interpreter_reset_context+0x8
+  19:	b06770        	addx8	a6, a7, a7
+  1c:	a06670        	addx4	a6, a6, a7
+  1f:	b066a0        	addx8	a6, a6, a10
+  22:	0628      	l32i.n	a2, a6, 0
+  24:	28a1c2        	movi	a12, 0x128
+  27:	0b0c      	movi.n	a11, 0
+  29:	06ad      	mov.n	a10, a6
+  2b:	000081        	l32r	a8, fffc002c <interpreter_reset_context+0xfffc002c>
+			2b: R_XTENSA_SLOT0_OP	.literal.interpreter_reset_context+0xc
+			2b: R_XTENSA_ASM_EXPAND	memset
+  2e:	0008e0        	callx8	a8
+  31:	2588      	l32i.n	a8, a5, 8
+  33:	f49020        	extui	a9, a2, 0, 16
+  36:	1199c0        	slli	a9, a9, 4
+  39:	0629      	s32i.n	a2, a6, 0
+  3b:	889a      	add.n	a8, a8, a9
+  3d:	0508a2        	l8ui	a10, a8, 5
+  40:	0408b2        	l8ui	a11, a8, 4
+  43:	060892        	l8ui	a9, a8, 6
+  46:	11aa80        	slli	a10, a10, 8
+  49:	070882        	l8ui	a8, a8, 7
+  4c:	20aab0        	or	a10, a10, a11
+  4f:	119900        	slli	a9, a9, 16
+  52:	2099a0        	or	a9, a9, a10
+  55:	018880        	slli	a8, a8, 24
+  58:	0a0c      	movi.n	a10, 0
+  5a:	208890        	or	a8, a8, a9
+  5d:	0446a2        	s8i	a10, a6, 4
+  60:	0746a2        	s8i	a10, a6, 7
+  63:	2689      	s32i.n	a8, a6, 8
+  65:	20a770        	or	a10, a7, a7
+  68:	000081        	l32r	a8, fffc0068 <interpreter_reset_context+0xfffc0068>
+			68: R_XTENSA_SLOT0_OP	.literal.interpreter_reset_context+0x10
+			68: R_XTENSA_ASM_EXPAND	interpreter_debug_reset
+  6b:	0008e0        	callx8	a8
+  6e:	020c      	movi.n	a2, 0
+  70:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_load:
+
+00000000 <interpreter_load>:
+   0:	00c136        	entry	a1, 96
+   3:	0c6132        	s32i	a3, a1, 48
+   6:	000081        	l32r	a8, fffc0008 <interpreter_load+0xfffc0008>
+			6: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x40
+			6: R_XTENSA_ASM_EXPAND	interpreter_debug_new_program
+   9:	0008e0        	callx8	a8
+   c:	000091        	l32r	a9, fffc000c <interpreter_load+0xfffc000c>
+			c: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x8
+   f:	080c      	movi.n	a8, 0
+  11:	004982        	s8i	a8, a9, 0
+  14:	d28c      	beqz.n	a2, 25 <interpreter_load+0x25>
+			14: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x25
+  16:	f84c      	movi.n	a8, 79
+  18:	628830        	saltu	a8, a8, a3
+  1b:	880b      	addi.n	a8, a8, -1
+  1d:	608080        	neg	a8, a8
+  20:	748080        	extui	a8, a8, 0, 8
+  23:	289c      	beqz.n	a8, 39 <interpreter_load+0x39>
+			23: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x39
+  25:	0000a1        	l32r	a10, fffc0028 <interpreter_load+0xfffc0028>
+			25: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0xc
+  28:	3ca0c2        	movi	a12, 60
+  2b:	00a0b2        	movi	a11, 0
+  2e:	000081        	l32r	a8, fffc0030 <interpreter_load+0xfffc0030>
+			2e: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x44
+			2e: R_XTENSA_ASM_EXPAND	memset
+  31:	0008e0        	callx8	a8
+  34:	00b946        	j	31d <interpreter_load+0x31d>
+			34: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x31d
+  37:	00          	.byte	00
+  38:	00          	.byte	00
+  39:	0902a2        	l8ui	a10, a2, 9
+  3c:	0802b2        	l8ui	a11, a2, 8
+  3f:	0a0292        	l8ui	a9, a2, 10
+  42:	0b0282        	l8ui	a8, a2, 11
+  45:	11aa80        	slli	a10, a10, 8
+  48:	20aab0        	or	a10, a10, a11
+  4b:	119900        	slli	a9, a9, 16
+  4e:	2099a0        	or	a9, a9, a10
+  51:	018880        	slli	a8, a8, 24
+  54:	208890        	or	a8, a8, a9
+  57:	c198      	l32i.n	a9, a1, 48
+  59:	c83987        	bltu	a9, a8, 25 <interpreter_load+0x25>
+			59: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x25
+  5c:	000071        	l32r	a7, fffc005c <interpreter_load+0xfffc005c>
+			5c: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x10
+  5f:	10c292        	addi	a9, a2, 16
+  62:	20c1f2        	addi	a15, a1, 32
+  65:	014d      	mov.n	a4, a1
+  67:	850c      	movi.n	a5, 8
+  69:	010932        	l8ui	a3, a9, 1
+  6c:	0509a2        	l8ui	a10, a9, 5
+  6f:	0009c2        	l8ui	a12, a9, 0
+  72:	0409e2        	l8ui	a14, a9, 4
+  75:	020962        	l8ui	a6, a9, 2
+  78:	030982        	l8ui	a8, a9, 3
+  7b:	0017d2        	l16ui	a13, a7, 0
+  7e:	113380        	slli	a3, a3, 8
+  81:	11aa80        	slli	a10, a10, 8
+  84:	20aae0        	or	a10, a10, a14
+  87:	2033c0        	or	a3, a3, a12
+  8a:	0709b2        	l8ui	a11, a9, 7
+  8d:	116600        	slli	a6, a6, 16
+  90:	82cad0        	mull	a12, a10, a13
+  93:	206630        	or	a6, a6, a3
+  96:	0609e2        	l8ui	a14, a9, 6
+  99:	018880        	slli	a8, a8, 24
+  9c:	208860        	or	a8, a8, a6
+  9f:	11bb80        	slli	a11, a11, 8
+  a2:	005fa2        	s16i	a10, a15, 0
+  a5:	cc8a      	add.n	a12, a12, a8
+  a7:	20abe0        	or	a10, a11, a14
+  aa:	628a      	add.n	a6, a2, a8
+  ac:	628c80        	saltu	a8, a12, a8
+  af:	021ad7        	beq	a10, a13, b5 <interpreter_load+0xb5>
+			af: R_XTENSA_SLOT0_OP	.text.interpreter_load+0xb5
+  b2:	ffdbc6        	j	25 <interpreter_load+0x25>
+			b2: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x25
+  b5:	f6c856        	bnez	a8, 25 <interpreter_load+0x25>
+			b5: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x25
+  b8:	c1a8      	l32i.n	a10, a1, 48
+  ba:	02bac7        	bgeu	a10, a12, c0 <interpreter_load+0xc0>
+			ba: R_XTENSA_SLOT0_OP	.text.interpreter_load+0xc0
+  bd:	ffd906        	j	25 <interpreter_load+0x25>
+			bd: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x25
+  c0:	0469      	s32i.n	a6, a4, 0
+  c2:	998b      	addi.n	a9, a9, 8
+  c4:	ff2b      	addi.n	a15, a15, 2
+  c6:	772b      	addi.n	a7, a7, 2
+  c8:	444b      	addi.n	a4, a4, 4
+  ca:	550b      	addi.n	a5, a5, -1
+  cc:	f99556        	bnez	a5, 69 <interpreter_load+0x69>
+			cc: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x69
+  cf:	000071        	l32r	a7, fffc00d0 <interpreter_load+0xfffc00d0>
+			cf: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0xc
+  d2:	c1d8      	l32i.n	a13, a1, 48
+  d4:	a1b8      	l32i.n	a11, a1, 40
+  d6:	17d9      	s32i.n	a13, a7, 4
+  d8:	11d8      	l32i.n	a13, a1, 4
+  da:	1611c2        	l16ui	a12, a1, 44
+  dd:	37d9      	s32i.n	a13, a7, 12
+  df:	21d8      	l32i.n	a13, a1, 8
+  e1:	0198      	l32i.n	a9, a1, 0
+  e3:	47d9      	s32i.n	a13, a7, 16
+  e5:	31d8      	l32i.n	a13, a1, 12
+  e7:	81a8      	l32i.n	a10, a1, 32
+  e9:	57d9      	s32i.n	a13, a7, 20
+  eb:	41d8      	l32i.n	a13, a1, 16
+  ed:	9158      	l32i.n	a5, a1, 36
+  ef:	67d9      	s32i.n	a13, a7, 24
+  f1:	51d8      	l32i.n	a13, a1, 20
+  f3:	171142        	l16ui	a4, a1, 46
+  f6:	77d9      	s32i.n	a13, a7, 28
+  f8:	61d8      	l32i.n	a13, a1, 24
+  fa:	c7b9      	s32i.n	a11, a7, 48
+  fc:	87d9      	s32i.n	a13, a7, 32
+  fe:	71d8      	l32i.n	a13, a1, 28
+ 100:	1a57c2        	s16i	a12, a7, 52
+ 103:	0729      	s32i.n	a2, a7, 0
+ 105:	2799      	s32i.n	a9, a7, 8
+ 107:	97d9      	s32i.n	a13, a7, 36
+ 109:	a7a9      	s32i.n	a10, a7, 40
+ 10b:	b759      	s32i.n	a5, a7, 44
+ 10d:	e749      	s32i.n	a4, a7, 56
+ 10f:	f4b0b0        	extui	a11, a11, 0, 16
+ 112:	c0a0c2        	movi	a12, 192
+ 115:	07bcb7        	bgeu	a12, a11, 120 <interpreter_load+0x120>
+			115: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x120
+ 118:	000021        	l32r	a2, fffc0118 <interpreter_load+0xfffc0118>
+			118: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x4
+ 11b:	008046        	j	320 <interpreter_load+0x320>
+			11b: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x320
+ 11e:	00          	.byte	00
+ 11f:	00          	.byte	00
+ 120:	f4a0a0        	extui	a10, a10, 0, 16
+ 123:	06da16        	beqz	a10, 194 <interpreter_load+0x194>
+			123: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x194
+ 126:	11aac0        	slli	a10, a10, 4
+ 129:	f0ca62        	addi	a6, a10, -16
+ 12c:	416460        	srli	a6, a6, 4
+ 12f:	661b      	addi.n	a6, a6, 1
+ 131:	0509f2        	l8ui	a15, a9, 5
+ 134:	0909e2        	l8ui	a14, a9, 9
+ 137:	040922        	l8ui	a2, a9, 4
+ 13a:	0609d2        	l8ui	a13, a9, 6
+ 13d:	080932        	l8ui	a3, a9, 8
+ 140:	0a09c2        	l8ui	a12, a9, 10
+ 143:	0709a2        	l8ui	a10, a9, 7
+ 146:	0b09b2        	l8ui	a11, a9, 11
+ 149:	11ff80        	slli	a15, a15, 8
+ 14c:	11ee80        	slli	a14, a14, 8
+ 14f:	20ff20        	or	a15, a15, a2
+ 152:	11dd00        	slli	a13, a13, 16
+ 155:	20ee30        	or	a14, a14, a3
+ 158:	11cc00        	slli	a12, a12, 16
+ 15b:	20ddf0        	or	a13, a13, a15
+ 15e:	01aa80        	slli	a10, a10, 24
+ 161:	20cce0        	or	a12, a12, a14
+ 164:	01bb80        	slli	a11, a11, 24
+ 167:	20aad0        	or	a10, a10, a13
+ 16a:	20bbc0        	or	a11, a11, a12
+ 16d:	aaba      	add.n	a10, a10, a11
+ 16f:	02bab7        	bgeu	a10, a11, 175 <interpreter_load+0x175>
+			16f: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x175
+ 172:	0069c6        	j	31d <interpreter_load+0x31d>
+			172: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x31d
+ 175:	02b4a7        	bgeu	a4, a10, 17b <interpreter_load+0x17b>
+			175: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x17b
+ 178:	006846        	j	31d <interpreter_load+0x31d>
+			178: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x31d
+ 17b:	0009a2        	l8ui	a10, a9, 0
+ 17e:	10c992        	addi	a9, a9, 16
+ 181:	40faa0        	nsau	a10, a10
+ 184:	41a5a0        	srli	a10, a10, 5
+ 187:	88aa      	add.n	a8, a8, a10
+ 189:	ffc662        	addi	a6, a6, -1
+ 18c:	fa1656        	bnez	a6, 131 <interpreter_load+0x131>
+			18c: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x131
+ 18f:	092c      	movi.n	a9, 32
+ 191:	833987        	bltu	a9, a8, 118 <interpreter_load+0x118>
+			191: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x118
+ 194:	f55050        	extui	a5, a5, 16, 16
+ 197:	084c      	movi.n	a8, 64
+ 199:	02b857        	bgeu	a8, a5, 19f <interpreter_load+0x19f>
+			199: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x19f
+ 19c:	ffde06        	j	118 <interpreter_load+0x118>
+			19c: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x118
+ 19f:	0000a1        	l32r	a10, fffc01a0 <interpreter_load+0xfffc01a0>
+			19f: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x14
+ 1a2:	0b0c      	movi.n	a11, 0
+ 1a4:	00a2c2        	movi	a12, 0x200
+ 1a7:	000081        	l32r	a8, fffc01a8 <interpreter_load+0xfffc01a8>
+			1a7: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x48
+			1a7: R_XTENSA_ASM_EXPAND	memset
+ 1aa:	0008e0        	callx8	a8
+ 1ad:	1717b2        	l16ui	a11, a7, 46
+ 1b0:	089b16        	beqz	a11, 23d <interpreter_load+0x23d>
+			1b0: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x23d
+ 1b3:	000081        	l32r	a8, fffc01b4 <interpreter_load+0xfffc01b4>
+			1b3: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x18
+ 1b6:	11bbd0        	slli	a11, a11, 3
+ 1b9:	0838      	l32i.n	a3, a8, 0
+ 1bb:	000081        	l32r	a8, fffc01bc <interpreter_load+0xfffc01bc>
+			1bb: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x1c
+ 1be:	f8cbb2        	addi	a11, a11, -8
+ 1c1:	0888      	l32i.n	a8, a8, 0
+ 1c3:	0c0c      	movi.n	a12, 0
+ 1c5:	41b3b0        	srli	a11, a11, 3
+ 1c8:	5798      	l32i.n	a9, a7, 20
+ 1ca:	0000a1        	l32r	a10, fffc01cc <interpreter_load+0xfffc01cc>
+			1ca: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x14
+ 1cd:	c189      	s32i.n	a8, a1, 48
+ 1cf:	206cc0        	or	a6, a12, a12
+ 1d2:	01cbb2        	addi	a11, a11, 1
+ 1d5:	5f8b76        	loop	a11, 238 <interpreter_load+0x238>
+			1d5: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x238
+ 1d8:	0109f2        	l8ui	a15, a9, 1
+ 1db:	0009d2        	l8ui	a13, a9, 0
+ 1de:	020922        	l8ui	a2, a9, 2
+ 1e1:	030982        	l8ui	a8, a9, 3
+ 1e4:	11ff80        	slli	a15, a15, 8
+ 1e7:	20ffd0        	or	a15, a15, a13
+ 1ea:	112200        	slli	a2, a2, 16
+ 1ed:	2022f0        	or	a2, a2, a15
+ 1f0:	000051        	l32r	a5, fffc01f0 <interpreter_load+0xfffc01f0>
+			1f0: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x24
+ 1f3:	c148      	l32i.n	a4, a1, 48
+ 1f5:	018880        	slli	a8, a8, 24
+ 1f8:	0409e2        	l8ui	a14, a9, 4
+ 1fb:	f0dcd2        	addmi	a13, a12, 0xfffff000
+ 1fe:	208820        	or	a8, a8, a2
+ 201:	c0f360        	sub	a15, a3, a6
+ 204:	60d0d0        	neg	a13, a13
+ 207:	5c5a      	add.n	a5, a12, a5
+ 209:	446a      	add.n	a4, a4, a6
+ 20b:	286a      	add.n	a2, a8, a6
+ 20d:	176e07        	bbci	a14, 0, 228 <interpreter_load+0x228>
+			20d: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x228
+ 210:	02bf87        	bgeu	a15, a8, 216 <interpreter_load+0x216>
+			210: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x216
+ 213:	ffc046        	j	118 <interpreter_load+0x118>
+			213: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x118
+ 216:	0000d1        	l32r	a13, fffc0218 <interpreter_load+0xfffc0218>
+			216: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x20
+ 219:	02bd27        	bgeu	a13, a2, 21f <interpreter_load+0x21f>
+			219: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x21f
+ 21c:	ffbe06        	j	118 <interpreter_load+0x118>
+			21c: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x118
+ 21f:	0a49      	s32i.n	a4, a10, 0
+ 221:	1a89      	s32i.n	a8, a10, 4
+ 223:	026d      	mov.n	a6, a2
+ 225:	0002c6        	j	234 <interpreter_load+0x234>
+			225: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x234
+ 228:	02bd87        	bgeu	a13, a8, 22e <interpreter_load+0x22e>
+			228: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x22e
+ 22b:	ffba46        	j	118 <interpreter_load+0x118>
+			22b: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x118
+ 22e:	0a59      	s32i.n	a5, a10, 0
+ 230:	1a89      	s32i.n	a8, a10, 4
+ 232:	cc8a      	add.n	a12, a12, a8
+ 234:	998b      	addi.n	a9, a9, 8
+ 236:	aa8b      	addi.n	a10, a10, 8
+ 238:	0003c6        	j	24b <interpreter_load+0x24b>
+			238: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x24b
+ 23b:	00          	.byte	00
+ 23c:	00          	.byte	00
+ 23d:	0000a1        	l32r	a10, fffc0240 <interpreter_load+0xfffc0240>
+			23d: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x24
+ 240:	0bcd      	mov.n	a12, a11
+ 242:	000081        	l32r	a8, fffc0244 <interpreter_load+0xfffc0244>
+			242: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x4c
+			242: R_XTENSA_ASM_EXPAND	memset
+ 245:	0008e0        	callx8	a8
+ 248:	000746        	j	269 <interpreter_load+0x269>
+			248: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x269
+ 24b:	0000a1        	l32r	a10, fffc024c <interpreter_load+0xfffc024c>
+			24b: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x24
+ 24e:	0b0c      	movi.n	a11, 0
+ 250:	000081        	l32r	a8, fffc0250 <interpreter_load+0xfffc0250>
+			250: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x50
+			250: R_XTENSA_ASM_EXPAND	memset
+ 253:	0008e0        	callx8	a8
+ 256:	f68c      	beqz.n	a6, 269 <interpreter_load+0x269>
+			256: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x269
+ 258:	000081        	l32r	a8, fffc0258 <interpreter_load+0xfffc0258>
+			258: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x1c
+ 25b:	06cd      	mov.n	a12, a6
+ 25d:	0028a2        	l32i	a10, a8, 0
+ 260:	00a0b2        	movi	a11, 0
+ 263:	000081        	l32r	a8, fffc0264 <interpreter_load+0xfffc0264>
+			263: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x54
+			263: R_XTENSA_ASM_EXPAND	memset
+ 266:	0008e0        	callx8	a8
+ 269:	1917b2        	l16ui	a11, a7, 50
+ 26c:	77a8      	l32i.n	a10, a7, 28
+ 26e:	000081        	l32r	a8, fffc0270 <interpreter_load+0xfffc0270>
+			26e: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x58
+			26e: R_XTENSA_ASM_EXPAND	io_access_load
+ 271:	0008e0        	callx8	a8
+ 274:	0a2d      	mov.n	a2, a10
+ 276:	0a6a56        	bnez	a10, 320 <interpreter_load+0x320>
+			276: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x320
+ 279:	0000b1        	l32r	a11, fffc027c <interpreter_load+0xfffc027c>
+			279: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x28
+ 27c:	000091        	l32r	a9, fffc027c <interpreter_load+0xfffc027c>
+			27c: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x2c
+ 27f:	00a182        	movi	a8, 0x100
+ 282:	098876        	loop	a8, 28f <interpreter_load+0x28f>
+			282: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x28f
+ 285:	000ba2        	l8ui	a10, a11, 0
+ 288:	bb5b      	addi.n	a11, a11, 5
+ 28a:	0049a2        	s8i	a10, a9, 0
+ 28d:	991b      	addi.n	a9, a9, 1
+ 28f:	0000a1        	l32r	a10, fffc0290 <interpreter_load+0xfffc0290>
+			28f: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x30
+ 292:	00a4c2        	movi	a12, 0x400
+ 295:	0b0c      	movi.n	a11, 0
+ 297:	000081        	l32r	a8, fffc0298 <interpreter_load+0xfffc0298>
+			297: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x5c
+			297: R_XTENSA_ASM_EXPAND	memset
+ 29a:	0008e0        	callx8	a8
+ 29d:	0000c1        	l32r	a12, fffc02a0 <interpreter_load+0xfffc02a0>
+			29d: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x34
+ 2a0:	0000a1        	l32r	a10, fffc02a0 <interpreter_load+0xfffc02a0>
+			2a0: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x38
+ 2a3:	00a0b2        	movi	a11, 0
+ 2a6:	000081        	l32r	a8, fffc02a8 <interpreter_load+0xfffc02a8>
+			2a6: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x60
+			2a6: R_XTENSA_ASM_EXPAND	memset
+ 2a9:	0008e0        	callx8	a8
+ 2ac:	0000a1        	l32r	a10, fffc02ac <interpreter_load+0xfffc02ac>
+			2ac: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x3c
+ 2af:	0c2c      	movi.n	a12, 32
+ 2b1:	ffa0b2        	movi	a11, 255
+ 2b4:	000081        	l32r	a8, fffc02b4 <interpreter_load+0xfffc02b4>
+			2b4: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x64
+			2b4: R_XTENSA_ASM_EXPAND	memset
+ 2b7:	0008e0        	callx8	a8
+ 2ba:	141782        	l16ui	a8, a7, 40
+ 2bd:	060c      	movi.n	a6, 0
+ 2bf:	f37c      	movi.n	a3, -1
+ 2c1:	05b816        	beqz	a8, 320 <interpreter_load+0x320>
+			2c1: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x320
+ 2c4:	c129      	s32i.n	a2, a1, 48
+ 2c6:	2758      	l32i.n	a5, a7, 8
+ 2c8:	1186c0        	slli	a8, a6, 4
+ 2cb:	558a      	add.n	a5, a5, a8
+ 2cd:	000522        	l8ui	a2, a5, 0
+ 2d0:	82fc      	bnez.n	a2, 30c <interpreter_load+0x30c>
+			2d0: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x30c
+ 2d2:	000081        	l32r	a8, fffc02d4 <interpreter_load+0xfffc02d4>
+			2d2: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x8
+ 2d5:	0008a2        	l8ui	a10, a8, 0
+ 2d8:	000081        	l32r	a8, fffc02d8 <interpreter_load+0xfffc02d8>
+			2d8: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x38
+ 2db:	b04aa0        	addx8	a4, a10, a10
+ 2de:	a044a0        	addx4	a4, a4, a10
+ 2e1:	b04480        	addx8	a4, a4, a8
+ 2e4:	005462        	s16i	a6, a4, 0
+ 2e7:	015432        	s16i	a3, a4, 2
+ 2ea:	000081        	l32r	a8, fffc02ec <interpreter_load+0xfffc02ec>
+			2ea: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x68
+			2ea: R_XTENSA_ASM_EXPAND	interpreter_reset_context
+ 2ed:	0008e0        	callx8	a8
+ 2f0:	0105a2        	l8ui	a10, a5, 1
+ 2f3:	000081        	l32r	a8, fffc02f4 <interpreter_load+0xfffc02f4>
+			2f3: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x8
+ 2f6:	04a0a0        	extui	a10, a10, 0, 1
+ 2f9:	000892        	l8ui	a9, a8, 0
+ 2fc:	580c      	movi.n	a8, 5
+ 2fe:	8328a0        	moveqz	a2, a8, a10
+ 301:	000081        	l32r	a8, fffc0304 <interpreter_load+0xfffc0304>
+			301: R_XTENSA_SLOT0_OP	.literal.interpreter_load+0x8
+ 304:	991b      	addi.n	a9, a9, 1
+ 306:	044422        	s8i	a2, a4, 4
+ 309:	004892        	s8i	a9, a8, 0
+ 30c:	661b      	addi.n	a6, a6, 1
+ 30e:	141782        	l16ui	a8, a7, 40
+ 311:	f49060        	extui	a9, a6, 0, 16
+ 314:	ae3987        	bltu	a9, a8, 2c6 <interpreter_load+0x2c6>
+			314: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x2c6
+ 317:	c128      	l32i.n	a2, a1, 48
+ 319:	0000c6        	j	320 <interpreter_load+0x320>
+			319: R_XTENSA_SLOT0_OP	.text.interpreter_load+0x320
+ 31c:	00          	.byte	00
+ 31d:	000021        	l32r	a2, fffc0320 <interpreter_load+0xfffc0320>
+			31d: R_XTENSA_SLOT0_OP	.literal.interpreter_load
+ 320:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_context:
+
+00000000 <interpreter_context>:
+   0:	004136        	entry	a1, 32
+   3:	748020        	extui	a8, a2, 0, 8
+   6:	000021        	l32r	a2, fffc0008 <interpreter_context+0xfffc0008>
+			6: R_XTENSA_SLOT0_OP	.literal.interpreter_context
+   9:	739c      	beqz.n	a3, 24 <interpreter_context+0x24>
+			9: R_XTENSA_SLOT0_OP	.text.interpreter_context+0x24
+   b:	000091        	l32r	a9, fffc000c <interpreter_context+0xfffc000c>
+			b: R_XTENSA_SLOT0_OP	.literal.interpreter_context+0x4
+   e:	000992        	l8ui	a9, a9, 0
+  11:	0fb897        	bgeu	a8, a9, 24 <interpreter_context+0x24>
+			11: R_XTENSA_SLOT0_OP	.text.interpreter_context+0x24
+  14:	b09880        	addx8	a9, a8, a8
+  17:	a08980        	addx4	a8, a9, a8
+  1a:	000091        	l32r	a9, fffc001c <interpreter_context+0xfffc001c>
+			1a: R_XTENSA_SLOT0_OP	.literal.interpreter_context+0x8
+  1d:	020c      	movi.n	a2, 0
+  1f:	b08890        	addx8	a8, a8, a9
+  22:	0389      	s32i.n	a8, a3, 0
+  24:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_count:
+
+00000000 <interpreter_count>:
+   0:	004136        	entry	a1, 32
+   3:	028d      	mov.n	a8, a2
+   5:	c28c      	beqz.n	a2, 15 <interpreter_count+0x15>
+			5: R_XTENSA_SLOT0_OP	.text.interpreter_count+0x15
+   7:	000091        	l32r	a9, fffc0008 <interpreter_count+0xfffc0008>
+			7: R_XTENSA_SLOT0_OP	.literal.interpreter_count+0x4
+   a:	020c      	movi.n	a2, 0
+   c:	000992        	l8ui	a9, a9, 0
+   f:	004892        	s8i	a9, a8, 0
+  12:	000086        	j	18 <interpreter_count+0x18>
+			12: R_XTENSA_SLOT0_OP	.text.interpreter_count+0x18
+  15:	000021        	l32r	a2, fffc0018 <interpreter_count+0xfffc0018>
+			15: R_XTENSA_SLOT0_OP	.literal.interpreter_count
+  18:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_driver_info:
+
+00000000 <interpreter_driver_info>:
+   0:	004136        	entry	a1, 32
+   3:	f48020        	extui	a8, a2, 0, 16
+   6:	b3ac      	beqz.n	a3, 35 <interpreter_driver_info+0x35>
+			6: R_XTENSA_SLOT0_OP	.text.interpreter_driver_info+0x35
+   8:	000091        	l32r	a9, fffc0008 <interpreter_driver_info+0xfffc0008>
+			8: R_XTENSA_SLOT0_OP	.literal.interpreter_driver_info+0x4
+   b:	000021        	l32r	a2, fffc000c <interpreter_driver_info+0xfffc000c>
+			b: R_XTENSA_SLOT0_OP	.literal.interpreter_driver_info
+   e:	1419a2        	l16ui	a10, a9, 40
+  11:	23b8a7        	bgeu	a8, a10, 38 <interpreter_driver_info+0x38>
+			11: R_XTENSA_SLOT0_OP	.text.interpreter_driver_info+0x38
+  14:	2998      	l32i.n	a9, a9, 8
+  16:	1188c0        	slli	a8, a8, 4
+  19:	898a      	add.n	a8, a9, a8
+  1b:	000892        	l8ui	a9, a8, 0
+  1e:	161966        	bnei	a9, 1, 38 <interpreter_driver_info+0x38>
+			1e: R_XTENSA_SLOT0_OP	.text.interpreter_driver_info+0x38
+  21:	030892        	l8ui	a9, a8, 3
+  24:	0208a2        	l8ui	a10, a8, 2
+  27:	118980        	slli	a8, a9, 8
+  2a:	2088a0        	or	a8, a8, a10
+  2d:	005382        	s16i	a8, a3, 0
+  30:	020c      	movi.n	a2, 0
+  32:	000086        	j	38 <interpreter_driver_info+0x38>
+			32: R_XTENSA_SLOT0_OP	.text.interpreter_driver_info+0x38
+  35:	000021        	l32r	a2, fffc0038 <interpreter_driver_info+0xfffc0038>
+			35: R_XTENSA_SLOT0_OP	.literal.interpreter_driver_info
+  38:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_add_instance:
+
+00000000 <interpreter_add_instance>:
+   0:	004136        	entry	a1, 32
+   3:	f48020        	extui	a8, a2, 0, 16
+   6:	f43030        	extui	a3, a3, 0, 16
+   9:	050416        	beqz	a4, 5d <interpreter_add_instance+0x5d>
+			9: R_XTENSA_SLOT0_OP	.text.interpreter_add_instance+0x5d
+   c:	000091        	l32r	a9, fffc000c <interpreter_add_instance+0xfffc000c>
+			c: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance+0x8
+   f:	000021        	l32r	a2, fffc0010 <interpreter_add_instance+0xfffc0010>
+			f: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance
+  12:	1419a2        	l16ui	a10, a9, 40
+  15:	47b8a7        	bgeu	a8, a10, 60 <interpreter_add_instance+0x60>
+			15: R_XTENSA_SLOT0_OP	.text.interpreter_add_instance+0x60
+  18:	2998      	l32i.n	a9, a9, 8
+  1a:	11a8c0        	slli	a10, a8, 4
+  1d:	99aa      	add.n	a9, a9, a10
+  1f:	000992        	l8ui	a9, a9, 0
+  22:	3a1966        	bnei	a9, 1, 60 <interpreter_add_instance+0x60>
+			22: R_XTENSA_SLOT0_OP	.text.interpreter_add_instance+0x60
+  25:	000071        	l32r	a7, fffc0028 <interpreter_add_instance+0xfffc0028>
+			25: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance+0xc
+  28:	f91c      	movi.n	a9, 31
+  2a:	0007a2        	l8ui	a10, a7, 0
+  2d:	000021        	l32r	a2, fffc0030 <interpreter_add_instance+0xfffc0030>
+			2d: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance+0x4
+  30:	2c39a7        	bltu	a9, a10, 60 <interpreter_add_instance+0x60>
+			30: R_XTENSA_SLOT0_OP	.text.interpreter_add_instance+0x60
+  33:	0000b1        	l32r	a11, fffc0034 <interpreter_add_instance+0xfffc0034>
+			33: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance+0x10
+  36:	b09aa0        	addx8	a9, a10, a10
+  39:	a099a0        	addx4	a9, a9, a10
+  3c:	113300        	slli	a3, a3, 16
+  3f:	b099b0        	addx8	a9, a9, a11
+  42:	208830        	or	a8, a8, a3
+  45:	0989      	s32i.n	a8, a9, 0
+  47:	000081        	l32r	a8, fffc0048 <interpreter_add_instance+0xfffc0048>
+			47: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance+0x14
+			47: R_XTENSA_ASM_EXPAND	interpreter_reset_context
+  4a:	0008e0        	callx8	a8
+  4d:	000782        	l8ui	a8, a7, 0
+  50:	020c      	movi.n	a2, 0
+  52:	981b      	addi.n	a9, a8, 1
+  54:	004792        	s8i	a9, a7, 0
+  57:	004482        	s8i	a8, a4, 0
+  5a:	000086        	j	60 <interpreter_add_instance+0x60>
+			5a: R_XTENSA_SLOT0_OP	.text.interpreter_add_instance+0x60
+  5d:	000021        	l32r	a2, fffc0060 <interpreter_add_instance+0xfffc0060>
+			5d: R_XTENSA_SLOT0_OP	.literal.interpreter_add_instance
+  60:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_run_deadline_turn:
+
+00000000 <interpreter_run_deadline_turn>:
+   0:	00c136        	entry	a1, 96
+   3:	f44040        	extui	a4, a4, 0, 16
+   6:	840b      	addi.n	a8, a4, -1
+   8:	f48080        	extui	a8, a8, 0, 16
+   b:	e7a3a2        	movi	a10, 0x3e7
+   e:	5139      	s32i.n	a3, a1, 20
+  10:	000091        	l32r	a9, fffc0010 <interpreter_run_deadline_turn+0xfffc0010>
+			10: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn
+  13:	74e020        	extui	a14, a2, 0, 8
+  16:	745050        	extui	a5, a5, 0, 8
+  19:	02ba87        	bgeu	a10, a8, 1f <interpreter_run_deadline_turn+0x1f>
+			19: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1f
+  1c:	01f846        	j	801 <interpreter_run_deadline_turn+0x801>
+			1c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+  1f:	000081        	l32r	a8, fffc0020 <interpreter_run_deadline_turn+0xfffc0020>
+			1f: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x4
+  22:	000832        	l8ui	a3, a8, 0
+  25:	238316        	beqz	a3, 261 <interpreter_run_deadline_turn+0x261>
+			25: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x261
+  28:	5188      	l32i.n	a8, a1, 20
+  2a:	7d3816        	beqz	a8, 801 <interpreter_run_deadline_turn+0x801>
+			2a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+  2d:	000081        	l32r	a8, fffc0030 <interpreter_run_deadline_turn+0xfffc0030>
+			2d: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x8
+  30:	000882        	l8ui	a8, a8, 0
+  33:	023e87        	bltu	a14, a8, 39 <interpreter_run_deadline_turn+0x39>
+			33: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x39
+  36:	01f1c6        	j	801 <interpreter_run_deadline_turn+0x801>
+			36: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+  39:	b08ee0        	addx8	a8, a14, a14
+  3c:	000021        	l32r	a2, fffc003c <interpreter_run_deadline_turn+0xfffc003c>
+			3c: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0xc
+  3f:	a0a8e0        	addx4	a10, a8, a14
+  42:	b0fa20        	addx8	a15, a10, a2
+  45:	c1a9      	s32i.n	a10, a1, 48
+  47:	11bed0        	slli	a11, a14, 3
+  4a:	11aad0        	slli	a10, a10, 3
+  4d:	040f82        	l8ui	a8, a15, 4
+  50:	a1b9      	s32i.n	a11, a1, 40
+  52:	b1a9      	s32i.n	a10, a1, 44
+  54:	7a9856        	bnez	a8, 801 <interpreter_run_deadline_turn+0x801>
+			54: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+  57:	000091        	l32r	a9, fffc0058 <interpreter_run_deadline_turn+0xfffc0058>
+			57: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x10
+  5a:	001fa2        	l16ui	a10, a15, 0
+  5d:	4199      	s32i.n	a9, a1, 16
+  5f:	2998      	l32i.n	a9, a9, 8
+  61:	11aac0        	slli	a10, a10, 4
+  64:	99aa      	add.n	a9, a9, a10
+  66:	0509d2        	l8ui	a13, a9, 5
+  69:	0909c2        	l8ui	a12, a9, 9
+  6c:	040962        	l8ui	a6, a9, 4
+  6f:	0609b2        	l8ui	a11, a9, 6
+  72:	080972        	l8ui	a7, a9, 8
+  75:	0a09a2        	l8ui	a10, a9, 10
+  78:	070932        	l8ui	a3, a9, 7
+  7b:	11dd80        	slli	a13, a13, 8
+  7e:	0b0992        	l8ui	a9, a9, 11
+  81:	11cc80        	slli	a12, a12, 8
+  84:	20dd60        	or	a13, a13, a6
+  87:	11bb00        	slli	a11, a11, 16
+  8a:	20cc70        	or	a12, a12, a7
+  8d:	11aa00        	slli	a10, a10, 16
+  90:	20bbd0        	or	a11, a11, a13
+  93:	20aac0        	or	a10, a10, a12
+  96:	01d380        	slli	a13, a3, 24
+  99:	019980        	slli	a9, a9, 24
+  9c:	20bdb0        	or	a11, a13, a11
+  9f:	2099a0        	or	a9, a9, a10
+  a2:	39ba      	add.n	a3, a9, a11
+  a4:	190c      	movi.n	a9, 1
+  a6:	044f92        	s8i	a9, a15, 4
+  a9:	190c      	movi.n	a9, 1
+  ab:	839850        	moveqz	a9, a8, a5
+  ae:	71b9      	s32i.n	a11, a1, 28
+  b0:	b158      	l32i.n	a5, a1, 44
+  b2:	61f9      	s32i.n	a15, a1, 24
+  b4:	8d5f82        	s16i	a8, a15, 0x11a
+  b7:	1189      	s32i.n	a8, a1, 4
+  b9:	9199      	s32i.n	a9, a1, 36
+  bb:	0e6d      	mov.n	a6, a14
+  bd:	8149      	s32i.n	a4, a1, 32
+  bf:	000386        	j	d1 <interpreter_run_deadline_turn+0xd1>
+			bf: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xd1
+  c2:	c188      	l32i.n	a8, a1, 48
+  c4:	b08820        	addx8	a8, a8, a2
+  c7:	0448a2        	s8i	a10, a8, 4
+  ca:	5188      	l32i.n	a8, a1, 20
+  cc:	08a9      	s32i.n	a10, a8, 0
+  ce:	00dfc6        	j	451 <interpreter_run_deadline_turn+0x451>
+			ce: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+  d1:	58ac      	beqz.n	a8, fa <interpreter_run_deadline_turn+0xfa>
+			d1: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xfa
+  d3:	9198      	l32i.n	a9, a1, 36
+  d5:	19ac      	beqz.n	a9, fa <interpreter_run_deadline_turn+0xfa>
+			d5: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xfa
+  d7:	547080        	extui	a7, a8, 0, 6
+  da:	c7dc      	bnez.n	a7, fa <interpreter_run_deadline_turn+0xfa>
+			da: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xfa
+  dc:	000081        	l32r	a8, fffc00dc <interpreter_run_deadline_turn+0xfffc00dc>
+			dc: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x20
+			dc: R_XTENSA_ASM_EXPAND	hal_deadline_pending
+  df:	0008e0        	callx8	a8
+  e2:	4a9c      	beqz.n	a10, fa <interpreter_run_deadline_turn+0xfa>
+			e2: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xfa
+  e4:	a188      	l32i.n	a8, a1, 40
+  e6:	886a      	add.n	a8, a8, a6
+  e8:	a08860        	addx4	a8, a8, a6
+  eb:	b08820        	addx8	a8, a8, a2
+  ee:	044872        	s8i	a7, a8, 4
+  f1:	5188      	l32i.n	a8, a1, 20
+  f3:	0879      	s32i.n	a7, a8, 0
+  f5:	00d606        	j	451 <interpreter_run_deadline_turn+0x451>
+			f5: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+  f8:	00          	.byte	00
+  f9:	00          	.byte	00
+  fa:	425a      	add.n	a4, a2, a5
+  fc:	2478      	l32i.n	a7, a4, 8
+  fe:	7188      	l32i.n	a8, a1, 28
+ 100:	0c3787        	bltu	a7, a8, 110 <interpreter_run_deadline_turn+0x110>
+			100: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x110
+ 103:	628730        	saltu	a8, a7, a3
+ 106:	880b      	addi.n	a8, a8, -1
+ 108:	608080        	neg	a8, a8
+ 10b:	748080        	extui	a8, a8, 0, 8
+ 10e:	688c      	beqz.n	a8, 118 <interpreter_run_deadline_turn+0x118>
+			10e: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x118
+ 110:	0000c1        	l32r	a12, fffc0110 <interpreter_run_deadline_turn+0xfffc0110>
+			110: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x14
+ 113:	06ed      	mov.n	a14, a6
+ 115:	000f06        	j	155 <interpreter_run_deadline_turn+0x155>
+			115: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x155
+ 118:	61b8      	l32i.n	a11, a1, 24
+ 11a:	c14b      	addi.n	a12, a1, 4
+ 11c:	06ad      	mov.n	a10, a6
+ 11e:	000081        	l32r	a8, fffc0120 <interpreter_run_deadline_turn+0xfffc0120>
+			11e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x24
+			11e: R_XTENSA_ASM_EXPAND	interpreter_debug_match
+ 121:	0008e0        	callx8	a8
+ 124:	aa8c      	beqz.n	a10, 132 <interpreter_run_deadline_turn+0x132>
+			124: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x132
+ 126:	5198      	l32i.n	a9, a1, 20
+ 128:	180c      	movi.n	a8, 1
+ 12a:	0989      	s32i.n	a8, a9, 0
+ 12c:	00c846        	j	451 <interpreter_run_deadline_turn+0x451>
+			12c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+ 12f:	00          	.byte	00
+ 130:	00          	.byte	00
+ 131:	00          	.byte	00
+ 132:	4188      	l32i.n	a8, a1, 16
+ 134:	ffa0f2        	movi	a15, 255
+ 137:	98e8      	l32i.n	a14, a8, 36
+ 139:	8e7a      	add.n	a8, a14, a7
+ 13b:	0008b2        	l8ui	a11, a8, 0
+ 13e:	000081        	l32r	a8, fffc0140 <interpreter_run_deadline_turn+0xfffc0140>
+			13e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x18
+ 141:	88ba      	add.n	a8, a8, a11
+ 143:	000882        	l8ui	a8, a8, 0
+ 146:	0618f7        	beq	a8, a15, 150 <interpreter_run_deadline_turn+0x150>
+			146: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x150
+ 149:	c71b      	addi.n	a12, a7, 1
+ 14b:	88ca      	add.n	a8, a8, a12
+ 14d:	27b387        	bgeu	a3, a8, 178 <interpreter_run_deadline_turn+0x178>
+			14d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x178
+ 150:	0000c1        	l32r	a12, fffc0150 <interpreter_run_deadline_turn+0xfffc0150>
+			150: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x1c
+ 153:	06ed      	mov.n	a14, a6
+ 155:	07dd      	mov.n	a13, a7
+ 157:	6178      	l32i.n	a7, a1, 24
+ 159:	0ead      	mov.n	a10, a14
+ 15b:	07bd      	mov.n	a11, a7
+ 15d:	41e9      	s32i.n	a14, a1, 16
+ 15f:	000081        	l32r	a8, fffc0160 <interpreter_run_deadline_turn+0xfffc0160>
+			15f: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x28
+			15f: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 162:	0008e0        	callx8	a8
+ 165:	5188      	l32i.n	a8, a1, 20
+ 167:	3c0c      	movi.n	a12, 3
+ 169:	41a8      	l32i.n	a10, a1, 16
+ 16b:	08c9      	s32i.n	a12, a8, 0
+ 16d:	07bd      	mov.n	a11, a7
+ 16f:	000081        	l32r	a8, fffc0170 <interpreter_run_deadline_turn+0xfffc0170>
+			16f: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x2c
+			16f: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 172:	0008e0        	callx8	a8
+ 175:	00b606        	j	451 <interpreter_run_deadline_turn+0x451>
+			175: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+ 178:	1aa192        	movi	a9, 0x11a
+ 17b:	949a      	add.n	a9, a4, a9
+ 17d:	0019d2        	l16ui	a13, a9, 0
+ 180:	2489      	s32i.n	a8, a4, 8
+ 182:	dd1b      	addi.n	a13, a13, 1
+ 184:	0059d2        	s16i	a13, a9, 0
+ 187:	01f9      	s32i.n	a15, a1, 0
+ 189:	685c      	movi.n	a8, 86
+ 18b:	ceca      	add.n	a12, a14, a12
+ 18d:	1f1b87        	beq	a11, a8, 1b0 <interpreter_run_deadline_turn+0x1b0>
+			18d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1b0
+ 190:	0c38b7        	bltu	a8, a11, 1a0 <interpreter_run_deadline_turn+0x1a0>
+			190: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1a0
+ 193:	585c      	movi.n	a8, 85
+ 195:	101b87        	beq	a11, a8, 1a9 <interpreter_run_deadline_turn+0x1a9>
+			195: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1a9
+ 198:	f84c      	movi.n	a8, 79
+ 19a:	1c38b7        	bltu	a8, a11, 1ba <interpreter_run_deadline_turn+0x1ba>
+			19a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1ba
+ 19d:	0010c6        	j	1e4 <interpreter_run_deadline_turn+0x1e4>
+			19d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1e4
+ 1a0:	60a082        	movi	a8, 96
+ 1a3:	211b87        	beq	a11, a8, 1c8 <interpreter_run_deadline_turn+0x1c8>
+			1a3: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1c8
+ 1a6:	000e86        	j	1e4 <interpreter_run_deadline_turn+0x1e4>
+			1a6: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1e4
+ 1a9:	01a9      	s32i.n	a10, a1, 0
+ 1ab:	0acd      	mov.n	a12, a10
+ 1ad:	001246        	j	1fa <interpreter_run_deadline_turn+0x1fa>
+			1ad: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1fa
+ 1b0:	2c0c      	movi.n	a12, 2
+ 1b2:	01c9      	s32i.n	a12, a1, 0
+ 1b4:	001086        	j	1fa <interpreter_run_deadline_turn+0x1fa>
+			1b4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1fa
+ 1b7:	00          	.byte	00
+ 1b8:	00          	.byte	00
+ 1b9:	00          	.byte	00
+ 1ba:	61a8      	l32i.n	a10, a1, 24
+ 1bc:	01dd      	mov.n	a13, a1
+ 1be:	000081        	l32r	a8, fffc01c0 <interpreter_run_deadline_turn+0xfffc01c0>
+			1be: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x30
+			1be: R_XTENSA_ASM_EXPAND	run_control
+ 1c1:	0008e0        	callx8	a8
+ 1c4:	000906        	j	1ec <interpreter_run_deadline_turn+0x1ec>
+			1c4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1ec
+ 1c7:	00          	.byte	00
+ 1c8:	010c82        	l8ui	a8, a12, 1
+ 1cb:	000cb2        	l8ui	a11, a12, 0
+ 1ce:	118880        	slli	a8, a8, 8
+ 1d1:	0621a2        	l32i	a10, a1, 24
+ 1d4:	20c110        	or	a12, a1, a1
+ 1d7:	20b8b0        	or	a11, a8, a11
+ 1da:	000081        	l32r	a8, fffc01dc <interpreter_run_deadline_turn+0xfffc01dc>
+			1da: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x34
+			1da: R_XTENSA_ASM_EXPAND	run_service
+ 1dd:	0008e0        	callx8	a8
+ 1e0:	000206        	j	1ec <interpreter_run_deadline_turn+0x1ec>
+			1e0: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1ec
+ 1e3:	00          	.byte	00
+ 1e4:	61a8      	l32i.n	a10, a1, 24
+ 1e6:	000081        	l32r	a8, fffc01e8 <interpreter_run_deadline_turn+0xfffc01e8>
+			1e6: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x38
+			1e6: R_XTENSA_ASM_EXPAND	run_local
+ 1e9:	0008e0        	callx8	a8
+ 1ec:	8a8c      	beqz.n	a10, 1f8 <interpreter_run_deadline_turn+0x1f8>
+			1ec: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x1f8
+ 1ee:	06ed      	mov.n	a14, a6
+ 1f0:	07dd      	mov.n	a13, a7
+ 1f2:	0acd      	mov.n	a12, a10
+ 1f4:	ffd7c6        	j	157 <interpreter_run_deadline_turn+0x157>
+			1f4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x157
+ 1f7:	00          	.byte	00
+ 1f8:	01c8      	l32i.n	a12, a1, 0
+ 1fa:	61b8      	l32i.n	a11, a1, 24
+ 1fc:	06ad      	mov.n	a10, a6
+ 1fe:	000081        	l32r	a8, fffc0200 <interpreter_run_deadline_turn+0xfffc0200>
+			1fe: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x3c
+			1fe: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 201:	0008e0        	callx8	a8
+ 204:	0188      	l32i.n	a8, a1, 0
+ 206:	ea8c      	beqz.n	a10, 218 <interpreter_run_deadline_turn+0x218>
+			206: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x218
+ 208:	190c      	movi.n	a9, 1
+ 20a:	fec8a2        	addi	a10, a8, -2
+ 20d:	9389a0        	movnez	a8, a9, a10
+ 210:	5198      	l32i.n	a9, a1, 20
+ 212:	0989      	s32i.n	a8, a9, 0
+ 214:	008e46        	j	451 <interpreter_run_deadline_turn+0x451>
+			214: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+ 217:	00          	.byte	00
+ 218:	ffa092        	movi	a9, 255
+ 21b:	0a9897        	bne	a8, a9, 229 <interpreter_run_deadline_turn+0x229>
+			21b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x229
+ 21e:	1188      	l32i.n	a8, a1, 4
+ 220:	e7a392        	movi	a9, 0x3e7
+ 223:	123987        	bltu	a9, a8, 239 <interpreter_run_deadline_turn+0x239>
+			223: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x239
+ 226:	0009c6        	j	251 <interpreter_run_deadline_turn+0x251>
+			226: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x251
+ 229:	06ed      	mov.n	a14, a6
+ 22b:	e88c      	beqz.n	a8, 23d <interpreter_run_deadline_turn+0x23d>
+			22b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x23d
+ 22d:	b80b      	addi.n	a11, a8, -1
+ 22f:	5a0c      	movi.n	a10, 5
+ 231:	290c      	movi.n	a9, 2
+ 233:	83a9b0        	moveqz	a10, a9, a11
+ 236:	0000c6        	j	23d <interpreter_run_deadline_turn+0x23d>
+			236: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x23d
+ 239:	06ed      	mov.n	a14, a6
+ 23b:	0a8d      	mov.n	a8, a10
+ 23d:	a198      	l32i.n	a9, a1, 40
+ 23f:	99ea      	add.n	a9, a9, a14
+ 241:	a099e0        	addx4	a9, a9, a14
+ 244:	b09920        	addx8	a9, a9, a2
+ 247:	0449a2        	s8i	a10, a9, 4
+ 24a:	5198      	l32i.n	a9, a1, 20
+ 24c:	0989      	s32i.n	a8, a9, 0
+ 24e:	007fc6        	j	451 <interpreter_run_deadline_turn+0x451>
+			24e: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+ 251:	825a      	add.n	a8, a2, a5
+ 253:	8d1882        	l16ui	a8, a8, 0x11a
+ 256:	8198      	l32i.n	a9, a1, 32
+ 258:	02b897        	bgeu	a8, a9, 25e <interpreter_run_deadline_turn+0x25e>
+			258: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x25e
+ 25b:	ff9c86        	j	d1 <interpreter_run_deadline_turn+0xd1>
+			25b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xd1
+ 25e:	ff9806        	j	c2 <interpreter_run_deadline_turn+0xc2>
+			25e: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0xc2
+ 261:	18aca2        	movi	a10, 0xfffffc18
+ 264:	180c      	movi.n	a8, 1
+ 266:	03bd      	mov.n	a11, a3
+ 268:	a4aa      	add.n	a10, a4, a10
+ 26a:	83b8a0        	moveqz	a11, a8, a10
+ 26d:	933850        	movnez	a3, a8, a5
+ 270:	1e2b16        	beqz	a11, 456 <interpreter_run_deadline_turn+0x456>
+			270: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x456
+ 273:	1df316        	beqz	a3, 456 <interpreter_run_deadline_turn+0x456>
+			273: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x456
+ 276:	51a8      	l32i.n	a10, a1, 20
+ 278:	585a16        	beqz	a10, 801 <interpreter_run_deadline_turn+0x801>
+			278: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 27b:	0000a1        	l32r	a10, fffc027c <interpreter_run_deadline_turn+0xfffc027c>
+			27b: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x8
+ 27e:	000aa2        	l8ui	a10, a10, 0
+ 281:	023ea7        	bltu	a14, a10, 287 <interpreter_run_deadline_turn+0x287>
+			281: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x287
+ 284:	015e46        	j	801 <interpreter_run_deadline_turn+0x801>
+			284: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 287:	000021        	l32r	a2, fffc0288 <interpreter_run_deadline_turn+0xfffc0288>
+			287: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0xc
+ 28a:	b04ee0        	addx8	a4, a14, a14
+ 28d:	a044e0        	addx4	a4, a4, a14
+ 290:	b04420        	addx8	a4, a4, a2
+ 293:	0404a2        	l8ui	a10, a4, 4
+ 296:	11bed0        	slli	a11, a14, 3
+ 299:	a1b9      	s32i.n	a11, a1, 40
+ 29b:	71a9      	s32i.n	a10, a1, 28
+ 29d:	560a56        	bnez	a10, 801 <interpreter_run_deadline_turn+0x801>
+			29d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 2a0:	000091        	l32r	a9, fffc02a0 <interpreter_run_deadline_turn+0xfffc02a0>
+			2a0: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x10
+ 2a3:	0014a2        	l16ui	a10, a4, 0
+ 2a6:	4199      	s32i.n	a9, a1, 16
+ 2a8:	2998      	l32i.n	a9, a9, 8
+ 2aa:	11aac0        	slli	a10, a10, 4
+ 2ad:	99aa      	add.n	a9, a9, a10
+ 2af:	0909c2        	l8ui	a12, a9, 9
+ 2b2:	0509d2        	l8ui	a13, a9, 5
+ 2b5:	0809f2        	l8ui	a15, a9, 8
+ 2b8:	0a09a2        	l8ui	a10, a9, 10
+ 2bb:	040962        	l8ui	a6, a9, 4
+ 2be:	0609b2        	l8ui	a11, a9, 6
+ 2c1:	070972        	l8ui	a7, a9, 7
+ 2c4:	11cc80        	slli	a12, a12, 8
+ 2c7:	0b0992        	l8ui	a9, a9, 11
+ 2ca:	11dd80        	slli	a13, a13, 8
+ 2cd:	20ccf0        	or	a12, a12, a15
+ 2d0:	11aa00        	slli	a10, a10, 16
+ 2d3:	20aac0        	or	a10, a10, a12
+ 2d6:	20dd60        	or	a13, a13, a6
+ 2d9:	11bb00        	slli	a11, a11, 16
+ 2dc:	019980        	slli	a9, a9, 24
+ 2df:	2099a0        	or	a9, a9, a10
+ 2e2:	20bbd0        	or	a11, a11, a13
+ 2e5:	71a8      	l32i.n	a10, a1, 28
+ 2e7:	017780        	slli	a7, a7, 24
+ 2ea:	1aa152        	movi	a5, 0x11a
+ 2ed:	2077b0        	or	a7, a7, a11
+ 2f0:	545a      	add.n	a5, a4, a5
+ 2f2:	8129      	s32i.n	a2, a1, 32
+ 2f4:	6149      	s32i.n	a4, a1, 24
+ 2f6:	397a      	add.n	a3, a9, a7
+ 2f8:	044482        	s8i	a8, a4, 4
+ 2fb:	0055a2        	s16i	a10, a5, 0
+ 2fe:	0e2d      	mov.n	a2, a14
+ 300:	000406        	j	314 <interpreter_run_deadline_turn+0x314>
+			300: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x314
+ 303:	00          	.byte	00
+ 304:	c88c      	beqz.n	a8, 314 <interpreter_run_deadline_turn+0x314>
+			304: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x314
+ 306:	548080        	extui	a8, a8, 0, 6
+ 309:	78cc      	bnez.n	a8, 314 <interpreter_run_deadline_turn+0x314>
+			309: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x314
+ 30b:	000081        	l32r	a8, fffc030c <interpreter_run_deadline_turn+0xfffc030c>
+			30b: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x40
+			30b: R_XTENSA_ASM_EXPAND	hal_deadline_pending
+ 30e:	0008e0        	callx8	a8
+ 311:	123a56        	bnez	a10, 438 <interpreter_run_deadline_turn+0x438>
+			311: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x438
+ 314:	2468      	l32i.n	a6, a4, 8
+ 316:	0e3677        	bltu	a6, a7, 328 <interpreter_run_deadline_turn+0x328>
+			316: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x328
+ 319:	628630        	saltu	a8, a6, a3
+ 31c:	ffc882        	addi	a8, a8, -1
+ 31f:	608080        	neg	a8, a8
+ 322:	748080        	extui	a8, a8, 0, 8
+ 325:	015816        	beqz	a8, 33e <interpreter_run_deadline_turn+0x33e>
+			325: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x33e
+ 328:	0000c1        	l32r	a12, fffc0328 <interpreter_run_deadline_turn+0xfffc0328>
+			328: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x14
+ 32b:	61b8      	l32i.n	a11, a1, 24
+ 32d:	02ad      	mov.n	a10, a2
+ 32f:	20d660        	or	a13, a6, a6
+ 332:	000081        	l32r	a8, fffc0334 <interpreter_run_deadline_turn+0xfffc0334>
+			332: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x44
+			332: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 335:	0008e0        	callx8	a8
+ 338:	00ef06        	j	6f8 <interpreter_run_deadline_turn+0x6f8>
+			338: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6f8
+ 33b:	00          	.byte	00
+ 33c:	00          	.byte	00
+ 33d:	00          	.byte	00
+ 33e:	4188      	l32i.n	a8, a1, 16
+ 340:	ffa0a2        	movi	a10, 255
+ 343:	98c8      	l32i.n	a12, a8, 36
+ 345:	8c6a      	add.n	a8, a12, a6
+ 347:	0008b2        	l8ui	a11, a8, 0
+ 34a:	000081        	l32r	a8, fffc034c <interpreter_run_deadline_turn+0xfffc034c>
+			34a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x18
+ 34d:	88ba      	add.n	a8, a8, a11
+ 34f:	000882        	l8ui	a8, a8, 0
+ 352:	0718a7        	beq	a8, a10, 35d <interpreter_run_deadline_turn+0x35d>
+			352: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x35d
+ 355:	961b      	addi.n	a9, a6, 1
+ 357:	808890        	add	a8, a8, a9
+ 35a:	12b387        	bgeu	a3, a8, 370 <interpreter_run_deadline_turn+0x370>
+			35a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x370
+ 35d:	0000c1        	l32r	a12, fffc0360 <interpreter_run_deadline_turn+0xfffc0360>
+			35d: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x1c
+ 360:	61b8      	l32i.n	a11, a1, 24
+ 362:	02ad      	mov.n	a10, a2
+ 364:	06dd      	mov.n	a13, a6
+ 366:	000081        	l32r	a8, fffc0368 <interpreter_run_deadline_turn+0xfffc0368>
+			366: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x48
+			366: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 369:	0008e0        	callx8	a8
+ 36c:	00e206        	j	6f8 <interpreter_run_deadline_turn+0x6f8>
+			36c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6f8
+ 36f:	00          	.byte	00
+ 370:	0015d2        	l16ui	a13, a5, 0
+ 373:	2489      	s32i.n	a8, a4, 8
+ 375:	8d1b      	addi.n	a8, a13, 1
+ 377:	005582        	s16i	a8, a5, 0
+ 37a:	01a9      	s32i.n	a10, a1, 0
+ 37c:	685c      	movi.n	a8, 86
+ 37e:	cc9a      	add.n	a12, a12, a9
+ 380:	029b87        	bne	a11, a8, 386 <interpreter_run_deadline_turn+0x386>
+			380: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x386
+ 383:	002246        	j	410 <interpreter_run_deadline_turn+0x410>
+			383: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x410
+ 386:	0e38b7        	bltu	a8, a11, 398 <interpreter_run_deadline_turn+0x398>
+			386: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x398
+ 389:	585c      	movi.n	a8, 85
+ 38b:	691b87        	beq	a11, a8, 3f8 <interpreter_run_deadline_turn+0x3f8>
+			38b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3f8
+ 38e:	f84c      	movi.n	a8, 79
+ 390:	0e38b7        	bltu	a8, a11, 3a2 <interpreter_run_deadline_turn+0x3a2>
+			390: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3a2
+ 393:	000d46        	j	3cc <interpreter_run_deadline_turn+0x3cc>
+			393: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3cc
+ 396:	00          	.byte	00
+ 397:	00          	.byte	00
+ 398:	60a082        	movi	a8, 96
+ 39b:	111b87        	beq	a11, a8, 3b0 <interpreter_run_deadline_turn+0x3b0>
+			39b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3b0
+ 39e:	000a86        	j	3cc <interpreter_run_deadline_turn+0x3cc>
+			39e: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3cc
+ 3a1:	00          	.byte	00
+ 3a2:	61a8      	l32i.n	a10, a1, 24
+ 3a4:	01dd      	mov.n	a13, a1
+ 3a6:	000081        	l32r	a8, fffc03a8 <interpreter_run_deadline_turn+0xfffc03a8>
+			3a6: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x4c
+			3a6: R_XTENSA_ASM_EXPAND	run_control
+ 3a9:	0008e0        	callx8	a8
+ 3ac:	000906        	j	3d4 <interpreter_run_deadline_turn+0x3d4>
+			3ac: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3d4
+ 3af:	00          	.byte	00
+ 3b0:	010c82        	l8ui	a8, a12, 1
+ 3b3:	000cb2        	l8ui	a11, a12, 0
+ 3b6:	118880        	slli	a8, a8, 8
+ 3b9:	0621a2        	l32i	a10, a1, 24
+ 3bc:	20c110        	or	a12, a1, a1
+ 3bf:	20b8b0        	or	a11, a8, a11
+ 3c2:	000081        	l32r	a8, fffc03c4 <interpreter_run_deadline_turn+0xfffc03c4>
+			3c2: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x50
+			3c2: R_XTENSA_ASM_EXPAND	run_service
+ 3c5:	0008e0        	callx8	a8
+ 3c8:	000206        	j	3d4 <interpreter_run_deadline_turn+0x3d4>
+			3c8: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3d4
+ 3cb:	00          	.byte	00
+ 3cc:	61a8      	l32i.n	a10, a1, 24
+ 3ce:	000081        	l32r	a8, fffc03d0 <interpreter_run_deadline_turn+0xfffc03d0>
+			3ce: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x54
+			3ce: R_XTENSA_ASM_EXPAND	run_local
+ 3d1:	0008e0        	callx8	a8
+ 3d4:	fa8c      	beqz.n	a10, 3e7 <interpreter_run_deadline_turn+0x3e7>
+			3d4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3e7
+ 3d6:	61b8      	l32i.n	a11, a1, 24
+ 3d8:	0acd      	mov.n	a12, a10
+ 3da:	06dd      	mov.n	a13, a6
+ 3dc:	02ad      	mov.n	a10, a2
+ 3de:	000081        	l32r	a8, fffc03e0 <interpreter_run_deadline_turn+0xfffc03e0>
+			3de: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x58
+			3de: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 3e1:	0008e0        	callx8	a8
+ 3e4:	00c406        	j	6f8 <interpreter_run_deadline_turn+0x6f8>
+			3e4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6f8
+ 3e7:	0188      	l32i.n	a8, a1, 0
+ 3e9:	ffa092        	movi	a9, 255
+ 3ec:	3c1897        	beq	a8, a9, 42c <interpreter_run_deadline_turn+0x42c>
+			3ec: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x42c
+ 3ef:	02ed      	mov.n	a14, a2
+ 3f1:	8128      	l32i.n	a2, a1, 32
+ 3f3:	a8cc      	bnez.n	a8, 401 <interpreter_run_deadline_turn+0x401>
+			3f3: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x401
+ 3f5:	0000c6        	j	3fc <interpreter_run_deadline_turn+0x3fc>
+			3f5: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x3fc
+ 3f8:	02ed      	mov.n	a14, a2
+ 3fa:	8128      	l32i.n	a2, a1, 32
+ 3fc:	080c      	movi.n	a8, 0
+ 3fe:	000606        	j	41a <interpreter_run_deadline_turn+0x41a>
+			3fe: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x41a
+ 401:	b80b      	addi.n	a11, a8, -1
+ 403:	5a0c      	movi.n	a10, 5
+ 405:	290c      	movi.n	a9, 2
+ 407:	939ab0        	movnez	a9, a10, a11
+ 40a:	7199      	s32i.n	a9, a1, 28
+ 40c:	000286        	j	41a <interpreter_run_deadline_turn+0x41a>
+			40c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x41a
+ 40f:	00          	.byte	00
+ 410:	02ed      	mov.n	a14, a2
+ 412:	590c      	movi.n	a9, 5
+ 414:	8128      	l32i.n	a2, a1, 32
+ 416:	280c      	movi.n	a8, 2
+ 418:	7199      	s32i.n	a9, a1, 28
+ 41a:	a198      	l32i.n	a9, a1, 40
+ 41c:	71a8      	l32i.n	a10, a1, 28
+ 41e:	99ea      	add.n	a9, a9, a14
+ 420:	a099e0        	addx4	a9, a9, a14
+ 423:	b09920        	addx8	a9, a9, a2
+ 426:	0449a2        	s8i	a10, a9, 4
+ 429:	000806        	j	44d <interpreter_run_deadline_turn+0x44d>
+			429: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x44d
+ 42c:	001582        	l16ui	a8, a5, 0
+ 42f:	e7a392        	movi	a9, 0x3e7
+ 432:	023987        	bltu	a9, a8, 438 <interpreter_run_deadline_turn+0x438>
+			432: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x438
+ 435:	ffb2c6        	j	304 <interpreter_run_deadline_turn+0x304>
+			435: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x304
+ 438:	02ed      	mov.n	a14, a2
+ 43a:	8128      	l32i.n	a2, a1, 32
+ 43c:	a188      	l32i.n	a8, a1, 40
+ 43e:	090c      	movi.n	a9, 0
+ 440:	88ea      	add.n	a8, a8, a14
+ 442:	a088e0        	addx4	a8, a8, a14
+ 445:	b08820        	addx8	a8, a8, a2
+ 448:	044892        	s8i	a9, a8, 4
+ 44b:	080c      	movi.n	a8, 0
+ 44d:	5198      	l32i.n	a9, a1, 20
+ 44f:	0989      	s32i.n	a8, a9, 0
+ 451:	090c      	movi.n	a9, 0
+ 453:	00ea86        	j	801 <interpreter_run_deadline_turn+0x801>
+			453: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 456:	5188      	l32i.n	a8, a1, 20
+ 458:	000091        	l32r	a9, fffc0458 <interpreter_run_deadline_turn+0xfffc0458>
+			458: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn
+ 45b:	1d1556        	bnez	a5, 630 <interpreter_run_deadline_turn+0x630>
+			45b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x630
+ 45e:	02d426        	beqi	a4, 64, 464 <interpreter_run_deadline_turn+0x464>
+			45e: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x464
+ 461:	0072c6        	j	630 <interpreter_run_deadline_turn+0x630>
+			461: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x630
+ 464:	399816        	beqz	a8, 801 <interpreter_run_deadline_turn+0x801>
+			464: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 467:	000081        	l32r	a8, fffc0468 <interpreter_run_deadline_turn+0xfffc0468>
+			467: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x8
+ 46a:	000882        	l8ui	a8, a8, 0
+ 46d:	023e87        	bltu	a14, a8, 473 <interpreter_run_deadline_turn+0x473>
+			46d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x473
+ 470:	00e346        	j	801 <interpreter_run_deadline_turn+0x801>
+			470: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 473:	000021        	l32r	a2, fffc0474 <interpreter_run_deadline_turn+0xfffc0474>
+			473: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0xc
+ 476:	b08ee0        	addx8	a8, a14, a14
+ 479:	a088e0        	addx4	a8, a8, a14
+ 47c:	b05820        	addx8	a5, a8, a2
+ 47f:	b189      	s32i.n	a8, a1, 44
+ 481:	11aed0        	slli	a10, a14, 3
+ 484:	040582        	l8ui	a8, a5, 4
+ 487:	a1a9      	s32i.n	a10, a1, 40
+ 489:	374856        	bnez	a8, 801 <interpreter_run_deadline_turn+0x801>
+			489: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 48c:	000091        	l32r	a9, fffc048c <interpreter_run_deadline_turn+0xfffc048c>
+			48c: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x10
+ 48f:	0015a2        	l16ui	a10, a5, 0
+ 492:	4199      	s32i.n	a9, a1, 16
+ 494:	2998      	l32i.n	a9, a9, 8
+ 496:	11aac0        	slli	a10, a10, 4
+ 499:	99aa      	add.n	a9, a9, a10
+ 49b:	0509d2        	l8ui	a13, a9, 5
+ 49e:	0909c2        	l8ui	a12, a9, 9
+ 4a1:	040972        	l8ui	a7, a9, 4
+ 4a4:	0609b2        	l8ui	a11, a9, 6
+ 4a7:	0809f2        	l8ui	a15, a9, 8
+ 4aa:	0a09a2        	l8ui	a10, a9, 10
+ 4ad:	070932        	l8ui	a3, a9, 7
+ 4b0:	11dd80        	slli	a13, a13, 8
+ 4b3:	0b0992        	l8ui	a9, a9, 11
+ 4b6:	11cc80        	slli	a12, a12, 8
+ 4b9:	20dd70        	or	a13, a13, a7
+ 4bc:	11bb00        	slli	a11, a11, 16
+ 4bf:	20ccf0        	or	a12, a12, a15
+ 4c2:	11aa00        	slli	a10, a10, 16
+ 4c5:	20bbd0        	or	a11, a11, a13
+ 4c8:	013380        	slli	a3, a3, 24
+ 4cb:	20aac0        	or	a10, a10, a12
+ 4ce:	019980        	slli	a9, a9, 24
+ 4d1:	2099a0        	or	a9, a9, a10
+ 4d4:	2033b0        	or	a3, a3, a11
+ 4d7:	1aa142        	movi	a4, 0x11a
+ 4da:	454a      	add.n	a4, a5, a4
+ 4dc:	693a      	add.n	a6, a9, a3
+ 4de:	190c      	movi.n	a9, 1
+ 4e0:	005482        	s16i	a8, a4, 0
+ 4e3:	044592        	s8i	a9, a5, 4
+ 4e6:	9189      	s32i.n	a8, a1, 36
+ 4e8:	089d      	mov.n	a9, a8
+ 4ea:	4178      	l32i.n	a7, a1, 16
+ 4ec:	048d      	mov.n	a8, a4
+ 4ee:	8129      	s32i.n	a2, a1, 32
+ 4f0:	064d      	mov.n	a4, a6
+ 4f2:	6159      	s32i.n	a5, a1, 24
+ 4f4:	71e9      	s32i.n	a14, a1, 28
+ 4f6:	052d      	mov.n	a2, a5
+ 4f8:	086d      	mov.n	a6, a8
+ 4fa:	2258      	l32i.n	a5, a2, 8
+ 4fc:	0c3537        	bltu	a5, a3, 50c <interpreter_run_deadline_turn+0x50c>
+			4fc: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x50c
+ 4ff:	628540        	saltu	a8, a5, a4
+ 502:	880b      	addi.n	a8, a8, -1
+ 504:	608080        	neg	a8, a8
+ 507:	748080        	extui	a8, a8, 0, 8
+ 50a:	289c      	beqz.n	a8, 520 <interpreter_run_deadline_turn+0x520>
+			50a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x520
+ 50c:	71a8      	l32i.n	a10, a1, 28
+ 50e:	0000c1        	l32r	a12, fffc0510 <interpreter_run_deadline_turn+0xfffc0510>
+			50e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x14
+ 511:	61b8      	l32i.n	a11, a1, 24
+ 513:	05dd      	mov.n	a13, a5
+ 515:	057d      	mov.n	a7, a5
+ 517:	000081        	l32r	a8, fffc0518 <interpreter_run_deadline_turn+0xfffc0518>
+			517: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x5c
+			517: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 51a:	0008e0        	callx8	a8
+ 51d:	004186        	j	627 <interpreter_run_deadline_turn+0x627>
+			51d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x627
+ 520:	97c8      	l32i.n	a12, a7, 36
+ 522:	ffa0d2        	movi	a13, 255
+ 525:	8c5a      	add.n	a8, a12, a5
+ 527:	0008b2        	l8ui	a11, a8, 0
+ 52a:	000081        	l32r	a8, fffc052c <interpreter_run_deadline_turn+0xfffc052c>
+			52a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x18
+ 52d:	88ba      	add.n	a8, a8, a11
+ 52f:	000882        	l8ui	a8, a8, 0
+ 532:	0618d7        	beq	a8, a13, 53c <interpreter_run_deadline_turn+0x53c>
+			532: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x53c
+ 535:	a51b      	addi.n	a10, a5, 1
+ 537:	88aa      	add.n	a8, a8, a10
+ 539:	13b487        	bgeu	a4, a8, 550 <interpreter_run_deadline_turn+0x550>
+			539: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x550
+ 53c:	71a8      	l32i.n	a10, a1, 28
+ 53e:	0000c1        	l32r	a12, fffc0540 <interpreter_run_deadline_turn+0xfffc0540>
+			53e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x1c
+ 541:	61b8      	l32i.n	a11, a1, 24
+ 543:	05dd      	mov.n	a13, a5
+ 545:	057d      	mov.n	a7, a5
+ 547:	000081        	l32r	a8, fffc0548 <interpreter_run_deadline_turn+0xfffc0548>
+			547: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x60
+			547: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 54a:	0008e0        	callx8	a8
+ 54d:	003586        	j	627 <interpreter_run_deadline_turn+0x627>
+			54d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x627
+ 550:	991b      	addi.n	a9, a9, 1
+ 552:	2289      	s32i.n	a8, a2, 8
+ 554:	005692        	s16i	a9, a6, 0
+ 557:	01d9      	s32i.n	a13, a1, 0
+ 559:	685c      	movi.n	a8, 86
+ 55b:	ccaa      	add.n	a12, a12, a10
+ 55d:	029b87        	bne	a11, a8, 563 <interpreter_run_deadline_turn+0x563>
+			55d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x563
+ 560:	002406        	j	5f4 <interpreter_run_deadline_turn+0x5f4>
+			560: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5f4
+ 563:	0d38b7        	bltu	a8, a11, 574 <interpreter_run_deadline_turn+0x574>
+			563: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x574
+ 566:	585c      	movi.n	a8, 85
+ 568:	701b87        	beq	a11, a8, 5dc <interpreter_run_deadline_turn+0x5dc>
+			568: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5dc
+ 56b:	f84c      	movi.n	a8, 79
+ 56d:	0d38b7        	bltu	a8, a11, 57e <interpreter_run_deadline_turn+0x57e>
+			56d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x57e
+ 570:	000cc6        	j	5a7 <interpreter_run_deadline_turn+0x5a7>
+			570: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5a7
+ 573:	00          	.byte	00
+ 574:	60a082        	movi	a8, 96
+ 577:	111b87        	beq	a11, a8, 58c <interpreter_run_deadline_turn+0x58c>
+			577: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x58c
+ 57a:	000a46        	j	5a7 <interpreter_run_deadline_turn+0x5a7>
+			57a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5a7
+ 57d:	00          	.byte	00
+ 57e:	61a8      	l32i.n	a10, a1, 24
+ 580:	01dd      	mov.n	a13, a1
+ 582:	000081        	l32r	a8, fffc0584 <interpreter_run_deadline_turn+0xfffc0584>
+			582: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x64
+			582: R_XTENSA_ASM_EXPAND	run_control
+ 585:	0008e0        	callx8	a8
+ 588:	000906        	j	5b0 <interpreter_run_deadline_turn+0x5b0>
+			588: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5b0
+ 58b:	00          	.byte	00
+ 58c:	010c82        	l8ui	a8, a12, 1
+ 58f:	000cb2        	l8ui	a11, a12, 0
+ 592:	118880        	slli	a8, a8, 8
+ 595:	0621a2        	l32i	a10, a1, 24
+ 598:	20c110        	or	a12, a1, a1
+ 59b:	20b8b0        	or	a11, a8, a11
+ 59e:	000081        	l32r	a8, fffc05a0 <interpreter_run_deadline_turn+0xfffc05a0>
+			59e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x68
+			59e: R_XTENSA_ASM_EXPAND	run_service
+ 5a1:	0008e0        	callx8	a8
+ 5a4:	000206        	j	5b0 <interpreter_run_deadline_turn+0x5b0>
+			5a4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5b0
+ 5a7:	0621a2        	l32i	a10, a1, 24
+ 5aa:	000081        	l32r	a8, fffc05ac <interpreter_run_deadline_turn+0xfffc05ac>
+			5aa: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x6c
+			5aa: R_XTENSA_ASM_EXPAND	run_local
+ 5ad:	0008e0        	callx8	a8
+ 5b0:	4a9c      	beqz.n	a10, 5c8 <interpreter_run_deadline_turn+0x5c8>
+			5b0: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5c8
+ 5b2:	71e8      	l32i.n	a14, a1, 28
+ 5b4:	61b8      	l32i.n	a11, a1, 24
+ 5b6:	0acd      	mov.n	a12, a10
+ 5b8:	05dd      	mov.n	a13, a5
+ 5ba:	0ead      	mov.n	a10, a14
+ 5bc:	057d      	mov.n	a7, a5
+ 5be:	000081        	l32r	a8, fffc05c0 <interpreter_run_deadline_turn+0xfffc05c0>
+			5be: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x70
+			5be: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 5c1:	0008e0        	callx8	a8
+ 5c4:	0017c6        	j	627 <interpreter_run_deadline_turn+0x627>
+			5c4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x627
+ 5c7:	00          	.byte	00
+ 5c8:	0198      	l32i.n	a9, a1, 0
+ 5ca:	ffa082        	movi	a8, 255
+ 5cd:	3b1987        	beq	a9, a8, 60c <interpreter_run_deadline_turn+0x60c>
+			5cd: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x60c
+ 5d0:	9188      	l32i.n	a8, a1, 36
+ 5d2:	71e8      	l32i.n	a14, a1, 28
+ 5d4:	8128      	l32i.n	a2, a1, 32
+ 5d6:	e9cc      	bnez.n	a9, 5e8 <interpreter_run_deadline_turn+0x5e8>
+			5d6: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5e8
+ 5d8:	000186        	j	5e2 <interpreter_run_deadline_turn+0x5e2>
+			5d8: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5e2
+ 5db:	00          	.byte	00
+ 5dc:	9188      	l32i.n	a8, a1, 36
+ 5de:	71e8      	l32i.n	a14, a1, 28
+ 5e0:	8128      	l32i.n	a2, a1, 32
+ 5e2:	090c      	movi.n	a9, 0
+ 5e4:	000506        	j	5fc <interpreter_run_deadline_turn+0x5fc>
+			5e4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5fc
+ 5e7:	00          	.byte	00
+ 5e8:	b90b      	addi.n	a11, a9, -1
+ 5ea:	5a0c      	movi.n	a10, 5
+ 5ec:	280c      	movi.n	a8, 2
+ 5ee:	938ab0        	movnez	a8, a10, a11
+ 5f1:	0001c6        	j	5fc <interpreter_run_deadline_turn+0x5fc>
+			5f1: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x5fc
+ 5f4:	71e8      	l32i.n	a14, a1, 28
+ 5f6:	8128      	l32i.n	a2, a1, 32
+ 5f8:	290c      	movi.n	a9, 2
+ 5fa:	580c      	movi.n	a8, 5
+ 5fc:	a1a8      	l32i.n	a10, a1, 40
+ 5fe:	aaea      	add.n	a10, a10, a14
+ 600:	a0aae0        	addx4	a10, a10, a14
+ 603:	b0aa20        	addx8	a10, a10, a2
+ 606:	044a82        	s8i	a8, a10, 4
+ 609:	000706        	j	629 <interpreter_run_deadline_turn+0x629>
+			609: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x629
+ 60c:	001692        	l16ui	a9, a6, 0
+ 60f:	f83c      	movi.n	a8, 63
+ 611:	023897        	bltu	a8, a9, 617 <interpreter_run_deadline_turn+0x617>
+			611: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x617
+ 614:	ffb886        	j	4fa <interpreter_run_deadline_turn+0x4fa>
+			614: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x4fa
+ 617:	8128      	l32i.n	a2, a1, 32
+ 619:	b188      	l32i.n	a8, a1, 44
+ 61b:	0a9d      	mov.n	a9, a10
+ 61d:	b08820        	addx8	a8, a8, a2
+ 620:	0448a2        	s8i	a10, a8, 4
+ 623:	000086        	j	629 <interpreter_run_deadline_turn+0x629>
+			623: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x629
+ 626:	00          	.byte	00
+ 627:	390c      	movi.n	a9, 3
+ 629:	5188      	l32i.n	a8, a1, 20
+ 62b:	0899      	s32i.n	a9, a8, 0
+ 62d:	ff8806        	j	451 <interpreter_run_deadline_turn+0x451>
+			62d: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x451
+ 630:	1cd816        	beqz	a8, 801 <interpreter_run_deadline_turn+0x801>
+			630: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 633:	000081        	l32r	a8, fffc0634 <interpreter_run_deadline_turn+0xfffc0634>
+			633: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x8
+ 636:	000882        	l8ui	a8, a8, 0
+ 639:	023e87        	bltu	a14, a8, 63f <interpreter_run_deadline_turn+0x63f>
+			639: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x63f
+ 63c:	007046        	j	801 <interpreter_run_deadline_turn+0x801>
+			63c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 63f:	000021        	l32r	a2, fffc0640 <interpreter_run_deadline_turn+0xfffc0640>
+			63f: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0xc
+ 642:	b06ee0        	addx8	a6, a14, a14
+ 645:	a066e0        	addx4	a6, a6, a14
+ 648:	b0d620        	addx8	a13, a6, a2
+ 64b:	040d82        	l8ui	a8, a13, 4
+ 64e:	11aed0        	slli	a10, a14, 3
+ 651:	a1a9      	s32i.n	a10, a1, 40
+ 653:	9189      	s32i.n	a8, a1, 36
+ 655:	1166d0        	slli	a6, a6, 3
+ 658:	1a5856        	bnez	a8, 801 <interpreter_run_deadline_turn+0x801>
+			658: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x801
+ 65b:	0000a1        	l32r	a10, fffc065c <interpreter_run_deadline_turn+0xfffc065c>
+			65b: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x10
+ 65e:	001d92        	l16ui	a9, a13, 0
+ 661:	2a88      	l32i.n	a8, a10, 8
+ 663:	1199c0        	slli	a9, a9, 4
+ 666:	889a      	add.n	a8, a8, a9
+ 668:	080892        	l8ui	a9, a8, 8
+ 66b:	0508c2        	l8ui	a12, a8, 5
+ 66e:	040872        	l8ui	a7, a8, 4
+ 671:	0908b2        	l8ui	a11, a8, 9
+ 674:	6199      	s32i.n	a9, a1, 24
+ 676:	11cc80        	slli	a12, a12, 8
+ 679:	0a0892        	l8ui	a9, a8, 10
+ 67c:	20cc70        	or	a12, a12, a7
+ 67f:	41a9      	s32i.n	a10, a1, 16
+ 681:	6178      	l32i.n	a7, a1, 24
+ 683:	0608a2        	l8ui	a10, a8, 6
+ 686:	0708f2        	l8ui	a15, a8, 7
+ 689:	0b0852        	l8ui	a5, a8, 11
+ 68c:	11bb80        	slli	a11, a11, 8
+ 68f:	180c      	movi.n	a8, 1
+ 691:	11aa00        	slli	a10, a10, 16
+ 694:	20bb70        	or	a11, a11, a7
+ 697:	119900        	slli	a9, a9, 16
+ 69a:	20aac0        	or	a10, a10, a12
+ 69d:	2099b0        	or	a9, a9, a11
+ 6a0:	01cf80        	slli	a12, a15, 24
+ 6a3:	015580        	slli	a5, a5, 24
+ 6a6:	044d82        	s8i	a8, a13, 4
+ 6a9:	9188      	l32i.n	a8, a1, 36
+ 6ab:	20aca0        	or	a10, a12, a10
+ 6ae:	205590        	or	a5, a5, a9
+ 6b1:	7139      	s32i.n	a3, a1, 28
+ 6b3:	61d9      	s32i.n	a13, a1, 24
+ 6b5:	55aa      	add.n	a5, a5, a10
+ 6b7:	8d5d82        	s16i	a8, a13, 0x11a
+ 6ba:	0a3d      	mov.n	a3, a10
+ 6bc:	81e9      	s32i.n	a14, a1, 32
+ 6be:	289c      	beqz.n	a8, 6d4 <interpreter_run_deadline_turn+0x6d4>
+			6be: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6d4
+ 6c0:	7198      	l32i.n	a9, a1, 28
+ 6c2:	00e916        	beqz	a9, 6d4 <interpreter_run_deadline_turn+0x6d4>
+			6c2: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6d4
+ 6c5:	548080        	extui	a8, a8, 0, 6
+ 6c8:	008856        	bnez	a8, 6d4 <interpreter_run_deadline_turn+0x6d4>
+			6c8: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6d4
+ 6cb:	000081        	l32r	a8, fffc06cc <interpreter_run_deadline_turn+0xfffc06cc>
+			6cb: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x74
+			6cb: R_XTENSA_ASM_EXPAND	hal_deadline_pending
+ 6ce:	0008e0        	callx8	a8
+ 6d1:	127a56        	bnez	a10, 7fc <interpreter_run_deadline_turn+0x7fc>
+			6d1: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7fc
+ 6d4:	d26a      	add.n	a13, a2, a6
+ 6d6:	2d78      	l32i.n	a7, a13, 8
+ 6d8:	0d3737        	bltu	a7, a3, 6e9 <interpreter_run_deadline_turn+0x6e9>
+			6d8: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6e9
+ 6db:	628750        	saltu	a8, a7, a5
+ 6de:	880b      	addi.n	a8, a8, -1
+ 6e0:	608080        	neg	a8, a8
+ 6e3:	748080        	extui	a8, a8, 0, 8
+ 6e6:	014816        	beqz	a8, 6fe <interpreter_run_deadline_turn+0x6fe>
+			6e6: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6fe
+ 6e9:	81a8      	l32i.n	a10, a1, 32
+ 6eb:	0000c1        	l32r	a12, fffc06ec <interpreter_run_deadline_turn+0xfffc06ec>
+			6eb: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x14
+ 6ee:	61b8      	l32i.n	a11, a1, 24
+ 6f0:	07dd      	mov.n	a13, a7
+ 6f2:	000081        	l32r	a8, fffc06f4 <interpreter_run_deadline_turn+0xfffc06f4>
+			6f2: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x78
+			6f2: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 6f5:	0008e0        	callx8	a8
+ 6f8:	380c      	movi.n	a8, 3
+ 6fa:	ff53c6        	j	44d <interpreter_run_deadline_turn+0x44d>
+			6fa: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x44d
+ 6fd:	00          	.byte	00
+ 6fe:	4188      	l32i.n	a8, a1, 16
+ 700:	ffa0f2        	movi	a15, 255
+ 703:	98c8      	l32i.n	a12, a8, 36
+ 705:	8c7a      	add.n	a8, a12, a7
+ 707:	0008b2        	l8ui	a11, a8, 0
+ 70a:	000081        	l32r	a8, fffc070c <interpreter_run_deadline_turn+0xfffc070c>
+			70a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x18
+ 70d:	88ba      	add.n	a8, a8, a11
+ 70f:	000882        	l8ui	a8, a8, 0
+ 712:	0718f7        	beq	a8, a15, 71d <interpreter_run_deadline_turn+0x71d>
+			712: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x71d
+ 715:	a71b      	addi.n	a10, a7, 1
+ 717:	8088a0        	add	a8, a8, a10
+ 71a:	12b587        	bgeu	a5, a8, 730 <interpreter_run_deadline_turn+0x730>
+			71a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x730
+ 71d:	81a8      	l32i.n	a10, a1, 32
+ 71f:	0000c1        	l32r	a12, fffc0720 <interpreter_run_deadline_turn+0xfffc0720>
+			71f: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x1c
+ 722:	61b8      	l32i.n	a11, a1, 24
+ 724:	07dd      	mov.n	a13, a7
+ 726:	000081        	l32r	a8, fffc0728 <interpreter_run_deadline_turn+0xfffc0728>
+			726: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x7c
+			726: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 729:	0008e0        	callx8	a8
+ 72c:	fff206        	j	6f8 <interpreter_run_deadline_turn+0x6f8>
+			72c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6f8
+ 72f:	00          	.byte	00
+ 730:	1aa192        	movi	a9, 0x11a
+ 733:	9d9a      	add.n	a9, a13, a9
+ 735:	0019e2        	l16ui	a14, a9, 0
+ 738:	2d89      	s32i.n	a8, a13, 8
+ 73a:	ee1b      	addi.n	a14, a14, 1
+ 73c:	0059e2        	s16i	a14, a9, 0
+ 73f:	01f9      	s32i.n	a15, a1, 0
+ 741:	685c      	movi.n	a8, 86
+ 743:	ccaa      	add.n	a12, a12, a10
+ 745:	029b87        	bne	a11, a8, 74b <interpreter_run_deadline_turn+0x74b>
+			745: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x74b
+ 748:	002286        	j	7d6 <interpreter_run_deadline_turn+0x7d6>
+			748: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7d6
+ 74b:	0d38b7        	bltu	a8, a11, 75c <interpreter_run_deadline_turn+0x75c>
+			74b: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x75c
+ 74e:	585c      	movi.n	a8, 85
+ 750:	6c1b87        	beq	a11, a8, 7c0 <interpreter_run_deadline_turn+0x7c0>
+			750: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7c0
+ 753:	f84c      	movi.n	a8, 79
+ 755:	0c38b7        	bltu	a8, a11, 765 <interpreter_run_deadline_turn+0x765>
+			755: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x765
+ 758:	000d86        	j	792 <interpreter_run_deadline_turn+0x792>
+			758: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x792
+ 75b:	00          	.byte	00
+ 75c:	60a082        	movi	a8, 96
+ 75f:	111b87        	beq	a11, a8, 774 <interpreter_run_deadline_turn+0x774>
+			75f: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x774
+ 762:	000b06        	j	792 <interpreter_run_deadline_turn+0x792>
+			762: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x792
+ 765:	61a8      	l32i.n	a10, a1, 24
+ 767:	20d110        	or	a13, a1, a1
+ 76a:	000081        	l32r	a8, fffc076c <interpreter_run_deadline_turn+0xfffc076c>
+			76a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x80
+			76a: R_XTENSA_ASM_EXPAND	run_control
+ 76d:	0008e0        	callx8	a8
+ 770:	000986        	j	79a <interpreter_run_deadline_turn+0x79a>
+			770: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x79a
+ 773:	00          	.byte	00
+ 774:	010c82        	l8ui	a8, a12, 1
+ 777:	000cb2        	l8ui	a11, a12, 0
+ 77a:	118880        	slli	a8, a8, 8
+ 77d:	0621a2        	l32i	a10, a1, 24
+ 780:	20c110        	or	a12, a1, a1
+ 783:	20b8b0        	or	a11, a8, a11
+ 786:	000081        	l32r	a8, fffc0788 <interpreter_run_deadline_turn+0xfffc0788>
+			786: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x84
+			786: R_XTENSA_ASM_EXPAND	run_service
+ 789:	0008e0        	callx8	a8
+ 78c:	000286        	j	79a <interpreter_run_deadline_turn+0x79a>
+			78c: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x79a
+ 78f:	00          	.byte	00
+ 790:	00          	.byte	00
+ 791:	00          	.byte	00
+ 792:	61a8      	l32i.n	a10, a1, 24
+ 794:	000081        	l32r	a8, fffc0794 <interpreter_run_deadline_turn+0xfffc0794>
+			794: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x88
+			794: R_XTENSA_ASM_EXPAND	run_local
+ 797:	0008e0        	callx8	a8
+ 79a:	2a9c      	beqz.n	a10, 7b0 <interpreter_run_deadline_turn+0x7b0>
+			79a: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7b0
+ 79c:	81e8      	l32i.n	a14, a1, 32
+ 79e:	61b8      	l32i.n	a11, a1, 24
+ 7a0:	0acd      	mov.n	a12, a10
+ 7a2:	07dd      	mov.n	a13, a7
+ 7a4:	0ead      	mov.n	a10, a14
+ 7a6:	000081        	l32r	a8, fffc07a8 <interpreter_run_deadline_turn+0xfffc07a8>
+			7a6: R_XTENSA_SLOT0_OP	.literal.interpreter_run_deadline_turn+0x8c
+			7a6: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 7a9:	0008e0        	callx8	a8
+ 7ac:	ffd206        	j	6f8 <interpreter_run_deadline_turn+0x6f8>
+			7ac: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6f8
+ 7af:	00          	.byte	00
+ 7b0:	0188      	l32i.n	a8, a1, 0
+ 7b2:	ffa092        	movi	a9, 255
+ 7b5:	381897        	beq	a8, a9, 7f1 <interpreter_run_deadline_turn+0x7f1>
+			7b5: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7f1
+ 7b8:	81e8      	l32i.n	a14, a1, 32
+ 7ba:	a8cc      	bnez.n	a8, 7c8 <interpreter_run_deadline_turn+0x7c8>
+			7ba: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7c8
+ 7bc:	000086        	j	7c2 <interpreter_run_deadline_turn+0x7c2>
+			7bc: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7c2
+ 7bf:	00          	.byte	00
+ 7c0:	81e8      	l32i.n	a14, a1, 32
+ 7c2:	080c      	movi.n	a8, 0
+ 7c4:	000586        	j	7de <interpreter_run_deadline_turn+0x7de>
+			7c4: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7de
+ 7c7:	00          	.byte	00
+ 7c8:	b80b      	addi.n	a11, a8, -1
+ 7ca:	5a0c      	movi.n	a10, 5
+ 7cc:	290c      	movi.n	a9, 2
+ 7ce:	939ab0        	movnez	a9, a10, a11
+ 7d1:	9199      	s32i.n	a9, a1, 36
+ 7d3:	0001c6        	j	7de <interpreter_run_deadline_turn+0x7de>
+			7d3: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7de
+ 7d6:	590c      	movi.n	a9, 5
+ 7d8:	81e8      	l32i.n	a14, a1, 32
+ 7da:	280c      	movi.n	a8, 2
+ 7dc:	9199      	s32i.n	a9, a1, 36
+ 7de:	a198      	l32i.n	a9, a1, 40
+ 7e0:	91a8      	l32i.n	a10, a1, 36
+ 7e2:	99ea      	add.n	a9, a9, a14
+ 7e4:	a099e0        	addx4	a9, a9, a14
+ 7e7:	b09920        	addx8	a9, a9, a2
+ 7ea:	0449a2        	s8i	a10, a9, 4
+ 7ed:	ff1706        	j	44d <interpreter_run_deadline_turn+0x44d>
+			7ed: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x44d
+ 7f0:	00          	.byte	00
+ 7f1:	826a      	add.n	a8, a2, a6
+ 7f3:	8d1882        	l16ui	a8, a8, 0x11a
+ 7f6:	02b847        	bgeu	a8, a4, 7fc <interpreter_run_deadline_turn+0x7fc>
+			7f6: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x7fc
+ 7f9:	ffb046        	j	6be <interpreter_run_deadline_turn+0x6be>
+			7f9: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x6be
+ 7fc:	81e8      	l32i.n	a14, a1, 32
+ 7fe:	ff0e86        	j	43c <interpreter_run_deadline_turn+0x43c>
+			7fe: R_XTENSA_SLOT0_OP	.text.interpreter_run_deadline_turn+0x43c
+ 801:	092d      	mov.n	a2, a9
+ 803:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_run_fragment:
+
+00000000 <interpreter_run_fragment>:
+   0:	00c136        	entry	a1, 96
+   3:	f44040        	extui	a4, a4, 0, 16
+   6:	940b      	addi.n	a9, a4, -1
+   8:	f49090        	extui	a9, a9, 0, 16
+   b:	e7a3b2        	movi	a11, 0x3e7
+   e:	8139      	s32i.n	a3, a1, 32
+  10:	747020        	extui	a7, a2, 0, 8
+  13:	748050        	extui	a8, a5, 0, 8
+  16:	62ab90        	saltu	a10, a11, a9
+  19:	02bb97        	bgeu	a11, a9, 1f <interpreter_run_fragment+0x1f>
+			19: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1f
+  1c:	013d46        	j	515 <interpreter_run_fragment+0x515>
+			1c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x515
+  1f:	190c      	movi.n	a9, 1
+  21:	6169      	s32i.n	a6, a1, 24
+  23:	83a960        	moveqz	a10, a9, a6
+  26:	4eba56        	bnez	a10, 515 <interpreter_run_fragment+0x515>
+			26: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x515
+  29:	0000a1        	l32r	a10, fffc002c <interpreter_run_fragment+0xfffc002c>
+			29: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x4
+  2c:	000aa2        	l8ui	a10, a10, 0
+  2f:	2a7a16        	beqz	a10, 2da <interpreter_run_fragment+0x2da>
+			2f: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2da
+  32:	000021        	l32r	a2, fffc0034 <interpreter_run_fragment+0xfffc0034>
+			32: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment
+  35:	4df316        	beqz	a3, 518 <interpreter_run_fragment+0x518>
+			35: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+  38:	0000a1        	l32r	a10, fffc0038 <interpreter_run_fragment+0xfffc0038>
+			38: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x8
+  3b:	000aa2        	l8ui	a10, a10, 0
+  3e:	0237a7        	bltu	a7, a10, 44 <interpreter_run_fragment+0x44>
+			3e: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x44
+  41:	0134c6        	j	518 <interpreter_run_fragment+0x518>
+			41: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+  44:	000031        	l32r	a3, fffc0044 <interpreter_run_fragment+0xfffc0044>
+			44: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0xc
+  47:	b0b770        	addx8	a11, a7, a7
+  4a:	a0bb70        	addx4	a11, a11, a7
+  4d:	b0bb30        	addx8	a11, a11, a3
+  50:	11c7d0        	slli	a12, a7, 3
+  53:	040ba2        	l8ui	a10, a11, 4
+  56:	e1c9      	s32i.n	a12, a1, 56
+  58:	4bca56        	bnez	a10, 518 <interpreter_run_fragment+0x518>
+			58: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+  5b:	0000a1        	l32r	a10, fffc005c <interpreter_run_fragment+0xfffc005c>
+			5b: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x10
+  5e:	001bc2        	l16ui	a12, a11, 0
+  61:	51a9      	s32i.n	a10, a1, 20
+  63:	2aa8      	l32i.n	a10, a10, 8
+  65:	11ccc0        	slli	a12, a12, 4
+  68:	aaca      	add.n	a10, a10, a12
+  6a:	090ae2        	l8ui	a14, a10, 9
+  6d:	050af2        	l8ui	a15, a10, 5
+  70:	080a52        	l8ui	a5, a10, 8
+  73:	0a0ac2        	l8ui	a12, a10, 10
+  76:	040a22        	l8ui	a2, a10, 4
+  79:	060ad2        	l8ui	a13, a10, 6
+  7c:	11ee80        	slli	a14, a14, 8
+  7f:	070a62        	l8ui	a6, a10, 7
+  82:	20ee50        	or	a14, a14, a5
+  85:	11ff80        	slli	a15, a15, 8
+  88:	11cc00        	slli	a12, a12, 16
+  8b:	0b0aa2        	l8ui	a10, a10, 11
+  8e:	20ff20        	or	a15, a15, a2
+  91:	20cce0        	or	a12, a12, a14
+  94:	11dd00        	slli	a13, a13, 16
+  97:	61e8      	l32i.n	a14, a1, 24
+  99:	044b92        	s8i	a9, a11, 4
+  9c:	20ddf0        	or	a13, a13, a15
+  9f:	016680        	slli	a6, a6, 24
+  a2:	20d6d0        	or	a13, a6, a13
+  a5:	01aa80        	slli	a10, a10, 24
+  a8:	000ee2        	l8ui	a14, a14, 0
+  ab:	20aac0        	or	a10, a10, a12
+  ae:	a1d9      	s32i.n	a13, a1, 40
+  b0:	41b9      	s32i.n	a11, a1, 16
+  b2:	2ada      	add.n	a2, a10, a13
+  b4:	5edc      	bnez.n	a14, cd <interpreter_run_fragment+0xcd>
+			b4: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0xcd
+  b6:	000091        	l32r	a9, fffc00b8 <interpreter_run_fragment+0xfffc00b8>
+			b6: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x14
+  b9:	11a7e0        	slli	a10, a7, 2
+  bc:	b199      	s32i.n	a9, a1, 44
+  be:	a09790        	addx4	a9, a7, a9
+  c1:	8d5be2        	s16i	a14, a11, 0x11a
+  c4:	c1a9      	s32i.n	a10, a1, 48
+  c6:	09e9      	s32i.n	a14, a9, 0
+  c8:	9149      	s32i.n	a4, a1, 36
+  ca:	0006c6        	j	e9 <interpreter_run_fragment+0xe9>
+			ca: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0xe9
+  cd:	0000a1        	l32r	a10, fffc00d0 <interpreter_run_fragment+0xfffc00d0>
+			cd: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x14
+  d0:	8d1b92        	l16ui	a9, a11, 0x11a
+  d3:	b1a9      	s32i.n	a10, a1, 44
+  d5:	994a      	add.n	a9, a9, a4
+  d7:	a0a7a0        	addx4	a10, a7, a10
+  da:	e8a3b2        	movi	a11, 0x3e8
+  dd:	0ae8      	l32i.n	a14, a10, 0
+  df:	439b90        	min	a9, a11, a9
+  e2:	11a7e0        	slli	a10, a7, 2
+  e5:	c1a9      	s32i.n	a10, a1, 48
+  e7:	9199      	s32i.n	a9, a1, 36
+  e9:	1197d0        	slli	a9, a7, 3
+  ec:	61a8      	l32i.n	a10, a1, 24
+  ee:	497a      	add.n	a4, a9, a7
+  f0:	a04470        	addx4	a4, a4, a7
+  f3:	090c      	movi.n	a9, 0
+  f5:	004a92        	s8i	a9, a10, 0
+  f8:	b09430        	addx8	a9, a4, a3
+  fb:	1a0c      	movi.n	a10, 1
+  fd:	83a880        	moveqz	a10, a8, a8
+ 100:	8d1992        	l16ui	a9, a9, 0x11a
+ 103:	9188      	l32i.n	a8, a1, 36
+ 105:	11e9      	s32i.n	a14, a1, 4
+ 107:	d1a9      	s32i.n	a10, a1, 52
+ 109:	1144d0        	slli	a4, a4, 3
+ 10c:	1c3987        	bltu	a9, a8, 12c <interpreter_run_fragment+0x12c>
+			10c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x12c
+ 10f:	e7a382        	movi	a8, 0x3e7
+ 112:	628890        	saltu	a8, a8, a9
+ 115:	e198      	l32i.n	a9, a1, 56
+ 117:	61a8      	l32i.n	a10, a1, 24
+ 119:	880b      	addi.n	a8, a8, -1
+ 11b:	997a      	add.n	a9, a9, a7
+ 11d:	608080        	neg	a8, a8
+ 120:	a09970        	addx4	a9, a9, a7
+ 123:	004a82        	s8i	a8, a10, 0
+ 126:	b08930        	addx8	a8, a9, a3
+ 129:	00f586        	j	503 <interpreter_run_fragment+0x503>
+			129: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x503
+ 12c:	a9ac      	beqz.n	a9, 15a <interpreter_run_fragment+0x15a>
+			12c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x15a
+ 12e:	d188      	l32i.n	a8, a1, 52
+ 130:	68ac      	beqz.n	a8, 15a <interpreter_run_fragment+0x15a>
+			130: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x15a
+ 132:	346090        	extui	a6, a9, 0, 4
+ 135:	16ec      	bnez.n	a6, 15a <interpreter_run_fragment+0x15a>
+			135: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x15a
+ 137:	000081        	l32r	a8, fffc0138 <interpreter_run_fragment+0xfffc0138>
+			137: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x24
+			137: R_XTENSA_ASM_EXPAND	hal_deadline_pending
+ 13a:	0008e0        	callx8	a8
+ 13d:	9a9c      	beqz.n	a10, 15a <interpreter_run_fragment+0x15a>
+			13d: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x15a
+ 13f:	e188      	l32i.n	a8, a1, 56
+ 141:	61a8      	l32i.n	a10, a1, 24
+ 143:	887a      	add.n	a8, a8, a7
+ 145:	a08870        	addx4	a8, a8, a7
+ 148:	190c      	movi.n	a9, 1
+ 14a:	004a92        	s8i	a9, a10, 0
+ 14d:	b08830        	addx8	a8, a8, a3
+ 150:	044862        	s8i	a6, a8, 4
+ 153:	8188      	l32i.n	a8, a1, 32
+ 155:	0869      	s32i.n	a6, a8, 0
+ 157:	00ecc6        	j	50e <interpreter_run_fragment+0x50e>
+			157: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50e
+ 15a:	534a      	add.n	a5, a3, a4
+ 15c:	2568      	l32i.n	a6, a5, 8
+ 15e:	a188      	l32i.n	a8, a1, 40
+ 160:	0c3687        	bltu	a6, a8, 170 <interpreter_run_fragment+0x170>
+			160: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x170
+ 163:	628620        	saltu	a8, a6, a2
+ 166:	880b      	addi.n	a8, a8, -1
+ 168:	608080        	neg	a8, a8
+ 16b:	748080        	extui	a8, a8, 0, 8
+ 16e:	488c      	beqz.n	a8, 176 <interpreter_run_fragment+0x176>
+			16e: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x176
+ 170:	0000c1        	l32r	a12, fffc0170 <interpreter_run_fragment+0xfffc0170>
+			170: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x18
+ 173:	001306        	j	1c3 <interpreter_run_fragment+0x1c3>
+			173: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1c3
+ 176:	41b8      	l32i.n	a11, a1, 16
+ 178:	c14b      	addi.n	a12, a1, 4
+ 17a:	07ad      	mov.n	a10, a7
+ 17c:	7189      	s32i.n	a8, a1, 28
+ 17e:	000081        	l32r	a8, fffc0180 <interpreter_run_fragment+0xfffc0180>
+			17e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x28
+			17e: R_XTENSA_ASM_EXPAND	interpreter_debug_match
+ 181:	0008e0        	callx8	a8
+ 184:	7188      	l32i.n	a8, a1, 28
+ 186:	8a9c      	beqz.n	a10, 1a2 <interpreter_run_fragment+0x1a2>
+			186: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1a2
+ 188:	c1a8      	l32i.n	a10, a1, 48
+ 18a:	b198      	l32i.n	a9, a1, 44
+ 18c:	99aa      	add.n	a9, a9, a10
+ 18e:	61a8      	l32i.n	a10, a1, 24
+ 190:	004a82        	s8i	a8, a10, 0
+ 193:	1188      	l32i.n	a8, a1, 4
+ 195:	0989      	s32i.n	a8, a9, 0
+ 197:	8198      	l32i.n	a9, a1, 32
+ 199:	180c      	movi.n	a8, 1
+ 19b:	0989      	s32i.n	a8, a9, 0
+ 19d:	00db46        	j	50e <interpreter_run_fragment+0x50e>
+			19d: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50e
+ 1a0:	00          	.byte	00
+ 1a1:	00          	.byte	00
+ 1a2:	5188      	l32i.n	a8, a1, 20
+ 1a4:	ffa0f2        	movi	a15, 255
+ 1a7:	98e8      	l32i.n	a14, a8, 36
+ 1a9:	8e6a      	add.n	a8, a14, a6
+ 1ab:	0008b2        	l8ui	a11, a8, 0
+ 1ae:	000081        	l32r	a8, fffc01b0 <interpreter_run_fragment+0xfffc01b0>
+			1ae: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x1c
+ 1b1:	88ba      	add.n	a8, a8, a11
+ 1b3:	000882        	l8ui	a8, a8, 0
+ 1b6:	0618f7        	beq	a8, a15, 1c0 <interpreter_run_fragment+0x1c0>
+			1b6: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1c0
+ 1b9:	c61b      	addi.n	a12, a6, 1
+ 1bb:	88ca      	add.n	a8, a8, a12
+ 1bd:	23b287        	bgeu	a2, a8, 1e4 <interpreter_run_fragment+0x1e4>
+			1bd: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1e4
+ 1c0:	0000c1        	l32r	a12, fffc01c0 <interpreter_run_fragment+0xfffc01c0>
+			1c0: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x20
+ 1c3:	06dd      	mov.n	a13, a6
+ 1c5:	4168      	l32i.n	a6, a1, 16
+ 1c7:	07ad      	mov.n	a10, a7
+ 1c9:	06bd      	mov.n	a11, a6
+ 1cb:	000081        	l32r	a8, fffc01cc <interpreter_run_fragment+0xfffc01cc>
+			1cb: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x2c
+			1cb: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 1ce:	0008e0        	callx8	a8
+ 1d1:	8188      	l32i.n	a8, a1, 32
+ 1d3:	3c0c      	movi.n	a12, 3
+ 1d5:	08c9      	s32i.n	a12, a8, 0
+ 1d7:	06bd      	mov.n	a11, a6
+ 1d9:	07ad      	mov.n	a10, a7
+ 1db:	000081        	l32r	a8, fffc01dc <interpreter_run_fragment+0xfffc01dc>
+			1db: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x30
+			1db: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 1de:	0008e0        	callx8	a8
+ 1e1:	00ca46        	j	50e <interpreter_run_fragment+0x50e>
+			1e1: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50e
+ 1e4:	1aa192        	movi	a9, 0x11a
+ 1e7:	959a      	add.n	a9, a5, a9
+ 1e9:	0019d2        	l16ui	a13, a9, 0
+ 1ec:	2589      	s32i.n	a8, a5, 8
+ 1ee:	dd1b      	addi.n	a13, a13, 1
+ 1f0:	0059d2        	s16i	a13, a9, 0
+ 1f3:	01f9      	s32i.n	a15, a1, 0
+ 1f5:	685c      	movi.n	a8, 86
+ 1f7:	ceca      	add.n	a12, a14, a12
+ 1f9:	1f1b87        	beq	a11, a8, 21c <interpreter_run_fragment+0x21c>
+			1f9: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x21c
+ 1fc:	0c38b7        	bltu	a8, a11, 20c <interpreter_run_fragment+0x20c>
+			1fc: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x20c
+ 1ff:	585c      	movi.n	a8, 85
+ 201:	101b87        	beq	a11, a8, 215 <interpreter_run_fragment+0x215>
+			201: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x215
+ 204:	f84c      	movi.n	a8, 79
+ 206:	1c38b7        	bltu	a8, a11, 226 <interpreter_run_fragment+0x226>
+			206: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x226
+ 209:	0010c6        	j	250 <interpreter_run_fragment+0x250>
+			209: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x250
+ 20c:	60a082        	movi	a8, 96
+ 20f:	211b87        	beq	a11, a8, 234 <interpreter_run_fragment+0x234>
+			20f: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x234
+ 212:	000e86        	j	250 <interpreter_run_fragment+0x250>
+			212: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x250
+ 215:	01a9      	s32i.n	a10, a1, 0
+ 217:	0acd      	mov.n	a12, a10
+ 219:	001186        	j	263 <interpreter_run_fragment+0x263>
+			219: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x263
+ 21c:	2c0c      	movi.n	a12, 2
+ 21e:	01c9      	s32i.n	a12, a1, 0
+ 220:	000fc6        	j	263 <interpreter_run_fragment+0x263>
+			220: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x263
+ 223:	00          	.byte	00
+ 224:	00          	.byte	00
+ 225:	00          	.byte	00
+ 226:	41a8      	l32i.n	a10, a1, 16
+ 228:	01dd      	mov.n	a13, a1
+ 22a:	000081        	l32r	a8, fffc022c <interpreter_run_fragment+0xfffc022c>
+			22a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x34
+			22a: R_XTENSA_ASM_EXPAND	run_control
+ 22d:	0008e0        	callx8	a8
+ 230:	000906        	j	258 <interpreter_run_fragment+0x258>
+			230: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x258
+ 233:	00          	.byte	00
+ 234:	010c82        	l8ui	a8, a12, 1
+ 237:	000cb2        	l8ui	a11, a12, 0
+ 23a:	118880        	slli	a8, a8, 8
+ 23d:	0421a2        	l32i	a10, a1, 16
+ 240:	20c110        	or	a12, a1, a1
+ 243:	20b8b0        	or	a11, a8, a11
+ 246:	000081        	l32r	a8, fffc0248 <interpreter_run_fragment+0xfffc0248>
+			246: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x38
+			246: R_XTENSA_ASM_EXPAND	run_service
+ 249:	0008e0        	callx8	a8
+ 24c:	000206        	j	258 <interpreter_run_fragment+0x258>
+			24c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x258
+ 24f:	00          	.byte	00
+ 250:	41a8      	l32i.n	a10, a1, 16
+ 252:	000081        	l32r	a8, fffc0254 <interpreter_run_fragment+0xfffc0254>
+			252: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x3c
+			252: R_XTENSA_ASM_EXPAND	run_local
+ 255:	0008e0        	callx8	a8
+ 258:	5a8c      	beqz.n	a10, 261 <interpreter_run_fragment+0x261>
+			258: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x261
+ 25a:	06dd      	mov.n	a13, a6
+ 25c:	0acd      	mov.n	a12, a10
+ 25e:	ffd8c6        	j	1c5 <interpreter_run_fragment+0x1c5>
+			25e: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x1c5
+ 261:	01c8      	l32i.n	a12, a1, 0
+ 263:	c198      	l32i.n	a9, a1, 48
+ 265:	b188      	l32i.n	a8, a1, 44
+ 267:	41b8      	l32i.n	a11, a1, 16
+ 269:	889a      	add.n	a8, a8, a9
+ 26b:	1198      	l32i.n	a9, a1, 4
+ 26d:	07ad      	mov.n	a10, a7
+ 26f:	006892        	s32i	a9, a8, 0
+ 272:	000081        	l32r	a8, fffc0274 <interpreter_run_fragment+0xfffc0274>
+			272: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x40
+			272: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 275:	0008e0        	callx8	a8
+ 278:	0188      	l32i.n	a8, a1, 0
+ 27a:	6a9c      	beqz.n	a10, 294 <interpreter_run_fragment+0x294>
+			27a: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x294
+ 27c:	61b8      	l32i.n	a11, a1, 24
+ 27e:	090c      	movi.n	a9, 0
+ 280:	004b92        	s8i	a9, a11, 0
+ 283:	fec8a2        	addi	a10, a8, -2
+ 286:	190c      	movi.n	a9, 1
+ 288:	9389a0        	movnez	a8, a9, a10
+ 28b:	8198      	l32i.n	a9, a1, 32
+ 28d:	0989      	s32i.n	a8, a9, 0
+ 28f:	009ec6        	j	50e <interpreter_run_fragment+0x50e>
+			28f: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50e
+ 292:	00          	.byte	00
+ 293:	00          	.byte	00
+ 294:	ffa092        	movi	a9, 255
+ 297:	0a9897        	bne	a8, a9, 2a5 <interpreter_run_fragment+0x2a5>
+			297: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2a5
+ 29a:	1188      	l32i.n	a8, a1, 4
+ 29c:	e7a392        	movi	a9, 0x3e7
+ 29f:	113987        	bltu	a9, a8, 2b4 <interpreter_run_fragment+0x2b4>
+			29f: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2b4
+ 2a2:	000906        	j	2ca <interpreter_run_fragment+0x2ca>
+			2a2: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2ca
+ 2a5:	d88c      	beqz.n	a8, 2b6 <interpreter_run_fragment+0x2b6>
+			2a5: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2b6
+ 2a7:	b80b      	addi.n	a11, a8, -1
+ 2a9:	5a0c      	movi.n	a10, 5
+ 2ab:	290c      	movi.n	a9, 2
+ 2ad:	83a9b0        	moveqz	a10, a9, a11
+ 2b0:	000086        	j	2b6 <interpreter_run_fragment+0x2b6>
+			2b0: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2b6
+ 2b3:	00          	.byte	00
+ 2b4:	0a8d      	mov.n	a8, a10
+ 2b6:	e198      	l32i.n	a9, a1, 56
+ 2b8:	997a      	add.n	a9, a9, a7
+ 2ba:	a09970        	addx4	a9, a9, a7
+ 2bd:	b09930        	addx8	a9, a9, a3
+ 2c0:	0449a2        	s8i	a10, a9, 4
+ 2c3:	8198      	l32i.n	a9, a1, 32
+ 2c5:	0989      	s32i.n	a8, a9, 0
+ 2c7:	0090c6        	j	50e <interpreter_run_fragment+0x50e>
+			2c7: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50e
+ 2ca:	834a      	add.n	a8, a3, a4
+ 2cc:	8d1892        	l16ui	a9, a8, 0x11a
+ 2cf:	9188      	l32i.n	a8, a1, 36
+ 2d1:	02b987        	bgeu	a9, a8, 2d7 <interpreter_run_fragment+0x2d7>
+			2d1: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2d7
+ 2d4:	ff9506        	j	12c <interpreter_run_fragment+0x12c>
+			2d4: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x12c
+ 2d7:	ff8d06        	j	10f <interpreter_run_fragment+0x10f>
+			2d7: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x10f
+ 2da:	81a8      	l32i.n	a10, a1, 32
+ 2dc:	000021        	l32r	a2, fffc02dc <interpreter_run_fragment+0xfffc02dc>
+			2dc: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment
+ 2df:	235a16        	beqz	a10, 518 <interpreter_run_fragment+0x518>
+			2df: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+ 2e2:	0000a1        	l32r	a10, fffc02e4 <interpreter_run_fragment+0xfffc02e4>
+			2e2: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x8
+ 2e5:	000aa2        	l8ui	a10, a10, 0
+ 2e8:	0237a7        	bltu	a7, a10, 2ee <interpreter_run_fragment+0x2ee>
+			2e8: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x2ee
+ 2eb:	008a46        	j	518 <interpreter_run_fragment+0x518>
+			2eb: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+ 2ee:	000031        	l32r	a3, fffc02f0 <interpreter_run_fragment+0xfffc02f0>
+			2ee: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0xc
+ 2f1:	b0b770        	addx8	a11, a7, a7
+ 2f4:	a0bb70        	addx4	a11, a11, a7
+ 2f7:	b0bb30        	addx8	a11, a11, a3
+ 2fa:	040ba2        	l8ui	a10, a11, 4
+ 2fd:	11c7d0        	slli	a12, a7, 3
+ 300:	e1c9      	s32i.n	a12, a1, 56
+ 302:	a1a9      	s32i.n	a10, a1, 40
+ 304:	210a56        	bnez	a10, 518 <interpreter_run_fragment+0x518>
+			304: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+ 307:	0000d1        	l32r	a13, fffc0308 <interpreter_run_fragment+0xfffc0308>
+			307: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x10
+ 30a:	001bc2        	l16ui	a12, a11, 0
+ 30d:	2da8      	l32i.n	a10, a13, 8
+ 30f:	11ccc0        	slli	a12, a12, 4
+ 312:	aaca      	add.n	a10, a10, a12
+ 314:	090ae2        	l8ui	a14, a10, 9
+ 317:	080a52        	l8ui	a5, a10, 8
+ 31a:	0a0ac2        	l8ui	a12, a10, 10
+ 31d:	050af2        	l8ui	a15, a10, 5
+ 320:	11ee80        	slli	a14, a14, 8
+ 323:	040a22        	l8ui	a2, a10, 4
+ 326:	20ee50        	or	a14, a14, a5
+ 329:	51d9      	s32i.n	a13, a1, 20
+ 32b:	11cc00        	slli	a12, a12, 16
+ 32e:	060ad2        	l8ui	a13, a10, 6
+ 331:	070a62        	l8ui	a6, a10, 7
+ 334:	20cce0        	or	a12, a12, a14
+ 337:	0b0aa2        	l8ui	a10, a10, 11
+ 33a:	61e8      	l32i.n	a14, a1, 24
+ 33c:	11ff80        	slli	a15, a15, 8
+ 33f:	20ff20        	or	a15, a15, a2
+ 342:	11dd00        	slli	a13, a13, 16
+ 345:	044b92        	s8i	a9, a11, 4
+ 348:	20ddf0        	or	a13, a13, a15
+ 34b:	016680        	slli	a6, a6, 24
+ 34e:	01aa80        	slli	a10, a10, 24
+ 351:	000ee2        	l8ui	a14, a14, 0
+ 354:	20d6d0        	or	a13, a6, a13
+ 357:	20aac0        	or	a10, a10, a12
+ 35a:	41b9      	s32i.n	a11, a1, 16
+ 35c:	2ada      	add.n	a2, a10, a13
+ 35e:	aecc      	bnez.n	a14, 36c <interpreter_run_fragment+0x36c>
+			35e: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x36c
+ 360:	a1a8      	l32i.n	a10, a1, 40
+ 362:	045d      	mov.n	a5, a4
+ 364:	8d5ba2        	s16i	a10, a11, 0x11a
+ 367:	000306        	j	377 <interpreter_run_fragment+0x377>
+			367: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x377
+ 36a:	00          	.byte	00
+ 36b:	00          	.byte	00
+ 36c:	8d1b92        	l16ui	a9, a11, 0x11a
+ 36f:	e8a352        	movi	a5, 0x3e8
+ 372:	994a      	add.n	a9, a9, a4
+ 374:	435590        	min	a5, a5, a9
+ 377:	e198      	l32i.n	a9, a1, 56
+ 379:	61a8      	l32i.n	a10, a1, 24
+ 37b:	497a      	add.n	a4, a9, a7
+ 37d:	a04470        	addx4	a4, a4, a7
+ 380:	090c      	movi.n	a9, 0
+ 382:	004a92        	s8i	a9, a10, 0
+ 385:	b09430        	addx8	a9, a4, a3
+ 388:	1a0c      	movi.n	a10, 1
+ 38a:	83a880        	moveqz	a10, a8, a8
+ 38d:	8d1992        	l16ui	a9, a9, 0x11a
+ 390:	71a9      	s32i.n	a10, a1, 28
+ 392:	1144d0        	slli	a4, a4, 3
+ 395:	103957        	bltu	a9, a5, 3a9 <interpreter_run_fragment+0x3a9>
+			395: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3a9
+ 398:	e7a382        	movi	a8, 0x3e7
+ 39b:	628890        	saltu	a8, a8, a9
+ 39e:	880b      	addi.n	a8, a8, -1
+ 3a0:	608080        	neg	a8, a8
+ 3a3:	749080        	extui	a9, a8, 0, 8
+ 3a6:	005286        	j	4f4 <interpreter_run_fragment+0x4f4>
+			3a6: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4f4
+ 3a9:	9179      	s32i.n	a7, a1, 36
+ 3ab:	0d7d      	mov.n	a7, a13
+ 3ad:	399c      	beqz.n	a9, 3c4 <interpreter_run_fragment+0x3c4>
+			3ad: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3c4
+ 3af:	072182        	l32i	a8, a1, 28
+ 3b2:	00e816        	beqz	a8, 3c4 <interpreter_run_fragment+0x3c4>
+			3b2: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3c4
+ 3b5:	349090        	extui	a9, a9, 0, 4
+ 3b8:	008956        	bnez	a9, 3c4 <interpreter_run_fragment+0x3c4>
+			3b8: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3c4
+ 3bb:	000081        	l32r	a8, fffc03bc <interpreter_run_fragment+0xfffc03bc>
+			3bb: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x44
+			3bb: R_XTENSA_ASM_EXPAND	hal_deadline_pending
+ 3be:	0008e0        	callx8	a8
+ 3c1:	12ba56        	bnez	a10, 4f0 <interpreter_run_fragment+0x4f0>
+			3c1: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4f0
+ 3c4:	d34a      	add.n	a13, a3, a4
+ 3c6:	2d68      	l32i.n	a6, a13, 8
+ 3c8:	0c3677        	bltu	a6, a7, 3d8 <interpreter_run_fragment+0x3d8>
+			3c8: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3d8
+ 3cb:	628620        	saltu	a8, a6, a2
+ 3ce:	880b      	addi.n	a8, a8, -1
+ 3d0:	608080        	neg	a8, a8
+ 3d3:	748080        	extui	a8, a8, 0, 8
+ 3d6:	489c      	beqz.n	a8, 3ee <interpreter_run_fragment+0x3ee>
+			3d6: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3ee
+ 3d8:	9178      	l32i.n	a7, a1, 36
+ 3da:	0000c1        	l32r	a12, fffc03dc <interpreter_run_fragment+0xfffc03dc>
+			3da: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x18
+ 3dd:	41b8      	l32i.n	a11, a1, 16
+ 3df:	06dd      	mov.n	a13, a6
+ 3e1:	07ad      	mov.n	a10, a7
+ 3e3:	000081        	l32r	a8, fffc03e4 <interpreter_run_fragment+0xfffc03e4>
+			3e3: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x48
+			3e3: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 3e6:	0008e0        	callx8	a8
+ 3e9:	380c      	movi.n	a8, 3
+ 3eb:	0046c6        	j	50a <interpreter_run_fragment+0x50a>
+			3eb: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50a
+ 3ee:	5188      	l32i.n	a8, a1, 20
+ 3f0:	ffa0f2        	movi	a15, 255
+ 3f3:	98c8      	l32i.n	a12, a8, 36
+ 3f5:	8c6a      	add.n	a8, a12, a6
+ 3f7:	0008b2        	l8ui	a11, a8, 0
+ 3fa:	000081        	l32r	a8, fffc03fc <interpreter_run_fragment+0xfffc03fc>
+			3fa: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x1c
+ 3fd:	88ba      	add.n	a8, a8, a11
+ 3ff:	000882        	l8ui	a8, a8, 0
+ 402:	0618f7        	beq	a8, a15, 40c <interpreter_run_fragment+0x40c>
+			402: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x40c
+ 405:	a61b      	addi.n	a10, a6, 1
+ 407:	88aa      	add.n	a8, a8, a10
+ 409:	13b287        	bgeu	a2, a8, 420 <interpreter_run_fragment+0x420>
+			409: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x420
+ 40c:	9178      	l32i.n	a7, a1, 36
+ 40e:	0000c1        	l32r	a12, fffc0410 <interpreter_run_fragment+0xfffc0410>
+			40e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x20
+ 411:	41b8      	l32i.n	a11, a1, 16
+ 413:	06dd      	mov.n	a13, a6
+ 415:	07ad      	mov.n	a10, a7
+ 417:	000081        	l32r	a8, fffc0418 <interpreter_run_fragment+0xfffc0418>
+			417: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x4c
+			417: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 41a:	0008e0        	callx8	a8
+ 41d:	fff206        	j	3e9 <interpreter_run_fragment+0x3e9>
+			41d: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3e9
+ 420:	1aa192        	movi	a9, 0x11a
+ 423:	9d9a      	add.n	a9, a13, a9
+ 425:	0019e2        	l16ui	a14, a9, 0
+ 428:	2d89      	s32i.n	a8, a13, 8
+ 42a:	ee1b      	addi.n	a14, a14, 1
+ 42c:	0059e2        	s16i	a14, a9, 0
+ 42f:	01f9      	s32i.n	a15, a1, 0
+ 431:	685c      	movi.n	a8, 86
+ 433:	ccaa      	add.n	a12, a12, a10
+ 435:	029b87        	bne	a11, a8, 43b <interpreter_run_fragment+0x43b>
+			435: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x43b
+ 438:	002286        	j	4c6 <interpreter_run_fragment+0x4c6>
+			438: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4c6
+ 43b:	0d38b7        	bltu	a8, a11, 44c <interpreter_run_fragment+0x44c>
+			43b: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x44c
+ 43e:	585c      	movi.n	a8, 85
+ 440:	6c1b87        	beq	a11, a8, 4b0 <interpreter_run_fragment+0x4b0>
+			440: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4b0
+ 443:	f84c      	movi.n	a8, 79
+ 445:	0c38b7        	bltu	a8, a11, 455 <interpreter_run_fragment+0x455>
+			445: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x455
+ 448:	000d86        	j	482 <interpreter_run_fragment+0x482>
+			448: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x482
+ 44b:	00          	.byte	00
+ 44c:	60a082        	movi	a8, 96
+ 44f:	111b87        	beq	a11, a8, 464 <interpreter_run_fragment+0x464>
+			44f: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x464
+ 452:	000b06        	j	482 <interpreter_run_fragment+0x482>
+			452: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x482
+ 455:	41a8      	l32i.n	a10, a1, 16
+ 457:	20d110        	or	a13, a1, a1
+ 45a:	000081        	l32r	a8, fffc045c <interpreter_run_fragment+0xfffc045c>
+			45a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x50
+			45a: R_XTENSA_ASM_EXPAND	run_control
+ 45d:	0008e0        	callx8	a8
+ 460:	000986        	j	48a <interpreter_run_fragment+0x48a>
+			460: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x48a
+ 463:	00          	.byte	00
+ 464:	010c82        	l8ui	a8, a12, 1
+ 467:	000cb2        	l8ui	a11, a12, 0
+ 46a:	118880        	slli	a8, a8, 8
+ 46d:	0421a2        	l32i	a10, a1, 16
+ 470:	20c110        	or	a12, a1, a1
+ 473:	20b8b0        	or	a11, a8, a11
+ 476:	000081        	l32r	a8, fffc0478 <interpreter_run_fragment+0xfffc0478>
+			476: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x54
+			476: R_XTENSA_ASM_EXPAND	run_service
+ 479:	0008e0        	callx8	a8
+ 47c:	000286        	j	48a <interpreter_run_fragment+0x48a>
+			47c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x48a
+ 47f:	00          	.byte	00
+ 480:	00          	.byte	00
+ 481:	00          	.byte	00
+ 482:	41a8      	l32i.n	a10, a1, 16
+ 484:	000081        	l32r	a8, fffc0484 <interpreter_run_fragment+0xfffc0484>
+			484: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x58
+			484: R_XTENSA_ASM_EXPAND	run_local
+ 487:	0008e0        	callx8	a8
+ 48a:	2a9c      	beqz.n	a10, 4a0 <interpreter_run_fragment+0x4a0>
+			48a: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4a0
+ 48c:	9178      	l32i.n	a7, a1, 36
+ 48e:	41b8      	l32i.n	a11, a1, 16
+ 490:	0acd      	mov.n	a12, a10
+ 492:	06dd      	mov.n	a13, a6
+ 494:	07ad      	mov.n	a10, a7
+ 496:	000081        	l32r	a8, fffc0498 <interpreter_run_fragment+0xfffc0498>
+			496: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment+0x5c
+			496: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 499:	0008e0        	callx8	a8
+ 49c:	ffd246        	j	3e9 <interpreter_run_fragment+0x3e9>
+			49c: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3e9
+ 49f:	00          	.byte	00
+ 4a0:	0188      	l32i.n	a8, a1, 0
+ 4a2:	ffa092        	movi	a9, 255
+ 4a5:	371897        	beq	a8, a9, 4e0 <interpreter_run_fragment+0x4e0>
+			4a5: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4e0
+ 4a8:	9178      	l32i.n	a7, a1, 36
+ 4aa:	a8cc      	bnez.n	a8, 4b8 <interpreter_run_fragment+0x4b8>
+			4aa: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4b8
+ 4ac:	000086        	j	4b2 <interpreter_run_fragment+0x4b2>
+			4ac: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4b2
+ 4af:	00          	.byte	00
+ 4b0:	9178      	l32i.n	a7, a1, 36
+ 4b2:	080c      	movi.n	a8, 0
+ 4b4:	000586        	j	4ce <interpreter_run_fragment+0x4ce>
+			4b4: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4ce
+ 4b7:	00          	.byte	00
+ 4b8:	b80b      	addi.n	a11, a8, -1
+ 4ba:	5a0c      	movi.n	a10, 5
+ 4bc:	290c      	movi.n	a9, 2
+ 4be:	939ab0        	movnez	a9, a10, a11
+ 4c1:	a199      	s32i.n	a9, a1, 40
+ 4c3:	0001c6        	j	4ce <interpreter_run_fragment+0x4ce>
+			4c3: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4ce
+ 4c6:	590c      	movi.n	a9, 5
+ 4c8:	9178      	l32i.n	a7, a1, 36
+ 4ca:	280c      	movi.n	a8, 2
+ 4cc:	a199      	s32i.n	a9, a1, 40
+ 4ce:	e198      	l32i.n	a9, a1, 56
+ 4d0:	a1a8      	l32i.n	a10, a1, 40
+ 4d2:	997a      	add.n	a9, a9, a7
+ 4d4:	a09970        	addx4	a9, a9, a7
+ 4d7:	b09930        	addx8	a9, a9, a3
+ 4da:	0449a2        	s8i	a10, a9, 4
+ 4dd:	000a46        	j	50a <interpreter_run_fragment+0x50a>
+			4dd: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x50a
+ 4e0:	834a      	add.n	a8, a3, a4
+ 4e2:	8d1892        	l16ui	a9, a8, 0x11a
+ 4e5:	02b957        	bgeu	a9, a5, 4eb <interpreter_run_fragment+0x4eb>
+			4e5: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x4eb
+ 4e8:	ffb046        	j	3ad <interpreter_run_fragment+0x3ad>
+			4e8: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x3ad
+ 4eb:	9178      	l32i.n	a7, a1, 36
+ 4ed:	ffa9c6        	j	398 <interpreter_run_fragment+0x398>
+			4ed: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x398
+ 4f0:	9178      	l32i.n	a7, a1, 36
+ 4f2:	190c      	movi.n	a9, 1
+ 4f4:	e188      	l32i.n	a8, a1, 56
+ 4f6:	61a8      	l32i.n	a10, a1, 24
+ 4f8:	887a      	add.n	a8, a8, a7
+ 4fa:	a08870        	addx4	a8, a8, a7
+ 4fd:	004a92        	s8i	a9, a10, 0
+ 500:	b08830        	addx8	a8, a8, a3
+ 503:	090c      	movi.n	a9, 0
+ 505:	044892        	s8i	a9, a8, 4
+ 508:	080c      	movi.n	a8, 0
+ 50a:	8198      	l32i.n	a9, a1, 32
+ 50c:	0989      	s32i.n	a8, a9, 0
+ 50e:	020c      	movi.n	a2, 0
+ 510:	000106        	j	518 <interpreter_run_fragment+0x518>
+			510: R_XTENSA_SLOT0_OP	.text.interpreter_run_fragment+0x518
+ 513:	00          	.byte	00
+ 514:	00          	.byte	00
+ 515:	000021        	l32r	a2, fffc0518 <interpreter_run_fragment+0xfffc0518>
+			515: R_XTENSA_SLOT0_OP	.literal.interpreter_run_fragment
+ 518:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_run_turn:
+
+00000000 <interpreter_run_turn>:
+   0:	00a136        	entry	a1, 80
+   3:	000081        	l32r	a8, fffc0004 <interpreter_run_turn+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x4
+   6:	7139      	s32i.n	a3, a1, 28
+   8:	000882        	l8ui	a8, a8, 0
+   b:	747020        	extui	a7, a2, 0, 8
+   e:	1f2816        	beqz	a8, 204 <interpreter_run_turn+0x204>
+			e: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x204
+  11:	000091        	l32r	a9, fffc0014 <interpreter_run_turn+0xfffc0014>
+			11: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn
+  14:	3c4316        	beqz	a3, 3dc <interpreter_run_turn+0x3dc>
+			14: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+  17:	000081        	l32r	a8, fffc0018 <interpreter_run_turn+0xfffc0018>
+			17: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x8
+  1a:	000882        	l8ui	a8, a8, 0
+  1d:	023787        	bltu	a7, a8, 23 <interpreter_run_turn+0x23>
+			1d: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x23
+  20:	00ee06        	j	3dc <interpreter_run_turn+0x3dc>
+			20: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+  23:	0000a1        	l32r	a10, fffc0024 <interpreter_run_turn+0xfffc0024>
+			23: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0xc
+  26:	b08770        	addx8	a8, a7, a7
+  29:	a08870        	addx4	a8, a8, a7
+  2c:	b028a0        	addx8	a2, a8, a10
+  2f:	8189      	s32i.n	a8, a1, 32
+  31:	0402c2        	l8ui	a12, a2, 4
+  34:	1187d0        	slli	a8, a7, 3
+  37:	61a9      	s32i.n	a10, a1, 24
+  39:	a189      	s32i.n	a8, a1, 40
+  3b:	39dc56        	bnez	a12, 3dc <interpreter_run_turn+0x3dc>
+			3b: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+  3e:	000081        	l32r	a8, fffc0040 <interpreter_run_turn+0xfffc0040>
+			3e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x10
+  41:	001292        	l16ui	a9, a2, 0
+  44:	4189      	s32i.n	a8, a1, 16
+  46:	2888      	l32i.n	a8, a8, 8
+  48:	1199c0        	slli	a9, a9, 4
+  4b:	889a      	add.n	a8, a8, a9
+  4d:	0508d2        	l8ui	a13, a8, 5
+  50:	0908b2        	l8ui	a11, a8, 9
+  53:	040862        	l8ui	a6, a8, 4
+  56:	0608a2        	l8ui	a10, a8, 6
+  59:	0808e2        	l8ui	a14, a8, 8
+  5c:	0a0892        	l8ui	a9, a8, 10
+  5f:	0708f2        	l8ui	a15, a8, 7
+  62:	0b0842        	l8ui	a4, a8, 11
+  65:	11dd80        	slli	a13, a13, 8
+  68:	11bb80        	slli	a11, a11, 8
+  6b:	20dd60        	or	a13, a13, a6
+  6e:	11aa00        	slli	a10, a10, 16
+  71:	20bbe0        	or	a11, a11, a14
+  74:	119900        	slli	a9, a9, 16
+  77:	20aad0        	or	a10, a10, a13
+  7a:	01ff80        	slli	a15, a15, 24
+  7d:	2099b0        	or	a9, a9, a11
+  80:	014480        	slli	a4, a4, 24
+  83:	1aa132        	movi	a3, 0x11a
+  86:	20ffa0        	or	a15, a15, a10
+  89:	204490        	or	a4, a4, a9
+  8c:	323a      	add.n	a3, a2, a3
+  8e:	180c      	movi.n	a8, 1
+  90:	025d      	mov.n	a5, a2
+  92:	44fa      	add.n	a4, a4, a15
+  94:	044282        	s8i	a8, a2, 4
+  97:	0053c2        	s16i	a12, a3, 0
+  9a:	11c9      	s32i.n	a12, a1, 4
+  9c:	51f9      	s32i.n	a15, a1, 20
+  9e:	000406        	j	b2 <interpreter_run_turn+0xb2>
+			9e: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xb2
+  a1:	8188      	l32i.n	a8, a1, 32
+  a3:	6198      	l32i.n	a9, a1, 24
+  a5:	b08890        	addx8	a8, a8, a9
+  a8:	0448a2        	s8i	a10, a8, 4
+  ab:	7188      	l32i.n	a8, a1, 28
+  ad:	08a9      	s32i.n	a10, a8, 0
+  af:	00c9c6        	j	3da <interpreter_run_turn+0x3da>
+			af: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3da
+  b2:	2268      	l32i.n	a6, a2, 8
+  b4:	5188      	l32i.n	a8, a1, 20
+  b6:	0e3687        	bltu	a6, a8, c8 <interpreter_run_turn+0xc8>
+			b6: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xc8
+  b9:	628640        	saltu	a8, a6, a4
+  bc:	ffc882        	addi	a8, a8, -1
+  bf:	608080        	neg	a8, a8
+  c2:	748080        	extui	a8, a8, 0, 8
+  c5:	005816        	beqz	a8, ce <interpreter_run_turn+0xce>
+			c5: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xce
+  c8:	0000c1        	l32r	a12, fffc00c8 <interpreter_run_turn+0xfffc00c8>
+			c8: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x14
+  cb:	000e46        	j	108 <interpreter_run_turn+0x108>
+			cb: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x108
+  ce:	c14b      	addi.n	a12, a1, 4
+  d0:	05bd      	mov.n	a11, a5
+  d2:	07ad      	mov.n	a10, a7
+  d4:	000081        	l32r	a8, fffc00d4 <interpreter_run_turn+0xfffc00d4>
+			d4: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x20
+			d4: R_XTENSA_ASM_EXPAND	interpreter_debug_match
+  d7:	0008e0        	callx8	a8
+  da:	8a8c      	beqz.n	a10, e6 <interpreter_run_turn+0xe6>
+			da: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xe6
+  dc:	7198      	l32i.n	a9, a1, 28
+  de:	180c      	movi.n	a8, 1
+  e0:	0989      	s32i.n	a8, a9, 0
+  e2:	00bd06        	j	3da <interpreter_run_turn+0x3da>
+			e2: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3da
+  e5:	00          	.byte	00
+  e6:	4188      	l32i.n	a8, a1, 16
+  e8:	ffa0e2        	movi	a14, 255
+  eb:	98d8      	l32i.n	a13, a8, 36
+  ed:	8d6a      	add.n	a8, a13, a6
+  ef:	0008b2        	l8ui	a11, a8, 0
+  f2:	000081        	l32r	a8, fffc00f4 <interpreter_run_turn+0xfffc00f4>
+			f2: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x18
+  f5:	88ba      	add.n	a8, a8, a11
+  f7:	000882        	l8ui	a8, a8, 0
+  fa:	0718e7        	beq	a8, a14, 105 <interpreter_run_turn+0x105>
+			fa: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x105
+  fd:	c61b      	addi.n	a12, a6, 1
+  ff:	8088c0        	add	a8, a8, a12
+ 102:	22b487        	bgeu	a4, a8, 128 <interpreter_run_turn+0x128>
+			102: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x128
+ 105:	0000c1        	l32r	a12, fffc0108 <interpreter_run_turn+0xfffc0108>
+			105: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x1c
+ 108:	06dd      	mov.n	a13, a6
+ 10a:	05bd      	mov.n	a11, a5
+ 10c:	07ad      	mov.n	a10, a7
+ 10e:	000081        	l32r	a8, fffc0110 <interpreter_run_turn+0xfffc0110>
+			10e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x24
+			10e: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 111:	0008e0        	callx8	a8
+ 114:	7188      	l32i.n	a8, a1, 28
+ 116:	3c0c      	movi.n	a12, 3
+ 118:	08c9      	s32i.n	a12, a8, 0
+ 11a:	05bd      	mov.n	a11, a5
+ 11c:	07ad      	mov.n	a10, a7
+ 11e:	000081        	l32r	a8, fffc0120 <interpreter_run_turn+0xfffc0120>
+			11e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x28
+			11e: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 121:	0008e0        	callx8	a8
+ 124:	00ac86        	j	3da <interpreter_run_turn+0x3da>
+			124: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3da
+ 127:	00          	.byte	00
+ 128:	0013f2        	l16ui	a15, a3, 0
+ 12b:	2289      	s32i.n	a8, a2, 8
+ 12d:	8f1b      	addi.n	a8, a15, 1
+ 12f:	005382        	s16i	a8, a3, 0
+ 132:	01e9      	s32i.n	a14, a1, 0
+ 134:	685c      	movi.n	a8, 86
+ 136:	cdca      	add.n	a12, a13, a12
+ 138:	201b87        	beq	a11, a8, 15c <interpreter_run_turn+0x15c>
+			138: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x15c
+ 13b:	0d38b7        	bltu	a8, a11, 14c <interpreter_run_turn+0x14c>
+			13b: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x14c
+ 13e:	585c      	movi.n	a8, 85
+ 140:	111b87        	beq	a11, a8, 155 <interpreter_run_turn+0x155>
+			140: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x155
+ 143:	f84c      	movi.n	a8, 79
+ 145:	1d38b7        	bltu	a8, a11, 166 <interpreter_run_turn+0x166>
+			145: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x166
+ 148:	001106        	j	190 <interpreter_run_turn+0x190>
+			148: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x190
+ 14b:	00          	.byte	00
+ 14c:	60a082        	movi	a8, 96
+ 14f:	211b87        	beq	a11, a8, 174 <interpreter_run_turn+0x174>
+			14f: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x174
+ 152:	000e86        	j	190 <interpreter_run_turn+0x190>
+			152: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x190
+ 155:	01a9      	s32i.n	a10, a1, 0
+ 157:	0acd      	mov.n	a12, a10
+ 159:	001186        	j	1a3 <interpreter_run_turn+0x1a3>
+			159: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1a3
+ 15c:	2c0c      	movi.n	a12, 2
+ 15e:	01c9      	s32i.n	a12, a1, 0
+ 160:	000fc6        	j	1a3 <interpreter_run_turn+0x1a3>
+			160: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1a3
+ 163:	00          	.byte	00
+ 164:	00          	.byte	00
+ 165:	00          	.byte	00
+ 166:	01dd      	mov.n	a13, a1
+ 168:	05ad      	mov.n	a10, a5
+ 16a:	000081        	l32r	a8, fffc016c <interpreter_run_turn+0xfffc016c>
+			16a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x2c
+			16a: R_XTENSA_ASM_EXPAND	run_control
+ 16d:	0008e0        	callx8	a8
+ 170:	000906        	j	198 <interpreter_run_turn+0x198>
+			170: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x198
+ 173:	00          	.byte	00
+ 174:	010c82        	l8ui	a8, a12, 1
+ 177:	000cb2        	l8ui	a11, a12, 0
+ 17a:	118880        	slli	a8, a8, 8
+ 17d:	20c110        	or	a12, a1, a1
+ 180:	20b8b0        	or	a11, a8, a11
+ 183:	20a550        	or	a10, a5, a5
+ 186:	000081        	l32r	a8, fffc0188 <interpreter_run_turn+0xfffc0188>
+			186: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x30
+			186: R_XTENSA_ASM_EXPAND	run_service
+ 189:	0008e0        	callx8	a8
+ 18c:	000206        	j	198 <interpreter_run_turn+0x198>
+			18c: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x198
+ 18f:	00          	.byte	00
+ 190:	05ad      	mov.n	a10, a5
+ 192:	000081        	l32r	a8, fffc0194 <interpreter_run_turn+0xfffc0194>
+			192: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x34
+			192: R_XTENSA_ASM_EXPAND	run_local
+ 195:	0008e0        	callx8	a8
+ 198:	5a8c      	beqz.n	a10, 1a1 <interpreter_run_turn+0x1a1>
+			198: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1a1
+ 19a:	06dd      	mov.n	a13, a6
+ 19c:	0acd      	mov.n	a12, a10
+ 19e:	ffda06        	j	10a <interpreter_run_turn+0x10a>
+			19e: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x10a
+ 1a1:	01c8      	l32i.n	a12, a1, 0
+ 1a3:	05bd      	mov.n	a11, a5
+ 1a5:	07ad      	mov.n	a10, a7
+ 1a7:	000081        	l32r	a8, fffc01a8 <interpreter_run_turn+0xfffc01a8>
+			1a7: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x38
+			1a7: R_XTENSA_ASM_EXPAND	interpreter_debug_after
+ 1aa:	0008e0        	callx8	a8
+ 1ad:	0188      	l32i.n	a8, a1, 0
+ 1af:	da8c      	beqz.n	a10, 1c0 <interpreter_run_turn+0x1c0>
+			1af: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1c0
+ 1b1:	190c      	movi.n	a9, 1
+ 1b3:	fec8a2        	addi	a10, a8, -2
+ 1b6:	9389a0        	movnez	a8, a9, a10
+ 1b9:	7198      	l32i.n	a9, a1, 28
+ 1bb:	0989      	s32i.n	a8, a9, 0
+ 1bd:	008646        	j	3da <interpreter_run_turn+0x3da>
+			1bd: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3da
+ 1c0:	ffa092        	movi	a9, 255
+ 1c3:	0a9897        	bne	a8, a9, 1d1 <interpreter_run_turn+0x1d1>
+			1c3: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1d1
+ 1c6:	1188      	l32i.n	a8, a1, 4
+ 1c8:	e7a392        	movi	a9, 0x3e7
+ 1cb:	113987        	bltu	a9, a8, 1e0 <interpreter_run_turn+0x1e0>
+			1cb: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1e0
+ 1ce:	000986        	j	1f8 <interpreter_run_turn+0x1f8>
+			1ce: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1f8
+ 1d1:	d88c      	beqz.n	a8, 1e2 <interpreter_run_turn+0x1e2>
+			1d1: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1e2
+ 1d3:	b80b      	addi.n	a11, a8, -1
+ 1d5:	5a0c      	movi.n	a10, 5
+ 1d7:	290c      	movi.n	a9, 2
+ 1d9:	83a9b0        	moveqz	a10, a9, a11
+ 1dc:	000086        	j	1e2 <interpreter_run_turn+0x1e2>
+			1dc: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x1e2
+ 1df:	00          	.byte	00
+ 1e0:	0a8d      	mov.n	a8, a10
+ 1e2:	a198      	l32i.n	a9, a1, 40
+ 1e4:	61b8      	l32i.n	a11, a1, 24
+ 1e6:	997a      	add.n	a9, a9, a7
+ 1e8:	a09970        	addx4	a9, a9, a7
+ 1eb:	b099b0        	addx8	a9, a9, a11
+ 1ee:	0449a2        	s8i	a10, a9, 4
+ 1f1:	7198      	l32i.n	a9, a1, 28
+ 1f3:	0989      	s32i.n	a8, a9, 0
+ 1f5:	007846        	j	3da <interpreter_run_turn+0x3da>
+			1f5: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3da
+ 1f8:	001382        	l16ui	a8, a3, 0
+ 1fb:	023987        	bltu	a9, a8, 201 <interpreter_run_turn+0x201>
+			1fb: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x201
+ 1fe:	ffac06        	j	b2 <interpreter_run_turn+0xb2>
+			1fe: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xb2
+ 201:	ffa706        	j	a1 <interpreter_run_turn+0xa1>
+			201: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0xa1
+ 204:	7188      	l32i.n	a8, a1, 28
+ 206:	000091        	l32r	a9, fffc0208 <interpreter_run_turn+0xfffc0208>
+			206: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn
+ 209:	1cf816        	beqz	a8, 3dc <interpreter_run_turn+0x3dc>
+			209: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+ 20c:	000081        	l32r	a8, fffc020c <interpreter_run_turn+0xfffc020c>
+			20c: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x8
+ 20f:	000882        	l8ui	a8, a8, 0
+ 212:	023787        	bltu	a7, a8, 218 <interpreter_run_turn+0x218>
+			212: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x218
+ 215:	0070c6        	j	3dc <interpreter_run_turn+0x3dc>
+			215: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+ 218:	0000a1        	l32r	a10, fffc0218 <interpreter_run_turn+0xfffc0218>
+			218: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0xc
+ 21b:	b08770        	addx8	a8, a7, a7
+ 21e:	a08870        	addx4	a8, a8, a7
+ 221:	b038a0        	addx8	a3, a8, a10
+ 224:	b189      	s32i.n	a8, a1, 44
+ 226:	11b7d0        	slli	a11, a7, 3
+ 229:	040382        	l8ui	a8, a3, 4
+ 22c:	61a9      	s32i.n	a10, a1, 24
+ 22e:	a1b9      	s32i.n	a11, a1, 40
+ 230:	1a8856        	bnez	a8, 3dc <interpreter_run_turn+0x3dc>
+			230: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3dc
+ 233:	000091        	l32r	a9, fffc0234 <interpreter_run_turn+0xfffc0234>
+			233: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x10
+ 236:	0013a2        	l16ui	a10, a3, 0
+ 239:	4199      	s32i.n	a9, a1, 16
+ 23b:	2998      	l32i.n	a9, a9, 8
+ 23d:	11aac0        	slli	a10, a10, 4
+ 240:	99aa      	add.n	a9, a9, a10
+ 242:	0509d2        	l8ui	a13, a9, 5
+ 245:	0909c2        	l8ui	a12, a9, 9
+ 248:	040962        	l8ui	a6, a9, 4
+ 24b:	0609b2        	l8ui	a11, a9, 6
+ 24e:	0809f2        	l8ui	a15, a9, 8
+ 251:	0a09a2        	l8ui	a10, a9, 10
+ 254:	0709e2        	l8ui	a14, a9, 7
+ 257:	0b0942        	l8ui	a4, a9, 11
+ 25a:	11dd80        	slli	a13, a13, 8
+ 25d:	11cc80        	slli	a12, a12, 8
+ 260:	20dd60        	or	a13, a13, a6
+ 263:	11bb00        	slli	a11, a11, 16
+ 266:	20ccf0        	or	a12, a12, a15
+ 269:	11aa00        	slli	a10, a10, 16
+ 26c:	20bbd0        	or	a11, a11, a13
+ 26f:	01ee80        	slli	a14, a14, 24
+ 272:	20aac0        	or	a10, a10, a12
+ 275:	014480        	slli	a4, a4, 24
+ 278:	205eb0        	or	a5, a14, a11
+ 27b:	2044a0        	or	a4, a4, a10
+ 27e:	1aa122        	movi	a2, 0x11a
+ 281:	232a      	add.n	a2, a3, a2
+ 283:	445a      	add.n	a4, a4, a5
+ 285:	190c      	movi.n	a9, 1
+ 287:	044392        	s8i	a9, a3, 4
+ 28a:	005282        	s16i	a8, a2, 0
+ 28d:	8179      	s32i.n	a7, a1, 32
+ 28f:	4168      	l32i.n	a6, a1, 16
+ 291:	027d      	mov.n	a7, a2
+ 293:	5139      	s32i.n	a3, a1, 20
+ 295:	042d      	mov.n	a2, a4
+ 297:	089d      	mov.n	a9, a8
+ 299:	9189      	s32i.n	a8, a1, 36
+ 29b:	034d      	mov.n	a4, a3
+ 29d:	0003c6        	j	2b0 <interpreter_run_turn+0x2b0>
+			29d: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2b0
+ 2a0:	00          	.byte	00
+ 2a1:	6198      	l32i.n	a9, a1, 24
+ 2a3:	b188      	l32i.n	a8, a1, 44
+ 2a5:	b08890        	addx8	a8, a8, a9
+ 2a8:	0448a2        	s8i	a10, a8, 4
+ 2ab:	0a9d      	mov.n	a9, a10
+ 2ad:	004946        	j	3d6 <interpreter_run_turn+0x3d6>
+			2ad: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d6
+ 2b0:	2438      	l32i.n	a3, a4, 8
+ 2b2:	0c3357        	bltu	a3, a5, 2c2 <interpreter_run_turn+0x2c2>
+			2b2: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2c2
+ 2b5:	628320        	saltu	a8, a3, a2
+ 2b8:	880b      	addi.n	a8, a8, -1
+ 2ba:	608080        	neg	a8, a8
+ 2bd:	748080        	extui	a8, a8, 0, 8
+ 2c0:	589c      	beqz.n	a8, 2d9 <interpreter_run_turn+0x2d9>
+			2c0: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2d9
+ 2c2:	8178      	l32i.n	a7, a1, 32
+ 2c4:	0000c1        	l32r	a12, fffc02c4 <interpreter_run_turn+0xfffc02c4>
+			2c4: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x14
+ 2c7:	51b8      	l32i.n	a11, a1, 20
+ 2c9:	03dd      	mov.n	a13, a3
+ 2cb:	07ad      	mov.n	a10, a7
+ 2cd:	036d      	mov.n	a6, a3
+ 2cf:	000081        	l32r	a8, fffc02d0 <interpreter_run_turn+0xfffc02d0>
+			2cf: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x3c
+			2cf: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 2d2:	0008e0        	callx8	a8
+ 2d5:	003ec6        	j	3d4 <interpreter_run_turn+0x3d4>
+			2d5: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d4
+ 2d8:	00          	.byte	00
+ 2d9:	96c8      	l32i.n	a12, a6, 36
+ 2db:	ffa0d2        	movi	a13, 255
+ 2de:	8c3a      	add.n	a8, a12, a3
+ 2e0:	0008b2        	l8ui	a11, a8, 0
+ 2e3:	000081        	l32r	a8, fffc02e4 <interpreter_run_turn+0xfffc02e4>
+			2e3: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x18
+ 2e6:	88ba      	add.n	a8, a8, a11
+ 2e8:	000882        	l8ui	a8, a8, 0
+ 2eb:	0618d7        	beq	a8, a13, 2f5 <interpreter_run_turn+0x2f5>
+			2eb: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2f5
+ 2ee:	a31b      	addi.n	a10, a3, 1
+ 2f0:	88aa      	add.n	a8, a8, a10
+ 2f2:	16b287        	bgeu	a2, a8, 30c <interpreter_run_turn+0x30c>
+			2f2: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x30c
+ 2f5:	8178      	l32i.n	a7, a1, 32
+ 2f7:	0000c1        	l32r	a12, fffc02f8 <interpreter_run_turn+0xfffc02f8>
+			2f7: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x1c
+ 2fa:	51b8      	l32i.n	a11, a1, 20
+ 2fc:	03dd      	mov.n	a13, a3
+ 2fe:	07ad      	mov.n	a10, a7
+ 300:	036d      	mov.n	a6, a3
+ 302:	000081        	l32r	a8, fffc0304 <interpreter_run_turn+0xfffc0304>
+			302: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x40
+			302: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 305:	0008e0        	callx8	a8
+ 308:	003206        	j	3d4 <interpreter_run_turn+0x3d4>
+			308: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d4
+ 30b:	00          	.byte	00
+ 30c:	991b      	addi.n	a9, a9, 1
+ 30e:	2489      	s32i.n	a8, a4, 8
+ 310:	005792        	s16i	a9, a7, 0
+ 313:	01d9      	s32i.n	a13, a1, 0
+ 315:	685c      	movi.n	a8, 86
+ 317:	ccaa      	add.n	a12, a12, a10
+ 319:	029b87        	bne	a11, a8, 31f <interpreter_run_turn+0x31f>
+			319: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x31f
+ 31c:	002286        	j	3aa <interpreter_run_turn+0x3aa>
+			31c: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3aa
+ 31f:	0d38b7        	bltu	a8, a11, 330 <interpreter_run_turn+0x330>
+			31f: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x330
+ 322:	585c      	movi.n	a8, 85
+ 324:	6d1b87        	beq	a11, a8, 395 <interpreter_run_turn+0x395>
+			324: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x395
+ 327:	f84c      	movi.n	a8, 79
+ 329:	0c38b7        	bltu	a8, a11, 339 <interpreter_run_turn+0x339>
+			329: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x339
+ 32c:	000d06        	j	364 <interpreter_run_turn+0x364>
+			32c: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x364
+ 32f:	00          	.byte	00
+ 330:	60a082        	movi	a8, 96
+ 333:	111b87        	beq	a11, a8, 348 <interpreter_run_turn+0x348>
+			333: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x348
+ 336:	000a86        	j	364 <interpreter_run_turn+0x364>
+			336: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x364
+ 339:	51a8      	l32i.n	a10, a1, 20
+ 33b:	20d110        	or	a13, a1, a1
+ 33e:	000081        	l32r	a8, fffc0340 <interpreter_run_turn+0xfffc0340>
+			33e: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x44
+			33e: R_XTENSA_ASM_EXPAND	run_control
+ 341:	0008e0        	callx8	a8
+ 344:	000906        	j	36c <interpreter_run_turn+0x36c>
+			344: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x36c
+ 347:	00          	.byte	00
+ 348:	010c82        	l8ui	a8, a12, 1
+ 34b:	000cb2        	l8ui	a11, a12, 0
+ 34e:	118880        	slli	a8, a8, 8
+ 351:	0521a2        	l32i	a10, a1, 20
+ 354:	20c110        	or	a12, a1, a1
+ 357:	20b8b0        	or	a11, a8, a11
+ 35a:	000081        	l32r	a8, fffc035c <interpreter_run_turn+0xfffc035c>
+			35a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x48
+			35a: R_XTENSA_ASM_EXPAND	run_service
+ 35d:	0008e0        	callx8	a8
+ 360:	000206        	j	36c <interpreter_run_turn+0x36c>
+			360: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x36c
+ 363:	00          	.byte	00
+ 364:	51a8      	l32i.n	a10, a1, 20
+ 366:	000081        	l32r	a8, fffc0368 <interpreter_run_turn+0xfffc0368>
+			366: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x4c
+			366: R_XTENSA_ASM_EXPAND	run_local
+ 369:	0008e0        	callx8	a8
+ 36c:	4a9c      	beqz.n	a10, 384 <interpreter_run_turn+0x384>
+			36c: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x384
+ 36e:	8178      	l32i.n	a7, a1, 32
+ 370:	51b8      	l32i.n	a11, a1, 20
+ 372:	0acd      	mov.n	a12, a10
+ 374:	03dd      	mov.n	a13, a3
+ 376:	07ad      	mov.n	a10, a7
+ 378:	036d      	mov.n	a6, a3
+ 37a:	000081        	l32r	a8, fffc037c <interpreter_run_turn+0xfffc037c>
+			37a: R_XTENSA_SLOT0_OP	.literal.interpreter_run_turn+0x50
+			37a: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+ 37d:	0008e0        	callx8	a8
+ 380:	001406        	j	3d4 <interpreter_run_turn+0x3d4>
+			380: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d4
+ 383:	00          	.byte	00
+ 384:	0198      	l32i.n	a9, a1, 0
+ 386:	ffa082        	movi	a8, 255
+ 389:	381987        	beq	a9, a8, 3c5 <interpreter_run_turn+0x3c5>
+			389: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3c5
+ 38c:	9188      	l32i.n	a8, a1, 36
+ 38e:	8178      	l32i.n	a7, a1, 32
+ 390:	a9cc      	bnez.n	a9, 39e <interpreter_run_turn+0x39e>
+			390: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x39e
+ 392:	0000c6        	j	399 <interpreter_run_turn+0x399>
+			392: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x399
+ 395:	9188      	l32i.n	a8, a1, 36
+ 397:	8178      	l32i.n	a7, a1, 32
+ 399:	090c      	movi.n	a9, 0
+ 39b:	000446        	j	3b0 <interpreter_run_turn+0x3b0>
+			39b: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3b0
+ 39e:	b90b      	addi.n	a11, a9, -1
+ 3a0:	5a0c      	movi.n	a10, 5
+ 3a2:	280c      	movi.n	a8, 2
+ 3a4:	938ab0        	movnez	a8, a10, a11
+ 3a7:	000146        	j	3b0 <interpreter_run_turn+0x3b0>
+			3a7: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3b0
+ 3aa:	8178      	l32i.n	a7, a1, 32
+ 3ac:	290c      	movi.n	a9, 2
+ 3ae:	580c      	movi.n	a8, 5
+ 3b0:	a1a8      	l32i.n	a10, a1, 40
+ 3b2:	61b8      	l32i.n	a11, a1, 24
+ 3b4:	aa7a      	add.n	a10, a10, a7
+ 3b6:	a0aa70        	addx4	a10, a10, a7
+ 3b9:	b0aab0        	addx8	a10, a10, a11
+ 3bc:	044a82        	s8i	a8, a10, 4
+ 3bf:	0004c6        	j	3d6 <interpreter_run_turn+0x3d6>
+			3bf: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d6
+ 3c2:	00          	.byte	00
+ 3c3:	00          	.byte	00
+ 3c4:	00          	.byte	00
+ 3c5:	001792        	l16ui	a9, a7, 0
+ 3c8:	e7a382        	movi	a8, 0x3e7
+ 3cb:	023897        	bltu	a8, a9, 3d1 <interpreter_run_turn+0x3d1>
+			3cb: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x3d1
+ 3ce:	ffb786        	j	2b0 <interpreter_run_turn+0x2b0>
+			3ce: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2b0
+ 3d1:	ffb306        	j	2a1 <interpreter_run_turn+0x2a1>
+			3d1: R_XTENSA_SLOT0_OP	.text.interpreter_run_turn+0x2a1
+ 3d4:	390c      	movi.n	a9, 3
+ 3d6:	7188      	l32i.n	a8, a1, 28
+ 3d8:	0899      	s32i.n	a9, a8, 0
+ 3da:	090c      	movi.n	a9, 0
+ 3dc:	092d      	mov.n	a2, a9
+ 3de:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_resume:
+
+00000000 <interpreter_resume>:
+   0:	006136        	entry	a1, 48
+   3:	000081        	l32r	a8, fffc0004 <interpreter_resume+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x8
+   6:	747020        	extui	a7, a2, 0, 8
+   9:	000882        	l8ui	a8, a8, 0
+   c:	000021        	l32r	a2, fffc000c <interpreter_resume+0xfffc000c>
+			c: R_XTENSA_SLOT0_OP	.literal.interpreter_resume
+   f:	744040        	extui	a4, a4, 0, 8
+  12:	023787        	bltu	a7, a8, 18 <interpreter_resume+0x18>
+			12: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0x18
+  15:	003206        	j	e1 <interpreter_resume+0xe1>
+			15: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xe1
+  18:	000051        	l32r	a5, fffc0018 <interpreter_resume+0xfffc0018>
+			18: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0xc
+  1b:	b08770        	addx8	a8, a7, a7
+  1e:	a08870        	addx4	a8, a8, a7
+  21:	b08850        	addx8	a8, a8, a5
+  24:	040882        	l8ui	a8, a8, 4
+  27:	1167d0        	slli	a6, a7, 3
+  2a:	022826        	beqi	a8, 2, 30 <interpreter_resume+0x30>
+			2a: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0x30
+  2d:	002b46        	j	de <interpreter_resume+0xde>
+			2d: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xde
+  30:	480c      	movi.n	a8, 4
+  32:	629840        	saltu	a9, a8, a4
+  35:	02b847        	bgeu	a8, a4, 3b <interpreter_resume+0x3b>
+			35: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0x3b
+  38:	002886        	j	de <interpreter_resume+0xde>
+			38: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xde
+  3b:	180c      	movi.n	a8, 1
+  3d:	838940        	moveqz	a8, a9, a4
+  40:	688c      	beqz.n	a8, 4a <interpreter_resume+0x4a>
+			40: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0x4a
+  42:	180c      	movi.n	a8, 1
+  44:	938930        	movnez	a8, a9, a3
+  47:	096856        	bnez	a8, e1 <interpreter_resume+0xe1>
+			47: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xe1
+  4a:	267a      	add.n	a2, a6, a7
+  4c:	a02270        	addx4	a2, a2, a7
+  4f:	b02250        	addx8	a2, a2, a5
+  52:	0502a2        	l8ui	a10, a2, 5
+  55:	b08770        	addx8	a8, a7, a7
+  58:	a08870        	addx4	a8, a8, a7
+  5b:	aa4a      	add.n	a10, a10, a4
+  5d:	092c      	movi.n	a9, 32
+  5f:	1188d0        	slli	a8, a8, 3
+  62:	14b9a7        	bgeu	a9, a10, 7a <interpreter_resume+0x7a>
+			62: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0x7a
+  65:	22d8      	l32i.n	a13, a2, 8
+  67:	0000c1        	l32r	a12, fffc0068 <interpreter_resume+0xfffc0068>
+			67: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x4
+  6a:	b58a      	add.n	a11, a5, a8
+  6c:	07ad      	mov.n	a10, a7
+  6e:	000081        	l32r	a8, fffc0070 <interpreter_resume+0xfffc0070>
+			6e: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x10
+			6e: R_XTENSA_ASM_EXPAND	.text.trap$isra$0
+  71:	0008e0        	callx8	a8
+  74:	000021        	l32r	a2, fffc0074 <interpreter_resume+0xfffc0074>
+			74: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x4
+  77:	001986        	j	e1 <interpreter_resume+0xe1>
+			77: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xe1
+  7a:	f4ac      	beqz.n	a4, ad <interpreter_resume+0xad>
+			7a: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xad
+  7c:	fca0a2        	movi	a10, 252
+  7f:	a8aa      	add.n	a10, a8, a10
+  81:	11c4e0        	slli	a12, a4, 2
+  84:	03bd      	mov.n	a11, a3
+  86:	a5aa      	add.n	a10, a5, a10
+  88:	1189      	s32i.n	a8, a1, 4
+  8a:	01c9      	s32i.n	a12, a1, 0
+  8c:	000081        	l32r	a8, fffc008c <interpreter_resume+0xfffc008c>
+			8c: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x14
+			8c: R_XTENSA_ASM_EXPAND	memcpy
+  8f:	0008e0        	callx8	a8
+  92:	1188      	l32i.n	a8, a1, 4
+  94:	0502a2        	l8ui	a10, a2, 5
+  97:	88cb      	addi.n	a8, a8, 12
+  99:	a0aa80        	addx4	a10, a10, a8
+  9c:	01c8      	l32i.n	a12, a1, 0
+  9e:	03bd      	mov.n	a11, a3
+  a0:	a5aa      	add.n	a10, a5, a10
+  a2:	000081        	l32r	a8, fffc00a4 <interpreter_resume+0xfffc00a4>
+			a2: R_XTENSA_SLOT0_OP	.literal.interpreter_resume+0x18
+			a2: R_XTENSA_ASM_EXPAND	memcpy
+  a5:	0008e0        	callx8	a8
+  a8:	0502a2        	l8ui	a10, a2, 5
+  ab:	aa4a      	add.n	a10, a10, a4
+  ad:	867a      	add.n	a8, a6, a7
+  af:	a08870        	addx4	a8, a8, a7
+  b2:	b08850        	addx8	a8, a8, a5
+  b5:	090c      	movi.n	a9, 0
+  b7:	faa0b2        	movi	a11, 250
+  ba:	0548a2        	s8i	a10, a8, 5
+  bd:	0a0c      	movi.n	a10, 0
+  bf:	989a      	add.n	a9, a8, a9
+  c1:	0c0c      	movi.n	a12, 0
+  c3:	b8ba      	add.n	a11, a8, a11
+  c5:	0748a2        	s8i	a10, a8, 7
+  c8:	0a0c      	movi.n	a10, 0
+  ca:	f94842        	s8i	a4, a8, 249
+  cd:	3c69a2        	s32i	a10, a9, 240
+  d0:	3d69a2        	s32i	a10, a9, 244
+  d3:	005bc2        	s16i	a12, a11, 0
+  d6:	0448c2        	s8i	a12, a8, 4
+  d9:	0a2d      	mov.n	a2, a10
+  db:	000086        	j	e1 <interpreter_resume+0xe1>
+			db: R_XTENSA_SLOT0_OP	.text.interpreter_resume+0xe1
+  de:	000021        	l32r	a2, fffc00e0 <interpreter_resume+0xfffc00e0>
+			de: R_XTENSA_SLOT0_OP	.literal.interpreter_resume
+  e1:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_autostart:
+
+00000000 <interpreter_autostart>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <interpreter_autostart+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.interpreter_autostart+0x4
+   6:	742020        	extui	a2, a2, 0, 8
+   9:	000882        	l8ui	a8, a8, 0
+   c:	628280        	saltu	a8, a2, a8
+   f:	880b      	addi.n	a8, a8, -1
+  11:	608080        	neg	a8, a8
+  14:	748080        	extui	a8, a8, 0, 8
+  17:	58fc      	bnez.n	a8, 50 <interpreter_autostart+0x50>
+			17: R_XTENSA_SLOT0_OP	.text.interpreter_autostart+0x50
+  19:	190c      	movi.n	a9, 1
+  1b:	838930        	moveqz	a8, a9, a3
+  1e:	e8ec      	bnez.n	a8, 50 <interpreter_autostart+0x50>
+			1e: R_XTENSA_SLOT0_OP	.text.interpreter_autostart+0x50
+  20:	0000a1        	l32r	a10, fffc0020 <interpreter_autostart+0xfffc0020>
+			20: R_XTENSA_SLOT0_OP	.literal.interpreter_autostart+0x8
+  23:	b08220        	addx8	a8, a2, a2
+  26:	a08820        	addx4	a8, a8, a2
+  29:	b088a0        	addx8	a8, a8, a10
+  2c:	0118b2        	l16ui	a11, a8, 2
+  2f:	0000a1        	l32r	a10, fffc0030 <interpreter_autostart+0xfffc0030>
+			2f: R_XTENSA_SLOT0_OP	.literal.interpreter_autostart+0xc
+  32:	129ba7        	bne	a11, a10, 48 <interpreter_autostart+0x48>
+			32: R_XTENSA_SLOT0_OP	.text.interpreter_autostart+0x48
+  35:	001892        	l16ui	a9, a8, 0
+  38:	000081        	l32r	a8, fffc0038 <interpreter_autostart+0xfffc0038>
+			38: R_XTENSA_SLOT0_OP	.literal.interpreter_autostart+0x10
+  3b:	1199c0        	slli	a9, a9, 4
+  3e:	2888      	l32i.n	a8, a8, 8
+  40:	889a      	add.n	a8, a8, a9
+  42:	010892        	l8ui	a9, a8, 1
+  45:	049090        	extui	a9, a9, 0, 1
+  48:	004392        	s8i	a9, a3, 0
+  4b:	020c      	movi.n	a2, 0
+  4d:	000086        	j	53 <interpreter_autostart+0x53>
+			4d: R_XTENSA_SLOT0_OP	.text.interpreter_autostart+0x53
+  50:	000021        	l32r	a2, fffc0050 <interpreter_autostart+0xfffc0050>
+			50: R_XTENSA_SLOT0_OP	.literal.interpreter_autostart
+  53:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_begin_operation:
+
+00000000 <interpreter_begin_operation>:
+   0:	004136        	entry	a1, 32
+   3:	40f390        	nsau	a9, a3
+   6:	748020        	extui	a8, a2, 0, 8
+   9:	1d0c      	movi.n	a13, 1
+   b:	000021        	l32r	a2, fffc000c <interpreter_begin_operation+0xfffc000c>
+			b: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x8
+   e:	419590        	srli	a9, a9, 5
+  11:	0bf316        	beqz	a3, d4 <interpreter_begin_operation+0xd4>
+			11: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  14:	839d40        	moveqz	a9, a13, a4
+  17:	0b9956        	bnez	a9, d4 <interpreter_begin_operation+0xd4>
+			17: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  1a:	000091        	l32r	a9, fffc001c <interpreter_begin_operation+0xfffc001c>
+			1a: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x10
+  1d:	000992        	l8ui	a9, a9, 0
+  20:	023897        	bltu	a8, a9, 26 <interpreter_begin_operation+0x26>
+			20: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0x26
+  23:	002b46        	j	d4 <interpreter_begin_operation+0xd4>
+			23: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  26:	0000a1        	l32r	a10, fffc0028 <interpreter_begin_operation+0xfffc0028>
+			26: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x14
+  29:	b09880        	addx8	a9, a8, a8
+  2c:	a09980        	addx4	a9, a9, a8
+  2f:	b099a0        	addx8	a9, a9, a10
+  32:	0409b2        	l8ui	a11, a9, 4
+  35:	000021        	l32r	a2, fffc0038 <interpreter_begin_operation+0xfffc0038>
+			35: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x4
+  38:	11a8d0        	slli	a10, a8, 3
+  3b:	022bb6        	bltui	a11, 2, 41 <interpreter_begin_operation+0x41>
+			3b: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0x41
+  3e:	002486        	j	d4 <interpreter_begin_operation+0xd4>
+			3e: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  41:	7d1922        	l16ui	a2, a9, 250
+  44:	089256        	bnez	a2, d1 <interpreter_begin_operation+0xd1>
+			44: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd1
+  47:	0000f1        	l32r	a15, fffc0048 <interpreter_begin_operation+0xfffc0048>
+			47: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation
+  4a:	000091        	l32r	a9, fffc004c <interpreter_begin_operation+0xfffc004c>
+			4a: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x18
+  4d:	0f5d      	mov.n	a5, a15
+  4f:	0019b2        	l16ui	a11, a9, 0
+  52:	000046        	j	57 <interpreter_begin_operation+0x57>
+			52: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0x57
+  55:	09bd      	mov.n	a11, a9
+  57:	000091        	l32r	a9, fffc0058 <interpreter_begin_operation+0xfffc0058>
+			57: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x1c
+  5a:	f4e3b0        	extui	a14, a11, 3, 16
+  5d:	e9ea      	add.n	a14, a9, a14
+  5f:	24c0b0        	extui	a12, a11, 0, 3
+  62:	9b1b      	addi.n	a9, a11, 1
+  64:	000e72        	l8ui	a7, a14, 0
+  67:	c06b50        	sub	a6, a11, a5
+  6a:	f49090        	extui	a9, a9, 0, 16
+  6d:	401c00        	ssl	a12
+  70:	a1cd00        	sll	a12, a13
+  73:	839d60        	moveqz	a9, a13, a6
+  76:	ff0b      	addi.n	a15, a15, -1
+  78:	7460c0        	extui	a6, a12, 0, 8
+  7b:	0e0c77        	bnone	a12, a7, 8d <interpreter_begin_operation+0x8d>
+			7b: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0x8d
+  7e:	fd3f56        	bnez	a15, 55 <interpreter_begin_operation+0x55>
+			7e: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0x55
+  81:	000081        	l32r	a8, fffc0084 <interpreter_begin_operation+0xfffc0084>
+			81: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x18
+  84:	000021        	l32r	a2, fffc0084 <interpreter_begin_operation+0xfffc0084>
+			84: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0xc
+  87:	005892        	s16i	a9, a8, 0
+  8a:	001186        	j	d4 <interpreter_begin_operation+0xd4>
+			8a: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  8d:	5a8a      	add.n	a5, a10, a8
+  8f:	a05580        	addx4	a5, a5, a8
+  92:	000081        	l32r	a8, fffc0094 <interpreter_begin_operation+0xfffc0094>
+			92: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x14
+  95:	207760        	or	a7, a7, a6
+  98:	b05580        	addx8	a5, a5, a8
+  9b:	004e72        	s8i	a7, a14, 0
+  9e:	7d55b2        	s16i	a11, a5, 250
+  a1:	0054b2        	s16i	a11, a4, 0
+  a4:	380c      	movi.n	a8, 3
+  a6:	074582        	s8i	a8, a5, 7
+  a9:	000081        	l32r	a8, fffc00ac <interpreter_begin_operation+0xfffc00ac>
+			a9: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x18
+  ac:	005892        	s16i	a9, a8, 0
+  af:	000081        	l32r	a8, fffc00b0 <interpreter_begin_operation+0xfffc00b0>
+			af: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x20
+			af: R_XTENSA_ASM_EXPAND	hal_time_us
+  b2:	0008e0        	callx8	a8
+  b5:	a3aa      	add.n	a10, a3, a10
+  b7:	623a30        	saltu	a3, a10, a3
+  ba:	f0a082        	movi	a8, 240
+  bd:	858a      	add.n	a8, a5, a8
+  bf:	290c      	movi.n	a9, 2
+  c1:	bb3a      	add.n	a11, a11, a3
+  c3:	08a9      	s32i.n	a10, a8, 0
+  c5:	18b9      	s32i.n	a11, a8, 4
+  c7:	f94592        	s8i	a9, a5, 249
+  ca:	044592        	s8i	a9, a5, 4
+  cd:	0000c6        	j	d4 <interpreter_begin_operation+0xd4>
+			cd: R_XTENSA_SLOT0_OP	.text.interpreter_begin_operation+0xd4
+  d0:	00          	.byte	00
+  d1:	000021        	l32r	a2, fffc00d4 <interpreter_begin_operation+0xfffc00d4>
+			d1: R_XTENSA_SLOT0_OP	.literal.interpreter_begin_operation+0x4
+  d4:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_release_operation:
+
+00000000 <interpreter_release_operation>:
+   0:	004136        	entry	a1, 32
+   3:	238280        	sext	a8, a2, 15
+   6:	f42020        	extui	a2, a2, 0, 16
+   9:	2018a6        	blti	a8, 1, 2d <interpreter_release_operation+0x2d>
+			9: R_XTENSA_SLOT0_OP	.text.interpreter_release_operation+0x2d
+   c:	000091        	l32r	a9, fffc000c <interpreter_release_operation+0xfffc000c>
+			c: R_XTENSA_SLOT0_OP	.literal.interpreter_release_operation+0x4
+   f:	418320        	srli	a8, a2, 3
+  12:	998a      	add.n	a9, a9, a8
+  14:	0009a2        	l8ui	a10, a9, 0
+  17:	242020        	extui	a2, a2, 0, 3
+  1a:	e87c      	movi.n	a8, -2
+  1c:	401200        	ssl	a2
+  1f:	818880        	src	a8, a8, a8
+  22:	1088a0        	and	a8, a8, a10
+  25:	004982        	s8i	a8, a9, 0
+  28:	020c      	movi.n	a2, 0
+  2a:	000086        	j	30 <interpreter_release_operation+0x30>
+			2a: R_XTENSA_SLOT0_OP	.text.interpreter_release_operation+0x30
+  2d:	000021        	l32r	a2, fffc0030 <interpreter_release_operation+0xfffc0030>
+			2d: R_XTENSA_SLOT0_OP	.literal.interpreter_release_operation
+  30:	f01d      	retw.n
+
+Disassembly of section .text.interpreter_unload:
+
+00000000 <interpreter_unload>:
+   0:	004136        	entry	a1, 32
+   3:	000081        	l32r	a8, fffc0004 <interpreter_unload+0xfffc0004>
+			3: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x18
+			3: R_XTENSA_ASM_EXPAND	interpreter_debug_new_program
+   6:	0008e0        	callx8	a8
+   9:	00a0b2        	movi	a11, 0
+   c:	0bad      	mov.n	a10, a11
+   e:	000081        	l32r	a8, fffc0010 <interpreter_unload+0xfffc0010>
+			e: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x1c
+			e: R_XTENSA_ASM_EXPAND	io_access_load
+  11:	0008e0        	callx8	a8
+  14:	0000a1        	l32r	a10, fffc0014 <interpreter_unload+0xfffc0014>
+			14: R_XTENSA_SLOT0_OP	.literal.interpreter_unload
+  17:	cc3c      	movi.n	a12, 60
+  19:	0b0c      	movi.n	a11, 0
+  1b:	000081        	l32r	a8, fffc001c <interpreter_unload+0xfffc001c>
+			1b: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x20
+			1b: R_XTENSA_ASM_EXPAND	memset
+  1e:	0008e0        	callx8	a8
+  21:	0000c1        	l32r	a12, fffc0024 <interpreter_unload+0xfffc0024>
+			21: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x4
+  24:	0000a1        	l32r	a10, fffc0024 <interpreter_unload+0xfffc0024>
+			24: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x8
+  27:	00a0b2        	movi	a11, 0
+  2a:	000081        	l32r	a8, fffc002c <interpreter_unload+0xfffc002c>
+			2a: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x24
+			2a: R_XTENSA_ASM_EXPAND	memset
+  2d:	0008e0        	callx8	a8
+  30:	0000a1        	l32r	a10, fffc0030 <interpreter_unload+0xfffc0030>
+			30: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0xc
+  33:	0c2c      	movi.n	a12, 32
+  35:	ffa0b2        	movi	a11, 255
+  38:	000081        	l32r	a8, fffc0038 <interpreter_unload+0xfffc0038>
+			38: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x28
+			38: R_XTENSA_ASM_EXPAND	memset
+  3b:	0008e0        	callx8	a8
+  3e:	0000a1        	l32r	a10, fffc0040 <interpreter_unload+0xfffc0040>
+			3e: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x10
+  41:	00a4c2        	movi	a12, 0x400
+  44:	0b0c      	movi.n	a11, 0
+  46:	000081        	l32r	a8, fffc0048 <interpreter_unload+0xfffc0048>
+			46: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x2c
+			46: R_XTENSA_ASM_EXPAND	memset
+  49:	0008e0        	callx8	a8
+  4c:	000081        	l32r	a8, fffc004c <interpreter_unload+0xfffc004c>
+			4c: R_XTENSA_SLOT0_OP	.literal.interpreter_unload+0x14
+  4f:	090c      	movi.n	a9, 0
+  51:	004892        	s8i	a9, a8, 0
+  54:	020c      	movi.n	a2, 0
+  56:	f01d      	retw.n

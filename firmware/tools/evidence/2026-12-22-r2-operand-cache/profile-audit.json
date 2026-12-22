@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "scope": "Same e10 flags plus only operand cache; 256B internal DRAM symbol; actual compiler object decoded with cache relocations and byte loads; final ELF Flash decoder emits raw words, no correctness inference from those words",
+  "added_flags": [
+    "-DSBB_EXPERIMENT_R2_OPERAND_CACHE=1"
+  ],
+  "removed_flags": [],
+  "operand_symbol": "3fcbe21c 00000100 b operand_lengths",
+  "config_identical": true
+}

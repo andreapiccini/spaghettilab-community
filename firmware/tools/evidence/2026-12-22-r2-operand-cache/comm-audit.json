@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Operand cache vs e10; only private 256B DRAM operand lengths, scheduler policy unchanged; physical qualification pending",
+  "sdk_config_unchanged": true,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": false,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1428688,
+    "sha256": "ef5ea4702b06c399eba0249d7656ffd66d6f6f19168379670331f1d02af5ef52",
+    "flow_version": "1.0.0"
+  },
+  "compiled_diagnostic_flags": []
+}

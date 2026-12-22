@@ -1,0 +1,14 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Backbone firmware version: 1.0.0
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/off
+[0/4] Re-checking globbed directories...
+[1/8] Building C object test/CMakeFiles/test_scheduler.dir/scheduler/test_scheduler.c.o
+[2/8] Building C object app/interpreter/CMakeFiles/interpreter.dir/interpreter.c.o
+[3/8] Linking C static library app/interpreter/libinterpreter.a
+[4/8] Linking C executable test/test_interpreter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[5/8] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

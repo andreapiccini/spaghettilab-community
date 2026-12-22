@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Instruction-poll-only vs e10; scheduler policy unchanged, same no-observer/indexOFF/IRAMOFF policy; physical qualification pending",
+  "sdk_config_unchanged": true,
+  "other_diagnostic_flags_off": true,
+  "deadline_trace_on": false,
+  "deadline_experiment_on": true,
+  "image": {
+    "bytes": 1428672,
+    "sha256": "f2197d6df5789f8f2df00bb2c93a320744b1abb58bfb72e5f147e72a83ded53a",
+    "flow_version": "1.0.0"
+  },
+  "compiled_diagnostic_flags": []
+}

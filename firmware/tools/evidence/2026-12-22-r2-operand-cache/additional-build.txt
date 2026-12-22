@@ -1,0 +1,13 @@
+[0/2] Re-checking globbed directories...
+[1/9] Building C object test/CMakeFiles/test_watchpoints.dir/watchpoints/test_watchpoints.c.o
+[2/9] Building C object test/CMakeFiles/test_debug_control.dir/debug_control/test_debug_control.c.o
+[3/9] Linking C executable test/test_watchpoints
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[4/9] Linking C executable test/test_debug_control
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/debug_control/libdebug_control.a', 'app/interpreter/libinterpreter.a', 'middleware/message_codec/libmessage_codec.a', 'platform/sim/libplatform_sim.a'
+[5/9] Building C object test/CMakeFiles/test_program_manager.dir/program_manager/test_program_manager.c.o
+[6/9] Building C object test/CMakeFiles/test_debug_cost.dir/debug_cost/test_debug_cost.c.o
+[7/9] Linking C executable test/test_program_manager
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'app/program_manager/libprogram_manager.a', 'platform/sim/libplatform_sim.a'
+[8/9] Linking C executable test/test_debug_cost
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

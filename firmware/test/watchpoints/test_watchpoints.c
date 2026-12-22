@@ -49,7 +49,13 @@ static void pump(void)
 static void drive(unsigned us)
 {
     for(unsigned elapsed=0;elapsed<us;elapsed+=100) {
-        sim_advance_us(100);sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);sim_step(CONTEXT_SYSTEM);sim_step(CONTEXT_CAN);pump();
+        sim_advance_us(100);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+        /* Drive the actual registered worker: otherwise its watchdog correctly
+         * stops this synthetic board during the three-second disconnect test. */
+        sim_step(CONTEXT_SERVICE);
+#endif
+        sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);sim_step(CONTEXT_SYSTEM);sim_step(CONTEXT_CAN);pump();
     }
 }
 static void send_only(void)

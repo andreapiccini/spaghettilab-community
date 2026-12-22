@@ -1,0 +1,174 @@
+{
+  "candidate-swap-stack.txt": {
+    "original_name": "candidate-swap-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "image.txt": {
+    "original_name": "image.log",
+    "original_sha256": "cbcdca47f3f313efe28bd1747fb4dad555a46f876c52e0356b2587e917d3b0ff",
+    "normalized_sha256": "cbcdca47f3f313efe28bd1747fb4dad555a46f876c52e0356b2587e917d3b0ff",
+    "removed_suffixes": []
+  },
+  "native-configure.txt": {
+    "original_name": "native-configure.log",
+    "original_sha256": "bd90a79e0bd29d46c0fd12726e0ad9051e3c97c4210eda1f375e96c641df4c4a",
+    "normalized_sha256": "bd90a79e0bd29d46c0fd12726e0ad9051e3c97c4210eda1f375e96c641df4c4a",
+    "removed_suffixes": []
+  },
+  "configure.txt": {
+    "original_name": "configure.log",
+    "original_sha256": "0631584513612b38e0d7aa8c1c03a4d550c59ca8c69802b58c5be7f5874d44c6",
+    "normalized_sha256": "637ba84f8579a909c0e57e48638efcda7a8105f65b91fdc1b3d0dbc695f92621",
+    "removed_suffixes": [
+      {
+        "line": 49,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "default-build.txt": {
+    "original_name": "default-build.log",
+    "original_sha256": "c12ae54c05ef4064befdfd497acd09ee468a442dbcffb8da86f0cd5f527e278c",
+    "normalized_sha256": "c12ae54c05ef4064befdfd497acd09ee468a442dbcffb8da86f0cd5f527e278c",
+    "removed_suffixes": []
+  },
+  "candidate-scheduler-stack.txt": {
+    "original_name": "candidate-scheduler-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "default-ctest.txt": {
+    "original_name": "default-ctest.log",
+    "original_sha256": "2d119908a32640a28d930d02917e67f0b4fb5d5f8e16981a85dbd67826e4cc05",
+    "normalized_sha256": "2d119908a32640a28d930d02917e67f0b4fb5d5f8e16981a85dbd67826e4cc05",
+    "removed_suffixes": []
+  },
+  "check_sampler_iram.py.txt": {
+    "original_name": "check_sampler_iram.py.log",
+    "original_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "normalized_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "removed_suffixes": []
+  },
+  "candidate-row_manager-stack.txt": {
+    "original_name": "candidate-row_manager-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "build-final.txt": {
+    "original_name": "build-final.log",
+    "original_sha256": "e8f9176aabdd7772e68329e70a4d540fb59932fb31dbaac87243e8cb2a108b96",
+    "normalized_sha256": "e8f9176aabdd7772e68329e70a4d540fb59932fb31dbaac87243e8cb2a108b96",
+    "removed_suffixes": []
+  },
+  "host-configure.txt": {
+    "original_name": "host-configure.log",
+    "original_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "normalized_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "removed_suffixes": []
+  },
+  "control-scheduler-compile.txt": {
+    "original_name": "control-scheduler-compile.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-runtime_services-stack.txt": {
+    "original_name": "candidate-runtime_services-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "check_alert_iram.py.txt": {
+    "original_name": "check_alert_iram.py.log",
+    "original_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "normalized_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "removed_suffixes": []
+  },
+  "candidate-contexts-stack.txt": {
+    "original_name": "candidate-contexts-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-hal_platform_services_esp32s3-stack.txt": {
+    "original_name": "candidate-hal_platform_services_esp32s3-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-hal_deadline_esp32s3-stack.txt": {
+    "original_name": "candidate-hal_deadline_esp32s3-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "compiler-audit.txt": {
+    "original_name": "compiler-audit.log",
+    "original_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "normalized_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "removed_suffixes": []
+  },
+  "native-ctest.txt": {
+    "original_name": "native-ctest.log",
+    "original_sha256": "a378e3c520f40dcd42c92c67f6b5557c7bcd298cfe156b4e1b3e08f47ffd09ef",
+    "normalized_sha256": "a378e3c520f40dcd42c92c67f6b5557c7bcd298cfe156b4e1b3e08f47ffd09ef",
+    "removed_suffixes": []
+  },
+  "candidate-health_supervisor-stack.txt": {
+    "original_name": "candidate-health_supervisor-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-interpreter-stack.txt": {
+    "original_name": "candidate-interpreter-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "host-ctest.txt": {
+    "original_name": "host-ctest.log",
+    "original_sha256": "c6cd6ece3e0c3fb4ce38621d33a32d53b6dba6eb226df295cce62e13ab8ace9e",
+    "normalized_sha256": "c6cd6ece3e0c3fb4ce38621d33a32d53b6dba6eb226df295cce62e13ab8ace9e",
+    "removed_suffixes": []
+  },
+  "candidate-svc_time-stack.txt": {
+    "original_name": "candidate-svc_time-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-mode_manager-stack.txt": {
+    "original_name": "candidate-mode_manager-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "host-build.txt": {
+    "original_name": "host-build.log",
+    "original_sha256": "0adfb268b46c5acb94b2c8a6764d377d188dc63aae2520698e11d8532b7b7d66",
+    "normalized_sha256": "0adfb268b46c5acb94b2c8a6764d377d188dc63aae2520698e11d8532b7b7d66",
+    "removed_suffixes": []
+  },
+  "baseline-configure.txt": {
+    "original_name": "baseline-configure.log",
+    "original_sha256": "b61419577f3fbcf41462a5b03df74da82e9536af5c565efd0b5d1b0a03e7f97d",
+    "normalized_sha256": "b3489a776d0248cbca75557c04d5a7da926094343205208759ae005f0ad54152",
+    "removed_suffixes": [
+      {
+        "line": 49,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "native-build.txt": {
+    "original_name": "native-build.log",
+    "original_sha256": "6ac1e5b2f7c8fab2f2b66f6243bcbc33a9c79b010753dc74a8e79657ae7c371d",
+    "normalized_sha256": "6ac1e5b2f7c8fab2f2b66f6243bcbc33a9c79b010753dc74a8e79657ae7c371d",
+    "removed_suffixes": []
+  }
+}

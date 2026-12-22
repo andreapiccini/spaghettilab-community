@@ -37,7 +37,11 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
         }
         VM_DEBUG_CHECK
         const uint8_t code = package.code[at];
+#if defined(SBB_EXPERIMENT_R2_OPERAND_CACHE) && SBB_EXPERIMENT_R2_OPERAND_CACHE
+        const uint8_t operand_bytes = operand_lengths[code];
+#else
         const uint8_t operand_bytes = opcode_table[code].operand_bytes;
+#endif
         if (operand_bytes == OPCODE_INVALID || at + 1u + operand_bytes > end) {
             *result = trap(pt, ctx, VM_INVALID_CODE, at);
             VM_DEBUG_ERROR

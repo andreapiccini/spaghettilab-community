@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "diagnosis": "Physical USB recovery blocked; not firmware confirmation",
+  "first_local_debug_attempt": "TCL socket binding denied by local environment; retried with authorized device/socket access",
+  "authorized_debug_attempt": "libusb_get_string_descriptor_ascii LIBUSB_ERROR_IO; no matching target serial opened",
+  "normal_reset_executed": false,
+  "memory_read_executed": false,
+  "serial_reopen": "Native target opened with authorized access, Hello timed out after5s drain; closed",
+  "unrelated_camera_touched": false,
+  "last_verified_reference": "e10acd / ELFe3564f boot341 before upload",
+  "candidate_boot_confirmed": false,
+  "board_image_now": "unknown: candidate ef5ea4 uploaded, End completed but Hello/SDK confirmation not observed; rollback possible",
+  "next": "physical unplug/replug then readonly UID/status/boot/archive/hash validation before any new test or deploy"
+}

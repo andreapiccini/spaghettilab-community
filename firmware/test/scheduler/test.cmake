@@ -16,3 +16,4 @@ sbb_test_program(scheduler test/programs/deadline_first_step.sbs)
 sbb_test_program(scheduler test/programs/deadline_reentry.sbs)
 
 sbb_test_program(scheduler test/programs/deadline_post_wake.sbs)
+sbb_test_program(scheduler test/programs/deadline_ordinary_irq.sbs)

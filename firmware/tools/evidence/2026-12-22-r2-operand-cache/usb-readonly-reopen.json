@@ -1,0 +1,6 @@
+{
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "requires_attention": true,
+  "port_closed": true
+}

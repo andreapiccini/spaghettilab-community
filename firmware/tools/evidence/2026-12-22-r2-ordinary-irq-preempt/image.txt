@@ -1,0 +1,47 @@
+esptool.py v4.14.0
+File size: 1428672 (bytes)
+
+ESP32S3 image header
+====================
+Image version: 1
+Entry point: 0x403758c8
+Segments: 6
+Flash size: 4MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32S3 extended image header
+=============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9 (ESP32-S3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v0.99
+
+Segments information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x2e7bc  0x3c110020  0x00000018  DROM
+      1  0x01834  0x3fca5200  0x0002e7dc  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      2  0x1078c0  0x42000020  0x00030018  IROM
+      3  0x041ec  0x3fca6a34  0x001378e0  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      4  0x21198  0x40374000  0x0013bad4  MEM_INTERNAL, IRAM
+      5  0x00020  0x50001000  0x0015cc74  RTC_DATA
+
+ESP32S3 image footer
+====================
+Checksum: 0x1b (valid)
+Validation hash: d715e4c5412625709f8b08367c59812ee9408a13ea7b04116fa6a5ca65fe09ea (valid)
+
+Application information
+=======================
+Project name: backbone
+App version: v1.0.0-366-gdd8edb1-dirty
+Compile time: Dec 22 2026 05:47:10
+ELF file SHA256: 2e75d372eca8b04fe8766f936d94c1bf7df0fcb0b44a6521510be32c0c7d7f8a
+ESP-IDF: v5.5.4
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0

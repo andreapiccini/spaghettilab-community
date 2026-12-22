@@ -1,0 +1,84 @@
+{
+  "completed": true,
+  "scope": "Same configured/built R2 profile, expected interrupt boundary updated for new explicit policy; full state/budget/resume assertions retained",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized",
+        "-DSBB_DIAG_CAN_PROFILE=OFF",
+        "-DSBB_DIAG_COMM_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_DEADLINE_TRACE=OFF",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_DIAG_R2_ROW_LOCK_TRACE=OFF",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=OFF",
+        "-DSBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=ON",
+        "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=OFF",
+        "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_REENTRY=ON",
+        "-DSBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=ON",
+        "-DSBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=ON",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=OFF"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized",
+        "-j4",
+        "--target",
+        "test_scheduler",
+        "test_interpreter",
+        "test_entry_health",
+        "test_runtime_services",
+        "test_platform_services_hal",
+        "test_deadline_clock_hal",
+        "test_internal_bus",
+        "test_row_manager",
+        "test_flow_channel",
+        "test_health_supervisor"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized",
+        "-R",
+        "^(scheduler|interpreter|entry_health|runtime_services|platform_services_hal|deadline_clock_hal|internal_bus|row_manager|flow_channel|health_supervisor)$",
+        "--output-on-failure",
+        "--no-tests=error",
+        "-j1"
+      ],
+      "exit": 0
+    }
+  ],
+  "prior_failure_preserved": "host-result.json; old16instruction assertion needed new1instruction policy conditional",
+  "proof": "host-policy-build.log and host-policy-ctest.log"
+}

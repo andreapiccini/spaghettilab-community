@@ -1,0 +1,331 @@
+[
+  {
+    "source": "additional-build.log",
+    "source_sha256": "b4bc01f574198480f7c8e3b72cba3f3eabdf5a22547062e1dd129dd8b22f6a00",
+    "published": "additional-build.txt",
+    "published_sha256": "b4bc01f574198480f7c8e3b72cba3f3eabdf5a22547062e1dd129dd8b22f6a00",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "additional-ctest.log",
+    "source_sha256": "1bc014f667367e8df2926c6e6f355f811ac421a34c1895ef67d0700ea189457b",
+    "published": "additional-ctest.txt",
+    "published_sha256": "109a0d951a79c009bdb7a698b6c78f0bd471758c7658cd62dbe5b3b219cec337",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-configure.log",
+    "source_sha256": "526623e5daf60a69d84955f5727dd452c8720d17f0ad3e7d7863f94bf09050ec",
+    "published": "baseline-configure.txt",
+    "published_sha256": "928fa89a3da4b850abeccc6d2e3a082ab318a2bc9b168c5d2c65f8e33da812af",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-contexts-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-contexts-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-hal_platform_services_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-hal_platform_services_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-health_supervisor-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-health_supervisor-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-interpreter-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-interpreter-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-mode_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-mode_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-row_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-row_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-scheduler-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-scheduler-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "baseline-swap-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "baseline-swap-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "build-final.log",
+    "source_sha256": "f5c86f8a64996a86118c6bd6ca2f39f9a155d7c6e2301d99955b451f5d55211f",
+    "published": "build-final.txt",
+    "published_sha256": "f5c86f8a64996a86118c6bd6ca2f39f9a155d7c6e2301d99955b451f5d55211f",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-contexts-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-contexts-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-hal_deadline_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_deadline_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-hal_platform_services_esp32s3-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-hal_platform_services_esp32s3-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-health_supervisor-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-health_supervisor-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-interpreter-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-interpreter-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-mode_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-mode_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-row_manager-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-row_manager-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-runtime_services-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-runtime_services-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-scheduler-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-scheduler-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-svc_time-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-svc_time-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "candidate-swap-stack.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published": "candidate-swap-stack.txt",
+    "published_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "check_alert_iram.py.log",
+    "source_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "published": "check_alert_iram.py.txt",
+    "published_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "check_sampler_iram.py.log",
+    "source_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "published": "check_sampler_iram.py.txt",
+    "published_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "compiler-audit.log",
+    "source_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "published": "compiler-audit.txt",
+    "published_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "configure.log",
+    "source_sha256": "5e609cb358352669d8f3be7196446264779d27138f2cd6bec51c95962d1fae92",
+    "published": "configure.txt",
+    "published_sha256": "f5bc8a130c2a3deacb3e014fe1beb26de208761e9029d7d6af4380221f9fdf7c",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "control-build.log",
+    "source_sha256": "556afb6caa88b3b68cdde9fe0b04dd486644f29fd6faa89e0167511a623d5dd9",
+    "published": "control-build.txt",
+    "published_sha256": "556afb6caa88b3b68cdde9fe0b04dd486644f29fd6faa89e0167511a623d5dd9",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "control-configure.log",
+    "source_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "published": "control-configure.txt",
+    "published_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "control-ctest.log",
+    "source_sha256": "462a679c065f220c8c980316861f35874c6d1be459f1b2c4b60f6297fec3a791",
+    "published": "control-ctest.txt",
+    "published_sha256": "14400e67c396b414762d2b3445d69b06bc4925bff1641c8c5ed3bb8d8461f46f",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "default-build.log",
+    "source_sha256": "26e93d9df1efe17bf01c7dae8f2e202d207448ce3e0b86a25d301fd29f77f7eb",
+    "published": "default-build.txt",
+    "published_sha256": "26e93d9df1efe17bf01c7dae8f2e202d207448ce3e0b86a25d301fd29f77f7eb",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "default-configure.log",
+    "source_sha256": "2bcd829de9c48b3ade665c512fa0e54dc7e1f488da0f49a8e0b9da8e8cde317d",
+    "published": "default-configure.txt",
+    "published_sha256": "2bcd829de9c48b3ade665c512fa0e54dc7e1f488da0f49a8e0b9da8e8cde317d",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "default-ctest.log",
+    "source_sha256": "615f5625c8a75a066f4474f5df62225de7bb864a9190747cc0b6d39c5a9247ad",
+    "published": "default-ctest.txt",
+    "published_sha256": "615f5625c8a75a066f4474f5df62225de7bb864a9190747cc0b6d39c5a9247ad",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "default-watch-build.log",
+    "source_sha256": "1753e5584bd7a30398670a9f8fb17362bfb7adf88dba62513478dd66254b6c72",
+    "published": "default-watch-build.txt",
+    "published_sha256": "1753e5584bd7a30398670a9f8fb17362bfb7adf88dba62513478dd66254b6c72",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "default-watch-ctest.log",
+    "source_sha256": "75c0d55913a1df7a0c40de432cd961799165a49484403923257aa906df4c50ea",
+    "published": "default-watch-ctest.txt",
+    "published_sha256": "75c0d55913a1df7a0c40de432cd961799165a49484403923257aa906df4c50ea",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "host-build.log",
+    "source_sha256": "0fdc7ada53d06ae51346910990233130086569b8566517e57a035abcf3347789",
+    "published": "host-build.txt",
+    "published_sha256": "0fdc7ada53d06ae51346910990233130086569b8566517e57a035abcf3347789",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "host-configure.log",
+    "source_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "published": "host-configure.txt",
+    "published_sha256": "8eec686f7b904d391c3b71d9a183d14ea2e5c896ca5c889c6c3fef66b7e36214",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "host-ctest.log",
+    "source_sha256": "2328811cceeb7a540f4aa5388f86ea87bc858dec076beea2696dc806d29c48ba",
+    "published": "host-ctest.txt",
+    "published_sha256": "2328811cceeb7a540f4aa5388f86ea87bc858dec076beea2696dc806d29c48ba",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "image.log",
+    "source_sha256": "76e22a1508df734f36f0c7851ebccb1106c7ffc504f809cbbea4c25027215715",
+    "published": "image.txt",
+    "published_sha256": "76e22a1508df734f36f0c7851ebccb1106c7ffc504f809cbbea4c25027215715",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "native-build.log",
+    "source_sha256": "465424c86ea7c056276e908b21b6fc43f5e3de2d8c031fe835c4cf5a36272261",
+    "published": "native-build.txt",
+    "published_sha256": "465424c86ea7c056276e908b21b6fc43f5e3de2d8c031fe835c4cf5a36272261",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "native-configure.log",
+    "source_sha256": "fb572e85c9bb75a80714ff3bf4e7005254aa67c00e74690e36e789c062fc436b",
+    "published": "native-configure.txt",
+    "published_sha256": "fb572e85c9bb75a80714ff3bf4e7005254aa67c00e74690e36e789c062fc436b",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "native-ctest.log",
+    "source_sha256": "47fecfd4e7f21b39a028919768635448a1e3b5009f96bf25891a3f2dde31e7f3",
+    "published": "native-ctest.txt",
+    "published_sha256": "47fecfd4e7f21b39a028919768635448a1e3b5009f96bf25891a3f2dde31e7f3",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "private-usb-recovery.log",
+    "source_sha256": "114360d03caf6c4b7dcbff95b8071119655c7ebac4d4446d3c38e975e2f43066",
+    "published": "private-usb-recovery.txt",
+    "published_sha256": "f1ed906a90a4d3d0412cb115f958e3dd5db2d78788da60de8c99a82fbd31e3b5",
+    "format": "text; trailing whitespace stripped, replacement decoder only if invalid text"
+  },
+  {
+    "source": "cache-restored-configure.log",
+    "source_sha256": "ac2ec2c953017ddec4aacbae7696b0c11563db8c44fe65642a874321a7353461",
+    "published": "cache-restored-configure.txt",
+    "format": "text; trailing whitespace and blank EOF lines stripped, no content rows removed",
+    "published_sha256": "6606e0b4d21f5864c4b4e3f28afdcb866e8705762de4d10ffd594d291d872829"
+  },
+  {
+    "source": "alarm-callback-disassembly.txt",
+    "source_sha256": "a2215b2c3a5f927e6f62360aaaff85b908fda8ed49bbb6fe2741bc3c005ca493",
+    "published": "alarm-callback-disassembly.txt",
+    "format": "text; trailing whitespace and blank EOF lines stripped, no content rows removed",
+    "published_sha256": "a2215b2c3a5f927e6f62360aaaff85b908fda8ed49bbb6fe2741bc3c005ca493"
+  },
+  {
+    "source": "operand-code-disassembly.txt",
+    "source_sha256": "7a644e480ad166f155f270d7efa6024ffa6fefd37d9590781125305a638e09e7",
+    "published": "operand-code-disassembly.txt",
+    "format": "text; trailing whitespace and blank EOF lines stripped, no content rows removed",
+    "published_sha256": "45674db73d592f420ba66c081aaf0cb2c62971ab7e2629489665a6d90c12c01b"
+  },
+  {
+    "source": "resource-summary.txt",
+    "source_sha256": "e3fd7602d5c4591486a4911e1ad757e3a7ad463fd0097514504a7ea68761e5d0",
+    "published": "resource-summary.txt",
+    "format": "text; trailing whitespace and blank EOF lines stripped, no content rows removed",
+    "published_sha256": "e3fd7602d5c4591486a4911e1ad757e3a7ad463fd0097514504a7ea68761e5d0"
+  }
+]

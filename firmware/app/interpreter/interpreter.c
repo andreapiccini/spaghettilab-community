@@ -42,6 +42,11 @@ static uint16_t next_operation;
 static uint8_t *big_zone;
 static uint32_t big_zone_size;
 
+#if defined(SBB_EXPERIMENT_R2_OPERAND_CACHE) && SBB_EXPERIMENT_R2_OPERAND_CACHE
+/* Runtime owns Load and execution; immutable until the next Load. */
+static uint8_t operand_lengths[256];
+#endif
+
 static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
 
 /* Backlog: FND-01, VM-01. */
@@ -173,6 +178,11 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
     }
     err=io_access_load(package.resources,package.n_resources);
     if(err!=ERR_OK)return err;
+#if defined(SBB_EXPERIMENT_R2_OPERAND_CACHE) && SBB_EXPERIMENT_R2_OPERAND_CACHE
+    for (unsigned op = 0; op < 256; ++op) {
+        operand_lengths[op] = opcode_table[op].operand_bytes;
+    }
+#endif
     memset(globals, 0, sizeof globals);
     memset(contexts, 0, sizeof contexts);
     memset(pt_subscriber, NO_SUBSCRIBER, sizeof pt_subscriber);
@@ -375,7 +385,9 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
  * YIELD/wait/trap/debug close the fragment normally. Only a safe budget/pending
  * suspension keeps the logical count, so no instruction or budget is repeated. */
 #define VM_TURN_PARAMETERS , uint16_t limit, uint8_t preempt, uint8_t *continuation
-#if defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS
+#if (defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) || \
+    (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
 #define VM_FRAGMENT_START uint32_t fragment_start=ctx->instr_count;
 #define VM_TURN_POLL if(preempt && ctx->instr_count!=fragment_start && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
 #else

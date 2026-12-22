@@ -1,0 +1,1 @@
+{"completed": false, "reason": "Audit expected interpreter_run_turn symbol but SDK garbage-collects unused public entrypoint; host tests cover it, audit actual retained fragment below, no firmware change"}

@@ -1,0 +1,25 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+      Start  48: deadline_clock_hal
+ 1/10 Test  #48: deadline_clock_hal ...............   Passed    0.43 sec
+      Start  56: entry_health
+ 2/10 Test  #56: entry_health .....................   Passed    0.46 sec
+      Start  71: flow_channel
+ 3/10 Test  #71: flow_channel .....................   Passed    0.37 sec
+      Start  75: health_supervisor
+ 4/10 Test  #75: health_supervisor ................   Passed    0.38 sec
+      Start  76: internal_bus
+ 5/10 Test  #76: internal_bus .....................   Passed    0.34 sec
+      Start  79: interpreter
+ 6/10 Test  #79: interpreter ......................   Passed    0.35 sec
+      Start  91: platform_services_hal
+ 7/10 Test  #91: platform_services_hal ............   Passed    0.34 sec
+      Start 133: row_manager
+ 8/10 Test #133: row_manager ......................   Passed    0.39 sec
+      Start 134: runtime_services
+ 9/10 Test #134: runtime_services .................   Passed    0.34 sec
+      Start 137: scheduler
+10/10 Test #137: scheduler ........................   Passed    0.37 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   3.78 sec

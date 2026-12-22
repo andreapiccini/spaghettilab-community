@@ -1,0 +1,8 @@
+{
+  "scope": "Correction of inherited descriptive label only, preserve original health.json",
+  "original_label": "exact cc2f ordinary OTA restore",
+  "actual_image_sha256": "e10acd7f1641dcf2282c7453581cb46148552060d146aec14f9f638315683604",
+  "boot": 339,
+  "proof": "candidate-install-1/result.json carries exact e10 image hash and SDK confirmation; health.json verifies boot delta+1, UID, idle/rows/archive/INFO after that install",
+  "criteria_or_results_changed": false
+}

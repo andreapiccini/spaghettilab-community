@@ -1,0 +1,185 @@
+{
+  "candidate-swap-stack.txt": {
+    "original_name": "candidate-swap-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "image.txt": {
+    "original_name": "image.log",
+    "original_sha256": "e5862624b9ffe78ded38314b80e6a8c047c0a45b8337abfb72c41f381949c8e0",
+    "normalized_sha256": "e5862624b9ffe78ded38314b80e6a8c047c0a45b8337abfb72c41f381949c8e0",
+    "removed_suffixes": []
+  },
+  "native-configure.txt": {
+    "original_name": "native-configure.log",
+    "original_sha256": "84e5bdd39cae58d9e1c2f3c299adb61ee9639798348658ece2ef14aa29c67a15",
+    "normalized_sha256": "84e5bdd39cae58d9e1c2f3c299adb61ee9639798348658ece2ef14aa29c67a15",
+    "removed_suffixes": []
+  },
+  "configure.txt": {
+    "original_name": "configure.log",
+    "original_sha256": "ec3c73fc4d57b2653abee930b3c7d57bf2c5b82f26b67834bf7eb33785dbb75a",
+    "normalized_sha256": "3bcf76a6b8ec40defd8df35f4ed967b681b694a6c17c5d8d6f9d41b6da30d592",
+    "removed_suffixes": [
+      {
+        "line": 49,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "default-build.txt": {
+    "original_name": "default-build.log",
+    "original_sha256": "36a961ea64211debfed0e3ff6d9a76f7891bdd4a268690de7f1bc888439a701b",
+    "normalized_sha256": "36a961ea64211debfed0e3ff6d9a76f7891bdd4a268690de7f1bc888439a701b",
+    "removed_suffixes": []
+  },
+  "candidate-scheduler-stack.txt": {
+    "original_name": "candidate-scheduler-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "default-ctest.txt": {
+    "original_name": "default-ctest.log",
+    "original_sha256": "425127d1b2c3b6b44648249b946c043dfa0ddef87291fa2f7c583ccaf681c57c",
+    "normalized_sha256": "425127d1b2c3b6b44648249b946c043dfa0ddef87291fa2f7c583ccaf681c57c",
+    "removed_suffixes": []
+  },
+  "check_sampler_iram.py.txt": {
+    "original_name": "check_sampler_iram.py.log",
+    "original_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "normalized_sha256": "72f7ae1b3ffbe0e378bf970afccf4a6e3947ace963a32d7720ab2525409049b9",
+    "removed_suffixes": []
+  },
+  "candidate-row_manager-stack.txt": {
+    "original_name": "candidate-row_manager-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "build-final.txt": {
+    "original_name": "build-final.log",
+    "original_sha256": "7994d8e6031fb5039fdf43aa4382979d5838c82a47596e34ad64c588f50ec821",
+    "normalized_sha256": "7994d8e6031fb5039fdf43aa4382979d5838c82a47596e34ad64c588f50ec821",
+    "removed_suffixes": []
+  },
+  "host-configure.txt": {
+    "original_name": "host-configure.log",
+    "original_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "normalized_sha256": "7d0da497bf1119a8ad893d5deced7dcd5cc14927d33e123899348906d87c5d77",
+    "removed_suffixes": []
+  },
+  "candidate-runtime_services-stack.txt": {
+    "original_name": "candidate-runtime_services-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "check_alert_iram.py.txt": {
+    "original_name": "check_alert_iram.py.log",
+    "original_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "normalized_sha256": "9ca17db97a329e4e83dcf0da0b04023c443029bb6e748f9992064fe01f521a13",
+    "removed_suffixes": []
+  },
+  "candidate-contexts-stack.txt": {
+    "original_name": "candidate-contexts-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-hal_platform_services_esp32s3-stack.txt": {
+    "original_name": "candidate-hal_platform_services_esp32s3-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "host-policy-ctest.txt": {
+    "original_name": "host-policy-ctest.log",
+    "original_sha256": "8a978955ab1703f29dbf9965f778422440c0053cb88d2fb4f88416eaf0efceac",
+    "normalized_sha256": "8a978955ab1703f29dbf9965f778422440c0053cb88d2fb4f88416eaf0efceac",
+    "removed_suffixes": []
+  },
+  "candidate-hal_deadline_esp32s3-stack.txt": {
+    "original_name": "candidate-hal_deadline_esp32s3-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "compiler-audit.txt": {
+    "original_name": "compiler-audit.log",
+    "original_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "normalized_sha256": "2126700e4a971e50d950886b51be38686195f84e57c70c0c54ddba6ffb61907d",
+    "removed_suffixes": []
+  },
+  "native-ctest.txt": {
+    "original_name": "native-ctest.log",
+    "original_sha256": "03a2e0f6f70df096a489bfaa7788ddd4d9095e6ddd616d6567fc7739c7aa53f4",
+    "normalized_sha256": "03a2e0f6f70df096a489bfaa7788ddd4d9095e6ddd616d6567fc7739c7aa53f4",
+    "removed_suffixes": []
+  },
+  "candidate-health_supervisor-stack.txt": {
+    "original_name": "candidate-health_supervisor-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-interpreter-stack.txt": {
+    "original_name": "candidate-interpreter-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "host-ctest.txt": {
+    "original_name": "host-ctest.log",
+    "original_sha256": "ab8caa4b800ae8cd54ee91574c1af3d9fafb58ff84a4701faa068de4087f6fc7",
+    "normalized_sha256": "f25758f956f6d6c13af29f4466a44c58593ce9c65b3479926ee2a21c65601b21",
+    "removed_suffixes": [
+      {
+        "line": 57,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "candidate-svc_time-stack.txt": {
+    "original_name": "candidate-svc_time-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "candidate-mode_manager-stack.txt": {
+    "original_name": "candidate-mode_manager-stack.log",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "removed_suffixes": []
+  },
+  "host-build.txt": {
+    "original_name": "host-build.log",
+    "original_sha256": "b273eb738ee2538bd73f2fca84a319a1a1049a657c9a8d75a8f4fbda3a859d6d",
+    "normalized_sha256": "b273eb738ee2538bd73f2fca84a319a1a1049a657c9a8d75a8f4fbda3a859d6d",
+    "removed_suffixes": []
+  },
+  "host-policy-build.txt": {
+    "original_name": "host-policy-build.log",
+    "original_sha256": "d292d04b41d92dd3e6511d9e81004c299f9fbe548493830515c8e0f59ca15b91",
+    "normalized_sha256": "d292d04b41d92dd3e6511d9e81004c299f9fbe548493830515c8e0f59ca15b91",
+    "removed_suffixes": []
+  },
+  "baseline-configure.txt": {
+    "original_name": "baseline-configure.log",
+    "original_sha256": "b61419577f3fbcf41462a5b03df74da82e9536af5c565efd0b5d1b0a03e7f97d",
+    "normalized_sha256": "b3489a776d0248cbca75557c04d5a7da926094343205208759ae005f0ad54152",
+    "removed_suffixes": [
+      {
+        "line": 49,
+        "suffix_hex": "20"
+      }
+    ]
+  },
+  "native-build.txt": {
+    "original_name": "native-build.log",
+    "original_sha256": "8b2de3f581937419e481610944c2e28a466ea91f7cd41ce076e3f079fb6757b1",
+    "normalized_sha256": "8b2de3f581937419e481610944c2e28a466ea91f7cd41ce076e3f079fb6757b1",
+    "removed_suffixes": []
+  }
+}

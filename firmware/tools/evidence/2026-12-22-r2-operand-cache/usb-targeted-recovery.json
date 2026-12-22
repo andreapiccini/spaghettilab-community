@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "scope": "Targeted nativeUSB debug identity; reset only if public image identity matches candidate or qualified e10; no flash/memory write/function call",
+  "commands": [],
+  "error": "RuntimeError('Target debug unavailable')",
+  "cores_resumed": true
+}

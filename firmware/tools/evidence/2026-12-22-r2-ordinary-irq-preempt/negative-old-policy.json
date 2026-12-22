@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "New functional fixture against exact former Scheduler and Interpreter sources dd8edb1, all other modules/flags same; no timing evidence, never firmware",
+  "expected_failures_observed": [
+    "test_ordinary_irq_stops_after_syscall_before_another_publication:FAIL",
+    "test_checkpoint_arms_new_wait_before_ordinary_fragment:FAIL"
+  ],
+  "exit": 3,
+  "control_source_commit": "dd8edb1",
+  "source_sha256": {
+    "scheduler": "5775ad2bbd44435fd4ca3a0e50775dd4b587c778a1bcea9038360ac8fc315a7a",
+    "interpreter": "0b57b211f34794e38724cfb2562d49bf378e3e249bf7a2eccad1a2ef7a45e993"
+  }
+}

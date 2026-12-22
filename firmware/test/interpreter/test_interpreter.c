@@ -5,6 +5,8 @@
  * Backlog: FND-01 (init), VM-01 (load, contexts, buffers, driver instances),
  *          VM-03 (turns), VM-04 (jumps, calls), VM-06 (traps).
  */
+#include <string.h>
+#include "isa.h"
 #include "unity.h"
 #include "test_support.h"
 #include "diagnostics.h"
@@ -153,6 +155,28 @@ static void test_turn_traps(void)
     TEST_ASSERT_EQUAL_UINT32(13, ctx->error_pc); /* byte 0xEE */
 }
 
+/* Every operand-bearing/invalid opcode must trap at a one-byte chapter.
+ * Reload without Init to exercise cache lifetime, including invalid sentinels. */
+static void test_all_truncated_or_invalid_opcodes_preserve_trap(void)
+{
+    uint8_t bytes[sizeof turns_sbp];
+    memcpy(bytes, turns_sbp, sizeof bytes);
+    const unsigned idx = 16u + 7u * 8u;
+    const uint32_t code_offset = (uint32_t)bytes[idx] |
+        ((uint32_t)bytes[idx+1] << 8) | ((uint32_t)bytes[idx+2] << 16) |
+        ((uint32_t)bytes[idx+3] << 24);
+    for (unsigned op = 0; op < 256; ++op) {
+        if (opcode_table[op].operand_bytes == 0) continue;
+        bytes[code_offset + 13u] = (uint8_t)op;
+        TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(bytes, sizeof bytes));
+        TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
+        ProtothreadContext *ctx;
+        TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(2, &ctx));
+        TEST_ASSERT_EQUAL_HEX16(VM_INVALID_CODE, ctx->error_code);
+        TEST_ASSERT_EQUAL_UINT32(13, ctx->error_pc);
+    }
+}
+
 /* Row 5: A in error, B healthy, alternated turns -> B keeps running. */
 static void test_turn_error_is_isolated(void)
 {
@@ -265,6 +289,7 @@ int main(void)
     RUN_TEST(test_turn_instruction_budget);
     RUN_TEST(test_turn_yield);
     RUN_TEST(test_turn_traps);
+    RUN_TEST(test_all_truncated_or_invalid_opcodes_preserve_trap);
     RUN_TEST(test_turn_error_is_isolated);
     RUN_TEST(test_jnz_loop_and_call);
     RUN_TEST(test_call_nesting);

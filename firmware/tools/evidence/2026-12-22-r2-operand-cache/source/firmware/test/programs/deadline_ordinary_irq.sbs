@@ -1,0 +1,19 @@
+.topic notification 0x0200 value int none publisher 100
+.chapter timed protothread autostart
+    PUSH_I8 100
+    SYSCALL wait_us
+    PUSH_I8 1
+    STORE_L 0
+    PUSH_I8 100
+    SYSCALL wait_us
+    PUSH_I8 2
+    STORE_L 0
+    HALT
+.chapter publisher protothread autostart
+    PUSH_I32 notification
+    PUSH_I8 1
+    SYSCALL publish
+    PUSH_I32 notification
+    PUSH_I8 2
+    SYSCALL publish
+    HALT

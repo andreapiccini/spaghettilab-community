@@ -1,5 +1,42 @@
 # Architettura corrente del firmware
 
+## Checkpoint autonomo — USB da recuperare, 22 dicembre
+
+La variante operand-cache ef5ea4/ELF334129 è compilata e supera14gruppi ASan/UBSan,
+2nativi,2default piùwatchpointsOFF. +256Bstatici,+24Btesto,0IRAM/frame; defaultOFF.
+Non adottata: upload77,94s poiHelloUSBtimeout,SDKbootnonconfermato; nessuntestfisico
+eseguito sul candidato. DebugUSB selettivo autorizzatoLIBUSB_ERROR_IO,nessunhalt/
+reset; una riapertura seriale autorizzata ancoraHello timeout. Portechiuse,nessun
+altroflash. **Immagine corrente non verificata**: e10/boot341 è l'ultimo riferimento
+confermato PRIMA dell'upload; ora candidato o rollback da identificare.
+Al rientro scollegare/ricollegareUSB; prima UID/status/boot/archivio/hashreadonly,
+poi riprendere prove60s o ripristinoesattoe10. Nessun altro dispositivo toccato.
+
+Watchpoints:prima3/4gruppiaggiuntivi,stesso errore con cacheOFF; il driverSIM non
+eseguiva il nuovoCONTEXT_SERVICE e scattava correttamente il watchdog. Cattura
+pulita,falliva nuova registrazione dopoHello. Corretto SOLOil driver del test,
+eseguevero worker;14/14poi passati,nessun prodotto/protezione modificato.
+[Prove operand cache e recuperoUSB](../../tools/evidence/2026-12-22-r2-operand-cache/README.md).
+La prova sostenuta precedente e10resta26566attese,media+173,24µs,max+885µs,
+zero anticipi/oltre+1ms;obiettivo100µsancoraaperto. Nessuntag/main/criteriochiuso.
+
+
+## Stato aggiornato — 22 dicembre, boot341
+
+Riferimento sperimentale corrente **e10acd / ELFe3564f**, confermato dal SDK,
+programma fermo,16righe isolate,INFO e archivio22/boot311 conservati. USB mantenuta
+in sessione71. I valori/OTA «in corso» sotto sono cronologia, superati da questo stato.
+OrdinaryIRQ15b6 e polling-only f219 **scartati**: picchi concorrenti rispettivamente
+8105 e8059µs aggiuntivi. Polling da solo riproduce il peggioramento; causa fisica
+non dimostrata. Flag entrambiOFF nel riferimento, nessuna adozione.
+Prova sostenuta aggiuntiva e10:26566attese1ms in60s, media+173,24µs,max+885µs,
+zero anticipi/oltre+1ms.21256oltre100µs: obiettivo più stretto ancora aperto.
+Nessun reset/drop/countercrash nuovo; cleanup completo. Metodo distinto dai
+conteggi fissi precedenti; nessuna garanzia universale o criterio originale chiuso.
+Nessunmain/tag/nuovaCI. Vedere tools/evidence/2026-12-22-r2-sustained-delay,
+2026-12-22-r2-ordinary-irq-preempt e2026-12-22-r2-instruction-irq-poll-only.
+
+
 
 
 ## Checkpoint 22 dicembre — riferimento sperimentale senza osservatori
@@ -53,11 +90,18 @@ prova elettrica Vport né garanzia sotto100µs. cc2f resta fallback sperimentale
 25d53èil prodotto storico,NON caricato. Scheda corrente e10,boot337,sessione71
 USB mantenuta senza richieste fisiche. Indice,IRAM e osservatori OFF.
 
-Prossimo piano registrato: controllo IRQ fra istruzioni ordinarie e armamento
-prima del frammento ordinario del checkpoint. Non implementato al checkpoint;
-confronto solo controe10qualificato. Non interrompe a metà syscall o mutex.
-Default sperimentaliOFF; nessun main,tag,nuovaCI o criterio originale chiuso.
-I checkpoint sotto sono cronologia.
+Ordinary IRQ preempt implementato dopo il piano,defaultOFF. Due casi
+funzionali falliscono col vecchio Scheduler/Interpreter e passano col nuovo;
+10gruppi ASan/UBSan,2nativi e2OFF passati. Conservati stato/ripresa/D10 e minimo
+avanzamento; nessuna syscall o mutex interrotti a metà. Il solo pending viene
+controllato fra istruzioni ordinarie; prossimo allarme armato prima del frammento
+ordinario del checkpoint. Non è il vecchio esperimento safepoints.
+SDK15b6c5/ELF2e75d3 compilato,auditpassati:0statici/IRAM/frame,+20Btesto controe10,
+configSDKidentica. OTA in corso sessione71/comando28; SDKconfirmation e nuovi
+60s vanno verificati prima di qualunque esito. Costo compute da misurare,nessuna
+precisione sotto100µs o guadagno CPU dichiarati. Ripristino selezionato e10se
+non utile/regressivo. Default sperimentaliOFF; nessunmain/tag/nuovaCI o criterio
+originale chiuso. I checkpoint sotto sono cronologia.
 
 
 ## Checkpoint22dicembre — clock qualificato, variante senza osservatori in caricamento

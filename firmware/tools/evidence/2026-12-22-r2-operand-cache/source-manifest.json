@@ -1,0 +1,15 @@
+{
+  "base_commit": "dd8edb1",
+  "files": {
+    "firmware/CMakeLists.txt": "f14db2d6504da99f5bff38ea9e309905f2540f9ed0bd03dcd00e87886ad0ebf4",
+    "firmware/app/interpreter/interpreter.c": "d45829505cd2b1e2bbd344e0f03de51f029a736bc4c8a07d6d1eef385c271e69",
+    "firmware/app/interpreter/turn_loop.inc": "c9a3fbe21ee8692fe3dace00f305f520ba7a2de18ab117927f12d3ac2106feb8",
+    "firmware/app/scheduler/scheduler.c": "ae4b992c725b6b12ddfe349c418c46469a85599495b99a46de1a114447824ef2",
+    "firmware/test/interpreter/test_interpreter.c": "28d452bc601ca0cab3ec0062b2c05825986a67b00edbf819e418d098f0388b19",
+    "firmware/test/watchpoints/test_watchpoints.c": "0ff1943786b2e3597a2d3e2ff24e1cdf3615ff58161d482164899a0275c766ad",
+    "firmware/test/scheduler/test.cmake": "8b27772cb1543b1b3ac649a2e783c12ee8764c16fe7a9f4af5f535e105d3a4d5",
+    "firmware/test/scheduler/test_scheduler.c": "c215661c225e8f999805ab3c6cdb84b38a1de9231d7ecac464c44261af46d35a",
+    "firmware/test/programs/deadline_ordinary_irq.sbs": "8141d85e28f32e95911974dcebdbd01bfd3c44524f2224a9f7734381e44adb53"
+  },
+  "note": "SDK build source snapshot in candidate-build; watchpoints fixture-only patch made after SDK build, not linked to SDK product"
+}

@@ -1,0 +1,8 @@
+[0/2] Re-checking globbed directories...
+[1/6] Building C object test/CMakeFiles/test_interpreter.dir/interpreter/test_interpreter.c.o
+[2/6] Building C object app/interpreter/CMakeFiles/interpreter.dir/interpreter.c.o
+[3/6] Linking C static library app/interpreter/libinterpreter.a
+[4/6] Linking C executable test/test_interpreter
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'
+[5/6] Linking C executable test/test_scheduler
+ld: warning: ignoring duplicate libraries: '_deps/unity-build/libunity.a', 'platform/sim/libplatform_sim.a'

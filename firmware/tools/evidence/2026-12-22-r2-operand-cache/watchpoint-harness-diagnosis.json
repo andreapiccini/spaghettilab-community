@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "scope": "Watchpoint test harness omitted real R2 service worker; original positive and cacheOFF control both refuse re-registration after watchdog, capture cleanup itself passed; only test driver fixed",
+  "initial_four_groups_passed": 3,
+  "initial_watchpoint_failure": "line185 PRG_STATE_NOT_ALLOWED after Hello, not capture quiescence line182",
+  "cache_off_control_failed_same_case": true,
+  "fix": "drive actual CONTEXT_SERVICE each simulation round when R2 enabled, no fake heartbeat/no product change",
+  "after_fix_groups_passed": 14,
+  "default_off_watchpoints_passed": true,
+  "sdk_inputs_unchanged_by_harness_fix": true
+}

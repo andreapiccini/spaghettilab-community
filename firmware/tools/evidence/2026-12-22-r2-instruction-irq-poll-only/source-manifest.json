@@ -1,0 +1,12 @@
+{
+  "base_commit": "dd8edb1",
+  "files": {
+    "CMakeLists.txt": "d3bc5da3250a58f1faab180228bcc3396fe69a476214f9786ce539eb3b65b452",
+    "app/interpreter/interpreter.c": "c2dab96243601c8088bee4f914d23f9047e5836ebcf7fb92bfc3645a07ded219",
+    "app/scheduler/scheduler.c": "ae4b992c725b6b12ddfe349c418c46469a85599495b99a46de1a114447824ef2",
+    "test/programs/deadline_ordinary_irq.sbs": "8141d85e28f32e95911974dcebdbd01bfd3c44524f2224a9f7734381e44adb53",
+    "test/scheduler/test.cmake": "8b27772cb1543b1b3ac649a2e783c12ee8764c16fe7a9f4af5f535e105d3a4d5",
+    "test/scheduler/test_scheduler.c": "c215661c225e8f999805ab3c6cdb84b38a1de9231d7ecac464c44261af46d35a"
+  },
+  "scope": "Exact source overlay for poll-only; combined branch inactive, actual Scheduler object sections identical to control"
+}

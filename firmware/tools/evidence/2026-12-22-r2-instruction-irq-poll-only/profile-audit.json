@@ -1,0 +1,266 @@
+{
+  "completed": true,
+  "scope": "Same actual e10 flags plus instruction-poll-only, Scheduler code/literal sections byte-identical to reference source dd8edb1; no new rearm/preemption there",
+  "added_sbb_flags": [
+    "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=1"
+  ],
+  "scheduler_sections_identical": {
+    ".literal.scheduler_on_event": {
+      "bytes": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    ".literal.r2_run": {
+      "bytes": 24,
+      "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    },
+    ".literal.execute": {
+      "bytes": 156,
+      "sha256": "7b8e9025c9152df60ad2ee199983405b667180e70c77215fec2d16c81ecb38d4"
+    },
+    ".literal.drain_commands": {
+      "bytes": 36,
+      "sha256": "8eeac67b0de16a96bf2769b3ec44faa404bef98d4eb93f26f348f11f8cf153e0"
+    },
+    ".literal.wake_waits": {
+      "bytes": 96,
+      "sha256": "8efb648ad7ea6134672afaaf34299f336278c81483188a2681fba9b348024b16"
+    },
+    ".literal.deadline_allowed": {
+      "bytes": 36,
+      "sha256": "a2b39ff7b6cbeb464cdde69e2428459c42028e84dd05d7fe286420e7ba2a5f89"
+    },
+    ".literal.scheduler_init": {
+      "bytes": 100,
+      "sha256": "cd00e292c5970d3c5e2f0ffa5171e555bc46bfc4faddfb4a418b6840b86e79a3"
+    },
+    ".literal.scheduler_bind_runtime": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_make_ready": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_wait_operation": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_operation_done": {
+      "bytes": 92,
+      "sha256": "9a252d130db1dbdc78efabeffcd4a294b36bb6c67d8ae513bddf9782d71c5023"
+    },
+    ".literal.scheduler_command": {
+      "bytes": 24,
+      "sha256": "bfea6f552aea8f7526f19b98b445b2dd2b8460612ecabcc720dae086b4ea11d9"
+    },
+    ".literal.scheduler_wait_us": {
+      "bytes": 36,
+      "sha256": "a2b39ff7b6cbeb464cdde69e2428459c42028e84dd05d7fe286420e7ba2a5f89"
+    },
+    ".literal.scheduler_post_command": {
+      "bytes": 24,
+      "sha256": "bfea6f552aea8f7526f19b98b445b2dd2b8460612ecabcc720dae086b4ea11d9"
+    },
+    ".literal.scheduler_next_wake": {
+      "bytes": 12,
+      "sha256": "08282011db55959a40634750625dca5d5149cd0352b9da3bed0f85f14fc8e60e"
+    },
+    ".literal.scheduler_set_command_handler": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_stop_all": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_start_all": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_program_changed": {
+      "bytes": 48,
+      "sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+    },
+    ".literal.scheduler_execution_enabled": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_set_run_guard": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_set_debug_handler": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_set_debug_pause_handler": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_globally_paused": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    ".literal.scheduler_pause_all": {
+      "bytes": 32,
+      "sha256": "96c2784c8d52c31ee39e618715bfb9d4d6cbd8e98f3053b3bb11eec5b179a1ba"
+    },
+    ".literal.scheduler_configuration_hold": {
+      "bytes": 16,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    ".literal.scheduler_deadline_start": {
+      "bytes": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    ".literal.scheduler_deadline_refresh": {
+      "bytes": 44,
+      "sha256": "cfd7a305554bc24b26dece58f32eb7b91e81b66859e030d2a9503496d7bda7f8"
+    },
+    ".literal.scheduler_executor_checkpoint": {
+      "bytes": 124,
+      "sha256": "e8fdf27054fc69f75bb6eb82a145c0d7ab377cadbc0990ba2c052d79ca52b863"
+    },
+    ".literal.scheduler_round": {
+      "bytes": 148,
+      "sha256": "ea1bd9024be1b4866f0cbf9d6b24806bd1b24dd551aaa3f1f4f81889a7b44131"
+    },
+    ".literal.scheduler_deadline_checkpoint": {
+      "bytes": 108,
+      "sha256": "29020f8a812d3a5079f5c244c8afefb63543d4236e96098b8ed4cb10ed796fb3"
+    },
+    ".literal.scheduler_deadline_checkpoint_budget": {
+      "bytes": 124,
+      "sha256": "9524764edc931d4a9c3d8997911e21ef24751c866c0ccdc03f83c318850ded8d"
+    },
+    ".text.scheduler_on_event": {
+      "bytes": 27,
+      "sha256": "87e2a2755b170680ad40186672264099f21cf12742a0fbc675cf45b0f12f8e0a"
+    },
+    ".text.r2_run": {
+      "bytes": 135,
+      "sha256": "6f6ed4a89b9e4b43fc08fa4f9109f7421bfdd47c9e48b29830a75ddd09ca467f"
+    },
+    ".text.execute": {
+      "bytes": 546,
+      "sha256": "60dacdc92a596c68b29dd8785731c514dd3513abd74a2f59a052a8db044099b0"
+    },
+    ".text.drain_commands": {
+      "bytes": 143,
+      "sha256": "a1ad7ae563866e5c6833f89402ebd7688d69478d4a68697d384105f61621f939"
+    },
+    ".text.wake_waits": {
+      "bytes": 588,
+      "sha256": "15c8d3ad8cd81067d0bf28af7d42da24ef8c5c4460384b7372d7b887be98e30e"
+    },
+    ".text.deadline_allowed": {
+      "bytes": 116,
+      "sha256": "c1c89a029845fe043b35db6a8f7d8cbd808ec5a7bf780431dbd82821293e1341"
+    },
+    ".text.scheduler_init": {
+      "bytes": 174,
+      "sha256": "9183d6603bc07d0dd8284376ae549e35635dbdcb9f3bdbcf5dbc6271ffb89a52"
+    },
+    ".text.scheduler_bind_runtime": {
+      "bytes": 12,
+      "sha256": "313ec93f6f7b5b0ee55a41650fad93d3e3958722ada5018578e831359c8ea388"
+    },
+    ".text.scheduler_make_ready": {
+      "bytes": 20,
+      "sha256": "d52f9d82a83fc10f6921b7aa64c7f03bdb70c88e1a7fd2a250f064d1d90fbabe"
+    },
+    ".text.scheduler_wait_operation": {
+      "bytes": 20,
+      "sha256": "ab5a32de1584367cd4be66a90308bcb734daefe0166e38ddad25ec902949a36f"
+    },
+    ".text.scheduler_operation_done": {
+      "bytes": 509,
+      "sha256": "605d803208185faa49937af7788d211f91d02f55f1a1761ce71d63e5e698ef88"
+    },
+    ".text.scheduler_command": {
+      "bytes": 78,
+      "sha256": "3f1269953de1a06180bf540c7fbb3dea7fb2747610212497b404f51fe770a939"
+    },
+    ".text.scheduler_wait_us": {
+      "bytes": 198,
+      "sha256": "36580b8a174d552a04dc96a6f0413e2e892be9a3fc01ac8aaf32250e84fdae3e"
+    },
+    ".text.scheduler_post_command": {
+      "bytes": 92,
+      "sha256": "228eaa23811578c5d58f3a8bd2dc43d93c33049bef5b02f82499e44d479d26e8"
+    },
+    ".text.scheduler_next_wake": {
+      "bytes": 45,
+      "sha256": "3ed8b27d907617e480a8ba164f9048269a930324a13595c97245fbb98a4de117"
+    },
+    ".text.scheduler_set_command_handler": {
+      "bytes": 10,
+      "sha256": "2e28949e3086b39ed476edf312aafac87883fbf7ba2110ee131ea43605f039ef"
+    },
+    ".text.scheduler_stop_all": {
+      "bytes": 16,
+      "sha256": "d5aa636a99396a07dd763691128d0a72681c7d766adba85f978c168ae71ca1f5"
+    },
+    ".text.scheduler_start_all": {
+      "bytes": 16,
+      "sha256": "f8250203a09088218bbe6c2ba171041bb126d137d53bc141dc7a1c2763944ebc"
+    },
+    ".text.scheduler_program_changed": {
+      "bytes": 90,
+      "sha256": "5f16160e1779fda681264d71923f5825567f2f7b4f5478b44c5a693cc991b2aa"
+    },
+    ".text.scheduler_execution_enabled": {
+      "bytes": 17,
+      "sha256": "8d968cbcedc28f7ba7d373493d0cce27838b2db7d2f9b4e61f94226b5316992e"
+    },
+    ".text.scheduler_set_run_guard": {
+      "bytes": 10,
+      "sha256": "2e28949e3086b39ed476edf312aafac87883fbf7ba2110ee131ea43605f039ef"
+    },
+    ".text.scheduler_set_debug_handler": {
+      "bytes": 10,
+      "sha256": "2e28949e3086b39ed476edf312aafac87883fbf7ba2110ee131ea43605f039ef"
+    },
+    ".text.scheduler_set_debug_pause_handler": {
+      "bytes": 10,
+      "sha256": "2e28949e3086b39ed476edf312aafac87883fbf7ba2110ee131ea43605f039ef"
+    },
+    ".text.scheduler_globally_paused": {
+      "bytes": 11,
+      "sha256": "6e1465929933e10417d087d835ae3ea08d51b14ffa88b0f100d97398bb383dda"
+    },
+    ".text.scheduler_pause_all": {
+      "bytes": 82,
+      "sha256": "70eb7fdb7218c6471756feb31c3638358d3642950918586d6149596634452cd6"
+    },
+    ".text.scheduler_configuration_hold": {
+      "bytes": 40,
+      "sha256": "910f69f72114bee6d21a0e42c2f9ffd9b71d630ab7dd3ff7c84b9d04c394bff7"
+    },
+    ".text.scheduler_deadline_start": {
+      "bytes": 28,
+      "sha256": "aa5b66c2f8ce0d87e568d34d72a85aac2147b9af8f96ba1af6a457e32b0df147"
+    },
+    ".text.scheduler_deadline_refresh": {
+      "bytes": 264,
+      "sha256": "5ba56cf099d946892576e4c5ce2b259baa8bca2fc16148da7cb940c8acf89d95"
+    },
+    ".text.scheduler_executor_checkpoint": {
+      "bytes": 720,
+      "sha256": "ff549581ed7e1186af5f373eb364968d51d84394c6265c5369acc627f361a1ff"
+    },
+    ".text.scheduler_round": {
+      "bytes": 686,
+      "sha256": "badd6e84d12fca9024793d35f3ad995781986cbcdab10b039616b8813d70c2b5"
+    },
+    ".text.scheduler_deadline_checkpoint": {
+      "bytes": 390,
+      "sha256": "9eb6de5e47a112c1a5967648faf37adebb218eab1e429cce6df277d651ca1885"
+    },
+    ".text.scheduler_deadline_checkpoint_budget": {
+      "bytes": 524,
+      "sha256": "59aeb2a7b1d87a4646053a0731fe3171ef2f2aed218ddbed201c695cb948311d"
+    }
+  },
+  "elf_sha256": "6a1c011a975a7c45e434b70d9c76f5ca44c0ab2c5ba6f288125ede67ac2154f1"
+}

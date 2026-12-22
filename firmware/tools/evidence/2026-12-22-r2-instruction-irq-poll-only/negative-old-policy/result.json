@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "scope": "Single publish-gap fixture against exact former Interpreter dd8edb1, Scheduler and all other current modules/flags unchanged; no timing evidence, never firmware",
+  "expected_failures_observed": [
+    "test_ordinary_irq_stops_after_syscall_before_another_publication:FAIL"
+  ],
+  "exit": 2,
+  "control_source_commit": "dd8edb1",
+  "source_sha256": {
+    "interpreter": "0b57b211f34794e38724cfb2562d49bf378e3e249bf7a2eccad1a2ef7a45e993"
+  }
+}
