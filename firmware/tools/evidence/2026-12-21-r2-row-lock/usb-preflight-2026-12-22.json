@@ -1,0 +1,32 @@
+{
+  "scope": "No firmware upload; transient USB return and one bounded targeted host reset test",
+  "board_unique_id": "30962499065124",
+  "last_live_boot_count": 296,
+  "last_live_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 0
+  },
+  "last_live_rows_all_isolated": true,
+  "session57_completed": true,
+  "serial_closed_before_reset": true,
+  "reset": {
+    "completed": false,
+    "scope": "One host-side reset of authorized ESP nativeUSB only; no flash writes, no interface detach",
+    "expected_serial": "1C:29:04:C2:15:24",
+    "ports_before": [
+      "/dev/cu.usbmodem101"
+    ],
+    "authorized_serial_found": true,
+    "matching_esp_devices": 1,
+    "open_return": 0,
+    "handle_ready": true,
+    "reset_return": -7
+  },
+  "ports_after": [],
+  "recovery_demonstrated": false,
+  "firmware_uploaded": false,
+  "current_app_descriptor_not_read": true
+}

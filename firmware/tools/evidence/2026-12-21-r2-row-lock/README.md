@@ -1,5 +1,28 @@
 # Proprietario del lock righe — diagnostica pronta, prova fisica bloccata
 
+## Ultimo checkpoint22dicembre — ritorno temporaneo USB, recupero fallito
+
+Dopo il primo salvataggio a8092ab è ricomparsa /dev/cu.usbmodem101. Sessione56
+respinta dal limite di accesso del processo prima dell'apertura; sessione57 con
+accesso autorizzato:HelloUID B30962499065124,boot296,Idle/nessun programma attivo,
+16righe isolate e senza errore,USB stabile10s. Nessun upload né Start VM.
+Non letta l'appdescriptor:identità binaria corrente non nuovamente attestata.
+
+Preflight richiesto dall'utente prima di OTA:aperto handle di controllo sul solo
+ESP303a:1001/seriale1C:29:04:C2:15:24,senza claim/detach. Chiusa pulitamente la
+sessione57,eseguito **un solo reset USB mirato** sull'handle già aperto.
+libusb_reset_device ritorna **−7,TIMEOUT**;porta scomparsa,nessun recupero dimostrato.
+Handle chiuso,nessun reset globale né modifica del firmware/eFuse/NVS.
+**Nessun nuovo caricamento consentito nel banco attuale**,utente assente e
+recupero autonomo non affidabile. Non ripetere reset ciechi. Dato completo in
+[usb-preflight-2026-12-22.json](usb-preflight-2026-12-22.json).
+
+L'ultima verifica esatta del binario resta25d53/SDKboot292 nella sessione53;
+la successiva lettura di stato èboot296,prima del tentativo USB. Nessun upload
+intermedio da questa sessione. Le precedenti annotazioni «nessun reset eseguito»
+descrivono i tentativi21dicembre,non questa nuova prova22dicembre.
+
+
 Checkpoint 22 dicembre 2026. DEC-R2-ROW-LOCK-OWNER-TRACE approvato nella delega
 esplicita sul timing. Implementazione sperimentale, **default OFF, mai caricata**.
 Nessuna nuova prestazione fisica o correzione del ritardo attestata.
