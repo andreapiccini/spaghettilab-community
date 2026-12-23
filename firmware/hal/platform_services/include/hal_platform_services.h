@@ -50,6 +50,16 @@ ErrorCode hal_lock(HalLock *lock);
 ErrorCode hal_unlock(HalLock *lock);
 /** Large memory (PSRAM on the micro), released by hal_big_free when transient. */
 ErrorCode hal_big_alloc(uint32_t size, void **ptr);
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+/** Startup only, at most8 owners. slot must have static lifetime. Identity is
+ * the slot address, never its incoming pointer value. Repeated calls return the
+ * same block/size. Reset retires all reservations. No concurrent init callers. */
+ErrorCode hal_big_static_alloc(uint32_t size,void **slot);
+/** Startup rollback only. Releases this owner's block; normal hal_big_free
+ * refuses a reserved block. Not for program Stop or active-context teardown. */
+ErrorCode hal_big_static_release(void **slot);
+#endif
+
 /** Time since start in microseconds. Cannot fail. */
 uint64_t hal_time_us(void);
 /** Every period a HalCompletion with operation_id HAL_OPERATION_TIMER. */
@@ -210,4 +220,30 @@ uint32_t hal_row_lock_trace_context(void);
 void hal_row_lock_trace_take_begin(HalLock *lock,uint32_t pc);
 void hal_row_lock_trace_take_end(HalLock *lock,uint32_t pc,uint8_t acquired);
 void hal_row_lock_trace_unlock(HalLock *lock);
+#endif
+
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+/** Bench-only PT0 timing. Sums are wall time, not exclusive CPU. A receive
+ * interval spanning IRQ is NOT proof of kernel-blocked task state. */
+typedef struct {
+    uint32_t version,applied_request,enabled,count,invalid,canceled,matched,no_irq;
+    uint32_t receive_span,without_receive_span,total_us,min_us,max_us;
+    uint32_t stage_us[4],stage_max_us[4],receive_us[2],phase_us[14];
+    uint32_t phase_mismatch,irq_rejected,mode;
+    uint32_t ready_parts_count,ready_parts_us[4],poll_parts_count,poll_parts_us[2];
+} HalCausalTiming;
+extern volatile HalCausalTiming sbb_causal_timing;
+void hal_causal_request(uint8_t on);
+void hal_causal_registry_mode(uint8_t exclude);
+uint8_t hal_causal_registry_excluded(void);
+uint8_t hal_causal_poll(void);
+void hal_causal_phase(uint32_t phase);
+void hal_causal_wait(uint64_t due);
+void hal_causal_ready(void);
+void hal_causal_observed(void);
+void hal_causal_checkpoint(uint8_t stage);
+void hal_causal_entry(void);
+void hal_causal_value(uint64_t now);
+void hal_causal_receive(uint32_t before,uint32_t after);
+void hal_causal_cancel(void);
 #endif

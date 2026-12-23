@@ -1,0 +1,7600 @@
+{
+  "completed": true,
+  "scope": "Physical60s recorder9B index on three numeric signals, automatic stop, exact partial reread and mapping reset on reuse; no timing/performance or full ring claim",
+  "cases": [
+    {
+      "name": "Automatic60s stop and three ordered signals agree with live USB",
+      "passed": true,
+      "counts": {
+        "514": 597,
+        "515": 299,
+        "517": 299
+      },
+      "live_matches": {
+        "514": 597,
+        "515": 299,
+        "517": 299
+      },
+      "records": 1195
+    },
+    {
+      "name": "Recorder cursor returns exact unchanged suffix",
+      "passed": true,
+      "first": 10,
+      "records": 1185
+    },
+    {
+      "name": "Recorder storage reused for a new independent recording",
+      "passed": true,
+      "records": 10,
+      "bytes": 120
+    }
+  ],
+  "values": [
+    {
+      "network": 514,
+      "value": 72,
+      "time_us": 45655205,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 7,
+      "time_us": 45721681,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 73,
+      "time_us": 45755688,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 37,
+      "time_us": 45729794,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 74,
+      "time_us": 45856027,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 38,
+      "time_us": 45930302,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 8,
+      "time_us": 45922104,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 75,
+      "time_us": 45956382,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 76,
+      "time_us": 46056842,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 77,
+      "time_us": 46157275,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 39,
+      "time_us": 46130780,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 9,
+      "time_us": 46122599,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 78,
+      "time_us": 46257689,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 40,
+      "time_us": 46331138,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 10,
+      "time_us": 46323225,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 79,
+      "time_us": 46358027,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 80,
+      "time_us": 46458416,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 41,
+      "time_us": 46531597,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 11,
+      "time_us": 46523764,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 81,
+      "time_us": 46558911,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 82,
+      "time_us": 46659439,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 83,
+      "time_us": 46759937,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 42,
+      "time_us": 46732122,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 12,
+      "time_us": 46724201,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 84,
+      "time_us": 46860333,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 43,
+      "time_us": 46932502,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 13,
+      "time_us": 46924743,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 85,
+      "time_us": 46960745,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 86,
+      "time_us": 47061092,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 44,
+      "time_us": 47132966,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 14,
+      "time_us": 47125173,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 87,
+      "time_us": 47161667,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 88,
+      "time_us": 47262183,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 89,
+      "time_us": 47362664,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 45,
+      "time_us": 47333566,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 15,
+      "time_us": 47325659,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 90,
+      "time_us": 47463233,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 46,
+      "time_us": 47534146,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 16,
+      "time_us": 47526295,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 91,
+      "time_us": 47563828,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 92,
+      "time_us": 47664204,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 93,
+      "time_us": 47764695,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 47,
+      "time_us": 47734575,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 17,
+      "time_us": 47726859,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 94,
+      "time_us": 47865158,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 48,
+      "time_us": 47935019,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 18,
+      "time_us": 47927271,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 95,
+      "time_us": 47965611,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 96,
+      "time_us": 48066126,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 49,
+      "time_us": 48135416,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 19,
+      "time_us": 48127889,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 97,
+      "time_us": 48166566,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 98,
+      "time_us": 48267157,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 99,
+      "time_us": 48367541,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 50,
+      "time_us": 48335966,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 20,
+      "time_us": 48328382,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 100,
+      "time_us": 48467870,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 51,
+      "time_us": 48536475,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 21,
+      "time_us": 48529010,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 101,
+      "time_us": 48568210,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 102,
+      "time_us": 48668708,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 103,
+      "time_us": 48769076,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 52,
+      "time_us": 48736888,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 22,
+      "time_us": 48729552,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 104,
+      "time_us": 48869588,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 53,
+      "time_us": 48937243,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 23,
+      "time_us": 48930043,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 105,
+      "time_us": 48970126,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 106,
+      "time_us": 49070500,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 54,
+      "time_us": 49137672,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 24,
+      "time_us": 49130608,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 107,
+      "time_us": 49170849,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 108,
+      "time_us": 49271218,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 109,
+      "time_us": 49371671,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 55,
+      "time_us": 49338121,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 25,
+      "time_us": 49331038,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 110,
+      "time_us": 49472140,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 56,
+      "time_us": 49538611,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 26,
+      "time_us": 49531516,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 111,
+      "time_us": 49572778,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 112,
+      "time_us": 49673396,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 113,
+      "time_us": 49773862,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 57,
+      "time_us": 49739400,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 27,
+      "time_us": 49731954,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 114,
+      "time_us": 49874216,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 58,
+      "time_us": 49939927,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 28,
+      "time_us": 49932468,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 115,
+      "time_us": 49974673,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 116,
+      "time_us": 50075187,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 59,
+      "time_us": 50140306,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 29,
+      "time_us": 50133051,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 117,
+      "time_us": 50175587,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 118,
+      "time_us": 50276147,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 30,
+      "time_us": 50333630,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 119,
+      "time_us": 50376631,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 60,
+      "time_us": 50340733,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 120,
+      "time_us": 50477165,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 61,
+      "time_us": 50541222,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 31,
+      "time_us": 50534080,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 121,
+      "time_us": 50577559,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 122,
+      "time_us": 50677902,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 123,
+      "time_us": 50778228,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 62,
+      "time_us": 50741766,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 32,
+      "time_us": 50734577,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 124,
+      "time_us": 50878677,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 63,
+      "time_us": 50942112,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 33,
+      "time_us": 50935028,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 125,
+      "time_us": 50979136,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 126,
+      "time_us": 51079565,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 64,
+      "time_us": 51142569,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 34,
+      "time_us": 51135543,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 127,
+      "time_us": 51180120,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 128,
+      "time_us": 51280583,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 35,
+      "time_us": 51336026,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 129,
+      "time_us": 51380978,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 65,
+      "time_us": 51343351,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 130,
+      "time_us": 51481372,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 66,
+      "time_us": 51543822,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 36,
+      "time_us": 51536528,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 131,
+      "time_us": 51581809,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 132,
+      "time_us": 51682150,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 67,
+      "time_us": 51744193,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 37,
+      "time_us": 51736976,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 133,
+      "time_us": 51782645,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 134,
+      "time_us": 51883181,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 38,
+      "time_us": 51937399,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 135,
+      "time_us": 51983723,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 68,
+      "time_us": 51944615,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 136,
+      "time_us": 52084129,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 69,
+      "time_us": 52144967,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 39,
+      "time_us": 52137864,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 137,
+      "time_us": 52184579,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 138,
+      "time_us": 52285152,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 70,
+      "time_us": 52345366,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 40,
+      "time_us": 52338300,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 139,
+      "time_us": 52385605,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 140,
+      "time_us": 52486149,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 71,
+      "time_us": 52545818,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 41,
+      "time_us": 52538791,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 141,
+      "time_us": 52586613,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 142,
+      "time_us": 52686969,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 72,
+      "time_us": 52746145,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 42,
+      "time_us": 52739218,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 143,
+      "time_us": 52787298,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 144,
+      "time_us": 52887752,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 145,
+      "time_us": 52988140,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 73,
+      "time_us": 52946668,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 43,
+      "time_us": 52939821,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 146,
+      "time_us": 53088551,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 74,
+      "time_us": 53147114,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 44,
+      "time_us": 53140443,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 147,
+      "time_us": 53188893,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 148,
+      "time_us": 53289309,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 75,
+      "time_us": 53347592,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 45,
+      "time_us": 53340890,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 149,
+      "time_us": 53389690,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 150,
+      "time_us": 53490262,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 46,
+      "time_us": 53541324,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 151,
+      "time_us": 53590889,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 76,
+      "time_us": 53548408,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 152,
+      "time_us": 53691346,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 77,
+      "time_us": 53748894,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 47,
+      "time_us": 53741770,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 153,
+      "time_us": 53791818,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 154,
+      "time_us": 53892202,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 78,
+      "time_us": 53949245,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 48,
+      "time_us": 53942380,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 155,
+      "time_us": 53992667,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 156,
+      "time_us": 54093351,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 79,
+      "time_us": 54149677,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 49,
+      "time_us": 54143003,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 157,
+      "time_us": 54194067,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 158,
+      "time_us": 54294614,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 80,
+      "time_us": 54350219,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 50,
+      "time_us": 54343565,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 159,
+      "time_us": 54395109,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 160,
+      "time_us": 54495631,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 81,
+      "time_us": 54550687,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 51,
+      "time_us": 54544250,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 161,
+      "time_us": 54595995,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 162,
+      "time_us": 54696353,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 82,
+      "time_us": 54751134,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 52,
+      "time_us": 54744765,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 163,
+      "time_us": 54796805,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 164,
+      "time_us": 54897152,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 83,
+      "time_us": 54951555,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 53,
+      "time_us": 54945336,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 165,
+      "time_us": 54997541,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 166,
+      "time_us": 55097885,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 54,
+      "time_us": 55145930,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 167,
+      "time_us": 55198191,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 84,
+      "time_us": 55152117,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 168,
+      "time_us": 55298622,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 85,
+      "time_us": 55352537,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 55,
+      "time_us": 55346650,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 169,
+      "time_us": 55398972,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 170,
+      "time_us": 55499326,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 86,
+      "time_us": 55552993,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 56,
+      "time_us": 55547291,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 171,
+      "time_us": 55599681,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 172,
+      "time_us": 55700733,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 87,
+      "time_us": 55753470,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 57,
+      "time_us": 55747869,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 173,
+      "time_us": 55801176,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 174,
+      "time_us": 55901661,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 88,
+      "time_us": 55953934,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 58,
+      "time_us": 55948269,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 175,
+      "time_us": 56002083,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 176,
+      "time_us": 56102648,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 89,
+      "time_us": 56154349,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 59,
+      "time_us": 56148999,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 177,
+      "time_us": 56203117,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 178,
+      "time_us": 56303623,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 90,
+      "time_us": 56354912,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 60,
+      "time_us": 56349446,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 179,
+      "time_us": 56404362,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 180,
+      "time_us": 56505036,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 91,
+      "time_us": 56555196,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 61,
+      "time_us": 56549943,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 181,
+      "time_us": 56605583,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 182,
+      "time_us": 56705958,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 92,
+      "time_us": 56755667,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 62,
+      "time_us": 56750482,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 183,
+      "time_us": 56806364,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 184,
+      "time_us": 56906752,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 93,
+      "time_us": 56956152,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 63,
+      "time_us": 56950930,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 185,
+      "time_us": 57007199,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 186,
+      "time_us": 57107594,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 94,
+      "time_us": 57156589,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 64,
+      "time_us": 57151343,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 187,
+      "time_us": 57208140,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 188,
+      "time_us": 57308607,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 95,
+      "time_us": 57356938,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 65,
+      "time_us": 57351817,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 189,
+      "time_us": 57409163,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 190,
+      "time_us": 57509862,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 96,
+      "time_us": 57557378,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 66,
+      "time_us": 57552200,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 191,
+      "time_us": 57610259,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 192,
+      "time_us": 57710790,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 67,
+      "time_us": 57752642,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 193,
+      "time_us": 57811135,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 97,
+      "time_us": 57757867,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 194,
+      "time_us": 57911642,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 98,
+      "time_us": 57958457,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 68,
+      "time_us": 57953235,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 195,
+      "time_us": 58012107,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 196,
+      "time_us": 58112507,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 99,
+      "time_us": 58158917,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 69,
+      "time_us": 58153824,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 197,
+      "time_us": 58212957,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 198,
+      "time_us": 58313508,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 100,
+      "time_us": 58359214,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 70,
+      "time_us": 58354457,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 199,
+      "time_us": 58414037,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 200,
+      "time_us": 58514580,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 101,
+      "time_us": 58559669,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 71,
+      "time_us": 58555021,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 201,
+      "time_us": 58614933,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 202,
+      "time_us": 58715305,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 102,
+      "time_us": 58759989,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 72,
+      "time_us": 58755502,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 203,
+      "time_us": 58815712,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 204,
+      "time_us": 58916067,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 103,
+      "time_us": 58960365,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 73,
+      "time_us": 58955949,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 205,
+      "time_us": 59016485,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 206,
+      "time_us": 59116886,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 104,
+      "time_us": 59160769,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 74,
+      "time_us": 59156399,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 207,
+      "time_us": 59217226,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 208,
+      "time_us": 59317789,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 105,
+      "time_us": 59361133,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 75,
+      "time_us": 59356842,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 209,
+      "time_us": 59418250,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 210,
+      "time_us": 59518887,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 106,
+      "time_us": 59561638,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 76,
+      "time_us": 59557226,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 211,
+      "time_us": 59619245,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 212,
+      "time_us": 59719719,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 77,
+      "time_us": 59757781,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 107,
+      "time_us": 59762210,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 213,
+      "time_us": 59820323,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 214,
+      "time_us": 59920849,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 108,
+      "time_us": 59962810,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 78,
+      "time_us": 59958183,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 215,
+      "time_us": 60021232,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 216,
+      "time_us": 60121733,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 109,
+      "time_us": 60163313,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 79,
+      "time_us": 60158790,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 217,
+      "time_us": 60222143,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 218,
+      "time_us": 60322612,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 110,
+      "time_us": 60363896,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 80,
+      "time_us": 60359520,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 219,
+      "time_us": 60423366,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 220,
+      "time_us": 60523801,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 111,
+      "time_us": 60564345,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 81,
+      "time_us": 60560148,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 221,
+      "time_us": 60624187,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 222,
+      "time_us": 60724702,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 112,
+      "time_us": 60764776,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 82,
+      "time_us": 60760696,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 223,
+      "time_us": 60825169,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 224,
+      "time_us": 60925661,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 113,
+      "time_us": 60965113,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 83,
+      "time_us": 60961100,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 225,
+      "time_us": 61026018,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 226,
+      "time_us": 61126393,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 114,
+      "time_us": 61165624,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 84,
+      "time_us": 61161547,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 227,
+      "time_us": 61226756,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 228,
+      "time_us": 61327168,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 115,
+      "time_us": 61366018,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 85,
+      "time_us": 61361965,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 229,
+      "time_us": 61427579,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 230,
+      "time_us": 61527987,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 116,
+      "time_us": 61566399,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 86,
+      "time_us": 61562432,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 231,
+      "time_us": 61628731,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 232,
+      "time_us": 61729119,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 117,
+      "time_us": 61766786,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 87,
+      "time_us": 61762946,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 233,
+      "time_us": 61829538,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 234,
+      "time_us": 61929932,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 118,
+      "time_us": 61967108,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 88,
+      "time_us": 61963522,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 235,
+      "time_us": 62030347,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 236,
+      "time_us": 62130768,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 119,
+      "time_us": 62167812,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 89,
+      "time_us": 62164063,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 237,
+      "time_us": 62231446,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 238,
+      "time_us": 62331930,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 120,
+      "time_us": 62368136,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 90,
+      "time_us": 62364539,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 239,
+      "time_us": 62432404,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 240,
+      "time_us": 62533106,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 121,
+      "time_us": 62568724,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 91,
+      "time_us": 62565065,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 241,
+      "time_us": 62633672,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 242,
+      "time_us": 62734030,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 122,
+      "time_us": 62769170,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 92,
+      "time_us": 62765548,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 243,
+      "time_us": 62834412,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 244,
+      "time_us": 62934849,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 123,
+      "time_us": 62969629,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 93,
+      "time_us": 62966026,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 245,
+      "time_us": 63035263,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 246,
+      "time_us": 63135860,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 94,
+      "time_us": 63166559,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 124,
+      "time_us": 63170239,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 247,
+      "time_us": 63236307,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 248,
+      "time_us": 63336760,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 125,
+      "time_us": 63370770,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 95,
+      "time_us": 63367144,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 249,
+      "time_us": 63437091,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 250,
+      "time_us": 63537506,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 126,
+      "time_us": 63571086,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 96,
+      "time_us": 63567826,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 251,
+      "time_us": 63637892,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 252,
+      "time_us": 63738270,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 127,
+      "time_us": 63771464,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 97,
+      "time_us": 63768291,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 253,
+      "time_us": 63838715,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 254,
+      "time_us": 63939055,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 128,
+      "time_us": 63971858,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 98,
+      "time_us": 63968766,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 255,
+      "time_us": 64039497,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 256,
+      "time_us": 64139896,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 129,
+      "time_us": 64172159,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 99,
+      "time_us": 64169181,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 257,
+      "time_us": 64240241,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 258,
+      "time_us": 64340779,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 130,
+      "time_us": 64372593,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 100,
+      "time_us": 64369633,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 259,
+      "time_us": 64441124,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 260,
+      "time_us": 64541613,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 131,
+      "time_us": 64573112,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 101,
+      "time_us": 64570043,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 261,
+      "time_us": 64642047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 262,
+      "time_us": 64742598,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 132,
+      "time_us": 64773587,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 102,
+      "time_us": 64770495,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 263,
+      "time_us": 64843252,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 264,
+      "time_us": 64943703,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 133,
+      "time_us": 64974092,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 103,
+      "time_us": 64970950,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 265,
+      "time_us": 65044051,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 266,
+      "time_us": 65144458,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 134,
+      "time_us": 65174610,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 104,
+      "time_us": 65171430,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 267,
+      "time_us": 65244911,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 268,
+      "time_us": 65345453,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 135,
+      "time_us": 65375052,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 105,
+      "time_us": 65371861,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 269,
+      "time_us": 65446017,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 270,
+      "time_us": 65546506,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 136,
+      "time_us": 65575504,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 106,
+      "time_us": 65572354,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 271,
+      "time_us": 65646972,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 272,
+      "time_us": 65747349,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 137,
+      "time_us": 65776014,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 107,
+      "time_us": 65773028,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 273,
+      "time_us": 65847767,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 274,
+      "time_us": 65948101,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 138,
+      "time_us": 65976419,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 108,
+      "time_us": 65973622,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 275,
+      "time_us": 66048694,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 276,
+      "time_us": 66149116,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 139,
+      "time_us": 66177162,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 109,
+      "time_us": 66174075,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 277,
+      "time_us": 66249644,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 278,
+      "time_us": 66350083,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 140,
+      "time_us": 66377722,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 110,
+      "time_us": 66374607,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 279,
+      "time_us": 66450620,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 280,
+      "time_us": 66550963,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 141,
+      "time_us": 66578310,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 111,
+      "time_us": 66575061,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 281,
+      "time_us": 66651441,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 282,
+      "time_us": 66751894,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 142,
+      "time_us": 66778773,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 112,
+      "time_us": 66775614,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 283,
+      "time_us": 66852222,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 284,
+      "time_us": 66952696,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 113,
+      "time_us": 66976056,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 143,
+      "time_us": 66979305,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 285,
+      "time_us": 67053420,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 286,
+      "time_us": 67153906,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 144,
+      "time_us": 67179799,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 114,
+      "time_us": 67176552,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 287,
+      "time_us": 67254286,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 288,
+      "time_us": 67354790,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 145,
+      "time_us": 67380133,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 115,
+      "time_us": 67377015,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 289,
+      "time_us": 67455148,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 290,
+      "time_us": 67555641,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 146,
+      "time_us": 67580582,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 116,
+      "time_us": 67577505,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 291,
+      "time_us": 67656093,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 292,
+      "time_us": 67756489,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 147,
+      "time_us": 67780975,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 117,
+      "time_us": 67777980,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 293,
+      "time_us": 67856852,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 294,
+      "time_us": 67957216,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 148,
+      "time_us": 67981448,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 118,
+      "time_us": 67978448,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 295,
+      "time_us": 68057667,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 296,
+      "time_us": 68158139,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 149,
+      "time_us": 68181843,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 119,
+      "time_us": 68178892,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 297,
+      "time_us": 68258587,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 298,
+      "time_us": 68358975,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 150,
+      "time_us": 68382308,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 120,
+      "time_us": 68379364,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 299,
+      "time_us": 68459367,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 300,
+      "time_us": 68559801,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 151,
+      "time_us": 68582742,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 121,
+      "time_us": 68579878,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 301,
+      "time_us": 68660146,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 302,
+      "time_us": 68760657,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 152,
+      "time_us": 68783240,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 122,
+      "time_us": 68780319,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 303,
+      "time_us": 68861207,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 304,
+      "time_us": 68961695,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 153,
+      "time_us": 68983804,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 123,
+      "time_us": 68980763,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 305,
+      "time_us": 69062234,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 306,
+      "time_us": 69162853,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 154,
+      "time_us": 69184545,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 124,
+      "time_us": 69181343,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 307,
+      "time_us": 69263405,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 308,
+      "time_us": 69363805,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 155,
+      "time_us": 69385066,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 125,
+      "time_us": 69381871,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 309,
+      "time_us": 69464172,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 310,
+      "time_us": 69564620,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 156,
+      "time_us": 69585501,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 126,
+      "time_us": 69582787,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 311,
+      "time_us": 69664965,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 312,
+      "time_us": 69765363,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 157,
+      "time_us": 69786005,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 127,
+      "time_us": 69783572,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 313,
+      "time_us": 69865755,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 314,
+      "time_us": 69966137,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 158,
+      "time_us": 69986405,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 128,
+      "time_us": 69984036,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 315,
+      "time_us": 70066551,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 316,
+      "time_us": 70166900,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 159,
+      "time_us": 70186811,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 129,
+      "time_us": 70184532,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 317,
+      "time_us": 70267248,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 318,
+      "time_us": 70367786,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 160,
+      "time_us": 70387197,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 130,
+      "time_us": 70384952,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 319,
+      "time_us": 70468253,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 320,
+      "time_us": 70568683,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 161,
+      "time_us": 70587600,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 131,
+      "time_us": 70585467,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 321,
+      "time_us": 70669109,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 322,
+      "time_us": 70769655,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 162,
+      "time_us": 70787929,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 132,
+      "time_us": 70785967,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 323,
+      "time_us": 70870026,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 324,
+      "time_us": 70970465,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 163,
+      "time_us": 70988337,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 133,
+      "time_us": 70986452,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 325,
+      "time_us": 71070863,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 326,
+      "time_us": 71171210,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 164,
+      "time_us": 71188807,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 134,
+      "time_us": 71187106,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 327,
+      "time_us": 71271654,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 328,
+      "time_us": 71372019,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 165,
+      "time_us": 71389134,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 135,
+      "time_us": 71387688,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 329,
+      "time_us": 71472513,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 330,
+      "time_us": 71573058,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 166,
+      "time_us": 71589668,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 136,
+      "time_us": 71588111,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 331,
+      "time_us": 71673648,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 332,
+      "time_us": 71774190,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 167,
+      "time_us": 71790049,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 137,
+      "time_us": 71788635,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 333,
+      "time_us": 71874742,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 334,
+      "time_us": 71975223,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 168,
+      "time_us": 71990428,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 138,
+      "time_us": 71989047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 335,
+      "time_us": 72075803,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 336,
+      "time_us": 72176293,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 169,
+      "time_us": 72190815,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 139,
+      "time_us": 72189517,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 337,
+      "time_us": 72276716,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 338,
+      "time_us": 72377120,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 170,
+      "time_us": 72391108,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 140,
+      "time_us": 72389934,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 339,
+      "time_us": 72477589,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 340,
+      "time_us": 72577953,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 171,
+      "time_us": 72591399,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 141,
+      "time_us": 72590422,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 341,
+      "time_us": 72678307,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 342,
+      "time_us": 72778821,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 172,
+      "time_us": 72792088,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 142,
+      "time_us": 72791100,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 343,
+      "time_us": 72879338,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 344,
+      "time_us": 72979788,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 173,
+      "time_us": 72992461,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 143,
+      "time_us": 72991729,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 345,
+      "time_us": 73080129,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 346,
+      "time_us": 73180518,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 174,
+      "time_us": 73192934,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 144,
+      "time_us": 73192104,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 347,
+      "time_us": 73280873,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 348,
+      "time_us": 73381219,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 175,
+      "time_us": 73393403,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 145,
+      "time_us": 73392571,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 349,
+      "time_us": 73481778,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 350,
+      "time_us": 73582221,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 176,
+      "time_us": 73594116,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 146,
+      "time_us": 73593150,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 351,
+      "time_us": 73682735,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 352,
+      "time_us": 73783294,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 177,
+      "time_us": 73794345,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 147,
+      "time_us": 73793836,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 353,
+      "time_us": 73883791,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 354,
+      "time_us": 73984136,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 178,
+      "time_us": 73994543,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 148,
+      "time_us": 73994344,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 355,
+      "time_us": 74084565,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 356,
+      "time_us": 74185008,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 179,
+      "time_us": 74194936,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 149,
+      "time_us": 74194784,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 357,
+      "time_us": 74285638,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 358,
+      "time_us": 74386161,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 180,
+      "time_us": 74395480,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 150,
+      "time_us": 74395248,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 359,
+      "time_us": 74486615,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 360,
+      "time_us": 74587139,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 181,
+      "time_us": 74595968,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 151,
+      "time_us": 74595818,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 361,
+      "time_us": 74687568,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 362,
+      "time_us": 74787915,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 182,
+      "time_us": 74796526,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 152,
+      "time_us": 74796336,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 363,
+      "time_us": 74888378,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 364,
+      "time_us": 74988889,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 183,
+      "time_us": 74996938,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 153,
+      "time_us": 74996797,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 365,
+      "time_us": 75089411,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 366,
+      "time_us": 75189921,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 184,
+      "time_us": 75197331,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 154,
+      "time_us": 75197165,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 367,
+      "time_us": 75290262,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 368,
+      "time_us": 75390748,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 185,
+      "time_us": 75397904,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 155,
+      "time_us": 75397754,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 369,
+      "time_us": 75491108,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 370,
+      "time_us": 75591524,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 186,
+      "time_us": 75598547,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 156,
+      "time_us": 75598296,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 371,
+      "time_us": 75691986,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 372,
+      "time_us": 75792448,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 187,
+      "time_us": 75799127,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 157,
+      "time_us": 75798905,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 373,
+      "time_us": 75893000,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 374,
+      "time_us": 75993518,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 188,
+      "time_us": 75999641,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 158,
+      "time_us": 75999441,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 375,
+      "time_us": 76093918,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 376,
+      "time_us": 76194338,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 189,
+      "time_us": 76199990,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 159,
+      "time_us": 76199856,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 377,
+      "time_us": 76294805,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 378,
+      "time_us": 76395176,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 190,
+      "time_us": 76400660,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 160,
+      "time_us": 76400431,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 379,
+      "time_us": 76495652,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 380,
+      "time_us": 76596167,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 191,
+      "time_us": 76601076,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 161,
+      "time_us": 76600930,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 381,
+      "time_us": 76696613,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 382,
+      "time_us": 76797132,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 192,
+      "time_us": 76801806,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 162,
+      "time_us": 76801628,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 383,
+      "time_us": 76897536,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 384,
+      "time_us": 76997923,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 193,
+      "time_us": 77002207,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 163,
+      "time_us": 77002074,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 385,
+      "time_us": 77098301,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 386,
+      "time_us": 77198955,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 194,
+      "time_us": 77202628,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 164,
+      "time_us": 77202468,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 387,
+      "time_us": 77299334,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 388,
+      "time_us": 77399789,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 195,
+      "time_us": 77403122,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 165,
+      "time_us": 77402906,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 389,
+      "time_us": 77500155,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 390,
+      "time_us": 77600595,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 196,
+      "time_us": 77603665,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 166,
+      "time_us": 77603470,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 391,
+      "time_us": 77701696,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 392,
+      "time_us": 77802156,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 197,
+      "time_us": 77804249,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 167,
+      "time_us": 77804121,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 393,
+      "time_us": 77902555,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 394,
+      "time_us": 78003041,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 198,
+      "time_us": 78004807,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 168,
+      "time_us": 78004657,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 395,
+      "time_us": 78103480,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 396,
+      "time_us": 78203949,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 199,
+      "time_us": 78205315,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 169,
+      "time_us": 78205144,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 397,
+      "time_us": 78304442,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 398,
+      "time_us": 78404932,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 200,
+      "time_us": 78406010,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 170,
+      "time_us": 78405835,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 399,
+      "time_us": 78505263,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 400,
+      "time_us": 78605762,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 201,
+      "time_us": 78606155,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 171,
+      "time_us": 78606070,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 401,
+      "time_us": 78706114,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 402,
+      "time_us": 78806791,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 202,
+      "time_us": 78806719,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 172,
+      "time_us": 78806514,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 403,
+      "time_us": 78907096,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 404,
+      "time_us": 79007753,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 203,
+      "time_us": 79007110,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 173,
+      "time_us": 79006957,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 405,
+      "time_us": 79108096,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 406,
+      "time_us": 79208605,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 204,
+      "time_us": 79207578,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 174,
+      "time_us": 79207406,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 407,
+      "time_us": 79308890,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 408,
+      "time_us": 79409494,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 205,
+      "time_us": 79407985,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 175,
+      "time_us": 79407830,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 409,
+      "time_us": 79509896,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 410,
+      "time_us": 79610316,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 206,
+      "time_us": 79608652,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 176,
+      "time_us": 79608420,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 411,
+      "time_us": 79710752,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 412,
+      "time_us": 79811144,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 207,
+      "time_us": 79809028,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 177,
+      "time_us": 79808880,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 413,
+      "time_us": 79911504,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 414,
+      "time_us": 80011847,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 208,
+      "time_us": 80009504,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 178,
+      "time_us": 80009291,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 415,
+      "time_us": 80112154,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 416,
+      "time_us": 80212637,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 209,
+      "time_us": 80209947,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 179,
+      "time_us": 80209790,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 417,
+      "time_us": 80313286,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 418,
+      "time_us": 80413803,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 210,
+      "time_us": 80410411,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 180,
+      "time_us": 80410202,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 419,
+      "time_us": 80514369,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 420,
+      "time_us": 80614898,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 211,
+      "time_us": 80610838,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 181,
+      "time_us": 80610682,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 421,
+      "time_us": 80715264,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 422,
+      "time_us": 80815710,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 212,
+      "time_us": 80811402,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 182,
+      "time_us": 80811197,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 423,
+      "time_us": 80916114,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 424,
+      "time_us": 81016515,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 213,
+      "time_us": 81011897,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 183,
+      "time_us": 81011759,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 425,
+      "time_us": 81116849,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 426,
+      "time_us": 81217438,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 214,
+      "time_us": 81212341,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 184,
+      "time_us": 81212158,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 427,
+      "time_us": 81317863,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 428,
+      "time_us": 81418407,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 215,
+      "time_us": 81412931,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 185,
+      "time_us": 81412695,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 429,
+      "time_us": 81518876,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 430,
+      "time_us": 81619198,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 216,
+      "time_us": 81613557,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 186,
+      "time_us": 81613327,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 431,
+      "time_us": 81719600,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 432,
+      "time_us": 81819950,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 217,
+      "time_us": 81813960,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 187,
+      "time_us": 81813822,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 433,
+      "time_us": 81920269,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 434,
+      "time_us": 82020666,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 218,
+      "time_us": 82014396,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 188,
+      "time_us": 82014209,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 435,
+      "time_us": 82120967,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 436,
+      "time_us": 82221403,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 219,
+      "time_us": 82215000,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 189,
+      "time_us": 82214855,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 437,
+      "time_us": 82321909,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 438,
+      "time_us": 82422276,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 220,
+      "time_us": 82415453,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 190,
+      "time_us": 82415235,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 439,
+      "time_us": 82522650,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 440,
+      "time_us": 82623240,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 221,
+      "time_us": 82616303,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 191,
+      "time_us": 82616103,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 441,
+      "time_us": 82723766,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 442,
+      "time_us": 82824149,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 222,
+      "time_us": 82816921,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 192,
+      "time_us": 82816782,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 443,
+      "time_us": 82924677,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 444,
+      "time_us": 83025394,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 223,
+      "time_us": 83017342,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 193,
+      "time_us": 83017170,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 445,
+      "time_us": 83125743,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 446,
+      "time_us": 83226087,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 224,
+      "time_us": 83217995,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 194,
+      "time_us": 83217831,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 447,
+      "time_us": 83326449,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 448,
+      "time_us": 83426796,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 225,
+      "time_us": 83418456,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 195,
+      "time_us": 83418255,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 449,
+      "time_us": 83527127,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 226,
+      "time_us": 83619159,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 196,
+      "time_us": 83618945,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 450,
+      "time_us": 83627558,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 451,
+      "time_us": 83728127,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 452,
+      "time_us": 83828631,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 227,
+      "time_us": 83819657,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 197,
+      "time_us": 83819455,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 453,
+      "time_us": 83929124,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 454,
+      "time_us": 84029662,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 228,
+      "time_us": 84020055,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 198,
+      "time_us": 84019911,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 455,
+      "time_us": 84130085,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 456,
+      "time_us": 84230571,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 229,
+      "time_us": 84220919,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 199,
+      "time_us": 84220680,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 457,
+      "time_us": 84331031,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 458,
+      "time_us": 84431418,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 230,
+      "time_us": 84421334,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 200,
+      "time_us": 84421153,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 459,
+      "time_us": 84531838,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 460,
+      "time_us": 84632172,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 231,
+      "time_us": 84621822,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 201,
+      "time_us": 84621684,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 461,
+      "time_us": 84732601,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 462,
+      "time_us": 84833072,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 232,
+      "time_us": 84822225,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 202,
+      "time_us": 84822086,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 463,
+      "time_us": 84933488,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 233,
+      "time_us": 85022712,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 203,
+      "time_us": 85022561,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 464,
+      "time_us": 85033887,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 465,
+      "time_us": 85134259,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 466,
+      "time_us": 85234817,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 234,
+      "time_us": 85223309,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 204,
+      "time_us": 85223122,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 467,
+      "time_us": 85335170,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 468,
+      "time_us": 85435702,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 235,
+      "time_us": 85424039,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 205,
+      "time_us": 85423831,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 469,
+      "time_us": 85536186,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 236,
+      "time_us": 85624513,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 206,
+      "time_us": 85624311,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 470,
+      "time_us": 85636608,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 471,
+      "time_us": 85736987,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 472,
+      "time_us": 85837479,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 237,
+      "time_us": 85824945,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 207,
+      "time_us": 85824804,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 473,
+      "time_us": 85938128,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 238,
+      "time_us": 86025637,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 208,
+      "time_us": 86025400,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 474,
+      "time_us": 86038519,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 475,
+      "time_us": 86138994,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 476,
+      "time_us": 86239478,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 239,
+      "time_us": 86226034,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 209,
+      "time_us": 86225894,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 477,
+      "time_us": 86339953,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 478,
+      "time_us": 86440321,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 240,
+      "time_us": 86426530,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 210,
+      "time_us": 86426311,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 479,
+      "time_us": 86540762,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 241,
+      "time_us": 86627000,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 211,
+      "time_us": 86626851,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 480,
+      "time_us": 86641227,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 481,
+      "time_us": 86741853,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 482,
+      "time_us": 86842317,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 242,
+      "time_us": 86827514,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 212,
+      "time_us": 86827315,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 483,
+      "time_us": 86942884,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 484,
+      "time_us": 87043449,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 243,
+      "time_us": 87027943,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 213,
+      "time_us": 87027794,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 485,
+      "time_us": 87143990,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 486,
+      "time_us": 87244534,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 244,
+      "time_us": 87228388,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 214,
+      "time_us": 87228200,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 487,
+      "time_us": 87345001,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 488,
+      "time_us": 87445405,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 245,
+      "time_us": 87428937,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 215,
+      "time_us": 87428781,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 489,
+      "time_us": 87545981,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 246,
+      "time_us": 87629595,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 216,
+      "time_us": 87629409,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 490,
+      "time_us": 87646570,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 491,
+      "time_us": 87747156,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 492,
+      "time_us": 87847663,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 247,
+      "time_us": 87830005,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 217,
+      "time_us": 87829853,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 493,
+      "time_us": 87948114,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 494,
+      "time_us": 88048501,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 248,
+      "time_us": 88030470,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 218,
+      "time_us": 88030252,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 495,
+      "time_us": 88148833,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 249,
+      "time_us": 88231050,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 219,
+      "time_us": 88230919,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 496,
+      "time_us": 88249226,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 497,
+      "time_us": 88349778,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 498,
+      "time_us": 88450216,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 250,
+      "time_us": 88431539,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 220,
+      "time_us": 88431356,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 499,
+      "time_us": 88550650,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 500,
+      "time_us": 88650993,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 251,
+      "time_us": 88632175,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 221,
+      "time_us": 88631954,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 501,
+      "time_us": 88751392,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 252,
+      "time_us": 88832652,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 222,
+      "time_us": 88832467,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 502,
+      "time_us": 88851846,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 503,
+      "time_us": 88952223,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 504,
+      "time_us": 89052733,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 253,
+      "time_us": 89033223,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 223,
+      "time_us": 89033001,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 505,
+      "time_us": 89153219,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 254,
+      "time_us": 89233917,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 224,
+      "time_us": 89233699,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 506,
+      "time_us": 89253768,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 507,
+      "time_us": 89354225,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 255,
+      "time_us": 89434352,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 225,
+      "time_us": 89434181,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 508,
+      "time_us": 89454769,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 509,
+      "time_us": 89555156,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 510,
+      "time_us": 89655609,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 256,
+      "time_us": 89634926,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 226,
+      "time_us": 89634781,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 511,
+      "time_us": 89756131,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 257,
+      "time_us": 89835426,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 227,
+      "time_us": 89835215,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 512,
+      "time_us": 89856572,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 513,
+      "time_us": 89957133,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 514,
+      "time_us": 90057491,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 258,
+      "time_us": 90035853,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 228,
+      "time_us": 90035700,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 515,
+      "time_us": 90157871,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 516,
+      "time_us": 90258383,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 259,
+      "time_us": 90236246,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 229,
+      "time_us": 90236098,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 517,
+      "time_us": 90358788,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 260,
+      "time_us": 90436805,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 230,
+      "time_us": 90436635,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 518,
+      "time_us": 90459135,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 519,
+      "time_us": 90559550,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 520,
+      "time_us": 90659892,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 261,
+      "time_us": 90637201,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 231,
+      "time_us": 90637058,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 521,
+      "time_us": 90760227,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 522,
+      "time_us": 90860700,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 262,
+      "time_us": 90837743,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 232,
+      "time_us": 90837549,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 523,
+      "time_us": 90961224,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 263,
+      "time_us": 91038393,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 233,
+      "time_us": 91038178,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 524,
+      "time_us": 91061756,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 525,
+      "time_us": 91162365,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 526,
+      "time_us": 91262925,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 264,
+      "time_us": 91239042,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 234,
+      "time_us": 91238813,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 527,
+      "time_us": 91363480,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 265,
+      "time_us": 91439563,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 235,
+      "time_us": 91439365,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 528,
+      "time_us": 91463927,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 529,
+      "time_us": 91564334,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 530,
+      "time_us": 91664755,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 266,
+      "time_us": 91640129,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 236,
+      "time_us": 91639958,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 531,
+      "time_us": 91765147,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 532,
+      "time_us": 91865609,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 267,
+      "time_us": 91840647,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 237,
+      "time_us": 91840464,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 533,
+      "time_us": 91966000,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 268,
+      "time_us": 92041080,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 238,
+      "time_us": 92040939,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 534,
+      "time_us": 92066394,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 535,
+      "time_us": 92167011,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 536,
+      "time_us": 92267531,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 269,
+      "time_us": 92241557,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 239,
+      "time_us": 92241362,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 537,
+      "time_us": 92367899,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 270,
+      "time_us": 92442186,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 240,
+      "time_us": 92441971,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 538,
+      "time_us": 92468298,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 539,
+      "time_us": 92568796,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 271,
+      "time_us": 92642797,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 241,
+      "time_us": 92642576,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 540,
+      "time_us": 92669190,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 541,
+      "time_us": 92769658,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 542,
+      "time_us": 92870134,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 272,
+      "time_us": 92843483,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 242,
+      "time_us": 92843240,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 543,
+      "time_us": 92970629,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 273,
+      "time_us": 93044801,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 243,
+      "time_us": 93044560,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 544,
+      "time_us": 93071120,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 545,
+      "time_us": 93171809,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 546,
+      "time_us": 93272205,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 274,
+      "time_us": 93245191,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 244,
+      "time_us": 93245047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 547,
+      "time_us": 93372777,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 275,
+      "time_us": 93445708,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 245,
+      "time_us": 93445529,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 548,
+      "time_us": 93473345,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 549,
+      "time_us": 93573879,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 276,
+      "time_us": 93646347,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 246,
+      "time_us": 93646132,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 550,
+      "time_us": 93674308,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 551,
+      "time_us": 93774805,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 552,
+      "time_us": 93875190,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 277,
+      "time_us": 93846932,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 247,
+      "time_us": 93846699,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 553,
+      "time_us": 93975656,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 278,
+      "time_us": 94047547,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 248,
+      "time_us": 94047300,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 554,
+      "time_us": 94076002,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 555,
+      "time_us": 94176399,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 556,
+      "time_us": 94276766,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 279,
+      "time_us": 94248184,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 249,
+      "time_us": 94248047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 557,
+      "time_us": 94377141,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 250,
+      "time_us": 94448584,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 558,
+      "time_us": 94477536,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 280,
+      "time_us": 94448790,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 559,
+      "time_us": 94577881,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 281,
+      "time_us": 94649332,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 251,
+      "time_us": 94649095,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 560,
+      "time_us": 94678271,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 561,
+      "time_us": 94778766,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 562,
+      "time_us": 94879103,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 282,
+      "time_us": 94849860,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 252,
+      "time_us": 94849705,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 563,
+      "time_us": 94979563,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 283,
+      "time_us": 95050252,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 253,
+      "time_us": 95050108,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 564,
+      "time_us": 95079930,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 565,
+      "time_us": 95180323,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 566,
+      "time_us": 95280778,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 284,
+      "time_us": 95250798,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 254,
+      "time_us": 95250610,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 567,
+      "time_us": 95381133,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 285,
+      "time_us": 95451185,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 255,
+      "time_us": 95451047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 568,
+      "time_us": 95481572,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 569,
+      "time_us": 95581961,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 286,
+      "time_us": 95651731,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 256,
+      "time_us": 95651511,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 570,
+      "time_us": 95682333,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 571,
+      "time_us": 95782826,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 572,
+      "time_us": 95883319,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 287,
+      "time_us": 95852264,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 257,
+      "time_us": 95852120,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 573,
+      "time_us": 95983843,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 288,
+      "time_us": 96052962,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 258,
+      "time_us": 96052755,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 574,
+      "time_us": 96084191,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 575,
+      "time_us": 96184699,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 576,
+      "time_us": 96285181,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 289,
+      "time_us": 96253470,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 259,
+      "time_us": 96253243,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 577,
+      "time_us": 96385688,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 578,
+      "time_us": 96486134,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 290,
+      "time_us": 96453963,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 260,
+      "time_us": 96453815,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 579,
+      "time_us": 96586558,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 291,
+      "time_us": 96654672,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 261,
+      "time_us": 96654479,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 580,
+      "time_us": 96686913,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 581,
+      "time_us": 96787267,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 582,
+      "time_us": 96887689,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 292,
+      "time_us": 96855080,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 262,
+      "time_us": 96854938,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 583,
+      "time_us": 96988219,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 293,
+      "time_us": 97055586,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 263,
+      "time_us": 97055369,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 584,
+      "time_us": 97088672,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 585,
+      "time_us": 97189127,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 294,
+      "time_us": 97256078,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 264,
+      "time_us": 97255941,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 586,
+      "time_us": 97289570,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 587,
+      "time_us": 97389955,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 588,
+      "time_us": 97490339,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 295,
+      "time_us": 97456594,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 265,
+      "time_us": 97456386,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 589,
+      "time_us": 97590774,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 296,
+      "time_us": 97657012,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 266,
+      "time_us": 97656854,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 590,
+      "time_us": 97691124,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 591,
+      "time_us": 97791592,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 592,
+      "time_us": 97892125,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 297,
+      "time_us": 97857485,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 267,
+      "time_us": 97857275,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 593,
+      "time_us": 97992541,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 298,
+      "time_us": 98057900,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 268,
+      "time_us": 98057748,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 594,
+      "time_us": 98093004,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 595,
+      "time_us": 98193528,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 299,
+      "time_us": 98258303,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 269,
+      "time_us": 98258145,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 596,
+      "time_us": 98294170,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 597,
+      "time_us": 98394626,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 598,
+      "time_us": 98495162,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 300,
+      "time_us": 98458762,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 270,
+      "time_us": 98458592,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 599,
+      "time_us": 98595727,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 301,
+      "time_us": 98659157,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 271,
+      "time_us": 98659013,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 600,
+      "time_us": 98696389,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 601,
+      "time_us": 98796918,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 302,
+      "time_us": 98859871,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 272,
+      "time_us": 98859649,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 602,
+      "time_us": 98897245,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 603,
+      "time_us": 98997753,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 604,
+      "time_us": 99098083,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 303,
+      "time_us": 99060262,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 273,
+      "time_us": 99060114,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 605,
+      "time_us": 99198473,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 304,
+      "time_us": 99260810,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 274,
+      "time_us": 99260653,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 606,
+      "time_us": 99298826,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 607,
+      "time_us": 99399203,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 305,
+      "time_us": 99461228,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 275,
+      "time_us": 99461080,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 608,
+      "time_us": 99499722,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 609,
+      "time_us": 99600451,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 306,
+      "time_us": 99661751,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 276,
+      "time_us": 99661544,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 610,
+      "time_us": 99700918,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 611,
+      "time_us": 99801305,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 307,
+      "time_us": 99862158,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 277,
+      "time_us": 99861999,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 612,
+      "time_us": 99901869,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 613,
+      "time_us": 100002381,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 614,
+      "time_us": 100102910,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 308,
+      "time_us": 100062657,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 278,
+      "time_us": 100062465,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 615,
+      "time_us": 100203450,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 309,
+      "time_us": 100263251,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 279,
+      "time_us": 100263004,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 616,
+      "time_us": 100303880,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 617,
+      "time_us": 100404368,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 310,
+      "time_us": 100463820,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 280,
+      "time_us": 100463613,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 618,
+      "time_us": 100504833,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 619,
+      "time_us": 100605273,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 311,
+      "time_us": 100664337,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 281,
+      "time_us": 100664162,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 620,
+      "time_us": 100705743,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 621,
+      "time_us": 100806073,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 312,
+      "time_us": 100864874,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 282,
+      "time_us": 100864730,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 622,
+      "time_us": 100906490,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 623,
+      "time_us": 101006863,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 313,
+      "time_us": 101065329,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 283,
+      "time_us": 101065168,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 624,
+      "time_us": 101107210,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 625,
+      "time_us": 101207631,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 626,
+      "time_us": 101308214,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 314,
+      "time_us": 101265937,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 284,
+      "time_us": 101265801,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 627,
+      "time_us": 101408674,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 315,
+      "time_us": 101466515,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 285,
+      "time_us": 101466323,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 628,
+      "time_us": 101509122,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 629,
+      "time_us": 101609523,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 316,
+      "time_us": 101666989,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 286,
+      "time_us": 101666847,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 630,
+      "time_us": 101709915,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 631,
+      "time_us": 101810250,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 317,
+      "time_us": 101867423,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 287,
+      "time_us": 101867228,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 632,
+      "time_us": 101910831,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 633,
+      "time_us": 102011272,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 318,
+      "time_us": 102067822,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 288,
+      "time_us": 102067678,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 634,
+      "time_us": 102111712,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 635,
+      "time_us": 102212099,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 636,
+      "time_us": 102312522,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 319,
+      "time_us": 102268232,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 289,
+      "time_us": 102268088,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 637,
+      "time_us": 102413005,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 320,
+      "time_us": 102468816,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 290,
+      "time_us": 102468643,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 638,
+      "time_us": 102513546,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 639,
+      "time_us": 102614170,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 321,
+      "time_us": 102669232,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 291,
+      "time_us": 102669088,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 640,
+      "time_us": 102714630,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 641,
+      "time_us": 102815114,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 322,
+      "time_us": 102869842,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 292,
+      "time_us": 102869677,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 642,
+      "time_us": 102915653,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 643,
+      "time_us": 103016205,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 323,
+      "time_us": 103070556,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 293,
+      "time_us": 103070299,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 644,
+      "time_us": 103116801,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 645,
+      "time_us": 103217170,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 324,
+      "time_us": 103271130,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 294,
+      "time_us": 103270955,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 646,
+      "time_us": 103317681,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 647,
+      "time_us": 103418111,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 325,
+      "time_us": 103471713,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 295,
+      "time_us": 103471534,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 648,
+      "time_us": 103518533,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 649,
+      "time_us": 103618900,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 326,
+      "time_us": 103672297,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 296,
+      "time_us": 103672143,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 650,
+      "time_us": 103719258,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 651,
+      "time_us": 103819722,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 327,
+      "time_us": 103872715,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 297,
+      "time_us": 103872573,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 652,
+      "time_us": 103920452,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 653,
+      "time_us": 104020916,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 328,
+      "time_us": 104073369,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 298,
+      "time_us": 104073190,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 654,
+      "time_us": 104121321,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 655,
+      "time_us": 104221748,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 329,
+      "time_us": 104274121,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 299,
+      "time_us": 104273859,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 656,
+      "time_us": 104322236,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 657,
+      "time_us": 104422870,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 330,
+      "time_us": 104474565,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 300,
+      "time_us": 104474370,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 658,
+      "time_us": 104523445,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 659,
+      "time_us": 104623954,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 331,
+      "time_us": 104675192,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 301,
+      "time_us": 104674954,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 660,
+      "time_us": 104724378,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 661,
+      "time_us": 104824818,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 332,
+      "time_us": 104875766,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 302,
+      "time_us": 104875570,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 662,
+      "time_us": 104925163,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 663,
+      "time_us": 105025682,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 664,
+      "time_us": 105126109,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 333,
+      "time_us": 105076177,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 303,
+      "time_us": 105076029,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 665,
+      "time_us": 105226546,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 334,
+      "time_us": 105276685,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 304,
+      "time_us": 105276505,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 666,
+      "time_us": 105327202,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 667,
+      "time_us": 105427745,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 335,
+      "time_us": 105477085,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 305,
+      "time_us": 105476944,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 668,
+      "time_us": 105528097,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 669,
+      "time_us": 105628676,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 336,
+      "time_us": 105677483,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 306,
+      "time_us": 105677327,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 670,
+      "time_us": 105728982,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 671,
+      "time_us": 105829260,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 337,
+      "time_us": 105877951,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 307,
+      "time_us": 105877838,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 672,
+      "time_us": 105929687,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 673,
+      "time_us": 106029970,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 338,
+      "time_us": 106078329,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 308,
+      "time_us": 106078204,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 674,
+      "time_us": 106130504,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 675,
+      "time_us": 106231044,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 339,
+      "time_us": 106278797,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 309,
+      "time_us": 106278682,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 676,
+      "time_us": 106331563,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 677,
+      "time_us": 106432203,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 340,
+      "time_us": 106479194,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 310,
+      "time_us": 106479083,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 678,
+      "time_us": 106532623,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 679,
+      "time_us": 106633082,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 341,
+      "time_us": 106679757,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 311,
+      "time_us": 106679618,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 680,
+      "time_us": 106734189,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 681,
+      "time_us": 106834678,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 342,
+      "time_us": 106880149,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 312,
+      "time_us": 106880035,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 682,
+      "time_us": 106935198,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 683,
+      "time_us": 107035654,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 343,
+      "time_us": 107080706,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 313,
+      "time_us": 107080578,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 684,
+      "time_us": 107136139,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 685,
+      "time_us": 107236616,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 344,
+      "time_us": 107281086,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 314,
+      "time_us": 107280972,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 686,
+      "time_us": 107337131,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 687,
+      "time_us": 107437653,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 345,
+      "time_us": 107481612,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 315,
+      "time_us": 107481492,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 688,
+      "time_us": 107538131,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 689,
+      "time_us": 107638549,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 346,
+      "time_us": 107682036,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 316,
+      "time_us": 107681931,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 690,
+      "time_us": 107738906,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 691,
+      "time_us": 107839225,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 347,
+      "time_us": 107882505,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 317,
+      "time_us": 107882356,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 692,
+      "time_us": 107939695,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 693,
+      "time_us": 108040123,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 348,
+      "time_us": 108082933,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 318,
+      "time_us": 108082782,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 694,
+      "time_us": 108140525,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 695,
+      "time_us": 108240822,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 349,
+      "time_us": 108283476,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 319,
+      "time_us": 108283344,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 696,
+      "time_us": 108341101,
+      "quality": 0
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 415,
+  "crash_counter_before": 1,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "package_sha256": "e40370187c2a54e6699700a5358bda96f5b0c1665865c236fa9b492319a56f41",
+  "log_lost": 0,
+  "mcu_before_recorder_us": 45569412,
+  "recording_start_host": 670730.488361708,
+  "recording_end_host": 670790.896377833,
+  "mcu_after_recorder_us": 105987021,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 1195,
+    "record_bytes": 12,
+    "networks": [
+      514,
+      515,
+      517
+    ],
+    "bytes": 14340,
+    "sha256": "7ba24d9da32831424c386c786449a27fc4032b2284fedd0ce46aaf1818b4f41d"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 415,
+  "archive_after": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "cleanup_error": "AssertionError()"
+}

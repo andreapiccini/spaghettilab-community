@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-23",
+  "scope": "Cold power-cycle recovery after prior Delete/reset USB failure; no flash or forced confirmation",
+  "board_uid": "30962499065124",
+  "first_boot_count": 402,
+  "native_serial": "1C:29:04:C2:15:24",
+  "program_state": 0,
+  "rows_isolated": true,
+  "active_program_slot": "ff",
+  "running_elf_sha256": "558984819c57d35add79d0f8bca236d1969865144c278c79f63b3200abf46a54",
+  "image_sha256": "7adc45d4d3872f57ad280265ee8143f0fd7394595cd5403b9d108d510d09c2be",
+  "USB_guard_seconds": 10,
+  "archive": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "interpretation": "Deleted program absent after cold reboot; repeated boot loop not supported by402counter; prior warm-reset USB fault remains open; no repeat warm reset"
+}

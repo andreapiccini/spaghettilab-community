@@ -1,0 +1,194 @@
+{
+  "completed": false,
+  "scope": "Physical bus event wake and timeout, live values, three-topic recorder, watch-triggered10sample ADC and watch removal; no signal voltage accuracy or all-trigger qualification",
+  "cases": [
+    {
+      "name": "Watchpoint triggers actual ADC capture with matching generation",
+      "passed": true,
+      "bytes": 20,
+      "samples": 10,
+      "capture_id": 1
+    },
+    {
+      "name": "Removed watchpoint stops further captures",
+      "passed": true
+    }
+  ],
+  "values": [
+    {
+      "network": 514,
+      "value": 72,
+      "time_us": 752799566,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 73,
+      "time_us": 752899881,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 37,
+      "time_us": 752873972,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 74,
+      "time_us": 753000277,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 38,
+      "time_us": 753074278,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 75,
+      "time_us": 753100678,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 76,
+      "time_us": 753201145,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 77,
+      "time_us": 753301572,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 39,
+      "time_us": 753274992,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 78,
+      "time_us": 753402240,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 79,
+      "time_us": 753502690,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 40,
+      "time_us": 753475614,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 80,
+      "time_us": 753603196,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 41,
+      "time_us": 753676177,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 81,
+      "time_us": 753703743,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 82,
+      "time_us": 753804146,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 83,
+      "time_us": 753904607,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 42,
+      "time_us": 753876627,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 84,
+      "time_us": 754005221,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 85,
+      "time_us": 754105822,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 43,
+      "time_us": 754077278,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 86,
+      "time_us": 754206256,
+      "quality": 0
+    }
+  ],
+  "watch_blocks": [
+    {
+      "index": 0,
+      "capture_id": 1,
+      "last": true,
+      "trigger_sample": 0,
+      "data_hex": "58063b062106150610060706f605f305e405e705"
+    }
+  ],
+  "watch_results": [
+    {
+      "ok": true,
+      "error": 0
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 399,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "package_sha256": "b3db481ff7880d360b2544f8f84eafca1765052e40419c7fb7e9973130c4c188",
+  "log_lost": 0,
+  "watch_handle": {
+    "watchpoint": 16,
+    "generation": 1
+  },
+  "error": "RuntimeError('recorder: error 0x0d02 at 0: ')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-functional-usb-2026-12-22/signals/screen_persistent.py\", line 37, in <module>\n    c.recorder([0x202,0x203,0x204],duration_s=3);recording=True;wait(3.3);c.recorder(start=False);recording=False;trace=c.read_recorder(timeout=15);raw=trace.pop('data');(r/'records.bin').write_bytes(raw);v['trace']={**trace,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()};decoded=list(struct.iter_unpack('<IHHI',raw));counts={}\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 850, in recorder\n    return self.request('recorder',networks=networks,duration_s=duration_s,start=True,timeout=12)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 426, in request\n    raise RuntimeError(f'{body}: error 0x{message.result.error:04x} '\n                       f'at {message.result.position}: {message.result.detail}')\nRuntimeError: recorder: error 0x0d02 at 0: \n",
+  "cleanup_error": "RuntimeError('remove_breakpoint: error 0x0a01 at 0: ')"
+}

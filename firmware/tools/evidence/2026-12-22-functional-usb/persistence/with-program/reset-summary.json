@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "scope": "Single target303a1001 serial1C:29:04:C2:15:24 public app identity and boot metadata, bounded halt, resume and normal reset only after exact known image match; no flash, confirm, erase or SDK calls",
+  "targets_halted": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       halted\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       halted",
+  "pc0": "pc (/32): 0x420451d4",
+  "running_elf_sha256": "558984819c57d35add79d0f8bca236d1969865144c278c79f63b3200abf46a54",
+  "image": "v1-pulse-idle-final-2026-12-22",
+  "boot_metadata": {
+    "boot_guard": 0,
+    "pulse_worker": 0,
+    "fw_phase": 0,
+    "startup_ready": 1,
+    "startup_parts": 31,
+    "boot_notice": 0
+  },
+  "halt_seconds": 0.011136125074699521,
+  "normal_reset_performed": true,
+  "cores_resumed": true
+}

@@ -1,6 +1,7 @@
 #include "hal_system.h"
 #include "error_codes.h"
-#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE && \
+    (!defined(SBB_DIAG_CPU_SKIP_TASKS) || !SBB_DIAG_CPU_SKIP_TASKS)
 #include <stdatomic.h>
 #include <string.h>
 #include "esp_timer.h"

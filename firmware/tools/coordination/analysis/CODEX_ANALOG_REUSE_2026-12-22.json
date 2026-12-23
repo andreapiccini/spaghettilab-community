@@ -1,0 +1,229 @@
+{
+  "completed": true,
+  "scope": "Physical analog DMA capture through ordinary Flow on USB-only board; count/protocol/reuse, no voltage accuracy or electrical rate qualification",
+  "captures": [
+    {
+      "capture_id": 1,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "bytes": 2000,
+      "data_sha256": "4148a3444a6590ff03c26970bcdbc6f01fadd901e97c266ef701f9746b3c8f41",
+      "host_elapsed_s": 0.15534445806406438
+    },
+    {
+      "capture_id": 2,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "bytes": 2000,
+      "data_sha256": "f068cb25533ed1818b717e37f8119636a866715f5f8c1479b607b365682f2a6c",
+      "host_elapsed_s": 0.15128070791251957
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "image_sha256": "fc5e5817969760edf6753f77401a96fdbff1faf8c66daa9281ba58512c1d4f42",
+  "boot_before": 368,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "fa26452afbbaeac1bec0601dba000c62ef99eab5ac7b161713d1cbd462fce40e",
+  "setup": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 20,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "rows_during": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 3,
+      "state": 2,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 61.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 368,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

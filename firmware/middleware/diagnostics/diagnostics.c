@@ -89,6 +89,10 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     if(source==7u)hal_deadline_trace_request(level>=LOG_INFO);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(source==30u)hal_causal_registry_mode(level==LOG_DEBUG);
+    if(source==7u)hal_causal_request(level>=LOG_INFO);
+#endif
     hal_unlock(lock);
     return ERR_OK;
 }
@@ -135,6 +139,10 @@ ErrorCode diagnostics_set_levels(const uint8_t bytes[DIAGNOSTICS_LEVEL_SOURCES])
     hal_lock(lock);memcpy(levels,bytes,sizeof levels);
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_request(bytes[7]>=LOG_INFO);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_registry_mode(bytes[30]==LOG_DEBUG);
+    hal_causal_request(bytes[7]>=LOG_INFO);
 #endif
     hal_unlock(lock);return ERR_OK;
 }

@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "selected": false,
+  "scope": "Physical60s screening of partial Core1 service separation, Registry only; not full VM-maintenance split or full functional qualification",
+  "candidate_image_sha256": "2519eb8a28bb2ec52ca93d7882b1d9b35fb1c80245f0938cdc754ef54cd9ecc7",
+  "reference_image_sha256": "e10acd7f1641dcf2282c7453581cb46148552060d146aec14f9f638315683604",
+  "reference_samples": 53150,
+  "reference_mean_extra_us": 173.21962370649106,
+  "candidate_timing": {
+    "samples": 29028,
+    "min_extra_us": 62,
+    "mean_extra_us": 199.00172247485187,
+    "max_extra_us": 1277,
+    "sum_extra_us": 5776622,
+    "early_count": 0,
+    "over_10us": 29028,
+    "over_100us": 28126,
+    "over_1000us": 1,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000606,
+    "max_at_us_mod32": 19335982,
+    "max_at_from_start_us": 15838843
+  },
+  "mean_extra_delta_us": 25.78209876836081,
+  "mean_extra_change_percent": 14.884051943241046,
+  "compute_iterations_candidate": 1918030,
+  "reference_compute_iterations": [
+    1829501,
+    1829251
+  ],
+  "compute_scope": "Counters observed after the timed window and host guard/debug pause; progress witness, not exact per-core utilization or synchronized throughput measurement",
+  "restore_pending": false,
+  "restore": {
+    "completed": true,
+    "sdk_confirmation_observed": true,
+    "boot": 362,
+    "health_seconds": 10,
+    "program_state": "Idle",
+    "rows": "16 isolated",
+    "levels": "INFO all",
+    "archive_unchanged": true
+  }
+}

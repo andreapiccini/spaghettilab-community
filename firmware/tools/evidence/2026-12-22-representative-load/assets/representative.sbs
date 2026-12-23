@@ -1,0 +1,139 @@
+; Two-input alternating ADC bench. Timer stats local0=count,1=deadline,2=sum,3=max,4=early,5=over1000,6=last,7=publish counter,8/9=config status.
+.topic fast_count 0x0202 value int none fast 1000
+.topic slow_count 0x0203 value int none slow 1000
+.resource row 2 input fast
+.resource row 3 input fast
+.chapter fast protothread autostart
+    PUSH_I32 6000
+    SYSCALL wait_ms
+    PUSH_I8 2
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 8
+    PUSH_I8 3
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 9
+    SYSCALL time_now
+    STORE_L 1
+loop:
+    LOAD_L 1
+    PUSH_I32 10000
+    ADD_I
+    DUP
+    STORE_L 1
+    SYSCALL wait_until
+    SYSCALL time_now
+    LOAD_L 1
+    SUB_I
+    STORE_L 6
+    LOAD_L 2
+    LOAD_L 6
+    ADD_I
+    STORE_L 2
+    LOAD_L 3
+    LOAD_L 6
+    LT_I
+    JZ no_max
+    LOAD_L 6
+    STORE_L 3
+no_max:
+    LOAD_L 6
+    PUSH_I8 0
+    LT_I
+    JZ no_early
+    LOAD_L 4
+    PUSH_I8 1
+    ADD_I
+    STORE_L 4
+no_early:
+    PUSH_I32 1000
+    LOAD_L 6
+    LT_I
+    JZ no_over
+    LOAD_L 5
+    PUSH_I8 1
+    ADD_I
+    STORE_L 5
+no_over:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 7
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 7
+    PUSH_I32 100
+    LT_I
+    JNZ loop
+    PUSH_I32 fast_count
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I8 0
+    STORE_L 7
+    JMP loop
+.chapter slow protothread autostart
+    PUSH_I32 6000
+    SYSCALL wait_ms
+    SYSCALL time_now
+    STORE_L 1
+loop:
+    LOAD_L 1
+    PUSH_I32 100000
+    ADD_I
+    DUP
+    STORE_L 1
+    SYSCALL wait_until
+    SYSCALL time_now
+    LOAD_L 1
+    SUB_I
+    STORE_L 6
+    LOAD_L 2
+    LOAD_L 6
+    ADD_I
+    STORE_L 2
+    LOAD_L 3
+    LOAD_L 6
+    LT_I
+    JZ no_max
+    LOAD_L 6
+    STORE_L 3
+no_max:
+    LOAD_L 6
+    PUSH_I8 0
+    LT_I
+    JZ no_early
+    LOAD_L 4
+    PUSH_I8 1
+    ADD_I
+    STORE_L 4
+no_early:
+    PUSH_I32 1000
+    LOAD_L 6
+    LT_I
+    JZ no_over
+    LOAD_L 5
+    PUSH_I8 1
+    ADD_I
+    STORE_L 5
+no_over:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 7
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 7
+    PUSH_I32 10
+    LT_I
+    JNZ loop
+    PUSH_I32 slow_count
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I8 0
+    STORE_L 7
+    JMP loop

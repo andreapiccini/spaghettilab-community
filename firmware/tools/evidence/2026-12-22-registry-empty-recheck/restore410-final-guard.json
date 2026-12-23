@@ -1,0 +1,107 @@
+{
+  "completed": true,
+  "scope": "Read-only10s continuity after exact410a restoration, not a new timing or CPU measurement",
+  "samples": [
+    {
+      "seconds": 0.021636791992932558,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 2.0121240419102833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 4.0180862919660285,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 6.013447541976348,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 8.023747792001814,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "seconds": 10.004687999957241,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "image_sha256": "410a7e7ec7536b3fcd3ded87710dc7f83989fbe08f1dfffac12e87436a21c59a",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 383,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter": 0,
+  "elapsed_s": 10.014926875010133,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 383,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  }
+}

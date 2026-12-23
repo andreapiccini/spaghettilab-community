@@ -552,8 +552,17 @@ ErrorCode scheduler_executor_checkpoint(void)
 {
     if(!deadline_ready)return ERR_OK;
     if(!deadline_failed&&!hal_deadline_pending()&&!urgent_mask&&!atomic_load_explicit(&deadline_commands_pending,memory_order_acquire))return ERR_OK;
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(hal_deadline_pending())hal_causal_checkpoint(0);
+#endif
     drain_commands();uint32_t epoch=program_epoch,served=0;
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_checkpoint(1);
+#endif
     if(!deadline_allowed()){hal_deadline_cancel();urgent_mask=0;return deadline_failed?HAL_IO:ERR_OK;}
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_checkpoint(2);
+#endif
     hal_deadline_ack();wake_waits();
     uint8_t count;interpreter_count(&count);
 #if defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH

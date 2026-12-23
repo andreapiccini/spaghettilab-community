@@ -1,0 +1,441 @@
+{
+  "completed": false,
+  "scope": "Physical60s steady CPU by RTOS idle counters per core; identical periodic1kHz user workload and existing observer, task table observer omitted; no latency or uninstrumented-production CPU claim",
+  "cpu_windows": [
+    {
+      "owner": 2,
+      "sequence": 65,
+      "time_ms": 136774,
+      "elapsed_us": 2078274,
+      "idle_us": [
+        788011,
+        94901
+      ],
+      "busy_percent": [
+        62.08339227647558,
+        95.43366274129397
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 66,
+      "time_ms": 138884,
+      "elapsed_us": 2109984,
+      "idle_us": [
+        807107,
+        93748
+      ],
+      "busy_percent": [
+        61.748193351229204,
+        95.55693313314224
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 67,
+      "time_ms": 140996,
+      "elapsed_us": 2111972,
+      "idle_us": [
+        806793,
+        96571
+      ],
+      "busy_percent": [
+        61.79906741187857,
+        95.42744884875367
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 68,
+      "time_ms": 143103,
+      "elapsed_us": 2107442,
+      "idle_us": [
+        802718,
+        95875
+      ],
+      "busy_percent": [
+        61.91031591854011,
+        95.45064585407333
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 69,
+      "time_ms": 145196,
+      "elapsed_us": 2093115,
+      "idle_us": [
+        799453,
+        99514
+      ],
+      "busy_percent": [
+        61.805586410684555,
+        95.24565062120332
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 70,
+      "time_ms": 147314,
+      "elapsed_us": 2117316,
+      "idle_us": [
+        804990,
+        89572
+      ],
+      "busy_percent": [
+        61.98063963999705,
+        95.76954975072213
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 71,
+      "time_ms": 149444,
+      "elapsed_us": 2129994,
+      "idle_us": [
+        812458,
+        98208
+      ],
+      "busy_percent": [
+        61.856324477909325,
+        95.38928278671207
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 72,
+      "time_ms": 151506,
+      "elapsed_us": 2062066,
+      "idle_us": [
+        784592,
+        84406
+      ],
+      "busy_percent": [
+        61.95116936121346,
+        95.90672655482415
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 73,
+      "time_ms": 153606,
+      "elapsed_us": 2100014,
+      "idle_us": [
+        801035,
+        100178
+      ],
+      "busy_percent": [
+        61.85573048560629,
+        95.22965084994671
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 74,
+      "time_ms": 155693,
+      "elapsed_us": 2087606,
+      "idle_us": [
+        791531,
+        89082
+      ],
+      "busy_percent": [
+        62.08427260699577,
+        95.73281548338144
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 75,
+      "time_ms": 157783,
+      "elapsed_us": 2089941,
+      "idle_us": [
+        794974,
+        90594
+      ],
+      "busy_percent": [
+        61.961892704148106,
+        95.66523648275238
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 76,
+      "time_ms": 159893,
+      "elapsed_us": 2109868,
+      "idle_us": [
+        802958,
+        94020
+      ],
+      "busy_percent": [
+        61.94273764993829,
+        95.54379705270661
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 77,
+      "time_ms": 161976,
+      "elapsed_us": 2082593,
+      "idle_us": [
+        788662,
+        85352
+      ],
+      "busy_percent": [
+        62.13076678928624,
+        95.9016476094945
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 78,
+      "time_ms": 164093,
+      "elapsed_us": 2117516,
+      "idle_us": [
+        807564,
+        93598
+      ],
+      "busy_percent": [
+        61.86267305654361,
+        95.5798208844703
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 79,
+      "time_ms": 166203,
+      "elapsed_us": 2110049,
+      "idle_us": [
+        795794,
+        92451
+      ],
+      "busy_percent": [
+        62.28552038364986,
+        95.61853776855419
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 80,
+      "time_ms": 168283,
+      "elapsed_us": 2079888,
+      "idle_us": [
+        793448,
+        99437
+      ],
+      "busy_percent": [
+        61.851407383474495,
+        95.21911756786903
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 81,
+      "time_ms": 170373,
+      "elapsed_us": 2090079,
+      "idle_us": [
+        796757,
+        95401
+      ],
+      "busy_percent": [
+        61.87909643606773,
+        95.43553138422041
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 82,
+      "time_ms": 172476,
+      "elapsed_us": 2102444,
+      "idle_us": [
+        801565,
+        95095
+      ],
+      "busy_percent": [
+        61.874608788628855,
+        95.47693065784392
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 83,
+      "time_ms": 174603,
+      "elapsed_us": 2127528,
+      "idle_us": [
+        808577,
+        96209
+      ],
+      "busy_percent": [
+        61.99453074178107,
+        95.47789735317232
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 84,
+      "time_ms": 176743,
+      "elapsed_us": 2139912,
+      "idle_us": [
+        815329,
+        96232
+      ],
+      "busy_percent": [
+        61.898947246428826,
+        95.50299264642658
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 85,
+      "time_ms": 178863,
+      "elapsed_us": 2119956,
+      "idle_us": [
+        804416,
+        103231
+      ],
+      "busy_percent": [
+        62.055061520144754,
+        95.13051214270484
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 86,
+      "time_ms": 180973,
+      "elapsed_us": 2110209,
+      "idle_us": [
+        798360,
+        93698
+      ],
+      "busy_percent": [
+        62.16678063642038,
+        95.5597763065175
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 87,
+      "time_ms": 183073,
+      "elapsed_us": 2100288,
+      "idle_us": [
+        796265,
+        97601
+      ],
+      "busy_percent": [
+        62.08781843251973,
+        95.35297064021697
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 88,
+      "time_ms": 185176,
+      "elapsed_us": 2102195,
+      "idle_us": [
+        790510,
+        81564
+      ],
+      "busy_percent": [
+        62.39597182944494,
+        96.12005546583453
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 89,
+      "time_ms": 187284,
+      "elapsed_us": 2108618,
+      "idle_us": [
+        805356,
+        96742
+      ],
+      "busy_percent": [
+        61.80645332630187,
+        95.41206610206305
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 90,
+      "time_ms": 189376,
+      "elapsed_us": 2091262,
+      "idle_us": [
+        795727,
+        91223
+      ],
+      "busy_percent": [
+        61.94991349720886,
+        95.63789711666927
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 91,
+      "time_ms": 191473,
+      "elapsed_us": 2097683,
+      "idle_us": [
+        798565,
+        94024
+      ],
+      "busy_percent": [
+        61.93109254353494,
+        95.51772121907838
+      ]
+    }
+  ],
+  "image_sha256": "2bfbb9032a4d64b22c3c8340939812aa82b6a3c32647861919dd42b0fbee145b",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 377,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "09dd8527d2a2de4c63ce3cfca65df7eab574fa1e4cefaeace5a23b2bf914353d",
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 101
+  },
+  "window_start_us": 133273749,
+  "window_end_us": 193297452,
+  "host_elapsed_s": 60.00853399990592,
+  "decoder_issues": [],
+  "error": "AssertionError((27, 56777812))",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 80.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 377,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

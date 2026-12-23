@@ -384,15 +384,20 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
 /* Same instruction loop and services, with a resumable logical D10 turn.
  * YIELD/wait/trap/debug close the fragment normally. Only a safe budget/pending
  * suspension keeps the logical count, so no instruction or budget is repeated. */
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+#define CAUSAL_IRQ_OBSERVED() hal_causal_observed()
+#else
+#define CAUSAL_IRQ_OBSERVED() ((void)0)
+#endif
 #define VM_TURN_PARAMETERS , uint16_t limit, uint8_t preempt, uint8_t *continuation
 #if (defined(SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) && SBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS) || \
     (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
     (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
 #define VM_FRAGMENT_START uint32_t fragment_start=ctx->instr_count;
-#define VM_TURN_POLL if(preempt && ctx->instr_count!=fragment_start && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#define VM_TURN_POLL if(preempt && ctx->instr_count!=fragment_start && hal_deadline_pending()) {CAUSAL_IRQ_OBSERVED();*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
 #else
 #define VM_FRAGMENT_START
-#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u)) && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#define VM_TURN_POLL if(preempt && ctx->instr_count && !(ctx->instr_count&(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u)) && hal_deadline_pending()) {CAUSAL_IRQ_OBSERVED();*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
 #endif
 #define VM_TURN_INIT if(!*continuation)ctx->instr_count=0; VM_FRAGMENT_START uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
 #define VM_TURN_LIMIT stop
@@ -453,6 +458,9 @@ ErrorCode interpreter_resume(uint8_t pt, const uint32_t *values, uint8_t count)
     }
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_deadline_trace_ready();
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_causal_ready();
 #endif
     ctx->sp += count;
     ctx->result_count = count;

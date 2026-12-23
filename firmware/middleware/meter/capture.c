@@ -57,7 +57,11 @@ ErrorCode meter_capture_init(HalQueue *queue)
     atomic_store(&claimed,0);atomic_store(&cancel_version,0);atomic_store(&forced,0);
     atomic_store(&watch_owner,0);atomic_store(&watch_generation,0);
     next_capture=next_operation=0;
-    ErrorCode err=hal_big_alloc(D53_CAPTURE_BUFFER_BYTES,(void **)&storage);
+    ErrorCode err=ERR_OK;
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+    err=hal_sampler_storage_init();
+#endif
+    if(err==ERR_OK)err=hal_big_alloc(D53_CAPTURE_BUFFER_BYTES,(void **)&storage);
     if(err==ERR_OK)err=hal_queue_create(1,sizeof(Request),&commands);
     if(err==ERR_OK)err=flow_channel_register(sbb_Frame_capture_tag,handle);
     if(err==ERR_OK)err=flow_channel_on_link(link_changed);

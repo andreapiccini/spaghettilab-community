@@ -11,6 +11,30 @@
 #define RECORD_BYTES 12u
 #define CAPACITY (D58_RECORDER_BYTES/RECORD_BYTES)
 #define RING_BYTES (CAPACITY*RECORD_BYTES)
+#if defined(SBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE) && SBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE
+#define RECORDER_NIBBLES 1
+#define STORAGE_RECORD_BYTES 8u
+#define INDEXED_VALUE_OFFSET 4u
+#define INDEX_ZONE_OFFSET (CAPACITY*STORAGE_RECORD_BYTES)
+#define STORAGE_BYTES (INDEX_ZONE_OFFSET+(CAPACITY+1u)/2u)
+#else
+#define RECORDER_NIBBLES 0
+#define INDEXED_VALUE_OFFSET 5u
+#if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
+/* Wire format/capacity stay 12 B. Omit only the two always-zero reserved
+ * bytes in private volatile storage and restore them during download. */
+#if defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
+#define STORAGE_RECORD_BYTES 9u
+#else
+#define STORAGE_RECORD_BYTES 10u
+#endif
+#define STORAGE_BYTES (CAPACITY*STORAGE_RECORD_BYTES)
+#else
+#define STORAGE_RECORD_BYTES RECORD_BYTES
+#define STORAGE_BYTES D58_RECORDER_BYTES
+#endif
+#endif
+_Static_assert(STORAGE_BYTES<=D58_RECORDER_BYTES,"recorder storage budget");
 _Static_assert(CAPACITY>0 && RING_BYTES<=D58_RECORDER_BYTES,"recorder capacity");
 typedef struct {uint16_t network;uint8_t local;} Selection;
 typedef struct {sbb_Recorder recorder;uint32_t from,id,epoch;FlowChannel channel;uint8_t read;} Command;
@@ -25,6 +49,7 @@ typedef struct {
     Reply reply;Download download;
 } RecorderState;
 static RecorderState recorder;
+_Static_assert(sizeof recorder.selected/sizeof recorder.selected[0]<=16,"selection index fits four bits");
 static void put(uint8_t *p,uint32_t n,unsigned width) {for(unsigned i=0;i<width;++i)p[i]=(uint8_t)(n>>(8*i));}
 static void wake(void)
 {
@@ -42,8 +67,27 @@ static void published(uint8_t local,const Event *event,const PublishObservation 
        observation->publication>recorder.cut && (!recorder.uses_user || observation->program_epoch==recorder.topic_epoch) &&
        event->timestamp_us>=recorder.started) {
         for(unsigned i=0;i<recorder.selected_count;++i)if(recorder.selected[i].local==local) {
-            uint8_t *p=recorder.storage+recorder.head*RECORD_BYTES;
-            put(p,(uint32_t)event->timestamp_us,4);put(p+4,recorder.selected[i].network,2);put(p+6,0,2);memcpy(p+8,event->data,4);
+            uint8_t *p=recorder.storage+recorder.head*STORAGE_RECORD_BYTES;
+            put(p,(uint32_t)event->timestamp_us,4);
+#if RECORDER_NIBBLES
+            /* Only this slot's nibble changes, under the existing trace lock.
+             * The adjacent live ring record keeps its own selection index. */
+            uint8_t *index=recorder.storage+INDEX_ZONE_OFFSET+recorder.head/2u;
+            unsigned shift=(recorder.head&1u)*4u;
+            *index=(uint8_t)((*index&~(0x0fu<<shift))|(i<<shift));
+            memcpy(p+4,event->data,4);
+#elif defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
+            /* Start freezes this <=16-entry mapping and resets the ring;
+             * failed Start and Stop preserve it, and Start is forbidden during download. */
+            p[4]=(uint8_t)i;memcpy(p+5,event->data,4);
+#else
+            put(p+4,recorder.selected[i].network,2);
+#if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
+            memcpy(p+6,event->data,4);
+#else
+            put(p+6,0,2);memcpy(p+8,event->data,4);
+#endif
+#endif
             recorder.head=(recorder.head+1)%CAPACITY;if(recorder.count<CAPACITY)++recorder.count;++recorder.written;break;
         }
     }
@@ -74,7 +118,7 @@ ErrorCode meter_recorder_init(HalQueue *queue)
     memset(&recorder,0,sizeof recorder);recorder.runtime=queue;
     atomic_init(&recorder.active,0);atomic_init(&recorder.command_claimed,0);atomic_init(&recorder.cancel,0);
     ErrorCode err=hal_lock_create(&recorder.lock);
-    if(err==ERR_OK)err=hal_big_alloc(D58_RECORDER_BYTES,(void **)&recorder.storage);
+    if(err==ERR_OK)err=hal_big_alloc(STORAGE_BYTES,(void **)&recorder.storage);
     if(err==ERR_OK)err=hal_queue_create(1,sizeof(Command),&recorder.commands);
     if(err==ERR_OK)err=internal_bus_add_observer(LOG_SOURCE_METER,published,&recorder.subscriber);
     if(err==ERR_OK)err=flow_channel_register(sbb_Frame_recorder_tag,control);
@@ -174,8 +218,43 @@ void meter_recorder_round(void)
         tx->request_id=download->id;tx->which_body=sbb_Frame_samples_tag;
         sbb_Samples *out=&tx->body.samples;out->capture_id=0xffff;out->index=download->index;out->trigger_sample=download->first;
         uint32_t n=download->bytes-download->sent;if(n>512)n=512;
+#if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
+        /* Work in wire-byte coordinates: 512-byte chunks can split records.
+         * Never read beyond compact fields or expose padding/stale bytes. */
+        uint32_t written=0,position=download->sent;
+        while(written<n) {
+            uint32_t field=position%RECORD_BYTES;
+            uint32_t slot=(download->slot+position/RECORD_BYTES)%CAPACITY;
+#if defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
+            const uint8_t *record=recorder.storage+slot*STORAGE_RECORD_BYTES;
+            uint32_t end=field<4u?4u:field<6u?6u:field<8u?8u:RECORD_BYTES;
+            uint32_t count=end-field;if(count>n-written)count=n-written;
+            if(field<4u)memcpy(out->data.bytes+written,record+field,count);
+            else if(field<6u) {
+                #if RECORDER_NIBBLES
+                unsigned index=(recorder.storage[INDEX_ZONE_OFFSET+slot/2u]>>((slot&1u)*4u))&0x0fu;
+#else
+                unsigned index=record[4];
+#endif
+                uint16_t network=recorder.selected[index].network;
+                for(unsigned j=0;j<count;++j)out->data.bytes[written+j]=(uint8_t)(network>>(8u*(field-4u+j)));
+            } else if(field<8u)memset(out->data.bytes+written,0,count);
+            else memcpy(out->data.bytes+written,record+INDEXED_VALUE_OFFSET+field-8u,count);
+#else
+            uint32_t end=field<6u?6u:field<8u?8u:RECORD_BYTES;
+            uint32_t count=end-field;if(count>n-written)count=n-written;
+            if(field>=6u && field<8u)memset(out->data.bytes+written,0,count);
+            else {
+                uint32_t source=field<6u?field:field-2u;
+                memcpy(out->data.bytes+written,recorder.storage+slot*STORAGE_RECORD_BYTES+source,count);
+            }
+#endif
+            written+=count;position+=count;
+        }
+#else
         uint32_t offset=(download->slot*RECORD_BYTES+download->sent)%RING_BYTES,first=RING_BYTES-offset;if(first>n)first=n;
         memcpy(out->data.bytes,recorder.storage+offset,first);if(first<n)memcpy(out->data.bytes+first,recorder.storage,n-first);
+#endif
         out->data.size=(pb_size_t)n;out->last=download->sent+n==download->bytes;
         uint8_t last=out->last;
         if(meter_samples_send_acquired(METER_SAMPLES_RECORDER,download->channel,download->epoch)==ERR_OK) {

@@ -63,9 +63,23 @@ static void bench_dispatch(char *line)
     if(err==ERR_OK)printf("OK\n");
     else printf("ERR 0x%04X\n",(unsigned)err);
 }
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+#include "hal_pulse.h"
+#endif
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+#include "hal_sampler.h"
+#endif
 void bench_main(void)
 {
     char line[BENCH_LINE_LEN];unsigned used=0;int invalid=0;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    ErrorCode storage=hal_pulse_storage_init();
+    if(storage!=ERR_OK){printf("pulse storage init failed 0x%04X\n",(unsigned)storage);return;}
+#endif
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+    ErrorCode sampler_storage=hal_sampler_storage_init();
+    if(sampler_storage!=ERR_OK){printf("sampler storage init failed 0x%04X\n",(unsigned)sampler_storage);return;}
+#endif
     (void)bench_can_init();
     printf("bench ready\n");
     for(;;) {

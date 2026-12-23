@@ -65,6 +65,9 @@ ErrorCode io_access_init(HalQueue *queue)
 {
     /* Once at boot, before contexts run. Existing declarations may come
        from the embedded demo; no HAL transfer can have started yet. */
+    #if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    ErrorCode err=hal_pulse_storage_init();if(err!=ERR_OK)return err;
+#endif
     runtime=queue;io_bus_boot_reset();io_pulse_boot_reset();return ERR_OK;
 }
 ErrorCode io_access_load(const uint8_t *resources,uint16_t count)

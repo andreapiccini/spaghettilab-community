@@ -64,7 +64,8 @@
         "MATRIX_VARIANT.md",
         "FW_READBACK_MMAP_2026-12-17.md"
       ],
-      "status": "PARZIALE: avvio/identità/capacità osservati; recovery completo aperto"
+      "status": "PARZIALE: identità/assenza matrice e avvii osservati; boot programma salvato399→400 positivo, USB non risponde dopo successivo reset/Delete: aperto.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T02",
@@ -87,7 +88,8 @@
         "HARDWARE_USB_2026-12-16.md",
         "USB_LINK_2026-12-16.md"
       ],
-      "status": "PARZIALE: eco e comunicazione prolungata provate; contratto completo aperto"
+      "status": "PARZIALE: protocollo USB, CRCchunk/duplicati, valori, correlazione e timeoutheartbeat fisici verificati su7adc; riconnessione USB dopo reset aperta, distacco alimentato non provato.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T03",
@@ -125,7 +127,8 @@
         "CPU_EMPTY_SLOT_COPY_2026-12-18.md",
         "SDK_WDT_IDLE_CALLER_2026-12-18.md"
       ],
-      "status": "NON SUPERATO per CPU; baseline ripristinata, core/RAM/stack/blocco massimo osservati a riposo; carico/leak aperti"
+      "status": "PARZIALE: margine rappresentativo CPU53,40/49,38% soddisfacente e media112us/10ms accettata daAndrea; limiti originali idle<5%, picchi/stack/leak/carico completo non tutti chiusi.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T05",
@@ -151,7 +154,8 @@
         "ACCEPTANCE_VM_SCHEDULER.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: contatore e pubblicazioni interni osservati; precisione temporale non conforme nel test con scadenze ricostruite. Restano le altre istruzioni, attese e il confronto PC completo."
+      "status": "PARZIALE: calcoli/loop/call/return/conversioni/globale, wait_topic eventi/timeout, 32PT eVM07 fisici su7adc; non interaISA o tutti i criteri.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T06",
@@ -172,7 +176,8 @@
         "FLOW_CLI.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: Load/Start/Stop/Delete osservati sulla baseline; restano pacchetti corrotti, interruzioni, cambio programma e rollback."
+      "status": "PARZIALE: rifiuto CRC/digest/opcode/ISA/dimensione, vecchioartefatto preservato, trialrollback eboot programma salvato fisici; Delete/reboot nonconcluso perUSB, 70KB in conflitto.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T07",
@@ -189,7 +194,8 @@
         "ACCEPTANCE_FOUNDATION_HAL.md",
         "ACCEPTANCE_SYSTEM.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: impostazionilog roundtrip, lunghezza/range/permessi eimmutabilità dopo rifiuto verificati; KV/calibrazione/powerloss aperti.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T08",
@@ -209,7 +215,8 @@
         "ACCEPTANCE_LOG_BUS.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: pubblicazione del contatore e confronto recorder/Flow osservati; restano eventi, filtri, qualità e altri criteri del bus."
+      "status": "PARZIALE: pubblicazioni/eventi/timeout e confronto valoriFlow-recorder fisici; filtri e qualità completi aperti.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T09",
@@ -342,7 +349,8 @@
         "FLOW_CLI.md",
         "../platform/esp32s3/SAMPLING_VALIDATION.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: ADC su2righealternate100ms10kS/s120catture ewatchcapture10campioni; accuratezza/trigger fisici/streamsimultanei nonqualificati.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T16",
@@ -382,7 +390,8 @@
         "RECORDER60_USB_2026-12-18.md",
         "RECORDER_RING_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE:60s/tresegnali e buffer43690/50000/cursori/riuso100Hz provati;stress1kHz e temporizzazione oltre1ms falliti;leak/interruzioni/rollover32bit/caricomassimo aperti"
+      "status": "PARZIALE:3segnali60s1198record, nessunbuco nei contatori registrati, Flowcoerente,cursore10 e riusoprovati; stressringpieno/overflow32bit/leak e1oraaperti.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T18",
@@ -402,7 +411,8 @@
         "ACCEPTANCE_DEBUG.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: Pause, breakpoint semplice, Step LOAD_L0, snapshot paginato, Resume e rifiuto snapshot in esecuzione osservati; restano condizioni/conteggi/limiti breakpoint, Step sulle attese, watch e altri percorsi."
+      "status": "PARZIALE: BPcondizionale/terzohit, passoLOAD_L, peerindipendente,invalidposition/writecondition,watchcapture/stop e realeheartbeattimeout verificati; altri limiti/debugcostfisico aperti.",
+      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
     },
     {
       "id": "T19",
@@ -480,7 +490,8 @@
         "RADIO_TCP.md",
         "ACCEPTANCE_FW_RADIO.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "BLOCCATO: partizione radio_sec presente, metadati fisiciKEY3purpose0 e protezioni assenti; configurazione factory permanente da approvare prima dei collaudi radio.",
+      "current_evidence": "../docs/architecture/PROPOSED_RADIO_FACTORY_PROVISIONING_2026-12-23.md"
     },
     {
       "id": "T23",
@@ -498,7 +509,8 @@
         "RADIO_BLE.md",
         "ACCEPTANCE_FW_RADIO.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "BLOCCATO: partizione radio_sec presente, metadati fisiciKEY3purpose0 e protezioni assenti; configurazione factory permanente da approvare prima dei collaudi radio.",
+      "current_evidence": "../docs/architecture/PROPOSED_RADIO_FACTORY_PROVISIONING_2026-12-23.md"
     },
     {
       "id": "T24",
@@ -3491,7 +3503,7 @@
     "failure_reproduction": null,
     "notes": null
   },
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-23",
   "ci_download_followup_2026_12_18": {
     "original_row": "FND-03/2",
     "proven": true,
@@ -3508,5 +3520,6 @@
     "timing_within1ms": false,
     "prior1kHz_stress_still_failed": true,
     "original_physical_rows_and_whole_ticket_flags_unchanged": true
-  }
+  },
+  "functional_usb_checkpoint": "FUNCTIONAL_USB_2026-12-22.md"
 }

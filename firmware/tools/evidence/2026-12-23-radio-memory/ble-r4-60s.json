@@ -1,0 +1,736 @@
+{
+  "completed": true,
+  "scope": "Single BLE controller/host readiness (unpaired, no advertising claim) start on protected PSRAM-preferred experiment with provisioned hardwareKEY3;60s if LISTENING, stop promptly onERROR; not authenticated GATT/central client test",
+  "samples": [
+    {
+      "host_s": 0.02953987498767674,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 1
+      }
+    },
+    {
+      "host_s": 1.0656597500201315,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 2.0900055000092834,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 3.1092391250422224,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 4.118123334017582,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 5.1357095839921385,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 6.157332667033188,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 7.163847749936394,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 8.178274209029041,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 9.184386500041,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 10.203284292016178,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 11.233513250015676,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 12.260420792037621,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 13.282989750034176,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 14.302461375016719,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 15.318813749938272,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 16.326961459009908,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 17.341182208969258,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 18.36797508399468,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 19.3770454589976,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 20.393297959002666,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 21.408354499959387,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 22.432298625004478,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 23.46044237492606,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 24.477372499997728,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 25.48556237493176,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 26.51320179202594,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 27.52795045892708,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 28.53444620897062,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 29.55841254198458,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 30.572274875012226,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 31.584321375004947,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 32.610832583974116,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 33.635115167009644,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 34.65970604203176,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 35.676072041969746,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 36.69265550002456,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 37.717444792040624,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 38.7382420420181,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 39.75132883398328,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 40.76978433399927,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 41.78536862495821,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 42.80178908398375,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 43.81074483401608,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 44.84294283401687,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 45.86774716700893,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 46.88111249997746,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 47.89187570894137,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 48.91069754201453,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 49.93593354197219,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 50.95875212503597,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 51.96488891693298,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 52.976758374948986,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 54.00090158393141,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 55.01125733403023,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 56.04198991693556,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 57.062171416939236,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 58.08628799999133,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 59.11434374994133,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 60.12761179194786,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    },
+    {
+      "host_s": 61.15311983402353,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 2
+      }
+    }
+  ],
+  "boot_before": 414,
+  "image_sha256": "7118b94ddf2c59edd16cab1130850745832b178a948bf1827a610bbd1719e9fc",
+  "crash_counter_before": 1,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "status_before": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "start_reply": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 1
+  },
+  "start_reply_s": 0.012881291098892689,
+  "start_host": 669050.939236416,
+  "memory_percent": [
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836,
+    94.4814682006836
+  ],
+  "listening_stable_seconds": 60.087424083962105,
+  "functional_pass": true,
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "status_after": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 414,
+  "crash_counter_after": 1,
+  "archive_after": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "cleanup_completed": true
+}

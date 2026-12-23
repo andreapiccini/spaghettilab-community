@@ -5,6 +5,21 @@
 #include "error_codes.h"
 #include "health_supervisor.h"
 #include "hal_system.h"
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+#include "device_registry.h"
+enum {REGISTRY_CLOSED=1u,REGISTRY_JOB=2u};
+static atomic_uint registry_control,registry_ticket;
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+static atomic_uint registry_handoff;
+uint8_t runtime_services_registry_handoff(void)
+{
+ atomic_store_explicit(&registry_handoff,1,memory_order_release);
+ if(!runtime_services_registry_idle())return 1;
+ atomic_store_explicit(&registry_handoff,0,memory_order_release);return 0;
+}
+#endif
+volatile uint32_t sbb_runtime_registry_round_count;
+#endif
 /* Descriptor channels retain32jobs; two private telemetry buffers are enough
  * because telemetry is coalescible, not an IO capacity limit. No VM pointers. */
 typedef struct {uint32_t epoch,sequence,kind,slot;} Descriptor;
@@ -24,6 +39,12 @@ ErrorCode runtime_services_init(HalQueue *runtime)
 {
     if(!runtime)return HAL_INVALID_PARAM;
     ready=used=last_valid=pending_valid=0;sequence=last_epoch=0;
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    atomic_init(&registry_control,0);atomic_init(&registry_ticket,0);sbb_runtime_registry_round_count=0;
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+    atomic_init(&registry_handoff,0);
+#endif
+#endif
     atomic_init(&generation,1);atomic_init(&worker_started,0);runtime_queue=runtime;
     memset(status_slot,0,sizeof status_slot);memset(&last_status,0,sizeof last_status);
     uint32_t before=0,after=0,psram=0;
@@ -77,7 +98,49 @@ uint8_t runtime_services_worker_ready(void)
 {return ready&&atomic_load_explicit(&worker_started,memory_order_acquire)!=0;}
 ErrorCode runtime_services_admission(void)
 {return !ready?HAL_NOT_SUPPORTED:runtime_services_worker_ready()?ERR_OK:HAL_BUSY;}
-uint8_t runtime_services_worker_idle(void){return ready&&!used;}
+uint8_t runtime_services_telemetry_idle(void){return ready&&!used;}
+uint8_t runtime_services_worker_idle(void)
+{
+ return runtime_services_telemetry_idle()
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+   && runtime_services_registry_idle()
+#endif
+ ;
+}
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+uint8_t runtime_services_registry_idle(void)
+{return !ready || !(atomic_load_explicit(&registry_control,memory_order_acquire)&REGISTRY_JOB);}
+ErrorCode runtime_services_registry_close(void)
+{
+ if(!ready)return ERR_OK; /* Standalone fixtures have no worker-owned lease. */
+ unsigned before=atomic_fetch_or_explicit(&registry_control,REGISTRY_CLOSED,memory_order_acq_rel);
+ return before&REGISTRY_JOB?HAL_BUSY:ERR_OK;
+}
+ErrorCode runtime_services_registry_open(void)
+{
+ if(!ready)return ERR_OK;
+ unsigned before=atomic_load_explicit(&registry_control,memory_order_acquire);
+ if(before&REGISTRY_JOB)return HAL_BUSY;
+ atomic_fetch_and_explicit(&registry_control,~(unsigned)REGISTRY_CLOSED,memory_order_release);
+ return ERR_OK;
+}
+ErrorCode runtime_services_registry_request(void)
+{
+ if(!ready)return HAL_NOT_SUPPORTED;
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+ /* A closed/inflight lease is authoritative even when the work hint is empty. */
+ if(atomic_load_explicit(&registry_control,memory_order_acquire))return HAL_BUSY;
+ if(!device_registry_maintenance_needed())return ERR_OK;
+#endif
+ unsigned expected=0;
+ if(!atomic_compare_exchange_strong_explicit(&registry_control,&expected,REGISTRY_JOB,memory_order_acq_rel,memory_order_acquire))return HAL_BUSY;
+ uint32_t ticket=atomic_load_explicit(&registry_ticket,memory_order_relaxed)+1u;if(!ticket)ticket=1;
+ atomic_store_explicit(&registry_ticket,ticket,memory_order_release);
+ Descriptor job={ticket,ticket,2,0};ErrorCode err=hal_queue_send(requests,&job);
+ if(err!=ERR_OK)atomic_fetch_and_explicit(&registry_control,~(unsigned)REGISTRY_JOB,memory_order_release);
+ return err;
+}
+#endif
 void runtime_services_round(void)
 {
     health_supervisor_service_heartbeat();
@@ -90,6 +153,26 @@ void runtime_services_round(void)
     if(!pending_valid) {
         if(hal_queue_receive(requests,&pending,20000)!=ERR_OK)return;
         pending_valid=1;
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        if(pending.kind==2) {
+            unsigned state=atomic_load_explicit(&registry_control,memory_order_acquire);
+            if((state&REGISTRY_JOB) && pending.sequence==atomic_load_explicit(&registry_ticket,memory_order_acquire) && pending.epoch==pending.sequence) {
+                /* The lease spans remote resolvers and Bus publications OUTSIDE
+                 * Registry.lock as well. Never acknowledge retirement early. */
+                (void)device_registry_round();++sbb_runtime_registry_round_count;
+                state=atomic_fetch_and_explicit(&registry_control,~(unsigned)REGISTRY_JOB,memory_order_acq_rel);
+                if((state&REGISTRY_CLOSED)
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+                   || atomic_exchange_explicit(&registry_handoff,0,memory_order_acq_rel)
+#endif
+                  ) {
+                    const HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
+                    (void)hal_queue_send(runtime_queue,&wake);
+                }
+            }
+            pending_valid=0;return; /* No empty-job feedback loop to Runtime. */
+        }
+#endif
         if(pending.kind==1&&pending.slot<2) {
             StatusSlot *slot=&status_slot[pending.slot];
             RuntimeStatusOutput value={.epoch=pending.epoch,.sequence=pending.sequence,.alive_mask=slot->input.alive_mask};

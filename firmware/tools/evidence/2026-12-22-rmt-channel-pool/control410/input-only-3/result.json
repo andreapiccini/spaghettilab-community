@@ -1,0 +1,853 @@
+{
+  "completed": true,
+  "scope": "Input-only control exact410a OFF after cold reset, no Pulse API; observe Safety before/after Stop/Delete, not a pulse qualification",
+  "log_records": [
+    {
+      "time_ms": 4137,
+      "code": 61446,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 6245,
+      "code": 61447,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 6248,
+      "code": 61446,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 11771,
+      "code": 61447,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 11772,
+      "code": 61446,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 20011,
+      "code": 61447,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 20014,
+      "code": 61446,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 28245,
+      "code": 61447,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "time_ms": 28247,
+      "code": 61446,
+      "source": 11,
+      "packed_level_boot": 22,
+      "a": 0,
+      "b": 0
+    }
+  ],
+  "criterion_passed": true,
+  "before": {
+    "time_us": 28251885,
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 50.0,
+      "slowest_turn_us": 0
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "boot_before": 389,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "package_sha256": "de5bd20eb7cdc908b2fb956250f9cf318e5ced491b1cc0c32bf619fbeb3d44c6",
+  "max_reported_log_lost": 0,
+  "start_reply_time_us": 33476338,
+  "snapshot": {
+    "snapshot": 3,
+    "protothread": 0,
+    "position": 23,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after_input": {
+    "time_us": 35532265,
+    "status": {
+      "program_state": 4,
+      "board_mode": 2,
+      "running": [],
+      "cpu_load": 40.0,
+      "slowest_turn_us": 622
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 3,
+        "state": 2,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "receptions": [
+    {
+      "status": 0,
+      "length": 0
+    },
+    {
+      "status": 0,
+      "length": 0
+    },
+    {
+      "status": 0,
+      "length": 0
+    }
+  ],
+  "before_stop_time_us": 35548573,
+  "after_stop": {
+    "time_us": 35635644,
+    "status": {
+      "program_state": 5,
+      "board_mode": 3,
+      "running": [],
+      "cpu_load": 40.0,
+      "slowest_turn_us": 622
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "before_delete_time_us": 35650569,
+  "after_delete": {
+    "time_us": 35922485,
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 54.0,
+      "slowest_turn_us": 0
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "final": {
+    "time_us": 36451576,
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 54.0,
+      "slowest_turn_us": 0
+    },
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "cleanup_rows_passed": true,
+  "cleanup_completed": true,
+  "diagnostic_capture_completed": true,
+  "boot_after": 389,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  }
+}

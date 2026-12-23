@@ -7,9 +7,21 @@
 #include "decisions.h"
 #include "error_codes.h"
 static uint16_t u16(const uint8_t *p) {return (uint16_t)(p[0]|((uint16_t)p[1]<<8));}
-static uint8_t used(uint16_t t) {return (registry.token_bits[t>>3]>>(t&7))&1;}
-static void reserve(uint16_t t) {registry.token_bits[t>>3]|=(uint8_t)(1u<<(t&7));}
-static void retire(uint16_t t) {registry.token_bits[t>>3]&=(uint8_t)~(1u<<(t&7));}
+static uint8_t used(uint16_t t) {return (REGISTRY_TOKENS[t>>3]>>(t&7))&1;}
+static void reserve(uint16_t t) {
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    if(used(t))return;
+    ++registry.token_used;
+#endif
+    REGISTRY_TOKENS[t>>3]|=(uint8_t)(1u<<(t&7));
+}
+static void retire(uint16_t t) {
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    if(!used(t))return;
+    --registry.token_used;
+#endif
+    REGISTRY_TOKENS[t>>3]&=(uint8_t)~(1u<<(t&7));
+}
 static DeviceRequest *by_token(uint16_t t)
 {
     for(unsigned i=0;i<32;++i)if(registry.requests[i].state && registry.requests[i].token==t)return &registry.requests[i];
@@ -226,8 +238,15 @@ void registry_cancel_all_locked(void)
         DeviceRequest *r=&registry.requests[i];if(r->state==REQUEST_POSTED)r->cancelled=1;else memset(r,0,sizeof *r);
     }
     for(unsigned i=0;i<registry.count;++i)memset(registry.entries[i].commands,0,sizeof registry.entries[i].commands);
-    memset(registry.raw,0,sizeof registry.raw);
-    memset(registry.queued,0,sizeof registry.queued);memset(registry.token_bits,0,sizeof registry.token_bits);registry.wake_pending=0;
+    memset(registry.raw,0,128u*sizeof registry.raw[0]);
+    memset(registry.queued,0,sizeof registry.queued);
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    if(registry.token_used)memset(REGISTRY_TOKENS,0,REGISTRY_TOKEN_BYTES);
+    registry.token_used=0;
+#else
+    memset(REGISTRY_TOKENS,0,REGISTRY_TOKEN_BYTES);
+#endif
+    registry.wake_pending=0;
 }
 void device_registry_cancel_all(void)
 {
@@ -237,7 +256,11 @@ void device_registry_cancel_all(void)
 uint8_t registry_quiet_locked(void)
 {
     for(unsigned i=0;i<32;++i)if(registry.requests[i].state || registry.queued[i])return 0;
-    for(unsigned i=0;i<sizeof registry.token_bits;++i)if(registry.token_bits[i])return 0;
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    if(registry.token_used)return 0;
+#else
+    for(unsigned i=0;i<REGISTRY_TOKEN_BYTES;++i)if(REGISTRY_TOKENS[i])return 0;
+#endif
     return 1;
 }
 ErrorCode device_registry_quiescent(void)

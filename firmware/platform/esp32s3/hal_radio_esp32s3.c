@@ -54,34 +54,62 @@ static void stop(WifiBackend *b)
     esp_netif_t *netif=atomic_exchange(&b->netif,NULL);if(netif)esp_netif_destroy_default_wifi(netif);
     atomic_store(&b->ip_ready,0);atomic_store(&b->reconnect,0);memset(&b->config,0,sizeof b->config);
 }
-static ErrorCode start(WifiBackend *b,uint32_t operation)
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+#include "esp_heap_caps.h"
+#include "esp_attr.h"
+/* Private bench metadata only. The radio worker owns all fields except the
+ * bounded failure slots, uniquely reserved by the atomic fetch-add. */
+static struct {
+    atomic_uint capturing,failures;
+    volatile uint32_t step,size[4],caps[4],dma_before,dma_largest,dma_minimum;
+    volatile int32_t sdk_error,hal_error,callback_error;
+} sbb_radio_start_diag;
+_Static_assert(sizeof(sbb_radio_start_diag)<=80,"Radio bench metadata budget");
+static void IRAM_ATTR radio_alloc_failed(size_t size,uint32_t caps,const char *function)
+{
+    (void)function;
+    if(!atomic_load_explicit(&sbb_radio_start_diag.capturing,memory_order_relaxed))return;
+    unsigned n=atomic_fetch_add_explicit(&sbb_radio_start_diag.failures,1,memory_order_relaxed);
+    if(n<4){sbb_radio_start_diag.size[n]=(uint32_t)size;sbb_radio_start_diag.caps[n]=caps;}
+}
+static inline void radio_diag_note(uint32_t step){sbb_radio_start_diag.step=step;}
+static inline esp_err_t radio_diag_sdk(esp_err_t error){sbb_radio_start_diag.sdk_error=error;return error;}
+#define RADIO_NOTE(n) radio_diag_note(n)
+#define RADIO_SDK(n,expression) (radio_diag_note(n),radio_diag_sdk(expression))
+#define RADIO_START_IMPL radio_start_observed
+#else
+#define RADIO_NOTE(n) ((void)0)
+#define RADIO_SDK(n,expression) (expression)
+#define RADIO_START_IMPL start
+#endif
+static ErrorCode RADIO_START_IMPL(WifiBackend *b,uint32_t operation)
 {
     ErrorCode err=radio_core_configuration(RADIO_WIFI,operation,&b->config);if(err!=ERR_OK)return err;
     /* Do not erase existing settings/calibration on NVS initialization errors. */
-    if(nvs_flash_init()!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(2,nvs_flash_init())!=ESP_OK)return HAL_IO;
     static uint8_t network_initialized;
     if(!network_initialized) {
-        if(esp_netif_init()!=ESP_OK)return HAL_IO;
-        esp_err_t event=esp_event_loop_create_default();if(event!=ESP_OK&&event!=ESP_ERR_INVALID_STATE)return HAL_IO;
+        if(RADIO_SDK(3,esp_netif_init())!=ESP_OK)return HAL_IO;
+        esp_err_t event=RADIO_SDK(4,esp_event_loop_create_default());if(event!=ESP_OK&&event!=ESP_ERR_INVALID_STATE)return HAL_IO;
         network_initialized=1;
     }
     /* The default helpers assert/abort on allocation or attach failure. Keep
      * radio admission recoverable instead of resetting the whole controller. */
     esp_netif_config_t netif_config=b->config.wifi_station?(esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_STA():
         (esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_AP();
-    esp_netif_t *netif=esp_netif_new(&netif_config);if(!netif)return SYS_OUT_OF_MEMORY;
+    RADIO_NOTE(5);esp_netif_t *netif=esp_netif_new(&netif_config);if(!netif)return SYS_OUT_OF_MEMORY;
     atomic_store(&b->netif,netif);atomic_store(&b->active,operation);
-    esp_err_t attached=b->config.wifi_station?esp_netif_attach_wifi_station(netif):esp_netif_attach_wifi_ap(netif);
+    esp_err_t attached=b->config.wifi_station?RADIO_SDK(6,esp_netif_attach_wifi_station(netif)):RADIO_SDK(6,esp_netif_attach_wifi_ap(netif));
     if(attached!=ESP_OK)return HAL_IO;
-    esp_err_t handlers=b->config.wifi_station?esp_wifi_set_default_wifi_sta_handlers():esp_wifi_set_default_wifi_ap_handlers();
+    esp_err_t handlers=b->config.wifi_station?RADIO_SDK(7,esp_wifi_set_default_wifi_sta_handlers()):RADIO_SDK(7,esp_wifi_set_default_wifi_ap_handlers());
     if(handlers!=ESP_OK)return HAL_IO;
     wifi_init_config_t init=WIFI_INIT_CONFIG_DEFAULT();
-    if(esp_wifi_init(&init)!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(8,esp_wifi_init(&init))!=ESP_OK)return HAL_IO;
     b->initialized=1;
-    if(esp_wifi_set_storage(WIFI_STORAGE_RAM)!=ESP_OK)return HAL_IO;
-    if(esp_event_handler_instance_register(WIFI_EVENT,ESP_EVENT_ANY_ID,wifi_event,(void *)(uintptr_t)operation,&b->wifi_event)!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(9,esp_wifi_set_storage(WIFI_STORAGE_RAM))!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(10,esp_event_handler_instance_register(WIFI_EVENT,ESP_EVENT_ANY_ID,wifi_event,(void *)(uintptr_t)operation,&b->wifi_event))!=ESP_OK)return HAL_IO;
     b->wifi_event_registered=1;
-    if(esp_event_handler_instance_register(IP_EVENT,IP_EVENT_STA_GOT_IP,wifi_event,(void *)(uintptr_t)operation,&b->ip_event)!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(10,esp_event_handler_instance_register(IP_EVENT,IP_EVENT_STA_GOT_IP,wifi_event,(void *)(uintptr_t)operation,&b->ip_event))!=ESP_OK)return HAL_IO;
     b->ip_event_registered=1;
     wifi_config_t config={0};size_t ssid=strlen(b->config.ssid),password=strlen(b->config.password);
     if(b->config.wifi_station) {
@@ -93,12 +121,12 @@ static ErrorCode start(WifiBackend *b,uint32_t operation)
         config.ap.authmode=WIFI_AUTH_WPA2_PSK;config.ap.pmf_cfg.capable=true;
     }
     atomic_store(&b->reconnect,b->config.wifi_station);atomic_store(&b->ip_ready,!b->config.wifi_station);
-    if(esp_wifi_set_mode(b->config.wifi_station?WIFI_MODE_STA:WIFI_MODE_AP)!=ESP_OK||
-       esp_wifi_set_config(b->config.wifi_station?WIFI_IF_STA:WIFI_IF_AP,&config)!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(11,esp_wifi_set_mode(b->config.wifi_station?WIFI_MODE_STA:WIFI_MODE_AP))!=ESP_OK||
+       RADIO_SDK(12,esp_wifi_set_config(b->config.wifi_station?WIFI_IF_STA:WIFI_IF_AP,&config))!=ESP_OK)return HAL_IO;
     /* Keep RF entropy continuously available while issuing pairing/session
      * randomness; station modem sleep could otherwise gate the high-speed ADC. */
-    if(b->config.wifi_station&&esp_wifi_set_ps(WIFI_PS_NONE)!=ESP_OK)return HAL_IO;
-    if(esp_wifi_start()!=ESP_OK)return HAL_IO;
+    if(b->config.wifi_station&&RADIO_SDK(13,esp_wifi_set_ps(WIFI_PS_NONE))!=ESP_OK)return HAL_IO;
+    if(RADIO_SDK(14,esp_wifi_start())!=ESP_OK)return HAL_IO;
     atomic_store(&b->entropy_operation,operation);
     memset(&config,0,sizeof config);uint64_t now=(uint64_t)esp_timer_get_time();
     b->connect_deadline=now+30000000u;b->retry_at=now;
@@ -112,6 +140,24 @@ static uint8_t address_ready(WifiBackend *b)
     return netif&&esp_wifi_sta_get_ap_info(&access)==ESP_OK&&
         !strncmp((const char *)access.ssid,b->config.ssid,32)&&esp_netif_get_ip_info(netif,&info)==ESP_OK&&info.ip.addr!=0;
 }
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+static ErrorCode start(WifiBackend *b,uint32_t operation)
+{
+    const uint32_t caps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT|MALLOC_CAP_DMA;
+    atomic_store(&sbb_radio_start_diag.capturing,0);atomic_store(&sbb_radio_start_diag.failures,0);
+    sbb_radio_start_diag.step=1;sbb_radio_start_diag.sdk_error=ESP_OK;
+    sbb_radio_start_diag.hal_error=ERR_OK;
+    sbb_radio_start_diag.dma_before=heap_caps_get_free_size(caps);
+    sbb_radio_start_diag.dma_largest=heap_caps_get_largest_free_block(caps);
+    sbb_radio_start_diag.callback_error=heap_caps_register_failed_alloc_callback(radio_alloc_failed);
+    atomic_store(&sbb_radio_start_diag.capturing,1);
+    ErrorCode error=radio_start_observed(b,operation);
+    atomic_store(&sbb_radio_start_diag.capturing,0);
+    sbb_radio_start_diag.hal_error=error;
+    sbb_radio_start_diag.dma_minimum=heap_caps_get_minimum_free_size(caps);
+    return error;
+}
+#endif
 static void worker(void *arg)
 {
     WifiBackend *b=arg;uint32_t attempted=0;

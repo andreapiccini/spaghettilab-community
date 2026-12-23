@@ -10,6 +10,12 @@
 #include "error_code.h"
 #include "hal_types.h"
 
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+/** Experimental startup-only, nonconcurrent and idempotent storage reservation.
+ * Call before contexts or direct pulse use. Failure propagates; no partial TX. */
+ErrorCode hal_pulse_storage_init(void);
+#endif
+
 /** Send snapshots all input items before returning; caller may release input
  * on successful admission. Receive borrows its output until terminal completion. */
 ErrorCode hal_pulse_send(RowId row, const uint32_t *items, uint16_t count,

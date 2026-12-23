@@ -1,0 +1,163 @@
+{
+  "completed": false,
+  "scope": "PhysicalWiFiSTA and BLE concurrently enabled,60s ready/PSRAM, singlecontroller preserved",
+  "samples": [
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "wifi_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 0
+      }
+    },
+    {
+      "phase": "ble_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      }
+    },
+    {
+      "phase": "ble_state",
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      }
+    },
+    {
+      "phase": "both",
+      "host_s": 0.013557292055338621,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      }
+    },
+    {
+      "phase": "both",
+      "host_s": 1.047983624972403,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      }
+    }
+  ],
+  "boot_before": 422,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "memory_percent": [
+    92.63572692871094,
+    92.6361083984375,
+    92.6767349243164,
+    95.6556167602539
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "error": "RuntimeError('PSRAM exceeds95percent')",
+  "boot_after": 422,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "checks_completed": true
+}

@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "scope": "Read-only final recovery check; no radio or program start",
+  "boot": 424,
+  "crash_counter": 0,
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "archive": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  }
+}

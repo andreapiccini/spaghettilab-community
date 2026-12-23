@@ -36,7 +36,16 @@ static uint16_t input_len;
 static uint64_t unique_id, last_rx, last_link_publish;
 static uint32_t expected[2],last_usb_hello,last_radio_hello[2];
 static uint8_t uploading[2];
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+/* DEC-FLOW-FRAMES-PSRAM-20261223: Comm owns request; reply retains its
+ * existing lock. Neither object is a DMA/ISR buffer. Startup-only lifetime. */
+static void *frames_storage;
+#define request (((sbb_Frame *)frames_storage)[0])
+#define reply (((sbb_Frame *)frames_storage)[1])
+#else
 static sbb_Frame request, reply;
+#endif
+static uint8_t frames_ready;
 static HalLock *reply_lock;
 static ErrorCode flow_reply_usb_error(uint32_t id,ErrorCode code);
 /* COM-05: runs only in comm, callbacks outside every transport lock. */
@@ -86,7 +95,7 @@ ErrorCode flow_reply_send(FlowChannel channel,FlowPriority priority,uint32_t epo
     hal_unlock(reply_lock);return err;
 }
 sbb_Frame *flow_channel_frame_acquire(void)
-{return reply_lock?flow_reply_acquire():NULL;}
+{return frames_ready&&reply_lock?flow_reply_acquire():NULL;}
 void flow_channel_frame_release(void){if(reply_lock)hal_unlock(reply_lock);}
 ErrorCode flow_channel_send_acquired(FlowChannel channel,FlowPriority priority,uint32_t epoch,uint8_t retain)
 {
@@ -96,6 +105,7 @@ ErrorCode flow_channel_send_acquired(FlowChannel channel,FlowPriority priority,u
 }
 ErrorCode flow_channel_reply_rows(FlowChannel channel,uint32_t id,const sbb_RowsState *rows,uint32_t epoch)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!rows||rows->rows_count>16||!id||!epoch)return COM_INVALID_MESSAGE;
     sbb_Frame *out=flow_reply_acquire();out->request_id=id;out->which_body=sbb_Frame_rows_state_tag;out->body.rows_state=*rows;
     return flow_reply_send(channel,PRIORITY_REPLY,epoch);
@@ -104,6 +114,7 @@ ErrorCode flow_channel_reply_rows(FlowChannel channel,uint32_t id,const sbb_Rows
  * send obtains only the TX lock, so the lock order never reverses. */
 ErrorCode flow_channel_reply_result(FlowChannel channel, uint32_t id, ErrorCode code, uint32_t position)
 {
+    if(!frames_ready)return HAL_BUSY;
     (void)hal_lock(reply_lock);
     memset(&reply, 0, sizeof reply);
     reply.request_id = id; reply.which_body = sbb_Frame_result_tag;
@@ -116,6 +127,7 @@ ErrorCode flow_channel_reply_result(FlowChannel channel, uint32_t id, ErrorCode 
 /* COM-02. */
 ErrorCode flow_reply_error(FlowChannel channel, uint32_t id, ErrorCode code)
 {
+    if(!frames_ready)return HAL_BUSY;
     (void)hal_lock(reply_lock);
     memset(&reply, 0, sizeof reply);
     reply.request_id = id; reply.which_body = sbb_Frame_error_tag;
@@ -127,6 +139,7 @@ ErrorCode flow_reply_error(FlowChannel channel, uint32_t id, ErrorCode code)
 /* COM-04. */
 ErrorCode flow_reply_ack(FlowChannel channel, uint32_t id, uint32_t next)
 {
+    if(!frames_ready)return HAL_BUSY;
     (void)hal_lock(reply_lock);
     memset(&reply, 0, sizeof reply);
     reply.request_id = id; reply.which_body = sbb_Frame_ack_tag;
@@ -260,6 +273,11 @@ static void dispatch(FlowChannel channel,const uint8_t *raw,uint16_t len)
 /* COM-02/05: startup, before app handler registrations and context creation. */
 ErrorCode flow_channel_init(HalQueue *comm_queue)
 {
+    frames_ready=0;
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+    ErrorCode storage_error=hal_big_static_alloc(2u*sizeof(sbb_Frame),&frames_storage);
+    if(storage_error!=ERR_OK){reply_lock=NULL;return storage_error;}
+#endif
     request_guard=NULL;tunnel_send=NULL;tunnel_transmit=NULL;atomic_store(&controller,0);
     memset(handlers, 0, sizeof handlers); memset(hooks, 0, sizeof hooks);
     memset(uploading, 0, sizeof uploading); memset(expected, 0, sizeof expected);
@@ -277,6 +295,10 @@ ErrorCode flow_channel_init(HalQueue *comm_queue)
     uint32_t state = 0;
     if (err == ERR_OK) err = internal_bus_publish(TOPIC_FLOW_LINK, LOG_SOURCE_FLOW_CHANNEL, (uint8_t *)&state, 4);
     last_link_publish = hal_time_us();
+    if(err==ERR_OK)frames_ready=1;
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+    else {reply_lock=NULL;(void)hal_big_static_release(&frames_storage);}
+#endif
     return err;
 }
 /* COM-02: handlers are configured at startup in comm ownership. */
@@ -295,6 +317,7 @@ static ErrorCode flow_reply_usb_error(uint32_t id,ErrorCode code)
 }
 ErrorCode flow_channel_validate_tunnel(uint8_t node,const uint8_t *raw,uint16_t len)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!node||node>125||!raw||!len||len>CODEC_MAX_PACKET)return COM_INVALID_MESSAGE;
     if(linked&&(flow_channel_active_channel()!=CHANNEL_CAN_TUNNEL||flow_channel_tunnel_node()!=node))return HAL_BUSY;
     ErrorCode err=message_codec_decode(raw,len,&request);
@@ -305,6 +328,7 @@ ErrorCode flow_channel_validate_tunnel(uint8_t node,const uint8_t *raw,uint16_t 
 }
 ErrorCode flow_channel_on_tunnel(uint8_t node,const uint8_t *raw,uint16_t len)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!node||node>125||len>CODEC_MAX_PACKET||(len&&!raw))return COM_INVALID_MESSAGE;
     if(linked&&(flow_channel_active_channel()!=CHANNEL_CAN_TUNNEL||flow_channel_tunnel_node()!=node))return HAL_BUSY;
     if(!len){reset_session();atomic_store(&controller,node);publish_owner();return ERR_OK;}
@@ -313,9 +337,10 @@ ErrorCode flow_channel_on_tunnel(uint8_t node,const uint8_t *raw,uint16_t len)
     if(!linked&&request.which_body!=sbb_Frame_hello_tag)set_link(1);
     dispatch(CHANNEL_CAN_TUNNEL,raw,len);return ERR_OK;
 }
-sbb_Frame *flow_receive_scratch(void) {return &request;}
+sbb_Frame *flow_receive_scratch(void) {return frames_ready?&request:NULL;}
 ErrorCode flow_channel_on_radio(FlowChannel channel,const uint8_t *raw,uint16_t len)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!flow_channel_is_radio(channel)||!raw||!len||len>FLOW_RADIO_RAW_MAX)return COM_INVALID_MESSAGE;
     if(linked&&flow_channel_active_channel()!=channel)return HAL_BUSY;
     ErrorCode err=message_codec_decode(raw,len,&request);
@@ -334,6 +359,7 @@ void flow_channel_radio_lost(FlowChannel channel)
 }
 ErrorCode flow_channel_on_tunnel_reply(uint64_t board,const uint8_t *raw,uint16_t len,uint32_t epoch)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!board||!raw||!len||len>CODEC_MAX_PACKET||!epoch||epoch!=flow_channel_epoch())return COM_INVALID_MESSAGE;
     ErrorCode err=message_codec_decode(raw,len,&request);
     if(err!=ERR_OK||!request.request_id||request.security.size||(request.target_board&&request.target_board!=board))return COM_INVALID_MESSAGE;
@@ -346,6 +372,7 @@ ErrorCode flow_channel_tunnel_touch(uint8_t node)
 }
 ErrorCode flow_channel_on_tunnel_notification(uint64_t board,const uint8_t *raw,uint16_t len,uint32_t epoch,uint64_t *ticket)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(!board||!raw||!len||len>CODEC_MAX_PACKET||!epoch||epoch!=flow_channel_epoch()||!ticket||!linked||!flow_channel_is_gateway(flow_channel_active_channel()))return COM_INVALID_MESSAGE;
     ErrorCode err=message_codec_decode(raw,len,&request);
     if(err!=ERR_OK||(request.request_id&&request.which_body!=sbb_Frame_samples_tag)||request.security.size||request.target_board!=board)return COM_INVALID_MESSAGE;
@@ -359,6 +386,7 @@ ErrorCode flow_channel_on_tunnel_notification(uint64_t board,const uint8_t *raw,
 }
 ErrorCode flow_channel_tunnel_failed(uint64_t board,uint32_t id,uint32_t epoch,ErrorCode error)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(error==ERR_OK)return COM_INVALID_MESSAGE;
     uint8_t raw[CODEC_MAX_PACKET];uint16_t len;
     hal_lock(reply_lock);memset(&reply,0,sizeof reply);reply.request_id=id;reply.which_body=sbb_Frame_error_tag;reply.body.error.code=error;
@@ -370,6 +398,7 @@ ErrorCode flow_channel_tunnel_failed(uint64_t board,uint32_t id,uint32_t epoch,E
  * a new packet suffix. Physical disconnect also discards partial input. */
 ErrorCode flow_channel_on_usb(const UsbEvent *event)
 {
+    if(!frames_ready)return HAL_BUSY;
     if (!event || event->len > sizeof event->data) return COM_INVALID_MESSAGE;
     if (event->kind == USB_DISCONNECTED) {
         input_len = discarding = 0;
@@ -411,6 +440,7 @@ ErrorCode flow_channel_on_usb(const UsbEvent *event)
 /* COM-03/05/06: always called, including when no USB item arrived. */
 ErrorCode flow_channel_round(void)
 {
+    if(!frames_ready)return HAL_BUSY;
     if (linked && hal_time_us() - last_rx >= (uint64_t)D47_FLOW_LINK_LOST_MS * 1000u) {
         if(flow_channel_is_radio(flow_channel_active_channel()))flow_radio_close(flow_channel_active_channel());
         else set_link(0);
@@ -445,6 +475,7 @@ void flow_channel_set_request_guard(FlowRequestGuard guard) {request_guard=guard
 /* FW-02: reuse the shared reply scratch instead of allocating another Frame. */
 ErrorCode flow_channel_boot_notice(ErrorCode error,uint32_t epoch)
 {
+    if(!frames_ready)return HAL_BUSY;
     if(error!=ERR_OK&&error!=FW_BOOT_FAILED)return COM_INVALID_MESSAGE;
     FlowChannel channel=flow_channel_active_channel();
     sbb_Frame *out=flow_reply_acquire();

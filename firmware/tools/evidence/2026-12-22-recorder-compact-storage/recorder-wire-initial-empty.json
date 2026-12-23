@@ -1,0 +1,76 @@
+{
+  "completed": false,
+  "scope": "Physical recorder compact RAM to unchanged wire12B; exact3000 sequential values plus cursor tail across512B chunks; not wrap/capacity/electrical qualification",
+  "image_sha256": "83110c70209a0cfd6494e62efdb9d22da465e69daee5c6547aa89d821c705179",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 370,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "9e8a2804b86797bcf32f1fec9fa16947d27bed07302d9fc2a223650558ed9456",
+  "vm_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 42,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      3000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "error": "AssertionError({'capture_id': 65535, 'first_index': 0, 'records': 0, 'record_bytes': 12, 'networks': []})",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 370,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

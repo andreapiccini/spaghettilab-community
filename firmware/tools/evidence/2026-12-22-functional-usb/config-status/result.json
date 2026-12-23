@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "scope": "Physical settings validation and read-only inventory/radio availability; no credentials, pairing, provisioning or radio activation",
+  "cases": [
+    {
+      "name": "Valid existing log configuration roundtrip",
+      "passed": true
+    },
+    {
+      "name": "Wrong settings length refused",
+      "passed": true,
+      "error": "write_setting: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Out-of-range log level refused",
+      "passed": true,
+      "error": "write_setting: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Rejected settings leave previous configuration unchanged",
+      "passed": true
+    },
+    {
+      "name": "System-only setting refuses Flow writer with unchanged value",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Unknown setting refused",
+      "passed": true,
+      "error": "read_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Reachable inventory snapshot contains local board",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "name": "Radio status reports disabled transports without exposing credentials",
+      "passed": true,
+      "status": {
+        "enabled": false,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 0,
+        "error": 3850
+      }
+    }
+  ],
+  "boot_before": 399,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "roster": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 1104968148,
+        "source_index": 0
+      }
+    ]
+  },
+  "radio_availability": {
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0,
+    "error": 3850
+  },
+  "radio_hardware_qualification": "BLOCKED: protected radio storage/provisioning unavailable",
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "cleanup_completed": true
+}

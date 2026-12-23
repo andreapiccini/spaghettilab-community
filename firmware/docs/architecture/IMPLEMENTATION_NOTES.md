@@ -1,4 +1,86 @@
+> **Checkpoint finale23dicembre:** [radio/RAM](../../tools/RADIO_FLOW_FRAMES_2026-12-23.md), [ripresa](../../tools/RESUME_2026-12-23.md). Immagine0cbf/boot424, radioOFF. Frame PSRAM:9504B interni recuperati; due radio READY60s PASS, max heap93,7073%. Non ancora traffico/acquisizioni simultanei o qualifica completa. Corretto il vecchio95,66%: pool interno, non PSRAM.
+
+> Aggiornamento RAM/CPU del 22 dicembre: [checkpoint corrente](../backlog/RAM_CPU_CONSOLIDATION_2026-12-22.md). Prevale sui checkpoint storici sotto: timer/VM07/32/ADC superati, finale7adc installato; CPU sotto carico e qualifica v1 restano aperte.
+
 # Registro di implementazione e differenze rispetto al manuale
+
+## Checkpoint finale22dicembre — riferimento410a ripristinato, boot383
+
+**Stato verificato:** BIN410a7e7ec7536b3fcd3ded87710dc7f83989fbe08f1dfffac12e87436a21c59a,
+SDKconfermato, boot383,10s guardiareadonly completata; Idle/programma rimosso,
+16righe isolate, INFO, crashcounter0, archivio23/364 invariato. Nessun debugger
+attivo. USBsession78 unicoowner, ultimo comando74completo; prossimo75 solo dopo
+ricontrollo stato. Nessun altro dispositivo toccato. Nessunpush/main/tag/CI nuova.
+
+Il migliore timing resta69914attese1ms in2×60s,extra medio38,975513µs,
+max722µs,0anticipi/oltre+1ms,3640oltre100µs. Valorestorico della stessa immagine,
+non rimisurato nella guardiafinale. Picco21ms delprecedente7036 ancoraaperto.
+
+Diagnosi12fasi1kHz:1012,5giri/s, Registry253µs trascorsi, CPUstrumentata95,26%
+Core1. Bsolo fa79,49% e17,4µs, maconobserverOFF peggiora iltimer:16B63,07µs
+(2oltre+1ms),32B47,64µs (5oltre+1ms). **B NONselezionato, ripristinatoOFF**.
+Il CPU79,49 vale solo16B strumentato, NONil410a corrente oidle. Tempi perfase
+includono lock/IRQ/checkpoint, non CPU pura. Tretest Registry/commands/remote
+ASan/UBSan passati; CANmulti/periferiche e tutte lefunzioni nonqualificati.
+
+RequisitoFlow F75/FLOW-TIME-01 registrato nelvault e in
+`docs/backlog/FLOW_TIMER_QUALITY.md`: visibilità extra, stima/misura/garanzia,
+validità eunità; nessunavviso autorizza degradofunzioni o nuove tolleranze.
+Prossimeipotesi annotate, nonimplementate: debuginattivo senza scansioni,
+attese variabili come secondadiagnosi distinta, attribuzione picchi e RAM/DMA.
+Nessun servizio attivo diradato. Non avviare campagne o caricare immagini alla
+cieca. **CacheSDKmutable contiene9795/32B scartato**: nonflasharla; usareproof
+congelata410a o ricompilare esplicitamente profilo corretto. Piani e dati in
+ tools/TIMING_RESULTS_2026-12-22.md e tools/evidence/2026-12-22-registry-empty-recheck.
+Questo checkpoint prevale sulle cronologie precedenti.
+
+
+## Checkpoint22dicembre — timing39µs, diagnosi costo CPU in corso
+
+Prevale sulle cronologie sottostanti. Vedere `tools/TIMING_RESULTS_2026-12-22.md`
+rispetto alla radicefirmware. Migliore immagine senza osservatori410a7e: due60s,
+69914attese1ms, mediaextra38,975513µs, max722µs,0anticipi/oltre+1ms;3640oltre100µs.
+Il picco21ms del precedente7036 resta aperto. Lead32 e16 non anticipano la vera
+scadenza utente; IRAMR2totale7424B. Bitmap+record10B preservano capacità eformato.
+CPUstrumentata conunPT1kHz:32retry Core0/1=59,16/92,08%;16=62,02/94,02%.
+Dispersione su32 elevata: non attribuire causalmente la differenza alla lead.
+CPU16boot378concluso, Idle16isolateINFO, archivio23/364 invariato. Si prepara
+profiler12fasi esistente per misurare la causa prima di cambiare cadenze.
+Nessun servizio rimosso; nessuna qualifica complessiva/main/tag/nuovaCI.
+USBunicoowner session78; soloCodex carica; ignorare ESPcamera estraneo.
+
+
+## Checkpoint attuale: timer medio sotto 100 µs, picco raro ancora aperto
+
+Il riepilogo aggiornato è in **tools/TIMING_RESULTS_2026-12-22.md** rispetto alla
+radice firmware. Prevale sui checkpoint storici sotto. Variante 22 funzioni IRAM
+con bitmap PSRAM e registratore compatto: due finestre integrali, 69.979 campioni,
+media extra 68,166836 µs, zero anticipi; una violazione oltre +1 ms, massimo
+21.059 µs nella prima, 550 µs nella seconda. Non nascondere la violazione e non
+chiamare tutte le attese entro 100 µs. Variante candidata, non adozione v1.
+La sola bitmap supera D59; insieme al recorder compatto la PSRAM misurata resta
+al 91,458%, picco osservato 91,483%, senza ridurre capacità o alzare soglie.
+
+BIN corrente 7036b6e5e871f591c806382b5cebebe115ccc8f6726b8fb366895db799c7b328,
+ELF9aedb985808637c66b3aa10e0f0d8bdf2e02fc62d28ddee293c5451539c4b63e,
+SDK confermato, boot374 dopo reset normale e guardie. Normale diagnostica INFO,
+Idle e16 righe isolate al checkpoint risorse; azione50 di regressione temporale
+in corso. Owner USB esclusivo session78: leggere lo stato prima di operare.
+Non aprire un secondo client né toccare la distinta camera ESP32 di Claude.
+
+Sono pendenti gli esiti di50 (singolo+concorrenti1/10/100), poi51 VM07/32contesti
+se passa. Nessun'altra modifica prima dei risultati. Il picco a5s suggerisce
+commitNVS/GC; lettura codice verificata, causalità fisica non ancora provata.
+Il test separato dopo6s è solo diagnostico e non sostituisce il fallimento.
+Nessun anticipo32µs, nessun poolRMT o FIFO migrati. La transazione allocazione
+sampler è compilata separatamente ma OFF/non caricata, non attestata risolta.
+CacheSDK attuale22+bitmap+compact; usare immagini congelate per rollback.
+Rollback pronto: work/v1-r2-compact-rollback-2026-12-22 rispetto alla radice
+progettoChatGPT; non è un ripristino già effettuato. Tutto il nuovo lavoro resta
+non committato; HEAD6e5ceab, preservare lib/generated/.dsdl-inputs preesistente.
+Nessunmain/tag/nuovaCI. Tutte le altre funzioni e combinazioni rimangono da
+qualificare; registrare esiti e aggiornare questo checkpoint prima di fermarsi.
+
 
 ## Esperimenti22dicembre:stato e contratti
 

@@ -1,5 +1,18 @@
 # First-resume Q8 — nessun beneficio medio rilevato
 
+## Rettifica del profilo host,22dicembre
+
+Le ricevute host/native originarie qui conservate riportano in realtàQ16/A+B ON:
+lo script copiato non aggiornava il dizionario dei flag. La precedente frase
+«19gruppi e6nativiQ8» era errata. La buildSDK e la misura fisicaQ8 erano invece
+correttamenteQ8,come verificato dal profilo compilato;nessuna variante promossa.
+Rieseguite davvero19regressioniASan/UBSan aQ8,A/B/causaleOFF,tutte passate:
+vedere corrected-host con argomenti eflag compilati verificati. Le6native
+originarie restanoQ16/A+B,non sono nuove proveQ8. Le ricevute non vengono riscritte.
+I2controlliQ16 e3default restano validi nei propri profili. Il negativoScheduler
+originario era anch’esso nel profiloQ16/A+B,non un nuovo negativoQ8.
+
+
 Piano registrato prima di modificare CMake e aspettative sui frammenti nei test.
 Parametri16/8 già esistenti:estesoQ8 a first-resume/reentry/post-wake mantenendo
 vincoli reciproci. Il default restaQ16. La prima istruzione dopo la scadenza

@@ -44,16 +44,45 @@ static bool IRAM_ATTR sampler_descriptor_error(gdma_channel_handle_t channel,gdm
 {
     (void)channel;(void)event;(void)arg;atomic_store_explicit(&sampler_dma_failure,HAL_IO,memory_order_release);return false;
 }
+#if defined(SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION) && SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION
+/* No hardware owns this group yet. Publish only a complete ring so failed
+ * admission cannot progressively consume DMA memory across later attempts. */
+static ErrorCode allocate_ring(void)
+{
+    if(descriptors)return ERR_OK; /* Only complete groups are published. */
+    dma_descriptor_t *next_descriptors=heap_caps_aligned_alloc(
+        64,BLOCKS*sizeof *next_descriptors,MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA);
+    if(!next_descriptors)return SYS_OUT_OF_MEMORY;
+    uint16_t *next_buffers[BLOCKS]={0};
+    for(unsigned i=0;i<BLOCKS;++i) {
+        next_buffers[i]=heap_caps_aligned_alloc(
+            64,BLOCK_BYTES,MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA);
+        if(!next_buffers[i]) {
+            for(unsigned j=0;j<i;++j)heap_caps_free(next_buffers[j]);
+            heap_caps_free(next_descriptors);
+            return SYS_OUT_OF_MEMORY;
+        }
+    }
+    for(unsigned i=0;i<BLOCKS;++i)buffers[i]=next_buffers[i];
+    descriptors=next_descriptors;
+    return ERR_OK;
+}
+#endif
 static ErrorCode start_digital(uint16_t requested_rows,uint32_t requested_rate)
 {
     if(!requested_rows || !requested_rate || requested_rate>D9_DIGITAL_RATE_HZ)return HAL_INVALID_PARAM;
     if(dma || peripheral_on)return HAL_BUSY;
+#if defined(SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION) && SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION
+    ErrorCode allocation_status=allocate_ring();
+    if(allocation_status!=ERR_OK)return allocation_status;
+#else
     if(!descriptors)descriptors=heap_caps_aligned_alloc(64,BLOCKS*sizeof *descriptors,MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA);
     if(!descriptors)return SYS_OUT_OF_MEMORY;
     for(unsigned i=0;i<BLOCKS;++i) {
         if(!buffers[i])buffers[i]=heap_caps_aligned_alloc(64,BLOCK_BYTES,MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA);
         if(!buffers[i])return SYS_OUT_OF_MEMORY;
     }
+#endif
     memset(descriptors,0,BLOCKS*sizeof *descriptors);
     for(unsigned i=0;i<BLOCKS;++i) {
         descriptors[i].dw0.size=BLOCK_BYTES;descriptors[i].buffer=buffers[i];

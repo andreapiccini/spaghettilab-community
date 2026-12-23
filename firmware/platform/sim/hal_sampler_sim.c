@@ -95,3 +95,7 @@ ErrorCode hal_sampler_quiescent(void)
 {
     sim_sampler_tick(hal_time_us());enter();ErrorCode err=sampler.state?HAL_BUSY:ERR_OK;leave();return err;
 }
+
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+ErrorCode hal_sampler_storage_init(void){return ERR_OK;}
+#endif

@@ -1,0 +1,28 @@
+.topic main_count 514 value int none main 100
+.chapter main protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 main_count
+    SWAP
+    SYSCALL publish
+    PUSH_I8 10
+    SYSCALL wait_ms
+    JMP loop
+.topic worker_count 515 value int none worker 100
+.chapter worker protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 worker_count
+    SWAP
+    SYSCALL publish
+    PUSH_I8 20
+    SYSCALL wait_ms
+    JMP loop

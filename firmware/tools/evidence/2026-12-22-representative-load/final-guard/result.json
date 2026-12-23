@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "scope": "10s final idle USB guard, no program deployment or reset",
+  "boot_before": 399,
+  "samples": [
+    {
+      "host_at": 658269.858574916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 658271.876074916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 658273.895003,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 658275.909959208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_at": 658277.919658916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "boot_after": 399,
+  "archive": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  }
+}

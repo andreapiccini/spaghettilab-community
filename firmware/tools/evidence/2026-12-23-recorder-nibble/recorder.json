@@ -1,0 +1,712 @@
+{
+  "completed": true,
+  "scope": "Physical3s recorder9B index on three numeric signals, automatic stop, exact partial reread and mapping reset on reuse; no timing/performance or full ring claim",
+  "cases": [
+    {
+      "name": "Automatic3s stop and three ordered signals agree with live USB",
+      "passed": true,
+      "counts": {
+        "514": 30,
+        "515": 15,
+        "517": 15
+      },
+      "live_matches": {
+        "514": 30,
+        "515": 15,
+        "517": 15
+      },
+      "records": 60
+    },
+    {
+      "name": "Recorder cursor returns exact unchanged suffix",
+      "passed": true,
+      "first": 10,
+      "records": 50
+    },
+    {
+      "name": "Recorder storage reused for a new independent recording",
+      "passed": true,
+      "records": 10,
+      "bytes": 120
+    }
+  ],
+  "values": [
+    {
+      "network": 514,
+      "value": 71,
+      "time_us": 67607182,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 72,
+      "time_us": 67707473,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 37,
+      "time_us": 67781767,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 7,
+      "time_us": 67773786,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 73,
+      "time_us": 67807868,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 74,
+      "time_us": 67908340,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 75,
+      "time_us": 68008939,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 38,
+      "time_us": 67982102,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 8,
+      "time_us": 67974437,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 76,
+      "time_us": 68109410,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 9,
+      "time_us": 68174875,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 77,
+      "time_us": 68209834,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 39,
+      "time_us": 68182601,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 78,
+      "time_us": 68310176,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 40,
+      "time_us": 68383137,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 10,
+      "time_us": 68375271,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 79,
+      "time_us": 68410572,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 80,
+      "time_us": 68510893,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 81,
+      "time_us": 68611324,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 41,
+      "time_us": 68583679,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 11,
+      "time_us": 68575801,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 82,
+      "time_us": 68711787,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 42,
+      "time_us": 68784098,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 12,
+      "time_us": 68776329,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 83,
+      "time_us": 68812170,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 84,
+      "time_us": 68912600,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 43,
+      "time_us": 68984491,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 13,
+      "time_us": 68976925,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 85,
+      "time_us": 69012932,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 86,
+      "time_us": 69113281,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 87,
+      "time_us": 69213756,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 44,
+      "time_us": 69185143,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 14,
+      "time_us": 69177387,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 88,
+      "time_us": 69314206,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 45,
+      "time_us": 69385695,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 15,
+      "time_us": 69377815,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 89,
+      "time_us": 69414680,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 90,
+      "time_us": 69515119,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 46,
+      "time_us": 69586149,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 16,
+      "time_us": 69578366,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 91,
+      "time_us": 69615563,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 92,
+      "time_us": 69716138,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 93,
+      "time_us": 69816574,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 47,
+      "time_us": 69786580,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 17,
+      "time_us": 69778828,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 94,
+      "time_us": 69916918,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 48,
+      "time_us": 69987029,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 18,
+      "time_us": 69979237,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 95,
+      "time_us": 70017261,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 96,
+      "time_us": 70117684,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 97,
+      "time_us": 70218016,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 49,
+      "time_us": 70187538,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 19,
+      "time_us": 70179657,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 98,
+      "time_us": 70318414,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 20,
+      "time_us": 70380207,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 99,
+      "time_us": 70418773,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 50,
+      "time_us": 70388122,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 100,
+      "time_us": 70519105,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 51,
+      "time_us": 70588564,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 21,
+      "time_us": 70580746,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 101,
+      "time_us": 70619534,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 102,
+      "time_us": 70719892,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 103,
+      "time_us": 70820174,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 52,
+      "time_us": 70788998,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 22,
+      "time_us": 70781288,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 104,
+      "time_us": 70920639,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 23,
+      "time_us": 70981847,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 105,
+      "time_us": 71021091,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 53,
+      "time_us": 70989312,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 106,
+      "time_us": 71121561,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 54,
+      "time_us": 71189723,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 24,
+      "time_us": 71182239,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 107,
+      "time_us": 71222047,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 108,
+      "time_us": 71322470,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 109,
+      "time_us": 71422921,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 55,
+      "time_us": 71390121,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 25,
+      "time_us": 71382686,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 110,
+      "time_us": 71523287,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 26,
+      "time_us": 71583208,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 111,
+      "time_us": 71623775,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 56,
+      "time_us": 71590469,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 112,
+      "time_us": 71724130,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 57,
+      "time_us": 71790771,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 27,
+      "time_us": 71783727,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 113,
+      "time_us": 71824601,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 114,
+      "time_us": 71925180,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 58,
+      "time_us": 71991329,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 28,
+      "time_us": 71984261,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 115,
+      "time_us": 72025673,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 116,
+      "time_us": 72126058,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 29,
+      "time_us": 72184639,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 117,
+      "time_us": 72226426,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 59,
+      "time_us": 72191746,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 118,
+      "time_us": 72326852,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 60,
+      "time_us": 72392092,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 30,
+      "time_us": 72384994,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 119,
+      "time_us": 72427168,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 120,
+      "time_us": 72527632,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 61,
+      "time_us": 72592499,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 31,
+      "time_us": 72585357,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 121,
+      "time_us": 72628142,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 122,
+      "time_us": 72728532,
+      "quality": 0
+    },
+    {
+      "network": 517,
+      "value": 32,
+      "time_us": 72785813,
+      "quality": 0
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 36.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 423,
+  "crash_counter_before": 0,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "package_sha256": "e40370187c2a54e6699700a5358bda96f5b0c1665865c236fa9b492319a56f41",
+  "log_lost": 0,
+  "mcu_before_recorder_us": 67616054,
+  "recording_start_host": 673745.073823916,
+  "recording_end_host": 673748.483105666,
+  "mcu_after_recorder_us": 71034796,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 60,
+    "record_bytes": 12,
+    "networks": [
+      514,
+      515,
+      517
+    ],
+    "bytes": 720,
+    "sha256": "4b453143fb412ae1686a8724f0ab3847886f11e24b435101f88ba78deb32ebf6"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 47.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 423,
+  "archive_after": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "cleanup_completed": true
+}

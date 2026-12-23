@@ -1,0 +1,108 @@
+{
+  "completed": true,
+  "scope": "Physical recorder compact RAM to unchanged wire12B; exact3000 sequential values plus cursor tail across512B chunks; not wrap/capacity/electrical qualification",
+  "image_sha256": "83110c70209a0cfd6494e62efdb9d22da465e69daee5c6547aa89d821c705179",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 370,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "34229d6f5be45f20c3c7e785325cddfe592d2519a4246ac5791a686a3b818fe3",
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 252
+  },
+  "vm_snapshot": {
+    "snapshot": 2,
+    "protothread": 0,
+    "position": 42,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      3000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "full_download": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 3000,
+    "record_bytes": 12,
+    "networks": [
+      514
+    ],
+    "bytes": 36000,
+    "data_sha256": "6923bb10e7e7f401d72cf41a6feb690faaacaff43f88a7ab8dc3c7e0bda5d76b",
+    "first_value": 0,
+    "last_value": 2999,
+    "reserved_bytes_zero": true
+  },
+  "cursor_tail": {
+    "capture_id": 65535,
+    "first_index": 2990,
+    "records": 10,
+    "record_bytes": 12,
+    "networks": [
+      514
+    ],
+    "data_sha256": "17c970fdcd52e665754b5a978b40d7d99b5e8d8d356d6d7cb3367bfd5a2ab51c"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 57.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 370,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

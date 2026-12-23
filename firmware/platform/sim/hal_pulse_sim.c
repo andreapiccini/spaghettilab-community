@@ -8,6 +8,10 @@
 #include "sim_private.h"
 #include "sim_control.h"
 #include "error_codes.h"
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+/* SIM owns its existing fixtures; this hook models only startup compatibility. */
+ErrorCode hal_pulse_storage_init(void){return ERR_OK;}
+#endif
 #define ROWS 16u
 #define ITEMS 256u
 typedef struct {

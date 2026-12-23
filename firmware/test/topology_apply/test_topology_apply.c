@@ -12,6 +12,7 @@
 #include "topology_store.h"
 #include "topology_plan.h"
 #include "device_registry.h"
+#include "runtime_services.h"
 #include "internal_bus.h"
 #include "message_codec.h"
 #include "hal_storage.h"
@@ -55,10 +56,17 @@ static uint32_t send(void)
 }
 static void hello(void)
 {memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_hello_tag;tx.body.hello.protocol_version=1;send();}
+static void runtime_step(void)
+{
+ sim_step(CONTEXT_RUNTIME);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+ for(unsigned job=0;job<4&&!runtime_services_registry_idle();++job)sim_step(CONTEXT_SERVICE);
+#endif
+}
 static void drive(unsigned us,uint8_t comm)
 {
  for(unsigned at=0;at<us;at+=1000) {
-  sim_advance_us(1000);for(unsigned n=0;n<3;n++) {sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);sim_step(CONTEXT_CAN);}
+  sim_advance_us(1000);for(unsigned n=0;n<3;n++) {sim_step(CONTEXT_SAFETY);runtime_step();sim_step(CONTEXT_CAN);}
   if(comm)pump();
   if(comm&&(at+1000)%1000000==0){memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_ping_tag;send();}
  }
@@ -67,7 +75,11 @@ static void start_board(void)
 {
  memset(registers,0,sizeof registers);registers[4]=0x0a;registers[5]=0x50;registers[8]=6;registers[9]=0x40;
  TEST_ASSERT_EQUAL(ERR_OK,sim_add_i2c_word_device(BUS_I2C_INTERNAL,0x40,registers,sizeof registers));
- sim_add_backbone_expanders();firmware_start();TEST_ASSERT_FALSE(sim_restart_requested());hello();
+ sim_add_backbone_expanders();firmware_start();
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+ sim_step(CONTEXT_SERVICE);
+#endif
+ TEST_ASSERT_FALSE(sim_restart_requested());hello();
 }
 static void reset_board(uint64_t uid)
 {test_reset_all();used=ids=result_id=position=0;result=0xffff;sim_set_unique_id(uid);start_board();}

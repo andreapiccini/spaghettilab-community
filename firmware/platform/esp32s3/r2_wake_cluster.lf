@@ -1,0 +1,50 @@
+# Placement only; ordinary task code, not cache-off safe. Exact symbols only.
+
+[mapping:sbb_r2_wake_scheduler]
+archive: libscheduler.a
+entries:
+    scheduler:scheduler_executor_checkpoint (noflash_text)
+    scheduler:wake_waits (noflash_text)
+    scheduler:drain_commands (noflash_text)
+    scheduler:r2_run (noflash_text)
+    scheduler:deadline_allowed (noflash_text)
+
+[mapping:sbb_r2_wake_interpreter]
+archive: libinterpreter.a
+entries:
+    interpreter:interpreter_resume (noflash_text)
+    interpreter:interpreter_context (noflash_text)
+    interpreter:interpreter_count (noflash_text)
+
+[mapping:sbb_r2_wake_esp32s3]
+archive: libesp32s3.a
+entries:
+    hal_platform_services_esp32s3:hal_queue_receive (noflash_text)
+    hal_platform_services_esp32s3:hal_time_us (noflash_text)
+    hal_deadline_esp32s3:hal_deadline_pending (noflash_text)
+    hal_deadline_esp32s3:hal_deadline_ack (noflash_text)
+
+[mapping:sbb_r2_wake_mode_manager]
+archive: libmode_manager.a
+entries:
+    mode_manager:may_run (noflash_text)
+
+[mapping:sbb_r2_wake_runtime_services]
+archive: libruntime_services.a
+entries:
+    runtime_services:runtime_services_admission (noflash_text)
+
+[mapping:sbb_r2_wake_row_manager]
+archive: librow_manager.a
+entries:
+    row_manager:row_manager_runtime_detach_status (noflash_text)
+
+[mapping:sbb_r2_wake_health_supervisor]
+archive: libhealth_supervisor.a
+entries:
+    health_supervisor:health_supervisor_is_stopping (noflash_text)
+
+[mapping:sbb_r2_wake_firmware_update]
+archive: libfirmware_update.a
+entries:
+    firmware_update:firmware_update_active (noflash_text)

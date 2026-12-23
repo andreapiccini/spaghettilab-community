@@ -626,9 +626,33 @@ static void test_shared_frame_lease_copies_bytes_and_releases_on_every_outcome(v
     TEST_ASSERT_TRUE(next_reply());TEST_ASSERT_EQUAL(1004,rx.request_id);TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,rx.body.result.error);
     TEST_ASSERT_FALSE(next_reply());
 }
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+static void test_psram_frames_fail_closed_and_retry_after_startup_failure(void)
+{
+    test_reset_all();
+    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_init(0));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(UsbEvent),&queue));
+    uint32_t before,after;sim_big_memory_usage(&before,NULL);
+    sim_set_big_memory_limit(before+2u*sizeof(sbb_Frame)-1u);
+    TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,flow_channel_init(queue));
+    TEST_ASSERT_NULL(flow_channel_frame_acquire());
+    TEST_ASSERT_EQUAL(HAL_BUSY,flow_channel_round());
+    sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
+    sim_set_big_memory_limit(2u*1024u*1024u);
+    TEST_ASSERT_EQUAL(ERR_OK,flow_channel_init(queue));
+    sbb_Frame *frame=flow_channel_frame_acquire();TEST_ASSERT_NOT_NULL(frame);
+    flow_channel_frame_release();
+    hello();
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_shared_frame_lease_copies_bytes_and_releases_on_every_outcome);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+    RUN_TEST(test_psram_frames_fail_closed_and_retry_after_startup_failure);
+#endif
+    RUN_TEST(test_shared_frame_lease_copies_bytes_and_releases_on_every_outcome);
     RUN_TEST(test_firmware_targets_are_staged_locally_without_changing_other_routing);
     RUN_TEST(test_explicit_firmware_board_plan_survives_local_dispatch);
     RUN_TEST(test_new_local_hello_resets_a_logical_session_without_physical_usb_detach);

@@ -1,0 +1,163 @@
+{
+  "completed": true,
+  "scope": "Same wait population: exact total sum equality with VM aggregates; correlated IRQ subset separate; receive API spanning IRQ is not proof of kernel-blocked state",
+  "rows": [
+    {
+      "timestamp_ms": 169311,
+      "code": 52736,
+      "a": 26434,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52737,
+      "a": 26431,
+      "b": 3
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52738,
+      "a": 17,
+      "b": 26414
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52739,
+      "a": 5619483,
+      "b": 972
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52740,
+      "a": 72,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52741,
+      "a": 634254,
+      "b": 3038845
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52742,
+      "a": 1249126,
+      "b": 696867
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52743,
+      "a": 51,
+      "b": 786
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52744,
+      "a": 128,
+      "b": 125
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52745,
+      "a": 65,
+      "b": 1654
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52746,
+      "a": 0,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52752,
+      "a": 21226,
+      "b": 18921
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52753,
+      "a": 38398,
+      "b": 77584
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52754,
+      "a": 2529909,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52755,
+      "a": 73575,
+      "b": 212172
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52756,
+      "a": 21087,
+      "b": 620289
+    },
+    {
+      "timestamp_ms": 169311,
+      "code": 52757,
+      "a": 35846,
+      "b": 4159
+    },
+    {
+      "timestamp_ms": 169312,
+      "code": 52758,
+      "a": 34413,
+      "b": 1931904
+    },
+    {
+      "timestamp_ms": 169312,
+      "code": 52766,
+      "a": 1,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 169312,
+      "code": 52767,
+      "a": 2,
+      "b": 14
+    }
+  ],
+  "registry_excluded": true,
+  "count": 26434,
+  "invalid": 0,
+  "matched_irq": 26431,
+  "missing_irq": 3,
+  "total_mean_extra_us": 212.58542029204813,
+  "stage_mean_us_correlated_subset": [
+    23.996594907494988,
+    114.9727592599599,
+    47.25988422685483,
+    26.365517763232567
+  ],
+  "receive_span_count": 17,
+  "other_receive_count": 26414,
+  "receive_split_means_us": [
+    3.823529411764706,
+    97.29411764705883
+  ],
+  "phase_mean_us_all": [
+    0.8029810093061965,
+    0.7157827040932133,
+    1.4525989256260876,
+    2.935007944314141,
+    95.70662782779753,
+    0.0,
+    2.783347204358024,
+    8.026481047136263,
+    0.7977226299462813,
+    23.465574638722856,
+    1.356056593780737,
+    0.1573352500567451,
+    1.301846107286071,
+    73.08405840962396
+  ],
+  "canceled": 0,
+  "phase_mismatches": 0,
+  "rejected_irq": 0
+}

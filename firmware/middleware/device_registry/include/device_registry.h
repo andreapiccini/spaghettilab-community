@@ -1,4 +1,6 @@
-/** DEV-01: Runtime mutates registry/topology; snapshot reads are locked. */
+/** DEV-01: Runtime owns topology/VM bindings; snapshot reads are locked.
+ * Complete maintenance is serialized in Runtime, or in the R2 Core0 worker.
+ * Teardown/rebuild must fence the entire asynchronous round, not just its lock. */
 #pragma once
 #include <stdint.h>
 #include "error_code.h"
@@ -55,6 +57,7 @@ uint8_t device_registry_cancel_operation(uint16_t operation);
 uint8_t device_registry_take_result(uint16_t operation,uint32_t values[2]);
 void device_registry_cancel_all(void);
 ErrorCode device_registry_quiescent(void);
+/** Maintenance owner only; never run two rounds concurrently. */
 ErrorCode device_registry_round(void);
 
 /** DEV-03: activate after topic ownership and instances are bound, before Start. */
@@ -81,3 +84,8 @@ ErrorCode device_registry_timeout_status(uint16_t operation);
 /** Runtime only: conservative scheduling hint, no admission or release.
  * False includes initialization/pending work. Producers must publish then wake. */
 uint8_t device_registry_runtime_idle(void);
+
+#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
+/** Conservative atomic work hint ONLY; never authorizes teardown or a command. */
+uint8_t device_registry_maintenance_needed(void);
+#endif

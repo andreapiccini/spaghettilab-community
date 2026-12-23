@@ -1,0 +1,21 @@
+{
+  "scope": "Public boot metadata only; no raw RAM/flash/NVS dump",
+  "lines": [
+    "I (425) boot: Loaded app from partition at offset 0x20000",
+    "I (884) app_init: ELF file SHA256:  ddfc51778...",
+    "I (910) heap_init: At 3FCD9508 len 00010208 (64 KiB): RAM",
+    "I (915) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM",
+    "I (920) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM",
+    "I (925) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM",
+    "I (424) boot: Loaded app from partition at offset 0x1a0000",
+    "I (884) app_init: ELF file SHA256:  3e7458697...",
+    "I (910) heap_init: At 3FCD8708 len 00011008 (68 KiB): RAM",
+    "I (915) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM",
+    "I (920) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM",
+    "I (925) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM"
+  ],
+  "boot_before_upload": 363,
+  "sdk_confirmation_observed": false,
+  "flow_error": "Previous firmware trial failed, code0x0e02",
+  "timing_measurement_started": false
+}

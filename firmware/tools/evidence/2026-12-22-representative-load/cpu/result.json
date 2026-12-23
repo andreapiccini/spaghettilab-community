@@ -1,0 +1,1873 @@
+{
+  "completed": true,
+  "scope": "Physical60s steady CPU by RTOS idle counters per core; two VM cadences10ms/100ms plus120 alternating ADC captures on rows2/3 (1000samples10kS/s each) and USB, new representative workload, task table observer omitted; no latency or uninstrumented-production CPU claim",
+  "cpu_windows": [
+    {
+      "owner": 2,
+      "sequence": 20,
+      "time_ms": 42255,
+      "elapsed_us": 2120577,
+      "idle_us": [
+        974563,
+        1066145
+      ],
+      "busy_percent": [
+        54.0425553988372,
+        49.723825166452336
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 21,
+      "time_ms": 44385,
+      "elapsed_us": 2129979,
+      "idle_us": [
+        979572,
+        1066552
+      ],
+      "busy_percent": [
+        54.01025080528963,
+        49.926642469245
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 22,
+      "time_ms": 46505,
+      "elapsed_us": 2119802,
+      "idle_us": [
+        990237,
+        1075164
+      ],
+      "busy_percent": [
+        53.28634466803975,
+        49.279979922653155
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 23,
+      "time_ms": 48595,
+      "elapsed_us": 2089795,
+      "idle_us": [
+        971366,
+        1053849
+      ],
+      "busy_percent": [
+        53.51859871422795,
+        49.57165655004438
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 24,
+      "time_ms": 50695,
+      "elapsed_us": 2099892,
+      "idle_us": [
+        989342,
+        1072607
+      ],
+      "busy_percent": [
+        52.88605318749726,
+        48.92084926272399
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 25,
+      "time_ms": 52795,
+      "elapsed_us": 2100215,
+      "idle_us": [
+        977355,
+        1062104
+      ],
+      "busy_percent": [
+        53.464050109155494,
+        49.42879657558869
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 26,
+      "time_ms": 54895,
+      "elapsed_us": 2099986,
+      "idle_us": [
+        978483,
+        1056004
+      ],
+      "busy_percent": [
+        53.40526079697674,
+        49.71375999649521
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 27,
+      "time_ms": 57035,
+      "elapsed_us": 2140004,
+      "idle_us": [
+        1012412,
+        1094672
+      ],
+      "busy_percent": [
+        52.69111646520287,
+        48.847198416451555
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 28,
+      "time_ms": 59166,
+      "elapsed_us": 2130743,
+      "idle_us": [
+        993811,
+        1088591
+      ],
+      "busy_percent": [
+        53.358476362470746,
+        48.910262758108324
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 29,
+      "time_ms": 61277,
+      "elapsed_us": 2111085,
+      "idle_us": [
+        975501,
+        1057871
+      ],
+      "busy_percent": [
+        53.79148636838403,
+        49.88970126735778
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 30,
+      "time_ms": 63368,
+      "elapsed_us": 2091153,
+      "idle_us": [
+        962922,
+        1052873
+      ],
+      "busy_percent": [
+        53.952580227271746,
+        49.65107765907133
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 31,
+      "time_ms": 65465,
+      "elapsed_us": 2096826,
+      "idle_us": [
+        969212,
+        1044737
+      ],
+      "busy_percent": [
+        53.77718513601033,
+        50.17531259150736
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 32,
+      "time_ms": 67585,
+      "elapsed_us": 2120499,
+      "idle_us": [
+        993409,
+        1074942
+      ],
+      "busy_percent": [
+        53.15211183782685,
+        49.307120635284434
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 33,
+      "time_ms": 69705,
+      "elapsed_us": 2119629,
+      "idle_us": [
+        989971,
+        1074987
+      ],
+      "busy_percent": [
+        53.29508135621847,
+        49.2841907711208
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 34,
+      "time_ms": 71815,
+      "elapsed_us": 2110266,
+      "idle_us": [
+        991386,
+        1078050
+      ],
+      "busy_percent": [
+        53.02080401238517,
+        48.91402316106121
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 35,
+      "time_ms": 73918,
+      "elapsed_us": 2103103,
+      "idle_us": [
+        980393,
+        1066899
+      ],
+      "busy_percent": [
+        53.383500475250145,
+        49.27024496660411
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 36,
+      "time_ms": 76025,
+      "elapsed_us": 2106717,
+      "idle_us": [
+        984017,
+        1074372
+      ],
+      "busy_percent": [
+        53.291448258119146,
+        49.002547565714806
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 37,
+      "time_ms": 78134,
+      "elapsed_us": 2109721,
+      "idle_us": [
+        991640,
+        1080443
+      ],
+      "busy_percent": [
+        52.99662846414289,
+        48.78739890250891
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 38,
+      "time_ms": 80227,
+      "elapsed_us": 2092288,
+      "idle_us": [
+        963976,
+        1055378
+      ],
+      "busy_percent": [
+        53.92718402055549,
+        49.55866496390554
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 39,
+      "time_ms": 82305,
+      "elapsed_us": 2078425,
+      "idle_us": [
+        960905,
+        1041838
+      ],
+      "busy_percent": [
+        53.767636551715846,
+        49.87367838627807
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 40,
+      "time_ms": 84425,
+      "elapsed_us": 2119447,
+      "idle_us": [
+        975288,
+        1049493
+      ],
+      "busy_percent": [
+        53.98384578618857,
+        50.48269666568685
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 41,
+      "time_ms": 86527,
+      "elapsed_us": 2102056,
+      "idle_us": [
+        984382,
+        1073296
+      ],
+      "busy_percent": [
+        53.17051496249386,
+        48.94065619564845
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 42,
+      "time_ms": 88665,
+      "elapsed_us": 2138155,
+      "idle_us": [
+        1006367,
+        1086624
+      ],
+      "busy_percent": [
+        52.932925816884186,
+        49.17936258129088
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 43,
+      "time_ms": 90747,
+      "elapsed_us": 2081928,
+      "idle_us": [
+        974623,
+        1060058
+      ],
+      "busy_percent": [
+        53.18651749724294,
+        49.08286934034222
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 44,
+      "time_ms": 92835,
+      "elapsed_us": 2088092,
+      "idle_us": [
+        980360,
+        1063278
+      ],
+      "busy_percent": [
+        53.04996140016819,
+        49.07896778494434
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 45,
+      "time_ms": 94955,
+      "elapsed_us": 2119972,
+      "idle_us": [
+        989401,
+        1071607
+      ],
+      "busy_percent": [
+        53.32952510693537,
+        49.45183238269185
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 46,
+      "time_ms": 97067,
+      "elapsed_us": 2111914,
+      "idle_us": [
+        990206,
+        1077766
+      ],
+      "busy_percent": [
+        53.11333700141199,
+        48.96733484412717
+      ]
+    }
+  ],
+  "image_sha256": "ac055b56f157617a53a0606c12f7e5d5e7a64dca81f98f20a88dcb270f4ba4f0",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 397,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "83674d730ed804672d77681d21fe30fee9ddc07e864ff7f2910dda45d58f5989",
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 45.0,
+    "slowest_turn_us": 99
+  },
+  "window_start_us": 38115330,
+  "pair_start_offsets_s": [
+    0.0002571250079199672,
+    1.0006914580008015,
+    2.011639332980849,
+    3.0071444159839302,
+    4.020520250080153,
+    5.008028625044972,
+    6.024203125038184,
+    7.000630000024103,
+    8.008753583068028,
+    9.000601583044045,
+    10.016332749975845,
+    11.016431500087492,
+    12.008858208078891,
+    13.01668600004632,
+    14.018012874992564,
+    15.005921166040935,
+    16.020745250047185,
+    17.017131000058725,
+    18.01708833302837,
+    19.008733458002098,
+    20.005703708040528,
+    21.00416975002736,
+    22.000415666028857,
+    23.01604675000999,
+    24.022540708072484,
+    25.000448375009,
+    26.017125916085206,
+    27.010052666068077,
+    28.013854500022717,
+    29.021058208076283,
+    30.00028600008227,
+    31.01658725005109,
+    32.022334291017614,
+    33.008630208089016,
+    34.005583791062236,
+    35.014016375062056,
+    36.00056720804423,
+    37.01693237503059,
+    38.000327666057274,
+    39.01150691602379,
+    40.00494695804082,
+    41.01390054100193,
+    42.015957208001055,
+    43.00022508308757,
+    44.01663962507155,
+    45.00015462504234,
+    46.00436075008474,
+    47.00843583303504,
+    48.00993287505116,
+    49.02047687501181,
+    50.00377875007689,
+    51.02091795799788,
+    52.01671462506056,
+    53.00003208301496,
+    54.01228400005493,
+    55.00829754106235,
+    56.00836729106959,
+    57.003525000065565,
+    58.005367708043195,
+    59.01659195800312
+  ],
+  "captures": [
+    {
+      "capture_id": 1,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "faccdccf8e17180d9a5cec576b80250631f86c03cba3977b16c94335e31ec037",
+      "bytes": 2000,
+      "host_duration_s": 0.15830354194622487
+    },
+    {
+      "capture_id": 2,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ef6ca1d23a798db4340c6a8d2eb74a6c39ef8ae3beca3c7cab8d0470f7dc8d67",
+      "bytes": 2000,
+      "host_duration_s": 0.15027733403258026
+    },
+    {
+      "capture_id": 3,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a8a00c2eaad4bd28d5e1055a33c311ca8b4b5f1649b8336aaf9dbde3bcb4410c",
+      "bytes": 2000,
+      "host_duration_s": 0.15092812501825392
+    },
+    {
+      "capture_id": 4,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6e2eddd588019165d08860d36e10f3d895ed300965132f2a2cbe2b3d3a64ef7c",
+      "bytes": 2000,
+      "host_duration_s": 0.15208762499969453
+    },
+    {
+      "capture_id": 5,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "3961b10db75269c72b740d658ffcde05671cd043ea7864add066af05e64f86e0",
+      "bytes": 2000,
+      "host_duration_s": 0.15442174999043345
+    },
+    {
+      "capture_id": 6,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "2bfdecb1957da5033ae1b512e6b590cf9523f64cc2a8d8dbc0dc5ebe5a14b3d1",
+      "bytes": 2000,
+      "host_duration_s": 0.14711920905392617
+    },
+    {
+      "capture_id": 7,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e602b15d7bd6c2517bbf4f94200cbc7c9250e51c316af3461c24d2bd02b09177",
+      "bytes": 2000,
+      "host_duration_s": 0.1477377919945866
+    },
+    {
+      "capture_id": 8,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a19a381f92b0a3bbfd67d4a79796ab95e1014505f20651b019b019782e9517b5",
+      "bytes": 2000,
+      "host_duration_s": 0.15049091691616923
+    },
+    {
+      "capture_id": 9,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b3a090bcbb9f3d6671ab02d3a42556e657958ccfe959b9546977cd74344029e2",
+      "bytes": 2000,
+      "host_duration_s": 0.14958504203241318
+    },
+    {
+      "capture_id": 10,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "4357e6746db933520037aad69d397f5907f9dcaaba726a5b8a7d063e7bc6f069",
+      "bytes": 2000,
+      "host_duration_s": 0.14922320807818323
+    },
+    {
+      "capture_id": 11,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ea8985dbe203d934ff438f58b8c3c09561525bb86fbb3f798ef61f9735882900",
+      "bytes": 2000,
+      "host_duration_s": 0.1477281249826774
+    },
+    {
+      "capture_id": 12,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "52b033b2d5842e8c64065c6b470e34322447d25eec7fdacc65404afdb791ae97",
+      "bytes": 2000,
+      "host_duration_s": 0.1483157080365345
+    },
+    {
+      "capture_id": 13,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "7f2438b28b97ce4d9ec1174b7f6aab300f908d2ac6233b14cf025a379a3db2de",
+      "bytes": 2000,
+      "host_duration_s": 0.1499593750340864
+    },
+    {
+      "capture_id": 14,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9cb1e9e669abac64edfb81b3d32d4f8692b8705ef0763ebe8c126ba60a1b8958",
+      "bytes": 2000,
+      "host_duration_s": 0.14356949995271862
+    },
+    {
+      "capture_id": 15,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e9be557f5e2a0d9d7a1cc3442cdc78877bc37747e620ad75fefe9b7295adf92b",
+      "bytes": 2000,
+      "host_duration_s": 0.1497952080098912
+    },
+    {
+      "capture_id": 16,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "5d1e435d0f2f45efbdddda533c0b7464a6dd86209e309bbdf0b7a73e7f3860dd",
+      "bytes": 2000,
+      "host_duration_s": 0.1539402089547366
+    },
+    {
+      "capture_id": 17,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "c592bcb81dd8d82de53eb825bddeb6b44c8e63b50d6aeac0fb948262ce304e5b",
+      "bytes": 2000,
+      "host_duration_s": 0.14794141589663923
+    },
+    {
+      "capture_id": 18,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "4b05509cc2730676db99757df54f37662fe52d4e8d0f75acf5e97ff7456648fb",
+      "bytes": 2000,
+      "host_duration_s": 0.15765537496190518
+    },
+    {
+      "capture_id": 19,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ad43d951322510396de22df522fa468c2e33c09707971342980b53bd40b9469d",
+      "bytes": 2000,
+      "host_duration_s": 0.15149316599126905
+    },
+    {
+      "capture_id": 20,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "bb5270eb317cc3f3bc7deb010910e1238d4a5e570a30e2bc4888e5944e838ab0",
+      "bytes": 2000,
+      "host_duration_s": 0.14997970801778138
+    },
+    {
+      "capture_id": 21,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "869624c7467c1b4d796f5203e3cbb725e44b1806b2121d0afff1e55746fd2a55",
+      "bytes": 2000,
+      "host_duration_s": 0.15704550000373274
+    },
+    {
+      "capture_id": 22,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9b2f7c4283a4c333316b5e3d2e9d09874756203e88edeec8237a473992ffbe78",
+      "bytes": 2000,
+      "host_duration_s": 0.14990025002043694
+    },
+    {
+      "capture_id": 23,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e4e749ae8f68cfe8dc6acf2a14788534b6dada1eabc479b5578cb967b8086627",
+      "bytes": 2000,
+      "host_duration_s": 0.15198049996979535
+    },
+    {
+      "capture_id": 24,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a6ec6da8c690007cd469a02f648486d03d60aa16ea30aac8b55378cb3d69b277",
+      "bytes": 2000,
+      "host_duration_s": 0.14793520793318748
+    },
+    {
+      "capture_id": 25,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b21c05c0c30f7bbf870e59434d56213153065d895b50d1206af0413888b5aa80",
+      "bytes": 2000,
+      "host_duration_s": 0.15221583296079189
+    },
+    {
+      "capture_id": 26,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "97d7c73df7a73d55212700e91225fd88cc048b0b9153b68a5073253a4636a7c8",
+      "bytes": 2000,
+      "host_duration_s": 0.15204920910764486
+    },
+    {
+      "capture_id": 27,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "0037da1051ae50f432670adefb14ba40351ad8df9eeb17d78094d5e8b4b13bf6",
+      "bytes": 2000,
+      "host_duration_s": 0.15907479205634445
+    },
+    {
+      "capture_id": 28,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ff6023af53ddd4fd77ab69044229117b67429e8296dc2fb1971582133fb75427",
+      "bytes": 2000,
+      "host_duration_s": 0.15173587494064122
+    },
+    {
+      "capture_id": 29,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ae28d702422a277c8ccf0f9ee89c8cb0b46d2a342c14b11460100fdbcb108a72",
+      "bytes": 2000,
+      "host_duration_s": 0.15140804194379598
+    },
+    {
+      "capture_id": 30,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "02b02b6776be55fd4de7cedc09f4e56b05fce848731d62d9e20ca50692f2d77b",
+      "bytes": 2000,
+      "host_duration_s": 0.1507490840740502
+    },
+    {
+      "capture_id": 31,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "036519981ba18912b132febcc4018322ba8b137e4a90bd9df486751d3d2fee8f",
+      "bytes": 2000,
+      "host_duration_s": 0.14899941603653133
+    },
+    {
+      "capture_id": 32,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "7e94abf05033121e0915dd95cc3bececa90aef549f9314dfedef0e40f3c89d98",
+      "bytes": 2000,
+      "host_duration_s": 0.15992270899005234
+    },
+    {
+      "capture_id": 33,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "8e0e5e2a8e084ddce92681c656fd8d3bb76f3d41eb7ab1ce9792b0846cda1196",
+      "bytes": 2000,
+      "host_duration_s": 0.1516874999506399
+    },
+    {
+      "capture_id": 34,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "7e2d48a50c058b08eeca73fe79c71a2deffd39a3c54dcddf814a933604e69b20",
+      "bytes": 2000,
+      "host_duration_s": 0.16215879190713167
+    },
+    {
+      "capture_id": 35,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "baced91c70eb12c81232edacce61878ec9c434fa07d9d6337ae9f00120a7aa6a",
+      "bytes": 2000,
+      "host_duration_s": 0.1607514169299975
+    },
+    {
+      "capture_id": 36,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "afaf16cf0f2fca794453ff1d6d0914acc3aec27dcc1c95bba83f59c9f4a5e2d9",
+      "bytes": 2000,
+      "host_duration_s": 0.149022875004448
+    },
+    {
+      "capture_id": 37,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "87eb18840fd35b552aee9d2a7e6fba21fed77e95c632c72288f7e5a158ed6bce",
+      "bytes": 2000,
+      "host_duration_s": 0.14951379201374948
+    },
+    {
+      "capture_id": 38,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "5a11f1590d10918bc3ff65078cd5f67a513d1c8aad045bd74aaa44fcc3cb5bdb",
+      "bytes": 2000,
+      "host_duration_s": 0.1535386670148
+    },
+    {
+      "capture_id": 39,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9c7902bd5ad5859eb8104572b878aa13441fcf747db318d5d83f30f1a55d5f6a",
+      "bytes": 2000,
+      "host_duration_s": 0.1514556669862941
+    },
+    {
+      "capture_id": 40,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "5b3a2dde3b1b1e4c2584bf6023459a937e38212ffee1314ed55a056ba1e4228c",
+      "bytes": 2000,
+      "host_duration_s": 0.1497605829499662
+    },
+    {
+      "capture_id": 41,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a87b232c46c39cd42c816feedc737d1ffa518526e5a65fdc533fc27c1165a02c",
+      "bytes": 2000,
+      "host_duration_s": 0.14900012500584126
+    },
+    {
+      "capture_id": 42,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9503b97f091ea5e503becf64780148b1da50e2458e8f3b5b3931552468d5a18b",
+      "bytes": 2000,
+      "host_duration_s": 0.150997249991633
+    },
+    {
+      "capture_id": 43,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "03004b3df560b128829aa16b304f64dce5e3ee5de9138de01d6401b516946757",
+      "bytes": 2000,
+      "host_duration_s": 0.15066412498708814
+    },
+    {
+      "capture_id": 44,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e82a36c9c3d01e1c693b798d908cc5b7555555c731844482a5043e4f2c2455c7",
+      "bytes": 2000,
+      "host_duration_s": 0.15930129098705947
+    },
+    {
+      "capture_id": 45,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "f3678fa694e7136f52c188854b7aebbe495d11f4e60a3be77848ad693fcde26f",
+      "bytes": 2000,
+      "host_duration_s": 0.16122174996417016
+    },
+    {
+      "capture_id": 46,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "8a8234e5a0c5a2de330c2cb16afa31626c1ecd6b507765228deff05e10b45c6b",
+      "bytes": 2000,
+      "host_duration_s": 0.15112079202663153
+    },
+    {
+      "capture_id": 47,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b6fc35bbdd8e3b2ac5fc1e9dc81542db581c6130160a46383649158930a32c1a",
+      "bytes": 2000,
+      "host_duration_s": 0.1539247080218047
+    },
+    {
+      "capture_id": 48,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b2f3fc63a1e354271d6f1d6b0786805dd51ba613bb5acb0dc3c329676e10c2d2",
+      "bytes": 2000,
+      "host_duration_s": 0.14967900002375245
+    },
+    {
+      "capture_id": 49,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "44111c3a39e0813f91329303e00bc0464656abbc0b1ee3f4203874ad2e09fe7c",
+      "bytes": 2000,
+      "host_duration_s": 0.16238741693086922
+    },
+    {
+      "capture_id": 50,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b9796d91d881246ae91a1ff2cd98f6c3302876dba43d2856233e36c5a3676b6b",
+      "bytes": 2000,
+      "host_duration_s": 0.14950204105116427
+    },
+    {
+      "capture_id": 51,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b121b801e026ae19a7d919a6ff5ac4d2b51bd41738d7e00d8726af16e30a263d",
+      "bytes": 2000,
+      "host_duration_s": 0.15011791698634624
+    },
+    {
+      "capture_id": 52,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "bd66451e158570db44373610a80ea266a6687af1dbd605fe157481e0644c97ee",
+      "bytes": 2000,
+      "host_duration_s": 0.1535658339271322
+    },
+    {
+      "capture_id": 53,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "56a5485b790456bc1d7a96eda9b4eb22144418b0852378753471444489c90acc",
+      "bytes": 2000,
+      "host_duration_s": 0.15806862490717322
+    },
+    {
+      "capture_id": 54,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "ec57ad868ca766c06e04995cd3a4b6c2f163f6d5d112498741cf70880baffa42",
+      "bytes": 2000,
+      "host_duration_s": 0.15305320802144706
+    },
+    {
+      "capture_id": 55,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "31daf74c29fbc1c942cfa696ff278f9272f76b329752979463c05bcee5bed4db",
+      "bytes": 2000,
+      "host_duration_s": 0.16299387498293072
+    },
+    {
+      "capture_id": 56,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "c4c85a22c20d126f3a043a8884117b84b5bede022affee0029c60e1140ff1c89",
+      "bytes": 2000,
+      "host_duration_s": 0.15138966706581414
+    },
+    {
+      "capture_id": 57,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e8d72ca09cdc3bfdb8748b0c1021c41a504e6a769ded959a97550dc002f0818f",
+      "bytes": 2000,
+      "host_duration_s": 0.1535457909340039
+    },
+    {
+      "capture_id": 58,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "31708f401ea37f4c0161585f005a6fe381e1dd0093a55977b84374cd8ce9b45f",
+      "bytes": 2000,
+      "host_duration_s": 0.14976858301088214
+    },
+    {
+      "capture_id": 59,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "8296a91d83eb1c3608cac37424572a2f79219380f1e2331aba287996e6c954f3",
+      "bytes": 2000,
+      "host_duration_s": 0.15656508295796812
+    },
+    {
+      "capture_id": 60,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "2ec07aab9dc940bafd47f457ce82133c715858c83c010d9a84fc98fb96a5e5c9",
+      "bytes": 2000,
+      "host_duration_s": 0.15189554204698652
+    },
+    {
+      "capture_id": 61,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b786759cd11307b118c5d89a6d7f69b5707821618bd2db673a66fe188434c50c",
+      "bytes": 2000,
+      "host_duration_s": 0.14983624999877065
+    },
+    {
+      "capture_id": 62,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "cf41ad989f960bb680f625a6485aa86dbad16d61caa3e80f4b980aa3555d3b01",
+      "bytes": 2000,
+      "host_duration_s": 0.15542520792223513
+    },
+    {
+      "capture_id": 63,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "731b2536243d2d84856ec45d0d873c664f5359caa74dc8e82e9a7f9519921802",
+      "bytes": 2000,
+      "host_duration_s": 0.15913945902138948
+    },
+    {
+      "capture_id": 64,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "f6b4fcf5ec74065bd1144c6728f7a95a63a921b8ef053ca49041d5d98332e105",
+      "bytes": 2000,
+      "host_duration_s": 0.15985841595102102
+    },
+    {
+      "capture_id": 65,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6bf05176ffe8906c773ce16c6cbfe72c262a86f10ae32e2c0e7a88cfb13b5228",
+      "bytes": 2000,
+      "host_duration_s": 0.1522504590684548
+    },
+    {
+      "capture_id": 66,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "1bed4426d57f32a88a366fffb2f0bcb223254d610876b14682d2d56998663669",
+      "bytes": 2000,
+      "host_duration_s": 0.16025691700633615
+    },
+    {
+      "capture_id": 67,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "d1788bf7fc454c8b3314dfd0c95e1f6c328bca4c2028d55dc75c5dd47ead3e79",
+      "bytes": 2000,
+      "host_duration_s": 0.15632995893247426
+    },
+    {
+      "capture_id": 68,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "412dc0a1768cf1f9739740cfe29b99df715d8e001bac87a477828f9782fa8d90",
+      "bytes": 2000,
+      "host_duration_s": 0.15955362503882498
+    },
+    {
+      "capture_id": 69,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "47b87989cd1d735619fe489d5ebcdeb160f5c72ad5ba77cadcbf3ab375e2afa4",
+      "bytes": 2000,
+      "host_duration_s": 0.14128687500488013
+    },
+    {
+      "capture_id": 70,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "505a347942fcc0d9e4f4ad7d485f2bf2ee8e61a3fd6b7282777c83e47b8c397f",
+      "bytes": 2000,
+      "host_duration_s": 0.15841012494638562
+    },
+    {
+      "capture_id": 71,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "aa1d3097c9e86d4d960dcdc76bc1b9018ca96d8186fa30751496695aa768a1aa",
+      "bytes": 2000,
+      "host_duration_s": 0.16007154202088714
+    },
+    {
+      "capture_id": 72,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "cedcd19c54ace435af983690f675be6318883dea505cbdf65633d1a36474e90b",
+      "bytes": 2000,
+      "host_duration_s": 0.15514612500555813
+    },
+    {
+      "capture_id": 73,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "15191ebe6564cef44d7309f713761c46eec675739c71ced8e68d848ed82ff85b",
+      "bytes": 2000,
+      "host_duration_s": 0.15541712497361004
+    },
+    {
+      "capture_id": 74,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "97a451d9448bb381f0e8d7dce33d51fa7f0fc8904aae730aaf143625f5048368",
+      "bytes": 2000,
+      "host_duration_s": 0.1507307089632377
+    },
+    {
+      "capture_id": 75,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e0a9d96ea86cdcb69d8a32a7e4fb0bf5d0bed2003f40e9cf6a25eab1c57dad95",
+      "bytes": 2000,
+      "host_duration_s": 0.1486211670562625
+    },
+    {
+      "capture_id": 76,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "8811a8052e8ec385de8a603b9ecb931ebfecdaf62527868198f1b5f679411b9a",
+      "bytes": 2000,
+      "host_duration_s": 0.1505317089613527
+    },
+    {
+      "capture_id": 77,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "52b0ce04874b42a1fdc809938a74a4efce39010ce8eda6cbdd1301020310ae3f",
+      "bytes": 2000,
+      "host_duration_s": 0.14962579193525016
+    },
+    {
+      "capture_id": 78,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "115c27d40158c795e99952fa1b787fd2cbdd3e0d313e8576277fcbb73ab9f52b",
+      "bytes": 2000,
+      "host_duration_s": 0.15358625003136694
+    },
+    {
+      "capture_id": 79,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "da1ccf718ce3fe01a20f12fec9d32b94fdb0610393fd772f64177b9d40c1164a",
+      "bytes": 2000,
+      "host_duration_s": 0.14313958294223994
+    },
+    {
+      "capture_id": 80,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "04985f7929f92d4c817e1087608365777a72a2a1e8884823c581dd87680d42c7",
+      "bytes": 2000,
+      "host_duration_s": 0.14269850007258356
+    },
+    {
+      "capture_id": 81,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "4016d28ace8a750c31c50282d3c05db83999e02ce1825c6530d17426c4459a35",
+      "bytes": 2000,
+      "host_duration_s": 0.15937312506139278
+    },
+    {
+      "capture_id": 82,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "2cd2cff13978fd0f992cbd91522a738aff29865c45b1a1e0df68a87a80102564",
+      "bytes": 2000,
+      "host_duration_s": 0.14983829110860825
+    },
+    {
+      "capture_id": 83,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "bd865381018865aa1c20d287a66add32e954b39d920ad537b1ccdaf31e4f13a1",
+      "bytes": 2000,
+      "host_duration_s": 0.1528668749378994
+    },
+    {
+      "capture_id": 84,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "4a0198950c1ecfe7cb80805931719f3af2f81f79d1d9a52b8f237af3f78529e0",
+      "bytes": 2000,
+      "host_duration_s": 0.14893695898354053
+    },
+    {
+      "capture_id": 85,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "483ef52b2c211de0d7eba6800c9d8e30aea761a134814d810ed48a5d126bf2d5",
+      "bytes": 2000,
+      "host_duration_s": 0.15127625002060086
+    },
+    {
+      "capture_id": 86,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "5baee443298e1b74f8bdcfd742ffa1913c7848b0c5509f1aa4108cff4274052a",
+      "bytes": 2000,
+      "host_duration_s": 0.1529181250371039
+    },
+    {
+      "capture_id": 87,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6a8fb47249ac0a5bc507ee3ccdd944616284f69cf87c5f220c56b7ad167fd6e1",
+      "bytes": 2000,
+      "host_duration_s": 0.15192004200071096
+    },
+    {
+      "capture_id": 88,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6b1842e08659f035d3cf6d04922433887a1235e17adcc595ec76372469004ac2",
+      "bytes": 2000,
+      "host_duration_s": 0.15085120790172368
+    },
+    {
+      "capture_id": 89,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "95f75a4f4fd124d6c2802c4dcb2711e126ae229e384e08e1f79991ac810a6bae",
+      "bytes": 2000,
+      "host_duration_s": 0.1508913750294596
+    },
+    {
+      "capture_id": 90,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "b7d768a220df88ffa605534e845b0fad5e603a200e074b40d3c3472f3f0a569e",
+      "bytes": 2000,
+      "host_duration_s": 0.15011691709514707
+    },
+    {
+      "capture_id": 91,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "1681c39050366474419464387f483ce1c54453701fc1882e9957aa38b665bbab",
+      "bytes": 2000,
+      "host_duration_s": 0.1497695829020813
+    },
+    {
+      "capture_id": 92,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a416ead3de849b89e060077b0057cdcc7ad1785d84ba4bc70fa6382df3d0a140",
+      "bytes": 2000,
+      "host_duration_s": 0.14881908404640853
+    },
+    {
+      "capture_id": 93,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6ff1907c808928ad7f8fad4a422e69e8347959946b2d9386ba184b4208126e1d",
+      "bytes": 2000,
+      "host_duration_s": 0.1507792080519721
+    },
+    {
+      "capture_id": 94,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "7765012f316a43f7ca3bcc1a0f20bd1407ff591c4698a0525146cb73507ddd4e",
+      "bytes": 2000,
+      "host_duration_s": 0.14943962497636676
+    },
+    {
+      "capture_id": 95,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "efcdf8a42314ef9dab571eb3fe7fd7f5475ec2f3dc240731ea09114b57479282",
+      "bytes": 2000,
+      "host_duration_s": 0.1491506249876693
+    },
+    {
+      "capture_id": 96,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "cd72947f334cc93ec61079661db1a6597a46a3535cdb4104ee65db03d1197a35",
+      "bytes": 2000,
+      "host_duration_s": 0.1508783339522779
+    },
+    {
+      "capture_id": 97,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "617972164531668a6dab62d941cac2a28f2fb2757beb322367f3006387a7b6b2",
+      "bytes": 2000,
+      "host_duration_s": 0.14058537501841784
+    },
+    {
+      "capture_id": 98,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "49c61284964b12004b4088b3757eeedb46a0a163b4217fdbf00147e38a480222",
+      "bytes": 2000,
+      "host_duration_s": 0.1497723748907447
+    },
+    {
+      "capture_id": 99,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "a0389172694c764f2a90b0d51e2c577f01f4df5ef5b7dfd70eb844a4bb3ea7e3",
+      "bytes": 2000,
+      "host_duration_s": 0.1495300839887932
+    },
+    {
+      "capture_id": 100,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "1d9b35ea2f3dfadb79b6462ce88a4dc432bc0e5dd806bacabe0c259a0baab263",
+      "bytes": 2000,
+      "host_duration_s": 0.15187783306464553
+    },
+    {
+      "capture_id": 101,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "203d8ee1b755c9b50277ac31e527454888b5a0b4dc5b21f0cbf37fabd350ca5b",
+      "bytes": 2000,
+      "host_duration_s": 0.16112320905085653
+    },
+    {
+      "capture_id": 102,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "86e4a9893fbaf71ff58352d848cd43f6b24b0f779d718914bbe0b952d3bce664",
+      "bytes": 2000,
+      "host_duration_s": 0.14914662495721132
+    },
+    {
+      "capture_id": 103,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "0916cd9477e3d63fddec6f16f13ac2d31fcf8ecb1913bfd580eafc4f8b5b4bb4",
+      "bytes": 2000,
+      "host_duration_s": 0.1515867079142481
+    },
+    {
+      "capture_id": 104,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9eff6e0bc872a493a8c2d48d3a2cf35e44b4e7dcf4f9dd7418defcf7ad066f20",
+      "bytes": 2000,
+      "host_duration_s": 0.1514056249288842
+    },
+    {
+      "capture_id": 105,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "6dd8162ce922fae15e2c64b7896305b21b57322abbb3f1140af0c10d78b7d41a",
+      "bytes": 2000,
+      "host_duration_s": 0.13902512495405972
+    },
+    {
+      "capture_id": 106,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "5457702daeccb2c8ab34f04e3a821488947b32544fab87021547b0aca15e0158",
+      "bytes": 2000,
+      "host_duration_s": 0.15090104204136878
+    },
+    {
+      "capture_id": 107,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "2b3e9d0d67929fc14bc14a4c68f7a249a780b77ea49e70666d80337fcd9f7ae5",
+      "bytes": 2000,
+      "host_duration_s": 0.15955033292993903
+    },
+    {
+      "capture_id": 108,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "91db49a67757d541bea12439b924501b230c00cbdf7608ff12568710d2242fa1",
+      "bytes": 2000,
+      "host_duration_s": 0.15138404199387878
+    },
+    {
+      "capture_id": 109,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "56ebb98487528658e44d10b421e5a9f5a4fa1f37a2492f0a698a380ae32e6c25",
+      "bytes": 2000,
+      "host_duration_s": 0.15488258306868374
+    },
+    {
+      "capture_id": 110,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "7bed83097dc36d82b95c19ede545ec13e14e447283893cc6dbd89d4681f41b67",
+      "bytes": 2000,
+      "host_duration_s": 0.150868083932437
+    },
+    {
+      "capture_id": 111,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e0c36a4c24b020f0d167a2938d599c0de80ef2e84b8c16584a5e69b7667bd904",
+      "bytes": 2000,
+      "host_duration_s": 0.15076445799786597
+    },
+    {
+      "capture_id": 112,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "3a3b4957907112af4abc924bda7bc4fd22b7547efccc3e2a77c599c67cb07b91",
+      "bytes": 2000,
+      "host_duration_s": 0.15325766592286527
+    },
+    {
+      "capture_id": 113,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "457cf4eb19ef9e3a31b11952bcca5bcd360fcdc593ecf4e6413a8b47bcf2c043",
+      "bytes": 2000,
+      "host_duration_s": 0.1520998749183491
+    },
+    {
+      "capture_id": 114,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "73e5f9aab968f39a938460121b61c114da32390c35abf452936a54e69e47a77d",
+      "bytes": 2000,
+      "host_duration_s": 0.1494651670800522
+    },
+    {
+      "capture_id": 115,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "4b91345e8afa5479fd56845703d935e21c248f8e45dee537b705b3eb4b2e0f95",
+      "bytes": 2000,
+      "host_duration_s": 0.15092587494291365
+    },
+    {
+      "capture_id": 116,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "fa9d0ed3b53611996b54a8c0d21926f9b6e8e12da233d6aa840d92e96ce34c07",
+      "bytes": 2000,
+      "host_duration_s": 0.15116600005421788
+    },
+    {
+      "capture_id": 117,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "34bc3dcf2b74e5d115699c0d16099cbeba9f82bd5486478464fa9b6a9e438f29",
+      "bytes": 2000,
+      "host_duration_s": 0.15385233296547085
+    },
+    {
+      "capture_id": 118,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "db01212b66d9eb98f4eeaa0d22e4f3eb0c12127a3ce10a97d931b6f7bfeede5e",
+      "bytes": 2000,
+      "host_duration_s": 0.15035629202611744
+    },
+    {
+      "capture_id": 119,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "455804d8996a295b71e2d70c5a582e7b41762d2772d8d71971715ce797782b8c",
+      "bytes": 2000,
+      "host_duration_s": 0.1584953749552369
+    },
+    {
+      "capture_id": 120,
+      "trigger_sample": 0,
+      "rows": 8,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "839d6ba1def368ba9390646946c7d1f97e094dcd536eb4b00d618173d8d74560",
+      "bytes": 2000,
+      "host_duration_s": 0.15165616699960083
+    }
+  ],
+  "window_end_us": 98140165,
+  "host_elapsed_s": 60.013029415975325,
+  "decoder_issues": [],
+  "coverage_us": 56932269,
+  "coverage_fraction": 0.9484785589164885,
+  "idle_us": [
+    26531100,
+    28820200
+  ],
+  "busy_percent": [
+    53.398836080114776,
+    49.37809346752015
+  ],
+  "busy_min_percent": [
+    52.69111646520287,
+    48.78739890250891
+  ],
+  "busy_max_percent": [
+    54.0425553988372,
+    50.48269666568685
+  ],
+  "timer_stats": [
+    {
+      "protothread": 0,
+      "period_us": 10000,
+      "count": 6238,
+      "mean_extra_us": 32.671689644116704,
+      "max_extra_us": 1098,
+      "early_count": 0,
+      "over1000": 2
+    },
+    {
+      "protothread": 1,
+      "period_us": 100000,
+      "count": 624,
+      "mean_extra_us": 41.51923076923077,
+      "max_extra_us": 642,
+      "early_count": 0,
+      "over1000": 0
+    }
+  ],
+  "criteria": {
+    "cpu_busy_each_at_most80": true,
+    "timer_mean_at_most100": true,
+    "no_early": true,
+    "no_over1000": false,
+    "captures120": true,
+    "no_safety_trip": true
+  },
+  "criterion_passed": false,
+  "coverage_scope": "Only complete observer windows (nominal2s) inside MCU fence; millisecond log timestamps; boundary windows excluded, no interpolation; not cycle-accurate, ISR time may be charged to interrupted task",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 65.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 397,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

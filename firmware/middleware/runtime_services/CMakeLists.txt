@@ -1,2 +1,6 @@
 include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/sbb_module.cmake)
-sbb_module(REQUIRES common platform_services system health_supervisor)
+set(_sbb_registry_worker_deps)
+if(SBB_EXPERIMENT_R2_REGISTRY_WORKER)
+  list(APPEND _sbb_registry_worker_deps device_registry)
+endif()
+sbb_module(REQUIRES common platform_services system health_supervisor ${_sbb_registry_worker_deps})

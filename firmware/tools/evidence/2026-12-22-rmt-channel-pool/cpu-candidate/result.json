@@ -1,0 +1,488 @@
+{
+  "completed": true,
+  "scope": "Physical approximately60s matched CPU screening:16s cold Idle, RX warmup,2s settle,32s post-RX Idle; per-core observer ON without task table; not user1kHz load or production CPU",
+  "safety_trips": [],
+  "phase_results": {
+    "cold": {
+      "coverage_us": 12637927,
+      "coverage_fraction": 0.7884339109143141,
+      "busy_percent": [
+        42.43948394384617,
+        27.18454537678529
+      ],
+      "busy_min_percent": [
+        42.29170467740727,
+        27.116600157292243
+      ],
+      "busy_max_percent": [
+        42.60108306372083,
+        27.297398044508395
+      ],
+      "windows": [
+        {
+          "owner": 2,
+          "sequence": 40,
+          "time_ms": 84497,
+          "elapsed_us": 2140044,
+          "idle_us": [
+            1231373,
+            1558662
+          ],
+          "busy_percent": [
+            42.460388664905956,
+            27.166824607344523
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 41,
+          "time_ms": 86565,
+          "elapsed_us": 2068329,
+          "idle_us": [
+            1189018,
+            1503729
+          ],
+          "busy_percent": [
+            42.513110825212046,
+            27.297398044508395
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 42,
+          "time_ms": 88686,
+          "elapsed_us": 2121111,
+          "idle_us": [
+            1224057,
+            1545133
+          ],
+          "busy_percent": [
+            42.29170467740727,
+            27.15454306728879
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 43,
+          "time_ms": 90746,
+          "elapsed_us": 2059860,
+          "idle_us": [
+            1186082,
+            1501296
+          ],
+          "busy_percent": [
+            42.419290631402134,
+            27.116600157292243
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 44,
+          "time_ms": 92885,
+          "elapsed_us": 2138563,
+          "idle_us": [
+            1227512,
+            1555924
+          ],
+          "busy_percent": [
+            42.60108306372083,
+            27.244415993356288
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 45,
+          "time_ms": 94995,
+          "elapsed_us": 2110020,
+          "idle_us": [
+            1216414,
+            1537620
+          ],
+          "busy_percent": [
+            42.35059383323381,
+            27.127704950663976
+          ]
+        }
+      ]
+    },
+    "after_rx": {
+      "coverage_us": 29500002,
+      "coverage_fraction": 0.921715749693389,
+      "busy_percent": [
+        42.06579375825127,
+        26.844082925824885
+      ],
+      "busy_min_percent": [
+        41.9310280487712,
+        26.57575728988802
+      ],
+      "busy_max_percent": [
+        42.334945620793775,
+        27.0266607003042
+      ],
+      "windows": [
+        {
+          "owner": 2,
+          "sequence": 53,
+          "time_ms": 111927,
+          "elapsed_us": 2112940,
+          "idle_us": [
+            1218428,
+            1542927
+          ],
+          "busy_percent": [
+            42.334945620793775,
+            26.977244976194307
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 54,
+          "time_ms": 114025,
+          "elapsed_us": 2097226,
+          "idle_us": [
+            1215503,
+            1531685
+          ],
+          "busy_percent": [
+            42.042345460145924,
+            26.96614480270605
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 55,
+          "time_ms": 116136,
+          "elapsed_us": 2111465,
+          "idle_us": [
+            1223094,
+            1545183
+          ],
+          "busy_percent": [
+            42.07367870175447,
+            26.819388434096705
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 56,
+          "time_ms": 118236,
+          "elapsed_us": 2100022,
+          "idle_us": [
+            1217733,
+            1536259
+          ],
+          "busy_percent": [
+            42.01332176520056,
+            26.845575903490534
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 57,
+          "time_ms": 120356,
+          "elapsed_us": 2120060,
+          "idle_us": [
+            1230822,
+            1556638
+          ],
+          "busy_percent": [
+            41.94400158486081,
+            26.57575728988802
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 58,
+          "time_ms": 122474,
+          "elapsed_us": 2118233,
+          "idle_us": [
+            1228732,
+            1551127
+          ],
+          "busy_percent": [
+            41.99259477120789,
+            26.772597726501285
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 59,
+          "time_ms": 124595,
+          "elapsed_us": 2120079,
+          "idle_us": [
+            1228089,
+            1552944
+          ],
+          "busy_percent": [
+            42.07343216927294,
+            26.750654102983898
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 60,
+          "time_ms": 126675,
+          "elapsed_us": 2080553,
+          "idle_us": [
+            1201648,
+            1518249
+          ],
+          "busy_percent": [
+            42.243816908293134,
+            27.0266607003042
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 61,
+          "time_ms": 128794,
+          "elapsed_us": 2119418,
+          "idle_us": [
+            1226998,
+            1552467
+          ],
+          "busy_percent": [
+            42.10684253884793,
+            26.75031541677951
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 62,
+          "time_ms": 130895,
+          "elapsed_us": 2100097,
+          "idle_us": [
+            1218529,
+            1535871
+          ],
+          "busy_percent": [
+            41.97748961119415,
+            26.86666377791121
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 63,
+          "time_ms": 132997,
+          "elapsed_us": 2102880,
+          "idle_us": [
+            1219397,
+            1538767
+          ],
+          "busy_percent": [
+            42.01300121737807,
+            26.82573423114966
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 64,
+          "time_ms": 135105,
+          "elapsed_us": 2107262,
+          "idle_us": [
+            1221118,
+            1541286
+          ],
+          "busy_percent": [
+            42.05191381043269,
+            26.858359330733435
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 65,
+          "time_ms": 137206,
+          "elapsed_us": 2100912,
+          "idle_us": [
+            1219978,
+            1537234
+          ],
+          "busy_percent": [
+            41.9310280487712,
+            26.830157569664983
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 66,
+          "time_ms": 139315,
+          "elapsed_us": 2108855,
+          "idle_us": [
+            1220523,
+            1540360
+          ],
+          "busy_percent": [
+            42.12390135879423,
+            26.95751960186926
+          ]
+        }
+      ]
+    }
+  },
+  "recovery_identity": {
+    "completed": true,
+    "scope": "Single target303a1001 serial1C:29:04:C2:15:24 public app identity and boot metadata, bounded halt, resume and normal reset only after exact known image match; no flash, confirm, erase or SDK calls",
+    "commands": [
+      {
+        "command": "targets esp32s3.cpu0",
+        "reply": ""
+      },
+      {
+        "command": "halt",
+        "reply": ""
+      },
+      {
+        "command": "targets",
+        "reply": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       halted\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       halted"
+      },
+      {
+        "command": "reg pc",
+        "reply": "pc (/32): 0x40381582"
+      },
+      {
+        "command": "read_memory 0x3c1100b0 8 32",
+        "reply": "0x7a 0x41 0x9f 0xca 0x9 0x10 0x30 0x64 0x40 0xfa 0x91 0xf0 0xfe 0x32 0xf7 0xbd 0x36 0x9 0x7a 0x27 0xe6 0x34 0x7f 0x10 0x3f 0x97 0xee 0xbb 0xa4 0x7d 0x1 0x26"
+      },
+      {
+        "command": "read_memory 0x3fcacff0 32 1",
+        "reply": "0x0"
+      },
+      {
+        "command": "read_memory 0x3fcc743c 32 1",
+        "reply": "0x0"
+      },
+      {
+        "command": "read_memory 0x3fcc3864 32 1",
+        "reply": "0x0"
+      },
+      {
+        "command": "read_memory 0x3fcc3860 32 1",
+        "reply": "0x1"
+      },
+      {
+        "command": "read_memory 0x3fcc385c 32 1",
+        "reply": "0x1f"
+      },
+      {
+        "command": "read_memory 0x3fcc3858 8 1",
+        "reply": "0x0"
+      },
+      {
+        "command": "resume",
+        "reply": ""
+      },
+      {
+        "command": "shutdown",
+        "reply": ""
+      }
+    ],
+    "targets_halted": "    TargetName         Type       Endian TapName            State       \n--  ------------------ ---------- ------ ------------------ ------------\n 0* esp32s3.cpu0       esp32s3    little esp32s3.tap0       halted\n 1  esp32s3.cpu1       esp32s3    little esp32s3.tap1       halted",
+    "pc0": "pc (/32): 0x40381582",
+    "running_elf_sha256": "7a419fca0910306440fa91f0fe32f7bd36097a27e6347f103f97eebba47d0126",
+    "image": "v1-pulse-idle-cpu-candidate-2026-12-22",
+    "boot_metadata": {
+      "boot_guard": 0,
+      "pulse_worker": 0,
+      "fw_phase": 0,
+      "startup_ready": 1,
+      "startup_parts": 31,
+      "boot_notice": 0
+    },
+    "halt_seconds": 0.010980332968756557,
+    "normal_reset_performed": false,
+    "cores_resumed": true
+  },
+  "sdk_confirmation_observed": false,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 394,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "image_sha256": "ac055b56f157617a53a0606c12f7e5d5e7a64dca81f98f20a88dcb270f4ba4f0",
+  "cold": {
+    "start_us": 80856051,
+    "host_start": 656584.845617791,
+    "end_us": 96885203,
+    "host_elapsed_s": 16.029033249942586
+  },
+  "package_sha256": "0e05a17084183a7d395a3a28174dda91fe16767f3c6589b62a126f5ae6cf54fb",
+  "warmup_start_us": 96890827,
+  "warmup_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 108,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      0,
+      1282,
+      0,
+      1282,
+      0,
+      1282,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after_warmup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 43.0,
+    "slowest_turn_us": 0
+  },
+  "warmup_end_us": 106013377,
+  "after_rx": {
+    "start_us": 108034057,
+    "host_start": 656612.023135208,
+    "end_us": 140039588,
+    "host_elapsed_s": 32.0045009580208
+  },
+  "decoder_issues": [],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 394,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "cleanup_completed": true
+}

@@ -1,0 +1,603 @@
+{
+  "completed": true,
+  "scope": "Physical60s steady CPU by RTOS idle counters per core; periodic1kHz VM plus ten ADC DMA captures of1000samples at10kS/s and USB data transfer; new composite workload, not identical historical reference, task table observer omitted; no latency or uninstrumented-production CPU claim",
+  "cpu_windows": [
+    {
+      "owner": 2,
+      "sequence": 92,
+      "time_ms": 193997,
+      "elapsed_us": 2100899,
+      "idle_us": [
+        727242,
+        90962
+      ],
+      "busy_percent": [
+        65.38424741027532,
+        95.67032970171341
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 93,
+      "time_ms": 196105,
+      "elapsed_us": 2108340,
+      "idle_us": [
+        735445,
+        91862
+      ],
+      "busy_percent": [
+        65.11734350247114,
+        95.64292286822808
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 94,
+      "time_ms": 198185,
+      "elapsed_us": 2079880,
+      "idle_us": [
+        700397,
+        80710
+      ],
+      "busy_percent": [
+        66.32512452641498,
+        96.11948766274978
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 95,
+      "time_ms": 200295,
+      "elapsed_us": 2110270,
+      "idle_us": [
+        729291,
+        83778
+      ],
+      "busy_percent": [
+        65.44086775625868,
+        96.02998668416838
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 96,
+      "time_ms": 202380,
+      "elapsed_us": 2084366,
+      "idle_us": [
+        696027,
+        73438
+      ],
+      "busy_percent": [
+        66.60725611528878,
+        96.47672241823173
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 97,
+      "time_ms": 204488,
+      "elapsed_us": 2107989,
+      "idle_us": [
+        726122,
+        80295
+      ],
+      "busy_percent": [
+        65.55380507203785,
+        96.19091940233085
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 98,
+      "time_ms": 206597,
+      "elapsed_us": 2109219,
+      "idle_us": [
+        723053,
+        83574
+      ],
+      "busy_percent": [
+        65.71939661078342,
+        96.03768029777846
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 99,
+      "time_ms": 208695,
+      "elapsed_us": 2098276,
+      "idle_us": [
+        717853,
+        83047
+      ],
+      "busy_percent": [
+        65.78843774603531,
+        96.04213173100202
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 100,
+      "time_ms": 210755,
+      "elapsed_us": 2060000,
+      "idle_us": [
+        715133,
+        88223
+      ],
+      "busy_percent": [
+        65.28480582524271,
+        95.71733009708738
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 101,
+      "time_ms": 212865,
+      "elapsed_us": 2109909,
+      "idle_us": [
+        703936,
+        73065
+      ],
+      "busy_percent": [
+        66.636665372772,
+        96.53705444168445
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 102,
+      "time_ms": 214986,
+      "elapsed_us": 2121184,
+      "idle_us": [
+        738540,
+        90081
+      ],
+      "busy_percent": [
+        65.18265270716732,
+        95.7532679861813
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 103,
+      "time_ms": 217105,
+      "elapsed_us": 2118913,
+      "idle_us": [
+        707748,
+        74728
+      ],
+      "busy_percent": [
+        66.59853424845664,
+        96.4732860669598
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 104,
+      "time_ms": 219209,
+      "elapsed_us": 2103887,
+      "idle_us": [
+        719294,
+        78134
+      ],
+      "busy_percent": [
+        65.81118662741868,
+        96.28620738661344
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 105,
+      "time_ms": 221325,
+      "elapsed_us": 2116091,
+      "idle_us": [
+        738445,
+        88980
+      ],
+      "busy_percent": [
+        65.10334385430494,
+        95.79507686578697
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 106,
+      "time_ms": 223426,
+      "elapsed_us": 2101100,
+      "idle_us": [
+        707737,
+        80657
+      ],
+      "busy_percent": [
+        66.3158821569654,
+        96.16120127552234
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 107,
+      "time_ms": 225505,
+      "elapsed_us": 2078804,
+      "idle_us": [
+        723723,
+        88030
+      ],
+      "busy_percent": [
+        65.18560672386623,
+        95.76535353982386
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 108,
+      "time_ms": 227607,
+      "elapsed_us": 2102161,
+      "idle_us": [
+        713350,
+        85096
+      ],
+      "busy_percent": [
+        66.06587221435466,
+        95.95197513415957
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 109,
+      "time_ms": 229737,
+      "elapsed_us": 2130072,
+      "idle_us": [
+        735373,
+        83861
+      ],
+      "busy_percent": [
+        65.47661299711935,
+        96.06299693155913
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 110,
+      "time_ms": 231818,
+      "elapsed_us": 2080299,
+      "idle_us": [
+        726358,
+        85667
+      ],
+      "busy_percent": [
+        65.08396148822837,
+        95.88198619525366
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 111,
+      "time_ms": 233915,
+      "elapsed_us": 2097531,
+      "idle_us": [
+        697856,
+        70083
+      ],
+      "busy_percent": [
+        66.7296454736545,
+        96.6587859726507
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 112,
+      "time_ms": 236027,
+      "elapsed_us": 2112136,
+      "idle_us": [
+        728299,
+        84037
+      ],
+      "busy_percent": [
+        65.51836624156778,
+        96.0212315873599
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 113,
+      "time_ms": 238138,
+      "elapsed_us": 2110259,
+      "idle_us": [
+        712243,
+        81270
+      ],
+      "busy_percent": [
+        66.24855053337055,
+        96.14881396075079
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 114,
+      "time_ms": 240246,
+      "elapsed_us": 2108880,
+      "idle_us": [
+        733366,
+        87241
+      ],
+      "busy_percent": [
+        65.22485869276584,
+        95.86315959182124
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 115,
+      "time_ms": 242385,
+      "elapsed_us": 2138761,
+      "idle_us": [
+        733781,
+        82530
+      ],
+      "busy_percent": [
+        65.69130445150253,
+        96.14122382070741
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 116,
+      "time_ms": 244478,
+      "elapsed_us": 2092454,
+      "idle_us": [
+        698794,
+        74236
+      ],
+      "busy_percent": [
+        66.60409261087699,
+        96.45220396720788
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 117,
+      "time_ms": 246595,
+      "elapsed_us": 2117650,
+      "idle_us": [
+        731409,
+        89443
+      ],
+      "busy_percent": [
+        65.46128963709772,
+        95.77630864401577
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 118,
+      "time_ms": 248715,
+      "elapsed_us": 2119765,
+      "idle_us": [
+        730213,
+        80573
+      ],
+      "busy_percent": [
+        65.55217205680819,
+        96.198965451359
+      ]
+    },
+    {
+      "owner": 2,
+      "sequence": 119,
+      "time_ms": 250825,
+      "elapsed_us": 2110186,
+      "idle_us": [
+        732584,
+        83733
+      ],
+      "busy_percent": [
+        65.28343946931692,
+        96.03196116361306
+      ]
+    }
+  ],
+  "image_sha256": "ac055b56f157617a53a0606c12f7e5d5e7a64dca81f98f20a88dcb270f4ba4f0",
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 394,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_before": 0,
+  "package_sha256": "586f50d4143541a0302071244936cbec57a45505e21a458238177d11b1b418c8",
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 48
+  },
+  "window_start_us": 191139722,
+  "captures": [
+    {
+      "capture_id": 1,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "be7d4bd26c6187f34efba87a8cbc8feb9c2205c9661f89084c97d663d8ec463f",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 2,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "da902ffc8d60c0f469d14386694b94d7d2d8c429eec4d36ab1ca4f9b5d01cc95",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 3,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "05c82a3a67120f75cdf3b05f009d591e70a183d3e02e98d515c26679388523f5",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 4,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "93824204ce25f067879e690ef7861a966588bf9e665cff8a2ac30d2aa4a57ea4",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 5,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "e0b3b73f10cb3ce325cee14ebbc2d01e6c9ca0992ac8cb4391932c10c3a5f76f",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 6,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "9e0f3e5cdc6feff575e2b3be2d5aa547941c29612363fa5e8d0246c6969b7f13",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 7,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "738dee7fcdb1df28cf5464dad55537b63ea09b07e11ffc59d1a200855b62c410",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 8,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "d08006dd955175af98fcfaeee0068fb5aa33b362775b55e76642865001aae398",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 9,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "16b9104bafb8178d1e3ddb5633e4972de4a9efdde64a3e90c6591086fa5c28e6",
+      "bytes": 2000
+    },
+    {
+      "capture_id": 10,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "data_sha256": "d705211fde2b70b5283af1c12ba7fe7bdc797d20aafc364370cdcf2efb44f9e8",
+      "bytes": 2000
+    }
+  ],
+  "window_end_us": 251183234,
+  "host_elapsed_s": 60.024874332943,
+  "decoder_issues": [],
+  "coverage_us": 58929281,
+  "coverage_fraction": 0.9814429409125836,
+  "idle_us": [
+    20183612,
+    2317334
+  ],
+  "busy_percent": [
+    65.74943447893077,
+    96.0676017750836
+  ],
+  "busy_min_percent": [
+    65.08396148822837,
+    95.64292286822808
+  ],
+  "busy_max_percent": [
+    66.7296454736545,
+    96.6587859726507
+  ],
+  "progress_snapshot": {
+    "snapshot": 2,
+    "protothread": 0,
+    "position": 77,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [],
+    "locals": [
+      61391,
+      251508064,
+      391,
+      190117064,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "coverage_scope": "Only complete observer windows (nominal2s) inside MCU fence; millisecond log timestamps; boundary windows excluded, no interpolation; not cycle-accurate, ISR time may be charged to interrupted task",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 86.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 394,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "crash_counter_after": 0,
+  "cleanup_completed": true
+}

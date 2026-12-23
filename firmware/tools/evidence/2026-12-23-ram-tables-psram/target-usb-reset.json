@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "scope": "One nativeUSBdevice reset, exact cachedserial/location and uniqueVIDPID; no hub/controller reset or firmware/eFuse write",
+  "verified_serial": "1C:29:04:C2:15:24",
+  "location": "0x2100000",
+  "libusb_bus": 2,
+  "ports": [
+    1
+  ],
+  "open_returncode": 0,
+  "reset_returncode": 0
+}

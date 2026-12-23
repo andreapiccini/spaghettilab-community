@@ -58,6 +58,9 @@ static void emit(uint8_t kind,uint16_t token,ErrorCode error,uint8_t slot,uint8_
 /* PRG-03/04: system topics/actions survive; program bindings never do. */
 ErrorCode program_runtime_detach(void)
 {
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    ErrorCode lease=runtime_services_registry_close();if(lease!=ERR_OK)return lease;
+#endif
     ErrorCode err=row_manager_detach_status();
     if(err==ERR_OK)err=io_access_quiescent();
     if(err==ERR_OK)err=device_registry_quiescent();
@@ -69,6 +72,9 @@ ErrorCode program_runtime_detach(void)
     if(err==ERR_OK)err=device_registry_detach();
     /* interpreter_unload clears I/O declarations while retaining queue binding. */
     scheduler_program_changed();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    (void)runtime_services_registry_open();
+#endif
     return err;
 }
 /* PRG-03: materialize package topic owners as context ids. Foreign writable
@@ -211,6 +217,9 @@ static void restore_now(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind
 static void restore(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind)
 {
     trial=0;atomic_store(&trial_state,0);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    (void)runtime_services_registry_close();
+#endif
     (void)scheduler_stop_all();(void)row_manager_detach_all();
     restore_token=token;restore_reason=reason;restore_old=old;restore_kind=kind;pending=2;
 }
@@ -243,6 +252,9 @@ void program_runtime_command(const RuntimeCommand *command)
     if(cancelled&&!replay){emit(PM_CANCELLED,command->arg,PRG_STATE_NOT_ALLOWED,255,old);return;}
     if(!replay && (command->kind == CMD_DELETE || command->kind == CMD_PACKAGE_STOP ||
                     (command->kind == CMD_SWAP && ready))) {
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        (void)runtime_services_registry_close();
+#endif
         (void)scheduler_stop_all();
         (void)row_manager_detach_all();
         pending_command=*command;pending=1;
@@ -253,7 +265,11 @@ void program_runtime_command(const RuntimeCommand *command)
         emit(PM_DETACHED,command->arg,program_runtime_detach(),255,old);return;
     }
     if(command->kind==CMD_PACKAGE_STOP) {
-        ErrorCode err=replay?ERR_OK:scheduler_stop_all();emit(PM_STOPPED,command->arg,err,old,old);return;
+        ErrorCode err=replay?ERR_OK:scheduler_stop_all();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        (void)runtime_services_registry_open();
+#endif
+        emit(PM_STOPPED,command->arg,err,old,old);return;
     }
     if(command->kind!=CMD_SWAP)return;
     if(!ready) {
@@ -280,7 +296,13 @@ ErrorCode program_manager_runtime_round(void)
     program_reconfigure_round();
     if(pending) {
         ErrorCode isolated=row_manager_detach_status();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        ErrorCode lease=runtime_services_registry_close();
+#endif
         if(io_access_quiescent()!=ERR_OK || device_registry_quiescent()!=ERR_OK || meter_quiescent()!=ERR_OK || generator_quiescent()!=ERR_OK)isolated=HAL_BUSY;
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        if(lease!=ERR_OK)isolated=HAL_BUSY;
+#endif
         if(isolated != HAL_BUSY) {
             uint8_t action=pending;pending=0;
             if(isolated != ERR_OK) {
@@ -288,6 +310,9 @@ ErrorCode program_manager_runtime_round(void)
                 (void)internal_bus_remove_user_topics();(void)interpreter_unload();scheduler_program_changed();
                 uint8_t old=255;
                 hal_lock(manager.lock);if(action==1 && manager.boot==PROGRAM_BOOT_STOPPED) {old=manager.active;previous_stopped=1;}hal_unlock(manager.lock);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+                (void)runtime_services_registry_open();
+#endif
                 emit(PM_FAILED,action == 1 ? pending_command.arg : restore_token,isolated,255,old);
             } else if(action == 2)restore_now(restore_token,restore_reason,restore_old,restore_kind);
             else { replay=1;program_runtime_command(&pending_command);replay=0; }

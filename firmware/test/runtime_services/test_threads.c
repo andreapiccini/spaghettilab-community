@@ -1,5 +1,8 @@
 #define _POSIX_C_SOURCE 200809L
 #include <time.h>
+#include <stdatomic.h>
+#include "device_registry.h"
+#include "internal_bus.h"
 #include "unity.h"
 #include "test_support.h"
 #include "runtime_services.h"
@@ -7,8 +10,19 @@
 #include "error_codes.h"
 #include "sim_control.h"
 static HalQueue *runtime;
-void setUp(void){test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(HalCompletion),&runtime));TEST_ASSERT_EQUAL(ERR_OK,hal_runtime_bind(runtime));TEST_ASSERT_EQUAL(ERR_OK,runtime_services_init(runtime));}
-void tearDown(void){sim_reset();}
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+static atomic_uint resolver_entered,resolver_release;
+#endif
+void setUp(void){test_reset_all();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+atomic_init(&resolver_entered,0);atomic_init(&resolver_release,0);
+#endif
+TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(HalCompletion),&runtime));TEST_ASSERT_EQUAL(ERR_OK,hal_runtime_bind(runtime));TEST_ASSERT_EQUAL(ERR_OK,runtime_services_init(runtime));}
+void tearDown(void){
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+atomic_store_explicit(&resolver_release,1,memory_order_release);
+#endif
+sim_reset();}
 static void test_real_worker_cancellation_and_buffer_reuse_are_correlated(void)
 {
  TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());TEST_ASSERT_EQUAL(ERR_OK,hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192));
@@ -29,4 +43,31 @@ static void test_deadline_notification_wakes_wait_without_an_enqueued_event(void
  TEST_ASSERT_EQUAL(HAL_EMPTY,hal_runtime_receive(runtime,&c,200000));TEST_ASSERT_TRUE(hal_deadline_pending());hal_deadline_cancel();
  TEST_ASSERT_EQUAL(HAL_TIMEOUT,hal_queue_receive(runtime,&c,0));
 }
-int main(void){UNITY_BEGIN();RUN_TEST(test_real_worker_cancellation_and_buffer_reuse_are_correlated);RUN_TEST(test_deadline_notification_wakes_wait_without_an_enqueued_event);return UNITY_END();}
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+static ErrorCode held_resolver(uint64_t uid,uint8_t node,DeviceRemotePeer *peer)
+{
+ (void)node;atomic_store_explicit(&resolver_entered,1,memory_order_release);
+ while(!atomic_load_explicit(&resolver_release,memory_order_acquire)){struct timespec n={0,100000};nanosleep(&n,NULL);}
+ peer->board=uid;peer->node=7;peer->lifetime=1;return ERR_OK;
+}
+static void test_registry_lease_includes_resolver_outside_its_mutex(void)
+{
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());TEST_ASSERT_EQUAL(ERR_OK,device_registry_init());TEST_ASSERT_EQUAL(ERR_OK,device_registry_bind_queue(runtime));
+ DeviceDescription device={.device_id=9,.class_id=5,.board=22,.driver_chapter=0,.bus=0xff,.address=0xffff,.rows={0xff,0xff,0xff},.first_topic_network=0x300,.topic_count=0};
+ TEST_ASSERT_EQUAL(ERR_OK,device_registry_build(&device,1,11));device_registry_bind_remote(held_resolver);TEST_ASSERT_EQUAL(ERR_OK,device_registry_set_board_reachable(22,1));
+ TEST_ASSERT_EQUAL(ERR_OK,health_supervisor_service_register());TEST_ASSERT_EQUAL(ERR_OK,hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,8192));
+ TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_request());uint64_t end=hal_time_us()+1000000;
+ while(!atomic_load_explicit(&resolver_entered,memory_order_acquire)&&hal_time_us()<end){struct timespec n={0,100000};nanosleep(&n,NULL);}
+ TEST_ASSERT_TRUE(atomic_load_explicit(&resolver_entered,memory_order_acquire));
+ /* No mutex is held and no command is queued, yet freeing the package is unsafe. */
+ TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_registry_close());TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_registry_open());TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_registry_request());
+ atomic_store_explicit(&resolver_release,1,memory_order_release);end=hal_time_us()+1000000;
+ while(!runtime_services_registry_idle()&&hal_time_us()<end){struct timespec n={0,100000};nanosleep(&n,NULL);}
+ TEST_ASSERT_TRUE(runtime_services_registry_idle());TEST_ASSERT_EQUAL(1,sbb_runtime_registry_round_count);TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_close());TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_open());
+}
+#endif
+int main(void){UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+RUN_TEST(test_registry_lease_includes_resolver_outside_its_mutex);
+#endif
+RUN_TEST(test_real_worker_cancellation_and_buffer_reuse_are_correlated);RUN_TEST(test_deadline_notification_wakes_wait_without_an_enqueued_event);return UNITY_END();}

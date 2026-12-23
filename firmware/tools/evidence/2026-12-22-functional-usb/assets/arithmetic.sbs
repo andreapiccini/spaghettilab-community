@@ -1,0 +1,33 @@
+.chapter main protothread autostart
+    PUSH_I8 10
+    STORE_L 1
+loop:
+    LOAD_L 0
+    LOAD_L 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 1
+    PUSH_I8 1
+    SUB_I
+    DUP
+    STORE_L 1
+    JNZ loop
+    LOAD_L 0
+    CALL twice
+    STORE_L 2
+    PUSH_I8 42
+    STORE_G 0
+    LOAD_G 0
+    STORE_L 3
+    PUSH_F32 3.5
+    PUSH_F32 2.25
+    ADD_F
+    DUP
+    STORE_L 4
+    F2I
+    STORE_L 5
+    HALT
+.function twice
+    PUSH_I8 2
+    MUL_I
+    RET

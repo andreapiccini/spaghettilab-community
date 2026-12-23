@@ -1,0 +1,456 @@
+{
+  "completed": true,
+  "scope": "Radio SDK PSRAM-first experiment, same frozen7adc protected source/flags, sdkconfig MALLOC_ALWAYSINTERNAL16384to0 and WiFi SDK IRAM/RX_IRAM speed placementOFF, plus NimBLE host allocator EXTERNAL and private temporary radio start observer; DMA/internal explicit, protectedHMAC and buffer model unchanged. Baseline: f0 wake IRAM profile plus full Registry token bitmap in startup-owned PSRAM plus compact recorder, existing22-symbol IRAM and32us early wake plus channel-owned RMT buffers plus bounded Power retry, idle notification True, CPU observer False with true-deadline settle; no task/priority/config change",
+  "steps": [
+    {
+      "step": "configure-baseline",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=OFF",
+        "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=ON",
+        "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=OFF",
+        "-DSBB_EXPERIMENT_R2_OPERAND_CACHE=OFF",
+        "-DSBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_REENTRY=ON",
+        "-DSBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=OFF",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_DIAG_R2_ROW_LOCK_TRACE=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=OFF",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=OFF",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_DIAG_R2_CAUSAL_TIMING=OFF",
+        "-DSBB_DIAG_R2_CAUSAL_REGISTRY_ABLATION=OFF",
+        "-DSBB_EXPERIMENT_R2_REGISTRY_WORKER=OFF",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_IRAM=ON",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_COMPACT_STORAGE=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_16US=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_32US=ON",
+        "-DSBB_EXPERIMENT_RMT_CHANNEL_POOL=ON",
+        "-DSBB_EXPERIMENT_POWER_BOUNDED_RETRY=ON",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT=ON",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RADIO_START_REASON=ON",
+        "-DSBB_EXPERIMENT_RECORDER_INDEX_STORAGE=ON",
+        "-DSBB_EXPERIMENT_COMPACT_BOOKKEEPING=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_FIFO_PSRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE=ON"
+      ],
+      "exit": 0,
+      "seconds": 6.05411849997472
+    },
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=OFF",
+        "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=ON",
+        "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=OFF",
+        "-DSBB_EXPERIMENT_R2_OPERAND_CACHE=OFF",
+        "-DSBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_REENTRY=ON",
+        "-DSBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=OFF",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_DIAG_R2_ROW_LOCK_TRACE=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=OFF",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=OFF",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_DIAG_R2_CAUSAL_TIMING=OFF",
+        "-DSBB_DIAG_R2_CAUSAL_REGISTRY_ABLATION=OFF",
+        "-DSBB_EXPERIMENT_R2_REGISTRY_WORKER=OFF",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_IRAM=ON",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_COMPACT_STORAGE=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_16US=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_32US=ON",
+        "-DSBB_EXPERIMENT_RMT_CHANNEL_POOL=ON",
+        "-DSBB_EXPERIMENT_POWER_BOUNDED_RETRY=ON",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT=ON",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RADIO_START_REASON=ON",
+        "-DSBB_EXPERIMENT_RECORDER_INDEX_STORAGE=ON",
+        "-DSBB_EXPERIMENT_COMPACT_BOOKKEEPING=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_FIFO_PSRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE=ON"
+      ],
+      "exit": 0,
+      "seconds": 4.846137459040619
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 24.921254166052677
+    },
+    {
+      "step": "image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-radio-recorder-nibble-2026-12-23/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.07119079097174108
+    }
+  ],
+  "source_commit": "6e5ceab43e886126bfc2cd29cd8eae813dcada67",
+  "source_files": {
+    "firmware/platform/big_static_storage.inc": "e447d610aef5465fd3e1242b314f2062f1af25195e2594d3fd76708f56a17a51",
+    "firmware/platform/causal_timing_trace.inc": "cedb2306c13b1a798dbeffd806607e10c10fcffe8a0de6b738d1f8dca80dc548",
+    "firmware/platform/esp32s3/r2_wake_cluster.lf": "8eaf60a3e923218b51ad10560158cd11dfbc9797925d2f5e58db78039c593520",
+    "firmware/platform/esp32s3/r2_wake_cluster_extended.lf": "4ffb361ec7247a01193b297e0a5c504362bf8de85ad99d235301c7de265b30df",
+    "firmware/test/big_static_storage/test.cmake": "2baa48dce4ce8067b347c3ad9c1738c5103874c6463f362613d149ca795178ed",
+    "firmware/test/big_static_storage/test_big_static_storage.c": "be0b30d7afbe47c263944492cb6d38d2be5cf404fcdb1e7c8944c5f0337b396c",
+    "firmware/test/causal_timing/test_causal_timing.c": "17b7490e87e0aadc47095bc7885d1838c03ff29c0256ac84e50a612167ec25de",
+    "firmware/test/pulse_hal/fake/soc/soc_caps.h": "2e11009962ff81a8b7c4032b0b0b1d8d3f3c79033f3b0e05ebc8723b4c845c18",
+    "firmware/CMakeLists.txt": "db4c3db9a1c247d3a35597361c402421023b629f66673488e468e4840b10bb69",
+    "firmware/app/entry/contexts.c": "16fbb361164fd526a64ca72eacc8a1f9423fac70ba2dd7fc53b3cad03a407d6d",
+    "firmware/app/interpreter/interpreter.c": "c57392a8524a6a6e3649e95a880dd86a90b12e58df3ae554c3db077a572389aa",
+    "firmware/app/interpreter/svc_time.c": "41003dfaf183d4ff3b43b93761c12def719aaaa5faaa7bf833bfe579dbec44bd",
+    "firmware/app/interpreter/turn_loop.inc": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938",
+    "firmware/app/program_manager/reconfigure.c": "48a543594127cd6c59c6fd9b7fcbe61dbe9d237e3b831aee04be1ffd31c1befe",
+    "firmware/app/program_manager/swap.c": "99ccbc0b22aee6178e90613737ffa0c5c3ae78651aaa3fa019e27709f71ea920",
+    "firmware/app/scheduler/scheduler.c": "1fbe702b35e14f95eb2ed9fe36952daac38f566e1523df7b092ef85490c3bf43",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "376313cb4dcf602b6b0ca1cded92da5022e6626ddf92f2eae188bb6ad64f5ce7",
+    "firmware/hal/pulse/include/hal_pulse.h": "5ff8636a09785f98eca1938840efcc74cf050e9868e8cf69e7b38766a48d192f",
+    "firmware/hal/pwm_capture/include/hal_sampler.h": "45f244154fd7efb6df7a39cfe5a42e24c8ad7194e351d1509fa8d03bfee5d95a",
+    "firmware/middleware/can_bridge/signals.c": "bfdce7ad4c7712db22777f41dfc91ff8be6a96b1f0a72bcfdad0407e813bd4f3",
+    "firmware/middleware/device_registry/commands.c": "e9d007962abb65f54e8264454036c6070aea208d24ef13369e41380a93e8baba",
+    "firmware/middleware/device_registry/device_registry.c": "5c508f268908adb225cce3ada7950274be413cf4cfa0f3effd7bece2946ec3e6",
+    "firmware/middleware/device_registry/health.c": "86c45ece8fe9468500250bcf9839aa3c05e87b69781e615e00995e110931e2af",
+    "firmware/middleware/device_registry/include/device_registry.h": "82dc1f0d0a3309ea49904da300ce6e2d288075dba99fed17a38334c0d9e97acb",
+    "firmware/middleware/device_registry/registry_private.h": "39e7f6c6b738c237c987882b65f672a870ee2db4aa5bc45e1030fc46c5c3260f",
+    "firmware/middleware/diagnostics/diagnostics.c": "032428f870a5b6630210dc1abd4e01b229ded1f3259e94001aa0f204066a8b03",
+    "firmware/middleware/health_supervisor/resources.c": "d2123e68e8dc6969d341678ccba407d17c0c38506d43fa019a4ea278783d8340",
+    "firmware/middleware/internal_bus/internal_bus.c": "9e429a4178b38d00a1fd361b6087ffb20d4c2cb2e56e0fc6b39e3f750bee2301",
+    "firmware/middleware/io_access/io_access.c": "7ddaf8de397178f57de5807ab6958a60f4d0d61303b86290e65446679964b2af",
+    "firmware/middleware/meter/capture.c": "4a7cdd3f146e57534d3ce6af694319d5ef6332457ebcc765cd6fc11ea341e688",
+    "firmware/middleware/meter/recorder.c": "00e86a08a6949410be860de688b76b49164477bfa30a13208938f20f14d18192",
+    "firmware/middleware/power/power.c": "3812cf30979062f947b47401e9f7f6cde4bc0f2acaf460c6f6eb955cadfd3bee",
+    "firmware/middleware/runtime_services/CMakeLists.txt": "ee0587194311e758ae90e94ac4040c7a4e92145fc6d7224de2e94a7cba5e7a71",
+    "firmware/middleware/runtime_services/include/runtime_services.h": "ccf223b9dc02af060d246d6c2678dfbbd16caef1a72371eccac2cf05ee8bba77",
+    "firmware/middleware/runtime_services/runtime_services.c": "1fa49b3bc64976de0c675346536f6c49cc007ab46baa3fc72b47a19264062e41",
+    "firmware/middleware/topology_discovery/discovery_private.h": "3bc9b3920b80c2afde9c3663f125709239c987aa6f85700531dedf567c785286",
+    "firmware/middleware/topology_discovery/topology_discovery.c": "54f2262d0b22c47b6fd567558e5fb1942730de24f7e55255c6ea58ec0b460bc0",
+    "firmware/platform/esp32s3/CMakeLists.txt": "7a3086befebe1cc22bc6eec177cef680128ac1609f8821d6f47a120a0ea3fd4b",
+    "firmware/platform/esp32s3/bench/bench_main.c": "170b0f010489fdd8adb2e00921548600ab6e794342b971b28292b398a168167a",
+    "firmware/platform/esp32s3/hal_cpu_tasks_esp32s3.c": "4f20612ac5ad87a4aafbb011696494dc82279e41e367c53a0ee632b4c10825a2",
+    "firmware/platform/esp32s3/hal_cpu_tasks_esp32s3.h": "04519d0363badb618bd30f132f3668121d05ef2ae576ed42e1c0f4e1b12416c3",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "a5cd4e38f6e542c1dedb620163d072ff1512162bd6817d0afc3ceda9bc5f0241",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "e595b0355dbd958a783770071b645bdb5d2f6645bd7e3425da7ad23ebb895bea",
+    "firmware/platform/esp32s3/hal_pulse_esp32s3.c": "a1e51e9d57356be11d70bc094c1f993c33dda6a44d38b6634bc12d2508e3ffd6",
+    "firmware/platform/esp32s3/hal_radio_esp32s3.c": "70a5a0a81c6af0ad51369dcb0354fca907021d98ec0c0e1307af8d977c4c38ea",
+    "firmware/platform/esp32s3/hal_sampler_esp32s3.c": "9f5510aece8238ebe898a2a982eb48689b6c60be54d1fc0d83ddb42ffe51f266",
+    "firmware/platform/esp32s3/radio_ble.c": "a882cf7a9b66b652b086945b27d470a1832d5793269923b9f4260a9bd6c067fa",
+    "firmware/platform/esp32s3/sampler_digital.c": "ed74e8cbf7c6902b5b7a7636f6fd6e25ea7b5584c78d75cc4a5d8bce99431f07",
+    "firmware/platform/sim/hal_deadline_sim.c": "01e09646b6db0789a95251fd26367b7b08751d20efb433386c1cf2c887ba399f",
+    "firmware/platform/sim/hal_platform_services_sim.c": "fa3e0b2bf18a74c02e0a4b7ec3a3037fbad456fac8c8567a47a13eb377429110",
+    "firmware/platform/sim/hal_platform_services_threads.c": "763b5cd1df366af25bf21155801c5a4ae19d6d976df27540bc04d0ee433b0935",
+    "firmware/platform/sim/hal_pulse_sim.c": "7435250593c0bc4c80c45caef4b4b17c051059b5844ba75001815555ecad20ce",
+    "firmware/platform/sim/hal_sampler_sim.c": "e3143befad4908fb5df76adff52bfe2f2e0ece741b7ded873168c094bb90ab07",
+    "firmware/test/CMakeLists.txt": "0a00162129e02c7b34eb0e8973948e98c281df493e01e25714752229c7403ce6",
+    "firmware/test/adc_gpio/fake/sdk.h": "87631221fde2b10986a1160847f4477e5544620f0727905cb0f07a55cf624859",
+    "firmware/test/adc_gpio/test_adc_gpio.c": "8f81668b5c8c9f94c6757ee712566521c916535617758c7310e2554bafda3eb4",
+    "firmware/test/device_registry/test_device_registry.c": "263710da65efb39b2b0965a9a31ee000fc5c8bc2625d1118876866179d597822",
+    "firmware/test/platform_services_hal/test_platform_services_hal.c": "e59eb71f6671b6beefe91ba46acf9f86500e54246376fe4159945ae53f12010b",
+    "firmware/test/power/test_power.c": "7813497f579fff1c64f8de31237a9d13c161c15a37e15bd4b3fb904a148c3f94",
+    "firmware/test/program_manager/test_program_manager.c": "ccdcd7a5f6619049fe6d871687b2a75492a83bd48bee022fcf20687b9c1c0ab9",
+    "firmware/test/pulse_hal/fake/pulse_sdk.h": "8cee5458ed0bb5152fabe0edd68d8a0e8ee79fb58f17c78e623a1137f4f377f4",
+    "firmware/test/pulse_hal/test_pulse_hal.c": "1378434ae87a7beb1ecd28203c5619a4ef412a23f414b3cc14fefc7c6213ad34",
+    "firmware/test/recorder/test_recorder.c": "aec2661f5af5d261976751fd5726baa9ae999b978d704817b254aef578bee848",
+    "firmware/test/runtime_services/test_runtime_services.c": "3ea2eb37c52f0be511ed3c1096428375e578f4d96f11bbc6c397f418f5083eb6",
+    "firmware/test/runtime_services/test_threads.c": "268354752e4697ed716988593a8cb30f7ac0a22013736160c241371eec602e40",
+    "firmware/test/topology_apply/test_topology_apply.c": "e3a4b9225dad3013367744cce1000d10f75a1613248ecfd1b370dc7df88e3ecd",
+    "firmware/test/topology_discovery/test_topology_discovery.c": "6f1254411342a47c65aa3e0f94392b9be9c988deb927301885e8905f1a877030"
+  },
+  "sdkconfig_delta": {
+    "CONFIG_NIMBLE_MEM_ALLOC_MODE_INTERNAL": [
+      "y",
+      "n"
+    ],
+    "CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_INTERNAL": [
+      "y",
+      "n"
+    ],
+    "CONFIG_ESP32_WIFI_IRAM_OPT": [
+      "y",
+      "n"
+    ],
+    "CONFIG_ESP32_WIFI_RX_IRAM_OPT": [
+      "y",
+      "n"
+    ],
+    "CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL": [
+      "n",
+      "y"
+    ],
+    "CONFIG_NIMBLE_MEM_ALLOC_MODE_EXTERNAL": [
+      "n",
+      "y"
+    ],
+    "CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL": [
+      "16384",
+      "0"
+    ],
+    "CONFIG_ESP_WIFI_RX_IRAM_OPT": [
+      "y",
+      "n"
+    ],
+    "CONFIG_ESP_WIFI_IRAM_OPT": [
+      "y",
+      "n"
+    ]
+  },
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038eef4",
+        "bytes": 112,
+        "region": "IRAM"
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038ef64",
+        "bytes": 139,
+        "region": "IRAM"
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40384e0c",
+        "bytes": 24,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403802e0",
+        "bytes": 96,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380340",
+        "bytes": 323,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "40380484",
+        "bytes": 21,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "4038049c",
+        "bytes": 82,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_time_us",
+        "address": "403804f0",
+        "bytes": 15,
+        "region": "IRAM"
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c24c",
+        "bytes": 30,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038d7e8",
+        "bytes": 38,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038d810",
+        "bytes": 26,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038d82c",
+        "bytes": 230,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038d914",
+        "bytes": 1306,
+        "region": "IRAM"
+      },
+      {
+        "name": "may_run",
+        "address": "4038e568",
+        "bytes": 44,
+        "region": "IRAM"
+      },
+      {
+        "name": "r2_run",
+        "address": "4038eff0",
+        "bytes": 123,
+        "region": "IRAM"
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038eeac",
+        "bytes": 33,
+        "region": "IRAM"
+      },
+      {
+        "name": "run_service",
+        "address": "4038de30",
+        "bytes": 1378,
+        "region": "IRAM"
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038eed0",
+        "bytes": 35,
+        "region": "IRAM"
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f06c",
+        "bytes": 260,
+        "region": "IRAM"
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f170",
+        "bytes": 680,
+        "region": "IRAM"
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e394",
+        "bytes": 36,
+        "region": "IRAM"
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f418",
+        "bytes": 568,
+        "region": "IRAM"
+      }
+    ],
+    "new_iram_functions": {
+      "deadline_allowed": 1,
+      "drain_commands": 1,
+      "firmware_update_active": 1,
+      "hal_deadline_ack": 1,
+      "hal_deadline_arm": 1,
+      "hal_deadline_pending": 1,
+      "hal_queue_receive": 1,
+      "hal_time_us": 1,
+      "health_supervisor_is_stopping": 1,
+      "interpreter_context": 1,
+      "interpreter_count": 1,
+      "interpreter_resume": 1,
+      "interpreter_run_fragment": 1,
+      "may_run": 1,
+      "r2_run": 1,
+      "radio_alloc_failed": 1,
+      "row_manager_runtime_detach_status": 1,
+      "run_service": 1,
+      "runtime_services_admission": 1,
+      "scheduler_deadline_refresh": 1,
+      "scheduler_executor_checkpoint": 1,
+      "svc_time_now": 1,
+      "wake_waits": 1
+    },
+    "extra_iram_bytes": -12032,
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": -59768,
+    "dram_alias_delta": -12032
+  },
+  "image": {
+    "bytes": 1435712,
+    "sha256": "46db6e57e1e72f6be803f4d1e9f47df72102afbe32e7d997f8fcb7134aed2822",
+    "flow_version": "1.0.0"
+  }
+}

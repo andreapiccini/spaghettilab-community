@@ -1,5 +1,5 @@
-/** DEV-03/04: observers retain exact commit ordinals. Runtime reads quality
- * and owns state/retries; no registry lock or upward call in a bus callback. */
+/** DEV-03/04: observers retain exact commit ordinals. The serialized maintenance owner reads quality
+ * and advances state/retries under Registry.lock; no registry lock or upward call in a bus callback. */
 #include <stdatomic.h>
 #include <string.h>
 #include "registry_private.h"
@@ -25,11 +25,23 @@ static void published(uint8_t local,const Event *event,const PublishObservation 
 ErrorCode registry_health_init(void)
 {
  memset(&health,0,sizeof health);health.subscriber=0xff;observations=NULL;
- ErrorCode err=hal_big_alloc(sizeof *observations,(void **)&observations);if(err!=ERR_OK)return err;
+ ErrorCode err;
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+ err=hal_big_static_alloc(sizeof *observations,(void **)&observations);
+#else
+ err=hal_big_alloc(sizeof *observations,(void **)&observations);
+#endif
+ if(err!=ERR_OK)return err;
  memset(observations,0,sizeof *observations);
  for(unsigned i=0;i<256;i++)atomic_init(&observations->published[i],0);
  err=internal_bus_add_observer(LOG_SOURCE_DEVICE_REGISTRY,published,&health.subscriber);
- if(err!=ERR_OK){(void)hal_big_free(observations);observations=NULL;}
+ if(err!=ERR_OK){
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+  (void)hal_big_static_release((void **)&observations);
+#else
+  (void)hal_big_free(observations);observations=NULL;
+#endif
+ }
  return err;
 }
 typedef struct {uint16_t id,error;uint8_t state;} StateNotice;

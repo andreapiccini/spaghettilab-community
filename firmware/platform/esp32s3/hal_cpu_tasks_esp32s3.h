@@ -1,5 +1,9 @@
 #pragma once
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#include "hal_system.h" /* IDs remain visible to the context-map assertion. */
+#endif
+#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE && \
+    (!defined(SBB_DIAG_CPU_SKIP_TASKS) || !SBB_DIAG_CPU_SKIP_TASKS)
 #include "hal_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"

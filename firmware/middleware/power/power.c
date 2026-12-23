@@ -127,6 +127,12 @@ ErrorCode power_request_refresh(uint64_t not_before)
     return ERR_OK;
 }
 
+#if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
+/* Diagnostic only in this experimental profile. Power owner writes, read
+ * outside performance windows; no hot-path message, API or extra timer. */
+static struct {uint32_t failures,fast_retries;uint64_t last_failure_us;} sbb_power_retry_stats;
+_Static_assert(sizeof sbb_power_retry_stats<=16,"Bounded recovery experiment metadata");
+#endif
 static void failure(void)
 {
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -140,9 +146,21 @@ static void failure(void)
     }
     /* Retry configuration if startup did not complete, otherwise a new pair. */
     p.phase = p.configured ? VOLTAGE : CONFIG;
+#if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
+    uint64_t now=hal_time_us();uint8_t retry=p.configured && p.failures==1;
+    p.next_cycle=now+(retry?20000u:PERIOD_US);
+    if(sbb_power_retry_stats.failures<UINT32_MAX)++sbb_power_retry_stats.failures;
+    if(retry && sbb_power_retry_stats.fast_retries<UINT32_MAX)++sbb_power_retry_stats.fast_retries;
+    sbb_power_retry_stats.last_failure_us=now;
+#else
     p.next_cycle = hal_time_us() + PERIOD_US;
+#endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
+    power_profile_report(now);
+#else
     power_profile_report(p.next_cycle-PERIOD_US);
+#endif
 #endif
 }
 

@@ -18,6 +18,9 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     if(pt==0)hal_deadline_trace_resume(); /* Before the first instruction after wait. */
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(pt==0)hal_causal_entry();
+#endif
     ctx->state = PT_RUNNING;
     VM_TURN_INIT
     VM_DEBUG_BEGIN

@@ -8,6 +8,7 @@
 #define pdPASS 1
 #define pdTRUE 1
 #define pdFALSE 0
+#define portMAX_DELAY UINT32_MAX
 #define tskIDLE_PRIORITY 0
 #define portINITIALIZED 0
 #define portMUX_INITIALIZER_UNLOCKED 0

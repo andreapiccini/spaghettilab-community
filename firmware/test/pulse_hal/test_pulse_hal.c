@@ -16,6 +16,9 @@ static Channel channels[BOARD_ROW_COUNT];
 static rmt_encoder_t copies[BOARD_ROW_COUNT];
 static unsigned copy_count,notice_count,queue_full,delete_busy,encoder_busy,task_fail;
 static unsigned rounds,lease_mask,releases,setup_fail;
+static uint32_t notify_pending,last_taken,last_wait_ticks;
+static unsigned enqueue_at_idle_wait;
+static unsigned copies_in_use[BOARD_ROW_COUNT];
 static uint8_t inhibited;
 static uint64_t now;
 static HalCompletion notices[64];
@@ -23,11 +26,28 @@ static int task_token,queue_token;
 static TaskFunction_t driver;
 static jmp_buf pause_task;
 static uint32_t input[ITEMS],output[ITEMS];
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+static uint32_t staging_model[BOARD_ROW_COUNT][ITEMS];
+static uint32_t rx_outputs[4][ITEMS];
+static unsigned staging_fail,staging_reserved,hardware_unbounded,safety_at_encoder,reserved_tx,failure_step,cancel_at_enable;
+ErrorCode hal_big_static_alloc(uint32_t size,void **slot)
+{
+    TEST_ASSERT_EQUAL(sizeof staging_model,size);
+    if(!staging_reserved&&staging_fail){*slot=NULL;return SYS_OUT_OF_MEMORY;}
+    staging_reserved=1;*slot=staging_model;return ERR_OK;
+}
+#endif
 static Completion completion(unsigned id){return (Completion){(HalQueue *)&queue_token,(uint16_t)id};}
 void setUp(void)
 {
     memset(jobs,0,sizeof jobs);worker=NULL;guard=portMUX_INITIALIZER_UNLOCKED;
-    memset(channels,0,sizeof channels);memset(copies,0,sizeof copies);
+    memset(channels,0,sizeof channels);memset(copies,0,sizeof copies);memset(copies_in_use,0,sizeof copies_in_use);
+    notify_pending=last_taken=last_wait_ticks=enqueue_at_idle_wait=0;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    rx_used=tx_used=0;pulse_tx_staging_storage=NULL;
+    staging_fail=staging_reserved=hardware_unbounded=safety_at_encoder=reserved_tx=failure_step=cancel_at_enable=0;
+    TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_storage_init());
+#endif
     copy_count=notice_count=queue_full=delete_busy=encoder_busy=task_fail=0;
     rounds=lease_mask=releases=setup_fail=0;inhibited=0;now=0;driver=NULL;
     memset(output,0,sizeof output);
@@ -49,20 +69,40 @@ BaseType_t xTaskCreatePinnedToCore(TaskFunction_t fn,const char *name,uint32_t s
     if(task_fail)return 0;
     driver=fn;*out=&task_token;return pdPASS;
 }
-void xTaskNotifyGive(TaskHandle_t handle){TEST_ASSERT_EQUAL_PTR(&task_token,handle);}
+void xTaskNotifyGive(TaskHandle_t handle){TEST_ASSERT_EQUAL_PTR(&task_token,handle);++notify_pending;}
 void vTaskNotifyGiveFromISR(TaskHandle_t handle,BaseType_t *woken)
-{TEST_ASSERT_EQUAL_PTR(&task_token,handle);*woken=pdFALSE;}
+{TEST_ASSERT_EQUAL_PTR(&task_token,handle);++notify_pending;*woken=pdFALSE;}
 uint32_t ulTaskNotifyTake(BaseType_t clear,TickType_t ticks)
 {
-    TEST_ASSERT_EQUAL(pdTRUE,clear);TEST_ASSERT_EQUAL(1,ticks);
-    if(!--rounds)longjmp(pause_task,1);
-    return 0;
+    TEST_ASSERT_EQUAL(pdTRUE,clear);last_wait_ticks=ticks;
+#if defined(SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT) && SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT
+    unsigned active=0;for(unsigned r=0;r<BOARD_ROW_COUNT;++r)if(jobs[r].state!=IDLE)active=1;
+    TEST_ASSERT_EQUAL(active?1:portMAX_DELAY,ticks);
+    if(!active&&enqueue_at_idle_wait){enqueue_at_idle_wait=0;TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_send(1,input,ITEMS,completion(42)));}
+#else
+    TEST_ASSERT_EQUAL(1,ticks);
+#endif
+    last_taken=notify_pending;notify_pending=0;
+    if((ticks==portMAX_DELAY&&!last_taken)||!--rounds)longjmp(pause_task,1);
+    return last_taken;
 }
 static void run(unsigned count)
-{TEST_ASSERT_NOT_NULL(driver);rounds=count;if(!setjmp(pause_task))driver(NULL);}
+{
+ TEST_ASSERT_NOT_NULL(driver);rounds=count;if(!setjmp(pause_task))driver(NULL);
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+ unsigned rx=0,tx=0;
+ for(unsigned r=0;r<BOARD_ROW_COUNT;++r)if(jobs[r].channel){if(jobs[r].rx)++rx;else ++tx;}
+ TEST_ASSERT_EQUAL(rx,__builtin_popcount(rx_used));TEST_ASSERT_EQUAL(tx,__builtin_popcount(tx_used));
+#endif
+}
 static esp_err_t new_channel(unsigned rx,rmt_channel_handle_t *out)
 {
     if(setup_fail)return ESP_FAIL;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    unsigned n=rx?0:reserved_tx;
+    for(unsigned i=0;i<BOARD_ROW_COUNT;++i)if(channels[i].used&&channels[i].rx==rx)++n;
+    if(!hardware_unbounded&&n>=4)return ESP_FAIL;
+#endif
     for(unsigned i=0;i<BOARD_ROW_COUNT;++i)if(!channels[i].used){
         channels[i]=(Channel){.used=1,.rx=rx};*out=&channels[i];return ESP_OK;
     }
@@ -72,7 +112,12 @@ esp_err_t rmt_new_tx_channel(const rmt_tx_channel_config_t *c,rmt_channel_handle
 {TEST_ASSERT_EQUAL(10000000,c->resolution_hz);TEST_ASSERT_EQUAL(48,c->mem_block_symbols);TEST_ASSERT_EQUAL(1,c->trans_queue_depth);return new_channel(0,out);}
 esp_err_t rmt_new_rx_channel(const rmt_rx_channel_config_t *c,rmt_channel_handle_t *out)
 {TEST_ASSERT_EQUAL(10000000,c->resolution_hz);TEST_ASSERT_EQUAL(48,c->mem_block_symbols);return new_channel(1,out);}
-esp_err_t rmt_enable(rmt_channel_handle_t c){TEST_ASSERT_NOT_NULL(c);return ESP_OK;}
+esp_err_t rmt_enable(rmt_channel_handle_t c){TEST_ASSERT_NOT_NULL(c);
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+ if(failure_step==3)return ESP_FAIL;
+ if(cancel_at_enable&&!((Channel*)c)->rx){PulseJob *job=((Channel*)c)->arg;TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_cancel((RowId)(job-jobs),job->done.operation_id));}
+#endif
+ return ESP_OK;}
 esp_err_t rmt_disable(rmt_channel_handle_t c){((Channel *)c)->active=0;return ESP_OK;}
 esp_err_t rmt_del_channel(rmt_channel_handle_t handle)
 {
@@ -80,22 +125,48 @@ esp_err_t rmt_del_channel(rmt_channel_handle_t handle)
     TEST_ASSERT_EQUAL(0,c->active);c->used=0;return ESP_OK;
 }
 esp_err_t rmt_new_copy_encoder(const rmt_copy_encoder_config_t *c,rmt_encoder_handle_t *out)
-{(void)c;TEST_ASSERT_LESS_THAN(BOARD_ROW_COUNT,copy_count);*out=&copies[copy_count++];return ESP_OK;}
+{(void)c;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+ if(safety_at_encoder)inhibited=1;
+ if(failure_step==1)return ESP_FAIL;
+#endif
+ for(unsigned i=0;i<BOARD_ROW_COUNT;++i)if(!copies_in_use[i]){copies_in_use[i]=1;*out=&copies[i];++copy_count;return ESP_OK;}
+ return ESP_FAIL;}
 esp_err_t rmt_del_encoder(rmt_encoder_handle_t e)
-{if(encoder_busy)return ESP_FAIL;return e->del?e->del(e):ESP_OK;}
+{if(encoder_busy)return ESP_FAIL;if(e->del)return e->del(e);
+ for(unsigned i=0;i<BOARD_ROW_COUNT;++i)if(e==&copies[i]){TEST_ASSERT_TRUE(copies_in_use[i]);copies_in_use[i]=0;return ESP_OK;}
+ return ESP_FAIL;}
 esp_err_t rmt_encoder_reset(rmt_encoder_handle_t e){(void)e;return ESP_OK;}
 esp_err_t rmt_tx_register_event_callbacks(rmt_channel_handle_t handle,const rmt_tx_event_callbacks_t *cb,void *arg)
-{Channel *c=handle;c->tx_cb=*cb;c->arg=arg;return ESP_OK;}
+{Channel *c=handle;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+ if(failure_step==2)return ESP_FAIL;
+#endif
+ c->tx_cb=*cb;c->arg=arg;return ESP_OK;}
 esp_err_t rmt_rx_register_event_callbacks(rmt_channel_handle_t handle,const rmt_rx_event_callbacks_t *cb,void *arg)
-{Channel *c=handle;c->rx_cb=*cb;c->arg=arg;return ESP_OK;}
+{Channel *c=handle;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+ if(failure_step==2)return ESP_FAIL;
+#endif
+ c->rx_cb=*cb;c->arg=arg;return ESP_OK;}
 esp_err_t rmt_transmit(rmt_channel_handle_t handle,rmt_encoder_handle_t e,const void *data,size_t bytes,const rmt_transmit_config_t *cfg)
 {
-    Channel *c=handle;TEST_ASSERT_NOT_NULL(e);TEST_ASSERT_EQUAL(0,c->rx);TEST_ASSERT_EQUAL(0,cfg->loop_count);
+    Channel *c=handle;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    if(failure_step==4)return ESP_FAIL;
+    unsigned internal=0;for(unsigned i=0;i<TX_SLOTS;++i)if(data==(const void*)tx_pool[i])internal=1;TEST_ASSERT_TRUE(internal);
+#endif
+    TEST_ASSERT_NOT_NULL(e);TEST_ASSERT_EQUAL(0,c->rx);TEST_ASSERT_EQUAL(0,cfg->loop_count);
     TEST_ASSERT_LESS_OR_EQUAL(sizeof c->snapshot,bytes);c->payload=data;c->bytes=bytes;c->active=1;memcpy(c->snapshot,data,bytes);return ESP_OK;
 }
 esp_err_t rmt_receive(rmt_channel_handle_t handle,void *data,size_t bytes,const rmt_receive_config_t *cfg)
 {
-    Channel *c=handle;TEST_ASSERT_EQUAL(1,c->rx);TEST_ASSERT_EQUAL(WORDS*4,bytes);
+    Channel *c=handle;
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    if(failure_step==4)return ESP_FAIL;
+    unsigned internal=0;for(unsigned i=0;i<RX_SLOTS;++i)if(data==(void*)rx_pool[i])internal=1;TEST_ASSERT_TRUE(internal);
+#endif
+    TEST_ASSERT_EQUAL(1,c->rx);TEST_ASSERT_EQUAL(WORDS*4,bytes);
     TEST_ASSERT_EQUAL(100,cfg->signal_range_min_ns);TEST_ASSERT_EQUAL(100000,cfg->signal_range_max_ns);
     c->payload=data;c->bytes=bytes;c->active=1;return ESP_OK;
 }
@@ -112,8 +183,14 @@ static ErrorCode receive_row(unsigned row,unsigned id)
 static void test_storage_budget_and_all_row_descriptors(void)
 {
     TEST_ASSERT_EQUAL(16,BOARD_ROW_COUNT);TEST_ASSERT_EQUAL(256,ITEMS);TEST_ASSERT_EQUAL(512,WORDS);
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    TEST_ASSERT_EQUAL(8192,sizeof rx_pool);TEST_ASSERT_EQUAL(4096,sizeof tx_pool);
+    TEST_ASSERT_EQUAL(16384,sizeof staging_model);
+    TEST_ASSERT_LESS_THAN(32768,sizeof jobs+sizeof rx_pool+sizeof tx_pool);
+#else
     TEST_ASSERT_EQUAL_PTR(jobs[0].items,jobs[0].words);
     TEST_ASSERT_EQUAL(1024,sizeof jobs[0].items);TEST_ASSERT_EQUAL(2048,sizeof jobs[0].words);
+#endif
     TEST_ASSERT_EQUAL(16,sizeof jobs/sizeof jobs[0]);
     for(unsigned r=0;r<BOARD_ROW_COUNT;++r)TEST_ASSERT_EQUAL(ERR_OK,send_row(r,r+1));
     TEST_ASSERT_EQUAL(0xffff,lease_mask);
@@ -170,11 +247,106 @@ static void test_setup_failure_cancel_queued_and_safety_keep_existing_statuses(v
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_pulse_send(0,input,ITEMS+1,completion(64)));
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_pulse_receive(0,output,ITEMS+1,100,1000,completion(65)));
 }
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+static void test_sixteen_snapshots_keep_data_and_physical_channel_limit(void)
+{
+    for(unsigned r=0;r<16;++r){input[0]=r+1;TEST_ASSERT_EQUAL(ERR_OK,send_row(r,r+1));}
+    memset(input,0,sizeof input);run(1);TEST_ASSERT_EQUAL(15,tx_used);TEST_ASSERT_EQUAL(12,notice_count);
+    for(unsigned r=0;r<4;++r){Channel *c=jobs[r].channel;TEST_ASSERT_EQUAL(r+1,((const uint32_t*)c->payload)[0]);TEST_ASSERT_TRUE(c->payload==(const void*)tx_pool[jobs[r].slot]);sent(r);}
+    run(1);TEST_ASSERT_EQUAL(16,notice_count);TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,lease_mask);
+}
+static void test_full_rx_pool_preserves_conversion_and_tx_independence(void)
+{
+    for(unsigned r=0;r<4;++r)TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_receive(r,rx_outputs[r],ITEMS,100,1000,completion(r+1)));
+    TEST_ASSERT_EQUAL(ERR_OK,receive_row(4,5));
+    for(unsigned r=8;r<12;++r)TEST_ASSERT_EQUAL(ERR_OK,send_row(r,r+1));
+    run(1);TEST_ASSERT_EQUAL(15,rx_used);TEST_ASSERT_EQUAL(15,tx_used);TEST_ASSERT_EQUAL(1,notice_count);TEST_ASSERT_EQUAL(HAL_IO,notices[0].status);
+    for(unsigned r=0;r<4;++r){Channel *c=jobs[r].channel;TEST_ASSERT_TRUE(c->payload==(const void*)rx_pool[jobs[r].slot]);for(unsigned k=0;k<WORDS;++k)((uint32_t*)c->payload)[k]=((r+1)<<16)|0x8000u|(r+1);received(r,WORDS);}
+    for(unsigned r=8;r<12;++r)sent(r);
+    run(1);for(unsigned r=0;r<4;++r){TEST_ASSERT_EQUAL(0x80000000u|(r+1),rx_outputs[r][0]);TEST_ASSERT_EQUAL(r+1,rx_outputs[r][1]);}
+    TEST_ASSERT_EQUAL(0,rx_used);TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,lease_mask);
+}
+static void test_encoder_failure_releases_only_stopped_tx_payload(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(0,1));run(1);sent(0);encoder_busy=1;run(1);
+    TEST_ASSERT_EQUAL(FINISHING,jobs[0].state);TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,notice_count);
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(1,2));run(1);TEST_ASSERT_EQUAL(1,tx_used);TEST_ASSERT_EQUAL(0,jobs[1].slot);
+    encoder_busy=0;sent(1);run(1);TEST_ASSERT_EQUAL(2,notice_count);TEST_ASSERT_EQUAL(0,tx_used);
+}
+static void test_failed_channel_delete_retains_rx_buffer(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,receive_row(0,1));run(1);uint8_t first=jobs[0].slot;
+    TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_cancel(0,1));delete_busy=1;run(2);TEST_ASSERT_EQUAL(1,rx_used);
+    TEST_ASSERT_EQUAL(ERR_OK,receive_row(1,2));run(1);TEST_ASSERT_NOT_EQUAL(first,jobs[1].slot);TEST_ASSERT_EQUAL(3,rx_used);
+    delete_busy=0;received(1,0);run(1);TEST_ASSERT_EQUAL(0,rx_used);TEST_ASSERT_EQUAL(2,notice_count);
+}
+static void test_pool_backpressure_and_exhaustion_never_use_psram(void)
+{
+    for(unsigned r=0;r<4;++r)TEST_ASSERT_EQUAL(ERR_OK,send_row(r,r+1));run(1);TEST_ASSERT_EQUAL(15,tx_used);
+    hardware_unbounded=1;TEST_ASSERT_EQUAL(ERR_OK,send_row(4,5));run(1);TEST_ASSERT_EQUAL(HAL_IO,notices[0].status);TEST_ASSERT_NULL(jobs[4].channel);TEST_ASSERT_EQUAL(15,tx_used);
+    queue_full=1;for(unsigned r=0;r<4;++r)sent(r);run(1);TEST_ASSERT_EQUAL(0,tx_used);
+    for(unsigned r=0;r<4;++r)TEST_ASSERT_EQUAL(NOTICE,jobs[r].state);
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(5,6));run(1);TEST_ASSERT_EQUAL(1,tx_used);sent(5);run(1);queue_full=0;run(1);TEST_ASSERT_EQUAL(0,tx_used);
+}
+static void test_partial_setup_errors_and_cancel_after_copy_leave_no_slots(void)
+{
+    for(unsigned stage=0;stage<5;++stage)for(unsigned repeat=0;repeat<5;++repeat) {
+        copy_count=notice_count=0;setup_fail=stage==0;failure_step=stage;
+        TEST_ASSERT_EQUAL(ERR_OK,send_row(0,1));run(1);TEST_ASSERT_EQUAL(HAL_IO,notices[0].status);
+        TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,lease_mask);TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_quiescent(0));
+        if(stage!=1){TEST_ASSERT_EQUAL(ERR_OK,receive_row(1,2));run(1);TEST_ASSERT_EQUAL(HAL_IO,notices[1].status);TEST_ASSERT_EQUAL(0,rx_used);TEST_ASSERT_EQUAL(0,lease_mask);}
+    }
+    setup_fail=failure_step=0;copy_count=notice_count=0;cancel_at_enable=1;
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(0,3));run(1);TEST_ASSERT_EQUAL(HAL_TIMEOUT,notices[0].status);TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,lease_mask);
+}
+static void test_startup_error_idempotence_and_safety_after_copy(void)
+{
+    void *first=pulse_tx_staging_storage;TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_storage_init());TEST_ASSERT_EQUAL_PTR(first,pulse_tx_staging_storage);
+    staging_fail=1;TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_storage_init());TEST_ASSERT_EQUAL_PTR(first,pulse_tx_staging_storage);
+    staging_reserved=0;pulse_tx_staging_storage=NULL;TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,hal_pulse_storage_init());TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,send_row(0,1));TEST_ASSERT_EQUAL(0,lease_mask);
+    staging_fail=0;TEST_ASSERT_EQUAL(ERR_OK,hal_pulse_storage_init());safety_at_encoder=1;TEST_ASSERT_EQUAL(ERR_OK,send_row(0,2));run(1);TEST_ASSERT_EQUAL(SAF_OVERCURRENT,notices[0].status);TEST_ASSERT_EQUAL(0,tx_used);TEST_ASSERT_EQUAL(0,lease_mask);
+    inhibited=0;safety_at_encoder=0;reserved_tx=1;for(unsigned r=0;r<4;++r)TEST_ASSERT_EQUAL(ERR_OK,send_row(r,r+3));run(1);TEST_ASSERT_EQUAL(7,tx_used);TEST_ASSERT_EQUAL(HAL_IO,notices[1].status);for(unsigned r=0;r<3;++r)sent(r);run(1);TEST_ASSERT_EQUAL(0,tx_used);
+}
+#endif
+#if defined(SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT) && SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT
+static void test_idle_notification_wakes_and_preparing_keeps_original_tick(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(0,1));run(1);TEST_ASSERT_EQUAL(1,last_wait_ticks);
+    sent(0);run(1);TEST_ASSERT_EQUAL(portMAX_DELAY,last_wait_ticks);
+    jobs[1].state=PREPARING;run(2);TEST_ASSERT_EQUAL(1,last_wait_ticks);jobs[1].state=IDLE;
+    run(1);TEST_ASSERT_EQUAL(portMAX_DELAY,last_wait_ticks);
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(1,2));TEST_ASSERT_TRUE(notify_pending>0);run(1);TEST_ASSERT_EQUAL(RUNNING,jobs[1].state);sent(1);run(1);TEST_ASSERT_EQUAL(portMAX_DELAY,last_wait_ticks);
+}
+static void test_notification_between_empty_scan_and_wait_is_latched(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,send_row(0,1));run(1);sent(0);run(1);
+    notify_pending=0;enqueue_at_idle_wait=1;run(1);TEST_ASSERT_EQUAL(QUEUED,jobs[1].state);TEST_ASSERT_TRUE(last_taken>0);
+    run(1);TEST_ASSERT_EQUAL(RUNNING,jobs[1].state);sent(1);run(1);TEST_ASSERT_EQUAL(portMAX_DELAY,last_wait_ticks);
+}
+static void test_one_hundred_idle_work_cycles_keep_every_completion(void)
+{
+    for(unsigned n=0;n<100;++n){notice_count=0;unsigned row=n%BOARD_ROW_COUNT;TEST_ASSERT_EQUAL(ERR_OK,send_row(row,n+1));run(1);sent(row);run(1);TEST_ASSERT_EQUAL(1,notice_count);TEST_ASSERT_EQUAL(n+1,notices[0].operation_id);TEST_ASSERT_EQUAL(IDLE,jobs[row].state);TEST_ASSERT_EQUAL(portMAX_DELAY,last_wait_ticks);}
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();RUN_TEST(test_storage_budget_and_all_row_descriptors);
     RUN_TEST(test_full_tx_snapshot_then_full_rx_same_row);RUN_TEST(test_different_rows_never_alias);
     RUN_TEST(test_notice_backpressure_keeps_both_directions_busy);RUN_TEST(test_cancel_and_incomplete_channel_or_encoder_cleanup);
     RUN_TEST(test_timeout_and_late_irq_do_not_release_notice_early);RUN_TEST(test_setup_failure_cancel_queued_and_safety_keep_existing_statuses);
+#if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
+    RUN_TEST(test_sixteen_snapshots_keep_data_and_physical_channel_limit);
+    RUN_TEST(test_full_rx_pool_preserves_conversion_and_tx_independence);
+    RUN_TEST(test_encoder_failure_releases_only_stopped_tx_payload);
+    RUN_TEST(test_failed_channel_delete_retains_rx_buffer);
+    RUN_TEST(test_pool_backpressure_and_exhaustion_never_use_psram);
+    RUN_TEST(test_startup_error_idempotence_and_safety_after_copy);
+    RUN_TEST(test_partial_setup_errors_and_cancel_after_copy_leave_no_slots);
+#endif
+#if defined(SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT) && SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT
+    RUN_TEST(test_idle_notification_wakes_and_preparing_keeps_original_tick);
+    RUN_TEST(test_notification_between_empty_scan_and_wait_is_latched);
+    RUN_TEST(test_one_hundred_idle_work_cycles_keep_every_completion);
+#endif
     return UNITY_END();
 }

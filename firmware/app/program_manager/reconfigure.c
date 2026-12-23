@@ -11,6 +11,7 @@
 #include "meter.h"
 #include "generator.h"
 #include "interpreter.h"
+#include "runtime_services.h"
 enum {CONFIG_IDLE,CONFIG_RESERVED,CONFIG_REQUESTED,CONFIG_ISOLATING,CONFIG_PREPARED,CONFIG_DECIDED,CONFIG_DONE};
 static struct {
  uint8_t phase,commit,installed,isolated,was_running,was_paused,update;
@@ -75,7 +76,12 @@ ErrorCode program_manager_reconfigure_done(void)
  hal_unlock(manager.lock);return err;
 }
 static void prepared(ErrorCode error)
-{hal_lock(manager.lock);config.staged=error;config.phase=CONFIG_PREPARED;hal_unlock(manager.lock);}
+{
+ hal_lock(manager.lock);config.staged=error;config.phase=CONFIG_PREPARED;hal_unlock(manager.lock);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+ (void)runtime_services_registry_open();
+#endif
+}
 ErrorCode program_manager_update_begin(void)
 {
  ErrorCode err=program_manager_reconfigure_reserve();if(err!=ERR_OK)return err;
@@ -101,6 +107,9 @@ ErrorCode program_manager_update_end(void)
 }
 static ErrorCode quiet(void)
 {
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+ ErrorCode lease=runtime_services_registry_close();if(lease!=ERR_OK)return lease;
+#endif
  ErrorCode err=row_manager_detach_status();if(err!=ERR_OK)return err;
  if(io_access_quiescent()!=ERR_OK||device_registry_quiescent()!=ERR_OK||meter_quiescent()!=ERR_OK||
     generator_quiescent()!=ERR_OK||meter_recorder_quiescent()!=ERR_OK)return HAL_BUSY;
@@ -110,6 +119,9 @@ void program_reconfigure_round(void)
 {
  hal_lock(manager.lock);uint8_t phase=config.phase;hal_unlock(manager.lock);
  if(phase==CONFIG_REQUESTED) {
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+  (void)runtime_services_registry_close();
+#endif
   config.was_running=scheduler_execution_enabled();config.was_paused=scheduler_globally_paused();
   program_runtime_attached(&config.bytes,&config.size);
   scheduler_configuration_hold(1);(void)scheduler_stop_all();
@@ -132,11 +144,17 @@ void program_reconfigure_round(void)
   config.isolated=1;
   if(config.update){prepared(ERR_OK);return;}
   err=program_runtime_detach();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+  if(err==HAL_BUSY)return;
+#endif
   if(err==ERR_OK) {config.installed=1;err=config.install(config.context);}
   if(err==ERR_OK&&config.bytes)err=program_runtime_prepare(config.bytes,config.size);
   prepared(err);return;
  }
  if(phase!=CONFIG_DECIDED)return;
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+ if(runtime_services_registry_close()!=ERR_OK)return;
+#endif
  ErrorCode err=ERR_OK;
  if(!config.update&&!config.commit&&config.installed) {
   err=program_runtime_detach();
@@ -158,6 +176,9 @@ void program_reconfigure_round(void)
  else if(err!=ERR_OK||!config.isolated)manager.state=manager.base_state=manager.active==255?PACKAGE_EMPTY:PACKAGE_STOPPED;
  config.result=err!=ERR_OK?err:config.staged;config.phase=CONFIG_DONE;
  hal_unlock(manager.lock);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+ (void)runtime_services_registry_open();
+#endif
 }
 
 ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8_t count)

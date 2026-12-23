@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "scope": "Physical USB functional block on7adc, no firmware edits/flash or energized outputs; partial T02/T05/T06/T18",
+  "cases": [
+    {
+      "name": "Package CRC refused on board",
+      "passed": true,
+      "error": "load_end: error 0x0903 at 12: "
+    },
+    {
+      "name": "Invalid opcode refused by verifier",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "Wrong package digest refused",
+      "passed": true,
+      "error": "load_end: error 0x0903 at 0: "
+    },
+    {
+      "name": "Old committed artifact and VM preserved after rejected candidates",
+      "passed": true,
+      "counter": 4832,
+      "slot": "00",
+      "sha256": "b46d0b0ae7204029c858f501bef92455b7c782c0d84fd950599ee910b6e716ed"
+    },
+    {
+      "name": "Runtime fault rolls trial back",
+      "passed": true,
+      "error": "start: error 0x0905 at 0: "
+    },
+    {
+      "name": "Previous program restored and running after trial failure",
+      "passed": true,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [
+          0,
+          1
+        ],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 398
+      },
+      "counter": 23
+    }
+  ],
+  "safety_trips": [],
+  "boot_before": 399,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "initial_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 2152
+  },
+  "continuation_of": "result.json:host TypeError bytearray, no CRC result asserted",
+  "initial_counter": 4802,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 399,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "cleanup_completed": true
+}

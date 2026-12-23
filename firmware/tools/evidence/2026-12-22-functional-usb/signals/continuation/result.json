@@ -1,0 +1,675 @@
+{
+  "completed": true,
+  "scope": "Physical bus event wake and timeout, live values, three-topic recorder, watch-triggered10sample ADC and watch removal; no signal voltage accuracy or all-trigger qualification",
+  "cases": [
+    {
+      "name": "Recorder rejects unsupported event kind",
+      "passed": true,
+      "expected_error": "0x0d02",
+      "source": "../result.json"
+    },
+    {
+      "name": "Recorder preserves two ordered numeric topics",
+      "passed": true,
+      "counts": {
+        "514": 30,
+        "515": 15
+      },
+      "records": 45
+    },
+    {
+      "name": "Live Flow values agree with recorded publications",
+      "passed": true,
+      "matching_samples": {
+        "514": 30,
+        "515": 15
+      }
+    },
+    {
+      "name": "VM wait_topic receives events and resumes on expected timeouts",
+      "passed": true,
+      "snapshot": {
+        "snapshot": 13,
+        "protothread": 3,
+        "position": 116,
+        "state": 2,
+        "error_code": 0,
+        "error_position": 0,
+        "debug_flags": 1,
+        "stack": [],
+        "locals": [
+          1282,
+          0,
+          253,
+          761,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "globals": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "values": [
+    {
+      "network": 514,
+      "value": 534,
+      "time_us": 799159133,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 268,
+      "time_us": 799157473,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 535,
+      "time_us": 799259453,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 536,
+      "time_us": 799360138,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 269,
+      "time_us": 799357864,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 537,
+      "time_us": 799460618,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 538,
+      "time_us": 799560946,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 270,
+      "time_us": 799558409,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 539,
+      "time_us": 799661266,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 540,
+      "time_us": 799761665,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 271,
+      "time_us": 799758842,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 541,
+      "time_us": 799862128,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 542,
+      "time_us": 799962592,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 272,
+      "time_us": 799959123,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 543,
+      "time_us": 800063112,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 544,
+      "time_us": 800163654,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 273,
+      "time_us": 800159648,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 545,
+      "time_us": 800264124,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 546,
+      "time_us": 800364544,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 274,
+      "time_us": 800360007,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 547,
+      "time_us": 800465170,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 548,
+      "time_us": 800565679,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 275,
+      "time_us": 800560325,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 549,
+      "time_us": 800666139,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 550,
+      "time_us": 800766697,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 276,
+      "time_us": 800760651,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 551,
+      "time_us": 800867146,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 552,
+      "time_us": 800967681,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 277,
+      "time_us": 800960977,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 553,
+      "time_us": 801068161,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 554,
+      "time_us": 801168636,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 278,
+      "time_us": 801161489,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 555,
+      "time_us": 801268968,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 556,
+      "time_us": 801369323,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 279,
+      "time_us": 801361902,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 557,
+      "time_us": 801469760,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 558,
+      "time_us": 801570091,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 280,
+      "time_us": 801562496,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 559,
+      "time_us": 801670507,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 560,
+      "time_us": 801771019,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 281,
+      "time_us": 801762855,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 561,
+      "time_us": 801871513,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 562,
+      "time_us": 801972096,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 282,
+      "time_us": 801963405,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 563,
+      "time_us": 802072462,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 564,
+      "time_us": 802172842,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 283,
+      "time_us": 802163865,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 565,
+      "time_us": 802273203,
+      "quality": 0
+    },
+    {
+      "network": 515,
+      "value": 284,
+      "time_us": 802364174,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 566,
+      "time_us": 802373685,
+      "quality": 0
+    },
+    {
+      "network": 514,
+      "value": 567,
+      "time_us": 802474120,
+      "quality": 0
+    }
+  ],
+  "watch_blocks": [],
+  "watch_results": [],
+  "boot_before": 399,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "prior_attempt": "../result.json: recorder correctly refused EVENT topic SYS_INVALID_VALUE; cleanup double remove point refused; no firmware defect inferred",
+  "log_lost": 0,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 45,
+    "record_bytes": 12,
+    "networks": [
+      514,
+      515
+    ],
+    "bytes": 540,
+    "sha256": "f52c7c1e8dd69b5f7229fe3564153fd6612b8d3c037dbcf17951fce2aa0b8e7c"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 399,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "cleanup_completed": true
+}

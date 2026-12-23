@@ -1,0 +1,39 @@
+{
+  "completed": false,
+  "scope": "Physical normal resets on known7adc and FREE rows; saved program resumes without new Start, deleted program absent after next reset; no flash, factory reset, key/eFuse or partition corruption",
+  "cases": [
+    {
+      "name": "Committed program survives physical reset and executes without Start",
+      "passed": true,
+      "boot_before": 399,
+      "boot_after": 400,
+      "counter": 464
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 399,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "saved_program": {
+    "slot": "00",
+    "sha256": "b46d0b0ae7204029c858f501bef92455b7c782c0d84fd950599ee910b6e716ed"
+  },
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-functional-usb-2026-12-22/persistence/screen_persistent.py\", line 26, in <module>\n    c.request('stop',timeout=12);c.request('delete',confirm=True,timeout=12);loaded=False;safe();assert c.read_setting(0x50)==bytes([255]);before,after=reset('after-delete');wait(.5);safe();assert c.read_setting(0x50)==bytes([255]);done('Deleted program remains absent after physical reset',boot_before=before,boot_after=after)\n                                                                                                                                                        ~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-functional-usb-2026-12-22/persistence/screen_persistent.py\", line 20, in reset\n    assert str(c.hello().unique_id)=='30962499065124';after=int.from_bytes(c.read_setting(2),'little');assert after==before+1;return before,after\n               ~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 476, in hello\n    info = self.request('hello', expected='info', protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 432, in request\n    raise TimeoutError(f'{body}: no reply; board state must be checked before retrying')\nTimeoutError: hello: no reply; board state must be checked before retrying\n",
+  "cleanup_error": "TimeoutError('status: no reply; board state must be checked before retrying')"
+}

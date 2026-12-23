@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "scope": "Idle-only exact app hash and bounded allocator metadata per region; no raw payload/stack dump, no SDK function calls; startup snapshot reported separately",
+  "elf_sha256": "3e74586977cdf971f343a9df84dd8e4be1ccb78e17dd58a72b65e25579883774",
+  "running_app_elf_sha256": "3e74586977cdf971f343a9df84dd8e4be1ccb78e17dd58a72b65e25579883774",
+  "heap_regions": [
+    {
+      "start": "0x3fcddb84",
+      "end": "0x3fce5b83",
+      "capabilities": 2062,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 107,
+      "per_region_minimum_bytes": 27,
+      "pool_bytes": 32747
+    },
+    {
+      "start": "0x600fe000",
+      "end": "0x600fffe8",
+      "capabilities": 38918,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": true,
+      "free_bytes": 7788,
+      "per_region_minimum_bytes": 7788,
+      "pool_bytes": 8148
+    },
+    {
+      "start": "0x3fce9710",
+      "end": "0x3fceee34",
+      "capabilities": 1071118,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 4,
+      "per_region_minimum_bytes": 4,
+      "pool_bytes": 22288
+    },
+    {
+      "start": "0x3fcf0000",
+      "end": "0x3fcf8000",
+      "capabilities": 1054734,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 272,
+      "per_region_minimum_bytes": 248,
+      "pool_bytes": 32748
+    },
+    {
+      "start": "0x3fcd8708",
+      "end": "0x3fce9710",
+      "capabilities": 1071118,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 4248,
+      "per_region_minimum_bytes": 4,
+      "pool_bytes": 69620
+    }
+  ],
+  "live_internal_byte_free_bytes": 12419,
+  "live_internal_free_bytes": 12419,
+  "live_ordinary_internal_byte_free_bytes": 4631,
+  "rtc_internal_free_bytes": 7788,
+  "sum_per_region_minimum_internal_bytes": 8071,
+  "minimum_scope": "Sum of per-region minima may come from different instants; not measured simultaneous global minimum. Largest current block not measured.",
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 12487,
+  "sbb_runtime_service_internal_largest": 7680,
+  "sbb_deadline_heap_bytes": 248,
+  "halted_seconds": 0.01892754202708602,
+  "normal_reset_performed": true,
+  "cores_resumed": true
+}

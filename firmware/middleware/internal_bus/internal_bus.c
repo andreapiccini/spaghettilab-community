@@ -41,19 +41,29 @@
 
 /** One (topic, subscriber) pair (manual 7.5 "Iscrizione"). */
 typedef struct {
+#if defined(SBB_EXPERIMENT_COMPACT_BOOKKEEPING) && SBB_EXPERIMENT_COMPACT_BOOKKEEPING
+    uint8_t used:1,changed:1,has_threshold:1,has_last:1,last_len:4;
+    uint8_t topic,subscriber;
+#else
     uint8_t used;
     uint8_t topic;
     uint8_t subscriber;
     uint8_t changed;
+#endif
     float deadband;
     uint32_t min_interval_us;
     float threshold;
+#if !defined(SBB_EXPERIMENT_COMPACT_BOOKKEEPING) || !SBB_EXPERIMENT_COMPACT_BOOKKEEPING
     uint8_t has_threshold;
     uint8_t last_len;
     uint8_t has_last; /* a value was delivered already */
+#endif
     uint8_t last_value[8];
     uint64_t last_us;
 } Subscription;
+#if defined(SBB_EXPERIMENT_COMPACT_BOOKKEEPING) && SBB_EXPERIMENT_COMPACT_BOOKKEEPING
+_Static_assert(sizeof(Subscription)==32,"full subscription capacity with compact private flags");
+#endif
 
 /** A subscriber with its event queue (manual 7.5 "Iscritto e coda"). */
 typedef struct {
@@ -551,7 +561,7 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
             target->deadband = filter->deadband;
             target->min_interval_us = filter->min_interval_us;
             target->threshold = filter->threshold;
-            target->has_threshold = filter->has_threshold;
+            target->has_threshold = filter->has_threshold != 0;
             target->has_last = 0; /* new filter: next value always passes */
         }
     }

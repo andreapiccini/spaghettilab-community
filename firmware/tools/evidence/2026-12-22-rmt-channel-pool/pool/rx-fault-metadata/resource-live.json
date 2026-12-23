@@ -1,0 +1,116 @@
+{
+  "completed": true,
+  "scope": "Idle-only exact app hash and bounded allocator metadata per region; no raw payload/stack dump, no SDK function calls; startup snapshot reported separately",
+  "elf_sha256": "702214864ae9f6e97fa0af6751822f8e1b1486364a18cb4d770a3dc060b26fd5",
+  "running_app_elf_sha256": "702214864ae9f6e97fa0af6751822f8e1b1486364a18cb4d770a3dc060b26fd5",
+  "pulse_row2_metadata": {
+    "state": 0,
+    "slot": 255,
+    "cancel": 1,
+    "irq_done": 0,
+    "length": 0,
+    "channel": 0,
+    "encoder": 0,
+    "rx_mask": 0,
+    "tx_mask": 0,
+    "row_gpio2": 0,
+    "safety_history_head": 1,
+    "safety_history_count": 1
+  },
+  "last_safety_intervention": {
+    "timestamp_us": 37144614,
+    "code": 769,
+    "rows": 4,
+    "current_ma": 0
+  },
+  "heap_regions": [
+    {
+      "start": "0x3fcd7a7c",
+      "end": "0x3fcdfa7b",
+      "capabilities": 2062,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 8463,
+      "per_region_minimum_bytes": 8463,
+      "pool_bytes": 32747
+    },
+    {
+      "start": "0x600fe000",
+      "end": "0x600fffe8",
+      "capabilities": 38918,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": true,
+      "free_bytes": 7788,
+      "per_region_minimum_bytes": 7788,
+      "pool_bytes": 8148
+    },
+    {
+      "start": "0x3fce9710",
+      "end": "0x3fceee34",
+      "capabilities": 1071118,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 4,
+      "per_region_minimum_bytes": 4,
+      "pool_bytes": 22288
+    },
+    {
+      "start": "0x3fcf0000",
+      "end": "0x3fcf8000",
+      "capabilities": 1054734,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 15644,
+      "per_region_minimum_bytes": 15644,
+      "pool_bytes": 32748
+    },
+    {
+      "start": "0x3fcd2600",
+      "end": "0x3fce9710",
+      "capabilities": 1071118,
+      "internal": true,
+      "byte_accessible": true,
+      "rtc": false,
+      "free_bytes": 904,
+      "per_region_minimum_bytes": 720,
+      "pool_bytes": 94460
+    }
+  ],
+  "external_regions": [
+    {
+      "start": "0x3c140000",
+      "end": "0x3c340000",
+      "capabilities": 1053702,
+      "free_bytes": 162748,
+      "per_region_minimum_bytes": 161720,
+      "pool_bytes": 2097132
+    }
+  ],
+  "registry_bitmap_address": "0x3c306868",
+  "pulse_tx_staging_address": "0x3c21685c",
+  "pulse_staging_psram_confirmed": true,
+  "bitmap_psram_confirmed": true,
+  "psram_free_bytes": 162748,
+  "psram_pool_bytes": 2097132,
+  "psram_sum_per_region_minimum_bytes": 161720,
+  "psram_region_count": 1,
+  "psram_used_pct": 92.23949660774811,
+  "live_internal_byte_free_bytes": 32803,
+  "live_internal_free_bytes": 32803,
+  "live_ordinary_internal_byte_free_bytes": 25015,
+  "rtc_internal_free_bytes": 7788,
+  "sum_per_region_minimum_internal_bytes": 32619,
+  "minimum_scope": "Sum of per-region minima may come from different instants; not measured simultaneous global minimum. Largest current block not measured.",
+  "sbb_runtime_service_task_heap_bytes": 4456,
+  "sbb_runtime_service_queue_heap_bytes": 1224,
+  "sbb_runtime_service_internal_free": 37195,
+  "sbb_runtime_service_internal_largest": 15360,
+  "sbb_deadline_heap_bytes": 248,
+  "halted_seconds": 0.02964266703929752,
+  "normal_reset_performed": true,
+  "cores_resumed": true
+}

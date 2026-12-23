@@ -1,0 +1,89 @@
+{
+  "completed": true,
+  "scope": "Single BLE controller/host readiness (unpaired, no advertising claim) start on protected PSRAM-preferred experiment with provisioned hardwareKEY3;60s if LISTENING, stop promptly onERROR; not authenticated GATT/central client test",
+  "samples": [
+    {
+      "host_s": 0.004625166999176145,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 1
+      }
+    },
+    {
+      "host_s": 1.0173426249530166,
+      "status": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": false,
+        "wifi_state": 0,
+        "ble_state": 4
+      }
+    }
+  ],
+  "boot_before": 413,
+  "image_sha256": "ff606dd05b3c70c6613c0056ef20844c3d36d746dddf62aa9441b8ac003af7d5",
+  "crash_counter_before": 1,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "status_before": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "start_reply": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 1
+  },
+  "start_reply_s": 0.006510916049592197,
+  "start_host": 668832.475630791,
+  "memory_percent": [
+    93.14346313476562
+  ],
+  "failed_at_error_state": true,
+  "functional_pass": false,
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "status_after": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": false,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 413,
+  "crash_counter_after": 1,
+  "archive_after": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "cleanup_completed": true
+}

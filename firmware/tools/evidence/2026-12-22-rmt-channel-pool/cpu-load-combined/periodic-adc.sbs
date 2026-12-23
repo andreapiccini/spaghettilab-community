@@ -1,0 +1,39 @@
+.topic count 0x0202 value int none work 1000
+.resource row 2 input work
+.chapter work protothread autostart
+    PUSH_I32 6000
+    SYSCALL wait_ms
+    PUSH_I8 2
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 4
+    SYSCALL time_now
+    DUP
+    STORE_L 1
+    STORE_L 3
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    LOAD_L 2
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 2
+    PUSH_I32 1000
+    LT_I
+    JNZ wait
+    PUSH_I32 count
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I8 0
+    STORE_L 2
+wait:
+    LOAD_L 1
+    PUSH_I32 1000
+    ADD_I
+    DUP
+    STORE_L 1
+    SYSCALL wait_until
+    JMP loop

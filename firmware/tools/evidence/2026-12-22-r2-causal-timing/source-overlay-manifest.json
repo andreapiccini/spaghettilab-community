@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "base_commit": "6e5ceab",
+  "all_files_match_original_candidate_build": true,
+  "files": {
+    "firmware/platform/causal_timing_trace.inc": "f045d1bee52ffbaf12e90667a0e51eb71dd3788227a94feacd22d068982bd1b1",
+    "firmware/test/causal_timing/test_causal_timing.c": "6ca57f01944af776ebce183c09709e29c3e04335c882e3cee0a1c47440928fea",
+    "firmware/CMakeLists.txt": "d884aad4a3a1afb9e0c2dcf4b57b315d9b7b21652a5a5a7f250591c0c254c5af",
+    "firmware/app/entry/contexts.c": "34137c9ea64ccdac563dbb82af831b2d926624a7ef441d86d4b65305a040b0ed",
+    "firmware/app/interpreter/interpreter.c": "344a369902f550df8ba1a8d99aef6cc5f941405b5fb037703589773a6e9d671f",
+    "firmware/app/interpreter/svc_time.c": "41003dfaf183d4ff3b43b93761c12def719aaaa5faaa7bf833bfe579dbec44bd",
+    "firmware/app/interpreter/turn_loop.inc": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "fb85ed9ac087320472e0caf4e0c4fb582ac70cba2b660f13e8f58aad630637d2",
+    "firmware/middleware/diagnostics/diagnostics.c": "f236bbc7afbde49f4cb00bbf85798c428f45bce8f86aa5ac9a2236706bf8d19e",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "fcf90df1551687a65cbd6ef2e10e97e34d36434c62174b7c733087a0890627b0",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "b19c423ed99136649a5f3848a6b3bed78cc6c1af4782e61649fc351a9dde42f6",
+    "firmware/platform/sim/hal_deadline_sim.c": "01e09646b6db0789a95251fd26367b7b08751d20efb433386c1cf2c887ba399f",
+    "firmware/test/CMakeLists.txt": "070d24fc1f2b8a197d1111b41dfd5df1125deea3d7cb0d599bb39ac06abaa081",
+    "firmware/test/platform_services_hal/test_platform_services_hal.c": "e59eb71f6671b6beefe91ba46acf9f86500e54246376fe4159945ae53f12010b"
+  },
+  "scope": "Reconstructed exact R1 inputs, verified against original per-file build hashes; not raw MCU memory"
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Static build analysis only, not qualified and not installed",
+  "build_completed": true,
+  "qualification_pass": false,
+  "qualification_note": "Strict inherited config guard rejected newly visible disabled CONFIG_BT_CTRL_LE_LOG_EN None\u2192n; no relaxation or reflash performed",
+  "iram_saved_bytes": 16896,
+  "dram_static_delta_bytes": 56,
+  "image_size_bytes": 1555680,
+  "image_sha256": "483ea0a0bb2e8f0a6f1a8c2eeb7124386f92eb3b00a0d69f8e255c08cf83d74d",
+  "installed_image_unchanged": "7118b94ddf2c59edd16cab1130850745832b178a948bf1827a610bbd1719e9fc",
+  "internal_heap_start_advance_bytes": 16840,
+  "application_slot_bytes": 1572864,
+  "application_slot_remaining_bytes": 17184,
+  "image_growth_bytes": 119392
+}

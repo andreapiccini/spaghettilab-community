@@ -1,0 +1,29 @@
+{
+  "scope": "Physical60s representative screening, not general product capacity or electrical accuracy",
+  "firmware_changes": false,
+  "cpu_image": "ac055b56f157617a53a0606c12f7e5d5e7a64dca81f98f20a88dcb270f4ba4f0",
+  "final_image": "7adc45d4d3872f57ad280265ee8143f0fd7394595cd5403b9d108d510d09c2be",
+  "timers_us": [
+    10000,
+    100000
+  ],
+  "adc_rows": [
+    2,
+    3
+  ],
+  "adc_mode": "single active channel, two rows alternated; no concurrent analog streams supported",
+  "capture_rate_hz": 10000,
+  "capture_duration_ms": 100,
+  "pairs_per_second": 1,
+  "duration_seconds": 60,
+  "criteria": {
+    "mean_cpu_busy_each_core_max_percent": 80,
+    "timer_mean_extra_max_us": 100,
+    "timer_early_max": 0,
+    "timer_extra_over1000_max": 0,
+    "captures_expected": 120,
+    "capture_samples_each": 1000,
+    "no_reset_archive_change_crash_safety_fault": true
+  },
+  "limits": "USB-only board, floating inputs; CPU observers instrumented then identical workload without CPU observer for timing; no CAN peer or real user hardware, no simultaneous multichannel claim; existing 1ms result retained; peakRAM not measured by endpoint heap"
+}

@@ -19,6 +19,7 @@
 
 #include "error_codes.h"
 #include "hal_platform_services.h"
+#include "../big_static_storage.inc"
 
 /* Trust group -> core (D83): system on core 0, user programs on core 1. */
 static const BaseType_t group_core[] = {
@@ -94,7 +95,13 @@ ErrorCode hal_runtime_receive(HalQueue *queue,void *item,uint32_t timeout_us)
     TickType_t ticks=timeout_us?(TickType_t)(((uint64_t)timeout_us*configTICK_RATE_HZ+999999u)/1000000u):0;
     uint32_t bits=0;
     /* Clear only on EXIT: a producer between the queue test and wait persists. */
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    uint32_t causal_before=(uint32_t)hal_time_us();
+#endif
     BaseType_t notified=xTaskNotifyWait(0,UINT32_MAX,&bits,ticks);
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_receive(causal_before,(uint32_t)hal_time_us());
+#endif
     if(xQueueReceive((QueueHandle_t)queue,item,0)==pdTRUE)return ERR_OK;
     return notified==pdTRUE||hal_deadline_pending()?HAL_EMPTY:HAL_TIMEOUT;
 }
@@ -312,6 +319,7 @@ ErrorCode hal_timer_start(uint32_t period_us, HalQueue *queue)
 /* PRG-02. */
 ErrorCode hal_big_free(void *ptr)
 {
+    if(big_static_reserved(ptr))return HAL_INVALID_PARAM;
     if (!ptr) return HAL_INVALID_PARAM;
     heap_caps_free(ptr);return ERR_OK;
 }

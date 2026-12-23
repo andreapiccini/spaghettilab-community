@@ -1,0 +1,8 @@
+{
+  "completed": true,
+  "scope": "Same frozen pool implementation and SDK config, only bounded Power retry flag added; host Power/Safety pass, old cadence negative fails three new assertions",
+  "image_sha256": "84792cb77ac536f99cf7b921b12d03784d457299893c7fca938d9421efaf1754",
+  "elf_sha256": "aa25266946857fcf34147033224bbf4c7591be44cf8851f3d107d65155e3c7ee",
+  "static_delta_vs_pool_bytes": 16,
+  "iram_delta_vs_pool_bytes": 0
+}

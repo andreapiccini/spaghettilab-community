@@ -1,0 +1,183 @@
+{
+  "scope": "SDK image/placement/static plus bounded host ownership tests, physical result pending",
+  "audit": {
+    "completed": true,
+    "scope": "Rapid physical60s: f0 wake IRAM profile plus full Registry token bitmap in startup-owned PSRAM and exact token counter; existing Health PSRAM reserve idempotent; no task/priority/capacity/config change",
+    "static_bytes": -8080,
+    "iram_delta": 2560,
+    "placement": {
+      "completed": true,
+      "exact_symbols": [
+        {
+          "name": "deadline_allowed",
+          "address": "40392860",
+          "bytes": 112,
+          "region": "IRAM"
+        },
+        {
+          "name": "drain_commands",
+          "address": "403928d0",
+          "bytes": 139,
+          "region": "IRAM"
+        },
+        {
+          "name": "firmware_update_active",
+          "address": "40384c0c",
+          "bytes": 24,
+          "region": "IRAM"
+        },
+        {
+          "name": "hal_deadline_ack",
+          "address": "4038022c",
+          "bytes": 18,
+          "region": "IRAM"
+        },
+        {
+          "name": "hal_deadline_pending",
+          "address": "40380240",
+          "bytes": 21,
+          "region": "IRAM"
+        },
+        {
+          "name": "hal_queue_receive",
+          "address": "40380258",
+          "bytes": 82,
+          "region": "IRAM"
+        },
+        {
+          "name": "hal_time_us",
+          "address": "403802ac",
+          "bytes": 15,
+          "region": "IRAM"
+        },
+        {
+          "name": "health_supervisor_is_stopping",
+          "address": "4038c04c",
+          "bytes": 30,
+          "region": "IRAM"
+        },
+        {
+          "name": "interpreter_context",
+          "address": "4038d5e8",
+          "bytes": 38,
+          "region": "IRAM"
+        },
+        {
+          "name": "interpreter_count",
+          "address": "4038d610",
+          "bytes": 26,
+          "region": "IRAM"
+        },
+        {
+          "name": "interpreter_resume",
+          "address": "4038d62c",
+          "bytes": 230,
+          "region": "IRAM"
+        },
+        {
+          "name": "may_run",
+          "address": "4038d8c4",
+          "bytes": 44,
+          "region": "IRAM"
+        },
+        {
+          "name": "r2_run",
+          "address": "4039295c",
+          "bytes": 127,
+          "region": "IRAM"
+        },
+        {
+          "name": "row_manager_runtime_detach_status",
+          "address": "40392818",
+          "bytes": 33,
+          "region": "IRAM"
+        },
+        {
+          "name": "runtime_services_admission",
+          "address": "4039283c",
+          "bytes": 35,
+          "region": "IRAM"
+        },
+        {
+          "name": "scheduler_executor_checkpoint",
+          "address": "403929dc",
+          "bytes": 684,
+          "region": "IRAM"
+        },
+        {
+          "name": "wake_waits",
+          "address": "40392c88",
+          "bytes": 568,
+          "region": "IRAM"
+        }
+      ],
+      "new_iram_functions": {
+        "deadline_allowed": 1,
+        "drain_commands": 1,
+        "firmware_update_active": 1,
+        "hal_deadline_ack": 1,
+        "hal_deadline_pending": 1,
+        "hal_queue_receive": 1,
+        "hal_time_us": 1,
+        "health_supervisor_is_stopping": 1,
+        "interpreter_context": 1,
+        "interpreter_count": 1,
+        "interpreter_resume": 1,
+        "may_run": 1,
+        "r2_run": 1,
+        "row_manager_runtime_detach_status": 1,
+        "runtime_services_admission": 1,
+        "scheduler_executor_checkpoint": 1,
+        "wake_waits": 1
+      },
+      "extra_iram_bytes": 2560,
+      "total_r2_iram_bytes": 3840,
+      "static_delta_bytes": -8080,
+      "dram_alias_delta": 2560
+    },
+    "elf_sha256": "145c3c97d920068e08c9b43ec6eb76569814277b5dcc6f167865283ec300d003"
+  },
+  "host": {
+    "completed": true,
+    "scope": "Four bounded ASan/UBSan ownership/token groups, not MCU performance",
+    "steps": [
+      {
+        "step": "build",
+        "args": [
+          "cmake",
+          "--build",
+          "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized",
+          "-j4",
+          "--target",
+          "test_big_static_storage",
+          "test_device_registry",
+          "test_device_commands",
+          "test_remote_commands"
+        ],
+        "exit": 0
+      },
+      {
+        "step": "ctest",
+        "args": [
+          "ctest",
+          "--test-dir",
+          "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized",
+          "-R",
+          "^(big_static_storage|device_registry|device_commands|remote_commands)$",
+          "--output-on-failure",
+          "--no-tests=error",
+          "-j1"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "negative_control": {
+    "completed": true,
+    "scope": "Private host-only negative: corrupt cancel bitmap length to pointer size; no live source edit, no MCU firmware or altered real compiler flags",
+    "compile_exit": 0,
+    "link_exit": 0,
+    "test_exit": 1,
+    "expected_case_failed": true
+  }
+}

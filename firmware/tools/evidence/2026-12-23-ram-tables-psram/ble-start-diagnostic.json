@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "Private SDK status and failed-allocation metadata only, protected radio image identity; no stack, credentials, eFuse or SDK calls",
+  "running_elf_sha256": "4a212f2d10252d4f8bb8ba5669b01f31658953550f473abf0b3c56c8f73d2006",
+  "diag_bytes": 40,
+  "diag": {
+    "step": 8,
+    "dma_before": 37427,
+    "dma_largest": 31744,
+    "dma_minimum": 2695,
+    "attempts": 1,
+    "result": 1,
+    "hal_error": 0,
+    "reset_reason": 4294967295,
+    "sync_error": 0,
+    "sync_step": 2
+  },
+  "halt_seconds": 0.017086375039070845,
+  "cores_resumed": true
+}

@@ -1,4 +1,55 @@
+> **Checkpoint finale23dicembre:** [radio/RAM](../../tools/RADIO_FLOW_FRAMES_2026-12-23.md), [ripresa](../../tools/RESUME_2026-12-23.md). Immagine0cbf/boot424, radioOFF. Frame PSRAM:9504B interni recuperati; due radio READY60s PASS, max heap93,7073%. Non ancora traffico/acquisizioni simultanei o qualifica completa. Corretto il vecchio95,66%: pool interno, non PSRAM.
+
+> **Rettifica23dicembre2026:** `TOPIC_MEMORY_USED` è il massimo fra occupazione heap interno e PSRAM. Nel fallimento simultaneo95,65562% il log3331 riporta `arg1=0`: è **RAM interna**, non PSRAM. La precedente attribuzione e la stima13,43KiB PSRAM sotto sono errate e conservate come cronologia. Con pool interno239911B il deficit nominale per la sola soglia è circa1573B, senza margine di carico. Il recupero recorder resta valido, ma non risolve da solo questo limite. Nessuna qualifica radio simultanea da quei risultati.
+
+> Checkpoint23dicembre aggiornato: [tabelle PSRAM e prove](../../tools/RAM_TABLES_PSRAM_2026-12-23.md). Firmwareae01/boot422, radioOFF. Recuperati15096B interni; entrambi avviano ma sogliaPSRAM95.66% impedisce qualifica simultanea. Timer34399attese,media40.15us,max351us. Prevale sulle cronologie precedenti.
+
+> Checkpoint23dicembre: [RAM/radio](../../tools/RADIO_RAM_RECOVERY_2026-12-23.md). Recuperi a capacità invariata implementati; radioinsieme ancora FALLITA per esaurimento interno, timer media44us con1picco20.6ms. Nessuna accettazione integrale/tagchiuso.
+
+> Ultimo checkpoint funzionale22dicembre: [stato e ripresa](../../tools/FUNCTIONAL_USB_2026-12-22.md).36controlli specificipositivi, USBnonrispondentedoporeset/Delete;owner81chiuso, recuperofisicorichiesto. Nessun nuovo flash/tag.
+
+> Aggiornamento RAM/CPU del 22 dicembre: [checkpoint corrente](RAM_CPU_CONSOLIDATION_2026-12-22.md). Prevale sui checkpoint storici sotto: timer/VM07/32/ADC superati, finale7adc installato; CPU sotto carico e qualifica v1 restano aperte.
+
 # Stato corrente dei ticket
+
+## Checkpoint finale22dicembre — riferimento410a ripristinato, boot383
+
+**Stato verificato:** BIN410a7e7ec7536b3fcd3ded87710dc7f83989fbe08f1dfffac12e87436a21c59a,
+SDKconfermato, boot383,10s guardiareadonly completata; Idle/programma rimosso,
+16righe isolate, INFO, crashcounter0, archivio23/364 invariato. Nessun debugger
+attivo. USBsession78 unicoowner, ultimo comando74completo; prossimo75 solo dopo
+ricontrollo stato. Nessun altro dispositivo toccato. Nessunpush/main/tag/CI nuova.
+
+Il migliore timing resta69914attese1ms in2×60s,extra medio38,975513µs,
+max722µs,0anticipi/oltre+1ms,3640oltre100µs. Valorestorico della stessa immagine,
+non rimisurato nella guardiafinale. Picco21ms delprecedente7036 ancoraaperto.
+
+Diagnosi12fasi1kHz:1012,5giri/s, Registry253µs trascorsi, CPUstrumentata95,26%
+Core1. Bsolo fa79,49% e17,4µs, maconobserverOFF peggiora iltimer:16B63,07µs
+(2oltre+1ms),32B47,64µs (5oltre+1ms). **B NONselezionato, ripristinatoOFF**.
+Il CPU79,49 vale solo16B strumentato, NONil410a corrente oidle. Tempi perfase
+includono lock/IRQ/checkpoint, non CPU pura. Tretest Registry/commands/remote
+ASan/UBSan passati; CANmulti/periferiche e tutte lefunzioni nonqualificati.
+
+RequisitoFlow F75/FLOW-TIME-01 registrato nelvault e in
+`docs/backlog/FLOW_TIMER_QUALITY.md`: visibilità extra, stima/misura/garanzia,
+validità eunità; nessunavviso autorizza degradofunzioni o nuove tolleranze.
+Prossimeipotesi annotate, nonimplementate: debuginattivo senza scansioni,
+attese variabili come secondadiagnosi distinta, attribuzione picchi e RAM/DMA.
+Nessun servizio attivo diradato. Non avviare campagne o caricare immagini alla
+cieca. **CacheSDKmutable contiene9795/32B scartato**: nonflasharla; usareproof
+congelata410a o ricompilare esplicitamente profilo corretto. Piani e dati in
+ tools/TIMING_RESULTS_2026-12-22.md e tools/evidence/2026-12-22-registry-empty-recheck.
+Questo checkpoint prevale sulle cronologie precedenti.
+
+
+## Requisito aggiuntivo Flow —22dicembre2026
+
+[FLOW-TIME-01: qualità dei timer](FLOW_TIMER_QUALITY.md) registrato su richiesta
+dell'utente, anche nel vaultFlow06_backlog e comeF75 nelcatalogo. Contratto da
+concordare; non implementato e non modifica i106ticket/256criteri originali.
+Il requisito impone visibilità dei ritardi, non autorizza a degradare funzioni.
+
 
 ## Checkpoint autonomo — USB da recuperare, 22 dicembre
 
@@ -1484,6 +1535,9 @@ Studiare la HAL radio
 
 ### RAD-02
 
+**Collaudo fisico 23 dicembre 2026, variante sperimentale protetta7118b94:** station domestica e datiTCP dalMac60s PASS; BLE abbinato alMac e dati60s PASS dopo un primo setup fallito conservato. UsoWiFi+BLE simultaneo FALLITO: nimble_port_init ESP_ERR_NO_MEM257, RAMinterna insufficiente, stop pulito. Nessuna chiusura dell'accettazione integrale; throughput, carico/ADC e margine simultaneo ancora aperti. [Rapporto e ripresa](../../tools/RADIO_HOME_2026-12-23.md).
+
+
 Collegare Flow via Wi-Fi
 
 [Specifica originale](../architecture/reference/12_backlog/backlog_e12_radio.md) · Accettazione integrale: **non provata**.
@@ -1493,6 +1547,9 @@ Collegare Flow via Wi-Fi
 | 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/radio_stream/test_tcp.py`](../../test/radio_stream/test_tcp.py) — `test_multichunk_real_loader_and_reconnect_with_fresh_keys` |
 
 ### RAD-03
+
+**Collaudo fisico 23 dicembre 2026, variante sperimentale protetta7118b94:** station domestica e datiTCP dalMac60s PASS; BLE abbinato alMac e dati60s PASS dopo un primo setup fallito conservato. UsoWiFi+BLE simultaneo FALLITO: nimble_port_init ESP_ERR_NO_MEM257, RAMinterna insufficiente, stop pulito. Nessuna chiusura dell'accettazione integrale; throughput, carico/ADC e margine simultaneo ancora aperti. [Rapporto e ripresa](../../tools/RADIO_HOME_2026-12-23.md).
+
 
 Collegare Flow via Bluetooth
 

@@ -52,6 +52,28 @@ _Static_assert(sizeof(BleBackend)<=HAL_RADIO_BACKEND_PSRAM_MAX,"BLE HAL state mu
 static _Atomic(BleBackend *) backend;
 static int gap_event(struct ble_gap_event *event,void *arg);
 static void timer_event(struct ble_npl_event *event);
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+#include "esp_heap_caps.h"
+static struct {
+    volatile uint32_t step,dma_before,dma_largest,dma_minimum,attempts;
+    volatile int32_t result,hal_error,reset_reason,sync_error;
+    volatile uint32_t sync_step;
+} sbb_ble_start_diag;
+_Static_assert(sizeof(sbb_ble_start_diag)<=80,"BLE private bench metadata budget");
+static inline int ble_diag_result(uint32_t step,int result)
+{sbb_ble_start_diag.step=step;sbb_ble_start_diag.result=result;return result;}
+static inline int ble_diag_sync(uint32_t step,int result)
+{sbb_ble_start_diag.sync_step=step;sbb_ble_start_diag.sync_error=result;return result;}
+#define BLE_RESULT(n,expression) ble_diag_result(n,(expression))
+#define BLE_SYNC_RESULT(n,expression) ble_diag_sync(n,(expression))
+#define BLE_START_IMPL ble_start_observed
+#define BLE_RESET_REASON(reason) (sbb_ble_start_diag.reset_reason=(reason))
+#else
+#define BLE_RESULT(n,expression) (expression)
+#define BLE_SYNC_RESULT(n,expression) (expression)
+#define BLE_START_IMPL start_backend
+#define BLE_RESET_REASON(reason) ((void)0)
+#endif
 static int access_value(uint16_t connection,uint16_t attribute,struct ble_gatt_access_ctxt *context,void *arg);
 #define UUID_BYTES(first) 0x45,0x4c,0x42,0x42,0x50,0x53,0x43,0x9e,0x4a,0x4f,0xd3,0x52,first,0x00,0x6e,0x8f
 static const ble_uuid128_t service_uuid=BLE_UUID128_INIT(UUID_BYTES(0x01));
@@ -211,14 +233,14 @@ static void timer_event(struct ble_npl_event *event)
 }
 static void on_reset(int reason)
 {
-    (void)reason;BleBackend *b=atomic_load(&backend);if(!live(b))return;
+    BLE_RESET_REASON(reason);(void)reason;BleBackend *b=atomic_load(&backend);if(!live(b))return;
     atomic_store(&b->entropy_operation,0);atomic_store(&b->fatal,1);
     (void)radio_core_error(RADIO_BLE,b->host_operation,HAL_IO);
 }
 static void on_sync(void)
 {
     BleBackend *b=atomic_load(&backend);if(!live(b))return;
-    if(ble_hs_util_ensure_addr(0)!=0||ble_hs_id_infer_auto(0,&b->own_address)!=0){on_reset(0);return;}
+    if(BLE_SYNC_RESULT(1,ble_hs_util_ensure_addr(0))!=0||BLE_SYNC_RESULT(2,ble_hs_id_infer_auto(0,&b->own_address))!=0){on_reset(0);return;}
     b->synced=1;key_refresh(b);
     if(radio_core_ready(RADIO_BLE,b->host_operation)!=ERR_OK){on_reset(0);return;}
     (void)advertise(b);(void)ble_npl_callout_reset(&b->tick,pdMS_TO_TICKS(10));
@@ -243,10 +265,10 @@ static ErrorCode stop_backend(BleBackend *b)
     b->pin=0;b->key_sequence=UINT32_MAX;
     return ERR_OK;
 }
-static ErrorCode start_backend(BleBackend *b,uint32_t operation)
+static ErrorCode BLE_START_IMPL(BleBackend *b,uint32_t operation)
 {
-    if(nvs_flash_init()!=ESP_OK)return HAL_IO; /* never erase default NVS */
-    if(nimble_port_init()!=ESP_OK)return HAL_IO;
+    if(BLE_RESULT(1,nvs_flash_init())!=ESP_OK)return HAL_IO; /* never erase default NVS */
+    if(BLE_RESULT(2,nimble_port_init())!=ESP_OK)return HAL_IO;
     b->initialized=1;b->host_operation=operation;b->connection=BLE_HS_CONN_HANDLE_NONE;
     b->key_sequence=UINT32_MAX;atomic_store(&b->active,operation);atomic_store(&b->fatal,0);
     ble_hs_cfg.reset_cb=on_reset;ble_hs_cfg.sync_cb=on_sync;
@@ -254,16 +276,32 @@ static ErrorCode start_backend(BleBackend *b,uint32_t operation)
     ble_hs_cfg.sm_sc=1;ble_hs_cfg.sm_sc_only=1;ble_hs_cfg.sm_bonding=0;
     ble_hs_cfg.sm_our_key_dist=0;ble_hs_cfg.sm_their_key_dist=0;
     ble_svc_gap_init();ble_svc_gatt_init();characteristics[1].val_handle=&b->tx_handle;
-    if(ble_gatts_count_cfg(services)!=0||ble_gatts_add_svcs(services)!=0||
-       ble_svc_gap_device_name_set(b->name)!=0||ble_att_set_preferred_mtu(247)!=0)return HAL_IO;
-    if(ble_npl_callout_init(&b->tick,nimble_port_get_dflt_eventq(),timer_event,NULL)!=0)return SYS_OUT_OF_MEMORY;
+    if(BLE_RESULT(3,ble_gatts_count_cfg(services))!=0||BLE_RESULT(4,ble_gatts_add_svcs(services))!=0||
+       BLE_RESULT(5,ble_svc_gap_device_name_set(b->name))!=0||BLE_RESULT(6,ble_att_set_preferred_mtu(247))!=0)return HAL_IO;
+    if(BLE_RESULT(7,ble_npl_callout_init(&b->tick,nimble_port_get_dflt_eventq(),timer_event,NULL))!=0)return SYS_OUT_OF_MEMORY;
     b->timer_ready=1;atomic_store(&b->running,1);
     /* SDK's convenience helper uses priority21. Keep application host work
      * below Safety/Runtime/Comm, as required by the firmware context table. */
-    if(xTaskCreatePinnedToCore(host_task,"radio_ble_host",4096,b,3,NULL,0)!=pdPASS){atomic_store(&b->running,0);return SYS_OUT_OF_MEMORY;}
+    if(BLE_RESULT(8,xTaskCreatePinnedToCore(host_task,"radio_ble_host",4096,b,3,NULL,0))!=pdPASS){atomic_store(&b->running,0);return SYS_OUT_OF_MEMORY;}
     /* Port init has enabled the Bluetooth controller. No SAR entropy setup. */
     atomic_store(&b->entropy_operation,operation);return ERR_OK;
 }
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+static ErrorCode start_backend(BleBackend *b,uint32_t operation)
+{
+    const uint32_t caps=MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT|MALLOC_CAP_DMA;
+    sbb_ble_start_diag.step=0;sbb_ble_start_diag.result=0;
+    sbb_ble_start_diag.hal_error=ERR_OK;sbb_ble_start_diag.reset_reason=-1;
+    sbb_ble_start_diag.sync_step=0;sbb_ble_start_diag.sync_error=0;
+    ++sbb_ble_start_diag.attempts;
+    sbb_ble_start_diag.dma_before=heap_caps_get_free_size(caps);
+    sbb_ble_start_diag.dma_largest=heap_caps_get_largest_free_block(caps);
+    ErrorCode error=ble_start_observed(b,operation);
+    sbb_ble_start_diag.hal_error=error;
+    sbb_ble_start_diag.dma_minimum=heap_caps_get_minimum_free_size(caps);
+    return error;
+}
+#endif
 static void worker_round(BleBackend *b,uint32_t *attempted)
 {
     uint32_t wanted=atomic_load(&b->wanted);uint8_t fatal=atomic_exchange(&b->fatal,0);

@@ -19,6 +19,7 @@
 #include <time.h>
 #include "error_codes.h"
 #include "hal_platform_services.h"
+#include "../big_static_storage.inc"
 #include "sim_control.h"
 #include "sim_private.h"
 #define MAX_QUEUES 64
@@ -195,6 +196,7 @@ void sim_services_reset(int power_on)
     for (unsigned i = 0; i < lock_count; i++) {
         pthread_mutex_destroy(&locks[i]->mutex); free(locks[i]);
     }
+    big_static_reset();
     for (unsigned i = 0; i < big_count; i++) free(big_blocks[i]);
     big_used=big_peak=big_limit=0;
     queue_count = lock_count = big_count = timer_count = engine_started = sequence = 0;
@@ -389,6 +391,7 @@ ErrorCode sim_op_schedule(Completion done, uint64_t duration, ErrorCode status,
 /* PRG-02: comm owns verifier allocations; reset occurs after threads join. */
 ErrorCode hal_big_free(void *ptr)
 {
+    if(big_static_reserved(ptr))return HAL_INVALID_PARAM;
     pthread_mutex_lock(&engine_mutex);
     for (unsigned i=0;i<big_count;i++) if (big_blocks[i]==ptr) {
         free(ptr);big_used-=big_sizes[i];--big_count;big_blocks[i]=big_blocks[big_count];big_sizes[i]=big_sizes[big_count];pthread_mutex_unlock(&engine_mutex);return ERR_OK;

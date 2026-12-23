@@ -1,0 +1,70 @@
+{
+  "scope": "Specific physical checks only, not36original tickets or entire firmware qualification",
+  "image_sha256": "7adc45d4d3872f57ad280265ee8143f0fd7394595cd5403b9d108d510d09c2be",
+  "positive_cases": 36,
+  "attempts": [
+    {
+      "attempt": "result.json",
+      "completed": false,
+      "positive_cases": 11,
+      "error": "TypeError('expected bytes, bytearray found')",
+      "cleanup_completed": false
+    },
+    {
+      "attempt": "continuation/result.json",
+      "completed": true,
+      "positive_cases": 6,
+      "error": null,
+      "cleanup_completed": true
+    },
+    {
+      "attempt": "signals/result.json",
+      "completed": false,
+      "positive_cases": 2,
+      "error": "RuntimeError('recorder: error 0x0d02 at 0: ')",
+      "cleanup_completed": false
+    },
+    {
+      "attempt": "signals/continuation/result.json",
+      "completed": true,
+      "positive_cases": 4,
+      "error": null,
+      "cleanup_completed": true
+    },
+    {
+      "attempt": "recorder60/result.json",
+      "completed": true,
+      "positive_cases": 4,
+      "error": null,
+      "cleanup_completed": true
+    },
+    {
+      "attempt": "config-status/result.json",
+      "completed": true,
+      "positive_cases": 8,
+      "error": null,
+      "cleanup_completed": true
+    },
+    {
+      "attempt": "persistence/result.json",
+      "completed": false,
+      "positive_cases": 1,
+      "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+      "cleanup_completed": false
+    }
+  ],
+  "last_verified_boot": 400,
+  "current_boot_not_read_after_reset": true,
+  "owner": "session81 closed after command21 Hello timeout",
+  "radio_status_error": "HAL_NOT_SUPPORTED 0x0F0A: secure radio storage prerequisite not available; exact factory precondition not further diagnosed",
+  "pending": [
+    "USB reconnect after normal reset following Delete",
+    "hardware electrical signals/loads/peripherals",
+    "CAN peer and remote update",
+    "radio protected storage/provisioning and transports",
+    "bench dedicated timer/watchdog/persistence faults",
+    "one-hour combined full advertised load",
+    "Power retry failure origin",
+    "rare timer peaks and agreed Flow presentation"
+  ]
+}

@@ -3,6 +3,9 @@
 #include "unity.h"
 #include "test_support.h"
 #include "device_registry.h"
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+#include "../../middleware/device_registry/registry_private.h"
+#endif
 #include "internal_bus.h"
 #include "hal_types.h"
 #include "hal_platform_services.h"
@@ -358,9 +361,48 @@ static void test_health_observer_registration_failure_releases_its_big_memory(vo
  TEST_ASSERT_GREATER_THAN(0,count);uint32_t before,after;sim_big_memory_usage(&before,NULL);
  TEST_ASSERT_EQUAL(BUS_TABLE_FULL,device_registry_init());sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
 }
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+static void test_psram_high_token_clear_and_posted_late_retire(void)
+{
+    commands();TEST_ASSERT_EQUAL(0,registry.token_used);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_command(11,1,0,65535));
+    TEST_ASSERT_EQUAL(1,registry.token_used);TEST_ASSERT_TRUE(REGISTRY_TOKENS[8191]&128u);
+    TEST_ASSERT_EQUAL(DEV_COMMAND_REJECTED,device_registry_command(11,1,0,65535));
+    TEST_ASSERT_EQUAL(1,registry.token_used);device_registry_cancel_all();
+    TEST_ASSERT_EQUAL(0,registry.token_used);TEST_ASSERT_EQUAL(0,REGISTRY_TOKENS[8191]);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());
+    Command cmd;HalCompletion notice;uint32_t values[2];
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_submit(0,100,100000,11,1,10));
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_next_command(2,&cmd));
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_reply_from(2,cmd.token,111,ERR_OK));
+    (void)hal_queue_receive(command_queue,&notice,0);device_registry_round();
+    device_registry_cancel_all();TEST_ASSERT_EQUAL(0,registry.token_used);
+    TEST_ASSERT_EQUAL(HAL_BUSY,device_registry_quiescent());completion(100,values);
+    TEST_ASSERT_EQUAL(0,registry.token_used);TEST_ASSERT_EQUAL(ERR_OK,device_registry_quiescent());
+}
+static void test_psram_allocation_failure_keeps_registry_unusable(void)
+{
+    test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());uint32_t before,after;
+    sim_big_memory_usage(&before,NULL);sim_set_big_memory_limit(before+8191);
+    TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,device_registry_init());TEST_ASSERT_NULL(registry.lock);
+    TEST_ASSERT_NULL(registry.token_storage);sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
+}
+static void test_psram_init_reuses_same_boot_storage(void)
+{
+    void *saved=registry.token_storage;uint32_t before,after;sim_big_memory_usage(&before,NULL);
+    TEST_ASSERT_EQUAL(ERR_OK,device_registry_init());TEST_ASSERT_EQUAL_PTR(saved,registry.token_storage);
+    sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_health_observer_registration_failure_releases_its_big_memory);RUN_TEST(test_delayed_pre_return_observation_cannot_prove_remote_freshness);RUN_TEST(test_remote_good_value_and_loss_recovery_need_a_new_admitted_publication);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    RUN_TEST(test_psram_high_token_clear_and_posted_late_retire);
+    RUN_TEST(test_psram_allocation_failure_keeps_registry_unusable);
+    RUN_TEST(test_psram_init_reuses_same_boot_storage);
+#endif
+RUN_TEST(test_health_observer_registration_failure_releases_its_big_memory);RUN_TEST(test_delayed_pre_return_observation_cannot_prove_remote_freshness);RUN_TEST(test_remote_good_value_and_loss_recovery_need_a_new_admitted_publication);
  RUN_TEST(test_remote_periodic_stale_faults_do_not_queue_local_reinitialization);
  RUN_TEST(test_remote_local_role_and_cached_samples_do_not_prove_a_received_device_ready);RUN_TEST(test_remote_reachability_is_queued_and_scoped_without_touching_local_drivers);RUN_TEST(test_three_errors_then_good_value_recovers_and_emits_exact_payload);
     RUN_TEST(test_old_good_publication_cannot_undo_a_later_error);

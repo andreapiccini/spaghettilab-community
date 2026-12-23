@@ -1,0 +1,11 @@
+{
+  "image_sha256": "7036b6e5e871f591c806382b5cebebe115ccc8f6726b8fb366895db799c7b328",
+  "elf_sha256": "9aedb985808637c66b3aa10e0f0d8bdf2e02fc62d28ddee293c5451539c4b63e",
+  "boot": 373,
+  "diagnostic": "Separate60s observation after6000us*1000 warmup to exclude startup trial commit; original end-to-end trials including outliers remain unchanged",
+  "warmup_us": 6000000,
+  "statistics_window_us": 60000000,
+  "compute_code_identical": true,
+  "not_same_asset_as_original_comparison": true,
+  "package_sha256": "f232f3f0e0cb65741490bc1863fb789d8131a0f7a65c7642145a89ee3564f700"
+}

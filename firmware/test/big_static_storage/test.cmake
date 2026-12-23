@@ -1,0 +1,1 @@
+target_link_libraries(test_big_static_storage PRIVATE platform_sim)

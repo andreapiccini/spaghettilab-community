@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "Two physical60s screening windows, same image and boot, not full functional qualification or definitive cache causality",
+  "candidate_image_sha256": "f0db91848d7ddc900a5f6a736e2ffeb4e4a54c4b2dabdb00544afbae8678a0f9",
+  "candidate_elf_sha256": "3e74586977cdf971f343a9df84dd8e4be1ccb78e17dd58a72b65e25579883774",
+  "candidate_samples": 57346,
+  "candidate_mean_extra_us": 131.27705506922888,
+  "candidate_sum_extra_us": 7528214,
+  "candidate_min_extra_us": 41,
+  "candidate_max_extra_us": 670,
+  "candidate_over100_percent": 67.18864436926725,
+  "candidate_early": 0,
+  "candidate_over1000": 0,
+  "reference_mean_extra_us": 173.21962370649106,
+  "mean_extra_reduction_percent": 24.213520235057796,
+  "iram_extra_bytes": 2560,
+  "total_r2_iram_bytes": 3840,
+  "criterion_interpretation": "Both windows satisfy predeclared <=150us mean and <70% over100us; supports scheduler-cluster cache/layout hypothesis, does not prove only cache misses",
+  "qualification_pending": true
+}

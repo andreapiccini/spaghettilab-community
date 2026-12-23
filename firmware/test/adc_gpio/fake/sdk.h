@@ -74,7 +74,12 @@ typedef void *QueueHandle_t;
 typedef unsigned portMUX_TYPE;
 #define portMUX_INITIALIZER_UNLOCKED 0
 #define portENTER_CRITICAL(p) ((void)(p))
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+void sdk_sampler_after_critical(void);
+#define portEXIT_CRITICAL(p) ((void)(p),sdk_sampler_after_critical())
+#else
 #define portEXIT_CRITICAL(p) ((void)(p))
+#endif
 #define pdTRUE 1
 #define pdPASS 1
 #define tskIDLE_PRIORITY 0

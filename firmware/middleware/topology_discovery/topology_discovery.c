@@ -25,6 +25,9 @@
 #define FW_VERSION "0.0.0"
 #endif
 struct Discovery discovery;
+#if defined(SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM) && SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM
+static void *discovery_tables_storage;
+#endif
 /* DEC-CORE0-DISCOVERY-SCAN: CAN owns remote-slot allocation. Capture only
  * membership under the existing lock; each visited slot is still rechecked
  * under its original lock. Keep LOST/detached members for maintenance. */
@@ -211,8 +214,15 @@ static void presence(uint8_t node,const uint8_t *data,uint16_t size,uint8_t tid)
 }
 ErrorCode topology_discovery_init(void)
 {
- memset(&discovery,0,sizeof discovery);ErrorCode err=hal_lock_create(&discovery.lock);if(err!=ERR_OK)return err;
- err=hal_unique_id(&discovery.local_uid);if(err!=ERR_OK)return err;
+ memset(&discovery,0,sizeof discovery);ErrorCode err=ERR_OK;
+#if defined(SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM) && SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM
+ err=hal_big_static_alloc(sizeof(DiscoveryTables),&discovery_tables_storage);
+ if(err!=ERR_OK)return err; /* No lock/callback/reader is published on failure. */
+ DiscoveryTables *tables=discovery_tables_storage;memset(tables,0,sizeof *tables);
+ discovery.slots=tables->slots;discovery.view=tables->view;discovery.expected=tables->expected;
+#endif
+ err=hal_lock_create(&discovery.lock);if(err!=ERR_OK)goto failed;
+ err=hal_unique_id(&discovery.local_uid);if(err!=ERR_OK)goto failed;
  BoardSlot *local=&discovery.slots[0];local->used=local->ready=1;local->board.unique_id=discovery.local_uid;local->board.state=REMOTE_BOARD_PRESENT;
  local->board.node=255;local->board.isa_major=ISA_MAJOR;local->board.isa_minor=ISA_MINOR;local->board.api_level=ISA_API_LEVEL;local->board.last_seen_us=hal_time_us();
  unsigned major=0;(void)sscanf(FW_VERSION,"%u",&major);local->board.firmware_major=major>255?255:(uint8_t)major;
@@ -222,6 +232,14 @@ ErrorCode topology_discovery_init(void)
  discovery.generation=1;err=discovery_flow_init();
  if(err==ERR_OK)err=topology_apply_init();
  if(err==ERR_OK)err=topology_diff_init();
+failed:
+#if defined(SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM) && SBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM
+ if(err!=ERR_OK) {
+  discovery.lock=NULL; /* No reader can use partially initialized arrays. */
+  (void)hal_big_static_release(&discovery_tables_storage);
+  discovery.slots=NULL;discovery.view=NULL;discovery.expected=NULL;
+ }
+#endif
  return err;
 }
 static void presence_port(uint8_t node,uint16_t port,uint32_t lifetime,const uint8_t *data,uint16_t size,uint8_t tid)

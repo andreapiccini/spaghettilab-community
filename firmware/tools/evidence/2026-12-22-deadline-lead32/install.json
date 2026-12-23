@@ -1,0 +1,59 @@
+{
+  "completed": true,
+  "scope": "Compact private recorder with unchanged wire format and record capacity, bitmap PSRAM+22IRAM plus32us early-wake/true-deadline settle trial; install only, no timing claim",
+  "image_sha256": "410a7e7ec7536b3fcd3ded87710dc7f83989fbe08f1dfffac12e87436a21c59a",
+  "image_bytes": 1435664,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "8s active keepalive/drain on existing connection; no passive gap",
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "boot_count_before_upload": 375,
+  "firmware_begin_seconds": 12.18107387505006,
+  "last_chunk_sent": 2804,
+  "firmware_end_request_id": 3009505274,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3009505274
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3009505274
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.439171958016232,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 77.07376708299853,
+  "startup_watchdog_lines": [],
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true
+}

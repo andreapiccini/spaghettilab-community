@@ -18,3 +18,8 @@ ErrorCode hal_sampler_read(uint16_t *samples,uint16_t max,uint16_t *count);
 ErrorCode hal_sampler_stop(void);
 /** ERR_OK only after hardware cleanup and terminal-notice enqueue. */
 ErrorCode hal_sampler_quiescent(void);
+
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+/** Startup-only idempotent reservation; full FIFO remains admitted until reboot. */
+ErrorCode hal_sampler_storage_init(void);
+#endif

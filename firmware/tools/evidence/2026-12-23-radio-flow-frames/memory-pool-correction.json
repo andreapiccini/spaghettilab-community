@@ -1,0 +1,97 @@
+{
+  "scope": "Selected structured SYS_OUT_OF_MEMORY metadata only; arg1=0 means INTERNAL,1 means PSRAM; no raw payloads",
+  "records": [
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 54700,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 152,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 86285,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 156,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 86285,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 156,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 86285,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 156,
+      "arg0": 96,
+      "arg1": 0
+    },
+    {
+      "time_ms": 86285,
+      "message": 3331,
+      "source": 16,
+      "level_boot": 156,
+      "arg0": 96,
+      "arg1": 0
+    }
+  ],
+  "source": "middleware/health_supervisor/resources.c",
+  "internal_pool_bytes_previous": 239911,
+  "nominal_previous_shortfall_for_95percent_bytes": 1572.8967,
+  "old_psram_shortfall_claim_invalid": true
+}

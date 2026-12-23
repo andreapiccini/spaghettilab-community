@@ -99,3 +99,29 @@ brevi dichiarate,consolidamento dopo beneficio. Non estendere a hardware/eFuse/
 chiavi/erase o release/main/tag. Se manca un intervento fisico,registrare il
 blocco e lo stato verificabile senza inventare esiti; non reiterare prove cieche.
 La delega resta valida finché l'utente la revoca o cambia il perimetro.
+
+### Prove temporali rapide — istruzione esplicita22dicembre2026
+
+Nella fase esplorativa l’utente ribadisce:una modifica mirata,compilazione,
+caricamento e60s fisici;decidere prima dai numeri se aiuta. Rimandare suite
+funzionali/native complete,controlli estesi e qualifica al beneficio concreto,
+non ripeterli a ogni tentativo. Restano i controlli minimi necessari per un
+caricamento corretto,identità/profilo del candidato e protezioni attive. Non
+aggirare rollback,watchdog,permessi o isolamento. Salvare prove e fallimenti;
+nessuna promozione/tag o funzionalità dichiarata qualificata dallo screening.
+
+### Equilibrio prestazioni, memoria e funzioni — 22 dicembre 2026
+
+Andrea richiede collaborazione Codex–Claude e autorizza esplicitamente cambi
+architetturali ragionati e documentati per cercare il risultato migliore,
+misurando il beneficio e rivalutando i contratti interessati. Tutte le funzioni
+previste devono restare disponibili, funzionanti e con buon margine. Valutare
+insieme latenza, CPU, RAM interna ordinaria/DMA, PSRAM e carichi compatibili;
+non sacrificare stack, buffer, capacità, permessi o protezioni per promuovere
+una misura. Piani prima del codice e confronti fisici rapidi; regressioni e
+margini sul candidato utile. Il tetto IRAM fino a8KiB R2 è autorizzato per
+le prove, non una promozione permanente. Restano esclusi main/tag/release,
+eFuse/chiavi/erase e dispositivi estranei. Codex è l'unico operatore della
+scheda e del sorgente; Claude analizza e propone tramite tools/coordination/.
+A ogni scambio mostrare all'utente una sintesi di prove, motivazioni e decisioni.
+Testo e contesto della nuova direttiva in CODEX-015 del registro condiviso.

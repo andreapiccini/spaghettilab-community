@@ -1,0 +1,13 @@
+{
+  "scope": "Board USB-only functional block: VM arithmetic/control, loader rejection and existing-program preservation, conditional/count breakpoint, single step, peer progress, trial rollback. No firmware changes/flash or energized outputs.",
+  "image_sha256": "7adc45d4d3872f57ad280265ee8143f0fd7394595cd5403b9d108d510d09c2be",
+  "boot_expected": 399,
+  "campaigns": [
+    "T02",
+    "T05",
+    "T06",
+    "T18"
+  ],
+  "cleanup": "Stop/Delete, Idle,16isolated, original INFOlevels; preserve evidence on failure",
+  "not_proven": "all ISA, electrical outputs, external buses, cluster, radio,1hour full load"
+}

@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "scope": "Rapid experimental preflash only: exact single flag delta, same SDK/protections, image hash/format checks from build, static budget/IRAM; extended qualification deferred until measured benefit",
+  "added_flags": [
+    "-DSBB_EXPERIMENT_R2_REGISTRY_WORKER=1"
+  ],
+  "static_bytes": 16,
+  "iram_delta": 0,
+  "elf_sha256": "61f0b4ad57751d63b00e05d20002d4a897a77a4352487629d85d65b7ea9758d1"
+}

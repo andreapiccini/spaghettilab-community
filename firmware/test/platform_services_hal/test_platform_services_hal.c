@@ -90,3 +90,7 @@ int main(void)
 RUN_TEST(test_runtime_deadline_in_wait_gap_is_not_lost);RUN_TEST(test_runtime_queue_in_wait_gap_returns_completion);RUN_TEST(test_runtime_pending_skips_wait_and_rejects_another_owner);RUN_TEST(test_runtime_full_timeout_keeps_u32_rounding);
 #endif
 return UNITY_END();}
+
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+void hal_causal_receive(uint32_t before,uint32_t after){(void)before;(void)after;}
+#endif

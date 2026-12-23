@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "scope": "Rapid preflash only; Worker plus conservative demand flag, no other features/protection/config delta; extended checks deferred until physical benefit",
+  "added_flags": [
+    "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=1",
+    "-DSBB_EXPERIMENT_R2_REGISTRY_WORKER=1"
+  ],
+  "static_bytes": 24,
+  "iram_delta": 0,
+  "elf_sha256": "546d8ec67e3699c07e75c7500312f138e15b95f7c2a29b1320c7317d06561b66"
+}

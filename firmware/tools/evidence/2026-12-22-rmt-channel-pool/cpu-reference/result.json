@@ -1,0 +1,414 @@
+{
+  "completed": true,
+  "scope": "Physical approximately60s matched CPU screening:16s cold Idle, RX warmup,2s settle,32s post-RX Idle; per-core observer ON without task table; not user1kHz load or production CPU",
+  "safety_trips": [],
+  "phase_results": {
+    "cold": {
+      "coverage_us": 12652193,
+      "coverage_fraction": 0.790445094017299,
+      "busy_percent": [
+        40.79277007551181,
+        26.682718165933764
+      ],
+      "busy_min_percent": [
+        40.65352816214044,
+        26.48312950948307
+      ],
+      "busy_max_percent": [
+        41.023864672329424,
+        26.788422997938795
+      ],
+      "windows": [
+        {
+          "owner": 2,
+          "sequence": 48,
+          "time_ms": 101085,
+          "elapsed_us": 2090040,
+          "idle_us": [
+            1240365,
+            1536532
+          ],
+          "busy_percent": [
+            40.65352816214044,
+            26.48312950948307
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 49,
+          "time_ms": 103185,
+          "elapsed_us": 2100183,
+          "idle_us": [
+            1243248,
+            1542092
+          ],
+          "busy_percent": [
+            40.80287289250508,
+            26.573446218734272
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 50,
+          "time_ms": 105326,
+          "elapsed_us": 2141198,
+          "idle_us": [
+            1265877,
+            1568418
+          ],
+          "busy_percent": [
+            40.879965327821154,
+            26.750445311456485
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 51,
+          "time_ms": 107435,
+          "elapsed_us": 2108612,
+          "idle_us": [
+            1250327,
+            1544598
+          ],
+          "busy_percent": [
+            40.703789981276785,
+            26.748116770652924
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 52,
+          "time_ms": 109545,
+          "elapsed_us": 2110476,
+          "idle_us": [
+            1251704,
+            1545928
+          ],
+          "busy_percent": [
+            40.690915224811846,
+            26.749794833013976
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 53,
+          "time_ms": 111647,
+          "elapsed_us": 2101684,
+          "idle_us": [
+            1239492,
+            1538676
+          ],
+          "busy_percent": [
+            41.023864672329424,
+            26.788422997938795
+          ]
+        }
+      ]
+    },
+    "after_rx": {
+      "coverage_us": 29399239,
+      "coverage_fraction": 0.9183995841978826,
+      "busy_percent": [
+        44.723664445872224,
+        26.265934978793158
+      ],
+      "busy_min_percent": [
+        44.59641454195522,
+        26.152906720665374
+      ],
+      "busy_max_percent": [
+        44.86667989423654,
+        26.3573203753149
+      ],
+      "windows": [
+        {
+          "owner": 2,
+          "sequence": 61,
+          "time_ms": 128357,
+          "elapsed_us": 2121312,
+          "idle_us": [
+            1171636,
+            1562191
+          ],
+          "busy_percent": [
+            44.768332051108,
+            26.3573203753149
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 62,
+          "time_ms": 130455,
+          "elapsed_us": 2097878,
+          "idle_us": [
+            1162170,
+            1547913
+          ],
+          "busy_percent": [
+            44.60259366845927,
+            26.215299459739793
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 63,
+          "time_ms": 132535,
+          "elapsed_us": 2080050,
+          "idle_us": [
+            1148355,
+            1534291
+          ],
+          "busy_percent": [
+            44.79195211653566,
+            26.237782745607078
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 64,
+          "time_ms": 134647,
+          "elapsed_us": 2111929,
+          "idle_us": [
+            1169394,
+            1558263
+          ],
+          "busy_percent": [
+            44.629104482205605,
+            26.21612753080241
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 65,
+          "time_ms": 136725,
+          "elapsed_us": 2078131,
+          "idle_us": [
+            1148144,
+            1531485
+          ],
+          "busy_percent": [
+            44.75112492908291,
+            26.304693977424908
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 66,
+          "time_ms": 138845,
+          "elapsed_us": 2120398,
+          "idle_us": [
+            1171550,
+            1562230
+          ],
+          "busy_percent": [
+            44.74858021937391,
+            26.323737336103882
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 67,
+          "time_ms": 140947,
+          "elapsed_us": 2101671,
+          "idle_us": [
+            1158721,
+            1547733
+          ],
+          "busy_percent": [
+            44.86667989423654,
+            26.35702733681913
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 68,
+          "time_ms": 143045,
+          "elapsed_us": 2097828,
+          "idle_us": [
+            1161356,
+            1549185
+          ],
+          "busy_percent": [
+            44.64007535412817,
+            26.152906720665374
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 69,
+          "time_ms": 145155,
+          "elapsed_us": 2110084,
+          "idle_us": [
+            1167963,
+            1556619
+          ],
+          "busy_percent": [
+            44.64850688408613,
+            26.229524511820383
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 70,
+          "time_ms": 147245,
+          "elapsed_us": 2089966,
+          "idle_us": [
+            1153659,
+            1540886
+          ],
+          "busy_percent": [
+            44.800106795995724,
+            26.272197729532444
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 71,
+          "time_ms": 149346,
+          "elapsed_us": 2101636,
+          "idle_us": [
+            1159459,
+            1548682
+          ],
+          "busy_percent": [
+            44.83064622037308,
+            26.31064561132375
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 72,
+          "time_ms": 151435,
+          "elapsed_us": 2088715,
+          "idle_us": [
+            1157223,
+            1541311
+          ],
+          "busy_percent": [
+            44.59641454195522,
+            26.207692289278338
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 73,
+          "time_ms": 153545,
+          "elapsed_us": 2109722,
+          "idle_us": [
+            1164925,
+            1554626
+          ],
+          "busy_percent": [
+            44.78300932539927,
+            26.311333910344587
+          ]
+        },
+        {
+          "owner": 2,
+          "sequence": 74,
+          "time_ms": 155635,
+          "elapsed_us": 2089919,
+          "idle_us": [
+            1156267,
+            1541839
+          ],
+          "busy_percent": [
+            44.674075885237656,
+            26.224939818241758
+          ]
+        }
+      ]
+    }
+  },
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 392,
+  "archive_before": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "image_sha256": "ea178b5a03764aedcf3c45831fce803f8844a4a61687ec95ad4f2d30c7bfcefc",
+  "cold": {
+    "start_us": 97235617,
+    "host_start": 655327.0651885,
+    "end_us": 113242033,
+    "host_elapsed_s": 16.005463125067763
+  },
+  "package_sha256": "0e05a17084183a7d395a3a28174dda91fe16767f3c6589b62a126f5ae6cf54fb",
+  "warmup_start_us": 113247732,
+  "warmup_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 108,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      0,
+      1282,
+      0,
+      1282,
+      0,
+      1282,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "after_warmup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 49.0,
+    "slowest_turn_us": 0
+  },
+  "warmup_end_us": 122382257,
+  "after_rx": {
+    "start_us": 124409348,
+    "host_start": 655354.237937875,
+    "end_us": 156420729,
+    "host_elapsed_s": 32.011461041052826
+  },
+  "decoder_issues": [],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 36.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 392,
+  "archive_after": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "cleanup_completed": true
+}

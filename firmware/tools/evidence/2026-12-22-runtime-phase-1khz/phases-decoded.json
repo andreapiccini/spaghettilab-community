@@ -1,0 +1,2184 @@
+{
+  "scope": "sampled elapsed including waits/IRQ, never pureCPU",
+  "windows": [
+    {
+      "sequence": 7,
+      "time_ms": 23244,
+      "elapsed_us": 2010528,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 44667,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8089,
+          "mean_wall_us": 63.1953125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11650,
+          "mean_wall_us": 91.015625
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13916,
+          "mean_wall_us": 108.71875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18939,
+          "mean_wall_us": 147.9609375
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12166,
+          "mean_wall_us": 95.046875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 8618,
+          "mean_wall_us": 67.328125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13479,
+          "mean_wall_us": 105.3046875
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7349,
+          "mean_wall_us": 57.4140625
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7864,
+          "mean_wall_us": 61.4375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4582,
+          "mean_wall_us": 35.796875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15605,
+          "mean_wall_us": 121.9140625
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16353,
+          "mean_wall_us": 127.7578125
+        }
+      ],
+      "rounds_per_second": 1011.1771634118003
+    },
+    {
+      "sequence": 8,
+      "time_ms": 25259,
+      "elapsed_us": 2014961,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2049,
+      "samples": 129,
+      "requested_wait_us": 40766,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8748,
+          "mean_wall_us": 67.81395348837209
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 9809,
+          "mean_wall_us": 76.03875968992249
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13379,
+          "mean_wall_us": 103.71317829457364
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18472,
+          "mean_wall_us": 143.19379844961242
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11977,
+          "mean_wall_us": 92.84496124031008
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9144,
+          "mean_wall_us": 70.88372093023256
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13659,
+          "mean_wall_us": 105.88372093023256
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6175,
+          "mean_wall_us": 47.86821705426357
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7178,
+          "mean_wall_us": 55.64341085271318
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3580,
+          "mean_wall_us": 27.751937984496124
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15452,
+          "mean_wall_us": 119.78294573643412
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15514,
+          "mean_wall_us": 120.26356589147287
+        }
+      ],
+      "rounds_per_second": 1016.8931309340478
+    },
+    {
+      "sequence": 9,
+      "time_ms": 27262,
+      "elapsed_us": 2003604,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 42248,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8749,
+          "mean_wall_us": 68.3515625
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10972,
+          "mean_wall_us": 85.71875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13631,
+          "mean_wall_us": 106.4921875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18954,
+          "mean_wall_us": 148.078125
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12170,
+          "mean_wall_us": 95.078125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 8765,
+          "mean_wall_us": 68.4765625
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13397,
+          "mean_wall_us": 104.6640625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 5252,
+          "mean_wall_us": 41.03125
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7406,
+          "mean_wall_us": 57.859375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4367,
+          "mean_wall_us": 34.1171875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15706,
+          "mean_wall_us": 122.703125
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15452,
+          "mean_wall_us": 120.71875
+        }
+      ],
+      "rounds_per_second": 1014.6715618455543
+    },
+    {
+      "sequence": 10,
+      "time_ms": 29266,
+      "elapsed_us": 2004144,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 33779,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8728,
+          "mean_wall_us": 68.1875
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10551,
+          "mean_wall_us": 82.4296875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14811,
+          "mean_wall_us": 115.7109375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 19052,
+          "mean_wall_us": 148.84375
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12522,
+          "mean_wall_us": 97.828125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 11765,
+          "mean_wall_us": 91.9140625
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 14088,
+          "mean_wall_us": 110.0625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6597,
+          "mean_wall_us": 51.5390625
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7862,
+          "mean_wall_us": 61.421875
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3930,
+          "mean_wall_us": 30.703125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 17187,
+          "mean_wall_us": 134.2734375
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 17304,
+          "mean_wall_us": 135.1875
+        }
+      ],
+      "rounds_per_second": 1014.3981669979802
+    },
+    {
+      "sequence": 11,
+      "time_ms": 31279,
+      "elapsed_us": 2012226,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 35799,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8382,
+          "mean_wall_us": 65.484375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 12140,
+          "mean_wall_us": 94.84375
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 15279,
+          "mean_wall_us": 119.3671875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 19066,
+          "mean_wall_us": 148.953125
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12250,
+          "mean_wall_us": 95.703125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9360,
+          "mean_wall_us": 73.125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13651,
+          "mean_wall_us": 106.6484375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 5819,
+          "mean_wall_us": 45.4609375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8025,
+          "mean_wall_us": 62.6953125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4970,
+          "mean_wall_us": 38.828125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15368,
+          "mean_wall_us": 120.0625
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 14771,
+          "mean_wall_us": 115.3984375
+        }
+      ],
+      "rounds_per_second": 1010.3238900600628
+    },
+    {
+      "sequence": 12,
+      "time_ms": 33294,
+      "elapsed_us": 2015710,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 38702,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8662,
+          "mean_wall_us": 67.671875
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 9927,
+          "mean_wall_us": 77.5546875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13195,
+          "mean_wall_us": 103.0859375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18513,
+          "mean_wall_us": 144.6328125
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11879,
+          "mean_wall_us": 92.8046875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9088,
+          "mean_wall_us": 71.0
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13612,
+          "mean_wall_us": 106.34375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7600,
+          "mean_wall_us": 59.375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8000,
+          "mean_wall_us": 62.5
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4155,
+          "mean_wall_us": 32.4609375
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15942,
+          "mean_wall_us": 124.546875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16426,
+          "mean_wall_us": 128.328125
+        }
+      ],
+      "rounds_per_second": 1008.5776227731171
+    },
+    {
+      "sequence": 13,
+      "time_ms": 35296,
+      "elapsed_us": 2002009,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2017,
+      "samples": 127,
+      "requested_wait_us": 35884,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8154,
+          "mean_wall_us": 64.20472440944881
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10432,
+          "mean_wall_us": 82.14173228346456
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14498,
+          "mean_wall_us": 114.15748031496064
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18806,
+          "mean_wall_us": 148.07874015748033
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12274,
+          "mean_wall_us": 96.64566929133858
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10694,
+          "mean_wall_us": 84.20472440944881
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13678,
+          "mean_wall_us": 107.7007874015748
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 5951,
+          "mean_wall_us": 46.85826771653543
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7300,
+          "mean_wall_us": 57.48031496062992
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4391,
+          "mean_wall_us": 34.574803149606296
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 14740,
+          "mean_wall_us": 116.06299212598425
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16314,
+          "mean_wall_us": 128.45669291338584
+        }
+      ],
+      "rounds_per_second": 1007.4879783257718
+    },
+    {
+      "sequence": 14,
+      "time_ms": 37304,
+      "elapsed_us": 2007730,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2049,
+      "samples": 129,
+      "requested_wait_us": 43209,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8809,
+          "mean_wall_us": 68.28682170542636
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 9223,
+          "mean_wall_us": 71.49612403100775
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 12862,
+          "mean_wall_us": 99.70542635658914
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18768,
+          "mean_wall_us": 145.48837209302326
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12427,
+          "mean_wall_us": 96.33333333333333
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9167,
+          "mean_wall_us": 71.06201550387597
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13904,
+          "mean_wall_us": 107.78294573643412
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7814,
+          "mean_wall_us": 60.57364341085271
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7986,
+          "mean_wall_us": 61.906976744186046
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 5159,
+          "mean_wall_us": 39.992248062015506
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 16179,
+          "mean_wall_us": 125.4186046511628
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15711,
+          "mean_wall_us": 121.79069767441861
+        }
+      ],
+      "rounds_per_second": 1020.5555527884726
+    },
+    {
+      "sequence": 15,
+      "time_ms": 39307,
+      "elapsed_us": 2002434,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2017,
+      "samples": 127,
+      "requested_wait_us": 38000,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 7420,
+          "mean_wall_us": 58.425196850393704
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11140,
+          "mean_wall_us": 87.71653543307086
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13630,
+          "mean_wall_us": 107.32283464566929
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18637,
+          "mean_wall_us": 146.748031496063
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12438,
+          "mean_wall_us": 97.93700787401575
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10081,
+          "mean_wall_us": 79.37795275590551
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13565,
+          "mean_wall_us": 106.81102362204724
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7577,
+          "mean_wall_us": 59.661417322834644
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7808,
+          "mean_wall_us": 61.48031496062992
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4396,
+          "mean_wall_us": 34.61417322834646
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15216,
+          "mean_wall_us": 119.81102362204724
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15611,
+          "mean_wall_us": 122.92125984251969
+        }
+      ],
+      "rounds_per_second": 1007.2741473626596
+    },
+    {
+      "sequence": 16,
+      "time_ms": 41317,
+      "elapsed_us": 2010632,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 35491,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9004,
+          "mean_wall_us": 70.34375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10643,
+          "mean_wall_us": 83.1484375
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14584,
+          "mean_wall_us": 113.9375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18831,
+          "mean_wall_us": 147.1171875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12445,
+          "mean_wall_us": 97.2265625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10875,
+          "mean_wall_us": 84.9609375
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13999,
+          "mean_wall_us": 109.3671875
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6534,
+          "mean_wall_us": 51.046875
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 9711,
+          "mean_wall_us": 75.8671875
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4508,
+          "mean_wall_us": 35.21875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15807,
+          "mean_wall_us": 123.4921875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 17105,
+          "mean_wall_us": 133.6328125
+        }
+      ],
+      "rounds_per_second": 1011.1248602429484
+    },
+    {
+      "sequence": 17,
+      "time_ms": 43330,
+      "elapsed_us": 2012506,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 39174,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9425,
+          "mean_wall_us": 73.6328125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11424,
+          "mean_wall_us": 89.25
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13155,
+          "mean_wall_us": 102.7734375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18567,
+          "mean_wall_us": 145.0546875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11956,
+          "mean_wall_us": 93.40625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10922,
+          "mean_wall_us": 85.328125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13736,
+          "mean_wall_us": 107.3125
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6494,
+          "mean_wall_us": 50.734375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7643,
+          "mean_wall_us": 59.7109375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3709,
+          "mean_wall_us": 28.9765625
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15019,
+          "mean_wall_us": 117.3359375
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15837,
+          "mean_wall_us": 123.7265625
+        }
+      ],
+      "rounds_per_second": 1010.1833236770474
+    },
+    {
+      "sequence": 18,
+      "time_ms": 45331,
+      "elapsed_us": 2001685,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 37191,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9063,
+          "mean_wall_us": 70.8046875
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10904,
+          "mean_wall_us": 85.1875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14796,
+          "mean_wall_us": 115.59375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18597,
+          "mean_wall_us": 145.2890625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12159,
+          "mean_wall_us": 94.9921875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9074,
+          "mean_wall_us": 70.890625
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13614,
+          "mean_wall_us": 106.359375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 5907,
+          "mean_wall_us": 46.1484375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8026,
+          "mean_wall_us": 62.703125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4618,
+          "mean_wall_us": 36.078125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15403,
+          "mean_wall_us": 120.3359375
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 17218,
+          "mean_wall_us": 134.515625
+        }
+      ],
+      "rounds_per_second": 1015.6443196606858
+    },
+    {
+      "sequence": 19,
+      "time_ms": 47344,
+      "elapsed_us": 2012978,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2049,
+      "samples": 129,
+      "requested_wait_us": 39877,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9847,
+          "mean_wall_us": 76.33333333333333
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10778,
+          "mean_wall_us": 83.55038759689923
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13574,
+          "mean_wall_us": 105.2248062015504
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18792,
+          "mean_wall_us": 145.67441860465115
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12189,
+          "mean_wall_us": 94.48837209302326
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9111,
+          "mean_wall_us": 70.62790697674419
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13678,
+          "mean_wall_us": 106.03100775193798
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7105,
+          "mean_wall_us": 55.07751937984496
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7590,
+          "mean_wall_us": 58.83720930232558
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3634,
+          "mean_wall_us": 28.170542635658915
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15793,
+          "mean_wall_us": 122.42635658914729
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15995,
+          "mean_wall_us": 123.9922480620155
+        }
+      ],
+      "rounds_per_second": 1017.8948801228826
+    },
+    {
+      "sequence": 20,
+      "time_ms": 49352,
+      "elapsed_us": 2008004,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 40272,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8843,
+          "mean_wall_us": 69.0859375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10473,
+          "mean_wall_us": 81.8203125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14118,
+          "mean_wall_us": 110.296875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 19210,
+          "mean_wall_us": 150.078125
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12562,
+          "mean_wall_us": 98.140625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9681,
+          "mean_wall_us": 75.6328125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13595,
+          "mean_wall_us": 106.2109375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6631,
+          "mean_wall_us": 51.8046875
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7940,
+          "mean_wall_us": 62.03125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 5583,
+          "mean_wall_us": 43.6171875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15327,
+          "mean_wall_us": 119.7421875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15541,
+          "mean_wall_us": 121.4140625
+        }
+      ],
+      "rounds_per_second": 1012.4481823741387
+    },
+    {
+      "sequence": 21,
+      "time_ms": 51356,
+      "elapsed_us": 2004085,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 39952,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9467,
+          "mean_wall_us": 73.9609375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10250,
+          "mean_wall_us": 80.078125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13835,
+          "mean_wall_us": 108.0859375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18667,
+          "mean_wall_us": 145.8359375
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12130,
+          "mean_wall_us": 94.765625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9359,
+          "mean_wall_us": 73.1171875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13785,
+          "mean_wall_us": 107.6953125
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6494,
+          "mean_wall_us": 50.734375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8906,
+          "mean_wall_us": 69.578125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 5223,
+          "mean_wall_us": 40.8046875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15942,
+          "mean_wall_us": 124.546875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 14258,
+          "mean_wall_us": 111.390625
+        }
+      ],
+      "rounds_per_second": 1014.4280307471988
+    },
+    {
+      "sequence": 22,
+      "time_ms": 53362,
+      "elapsed_us": 2005207,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 44355,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9379,
+          "mean_wall_us": 73.2734375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11114,
+          "mean_wall_us": 86.828125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13287,
+          "mean_wall_us": 103.8046875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18780,
+          "mean_wall_us": 146.71875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12434,
+          "mean_wall_us": 97.140625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9319,
+          "mean_wall_us": 72.8046875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13741,
+          "mean_wall_us": 107.3515625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6787,
+          "mean_wall_us": 53.0234375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7730,
+          "mean_wall_us": 60.390625
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 5263,
+          "mean_wall_us": 41.1171875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 16501,
+          "mean_wall_us": 128.9140625
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 17486,
+          "mean_wall_us": 136.609375
+        }
+      ],
+      "rounds_per_second": 1013.8604144110808
+    },
+    {
+      "sequence": 23,
+      "time_ms": 55366,
+      "elapsed_us": 2004138,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 38481,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8283,
+          "mean_wall_us": 64.7109375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10294,
+          "mean_wall_us": 80.421875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14293,
+          "mean_wall_us": 111.6640625
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18775,
+          "mean_wall_us": 146.6796875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12271,
+          "mean_wall_us": 95.8671875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 8388,
+          "mean_wall_us": 65.53125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13557,
+          "mean_wall_us": 105.9140625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6605,
+          "mean_wall_us": 51.6015625
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7464,
+          "mean_wall_us": 58.3125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4800,
+          "mean_wall_us": 37.5
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15279,
+          "mean_wall_us": 119.3671875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15178,
+          "mean_wall_us": 118.578125
+        }
+      ],
+      "rounds_per_second": 1014.401203909112
+    },
+    {
+      "sequence": 24,
+      "time_ms": 57376,
+      "elapsed_us": 2009903,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 39487,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8932,
+          "mean_wall_us": 69.78125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10198,
+          "mean_wall_us": 79.671875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 12952,
+          "mean_wall_us": 101.1875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18323,
+          "mean_wall_us": 143.1484375
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11936,
+          "mean_wall_us": 93.25
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9103,
+          "mean_wall_us": 71.1171875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13494,
+          "mean_wall_us": 105.421875
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6792,
+          "mean_wall_us": 53.0625
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 6979,
+          "mean_wall_us": 54.5234375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4573,
+          "mean_wall_us": 35.7265625
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15104,
+          "mean_wall_us": 118.0
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 14666,
+          "mean_wall_us": 114.578125
+        }
+      ],
+      "rounds_per_second": 1011.4915993458391
+    },
+    {
+      "sequence": 25,
+      "time_ms": 59380,
+      "elapsed_us": 2004062,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2017,
+      "samples": 127,
+      "requested_wait_us": 35687,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 10163,
+          "mean_wall_us": 80.02362204724409
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 9704,
+          "mean_wall_us": 76.40944881889764
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 14960,
+          "mean_wall_us": 117.79527559055119
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18393,
+          "mean_wall_us": 144.82677165354332
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12102,
+          "mean_wall_us": 95.29133858267717
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9459,
+          "mean_wall_us": 74.48031496062993
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13582,
+          "mean_wall_us": 106.94488188976378
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 5736,
+          "mean_wall_us": 45.16535433070866
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8077,
+          "mean_wall_us": 63.59842519685039
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4184,
+          "mean_wall_us": 32.94488188976378
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15026,
+          "mean_wall_us": 118.31496062992126
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15166,
+          "mean_wall_us": 119.41732283464567
+        }
+      ],
+      "rounds_per_second": 1006.4558880912866
+    },
+    {
+      "sequence": 26,
+      "time_ms": 61396,
+      "elapsed_us": 2016582,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 42143,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 10074,
+          "mean_wall_us": 78.703125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10393,
+          "mean_wall_us": 81.1953125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13076,
+          "mean_wall_us": 102.15625
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18422,
+          "mean_wall_us": 143.921875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11663,
+          "mean_wall_us": 91.1171875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 8160,
+          "mean_wall_us": 63.75
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13506,
+          "mean_wall_us": 105.515625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 7501,
+          "mean_wall_us": 58.6015625
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 6587,
+          "mean_wall_us": 51.4609375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3793,
+          "mean_wall_us": 29.6328125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 14952,
+          "mean_wall_us": 116.8125
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15101,
+          "mean_wall_us": 117.9765625
+        }
+      ],
+      "rounds_per_second": 1008.1414988331742
+    },
+    {
+      "sequence": 27,
+      "time_ms": 63411,
+      "elapsed_us": 2014397,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 43841,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 10115,
+          "mean_wall_us": 79.0234375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 9942,
+          "mean_wall_us": 77.671875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 12763,
+          "mean_wall_us": 99.7109375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18178,
+          "mean_wall_us": 142.015625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11972,
+          "mean_wall_us": 93.53125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 8755,
+          "mean_wall_us": 68.3984375
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13658,
+          "mean_wall_us": 106.703125
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6641,
+          "mean_wall_us": 51.8828125
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7870,
+          "mean_wall_us": 61.484375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4033,
+          "mean_wall_us": 31.5078125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15839,
+          "mean_wall_us": 123.7421875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15876,
+          "mean_wall_us": 124.03125
+        }
+      ],
+      "rounds_per_second": 1009.235021696319
+    },
+    {
+      "sequence": 28,
+      "time_ms": 65423,
+      "elapsed_us": 2012459,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 35172,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 7647,
+          "mean_wall_us": 59.7421875
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10615,
+          "mean_wall_us": 82.9296875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13951,
+          "mean_wall_us": 108.9921875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18711,
+          "mean_wall_us": 146.1796875
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12393,
+          "mean_wall_us": 96.8203125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10423,
+          "mean_wall_us": 81.4296875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13934,
+          "mean_wall_us": 108.859375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 8259,
+          "mean_wall_us": 64.5234375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7688,
+          "mean_wall_us": 60.0625
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4435,
+          "mean_wall_us": 34.6484375
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 16014,
+          "mean_wall_us": 125.109375
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15001,
+          "mean_wall_us": 117.1953125
+        }
+      ],
+      "rounds_per_second": 1010.2069160166741
+    },
+    {
+      "sequence": 29,
+      "time_ms": 67434,
+      "elapsed_us": 2011007,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 34494,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 7870,
+          "mean_wall_us": 61.484375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10754,
+          "mean_wall_us": 84.015625
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 15862,
+          "mean_wall_us": 123.921875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18837,
+          "mean_wall_us": 147.1640625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12164,
+          "mean_wall_us": 95.03125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9343,
+          "mean_wall_us": 72.9921875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13621,
+          "mean_wall_us": 106.4140625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6367,
+          "mean_wall_us": 49.7421875
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7883,
+          "mean_wall_us": 61.5859375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4124,
+          "mean_wall_us": 32.21875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15747,
+          "mean_wall_us": 123.0234375
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16183,
+          "mean_wall_us": 126.4296875
+        }
+      ],
+      "rounds_per_second": 1010.9363120068701
+    },
+    {
+      "sequence": 30,
+      "time_ms": 69449,
+      "elapsed_us": 2014427,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 40034,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9989,
+          "mean_wall_us": 78.0390625
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11439,
+          "mean_wall_us": 89.3671875
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13397,
+          "mean_wall_us": 104.6640625
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18384,
+          "mean_wall_us": 143.625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11751,
+          "mean_wall_us": 91.8046875
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9441,
+          "mean_wall_us": 73.7578125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13579,
+          "mean_wall_us": 106.0859375
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6682,
+          "mean_wall_us": 52.203125
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7307,
+          "mean_wall_us": 57.0859375
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3343,
+          "mean_wall_us": 26.1171875
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 14759,
+          "mean_wall_us": 115.3046875
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 14204,
+          "mean_wall_us": 110.96875
+        }
+      ],
+      "rounds_per_second": 1009.2199915906608
+    },
+    {
+      "sequence": 31,
+      "time_ms": 71456,
+      "elapsed_us": 2006989,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 43541,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9651,
+          "mean_wall_us": 75.3984375
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10306,
+          "mean_wall_us": 80.515625
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13163,
+          "mean_wall_us": 102.8359375
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18994,
+          "mean_wall_us": 148.390625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12321,
+          "mean_wall_us": 96.2578125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9882,
+          "mean_wall_us": 77.203125
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13798,
+          "mean_wall_us": 107.796875
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6887,
+          "mean_wall_us": 53.8046875
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7802,
+          "mean_wall_us": 60.953125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 3619,
+          "mean_wall_us": 28.2734375
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15722,
+          "mean_wall_us": 122.828125
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 17974,
+          "mean_wall_us": 140.421875
+        }
+      ],
+      "rounds_per_second": 1012.9602105442531
+    },
+    {
+      "sequence": 32,
+      "time_ms": 73457,
+      "elapsed_us": 2001730,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2049,
+      "samples": 129,
+      "requested_wait_us": 36576,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8829,
+          "mean_wall_us": 68.44186046511628
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10390,
+          "mean_wall_us": 80.54263565891473
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13709,
+          "mean_wall_us": 106.27131782945736
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18701,
+          "mean_wall_us": 144.96899224806202
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12472,
+          "mean_wall_us": 96.68217054263566
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9549,
+          "mean_wall_us": 74.02325581395348
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 14002,
+          "mean_wall_us": 108.54263565891473
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 9213,
+          "mean_wall_us": 71.4186046511628
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8427,
+          "mean_wall_us": 65.32558139534883
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4377,
+          "mean_wall_us": 33.93023255813954
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 16121,
+          "mean_wall_us": 124.96899224806202
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16050,
+          "mean_wall_us": 124.4186046511628
+        }
+      ],
+      "rounds_per_second": 1023.6145733940142
+    },
+    {
+      "sequence": 33,
+      "time_ms": 75469,
+      "elapsed_us": 2011280,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 38376,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9009,
+          "mean_wall_us": 70.3828125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11569,
+          "mean_wall_us": 90.3828125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 15801,
+          "mean_wall_us": 123.4453125
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 19118,
+          "mean_wall_us": 149.359375
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12253,
+          "mean_wall_us": 95.7265625
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9296,
+          "mean_wall_us": 72.625
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13631,
+          "mean_wall_us": 106.4921875
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6345,
+          "mean_wall_us": 49.5703125
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7321,
+          "mean_wall_us": 57.1953125
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4609,
+          "mean_wall_us": 36.0078125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15517,
+          "mean_wall_us": 121.2265625
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16171,
+          "mean_wall_us": 126.3359375
+        }
+      ],
+      "rounds_per_second": 1010.7990931148323
+    },
+    {
+      "sequence": 34,
+      "time_ms": 77473,
+      "elapsed_us": 2004804,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 38424,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 9744,
+          "mean_wall_us": 76.125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 11258,
+          "mean_wall_us": 87.953125
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13565,
+          "mean_wall_us": 105.9765625
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 19045,
+          "mean_wall_us": 148.7890625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 12465,
+          "mean_wall_us": 97.3828125
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 10964,
+          "mean_wall_us": 85.65625
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13893,
+          "mean_wall_us": 108.5390625
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6558,
+          "mean_wall_us": 51.234375
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 8069,
+          "mean_wall_us": 63.0390625
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4228,
+          "mean_wall_us": 33.03125
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 16665,
+          "mean_wall_us": 130.1953125
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 16580,
+          "mean_wall_us": 129.53125
+        }
+      ],
+      "rounds_per_second": 1014.0642177489669
+    },
+    {
+      "sequence": 35,
+      "time_ms": 79478,
+      "elapsed_us": 2004984,
+      "boot": 59,
+      "step": 16,
+      "rounds": 2033,
+      "samples": 128,
+      "requested_wait_us": 39321,
+      "received_samples": 0,
+      "stride": 16,
+      "phases": [
+        {
+          "name": "wait_policy",
+          "sampled_wall_us": 8681,
+          "mean_wall_us": 67.8203125
+        },
+        {
+          "name": "queue_wait",
+          "sampled_wall_us": 10674,
+          "mean_wall_us": 83.390625
+        },
+        {
+          "name": "completion_shutdown_irq",
+          "sampled_wall_us": 13910,
+          "mean_wall_us": 108.671875
+        },
+        {
+          "name": "registry_before",
+          "sampled_wall_us": 18709,
+          "mean_wall_us": 146.1640625
+        },
+        {
+          "name": "debug",
+          "sampled_wall_us": 11947,
+          "mean_wall_us": 93.3359375
+        },
+        {
+          "name": "scheduler",
+          "sampled_wall_us": 9414,
+          "mean_wall_us": 73.546875
+        },
+        {
+          "name": "registry_after",
+          "sampled_wall_us": 13625,
+          "mean_wall_us": 106.4453125
+        },
+        {
+          "name": "io",
+          "sampled_wall_us": 6940,
+          "mean_wall_us": 54.21875
+        },
+        {
+          "name": "meter",
+          "sampled_wall_us": 7508,
+          "mean_wall_us": 58.65625
+        },
+        {
+          "name": "generator",
+          "sampled_wall_us": 4179,
+          "mean_wall_us": 32.6484375
+        },
+        {
+          "name": "rows",
+          "sampled_wall_us": 15593,
+          "mean_wall_us": 121.8203125
+        },
+        {
+          "name": "program_manager",
+          "sampled_wall_us": 15064,
+          "mean_wall_us": 117.6875
+        }
+      ],
+      "rounds_per_second": 1013.9731788383349
+    }
+  ],
+  "issues": [],
+  "active_record_count": 493,
+  "warmup_orphans": 0,
+  "other_registry_info_records": 0
+}

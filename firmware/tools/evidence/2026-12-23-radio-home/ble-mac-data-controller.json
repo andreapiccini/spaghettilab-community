@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "scope": "Pause USBowner during physical MacBLE test, recover USB and stop radio",
+  "boot_before": 414,
+  "crash_before": 1,
+  "radio_before": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 2
+  },
+  "client_exit": 0,
+  "boot_after": 414,
+  "crash_after": 1,
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 2
+  },
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "cleanup_completed": true
+}

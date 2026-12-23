@@ -9,14 +9,41 @@
 #include "spaghetti/Value_1_0.h"
 #include "spaghetti/Event_1_0.h"
 #define SIGNAL_QUEUE 32u
+#if defined(SBB_EXPERIMENT_COMPACT_BOOKKEEPING) && SBB_EXPERIMENT_COMPACT_BOOKKEEPING
+#define COMPACT_RATES 1
+typedef struct {uint64_t publication,time;uint32_t epoch,version;} Rate;
+_Static_assert(sizeof(Rate)==24,"rate timestamps and versions remain full width");
+#else
+#define COMPACT_RATES 0
 typedef struct {uint64_t publication,time;uint32_t epoch,version;uint8_t sent;} Rate;
+#endif
 typedef struct {Topic topic;uint64_t publication;uint32_t epoch,version;uint8_t used,priority;} Pending;
 typedef struct {
  HalLock *lock;Rate rates[INTERNAL_BUS_TOPICS];Pending queue[SIGNAL_QUEUE];
+#if COMPACT_RATES
+ uint8_t sent[(INTERNAL_BUS_TOPICS+7u)/8u];
+#endif
  uint32_t dropped,seen_epoch,seen_mapping;uint64_t last_report;uint8_t reported;
 } SignalState;
 static SignalState *signals_state;
 #define signals (*signals_state)
+/* All bitmap/Rate accesses retain the same signals.lock ownership. */
+static uint8_t rate_sent(const Rate *rate,unsigned local)
+{
+#if COMPACT_RATES
+ (void)rate;return (signals.sent[local/8u]>>(local%8u))&1u;
+#else
+ (void)local;return rate->sent;
+#endif
+}
+static void rate_set_sent(Rate *rate,unsigned local)
+{
+#if COMPACT_RATES
+ (void)rate;signals.sent[local/8u]|=(uint8_t)(1u<<(local%8u));
+#else
+ (void)local;rate->sent=1;
+#endif
+}
 static uint8_t priority(const Topic *topic)
 {return topic->kind==TOPIC_KIND_EVENT||topic->format==TOPIC_FORMAT_BYTES?2:topic->period_ms<=100?3:4;}
 static void forward(uint8_t local,const Topic *topic,const PublishObservation *observation)
@@ -26,10 +53,14 @@ static void forward(uint8_t local,const Topic *topic,const PublishObservation *o
  /* Publication serials survive mapping/program changes. Reject a delayed old
   * callback before it can reset a newer lifetime's rate limiter. */
  if(observation->publication<=rate->publication){hal_unlock(signals.lock);return;}
- if(rate->epoch!=observation->program_epoch||rate->version!=observation->sharing_version)
+ if(rate->epoch!=observation->program_epoch||rate->version!=observation->sharing_version) {
   *rate=(Rate){.epoch=observation->program_epoch,.version=observation->sharing_version};
+#if COMPACT_RATES
+  signals.sent[local/8u]&=(uint8_t)~(1u<<(local%8u));
+#endif
+ }
  rate->publication=observation->publication;
- if(rate->sent&&(topic->timestamp_us<rate->time||topic->timestamp_us-rate->time<10000)){hal_unlock(signals.lock);return;}
+ if(rate_sent(rate,local)&&(topic->timestamp_us<rate->time||topic->timestamp_us-rate->time<10000)){hal_unlock(signals.lock);return;}
  uint8_t level=priority(topic);unsigned slot=0;
  while(slot<SIGNAL_QUEUE&&signals.queue[slot].used)slot++;
  if(slot==SIGNAL_QUEUE) {
@@ -41,7 +72,7 @@ static void forward(uint8_t local,const Topic *topic,const PublishObservation *o
  }
  signals.queue[slot]=(Pending){.topic=*topic,.publication=observation->publication,.epoch=observation->program_epoch,
      .version=observation->sharing_version,.used=1,.priority=level};
- rate->time=topic->timestamp_us;rate->sent=1;hal_unlock(signals.lock);
+ rate->time=topic->timestamp_us;rate_set_sent(rate,local);hal_unlock(signals.lock);
 }
 ErrorCode can_signals_init(void)
 {

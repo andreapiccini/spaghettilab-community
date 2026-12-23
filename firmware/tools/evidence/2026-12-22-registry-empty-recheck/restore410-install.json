@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "scope": "Compact private recorder with unchanged wire format and record capacity, bitmap PSRAM+22IRAM plus32us early-wake/true-deadline settle trial; install only, no timing claim",
+  "image_sha256": "410a7e7ec7536b3fcd3ded87710dc7f83989fbe08f1dfffac12e87436a21c59a",
+  "image_bytes": 1435664,
+  "boot_count_before_upload": 382,
+  "sdk_confirmation_observed": true,
+  "transfer_seconds": 69.30721754091792,
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 0
+  },
+  "readback_deferred": true
+}

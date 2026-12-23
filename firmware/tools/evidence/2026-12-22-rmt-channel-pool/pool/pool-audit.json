@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "scope": "Same410a flags/config plus RMT pool alone; internal pools and RAM budgets checked; host backend model not physical pulse proof",
+  "static_delta_vs410_bytes": -20344,
+  "iram_delta_vs410_bytes": 0,
+  "staging_psram_request_bytes": 16384,
+  "symbols": [
+    {
+      "name": "jobs",
+      "address": 1070308952,
+      "bytes": 512,
+      "kind": "b"
+    },
+    {
+      "name": "jobs",
+      "address": 1070375832,
+      "bytes": 1664,
+      "kind": "b"
+    },
+    {
+      "name": "jobs",
+      "address": 1070307928,
+      "bytes": 1024,
+      "kind": "b"
+    },
+    {
+      "name": "pulse_tx_staging_storage",
+      "address": 1070363536,
+      "bytes": 4,
+      "kind": "b"
+    },
+    {
+      "name": "rx_pool",
+      "address": 1070367640,
+      "bytes": 8192,
+      "kind": "b"
+    },
+    {
+      "name": "rx_used",
+      "address": 1070363541,
+      "bytes": 1,
+      "kind": "b"
+    },
+    {
+      "name": "tx_pool",
+      "address": 1070363544,
+      "bytes": 4096,
+      "kind": "b"
+    },
+    {
+      "name": "tx_used",
+      "address": 1070363540,
+      "bytes": 1,
+      "kind": "b"
+    }
+  ],
+  "elf_sha256": "702214864ae9f6e97fa0af6751822f8e1b1486364a18cb4d770a3dc060b26fd5"
+}

@@ -1,3 +1,7 @@
+> Ultimo checkpoint funzionale22dicembre: [stato e ripresa](FUNCTIONAL_USB_2026-12-22.md).36controlli specificipositivi, USBnonrispondentedoporeset/Delete;owner81chiuso, recuperofisicorichiesto. Nessun nuovo flash/tag.
+
+> Carico rappresentativo22dicembre: [risultati e decisione utente](REPRESENTATIVE_LOAD_2026-12-22.md). MargineCPU soddisfacente,media112µs/10msaccettata;picchi ePower restano registrati. Finale7adc,guardboot399. Nessuna qualifica universale.
+
 > Checkpoint20dicembre: priorità ottimizzazione sospesa per scelta dell’utente dopo beneficio misurato; consolidamento e collaudi prima del freezev1. [Stato corrente e prove da completare](CPU_CONSOLIDATION_2026-12-20.md). I conteggi e le CPU del17dicembre sotto sono storici.
 
 > Aggiornamento19dicembre2026: [ripresa corrente](RESUME_2026-12-19.md) e [prova10Hz](POWER_10HZ_BOARD_2026-12-19.md). Il testo sotto resta cronologia riferita alle proprie immagini.

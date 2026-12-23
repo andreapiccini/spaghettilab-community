@@ -1,0 +1,66 @@
+{
+  "completed": true,
+  "scope": "Read-only public application identity, partition descriptors and three public eFuse configuration words; no key blocks, credential data, SDK calls, writes or reset",
+  "partitions": [
+    {
+      "label": "nvs",
+      "address": 36864,
+      "size": 24576
+    },
+    {
+      "label": "otadata",
+      "address": 61440,
+      "size": 8192
+    },
+    {
+      "label": "phy_init",
+      "address": 69632,
+      "size": 4096
+    },
+    {
+      "label": "fw_0",
+      "address": 131072,
+      "size": 1572864
+    },
+    {
+      "label": "fw_1",
+      "address": 1703936,
+      "size": 1572864
+    },
+    {
+      "label": "pkg_0",
+      "address": 3276800,
+      "size": 131072
+    },
+    {
+      "label": "pkg_1",
+      "address": 3407872,
+      "size": 131072
+    },
+    {
+      "label": "topology",
+      "address": 3538944,
+      "size": 65536
+    },
+    {
+      "label": "blackbox",
+      "address": 3604480,
+      "size": 16384
+    },
+    {
+      "label": "radio_sec",
+      "address": 3620864,
+      "size": 24576
+    }
+  ],
+  "running_elf_sha256": "558984819c57d35add79d0f8bca236d1969865144c278c79f63b3200abf46a54",
+  "key3_public_configuration": {
+    "purpose": 0,
+    "required_hmac_up_purpose": 8,
+    "read_protected": false,
+    "key_write_protected": false,
+    "purpose_write_protected": false
+  },
+  "halt_seconds": 0.022800583974458277,
+  "cores_resumed": true
+}

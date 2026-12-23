@@ -1,21 +1,46 @@
 #pragma once
 #include "device_registry.h"
 #include "hal_platform_services.h"
+#define REGISTRY_TOKEN_BYTES 8192u
+
 typedef enum { REQUEST_FREE,REQUEST_WAITING,REQUEST_READY,REQUEST_POSTED } RequestState;
 typedef struct {
     RequestState state;uint8_t caller,driver,dispatched,cancelled;
     uint16_t token,operation;uint32_t remote_generation;uint8_t remote;uint64_t deadline;int32_t result;ErrorCode status;
 } DeviceRequest;
 typedef struct {uint16_t token;uint8_t driver,dispatched,remote;uint32_t remote_generation;uint64_t deadline;} RawCommandToken;
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+/* Persistent task-only tables, same capacities and lock as the internal header. */
 typedef struct {
-    HalLock *lock;uint64_t remote_accept_after;uint32_t epoch,remote_serial;DevicePeerResolver peer;DeviceEntry entries[DEVICE_REGISTRY_MAX];uint8_t count;
+    DeviceEntry entries[DEVICE_REGISTRY_MAX];DeviceRequest requests[32];RawCommandToken raw[128];
+} RegistryTables;
+#endif
+typedef struct {
+    HalLock *lock;uint64_t remote_accept_after;uint32_t epoch,remote_serial;DevicePeerResolver peer;
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+    DeviceEntry *entries;
+#else
+    DeviceEntry entries[DEVICE_REGISTRY_MAX];
+#endif
+    uint8_t count;
     uint8_t remote_accepting;
     uint8_t remote_known[DEVICE_REGISTRY_MAX],remote_reachable[DEVICE_REGISTRY_MAX],remote_dirty[DEVICE_REGISTRY_MAX],remote_lost[DEVICE_REGISTRY_MAX];
     HalQueue *runtime;const uint8_t *command_table;uint16_t command_count;
-    uint8_t queued[DEVICE_REGISTRY_MAX],wake_pending,post_cursor,token_bits[8192];
-    uint16_t generation[32];DeviceRequest requests[32];RawCommandToken raw[128];
+    uint8_t queued[DEVICE_REGISTRY_MAX],wake_pending,post_cursor;
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    void *token_storage;uint32_t token_used;
+#else
+    uint8_t token_storage[REGISTRY_TOKEN_BYTES];
+#endif
+    uint16_t generation[32];
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+    DeviceRequest *requests;RawCommandToken *raw;
+#else
+    DeviceRequest requests[32];RawCommandToken raw[128];
+#endif
 } RegistryState;
 extern RegistryState registry;
+#define REGISTRY_TOKENS ((uint8_t *)registry.token_storage)
 DeviceEntry *registry_find(uint16_t id);
 void registry_cancel_all_locked(void);
 uint8_t registry_quiet_locked(void);

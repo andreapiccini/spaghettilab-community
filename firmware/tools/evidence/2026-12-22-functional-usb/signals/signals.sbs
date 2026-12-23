@@ -1,0 +1,81 @@
+.topic main_count 514 value int none main 100
+.resource row 2 input main
+.chapter main protothread autostart
+    PUSH_I8 2
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 8
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 main_count
+    SWAP
+    SYSCALL publish
+    PUSH_I8 100
+    SYSCALL wait_ms
+    JMP loop
+.topic worker_count 515 value int none worker 100
+.chapter worker protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 worker_count
+    SWAP
+    SYSCALL publish
+    PUSH_I32 200
+    SYSCALL wait_ms
+    JMP loop
+.topic tick_event 0x0204 event int none sender 0
+.resource subscription tick_event waiter
+.chapter sender protothread autostart
+    PUSH_I32 6000
+    SYSCALL wait_ms
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 tick_event
+    SWAP
+    SYSCALL publish
+    PUSH_I32 200
+    SYSCALL wait_ms
+    JMP loop
+.chapter waiter protothread autostart
+    PUSH_I32 6000
+    SYSCALL wait_ms
+loop:
+    PUSH_I32 tick_event
+    PUSH_I8 50
+    SYSCALL wait_topic
+    STORE_L 0
+    STORE_L 1
+    LOAD_L 0
+    JNZ timeout
+    LOAD_L 2
+    PUSH_I8 1
+    ADD_I
+    STORE_L 2
+    JMP loop
+timeout:
+    LOAD_L 0
+    PUSH_I32 1282
+    EQ_I
+    JNZ expected
+    LOAD_L 4
+    PUSH_I8 1
+    ADD_I
+    STORE_L 4
+expected:
+    LOAD_L 3
+    PUSH_I8 1
+    ADD_I
+    STORE_L 3
+    JMP loop

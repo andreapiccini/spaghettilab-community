@@ -1,0 +1,163 @@
+{
+  "reference_elf_sha256": "e3564f34dd7abc9b41c9dc2d02d5c2ad681d0aa394e5f3c31df25df6910a2dfc",
+  "scope": "Read-only symbol sizes in exact e10 ELF, not candidate linked IRAM cost; literals/alignment/callees excluded",
+  "symbols": [
+    {
+      "name": "hal_time_us",
+      "address": "4200e094",
+      "bytes": 15,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_deadline_ack",
+      "address": "4200e8a0",
+      "bytes": 18,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_deadline_pending",
+      "address": "4200e8b4",
+      "bytes": 21,
+      "placement": "FLASH"
+    },
+    {
+      "name": "esp_timer_get_time",
+      "address": "40377200",
+      "bytes": 22,
+      "placement": "IRAM"
+    },
+    {
+      "name": "firmware_update_active",
+      "address": "42037704",
+      "bytes": 24,
+      "placement": "FLASH"
+    },
+    {
+      "name": "interpreter_count",
+      "address": "42030fd8",
+      "bytes": 26,
+      "placement": "FLASH"
+    },
+    {
+      "name": "health_supervisor_is_stopping",
+      "address": "4201c7f8",
+      "bytes": 30,
+      "placement": "FLASH"
+    },
+    {
+      "name": "row_manager_runtime_detach_status",
+      "address": "4202883c",
+      "bytes": 33,
+      "placement": "FLASH"
+    },
+    {
+      "name": "runtime_services_admission",
+      "address": "42034ccc",
+      "bytes": 35,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_deadline_active",
+      "address": "4200e8cc",
+      "bytes": 36,
+      "placement": "FLASH"
+    },
+    {
+      "name": "svc_time_now",
+      "address": "42033eb0",
+      "bytes": 36,
+      "placement": "FLASH"
+    },
+    {
+      "name": "interpreter_context",
+      "address": "42030fb0",
+      "bytes": 38,
+      "placement": "FLASH"
+    },
+    {
+      "name": "may_run",
+      "address": "420419e0",
+      "bytes": 44,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_queue_receive",
+      "address": "4200dfa8",
+      "bytes": 82,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_deadline_cancel",
+      "address": "4200e710",
+      "bytes": 97,
+      "placement": "FLASH"
+    },
+    {
+      "name": "deadline_allowed",
+      "address": "42035348",
+      "bytes": 112,
+      "placement": "FLASH"
+    },
+    {
+      "name": "r2_run",
+      "address": "42034e58",
+      "bytes": 123,
+      "placement": "FLASH"
+    },
+    {
+      "name": "gptimer_default_isr",
+      "address": "40380158",
+      "bytes": 132,
+      "placement": "IRAM"
+    },
+    {
+      "name": "drain_commands",
+      "address": "420350a4",
+      "bytes": 135,
+      "placement": "FLASH"
+    },
+    {
+      "name": "interpreter_resume",
+      "address": "42031594",
+      "bytes": 230,
+      "placement": "FLASH"
+    },
+    {
+      "name": "scheduler_deadline_refresh",
+      "address": "4203588c",
+      "bytes": 256,
+      "placement": "FLASH"
+    },
+    {
+      "name": "hal_deadline_arm",
+      "address": "4200e774",
+      "bytes": 299,
+      "placement": "FLASH"
+    },
+    {
+      "name": "wake_waits",
+      "address": "4203512c",
+      "bytes": 540,
+      "placement": "FLASH"
+    },
+    {
+      "name": "scheduler_executor_checkpoint",
+      "address": "4203598c",
+      "bytes": 676,
+      "placement": "FLASH"
+    },
+    {
+      "name": "interpreter_run_fragment",
+      "address": "42031094",
+      "bytes": 1278,
+      "placement": "FLASH"
+    },
+    {
+      "name": "run_service",
+      "address": "420320c8",
+      "bytes": 1362,
+      "placement": "FLASH"
+    }
+  ],
+  "flash_symbol_bytes_sum": 5546
+}

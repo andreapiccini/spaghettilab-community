@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "scope": "User explicitly approved hardwareKEY3 provisioning for single verified Spaghetti LAB only; standard Espressif burn_key HMAC_UP with read/write/purpose protection; no other provisioning or flash erase",
+  "board_serial": "1C:29:04:C2:15:24",
+  "key_block": "BLOCK_KEY3",
+  "key_generated": true,
+  "burn_invoked": true,
+  "port": "/dev/cu.usbmodem2101",
+  "mac": "1c2904c21524",
+  "before": {
+    "wr_public": 0,
+    "rd_public": 0,
+    "purpose_public": 0,
+    "purpose": 0,
+    "read_protected": false,
+    "key_write_protected": false,
+    "purpose_write_protected": false
+  },
+  "blank_key3_verified": true,
+  "preflight_completed": true,
+  "after": {
+    "wr_public": 67110912,
+    "rd_public": 8,
+    "purpose_public": 128,
+    "purpose": 8,
+    "read_protected": true,
+    "key_write_protected": true,
+    "purpose_write_protected": true
+  },
+  "coding_errors": 0,
+  "normal_reset_requested": true,
+  "temporary_key_file_removed": true,
+  "port_closed": true
+}

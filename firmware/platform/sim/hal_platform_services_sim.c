@@ -14,6 +14,7 @@
 
 #include "error_codes.h"
 #include "hal_platform_services.h"
+#include "../big_static_storage.inc"
 #include "sim_control.h"
 #include "sim_private.h"
 
@@ -105,6 +106,7 @@ void sim_services_reset(int power_on)
     for (unsigned i = 0; i < lock_count; i++) {
         free(locks[i]);
     }
+    big_static_reset();
     for (unsigned i = 0; i < big_count; i++) {
         free(big_blocks[i]);
     }
@@ -405,6 +407,7 @@ void sim_advance_us(uint64_t us)
 /* PRG-02: remove scratch from the reset registry, preventing double free. */
 ErrorCode hal_big_free(void *ptr)
 {
+    if(big_static_reserved(ptr))return HAL_INVALID_PARAM;
     for (unsigned i=0;i<big_count;i++) if (big_blocks[i]==ptr) {
         free(ptr);big_used-=big_sizes[i];--big_count;big_blocks[i]=big_blocks[big_count];big_sizes[i]=big_sizes[big_count];return ERR_OK;
     }

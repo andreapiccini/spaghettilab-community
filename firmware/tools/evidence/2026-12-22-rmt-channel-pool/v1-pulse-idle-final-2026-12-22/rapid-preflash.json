@@ -1,0 +1,172 @@
+{
+  "completed": true,
+  "scope": "Rapid physical60s: f0 wake IRAM profile plus full Registry token bitmap in startup-owned PSRAM plus compact recorder, existing22-symbol IRAM and32us early wake plus channel-owned RMT buffers plus bounded Power retry, idle notification True, CPU observer False with true-deadline settle; no task/priority/config change",
+  "static_bytes": -28408,
+  "iram_delta": 6144,
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "40393584",
+        "bytes": 112,
+        "region": "IRAM"
+      },
+      {
+        "name": "drain_commands",
+        "address": "403935f4",
+        "bytes": 139,
+        "region": "IRAM"
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40384e90",
+        "bytes": 24,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "40380320",
+        "bytes": 96,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380380",
+        "bytes": 323,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403804c4",
+        "bytes": 21,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403804dc",
+        "bytes": 82,
+        "region": "IRAM"
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380530",
+        "bytes": 15,
+        "region": "IRAM"
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c2d0",
+        "bytes": 30,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038d86c",
+        "bytes": 38,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038d894",
+        "bytes": 26,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038d8b0",
+        "bytes": 230,
+        "region": "IRAM"
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038d998",
+        "bytes": 1306,
+        "region": "IRAM"
+      },
+      {
+        "name": "may_run",
+        "address": "4038e5ec",
+        "bytes": 44,
+        "region": "IRAM"
+      },
+      {
+        "name": "r2_run",
+        "address": "40393680",
+        "bytes": 123,
+        "region": "IRAM"
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4039353c",
+        "bytes": 33,
+        "region": "IRAM"
+      },
+      {
+        "name": "run_service",
+        "address": "4038deb4",
+        "bytes": 1378,
+        "region": "IRAM"
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "40393560",
+        "bytes": 35,
+        "region": "IRAM"
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "403936fc",
+        "bytes": 260,
+        "region": "IRAM"
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "40393800",
+        "bytes": 680,
+        "region": "IRAM"
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e418",
+        "bytes": 36,
+        "region": "IRAM"
+      },
+      {
+        "name": "wake_waits",
+        "address": "40393aa8",
+        "bytes": 568,
+        "region": "IRAM"
+      }
+    ],
+    "new_iram_functions": {
+      "deadline_allowed": 1,
+      "drain_commands": 1,
+      "firmware_update_active": 1,
+      "hal_deadline_ack": 1,
+      "hal_deadline_arm": 1,
+      "hal_deadline_pending": 1,
+      "hal_queue_receive": 1,
+      "hal_time_us": 1,
+      "health_supervisor_is_stopping": 1,
+      "interpreter_context": 1,
+      "interpreter_count": 1,
+      "interpreter_resume": 1,
+      "interpreter_run_fragment": 1,
+      "may_run": 1,
+      "r2_run": 1,
+      "row_manager_runtime_detach_status": 1,
+      "run_service": 1,
+      "runtime_services_admission": 1,
+      "scheduler_deadline_refresh": 1,
+      "scheduler_executor_checkpoint": 1,
+      "svc_time_now": 1,
+      "wake_waits": 1
+    },
+    "extra_iram_bytes": 6144,
+    "total_r2_iram_bytes": 7424,
+    "static_delta_bytes": -28408,
+    "dram_alias_delta": 6144
+  },
+  "elf_sha256": "558984819c57d35add79d0f8bca236d1969865144c278c79f63b3200abf46a54"
+}

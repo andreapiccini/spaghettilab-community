@@ -163,10 +163,80 @@ static void test_failed_refresh_does_not_create_a_retry_burst(void)
     for(unsigned n=0;n<1000;n++)step(100);
     TEST_ASSERT_EQUAL(ERR_OK,power_last_reading_after(changed,&after));
 }
+#if (defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY) || defined(SBB_TEST_POWER_RETRY_EXPECT)
+static void fail_one_pair_after_good_sample(PowerReading *before)
+{
+    start();TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(before));
+    step(100000);sim_advance_us(4000);
+    HalCompletion item;while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    sim_advance_us(100);while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    PowerReading retained;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&retained));
+    TEST_ASSERT_EQUAL_UINT64(before->timestamp_us,retained.timestamp_us);
+}
+static void test_one_failed_pair_recovers_before_unchanged_freshness_limit(void)
+{
+    PowerReading before,reading;fail_one_pair_after_good_sample(&before);
+    for(unsigned i=0;i<600;++i)step(100);
+    TEST_ASSERT_TRUE(hal_time_us()-before.timestamp_us>POWER_READING_MAX_AGE_US);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));
+    TEST_ASSERT_TRUE(reading.timestamp_us>before.timestamp_us);
+    uint64_t recovered=reading.timestamp_us;
+    while(hal_time_us()-recovered<90000u)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));TEST_ASSERT_EQUAL_UINT64(recovered,reading.timestamp_us);
+    for(unsigned i=0;i<200;++i)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));
+    TEST_ASSERT_UINT64_WITHIN(200,100000,reading.timestamp_us-recovered);
+}
+static void test_fast_retry_does_not_run_before_twenty_ms(void)
+{
+    PowerReading before,reading;fail_one_pair_after_good_sample(&before);
+    for(unsigned i=0;i<190;++i)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,reading.timestamp_us);
+    for(unsigned i=0;i<30;++i)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));TEST_ASSERT_TRUE(reading.timestamp_us>before.timestamp_us);
+}
+static void test_two_failed_reads_still_fail_closed_before_expiry(void)
+{
+    start();PowerReading before,reading;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+    TEST_ASSERT_EQUAL(ERR_OK,sim_remove_i2c_device(BUS_I2C_INTERNAL,0x40));
+    for(unsigned i=0;i<1300;++i)step(100);
+    TEST_ASSERT_TRUE(hal_time_us()-before.timestamp_us<POWER_READING_MAX_AGE_US);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&reading));
+}
+static void test_fifty_ms_delayed_failure_still_rejects_stale_data(void)
+{
+    start();PowerReading before,reading;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+    step(100000);sim_advance_us(50000);
+    HalCompletion item;while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    sim_advance_us(100);while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    TEST_ASSERT_TRUE(hal_time_us()-before.timestamp_us>POWER_READING_MAX_AGE_US);
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&reading));
+}
+static void test_separate_error_episode_gets_one_new_bounded_retry(void)
+{
+    PowerReading before,reading;fail_one_pair_after_good_sample(&before);
+    for(unsigned i=0;i<600;++i)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));uint64_t recovered=reading.timestamp_us;
+    uint64_t due=recovered+100000u;TEST_ASSERT_TRUE(due>hal_time_us());step((unsigned)(due-hal_time_us()));
+    sim_advance_us(4000);HalCompletion item;
+    while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    sim_advance_us(100);while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+    for(unsigned i=0;i<600;++i)step(100);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&reading));TEST_ASSERT_TRUE(reading.timestamp_us>recovered);
+}
+
+#endif
 int main(void) {
     UNITY_BEGIN(); RUN_TEST(test_failed_refresh_does_not_create_a_retry_burst); RUN_TEST(test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage); RUN_TEST(test_ten_hz_retains_snapshot_without_catchup_burst); RUN_TEST(test_snapshot_age_boundary_is_independent_of_pair_deadline); RUN_TEST(test_configuration_and_signed_reading);
     RUN_TEST(test_factory_calibration); RUN_TEST(test_invalid_calibration_defaults);
     RUN_TEST(test_missing_sensor_and_stale_sample); RUN_TEST(test_failed_pairs_and_recovery);
     RUN_TEST(test_delayed_pair_is_not_fresh_data); RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);
+#if (defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY) || defined(SBB_TEST_POWER_RETRY_EXPECT)
+    RUN_TEST(test_one_failed_pair_recovers_before_unchanged_freshness_limit);
+    RUN_TEST(test_fast_retry_does_not_run_before_twenty_ms);
+    RUN_TEST(test_two_failed_reads_still_fail_closed_before_expiry);
+    RUN_TEST(test_fifty_ms_delayed_failure_still_rejects_stale_data);
+    RUN_TEST(test_separate_error_episode_gets_one_new_bounded_retry);
+#endif
     return UNITY_END();
 }

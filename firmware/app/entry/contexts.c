@@ -248,7 +248,11 @@ static uint8_t runtime_services_idle(void)
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire)||
        interpreter_count(&count)!=ERR_OK||count)return 0;
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    if(!runtime_services_telemetry_idle())return 0;
+#else
     if(!runtime_services_worker_idle())return 0;
+#endif
 #endif
     return program_manager_runtime_idle()&&device_registry_runtime_idle()&&
         row_manager_runtime_idle()&&meter_runtime_idle()&&io_access_runtime_idle()&&
@@ -313,6 +317,9 @@ static void deadline_checkpoint(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(13);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(13);
+#endif
     if(atomic_load_explicit(&shutdown_requested,memory_order_acquire))return;
 #if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
     ErrorCode err=scheduler_deadline_checkpoint_budget(credits);
@@ -324,9 +331,32 @@ static void deadline_checkpoint(void)
     if(err!=ERR_OK){diagnostics_log(LOG_ERROR,LOG_SOURCE_SCHEDULER,err,0,0);(void)shutdown_begin();(void)scheduler_stop_all();}
 }
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+/* Frozen aggregate report, emitted only AFTER explicit OFF, outside timing. */
+static void causal_report(void)
+{
+ const volatile HalCausalTiming *t=&sbb_causal_timing;
+ #define CLOG(code,a,b) diagnostics_log(LOG_WARNING,7,(code),(int32_t)(a),(int32_t)(b))
+ CLOG(0xCE00,t->count,t->invalid);CLOG(0xCE01,t->matched,t->no_irq);
+ CLOG(0xCE02,t->receive_span,t->without_receive_span);CLOG(0xCE03,t->total_us,t->max_us);
+ CLOG(0xCE04,t->min_us,t->canceled);CLOG(0xCE05,t->stage_us[0],t->stage_us[1]);
+ CLOG(0xCE06,t->stage_us[2],t->stage_us[3]);CLOG(0xCE07,t->stage_max_us[0],t->stage_max_us[1]);
+ CLOG(0xCE08,t->stage_max_us[2],t->stage_max_us[3]);CLOG(0xCE09,t->receive_us[0],t->receive_us[1]);
+ CLOG(0xCE0A,t->phase_mismatch,t->irq_rejected);
+ for(unsigned i=0;i<7;++i)CLOG(0xCE10+i,t->phase_us[2*i],t->phase_us[2*i+1]);
+ CLOG(0xCE1E,t->mode,0);CLOG(0xCE20,t->ready_parts_count,t->poll_parts_count);
+ CLOG(0xCE21,t->ready_parts_us[0],t->ready_parts_us[1]);CLOG(0xCE22,t->ready_parts_us[2],t->ready_parts_us[3]);
+ CLOG(0xCE23,t->poll_parts_us[0],t->poll_parts_us[1]);CLOG(0xCE1F,t->version,t->applied_request);
+ #undef CLOG
+}
+#endif
 static void round_runtime(void)
 {
     HalCompletion item;
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(hal_causal_poll()){causal_report();}
+    hal_causal_phase(12);
+#endif
 #if defined(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET) && SBB_EXPERIMENT_DEADLINE_BURST_BUDGET
     uint8_t deadline_credits=SCHEDULER_DEADLINE_PASS_CREDITS;
 #endif
@@ -341,6 +371,11 @@ static void round_runtime(void)
     if(scheduler_deadline_refresh()!=ERR_OK){(void)shutdown_begin();(void)scheduler_stop_all();}
 #endif
     uint32_t runtime_wait=scheduler_wait_us();
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+    /* Notification wait, NOT tick sleep: IRQ or completion immediately resumes
+     * this sole VM owner. A ready compute loop must not starve the low worker. */
+    if(!runtime_wait&&runtime_services_registry_handoff())runtime_wait=1000u;
+#endif
     if(runtime_wait!=1000u||atomic_load_explicit(&shutdown_requested,memory_order_acquire))runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE
     runtime_wait=runtime_idle_wait_begin(runtime_wait,runtime_idle_cached);
@@ -355,6 +390,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(0);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(0);
 #endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     ErrorCode runtime_received=hal_runtime_receive(queue_runtime,&item,runtime_wait);
@@ -378,6 +416,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(1);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(1);
+#endif
     if (runtime_received == ERR_OK) {
         route_completion(&item);
     }
@@ -400,12 +441,26 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(2);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(2);
+#endif
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    (void)runtime_services_registry_request();
+#else
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    /* Explicit diagnostic build only; never used by the functional worker. */
+    if(!hal_causal_registry_excluded())
+#endif
     (void)device_registry_round();
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(3,&runtime_at);
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(3);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(3);
 #endif
     if(!stopping)(void)debug_control_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -414,6 +469,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(4);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(4);
+#endif
     if(!stopping)(void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(5,&runtime_at);
@@ -421,7 +479,18 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(2);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(2);
+#endif
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+    (void)runtime_services_registry_request();
+#else
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    /* Explicit diagnostic build only; never used by the functional worker. */
+    if(!hal_causal_registry_excluded())
+#endif
     (void)device_registry_round();
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(6,&runtime_at);
 #endif
@@ -430,6 +499,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(6);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(6);
 #endif
     (void)io_access_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -441,6 +513,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(7);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(7);
+#endif
     (void)meter_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(8,&runtime_at);
@@ -450,6 +525,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(8);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(8);
 #endif
     (void)generator_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -461,6 +539,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(9);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(9);
+#endif
     (void)row_manager_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(10,&runtime_at);
@@ -471,6 +552,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(10);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(10);
+#endif
     if(!stopping)(void)program_manager_runtime_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(11,&runtime_at);
@@ -480,6 +564,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(11);
+#endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    hal_causal_phase(11);
 #endif
     /* No pending deadline existed when armed. Concurrent producers publish
      * then enqueue a wake; a full queue is already nonempty. No event is
@@ -783,7 +870,12 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     /* Allocate the existing16KiB stack before the new4KiB worker. Runtime's
      * R2 admission remains closed until the real worker has made progress. */
     if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
-        err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER, 1,
+        err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER,
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+                                 2,
+#else
+                                 1,
+#endif
                                  STACK_RUNTIME_BYTES);
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
         if(err!=ERR_OK)diagnostics_log(LOG_ERROR,LOG_SOURCE_SYSTEM,err,CONTEXT_RUNTIME,STACK_RUNTIME_BYTES);
@@ -791,7 +883,13 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
     }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY) {
-        err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,2,4096u);
+        err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,
+#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+            1,
+#else
+            2,
+#endif
+            4096u);
         if(err!=ERR_OK)diagnostics_log(LOG_ERROR,LOG_SOURCE_SYSTEM,err,CONTEXT_SERVICE,4096);
     }
 #endif

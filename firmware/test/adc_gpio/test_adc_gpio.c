@@ -109,12 +109,44 @@ uint64_t hal_time_us(void){return now;}
 ErrorCode hal_safety_output_state(uint8_t *value){*value=inhibited;return ERR_OK;}
 ErrorCode platform_safety_vport_write(uint8_t pin,uint8_t level){levels[pin]=level;return ERR_OK;}
 ErrorCode hal_queue_send(HalQueue *q,const void *item){(void)q;notice=*(const HalCompletion *)item;notices++;return ERR_OK;}
-/* Unused digital branch still links in the actual sampler worker. */
-ErrorCode sampler_digital_start(uint16_t rows,uint32_t rate){(void)rows;(void)rate;return HAL_NOT_SUPPORTED;}
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+/* This executable models SDK/HAL boundaries itself; do not pull the SIM HAL
+ * merely to reserve persistent storage for the actual ESP sampler source. */
+static uint16_t test_fifo_storage[8192];
+ErrorCode hal_big_static_alloc(uint32_t size,void **slot)
+{if(size!=sizeof test_fifo_storage||!slot)return HAL_INVALID_PARAM;*slot=test_fifo_storage;return ERR_OK;}
+static uint8_t test_digital_source;static unsigned digital_remaining,digital_value;
+static void (*after_critical)(void);
+void sdk_sampler_after_critical(void)
+{if(after_critical){void (*hook)(void)=after_critical;after_critical=NULL;hook();}}
+#endif
+ErrorCode sampler_digital_start(uint16_t rows,uint32_t rate)
+{
+ (void)rows;(void)rate;
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+ if(test_digital_source)return ERR_OK;
+#endif
+ return HAL_NOT_SUPPORTED;
+}
 ErrorCode sampler_digital_stop(void){return ERR_OK;}
-ErrorCode sampler_digital_read(uint16_t *out,uint16_t max,uint16_t *count){(void)out;(void)max;*count=0;return HAL_BUSY;}
+ErrorCode sampler_digital_read(uint16_t *out,uint16_t max,uint16_t *count)
+{
+ (void)out;(void)max;*count=0;
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+ if(test_digital_source&&digital_remaining) {
+  unsigned n=digital_remaining<max?digital_remaining:max;
+  for(unsigned i=0;i<n;++i)out[i]=(uint16_t)digital_value++;
+  digital_remaining-=n;*count=(uint16_t)n;return ERR_OK;
+ }
+#endif
+ return HAL_BUSY;
+}
 void setUp(void)
 {
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+    after_critical=NULL;test_digital_source=0;digital_remaining=digital_value=0;
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_storage_init());
+#endif
     inhibited=0;read_error=ESP_OK;new_unit_fail=gpio_fail=channel_fail=0;
     dma_config_fail=dma_start_fail=dma_stop_fail=dma_delete_fail=0;
     read_hook=config_hook=gpio_hook=level_hook=NULL;notices=0;worker_active=0;
@@ -258,6 +290,35 @@ static void test_later_mode_request_during_digital_read_is_applied_without_stale
     TEST_ASSERT_EQUAL(HAL_BUSY,hal_pin_read(4,&level));TEST_ASSERT_EQUAL(77,level);TEST_ASSERT_TRUE(pins[board_rows[4].mcu_pin].pu);
     TEST_ASSERT_EQUAL(ERR_OK,hal_pin_read(4,&level));TEST_ASSERT_EQUAL(1,level);
 }
+#if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+static void stop_during_reserved_read(void)
+{
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_stop());run_worker("sampler",1);
+ TEST_ASSERT_EQUAL(0,notices);TEST_ASSERT_EQUAL(HAL_BUSY,hal_sampler_quiescent());
+}
+static void test_psram_fifo_wrap_and_stop_during_reserved_read(void)
+{
+ test_digital_source=1;digital_remaining=10000;
+ HalSamplerConfig cfg={.rows=1,.rate_hz=10000};
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_start(&cfg,(Completion){(HalQueue*)1,123}));
+ run_worker("sampler",1);unsigned total=0;uint16_t samples[512],count=0;
+ while(total<10000) {
+  TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_read(samples,512,&count));TEST_ASSERT_GREATER_THAN(0,count);
+  for(unsigned i=0;i<count;++i)TEST_ASSERT_EQUAL(total+i,samples[i]);
+  total+=count;run_worker("sampler",1);
+ }
+ TEST_ASSERT_EQUAL(HAL_BUSY,hal_sampler_read(samples,512,&count));
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_stop());run_worker("sampler",3);TEST_ASSERT_EQUAL(1,notices);
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_quiescent());
+ notices=0;digital_remaining=1024;digital_value=0;
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_start(&cfg,(Completion){(HalQueue*)1,124}));run_worker("sampler",1);
+ after_critical=stop_during_reserved_read;
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_read(samples,512,&count));TEST_ASSERT_EQUAL(512,count);
+ for(unsigned i=0;i<count;++i)TEST_ASSERT_EQUAL(i,samples[i]);
+ run_worker("sampler",3);TEST_ASSERT_EQUAL(1,notices);TEST_ASSERT_EQUAL(ERR_OK,notice.status);
+ TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_quiescent());
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();RUN_TEST(test_unit_failure_restores_input_and_releases_all_claims);
@@ -269,5 +330,8 @@ int main(void)
     RUN_TEST(test_real_pwm_keeps_adc_excluded_until_stop_and_timer_pause_confirm);RUN_TEST(test_partial_pwm_start_retains_claim_until_explicit_cleanup);RUN_TEST(test_real_edge_capture_retains_pin_until_sdk_channel_is_deleted);
     RUN_TEST(test_digital_read_and_adc_claim_have_no_check_then_use_gap);RUN_TEST(test_safety_request_during_gpio_restore_replaces_old_pullup);RUN_TEST(test_unknown_peripheral_output_is_never_reconfigured_for_adc);RUN_TEST(test_real_pwm_start_cannot_steal_an_active_adc_pin);RUN_TEST(test_safety_cancellation_during_dma_configuration_unwinds_all_hardware);RUN_TEST(test_actual_finite_stream_reports_gpio_restore_failure);
     RUN_TEST(test_later_mode_request_during_digital_read_is_applied_without_stale_result);
+    #if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
+    RUN_TEST(test_psram_fifo_wrap_and_stop_during_reserved_read);
+#endif
     return UNITY_END();
 }

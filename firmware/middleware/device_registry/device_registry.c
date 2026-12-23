@@ -9,9 +9,22 @@
 #include "error_codes.h"
 _Static_assert(sizeof(Command)==12,"driver command layout must be 12 bytes");
 RegistryState registry;
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+static void *registry_tables_storage;
+static void release_registry_tables(void)
+{
+    (void)hal_big_static_release(&registry_tables_storage);
+    registry.entries=NULL;registry.requests=NULL;registry.raw=NULL;
+}
+#endif
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+static void *registry_token_storage_slot;
+#endif
 #if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
 atomic_uint registry_work_needed;
 _Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"Aligned registry work hint");
+uint8_t device_registry_maintenance_needed(void)
+{return !registry.lock || atomic_load_explicit(&registry_work_needed,memory_order_acquire)!=0;}
 void registry_mark_work_locked(void)
 {atomic_store_explicit(&registry_work_needed,1,memory_order_release);}
 #endif
@@ -26,8 +39,32 @@ ErrorCode device_registry_init(void)
 #if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
     atomic_store_explicit(&registry_work_needed,0,memory_order_relaxed);
 #endif
-    memset(&registry,0,sizeof registry);registry.epoch=1;registry_remote_init();ErrorCode err=hal_lock_create(&registry.lock);
+    memset(&registry,0,sizeof registry);ErrorCode err=ERR_OK;
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+    err=hal_big_static_alloc(sizeof(RegistryTables),&registry_tables_storage);
+    if(err!=ERR_OK)return err; /* lock stays NULL: ordinary pre-init guards hold. */
+    RegistryTables *tables=registry_tables_storage;memset(tables,0,sizeof *tables);
+    registry.entries=tables->entries;registry.requests=tables->requests;registry.raw=tables->raw;
+#endif
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    err=hal_big_static_alloc(REGISTRY_TOKEN_BYTES,&registry_token_storage_slot);
+    registry.token_storage=registry_token_storage_slot;
+    if(err!=ERR_OK) {
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+        release_registry_tables();
+#endif
+        return err;
+    }
+    memset(REGISTRY_TOKENS,0,REGISTRY_TOKEN_BYTES);
+#endif
+    registry.epoch=1;registry_remote_init();err=hal_lock_create(&registry.lock);
     if(err==ERR_OK)err=registry_health_init();
+#if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
+    if(err!=ERR_OK){(void)hal_big_static_release(&registry_token_storage_slot);registry.token_storage=NULL;registry.lock=NULL;}
+#endif
+#if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
+    if(err!=ERR_OK)release_registry_tables();
+#endif
     return err;
 }
 static ErrorCode valid(const DeviceDescription *d)
@@ -53,7 +90,7 @@ ErrorCode device_registry_build(const DeviceDescription *devices,uint8_t count,u
                devices[j].first_topic_network<(uint32_t)devices[i].first_topic_network+devices[i].topic_count)return SYS_INVALID_VALUE;
         }
     }
-    hal_lock(registry.lock);if(++registry.epoch==0)++registry.epoch;registry_health_detach_locked();memset(registry.entries,0,sizeof registry.entries);registry.count=count;
+    hal_lock(registry.lock);if(++registry.epoch==0)++registry.epoch;registry_health_detach_locked();memset(registry.entries,0,DEVICE_REGISTRY_MAX*sizeof registry.entries[0]);registry.count=count;
     if(count)registry_mark_work_locked();
     memset(registry.remote_known,0,sizeof registry.remote_known);memset(registry.remote_reachable,0,sizeof registry.remote_reachable);memset(registry.remote_dirty,0,sizeof registry.remote_dirty);memset(registry.remote_lost,0,sizeof registry.remote_lost);
     for(unsigned i=0;i<count;++i) {

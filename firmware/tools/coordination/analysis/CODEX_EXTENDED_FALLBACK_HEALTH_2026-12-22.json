@@ -1,0 +1,108 @@
+{
+  "completed": true,
+  "scope": "Read-only10s USB health after failed8KiB trial and automatic SDK rollback; no firmware upload/reset/VM mutation",
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 36.0,
+    "slowest_turn_us": 0
+  },
+  "boot": 365,
+  "crash_counter": 1,
+  "levels": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "archive": {
+    "generation": 23,
+    "boot_count": 364,
+    "reset_reason": 2,
+    "cause": 3331,
+    "detail": 4,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 5,
+    "data_sha256": "4184c92f4ac4059edc2a2a06dc7d4c36dda2c93002273b8d66b86d1d33aacfba"
+  },
+  "archive_records_metadata": [
+    {
+      "timestamp_ms": 73,
+      "code": 61441,
+      "source": 0,
+      "meta": 178,
+      "a": 3,
+      "b": 364
+    },
+    {
+      "timestamp_ms": 345,
+      "code": 61442,
+      "source": 22,
+      "meta": 178,
+      "a": 0,
+      "b": 1
+    },
+    {
+      "timestamp_ms": 354,
+      "code": 3331,
+      "source": 0,
+      "meta": 176,
+      "a": 1,
+      "b": 16384
+    },
+    {
+      "timestamp_ms": 359,
+      "code": 61448,
+      "source": 4,
+      "meta": 176,
+      "a": 3332,
+      "b": 0
+    },
+    {
+      "timestamp_ms": 384,
+      "code": 3331,
+      "source": 16,
+      "meta": 176,
+      "a": 4,
+      "b": 0
+    }
+  ],
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 36.0,
+    "slowest_turn_us": 0
+  },
+  "stable_seconds": 10
+}

@@ -16,6 +16,9 @@ static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *resu
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     if(pt_of(ctx)==0)hal_deadline_trace_wait(wake);
 #endif
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(pt_of(ctx)==0)hal_causal_wait(wake);
+#endif
     ctx->result_count = 0;
     *result = TURN_WAITING;
 }
@@ -24,7 +27,11 @@ static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *resu
 ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
-    return push(ctx, (uint32_t)hal_time_us());
+    uint64_t now=hal_time_us();
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    if(pt_of(ctx)==0)hal_causal_value(now);
+#endif
+    return push(ctx, (uint32_t)now);
 }
 
 /* Backlog: VM-05. wait_us(i µs); negative -> VM_INVALID_ARGUMENT. */

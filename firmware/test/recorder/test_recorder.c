@@ -240,9 +240,34 @@ static void test_idle_rejects_recorder_mailbox_before_runtime_starts_job(void)
     TEST_ASSERT_TRUE(answered);TEST_ASSERT_EQUAL(ERR_OK,rx.body.result.error);
     TEST_ASSERT_TRUE(meter_runtime_idle());
 }
+static void test_all_sixteen_high_network_ids_survive_private_index_storage(void)
+{
+    uint16_t networks[16];
+    for(unsigned i=0;i<16;++i) {
+        uint8_t local;networks[i]=(uint16_t)(0xfe00u+(i*7u)%16u);
+        TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(networks[i],TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(0),0,0,&local));
+    }
+    memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_recorder_tag;tx.body.recorder.start=1;
+    tx.body.recorder.networks_count=16;
+    for(unsigned i=0;i<16;++i)tx.body.recorder.networks[i]=networks[i];
+    send();TEST_ASSERT_EQUAL(ERR_OK,rx.body.result.error);
+    const unsigned records=CAPACITY+7u;
+    for(unsigned n=0;n<records;++n) {
+        uint16_t network=networks[n%16u];uint32_t value=(n<<16)|network;uint8_t bytes[4];
+        for(unsigned j=0;j<4;++j)bytes[j]=(uint8_t)(value>>(j*8));
+        TEST_ASSERT_EQUAL(ERR_OK,internal_bus_publish(network,OWNER_PROTOTHREAD(0),bytes,4));
+    }
+    stop();read_all(0);TEST_ASSERT_EQUAL(CAPACITY*12u,data_size);TEST_ASSERT_EQUAL(7,first_index);
+    for(unsigned n=0;n<CAPACITY;++n) {
+        unsigned ordinal=first_index+n;const uint8_t *record=data+n*12u;uint16_t network=networks[ordinal%16u];
+        TEST_ASSERT_EQUAL(network,get(record+4,2));TEST_ASSERT_EQUAL(0,get(record+6,2));
+        TEST_ASSERT_EQUAL((ordinal<<16)|network,get(record+8,4));
+    }
+
+}
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_idle_rejects_recorder_mailbox_before_runtime_starts_job);RUN_TEST(test_download_cursor_initial_and_half_range_boundaries);RUN_TEST(test_download_cursor_wrap_and_zero_sentinel);RUN_TEST(test_partial_usb_download_keeps_every_record);RUN_TEST(test_user_topic_reuse_stops_trace_but_system_only_trace_survives);RUN_TEST(test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values);RUN_TEST(test_ring_wrap_and_absolute_cursor_clamping);
+    UNITY_BEGIN();RUN_TEST(test_all_sixteen_high_network_ids_survive_private_index_storage);RUN_TEST(test_idle_rejects_recorder_mailbox_before_runtime_starts_job);RUN_TEST(test_download_cursor_initial_and_half_range_boundaries);RUN_TEST(test_download_cursor_wrap_and_zero_sentinel);RUN_TEST(test_partial_usb_download_keeps_every_record);RUN_TEST(test_user_topic_reuse_stops_trace_but_system_only_trace_survives);RUN_TEST(test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values);RUN_TEST(test_ring_wrap_and_absolute_cursor_clamping);
     RUN_TEST(test_active_trace_and_transfer_lease_are_not_overwritten);RUN_TEST(test_recording_survives_link_loss_but_stale_download_is_cancelled);
     RUN_TEST(test_invalid_configuration_preserves_the_previous_frozen_trace);RUN_TEST(test_timestamp_wrap_uses_real_event_time_and_duration_uses_full_clock);
     RUN_TEST(test_new_publication_after_half_range_gap_is_still_recorded);

@@ -31,6 +31,7 @@
 #include "scheduler.h"
 #include "health_supervisor.h"
 #include "hal_system.h"
+#include "runtime_services.h"
 static sbb_Frame tx,rx;
 static uint8_t input[8192];static unsigned input_len;
 static uint32_t request_id,last_result_id;static ErrorCode last_result;
@@ -116,7 +117,11 @@ static uint32_t start(void)
 static void drive(unsigned us)
 {
     for(unsigned elapsed=0;elapsed<us;elapsed+=1000) {
-        sim_advance_us(1000);for(unsigned n=0;n<4;++n) {sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);}pump();
+        sim_advance_us(1000);for(unsigned n=0;n<4;++n) {sim_step(CONTEXT_SAFETY);sim_step(CONTEXT_RUNTIME);
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+        for(unsigned job=0;job<4&&!runtime_services_registry_idle();++job)sim_step(CONTEXT_SERVICE);
+#endif
+        }pump();
         if((elapsed+1000)%1000000==0) {
             memset(&tx,0,sizeof tx);tx.which_body=sbb_Frame_ping_tag;send();
         }
@@ -787,9 +792,29 @@ static void test_manual_rows_standby_release_before_restart(void)
     row_manager_row_state(2,&row);TEST_ASSERT_EQUAL(ROW_MODE_FREE,row.mode);
     id=start();drive(100000);TEST_ASSERT_EQUAL(id,last_result_id);TEST_ASSERT_EQUAL(ERR_OK,last_result);board_mode(BOARD_MODE_NORMAL);
 }
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+/* Private lifecycle entry of this module; deliberately withhold the worker. */
+extern ErrorCode program_runtime_detach(void);
+static void test_detach_waits_for_complete_worker_round_before_unload(void)
+{
+ load(counter_sbp,sizeof counter_sbp,0);(void)start();drive(5200000);
+ TEST_ASSERT_EQUAL(ERR_OK,scheduler_stop_all());drive(100000);TEST_ASSERT_EQUAL(ERR_OK,row_manager_detach_status());
+ uint8_t before=0,after=0;TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&before));TEST_ASSERT_GREATER_THAN(0,before);uint32_t epoch=interpreter_program_epoch();
+ TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_request());TEST_ASSERT_EQUAL(HAL_BUSY,program_runtime_detach());
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&after));TEST_ASSERT_EQUAL(before,after);TEST_ASSERT_EQUAL(epoch,interpreter_program_epoch());
+ for(unsigned job=0;job<4&&!runtime_services_registry_idle();++job)sim_step(CONTEXT_SERVICE);
+ TEST_ASSERT_TRUE(runtime_services_registry_idle());TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_registry_request());
+ TEST_ASSERT_EQUAL(ERR_OK,program_runtime_detach());TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&after));TEST_ASSERT_EQUAL(0,after);
+ TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_request());
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_manual_rows_standby_release_before_restart);RUN_TEST(test_firmware_stop_survives_flow_session_reset_and_saved_program_reboots);RUN_TEST(test_firmware_stop_preserves_package_and_never_resumes_automatically);RUN_TEST(test_firmware_stop_rejects_unconfirmed_isolation);RUN_TEST(test_package_using_missing_device_is_rejected_without_stopping_old_program);RUN_TEST(test_topology_cannot_remove_a_device_referenced_by_the_attached_program);RUN_TEST(test_configuration_does_not_restart_a_stopped_package);RUN_TEST(test_health_shutdown_between_install_and_commit_prevents_resume);RUN_TEST(test_configuration_waits_for_durable_decision_then_resumes_same_package);RUN_TEST(test_configuration_install_failure_restores_old_runtime_without_erasing_package);RUN_TEST(test_configuration_rollback_after_storage_rejection_preserves_global_pause);RUN_TEST(test_bad_isolation_rejects_configuration_and_never_calls_install);RUN_TEST(test_configuration_reservation_can_be_released_before_stopping);RUN_TEST(test_driver_class_mismatch_does_not_create_instances);RUN_TEST(test_status_reads_system_cpu_sample_without_resampling_hal);RUN_TEST(test_safe_exit_final_commit_failure_preserves_next_boot_safe_fence);RUN_TEST(test_safe_exit_failed_isolation_keeps_saved_slot_and_crash_count);RUN_TEST(test_safe_exit_storage_failure_keeps_latch_and_allows_stopped_retry);RUN_TEST(test_three_crashes_exit_safe_to_standby_without_executing_saved_program);RUN_TEST(test_next_safe_boot_keeps_program_dormant_until_explicit_flow_action);RUN_TEST(test_driver_report_error_reinit_and_good_publication_recovery);RUN_TEST(test_led_on_command_executes_bytecode_and_sets_only_declared_output);RUN_TEST(test_command_descriptor_and_bytecode_reply_through_loader);RUN_TEST(test_device_topic_range_is_contiguous_despite_interleaved_package);RUN_TEST(test_driver_capacity_is_checked_before_creating_any_instance);RUN_TEST(test_two_local_devices_start_separate_driver_instances);RUN_TEST(test_explicit_demo_is_not_overridden_by_saved_program);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+RUN_TEST(test_detach_waits_for_complete_worker_round_before_unload);
+#endif
+RUN_TEST(test_manual_rows_standby_release_before_restart);RUN_TEST(test_firmware_stop_survives_flow_session_reset_and_saved_program_reboots);RUN_TEST(test_firmware_stop_preserves_package_and_never_resumes_automatically);RUN_TEST(test_firmware_stop_rejects_unconfirmed_isolation);RUN_TEST(test_package_using_missing_device_is_rejected_without_stopping_old_program);RUN_TEST(test_topology_cannot_remove_a_device_referenced_by_the_attached_program);RUN_TEST(test_configuration_does_not_restart_a_stopped_package);RUN_TEST(test_health_shutdown_between_install_and_commit_prevents_resume);RUN_TEST(test_configuration_waits_for_durable_decision_then_resumes_same_package);RUN_TEST(test_configuration_install_failure_restores_old_runtime_without_erasing_package);RUN_TEST(test_configuration_rollback_after_storage_rejection_preserves_global_pause);RUN_TEST(test_bad_isolation_rejects_configuration_and_never_calls_install);RUN_TEST(test_configuration_reservation_can_be_released_before_stopping);RUN_TEST(test_driver_class_mismatch_does_not_create_instances);RUN_TEST(test_status_reads_system_cpu_sample_without_resampling_hal);RUN_TEST(test_safe_exit_final_commit_failure_preserves_next_boot_safe_fence);RUN_TEST(test_safe_exit_failed_isolation_keeps_saved_slot_and_crash_count);RUN_TEST(test_safe_exit_storage_failure_keeps_latch_and_allows_stopped_retry);RUN_TEST(test_three_crashes_exit_safe_to_standby_without_executing_saved_program);RUN_TEST(test_next_safe_boot_keeps_program_dormant_until_explicit_flow_action);RUN_TEST(test_driver_report_error_reinit_and_good_publication_recovery);RUN_TEST(test_led_on_command_executes_bytecode_and_sets_only_declared_output);RUN_TEST(test_command_descriptor_and_bytecode_reply_through_loader);RUN_TEST(test_device_topic_range_is_contiguous_despite_interleaved_package);RUN_TEST(test_driver_capacity_is_checked_before_creating_any_instance);RUN_TEST(test_two_local_devices_start_separate_driver_instances);RUN_TEST(test_explicit_demo_is_not_overridden_by_saved_program);
     RUN_TEST(test_multichunk_verification_and_alternating_slots);
     RUN_TEST(test_unverified_program_cannot_start);RUN_TEST(test_storage_write_and_commit_failures_keep_old_slot);
     RUN_TEST(test_safety_fault_rolls_back_trial);RUN_TEST(test_failed_trial_preserves_stopped_previous_program);

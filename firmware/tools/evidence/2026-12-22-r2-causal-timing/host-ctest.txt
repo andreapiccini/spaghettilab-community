@@ -1,0 +1,45 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-runtime-r2-2026-12-21/sanitized
+      Start  44: causal_timing
+ 1/20 Test  #44: causal_timing ....................   Passed    0.46 sec
+      Start  49: deadline_clock_hal
+ 2/20 Test  #49: deadline_clock_hal ...............   Passed    0.37 sec
+      Start  51: debug_control
+ 3/20 Test  #51: debug_control ....................   Passed    0.41 sec
+      Start  52: debug_cost
+ 4/20 Test  #52: debug_cost .......................   Passed    0.46 sec
+      Start  53: device_commands
+ 5/20 Test  #53: device_commands ..................   Passed    0.38 sec
+      Start  54: device_registry
+ 6/20 Test  #54: device_registry ..................   Passed    0.38 sec
+      Start  57: entry_health
+ 7/20 Test  #57: entry_health .....................   Passed    0.49 sec
+      Start  72: flow_channel
+ 8/20 Test  #72: flow_channel .....................   Passed    0.38 sec
+      Start  76: health_supervisor
+ 9/20 Test  #76: health_supervisor ................   Passed    0.49 sec
+      Start  77: internal_bus
+10/20 Test  #77: internal_bus .....................   Passed    0.37 sec
+      Start  80: interpreter
+11/20 Test  #80: interpreter ......................   Passed    0.39 sec
+      Start  81: io_access
+12/20 Test  #81: io_access ........................   Passed    0.37 sec
+      Start  92: platform_services_hal
+13/20 Test  #92: platform_services_hal ............   Passed    0.40 sec
+      Start  98: program_manager
+14/20 Test  #98: program_manager ..................   Passed    2.62 sec
+      Start 131: remote_commands
+15/20 Test #131: remote_commands ..................   Passed    0.43 sec
+      Start 134: row_manager
+16/20 Test #134: row_manager ......................   Passed    0.42 sec
+      Start 135: runtime_services
+17/20 Test #135: runtime_services .................   Passed    0.36 sec
+      Start 136: safety_supervisor
+18/20 Test #136: safety_supervisor ................   Passed    0.38 sec
+      Start 138: scheduler
+19/20 Test #138: scheduler ........................   Passed    0.36 sec
+      Start 153: watchpoints
+20/20 Test #153: watchpoints ......................   Passed    0.63 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =  10.55 sec

@@ -1,0 +1,144 @@
+/* DEC-DEADLINE-TIMER-PRIORITY-R1: one-shot on user core, no user code in ISR. */
+#include "hal_platform_services.h"
+#include "error_codes.h"
+#include "esp_attr.h"
+#define SBB_SYSCALL_TRACE_IRAM IRAM_ATTR
+#include "../deadline_trace.inc"
+#define SBB_CAUSAL_IRAM IRAM_ATTR
+#include "../causal_timing_trace.inc"
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#include <stdatomic.h>
+#include "driver/gptimer.h"
+#include "esp_ipc.h"
+#include "esp_heap_caps.h"
+#include "esp_cpu.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "esp_attr.h"
+static gptimer_handle_t deadline_timer;
+static HalQueue *deadline_queue;
+static atomic_uint pending,active;
+static uint64_t target;
+/* Read-only bench evidence; no API or allocation in the steady-state. */
+volatile uint32_t sbb_deadline_heap_bytes;
+volatile int sbb_deadline_irq_core=-1;
+static esp_err_t initialized;
+static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
+{
+    (void)timer;(void)event;(void)arg;
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    causal_irq(event->alarm_value,(uint32_t)esp_timer_get_time());
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    atomic_store_explicit(&trace_irq_phase,atomic_load_explicit(&trace_phase,memory_order_acquire),memory_order_release);
+#if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
+    uint32_t syscall_before=atomic_load(&syscall_publication.sequence);
+    uint32_t when=(uint32_t)esp_timer_get_time();
+    atomic_store_explicit(&trace_irq,when,memory_order_release);
+    syscall_trace_irq(when,syscall_before);
+#else
+    atomic_store_explicit(&trace_irq,(uint32_t)esp_timer_get_time(),memory_order_release);
+#endif
+#endif
+    atomic_store_explicit(&active,0,memory_order_release);
+    atomic_store_explicit(&pending,1,memory_order_release);
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    return hal_runtime_deadline_signal()!=0; /* Driver yields once; pending persists. */
+#else
+    BaseType_t woken=pdFALSE;
+    const HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
+    (void)xQueueSendFromISR((QueueHandle_t)deadline_queue,&wake,&woken);
+    return woken==pdTRUE; /* SDK performs the yield once. Full queue stays ready. */
+#endif
+}
+static void initialize_core1(void *arg)
+{
+    (void)arg;
+    gptimer_config_t config={.clk_src=GPTIMER_CLK_SRC_DEFAULT,.direction=GPTIMER_COUNT_UP,.resolution_hz=1000000,.intr_priority=1};
+    initialized=gptimer_new_timer(&config,&deadline_timer);
+    if(initialized!=ESP_OK)return;
+    const gptimer_event_callbacks_t callbacks={.on_alarm=alarm_callback};
+    initialized=gptimer_register_event_callbacks(deadline_timer,&callbacks,NULL);
+    if(initialized==ESP_OK)initialized=gptimer_enable(deadline_timer);
+    if(initialized==ESP_OK)initialized=gptimer_start(deadline_timer);
+    if(initialized==ESP_OK)sbb_deadline_irq_core=esp_cpu_get_core_id();
+}
+ErrorCode hal_deadline_init(HalQueue *queue)
+{
+    if(!queue)return HAL_INVALID_PARAM;
+    if(deadline_timer)return deadline_queue==queue&&initialized==ESP_OK?ERR_OK:HAL_BUSY;
+    deadline_queue=queue;
+    size_t before=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    esp_err_t result=esp_ipc_call_blocking(1,initialize_core1,NULL);
+    size_t after=heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    sbb_deadline_heap_bytes=before>after?(uint32_t)(before-after):0;
+    if(result!=ESP_OK||initialized!=ESP_OK||sbb_deadline_irq_core!=1)return HAL_IO;
+    if(sbb_deadline_heap_bytes>4096)return SYS_OUT_OF_MEMORY;
+    return ERR_OK;
+}
+void hal_deadline_cancel(void)
+{
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    trace_short=0;
+#endif
+    /* Runtime-only target: a retired alarm needs no repeated SDK/lock work. */
+    if(!target&&!atomic_load_explicit(&active,memory_order_acquire)&&!atomic_load_explicit(&pending,memory_order_acquire))return;
+    if(deadline_timer&&initialized==ESP_OK)(void)gptimer_set_alarm_action(deadline_timer,NULL);
+    atomic_store_explicit(&active,0,memory_order_release);
+    atomic_store_explicit(&pending,0,memory_order_release);target=0;
+}
+ErrorCode hal_deadline_arm(uint64_t absolute_us)
+{
+    if(!deadline_timer||initialized!=ESP_OK)return HAL_INVALID_PARAM;
+    if(target==absolute_us&&(atomic_load(&active)||atomic_load(&pending)))return ERR_OK;
+    hal_deadline_cancel();target=absolute_us;
+#if defined(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET) && SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET
+    /* A time read AFTER the counter capture subtracts the read latency from
+     * the physical deadline. Use its preceding bound and one 1MHz tick. */
+    uint64_t now=hal_time_us();
+    if((int64_t)(absolute_us-now)<=0){atomic_store(&pending,1);return ERR_OK;}
+    uint64_t count=0;
+    if(gptimer_get_raw_count(deadline_timer,&count)!=ESP_OK)return HAL_IO;
+    if((int64_t)(absolute_us-hal_time_us())<=0){atomic_store(&pending,1);return ERR_OK;}
+#else
+    uint64_t count=0;
+    if(gptimer_get_raw_count(deadline_timer,&count)!=ESP_OK)return HAL_IO;
+    uint64_t now=hal_time_us();
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    deadline_trace_arm(absolute_us,now);
+#endif
+    if((int64_t)(absolute_us-now)<=0){atomic_store(&pending,1);return ERR_OK;}
+    /* Independent counters: an early interrupt is rechecked by Runtime. */
+    gptimer_alarm_config_t alarm={.alarm_count=count+(absolute_us-now)
+#if defined(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET) && SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET
+        +1u /* One tick, not an allowance on the software deadline. */
+#endif
+    };
+#if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+    causal_arm(absolute_us,alarm.alarm_count);
+#endif
+    atomic_store_explicit(&active,1,memory_order_release);
+    if(gptimer_set_alarm_action(deadline_timer,&alarm)!=ESP_OK){hal_deadline_cancel();return HAL_IO;}
+#if defined(SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET) && SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET
+    /* Also cover an alarm passed during SDK programming, independently of
+     * whether hardware had time to observe/raise it. Runtime sees pending. */
+    if((int64_t)(absolute_us-hal_time_us())<=0)atomic_store_explicit(&pending,1,memory_order_release);
+#endif
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    deadline_trace_armed(absolute_us);
+#endif
+    return ERR_OK;
+}
+void hal_deadline_ack(void){atomic_store_explicit(&pending,0,memory_order_release);}
+uint8_t hal_deadline_pending(void){return atomic_load_explicit(&pending,memory_order_acquire)!=0;}
+uint8_t hal_deadline_active(void){return atomic_load_explicit(&active,memory_order_acquire)||hal_deadline_pending();}
+#else
+ErrorCode hal_deadline_init(HalQueue *queue){(void)queue;return HAL_NOT_SUPPORTED;}
+ErrorCode hal_deadline_arm(uint64_t at){(void)at;return HAL_NOT_SUPPORTED;}
+void hal_deadline_cancel(void){}
+void hal_deadline_ack(void){}
+uint8_t hal_deadline_pending(void){return 0;}
+uint8_t hal_deadline_active(void){return 0;}
+#endif
