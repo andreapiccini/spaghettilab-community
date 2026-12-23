@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "scope": "BLE alone, WiFi OFF; control after failed combined case and target-only BLE scan before authenticated GATT test",
+  "boot": 426,
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 1
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 0,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 0,
+      "ble_state": 2
+    }
+  ],
+  "radio_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 2
+  },
+  "scan": {
+    "completed": true,
+    "matches": [
+      {
+        "address": "6D2DDF76-44E2-4E71-A03B-487503690358",
+        "name": "SBB-00001c2904c21524",
+        "rssi": -42,
+        "service": "8f6e0001-52d3-4f4a-9e43-535042424c45"
+      }
+    ]
+  }
+}

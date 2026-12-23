@@ -1,0 +1,38 @@
+; Real-MCU recorder packing/wrap fixture, no GPIO or external hardware.
+.topic pair_a 0xfe00 value int none trace 0
+.topic unused_1 64769 value int none trace 0
+.topic unused_2 64770 value int none trace 0
+.topic unused_3 64771 value int none trace 0
+.topic unused_4 64772 value int none trace 0
+.topic unused_5 64773 value int none trace 0
+.topic unused_6 64774 value int none trace 0
+.topic unused_7 64775 value int none trace 0
+.topic unused_8 64776 value int none trace 0
+.topic unused_9 64777 value int none trace 0
+.topic unused_10 64778 value int none trace 0
+.topic unused_11 64779 value int none trace 0
+.topic unused_12 64780 value int none trace 0
+.topic unused_13 64781 value int none trace 0
+.topic unused_14 64782 value int none trace 0
+.topic pair_b 0xff0f value int none trace 0
+.chapter trace protothread autostart
+    PUSH_I32 10000
+    SYSCALL wait_ms
+loop:
+    PUSH_I32 pair_a
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I32 pair_b
+    LOAD_L 0
+    SYSCALL publish
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 1
+    SYSCALL wait_ms
+    LOAD_L 0
+    PUSH_I32 25000
+    LT_I
+    JNZ loop
+    HALT

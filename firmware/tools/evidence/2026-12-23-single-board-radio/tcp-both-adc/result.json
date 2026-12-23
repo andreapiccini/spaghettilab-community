@@ -1,0 +1,126 @@
+{
+  "completed": false,
+  "scope": "Physical homeLAN authenticated TCP with BOTH radios enabled;60s status/memory and3real ADC captures, single Flow controller",
+  "samples": [
+    {
+      "host_s": 0.1349821250187233,
+      "roundtrip_s": 0.08392462506890297,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 809
+      }
+    },
+    {
+      "host_s": 1.2485131660941988,
+      "roundtrip_s": 0.0713409170275554,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 73.0,
+        "slowest_turn_us": 809
+      }
+    },
+    {
+      "host_s": 2.355492875096388,
+      "roundtrip_s": 0.07717541605234146,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 809
+      }
+    },
+    {
+      "host_s": 3.4232210410991684,
+      "roundtrip_s": 0.03609545808285475,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 809
+      }
+    },
+    {
+      "host_s": 4.5064843751024455,
+      "roundtrip_s": 0.08265937503892928,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 809
+      }
+    }
+  ],
+  "captures": [],
+  "boot_before": 425,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 24,
+    "boot_count": 405,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "d123e1a56921f2a2d520cc40e3dc43104618f16415477fe3465e0feec8dc20f7"
+  },
+  "radio_before": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "authenticated": true,
+  "connect_seconds": 0.3029992909869179,
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 243694841,
+        "source_index": 0
+      }
+    ]
+  },
+  "memory_percent": [
+    93.73054504394531,
+    93.80550384521484,
+    93.80550384521484,
+    93.73054504394531,
+    93.73054504394531,
+    93.80550384521484,
+    93.73207092285156,
+    93.73207092285156,
+    93.73054504394531,
+    93.73054504394531,
+    93.73054504394531
+  ],
+  "program_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [],
+    "cpu_load": 71.0,
+    "slowest_turn_us": 809
+  },
+  "error": "RuntimeError('capture: error 0x0401 at 0: ')",
+  "cleanup_error": "AssertionError([{'row': 0, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 1, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 2, 'mode': 0, 'state': 3, 'net': 0, 'last_error': 260, 'volts': None}, {'row': 3, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 4, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 5, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 6, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 7, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 8, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 9, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 10, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 11, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 12, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 13, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 14, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 15, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}])"
+}

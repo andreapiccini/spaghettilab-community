@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "scope": "BOTH radios start and target-only BLE scan before authenticated GATT test",
+  "boot": 425,
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 2
+    }
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "scan": {
+    "completed": true,
+    "matches": [
+      {
+        "address": "6D2DDF76-44E2-4E71-A03B-487503690358",
+        "name": "SBB-00001c2904c21524",
+        "rssi": -39,
+        "service": "8f6e0001-52d3-4f4a-9e43-535042424c45"
+      }
+    ]
+  }
+}

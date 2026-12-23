@@ -1,0 +1,31 @@
+{
+  "completed": false,
+  "scope": "Physical recorder full43690-record ring wrap with16selected signals and alternating selection indices0/15, timestamp/value precision and cursor;50000publications, no physical outputs",
+  "boot_before": 426,
+  "archive_before": {
+    "generation": 25,
+    "boot_count": 425,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 49,
+    "data_sha256": "2739f34eb17069cd30ad885f72dc185c3fd6b54361e61a40478c2b9fec11e8f8"
+  },
+  "package_sha256": "35f6821e4affa4fd6a8629731d8730d58f77c410b08a69f74813ff405dc1824d",
+  "error": "RuntimeError('read_variables: error 0x0906 at 0: ')",
+  "boot_after": 426,
+  "archive_after": {
+    "generation": 25,
+    "boot_count": 425,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 49,
+    "data_sha256": "2739f34eb17069cd30ad885f72dc185c3fd6b54361e61a40478c2b9fec11e8f8"
+  },
+  "cleanup_completed": true
+}

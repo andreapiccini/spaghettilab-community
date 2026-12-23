@@ -1,0 +1,72 @@
+{
+  "completed": false,
+  "scope": "Physical recorder full43690-record ring wrap with16selected signals and alternating selection indices0/15, timestamp/value precision and cursor;50000publications, no physical outputs",
+  "boot_before": 426,
+  "archive_before": {
+    "generation": 25,
+    "boot_count": 425,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 49,
+    "data_sha256": "2739f34eb17069cd30ad885f72dc185c3fd6b54361e61a40478c2b9fec11e8f8"
+  },
+  "package_sha256": "35f6821e4affa4fd6a8629731d8730d58f77c410b08a69f74813ff405dc1824d",
+  "generation_seconds": 31.262684874935076,
+  "snapshot": {
+    "snapshot": 3,
+    "protothread": 0,
+    "position": 52,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      25000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 194,
+    "records": 43690,
+    "record_bytes": 12,
+    "networks": [
+      65024,
+      65295
+    ],
+    "bytes": 524280,
+    "sha256": "0100b6fb423e68c87cfbaae3560de9e9430ed77e7423f883d8f41ad8af412223"
+  },
+  "error": "AssertionError(({'capture_id': 65535, 'first_index': 194, 'records': 43690, 'record_bytes': 12, 'networks': [65024, 65295]}, 524280))",
+  "boot_after": 426,
+  "archive_after": {
+    "generation": 25,
+    "boot_count": 425,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 49,
+    "data_sha256": "2739f34eb17069cd30ad885f72dc185c3fd6b54361e61a40478c2b9fec11e8f8"
+  },
+  "cleanup_completed": true
+}

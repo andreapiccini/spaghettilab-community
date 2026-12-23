@@ -1,0 +1,779 @@
+{
+  "completed": true,
+  "scope": "Read-only crash evidence after BLE setup, no retry/reset/flash",
+  "boot": 427,
+  "crash_counter": 1,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "archive": {
+    "generation": 26,
+    "boot_count": 426,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 77,
+    "data_sha256": "a297f31d766adb8c245206e9805f727a8372bd70f33460f9648c98f4784fa193"
+  },
+  "records": [
+    {
+      "time_ms": 100,
+      "message": "0xf001",
+      "source": 0,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 426
+    },
+    {
+      "time_ms": 344,
+      "message": "0xd04",
+      "source": 22,
+      "level_boot": 168,
+      "arg0": 1,
+      "arg1": 0
+    },
+    {
+      "time_ms": 363,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 1
+    },
+    {
+      "time_ms": 374,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 1102,
+      "message": "0xf009",
+      "source": 16,
+      "level_boot": 169,
+      "arg0": 92,
+      "arg1": 1
+    },
+    {
+      "time_ms": 2867,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 2870,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 41973,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 41976,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 91020,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 91023,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 105687,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 105689,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 105702,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 105704,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 105939,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 173155,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 173419,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 173474,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 173477,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 203833,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 207744,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 169,
+      "arg0": 81,
+      "arg1": 0
+    },
+    {
+      "time_ms": 209484,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 209749,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 210312,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 210315,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 210893,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 170,
+      "arg0": 36,
+      "arg1": 0
+    },
+    {
+      "time_ms": 261805,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 264712,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 169,
+      "arg0": 81,
+      "arg1": 0
+    },
+    {
+      "time_ms": 298292,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 170,
+      "arg0": 62,
+      "arg1": 0
+    },
+    {
+      "time_ms": 309619,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 309881,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 310427,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 310430,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 396684,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 407945,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 169,
+      "arg0": 83,
+      "arg1": 0
+    },
+    {
+      "time_ms": 442664,
+      "message": "0xf00a",
+      "source": 16,
+      "level_boot": 170,
+      "arg0": 56,
+      "arg1": 0
+    },
+    {
+      "time_ms": 453554,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 453824,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 454366,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 454369,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 462431,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 462434,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 462654,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 468223,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 1
+    },
+    {
+      "time_ms": 468428,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 474686,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 474688,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 502154,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 502157,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 502189,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 502192,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 531664,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 531935,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 532472,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 532475,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 609256,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 1,
+      "arg1": 2
+    },
+    {
+      "time_ms": 614768,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 2,
+      "arg1": 3
+    },
+    {
+      "time_ms": 615051,
+      "message": "0xf002",
+      "source": 22,
+      "level_boot": 170,
+      "arg0": 3,
+      "arg1": 1
+    },
+    {
+      "time_ms": 615603,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 615606,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 637840,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 637844,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 678593,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 695521,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 695597,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 695600,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 769139,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 778751,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 838990,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 839037,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 839114,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 839118,
+      "message": "0xf006",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 850052,
+      "message": "0xf007",
+      "source": 11,
+      "level_boot": 170,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "time_ms": 853383,
+      "message": "0xd04",
+      "source": 16,
+      "level_boot": 168,
+      "arg0": 1,
+      "arg1": 1
+    },
+    {
+      "time_ms": 853384,
+      "message": "0xf008",
+      "source": 4,
+      "level_boot": 168,
+      "arg0": 3332,
+      "arg1": 0
+    },
+    {
+      "time_ms": 853385,
+      "message": "0xd04",
+      "source": 16,
+      "level_boot": 168,
+      "arg0": 1,
+      "arg1": 0
+    }
+  ]
+}

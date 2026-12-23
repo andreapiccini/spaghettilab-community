@@ -1,3 +1,5 @@
+> **Nuova campagna singola scheda23dicembre:** [esiti e causa radio](../../tools/SINGLE_BOARD_RADIO_2026-12-23.md). Timer/recorder/TCP/BLE singolo e10lettureADC2 positivi; ADC1+radio eGATTconWiFi falliti. DiagnosiServiceCore0/prio2 pronto ma oltre500ms; proposta2→3 da approvare. Boardboot428/crash2,radioOFF,owner93aperto. Questo stato prevale sul checkpoint precedente.
+
 > Nuovo requisito futuro23dicembre: [FW-PROF-01..04 — profili risorse progetto](RESOURCE_PROFILES.md), gemelli di Flow F77/FLOW-PROF-01..03. Senza radio/Wi-Fi/BLE/entrambi e budget riutilizzabili da VM/periferiche. Supporto parziale verificato staticamente; contratti/architettura da approvare, nessun codice implementato.
 
 > **Checkpoint finale23dicembre:** [radio/RAM](../../tools/RADIO_FLOW_FRAMES_2026-12-23.md), [ripresa](../../tools/RESUME_2026-12-23.md). Immagine0cbf/boot424, radioOFF. Frame PSRAM:9504B interni recuperati; due radio READY60s PASS, max heap93,7073%. Non ancora traffico/acquisizioni simultanei o qualifica completa. Corretto il vecchio95,66%: pool interno, non PSRAM.

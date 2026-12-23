@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Terminate incomplete malformed package upload via ordinary LoadEnd validation, then Stop/Delete old test program; no reset",
+  "status_before": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 49.0,
+    "slowest_turn_us": 2125
+  },
+  "incomplete_rejected": "load_end: error 0x0906 at 0: ",
+  "status_after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 59.0,
+    "slowest_turn_us": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "completed": false,
+  "scope": "Single controlled watchdog-cause reproduction with RTOS data watchpoint; no firmware edit or new allocation on MCU; preserve watchdog",
+  "boot_before": 427,
+  "crash_before": 1,
+  "error": "AssertionError('Wait normal health recovery before diagnostic repro')",
+  "status_after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 427,
+  "crash_after": 1,
+  "archive_after": {
+    "generation": 26,
+    "boot_count": 426,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 77,
+    "data_sha256": "a297f31d766adb8c245206e9805f727a8372bd70f33460f9648c98f4784fa193"
+  },
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

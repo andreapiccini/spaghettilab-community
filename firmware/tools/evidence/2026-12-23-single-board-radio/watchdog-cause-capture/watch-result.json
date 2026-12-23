@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "scope": "One watchdog reproduction, read-only RTOS scheduling metadata and savedPC at health-fault watchpoint; no stack/payload/credentials dump, no firmware/register-state patch or watchdog change",
+  "elf_sha256": "91afc4d6a1376fc5453797fbdc59f705dbdcb51efcb482d99274b903809873ae",
+  "baseline": {
+    "tcb": "0x3fce0bdc",
+    "priority": 2,
+    "state_container": "0x3fca80a8",
+    "event_container": "0x3fcec6d8",
+    "ready_list_for_priority": "0x3fca80e4",
+    "is_ready": false,
+    "saved_pc": "0x400559e0",
+    "service_stamp_mod32": 383053551,
+    "system_timestamp_us": 383057496,
+    "service_age_relative_to_system_us": 3945,
+    "runtime_stamp_mod32": 383060706
+  },
+  "initial_halt_seconds": 0.04309187491890043,
+  "armed": true,
+  "fault_cause": 0,
+  "at_fault": {
+    "tcb": "0x3fce0bdc",
+    "priority": 2,
+    "state_container": "0x3fca80e4",
+    "event_container": "0x0",
+    "ready_list_for_priority": "0x3fca80e4",
+    "is_ready": true,
+    "saved_pc": "0x400559e0",
+    "service_stamp_mod32": 389203720,
+    "system_timestamp_us": 389705632,
+    "service_age_relative_to_system_us": 501912,
+    "runtime_stamp_mod32": 389704941
+  },
+  "fault_halt_seconds": 0.04717820801306516,
+  "captured": true,
+  "cores_resumed": true,
+  "watch_removed": true
+}

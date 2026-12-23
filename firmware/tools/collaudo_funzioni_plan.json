@@ -3521,5 +3521,46 @@
     "prior1kHz_stress_still_failed": true,
     "original_physical_rows_and_whole_ticket_flags_unchanged": true
   },
-  "functional_usb_checkpoint": "FUNCTIONAL_USB_2026-12-22.md"
+  "functional_usb_checkpoint": "FUNCTIONAL_USB_2026-12-22.md",
+  "single_board_radio_followup_2026_12_23": {
+    "image_sha256": "0cbf2494ddd55d1f20f37b538cfb8dd22efd51ce1e580d5e74276f1f0079b186",
+    "report": "tools/SINGLE_BOARD_RADIO_2026-12-23.md",
+    "evidence": "tools/evidence/2026-12-23-single-board-radio/manifest.json",
+    "setup": "OneUSB-only board, no U77/external peripherals or loads",
+    "specific_passes": [
+      "ADC1USB60s/3captures",
+      "TCPwithBLEenabled60s/56status",
+      "BLEonly60s/56status afterPIN communicated",
+      "ADC2bothradio10oneshot andDMAunsupported refusal",
+      "1msTimer33785samples mean41.1566us max354us noearly/>1ms",
+      "Recorder16selected/indices0and15,50000publications fullring exact",
+      "11USB VM/debug/package specific cases"
+    ],
+    "failures": [
+      "ADC1+TCP/BOTH: INA226PWR_READING_FAILED thenrowLOCKED/capture0401",
+      "BLEsetupwithWiFi: watchdogService twice plus one diagnosticreproduction"
+    ],
+    "diagnosis": {
+      "service_core": 0,
+      "service_priority": 2,
+      "radio_workers_priority": 3,
+      "ready_at_watchdog": true,
+      "service_age_relative_to_system_us": 501912,
+      "runtime_age_relative_to_system_us": 691,
+      "priority2to3_experiment_approved": false
+    },
+    "final_state": {
+      "boot": 428,
+      "crash_counter": 2,
+      "program": "IDLE",
+      "rows": "16isolated",
+      "radio": "OFF",
+      "archive_generation": 27,
+      "archive_boot": 427,
+      "owner": "session93exec35734,command28complete,portkeptopen,noadditionaltestqueued"
+    },
+    "full_radio_qualification_proven": false,
+    "single_board_complete": false,
+    "whole_ticket_completion_proven": false
+  }
 }

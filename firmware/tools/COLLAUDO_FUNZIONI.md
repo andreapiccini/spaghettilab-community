@@ -1,3 +1,5 @@
+> **Nuova campagna singola scheda23dicembre:** [esiti e causa radio](SINGLE_BOARD_RADIO_2026-12-23.md). Timer/recorder/TCP/BLE singolo e10lettureADC2 positivi; ADC1+radio eGATTconWiFi falliti. DiagnosiServiceCore0/prio2 pronto ma oltre500ms; proposta2→3 da approvare. Boardboot428/crash2,radioOFF,owner93aperto. Questo stato prevale sul checkpoint precedente.
+
 > Ultimo checkpoint funzionale22dicembre: [stato e ripresa](FUNCTIONAL_USB_2026-12-22.md).36controlli specificipositivi, USBnonrispondentedoporeset/Delete;owner81chiuso, recuperofisicorichiesto. Nessun nuovo flash/tag.
 
 > Carico rappresentativo22dicembre: [risultati e decisione utente](REPRESENTATIVE_LOAD_2026-12-22.md). MargineCPU soddisfacente,media112µs/10msaccettata;picchi ePower restano registrati. Finale7adc,guardboot399. Nessuna qualifica universale.

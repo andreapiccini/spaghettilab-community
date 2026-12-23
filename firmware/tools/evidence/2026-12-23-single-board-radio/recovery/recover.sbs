@@ -1,0 +1,5 @@
+; Ordinary SAF-04 recovery; all rows remain free, no output assignment.
+.chapter recovery protothread autostart
+    SYSCALL recover
+    STORE_L 0
+    HALT

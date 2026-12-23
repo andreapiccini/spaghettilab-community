@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "scope": "BSP and continuous driver static trace plus physicalUSBcontrol; no ADC2 used",
+  "row_index": 2,
+  "row_name": "PORT_A2",
+  "gpio": 10,
+  "adc_unit": 1,
+  "adc_channel": 9,
+  "continuous_driver": "sampler_analog_start requires unit1 and config ADC_UNIT_1 / ADC_CONV_SINGLE_UNIT_1",
+  "adc2_oneshot_wifi_conflict_documented": true,
+  "adc2_dma_S3_unsupported_without_force_optin": true,
+  "official_sources": [
+    "https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/peripherals/adc_oneshot.html",
+    "https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/peripherals/adc_continuous.html"
+  ],
+  "no_force_adc2_or_sdk_changes": true
+}
