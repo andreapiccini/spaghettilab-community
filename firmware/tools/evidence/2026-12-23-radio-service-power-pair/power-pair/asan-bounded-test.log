@@ -1,0 +1,36 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-power-pair-job-2026-12-23/host-asan
+    Start  17: bus_hal_i2c_cache
+1/7 Test  #17: bus_hal_i2c_cache ................***Timeout  10.01 sec
+
+    Start  18: bus_hal
+2/7 Test  #18: bus_hal ..........................***Timeout  10.02 sec
+
+    Start  42: capture_flow
+3/7 Test  #42: capture_flow .....................***Timeout  10.01 sec
+
+    Start  75: health_supervisor
+4/7 Test  #75: health_supervisor ................***Timeout  10.02 sec
+
+    Start  93: power
+5/7 Test  #93: power ............................***Timeout  10.01 sec
+
+    Start 134: runtime_services
+6/7 Test #134: runtime_services .................***Timeout  10.02 sec
+
+    Start 135: safety_supervisor
+7/7 Test #135: safety_supervisor ................***Timeout  10.01 sec
+
+
+0% tests passed, 7 tests failed out of 7
+
+Total Test time (real) =  70.11 sec
+
+The following tests FAILED:
+	 17 - bus_hal_i2c_cache (Timeout)
+	 18 - bus_hal (Timeout)
+	 42 - capture_flow (Timeout)
+	 75 - health_supervisor (Timeout)
+	 93 - power (Timeout)
+	134 - runtime_services (Timeout)
+	135 - safety_supervisor (Timeout)
+Errors while running CTest

@@ -1,0 +1,19 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim
+    Start  17: bus_hal_i2c_cache
+1/7 Test  #17: bus_hal_i2c_cache ................   Passed    0.00 sec
+    Start  18: bus_hal
+2/7 Test  #18: bus_hal ..........................   Passed    0.00 sec
+    Start  42: capture_flow
+3/7 Test  #42: capture_flow .....................   Passed    0.08 sec
+    Start  75: health_supervisor
+4/7 Test  #75: health_supervisor ................   Passed    0.05 sec
+    Start  93: power
+5/7 Test  #93: power ............................   Passed    0.29 sec
+    Start 134: runtime_services
+6/7 Test #134: runtime_services .................   Passed    0.00 sec
+    Start 135: safety_supervisor
+7/7 Test #135: safety_supervisor ................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.45 sec

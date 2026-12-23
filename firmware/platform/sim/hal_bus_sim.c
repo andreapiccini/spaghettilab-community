@@ -13,6 +13,7 @@
 
 #include "error_codes.h"
 #include "hal_bus.h"
+#include "hal_platform_services.h"
 #include "sim_control.h"
 #include "sim_private.h"
 
@@ -35,6 +36,9 @@ typedef struct {
     uint8_t *rx;
     uint16_t rx_len;
     uint16_t start;
+    HalBusRegisterPair *pair;
+    uint64_t pair_start,pair_end;
+    uint8_t pair_valid;
 } BusJob;
 
 static SimDevice devices[BUS_COUNT][DEVICES_PER_BUS];
@@ -94,6 +98,15 @@ static void bus_finish(void *arg)
 {
     lock_jobs();
     BusJob *job = arg;
+    if(job->pair) {
+        job->pair->started_us=job->pair_start;
+        job->pair->completed_us=job->pair_end;
+        if(job->pair_valid)for(unsigned j=0;j<2;++j)for(unsigned i=0;i<2;++i) {
+            uint32_t reg=(uint32_t)job->pair->registers[j]*job->device->stride+i;
+            job->pair->data[j*2+i]=reg<job->device->size?job->device->registers[reg]:0xff;
+        }
+        job->used=0;unlock_jobs();return;
+    }
     for (uint16_t i = 0; i < job->rx_len; i++) {
         uint32_t reg = (uint32_t)job->start + i;
         job->rx[i] = job->device && reg < job->device->size ? job->device->registers[reg] : 0xFF;
@@ -135,7 +148,7 @@ static ErrorCode transfer_locked(BusId bus, uint16_t address, const uint8_t *tx,
     for (unsigned i = 0; i < 64; ++i) if (!jobs[i].used) { job = &jobs[i]; break; }
     if (!job) return HAL_BUSY;
     uint16_t reg = tx_len > 0 && device ? tx[0] * device->stride : 0;
-    *job = (BusJob){1, device, rx, rx_len, reg};
+    *job = (BusJob){.used=1,.device=device,.rx=rx,.rx_len=rx_len,.start=reg};
     ErrorCode err = sim_op_schedule(done, latency[bus]?latency[bus]:BUS_OP_US, ERR_OK, rx_len, bus_finish, job);
     if (err != ERR_OK) { job->used = 0; return err; }
     for (uint16_t i = 1; device && i < tx_len; i++) {
@@ -171,6 +184,30 @@ ErrorCode hal_bus_probe(BusId bus,uint16_t address,Completion done)
             if(devices[bus][i].used && devices[bus][i].address==address) {result=ERR_OK;break;}
     }
     ErrorCode err=sim_op_schedule(done,latency[bus]?latency[bus]:BUS_OP_US,result,0,NULL,NULL);
+    unlock_jobs();return err;
+}
+
+ErrorCode hal_bus_read_register_pair(BusId bus,uint16_t address,
+                                    HalBusRegisterPair *pair,Completion done)
+{
+    if((bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) || address>0x7f ||
+       !pair || !pair->max_span_us || !done.queue)return HAL_INVALID_PARAM;
+    lock_jobs();BusJob *job=NULL;SimDevice *device=NULL;
+    for(unsigned i=0;i<64;++i)if(!jobs[i].used){job=&jobs[i];break;}
+    if(!job){unlock_jobs();return HAL_BUSY;}
+    for(unsigned i=0;i<DEVICES_PER_BUS;++i)
+        if(devices[bus][i].used && devices[bus][i].address==address)device=&devices[bus][i];
+    ErrorCode status=i2c_result[bus==BUS_I2C_USER][address];
+    if(status==ERR_OK && !device)status=HAL_NO_ACK;
+    uint32_t one=latency[bus]?latency[bus]:BUS_OP_US;
+    if(one>UINT32_MAX/2u){unlock_jobs();return HAL_INVALID_PARAM;}
+    uint32_t duration=status==ERR_OK?one*2u:one;
+    if(status==ERR_OK && duration>pair->max_span_us)status=HAL_TIMEOUT;
+    uint64_t started=hal_time_us();
+    *job=(BusJob){.used=1,.device=device,.pair=pair,.pair_start=started,
+        .pair_end=started+duration,.pair_valid=status==ERR_OK};
+    ErrorCode err=sim_op_schedule(done,duration,status,status==ERR_OK?4:0,bus_finish,job);
+    if(err!=ERR_OK)job->used=0;
     unlock_jobs();return err;
 }
 

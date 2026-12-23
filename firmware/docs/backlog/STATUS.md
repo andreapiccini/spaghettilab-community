@@ -1,3 +1,7 @@
+> **Checkpoint corrente23dicembre:** [Service/radio e coppiaINA226](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md). Candidata5a666,boot430/crash0: TCP+ADC1+due radio60s,ADC2oneshot/rifiutoDMA con cleanup completo,BLE+WiFi60s e timer60s passati. PairV/I mantiene3ms/freschezza150ms; defaultOFF. ASan/UBSan bloccati anche su mainvuoto, non qualificati. LED: nuovo piano da approvare; nessunmain/tag/release. Prevale sui checkpoint storici sotto.
+
+> Aggiunta richiesta23dicembre: [LED-OTA-01](OTA_LED_PROGRESS.md), barra blu stabile con passo successivo pulsante; da implementare **dopo Bluetooth/ADC**, non ancora modificata.
+
 > **Nuova campagna singola scheda23dicembre:** [esiti e causa radio](../../tools/SINGLE_BOARD_RADIO_2026-12-23.md). Timer/recorder/TCP/BLE singolo e10lettureADC2 positivi; ADC1+radio eGATTconWiFi falliti. DiagnosiServiceCore0/prio2 pronto ma oltre500ms; proposta2→3 da approvare. Boardboot428/crash2,radioOFF,owner93aperto. Questo stato prevale sul checkpoint precedente.
 
 > Nuovo requisito futuro23dicembre: [FW-PROF-01..04 — profili risorse progetto](RESOURCE_PROFILES.md), gemelli di Flow F77/FLOW-PROF-01..03. Senza radio/Wi-Fi/BLE/entrambi e budget riutilizzabili da VM/periferiche. Supporto parziale verificato staticamente; contratti/architettura da approvare, nessun codice implementato.
@@ -957,6 +961,8 @@ Riavviare l'ultimo programma all'accensione
 
 ### PWR-01
 
+**Aggiornamento fisico23dicembre, candidata5a666 sperimentale:** [Service/PowerPair e prove](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md): TCP+ADC1+BOTH60s,ADC2dieciletture/rifiutoDMA con tutte le righe pulite,BLE+WiFi60s positivi; limiti eASan nonverificati nel rapporto. Non chiude criteri integrali o stabilità.
+
 Misurare tensione e corrente ogni millisecondo
 
 [Specifica originale](../architecture/reference/12_backlog/backlog_e5_righe_sicurezza.md) · Accettazione integrale: **non provata**.
@@ -1539,6 +1545,8 @@ Studiare la HAL radio
 
 ### RAD-02
 
+**Aggiornamento fisico23dicembre, candidata5a666 sperimentale:** [Service/PowerPair e prove](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md): TCP+ADC1+BOTH60s,ADC2dieciletture/rifiutoDMA con tutte le righe pulite,BLE+WiFi60s positivi; limiti eASan nonverificati nel rapporto. Non chiude criteri integrali o stabilità.
+
 **Collaudo fisico 23 dicembre 2026, variante sperimentale protetta7118b94:** station domestica e datiTCP dalMac60s PASS; BLE abbinato alMac e dati60s PASS dopo un primo setup fallito conservato. UsoWiFi+BLE simultaneo FALLITO: nimble_port_init ESP_ERR_NO_MEM257, RAMinterna insufficiente, stop pulito. Nessuna chiusura dell'accettazione integrale; throughput, carico/ADC e margine simultaneo ancora aperti. [Rapporto e ripresa](../../tools/RADIO_HOME_2026-12-23.md).
 
 
@@ -1552,6 +1560,8 @@ Collegare Flow via Wi-Fi
 
 ### RAD-03
 
+**Aggiornamento fisico23dicembre, candidata5a666 sperimentale:** [Service/PowerPair e prove](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md): TCP+ADC1+BOTH60s,ADC2dieciletture/rifiutoDMA con tutte le righe pulite,BLE+WiFi60s positivi; limiti eASan nonverificati nel rapporto. Non chiude criteri integrali o stabilità.
+
 **Collaudo fisico 23 dicembre 2026, variante sperimentale protetta7118b94:** station domestica e datiTCP dalMac60s PASS; BLE abbinato alMac e dati60s PASS dopo un primo setup fallito conservato. UsoWiFi+BLE simultaneo FALLITO: nimble_port_init ESP_ERR_NO_MEM257, RAMinterna insufficiente, stop pulito. Nessuna chiusura dell'accettazione integrale; throughput, carico/ADC e margine simultaneo ancora aperti. [Rapporto e ripresa](../../tools/RADIO_HOME_2026-12-23.md).
 
 
@@ -1564,6 +1574,8 @@ Collegare Flow via Bluetooth
 | 1 | `software_SIM_pass_normal_and_ASan_UBSan` | [`test/radio_stream/test_ble.py`](../../test/radio_stream/test_ble.py) — `test_ble_status_matches_actual_usb_handler_snapshot` |
 
 ### RAD-04
+
+**Aggiornamento fisico23dicembre, candidata5a666 sperimentale:** [Service/PowerPair e prove](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md): TCP+ADC1+BOTH60s,ADC2dieciletture/rifiutoDMA con tutte le righe pulite,BLE+WiFi60s positivi; limiti eASan nonverificati nel rapporto. Non chiude criteri integrali o stabilità.
 
 Abbinare i dispositivi e bloccare i messaggi ripetuti
 

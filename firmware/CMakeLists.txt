@@ -150,6 +150,16 @@ if(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT)
   add_compile_definitions(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT=1)
 endif()
 
+# DEC-RADIO-SERVICE-FAIRNESS-20261223, explicitly approved23Dec.
+option(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS "Give Core0 Service the same priority3 as Comm/System/radio workers" OFF)
+if(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_RUNTIME_SERVICE_CORE STREQUAL "0"
+      OR SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT)
+    message(FATAL_ERROR "Radio Service fairness requires R2/Core0 without the separate Core1-preemption policy")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS=1)
+endif()
+
 # DEC-R2-CAUSAL-TIMING-20261222: separate low-volume bench observer, OFF.
 option(SBB_DIAG_R2_CAUSAL_TIMING "Correlate every bench wait with its hardware alarm and VM resume" OFF)
 if(SBB_DIAG_R2_CAUSAL_TIMING)
@@ -320,6 +330,10 @@ if(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM)
   add_compile_definitions(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM=1)
 endif()
 option(SBB_EXPERIMENT_POWER_BOUNDED_RETRY "Retry one configured INA measurement failure before the unchanged freshness limit" OFF)
+option(SBB_EXPERIMENT_POWER_PAIR_JOB "Read both INA registers in one bounded I2C job" OFF)
+if(SBB_EXPERIMENT_POWER_PAIR_JOB)
+  add_compile_definitions(SBB_EXPERIMENT_POWER_PAIR_JOB=1)
+endif()
 if(SBB_EXPERIMENT_POWER_BOUNDED_RETRY)
   add_compile_definitions(SBB_EXPERIMENT_POWER_BOUNDED_RETRY=1)
 endif()

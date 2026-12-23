@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "scope": "One watchdog reproduction, read-only RTOS scheduling metadata and savedPC at health-fault watchpoint; no stack/payload/credentials dump, no firmware/register-state patch or watchdog change",
+  "elf_sha256": "1f9334c3207bbccfd93c15bd800cb4324e98cb18eaa12d15e3a75a37010ee875",
+  "baseline": {
+    "tcb": "0x3fce0bdc",
+    "priority": 3,
+    "state_container": "0x3fca80a8",
+    "event_container": "0x3fcec6fc",
+    "ready_list_for_priority": "0x3fca80f8",
+    "is_ready": false,
+    "saved_pc": "0x400559e0",
+    "service_stamp_mod32": 22528280,
+    "system_timestamp_us": 22535201,
+    "service_age_relative_to_system_us": 6921,
+    "runtime_stamp_mod32": 22539344
+  },
+  "initial_halt_seconds": 0.034834375022910535,
+  "cores_resumed": true,
+  "watch_removed": true
+}

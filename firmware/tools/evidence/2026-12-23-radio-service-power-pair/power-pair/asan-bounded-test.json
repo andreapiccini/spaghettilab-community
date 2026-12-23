@@ -1,0 +1,15 @@
+{
+  "completed": false,
+  "args": [
+    "ctest",
+    "--test-dir",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-power-pair-job-2026-12-23/host-asan",
+    "-R",
+    "^(bus_hal|bus_hal_i2c_cache|power|safety_supervisor|capture_flow|health_supervisor|runtime_services)$",
+    "--timeout",
+    "10",
+    "--output-on-failure"
+  ],
+  "exit": 8,
+  "scope": "host-only sanitizer regression, bounded10s per group, outside restricted process-inspection environment; no device access"
+}

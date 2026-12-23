@@ -1,0 +1,3 @@
+# Controllo successivo ADC2
+
+Le 10 letture oneshot con entrambe le radio READY sono riuscite e la cattura DMA è stata rifiutata con HAL_NOT_SUPPORTED. Tuttavia rows_final mostra la riga10 LOCKED, errore0x0104, dopo tale richiesta. Il campo observed_pass dello script attesta solo letture e rifiuto DMA: NON qualifica il test completo né il ripristino delle righe. cleanup_completed verifica soltanto mode=0 ed è insufficiente. Preservare il JSON originale; indagare il blocco prima di chiudere il caso. Nessun reset MCU: boot429 invariato. Eseguire esclusivamente recupero ordinario SAF-04, senza forzare lo stato.

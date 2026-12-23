@@ -1,0 +1,56 @@
+{
+  "completed": false,
+  "scope": "hostSIM default Runtime profile with pairON, ESPactualworker fakeSDK bus tests; not board qualification; SDK-bundled Unity source",
+  "steps": [
+    {
+      "label": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-power-pair-job-2026-12-23/host-asan",
+        "-G",
+        "Ninja",
+        "-DSBB_TARGET=sim",
+        "-DSBB_BOARD=backbone",
+        "-DSBB_EXPERIMENT_POWER_PAIR_JOB=ON",
+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/Users/andreapiccini/esp/esp-idf/components/unity/unity",
+        "-DPython3_EXECUTABLE=/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -g",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-power-pair-job-2026-12-23/host-asan",
+        "--target",
+        "test_bus_hal",
+        "test_power",
+        "test_safety_supervisor",
+        "test_capture_flow",
+        "test_health_supervisor",
+        "test_runtime_services",
+        "-j6"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "test",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-power-pair-job-2026-12-23/host-asan",
+        "-R",
+        "^(bus_hal|bus_hal_i2c_cache|power|safety_supervisor|capture_flow|health_supervisor|runtime_services)$",
+        "--output-on-failure"
+      ],
+      "exit": -15
+    }
+  ]
+}

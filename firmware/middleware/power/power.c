@@ -21,6 +21,11 @@
 #define PERIOD_US 100000u
 #define PAIR_MAX_US 3000u
 #define CONVERSION_WAIT_US 1000u
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+#define PAIR_JOB 1
+#else
+#define PAIR_JOB 0
+#endif
 /* The bus driver has a 50 ms transaction timeout. Never reuse its buffers
  * on a software timeout: a late driver may still be writing into them. */
 typedef enum { CONFIG, CALIBRATION, VOLTAGE, CURRENT } Phase;
@@ -38,6 +43,9 @@ static struct {
     /* Both refresh request fields and reading_started are protected by p.lock. */
     uint64_t refresh_not_before, reading_started;
     uint8_t refresh_pending;
+#if PAIR_JOB
+    HalBusRegisterPair pair;
+#endif
 } p;
 
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -194,6 +202,14 @@ ErrorCode power_round(void)
     p.operation = OP_BASE | ++p.sequence;
     Completion done = {p.queue, p.operation};
     p.pending = 1;
+#if PAIR_JOB
+    if(p.phase==VOLTAGE) {
+        p.pair=(HalBusRegisterPair){.registers={2,4},.max_span_us=PAIR_MAX_US};
+        ErrorCode err=hal_bus_read_register_pair(BUS_I2C_INTERNAL,0x40,&p.pair,done);
+        if(err!=ERR_OK){p.pending=0;failure();}
+        return err;
+    }
+#endif
     ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, p.tx, tx_len,
                                       rx_len ? p.rx : NULL, rx_len, done);
     if (err != ERR_OK) { p.pending = 0; failure(); }
@@ -206,6 +222,9 @@ ErrorCode power_on_completion(const HalCompletion *item)
     if (!p.pending || item->operation_id != p.operation) return ERR_OK;
     p.pending = 0;
     uint16_t expected = p.phase <= CALIBRATION ? 0 : 2;
+#if PAIR_JOB
+    if(p.phase==VOLTAGE)expected=4;
+#endif
     if (item->status != ERR_OK || item->length != expected) {
         failure(); return item->status != ERR_OK ? item->status : PWR_READING_FAILED;
     }
@@ -218,6 +237,7 @@ ErrorCode power_on_completion(const HalCompletion *item)
         power_profile_report(p.next_cycle-CONVERSION_WAIT_US);
 #endif
     }
+#if !PAIR_JOB
     else if (p.phase == VOLTAGE) {
         p.voltage = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
         p.phase = CURRENT;
@@ -226,12 +246,24 @@ ErrorCode power_on_completion(const HalCompletion *item)
             failure(); return PWR_READING_FAILED;
         }
         uint16_t raw = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
+        uint64_t completed=hal_time_us();
+#else
+    else {
+        p.cycle_started=p.pair.started_us;
+        uint64_t completed=p.pair.completed_us;
+        if(completed<p.cycle_started || completed>hal_time_us() ||
+           completed-p.cycle_started>PAIR_MAX_US) {
+            failure();return PWR_READING_FAILED;
+        }
+        p.voltage=(uint16_t)((p.pair.data[0]<<8)|p.pair.data[1]);
+        uint16_t raw=(uint16_t)((p.pair.data[2]<<8)|p.pair.data[3]);
+#endif
         /* Explicit sign extension, independent of unsigned-to-signed casts. */
         int32_t signed_raw = raw < 0x8000 ? raw : (int32_t)raw - 65536;
         PowerReading reading = {
             p.voltage * 0.00125f * p.voltage_gain,
             signed_raw * 0.0000625f * p.current_gain + p.offset_ma * 0.001f,
-            hal_time_us(), ERR_OK
+            completed, ERR_OK
         };
         hal_lock(p.lock); p.reading = reading;p.reading_started=p.cycle_started;hal_unlock(p.lock);
         p.failures = 0;

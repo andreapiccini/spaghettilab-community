@@ -1,4 +1,4 @@
-# DEC-RADIO-SERVICE-FAIRNESS-20261223 — proposta da approvare
+# DEC-RADIO-SERVICE-FAIRNESS-20261223 — esperimento approvato
 
 ## Problema e requisito
 
@@ -31,3 +31,7 @@ Spostare Service alCore1 può interferire con i timer/VM e non è il primo tenta
 5. Mantenere l'esperimento soltanto con beneficio fisico e nessuna regressione su protezioni, capacità e timer. Se fallisce, ripristinare0cbf (immagine congelata, stesso protocollo) o flagOFF, conservando archivi; serve nuovo piano per ulteriori cambi architetturali.
 
 Stabilità prolungata, carichi combinati, OTA e criteri radio restano aperti fino alle prove. Non tag/release da un minuto. Board finale della diagnosi: boot428, contatore2, VMIdle,16righe isolate, radioOFF. Non eseguire altri tentativi ciechi che portino al terzo crash/Safe; non azzerare contatori o archivi per promuovere un test. OwnerUSB93 resta aperto per ripresa, senza altri test accodati.
+
+## Approvazione
+
+Andrea conferma «ok procedi» il23dicembre2026 dopo la proposta concreta2→3 sullo stessoCore0 con limiti invariati. Approvati implementazione isolata sottoflagOFF per default, caricamento e confronto fisico descritti sopra. Nessun consenso implicito ad altri cambi di priorità, core, protezioni o al problemaPower.

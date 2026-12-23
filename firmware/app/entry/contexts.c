@@ -884,7 +884,9 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     if(err==ERR_OK&&startup_mode!=BOARD_MODE_RECOVERY) {
         err=hal_context_create(runtime_services_round,CONTEXT_SERVICE,GROUP_SYSTEM,
-#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+#if defined(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS) && SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS
+            3, /* Equal-priority fairness; Safety5 and I2C4 retain precedence. */
+#elif defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
             1,
 #else
             2,

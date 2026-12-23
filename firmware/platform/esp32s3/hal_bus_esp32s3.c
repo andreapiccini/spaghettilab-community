@@ -43,6 +43,7 @@ typedef struct {
     uint8_t *rx;
     uint16_t rx_len;
     Completion done;
+    HalBusRegisterPair *pair;
 } BusRequest;
 
 typedef struct {
@@ -253,7 +254,20 @@ static void bus_task(void *arg)
         switch (bus) {
         case BUS_I2C_INTERNAL:
         case BUS_I2C_USER:
-            status = i2c_run(bus, &r);
+            if(r.pair) {
+                HalBusRegisterPair *pair=r.pair;
+                pair->started_us=hal_time_us();
+                status=ERR_OK;
+                for(unsigned i=0;i<2 && status==ERR_OK;++i) {
+                    BusRequest part={.address=r.address,.tx=&pair->registers[i],
+                        .tx_len=1,.rx=&pair->data[i*2],.rx_len=2};
+                    status=i2c_run(bus,&part);
+                }
+                pair->completed_us=hal_time_us();
+                if(status==ERR_OK && pair->completed_us-pair->started_us>pair->max_span_us)
+                    status=HAL_TIMEOUT;
+                length=4;
+            } else status = i2c_run(bus, &r);
             break;
         case BUS_SPI_EXP:
             status = spi_run(&r);
@@ -277,13 +291,13 @@ static void bus_task(void *arg)
 /* Backlog: HAL-05. Returns at once; the result arrives in done.queue. */
 static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx,
                            uint16_t tx_len, uint8_t *rx, uint16_t rx_len,
-                           Completion done,uint8_t probe)
+                           Completion done,uint8_t probe,HalBusRegisterPair *pair)
 {
     if ((unsigned)bus >= BUS_COUNT || bus_pins(bus) == NULL) {
         return HAL_UNKNOWN_ID;
     }
     if ((tx_len > 0 && tx == NULL) || (rx_len > 0 && rx == NULL) ||
-        (!probe && tx_len == 0 && rx_len == 0) ||
+        (!probe && !pair && tx_len == 0 && rx_len == 0) ||
         (probe && bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) ||
         ((bus == BUS_I2C_INTERNAL || bus == BUS_I2C_USER) && address > 0x7F)) {
         return HAL_INVALID_PARAM;
@@ -306,16 +320,23 @@ static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx,
         }
         atomic_store(&requests[bus],queue);
     }
-    BusRequest r = {address, tx, tx_len, rx, rx_len, done};
+    BusRequest r = {address, tx, tx_len, rx, rx_len, done,pair};
     return xQueueSend(queue, &r, 0) == pdTRUE ? ERR_OK : HAL_BUSY;
 }
 
 ErrorCode hal_bus_transfer(BusId bus,uint16_t address,const uint8_t *tx,
                            uint16_t tx_len,uint8_t *rx,uint16_t rx_len,Completion done)
 {
-    return submit(bus,address,tx,tx_len,rx,rx_len,done,0);
+    return submit(bus,address,tx,tx_len,rx,rx_len,done,0,NULL);
 }
 ErrorCode hal_bus_probe(BusId bus,uint16_t address,Completion done)
 {
-    return submit(bus,address,NULL,0,NULL,0,done,1);
+    return submit(bus,address,NULL,0,NULL,0,done,1,NULL);
+}
+ErrorCode hal_bus_read_register_pair(BusId bus,uint16_t address,
+                                    HalBusRegisterPair *pair,Completion done)
+{
+    if((bus!=BUS_I2C_INTERNAL && bus!=BUS_I2C_USER) || !pair ||
+       !pair->max_span_us || !done.queue)return HAL_INVALID_PARAM;
+    return submit(bus,address,NULL,0,NULL,0,done,0,pair);
 }

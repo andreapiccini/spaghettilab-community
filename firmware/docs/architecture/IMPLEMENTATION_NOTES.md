@@ -1,3 +1,5 @@
+> **Checkpoint corrente23dicembre:** [Service/radio e coppiaINA226](../../tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md). Candidata5a666,boot430/crash0: TCP+ADC1+due radio60s,ADC2oneshot/rifiutoDMA con cleanup completo,BLE+WiFi60s e timer60s passati. PairV/I mantiene3ms/freschezza150ms; defaultOFF. ASan/UBSan bloccati anche su mainvuoto, non qualificati. LED: nuovo piano da approvare; nessunmain/tag/release. Prevale sui checkpoint storici sotto.
+
 > **Checkpoint finale23dicembre:** [radio/RAM](../../tools/RADIO_FLOW_FRAMES_2026-12-23.md), [ripresa](../../tools/RESUME_2026-12-23.md). Immagine0cbf/boot424, radioOFF. Frame PSRAM:9504B interni recuperati; due radio READY60s PASS, max heap93,7073%. Non ancora traffico/acquisizioni simultanei o qualifica completa. Corretto il vecchio95,66%: pool interno, non PSRAM.
 
 > Aggiornamento RAM/CPU del 22 dicembre: [checkpoint corrente](../backlog/RAM_CPU_CONSOLIDATION_2026-12-22.md). Prevale sui checkpoint storici sotto: timer/VM07/32/ADC superati, finale7adc installato; CPU sotto carico e qualifica v1 restano aperte.

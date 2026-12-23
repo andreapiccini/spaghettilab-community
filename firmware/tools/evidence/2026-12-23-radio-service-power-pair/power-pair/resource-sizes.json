@@ -1,0 +1,12 @@
+{
+  "reference": {
+    "power_state": 112,
+    "bus_request": 28
+  },
+  "candidate": {
+    "power_state": 144,
+    "bus_request": 32,
+    "pair_descriptor": 32
+  },
+  "maximum_queue_payload_delta_all_four_buses": 64
+}

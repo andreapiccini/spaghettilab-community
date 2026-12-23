@@ -80,6 +80,18 @@ static void test_failed_pairs_and_recovery(void) {
     TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
 }
 static void test_delayed_pair_is_not_fresh_data(void) {
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+    start();PowerReading before,p;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+    step(100000);uint64_t submitted=hal_time_us();sim_advance_us(4000);
+    HalCompletion c;while(hal_queue_receive(queue,&c,0)==ERR_OK)power_on_completion(&c);
+    TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+    /* Both physical reads took200us; delivery after4ms must not restamp them. */
+    TEST_ASSERT_EQUAL_UINT64(submitted+200,p.timestamp_us);
+    TEST_ASSERT_TRUE(p.timestamp_us<hal_time_us());
+    sim_advance_us(p.timestamp_us+POWER_READING_MAX_AGE_US+1-hal_time_us());
+    TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+#else
+
     start(); PowerReading before;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
     step(100000); /* voltage pending */
     sim_advance_us(4000);
@@ -91,7 +103,19 @@ static void test_delayed_pair_is_not_fresh_data(void) {
     TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,p.timestamp_us);
     sim_advance_us(POWER_READING_MAX_AGE_US);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+#endif
 }
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+static void test_physically_slow_pair_is_rejected_without_new_snapshot(void)
+{
+ start();PowerReading before,p;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+ TEST_ASSERT_EQUAL(ERR_OK,sim_set_bus_latency(BUS_I2C_INTERNAL,2000));
+ step(100000);step(4000);TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&p));
+ TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,p.timestamp_us);
+ step(100000);step(4000);TEST_ASSERT_EQUAL(PWR_READING_FAILED,power_last_reading(&p));
+ TEST_ASSERT_EQUAL_UINT64(before.timestamp_us,p.timestamp_us);
+}
+#endif
 static void test_topic_publication_throttle(void) {
     start(); uint8_t data[8],len; uint64_t before,after;Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK,internal_bus_read(1,data,&len,&before,&quality));
@@ -230,7 +254,11 @@ int main(void) {
     UNITY_BEGIN(); RUN_TEST(test_failed_refresh_does_not_create_a_retry_burst); RUN_TEST(test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage); RUN_TEST(test_ten_hz_retains_snapshot_without_catchup_burst); RUN_TEST(test_snapshot_age_boundary_is_independent_of_pair_deadline); RUN_TEST(test_configuration_and_signed_reading);
     RUN_TEST(test_factory_calibration); RUN_TEST(test_invalid_calibration_defaults);
     RUN_TEST(test_missing_sensor_and_stale_sample); RUN_TEST(test_failed_pairs_and_recovery);
-    RUN_TEST(test_delayed_pair_is_not_fresh_data); RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);
+    RUN_TEST(test_delayed_pair_is_not_fresh_data);
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+ RUN_TEST(test_physically_slow_pair_is_rejected_without_new_snapshot);
+#endif
+ RUN_TEST(test_topic_publication_throttle); RUN_TEST(test_overlapping_bus_buffers);
 #if (defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY) || defined(SBB_TEST_POWER_RETRY_EXPECT)
     RUN_TEST(test_one_failed_pair_recovers_before_unchanged_freshness_limit);
     RUN_TEST(test_fast_retry_does_not_run_before_twenty_ms);

@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "steps": [
+    {
+      "label": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "-DSBB_EXPERIMENT_POWER_PAIR_JOB=OFF"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "--target",
+        "test_bus_hal",
+        "test_power",
+        "test_safety_supervisor",
+        "test_capture_flow",
+        "test_health_supervisor",
+        "test_runtime_services",
+        "-j6"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "test",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "-R",
+        "^(bus_hal|bus_hal_i2c_cache|power|safety_supervisor|capture_flow|health_supervisor|runtime_services)$",
+        "--timeout",
+        "15",
+        "--output-on-failure"
+      ],
+      "exit": 0
+    }
+  ],
+  "scope": "hostSIM default Runtime profile with PowerPairOFF, not board test"
+}

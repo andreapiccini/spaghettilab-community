@@ -1,0 +1,14 @@
+{
+  "completed": false,
+  "timeout_seconds": 3,
+  "note": "Empty main, no project/library/board code, same sanitizer runtime hangs before returning",
+  "scope": "Host compiler/runtime control, not firmware or device test",
+  "seconds": 3.002577667008154,
+  "compile_args": [
+    "clang",
+    "-fsanitize=address,undefined",
+    "work/v1-power-pair-job-2026-12-23/asan-host-smoke.c",
+    "-o",
+    "work/v1-power-pair-job-2026-12-23/asan-host-smoke"
+  ]
+}

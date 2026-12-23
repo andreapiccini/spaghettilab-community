@@ -3562,5 +3562,22 @@
     "full_radio_qualification_proven": false,
     "single_board_complete": false,
     "whole_ticket_completion_proven": false
+  },
+  "radio_service_power_pair_checkpoint_2026_12_23": {
+    "image_sha256": "5a66678eb36c571abe35dcf1dc657a87102cf5567e21d99b9b7dbf5d7afb7afd",
+    "boot": 430,
+    "report": "tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md",
+    "scope": "physical60s screening only, original criteria not globally closed",
+    "passes": [
+      "TCP+ADC1+BOTH60s",
+      "ADC2oneshot10+DMArefusal+allrowsclean",
+      "BLE+WiFi60s",
+      "timer1ms60s"
+    ],
+    "host_native_groups_on": 7,
+    "host_native_groups_off": 7,
+    "sanitizers": "not_verified_timeouts_also_in_independent_empty_main",
+    "next": "LED-OTA-01 specific architecture plan awaiting approval",
+    "full_v1_qualification": false
   }
 }

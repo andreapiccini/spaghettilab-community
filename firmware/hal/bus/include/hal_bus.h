@@ -23,3 +23,18 @@ ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx,
  * errors. Not a generic transfer/error classifier or proof of chip identity.
  */
 ErrorCode hal_bus_probe(BusId bus,uint16_t address,Completion done);
+
+/** Two consecutive I2C register-addressed 16-bit reads, one queued job.
+ * Caller owns this entire descriptor until the single terminal completion.
+ * Worker timestamps bracket both reads, including intervening preemption.
+ * ERR_OK/length4 only if both reads succeed within max_span_us. Partial data
+ * and timestamps are not usable on error. No other bus job runs between reads.
+ * Admission never guarantees execution within the span; late data is refused.
+ */
+typedef struct {
+    uint8_t registers[2],data[4];
+    uint32_t max_span_us;
+    uint64_t started_us,completed_us;
+} HalBusRegisterPair;
+ErrorCode hal_bus_read_register_pair(BusId bus,uint16_t address,
+                                    HalBusRegisterPair *pair,Completion done);
