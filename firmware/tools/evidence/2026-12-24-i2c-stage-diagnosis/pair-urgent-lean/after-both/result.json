@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "scope": "I2C stage/Power timing metadata after Stop/Delete with radiosREADY, all row modesFREE; no payload, stack, key reads or firmware calls. Not a functional timing window",
+  "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+  "retry_words": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "urgent_expiries": 0,
+  "urgent_owner": 0,
+  "urgent_previous": 4,
+  "urgent_selftest": 1,
+  "pair_started_us": 77318171,
+  "pair_completed_us": 77318871,
+  "reading_time_us": 77318871,
+  "reading_status": 0,
+  "pending_failures": 0,
+  "halt_seconds": 0.023084499989636242,
+  "cores_resumed": true
+}

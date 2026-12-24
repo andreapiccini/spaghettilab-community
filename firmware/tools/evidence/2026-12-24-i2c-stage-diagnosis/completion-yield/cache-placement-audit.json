@@ -1,0 +1,214 @@
+{
+  "completed": true,
+  "scope": "Reachable CFG blocks of project TX ISR roots; standard SDK ISR support and selected encoder implementation retained; valid API/data paths, not arbitrary future callbacks",
+  "symbols": {
+    "__wrap_xQueueReceive": {
+      "address": 1077376392,
+      "bytes": 92,
+      "kind": "T"
+    },
+    "__wrap_xQueueGenericSendFromISR": {
+      "address": 1077376500,
+      "bytes": 118,
+      "kind": "T"
+    },
+    "encode": {
+      "address": 1077413412,
+      "bytes": 66,
+      "kind": "t"
+    },
+    "copy_word": {
+      "address": 1077413380,
+      "bytes": 29,
+      "kind": "t"
+    },
+    "reset_encoder": {
+      "address": 1077413544,
+      "bytes": 29,
+      "kind": "t"
+    },
+    "on_sent": {
+      "address": 1077413480,
+      "bytes": 61,
+      "kind": "t"
+    },
+    "pulse_stream_encode": {
+      "address": 1077413576,
+      "bytes": 210,
+      "kind": "T"
+    },
+    "stream_half": {
+      "address": 1077413788,
+      "bytes": 85,
+      "kind": "t"
+    },
+    "rmt_encode_bytes": {
+      "address": 1077404572,
+      "bytes": 364,
+      "kind": "t"
+    },
+    "rmt_encode_copy": {
+      "address": 1077404936,
+      "bytes": 238,
+      "kind": "t"
+    },
+    "rmt_encoder_reset": {
+      "address": 1077414560,
+      "bytes": 47,
+      "kind": "T"
+    },
+    "rmt_tx_default_isr": {
+      "address": 1077416612,
+      "bytes": 108,
+      "kind": "t"
+    }
+  },
+  "calls": {
+    "__wrap_xQueueReceive": [
+      {
+        "target": "xTaskGetCurrentTaskHandle",
+        "address": "0x40387fc4"
+      },
+      {
+        "target": "esp_timer_get_time",
+        "address": "0x403773e8"
+      },
+      {
+        "target": "xQueueReceive",
+        "address": "0x4038589c"
+      },
+      {
+        "target": "esp_timer_get_time",
+        "address": "0x403773e8"
+      },
+      {
+        "target": "xQueueReceive",
+        "address": "0x4038589c"
+      }
+    ],
+    "__wrap_xQueueGenericSendFromISR": [
+      {
+        "target": "xQueueGenericSendFromISR",
+        "address": "0x40385704"
+      },
+      {
+        "target": "esp_timer_get_time",
+        "address": "0x403773e8"
+      }
+    ],
+    "encode": [
+      {
+        "target": "pulse_stream_encode",
+        "address": "0x403806c8"
+      }
+    ],
+    "copy_word": [],
+    "reset_encoder": [
+      {
+        "target": "rmt_encoder_reset",
+        "address": "0x40380aa0"
+      }
+    ],
+    "on_sent": [
+      {
+        "target": "xPortEnterCriticalTimeout",
+        "address": "0x40385dcc"
+      },
+      {
+        "target": "vPortExitCritical",
+        "address": "0x40385f1c"
+      },
+      {
+        "target": "vTaskGenericNotifyGiveFromISR",
+        "address": "0x40388fbc"
+      }
+    ],
+    "pulse_stream_encode": [
+      {
+        "target": "stream_half",
+        "address": "0x4038079c"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x4038079c"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x4038079c"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x4038079c"
+      }
+    ],
+    "stream_half": []
+  },
+  "indirect_calls": {
+    "__wrap_xQueueReceive": [],
+    "__wrap_xQueueGenericSendFromISR": [],
+    "encode": [],
+    "copy_word": [
+      "0x40380617"
+    ],
+    "reset_encoder": [],
+    "on_sent": [],
+    "pulse_stream_encode": [
+      "0x40380736"
+    ],
+    "stream_half": []
+  },
+  "literal_addresses": {
+    "__wrap_xQueueReceive": [
+      "40374724",
+      "40374728",
+      "4037472c",
+      "40374730"
+    ],
+    "__wrap_xQueueGenericSendFromISR": [
+      "40374724",
+      "4037472c",
+      "40374730",
+      "40374734"
+    ],
+    "encode": [
+      "40374a7c"
+    ],
+    "copy_word": [],
+    "reset_encoder": [],
+    "on_sent": [
+      "40374a80",
+      "40374a84"
+    ],
+    "pulse_stream_encode": [],
+    "stream_half": [
+      "40374a88"
+    ]
+  },
+  "relaxed_wrapper_extents": {
+    "__wrap_xQueueReceive": {
+      "nm_end": "0x403775e4",
+      "next_function": "0x403775f4"
+    },
+    "__wrap_xQueueGenericSendFromISR": {
+      "nm_end": "0x4037766a",
+      "next_function": "0x4037766c"
+    }
+  },
+  "reset_symbol": {
+    "address": 1070214236,
+    "bytes": 4,
+    "kind": "d"
+  },
+  "inlined_helpers": [
+    "pulse_stream_init",
+    "pulse_stream_next"
+  ],
+  "indirect_call_contract": "copy_word calls SDK internal copy encoder; pulse_stream_encode calls private copy_word sink; all active TX data in static internal pools/jobs; no flash/PSRAM payload",
+  "sdk_flags": {
+    "CONFIG_RMT_ENCODER_FUNC_IN_IRAM": "y",
+    "CONFIG_RMT_TX_ISR_HANDLER_IN_IRAM": "y",
+    "CONFIG_RMT_RX_ISR_HANDLER_IN_IRAM": "y",
+    "CONFIG_RMT_TX_ISR_CACHE_SAFE": "y",
+    "CONFIG_RMT_OBJ_CACHE_SAFE": "y"
+  }
+}

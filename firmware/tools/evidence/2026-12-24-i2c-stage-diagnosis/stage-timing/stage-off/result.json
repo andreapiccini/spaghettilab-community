@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "target_seconds": 60,
+  "scope": "Physical60s diagnostic USB combined VM10/20ms, RADIOS OFF, repeated alternating ADC1k/digital15k captures; no debugger, no external waveform, no simultaneous TCP/GATT traffic",
+  "captures": 133,
+  "analog_captures": 66,
+  "digital_captures": 67,
+  "sample_bytes": 2142000,
+  "memory_percent_max": 91.71276092529297,
+  "safety_events": [],
+  "boot": 451,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radios": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "package_sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b",
+  "elapsed": 60.17694191692863,
+  "last_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      1,
+      2
+    ],
+    "cpu_load": 68.0,
+    "slowest_turn_us": 6468
+  },
+  "memory_observations": 57,
+  "counter_snapshots": [
+    {
+      "protothread": 1,
+      "counter": 6269
+    },
+    {
+      "protothread": 2,
+      "counter": 3214
+    }
+  ],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 451,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

@@ -1,0 +1,311 @@
+{
+  "scope": "Measured I2C snapshots and frozen source overlays, private logs/images/credentials excluded",
+  "hour_status": "IN_PROGRESS",
+  "files": [
+    {
+      "path": "completion-yield/after-both/result.json",
+      "bytes": 1012,
+      "sha256": "897ba054fa14f579bb964a53ccd0c2cf4d2d3a9d7da80e86ee6598e9e0fc78ec"
+    },
+    {
+      "path": "completion-yield/after-off/result.json",
+      "bytes": 984,
+      "sha256": "023cba332a865d019cb9800d90011d648d7c1af2fec55f55467b64d824f5add5"
+    },
+    {
+      "path": "completion-yield/both/result.json",
+      "bytes": 1830,
+      "sha256": "173350106308fe0cbdd55542577a47884b49d6bf9e9bbcadf2baa3f9b2751a2c"
+    },
+    {
+      "path": "completion-yield/build-summary.json",
+      "bytes": 3535,
+      "sha256": "8d87c27ae51d9a247f92f2a81d7882fab2673f97b4f5bd0f46d23eb1f1024bcc"
+    },
+    {
+      "path": "completion-yield/cache-placement-audit.json",
+      "bytes": 4688,
+      "sha256": "ab7185fb7a11826b52e85c40220986b1293a56e6d81d196ac1405ab7803affd0"
+    },
+    {
+      "path": "completion-yield/off/result.json",
+      "bytes": 1825,
+      "sha256": "9ef586fdcd7fd77199be147f619bffea91fecd4d50ae1f57f8516ee87bc10e65"
+    },
+    {
+      "path": "completion-yield/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31467,
+      "sha256": "01405cf14f2ee52e2b77115d78199137a12e138dc76cfcf82d6530fa6406c9d8"
+    },
+    {
+      "path": "completion-yield/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4233,
+      "sha256": "0085f339fe4210484efd93d15f574627ba2e9fde7b4b64c88e64bfd77eca826b"
+    },
+    {
+      "path": "completion-yield/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 18111,
+      "sha256": "776e2254709e879b219d6822a0c7eb2635233f16df268aee537b5cf3b7111f82"
+    },
+    {
+      "path": "cpu-time/after-both/result.json",
+      "bytes": 1175,
+      "sha256": "26814bf1d8d1905a357862c4867ea589f846f026de77aa52d60ece1b20b39bf5"
+    },
+    {
+      "path": "cpu-time/both/result.json",
+      "bytes": 1878,
+      "sha256": "59ecd47a6080d11620cbac093c99d789a0f0e0cf01d1d2001c368c9b084265e7"
+    },
+    {
+      "path": "cpu-time/build-summary.json",
+      "bytes": 3469,
+      "sha256": "91dfd4dfcd7914f034938edcdfd358ead4bc2d3f940331527f234cbd1a32b5b3"
+    },
+    {
+      "path": "cpu-time/cache-placement-audit.json",
+      "bytes": 5834,
+      "sha256": "e9873a9fe2b9da4b34be5acf4ff4aa790c2db56fc0f7885952423527db2744e1"
+    },
+    {
+      "path": "cpu-time/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31467,
+      "sha256": "01405cf14f2ee52e2b77115d78199137a12e138dc76cfcf82d6530fa6406c9d8"
+    },
+    {
+      "path": "cpu-time/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4271,
+      "sha256": "6aa82519836868fbc76c2e17aad638ecb40a74360ec512fb1e6296fe4d8a3ee8"
+    },
+    {
+      "path": "cpu-time/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 19503,
+      "sha256": "b6049286fa51a964b16834c9c2ed235f8ef887e39bc0988d36817234ad91cbd3"
+    },
+    {
+      "path": "dispatch-owner/after-both/result.json",
+      "bytes": 1420,
+      "sha256": "a2541dcb51541b6a4b3ed46a0c6e408924f743da804a8168b5623e961ebb7998"
+    },
+    {
+      "path": "dispatch-owner/both/result.json",
+      "bytes": 2616,
+      "sha256": "c23941833978ef5e331716a5cebf5b0cdc80d1e0a8ae269cd980567d0c5ff375"
+    },
+    {
+      "path": "dispatch-owner/build-summary.json",
+      "bytes": 3524,
+      "sha256": "99258d03ad0ca9256013b33efee5c1a07cf1e9b98b181a6649f3f43c44b02ac3"
+    },
+    {
+      "path": "dispatch-owner/cache-placement-audit.json",
+      "bytes": 4877,
+      "sha256": "82cf6b0ed0e663c3186c0e26b89ec38174b0d201e27c948b1960f6716b1e426e"
+    },
+    {
+      "path": "dispatch-owner/recovery/result.json",
+      "bytes": 2919,
+      "sha256": "be337daad26a6857814d28e918c36117ffcce0145a429671f9fc8bedb2e8338e"
+    },
+    {
+      "path": "dispatch-owner/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31467,
+      "sha256": "01405cf14f2ee52e2b77115d78199137a12e138dc76cfcf82d6530fa6406c9d8"
+    },
+    {
+      "path": "dispatch-owner/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4233,
+      "sha256": "0085f339fe4210484efd93d15f574627ba2e9fde7b4b64c88e64bfd77eca826b"
+    },
+    {
+      "path": "dispatch-owner/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 18462,
+      "sha256": "e42fa5a584ccce14103299833fea048087591b554d8b18e0d13fb9d1ff0f7891"
+    },
+    {
+      "path": "offcpu-owner/after-both/result.json",
+      "bytes": 1562,
+      "sha256": "d3415b358bbc6eb77a6513ecef4c66fb9087b8ea7275cd0e2b823c6bf71996f0"
+    },
+    {
+      "path": "offcpu-owner/both/result.json",
+      "bytes": 1875,
+      "sha256": "ac074e8eabc0150738d352d7586660d39cac6b13bbb3aef3d16123e64aff4d1e"
+    },
+    {
+      "path": "offcpu-owner/build-summary.json",
+      "bytes": 3485,
+      "sha256": "be8ccfc89e7d8007c739154cd5175a3c462106656e8f32c8d364fb68be9d6388"
+    },
+    {
+      "path": "offcpu-owner/cache-placement-audit.json",
+      "bytes": 5852,
+      "sha256": "7347c1e24063df3c29caa3996cd93445ede3028cb95133458e43832e957cd117"
+    },
+    {
+      "path": "offcpu-owner/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31467,
+      "sha256": "01405cf14f2ee52e2b77115d78199137a12e138dc76cfcf82d6530fa6406c9d8"
+    },
+    {
+      "path": "offcpu-owner/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4271,
+      "sha256": "6aa82519836868fbc76c2e17aad638ecb40a74360ec512fb1e6296fe4d8a3ee8"
+    },
+    {
+      "path": "offcpu-owner/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 19828,
+      "sha256": "fd79934f2237b274320a5b8952dfdfdfc3b1b37a8d5ca39c5c7ae9436dd26cb2"
+    },
+    {
+      "path": "pair-urgent/after-both/result.json",
+      "bytes": 1456,
+      "sha256": "9e0b1601207213dff319606b4474fd9e6b3843f96bc8125fb2336e817661a688"
+    },
+    {
+      "path": "pair-urgent/both/result.json",
+      "bytes": 1878,
+      "sha256": "ffbf06cea35a35c1c9a1887f29ae5e913812b892c9a4cd2a3a7190ba6db4442d"
+    },
+    {
+      "path": "pair-urgent/build-summary.json",
+      "bytes": 3515,
+      "sha256": "b92320d5ec955464f0ca21bf6d7af8cfe6b04799c2c2e764d368ecdde4d70947"
+    },
+    {
+      "path": "pair-urgent/cache-placement-audit.json",
+      "bytes": 6702,
+      "sha256": "c296ede78db92a21e23cd4ad67c2550a974cd19dac1d0872c23fbec69d6a0bba"
+    },
+    {
+      "path": "pair-urgent/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31575,
+      "sha256": "45e5b4f643a34c054b5adfa9b27cbee1af9a28857b1477d1d688710b2ec3786c"
+    },
+    {
+      "path": "pair-urgent/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4522,
+      "sha256": "cabaff0a17fe0aa2f38876ab3587955980639f3f2f25203a37388ba417457933"
+    },
+    {
+      "path": "pair-urgent/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 21439,
+      "sha256": "23f36e3be71207a6fede82bb9d42ceb015fb2ce03a0b197eb4d5dc89a8732274"
+    },
+    {
+      "path": "pair-urgent/timer/result.json",
+      "bytes": 2835,
+      "sha256": "98a7754d374f1a958495dc48a826daf9cfa434a177250174e9c0907315785a00"
+    },
+    {
+      "path": "pair-urgent-lean/after-ble/result.json",
+      "bytes": 676,
+      "sha256": "935e4aa829db5d22df745c24780222c52c28306d90606bd709f3e71c222f70fe"
+    },
+    {
+      "path": "pair-urgent-lean/after-both/result.json",
+      "bytes": 676,
+      "sha256": "4c619540a6623ac9308123fbb0ee5de04c7df9ded9f57250e7ba75f4044fd1d4"
+    },
+    {
+      "path": "pair-urgent-lean/after-tcp/result.json",
+      "bytes": 677,
+      "sha256": "f4338e5a9c6cc61ae80e35d7e2eec2fa58642cccee0c0de068ba44a6d08faed3"
+    },
+    {
+      "path": "pair-urgent-lean/ble-data/controller-result.json",
+      "bytes": 3620,
+      "sha256": "91115cc31a1f276eedcfe06cb4f828b67b94964b37067a25a79ea94784a84a7f"
+    },
+    {
+      "path": "pair-urgent-lean/ble-data/result.json",
+      "bytes": 275,
+      "sha256": "22fc0a89fa47591d0da5315dbf13f2238183e4a7348270673adb3b2f0ef679b5"
+    },
+    {
+      "path": "pair-urgent-lean/both/result.json",
+      "bytes": 1878,
+      "sha256": "905ef2d053dca6a5775ee2ea9bfd0d10a221016eb602ef3098d60cb70b849ea5"
+    },
+    {
+      "path": "pair-urgent-lean/build-summary.json",
+      "bytes": 3509,
+      "sha256": "7988a7ad6e66cfd486e5ed273b43320fc76e093f073aa396e87e6e7150060a3e"
+    },
+    {
+      "path": "pair-urgent-lean/cache-placement-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "pair-urgent-lean/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31839,
+      "sha256": "a9cb8efd668c5cf525ec80330d3eeb4515b3574be8723e6a1ac017c38c47fcf8"
+    },
+    {
+      "path": "pair-urgent-lean/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4686,
+      "sha256": "4892e421d2ab9d26dd7a03f5a88886662de7ec9e707e7fac7fd56f0c2449be71"
+    },
+    {
+      "path": "pair-urgent-lean/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 22262,
+      "sha256": "c7171efd023913947946ba68246712c4773207a95319bb662649f2835ef6de88"
+    },
+    {
+      "path": "pair-urgent-lean/tcp-data/result.json",
+      "bytes": 18784,
+      "sha256": "c181c52dd81e5c57d72917035e75e403d43bc1d90040c8132793354369ca5eb3"
+    },
+    {
+      "path": "pair-urgent-lean/timer/result.json",
+      "bytes": 2867,
+      "sha256": "66ed5c13b7d5e04848474ecd2a223cd179ee74f6150baf72ddd627eb0a4a6747"
+    },
+    {
+      "path": "stage-timing/after-stage-both/result.json",
+      "bytes": 1011,
+      "sha256": "1d801d072d3935f93f3cd6623df34147f44bf7c85133d54d9fe56298ac67cb8c"
+    },
+    {
+      "path": "stage-timing/after-stage-off/result.json",
+      "bytes": 987,
+      "sha256": "1e497ad508c6184aabda4fe229a569d964ae9ef76c60ea3a21f83914503c9cec"
+    },
+    {
+      "path": "stage-timing/build-summary.json",
+      "bytes": 3486,
+      "sha256": "fcfdf004f1afd6c9f16f0a0e91bf511fbb85c9017a04d2dc3c2007cba940ed6a"
+    },
+    {
+      "path": "stage-timing/cache-placement-audit.json",
+      "bytes": 4688,
+      "sha256": "586332f6657346a9ad596fcac531d5c4e58e934dc2afe012622b3ae50939b038"
+    },
+    {
+      "path": "stage-timing/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 31182,
+      "sha256": "ced9fcac6b3ee04ec6b9433b82588af88c0877a46d6e11c6a7a80308f600ded7"
+    },
+    {
+      "path": "stage-timing/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 4066,
+      "sha256": "3db5947586cfbb4d3a79a44712db225cfb86da74ab51f1d70e171dab157beecf"
+    },
+    {
+      "path": "stage-timing/source-overlay/firmware/platform/esp32s3/hal_bus_esp32s3.c",
+      "bytes": 17838,
+      "sha256": "05330d72299b78ea62137792bcf862eb6e99ed72fa19e31d2c9c95285a445b25"
+    },
+    {
+      "path": "stage-timing/stage-both/result.json",
+      "bytes": 1829,
+      "sha256": "5d21312a3dee3d739f513f3705412087b64dbb07df398a28a97a8f29879e695b"
+    },
+    {
+      "path": "stage-timing/stage-off/result.json",
+      "bytes": 1825,
+      "sha256": "8947b6ddf9d2b2c5238a162fd7882e0881e3991099d57a5f49a6f2f07acec9e2"
+    }
+  ]
+}

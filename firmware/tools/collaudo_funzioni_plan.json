@@ -530,8 +530,8 @@
         "ACCEPTANCE_SYSTEM.md",
         "../docs/architecture/IMPLEMENTATION_NOTES.md"
       ],
-      "status": "PARZIALE: I2C6 ora specifica NON SUPERATA/INCOMPLETA; non tutti i carichi o criteri",
-      "current_evidence": "INTERNAL_I2C_HOUR_2026-12-24.md"
+      "status": "PARZIALE:correzioneI2C,provebreviPowerzero;nuovaora IN CORSO,non qualificata",
+      "current_evidence": "I2C_STAGE_DIAGNOSIS_2026-12-24.md"
     },
     {
       "id": "T25",
@@ -4002,5 +4002,14 @@
       "selected_image": "568cf4f08e0b86a371bf10f624f1ef33b4d2548e732542bd96c63c7af9dfff05"
     },
     "closes_all_tickets": false
+  },
+  "i2c_stage_diagnosis_2026_12_24": {
+    "report": "I2C_STAGE_DIAGNOSIS_2026-12-24.md",
+    "candidate_image": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+    "short_physical_power_failures": 0,
+    "physical_guard_selftest": true,
+    "hour_status": "IN_PROGRESS",
+    "all_firmware_tests_closed": false,
+    "ble_data_retest": "setup failed; Mac locked, pairing UI inaccessible"
   }
 }

@@ -41,6 +41,150 @@
 #define UART_PORT UART_NUM_1
 #define UART_BUFFER 1024
 
+#if defined(SBB_EXPERIMENT_I2C_PAIR_URGENT) && SBB_EXPERIMENT_I2C_PAIR_URGENT
+#include "esp_attr.h"
+#include "esp_timer.h"
+static atomic_uint i2c_urgent_owner;
+static uint64_t i2c_urgent_until;
+static UBaseType_t i2c_urgent_previous;
+static uint32_t i2c_urgent_expiries;
+#if defined(SBB_DIAG_I2C_URGENT_SELFTEST) && SBB_DIAG_I2C_URGENT_SELFTEST
+static uint32_t i2c_urgent_selftest;
+#endif
+TickType_t __real_xTaskGetTickCount(void);
+TickType_t IRAM_ATTR __wrap_xTaskGetTickCount(void)
+{
+    TickType_t result=__real_xTaskGetTickCount();
+    unsigned owner=atomic_load_explicit(&i2c_urgent_owner,memory_order_acquire);
+    if(owner && !xPortInIsrContext() && owner==(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle()
+            && (uint64_t)esp_timer_get_time()>=i2c_urgent_until) {
+        atomic_store_explicit(&i2c_urgent_owner,0,memory_order_release);
+        ++i2c_urgent_expiries;
+        vTaskPrioritySet(NULL,i2c_urgent_previous);
+    }
+    return result;
+}
+static void i2c_urgent_begin(void)
+{
+    i2c_urgent_previous=uxTaskPriorityGet(NULL);
+#if defined(SBB_DIAG_I2C_URGENT_SELFTEST) && SBB_DIAG_I2C_URGENT_SELFTEST
+    if(i2c_urgent_selftest==2u)return; /* failed bench check: do not boost */
+#endif
+    i2c_urgent_until=(uint64_t)esp_timer_get_time()+1000u;
+    atomic_store_explicit(&i2c_urgent_owner,(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle(),memory_order_release);
+    vTaskPrioritySet(NULL,configMAX_PRIORITIES-1);
+}
+static void i2c_urgent_end(void)
+{
+    atomic_store_explicit(&i2c_urgent_owner,0,memory_order_release);
+    vTaskPrioritySet(NULL,i2c_urgent_previous);
+}
+#endif
+
+#if defined(SBB_DIAG_I2C_STAGES) && SBB_DIAG_I2C_STAGES
+#include "esp_attr.h"
+#include "esp_timer.h"
+typedef struct {
+    uint32_t begin,wait_enter,notified,resumed,end;
+    uint16_t status,flags;
+    uint32_t interrupted_task,scheduler_state,original_woken;
+    uint32_t off_cpu_us,off_cpu_count,max_off_cpu_us,max_off_cpu_task;
+} I2cCallTiming;
+static struct {
+    I2cCallTiming live[2],fault[2];
+    uint32_t pairs,faults,status_before_span,fault_span;
+} sbb_i2c_stage_diag;
+static atomic_uint i2c_diag_owner,i2c_diag_queue,i2c_diag_slot,i2c_diag_seen;
+static uint32_t i2c_diag_off_start,i2c_diag_off_task;
+_Static_assert(sizeof sbb_i2c_stage_diag+sizeof(i2c_diag_owner)*4+sizeof(i2c_diag_off_start)+sizeof(i2c_diag_off_task)<=256,
+               "I2C timestamp-only diagnostic budget");
+_Static_assert(sizeof(TaskHandle_t)==4,"32-bit task identity metadata");
+void __real_vTaskSwitchContext(void);
+void IRAM_ATTR __wrap_vTaskSwitchContext(void)
+{
+    /* Preserve the kernel selection verbatim. Private core0 timing only. */
+    if(xPortGetCoreID()!=0) {__real_vTaskSwitchContext();return;}
+    unsigned slot=atomic_load_explicit(&i2c_diag_slot,memory_order_acquire);
+    uint32_t owner=atomic_load_explicit(&i2c_diag_owner,memory_order_relaxed);
+    uint32_t before=(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+    uint32_t stamp=slot?(uint32_t)esp_timer_get_time():0;
+    __real_vTaskSwitchContext();
+    if(!slot)return;
+    uint32_t after=(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+    if(before==owner && after!=owner) {
+        i2c_diag_off_start=stamp;
+        i2c_diag_off_task=after;
+        ++sbb_i2c_stage_diag.live[slot-1].off_cpu_count;
+    } else if(before!=owner && after==owner) {
+        uint32_t elapsed=(uint32_t)esp_timer_get_time()-i2c_diag_off_start;
+        I2cCallTiming *timing=&sbb_i2c_stage_diag.live[slot-1];
+        timing->off_cpu_us+=elapsed;
+        if(elapsed>timing->max_off_cpu_us) {
+            timing->max_off_cpu_us=elapsed;
+            timing->max_off_cpu_task=i2c_diag_off_task;
+        }
+    }
+}
+BaseType_t __real_xQueueReceive(QueueHandle_t,void *,TickType_t);
+BaseType_t __real_xQueueGenericSendFromISR(QueueHandle_t,const void *,BaseType_t *,BaseType_t);
+BaseType_t IRAM_ATTR __wrap_xQueueReceive(QueueHandle_t queue,void *buffer,TickType_t wait)
+{
+    unsigned slot=atomic_load_explicit(&i2c_diag_slot,memory_order_acquire);
+    if(slot && (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle()==
+            atomic_load_explicit(&i2c_diag_owner,memory_order_relaxed)) {
+        /* SDK event queue is learned without reading SDK-private objects.
+         * If its first notification preceded this point, flags remain invalid. */
+        atomic_store_explicit(&i2c_diag_queue,(uint32_t)(uintptr_t)queue,memory_order_release);
+        sbb_i2c_stage_diag.live[slot-1].wait_enter=(uint32_t)esp_timer_get_time();
+        BaseType_t result=__real_xQueueReceive(queue,buffer,wait);
+        sbb_i2c_stage_diag.live[slot-1].resumed=(uint32_t)esp_timer_get_time();
+        if(result==pdTRUE)sbb_i2c_stage_diag.live[slot-1].flags|=2u;
+        return result;
+    }
+    return __real_xQueueReceive(queue,buffer,wait);
+}
+BaseType_t IRAM_ATTR __wrap_xQueueGenericSendFromISR(QueueHandle_t queue,const void *item,
+                                                   BaseType_t *woken,BaseType_t position)
+{
+    BaseType_t result=__real_xQueueGenericSendFromISR(queue,item,woken,position);
+    unsigned slot=atomic_load_explicit(&i2c_diag_slot,memory_order_acquire);
+    if(result==pdTRUE && slot && (uint32_t)(uintptr_t)queue==
+            atomic_load_explicit(&i2c_diag_queue,memory_order_acquire)) {
+        unsigned bit=1u<<(slot-1),seen=atomic_load_explicit(&i2c_diag_seen,memory_order_relaxed);
+        /* Only the core0 I2C ISR writes seen/notified while a call is active.
+         * Task clears seen only before publishing slot1, with no pending call. */
+        if(!(seen&bit))sbb_i2c_stage_diag.live[slot-1].notified=(uint32_t)esp_timer_get_time();
+        else seen|=bit<<8; /* Multiple accepted events are marked, never merged. */
+        sbb_i2c_stage_diag.live[slot-1].interrupted_task=(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+        sbb_i2c_stage_diag.live[slot-1].scheduler_state=(uint32_t)xTaskGetSchedulerState();
+        sbb_i2c_stage_diag.live[slot-1].original_woken=woken?(uint32_t)*woken:UINT32_MAX;
+        atomic_store_explicit(&i2c_diag_seen,seen|bit,memory_order_release);
+#if defined(SBB_EXPERIMENT_I2C_EVENT_YIELD) && SBB_EXPERIMENT_I2C_EVENT_YIELD
+        /* SDK ISR already yields on this flag. Request only a normal kernel
+         * selection: higher-priority Safety/radio tasks retain precedence. */
+        if(woken)*woken=pdTRUE;
+#endif
+    }
+    return result;
+}
+static void i2c_diag_begin(unsigned i)
+{
+    if(!i){memset(sbb_i2c_stage_diag.live,0,sizeof sbb_i2c_stage_diag.live);
+        atomic_store_explicit(&i2c_diag_seen,0,memory_order_relaxed);}
+    sbb_i2c_stage_diag.live[i].begin=(uint32_t)esp_timer_get_time();
+    atomic_store_explicit(&i2c_diag_slot,i+1,memory_order_release);
+}
+static void i2c_diag_end(unsigned i,ErrorCode status)
+{
+    sbb_i2c_stage_diag.live[i].end=(uint32_t)esp_timer_get_time();
+    atomic_store_explicit(&i2c_diag_slot,0,memory_order_release);
+    unsigned seen=atomic_load_explicit(&i2c_diag_seen,memory_order_acquire),bit=1u<<i;
+    sbb_i2c_stage_diag.live[i].status=status;
+    if(seen&bit)sbb_i2c_stage_diag.live[i].flags|=1u;
+    if(seen&(bit<<8))sbb_i2c_stage_diag.live[i].flags|=4u;
+}
+#endif
+
 typedef struct {
     uint16_t address;
     const uint8_t *tx;
@@ -247,7 +391,22 @@ static void bus_task(void *arg)
 {
     const BusWorker *worker=arg;
     BusId bus=worker->bus;
+#if defined(SBB_DIAG_I2C_STAGES) && SBB_DIAG_I2C_STAGES
+    if(bus==BUS_I2C_INTERNAL)atomic_store(&i2c_diag_owner,(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle());
+#endif
     if(bus==BUS_I2C_INTERNAL)SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_I2C_INTERNAL,xTaskGetCurrentTaskHandle());
+#if defined(SBB_DIAG_I2C_URGENT_SELFTEST) && SBB_DIAG_I2C_URGENT_SELFTEST
+    if(bus==BUS_I2C_INTERNAL) {
+        i2c_urgent_begin();
+        uint64_t until=(uint64_t)esp_timer_get_time()+1500u;
+        while((uint64_t)esp_timer_get_time()<until)(void)__wrap_xTaskGetTickCount();
+        i2c_urgent_selftest=uxTaskPriorityGet(NULL)==i2c_urgent_previous &&
+            !atomic_load_explicit(&i2c_urgent_owner,memory_order_acquire) &&
+            i2c_urgent_expiries==1u?1u:2u;
+        i2c_urgent_end();
+        i2c_urgent_expiries=0;
+    }
+#endif
     QueueHandle_t queue=worker->queue;
     BusRequest r;
     for (;;) {
@@ -261,14 +420,38 @@ static void bus_task(void *arg)
         case BUS_I2C_USER:
             if(r.pair) {
                 HalBusRegisterPair *pair=r.pair;
+#if defined(SBB_EXPERIMENT_I2C_PAIR_URGENT) && SBB_EXPERIMENT_I2C_PAIR_URGENT
+                if(bus==BUS_I2C_INTERNAL)i2c_urgent_begin();
+#endif
                 pair->started_us=hal_time_us();
                 status=ERR_OK;
                 for(unsigned i=0;i<2 && status==ERR_OK;++i) {
                     BusRequest part={.address=r.address,.tx=&pair->registers[i],
                         .tx_len=1,.rx=&pair->data[i*2],.rx_len=2};
+#if defined(SBB_DIAG_I2C_STAGES) && SBB_DIAG_I2C_STAGES
+                    if(bus==BUS_I2C_INTERNAL)i2c_diag_begin(i);
+#endif
                     status=i2c_run(bus,&part);
+#if defined(SBB_DIAG_I2C_STAGES) && SBB_DIAG_I2C_STAGES
+                    if(bus==BUS_I2C_INTERNAL)i2c_diag_end(i,status);
+#endif
                 }
                 pair->completed_us=hal_time_us();
+#if defined(SBB_EXPERIMENT_I2C_PAIR_URGENT) && SBB_EXPERIMENT_I2C_PAIR_URGENT
+                if(bus==BUS_I2C_INTERNAL)i2c_urgent_end();
+#endif
+#if defined(SBB_DIAG_I2C_STAGES) && SBB_DIAG_I2C_STAGES
+                if(bus==BUS_I2C_INTERNAL) {
+                    ++sbb_i2c_stage_diag.pairs;
+                    uint64_t span=pair->completed_us-pair->started_us;
+                    if(status!=ERR_OK||span>pair->max_span_us) {
+                        ++sbb_i2c_stage_diag.faults;
+                        sbb_i2c_stage_diag.status_before_span=status;
+                        sbb_i2c_stage_diag.fault_span=span<=UINT32_MAX?(uint32_t)span:UINT32_MAX;
+                        memcpy(sbb_i2c_stage_diag.fault,sbb_i2c_stage_diag.live,sizeof sbb_i2c_stage_diag.fault);
+                    }
+                }
+#endif
                 if(status==ERR_OK && pair->completed_us-pair->started_us>pair->max_span_us)
                     status=HAL_TIMEOUT;
                 length=4;

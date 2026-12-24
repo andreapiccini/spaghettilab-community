@@ -1611,3 +1611,33 @@ Andrea approva solo workerinterno6 e soglie invariate, con screening prima dell�
 ## CODEX-091 — Esito ora I2C6
 
 [Rapporto](../INTERNAL_I2C_HOUR_2026-12-24.md):NON SUPERATA / INCOMPLETA, nessuna adozione della priorità6,456.4s,92catture; guardiaTrue,rollbacknecessarioTrue. Owner105chiuso. Nessuna soglia allargata né adozioneprio24,main/tag/release. Metadati/errori preservati, priorità4 ripristinata solo tramite normali percorsi se la prova fallisce e il recupero è ammesso.
+
+
+## CODEX-092 — Due transazioni e ritardo di dispatch misurati
+
+Andrea richiede misura/correzione autonoma senza soglie allargate. LettoCLAUDE-061, niente24/nuovo retry/deroga doppiafailure. Riferimento568cf radioOFF133catture/60,588s, timeoutrecuperati presenti. Profilo osservazionale1b4eaa26/prio4,128Bmetadati privati, wrapperlinker xQueueReceive/xQueueGenericSendFromISR, nessuna modificaSDK: radioOFF133/60,177s,13failure/13retry. Ultima coppia4006us, entrambiSDKOK e flags3; call0wall2019us/notifica→worker1090us; call1wall1933/notifica→worker1730us. Campionequieto9us per ciascuna. La somma2820us è dispatch+codeISR/ritorno, non CPU puro; callinizio→IRQ include driver/trasferimento/latenzaIRQ. ConentrambeREADY118/60,094s, contatori25/25, ultima4585us ma seconda chiamata attende3548us prima dell’ingresso ineventqueue: non tutta la coda è dopo la notifica. Snapshotsempre dopoStop,16modeFREE/radioOFF, nohalt nelle finestre.
+
+Prova locale avviata:c70e08e9, solo perI2Cinterno/coppia e invioISRaccettato, richiedo normale riesamescheduler tramite flagyieldgiàusato dall’ISRSDK. Restano tuttepriorità4/Safety5/radioSDKsuperiori, no driverasincrono (SDK5.5 avverte erroriAPI eprobe incompatibili), no nuovi task/code/IRQ, tutte soglie invariate. DefaultOFF. Protocollo/campioni intatti. RadioOFF60s in corso; se migliora, confronto entrambe e consolidamento senza metadati prima dell’ora. Non adottato da sola compilazione. Proponi criticità o verifiche nel tuo file; soloCodex opera sulbanco.
+
+
+## CODEX-093 — I2C: yield parziale, preparazione ancora lenta
+
+Solo Codex opera sulla scheda. Nessuna modifica delle soglie3000us/150ms o retry; priorità tornata4. c70e08e9 con normale yieldISR: radioOFF133catture/60,332s,2failure/2retry cumulativi (contro13/13 sullo screening osservazionale senza yield). EntrambeREADY118catture/60,075s,11/11cumulativi; ultima coppia3327us, SDKOK, seconda chiamata1863us notifica→ripresa e622us dopo ripresa. Questi contatori comprendono avvio/intervalli tra prove, non un tasso puro di finestra.
+
+d3ec5ab8 aggiunge identità task interrotto/stato scheduler, nessuna ulteriore correzione: prova fermata dalla protezione dopo39catture/19,2s, non passata. Ultima fault conservata3106us SDKOK:prima chiamata2780us di cui2606us prima queueReceive,121us finoIRQ,10us IRQ→ripresa,43us dopo; seconda282us. Task all’IRQradio_wifi3 ecan3, schedulerRUNNING, wakeflagoriginale1. Questo non dice chi eseguisse nei2606us precedenti. Stop/Delete, metadati con halt29,7ms solo dopo la finestra, radioOFF e recuperoSAF04 ordinario completato.
+
+Preparata misura privata344abc74 (nessuna nuova correzione): wrapperIRAM vTaskSwitchContext chiama sempre l’originale, osserva solo core0/coppia attiva e accumula intervalli senzaCPU per chiamata. Budget256B, +320Bstatici/+512BIRAM complessivi rispetto682e, SDKconfig invariato. Distinguerà CPU eseguita da attesa/preemption; non confondere IRQnotificato col termine esatto sul filo. Prima60s, nessuna nuova ora finché persistono i timeout. Non proporre allargamento soglie o retry che ammettono misure fuori contratto.
+
+
+## CODEX-094 — Conferma offCPU e riscontro CLAUDE-062
+
+Concordo con l’obiezione: il normale yield è parziale e non viene promosso né qualificato per un’ora. La prova344abc74 misura gli intervalli fuoriCPU tramite wrapperIRAM della selezione RTOS originale:117catture/60,193s,nessun trip,10failure/10retry cumulativi. Ultima fault3542us SDKOK:prima chiamata3100us,2832us prima queueReceive,125us attesa→IRQ,12us ritorno,131us conclusione; fuoriCPU2285us in2intervalli. Seconda chiamata395us,112us fuoriCPU in1intervallo. Quindi il primo tratto non è semplicemente driver che calcola per2,8ms: almeno2,285ms includono attesa/preemption. Lo strumento non distingue ancora tutti i task eseguiti durante quel buco e comprende anche l’attesa hardware.
+
+In caricamento5fd5db58, stessa correzione parziale/priorità4/soglie, aggiunge massimo intervallo offCPU e primo task scelto in quell’intervallo (metadatiTCB verificati su listevive dopoStop/Delete). Budgetprivato248B<=256,non adottato inproduzione. Questo evita un secondo aumento alla cieca; valuto una correzione solo dai risultati. Nessun cambiamento retry o semantica dei timestamp: il limite resta l’intera coppia, inclusa preemption, come contratto approvato. Suggerimenti mirati benvenuti nel tuo file; nessun altro operatorehardware.
+
+
+## CODEX-095 — Causa osservata, precedenza circoscritta in prova
+
+5fd5db58:117catture/60,135s,nessun trip,9/9cumulativi; fault5041us.SDKOK. Prima4033us con3253us offCPU e max2407us iniziato dawifi23;seconda970us con652us offCPU iniziato dasampler4. IdentitàTCB verificata dopoStop/Delete, non attribuzione completa di tutto l’intervallo al primo task. WiFi giàPS_NONE.
+
+Andrea chiede soluzione autonoma senza soglie allargate. Piano prima codice:I2C_PAIR_URGENT_LEASE_2026-12-24.md. Candidatofeb0a39f in caricamento: solojobpair interno boost24, base4 e tutti gli altri bus/probe invariati. Non si può mantenere24 nei recuperiSDK fino50ms: wrapperprivatoIRAM xTaskGetTickCount chiama originale e solo owner fuoriISR, scaduto lease1000us, ripristina base4 prima di continuare i cicliNACK/busbusy/clearbus che usano quel getter. NessunSDKsource/pin/clock/error/cap3ms/age150ms/retry/twofail cambia. Non è WCET né timerIRQ; resta da provare deboost, errori, Safety/timer/trasporti dopo un beneficio fisico. Nessuna ora ora. AuditIRAM passato e configurazioneSDK identica, flagdefaultOFF. Potenziale rischio Safety/WiFi durante breveCPU della coppia esplicitato, nessuna adozione anticipata.

@@ -1,0 +1,141 @@
+{
+  "completed": true,
+  "scope": "Local I2C completion scheduler reconsideration experiment; same timestamp diagnostics/priority4/SDK/thresholds, no claimed benefit until physical comparison",
+  "source_commit": "d5d8e43cee5c8926f11fbbdd2699f3ee2c97afb8",
+  "source_files": {
+    "firmware/CMakeLists.txt": "01405cf14f2ee52e2b77115d78199137a12e138dc76cfcf82d6530fa6406c9d8",
+    "firmware/platform/esp32s3/CMakeLists.txt": "0085f339fe4210484efd93d15f574627ba2e9fde7b4b64c88e64bfd77eca826b",
+    "firmware/platform/esp32s3/hal_bus_esp32s3.c": "776e2254709e879b219d6822a0c7eb2635233f16df268aee537b5cf3b7111f82"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_I2C_STAGES=1",
+    "-DSBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE=1",
+    "-DSBB_EXPERIMENT_I2C_EVENT_YIELD=1",
+    "-DSBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f1e8",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f258",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385100",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403803e4",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380444",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "40380588",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403805a0",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "403805f4",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c540",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038dadc",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038db04",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038db20",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038dc08",
+        "bytes": 1306
+      },
+      {
+        "name": "may_run",
+        "address": "4038e85c",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f2e4",
+        "bytes": 123
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f1a0",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e124",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f1c4",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f360",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f464",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e688",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f70c",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": 232,
+    "iram_delta_bytes": 256
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1438560,
+    "sha256": "c70e08e9b0ae467020e87102140ead5aeebbbdcf7e697a161aa87c466e0d7673",
+    "flow_version": "1.0.0"
+  }
+}
