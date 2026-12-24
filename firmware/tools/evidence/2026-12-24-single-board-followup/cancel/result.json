@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "scope": "Three active digital captures cancelled through ordinary Stop/Delete, followed by new acquisition; no simulated failures",
+  "cycles": [
+    {
+      "cycle": 0,
+      "ack_seconds": 0.006175708025693893,
+      "stop_requested_seconds": 0.058545042062178254,
+      "clean_seconds": 0.9091438329778612,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 63.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "cycle": 1,
+      "ack_seconds": 0.005663417046889663,
+      "stop_requested_seconds": 0.08488874998874962,
+      "clean_seconds": 0.8983063340419903,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "cycle": 2,
+      "ack_seconds": 0.005320375086739659,
+      "stop_requested_seconds": 0.06376762501895428,
+      "clean_seconds": 0.8883961670799181,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 62.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "boot": 446,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "adc_after_cancel": {
+    "capture_id": 290,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": true,
+    "rate_hz": 10000,
+    "samples": 1000,
+    "bytes": 2000,
+    "sha256": "dbbd0a12550c9600d0e8cf329c15329889e188ed4f42dff5aa2097f03e4fe407",
+    "host_seconds": 0.1510716249467805
+  },
+  "digital_after_cancel": {
+    "capture_id": 291,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": false,
+    "rate_hz": 1000000,
+    "samples": 1000
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 51.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 446,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  }
+}

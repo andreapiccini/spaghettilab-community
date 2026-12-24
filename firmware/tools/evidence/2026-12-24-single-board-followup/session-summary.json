@@ -1,0 +1,448 @@
+{
+  "completed": true,
+  "first_boot_count": 446,
+  "initial_boot_count": 446,
+  "archive_after_recovery": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 60.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/cancel/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 51.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/boundaries/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 4,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/ota-negative/screen_persistent.py",
+      "error": "AssertionError(\"RuntimeError('firmware_end: error 0x0f08 at 0: ')\")",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 6,
+        "running": [],
+        "cpu_load": 37.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 446,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 5,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/ota-recovery/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 6,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/radio-vm/screen_persistent.py",
+      "error": "RuntimeError('read_variables: error 0x0906 at 0: ')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 446,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 7,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/radio-vm-retry/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 36.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 8,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/ota-restore/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 9,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/adc2-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 10,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/large-vm/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 67.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 11,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/reconnect/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 54.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 12,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-reuse-2026-12-24/exit-guard/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 13,
+      "action": "stop",
+      "completed": true
+    }
+  ],
+  "error": null
+}

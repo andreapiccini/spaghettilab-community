@@ -1,0 +1,84 @@
+{
+  "completed": true,
+  "scope": "Physical USB exact capture capacities: PSRAM loan prefix boundary and next sample, full public maximum; invalid request recovery; radios OFF",
+  "captures": [
+    {
+      "capture_id": 292,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": false,
+      "rate_hz": 245984,
+      "samples": 245984,
+      "bytes": 491968,
+      "sha256": "5812bdbf4bd9ab3cfdeeca31d5ce6e41e837c1704a6289f13873d1883fa85d58",
+      "host_seconds": 12.114091625087894
+    },
+    {
+      "capture_id": 293,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": false,
+      "rate_hz": 245985,
+      "samples": 245985,
+      "bytes": 491970,
+      "sha256": "e12bc976525f23e10358cf83fe5850cc586a61129f7799e65dd875fa45b5b422",
+      "host_seconds": 12.147685833042488
+    },
+    {
+      "capture_id": 294,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": false,
+      "rate_hz": 819200,
+      "samples": 262144,
+      "bytes": 524288,
+      "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+      "host_seconds": 12.136200416949578
+    }
+  ],
+  "boot": 446,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "over_capacity_rejection": "capture: error 0x0403 at 0: ",
+  "adc_after_rejection": {
+    "capture_id": 295,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": true,
+    "rate_hz": 10000,
+    "samples": 1000,
+    "bytes": 2000,
+    "sha256": "74a715002fc2b1ea7b590d7f1eaf9f35a6842a5c869a8f74a9283880fa5059a2",
+    "host_seconds": 0.15267458301968873
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 68.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 446,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  }
+}

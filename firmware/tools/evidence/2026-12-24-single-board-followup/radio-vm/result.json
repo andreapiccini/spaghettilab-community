@@ -1,0 +1,27 @@
+{
+  "completed": false,
+  "scope": "Physical USB load/verify/start two VM chapters with Wi-Fi and BLE READY, 10/20ms counters for60s; not simultaneous TCP+GATT traffic or maximum package size",
+  "observations": [],
+  "boot": 446,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radios": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "asset_sha256": "b46d0b0ae7204029c858f501bef92455b7c782c0d84fd950599ee910b6e716ed",
+  "error": "RuntimeError('read_variables: error 0x0906 at 0: ')"
+}

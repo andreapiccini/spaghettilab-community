@@ -3664,5 +3664,30 @@
       "peripheral/load and multi-board CAN separate"
     ],
     "full_v1_qualification": false
+  },
+  "single_board_followup_2026_12_24": {
+    "report": "SINGLE_BOARD_FOLLOWUP_2026-12-24.md",
+    "source_commit": "6fcab42",
+    "firmware_sha256": "4b09220cff39208fceb8daab7064c589e65077793021de8a7f21a47ba0769cee",
+    "physical_pass": [
+      "286 alternating captures/60.132s",
+      "3 active Stop/Delete cancellation cycles and reuse",
+      "245984/245985/262144 samples exact capacities and over-capacity refusal",
+      "TwoVM10/20ms with Wi-Fi/BLE READY60.386s",
+      "ADC2 10/10 oneshot and DMA refusal",
+      "60104B linear program load/verify/start with both radioREADY",
+      "3 logical Hello reconnections during active capture and reuse",
+      "Valid selfOTA restore and SDK confirmation; final guard"
+    ],
+    "open": [
+      "OTA malformed-image error code HAL_IO vs expected FW_INVALID_IMAGE: FW-NEG-01",
+      "Complex verifier control-flow under RAM pressure",
+      "Extended stability/global stacks and original unqualified criteria",
+      "Known signal trigger/accuracy and external electrical/peripheral/multiboard tests"
+    ],
+    "final_boot": 447,
+    "final_crash_counter": 0,
+    "owner_closed": true,
+    "closes_all_tickets": false
   }
 }

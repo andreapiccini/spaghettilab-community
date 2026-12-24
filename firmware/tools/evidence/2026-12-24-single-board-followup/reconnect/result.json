@@ -1,0 +1,87 @@
+{
+  "completed": true,
+  "scope": "New ordinary USB Hello/session during active1500ms digital capture, same physical cable; not physical disconnect, no reset/deploy/VM Start caused by Hello",
+  "cycles": [
+    {
+      "cycle": 0,
+      "old_capture_request": 669272010,
+      "status_after_new_hello": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 50.0,
+        "slowest_turn_us": 816
+      },
+      "boot_after_new_hello": 447
+    },
+    {
+      "cycle": 1,
+      "old_capture_request": 669272039,
+      "status_after_new_hello": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 832
+      },
+      "boot_after_new_hello": 447
+    },
+    {
+      "cycle": 2,
+      "old_capture_request": 669272068,
+      "status_after_new_hello": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 752
+      },
+      "boot_after_new_hello": 447
+    }
+  ],
+  "boot": 447,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "new_capture_samples": 1000,
+  "new_adc": {
+    "capture_id": 5,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": true,
+    "rate_hz": 10000,
+    "samples": 1000,
+    "bytes": 2000,
+    "sha256": "fb5e03797d2eb0e96878be4f842bdfc8c2a4161ded3515ea361ea1068760573b",
+    "host_seconds": 0.16416004195343703
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 54.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 447,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  }
+}

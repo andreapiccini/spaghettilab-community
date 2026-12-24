@@ -1,0 +1,174 @@
+{
+  "scope": "Physical single-board USB qualification followup; original failed attempts retained; no new firmware edits",
+  "date": "2026-12-24",
+  "source_commit": "6fcab42",
+  "firmware_sha256": "4b09220cff39208fceb8daab7064c589e65077793021de8a7f21a47ba0769cee",
+  "uid": 30962499065124,
+  "bench": "One board, USB only; no external signal/load; Wi-Fi STA and BLE READY in indicated cases",
+  "final_boot": 447,
+  "final_crash_counter": 0,
+  "owner_closed": true,
+  "private_values_scan_passed": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2303,
+      "sha256": "129b74bf88e64915defe7a6ab115cd979de7ce1cda8db9572245f05c02761078"
+    },
+    {
+      "path": "adc2-both/adc2.sbp",
+      "bytes": 284,
+      "sha256": "5061be7308cc1ea1a3a7187e31eea3c68a5d876081428d99208758479ac42830"
+    },
+    {
+      "path": "adc2-both/adc2.sbs",
+      "bytes": 1302,
+      "sha256": "65da0e516d7b32ffcd32e1a574b160ba80cc78ed99daae25e138c2d1a613a656"
+    },
+    {
+      "path": "adc2-both/result.json",
+      "bytes": 10147,
+      "sha256": "acba48b59d6ee1ea89d10d80fe3797575bb6b54519133135f910137a0933ef7d"
+    },
+    {
+      "path": "adc2-both/screen_persistent.py",
+      "bytes": 2511,
+      "sha256": "1159a884de715ef90c5412358db3616d86dcb45dc66405dcc06bea84f9959382"
+    },
+    {
+      "path": "bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "boundaries/result.json",
+      "bytes": 2278,
+      "sha256": "3bf290fb6c24fc89c80d5ae0292f2557f24b2b67ab89c812ca6b7be02bad5202"
+    },
+    {
+      "path": "boundaries/screen_persistent.py",
+      "bytes": 2014,
+      "sha256": "25963a280b8eb3e973bd48d06d584f10837619ce1360308f62353db3e03fb28a"
+    },
+    {
+      "path": "cancel/result.json",
+      "bytes": 2384,
+      "sha256": "46705cd8ce0d79ac9795961172601ab5119c3300c246e98cc38d5ce0cdf156e1"
+    },
+    {
+      "path": "cancel/screen_persistent.py",
+      "bytes": 1796,
+      "sha256": "d3715bfdb0c986970d68956bac6716b163b7187ca201390f210ebb2e4d662440"
+    },
+    {
+      "path": "exit-guard/result.json",
+      "bytes": 2948,
+      "sha256": "b8ebff5cd20779277f4ce6956e1984d21df6b59014645da5ca7e32c105952fa5"
+    },
+    {
+      "path": "exit-guard/screen_persistent.py",
+      "bytes": 1523,
+      "sha256": "32171daf55081ae0ac83f9d5d5def11941aac3ae0355aab67f49f020e7267206"
+    },
+    {
+      "path": "large-vm/generate_source.py",
+      "bytes": 150,
+      "sha256": "07737f6b0ff1576941a4feed278e6276ae8f74c7c88bcf200800c51b2ce223cf"
+    },
+    {
+      "path": "large-vm/large.sbp",
+      "bytes": 60104,
+      "sha256": "dd730701b7eb7f3057b9b535e95e7feb37f6c01db003b70232678812cd97c52c"
+    },
+    {
+      "path": "large-vm/result.json",
+      "bytes": 4100,
+      "sha256": "c94e1c14cd07fcc06a2e9ab50186008a6548310215fc0edd674106f0713974c7"
+    },
+    {
+      "path": "large-vm/screen_persistent.py",
+      "bytes": 1935,
+      "sha256": "79edd3335ce6af709792af50eda981d22eb3334d137da185853cae0fc878c61e"
+    },
+    {
+      "path": "ota-negative/invalid-image.bin",
+      "bytes": 512,
+      "sha256": "110009dcee21620b166f3abfecb5eff7a873be729d1c2d53822e7acc5f34eb9b"
+    },
+    {
+      "path": "ota-negative/result.json",
+      "bytes": 754,
+      "sha256": "f471950bf4324447b775db62519b14e09fa51124525917fd043870192fbded85"
+    },
+    {
+      "path": "ota-negative/screen_persistent.py",
+      "bytes": 1626,
+      "sha256": "7031b11b7476c9d1ca070c78eca5b6289ac68d8008fbfc0095c999e422cf5015"
+    },
+    {
+      "path": "ota-recovery/result.json",
+      "bytes": 937,
+      "sha256": "db824bdad72b61d91162899e174662cb2bafba360cedd76cb50a39eac6167306"
+    },
+    {
+      "path": "ota-recovery/screen_persistent.py",
+      "bytes": 924,
+      "sha256": "0e0d6b1a689602ba15744dc6544e4f459740d52025726f25d63a1c2d1d94e93d"
+    },
+    {
+      "path": "ota-restore/result.json",
+      "bytes": 284149,
+      "sha256": "411a435c6e9e434eed20b8c65b9a679602c6f6dde5b56b9a4fdd6e92bec6954a"
+    },
+    {
+      "path": "ota-restore/screen_persistent.py",
+      "bytes": 6184,
+      "sha256": "3970091f2c3b09f349d4734fb9ccee2427d422dfa0d81cfc861cd0ac6744e689"
+    },
+    {
+      "path": "radio-vm/result.json",
+      "bytes": 833,
+      "sha256": "ecd2eb99a44ef3edf44cc1b2b895c439bcd26d303683b073f56e9ddda8000701"
+    },
+    {
+      "path": "radio-vm/screen_persistent.py",
+      "bytes": 2290,
+      "sha256": "6a824e1df5da34786d2aace84f4034f4f995d2e5a393dde8f50a60ba051e1977"
+    },
+    {
+      "path": "radio-vm-retry/result.json",
+      "bytes": 15555,
+      "sha256": "010d01593b04f44f1f5f0b38b78bb173da59c8ec7f6ab9eeadce46bedead344c"
+    },
+    {
+      "path": "radio-vm-retry/screen_persistent.py",
+      "bytes": 2367,
+      "sha256": "1fd72c87f836d1d56f6617a519490fd5cade06077d1175dc4562fc2b1da36b00"
+    },
+    {
+      "path": "reconnect/result.json",
+      "bytes": 2180,
+      "sha256": "e30e95e72b7124a3ce83d18d962834a3c7b6d25aa667b9bddcbba6cfb15359de"
+    },
+    {
+      "path": "reconnect/screen_persistent.py",
+      "bytes": 1997,
+      "sha256": "415a19f77138875cc46eb01e141b250e2bdba8746b4e6856ced1a75a7878aee5"
+    },
+    {
+      "path": "reuse/result.json",
+      "bytes": 74061,
+      "sha256": "2b8a6e1b94cee695cfed883c47ff67c7fa9a91a594db741c997861f9d3968b93"
+    },
+    {
+      "path": "reuse/screen_persistent.py",
+      "bytes": 1566,
+      "sha256": "f18f53e5f14b59ff03ea2f006bf8c0b5ee63f694e53c61990734bc6dc9260595"
+    },
+    {
+      "path": "session-summary.json",
+      "bytes": 10982,
+      "sha256": "c7bcdeda04c24fb747d43bab1289d3b6eb9ef92bacf136a08e779ad099e2629e"
+    }
+  ]
+}
