@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "scope": "Post-fault Power timing/retry metadata only after programStop/Delete, radiosOFF, all modesFREE; row2 remains safetyLOCKED. No payload/stack/credentials or firmware calls; no functional timing claim",
+  "running_elf_sha256": "6eaafad407e7c29acc44fc3681819436368f63c18a5510c5472bf24939ccfb80",
+  "retry_words": [
+    76,
+    75,
+    169536142,
+    2
+  ],
+  "pair_started_us": 13168766625,
+  "pair_completed_us": 13168767319,
+  "reading_time_us": 13168767319,
+  "reading_status": 0,
+  "pending_failures": 0,
+  "halt_seconds": 0.02129620802588761,
+  "cores_resumed": true
+}

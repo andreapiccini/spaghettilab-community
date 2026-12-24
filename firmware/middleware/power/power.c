@@ -138,11 +138,29 @@ ErrorCode power_request_refresh(uint64_t not_before)
 #if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
 /* Diagnostic only in this experimental profile. Power owner writes, read
  * outside performance windows; no hot-path message, API or extra timer. */
-static struct {uint32_t failures,fast_retries;uint64_t last_failure_us;} sbb_power_retry_stats;
-_Static_assert(sizeof sbb_power_retry_stats<=16,"Bounded recovery experiment metadata");
+static struct {
+    uint32_t failures,fast_retries;uint64_t last_failure_us;
+    uint32_t phase_status,pair_span_us,reading_age_us,previous_failures;
+} sbb_power_retry_stats;
+_Static_assert(sizeof sbb_power_retry_stats<=32,"Bounded recovery experiment metadata");
 #endif
-static void failure(void)
+static void failure(ErrorCode cause)
 {
+    (void)cause;
+#if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
+    /* Post-fault metadata only: preserve the first failing SDK/completion
+     * reason and actual span, without logging or changing retry/admission. */
+    sbb_power_retry_stats.phase_status=((uint32_t)p.phase<<16)|(uint32_t)cause;
+#if PAIR_JOB
+    uint64_t span=p.pair.completed_us>=p.pair.started_us?p.pair.completed_us-p.pair.started_us:UINT64_MAX;
+#else
+    uint64_t span=hal_time_us()-p.cycle_started;
+#endif
+    uint64_t age=hal_time_us()-p.reading.timestamp_us;
+    sbb_power_retry_stats.pair_span_us=span<=UINT32_MAX?(uint32_t)span:UINT32_MAX;
+    sbb_power_retry_stats.reading_age_us=age<=UINT32_MAX?(uint32_t)age:UINT32_MAX;
+    sbb_power_retry_stats.previous_failures=p.failures;
+#endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     ++power_profile.errors;
 #endif
@@ -206,13 +224,13 @@ ErrorCode power_round(void)
     if(p.phase==VOLTAGE) {
         p.pair=(HalBusRegisterPair){.registers={2,4},.max_span_us=PAIR_MAX_US};
         ErrorCode err=hal_bus_read_register_pair(BUS_I2C_INTERNAL,0x40,&p.pair,done);
-        if(err!=ERR_OK){p.pending=0;failure();}
+        if(err!=ERR_OK){p.pending=0;failure(err);}
         return err;
     }
 #endif
     ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, p.tx, tx_len,
                                       rx_len ? p.rx : NULL, rx_len, done);
-    if (err != ERR_OK) { p.pending = 0; failure(); }
+    if (err != ERR_OK) { p.pending = 0; failure(err); }
     return err;
 }
 
@@ -226,7 +244,8 @@ ErrorCode power_on_completion(const HalCompletion *item)
     if(p.phase==VOLTAGE)expected=4;
 #endif
     if (item->status != ERR_OK || item->length != expected) {
-        failure(); return item->status != ERR_OK ? item->status : PWR_READING_FAILED;
+        failure(item->status != ERR_OK ? item->status : PWR_READING_FAILED);
+        return item->status != ERR_OK ? item->status : PWR_READING_FAILED;
     }
     if (p.phase == CONFIG) p.phase = CALIBRATION;
     else if (p.phase == CALIBRATION) {
@@ -243,7 +262,7 @@ ErrorCode power_on_completion(const HalCompletion *item)
         p.phase = CURRENT;
     } else {
         if (hal_time_us() - p.cycle_started > PAIR_MAX_US) {
-            failure(); return PWR_READING_FAILED;
+            failure(PWR_READING_FAILED); return PWR_READING_FAILED;
         }
         uint16_t raw = (uint16_t)((p.rx[0] << 8) | p.rx[1]);
         uint64_t completed=hal_time_us();
@@ -253,7 +272,7 @@ ErrorCode power_on_completion(const HalCompletion *item)
         uint64_t completed=p.pair.completed_us;
         if(completed<p.cycle_started || completed>hal_time_us() ||
            completed-p.cycle_started>PAIR_MAX_US) {
-            failure();return PWR_READING_FAILED;
+            failure(PWR_READING_FAILED);return PWR_READING_FAILED;
         }
         p.voltage=(uint16_t)((p.pair.data[0]<<8)|p.pair.data[1]);
         uint16_t raw=(uint16_t)((p.pair.data[2]<<8)|p.pair.data[3]);

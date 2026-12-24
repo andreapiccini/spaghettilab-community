@@ -1,0 +1,9 @@
+# Diagnosi mirata del Power trip della qualifica
+
+Andrea richiede individuazione e correzione senza allargare soglie, poi nuova prova di un'ora. Prima fase autorizzata: diagnosi privata nel percorso già esistente, non una nuova politica o correzione presunta.
+
+Sulboot447 con immagine4b09, dopoStop/Delete, radioOFF e tutte le righe in modalitàFREE (riga2 restaLOCKED dallaSafety), lettura di soli metadati con halt21,3ms, cores ripresi:76fallimenti e75retry rapidi, ultima failure8759470734us. Safety_trip originale8759472ms/PWR_READING_FAILED: ultima failure circa1,27ms prima del trip. I dati sono compatibili con una seconda failure consecutiva; l'attuale letturaPower è nuovamenteOK, ma non sblocca automaticamente la riga. Non dimostrano ancora timeout3ms, NACK o il codice esatto della failure. Nessun debugger nella finestra funzionale dell'ora fallita.
+
+Si estende di **16B** il solo record privato già presente sottoSBB_EXPERIMENT_POWER_BOUNDED_RETRY: fase/codice originale, durata della coppia, età della lettura precedente e numero di failure precedenti. Nessun log in hotpath, API/ownership/task/stack/queue/timer nuovo. Non cambia il ramo operativo di failure né alcuna protezione. Restano3ms coppia,150ms freschezza,20ms primo retry,100ms periodo, due failure e normali controlliRecovery. Non è un bypass e non è una soluzione adottata.
+
+Verifiche: compilazioneON/OFF del percorsoPower, SDKprofilo identico4b09 e controlli preflash pertinenti; recuperoSAF-04 ordinario solo se accettato dal supervisore; riproduzione fisica breve con radio/catture, metadati letti soltanto dopoStop. Correzione scelta dai dati; nuovi impatti architetturali richiedono piano concreto e conferma prima del codice. Non avviare l'ora di qualifica come se la diagnostica avesse già risolto il problema. Ripristino:4b09 congelata. Nessunmain/tag/release/eFuse/provisioning.
