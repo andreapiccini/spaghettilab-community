@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "scope": "Approved digital PSRAM workspace candidate, full8block ring/FIFO/rates retained; SDK/LED/Power/limits/security unchanged; no credential logging",
+  "image_sha256": "275b8268c0545f356560c506685400f4dfb48f8ca3ee341c6c00d11500895eb9",
+  "image_bytes": 1437648,
+  "last_chunk_sent": 2807,
+  "transfer_seconds": 92.93199533305597,
+  "sdk_confirmation_observed": true,
+  "boot_count_before_upload": 439,
+  "firmware_begin_seconds": 12.364210667088628,
+  "firmware_end_seconds": 5.886443833936937,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3153103397
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3153103397
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 46.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "raw_local_result_sha256": "b97028381891508db9837dcf70592507fc3402b29439a5bf9cb5395fd01ef000",
+  "events_count": 4,
+  "events_sha256": "68d13b444964ab274d712f81918b1d8f893118b11d82ff263fe9c091fb1e6eab",
+  "events_before_postboot_hello_count": 2914,
+  "events_before_postboot_hello_sha256": "ac0001be09d649bcb49e85512e4c6e33df26ad4af2afe603f7e8997009601371"
+}

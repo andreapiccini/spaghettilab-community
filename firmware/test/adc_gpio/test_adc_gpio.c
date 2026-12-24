@@ -128,6 +128,10 @@ ErrorCode sampler_digital_start(uint16_t rows,uint32_t rate)
 #endif
  return HAL_NOT_SUPPORTED;
 }
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+ErrorCode sampler_digital_start_with_workspace(uint16_t rows,uint32_t rate,const HalSamplerWorkspace *workspace)
+{(void)workspace;return sampler_digital_start(rows,rate);}
+#endif
 ErrorCode sampler_digital_stop(void){return ERR_OK;}
 ErrorCode sampler_digital_read(uint16_t *out,uint16_t max,uint16_t *count)
 {

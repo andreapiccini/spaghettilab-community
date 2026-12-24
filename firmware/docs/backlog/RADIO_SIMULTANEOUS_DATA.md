@@ -1,3 +1,5 @@
+> **MEAS-RAD-DMA aggiornato24dicembre:** [prestitoarena e collaudo](../../tools/DIGITAL_PSRAM_2026-12-24.md) risolve il caso digitale15000campioni con entrambe radioREADY;1MHz verificato nello screening. Massimafinestra con due radio, segnale noto e negativi restano aperti. CollegamentoFlowunico confermato dall’utente. Il vecchio budget32256B interni sotto riguarda il percorso originale, non la variante in prestito.
+
 # RAD-CONC-01 — dati Wi-Fi e Bluetooth contemporanei
 
 > Aggiornamento24dicembre: Andrea accetta **un solo collegamento Flow**. Il trafficoFlow simultaneo resta un'eventuale estensione futura e non è l'obiettivo della sessione corrente. Priorità alla cattura digitale con due driver radio accesi; [indagine e piano workspacePSRAM](../architecture/PROPOSED_DIGITAL_CAPTURE_PSRAM_WORKSPACE_2026-12-24.md), da approvare. Nessun firmware modificato.

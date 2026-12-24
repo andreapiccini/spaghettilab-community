@@ -34,6 +34,7 @@ idf_component_register(SRCS ${_usb_echo_src} main_esp32s3.c pulse_symbols.c samp
                             ${_bench_srcs}
                        INCLUDE_DIRS bench . ../radio_core
                        LDFRAGMENTS ${_timing_ldfragments}
+                       PRIV_REQUIRES esp_mm
                        REQUIRES entry common generated platform_services
                                 system comm esp_timer efuse checksum ${_deadline_requires}
                                 esp_driver_usb_serial_jtag esp_driver_twai storage nvs_flash

@@ -3634,5 +3634,35 @@
     "crash_counter": 0,
     "owner_closed": true,
     "full_v1_qualification": false
+  },
+  "digital_psram_followup_2026_12_24": {
+    "report": "tools/DIGITAL_PSRAM_2026-12-24.md",
+    "image_sha256": "4b09220cff39208fceb8daab7064c589e65077793021de8a7f21a47ba0769cee",
+    "scope": "screening, not full v1",
+    "digital_two_radios_60s_pass": true,
+    "rates_hz": [
+      10000,
+      100000,
+      1000000
+    ],
+    "samples_per_capture": 15000,
+    "internal_conservative_min_bytes": 11443,
+    "psram_conservative_min_bytes": 111652,
+    "full_arena_fallback_samples": 262000,
+    "fallback_radios": "OFF",
+    "adc_digital_alternation_pass": true,
+    "timer_mean_extra_us": 48.8433364483164,
+    "timer_max_extra_us": 516,
+    "ota_exit_pass": true,
+    "last_checkpoint_boot": 443,
+    "owner101_closed": true,
+    "remaining": [
+      "known electrical waveform/bit mapping/sample integrity",
+      "triggers/cancel/reconnect negative qualification",
+      "program verifier/memory pressure",
+      "maximum window with two radio drivers",
+      "peripheral/load and multi-board CAN separate"
+    ],
+    "full_v1_qualification": false
   }
 }

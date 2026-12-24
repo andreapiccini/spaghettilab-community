@@ -60,9 +60,30 @@ static void test_full_512kb_window_keeps_guards_and_order_after_wrap(void)
     for(uint32_t i=0;i<capacity;++i) {capture_ring_get(&full,i,&value);TEST_ASSERT_EQUAL(i<capacity/2?0:4,value);}
     TEST_ASSERT_EQUAL_HEX16(0x1234,memory[0]);TEST_ASSERT_EQUAL_HEX16(0xabcd,memory[capacity+1]);free(memory);
 }
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+#include "hal_sampler.h"
+static void test_partitioned_ring_wrap_preserves_entire_dma_loan_tail(void)
+{
+    const uint32_t capacity=(D53_CAPTURE_BUFFER_BYTES-HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES)/2u;
+    uint16_t *arena=malloc(D53_CAPTURE_BUFFER_BYTES);TEST_ASSERT_NOT_NULL(arena);
+    for(uint32_t i=capacity;i<D53_CAPTURE_BUFFER_BYTES/2u;i++)arena[i]=0xa55a;
+    CaptureRing part;TEST_ASSERT_EQUAL(ERR_OK,capture_ring_init(&part,arena,capacity,15000,50,0,1,4,0));
+    for(uint32_t i=0;i<capacity+37;i++)TEST_ASSERT_FALSE(capture_ring_push(&part,0));
+    for(uint32_t i=0;i<7500;i++)TEST_ASSERT_EQUAL(i==7499,capture_ring_push(&part,4));
+    for(uint32_t i=capacity;i<D53_CAPTURE_BUFFER_BYTES/2u;i++)TEST_ASSERT_EQUAL_HEX16(0xa55a,arena[i]);
+    uint16_t sample;
+    for(uint32_t i=0;i<15000;i++){TEST_ASSERT_EQUAL(ERR_OK,capture_ring_get(&part,i,&sample));TEST_ASSERT_EQUAL(i<7500?0:4,sample);}
+    TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,capture_ring_init(&part,arena,capacity,capacity+1,0,0,0,0,0));
+    free(arena);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_full_512kb_window_keeps_guards_and_order_after_wrap);RUN_TEST(test_rising_trigger_at_twenty_percent_after_wrap);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    RUN_TEST(test_partitioned_ring_wrap_preserves_entire_dma_loan_tail);
+#endif
+RUN_TEST(test_full_512kb_window_keeps_guards_and_order_after_wrap);RUN_TEST(test_rising_trigger_at_twenty_percent_after_wrap);
     RUN_TEST(test_analog_falling_and_level_triggers);RUN_TEST(test_immediate_forced_and_full_prehistory);
     RUN_TEST(test_reject_invalid_bounds_and_immutable_complete_window);return UNITY_END();
 }

@@ -79,9 +79,46 @@ static void test_legacy_adc_stream_shares_resource_and_keeps_history(void)
     for(unsigned i=0;i<4;++i)TEST_ASSERT_EQUAL(i<2?1200:2400,recorded[i]);
     TEST_ASSERT_EQUAL(ERR_OK,hal_analog_read(2,&mv));TEST_ASSERT_EQUAL(2400,mv);
 }
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+static uint8_t loan_memory[HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES];
+static void test_optional_workspace_rejects_bad_span_without_claiming_sampler(void)
+{
+    uint32_t bytes,alignment;HalSamplerConfig cfg={.rows=4,.rate_hz=1000};
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_sampler_workspace_requirements(NULL,&alignment));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_workspace_requirements(&bytes,&alignment));
+    TEST_ASSERT_EQUAL(32320,bytes);TEST_ASSERT_EQUAL(64,alignment);
+    HalSamplerWorkspace bad={loan_memory,bytes-1};
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_sampler_start_with_workspace(&cfg,(Completion){queue,86},&bad));
+    bad=(HalSamplerWorkspace){NULL,bytes};
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_sampler_start_with_workspace(&cfg,(Completion){queue,86},&bad));
+    bad=(HalSamplerWorkspace){(void *)(UINTPTR_MAX-8u),bytes};
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_sampler_start_with_workspace(&cfg,(Completion){queue,86},&bad));
+    HalSamplerWorkspace good={loan_memory,bytes};cfg.analog=1;
+    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_sampler_start_with_workspace(&cfg,(Completion){queue,86},&good));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_quiescent());cfg.analog=0;
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_start(&cfg,(Completion){queue,87}));
+}
+static void test_optional_workspace_waits_for_terminal_notice_before_quiescent(void)
+{
+    HalSamplerConfig cfg={.rows=4,.rate_hz=1000};HalSamplerWorkspace loan={loan_memory,sizeof loan_memory};
+    HalCompletion filler={.operation_id=99},notice;hal_queue_send(queue,&filler);
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_start_with_workspace(&cfg,(Completion){queue,88},&loan));
+    TEST_ASSERT_EQUAL(HAL_BUSY,hal_sampler_start(&cfg,(Completion){queue,89}));
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_stop());TEST_ASSERT_EQUAL(HAL_BUSY,hal_sampler_quiescent());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&notice,0));TEST_ASSERT_EQUAL(99,notice.operation_id);
+    sim_advance_us(1);TEST_ASSERT_EQUAL(ERR_OK,hal_queue_receive(queue,&notice,0));TEST_ASSERT_EQUAL(88,notice.operation_id);
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_quiescent());
+    TEST_ASSERT_EQUAL(ERR_OK,hal_sampler_start_with_workspace(&cfg,(Completion){queue,90},NULL));
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_legacy_adc_stream_shares_resource_and_keeps_history);RUN_TEST(test_late_clock_observation_does_not_create_false_overrun);RUN_TEST(test_digital_samples_follow_two_row_history);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    RUN_TEST(test_optional_workspace_rejects_bad_span_without_claiming_sampler);
+    RUN_TEST(test_optional_workspace_waits_for_terminal_notice_before_quiescent);
+#endif
+RUN_TEST(test_legacy_adc_stream_shares_resource_and_keeps_history);RUN_TEST(test_late_clock_observation_does_not_create_false_overrun);RUN_TEST(test_digital_samples_follow_two_row_history);
     RUN_TEST(test_analog_values_are_acquired_at_each_time_not_at_end);
     RUN_TEST(test_fifo_overrun_reports_error_and_retains_notice);
     RUN_TEST(test_full_pipeline_positions_true_edge_at_twenty_percent);return UNITY_END();

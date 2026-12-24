@@ -55,13 +55,31 @@ void sim_sampler_voltage(RowId row,uint16_t mv)
 {
     enter();tick_locked(hal_time_us());if(row<16)source_mv[row]=mv;leave();
 }
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+ErrorCode hal_sampler_workspace_requirements(uint32_t *bytes,uint32_t *alignment)
+{
+    if(!bytes||!alignment)return HAL_INVALID_PARAM;
+    *bytes=HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES;*alignment=HAL_SAMPLER_DIGITAL_WORKSPACE_ALIGN;return ERR_OK;
+}
 ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+{return hal_sampler_start_with_workspace(config,done,NULL);}
+ErrorCode hal_sampler_start_with_workspace(const HalSamplerConfig *config,Completion done,
+    const HalSamplerWorkspace *workspace)
+#else
+ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+#endif
 {
     if(!config || !config->rows || config->analog>1 || !config->rate_hz ||
        config->rate_hz>(config->analog?D9_ANALOG_RATE_HZ:D9_DIGITAL_RATE_HZ) ||
        (config->analog && (config->rows&(config->rows-1u))))return HAL_INVALID_PARAM;
     if(config->analog)for(unsigned row=0;row<16;++row)
         if((config->rows&(1u<<row)) && board_rows[row].adc_unit!=1)return HAL_NOT_SUPPORTED;
+    #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    if(workspace&&(workspace->data||workspace->bytes)) {
+        uintptr_t begin=(uintptr_t)workspace->data;
+        if(config->analog||!begin||workspace->bytes<HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES||workspace->bytes>UINTPTR_MAX-begin)return HAL_INVALID_PARAM;
+    }
+#endif
     enter();if(sampler.state) {leave();return HAL_BUSY;}
     if(config->analog && !sim_analog_claim()) {leave();return HAL_BUSY;}
     sampler.analog_claimed=config->analog;

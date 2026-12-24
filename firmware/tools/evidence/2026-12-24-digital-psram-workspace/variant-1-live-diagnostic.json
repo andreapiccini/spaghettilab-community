@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, no payload/stack/credential reads or firmware calls",
+  "running_elf_sha256": "96636fe52605e6c7a2344bf964c6c6b707272b9b118ed2ae6eedca02c2b6c9fc",
+  "metadata": {
+    "sampler_state": 2,
+    "job_state": 1,
+    "job_count": 0,
+    "source_reading": 0,
+    "dma_error": 0,
+    "cam_ctrl": 1610694689,
+    "cam_ctrl1": 553652159,
+    "sampler_count": 0,
+    "source_offset": 0,
+    "source_running": 1,
+    "digital_diag": [
+      2,
+      0,
+      1009371200,
+      32256
+    ],
+    "descriptors": 1070541760,
+    "descriptor_words": [
+      2147487680,
+      1009371200,
+      1070541772,
+      2147487680,
+      1009375232,
+      1070541784,
+      2147487680,
+      1009379264,
+      1070541796,
+      2147487680,
+      1009383296,
+      1070541808,
+      2147487680,
+      1009387328,
+      1070541820,
+      2147487680,
+      1009391360,
+      1070541832,
+      2147487680,
+      1009395392,
+      1070541844,
+      2147487680,
+      1009399424,
+      1070541760
+    ]
+  },
+  "halt_seconds": 0.02634691703133285,
+  "cores_resumed": true
+}

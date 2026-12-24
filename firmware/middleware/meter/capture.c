@@ -119,7 +119,23 @@ static ErrorCode begin(void)
     }
     ErrorCode err=ready(job.acquisition_rows);if(err!=ERR_OK)return err;
     if(request->analog){err=row_adc_snapshot(&job.adc_gain);if(err!=ERR_OK)return err;}
-    err=capture_ring_init(&job.ring,storage,D53_CAPTURE_BUFFER_BYTES/2u,(uint32_t)count,
+    uint32_t ring_capacity=D53_CAPTURE_BUFFER_BYTES/2u;
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    HalSamplerWorkspace workspace={0};
+    if(!request->analog) {
+        uint32_t bytes,alignment;err=hal_sampler_workspace_requirements(&bytes,&alignment);
+        if(err!=ERR_OK)return err;
+        if(!bytes||bytes>D53_CAPTURE_BUFFER_BYTES||!alignment||(alignment&(alignment-1u)))return HAL_INVALID_PARAM;
+        /* Reserve padding too: the backend aligns only inside this loan.
+         * Capacity stays >= requested window or the full legacy path is used. */
+        uint32_t prefix=(D53_CAPTURE_BUFFER_BYTES-bytes)&~1u;
+        if(count<=prefix/2u) {
+            workspace=(HalSamplerWorkspace){(uint8_t *)storage+prefix,D53_CAPTURE_BUFFER_BYTES-prefix};
+            ring_capacity=prefix/2u;
+        }
+    }
+#endif
+    err=capture_ring_init(&job.ring,storage,ring_capacity,(uint32_t)count,
         (uint8_t)request->pre_percent,request->analog,(uint8_t)request->trigger_kind,mask,threshold);
     if(err!=ERR_OK)return err;
     err=meter_reserve(METER_FLOW_HOLDER,resource());if(err!=ERR_OK)return err;
@@ -127,7 +143,11 @@ static ErrorCode begin(void)
     if(++next_operation==0)++next_operation;
     job.operation=(uint16_t)(0x8000u|((unsigned)LOG_SOURCE_METER<<8)|next_operation);
     HalSamplerConfig config={job.acquisition_rows,request->analog,request->rate_hz};
+    #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    err=hal_sampler_start_with_workspace(&config,(Completion){runtime,job.operation},&workspace);
+#else
     err=hal_sampler_start(&config,(Completion){runtime,job.operation});
+#endif
     if(err!=ERR_OK) {meter_release(METER_FLOW_HOLDER,resource());job.reserved=0;return err;}
     if(++next_capture==0 || next_capture==0xffff)++next_capture;
     job.capture_id=next_capture;return ERR_OK;

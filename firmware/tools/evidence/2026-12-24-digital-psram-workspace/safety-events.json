@@ -1,0 +1,54 @@
+{
+  "scope": "Safety_trip records observed in delivered owner log; duplicates retained, no assertion of complete logs",
+  "records": [
+    {
+      "time_ms": 155226,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 220,
+      "arg0": 769,
+      "arg1": 0
+    },
+    {
+      "time_ms": 155226,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 220,
+      "arg0": 769,
+      "arg1": 0
+    },
+    {
+      "time_ms": 155226,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 220,
+      "arg0": 769,
+      "arg1": 0
+    },
+    {
+      "time_ms": 193562,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 224,
+      "arg0": 769,
+      "arg1": 0
+    },
+    {
+      "time_ms": 193562,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 224,
+      "arg0": 769,
+      "arg1": 0
+    },
+    {
+      "time_ms": 193562,
+      "code": 61448,
+      "source": 4,
+      "level_boot": 224,
+      "arg0": 769,
+      "arg1": 0
+    }
+  ],
+  "note": "PWR_READING_FAILED0x0301 on failed variants boot439/440; cause not fully isolated. Live halt can perturb3ms pair bound, but not all faults attributed to it. No such record observed for final variant boot442 in delivered log."
+}

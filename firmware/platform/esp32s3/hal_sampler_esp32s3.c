@@ -20,7 +20,11 @@
 #endif
 typedef enum { IDLE,QUEUED,RUNNING,STOPPING,NOTICE } State;
 static struct {
-    State state;uint8_t cancel,source_open;HalSamplerConfig config;
+    State state;uint8_t cancel,source_open;
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    HalSamplerWorkspace workspace;
+#endif
+    HalSamplerConfig config;
     Completion done;ErrorCode status;uint16_t head,count;
 #if FIFO_PSRAM
     uint8_t consumer_busy;
@@ -50,7 +54,12 @@ static void run(void *argument)
         if(state==QUEUED) {
             ErrorCode err=cancel?ERR_OK:sampler.config.analog?
                 sampler_analog_start(analog_row(),sampler.config.rate_hz):
+
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+                sampler_digital_start_with_workspace(sampler.config.rows,sampler.config.rate_hz,&sampler.workspace);
+#else
                 sampler_digital_start(sampler.config.rows,sampler.config.rate_hz);
+#endif
             portENTER_CRITICAL(&guard);
             sampler.source_open=!cancel && err==ERR_OK;sampler.status=err;
             sampler.state=err==ERR_OK && !sampler.cancel?RUNNING:STOPPING;state=sampler.state;
@@ -112,12 +121,28 @@ static void run(void *argument)
         if(state==NOTICE) {
             HalCompletion notice={sampler.done.operation_id,sampler.status,0};
             if(!sampler.done.queue || hal_queue_send(sampler.done.queue,&notice)==ERR_OK) {
-                portENTER_CRITICAL(&guard);sampler.state=IDLE;portEXIT_CRITICAL(&guard);
+                portENTER_CRITICAL(&guard);sampler.state=IDLE;
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+                sampler.workspace=(HalSamplerWorkspace){0};
+#endif
+                portEXIT_CRITICAL(&guard);
             }
         }
     }
 }
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+ErrorCode hal_sampler_workspace_requirements(uint32_t *bytes,uint32_t *alignment)
+{
+    if(!bytes||!alignment)return HAL_INVALID_PARAM;
+    *bytes=HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES;*alignment=HAL_SAMPLER_DIGITAL_WORKSPACE_ALIGN;return ERR_OK;
+}
 ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+{return hal_sampler_start_with_workspace(config,done,NULL);}
+ErrorCode hal_sampler_start_with_workspace(const HalSamplerConfig *config,Completion done,
+    const HalSamplerWorkspace *workspace)
+#else
+ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
+#endif
 {
     if(!config || !config->rows || config->analog>1 || !config->rate_hz ||
        config->rate_hz>(config->analog?D9_ANALOG_RATE_HZ:D9_DIGITAL_RATE_HZ) ||
@@ -127,11 +152,24 @@ ErrorCode hal_sampler_start(const HalSamplerConfig *config,Completion done)
 #if FIFO_PSRAM
     if(!sampler_fifo_storage)return SYS_OUT_OF_MEMORY;
 #endif
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    HalSamplerWorkspace loan=workspace?*workspace:(HalSamplerWorkspace){0};
+    if(loan.data||loan.bytes) {
+        uintptr_t begin=(uintptr_t)loan.data;
+        if(config->analog||!begin||loan.bytes<HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES||
+           loan.bytes>UINTPTR_MAX-begin||!esp_ptr_external_ram(loan.data)||
+           !esp_ptr_external_ram((const void *)(begin+loan.bytes-1)))return HAL_INVALID_PARAM;
+    }
+#endif
     HalSamplerConfig options=*config;
     if(!esp_ptr_internal(&options))return HAL_INVALID_PARAM;
     portENTER_CRITICAL(&guard);
     if(sampler.state!=IDLE) {portEXIT_CRITICAL(&guard);return HAL_BUSY;}
-    sampler.config=options;sampler.done=done;sampler.head=sampler.count=0;
+    sampler.config=options;sampler.done=done;
+#if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
+    sampler.workspace=loan;
+#endif
+    sampler.head=sampler.count=0;
     sampler.cancel=sampler.source_open=0;sampler.status=ERR_OK;sampler.state=QUEUED;
     portEXIT_CRITICAL(&guard);
     if(!worker && xTaskCreatePinnedToCore(run,"sampler",4096,NULL,4,&worker,0)!=pdPASS) {

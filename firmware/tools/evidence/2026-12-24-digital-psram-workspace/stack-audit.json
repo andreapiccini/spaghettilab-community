@@ -1,0 +1,134 @@
+{
+  "reference": {
+    "platform/esp32s3/sampler_digital.c": {
+      "sampler_descriptor_error": 32,
+      "sampler_digital_read": 48,
+      "sampler_digital_stop": 32,
+      "sampler_digital_start": 80
+    },
+    "platform/esp32s3/hal_sampler_esp32s3.c": {
+      "run": 1088,
+      "hal_sampler_storage_init": 32,
+      "hal_sampler_start": 80,
+      "hal_sampler_read": 1072,
+      "hal_sampler_stop": 48,
+      "hal_sampler_quiescent": 48
+    },
+    "middleware/meter/capture.c": {
+      "ready": 48,
+      "result": 32,
+      "submit": 128,
+      "handle": 32,
+      "link_changed": 48,
+      "meter_capture": 32,
+      "meter_capture_init": 32,
+      "meter_capture_quiescent": 32,
+      "meter_capture_cancel": 48,
+      "meter_capture_trigger": 48,
+      "meter_capture_on_completion": 32,
+      "meter_capture_validate": 32,
+      "meter_capture_watch": 32,
+      "meter_capture_cancel_watch": 48,
+      "meter_capture_round": 1104,
+      "meter_capture_runtime_idle": 32
+    }
+  },
+  "candidate": {
+    "platform/esp32s3/sampler_digital.c": {
+      "sampler_descriptor_error": 32,
+      "start_digital": 112,
+      "sampler_digital_read": 64,
+      "sampler_digital_stop": 32,
+      "sampler_digital_start_with_workspace": 32,
+      "sampler_digital_start": 32
+    },
+    "platform/esp32s3/hal_sampler_esp32s3.c": {
+      "run": 1088,
+      "hal_sampler_storage_init": 32,
+      "hal_sampler_workspace_requirements": 32,
+      "hal_sampler_start_with_workspace": 80,
+      "hal_sampler_start": 48,
+      "hal_sampler_read": 1072,
+      "hal_sampler_stop": 48,
+      "hal_sampler_quiescent": 48
+    },
+    "middleware/meter/capture.c": {
+      "ready": 48,
+      "result": 32,
+      "submit": 128,
+      "handle": 32,
+      "link_changed": 48,
+      "meter_capture": 32,
+      "meter_capture_init": 32,
+      "meter_capture_quiescent": 32,
+      "meter_capture_cancel": 48,
+      "meter_capture_trigger": 48,
+      "meter_capture_on_completion": 32,
+      "meter_capture_validate": 32,
+      "meter_capture_watch": 32,
+      "meter_capture_cancel_watch": 48,
+      "meter_capture_round": 1120,
+      "meter_capture_runtime_idle": 32
+    }
+  },
+  "completed": true,
+  "changes": [
+    {
+      "file": "platform/esp32s3/sampler_digital.c",
+      "function": "start_digital",
+      "reference": null,
+      "candidate": 112,
+      "delta": 112
+    },
+    {
+      "file": "platform/esp32s3/sampler_digital.c",
+      "function": "sampler_digital_read",
+      "reference": 48,
+      "candidate": 64,
+      "delta": 16
+    },
+    {
+      "file": "platform/esp32s3/sampler_digital.c",
+      "function": "sampler_digital_start_with_workspace",
+      "reference": null,
+      "candidate": 32,
+      "delta": 32
+    },
+    {
+      "file": "platform/esp32s3/sampler_digital.c",
+      "function": "sampler_digital_start",
+      "reference": 80,
+      "candidate": 32,
+      "delta": -48
+    },
+    {
+      "file": "platform/esp32s3/hal_sampler_esp32s3.c",
+      "function": "hal_sampler_workspace_requirements",
+      "reference": null,
+      "candidate": 32,
+      "delta": 32
+    },
+    {
+      "file": "platform/esp32s3/hal_sampler_esp32s3.c",
+      "function": "hal_sampler_start_with_workspace",
+      "reference": null,
+      "candidate": 80,
+      "delta": 80
+    },
+    {
+      "file": "platform/esp32s3/hal_sampler_esp32s3.c",
+      "function": "hal_sampler_start",
+      "reference": 80,
+      "candidate": 48,
+      "delta": -32
+    },
+    {
+      "file": "middleware/meter/capture.c",
+      "function": "meter_capture_round",
+      "reference": 1104,
+      "candidate": 1120,
+      "delta": 16
+    }
+  ],
+  "max_project_function_delta": 112
+}

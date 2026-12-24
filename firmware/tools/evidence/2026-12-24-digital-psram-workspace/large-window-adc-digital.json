@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "scope": "After60s benefit: radiosOFF, full-window fallback near D53 max then ADC and borrowed digital again; no debugger during acquisition",
+  "captures": [
+    {
+      "capture_id": 4,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": false,
+      "rate_hz": 1000000,
+      "samples": 262000,
+      "bytes": 524000,
+      "sha256": "cabfa81809cbbeac1cdb4171b18298762bafc33751dd4e0dc6afa1f09c1e959c",
+      "host_seconds": 12.302080666995607
+    },
+    {
+      "capture_id": 5,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 1000,
+      "bytes": 2000,
+      "sha256": "fca3a765f43e0c221f5587bd1bd742e7bd72248ffa6e2d87d5bebe1cc20561ea",
+      "host_seconds": 0.15409275004640222
+    },
+    {
+      "capture_id": 6,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": false,
+      "rate_hz": 1000000,
+      "samples": 1000,
+      "bytes": 2000,
+      "sha256": "2da42fb1d7bd8524e83d5a1e332bad697c8769ba430770a19bec630eb8ffcaa8",
+      "host_seconds": 0.05651599995326251
+    }
+  ],
+  "boot": 442,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 64.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 442,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  }
+}

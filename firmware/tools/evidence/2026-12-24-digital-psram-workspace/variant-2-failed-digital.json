@@ -1,0 +1,161 @@
+{
+  "completed": false,
+  "scope": "Physical60s digital capture with BOTH radios ready and one authenticated TCP Flow controller; three15000sample digital windows at10kHz,100kHz,1MHz; unchanged16bit raw source1MHz/8x4032B/full8192FIFO; no external known waveform",
+  "samples": [
+    {
+      "host_s": 0.7043150409590453,
+      "roundtrip_s": 0.6532600419595838,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 73.0,
+        "slowest_turn_us": 872
+      }
+    },
+    {
+      "host_s": 1.9115133750019595,
+      "roundtrip_s": 0.16326129203662276,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 872
+      }
+    },
+    {
+      "host_s": 3.038844082970172,
+      "roundtrip_s": 0.09683408390264958,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 872
+      }
+    },
+    {
+      "host_s": 4.09192445804365,
+      "roundtrip_s": 0.03131554205901921,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 872
+      }
+    }
+  ],
+  "captures": [],
+  "boot_before": 440,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_before": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "authenticated": true,
+  "connect_seconds": 0.22801108309067786,
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 34145980,
+        "source_index": 0
+      }
+    ]
+  },
+  "memory_percent": [
+    93.96591186523438,
+    93.9645767211914,
+    93.96476745605469,
+    93.96419525146484,
+    93.9645767211914,
+    93.9645767211914,
+    93.9645767211914,
+    93.9645767211914,
+    94.0389633178711,
+    94.04029846191406,
+    94.0389633178711,
+    94.11334991455078,
+    93.9645767211914,
+    93.96591186523438,
+    93.9645767211914,
+    93.9645767211914,
+    93.9645767211914,
+    94.04029846191406,
+    93.9645767211914,
+    93.9645767211914,
+    93.9645767211914,
+    93.96419525146484,
+    93.9645767211914
+  ],
+  "program_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [],
+    "cpu_load": 73.0,
+    "slowest_turn_us": 872
+  },
+  "error": "TimeoutError('capture timed out; partial record discarded')",
+  "boot_after": 440,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 81.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

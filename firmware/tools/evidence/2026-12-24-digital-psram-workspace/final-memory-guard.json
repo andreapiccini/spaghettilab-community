@@ -1,0 +1,57 @@
+{
+  "completed": true,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot": 442,
+  "crash_counter": 0,
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "archive": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "memory": {
+    "ordinary_internal_free_bytes": 80507,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 166592,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 245611,
+    "ordinary_internal_minimum_free_sum_bytes": 11443,
+    "psram_minimum_free_sum_bytes": 111652
+  },
+  "digital_workspace": {
+    "loan_starts": 4,
+    "owned_starts": 1,
+    "last_begin": 1009371200,
+    "raw_bytes": 32256,
+    "capture_arena": 1008879184,
+    "capture_arena_bytes": 524288,
+    "private_ring_capacity_samples": 245984,
+    "source_dma_released": true,
+    "aligned_disjoint_psram_loan": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  }
+}

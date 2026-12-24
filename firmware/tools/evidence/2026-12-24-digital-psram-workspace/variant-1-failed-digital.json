@@ -1,0 +1,172 @@
+{
+  "completed": false,
+  "scope": "Physical60s digital capture with BOTH radios ready and one authenticated TCP Flow controller; three15000sample digital windows at10kHz,100kHz,1MHz; unchanged16bit raw source1MHz/8x4032B/full8192FIFO; no external known waveform",
+  "samples": [
+    {
+      "host_s": 0.10192770895082504,
+      "roundtrip_s": 0.10190295800566673,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 74.0,
+        "slowest_turn_us": 815
+      }
+    },
+    {
+      "host_s": 1.1622575839282945,
+      "roundtrip_s": 0.05900658294558525,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 72.0,
+        "slowest_turn_us": 815
+      }
+    },
+    {
+      "host_s": 2.2540346669266,
+      "roundtrip_s": 0.07341516704764217,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 815
+      }
+    },
+    {
+      "host_s": 3.379530292004347,
+      "roundtrip_s": 0.07555987499654293,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 815
+      }
+    },
+    {
+      "host_s": 4.474628458963707,
+      "roundtrip_s": 0.05882333393674344,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 815
+      }
+    }
+  ],
+  "captures": [],
+  "boot_before": 439,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_before": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "authenticated": true,
+  "connect_seconds": 0.26784770900849253,
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 30962499065124,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 29862176,
+        "source_index": 0
+      }
+    ]
+  },
+  "memory_percent": [
+    93.96495819091797,
+    93.96495819091797,
+    93.96495819091797,
+    93.96629333496094,
+    93.96495819091797,
+    93.96495819091797,
+    93.96495819091797,
+    93.96629333496094,
+    93.96629333496094,
+    93.96495819091797,
+    93.96495819091797,
+    93.96495819091797,
+    93.96629333496094,
+    93.96629333496094,
+    93.96495819091797,
+    93.96495819091797,
+    93.96495819091797,
+    93.96629333496094,
+    93.96495819091797,
+    93.96629333496094,
+    93.96629333496094,
+    93.96629333496094,
+    93.96495819091797
+  ],
+  "program_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [],
+    "cpu_load": 72.0,
+    "slowest_turn_us": 815
+  },
+  "error": "TimeoutError('capture timed out; partial record discarded')",
+  "boot_after": 439,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

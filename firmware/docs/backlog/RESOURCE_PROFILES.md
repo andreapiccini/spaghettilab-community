@@ -62,3 +62,7 @@ Quattro scelte iniziali: senza radio, solo Wi-Fi, solo Bluetooth, Wi-Fi+Bluetoot
 ## Misura aggiornata 24 dicembre 2026
 
 [Cache Flow e radio/ADC](../../tools/FLOW_REPLY_CACHE_RAM_2026-12-24.md): recupero interno4992B a capacità invariata, 8/8 owner persistenti. TCP autenticato/BLE READY/3×15000ADC60s PASS, minimi conservativi9403B ordinari/115144BPSRAM. Margini dipendenti dal profilo e dalla storia degli heap: non sono un budget universale per programmi/periferiche. Il requisito di profili progetto resta futuro e richiede contratti/approvazione; nessun profilo o riduzione di buffer implementati qui.
+
+## Digitale con radio — 24 dicembre 2026
+
+[Variante4b09](../../tools/DIGITAL_PSRAM_2026-12-24.md): ringDMA32256B riusa coda disgiunta dell’arena512KiB, FIFO/capacità globali/frequenze invariati. Smallwindow con due radio e1MHzPASS60s, minimo ordinario11443B/PSRAM111652B. Per richieste oltre245984campioni il percorso interno mantieneD53, ma richiede risorse: non promettere massimafinestra+due radio. Profili/negoziazione budgetFlow ancora futuri, nessuna riduzione nascosta adottata.
