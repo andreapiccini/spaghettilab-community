@@ -1,0 +1,96 @@
+{
+  "completed": true,
+  "scope": "Approved LED cache-safe TX and progress pulse; exact52eb candidate and audited project/SDK ISR roots, same capacities/security/PowerPair; no credential logging",
+  "image_sha256": "52eb5cad2f2437b7917578720a5dab8c3b65d7482957294e427c1ac1099de6f8",
+  "image_bytes": 1436560,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "boot_count_before_upload": 431,
+  "firmware_begin_seconds": 12.267587124952115,
+  "last_chunk_sent": 2805,
+  "firmware_end_request_id": 620067675,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 620067675
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 620067675
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.629187499987893,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 86.82922462502029,
+  "startup_watchdog_lines": [
+    "E (1277) task_wdt: esp_task_wdt_reset(707): task not found"
+  ],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 47.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true,
+  "excluded_event_streams": {
+    "events": {
+      "count": 4,
+      "sha256": "971b0683dc572e3bbf6c18327126ad503976b8c2eb6c8d203e1143f2505d4efa"
+    },
+    "events_before_postboot_hello": {
+      "count": 2904,
+      "sha256": "7ec64be9f3048d43326c85825d58c57d780b0d664bbdfd6c02dc012fb8bbe520"
+    }
+  },
+  "public_scope": "Bounded installation summary; full notifications/raw serial remain local. Exact running image independently checked by allocator metadata probes."
+}

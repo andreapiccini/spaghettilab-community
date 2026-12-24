@@ -94,6 +94,14 @@ static uint8_t mode_colors(BoardMode mode,uint8_t percent,uint64_t now)
         for(unsigned row=0;row<16;++row)led.colors[row][0]=red;
     } else if(mode==BOARD_MODE_UPDATING) {
         for(unsigned row=0;row<(unsigned)percent*16/100;++row)led.colors[row][2]=255;
+#if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+        unsigned next=(unsigned)percent*16/100;
+        if(next<16) {
+            uint32_t phase=(uint32_t)(now%1200000u);
+            if(phase>600000u)phase=1200000u-phase;
+            led.colors[next][2]=(uint8_t)(24u+phase*231u/600000u);
+        }
+#endif
     }
     /* BOOT stays dark until the mode controller selects its outcome. */
     return 1;
@@ -126,6 +134,15 @@ ErrorCode led_manager_round(void)
         sum+=led.colors[row][channel];
     }
     uint32_t budget=(uint32_t)config.cap*255;
+#if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+    /* A fixed worst-frame scale keeps completed pixels steady while the next
+     * one breathes, even when the shared current limiter is active. */
+    if(mode==BOARD_MODE_UPDATING) {
+        unsigned pixels=(unsigned)percent*16/100;
+        if(pixels<16)++pixels;
+        sum=pixels*(255u*config.brightness/100u);
+    }
+#endif
     if(sum*20>budget)
         for(unsigned row=0;row<16;++row)for(unsigned channel=0;channel<3;++channel)
             led.colors[row][channel]=(uint8_t)((uint32_t)led.colors[row][channel]*budget/(sum*20));

@@ -25,7 +25,15 @@ static uint32_t diff_delivered;static uint8_t diff_offset;static uint64_t diff_o
 static uint32_t stop_delivered[32];static uint64_t stop_ordinal[32];
 static uint32_t add_loss(uint32_t a,uint32_t b) {return UINT32_MAX-a<b?UINT32_MAX:a+b;}
 static HalLock *lock;
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+/* Same cache and mutex, lifetime until reboot. No HAL/ISR borrows this data:
+ * replay copies to the ordinary TX queue before its internal wire scratch. */
+static void *replies_storage;
+#define replies (*(Remembered (*)[D48_REMEMBERED_REPLIES])replies_storage)
+_Static_assert(sizeof replies<=5120,"Reply cache PSRAM budget");
+#else
 static Remembered replies[D48_REMEMBERED_REPLIES];
+#endif
 static uint8_t reply_next;
 static FlowChannel retiring_channel;static uint32_t retiring_id;
 typedef struct {uint64_t board;uint32_t id;FlowChannel channel;} Pending;
@@ -34,6 +42,22 @@ static Pending pending[16];
 static uint8_t boot_notice_delivered;
 typedef struct {uint64_t ticket;FlowDelivery state;} Receipt;
 static Receipt receipts[8];
+static uint8_t reply_cache_ready(void)
+{
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+    return replies_storage!=NULL && lock!=NULL;
+#else
+    return 1;
+#endif
+}
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+/* Startup rollback only: contexts/handlers have not been published. */
+void flow_tx_abort_init(void)
+{
+    lock=NULL;
+    (void)hal_big_static_release(&replies_storage);
+}
+#endif
 /* COM-03: caller holds lock; compact bytes and adjust offsets. */
 static void remove_at(unsigned at)
 {
@@ -84,6 +108,10 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
 /* COM-03/04. */
 ErrorCode flow_tx_init(void)
 {
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+    ErrorCode storage_error=hal_big_static_alloc(sizeof replies,&replies_storage);
+    if(storage_error!=ERR_OK){lock=NULL;return storage_error;}
+#endif
     boot_notice_delivered=0;retiring_channel=CHANNEL_COUNT;retiring_id=0;
     used = count = reply_next = 0;memset(pinned,0,sizeof pinned);inflight = sequence = dropped = 0;generation=1;log_evicted=log_loss_delivered=0;
     memset(stop_delivered,0,sizeof stop_delivered);memset(stop_ordinal,0,sizeof stop_ordinal);
@@ -99,6 +127,7 @@ static ErrorCode send_encoded(FlowChannel channel,const sbb_Frame *frame,const u
 {
     uint8_t packet[CODEC_MAX_PACKET];uint16_t framed;
     if((unsigned)channel>=CHANNEL_COUNT)return COM_INVALID_MESSAGE;
+    if(!reply_cache_ready())return HAL_BUSY;
     ErrorCode err;
     const uint8_t *bytes=raw;uint16_t size=len;
     if(flow_channel_is_radio(channel)){
@@ -214,6 +243,7 @@ uint8_t flow_channel_retained_pending(uint32_t epoch)
  * transport sends Ack. Used to keep failed flash writes from advancing. */
 ErrorCode flow_tx_reply_status(FlowChannel channel, uint32_t id, ErrorCode *status)
 {
+    if(!reply_cache_ready())return HAL_BUSY;
     ErrorCode err = BUS_EMPTY;
     (void)hal_lock(lock);
     for (unsigned i = 0; i < D48_REMEMBERED_REPLIES; i++)
@@ -284,6 +314,7 @@ void flow_tx_retire(FlowChannel channel,uint32_t request_id)
 /* COM-05: comm-only, no HAL send in flight on this context. */
 void flow_tx_clear(void)
 {
+    if(!reply_cache_ready())return;
     (void)hal_lock(lock);
     if(++generation==0)++generation;
     uint8_t partial = 0;
@@ -311,6 +342,7 @@ ErrorCode flow_channel_dropped(uint32_t *value)
 ErrorCode flow_tx_begin_target(FlowChannel channel,uint32_t id,uint64_t board)
 {
     if((unsigned)channel>=CHANNEL_COUNT||!id||(channel==CHANNEL_CAN_TUNNEL&&board))return COM_INVALID_MESSAGE;
+    if(!reply_cache_ready())return HAL_BUSY;
     hal_lock(lock);
     for(unsigned i=0;i<D48_REMEMBERED_REPLIES;i++)if(replies[i].id==id&&replies[i].channel==channel&&replies[i].board==board){
         enqueue(replies[i].bytes,replies[i].len,PRIORITY_REPLY,0,0,0,0,channel);hal_unlock(lock);return BUS_ALREADY_DECLARED;

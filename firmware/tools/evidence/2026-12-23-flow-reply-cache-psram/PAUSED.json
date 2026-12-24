@@ -1,0 +1,10 @@
+{
+  "paused_by_user": true,
+  "scope": "User asks immediate push and stop before leaving. No new firmware load or device experiment after this request.",
+  "compiled_image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+  "candidate_loaded": false,
+  "candidate_adopted": false,
+  "last_verified_installed_image": "52eb5cad2f2437b7917578720a5dab8c3b65d7482957294e427c1ac1099de6f8",
+  "last_verified_boot": 433,
+  "next_work": "Review cache diff, verify resources/IRAM/stack/8owners and init regressions; then authorized physical comparison only after user resumes"
+}

@@ -1,0 +1,238 @@
+{
+  "completed": true,
+  "scope": "Warm ADC with radioOFF, start both radios; prior DHCP address used only as hint, TCP must authenticate exact UID",
+  "boot": 432,
+  "warm_adc": {
+    "capture_id": 1,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": true,
+    "rate_hz": 10000,
+    "samples": 1000,
+    "bytes": 2000,
+    "sha256": "555293014dd279ba6b2dba6e1fbec46a2ab34e65ea261f6df3fb6a4046e1e9d4",
+    "host_seconds": 0.16280904202722013
+  },
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 2
+    }
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "ip_info": {
+    "ip": "192.168.1.217",
+    "source": "previous lease; exact UID/authentication verification required in TCP screen"
+  },
+  "rows_before_probe": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "memory_both_ready": {
+    "ordinary_internal_free_bytes": 11571,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 132008,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 240715,
+    "ordinary_internal_minimum_free_sum_bytes": 11255,
+    "psram_minimum_free_sum_bytes": 131936
+  }
+}

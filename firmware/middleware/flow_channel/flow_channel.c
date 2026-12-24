@@ -296,8 +296,11 @@ ErrorCode flow_channel_init(HalQueue *comm_queue)
     if (err == ERR_OK) err = internal_bus_publish(TOPIC_FLOW_LINK, LOG_SOURCE_FLOW_CHANNEL, (uint8_t *)&state, 4);
     last_link_publish = hal_time_us();
     if(err==ERR_OK)frames_ready=1;
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+    else flow_tx_abort_init();
+#endif
 #if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
-    else {reply_lock=NULL;(void)hal_big_static_release(&frames_storage);}
+    if(err!=ERR_OK) {reply_lock=NULL;(void)hal_big_static_release(&frames_storage);}
 #endif
     return err;
 }

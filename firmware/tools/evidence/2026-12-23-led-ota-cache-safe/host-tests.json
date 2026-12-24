@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "scope": "host default Runtime profile with LED_ON/PowerPair_ON; actual SDK effects modeled, not physical flicker proof",
+  "groups": [
+    "led_manager",
+    "led_hal",
+    "pulse_hal"
+  ],
+  "passed": 3,
+  "seconds": 1.05,
+  "command": [
+    "ctest",
+    "--test-dir",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+    "-R",
+    "^(led_manager|led_hal|pulse_hal)$",
+    "--timeout",
+    "15",
+    "--output-on-failure"
+  ]
+}

@@ -1,0 +1,13 @@
+# DEC-LED-OTA-CACHE-SAFE: all project callbacks/helpers reachable from TX ISR.
+# SDK handler and bytes/copy encoders use CONFIG_RMT_TX_ISR_CACHE_SAFE.
+[mapping:sbb_rmt_tx_cache_safe]
+archive: libesp32s3.a
+entries:
+    hal_pulse_esp32s3:encode (noflash_text)
+    hal_pulse_esp32s3:copy_word (noflash_text)
+    hal_pulse_esp32s3:reset_encoder (noflash_text)
+    hal_pulse_esp32s3:on_sent (noflash_text)
+    pulse_symbols:pulse_stream_encode (noflash_text)
+    pulse_symbols:pulse_stream_init (noflash_text)
+    pulse_symbols:pulse_stream_next (noflash_text)
+    pulse_symbols:stream_half (noflash_text)

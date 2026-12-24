@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "scope": "Warm heap after ADC/recorder/timer and controlled radio stop; readonly identity guard",
+  "boot": 430,
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "memory": {
+    "ordinary_internal_free_bytes": 75999,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 171608,
+    "psram_pool_bytes": 2097132
+  }
+}

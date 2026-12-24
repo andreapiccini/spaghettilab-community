@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "scope": "host default flagsOFF compatibility; not board qualification",
+  "steps": [
+    {
+      "label": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "--target",
+        "test_led_manager",
+        "test_led_hal",
+        "test_pulse_hal",
+        "-j6"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "test",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "-R",
+        "^(led_manager|led_hal|pulse_hal)$",
+        "--timeout",
+        "15",
+        "--output-on-failure"
+      ],
+      "exit": 0
+    }
+  ]
+}

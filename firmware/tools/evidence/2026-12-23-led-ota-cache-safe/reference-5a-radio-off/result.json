@@ -1,0 +1,63 @@
+{
+  "completed": true,
+  "scope": "Allocator bookkeeping only, radios off, exact running image; no payload/stack/credential reads or firmware calls",
+  "running_elf_sha256": "638704fbee1b419f9f620f1870d26524a35631a2d7c2a6c4f8b99f125ca85af9",
+  "heap_regions": [
+    {
+      "start": "0x3fcc9144",
+      "end": "0x3fcd1143",
+      "caps": 2062,
+      "free_bytes": 27271,
+      "pool_bytes": 32747,
+      "rtc": false
+    },
+    {
+      "start": "0x3c140000",
+      "end": "0x3c340000",
+      "caps": 1053702,
+      "free_bytes": 171608,
+      "pool_bytes": 2097132,
+      "rtc": false
+    },
+    {
+      "start": "0x600fe000",
+      "end": "0x600fffe8",
+      "caps": 38918,
+      "free_bytes": 7788,
+      "pool_bytes": 8148,
+      "rtc": true
+    },
+    {
+      "start": "0x3fce9710",
+      "end": "0x3fceee34",
+      "caps": 1071118,
+      "free_bytes": 4,
+      "pool_bytes": 22288,
+      "rtc": false
+    },
+    {
+      "start": "0x3fcf0000",
+      "end": "0x3fcf8000",
+      "caps": 1054734,
+      "free_bytes": 31860,
+      "pool_bytes": 32748,
+      "rtc": false
+    },
+    {
+      "start": "0x3fcc3f98",
+      "end": "0x3fce9710",
+      "caps": 1071118,
+      "free_bytes": 16864,
+      "pool_bytes": 153444,
+      "rtc": false
+    }
+  ],
+  "memory": {
+    "ordinary_internal_free_bytes": 75999,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 171608,
+    "psram_pool_bytes": 2097132
+  },
+  "halt_seconds": 0.027096959063783288,
+  "cores_resumed": true
+}

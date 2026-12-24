@@ -54,3 +54,7 @@ Quattro scelte iniziali: senza radio, solo Wi-Fi, solo Bluetooth, Wi-Fi+Bluetoot
 5. Policy di cluster e chi decide l'applicazione; nessuna concessione implicita di controllo.
 
 **Prima dell'implementazione un agente deve segnalare l'impatto e fermarsi fino alla conferma di un piano concreto**, secondo AGENTS.md. L'attuale richiesta autorizza registrare l'esigenza, non sceglie una di queste architetture.
+
+## Dati di banco23dicembre2026 da usare nel budget
+
+52eb con LED corretti: WiFiTCP+BLEready e3cattureADCda15000campioni/60s, minimo ordinario conservativo5159B ePSRAM120116B. RTC7788B separati, non una riservaDMA. Margine interno stretto: non dedurre ammissibilità di ulteriori periferiche dal soloHeapUsed. [Misure e condizioni](../../tools/LED_OTA_RAM_2026-12-23.md). La futura validazione dei profili deve considerare questi picchi; nessun profilo implementato qui. CacheFlow682e promette altri4992B interni al costoPSRAM ma non è stata caricata né provata, pausa utente: non usarne la stima come budget garantito.

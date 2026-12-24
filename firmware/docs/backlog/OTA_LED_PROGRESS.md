@@ -22,3 +22,7 @@ Osservazione fisica durante un vero aggiornamento:0%,primi passi, percentuale in
 ## Piano pronto dopo le prove radio/ADC
 
 Il23 dicembre i casi radio/ADC della candidata5a666 passano gli screening riportati in tools/RADIO_SERVICE_POWER_PAIR_2026-12-23.md. Preparato [DEC-LED-OTA-CACHE-SAFE](../architecture/PROPOSED_LED_OTA_CACHE_SAFE_2026-12-23.md), da confermare prima di SDK/IRAM: il flagTX condiviso richiede anche audit del percorsoTXPulse; non applicarlo soltanto alLED. Nessun codiceLED modificato.
+
+## Esito e pausa23dicembre2026
+
+Implementata variante52eb con cache-safeTX, pulso1,2s e cap stabile. Andrea conferma il replayOTA: «Sì, comportamento corretto e senza lampi». Costo reale512BIRAM, non6KiB. Tre cattureADC15000campioni con WiFiTCP+BLEready/60s e timer60s passano; i limiti sono nel [rapportoLED/RAM](../../tools/LED_OTA_RAM_2026-12-23.md). Non chiudere qualifica negativaOTA/periferiche dalla sola conferma normale. Successivo recupero cacheFlow682e solo compilato, non caricato: pausaesplicita, ownerUSBchiuso.

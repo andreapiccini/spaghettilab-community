@@ -3,6 +3,10 @@
 #include "flow_channel.h"
 #include "internal_bus.h"
 ErrorCode flow_tx_init(void);
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+/** Startup rollback before contexts can use this channel; never a live reset. */
+void flow_tx_abort_init(void);
+#endif
 ErrorCode flow_tx_flush(void);
 void flow_tx_clear(void);
 ErrorCode flow_tx_reply_status(FlowChannel channel, uint32_t id, ErrorCode *status);

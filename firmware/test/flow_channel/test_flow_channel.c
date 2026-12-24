@@ -4,6 +4,9 @@
 #include "unity.h"
 #include "test_support.h"
 #include "flow_channel.h"
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+#include "../../middleware/flow_channel/flow_private.h"
+#endif
 #include "message_codec.h"
 #include "internal_bus.h"
 #include "diagnostics.h"
@@ -646,9 +649,48 @@ static void test_psram_frames_fail_closed_and_retry_after_startup_failure(void)
     hello();
 }
 #endif
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+static void test_psram_reply_cache_keeps_eight_records_and_clear_keeps_reservation(void)
+{
+ hello();
+ for(uint32_t id=2000;id<2008;++id)TEST_ASSERT_EQUAL(ERR_OK,flow_channel_reply_result(CHANNEL_USB,id,SYS_INVALID_VALUE,0));
+ ErrorCode status;
+ for(uint32_t id=2000;id<2008;++id){TEST_ASSERT_EQUAL(ERR_OK,flow_tx_reply_status(CHANNEL_USB,id,&status));TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,status);}
+ TEST_ASSERT_EQUAL(ERR_OK,flow_channel_reply_result(CHANNEL_USB,2008,ERR_OK,0));
+ TEST_ASSERT_EQUAL(BUS_EMPTY,flow_tx_reply_status(CHANNEL_USB,2000,&status));
+ for(uint32_t id=2001;id<=2008;++id)TEST_ASSERT_EQUAL(ERR_OK,flow_tx_reply_status(CHANNEL_USB,id,&status));
+ uint32_t before,after;sim_big_memory_usage(&before,NULL);flow_tx_clear();sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
+ TEST_ASSERT_EQUAL(BUS_EMPTY,flow_tx_reply_status(CHANNEL_USB,2008,&status));
+ TEST_ASSERT_EQUAL(ERR_OK,flow_channel_init(queue));sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);
+}
+static void test_psram_reply_cache_refuses_partial_startup_and_retries_without_leak(void)
+{
+ test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,diagnostics_init(0));TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(UsbEvent),&queue));
+ uint32_t before,after;sim_big_memory_usage(&before,NULL);
+#if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
+ sim_set_big_memory_limit(before+2u*sizeof(sbb_Frame));
+#else
+ TEST_ASSERT_GREATER_THAN(0,before);sim_set_big_memory_limit(before);
+#endif
+ TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,flow_channel_init(queue));TEST_ASSERT_NULL(flow_channel_frame_acquire());TEST_ASSERT_EQUAL(HAL_BUSY,flow_channel_round());
+ ErrorCode status;TEST_ASSERT_EQUAL(HAL_BUSY,flow_tx_reply_status(CHANNEL_USB,2,&status));TEST_ASSERT_EQUAL(HAL_BUSY,flow_tx_begin_target(CHANNEL_USB,2,0));flow_tx_clear();
+ sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);sim_set_big_memory_limit(2u*1024u*1024u);TEST_ASSERT_EQUAL(ERR_OK,flow_channel_init(queue));hello();
+}
+static void test_psram_reply_cache_rolls_back_after_tx_lock_failure(void)
+{
+ test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,diagnostics_init(0));TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(UsbEvent),&queue));
+ HalLock *extra=NULL;unsigned count=0;while(hal_lock_create(&extra)==ERR_OK){++count;TEST_ASSERT_LESS_THAN(256,count);}TEST_ASSERT_GREATER_THAN(0,count);
+ uint32_t before,after;sim_big_memory_usage(&before,NULL);TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY,flow_channel_init(queue));sim_big_memory_usage(&after,NULL);TEST_ASSERT_EQUAL(before,after);TEST_ASSERT_NULL(flow_channel_frame_acquire());
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+    RUN_TEST(test_psram_reply_cache_keeps_eight_records_and_clear_keeps_reservation);
+    RUN_TEST(test_psram_reply_cache_refuses_partial_startup_and_retries_without_leak);
+    RUN_TEST(test_psram_reply_cache_rolls_back_after_tx_lock_failure);
+#endif
 #if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
     RUN_TEST(test_psram_frames_fail_closed_and_retry_after_startup_failure);
 #endif

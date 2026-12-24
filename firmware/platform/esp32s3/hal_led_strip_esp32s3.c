@@ -39,7 +39,13 @@ static uint8_t enabled,ready;
 static Completion led_done;
 static ErrorCode led_result;
 static uint64_t drain_deadline;
+#if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+/* Private, never mutated: initialized DRAM rather than flash rodata, because
+ * the cache-safe SDK encoder also reads the reset payload with cache off. */
+static rmt_symbol_word_t reset_symbol={
+#else
 static const rmt_symbol_word_t reset_symbol={
+#endif
     .level0=0,.duration0=LED_RESET_TICKS/2,
     .level1=0,.duration1=LED_RESET_TICKS/2,
 };

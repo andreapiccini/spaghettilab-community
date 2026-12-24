@@ -1,0 +1,37 @@
+{
+  "scope": "Free ordinary internal8bit heap excludes RTC. ADC minimum is sum of per-region lifetime low-water marks in boot433, conservative and not necessarily simultaneous; not largest contiguous block or VM capacity. Both radio drivers enabled; authenticated data over WiFi only, not two Flow controllers.",
+  "radio_off": {
+    "ordinary_internal_free_bytes": 75599,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 171588,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 240715,
+    "ordinary_internal_minimum_free_sum_bytes": 5159,
+    "psram_minimum_free_sum_bytes": 120116
+  },
+  "both_radio_ready": {
+    "ordinary_internal_free_bytes": 11571,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 131984,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 240715,
+    "ordinary_internal_minimum_free_sum_bytes": 11255,
+    "psram_minimum_free_sum_bytes": 130200
+  },
+  "tcp_active_after_capture_and_vm_cleanup": {
+    "ordinary_internal_free_bytes": 11431,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 131496,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 240715,
+    "ordinary_internal_minimum_free_sum_bytes": 5159,
+    "psram_minimum_free_sum_bytes": 120116
+  },
+  "old_internal_pool_capacity_bytes": 241227,
+  "new_internal_pool_capacity_bytes": 240715,
+  "internal_heap_capacity_delta_bytes": -512,
+  "heavy_capture_samples": 15000,
+  "heavy_captures": 3,
+  "heavy_data_bytes": 90000,
+  "heavy_memory_topic_max_pct": 94.62450408935547
+}

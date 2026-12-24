@@ -122,7 +122,14 @@ static void test_update_progress_boundaries_and_boot_dark(void)
         led_manager_show_mode(BOARD_MODE_UPDATING,percent[i]);frame();uint8_t colors[16][3];sim_get_leds(colors);
         for(unsigned row=0;row<16;++row) {
             TEST_ASSERT_EQUAL(0,colors[row][0]);TEST_ASSERT_EQUAL(0,colors[row][1]);
+            #if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+            unsigned complete=(unsigned)percent[i]*16/100;
+            if(row<complete)TEST_ASSERT_EQUAL(25,colors[row][2]);
+            else if(row==complete && complete<16){TEST_ASSERT_GREATER_OR_EQUAL(2,colors[row][2]);TEST_ASSERT_LESS_OR_EQUAL(25,colors[row][2]);}
+            else TEST_ASSERT_EQUAL(0,colors[row][2]);
+#else
             TEST_ASSERT_EQUAL(row<percent[i]*16/100 ? 25 : 0,colors[row][2]);
+#endif
         }
     }
     led_manager_show_mode(BOARD_MODE_BOOT,0);frame();uint8_t colors[16][3];sim_get_leds(colors);
@@ -145,9 +152,26 @@ static void test_mode_override_obeys_current_cap(void)
     for(unsigned row=0;row<16;++row)for(unsigned ch=0;ch<3;++ch)sum+=colors[row][ch];
     TEST_ASSERT_TRUE(sum*20<=cap*255);TEST_ASSERT_GREATER_THAN(0,sum);
 }
+#if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+static void test_only_next_pixel_pulses_and_current_cap_does_not_modulate_completed_pixels(void)
+{
+ uint8_t brightness=100;uint16_t cap=50;hal_kv_set(0x20,&brightness,1);hal_kv_set(0x21,(uint8_t*)&cap,2);settings_init();led_manager_reload();led_manager_show_mode(BOARD_MODE_UPDATING,75);
+ uint8_t high[16][3],low[16][3];sim_advance_us(600000-hal_time_us());led_manager_round();finish();sim_get_leds(high);
+ sim_advance_us(1200000-hal_time_us());led_manager_round();finish();sim_get_leds(low);
+ TEST_ASSERT_TRUE(high[12][2]>low[12][2]);
+ for(unsigned row=0;row<12;++row){TEST_ASSERT_GREATER_THAN(0,high[row][2]);TEST_ASSERT_EQUAL(high[row][2],low[row][2]);}
+ unsigned hsum=0,lsum=0;
+ for(unsigned row=0;row<16;++row){TEST_ASSERT_EQUAL(0,high[row][0]);TEST_ASSERT_EQUAL(0,high[row][1]);TEST_ASSERT_EQUAL(0,low[row][0]);TEST_ASSERT_EQUAL(0,low[row][1]);hsum+=high[row][2];lsum+=low[row][2];if(row>12){TEST_ASSERT_EQUAL(0,high[row][2]);TEST_ASSERT_EQUAL(0,low[row][2]);}}
+ TEST_ASSERT_TRUE(hsum*20<=cap*255);TEST_ASSERT_TRUE(lsum*20<=cap*255);
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_defaults_match_shared_palette_and_brightness);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_LED_OTA_CACHE_SAFE) && SBB_EXPERIMENT_LED_OTA_CACHE_SAFE
+    RUN_TEST(test_only_next_pixel_pulses_and_current_cap_does_not_modulate_completed_pixels);
+#endif
+    RUN_TEST(test_defaults_match_shared_palette_and_brightness);
     RUN_TEST(test_fault_blinks_without_changing_other_rows);RUN_TEST(test_total_current_never_exceeds_cap);
     RUN_TEST(test_period_and_missing_completion_do_not_overwrite_pending_frame);
     RUN_TEST(test_custom_palette_and_invalid_settings_fall_back);RUN_TEST(test_idle_wave_is_spatial_and_repeats_after_four_seconds);

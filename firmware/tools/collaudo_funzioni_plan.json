@@ -3579,5 +3579,23 @@
     "sanitizers": "not_verified_timeouts_also_in_independent_empty_main",
     "next": "LED-OTA-01 specific architecture plan awaiting approval",
     "full_v1_qualification": false
+  },
+  "led_ram_checkpoint_2026_12_23": {
+    "installed_image": "52eb5cad2f2437b7917578720a5dab8c3b65d7482957294e427c1ac1099de6f8",
+    "last_verified_boot": 433,
+    "report": "tools/LED_OTA_RAM_2026-12-23.md",
+    "visual_confirmed_by_user": true,
+    "large_adc_captures": 3,
+    "samples_per_capture": 15000,
+    "internal_conservative_min_bytes": 5159,
+    "psram_conservative_min_bytes": 120116,
+    "timer_mean_extra_us": 46.938898842965166,
+    "timer_max_extra_us": 826,
+    "owner_closed": true,
+    "unflashed_candidate": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+    "candidate_loaded": false,
+    "candidate_adopted": false,
+    "paused_by_user": true,
+    "full_v1_qualification": false
   }
 }

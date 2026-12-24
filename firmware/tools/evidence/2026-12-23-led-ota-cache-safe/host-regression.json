@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "scope": "hostSIM default Runtime with PowerPairON and LEDcacheSafe profileON; actual ESP sources with fakeSDK for LED/Pulse/bus; not physical timing proof",
+  "steps": [
+    {
+      "label": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "--target",
+        "test_bus_hal",
+        "test_power",
+        "test_safety_supervisor",
+        "test_capture_flow",
+        "test_health_supervisor",
+        "test_runtime_services",
+        "test_led_manager",
+        "test_led_hal",
+        "test_pulse_hal",
+        "-j6"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "test",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim",
+        "-R",
+        "^(bus_hal|bus_hal_i2c_cache|power|safety_supervisor|capture_flow|health_supervisor|runtime_services|led_manager|led_hal|pulse_hal)$",
+        "--timeout",
+        "15",
+        "--output-on-failure"
+      ],
+      "exit": 0
+    }
+  ]
+}

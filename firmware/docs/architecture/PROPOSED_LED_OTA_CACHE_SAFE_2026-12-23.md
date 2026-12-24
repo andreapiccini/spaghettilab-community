@@ -1,6 +1,6 @@
 # DEC-LED-OTA-CACHE-SAFE-20261223
 
-**Proposta da approvare prima del codice.** Ticket LED-OTA-01, LED-01/02, HAL-13, HAL-07/09; D57/D74/D79/D93. Andrea richiede questo lavoro dopo Bluetooth/ADC. Il23 dicembre conferma la correzione PowerPair; tale conferma non viene estesa automaticamente alle nuove risorse del driverLED.
+**Approvata da Andrea il23 dicembre2026**, dopo chiarimento sui tetti4KiBstatici/IRAM+2KiBheap e loro occupazione persistente: «Ok, ok, procedi ... durante un test ... con la radio ... fammi vedere anche l’aggiornamento con i led nuovi». Variante sperimentale, mantenimento solo dopo verifiche; nessuna promozionev1. Ticket LED-OTA-01, LED-01/02, HAL-13, HAL-07/09; D57/D74/D79/D93. Andrea richiede questo lavoro dopo Bluetooth/ADC. Il23 dicembre conferma la correzione PowerPair; tale conferma non viene estesa automaticamente alle nuove risorse del driverLED.
 
 ## Comportamento e indagine
 
