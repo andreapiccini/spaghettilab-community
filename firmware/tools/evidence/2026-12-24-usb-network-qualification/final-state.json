@@ -1,0 +1,33 @@
+{
+  "source_reference": "48bf2e7c06fc4de623f07029d0fdc6559327fca6",
+  "image_sha256": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+  "boot": 461,
+  "crash": 0,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 47.0,
+    "slowest_turn_us": 0
+  },
+  "all16rows_isolated_without_errors": true,
+  "original_name_restored": true,
+  "radio_off_confirmed_before_controlled_resets": true,
+  "radio_starts_after_resets": 0,
+  "archive": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "owner": 112,
+  "owner_completed": true,
+  "port_closed": true,
+  "known_open_failure": "FW-RAD-FRESH-01: third radio cycle, PWR_READING_FAILED, row2locked; cause saved before normal recovery and later independent reset tests",
+  "all_functions_physically_qualified": false
+}

@@ -1,0 +1,70 @@
+{
+  "completed": false,
+  "scope": "Physical VM-generated integer/event/bytes topics, rate/deadband/threshold, GOOD/STALE recovery, refusal and unsubscribe; no external signals",
+  "cases": [
+    {
+      "name": "5Hz rate limit at20Hz nominal publisher",
+      "passed": true,
+      "samples": 20,
+      "minimum_interval_us": 202230
+    },
+    {
+      "name": "Threshold crossings in both directions",
+      "passed": true,
+      "values": [
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5
+      ]
+    }
+  ],
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/events/screen_persistent.py\", line 44, in <module>\n    a=points[nets[2]];assert len(a)>=20 and all(y['value']==x['value']+1 for x,y in zip(a,a[1:]));done('Event delivery preserves order without duplicates in this load',samples=len(a),first=a[0]['value'],last=a[-1]['value'])\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 63.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 459,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

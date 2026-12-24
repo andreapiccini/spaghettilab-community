@@ -1,0 +1,10 @@
+{
+  "scope": "Pre-execution harness corrections, not firmware changes or physical failures",
+  "corrections": [
+    "buf_copy fixture follows documented destination,index,source,index,length order",
+    "Variables.locals/globals carry raw uint32 cells: expected signed integers and float bits normalized to uint32",
+    "Wire Write uses the existing exclusive client/parser and fresh request id because CLI send-name mapping lacks Write; no product CLI change.",
+    "After first physical signal test: events arrive in Frame.event, distinct from Frame.values; collector corrected in events-retry only. Original failed result preserved. No firmware modification."
+  ],
+  "physical_vm_tests_run_before_corrections": false
+}

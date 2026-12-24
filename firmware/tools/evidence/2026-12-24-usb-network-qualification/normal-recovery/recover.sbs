@@ -1,0 +1,4 @@
+.chapter recovery protothread autostart
+    SYSCALL recover
+    STORE_L 0
+    HALT

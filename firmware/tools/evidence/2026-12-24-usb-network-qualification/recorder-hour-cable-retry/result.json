@@ -1,0 +1,136 @@
+{
+  "completed": true,
+  "target_seconds": 3600,
+  "scope": "Physical recorder continuity/ring/cursor/reuse on16numeric networks, nominal100Hz total; WiFi+BLE READY, USB controller, no electrical outputs or debugger in window",
+  "safety_events": [],
+  "live_points": 7150,
+  "max_memory_percent": 93.95027160644531,
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "package_sha256": "845c24df5828f5b666403a9015c38da897855b0fb28944c61b1cbbbb5bb4b90a",
+  "device_before_us": 160969894,
+  "started_host_monotonic": 719750.049703125,
+  "last_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 70.0,
+    "slowest_turn_us": 3985
+  },
+  "elapsed": 3601.4732936249347,
+  "device_after_us": 3762477440,
+  "trace": {
+    "capture_id": 65535,
+    "first_index": 297905,
+    "records": 43690,
+    "record_bytes": 12,
+    "networks": [
+      64512,
+      64513,
+      64514,
+      64515,
+      64516,
+      64517,
+      64518,
+      64519,
+      64520,
+      64521,
+      64522,
+      64523,
+      64524,
+      64525,
+      64526,
+      64527
+    ],
+    "bytes": 524280,
+    "sha256": "4da96b5737c1fcfd3f97076471f75466d41d21bd271d6eb1be5688535a60e2f8",
+    "host_seconds": 13.248112416942604
+  },
+  "continuity": {
+    "first_ordinal": 297905,
+    "last_value": 341594,
+    "retained": 43690,
+    "all_values_match_absolute_ordinals": true,
+    "all16networks": true,
+    "raw_timestamp_u32_wraps_retained": 0,
+    "device_u32_boundaries_crossed": 0,
+    "observed_gap_min_us": 10252,
+    "observed_gap_max_us": 13086,
+    "observed_gap_mean_us": 10524.334432008058,
+    "timing_requirement_qualified": false
+  },
+  "suffix": {
+    "capture_id": 65535,
+    "first_index": 341587,
+    "records": 8,
+    "record_bytes": 12,
+    "networks": [
+      64515,
+      64516,
+      64517,
+      64518,
+      64519,
+      64520,
+      64521,
+      64522
+    ],
+    "bytes": 96,
+    "sha256": "78a953e7ee5ff20426e7bdc45a85512a4a016dab68564c303c122be9453737d3",
+    "host_seconds": 0.008565500029362738
+  },
+  "future_cursor_rejected": "read_recorder: error 0x0d02 at 0: ",
+  "reuse": {
+    "capture_id": 65535,
+    "first_index": 0,
+    "records": 12,
+    "record_bytes": 12,
+    "networks": [
+      64527
+    ],
+    "bytes": 144,
+    "sha256": "b6f13cade2dd5b677abe637b0d66cfd648f81ffbec5c4f752ae04671407510a8",
+    "host_seconds": 0.011616416973993182
+  },
+  "final_program_counter": 343230,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 76.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 459,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Continue only after successful recorder hour and cleanup; stop at first failed case",
+  "actions": [
+    {
+      "name": "normal-recovery",
+      "completed": true
+    },
+    {
+      "name": "recorder-rollover",
+      "completed": true
+    },
+    {
+      "name": "metadata",
+      "completed": true
+    },
+    {
+      "name": "persistence",
+      "completed": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "completed": false,
+  "target_seconds": 3600,
+  "scope": "Physical recorder continuity/ring/cursor/reuse on16numeric networks, nominal100Hz total; WiFi+BLE READY, USB controller, no electrical outputs or debugger in window",
+  "safety_events": [],
+  "live_points": 615,
+  "max_memory_percent": 93.95275115966797,
+  "boot_before": 458,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "package_sha256": "845c24df5828f5b666403a9015c38da897855b0fb28944c61b1cbbbb5bb4b90a",
+  "device_before_us": 733246031,
+  "started_host_monotonic": 719271.603584791,
+  "last_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 70.0,
+    "slowest_turn_us": 2728
+  },
+  "elapsed": 310.47686854202766,
+  "error": "SerialException('read failed: [Errno 6] Device not configured')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/lib/python3.15/site-packages/serial/serialposix.py\", line 575, in read\n    buf = os.read(self.fd, size - len(read))\nOSError: [Errno 6] Device not configured\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/recorder-hour-armed/screen_persistent.py\", line 40, in <module>\n    v['last_status']=c.status();assert v['last_status']['running']==[0],v['last_status'];radio=c.radio_control('status');assert radio['wifi_state']==radio['ble_state']==2;assert not v['safety_events'];assert v['max_memory_percent']<=95\n                     ~~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 435, in status\n    reply=self.request('status',expected='status')\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 413, in request\n    self.keepalive(); message = self.receive()\n                                ~~~~~~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/runtime-usb-preflight-session108-2026-12-24/session_108.py\", line 32, in receive\n    begin=time.monotonic();message=super().receive();end=time.monotonic()\n                                   ~~~~~~~~~~~~~~~^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 371, in receive\n    try:byte = self.serial.read(1)\n               ~~~~~~~~~~~~~~~~^^^\n  File \"/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/lib/python3.15/site-packages/serial/serialposix.py\", line 581, in read\n    raise SerialException('read failed: {}'.format(e))\nserial.serialutil.SerialException: read failed: [Errno 6] Device not configured\n",
+  "cleanup_error": "ConnectionError('Flow client is closed')"
+}

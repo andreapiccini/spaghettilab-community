@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Bounded public identity/boot-guard metadata and normal reset only; no flash, SDK function call, key/eFuse or erase; deliberate reset interval excluded from functional timing qualification",
+  "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+  "boot_guard_armed": 0,
+  "halt_seconds": 0.0067591669503599405,
+  "normal_reset_performed": true,
+  "cores_resumed": true
+}

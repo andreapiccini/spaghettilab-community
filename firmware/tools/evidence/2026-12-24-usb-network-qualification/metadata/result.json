@@ -1,0 +1,186 @@
+{
+  "completed": true,
+  "scope": "Bounded read-only exact-image Power and allocator metadata after Stop/Delete/radioOFF. Region minima sums are conservative over this boot; no largest block, stack or electrical timing qualification",
+  "probes": {
+    "power": {
+      "completed": true,
+      "scope": "I2C stage/Power timing metadata after Stop/Delete with radiosOFF, all row modesFREE; no payload, stack, key reads or firmware calls. Not a functional timing window",
+      "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+      "retry_words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "urgent_expiries": 0,
+      "urgent_owner": 0,
+      "urgent_previous": 4,
+      "urgent_selftest": 1,
+      "pair_started_us": 4329432695,
+      "pair_completed_us": 4329433371,
+      "reading_time_us": 4329433371,
+      "reading_status": 0,
+      "pending_failures": 0,
+      "halt_seconds": 0.02315762499347329,
+      "cores_resumed": true
+    },
+    "heap": {
+      "completed": true,
+      "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, no payload/stack/credential reads or firmware calls",
+      "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+      "heap_regions": [
+        {
+          "start": "0x3fcc814c",
+          "end": "0x3fcd014b",
+          "caps": 2062,
+          "free_bytes": 27347,
+          "minimum_free_bytes": 7,
+          "pool_bytes": 32747,
+          "rtc": false
+        },
+        {
+          "start": "0x3c140000",
+          "end": "0x3c340000",
+          "caps": 1053702,
+          "free_bytes": 166564,
+          "minimum_free_bytes": 123376,
+          "pool_bytes": 2097132,
+          "rtc": false
+        },
+        {
+          "start": "0x600fe000",
+          "end": "0x600fffe8",
+          "caps": 38918,
+          "free_bytes": 7788,
+          "minimum_free_bytes": 7788,
+          "pool_bytes": 8148,
+          "rtc": true
+        },
+        {
+          "start": "0x3fce9710",
+          "end": "0x3fceee34",
+          "caps": 1071118,
+          "free_bytes": 4,
+          "minimum_free_bytes": 4,
+          "pool_bytes": 22288,
+          "rtc": false
+        },
+        {
+          "start": "0x3fcf0000",
+          "end": "0x3fcf8000",
+          "caps": 1054734,
+          "free_bytes": 27328,
+          "minimum_free_bytes": 10120,
+          "pool_bytes": 32748,
+          "rtc": false
+        },
+        {
+          "start": "0x3fcc2fa0",
+          "end": "0x3fce9710",
+          "caps": 1071118,
+          "free_bytes": 25476,
+          "minimum_free_bytes": 4,
+          "pool_bytes": 157532,
+          "rtc": false
+        }
+      ],
+      "memory": {
+        "ordinary_internal_free_bytes": 80155,
+        "rtc_free_bytes": 7788,
+        "psram_free_bytes": 166564,
+        "psram_pool_bytes": 2097132,
+        "ordinary_internal_pool_bytes": 245315,
+        "ordinary_internal_minimum_free_sum_bytes": 10135,
+        "psram_minimum_free_sum_bytes": 123376
+      },
+      "persistent_storage": {
+        "used_slots": 8,
+        "limit": 8,
+        "cache_bytes": 4992,
+        "cache_in_psram": true,
+        "owners": [
+          {
+            "owner": 1070316744,
+            "block": 1008823380,
+            "size": 16384
+          },
+          {
+            "owner": 1070250024,
+            "block": 1008839768,
+            "size": 9504
+          },
+          {
+            "owner": 1070251948,
+            "block": 1008849500,
+            "size": 4992
+          },
+          {
+            "owner": 1070330724,
+            "block": 1008862812,
+            "size": 16384
+          },
+          {
+            "owner": 1070278100,
+            "block": 1009780328,
+            "size": 7424
+          },
+          {
+            "owner": 1070278096,
+            "block": 1009787756,
+            "size": 8192
+          },
+          {
+            "owner": 1070279496,
+            "block": 1009795952,
+            "size": 4096
+          },
+          {
+            "owner": 1070313532,
+            "block": 1009801304,
+            "size": 7680
+          }
+        ]
+      },
+      "halt_seconds": 0.026969583006575704,
+      "cores_resumed": true
+    }
+  },
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 459,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

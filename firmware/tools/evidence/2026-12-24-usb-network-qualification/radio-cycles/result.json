@@ -1,0 +1,178 @@
+{
+  "completed": false,
+  "scope": "Three WiFi+BLE startup/stop cycles with ADC transfers via USB; no RF payload or RF link-loss qualification inferred",
+  "cycles": [
+    {
+      "cycle": 1,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "startup_host_seconds": 5.991893541067839,
+      "captures": [
+        {
+          "capture_id": 1,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "48ecfd7c02bb19daf81cf7880cc7025b28d7cd7b0f198ea66197e21b7f2fb29e",
+          "host_seconds": 0.15866879106033593
+        },
+        {
+          "capture_id": 2,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "5d91f7e06903769f9eaea43f5bf94873b829af0a77eb528d35a1611f5190e80f",
+          "host_seconds": 0.1551570420851931
+        },
+        {
+          "capture_id": 3,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "eb942d48fc48c139d2a7dca0a9ff2bf3014af9c6b0c4df83ecefdc274527a6af",
+          "host_seconds": 0.15574695798568428
+        }
+      ],
+      "status_active": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 72.0,
+        "slowest_turn_us": 838
+      },
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 4,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "4b62ca37f48e2beb6574dfdf8b8055914002281794a376ec2f57edd1b3170099",
+        "host_seconds": 0.15528499998617917
+      }
+    },
+    {
+      "cycle": 2,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "startup_host_seconds": 5.959539582952857,
+      "captures": [
+        {
+          "capture_id": 5,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "ed524ff67c657b14b2b944398fbb0463149f402308116ef831436479702655ac",
+          "host_seconds": 0.16245545900892466
+        },
+        {
+          "capture_id": 6,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "735b258437f5d40cba1ea46771052d37531d61f2424f26dfa5cadd12bf7adab0",
+          "host_seconds": 0.15846891596447676
+        },
+        {
+          "capture_id": 7,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "ccec5cd75ae1edd1d870b8348e5b02d3dadea1da095ab5ce0512dbef72f72255",
+          "host_seconds": 0.16387775004841387
+        }
+      ],
+      "status_active": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 59.0,
+        "slowest_turn_us": 838
+      },
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 8,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "fd4a077b7ffc34f9efc4e4ada37b9fd9fba894e9302e1472a898828105c7458f",
+        "host_seconds": 0.1589955419767648
+      }
+    },
+    {
+      "cycle": 3,
+      "completed": false,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "startup_host_seconds": 5.9445418330142274
+    }
+  ],
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "RuntimeError('capture: error 0x0401 at 0: ')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/radio-cycles/screen_persistent.py\", line 18, in <module>\n    row['captures']=[capture(c) for _ in range(3)]\n                     ~~~~~~~^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/bench_common.py\", line 20, in capture\n    t=time.monotonic();a=c.capture(1<<2,True,10000,100,pre_percent=0,timeout=12);raw=a.pop('data');assert a['samples']==1000 and len(raw)==2000\n                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 641, in capture\n    self.request('capture', rows=rows, analog=analog, rate_hz=rate_hz,\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 duration_ms=duration_ms, trigger_kind=trigger_kind,\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 trigger_row=trigger_row, trigger_level=trigger_level, pre_percent=pre_percent)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 426, in request\n    raise RuntimeError(f'{body}: error 0x{message.result.error:04x} '\n                       f'at {message.result.position}: {message.result.detail}')\nRuntimeError: capture: error 0x0401 at 0: \n",
+  "cleanup_error": "AssertionError([{'row': 0, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 1, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 2, 'mode': 0, 'state': 3, 'net': 0, 'last_error': 260, 'volts': None}, {'row': 3, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 4, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 5, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 6, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 7, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 8, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 9, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 10, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 11, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 12, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 13, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 14, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 15, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}])"
+}

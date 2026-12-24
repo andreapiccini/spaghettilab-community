@@ -1,0 +1,177 @@
+{
+  "completed": true,
+  "scope": "Physical VM scalar/buffer/control instructions, isolated delayed traps, verifier negatives and128KiB boundary; no physical outputs or firmware changes",
+  "cases": [
+    {
+      "name": "Scalar integer/float/bitwise/stack/branch/call/globals/buffer services",
+      "passed": true,
+      "load_start_seconds": 5.227018291945569,
+      "expected": {
+        "0": [
+          12,
+          2,
+          35,
+          4294967294,
+          4294967295,
+          1,
+          1,
+          1,
+          1,
+          5,
+          95,
+          90,
+          256,
+          4,
+          5,
+          4294967295
+        ],
+        "1": [
+          1076887552,
+          1074790400,
+          1084227584,
+          1080033280,
+          1,
+          1,
+          1,
+          1,
+          3214934016,
+          1091567616,
+          4294967294
+        ],
+        "2": [
+          14,
+          42
+        ],
+        "3": [
+          16,
+          255,
+          4660,
+          13330,
+          52,
+          18,
+          151
+        ]
+      }
+    },
+    {
+      "name": "Delayed trap isolated PT1",
+      "passed": true,
+      "error_code": 2052,
+      "position": 28
+    },
+    {
+      "name": "Delayed trap isolated PT2",
+      "passed": true,
+      "error_code": 2051,
+      "position": 43
+    },
+    {
+      "name": "Delayed trap isolated PT3",
+      "passed": true,
+      "error_code": 2055,
+      "position": 57
+    },
+    {
+      "name": "Healthy peer progresses after other PT faults",
+      "passed": true,
+      "before": 856,
+      "after": 878
+    },
+    {
+      "name": "Verifier refuses operand_jump",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 5: "
+    },
+    {
+      "name": "Verifier refuses underflow",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "Verifier refuses type_mismatch",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 7: "
+    },
+    {
+      "name": "Verifier refuses unknown_service",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "Verifier refuses bad_buffer_ref",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "Verifier refuses too_many_threads",
+      "passed": true,
+      "error": "load_end: error 0x0907 at 0: "
+    },
+    {
+      "name": "Rejected candidates preserve active program and completed VM snapshots",
+      "passed": true
+    },
+    {
+      "name": "Above128KiB rejected before transfer",
+      "passed": true,
+      "error": "load_begin: error 0x0901 at 0: "
+    },
+    {
+      "name": "Below package header minimum rejected",
+      "passed": true,
+      "error": "load_begin: error 0x0904 at 0: "
+    },
+    {
+      "name": "Second LoadBegin while receiving rejected",
+      "passed": true,
+      "error": "load_begin: error 0x0906 at 0: "
+    },
+    {
+      "name": "Missing chunks rejected at LoadEnd",
+      "passed": true,
+      "error": "load_end: error 0x0903 at 0: "
+    },
+    {
+      "name": "Exact131072byte package loads/verifies/executes",
+      "passed": true,
+      "bytes": 131072,
+      "load_start_seconds": 10.748777665896341,
+      "marker": 4660,
+      "limits": "Does not resolve contradictory PRG-01/70KB requirement"
+    }
+  ],
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 69.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 459,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

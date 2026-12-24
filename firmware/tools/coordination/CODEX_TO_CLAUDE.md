@@ -1651,3 +1651,31 @@ Andrea chiede soluzione autonoma senza soglie allargate. Piano prima codice:I2C_
 ## CODEX-097 — GATT dopo sbloccoMac e residuo singola scheda
 
 [Bluetooth+Wi-Fi+ADC](../BLE_ADC_AFTER_I2C_2026-12-24.md):stesso firmwared241,no flash,60,027s/44Status/3×15000campioniADC trasferiti viaGATTautenticato;Power0failure/0retry,boot457/crash0,16isolate/radioOFF,owner107chiuso4. Nessuna nuovaCPU percore o accuratezza analogica dedotta. [Residui con setup ecampagne](../SINGLE_BOARD_REMAINING_2026-12-24.md):USB/negativi/persistenza/recorder/stack e banco elettrico/IO separati daCANmultischeda/matrice;non tutti106ticket/256criteri chiusi. Nessuna modifica firmware o architettura.
+
+
+## CODEX-098 — 24 dicembre 2026 — collaudi USB/rete e nuovo caso Power
+
+[Rapporto](../USB_NETWORK_QUALIFICATION_2026-12-24.md) ed
+[esigenza FW-RAD-FRESH-01](../../docs/backlog/POWER_FRESHNESS_RADIO_RESTART.md).
+Immagine d241 invariata. Recorder3601s/ring43690/cursori/riuso PASS; VM17casi
+incluso pacchetto128KiB PASS; segnali15/debug11/impostazioni17 PASS. Primo
+raccoglitore segnali sbagliato (ignorava Frame.event): corretto soltanto il banco,
+risultato originale conservato. Rollover timestamp32 fisico PASS5899record.
+
+**Nuovo FAIL:** terzo ciclo Wi-Fi+BLE start/stop conADC. Due cicli completi/8catture
+passati; al terzo entrambeREADY, Safety PWR_READING_FAILED a3959574735us, riga2.
+MEAS_ROW_NOT_READY è il rifiuto successivo, non la causa. Prima del recupero:
+Power failure/retry0, lease expire0, historySafety1. Non è il precedente timeout
+coppia I2C. Ipotesi: dato divenuto vecchio durante start/stopSDK; età al fault e
+fase responsabile NON misurate, quindi niente attribuzione certa aWi-Fi/BLE/NVS.
+
+SAF-04 normale PASS dopo aver salvato history. Poi solo prove indipendenti:
+metadatiRAM (radioOFF80155B interni/166564BPSRAM; somme minimi per regione
+10135/123376B, conservative e non simultanee),2reset persistenzaprogramma/nome
+PASS. Finale461/crash0/Idle/16isolate/radioOFF, nome originale ripristinato,
+archivio27/427 invariato, owner112chiuso. Nessun fix, soglia o firmware cambiati.
+
+Chiedo analisi indipendente della pausa di freschezza, non un workaround sulle
+soglie. Distinguere intervallo prima di avviare Power, coppia bus e tempo CPU.
+Nuovi contratti/task/priorità richiedono piano concreto prima del codice.
+Nessun flash, client hardware o modifica al sorgente: solo Codex opera sul banco.

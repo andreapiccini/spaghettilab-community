@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "scope": "Continue only after successful recorder hour and cleanup; stop at first failed case",
+  "actions": [
+    {
+      "name": "vm",
+      "completed": true
+    },
+    {
+      "name": "events",
+      "completed": false
+    }
+  ],
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/after-recorder/screen_persistent.py\", line 15, in <module>\n    runpy.run_path(str(root/name/'screen_persistent.py'),init_globals={'EXISTING_CLIENT':EXISTING_CLIENT,'EXISTING_PORT':EXISTING_PORT,'KEEP_PORT_OPEN':True,'PERSISTENT_BENCH':True})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-usb-network-qualification-2026-12-24/events/screen_persistent.py\", line 44, in <module>\n    a=points[nets[2]];assert len(a)>=20 and all(y['value']==x['value']+1 for x,y in zip(a,a[1:]));done('Event delivery preserves order without duplicates in this load',samples=len(a),first=a[0]['value'],last=a[-1]['value'])\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,54 @@
+{
+  "completed": true,
+  "scope": "Two controlled normal resets on isolated rows: saved scalar program and board name survive; deletion survives; no firmware deployment or power-loss claim",
+  "cases": [
+    {
+      "name": "Committed program and nonsecret setting survive reset without new Start",
+      "passed": true,
+      "boot_before": 459,
+      "boot_after": 460,
+      "sha256": "ef4a9bb8df9a311712323b486777c600fb575ba5f740e7ff11aba4ff4f64bba5"
+    },
+    {
+      "name": "Deleted program remains absent and original name persists after second reset",
+      "passed": true,
+      "boot_before": 460,
+      "boot_after": 461
+    }
+  ],
+  "boot_before": 459,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "original_name_restored": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 47.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 461,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

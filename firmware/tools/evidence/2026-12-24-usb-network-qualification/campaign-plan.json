@@ -1,0 +1,36 @@
+{
+  "scope": "User authorized all feasible USB/network tests; no new architecture, firmware rewrite, thresholds, eFuse, credentials or main/tag/release",
+  "source_commit": "48bf2e7c06fc4de623f07029d0fdc6559327fca6",
+  "expected_image_sha256": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+  "ordered_first_tests": [
+    "recorder16signals short10s",
+    "same recorder continuous3600s with both radiosREADY and full ring/cursor/reuse verification"
+  ],
+  "safety": "No energized outputs, no external waveform; stop/delete and radioOFF on cleanup; keep exclusive native USB; ignore cameraUART",
+  "future_tests": [
+    "VM/verifier/debug remaining negative paths",
+    "nonsecret setting/KV persistence",
+    "event/filter/quality contract cases",
+    "resource pressure and stack metadata",
+    "radio reconnect/error recovery",
+    "OTA transfer abort and existing invalid-image diagnostic",
+    "dedicated bench reset/watchdog only with verified independent restore path"
+  ],
+  "queued_after_hour": [
+    "vm",
+    "events",
+    "debug",
+    "settings",
+    "radio-cycles",
+    "recorder-rollover",
+    "metadata",
+    "persistence"
+  ],
+  "stop_condition": "First test error prevents all later tests; each fixture cleans up; exclusive owner closes after chain.",
+  "settings_scope": "Existing API: nonsecret board-name roundtrips and refusal checks; original restored, no reset, calibration or power changes.",
+  "radio_cycle_scope": "Three WiFi+BLE startup/stop cycles with ADC transfers over USB; no RF traffic or link-loss claim.",
+  "automatic_report": "campaign-summary.md written at chain exit, including failure or blocked groups; not automatically pushed.",
+  "persistence_scope": "Last group only after previous successes: two existing normal JTAG resets of exact confirmed firmware on isolated rows; saved no-output scalar program/name and deletion persistence; exact native serial reopening, bounded recovery, no deployment or power-loss claim.",
+  "rollover_scope": "Before controlled resets: use remaining natural uptime to cross actual uint32 timestamp boundary, only if30..900s away; same recorder16numeric topic fixture, no clock manipulation; require retained raw wrap plus absolute ordinals/cursor/reuse.",
+  "metadata_scope": "Reuse already exercised read-only exact-image probes after functional windows, all rowsFREE/radiosOFF; Power counters and allocator bookkeeping/minima, no largest block or stacks. Deliberate debugger intervals are not timing qualification."
+}

@@ -4040,5 +4040,93 @@
     "power_retries": 0,
     "final_guard": true,
     "all_tests_closed": false
+  },
+  "usb_network_qualification_2026_12_24": {
+    "report": "tools/USB_NETWORK_QUALIFICATION_2026-12-24.md",
+    "image_sha256": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+    "groups": [
+      {
+        "group": "recorder-hour-cable-retry",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 0,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/recorder-hour-cable-retry/result.json"
+      },
+      {
+        "group": "vm",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 17,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/vm/result.json"
+      },
+      {
+        "group": "events",
+        "status": "FAILED_OR_INCOMPLETE",
+        "cleanup_confirmed": true,
+        "cases_passed": 2,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/events/result.json"
+      },
+      {
+        "group": "events-retry",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 15,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/events-retry/result.json"
+      },
+      {
+        "group": "debug",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 11,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/debug/result.json"
+      },
+      {
+        "group": "settings",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 17,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/settings/result.json"
+      },
+      {
+        "group": "radio-cycles",
+        "status": "FAILED_OR_INCOMPLETE",
+        "cleanup_confirmed": false,
+        "cases_passed": 0,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/radio-cycles/result.json"
+      },
+      {
+        "group": "normal-recovery",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 0,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/normal-recovery/result.json"
+      },
+      {
+        "group": "recorder-rollover",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 0,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/recorder-rollover/result.json"
+      },
+      {
+        "group": "metadata",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 0,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/metadata/result.json"
+      },
+      {
+        "group": "persistence",
+        "status": "PASSED",
+        "cleanup_confirmed": true,
+        "cases_passed": 2,
+        "result": "tools/evidence/2026-12-24-usb-network-qualification/persistence/result.json"
+      }
+    ],
+    "all_functions_physically_qualified": false,
+    "original_criteria_not_auto_closed": true,
+    "known_failure": "docs/backlog/POWER_FRESHNESS_RADIO_RESTART.md",
+    "signal_retry_explanation": "Initial collector ignored Frame.event. Corrected physical events-retry passed; original failed harness evidence retained.",
+    "final_state": "tools/evidence/2026-12-24-usb-network-qualification/final-state.json"
   }
 }
