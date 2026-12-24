@@ -1,0 +1,75 @@
+{
+  "completed": false,
+  "scope": "Physical capture while WiFi initializes, BLE alreadyREADY; analog15000 then digital150000 at1MHz, different start offsets. API data integrity/overflow, not electrical accuracy. Host download timeout30s scales for300kB, no firmware deadline changes",
+  "cases": [
+    {
+      "name": "analog-immediate",
+      "completed": true,
+      "delay_s": 0,
+      "wifi_start_host": 728183.474130375,
+      "capture_start_host": 728183.49158775,
+      "capture": {
+        "capture_id": 53,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "2bd096a28702e7e7be6ef5d917468e5fcddbbd146881b1034e546e43e0f4e243",
+        "host_seconds": 2.1647176659898832
+      },
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      }
+    },
+    {
+      "name": "digital-association",
+      "completed": false,
+      "delay_s": 1.2,
+      "wifi_start_host": 728190.993879666,
+      "capture_start_host": 728192.227318208
+    }
+  ],
+  "faults": [],
+  "boot_before": 466,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "RuntimeError('capture aborted: 0x0f08')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/overlap/screen_persistent.py\", line 22, in <module>\n    row['capture_start_host']=time.monotonic();a=c.capture(4,analog,rate,duration,pre_percent=0,timeout=30);data=a.pop('data');expected=rate*duration//1000\n                                                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 653, in capture\n    raise RuntimeError(f'capture aborted: 0x{message.result.error:04x}')\nRuntimeError: capture aborted: 0x0f08\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 466,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

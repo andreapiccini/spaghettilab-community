@@ -1,0 +1,124 @@
+{
+  "completed": true,
+  "scope": "Physical nonsecret setting read/write/validation/permission checks; no reset, factory reset, calibration or power setting changes",
+  "cases": [
+    {
+      "name": "Board name roundtrips including24bytes,empty,UTF8",
+      "passed": true
+    },
+    {
+      "name": "Board name refuses over24bytes",
+      "passed": true,
+      "error": "write_setting: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Board name refuses embedded NUL",
+      "passed": true,
+      "error": "write_setting: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Board name refuses invalid UTF8",
+      "passed": true,
+      "error": "write_setting: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x2",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x3",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x4",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x50",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x51",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x52",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x60",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x61",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x62",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Flow cannot write protected setting 0x63",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Unknown setting read refused",
+      "passed": true,
+      "error": "read_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Unknown setting write refused",
+      "passed": true,
+      "error": "write_setting: error 0x0d01 at 0: "
+    },
+    {
+      "name": "Protected settings unchanged",
+      "passed": true
+    }
+  ],
+  "boot_before": 466,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "original_name_restored": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 466,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

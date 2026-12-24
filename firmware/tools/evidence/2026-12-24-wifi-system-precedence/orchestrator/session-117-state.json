@@ -1,0 +1,3551 @@
+{
+  "completed": false,
+  "scope": "Exclusive live USB bench connection; no firmware action until an explicit reviewed command file; keepalive/drain between experiments, stop on any error",
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/preinstall-recovery/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 63.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 48.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-short/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 60.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 4,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 5,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-ten/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 65.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 6,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/ten-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 42.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 7,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/overlap/screen_persistent.py",
+      "error": "RuntimeError('capture aborted: 0x0f08')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 54.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 465,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 8,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/overlap-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 9,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 10,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-short/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 59.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 11,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 37.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 12,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-ten/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 63.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 13,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 40.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 14,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/overlap/screen_persistent.py",
+      "error": "RuntimeError('capture aborted: 0x0f08')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 15,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 16,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/digital-controls/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 17,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-data/screen_persistent.py",
+      "error": "TimeoutError('radio connection/handshake deadline expired')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 18,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ble-data/screen_persistent.py",
+      "error": "KeyError('boot_before')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 19,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer/screen_persistent.py",
+      "error": "AssertionError()",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 20,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative/screen_persistent.py",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 21,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack/screen_persistent.py",
+      "error": "KeyError('boot_before')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 22,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ip-refresh/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 49.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 23,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-current-ip/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 24,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/screen_persistent.py",
+      "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 25,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer-retry/screen_persistent.py",
+      "error": "AssertionError()",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 26,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-retry/screen_persistent.py",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 27,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-retry/screen_persistent.py",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 28,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/functional-chain/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 29,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer-usb/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 30,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-usb/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 31,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/screen_persistent.py",
+      "error": "AssertionError('Metadata probe failed; no data window was interrupted')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 466,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 32,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 33,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/ip-refresh/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 51.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 34,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/tcp-data/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 35,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/timer/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 92.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 36,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/radio-negative/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 65.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 37,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/adc2-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 38,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack/screen_persistent.py",
+      "error": "AssertionError('Metadata probe failed; no data window was interrupted')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 64.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 467,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 39,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 40,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/hour/screen_persistent.py"
+    }
+  ],
+  "first_boot_count": 464,
+  "archive_after_recovery": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "startup_samples": [
+    {
+      "seconds": 0.012308459030464292,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 41.0,
+        "slowest_turn_us": 0
+      },
+      "rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 3,
+          "net": 0,
+          "last_error": 260,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ]
+    }
+  ],
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "initial_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 3,
+      "net": 0,
+      "last_error": 260,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "initial_boot_count": 464,
+  "connected": true,
+  "usb_stable_seconds": 2,
+  "drained_bytes": 65395,
+  "max_host_pending": 525,
+  "last_pump_monotonic": 729185.518274291,
+  "idle_replies": [
+    {
+      "at": 726893.623948833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 48.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726922.0128625,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 60.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726937.028499125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726952.044087958,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726967.054290416,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726982.074369,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 726997.101895708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727094.866449541,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 65.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727109.897198958,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727124.927417125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727139.938374083,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727154.951106833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727169.969159333,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727184.992298375,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727200.022202083,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727215.0387165,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727230.063049708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727245.103084416,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727260.127002041,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727275.158935708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727290.167901708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727305.208714125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727320.236487708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727335.242142541,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727350.282476333,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727365.300694583,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727380.312719666,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727395.348572125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727410.362569291,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727425.383036833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727440.401732583,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727455.428618208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727470.443280041,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727485.47732175,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727500.505800875,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727515.5360715,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727530.556797833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727545.58209775,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727560.6173025,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727575.640499,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727590.657191375,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727605.665934833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727620.701295916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727635.728166875,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727650.739803208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727665.771698291,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727680.795663,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727708.337909125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727723.364816791,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727738.390600166,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727753.395517,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727768.417803958,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727783.429530375,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727798.460809666,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727813.493292416,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727828.502578375,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727843.540211583,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727858.547102833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727873.558608333,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727888.568515208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727903.60027325,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727918.608849416,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727933.642635458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 727948.673832166,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728050.194124833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728079.303985458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 59.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728094.323953666,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728176.393647541,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 63.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728193.862125875,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728208.868607958,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728223.892460458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728238.917997041,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728286.322843625,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728319.70125675,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728334.711467875,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728349.717803958,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728364.724830416,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728379.75160675,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728394.781791583,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728478.852566208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728505.161815791,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728520.183460916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728535.222188041,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728602.628258333,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 58.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728670.5260105,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728717.476358541,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728732.505056916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728747.534196083,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728857.602654125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 728943.386838208,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729017.970157125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 92.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729065.245165125,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 65.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729086.2317765,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 64.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729101.2665195,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729116.283470291,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729131.302893,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729146.327625916,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729163.293646458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 729178.319175833,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "requires_attention": true
+}

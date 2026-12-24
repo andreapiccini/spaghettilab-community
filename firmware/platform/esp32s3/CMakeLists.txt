@@ -70,6 +70,17 @@ endif()
 if(SBB_DIAG_RADIO_START_REASON AND NOT CMAKE_BUILD_EARLY_EXPANSION)
   target_compile_definitions(${COMPONENT_LIB} PRIVATE SBB_DIAG_RADIO_START_REASON=1)
 endif()
+if(SBB_DIAG_POWER_FRESHNESS AND NOT CMAKE_BUILD_EARLY_EXPANSION)
+  target_compile_definitions(${COMPONENT_LIB} PRIVATE SBB_DIAG_POWER_FRESHNESS=1)
+  # SDK references arrive after this archive; retain the observer explicitly.
+  target_link_libraries(${COMPONENT_LIB} INTERFACE
+      "-u __wrap_pbkdf2_sha1" "-Wl,--wrap=pbkdf2_sha1")
+endif()
+if(SBB_EXPERIMENT_WIFI_TASK_PRIORITY AND NOT CMAKE_BUILD_EARLY_EXPANSION)
+  target_compile_definitions(${COMPONENT_LIB} PRIVATE SBB_EXPERIMENT_WIFI_TASK_PRIORITY=1)
+  target_link_libraries(${COMPONENT_LIB} INTERFACE
+      "-u __wrap_xTaskCreatePinnedToCore" "-Wl,--wrap=xTaskCreatePinnedToCore")
+endif()
 if(SBB_DIAG_I2C_STAGES AND NOT CMAKE_BUILD_EARLY_EXPANSION)
   target_compile_definitions(${COMPONENT_LIB} PRIVATE SBB_DIAG_I2C_STAGES=1)
   target_link_libraries(${COMPONENT_LIB} INTERFACE

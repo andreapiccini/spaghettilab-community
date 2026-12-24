@@ -32,6 +32,23 @@ typedef struct {
 } WifiBackend;
 _Static_assert(sizeof(WifiBackend)<=HAL_RADIO_BACKEND_PSRAM_MAX,"WiFi backend PSRAM bound");
 static _Atomic(WifiBackend *) backend;
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+/* WiFi worker only; debugger consumes after the functional window. Low32
+ * timestamps are interpreted against the saved64bit fault/clock reference. */
+static struct {uint32_t head,count;uint32_t entries[64][2];} sbb_radio_lifecycle_trace;
+_Static_assert(sizeof sbb_radio_lifecycle_trace<=520,"WiFi bench phase ring");
+static void wifi_trace_mark(uint32_t marker)
+{
+    uint32_t slot=sbb_radio_lifecycle_trace.head;
+    sbb_radio_lifecycle_trace.entries[slot][0]=(uint32_t)esp_timer_get_time();
+    sbb_radio_lifecycle_trace.entries[slot][1]=marker;
+    sbb_radio_lifecycle_trace.head=(slot+1u)%64u;
+    if(sbb_radio_lifecycle_trace.count<64u)++sbb_radio_lifecycle_trace.count;
+}
+#define WIFI_TRACE_MARK(n) wifi_trace_mark(n)
+#else
+#define WIFI_TRACE_MARK(n) ((void)0)
+#endif
 static void wifi_event(void *arg,esp_event_base_t base,int32_t id,void *data)
 {
     WifiBackend *b=atomic_load(&backend);uint32_t operation=(uint32_t)(uintptr_t)arg;
@@ -46,13 +63,15 @@ static void wifi_event(void *arg,esp_event_base_t base,int32_t id,void *data)
 }
 static void stop(WifiBackend *b)
 {
+    WIFI_TRACE_MARK(0x110);
     atomic_store(&b->entropy_operation,0);
     atomic_store(&b->active,0);radio_socket_close(&b->socket);
-    if(b->wifi_event_registered){(void)esp_event_handler_instance_unregister(WIFI_EVENT,ESP_EVENT_ANY_ID,b->wifi_event);b->wifi_event_registered=0;}
-    if(b->ip_event_registered){(void)esp_event_handler_instance_unregister(IP_EVENT,IP_EVENT_STA_GOT_IP,b->ip_event);b->ip_event_registered=0;}
-    if(b->initialized){(void)esp_wifi_stop();(void)esp_wifi_deinit();b->initialized=0;}
-    esp_netif_t *netif=atomic_exchange(&b->netif,NULL);if(netif)esp_netif_destroy_default_wifi(netif);
+    if(b->wifi_event_registered){WIFI_TRACE_MARK(0x111);(void)esp_event_handler_instance_unregister(WIFI_EVENT,ESP_EVENT_ANY_ID,b->wifi_event);WIFI_TRACE_MARK(0x211);b->wifi_event_registered=0;}
+    if(b->ip_event_registered){WIFI_TRACE_MARK(0x112);(void)esp_event_handler_instance_unregister(IP_EVENT,IP_EVENT_STA_GOT_IP,b->ip_event);WIFI_TRACE_MARK(0x212);b->ip_event_registered=0;}
+    if(b->initialized){WIFI_TRACE_MARK(0x113);(void)esp_wifi_stop();WIFI_TRACE_MARK(0x213);WIFI_TRACE_MARK(0x114);(void)esp_wifi_deinit();WIFI_TRACE_MARK(0x214);b->initialized=0;}
+    esp_netif_t *netif=atomic_exchange(&b->netif,NULL);if(netif){WIFI_TRACE_MARK(0x115);esp_netif_destroy_default_wifi(netif);WIFI_TRACE_MARK(0x215);}
     atomic_store(&b->ip_ready,0);atomic_store(&b->reconnect,0);memset(&b->config,0,sizeof b->config);
+    WIFI_TRACE_MARK(0x210);
 }
 #if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
 #include "esp_heap_caps.h"
@@ -72,8 +91,8 @@ static void IRAM_ATTR radio_alloc_failed(size_t size,uint32_t caps,const char *f
     unsigned n=atomic_fetch_add_explicit(&sbb_radio_start_diag.failures,1,memory_order_relaxed);
     if(n<4){sbb_radio_start_diag.size[n]=(uint32_t)size;sbb_radio_start_diag.caps[n]=caps;}
 }
-static inline void radio_diag_note(uint32_t step){sbb_radio_start_diag.step=step;}
-static inline esp_err_t radio_diag_sdk(esp_err_t error){sbb_radio_start_diag.sdk_error=error;return error;}
+static inline void radio_diag_note(uint32_t step){sbb_radio_start_diag.step=step;WIFI_TRACE_MARK(0x100u|step);}
+static inline esp_err_t radio_diag_sdk(esp_err_t error){sbb_radio_start_diag.sdk_error=error;WIFI_TRACE_MARK(0x200u|sbb_radio_start_diag.step);return error;}
 #define RADIO_NOTE(n) radio_diag_note(n)
 #define RADIO_SDK(n,expression) (radio_diag_note(n),radio_diag_sdk(expression))
 #define RADIO_START_IMPL radio_start_observed

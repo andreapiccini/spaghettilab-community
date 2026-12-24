@@ -1,0 +1,5 @@
+.chapter bad protothread autostart
+    PUSH_F32 1.0
+    PUSH_I8 2
+    ADD_I
+    HALT

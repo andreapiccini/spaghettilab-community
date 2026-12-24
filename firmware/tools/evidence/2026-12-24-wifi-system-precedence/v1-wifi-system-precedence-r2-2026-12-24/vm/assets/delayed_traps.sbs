@@ -1,0 +1,30 @@
+.buffer b 4
+.chapter healthy protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 10
+    SYSCALL wait_ms
+    JMP loop
+.chapter divide_zero protothread autostart
+    PUSH_I32 7000
+    SYSCALL wait_ms
+    PUSH_I8 1
+    PUSH_I8 0
+    DIV_I
+    HALT
+.chapter bounds protothread autostart
+    PUSH_I32 7100
+    SYSCALL wait_ms
+    PUSH_B b
+    PUSH_I8 4
+    BUF_GET
+    HALT
+.chapter bad_wait protothread autostart
+    PUSH_I32 7200
+    SYSCALL wait_ms
+    PUSH_I8 -1
+    SYSCALL wait_us
+    HALT

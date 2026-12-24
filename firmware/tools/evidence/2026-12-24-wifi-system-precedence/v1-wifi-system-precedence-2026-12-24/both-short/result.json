@@ -1,0 +1,450 @@
+{
+  "completed": true,
+  "scope": "Three physical radio cycles with ADC and existing public Power telemetry; no firmware changes; value delivery gaps may include coalescing",
+  "cycles": [
+    {
+      "cycle": 1,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "captures": [
+        {
+          "capture_id": 1,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "f7df5d56b8e62697afe775a792e3a144a7d45f5daf99f62eaa0cce5f5a543706",
+          "host_seconds": 0.1680874590529129
+        },
+        {
+          "capture_id": 2,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "4c3b4b0b973f1c0710ab83e8d7753ead17a691e0d6a0f894ef04c24261668138",
+          "host_seconds": 0.16938487498555332
+        },
+        {
+          "capture_id": 3,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "2a6aa3fb5d1edad11a36424dd3e18c7a4e5c85bf1b711e5aec4a4bf4ca423ecb",
+          "host_seconds": 0.14990470791235566
+        }
+      ],
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 4,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "d3a028aa72e2a1e67290d43d10f6b4011b355a9550077a52764b3b3ebba3452b",
+        "host_seconds": 0.155598875018768
+      }
+    },
+    {
+      "cycle": 2,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "captures": [
+        {
+          "capture_id": 5,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "b66c3bd006078d9f3e50b2192eff183c5a34a6309e416956ad5c8b965d4fa60d",
+          "host_seconds": 0.1632870000321418
+        },
+        {
+          "capture_id": 6,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "f51bcd43f662103bc2e3e9aae4523f31e2125c3bf09350e3f2759baa69f1a448",
+          "host_seconds": 0.16032020805869251
+        },
+        {
+          "capture_id": 7,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "dc585e82f3b5f3c8cb41909f23fbabd98073fbd137f2a1b6a174c0a8242b4538",
+          "host_seconds": 0.15961937501560897
+        }
+      ],
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 8,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "0937efd84521348241400cfb8ff5c4a9d5bc37c96e3a0b38d5a375bdf02eb745",
+        "host_seconds": 0.15375550009775907
+      }
+    },
+    {
+      "cycle": 3,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "captures": [
+        {
+          "capture_id": 9,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "001b0b30bc3058f726696b9475e287b7c2678c6ece2d808a5f433cb51f317b11",
+          "host_seconds": 0.15366650000214577
+        },
+        {
+          "capture_id": 10,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "f54de93c143b2cab19fb246f8cfa8eb141216d7ae0d5dbfc5d16c1a021b12d1a",
+          "host_seconds": 0.16509137500543147
+        },
+        {
+          "capture_id": 11,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "51b803febfeb19b846020549bd776a42a6cdbfab5474191a02160cbf9084da41",
+          "host_seconds": 0.1628769999369979
+        }
+      ],
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 12,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "1f43cec0f1382c2dd2945acfa837c7a92b1d041bd7c41f4e09cf6d9a8511d08c",
+        "host_seconds": 0.15380845800973475
+      }
+    }
+  ],
+  "faults": [],
+  "markers": [
+    {
+      "name": "1:WiFi start request",
+      "host_monotonic": 726900.662847458
+    },
+    {
+      "name": "1:WiFi READY, BLE start request",
+      "host_monotonic": 726905.709729875
+    },
+    {
+      "name": "1:both READY",
+      "host_monotonic": 726906.063591166
+    },
+    {
+      "name": "1:capture1",
+      "host_monotonic": 726906.0639405
+    },
+    {
+      "name": "1:capture2",
+      "host_monotonic": 726906.232407541
+    },
+    {
+      "name": "1:capture3",
+      "host_monotonic": 726906.402070208
+    },
+    {
+      "name": "1:stop radios",
+      "host_monotonic": 726906.552308875
+    },
+    {
+      "name": "2:WiFi start request",
+      "host_monotonic": 726907.277599166
+    },
+    {
+      "name": "2:WiFi READY, BLE start request",
+      "host_monotonic": 726912.15316275
+    },
+    {
+      "name": "2:both READY",
+      "host_monotonic": 726912.492832875
+    },
+    {
+      "name": "2:capture1",
+      "host_monotonic": 726912.493129875
+    },
+    {
+      "name": "2:capture2",
+      "host_monotonic": 726912.656897291
+    },
+    {
+      "name": "2:capture3",
+      "host_monotonic": 726912.817669208
+    },
+    {
+      "name": "2:stop radios",
+      "host_monotonic": 726912.977793375
+    },
+    {
+      "name": "3:WiFi start request",
+      "host_monotonic": 726913.69845525
+    },
+    {
+      "name": "3:WiFi READY, BLE start request",
+      "host_monotonic": 726918.720732
+    },
+    {
+      "name": "3:both READY",
+      "host_monotonic": 726919.090941
+    },
+    {
+      "name": "3:capture1",
+      "host_monotonic": 726919.091655291
+    },
+    {
+      "name": "3:capture2",
+      "host_monotonic": 726919.245962208
+    },
+    {
+      "name": "3:capture3",
+      "host_monotonic": 726919.411447083
+    },
+    {
+      "name": "3:stop radios",
+      "host_monotonic": 726919.575055458
+    }
+  ],
+  "boot_before": 465,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "clock_reference": {
+    "host_monotonic": 726893.804851458,
+    "device_us": 3288453
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 60.0,
+    "slowest_turn_us": 0
+  },
+  "final_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "final_radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 465,
+  "crash_after": 0,
+  "outputs_isolated": true,
+  "cleanup_completed": true
+}

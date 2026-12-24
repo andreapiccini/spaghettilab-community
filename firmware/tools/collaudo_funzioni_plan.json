@@ -4128,5 +4128,36 @@
     "known_failure": "docs/backlog/POWER_FRESHNESS_RADIO_RESTART.md",
     "signal_retry_explanation": "Initial collector ignored Frame.event. Corrected physical events-retry passed; original failed harness evidence retained.",
     "final_state": "tools/evidence/2026-12-24-usb-network-qualification/final-state.json"
+  },
+  "wifi_system_precedence_2026_12_24": {
+    "status": "experimental_screenings_pass_hour_in_progress_not_release",
+    "report": "tools/WIFI_SYSTEM_PRECEDENCE_2026-12-24.md",
+    "evidence": "tools/evidence/2026-12-24-wifi-system-precedence/",
+    "running_image_sha256": "3375a16aa82d09cc880c476adfa23d5887cf263daf058f185cb54f704b452667",
+    "comparison_image_sha256": "782c1275d801235d72c4566f6605930d4c8046f863aec64f03767546db223cab",
+    "thresholds_unchanged": true,
+    "r1_completed": [
+      "3+10_radio_restart_cycles_with_ADC",
+      "TCP_60s_three_ADC15000",
+      "timer1ms_60s_both_radios_READY",
+      "stop_invalid_config_cancel_absent_network_timeout_recovery",
+      "ADC2_10_oneshot_DMA_refusal",
+      "25_task_stack_prefix_census_allocator_free_and_largest_blocks"
+    ],
+    "r2_completed": [
+      "3+10_radio_restart_cycles_with_ADC",
+      "TCP_60s_three_ADC15000",
+      "VM17_signals15_debug11_settings17",
+      "timer1ms_60s_radios_OFF",
+      "radio_negative_cases"
+    ],
+    "open": [
+      "FW-DIG-RAD-01 digital150000_1MHz_with_both_radios",
+      "GATT_new_profile_setup_failed_pending_Mac_pairing_check",
+      "hour_not_yet_passed",
+      "remaining_original_criteria_and_external_bench"
+    ],
+    "original_coverage_unchanged": true,
+    "all_functions_qualified": false
   }
 }

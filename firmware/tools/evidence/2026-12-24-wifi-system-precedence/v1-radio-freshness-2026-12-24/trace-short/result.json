@@ -1,0 +1,283 @@
+{
+  "completed": false,
+  "scope": "Three physical radio cycles with ADC and existing public Power telemetry; no firmware changes; value delivery gaps may include coalescing",
+  "cycles": [
+    {
+      "cycle": 1,
+      "completed": true,
+      "ready": {
+        "board": 30962499065124,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "captures": [
+        {
+          "capture_id": 1,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "b7b9714ee5c8c448c442ec90d156337d5ce5b9dcc41d123c584a27a1d57633b2",
+          "host_seconds": 0.17298999999184161
+        },
+        {
+          "capture_id": 2,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "d2a843575fd468dbd6a0bade47914d15674a7f86ace98321af96b774bbd50e62",
+          "host_seconds": 0.16644499998074025
+        },
+        {
+          "capture_id": 3,
+          "trigger_sample": 0,
+          "rows": 4,
+          "analog": true,
+          "rate_hz": 10000,
+          "samples": 1000,
+          "bytes": 2000,
+          "sha256": "351a824ea7133a517737aa146d2a551fd7d5d0095c9a2a4dfaa13172e1b2893b",
+          "host_seconds": 0.15920358407311141
+        }
+      ],
+      "stopped": {
+        "board": 30962499065124,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "capture_after_stop": {
+        "capture_id": 4,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "fa252f3bbdb336a3ed0dd8984d727434103abdb369cfd773b0a8f45b426e0b52",
+        "host_seconds": 0.15574145806021988
+      }
+    },
+    {
+      "cycle": 2,
+      "completed": false
+    }
+  ],
+  "faults": [
+    {
+      "host_monotonic": 725013.523941416,
+      "code": 769,
+      "rows": 4,
+      "current_ma": 0
+    }
+  ],
+  "markers": [
+    {
+      "name": "1:WiFi start request",
+      "host_monotonic": 725005.580230875
+    },
+    {
+      "name": "1:WiFi READY, BLE start request",
+      "host_monotonic": 725010.590538333
+    },
+    {
+      "name": "1:both READY",
+      "host_monotonic": 725010.9444495
+    },
+    {
+      "name": "1:capture1",
+      "host_monotonic": 725010.944792333
+    },
+    {
+      "name": "1:capture2",
+      "host_monotonic": 725011.118375041
+    },
+    {
+      "name": "1:capture3",
+      "host_monotonic": 725011.285359416
+    },
+    {
+      "name": "1:stop radios",
+      "host_monotonic": 725011.444981583
+    },
+    {
+      "name": "2:WiFi start request",
+      "host_monotonic": 725012.173396375
+    }
+  ],
+  "boot_before": 462,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "clock_reference": {
+    "host_monotonic": 724998.727273,
+    "device_us": 3286625
+  },
+  "error": "AssertionError('Safety fault observed; stop and preserve cause')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-radio-freshness-2026-12-24/trace-short/screen_persistent.py\", line 40, in <module>\n    wait_ready('wifi_state');marker(f'{index+1}:WiFi READY, BLE start request');c.radio_control('ble');row['ready']=wait_ready('ble_state');marker(f'{index+1}:both READY')\n    ~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-radio-freshness-2026-12-24/trace-short/screen_persistent.py\", line 23, in wait_ready\n    assert not v['faults'],'Safety fault observed; stop and preserve cause'\n           ^^^^^^^^^^^^^^^\nAssertionError: Safety fault observed; stop and preserve cause\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 68.0,
+    "slowest_turn_us": 0
+  },
+  "final_rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 3,
+      "net": 0,
+      "last_error": 260,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "final_radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 462,
+  "crash_after": 0,
+  "outputs_isolated": true,
+  "cleanup_completed": false
+}

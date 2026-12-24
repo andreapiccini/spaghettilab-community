@@ -1,0 +1,1166 @@
+{
+  "scope": "Physical experiment evidence snapshot; completed:false is never PASS. Results refer to each frozen image, not all firmware functions. No private payload/credentials/images.",
+  "source_head_at_export": "060030da174dc0dac1d4a57b19b9d1fb77d0c47b",
+  "files": [
+    {
+      "path": "v1-radio-freshness-2026-12-24/candidate-build.json",
+      "bytes": 8276,
+      "sha256": "e37237b3cfb7f2e8777ead84e156a0d6eb2ac829db9da0c62fbce822b7dc3c2a"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/build_fast.py",
+      "bytes": 5059,
+      "sha256": "9f89183ebac660a36016fa65a6c7eae16ddc082355e59bb550113066ff4f1217"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/audit_cache.py",
+      "bytes": 4596,
+      "sha256": "09a0e596871b7bfd360a64c3f8afc3c5c16d712b21a9dc2962d86dccd3f80234"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/rapid-preflash.json",
+      "bytes": 2787,
+      "sha256": "bc71d4a0f36a38e946d2dcfe4919887f75ced0162221a76a5e63afb8ddca329c"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35714,
+      "sha256": "30982966ed9aa7bdb49f9c98faf6115eb94a440d8e8b1ea777a8223efd114663"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-readonly/result.json",
+      "bytes": 1562,
+      "sha256": "f77264a741177ca83255dfb1c2772ebc0cb66707723b76b7142c038079c83dbc"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-readonly/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-readonly/controller-result.json",
+      "bytes": 6681,
+      "sha256": "e6f4559124fe7ab423ab455eb40a98ffe1be2fac3dff6ad6ef9aa0b2cfaee785"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-readonly/probe.py",
+      "bytes": 5349,
+      "sha256": "27e0fa4cf593695c188e7475e6385cf26a45dcd4afcc9b72dfb30552ffac1310"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/short/result.json",
+      "bytes": 10128,
+      "sha256": "3289f317f59cd4100a30ea8c383bc968b7793cba06804905fc376b030b6ea0ae"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/short/screen_persistent.py",
+      "bytes": 4086,
+      "sha256": "b1cf60cfb665951b99b847334cdc487a6ade67a3e3c556bcfdfd4e803f5218b7"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/candidate-install-1/result.json",
+      "bytes": 279914,
+      "sha256": "1fca0390f812c52506987a649ebce2125281270fe883bbf005ab93e817486dbb"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-short/result.json",
+      "bytes": 6537,
+      "sha256": "cc99aeb9cf94ca0f7b18d0df0e7f29b8c78228b09a870e12f6ffff6a49151d58"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/trace-short/screen_persistent.py",
+      "bytes": 4234,
+      "sha256": "df4dd70c2794a7a22bc0e3a1ec4e2bcd74451577006348ccad09fa39b0f7d71e"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 32110,
+      "sha256": "1e86041f839c499a0160a4f6a86b58b34a7960aef0b515822a723c1389953f5e"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/source-overlay/firmware/middleware/power/power.c",
+      "bytes": 15841,
+      "sha256": "08ec96cb77e72472c0801664a727bdf866f49c37a4c8b3a96cb8b092589da0a8"
+    },
+    {
+      "path": "v1-radio-freshness-2026-12-24/source-overlay/firmware/middleware/safety_supervisor/safety_supervisor.c",
+      "bytes": 32440,
+      "sha256": "55d7285e52db60c2317db07b94ddba96bb14a57912e605d5fab547c0f44b0fa8"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/candidate-build.json",
+      "bytes": 8521,
+      "sha256": "91d8164076e03068ad6cf10d1a392096f9f99f18440df6c7bcef999c4df873d5"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/build_fast.py",
+      "bytes": 5022,
+      "sha256": "edbb9a065bcda82ed431637936ea28a7f84c8191595fc93e150e2a6de8ee94dc"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/audit_cache.py",
+      "bytes": 4599,
+      "sha256": "493d62feae1c2dd5a237713373c5ec0d5503a49583f42d25a957c92b29186331"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/rapid-preflash.json",
+      "bytes": 2783,
+      "sha256": "cf7d2ccead1250a2bd2c96bc272ba2bd8174d5005e4e41c42fa697edd1136cc3"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35714,
+      "sha256": "30982966ed9aa7bdb49f9c98faf6115eb94a440d8e8b1ea777a8223efd114663"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/candidate-install-1/result.json",
+      "bytes": 283695,
+      "sha256": "8f7986d2a0421d7ebf7d22fcd967198f7c1ef0ba3ec12aabac688775e8c99c27"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-metadata/result.json",
+      "bytes": 1674,
+      "sha256": "6774eb97189f5f635c42882f9569c9187fc063ab25dda147ee361a3658c2f02e"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-metadata/controller-result.json",
+      "bytes": 6813,
+      "sha256": "c62f7eba1da67af53f6c899fdf60c1a99a06e05144ab9d1190d89194f5430a6e"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-metadata/probe.py",
+      "bytes": 5618,
+      "sha256": "6a5e71c0ff8ec30b06808651fadf34c5d38a97520d70d02a9f812c3e91fc19a1"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-only/result.json",
+      "bytes": 8610,
+      "sha256": "f0c228056d91759d21f00777644850f73a4db47bb50b5d097b5c226976ddfc7d"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/wifi-only/screen_persistent.py",
+      "bytes": 4347,
+      "sha256": "05bb66db1e2ebb65f925d34fbf5aea7fdc56929c095bf54ded1692bc8cb3b452"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-metadata/result.json",
+      "bytes": 1610,
+      "sha256": "5fe79ad3e858677e68022f122e830635a5a44c0befb61b17e70f30be64fe05e3"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-metadata/controller-result.json",
+      "bytes": 6745,
+      "sha256": "dec2b9cbe6beded073a2f665d360856cfb59c503512df9f6cc82802ea626b811"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-metadata/probe.py",
+      "bytes": 5618,
+      "sha256": "6a5e71c0ff8ec30b06808651fadf34c5d38a97520d70d02a9f812c3e91fc19a1"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-only/result.json",
+      "bytes": 14328,
+      "sha256": "bbdb92f61d2760669c2ddc4e88fea23427f3ca3af0f624a17ce0d5360660a45d"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/ble-only/screen_persistent.py",
+      "bytes": 4346,
+      "sha256": "771ac96f16425eaa8bb836c17f4e9992a5765ffc3bbf59e233c2f6866b038773"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 32110,
+      "sha256": "1e86041f839c499a0160a4f6a86b58b34a7960aef0b515822a723c1389953f5e"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 5026,
+      "sha256": "a5c427dd885bcf8f0fd708778b9dd3cb034a42e0d4f4b7a59183e3a4ec5d1cce"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_timing_esp32s3.c",
+      "bytes": 1697,
+      "sha256": "f43627a227b959088ebfdeea80e07f6bf9c633ae893891454db6f7017c7e70cc"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/source-overlay/firmware/middleware/power/power.c",
+      "bytes": 15841,
+      "sha256": "08ec96cb77e72472c0801664a727bdf866f49c37a4c8b3a96cb8b092589da0a8"
+    },
+    {
+      "path": "v1-radio-wpa-observer-2026-12-24/source-overlay/firmware/middleware/safety_supervisor/safety_supervisor.c",
+      "bytes": 32440,
+      "sha256": "55d7285e52db60c2317db07b94ddba96bb14a57912e605d5fab547c0f44b0fa8"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/candidate-build.json",
+      "bytes": 8690,
+      "sha256": "fccbe18c570b06f2e55ddcea65475705312b6e7bf790969c8a06685dbb6caefc"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/build_fast.py",
+      "bytes": 5030,
+      "sha256": "93532412940ec1aebc1827ea5739418976adff21a6758b0e708cc2b227263335"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/audit_cache.py",
+      "bytes": 4601,
+      "sha256": "f93e168b82d18b42a84ea0858398dd2bbf6805a38540ab23018b175cf3778d35"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/rapid-preflash.json",
+      "bytes": 2788,
+      "sha256": "c2fa9f25316f53fcd665e8f511c370797facf61b26c9e72fa3ff474771bb05eb"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35714,
+      "sha256": "30982966ed9aa7bdb49f9c98faf6115eb94a440d8e8b1ea777a8223efd114663"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/candidate-install-1/result.json",
+      "bytes": 280763,
+      "sha256": "6f2758d255bc8cf55af141e1d2c64884ec65d47a52c38fc722cb7bbc4488f277"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-metadata/result.json",
+      "bytes": 2984,
+      "sha256": "0b732aa195b23cb191a3eac26197db0b6332ea149c3b9e3c674474cb0ca48e48"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-metadata/controller-result.json",
+      "bytes": 8387,
+      "sha256": "6039d3280583b4635b7fa96f1850dd7768c01053cdfdee7de63ffcdf3fc47cba"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-metadata/probe.py",
+      "bytes": 5868,
+      "sha256": "1fcfa14733eca1e6ea7e49db32afedfc4791cd577d47c0888be5c0ca0b956231"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-only/result.json",
+      "bytes": 4081,
+      "sha256": "f1e4dcbc5a80afd880b3ba31f25ba20c39e56e9bc4700a57348cc2c49e5a5a2f"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/wifi-only/screen_persistent.py",
+      "bytes": 4347,
+      "sha256": "9158ea983f9134211dab7cc5e0543a370ab7f79675ade59cd808fce42fd7d3e3"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 32110,
+      "sha256": "1e86041f839c499a0160a4f6a86b58b34a7960aef0b515822a723c1389953f5e"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_radio_esp32s3.c",
+      "bytes": 14766,
+      "sha256": "3bf5717225a000ecc59d981a792caffa2c3e94006bb31947a5e300e478e5b61b"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 5026,
+      "sha256": "a5c427dd885bcf8f0fd708778b9dd3cb034a42e0d4f4b7a59183e3a4ec5d1cce"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_timing_esp32s3.c",
+      "bytes": 1746,
+      "sha256": "853393a1df73b2091524b7a464876c5e50f1453f319f0a1811bf2450c48c25f7"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/middleware/power/power.c",
+      "bytes": 15841,
+      "sha256": "08ec96cb77e72472c0801664a727bdf866f49c37a4c8b3a96cb8b092589da0a8"
+    },
+    {
+      "path": "v1-radio-stage-observer-2026-12-24/source-overlay/firmware/middleware/safety_supervisor/safety_supervisor.c",
+      "bytes": 32440,
+      "sha256": "55d7285e52db60c2317db07b94ddba96bb14a57912e605d5fab547c0f44b0fa8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/candidate-build.json",
+      "bytes": 8940,
+      "sha256": "31871a222c47bb19f8fb343d7a6da8dfaa358b8d59157a46e7b4c94b6e559b28"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/build_fast.py",
+      "bytes": 5098,
+      "sha256": "fdb7986ecf2f9be1ebe66114f2a46a9e753e079ce502dde47b8fe7237e83e2f1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/audit_cache.py",
+      "bytes": 4603,
+      "sha256": "c11e974151f19c776dd00207f408363315b680acc5c02ee8f283178784468294"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/rapid-preflash.json",
+      "bytes": 2809,
+      "sha256": "5c94eaeb7d8b0cbf518d1201269c8929acc9821e9e083687c0eb9198f5e7d812"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35825,
+      "sha256": "65d95287c685a06ae3e6fd75881fa2e190d8ad89ec4fec877956da040c18b0a9"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap/result.json",
+      "bytes": 2866,
+      "sha256": "bc76a443f1afb1b7dcef83a80fe97e118fce8f7d95a56d8cdfe38c8022e9885d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap/screen_persistent.py",
+      "bytes": 2941,
+      "sha256": "18b53542d3af1900c6efc4079926192f52a4f980494f7a55872434649b7867ec"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/ten-metadata/result.json",
+      "bytes": 3280,
+      "sha256": "728fa318923b045c134ffe90cbd4eb241ce822a396508c2e0a2dd184e614676b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/ten-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/ten-metadata/controller-result.json",
+      "bytes": 8689,
+      "sha256": "8de096242a17bd8769f02ad9e4cc3b59d10434a7c39da726a6275e95222130c7"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/ten-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/candidate-install-1/result.json",
+      "bytes": 283346,
+      "sha256": "e7563e80de8a318fe82509ff860bf7b3010b180d06408b215c301f156acce6f8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap-metadata/result.json",
+      "bytes": 3282,
+      "sha256": "e17a0aa0056e607202167777f59948a78567333b5de1c159d193f8d489c52e3a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap-metadata/controller-result.json",
+      "bytes": 8691,
+      "sha256": "cf9eb8899f2865d8b67e09b6affd6a46c7f648591e15ee91a66d10479d1a30de"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/overlap-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-ten/result.json",
+      "bytes": 26744,
+      "sha256": "a9ad53afa5506c9852c44a004288632dea669c43096f341be4364606ab7ed36e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-ten/screen_persistent.py",
+      "bytes": 4247,
+      "sha256": "d0800bb97074796e67d8d29c9094973c61df0dfe5f6bf8488d17d2f6d50d1c55"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-short/result.json",
+      "bytes": 10121,
+      "sha256": "f2cc02e3d98b26beef24ed6bd3c991d5648e48847fce690ed040afa4cfdb1cdd"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-short/screen_persistent.py",
+      "bytes": 4234,
+      "sha256": "df4dd70c2794a7a22bc0e3a1ec4e2bcd74451577006348ccad09fa39b0f7d71e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-metadata/result.json",
+      "bytes": 3204,
+      "sha256": "0cb3734d10a955ddf3376272997e46855e5e376687a722eb7bdfff5736594bfd"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-metadata/controller-result.json",
+      "bytes": 8613,
+      "sha256": "4afb664526eb322e547e12cdf5713965bea9ef0f8be2bb45304108bba3b7eab3"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/both-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 32333,
+      "sha256": "a1d812acedd15c6ce6d8d428f486be45884272bdf75be9549b6fa4a428e06906"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_radio_esp32s3.c",
+      "bytes": 14766,
+      "sha256": "3bf5717225a000ecc59d981a792caffa2c3e94006bb31947a5e300e478e5b61b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 5330,
+      "sha256": "c3f139bdc62d6c79a32153d4cab6b09d6aeef38695e2f3cc9746e6dbc60466c1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_timing_esp32s3.c",
+      "bytes": 1746,
+      "sha256": "853393a1df73b2091524b7a464876c5e50f1453f319f0a1811bf2450c48c25f7"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_priority_esp32s3.c",
+      "bytes": 1837,
+      "sha256": "247a81be9ab4b7f340812da6a54db9bd74233df1ebb797324b56b0b532bfe5ce"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/middleware/power/power.c",
+      "bytes": 15841,
+      "sha256": "08ec96cb77e72472c0801664a727bdf866f49c37a4c8b3a96cb8b092589da0a8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-2026-12-24/source-overlay/firmware/middleware/safety_supervisor/safety_supervisor.c",
+      "bytes": 32440,
+      "sha256": "55d7285e52db60c2317db07b94ddba96bb14a57912e605d5fab547c0f44b0fa8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/candidate-build.json",
+      "bytes": 8943,
+      "sha256": "3ce3bd6b7159147e1621dcdbc972ec81a8aeccde7a9800a533660f7f2641de45"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/build_fast.py",
+      "bytes": 5061,
+      "sha256": "4af59025636b8bc38472652b6de08ac04b903faca2abb4fe1594db086b7906de"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/audit_cache.py",
+      "bytes": 4606,
+      "sha256": "9269ee312f7601618eaccbcc6d530bfe7797c039d20491979926e08421010364"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/rapid-preflash.json",
+      "bytes": 2808,
+      "sha256": "b864f42c54cb38368789b55b4a6778222d87a8c349d2b80da25324e6273cd6e8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35825,
+      "sha256": "65d95287c685a06ae3e6fd75881fa2e190d8ad89ec4fec877956da040c18b0a9"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap/result.json",
+      "bytes": 2870,
+      "sha256": "660d38a984542aa51dbe498640b9d240f22e6bba052359195b374ce4faa4f9e6"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap/screen_persistent.py",
+      "bytes": 2941,
+      "sha256": "18b53542d3af1900c6efc4079926192f52a4f980494f7a55872434649b7867ec"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/result.json",
+      "bytes": 4324,
+      "sha256": "cd1d227b061938842d322fdddaf03c9d069f0bef33c0b799f3eed49b6161b56e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/screen_persistent.py",
+      "bytes": 1855,
+      "sha256": "24205a039fdbff67f99b6479a816789843ae502f796c331fa14ddc362c66f580"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/controller-result.json",
+      "bytes": 1832,
+      "sha256": "2e9492f12e209a91fa4a54ef963b373a002c1bc86dde422093f480489cee16bd"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/probe.py",
+      "bytes": 12233,
+      "sha256": "92cd19201b3eb4a6434358388dc66441e9267d503693f85eba1eb0f6d80dfc50"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/tcp-current-ip/result.json",
+      "bytes": 19013,
+      "sha256": "bb8c205557d8612ac9fd0af3cb955892d97f28dfdc66874df98bf6204238737d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/tcp-current-ip/screen_persistent.py",
+      "bytes": 4466,
+      "sha256": "a361bbdd5a2e5dfe51091f83d9d65040732e0c758156d5828c926b4484666dff"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/result.json",
+      "bytes": 3280,
+      "sha256": "36de51cb21a39088e685aaad7efd8211b1e874c91868fd1889944786a96c69d4"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/controller-result.json",
+      "bytes": 8689,
+      "sha256": "00b415309af89212754c37074fe098546e37d0c6dfd9aa2ba1d978b654a4acbd"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/digital-controls/result.json",
+      "bytes": 3059,
+      "sha256": "6aa6dedcfd9decbf4315f37f402eb78e83a8544eec9df640e04f36d0a0addd3c"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/digital-controls/screen_persistent.py",
+      "bytes": 2559,
+      "sha256": "b3e287ae1caa7353b9144352e940256310ff26a2057a53bf61e249e8f42edd10"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/debug/result.json",
+      "bytes": 3288,
+      "sha256": "f3f8fce05dc8e5bea94df2b092b89150b7596b3c85af243a6966913d4273d677"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/debug/screen_persistent.py",
+      "bytes": 3786,
+      "sha256": "13f246fd89beac8bb56838c33750b7ef27da36262e748f6b06a5b01018359c9e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack/screen_persistent.py",
+      "bytes": 1851,
+      "sha256": "d4fc3af10e6cb92a97bf30d567d4e06b78b1b2f10a015b93c0293e49ece49449"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack/controller-result.json",
+      "bytes": 2210,
+      "sha256": "3ae17061111c151fed279725ee6ee67d0d3099d3957dcfc2a324e98b3751b375"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/memory-stack/probe.py",
+      "bytes": 12233,
+      "sha256": "92cd19201b3eb4a6434358388dc66441e9267d503693f85eba1eb0f6d80dfc50"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/candidate-install-1/result.json",
+      "bytes": 280922,
+      "sha256": "3f9ab38ac2419d86407ccc14225c0123582527377a3d86ed8b8801fe2ec57347"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/events/events.sbp",
+      "bytes": 342,
+      "sha256": "693944073374cbbf8e7c4a7b47e716aea423109199040b48bd59869e63a03d1c"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/events/result.json",
+      "bytes": 3451,
+      "sha256": "e9bb0caaa8bd405480aaa78d06c20f55eb0aa0dd6c694b4d4d306c40d729ee8a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/events/screen_persistent.py",
+      "bytes": 5915,
+      "sha256": "838650cb98fc5f5dfd002be7e605f197bb325308633fa106db4393e14474f637"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/events/events.sbs",
+      "bytes": 1315,
+      "sha256": "a283e1df94d2f77cc4a115eccdb528b806af386e73fe0ce62e018407eea758ba"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/timer-usb/provenance.json",
+      "bytes": 902,
+      "sha256": "8ca824ee9c5f883df64ea59a0c0e03877d5fbac4b991764c32732d59c564b7f4"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/timer-usb/result.json",
+      "bytes": 2866,
+      "sha256": "0a7df13f671b54125a47653a5c8e1171a34b0e4b2d6d539d68b19aeb06169361"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/timer-usb/screen_persistent.py",
+      "bytes": 1102,
+      "sha256": "116d35b87223c739f05eb69759b0d2a305ba935b89ebf31205d6d34609f1abb6"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/radio-negative/screen_persistent.py",
+      "bytes": 3431,
+      "sha256": "3909c450394e3dbdd46e7bea5b83b2087cc4b7b8399fa61c1f480c478631885b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/functional-chain/result.json",
+      "bytes": 489,
+      "sha256": "c7a6afbd02b87753c2d80d48a533f0ae62aa8899918628b6d5f0f9e0aa2d41c5"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/functional-chain/screen_persistent.py",
+      "bytes": 1058,
+      "sha256": "ed83b1447212149572e3821faf00c0af919f9bc52a67444c2341beaf9f10823f"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/result.json",
+      "bytes": 275,
+      "sha256": "22fc0a89fa47591d0da5315dbf13f2238183e4a7348270673adb3b2f0ef679b5"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/screen_persistent.py",
+      "bytes": 2138,
+      "sha256": "5eae684f77c236858eb38b0a90715a4605c06d4d9b73b457af511e4407ee6ac1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/client.py",
+      "bytes": 3546,
+      "sha256": "bd41b577ef713d7242f81c68b67b3b4c68b810239b830a2563d8bc4ddf5a447a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/controller-result.json",
+      "bytes": 3620,
+      "sha256": "438c43ec08cff1e6c2a62719a0cfb01d74ed1d2bfddbb2a0be9a70617b03f244"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/tcp-data/result.json",
+      "bytes": 1594,
+      "sha256": "726f60d0eff5fa0b6b9fafb9fcd81cf6ac7a92cb38f97b577395cf729ab0ffb3"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/tcp-data/screen_persistent.py",
+      "bytes": 4513,
+      "sha256": "372053f32ee089bd63aeff1257d1886b11bf34c5d3ff9c41b4718afeb29af40a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/result.json",
+      "bytes": 3281,
+      "sha256": "9740ef7cf0782593b386d1b4a60401b65f6f7065233567c9745d54a75f9909e6"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/controller-result.json",
+      "bytes": 8690,
+      "sha256": "2e1252c8488cf20877a0ec0ef7880fe601ba13e0c76747a7947aa205e30dc201"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/hour/combined.sbp",
+      "bytes": 242,
+      "sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/hour/screen_persistent.py",
+      "bytes": 4920,
+      "sha256": "5609f7e5c93cb55581e7718a8144f94db020ba3a878d6875762ff537fae14538"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-ten/result.json",
+      "bytes": 26742,
+      "sha256": "db99f44fdca710a54d5467637889e70a52e0d013e5c6e128619f6b8a5bfb0aee"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-ten/screen_persistent.py",
+      "bytes": 4247,
+      "sha256": "d0800bb97074796e67d8d29c9094973c61df0dfe5f6bf8488d17d2f6d50d1c55"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-data/screen_persistent.py",
+      "bytes": 2132,
+      "sha256": "64e0036543b49dfbcfb194445aa3c8f103087d3db0ad8b2b033b87dc028f5c27"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-data/client.py",
+      "bytes": 3546,
+      "sha256": "bd41b577ef713d7242f81c68b67b3b4c68b810239b830a2563d8bc4ddf5a447a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/ble-data/controller-result.json",
+      "bytes": 542,
+      "sha256": "ce7495cbc965e76b96a781c6d1b10d0efb730962cab03e02141d2ed9209b55b6"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/timer/screen_persistent.py",
+      "bytes": 1107,
+      "sha256": "63e0f002e2af9c84569300a7bff820c2c71480d20d4babb285ec05e9cd24f271"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/settings/result.json",
+      "bytes": 3366,
+      "sha256": "1ab5b76a983fe5227bbd90a03d3f20d811316dce80882584af6e5b046c036cb8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/settings/screen_persistent.py",
+      "bytes": 2861,
+      "sha256": "f415e8ab8680ee7e8028d84b68119948fabb9f41ec84a8456c633e6be7946aa1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/radio-negative-usb/result.json",
+      "bytes": 2362,
+      "sha256": "a62bf19059bd8368025e1e29b9d982b5a7ae6e2b633ce51107d07128b4503a91"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/radio-negative-usb/screen_persistent.py",
+      "bytes": 3435,
+      "sha256": "919a99a3436a00b23f4639f66b756735710cbedbf31212a11449c3abd71110b4"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-short/result.json",
+      "bytes": 10126,
+      "sha256": "638a610b2fdf28e3de57a7de4233284687175d263a8c1c0022502c606546eead"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-short/screen_persistent.py",
+      "bytes": 4234,
+      "sha256": "df4dd70c2794a7a22bc0e3a1ec4e2bcd74451577006348ccad09fa39b0f7d71e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/result.json",
+      "bytes": 4164,
+      "sha256": "9f5e5f361cd95aacdab6b7c956b72bf19cb0c757e9d596d0d81df2f46cfe9858"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/screen_persistent.py",
+      "bytes": 4710,
+      "sha256": "e753262f868808aae539c6f72189a1108522dc7373139e1da512712e1ee7658c"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/unknown_service.sbp",
+      "bytes": 100,
+      "sha256": "ee623dc4b70239fbe2d0ee0b851ae07a1322b58b3ebff0fdad75d7f7d1559c32"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/underflow.sbp",
+      "bytes": 98,
+      "sha256": "01c7c120f6b1a1ff29ddd137ce2590d8af26f66bd9a0790bede68f3f482d3c8a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/operand_jump.sbp",
+      "bytes": 105,
+      "sha256": "9e609557ba1e22a58cf9b87c060368b91954d489ba88dc95254f4bd389871005"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/bad_buffer_ref.sbp",
+      "bytes": 100,
+      "sha256": "e28b894beda13846f5ebdca0be94465953d7459b7075663bed1cd60c0c0b15de"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/delayed_traps.sbp",
+      "bytes": 210,
+      "sha256": "1bd410afd87bbf83ce245da6b3e69a9babd0b16fcb753e47856ca9076374e76e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/too_many_threads.sbp",
+      "bytes": 641,
+      "sha256": "dc1c97f3b93be70ad57946af2a9b4e9e1d9911f9a2b33ad1adc116bce1dc0915"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/type_mismatch.sbp",
+      "bytes": 105,
+      "sha256": "f62ff128e99879d2817dc981cf1f7a93652166310b6e7ec5fae6fa70b0b0e7e6"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/scalar_buffers.sbp",
+      "bytes": 657,
+      "sha256": "ef4a9bb8df9a311712323b486777c600fb575ba5f740e7ff11aba4ff4f64bba5"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/max128k.sbs",
+      "bytes": 701582,
+      "sha256": "a0cfd1d660deee34be24b5196384d27f630b31f32b74580c94e59b8ec15148d9"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/operand_jump.sbs",
+      "bytes": 66,
+      "sha256": "f6ff9f9e1f32ed3d2dd1d81844c8d348389915e36fdcecab359b583325700ad3"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/unknown_service.sbs",
+      "bytes": 62,
+      "sha256": "4516e6a7164250d86d8a71b8ce64b660114864df4c5a0e31057b6774d16b6bea"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/underflow.sbs",
+      "bytes": 53,
+      "sha256": "1f929205e47b94bd96dcec3dae921d9f288008578268220e3a3adf99d4c337c7"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/bad_buffer_ref.sbs",
+      "bytes": 58,
+      "sha256": "71a1e38a9dc0d7d273a57aa39e61d5854dfd478dfb6947eafce103ede88f38ec"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/delayed_traps.sbs",
+      "bytes": 530,
+      "sha256": "6320c1efae9dff843295f9f95e0a03e0a25cafecdcc105e18d689fb91afcf3f1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/manifest.json",
+      "bytes": 2105,
+      "sha256": "19707689a430a7412c726928c8072d9c7ae9da6e7d6220dfbbd33f557eeec772"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/type_mismatch.sbs",
+      "bytes": 85,
+      "sha256": "539962d0ef25cc8d80fb3e72c4f45d2c322be2a3283ecab2aaa00f488e6013cc"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/too_many_threads.sbs",
+      "bytes": 1442,
+      "sha256": "16e7dd3ab312e57f5492957b7c89134ef51f4f89bc1a0ae430010049ce2eb68a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/scalar_buffers.sbs",
+      "bytes": 2666,
+      "sha256": "9c16d49bd48d39a8a4cae7a2419876fed2968e2e40ead4f5358b60f5cb6d6b49"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/vm/assets/max128k.sbp",
+      "bytes": 131072,
+      "sha256": "719f46417f24b3c6779f8c9b1ff90913ad922bd35a5dde220711526c7321c1c2"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-metadata/result.json",
+      "bytes": 3202,
+      "sha256": "5ca8e81454b35b927c3f06e5135030c1a2863ce619fe7a2144b021530c94c61e"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-metadata/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-metadata/controller-result.json",
+      "bytes": 8611,
+      "sha256": "1b928334d1b7908618b41a7d1c6b16c8fc1f112b849de17c116152f641b13d2d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/both-metadata/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/CMakeLists.txt",
+      "bytes": 32333,
+      "sha256": "a1d812acedd15c6ce6d8d428f486be45884272bdf75be9549b6fa4a428e06906"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_radio_esp32s3.c",
+      "bytes": 14766,
+      "sha256": "3bf5717225a000ecc59d981a792caffa2c3e94006bb31947a5e300e478e5b61b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/platform/esp32s3/CMakeLists.txt",
+      "bytes": 5330,
+      "sha256": "c3f139bdc62d6c79a32153d4cab6b09d6aeef38695e2f3cc9746e6dbc60466c1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_timing_esp32s3.c",
+      "bytes": 1746,
+      "sha256": "853393a1df73b2091524b7a464876c5e50f1453f319f0a1811bf2450c48c25f7"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/platform/esp32s3/hal_wifi_priority_esp32s3.c",
+      "bytes": 1837,
+      "sha256": "9ccbb037fd4037ff57ac61b2ee02d875b4108a7372f1cb57320ad6e96fee4630"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/middleware/power/power.c",
+      "bytes": 15841,
+      "sha256": "08ec96cb77e72472c0801664a727bdf866f49c37a4c8b3a96cb8b092589da0a8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-r2-2026-12-24/source-overlay/firmware/middleware/safety_supervisor/safety_supervisor.c",
+      "bytes": 32440,
+      "sha256": "55d7285e52db60c2317db07b94ddba96bb14a57912e605d5fab547c0f44b0fa8"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/candidate-build.json",
+      "bytes": 8940,
+      "sha256": "31871a222c47bb19f8fb343d7a6da8dfaa358b8d59157a46e7b4c94b6e559b28"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/led-cache-audit.json",
+      "bytes": 4092,
+      "sha256": "9710cdd5d85cd64fee97652ab701e6a5390920ff29cc3c136dc6b3048069d6fb"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/artifact-origin.json",
+      "bytes": 297,
+      "sha256": "636cc88f710bb945b8d957ac9aab6039695bd987a807de84208a44d9073af6ce"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/rapid-preflash.json",
+      "bytes": 2809,
+      "sha256": "5c94eaeb7d8b0cbf518d1201269c8929acc9821e9e083687c0eb9198f5e7d812"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/sdk-board/sdkconfig",
+      "bytes": 87583,
+      "sha256": "fd0ec52933560816ee49e8a91c52ffc11d2dc6f67294a3b600f8f831acf72724"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/sdk-board/CMakeCache.txt",
+      "bytes": 35825,
+      "sha256": "65d95287c685a06ae3e6fd75881fa2e190d8ad89ec4fec877956da040c18b0a9"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/adc2-both/result.json",
+      "bytes": 10280,
+      "sha256": "24b6bd66ae02290265b4c54c540f5fe0b16adc31608e7ccc515fb4d1acb59470"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/adc2-both/screen_persistent.py",
+      "bytes": 2511,
+      "sha256": "1159a884de715ef90c5412358db3616d86dcb45dc66405dcc06bea84f9959382"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/adc2-both/adc2.sbp",
+      "bytes": 284,
+      "sha256": "5061be7308cc1ea1a3a7187e31eea3c68a5d876081428d99208758479ac42830"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack/result.json",
+      "bytes": 8414,
+      "sha256": "822566d63be73144ab13ff77fd2db3dfe5ce36441da4ccc73af6e43e0518960d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack/screen_persistent.py",
+      "bytes": 1851,
+      "sha256": "25a1085c7c0b624f2f0038a4ebe7f37f6d1587a5e0b96ac640c9d36e6d9bab86"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack/controller-result.json",
+      "bytes": 1831,
+      "sha256": "9135d1cf05c23ed87ffbf2b4b79bca8cd8b782b4a4d9dd0c7ec2837d93a8a011"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack/probe.py",
+      "bytes": 12235,
+      "sha256": "a580cc712ef837abefb464638e924067533ea6c3100c67df56dde58997123721"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/candidate-install-1/result.json",
+      "bytes": 282925,
+      "sha256": "bacdb970221524674a778a64904b1903025b080a73f035e33ab63071ea07b76b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/after-hour/screen_persistent.py",
+      "bytes": 1379,
+      "sha256": "3f27a03a75c8361bb727611b85d13f3a446435625cd3ee93077f4aa7aa836575"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/after-hour/probe.py",
+      "bytes": 6145,
+      "sha256": "f5a1cc4898381a5943c686b214a28be0173af04a8fa703e00394dc52f784888d"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/radio-negative/result.json",
+      "bytes": 2361,
+      "sha256": "5f7fedea6326da9ee6ffbd6a0c614c25262b4cde71bd82318a5cfa79aacbc81c"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/radio-negative/screen_persistent.py",
+      "bytes": 3431,
+      "sha256": "3909c450394e3dbdd46e7bea5b83b2087cc4b7b8399fa61c1f480c478631885b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/tcp-data/result.json",
+      "bytes": 19262,
+      "sha256": "7cdc0704c5017e9fc93b8c1762141fa48edb2b44b185acd6654ada02d0cd587c"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/tcp-data/screen_persistent.py",
+      "bytes": 4471,
+      "sha256": "798d79e3d737899bcf7f88ff81a82f7e963a82ffa42459511e016edfc2f47425"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/hour/combined.sbp",
+      "bytes": 242,
+      "sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/hour/result.json",
+      "bytes": 1434,
+      "sha256": "7d08a656a6fc90f49a3bf7497e6ae084c6c97860ec66cbfad0cd90b814cfb2cc"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/hour/screen_persistent.py",
+      "bytes": 5105,
+      "sha256": "7b2fdc261aff3777a11d84575136f1ab5435b84dca4783260d05f461d0a09bc3"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/ble-data/screen_persistent.py",
+      "bytes": 2132,
+      "sha256": "48f62141441d7868690e719ddad298a17f1104fc77025f11e214f619b50588af"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/ble-data/client.py",
+      "bytes": 3546,
+      "sha256": "bd41b577ef713d7242f81c68b67b3b4c68b810239b830a2563d8bc4ddf5a447a"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/timer/provenance.json",
+      "bytes": 902,
+      "sha256": "6e26fd084cfa3b18351c8395929e65e7bcba15b2464a14641bab0e3960cec582"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/timer/result.json",
+      "bytes": 2863,
+      "sha256": "46a800db6ffb6b7d43f6f663d4713ff37774af005d0e275179cf86df914261d2"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/timer/screen_persistent.py",
+      "bytes": 1249,
+      "sha256": "84c3ce1d1bf17053bd3a2338f6af3ff1396becf8bda42c126d43ea0b6104b7e9"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/final-guard/screen_persistent.py",
+      "bytes": 1553,
+      "sha256": "b0d0beda036e883fa82622d2a2524b82de97bb0dfc31af9fd4968987ccdf5896"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/result.json",
+      "bytes": 11926,
+      "sha256": "0242da37f2d61cbcbc2791d0b981d2226615e15028d80f623b45d0b8703bdf20"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/screen_persistent.py",
+      "bytes": 1851,
+      "sha256": "25a1085c7c0b624f2f0038a4ebe7f37f6d1587a5e0b96ac640c9d36e6d9bab86"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/controller-result.json",
+      "bytes": 13965,
+      "sha256": "e9393e4b2c3035d5a6d8409c8af34f983b7113eda7a9bf7db341052ed60676e1"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/probe.py",
+      "bytes": 12293,
+      "sha256": "caf2317b717d3d102bd87c9434b79e942a6fcd71902f31c1edf5ebabca219c53"
+    },
+    {
+      "path": "orchestrator/session_117.py",
+      "bytes": 6929,
+      "sha256": "6558f874076adc1ca50f62ae18d65cbc0d403f7dd1cfac28c73b8c1b1e7a6fc6"
+    },
+    {
+      "path": "orchestrator/session-117-state.json",
+      "bytes": 77779,
+      "sha256": "c94a1a52f17f370bbe2d5294e8279c8d88c13dabbe9d8703d70a072214ce3a92"
+    },
+    {
+      "path": "orchestrator/export_checkpoint.py",
+      "bytes": 3868,
+      "sha256": "de1ee0a085435f4b29db9339b6f924417877262bddaf537ed90931fad8128283"
+    }
+  ]
+}

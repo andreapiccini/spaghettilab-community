@@ -1,0 +1,14 @@
+{
+  "scope": "Checkpoint consistency, not hardware acceptance or hostedCI",
+  "original_106_ticket_256_criteria_coverage_unchanged": true,
+  "diff_whitespace_check_pass": true,
+  "evidence_python_syntax_files_checked": 82,
+  "default_OFF_product_build_not_newly_qualified": true,
+  "ticket_renderer_check": {
+    "passed": false,
+    "preexisting": true,
+    "reason": "Committed STATUS.md has historical manual preambles not produced by renderer; file unchanged in this task, acceptance audit unchanged. No verdict rewritten to silence check."
+  },
+  "hardware_report": "WIFI_SYSTEM_PRECEDENCE_2026-12-24.md",
+  "hour_completed": false
+}

@@ -48,6 +48,21 @@ static struct {
 #endif
 } p;
 
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+/* Power owner only. Debugger reads after the functional window, never a peer
+ * firmware context. Observation must not replace any admission/time check. */
+static struct {
+    uint64_t last_round_us,max_round_at_us,last_sample_us,submitted_us,max_sample_at_us;
+    uint32_t max_round_gap_us,max_queue_wait_us,max_callback_delay_us,max_sample_gap_us,max_due_lateness_us;
+} sbb_power_freshness_diag;
+_Static_assert(sizeof sbb_power_freshness_diag<=64,"Power freshness bench metadata");
+static void freshness_max(uint32_t *maximum,uint64_t value)
+{
+    uint32_t bounded=value>UINT32_MAX?UINT32_MAX:(uint32_t)value;
+    if(bounded>*maximum)*maximum=bounded;
+}
+#endif
+
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 /* Same owner as p; no reader in another context and no new synchronization. */
 static struct {uint64_t last;uint32_t sequence,pairs,errors,total_us,max_us;uint8_t overflow;} power_profile;
@@ -89,6 +104,9 @@ ErrorCode power_init(HalQueue *queue)
 {
     if (!queue) return HAL_INVALID_PARAM;
     memset(&p, 0, sizeof p);
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+    memset(&sbb_power_freshness_diag,0,sizeof sbb_power_freshness_diag);
+#endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     power_profile.last=hal_time_us();power_profile.sequence=0;
     power_profile.pairs=power_profile.errors=power_profile.total_us=power_profile.max_us=0;power_profile.overflow=0;
@@ -193,6 +211,16 @@ static void failure(ErrorCode cause)
 ErrorCode power_round(void)
 {
     if (!p.queue) return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+    uint64_t observed=hal_time_us(),previous=sbb_power_freshness_diag.last_round_us;
+    if(previous && observed>=previous && observed-previous>sbb_power_freshness_diag.max_round_gap_us) {
+        freshness_max(&sbb_power_freshness_diag.max_round_gap_us,observed-previous);
+        sbb_power_freshness_diag.max_round_at_us=observed;
+    }
+    sbb_power_freshness_diag.last_round_us=observed;
+    if(!p.pending && p.phase==VOLTAGE && observed>=p.next_cycle)
+        freshness_max(&sbb_power_freshness_diag.max_due_lateness_us,observed-p.next_cycle);
+#endif
     if(atomic_exchange(&calibration_changed,0)) {
         p.current_gain=calibration(0x60,1,.9f,1.1f);p.offset_ma=calibration(0x61,0,-10,10);p.voltage_gain=calibration(0x62,1,.9f,1.1f);
     }
@@ -223,6 +251,9 @@ ErrorCode power_round(void)
 #if PAIR_JOB
     if(p.phase==VOLTAGE) {
         p.pair=(HalBusRegisterPair){.registers={2,4},.max_span_us=PAIR_MAX_US};
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+        sbb_power_freshness_diag.submitted_us=hal_time_us();
+#endif
         ErrorCode err=hal_bus_read_register_pair(BUS_I2C_INTERNAL,0x40,&p.pair,done);
         if(err!=ERR_OK){p.pending=0;failure(err);}
         return err;
@@ -284,6 +315,20 @@ ErrorCode power_on_completion(const HalCompletion *item)
             signed_raw * 0.0000625f * p.current_gain + p.offset_ma * 0.001f,
             completed, ERR_OK
         };
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+        uint64_t consumed=hal_time_us();
+        if(consumed>=completed)freshness_max(&sbb_power_freshness_diag.max_callback_delay_us,consumed-completed);
+        if(sbb_power_freshness_diag.last_sample_us && completed>=sbb_power_freshness_diag.last_sample_us &&
+           completed-sbb_power_freshness_diag.last_sample_us>sbb_power_freshness_diag.max_sample_gap_us) {
+            freshness_max(&sbb_power_freshness_diag.max_sample_gap_us,completed-sbb_power_freshness_diag.last_sample_us);
+            sbb_power_freshness_diag.max_sample_at_us=completed;
+        }
+        sbb_power_freshness_diag.last_sample_us=completed;
+#if PAIR_JOB
+        if(p.pair.started_us>=sbb_power_freshness_diag.submitted_us)
+            freshness_max(&sbb_power_freshness_diag.max_queue_wait_us,p.pair.started_us-sbb_power_freshness_diag.submitted_us);
+#endif
+#endif
         hal_lock(p.lock); p.reading = reading;p.reading_started=p.cycle_started;hal_unlock(p.lock);
         p.failures = 0;
         p.phase = VOLTAGE;

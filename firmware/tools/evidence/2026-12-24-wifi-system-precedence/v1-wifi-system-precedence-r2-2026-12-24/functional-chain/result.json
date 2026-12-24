@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "scope": "Same-image physical VM17/events15/debug11/settings17 regression, stop at first failed case; radioOFF, rowsisolated",
+  "actions": [
+    {
+      "name": "vm",
+      "completed": true,
+      "cases": 17
+    },
+    {
+      "name": "events",
+      "completed": true,
+      "cases": 15
+    },
+    {
+      "name": "debug",
+      "completed": true,
+      "cases": 11
+    },
+    {
+      "name": "settings",
+      "completed": true,
+      "cases": 17
+    }
+  ]
+}

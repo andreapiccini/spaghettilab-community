@@ -1,0 +1,155 @@
+{
+  "completed": false,
+  "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, allocator and bounded stack-fill metadata only; no payload/credential output or firmware calls",
+  "running_elf_sha256": "1def4a8ec905c0e24cf50c2d7d73e956ad6cf0587bd2a9f542cccc43f48e293c",
+  "last_digital_dma_failure": 3848,
+  "heap_regions": [
+    {
+      "start": "0x3fcc83e4",
+      "end": "0x3fcd03e3",
+      "caps": 2062,
+      "free_bytes": 59,
+      "minimum_free_bytes": 7,
+      "pool_bytes": 32747,
+      "rtc": false,
+      "handle": 1070367716,
+      "largest_allocable_block_bytes": 16,
+      "largest_free_physical_block_bytes": 16,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.008365208050236106
+    },
+    {
+      "start": "0x3c140000",
+      "end": "0x3c340000",
+      "caps": 1053702,
+      "free_bytes": 126676,
+      "minimum_free_bytes": 116424,
+      "pool_bytes": 2097132,
+      "rtc": false,
+      "handle": 1007943680,
+      "largest_allocable_block_bytes": 124928,
+      "largest_free_physical_block_bytes": 126580,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.008783207973465323
+    },
+    {
+      "start": "0x600fe000",
+      "end": "0x600fffe8",
+      "caps": 38918,
+      "free_bytes": 7788,
+      "minimum_free_bytes": 7788,
+      "pool_bytes": 8148,
+      "rtc": true,
+      "handle": 1611653120,
+      "largest_allocable_block_bytes": 7680,
+      "largest_free_physical_block_bytes": 7780,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.009866207954473794
+    },
+    {
+      "start": "0x3fce9710",
+      "end": "0x3fceee34",
+      "caps": 1071118,
+      "free_bytes": 4,
+      "minimum_free_bytes": 4,
+      "pool_bytes": 22288,
+      "rtc": false,
+      "handle": 1070503696,
+      "largest_allocable_block_bytes": 0,
+      "largest_free_physical_block_bytes": 0,
+      "largest_bucket_nodes": 0,
+      "largest_halt_seconds": 0.007090125000104308
+    },
+    {
+      "start": "0x3fcf0000",
+      "end": "0x3fcf8000",
+      "caps": 1054734,
+      "free_bytes": 15300,
+      "minimum_free_bytes": 9096,
+      "pool_bytes": 32748,
+      "rtc": false,
+      "handle": 1070530560,
+      "largest_allocable_block_bytes": 9216,
+      "largest_free_physical_block_bytes": 9636,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.009300875011831522
+    },
+    {
+      "start": "0x3fcc3238",
+      "end": "0x3fce9710",
+      "caps": 1071118,
+      "free_bytes": 4,
+      "minimum_free_bytes": 4,
+      "pool_bytes": 156868,
+      "rtc": false,
+      "handle": 1070346808,
+      "largest_allocable_block_bytes": 0,
+      "largest_free_physical_block_bytes": 0,
+      "largest_bucket_nodes": 0,
+      "largest_halt_seconds": 0.006930458010174334
+    }
+  ],
+  "memory": {
+    "ordinary_internal_free_bytes": 15367,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 126676,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 244651,
+    "ordinary_internal_minimum_free_sum_bytes": 9111,
+    "psram_minimum_free_sum_bytes": 116424,
+    "ordinary_internal_largest_allocable_bytes": 9216,
+    "psram_largest_allocable_bytes": 124928
+  },
+  "persistent_storage": {
+    "used_slots": 8,
+    "limit": 8,
+    "cache_bytes": 4992,
+    "cache_in_psram": true,
+    "owners": [
+      {
+        "owner": 1070317408,
+        "block": 1008823248,
+        "size": 16384
+      },
+      {
+        "owner": 1070250592,
+        "block": 1008839636,
+        "size": 9504
+      },
+      {
+        "owner": 1070252516,
+        "block": 1008849368,
+        "size": 4992
+      },
+      {
+        "owner": 1070331388,
+        "block": 1008862796,
+        "size": 16384
+      },
+      {
+        "owner": 1070278764,
+        "block": 1009780312,
+        "size": 7424
+      },
+      {
+        "owner": 1070278760,
+        "block": 1009787740,
+        "size": 8192
+      },
+      {
+        "owner": 1070280160,
+        "block": 1009795936,
+        "size": 4096
+      },
+      {
+        "owner": 1070314196,
+        "block": 1009801288,
+        "size": 7680
+      }
+    ]
+  },
+  "heap_halt_seconds": 0.0338885000674054,
+  "census_halt_seconds": 0.07815833308268338,
+  "error": "ValueError(\"invalid literal for int() with base 10: '0x19'\")",
+  "cores_resumed": true
+}

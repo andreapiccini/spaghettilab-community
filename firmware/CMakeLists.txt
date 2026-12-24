@@ -409,6 +409,16 @@ if(SBB_DIAG_CPU_PROFILE)
   add_compile_definitions(SBB_DIAG_CPU_PROFILE=1)
 endif()
 
+# Private owner-written metadata only; no functional timing or Safety changes.
+option(SBB_DIAG_POWER_FRESHNESS "Observe Power scheduling and first Safety fault age on bench" OFF)
+if(SBB_DIAG_POWER_FRESHNESS)
+  add_compile_definitions(SBB_DIAG_POWER_FRESHNESS=1)
+endif()
+option(SBB_EXPERIMENT_WIFI_TASK_PRIORITY "Bench: SDK WiFi task below Safety, unchanged core/stack/functions" OFF)
+if(SBB_EXPERIMENT_WIFI_TASK_PRIORITY)
+  add_compile_definitions(SBB_EXPERIMENT_WIFI_TASK_PRIORITY=1)
+endif()
+
 # DEC-CAN-DIAG-20261219: isolated temporary observer, explicit opt-in.
 option(SBB_DIAG_CPU_SKIP_TASKS "Collect existing per-core CPU windows without the optional task table observer" OFF)
 if(SBB_DIAG_CPU_SKIP_TASKS AND NOT SBB_DIAG_CPU_PROFILE)

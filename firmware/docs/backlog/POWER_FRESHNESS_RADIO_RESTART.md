@@ -1,6 +1,8 @@
 # FW-RAD-FRESH-01 — intervento Power durante riavvii delle radio
 
-Stato: **APERTO, riprodotto fisicamente, nessuna correzione applicata**.
+Stato: **APERTO, causa temporale misurata; correzione sperimentale in qualifica**.
+
+Aggiornamento: [piano e revisioni](../architecture/EXPERIMENT_WIFI_SYSTEM_PRECEDENCE_2026-12-24.md). WiFiSDK23 ostacola timer22/Safety5/I2C4: misurati68978us di derivazione e campione157457us al fault. WiFi4 eWiFi2 superano ciascuno3+10cicliADC senzaSafety; TCP/GATT/timer/risorse e consolidamento ancora da completare. Nessuna soglia cambiata. Nuovo caso distinto [digitale lungo con due radio](DIGITAL_CAPTURE_DUAL_RADIO.md) aperto; non chiudere questo ticket o V1 dai soli cicli brevi. Il testo sotto conserva il rilievo iniziale e le ipotesi allora non misurate.
 Ticket collegati: PWR-01, SAF-03/04, radio, campagne T09/T22/T23.
 Evidenze: [campagna USB/rete](../../tools/USB_NETWORK_QUALIFICATION_2026-12-24.md)
 e `tools/evidence/2026-12-24-usb-network-qualification/`.

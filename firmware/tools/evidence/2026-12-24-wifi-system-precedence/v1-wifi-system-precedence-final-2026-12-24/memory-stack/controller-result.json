@@ -1,0 +1,47 @@
+{
+  "completed": false,
+  "scope": "RAM allocator and task stack-fill metadata after functional cases; rowsFREE, both radioREADY, no active capture, no timing claims from debugger window",
+  "ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "boot_before": 467,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "AssertionError('Metadata probe failed; no data window was interrupted')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack/screen_persistent.py\", line 13, in <module>\n    assert child.returncode==0,'Metadata probe failed; no data window was interrupted';v['probe']=json.loads((r/'result.json').read_text());assert v['probe']['completed'] and v['probe']['cores_resumed'];v['completed']=True\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Metadata probe failed; no data window was interrupted\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 64.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 467,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

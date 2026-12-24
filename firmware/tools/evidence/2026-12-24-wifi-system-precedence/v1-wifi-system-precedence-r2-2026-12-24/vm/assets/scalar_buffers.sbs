@@ -1,0 +1,188 @@
+.const marker int 42
+.buffer b 16
+.buffer q 16
+.chapter integers protothread autostart
+    PUSH_I32 7
+    PUSH_I32 5
+    ADD_I
+    STORE_L 0
+    PUSH_I32 7
+    PUSH_I32 5
+    SUB_I
+    STORE_L 1
+    PUSH_I32 7
+    PUSH_I32 5
+    MUL_I
+    STORE_L 2
+    PUSH_I32 -7
+    PUSH_I32 3
+    DIV_I
+    STORE_L 3
+    PUSH_I32 -7
+    PUSH_I32 3
+    MOD_I
+    STORE_L 4
+    PUSH_I32 5
+    PUSH_I32 5
+    EQ_I
+    STORE_L 5
+    PUSH_I32 5
+    PUSH_I32 6
+    NE_I
+    STORE_L 6
+    PUSH_I32 -2
+    PUSH_I32 1
+    LT_I
+    STORE_L 7
+    PUSH_I32 5
+    PUSH_I32 5
+    LE_I
+    STORE_L 8
+    PUSH_I32 85
+    PUSH_I32 15
+    AND
+    STORE_L 9
+    PUSH_I32 80
+    PUSH_I32 15
+    OR
+    STORE_L 10
+    PUSH_I32 85
+    PUSH_I32 15
+    XOR
+    STORE_L 11
+    PUSH_I32 1
+    PUSH_I32 8
+    SHL
+    STORE_L 12
+    PUSH_I32 16
+    PUSH_I32 2
+    SHR
+    STORE_L 13
+    PUSH_I8 -5
+    NEG_I
+    STORE_L 14
+    PUSH_I8 0
+    NOT
+    STORE_L 15
+    HALT
+.chapter floats protothread autostart
+    PUSH_F32 2.5
+    PUSH_F32 0.25
+    ADD_F
+    STORE_L 0
+    PUSH_F32 2.5
+    PUSH_F32 0.25
+    SUB_F
+    STORE_L 1
+    PUSH_F32 2.5
+    PUSH_F32 2
+    MUL_F
+    STORE_L 2
+    PUSH_F32 7
+    PUSH_F32 2
+    DIV_F
+    STORE_L 3
+    PUSH_F32 2.5
+    PUSH_F32 2.5
+    EQ_F
+    STORE_L 4
+    PUSH_F32 2.5
+    PUSH_F32 2
+    NE_F
+    STORE_L 5
+    PUSH_F32 -1
+    PUSH_F32 2
+    LT_F
+    STORE_L 6
+    PUSH_F32 2.5
+    PUSH_F32 2.5
+    LE_F
+    STORE_L 7
+    PUSH_F32 1.25
+    NEG_F
+    STORE_L 8
+    PUSH_I8 9
+    I2F
+    STORE_L 9
+    PUSH_F32 -2.75
+    F2I
+    STORE_L 10
+    HALT
+.chapter control protothread autostart
+    NOP
+    PUSH_I8 0
+    JZ zero
+    PUSH_I8 -1
+    STORE_L 0
+zero:
+    PUSH_I8 7
+    CALL twice
+    STORE_L 0
+    PUSH_I8 1
+    JNZ nonzero
+    HALT
+nonzero:
+    PUSH_K marker
+    DUP
+    STORE_G 0
+    LOAD_G 0
+    SWAP
+    DROP
+    STORE_L 1
+    YIELD
+    HALT
+.function twice
+    PUSH_I8 2
+    MUL_I
+    RET
+.chapter buffers protothread autostart
+    PUSH_B b
+    BUF_LEN
+    STORE_L 0
+    PUSH_B b
+    PUSH_I32 165
+    SYSCALL buf_fill
+    PUSH_B b
+    PUSH_I8 3
+    PUSH_I32 255
+    BUF_SET
+    PUSH_B b
+    PUSH_I8 3
+    BUF_GET
+    STORE_L 1
+    PUSH_B b
+    PUSH_I8 4
+    PUSH_I32 4660
+    PUSH_I8 0
+    SYSCALL buf_set16
+    PUSH_B b
+    PUSH_I8 4
+    PUSH_I8 0
+    SYSCALL buf_get16
+    STORE_L 2
+    PUSH_B b
+    PUSH_I8 4
+    PUSH_I8 1
+    SYSCALL buf_get16
+    STORE_L 3
+    PUSH_B q
+    PUSH_I8 0
+    PUSH_B b
+    PUSH_I8 4
+    PUSH_I8 2
+    SYSCALL buf_copy
+    PUSH_B q
+    PUSH_I8 0
+    BUF_GET
+    STORE_L 4
+    PUSH_B q
+    PUSH_I8 1
+    BUF_GET
+    STORE_L 5
+    PUSH_B b
+    PUSH_I8 0
+    PUSH_I8 16
+    PUSH_I8 49
+    SYSCALL buf_crc8
+    STORE_L 6
+    HALT

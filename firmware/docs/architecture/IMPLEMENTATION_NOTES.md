@@ -875,3 +875,22 @@ Ultima confermatadff642ddboot224;USBnoninterrogabile,sessione29chiusa,25d53NON
 ripristinata a fine sessione. Attendere ricollegamento5s richiesto,poi riprendere
 piano già approvato. [Preflight](../../tools/evidence/2026-12-21-deadline-burst-preflight/README.md).
 Nessun default/main/tag/criterio originale modificato o garanzia generale1ms.
+
+
+### 24 dicembre 2026 — precedenza Wi-Fi, esperimento non adottato
+
+[DEC-WIFI-SYSTEM-PRECEDENCE](EXPERIMENT_WIFI_SYSTEM_PRECEDENCE_2026-12-24.md)
+prova una sola mappa di creazione del task SDK `wifi`, priorità 23→4 sullo stesso
+core, senza cambiare stack o contratto dell’API. Il calcolo SDK di circa69ms
+ritardava timer/Power/Safety. Diagnostica e variante sono defaultOFF; SDK5.5.4
+richiesto. R2 a2 non ha risolto il caso digitale lungo, quindi il sorgente torna
+a4 e l’artefattoR1 resta quello della qualifica in corso. Tutti gli altri task,
+protezioni, capacità e formati rimangono invariati. Nessun segreto o funzione
+crittografica sostituito. Le osservazioni non sono una nuova garanzia WCET.
+
+[Rapporto e risultati](../../tools/WIFI_SYSTEM_PRECEDENCE_2026-12-24.md): screening
+radio/ADC, TCP, timer con entrambeREADY, ADC2 e memoria/stack passati nei casi
+precisati; ora combinata in corso, GATT nuovo profilo da completare e digitale
+150k/due radio fallito. Non attivare come profilo release o dichiarareV1 chiusa
+dai soli screening. ConservarePAIR_URGENT durante questa campagna: rimuoverlo
+sarebbe una seconda variabile. Nessun aggiornamentoSDK senza riesame della mappa.

@@ -1,0 +1,333 @@
+{
+  "completed": false,
+  "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, allocator and bounded stack-fill metadata only; no payload/credential output or firmware calls",
+  "running_elf_sha256": "1362fe1ec9dcc1cd76e912e1f43e8b0e85a51423c07ca34f0500a9292643e084",
+  "last_digital_dma_failure": 0,
+  "heap_regions": [
+    {
+      "start": "0x3fcc83e4",
+      "end": "0x3fcd03e3",
+      "caps": 2062,
+      "free_bytes": 43,
+      "minimum_free_bytes": 7,
+      "pool_bytes": 32747,
+      "rtc": false,
+      "handle": 1070367716,
+      "largest_allocable_block_bytes": 16,
+      "largest_free_physical_block_bytes": 16,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.007512709009461105
+    },
+    {
+      "start": "0x3c140000",
+      "end": "0x3c340000",
+      "caps": 1053702,
+      "free_bytes": 126628,
+      "minimum_free_bytes": 118272,
+      "pool_bytes": 2097132,
+      "rtc": false,
+      "handle": 1007943680,
+      "largest_allocable_block_bytes": 124928,
+      "largest_free_physical_block_bytes": 125920,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.0073221669299528
+    },
+    {
+      "start": "0x600fe000",
+      "end": "0x600fffe8",
+      "caps": 38918,
+      "free_bytes": 7788,
+      "minimum_free_bytes": 7788,
+      "pool_bytes": 8148,
+      "rtc": true,
+      "handle": 1611653120,
+      "largest_allocable_block_bytes": 7680,
+      "largest_free_physical_block_bytes": 7780,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.010740082943812013
+    },
+    {
+      "start": "0x3fce9710",
+      "end": "0x3fceee34",
+      "caps": 1071118,
+      "free_bytes": 4,
+      "minimum_free_bytes": 4,
+      "pool_bytes": 22288,
+      "rtc": false,
+      "handle": 1070503696,
+      "largest_allocable_block_bytes": 0,
+      "largest_free_physical_block_bytes": 0,
+      "largest_bucket_nodes": 0,
+      "largest_halt_seconds": 0.007037459057755768
+    },
+    {
+      "start": "0x3fcf0000",
+      "end": "0x3fcf8000",
+      "caps": 1054734,
+      "free_bytes": 15224,
+      "minimum_free_bytes": 9116,
+      "pool_bytes": 32748,
+      "rtc": false,
+      "handle": 1070530560,
+      "largest_allocable_block_bytes": 11776,
+      "largest_free_physical_block_bytes": 11976,
+      "largest_bucket_nodes": 1,
+      "largest_halt_seconds": 0.008678958984091878
+    },
+    {
+      "start": "0x3fcc3238",
+      "end": "0x3fce9710",
+      "caps": 1071118,
+      "free_bytes": 4,
+      "minimum_free_bytes": 4,
+      "pool_bytes": 156868,
+      "rtc": false,
+      "handle": 1070346808,
+      "largest_allocable_block_bytes": 0,
+      "largest_free_physical_block_bytes": 0,
+      "largest_bucket_nodes": 0,
+      "largest_halt_seconds": 0.00567020894959569
+    }
+  ],
+  "memory": {
+    "ordinary_internal_free_bytes": 15275,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 126628,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 244651,
+    "ordinary_internal_minimum_free_sum_bytes": 9131,
+    "psram_minimum_free_sum_bytes": 118272,
+    "ordinary_internal_largest_allocable_bytes": 11776,
+    "psram_largest_allocable_bytes": 124928
+  },
+  "persistent_storage": {
+    "used_slots": 8,
+    "limit": 8,
+    "cache_bytes": 4992,
+    "cache_in_psram": true,
+    "owners": [
+      {
+        "owner": 1070317408,
+        "block": 1008823248,
+        "size": 16384
+      },
+      {
+        "owner": 1070250592,
+        "block": 1008839636,
+        "size": 9504
+      },
+      {
+        "owner": 1070252516,
+        "block": 1008849368,
+        "size": 4992
+      },
+      {
+        "owner": 1070331388,
+        "block": 1008862796,
+        "size": 16384
+      },
+      {
+        "owner": 1070278764,
+        "block": 1009780312,
+        "size": 7424
+      },
+      {
+        "owner": 1070278760,
+        "block": 1009787740,
+        "size": 8192
+      },
+      {
+        "owner": 1070280160,
+        "block": 1009795936,
+        "size": 4096
+      },
+      {
+        "owner": 1070314196,
+        "block": 1009801288,
+        "size": 7680
+      }
+    ]
+  },
+  "heap_halt_seconds": 0.03210225002840161,
+  "census_halt_seconds": 0.07891299994662404,
+  "tasks": [
+    {
+      "name": "IDLE1",
+      "priority": 0,
+      "stack_start": 1070363256,
+      "stack_end": 1070364784,
+      "configured_bytes": 1529
+    },
+    {
+      "name": "IDLE0",
+      "priority": 0,
+      "stack_start": 1070361360,
+      "stack_end": 1070362880,
+      "configured_bytes": 1521
+    },
+    {
+      "name": "runtime",
+      "priority": 1,
+      "stack_start": 1070443824,
+      "stack_end": 1070460192,
+      "configured_bytes": 16369
+    },
+    {
+      "name": "can",
+      "priority": 3,
+      "stack_start": 1070426720,
+      "stack_end": 1070434896,
+      "configured_bytes": 8177
+    },
+    {
+      "name": "hal_led",
+      "priority": 3,
+      "stack_start": 1070465024,
+      "stack_end": 1070468080,
+      "configured_bytes": 3057
+    },
+    {
+      "name": "radio_wifi",
+      "priority": 3,
+      "stack_start": 1070469276,
+      "stack_end": 1070473360,
+      "configured_bytes": 4085
+    },
+    {
+      "name": "can",
+      "priority": 3,
+      "stack_start": 1070404588,
+      "stack_end": 1070408672,
+      "configured_bytes": 4085
+    },
+    {
+      "name": "usb",
+      "priority": 3,
+      "stack_start": 1070510928,
+      "stack_end": 1070515008,
+      "configured_bytes": 4081
+    },
+    {
+      "name": "radio_ble",
+      "priority": 3,
+      "stack_start": 1070373460,
+      "stack_end": 1070377552,
+      "configured_bytes": 4093
+    },
+    {
+      "name": "comm",
+      "priority": 3,
+      "stack_start": 1070418168,
+      "stack_end": 1070426352,
+      "configured_bytes": 8185
+    },
+    {
+      "name": "services",
+      "priority": 3,
+      "stack_start": 1070460568,
+      "stack_end": 1070464656,
+      "configured_bytes": 4089
+    },
+    {
+      "name": "safety",
+      "priority": 5,
+      "stack_start": 1070409972,
+      "stack_end": 1070418160,
+      "configured_bytes": 8189
+    },
+    {
+      "name": "system",
+      "priority": 3,
+      "stack_start": 1070435272,
+      "stack_end": 1070443456,
+      "configured_bytes": 8185
+    },
+    {
+      "name": "tiT",
+      "priority": 18,
+      "stack_start": 1070473376,
+      "stack_end": 1070476944,
+      "configured_bytes": 3569
+    },
+    {
+      "name": "rows",
+      "priority": 4,
+      "stack_start": 1070400488,
+      "stack_end": 1070404576,
+      "configured_bytes": 4089
+    },
+    {
+      "name": "sampler",
+      "priority": 4,
+      "stack_start": 1070543280,
+      "stack_end": 1070547360,
+      "configured_bytes": 4081
+    },
+    {
+      "name": "sys_evt",
+      "priority": 20,
+      "stack_start": 1070476964,
+      "stack_end": 1070479776,
+      "configured_bytes": 2813
+    },
+    {
+      "name": "ipc0",
+      "priority": 23,
+      "stack_start": 1070348784,
+      "stack_end": 1070350048,
+      "configured_bytes": 1265
+    },
+    {
+      "name": "ipc1",
+      "priority": 24,
+      "stack_start": 1070350424,
+      "stack_end": 1070351696,
+      "configured_bytes": 1273
+    },
+    {
+      "name": "Tmr Svc",
+      "priority": 1,
+      "stack_start": 1070365152,
+      "stack_end": 1070367184,
+      "configured_bytes": 2033
+    },
+    {
+      "name": "bus_i2c0",
+      "priority": 4,
+      "stack_start": 1070519032,
+      "stack_end": 1070523120,
+      "configured_bytes": 4089
+    },
+    {
+      "name": "btController",
+      "priority": 23,
+      "stack_start": 1070394512,
+      "stack_end": 1070398592,
+      "configured_bytes": 4081
+    },
+    {
+      "name": "radio_ble_host",
+      "priority": 3,
+      "stack_start": 1070553836,
+      "stack_end": 1070557920,
+      "configured_bytes": 4085
+    },
+    {
+      "name": "esp_timer",
+      "priority": 22,
+      "stack_start": 1070352064,
+      "stack_end": 1070356144,
+      "configured_bytes": 4081
+    },
+    {
+      "name": "wifi",
+      "priority": 4,
+      "stack_start": 1070481772,
+      "stack_end": 1070488416,
+      "configured_bytes": 6645
+    }
+  ],
+  "stack_method": "Standard A5 free prefix, first1024 bytes maximum, separate bounded halt per task, lower bound when prefix reaches cap; no stack contents returned. Lifecycle stable with radiosREADY; not a maximum-load guarantee.",
+  "error": "ValueError(\"invalid literal for int() with base 0: 'syntax'\")",
+  "cores_resumed": true
+}

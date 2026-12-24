@@ -52,6 +52,16 @@ static struct {
     uint8_t over, published;
     uint64_t last_sample;
 } safety;
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+/* Serialized by Safety's existing IO/lock ownership, read only by debugger
+ * after the functional window. No control decision depends on these fields. */
+static struct {
+    uint64_t at_us,sample_us;
+    uint32_t age_us;
+    uint16_t code,rows,status,reserved;
+} sbb_safety_freshness_diag;
+_Static_assert(sizeof sbb_safety_freshness_diag<=32,"Safety freshness bench metadata");
+#endif
 static atomic_uint limit_changed;
 static ErrorCode setting_limit_begin(const uint8_t *value,uint16_t len)
 {
@@ -77,6 +87,9 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
 {
     if (!queue) return HAL_INVALID_PARAM;
     memset(&safety, 0, sizeof safety);
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+    memset(&sbb_safety_freshness_diag,0,sizeof sbb_safety_freshness_diag);
+#endif
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
     atomic_store_explicit(&recovery_epoch_hint,0,memory_order_relaxed);
 #endif
@@ -466,6 +479,15 @@ static void intervene(ErrorCode code,const PowerReading *reading)
     safety.urgent_matrix_rows |= safety.matrix_rows | unknown;
     int32_t ma=reading && isfinite(reading->amps) ? (int32_t)lroundf(reading->amps*1000.0f) : 0;
     Intervention record={hal_time_us(),code,rows,ma};
+#if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
+    uint64_t sample=reading?reading->timestamp_us:0;
+    uint64_t age=record.timestamp_us>=sample?record.timestamp_us-sample:UINT64_MAX;
+    sbb_safety_freshness_diag.at_us=record.timestamp_us;
+    sbb_safety_freshness_diag.sample_us=sample;
+    sbb_safety_freshness_diag.age_us=age>UINT32_MAX?UINT32_MAX:(uint32_t)age;
+    sbb_safety_freshness_diag.code=code;sbb_safety_freshness_diag.rows=rows;
+    sbb_safety_freshness_diag.status=reading?reading->status:PWR_READING_FAILED;
+#endif
     safety.history[safety.history_head]=record;safety.history_head=(safety.history_head+1)%16;
     if(safety.history_count<16)++safety.history_count;
     hal_unlock(safety.lock);
