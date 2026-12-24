@@ -1,3 +1,7 @@
+> **Screening completato:** [119catture/60s, timer e trasferimentiTCP/GATT positivi](../../tools/INTERNAL_I2C_PRIORITY_2026-12-24.md). Miglioramento parziale:11timeout recuperati, nessuntrip nel minuto, non eliminati tutti gli errori. Ora di qualifica avviata, nessunPASS anticipato.
+
+> **APPROVATO daAndrea:** «Sì approvo, procedi con la priorità I2C da4 a6 senza cambiare le soglie. Prima prova breve e se migliora senza penalizzare gli altri servizi ripeti la qualifica di un’ora». Implementazione sperimentale in corso, nessun beneficio ancora attestato. Il testo proposto sotto resta cronologia.
+
 # DEC-INTERNAL-I2C-PRIORITY — prova mirata del dispatch delle letture
 
 Stato: **PROPOSTO, NON IMPLEMENTATO; conferma richiesta daAGENTS.md per priorità/task**. Collegato aPower/Safety, HAL-05 e qualificaT24. Richiestautente: risolverePWR_READING_FAILED senza allargare soglie, poi un'ora di qualifica.

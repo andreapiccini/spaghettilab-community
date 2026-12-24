@@ -1,0 +1,21 @@
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:265:test_failed_refresh_does_not_create_a_retry_burst:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:265:test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:265:test_ten_hz_retains_snapshot_without_catchup_burst:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:265:test_snapshot_age_boundary_is_independent_of_pair_deadline:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:265:test_configuration_and_signed_reading:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:266:test_factory_calibration:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:266:test_invalid_calibration_defaults:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:267:test_missing_sensor_and_stale_sample:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:267:test_failed_pairs_and_recovery:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:268:test_delayed_pair_is_not_fresh_data:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:272:test_topic_publication_throttle:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:272:test_overlapping_bus_buffers:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:274:test_one_failed_pair_recovers_before_unchanged_freshness_limit:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:275:test_fast_retry_does_not_run_before_twenty_ms:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:276:test_two_failed_reads_still_fail_closed_before_expiry:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:277:test_fifty_ms_delayed_failure_still_rejects_stale_data:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/power/test_power.c:278:test_separate_error_episode_gets_one_new_bounded_retry:PASS
+
+-----------------------
+17 Tests 0 Failures 0 Ignored 
+OK

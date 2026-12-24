@@ -1,0 +1,175 @@
+{
+  "completed": false,
+  "scope": "Radio-only ExclusiveUSBowner pauses for nativeMacBLE test and recovers/cleans after it",
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 2
+    }
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "boot_before": 449,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_before": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "client_exit": 1,
+  "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+  "boot_after": 449,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_after": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "stop_reply": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 52.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

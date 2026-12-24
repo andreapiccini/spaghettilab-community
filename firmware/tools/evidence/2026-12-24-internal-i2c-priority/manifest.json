@@ -1,0 +1,133 @@
+{
+  "scope": "Approved internal I2C priority4to6; physical short gates passed, hour IN PROGRESS not qualified",
+  "source_base": "83e8d4a",
+  "image_sha256": "f3c74dbe35fd883987a5c939ddca338164bfef59b45bbb784d6b8bba656029ee",
+  "private_values_absent": true,
+  "files": [
+    {
+      "path": "after-stress/controller-result.json",
+      "bytes": 2979,
+      "sha256": "7fd4f5b312f1b2a6495c470b55e1e6521ba30306780fe22efb5d7abdfcf58abc"
+    },
+    {
+      "path": "after-stress/probe.py",
+      "bytes": 3782,
+      "sha256": "e6ebce207e3501c589934d51657750692dfe8d90556d5b0c69e133d889c3b5d2"
+    },
+    {
+      "path": "after-stress/result.json",
+      "bytes": 637,
+      "sha256": "699d6dbfbc8c541540d1638115d261e62c306b03ca1bc4aab243df4ea50d4995"
+    },
+    {
+      "path": "ble-confirmed/client.py",
+      "bytes": 3546,
+      "sha256": "bd41b577ef713d7242f81c68b67b3b4c68b810239b830a2563d8bc4ddf5a447a"
+    },
+    {
+      "path": "ble-confirmed/controller-result.json",
+      "bytes": 1527,
+      "sha256": "20f86c0a0ec8afed4fd69512787b9fd04b73057a8df918e60be43f0c6a80b9d0"
+    },
+    {
+      "path": "ble-confirmed/result.json",
+      "bytes": 16399,
+      "sha256": "049ce315c4e3666e385280d5ee2e42a6f032fe2c0e6eacfec7b7c6bce4e04db4"
+    },
+    {
+      "path": "ble-confirmed/screen_persistent.py",
+      "bytes": 2133,
+      "sha256": "01e88bbc0c771d9ff4b3e65603a22f856b6ae938d00692a490e83b3ceae1059a"
+    },
+    {
+      "path": "ble-data/controller-result.json",
+      "bytes": 3487,
+      "sha256": "47d7ae8e5bcce64d1dbc70ce78ef825198cc900f7750193500ebb5281190fca3"
+    },
+    {
+      "path": "ble-data/result.json",
+      "bytes": 275,
+      "sha256": "22fc0a89fa47591d0da5315dbf13f2238183e4a7348270673adb3b2f0ef679b5"
+    },
+    {
+      "path": "ble-data-retry/controller-result.json",
+      "bytes": 3620,
+      "sha256": "c1223c3588258b2d7bd3b8fa5119cfd7cd62c3aac0a188c40fd8bb0eff2a1519"
+    },
+    {
+      "path": "ble-data-retry/result.json",
+      "bytes": 275,
+      "sha256": "22fc0a89fa47591d0da5315dbf13f2238183e4a7348270673adb3b2f0ef679b5"
+    },
+    {
+      "path": "ble-data-visible/controller-result.json",
+      "bytes": 5083,
+      "sha256": "821c46ba5fa8a8909a800c7d6ae4ab785affb1fa39109c9c36fc9e92b380d3f5"
+    },
+    {
+      "path": "ble-data-visible/result.json",
+      "bytes": 275,
+      "sha256": "22fc0a89fa47591d0da5315dbf13f2238183e4a7348270673adb3b2f0ef679b5"
+    },
+    {
+      "path": "candidate-build.json",
+      "bytes": 8058,
+      "sha256": "1a99981e50c1b698b9e84b3d15e4d1b742d147dafc2c91453349677fcd04bf8d"
+    },
+    {
+      "path": "host-power-default.log",
+      "bytes": 2394,
+      "sha256": "4cb7048cfbcd96a02f84a912fdd117d0371f7447a1ba0c1f4afc582ef828c2d9"
+    },
+    {
+      "path": "host-power-legacy-retry.log",
+      "bytes": 3437,
+      "sha256": "db137b010f33db4b73e2212f11a15942baecae9106a0d82821b30768984dfd9f"
+    },
+    {
+      "path": "host-power-pair-retry.log",
+      "bytes": 3650,
+      "sha256": "0499b6bb1511389e16b2037d0ef50ec363fdfcbcf7dc01f92a8c23a40a285cf4"
+    },
+    {
+      "path": "led-cache-audit.json",
+      "bytes": 3207,
+      "sha256": "e5acd09d3bb210e47b86ff61e397b8eb845649ce0c35441499e933a002a768f2"
+    },
+    {
+      "path": "rapid-preflash.json",
+      "bytes": 2790,
+      "sha256": "d3af62b0c553dd465b1fa8a39ee419dd65f2037d809dc4e1faed95b6a2bd1579"
+    },
+    {
+      "path": "stress/result.json",
+      "bytes": 1829,
+      "sha256": "339cb5517141c19c54c3ba6af38d405a2263a7f17bf1ee97d7f509a201a023f9"
+    },
+    {
+      "path": "stress/screen_persistent.py",
+      "bytes": 4233,
+      "sha256": "46fc541b712d7f4f19f5a7c04212d8eb40fb06b764bb054d03742e35c3fc0f99"
+    },
+    {
+      "path": "tcp-data/result.json",
+      "bytes": 19537,
+      "sha256": "966a9a6b1829b95bb2623a80d185fe0f4be0dd026b44928897585e62adfac59b"
+    },
+    {
+      "path": "tcp-data/screen_persistent.py",
+      "bytes": 4384,
+      "sha256": "7f82342d40c24e6e8c8318c61300462bed9106812cf4a633dd67f3ff205fc053"
+    },
+    {
+      "path": "timer/provenance.json",
+      "bytes": 902,
+      "sha256": "51162ad8232a5304c1f1e1ada298c5d2d0c8560170f2aa1ef725823516010fb6"
+    },
+    {
+      "path": "timer/result.json",
+      "bytes": 2836,
+      "sha256": "84d2100d7850914c918a2d662553db85d0e2f043366267991440a961335b7be5"
+    }
+  ]
+}

@@ -29,6 +29,11 @@
 #define BUS_COUNT 4
 #define BUS_QUEUE_SLOTS 4
 #define BUS_TASK_PRIORITY 4
+#if defined(SBB_EXPERIMENT_INTERNAL_I2C_PRIORITY) && SBB_EXPERIMENT_INTERNAL_I2C_PRIORITY
+#define INTERNAL_I2C_TASK_PRIORITY 6
+#else
+#define INTERNAL_I2C_TASK_PRIORITY BUS_TASK_PRIORITY
+#endif
 #define BUS_TASK_STACK 4096
 #define BUS_TIMEOUT_MS 50
 #define I2C_CACHE_SLOTS 16
@@ -314,7 +319,7 @@ static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx,
         /* The child can preempt this call. Its private immutable context is
          * already valid, but no other caller can enqueue until publication. */
         if(xTaskCreatePinnedToCore(bus_task,names[bus],BUS_TASK_STACK,&workers[bus],
-                                  tskIDLE_PRIORITY+BUS_TASK_PRIORITY,NULL,0)!=pdPASS) {
+                                  tskIDLE_PRIORITY+(bus==BUS_I2C_INTERNAL?INTERNAL_I2C_TASK_PRIORITY:BUS_TASK_PRIORITY),NULL,0)!=pdPASS) {
             vQueueDelete(queue);workers[bus].queue=NULL;
             atomic_store(&reserved[bus],0);return SYS_OUT_OF_MEMORY;
         }

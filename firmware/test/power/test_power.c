@@ -191,9 +191,17 @@ static void test_failed_refresh_does_not_create_a_retry_burst(void)
 static void fail_one_pair_after_good_sample(PowerReading *before)
 {
     start();TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(before));
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+    /* A delayed completion is not a physically slow PAIR_JOB. Inject the
+     * actual per-register bus time before submitting the pair instead. */
+    TEST_ASSERT_EQUAL(ERR_OK,sim_set_bus_latency(BUS_I2C_INTERNAL,2000));
+#endif
     step(100000);sim_advance_us(4000);
     HalCompletion item;while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
     sim_advance_us(100);while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+    TEST_ASSERT_EQUAL(ERR_OK,sim_set_bus_latency(BUS_I2C_INTERNAL,0));
+#endif
     PowerReading retained;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&retained));
     TEST_ASSERT_EQUAL_UINT64(before->timestamp_us,retained.timestamp_us);
 }
@@ -230,6 +238,9 @@ static void test_two_failed_reads_still_fail_closed_before_expiry(void)
 static void test_fifty_ms_delayed_failure_still_rejects_stale_data(void)
 {
     start();PowerReading before,reading;TEST_ASSERT_EQUAL(ERR_OK,power_last_reading(&before));
+#if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
+    TEST_ASSERT_EQUAL(ERR_OK,sim_set_bus_latency(BUS_I2C_INTERNAL,25000));
+#endif
     step(100000);sim_advance_us(50000);
     HalCompletion item;while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
     sim_advance_us(100);while(hal_queue_receive(queue,&item,0)==ERR_OK)power_on_completion(&item);
