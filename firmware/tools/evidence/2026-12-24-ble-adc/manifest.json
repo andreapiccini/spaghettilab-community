@@ -1,0 +1,65 @@
+{
+  "completed": true,
+  "date": "2026-12-24",
+  "scope": "BLE GATT data and three large ADC captures with Wi-Fi enabled; not simultaneous TCP and GATT",
+  "source_commit": "3ceafeb",
+  "image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+  "elf_sha256": "aec42045e68dfc4304d21f1304834c794141010b4e7b123bbcfb7f46c5f325be",
+  "firmware_changed": false,
+  "duration_s": 60.12270975008141,
+  "status_replies": 46,
+  "captures": 3,
+  "total_sample_bytes": 90000,
+  "max_memory_topic_percent": 93.95294189453125,
+  "memory_after_load": {
+    "ordinary_internal_free_bytes": 16543,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 126888,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 245707,
+    "ordinary_internal_minimum_free_sum_bytes": 10511,
+    "psram_minimum_free_sum_bytes": 125004
+  },
+  "final_boot": 437,
+  "crash_counter": 0,
+  "archive_unchanged": true,
+  "cleanup_recovered": true,
+  "owner_closed": true,
+  "simultaneous_tcp_gatt": "not supported by current sole Flow controller contract",
+  "digital_capture": "not attempted; current 8*4032B internal DMA ring exceeds measured headroom before descriptors/overhead",
+  "full_v1_qualification": false,
+  "files": {
+    "README.md": {
+      "bytes": 2432,
+      "sha256": "e6e3cd86fffbbe081d9f2b0dfc67b58838a0f87adae94371e5076483614d09ef"
+    },
+    "ble-adc.json": {
+      "bytes": 16705,
+      "sha256": "7d415074a4cc874d5e4220600453452e1e8c9137012f555465c59a74f42bd2d9"
+    },
+    "initial-cleanup-failed.json": {
+      "bytes": 2721,
+      "sha256": "669349d6d454d7ba2ef424f7c3035227de8efe0b74aeeae7e185ba7c7f20f82d"
+    },
+    "memory-after-load.json": {
+      "bytes": 2789,
+      "sha256": "b5331c0cf0247b923e5eb59be8d0a0e83b4b320c07828cb49bea99ffa51fe8d2"
+    },
+    "memory-initial.json": {
+      "bytes": 2805,
+      "sha256": "761bf7af2419f11f70012e4a190e9ee186c8fcd813996dc768a522a3ae77e097"
+    },
+    "memory-radio-off.json": {
+      "bytes": 2797,
+      "sha256": "2cc41d84c730e301170e4093eab3ea284e7dd6e24954abfa242eb20288153e1f"
+    },
+    "owner-close.json": {
+      "bytes": 236,
+      "sha256": "f08d6cda661a7b08436bdb4ca710382952fe4621e3798cda512cf087d38ae818"
+    },
+    "recovery-final.json": {
+      "bytes": 1491,
+      "sha256": "de3faa0b45cf24b7e9a55de0397693d33e191e896a630c3635bf25a7ae2c634d"
+    }
+  }
+}

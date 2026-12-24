@@ -3617,5 +3617,22 @@
     "owner_closed": true,
     "default_flag": "OFF",
     "full_v1_qualification": false
+  },
+  "ble_adc_followup_2026_12_24": {
+    "report": "tools/BLE_ADC_COEXISTENCE_2026-12-24.md",
+    "image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+    "firmware_changed": false,
+    "ble_adc_with_wifi_enabled_pass": true,
+    "simultaneous_tcp_gatt_supported": false,
+    "simultaneous_data_backlog": "docs/backlog/RADIO_SIMULTANEOUS_DATA.md",
+    "digital_radio_budget_open": true,
+    "internal_conservative_min_bytes": 10511,
+    "psram_conservative_min_bytes": 125004,
+    "initial_usb_cleanup_failed": true,
+    "cleanup_recovered_without_reset": true,
+    "final_boot": 437,
+    "crash_counter": 0,
+    "owner_closed": true,
+    "full_v1_qualification": false
   }
 }
