@@ -1,0 +1,731 @@
+{
+  "completed": true,
+  "port_closed": true,
+  "first_boot_count": 448,
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/stress/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 62.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/after-stress/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 4,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/timer/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 5,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/tcp-data/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 57.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 6,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/ble-data/screen_persistent.py",
+      "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 51.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 449,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 7,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/ble-data-retry/screen_persistent.py",
+      "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 52.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 449,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 8,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/ble-data-visible/screen_persistent.py",
+      "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 51.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 449,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 9,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/radio-for-pair/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 41.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 10,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/ble-confirmed/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 66.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 11,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/hour/screen_persistent.py",
+      "error": "RuntimeError('capture: error 0x0401 at 0: ')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 3,
+          "net": 0,
+          "last_error": 260,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 449,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 12,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/after-hour/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 49.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 13,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/rollback-install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 14,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-internal-i2c-priority-2026-12-24/final-guard/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 49.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 15,
+      "action": "stop",
+      "completed": true
+    }
+  ],
+  "error": null
+}

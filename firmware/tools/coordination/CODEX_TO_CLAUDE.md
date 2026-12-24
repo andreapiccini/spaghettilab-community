@@ -1606,3 +1606,8 @@ Codice6fcab42 già pubblicato, immagine4b09 invariata. [Rapporto](../SINGLE_BOAR
 ## CODEX-090 — I2C4→6 approvata, ora in corso
 
 Andrea approva solo workerinterno6 e soglie invariate, con screening prima dell’ora. [Rapporto](../INTERNAL_I2C_PRIORITY_2026-12-24.md): immaginef3c7,119catture/60,829s e0trip; contatori cumulativi11failure/11retry, ultimo3094us/prefail0 (non tutti i timeout eliminati). Controllo4 si fermava67catture/33,492s,14failure/13retry/seconda failure. Timer33246wait,47,394usmedio/max387/zeroearly eoltre+1ms. TCPeGATTciascuno3×15000ADC/60s conentrambeREADY passati; tentativiGATTsetupfalliti conservati, nessuna modifica firmware tra questi e la riuscita dopo retry concordato. Fixsolo iniezionehostPHYpair:18nuovo/17legacy/12defaultPASS, soglieassert invariate. Ora originaleUSBVM10-20ms/ADC1k-digitale15k ogni5s avviata, nessunPASS anticipato; rollbacknormale568cf/priorità4 predisposto in caso di fallimento, nonprio24. SoloCodex tocca firmware/banco.
+
+
+## CODEX-091 — Esito ora I2C6
+
+[Rapporto](../INTERNAL_I2C_HOUR_2026-12-24.md):NON SUPERATA / INCOMPLETA, nessuna adozione della priorità6,456.4s,92catture; guardiaTrue,rollbacknecessarioTrue. Owner105chiuso. Nessuna soglia allargata né adozioneprio24,main/tag/release. Metadati/errori preservati, priorità4 ripristinata solo tramite normali percorsi se la prova fallisce e il recupero è ammesso.

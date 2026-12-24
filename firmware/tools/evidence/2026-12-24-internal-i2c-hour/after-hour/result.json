@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Power timing/retry metadata only after hour Stop/Delete, radiosOFF, all modesFREE; row state separately verified by controller. No payload/stack/credentials or firmware calls; no functional timing claim",
+  "running_elf_sha256": "d7a5578ac5e29bf53dbdb3f4c384ecf2d82a67ab6dcdea24f7b9ad5c2176a530",
+  "retry_words": [
+    51,
+    50,
+    1393200633,
+    0,
+    134916,
+    3191,
+    143567,
+    1
+  ],
+  "pair_started_us": 1396246314,
+  "pair_completed_us": 1396247038,
+  "reading_time_us": 1396247038,
+  "reading_status": 0,
+  "pending_failures": 0,
+  "halt_seconds": 0.023350666975602508,
+  "cores_resumed": true
+}

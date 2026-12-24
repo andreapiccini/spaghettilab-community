@@ -1,3 +1,5 @@
+> **Esito ora I2C6:** [rapporto finale](INTERNAL_I2C_HOUR_2026-12-24.md): NON SUPERATA / INCOMPLETA, nessuna adozione della priorità6, 456.4s/92catture. GuardiaTrue,rollbacknecessarioTrue; owner105chiuso. Questo esito prevale sullo statoIN CORSO sotto.
+
 # I2C interno priorità6 — confronto fisico e ora in corso
 
 Andrea approva esplicitamente4→6 sul soloI2Cinterno, soglie invarianti, confronto breve prima dell'ora. [Piano e approvazione](../docs/architecture/PROPOSED_INTERNAL_I2C_PRIORITY_2026-12-24.md). **Beneficio breve parziale verificato; qualifica di un'ora IN CORSO, nessunPASS anticipato.**

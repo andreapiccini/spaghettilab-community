@@ -1,0 +1,95 @@
+{
+  "source_commit": "1cc16680bdcf8cd470e4eb2e0e638d8bd571c596",
+  "candidate_image_sha256": "f3c74dbe35fd883987a5c939ddca338164bfef59b45bbb784d6b8bba656029ee",
+  "physical_hour_pass": false,
+  "rollback_needed": true,
+  "final_guard_pass": true,
+  "owner_closed": true,
+  "files": [
+    {
+      "path": "after-hour/controller-result.json",
+      "bytes": 2994,
+      "sha256": "4b6f8703aafcae63f618ca1e961950b9c7d31fede7c7eb41cf9f51b9f4954e77"
+    },
+    {
+      "path": "after-hour/probe.py",
+      "bytes": 3787,
+      "sha256": "f2c577dea4d514b0b0cd4633cd09bd9ad6fcfedac9d9ffb0b9edc4e4704e6af3"
+    },
+    {
+      "path": "after-hour/result.json",
+      "bytes": 650,
+      "sha256": "528decdd612b31a421d3e2e339bd86fcaf543998fb52a33ba105d28c0e85a288"
+    },
+    {
+      "path": "after-hour/screen_persistent.py",
+      "bytes": 1077,
+      "sha256": "b188e96fc963bedcc23ade724c0ac7da5dc74e54253c5eb41fe5c78b1b6409ef"
+    },
+    {
+      "path": "bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "final-guard/result.json",
+      "bytes": 2794,
+      "sha256": "ae61c0f013602ad45b36d5f15775f50f8241b2dcd3ed3668465a82a87c59a6f0"
+    },
+    {
+      "path": "final-guard/screen_persistent.py",
+      "bytes": 1026,
+      "sha256": "5fc210c84a566a706330f8711d60ec14242248db19ee846696e74e31e1e6b281"
+    },
+    {
+      "path": "hour/captures.jsonl",
+      "bytes": 21058,
+      "sha256": "5ec041604300ea0147ef96b9cfe4d64c39cb18f755d2b31585337381de15fd77"
+    },
+    {
+      "path": "hour/combined.sbp",
+      "bytes": 242,
+      "sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b"
+    },
+    {
+      "path": "hour/result.json",
+      "bytes": 2668,
+      "sha256": "4b809a7614581eac577a39dc6097c7c9a7f22a5b5aa388d1a2076f58996b8017"
+    },
+    {
+      "path": "hour/screen_persistent.py",
+      "bytes": 4500,
+      "sha256": "c08498d980ff1a56d61baf9a0eec96b3f9fd46ad9aa26e3897dd09dee2da64f8"
+    },
+    {
+      "path": "recover.sbp",
+      "bytes": 102,
+      "sha256": "b55122963e9186e9bf02230cba0e197f9ff978d0ed1fb584510fca64079b6b22"
+    },
+    {
+      "path": "rollback-install/install/result.json",
+      "bytes": 284288,
+      "sha256": "99c4e370a9c99a04467252c62431c66b57fe4d2a3bfe5dbed23c215a660cd340"
+    },
+    {
+      "path": "rollback-install/install.py",
+      "bytes": 5936,
+      "sha256": "0c72678dd2a414d02069eed3a1697e94d0b82158b7c660849d4045b18ff1f10b"
+    },
+    {
+      "path": "rollback-install/result.json",
+      "bytes": 2991,
+      "sha256": "5f41e09e02cca79886d953ba3fe79b68ef1054e980f41ebc08e2e21c6f76d1c3"
+    },
+    {
+      "path": "rollback-install/screen_persistent.py",
+      "bytes": 1806,
+      "sha256": "05b52c1c0dbe34a38b9693ab3ec0bc0e81bd9594a0d26fb458903621c73d0120"
+    },
+    {
+      "path": "session-summary.json",
+      "bytes": 17056,
+      "sha256": "5c15725b4b261263433e24efdb948808c1dbffb547630b49ac9c1376bcd43ca8"
+    }
+  ]
+}
