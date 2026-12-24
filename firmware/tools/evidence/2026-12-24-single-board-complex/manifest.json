@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-24",
+  "source_commit": "6fcab42",
+  "firmware_sha256": "4b09220cff39208fceb8daab7064c589e65077793021de8a7f21a47ba0769cee",
+  "physical_hour_pass": false,
+  "final_guard_pass": false,
+  "owner_port_closed": true,
+  "files": [
+    {
+      "path": "bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "final-guard/result.json",
+      "bytes": 1422,
+      "sha256": "a95e8e37dfe08e9e7cc3ab5eaef04007069c1ceb5b6b34060f3b53ff6f63041f"
+    },
+    {
+      "path": "final-guard/screen_persistent.py",
+      "bytes": 945,
+      "sha256": "a2048b010eac94d4faa7de78664d05ed288680acddb5ddf9b2622497469f28c1"
+    },
+    {
+      "path": "graph/graph-128.sbp",
+      "bytes": 2549,
+      "sha256": "9f230d33653d64cf0555c6f34f552cfebed9971b899892354363a2ebdbf8fce5"
+    },
+    {
+      "path": "graph/graph-128.sbs",
+      "bytes": 13243,
+      "sha256": "b1a4a43ac819911b5211071bf8d25a24fb8b10964083663e7813a8a862b40038"
+    },
+    {
+      "path": "graph/graph-512.sbp",
+      "bytes": 9845,
+      "sha256": "c2ef9989ede74f1d942e88a6b85738a05f00f03b950440ec6ec9827a1b393619"
+    },
+    {
+      "path": "graph/graph-512.sbs",
+      "bytes": 53947,
+      "sha256": "596652be977ffe13d81f6171eb4e7a5b539c3a9dd57e6b35b71c482f14b80f8a"
+    },
+    {
+      "path": "graph/invalid-global.sbp",
+      "bytes": 125,
+      "sha256": "bc7ed38058fde8f2004e78de2e66ec89821ee8861990cba90a14f6fb43544269"
+    },
+    {
+      "path": "graph/result.json",
+      "bytes": 9470,
+      "sha256": "914e3a376d7eeae5b719f6a04bdd91fc6a1861c5382ee9686cf889daf749b9e0"
+    },
+    {
+      "path": "graph/screen_persistent.py",
+      "bytes": 2301,
+      "sha256": "3b35540cc090ccc0a8824ce690323248b0ef64fe7bbac64567304af92c5e16c7"
+    },
+    {
+      "path": "session-summary.json",
+      "bytes": 8118,
+      "sha256": "d98b89919949a12481a2db545e4a61e34bc76f6e8c6dcb2e464d041e82bdd365"
+    },
+    {
+      "path": "stability/captures.jsonl",
+      "bytes": 80713,
+      "sha256": "2f4170625b94d66148a3e3e5e95968893fa52c246126fa3c9ee0ec420f4c6247"
+    },
+    {
+      "path": "stability/combined.sbp",
+      "bytes": 242,
+      "sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b"
+    },
+    {
+      "path": "stability/combined.sbs",
+      "bytes": 899,
+      "sha256": "cdd9159a232a9392fc90dc379feadd38b294179949782469997a5e831715e16c"
+    },
+    {
+      "path": "stability/result.json",
+      "bytes": 2596,
+      "sha256": "3ab5d2340d8f35fd889fc4e7ccc0426963d0712a742d81960b888a8f0b056973"
+    },
+    {
+      "path": "stability/screen_persistent.py",
+      "bytes": 4223,
+      "sha256": "79cbbe4824eb3fd4060ed73db4ad953a1ae3557a374a7b80b98017de1ac1cfa4"
+    }
+  ]
+}

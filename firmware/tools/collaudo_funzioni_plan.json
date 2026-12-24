@@ -88,8 +88,8 @@
         "HARDWARE_USB_2026-12-16.md",
         "USB_LINK_2026-12-16.md"
       ],
-      "status": "PARZIALE: protocollo USB, CRCchunk/duplicati, valori, correlazione e timeoutheartbeat fisici verificati su7adc; riconnessione USB dopo reset aperta, distacco alimentato non provato.",
-      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
+      "status": "PARZIALE: protocollo/CRC/duplicati e3riconnessioni logiche durante cattura provati su4b09; distacco fisico dei soli dati ancora aperto.",
+      "current_evidence": "SINGLE_BOARD_FOLLOWUP_2026-12-24.md"
     },
     {
       "id": "T03",
@@ -176,8 +176,8 @@
         "FLOW_CLI.md",
         "PROGRAM_USB_2026-12-18.md"
       ],
-      "status": "PARZIALE: rifiuto CRC/digest/opcode/ISA/dimensione, vecchioartefatto preservato, trialrollback eboot programma salvato fisici; Delete/reboot nonconcluso perUSB, 70KB in conflitto.",
-      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
+      "status": "PARZIALE: programma60104B e grafi128/512join+CALL/RET con due radioREADY provati; rifiuto tipi globali incompatibili preserva artefatto. Restano massimo/formati/guasti e conflitto70KB.",
+      "current_evidence": "SINGLE_BOARD_COMPLEX_2026-12-24.md"
     },
     {
       "id": "T07",
@@ -349,8 +349,8 @@
         "FLOW_CLI.md",
         "../platform/esp32s3/SAMPLING_VALIDATION.md"
       ],
-      "status": "PARZIALE: ADC su2righealternate100ms10kS/s120catture ewatchcapture10campioni; accuratezza/trigger fisici/streamsimultanei nonqualificati.",
-      "current_evidence": "FUNCTIONAL_USB_2026-12-22.md"
+      "status": "PARZIALE: digitalePSRAM con due radioREADY eTCP, massimo262144campioni/radioOFF, confini245984/245985, alternanza286catture/60s,cancel eHello/reuse provati. Trigger/accuratezza/segnali noti restano aperti.",
+      "current_evidence": "SINGLE_BOARD_FOLLOWUP_2026-12-24.md"
     },
     {
       "id": "T16",
@@ -490,8 +490,8 @@
         "RADIO_TCP.md",
         "ACCEPTANCE_FW_RADIO.md"
       ],
-      "status": "BLOCCATO: partizione radio_sec presente, metadati fisiciKEY3purpose0 e protezioni assenti; configurazione factory permanente da approvare prima dei collaudi radio.",
-      "current_evidence": "../docs/architecture/PROPOSED_RADIO_FACTORY_PROVISIONING_2026-12-23.md"
+      "status": "PARZIALE: TCPautenticato+ADC e digitale conWi-Fi/BluetoothREADY provati; ADC2oneshot10/10 eDMArifiutato. Il vecchio blocco provisioning non descrive più questi collaudi. Restano copertura completa RF/errori/ripristino.",
+      "current_evidence": "DIGITAL_PSRAM_2026-12-24.md"
     },
     {
       "id": "T23",
@@ -509,8 +509,8 @@
         "RADIO_BLE.md",
         "ACCEPTANCE_FW_RADIO.md"
       ],
-      "status": "BLOCCATO: partizione radio_sec presente, metadati fisiciKEY3purpose0 e protezioni assenti; configurazione factory permanente da approvare prima dei collaudi radio.",
-      "current_evidence": "../docs/architecture/PROPOSED_RADIO_FACTORY_PROVISIONING_2026-12-23.md"
+      "status": "PARZIALE: GATT+ADCconWiFiacceso provati sulprofilo682e, BLE_READY anche conVM/digitale sul4b09. Nessuna qualifica di duecontrolloriTCP/GATT simultanei, non richiesti. Il vecchio blocco provisioning è storico.",
+      "current_evidence": "BLE_ADC_COEXISTENCE_2026-12-24.md"
     },
     {
       "id": "T24",
@@ -530,7 +530,8 @@
         "ACCEPTANCE_SYSTEM.md",
         "../docs/architecture/IMPLEMENTATION_NOTES.md"
       ],
-      "status": "DA ESEGUIRE"
+      "status": "PARZIALE: ora combinata USB/VM/due radioREADY/ADC-digitale INCOMPLETA/FALLITA; non qualifica tutti i carichi, stack o recorder.",
+      "current_evidence": "SINGLE_BOARD_COMPLEX_2026-12-24.md"
     },
     {
       "id": "T25",
@@ -3687,6 +3688,18 @@
     ],
     "final_boot": 447,
     "final_crash_counter": 0,
+    "owner_closed": true,
+    "closes_all_tickets": false
+  },
+  "single_board_complex_2026_12_24": {
+    "report": "SINGLE_BOARD_COMPLEX_2026-12-24.md",
+    "graphs_128_512_pass": true,
+    "hour_pass": false,
+    "elapsed": 1765.855551582994,
+    "captures": 353,
+    "final_guard_pass": false,
+    "boot": null,
+    "crash": null,
     "owner_closed": true,
     "closes_all_tickets": false
   }

@@ -1,0 +1,320 @@
+{
+  "completed": true,
+  "port_closed": true,
+  "first_boot_count": 447,
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-complex-2026-12-24/graph/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 43.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-complex-2026-12-24/stability/screen_persistent.py",
+      "error": "RuntimeError('capture: error 0x0401 at 0: ')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 61.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 3,
+          "net": 0,
+          "last_error": 260,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 447,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-complex-2026-12-24/final-guard/screen_persistent.py",
+      "error": "AssertionError([{'row': 0, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 1, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 2, 'mode': 0, 'state': 3, 'net': 0, 'last_error': 260, 'volts': None}, {'row': 3, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 4, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 5, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 6, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 7, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 8, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 9, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 10, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 11, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 12, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 13, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 14, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 15, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}])",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 61.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 3,
+          "net": 0,
+          "last_error": 260,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 447,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 4,
+      "action": "stop",
+      "completed": true
+    }
+  ],
+  "error": null
+}

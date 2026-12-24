@@ -1,0 +1,1290 @@
+.chapter main protothread autostart
+PUSH_I8 0
+STORE_L 0
+LOAD_L 0
+JZ zero_0
+PUSH_I8 1
+STORE_L 1
+JMP merge_0
+zero_0:
+PUSH_I8 2
+STORE_L 1
+merge_0:
+CALL tick
+LOAD_L 0
+JZ zero_1
+PUSH_I8 1
+STORE_L 1
+JMP merge_1
+zero_1:
+PUSH_I8 2
+STORE_L 1
+merge_1:
+CALL tick
+LOAD_L 0
+JZ zero_2
+PUSH_I8 1
+STORE_L 1
+JMP merge_2
+zero_2:
+PUSH_I8 2
+STORE_L 1
+merge_2:
+CALL tick
+LOAD_L 0
+JZ zero_3
+PUSH_I8 1
+STORE_L 1
+JMP merge_3
+zero_3:
+PUSH_I8 2
+STORE_L 1
+merge_3:
+CALL tick
+LOAD_L 0
+JZ zero_4
+PUSH_I8 1
+STORE_L 1
+JMP merge_4
+zero_4:
+PUSH_I8 2
+STORE_L 1
+merge_4:
+CALL tick
+LOAD_L 0
+JZ zero_5
+PUSH_I8 1
+STORE_L 1
+JMP merge_5
+zero_5:
+PUSH_I8 2
+STORE_L 1
+merge_5:
+CALL tick
+LOAD_L 0
+JZ zero_6
+PUSH_I8 1
+STORE_L 1
+JMP merge_6
+zero_6:
+PUSH_I8 2
+STORE_L 1
+merge_6:
+CALL tick
+LOAD_L 0
+JZ zero_7
+PUSH_I8 1
+STORE_L 1
+JMP merge_7
+zero_7:
+PUSH_I8 2
+STORE_L 1
+merge_7:
+CALL tick
+LOAD_L 0
+JZ zero_8
+PUSH_I8 1
+STORE_L 1
+JMP merge_8
+zero_8:
+PUSH_I8 2
+STORE_L 1
+merge_8:
+CALL tick
+LOAD_L 0
+JZ zero_9
+PUSH_I8 1
+STORE_L 1
+JMP merge_9
+zero_9:
+PUSH_I8 2
+STORE_L 1
+merge_9:
+CALL tick
+LOAD_L 0
+JZ zero_10
+PUSH_I8 1
+STORE_L 1
+JMP merge_10
+zero_10:
+PUSH_I8 2
+STORE_L 1
+merge_10:
+CALL tick
+LOAD_L 0
+JZ zero_11
+PUSH_I8 1
+STORE_L 1
+JMP merge_11
+zero_11:
+PUSH_I8 2
+STORE_L 1
+merge_11:
+CALL tick
+LOAD_L 0
+JZ zero_12
+PUSH_I8 1
+STORE_L 1
+JMP merge_12
+zero_12:
+PUSH_I8 2
+STORE_L 1
+merge_12:
+CALL tick
+LOAD_L 0
+JZ zero_13
+PUSH_I8 1
+STORE_L 1
+JMP merge_13
+zero_13:
+PUSH_I8 2
+STORE_L 1
+merge_13:
+CALL tick
+LOAD_L 0
+JZ zero_14
+PUSH_I8 1
+STORE_L 1
+JMP merge_14
+zero_14:
+PUSH_I8 2
+STORE_L 1
+merge_14:
+CALL tick
+LOAD_L 0
+JZ zero_15
+PUSH_I8 1
+STORE_L 1
+JMP merge_15
+zero_15:
+PUSH_I8 2
+STORE_L 1
+merge_15:
+CALL tick
+LOAD_L 0
+JZ zero_16
+PUSH_I8 1
+STORE_L 1
+JMP merge_16
+zero_16:
+PUSH_I8 2
+STORE_L 1
+merge_16:
+CALL tick
+LOAD_L 0
+JZ zero_17
+PUSH_I8 1
+STORE_L 1
+JMP merge_17
+zero_17:
+PUSH_I8 2
+STORE_L 1
+merge_17:
+CALL tick
+LOAD_L 0
+JZ zero_18
+PUSH_I8 1
+STORE_L 1
+JMP merge_18
+zero_18:
+PUSH_I8 2
+STORE_L 1
+merge_18:
+CALL tick
+LOAD_L 0
+JZ zero_19
+PUSH_I8 1
+STORE_L 1
+JMP merge_19
+zero_19:
+PUSH_I8 2
+STORE_L 1
+merge_19:
+CALL tick
+LOAD_L 0
+JZ zero_20
+PUSH_I8 1
+STORE_L 1
+JMP merge_20
+zero_20:
+PUSH_I8 2
+STORE_L 1
+merge_20:
+CALL tick
+LOAD_L 0
+JZ zero_21
+PUSH_I8 1
+STORE_L 1
+JMP merge_21
+zero_21:
+PUSH_I8 2
+STORE_L 1
+merge_21:
+CALL tick
+LOAD_L 0
+JZ zero_22
+PUSH_I8 1
+STORE_L 1
+JMP merge_22
+zero_22:
+PUSH_I8 2
+STORE_L 1
+merge_22:
+CALL tick
+LOAD_L 0
+JZ zero_23
+PUSH_I8 1
+STORE_L 1
+JMP merge_23
+zero_23:
+PUSH_I8 2
+STORE_L 1
+merge_23:
+CALL tick
+LOAD_L 0
+JZ zero_24
+PUSH_I8 1
+STORE_L 1
+JMP merge_24
+zero_24:
+PUSH_I8 2
+STORE_L 1
+merge_24:
+CALL tick
+LOAD_L 0
+JZ zero_25
+PUSH_I8 1
+STORE_L 1
+JMP merge_25
+zero_25:
+PUSH_I8 2
+STORE_L 1
+merge_25:
+CALL tick
+LOAD_L 0
+JZ zero_26
+PUSH_I8 1
+STORE_L 1
+JMP merge_26
+zero_26:
+PUSH_I8 2
+STORE_L 1
+merge_26:
+CALL tick
+LOAD_L 0
+JZ zero_27
+PUSH_I8 1
+STORE_L 1
+JMP merge_27
+zero_27:
+PUSH_I8 2
+STORE_L 1
+merge_27:
+CALL tick
+LOAD_L 0
+JZ zero_28
+PUSH_I8 1
+STORE_L 1
+JMP merge_28
+zero_28:
+PUSH_I8 2
+STORE_L 1
+merge_28:
+CALL tick
+LOAD_L 0
+JZ zero_29
+PUSH_I8 1
+STORE_L 1
+JMP merge_29
+zero_29:
+PUSH_I8 2
+STORE_L 1
+merge_29:
+CALL tick
+LOAD_L 0
+JZ zero_30
+PUSH_I8 1
+STORE_L 1
+JMP merge_30
+zero_30:
+PUSH_I8 2
+STORE_L 1
+merge_30:
+CALL tick
+LOAD_L 0
+JZ zero_31
+PUSH_I8 1
+STORE_L 1
+JMP merge_31
+zero_31:
+PUSH_I8 2
+STORE_L 1
+merge_31:
+CALL tick
+LOAD_L 0
+JZ zero_32
+PUSH_I8 1
+STORE_L 1
+JMP merge_32
+zero_32:
+PUSH_I8 2
+STORE_L 1
+merge_32:
+CALL tick
+LOAD_L 0
+JZ zero_33
+PUSH_I8 1
+STORE_L 1
+JMP merge_33
+zero_33:
+PUSH_I8 2
+STORE_L 1
+merge_33:
+CALL tick
+LOAD_L 0
+JZ zero_34
+PUSH_I8 1
+STORE_L 1
+JMP merge_34
+zero_34:
+PUSH_I8 2
+STORE_L 1
+merge_34:
+CALL tick
+LOAD_L 0
+JZ zero_35
+PUSH_I8 1
+STORE_L 1
+JMP merge_35
+zero_35:
+PUSH_I8 2
+STORE_L 1
+merge_35:
+CALL tick
+LOAD_L 0
+JZ zero_36
+PUSH_I8 1
+STORE_L 1
+JMP merge_36
+zero_36:
+PUSH_I8 2
+STORE_L 1
+merge_36:
+CALL tick
+LOAD_L 0
+JZ zero_37
+PUSH_I8 1
+STORE_L 1
+JMP merge_37
+zero_37:
+PUSH_I8 2
+STORE_L 1
+merge_37:
+CALL tick
+LOAD_L 0
+JZ zero_38
+PUSH_I8 1
+STORE_L 1
+JMP merge_38
+zero_38:
+PUSH_I8 2
+STORE_L 1
+merge_38:
+CALL tick
+LOAD_L 0
+JZ zero_39
+PUSH_I8 1
+STORE_L 1
+JMP merge_39
+zero_39:
+PUSH_I8 2
+STORE_L 1
+merge_39:
+CALL tick
+LOAD_L 0
+JZ zero_40
+PUSH_I8 1
+STORE_L 1
+JMP merge_40
+zero_40:
+PUSH_I8 2
+STORE_L 1
+merge_40:
+CALL tick
+LOAD_L 0
+JZ zero_41
+PUSH_I8 1
+STORE_L 1
+JMP merge_41
+zero_41:
+PUSH_I8 2
+STORE_L 1
+merge_41:
+CALL tick
+LOAD_L 0
+JZ zero_42
+PUSH_I8 1
+STORE_L 1
+JMP merge_42
+zero_42:
+PUSH_I8 2
+STORE_L 1
+merge_42:
+CALL tick
+LOAD_L 0
+JZ zero_43
+PUSH_I8 1
+STORE_L 1
+JMP merge_43
+zero_43:
+PUSH_I8 2
+STORE_L 1
+merge_43:
+CALL tick
+LOAD_L 0
+JZ zero_44
+PUSH_I8 1
+STORE_L 1
+JMP merge_44
+zero_44:
+PUSH_I8 2
+STORE_L 1
+merge_44:
+CALL tick
+LOAD_L 0
+JZ zero_45
+PUSH_I8 1
+STORE_L 1
+JMP merge_45
+zero_45:
+PUSH_I8 2
+STORE_L 1
+merge_45:
+CALL tick
+LOAD_L 0
+JZ zero_46
+PUSH_I8 1
+STORE_L 1
+JMP merge_46
+zero_46:
+PUSH_I8 2
+STORE_L 1
+merge_46:
+CALL tick
+LOAD_L 0
+JZ zero_47
+PUSH_I8 1
+STORE_L 1
+JMP merge_47
+zero_47:
+PUSH_I8 2
+STORE_L 1
+merge_47:
+CALL tick
+LOAD_L 0
+JZ zero_48
+PUSH_I8 1
+STORE_L 1
+JMP merge_48
+zero_48:
+PUSH_I8 2
+STORE_L 1
+merge_48:
+CALL tick
+LOAD_L 0
+JZ zero_49
+PUSH_I8 1
+STORE_L 1
+JMP merge_49
+zero_49:
+PUSH_I8 2
+STORE_L 1
+merge_49:
+CALL tick
+LOAD_L 0
+JZ zero_50
+PUSH_I8 1
+STORE_L 1
+JMP merge_50
+zero_50:
+PUSH_I8 2
+STORE_L 1
+merge_50:
+CALL tick
+LOAD_L 0
+JZ zero_51
+PUSH_I8 1
+STORE_L 1
+JMP merge_51
+zero_51:
+PUSH_I8 2
+STORE_L 1
+merge_51:
+CALL tick
+LOAD_L 0
+JZ zero_52
+PUSH_I8 1
+STORE_L 1
+JMP merge_52
+zero_52:
+PUSH_I8 2
+STORE_L 1
+merge_52:
+CALL tick
+LOAD_L 0
+JZ zero_53
+PUSH_I8 1
+STORE_L 1
+JMP merge_53
+zero_53:
+PUSH_I8 2
+STORE_L 1
+merge_53:
+CALL tick
+LOAD_L 0
+JZ zero_54
+PUSH_I8 1
+STORE_L 1
+JMP merge_54
+zero_54:
+PUSH_I8 2
+STORE_L 1
+merge_54:
+CALL tick
+LOAD_L 0
+JZ zero_55
+PUSH_I8 1
+STORE_L 1
+JMP merge_55
+zero_55:
+PUSH_I8 2
+STORE_L 1
+merge_55:
+CALL tick
+LOAD_L 0
+JZ zero_56
+PUSH_I8 1
+STORE_L 1
+JMP merge_56
+zero_56:
+PUSH_I8 2
+STORE_L 1
+merge_56:
+CALL tick
+LOAD_L 0
+JZ zero_57
+PUSH_I8 1
+STORE_L 1
+JMP merge_57
+zero_57:
+PUSH_I8 2
+STORE_L 1
+merge_57:
+CALL tick
+LOAD_L 0
+JZ zero_58
+PUSH_I8 1
+STORE_L 1
+JMP merge_58
+zero_58:
+PUSH_I8 2
+STORE_L 1
+merge_58:
+CALL tick
+LOAD_L 0
+JZ zero_59
+PUSH_I8 1
+STORE_L 1
+JMP merge_59
+zero_59:
+PUSH_I8 2
+STORE_L 1
+merge_59:
+CALL tick
+LOAD_L 0
+JZ zero_60
+PUSH_I8 1
+STORE_L 1
+JMP merge_60
+zero_60:
+PUSH_I8 2
+STORE_L 1
+merge_60:
+CALL tick
+LOAD_L 0
+JZ zero_61
+PUSH_I8 1
+STORE_L 1
+JMP merge_61
+zero_61:
+PUSH_I8 2
+STORE_L 1
+merge_61:
+CALL tick
+LOAD_L 0
+JZ zero_62
+PUSH_I8 1
+STORE_L 1
+JMP merge_62
+zero_62:
+PUSH_I8 2
+STORE_L 1
+merge_62:
+CALL tick
+LOAD_L 0
+JZ zero_63
+PUSH_I8 1
+STORE_L 1
+JMP merge_63
+zero_63:
+PUSH_I8 2
+STORE_L 1
+merge_63:
+CALL tick
+LOAD_L 0
+JZ zero_64
+PUSH_I8 1
+STORE_L 1
+JMP merge_64
+zero_64:
+PUSH_I8 2
+STORE_L 1
+merge_64:
+CALL tick
+LOAD_L 0
+JZ zero_65
+PUSH_I8 1
+STORE_L 1
+JMP merge_65
+zero_65:
+PUSH_I8 2
+STORE_L 1
+merge_65:
+CALL tick
+LOAD_L 0
+JZ zero_66
+PUSH_I8 1
+STORE_L 1
+JMP merge_66
+zero_66:
+PUSH_I8 2
+STORE_L 1
+merge_66:
+CALL tick
+LOAD_L 0
+JZ zero_67
+PUSH_I8 1
+STORE_L 1
+JMP merge_67
+zero_67:
+PUSH_I8 2
+STORE_L 1
+merge_67:
+CALL tick
+LOAD_L 0
+JZ zero_68
+PUSH_I8 1
+STORE_L 1
+JMP merge_68
+zero_68:
+PUSH_I8 2
+STORE_L 1
+merge_68:
+CALL tick
+LOAD_L 0
+JZ zero_69
+PUSH_I8 1
+STORE_L 1
+JMP merge_69
+zero_69:
+PUSH_I8 2
+STORE_L 1
+merge_69:
+CALL tick
+LOAD_L 0
+JZ zero_70
+PUSH_I8 1
+STORE_L 1
+JMP merge_70
+zero_70:
+PUSH_I8 2
+STORE_L 1
+merge_70:
+CALL tick
+LOAD_L 0
+JZ zero_71
+PUSH_I8 1
+STORE_L 1
+JMP merge_71
+zero_71:
+PUSH_I8 2
+STORE_L 1
+merge_71:
+CALL tick
+LOAD_L 0
+JZ zero_72
+PUSH_I8 1
+STORE_L 1
+JMP merge_72
+zero_72:
+PUSH_I8 2
+STORE_L 1
+merge_72:
+CALL tick
+LOAD_L 0
+JZ zero_73
+PUSH_I8 1
+STORE_L 1
+JMP merge_73
+zero_73:
+PUSH_I8 2
+STORE_L 1
+merge_73:
+CALL tick
+LOAD_L 0
+JZ zero_74
+PUSH_I8 1
+STORE_L 1
+JMP merge_74
+zero_74:
+PUSH_I8 2
+STORE_L 1
+merge_74:
+CALL tick
+LOAD_L 0
+JZ zero_75
+PUSH_I8 1
+STORE_L 1
+JMP merge_75
+zero_75:
+PUSH_I8 2
+STORE_L 1
+merge_75:
+CALL tick
+LOAD_L 0
+JZ zero_76
+PUSH_I8 1
+STORE_L 1
+JMP merge_76
+zero_76:
+PUSH_I8 2
+STORE_L 1
+merge_76:
+CALL tick
+LOAD_L 0
+JZ zero_77
+PUSH_I8 1
+STORE_L 1
+JMP merge_77
+zero_77:
+PUSH_I8 2
+STORE_L 1
+merge_77:
+CALL tick
+LOAD_L 0
+JZ zero_78
+PUSH_I8 1
+STORE_L 1
+JMP merge_78
+zero_78:
+PUSH_I8 2
+STORE_L 1
+merge_78:
+CALL tick
+LOAD_L 0
+JZ zero_79
+PUSH_I8 1
+STORE_L 1
+JMP merge_79
+zero_79:
+PUSH_I8 2
+STORE_L 1
+merge_79:
+CALL tick
+LOAD_L 0
+JZ zero_80
+PUSH_I8 1
+STORE_L 1
+JMP merge_80
+zero_80:
+PUSH_I8 2
+STORE_L 1
+merge_80:
+CALL tick
+LOAD_L 0
+JZ zero_81
+PUSH_I8 1
+STORE_L 1
+JMP merge_81
+zero_81:
+PUSH_I8 2
+STORE_L 1
+merge_81:
+CALL tick
+LOAD_L 0
+JZ zero_82
+PUSH_I8 1
+STORE_L 1
+JMP merge_82
+zero_82:
+PUSH_I8 2
+STORE_L 1
+merge_82:
+CALL tick
+LOAD_L 0
+JZ zero_83
+PUSH_I8 1
+STORE_L 1
+JMP merge_83
+zero_83:
+PUSH_I8 2
+STORE_L 1
+merge_83:
+CALL tick
+LOAD_L 0
+JZ zero_84
+PUSH_I8 1
+STORE_L 1
+JMP merge_84
+zero_84:
+PUSH_I8 2
+STORE_L 1
+merge_84:
+CALL tick
+LOAD_L 0
+JZ zero_85
+PUSH_I8 1
+STORE_L 1
+JMP merge_85
+zero_85:
+PUSH_I8 2
+STORE_L 1
+merge_85:
+CALL tick
+LOAD_L 0
+JZ zero_86
+PUSH_I8 1
+STORE_L 1
+JMP merge_86
+zero_86:
+PUSH_I8 2
+STORE_L 1
+merge_86:
+CALL tick
+LOAD_L 0
+JZ zero_87
+PUSH_I8 1
+STORE_L 1
+JMP merge_87
+zero_87:
+PUSH_I8 2
+STORE_L 1
+merge_87:
+CALL tick
+LOAD_L 0
+JZ zero_88
+PUSH_I8 1
+STORE_L 1
+JMP merge_88
+zero_88:
+PUSH_I8 2
+STORE_L 1
+merge_88:
+CALL tick
+LOAD_L 0
+JZ zero_89
+PUSH_I8 1
+STORE_L 1
+JMP merge_89
+zero_89:
+PUSH_I8 2
+STORE_L 1
+merge_89:
+CALL tick
+LOAD_L 0
+JZ zero_90
+PUSH_I8 1
+STORE_L 1
+JMP merge_90
+zero_90:
+PUSH_I8 2
+STORE_L 1
+merge_90:
+CALL tick
+LOAD_L 0
+JZ zero_91
+PUSH_I8 1
+STORE_L 1
+JMP merge_91
+zero_91:
+PUSH_I8 2
+STORE_L 1
+merge_91:
+CALL tick
+LOAD_L 0
+JZ zero_92
+PUSH_I8 1
+STORE_L 1
+JMP merge_92
+zero_92:
+PUSH_I8 2
+STORE_L 1
+merge_92:
+CALL tick
+LOAD_L 0
+JZ zero_93
+PUSH_I8 1
+STORE_L 1
+JMP merge_93
+zero_93:
+PUSH_I8 2
+STORE_L 1
+merge_93:
+CALL tick
+LOAD_L 0
+JZ zero_94
+PUSH_I8 1
+STORE_L 1
+JMP merge_94
+zero_94:
+PUSH_I8 2
+STORE_L 1
+merge_94:
+CALL tick
+LOAD_L 0
+JZ zero_95
+PUSH_I8 1
+STORE_L 1
+JMP merge_95
+zero_95:
+PUSH_I8 2
+STORE_L 1
+merge_95:
+CALL tick
+LOAD_L 0
+JZ zero_96
+PUSH_I8 1
+STORE_L 1
+JMP merge_96
+zero_96:
+PUSH_I8 2
+STORE_L 1
+merge_96:
+CALL tick
+LOAD_L 0
+JZ zero_97
+PUSH_I8 1
+STORE_L 1
+JMP merge_97
+zero_97:
+PUSH_I8 2
+STORE_L 1
+merge_97:
+CALL tick
+LOAD_L 0
+JZ zero_98
+PUSH_I8 1
+STORE_L 1
+JMP merge_98
+zero_98:
+PUSH_I8 2
+STORE_L 1
+merge_98:
+CALL tick
+LOAD_L 0
+JZ zero_99
+PUSH_I8 1
+STORE_L 1
+JMP merge_99
+zero_99:
+PUSH_I8 2
+STORE_L 1
+merge_99:
+CALL tick
+LOAD_L 0
+JZ zero_100
+PUSH_I8 1
+STORE_L 1
+JMP merge_100
+zero_100:
+PUSH_I8 2
+STORE_L 1
+merge_100:
+CALL tick
+LOAD_L 0
+JZ zero_101
+PUSH_I8 1
+STORE_L 1
+JMP merge_101
+zero_101:
+PUSH_I8 2
+STORE_L 1
+merge_101:
+CALL tick
+LOAD_L 0
+JZ zero_102
+PUSH_I8 1
+STORE_L 1
+JMP merge_102
+zero_102:
+PUSH_I8 2
+STORE_L 1
+merge_102:
+CALL tick
+LOAD_L 0
+JZ zero_103
+PUSH_I8 1
+STORE_L 1
+JMP merge_103
+zero_103:
+PUSH_I8 2
+STORE_L 1
+merge_103:
+CALL tick
+LOAD_L 0
+JZ zero_104
+PUSH_I8 1
+STORE_L 1
+JMP merge_104
+zero_104:
+PUSH_I8 2
+STORE_L 1
+merge_104:
+CALL tick
+LOAD_L 0
+JZ zero_105
+PUSH_I8 1
+STORE_L 1
+JMP merge_105
+zero_105:
+PUSH_I8 2
+STORE_L 1
+merge_105:
+CALL tick
+LOAD_L 0
+JZ zero_106
+PUSH_I8 1
+STORE_L 1
+JMP merge_106
+zero_106:
+PUSH_I8 2
+STORE_L 1
+merge_106:
+CALL tick
+LOAD_L 0
+JZ zero_107
+PUSH_I8 1
+STORE_L 1
+JMP merge_107
+zero_107:
+PUSH_I8 2
+STORE_L 1
+merge_107:
+CALL tick
+LOAD_L 0
+JZ zero_108
+PUSH_I8 1
+STORE_L 1
+JMP merge_108
+zero_108:
+PUSH_I8 2
+STORE_L 1
+merge_108:
+CALL tick
+LOAD_L 0
+JZ zero_109
+PUSH_I8 1
+STORE_L 1
+JMP merge_109
+zero_109:
+PUSH_I8 2
+STORE_L 1
+merge_109:
+CALL tick
+LOAD_L 0
+JZ zero_110
+PUSH_I8 1
+STORE_L 1
+JMP merge_110
+zero_110:
+PUSH_I8 2
+STORE_L 1
+merge_110:
+CALL tick
+LOAD_L 0
+JZ zero_111
+PUSH_I8 1
+STORE_L 1
+JMP merge_111
+zero_111:
+PUSH_I8 2
+STORE_L 1
+merge_111:
+CALL tick
+LOAD_L 0
+JZ zero_112
+PUSH_I8 1
+STORE_L 1
+JMP merge_112
+zero_112:
+PUSH_I8 2
+STORE_L 1
+merge_112:
+CALL tick
+LOAD_L 0
+JZ zero_113
+PUSH_I8 1
+STORE_L 1
+JMP merge_113
+zero_113:
+PUSH_I8 2
+STORE_L 1
+merge_113:
+CALL tick
+LOAD_L 0
+JZ zero_114
+PUSH_I8 1
+STORE_L 1
+JMP merge_114
+zero_114:
+PUSH_I8 2
+STORE_L 1
+merge_114:
+CALL tick
+LOAD_L 0
+JZ zero_115
+PUSH_I8 1
+STORE_L 1
+JMP merge_115
+zero_115:
+PUSH_I8 2
+STORE_L 1
+merge_115:
+CALL tick
+LOAD_L 0
+JZ zero_116
+PUSH_I8 1
+STORE_L 1
+JMP merge_116
+zero_116:
+PUSH_I8 2
+STORE_L 1
+merge_116:
+CALL tick
+LOAD_L 0
+JZ zero_117
+PUSH_I8 1
+STORE_L 1
+JMP merge_117
+zero_117:
+PUSH_I8 2
+STORE_L 1
+merge_117:
+CALL tick
+LOAD_L 0
+JZ zero_118
+PUSH_I8 1
+STORE_L 1
+JMP merge_118
+zero_118:
+PUSH_I8 2
+STORE_L 1
+merge_118:
+CALL tick
+LOAD_L 0
+JZ zero_119
+PUSH_I8 1
+STORE_L 1
+JMP merge_119
+zero_119:
+PUSH_I8 2
+STORE_L 1
+merge_119:
+CALL tick
+LOAD_L 0
+JZ zero_120
+PUSH_I8 1
+STORE_L 1
+JMP merge_120
+zero_120:
+PUSH_I8 2
+STORE_L 1
+merge_120:
+CALL tick
+LOAD_L 0
+JZ zero_121
+PUSH_I8 1
+STORE_L 1
+JMP merge_121
+zero_121:
+PUSH_I8 2
+STORE_L 1
+merge_121:
+CALL tick
+LOAD_L 0
+JZ zero_122
+PUSH_I8 1
+STORE_L 1
+JMP merge_122
+zero_122:
+PUSH_I8 2
+STORE_L 1
+merge_122:
+CALL tick
+LOAD_L 0
+JZ zero_123
+PUSH_I8 1
+STORE_L 1
+JMP merge_123
+zero_123:
+PUSH_I8 2
+STORE_L 1
+merge_123:
+CALL tick
+LOAD_L 0
+JZ zero_124
+PUSH_I8 1
+STORE_L 1
+JMP merge_124
+zero_124:
+PUSH_I8 2
+STORE_L 1
+merge_124:
+CALL tick
+LOAD_L 0
+JZ zero_125
+PUSH_I8 1
+STORE_L 1
+JMP merge_125
+zero_125:
+PUSH_I8 2
+STORE_L 1
+merge_125:
+CALL tick
+LOAD_L 0
+JZ zero_126
+PUSH_I8 1
+STORE_L 1
+JMP merge_126
+zero_126:
+PUSH_I8 2
+STORE_L 1
+merge_126:
+CALL tick
+LOAD_L 0
+JZ zero_127
+PUSH_I8 1
+STORE_L 1
+JMP merge_127
+zero_127:
+PUSH_I8 2
+STORE_L 1
+merge_127:
+CALL tick
+HALT
+.function tick
+LOAD_L 0
+PUSH_I8 1
+ADD_I
+STORE_L 0
+RET

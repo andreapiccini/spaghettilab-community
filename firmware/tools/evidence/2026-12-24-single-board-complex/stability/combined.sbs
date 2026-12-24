@@ -1,0 +1,42 @@
+; MEAS-03: prepare row 2 as INPUT using the ordinary program permission path.
+; Load/start this fixture before the final board capture test.
+.topic capture_ready 0x0258 value int none setup 0
+.resource row 2 input setup
+.chapter setup protothread autostart
+    PUSH_I8 2
+    PUSH_I8 3
+    SYSCALL configure_row
+    STORE_L 0
+    PUSH_I32 capture_ready
+    LOAD_L 0
+    SYSCALL publish
+    HALT
+
+.topic main_count 514 value int none main 100
+.chapter main protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 main_count
+    SWAP
+    SYSCALL publish
+    PUSH_I8 10
+    SYSCALL wait_ms
+    JMP loop
+.topic worker_count 515 value int none worker 100
+.chapter worker protothread autostart
+loop:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    DUP
+    STORE_L 0
+    PUSH_I32 worker_count
+    SWAP
+    SYSCALL publish
+    PUSH_I8 20
+    SYSCALL wait_ms
+    JMP loop

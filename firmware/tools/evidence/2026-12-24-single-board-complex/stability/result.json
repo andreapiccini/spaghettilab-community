@@ -1,0 +1,55 @@
+{
+  "completed": false,
+  "target_seconds": 3600,
+  "scope": "Physical1hour USB combined VM10/20ms, Wi-Fi+BLE READY, repeated alternating ADC1k/digital15k captures; no debugger, no external waveform, no simultaneous TCP/GATT traffic",
+  "captures": 353,
+  "analog_captures": 176,
+  "digital_captures": 177,
+  "sample_bytes": 5662000,
+  "memory_percent_max": 93.96190643310547,
+  "safety_events": [
+    [
+      8759472,
+      61448,
+      4,
+      252,
+      769,
+      0
+    ]
+  ],
+  "boot": 447,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radios": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "package_sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b",
+  "memory_observations": 1686,
+  "elapsed": 1765.855551582994,
+  "last_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      1,
+      2
+    ],
+    "cpu_load": 75.0,
+    "slowest_turn_us": 9749
+  },
+  "error": "RuntimeError('capture: error 0x0401 at 0: ')",
+  "cleanup_error": "AssertionError([{'row': 0, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 1, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 2, 'mode': 0, 'state': 3, 'net': 0, 'last_error': 260, 'volts': None}, {'row': 3, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 4, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 5, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 6, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 7, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 8, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 9, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 10, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 11, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 12, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 13, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 14, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}, {'row': 15, 'mode': 0, 'state': 0, 'net': 0, 'last_error': 0, 'volts': None}])"
+}
