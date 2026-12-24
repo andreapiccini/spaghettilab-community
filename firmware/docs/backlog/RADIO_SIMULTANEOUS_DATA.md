@@ -1,5 +1,8 @@
 # RAD-CONC-01 — dati Wi-Fi e Bluetooth contemporanei
 
+> Aggiornamento24dicembre: Andrea accetta **un solo collegamento Flow**. Il trafficoFlow simultaneo resta un'eventuale estensione futura e non è l'obiettivo della sessione corrente. Priorità alla cattura digitale con due driver radio accesi; [indagine e piano workspacePSRAM](../architecture/PROPOSED_DIGITAL_CAPTURE_PSRAM_WORKSPACE_2026-12-24.md), da approvare. Nessun firmware modificato.
+
+
 Stato: **esigenza registrata il 24 dicembre 2026, architettura da concordare, non implementato**. Raccordo RAD-02/03/04,COM-05,D76 e profiliFW-PROF. Estensione separata dai 106 ticket/256 criteri originari; non altera retroattivamente il requisito di controllo unico.
 
 ## Già supportato e limite attuale
