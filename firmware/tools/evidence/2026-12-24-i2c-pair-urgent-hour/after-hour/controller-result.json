@@ -1,0 +1,174 @@
+{
+  "completed": true,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 57.0,
+    "slowest_turn_us": 0
+  },
+  "rows": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot": 457,
+  "probe": {
+    "completed": true,
+    "scope": "I2C stage/Power timing metadata after Stop/Delete with radiosOFF, all row modesFREE; no payload, stack, key reads or firmware calls. Not a functional timing window",
+    "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+    "retry_words": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "urgent_expiries": 0,
+    "urgent_owner": 0,
+    "urgent_previous": 4,
+    "urgent_selftest": 1,
+    "pair_started_us": 3964408158,
+    "pair_completed_us": 3964408844,
+    "reading_time_us": 3964408844,
+    "reading_status": 0,
+    "pending_failures": 0,
+    "halt_seconds": 0.021024791058152914,
+    "cores_resumed": true
+  }
+}

@@ -1,3 +1,5 @@
+> **Esito qualificaPower:** [rapporto finale](I2C_PAIR_URGENT_HOUR_2026-12-24.md):SUPERATA per questo carico,3604.6s/719catture;Power[0, 0],guardiaTrue,rollbackFalse. Owner106porta chiusa; questo esito prevale sullo statoIN CORSO storico sotto.
+
 # Diagnosi fisica delle latenze I²C — 24 dicembre 2026
 
 Stato: **correzione con beneficio fisico verificato nelle prove brevi; nuova qualifica di un’ora IN CORSO, nessun PASS anticipato**. La priorità6 ha già fallito e non è adottata. Queste prove usano priorità4, clock240MHz, limiti3000µs/150ms e tutte le protezioni precedenti. Profilo temporaneo, non release.

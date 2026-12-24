@@ -1,0 +1,935 @@
+{
+  "completed": true,
+  "port_closed": true,
+  "first_boot_count": 450,
+  "actions": [
+    {
+      "command": 1,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/matrix-off/screen_persistent.py",
+      "error": "AssertionError()",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 450,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 2,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/matrix-off-retry/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 3,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/after-matrix-off/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 4,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 5,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/stage-off/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 6,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/after-stage-off/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 7,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/stage-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 61.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 8,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-stage-timing-2026-12-24/after-stage-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 9,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/recovery/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 10,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 11,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/off/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 40.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 12,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/after-off/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 36.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 13,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 40.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 14,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-completion-yield-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 40.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 15,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-dispatch-owner-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 16,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-dispatch-owner-2026-12-24/both/screen_persistent.py",
+      "error": "AssertionError()",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 82.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 3,
+          "net": 0,
+          "last_error": 260,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 453,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 17,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-dispatch-owner-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 18,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-dispatch-owner-2026-12-24/recovery/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 62.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 19,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-cpu-time-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 20,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-cpu-time-2026-12-24/both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 54.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 21,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-cpu-time-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 54.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 22,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-offcpu-owner-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 46.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 23,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-offcpu-owner-2026-12-24/both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 24,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-offcpu-owner-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 25,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 26,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-2026-12-24/both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 27,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 28,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-2026-12-24/timer/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 78.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 29,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 30,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 31,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/after-both/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 32,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/timer/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 77.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 33,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/tcp-data/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 73.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 34,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/after-tcp/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 50.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 35,
+      "action": "run",
+      "completed": false,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/ble-data/screen_persistent.py",
+      "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
+      "failed_before_readonly_recovery": true,
+      "readonly_recovery_status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 53.0,
+        "slowest_turn_us": 0
+      },
+      "readonly_recovery_rows": [
+        {
+          "row": 0,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 1,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 2,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 3,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 4,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 5,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 6,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 7,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 8,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 9,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 10,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 11,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 12,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 13,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 14,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        },
+        {
+          "row": 15,
+          "mode": 0,
+          "state": 0,
+          "net": 0,
+          "last_error": 0,
+          "volts": null
+        }
+      ],
+      "readonly_recovery_boot": 457,
+      "readonly_recovery_completed": true
+    },
+    {
+      "command": 36,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/after-ble/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 53.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 37,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/hour/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 57.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 38,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/after-hour/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 39,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/rollback-install/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 40,
+      "action": "run",
+      "completed": true,
+      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-i2c-pair-urgent-lean-2026-12-24/final-guard/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 38.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 41,
+      "action": "stop",
+      "completed": true
+    }
+  ],
+  "error": null
+}

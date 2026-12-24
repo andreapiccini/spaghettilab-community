@@ -530,8 +530,8 @@
         "ACCEPTANCE_SYSTEM.md",
         "../docs/architecture/IMPLEMENTATION_NOTES.md"
       ],
-      "status": "PARZIALE:correzioneI2C,provebreviPowerzero;nuovaora IN CORSO,non qualificata",
-      "current_evidence": "I2C_STAGE_DIAGNOSIS_2026-12-24.md"
+      "status": "PARZIALE:ora USB+radioREADY PASS per questo carico;altri criteri aperti",
+      "current_evidence": "I2C_PAIR_URGENT_HOUR_2026-12-24.md"
     },
     {
       "id": "T25",
@@ -4008,8 +4008,23 @@
     "candidate_image": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
     "short_physical_power_failures": 0,
     "physical_guard_selftest": true,
-    "hour_status": "IN_PROGRESS",
+    "hour_status": "PASS_THIS_LOAD",
     "all_firmware_tests_closed": false,
-    "ble_data_retest": "setup failed; Mac locked, pairing UI inaccessible"
+    "ble_data_retest": "setup failed; Mac locked, pairing UI inaccessible",
+    "hour_report": "I2C_PAIR_URGENT_HOUR_2026-12-24.md",
+    "hour_elapsed": 3604.6370344170136,
+    "hour_captures": 719,
+    "power_retry_words": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_guard_pass": true,
+    "selected_image": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93"
   }
 }

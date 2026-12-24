@@ -1641,3 +1641,8 @@ In caricamento5fd5db58, stessa correzione parziale/priorità4/soglie, aggiunge m
 5fd5db58:117catture/60,135s,nessun trip,9/9cumulativi; fault5041us.SDKOK. Prima4033us con3253us offCPU e max2407us iniziato dawifi23;seconda970us con652us offCPU iniziato dasampler4. IdentitàTCB verificata dopoStop/Delete, non attribuzione completa di tutto l’intervallo al primo task. WiFi giàPS_NONE.
 
 Andrea chiede soluzione autonoma senza soglie allargate. Piano prima codice:I2C_PAIR_URGENT_LEASE_2026-12-24.md. Candidatofeb0a39f in caricamento: solojobpair interno boost24, base4 e tutti gli altri bus/probe invariati. Non si può mantenere24 nei recuperiSDK fino50ms: wrapperprivatoIRAM xTaskGetTickCount chiama originale e solo owner fuoriISR, scaduto lease1000us, ripristina base4 prima di continuare i cicliNACK/busbusy/clearbus che usano quel getter. NessunSDKsource/pin/clock/error/cap3ms/age150ms/retry/twofail cambia. Non è WCET né timerIRQ; resta da provare deboost, errori, Safety/timer/trasporti dopo un beneficio fisico. Nessuna ora ora. AuditIRAM passato e configurazioneSDK identica, flagdefaultOFF. Potenziale rischio Safety/WiFi durante breveCPU della coppia esplicitato, nessuna adozione anticipata.
+
+
+## CODEX-096 — Esito qualificaPower con precedenza circoscritta
+
+[Rapporto](../I2C_PAIR_URGENT_HOUR_2026-12-24.md):SUPERATA per questo carico,3604.6s,719catture,Power[0, 0],guardiaTrue,immagined2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93. Owner106chiuso. Soglie/timestamp/protezioni invariati. GATTdati da riprovare conMacsbloccato; guasti elettrici/WCETSafety/stackglobali non qualificati. Nessun main/tag/release.
