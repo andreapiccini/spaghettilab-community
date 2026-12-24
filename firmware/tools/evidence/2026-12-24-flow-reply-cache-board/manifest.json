@@ -1,0 +1,129 @@
+{
+  "completed": true,
+  "date": "2026-12-24",
+  "scope": "Approved 4992B Flow remembered reply cache PSRAM physical screening, not full v1 qualification",
+  "source_change_commit": "b8056e8",
+  "image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+  "elf_sha256": "aec42045e68dfc4304d21f1304834c794141010b4e7b123bbcfb7f46c5f325be",
+  "final_boot": 437,
+  "crash_counter": 0,
+  "cache_bytes": 4992,
+  "persistent_slots": {
+    "used": 8,
+    "limit": 8
+  },
+  "radio_adc_screen_pass": true,
+  "timer_screen_pass": true,
+  "ota_exit_pass": true,
+  "owner_closed": true,
+  "minimum_free_bytes": {
+    "ordinary_internal_conservative": 9403,
+    "psram_conservative": 115144
+  },
+  "limitations": [
+    "BLE READY, no concurrent GATT traffic in this screen",
+    "Different home network from historical 52eb benchmark",
+    "Regional minimum sum, not simultaneous free memory or largest block",
+    "Threaded deterministic tests fail identically with cache OFF; dedicated concurrent test passed",
+    "ASan/UBSan not qualified",
+    "CAN multi-board, peripherals, full v1 qualification open"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 2221,
+      "sha256": "538984505ae5d7faf9030a73ecbcba3996d0ac6af32485b11ba165c7bb3a36b2"
+    },
+    "build.json": {
+      "bytes": 8687,
+      "sha256": "77b57d02207964a3516a996f8e453ad076aba2eff15d3aab771dbfeaa8b704a4"
+    },
+    "final-guard.json": {
+      "bytes": 2948,
+      "sha256": "69075674d2992a480fee519d776d191c7dab5724258ab471187e90a9924614d3"
+    },
+    "host-off-threads-comparison.log": {
+      "bytes": 11085,
+      "sha256": "52514773c59e837274df37aaf10aa7cd5bc99895fdab8b24708eb2172743b823"
+    },
+    "host-off.log": {
+      "bytes": 796,
+      "sha256": "06f39959574c7db377936f485cfe76800d52e9477718a192a96b3c94f02a06d7"
+    },
+    "host-on-threads.log": {
+      "bytes": 12286,
+      "sha256": "f1679c768f013dd9b67e2a057678f88a21c9f67d65487c1eb230d33eac1b1785"
+    },
+    "host-on.log": {
+      "bytes": 796,
+      "sha256": "1849810929e3329b38de1b622ead1e7eadae7e5b44d34c53f8b589b0cc00ee4c"
+    },
+    "install-1.json": {
+      "bytes": 973,
+      "sha256": "c6cacf67f671fcb3039a6fa3273c0ff1d082ad2cb3f9da9e40066f275a541aad"
+    },
+    "install-2.json": {
+      "bytes": 1677,
+      "sha256": "a01f47ce53690bfca523c65b88840b4181c20ffae5280798ab985e474fb64477"
+    },
+    "install-3.json": {
+      "bytes": 1769,
+      "sha256": "d1b5139ed219c1c025c6827ff975aa4c1c459d9a3ca44f31b27a5ec513b7711d"
+    },
+    "led-cache-audit.json": {
+      "bytes": 3207,
+      "sha256": "e5acd09d3bb210e47b86ff61e397b8eb845649ce0c35441499e933a002a768f2"
+    },
+    "memory-after-load.json": {
+      "bytes": 2787,
+      "sha256": "555fda016dbc621f36ef6ce3665de199524979c53984db2388c052930825e470"
+    },
+    "memory-both-ready.json": {
+      "bytes": 2895,
+      "sha256": "9fc9dbadf0881683f9bec2348a34fc5cdc50036d4d0676ef13a5f960a581a14f"
+    },
+    "memory-candidate-off.json": {
+      "bytes": 2802,
+      "sha256": "d28d26f7db3472d08df21a6fd676f9930760e1c193c50749b6fcadff9509a94a"
+    },
+    "memory-radio-off.json": {
+      "bytes": 2795,
+      "sha256": "308f0eb3036dd688b9d12924155b4edc64e600f3e0f530800df7edbb208d01d4"
+    },
+    "old-network-timeout-1.json": {
+      "bytes": 8451,
+      "sha256": "fa1bf9c7f92cc9286b20b60969fd27340a23fcda0c30c39310d0ec3abbfd96e5"
+    },
+    "old-network-timeout-2.json": {
+      "bytes": 8498,
+      "sha256": "178a6aa06ec56f73d53da1bde78c4902f84fdb56881e8682fec28bb9ba02a6bb"
+    },
+    "owner-close.json": {
+      "bytes": 243,
+      "sha256": "fbfd4cfb965199509f749fb2d73c86297cc3ea67ab8ebad42b7ca8900d7c7bbb"
+    },
+    "preflash-resources.json": {
+      "bytes": 409,
+      "sha256": "91c42f31d7bb733692636d8904dfe1a3b6fcb99346b3f08651617a5665b6df15"
+    },
+    "radio-start-current-network.json": {
+      "bytes": 4881,
+      "sha256": "f7b612566be18df9ad2a8eee5e15ca65347b105301ff179c4ff74e10734c28f8"
+    },
+    "radio-start-diagnostic.json": {
+      "bytes": 3156,
+      "sha256": "6fe2f6431fe4a61e982afcc5610c866099c5b0d393a8aa12c4f5736982100d76"
+    },
+    "tcp-both-adc-large.json": {
+      "bytes": 19100,
+      "sha256": "715adcb9e0278d94c921c904d63d717cab31959bec3b4e8071ab3f966f060b5b"
+    },
+    "timer-provenance.json": {
+      "bytes": 902,
+      "sha256": "291fab2474782e79b1b7576445c71812e22c6431d06dae1aedc760b9ba4bb186"
+    },
+    "timer.json": {
+      "bytes": 2836,
+      "sha256": "cb69f92eaf358fd7f005f193a9da31ccb8eb72900aa3be011d4e925a6afe6544"
+    }
+  }
+}

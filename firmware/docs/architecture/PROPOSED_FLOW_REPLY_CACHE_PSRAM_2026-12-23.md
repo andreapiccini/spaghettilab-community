@@ -35,3 +35,7 @@ Dopo beneficio: testFlow duplicati/8slot/wrap/channel/board/status,16pending,cle
 ## Pausa richiesta prima delle prove fisiche
 
 Andrea interrompe: «pusha intanto che ci fermiamo e riprendiamo devo uscire». Codice sperimentale compilato come682e1013, SDK invariato, delta statico−4992B/IRAM0; nativeFlow39/39PASS inclusi i nuovi casi di capacità8 e init parziale/rollback. **Nessun flash o prova fisica del recupero eseguiti. Non adottato.** L’immagine installata resta52eb e i5KiB minimi misurati si riferiscono a quella. Prima del caricamento riprendere review/audit/budget/stack, poi il confronto fisico già approvato. Nessuna autorizzazione a continuare durante la pausa.
+
+## Esito fisico del 24 dicembre 2026
+
+Ripresa esplicita di Andrea; perimetro invariato. [Rapporto e prove](../../tools/FLOW_REPLY_CACHE_RAM_2026-12-24.md): immagine 682e, collocazione cache PSRAM e 8/8 owner verificati, capacità heap ordinario +4992 B; TCP/BLE READY/ADC grande e timer 60 s positivi, OTA in uscita positiva. Interna minima conservativa 9403 B, PSRAM 115144 B. Sei gruppi deterministici ON/OFF e flow_threads dedicato ON passati, limiti threaded/sanitizer conservati nel rapporto. Flag resta default OFF; mantenuto nel profilo di banco verificato, nessuna promozione generale/v1. Board finale437/crash0/Idle/16isolate/radioOFF; owner95 chiuso13. La sezione di pausa sopra è cronologia, non stato corrente.

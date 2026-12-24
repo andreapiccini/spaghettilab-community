@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "scope": "Normal OTA exit from installed682e back to same approved682e; proves reply cache PSRAM during flash and correlated End duplicates; all8records retained; SDK/LED/Power/limits/security unchanged; no credential logging",
+  "image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+  "image_bytes": 1436688,
+  "last_chunk_sent": 2806,
+  "transfer_seconds": 92.51717333297711,
+  "sdk_confirmation_observed": true,
+  "boot_count_before_upload": 436,
+  "firmware_begin_seconds": 12.324244042043574,
+  "firmware_end_seconds": 5.721442417008802,
+  "firmware_end_request_id": 3312124927,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3312124927
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3312124927
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "installation_only": true,
+  "raw_private_result_sha256": "7170576bb3ea75e487817786b5c4117e47b9dd62f06bca2d68410ded14bc0cbb",
+  "events_count": 4,
+  "events_sha256": "cde2b73c6d80d251827ffce62e4eeebd1156bbd7307f8a7db2f772021235b768",
+  "events_before_postboot_hello_count": 2912,
+  "events_before_postboot_hello_sha256": "109f3a8eab15eba067474a5cc13ffaac146a960726b2405fea8d732a90dfafba"
+}

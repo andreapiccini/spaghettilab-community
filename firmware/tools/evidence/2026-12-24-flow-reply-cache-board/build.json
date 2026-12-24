@@ -1,0 +1,250 @@
+{
+  "completed": true,
+  "scope": "Approved DEC-FLOW-REPLY-CACHE-PSRAM: all8reply records move to one startup-owned PSRAM block, eighth/final owner, same capacities/locks/security/SDK; no new buffers or task",
+  "source_commit": "5c82773ea44525bf1efe30131bd9b692436a02cb",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=OFF",
+        "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=ON",
+        "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=OFF",
+        "-DSBB_EXPERIMENT_R2_OPERAND_CACHE=OFF",
+        "-DSBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_REENTRY=ON",
+        "-DSBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=OFF",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_DIAG_R2_PUBLISH_COST_TRACE=OFF",
+        "-DSBB_DIAG_R2_ROW_LOCK_TRACE=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_DEADLINE_URGENT_INSTRUCTIONS=64",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=OFF",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=OFF",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_DIAG_R2_CAUSAL_TIMING=OFF",
+        "-DSBB_DIAG_R2_CAUSAL_REGISTRY_ABLATION=OFF",
+        "-DSBB_EXPERIMENT_R2_REGISTRY_WORKER=OFF",
+        "-DSBB_FIRMWARE_OPTIMIZATION=performance",
+        "-DSBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_IRAM=ON",
+        "-DSBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_COMPACT_STORAGE=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_16US=OFF",
+        "-DSBB_EXPERIMENT_DEADLINE_LEAD_32US=ON",
+        "-DSBB_EXPERIMENT_RMT_CHANNEL_POOL=ON",
+        "-DSBB_EXPERIMENT_POWER_BOUNDED_RETRY=ON",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_A=OFF",
+        "-DSBB_EXPERIMENT_R2_EVENT_SERVICES_B=OFF",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RX_COMPARE=OFF",
+        "-DSBB_DIAG_RUNTIME_PROFILE=OFF",
+        "-DSBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT=ON",
+        "-DSBB_DIAG_CPU_PROFILE=OFF",
+        "-DSBB_DIAG_CPU_SKIP_TASKS=OFF",
+        "-DSBB_DIAG_RADIO_START_REASON=ON",
+        "-DSBB_EXPERIMENT_RECORDER_INDEX_STORAGE=ON",
+        "-DSBB_EXPERIMENT_COMPACT_BOOKKEEPING=ON",
+        "-DSBB_EXPERIMENT_SAMPLER_FIFO_PSRAM=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_DISCOVERY_TABLES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE=ON",
+        "-DSBB_EXPERIMENT_FLOW_FRAMES_PSRAM=ON",
+        "-DSBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS=ON",
+        "-DSBB_EXPERIMENT_POWER_PAIR_JOB=ON",
+        "-DSBB_EXPERIMENT_LED_OTA_CACHE_SAFE=ON",
+        "-DSBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM=ON"
+      ],
+      "exit": 0,
+      "seconds": 4.851570124970749
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-pass2-compiler-performance-2026-12-20/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 23.93896995903924
+    },
+    {
+      "step": "image",
+      "args": [
+        "/Users/andreapiccini/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-flow-reply-cache-psram-2026-12-23/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06694362498819828
+    }
+  ],
+  "source_files": {
+    "firmware/platform/esp32s3/rmt_tx_cache_safe.lf": "06a6258d41cfb5bb8e4130daabcf825783a1f38aac1d708cc195a362cfa9ea50",
+    "firmware/CMakeLists.txt": "a44607746f891db6906547f24786dc704e9de3dcf93b55c88213165cc31d336f",
+    "firmware/middleware/flow_channel/flow_channel.c": "28dbcb839c167e1f88376d1c36cdcd41636dcf2cc4297f65b2a45bf116ed30d2",
+    "firmware/middleware/flow_channel/flow_private.h": "8f3388ffd5396b58e491381a193cfc13c4409825b8ad249f0b6c3e1cd4478794",
+    "firmware/middleware/flow_channel/tx.c": "4c54a01137736c6137190425c451aa6b73f0a0771a1b539a25077185e59437ca",
+    "firmware/middleware/led_manager/led_manager.c": "9c62a6eb1011a99c6636600939a1126d783fde018ed97e89a38014aaf5005ee5",
+    "firmware/platform/esp32s3/CMakeLists.txt": "923bc85ff4b0233b3a623765780fd9c9319ea945ff53055340c813fb039d4a60",
+    "firmware/platform/esp32s3/hal_led_strip_esp32s3.c": "7dc50fe33f2693b5a375817c42fc1069d70651f232c91f4fd42ebcd22b612776",
+    "firmware/test/led_manager/test_led_manager.c": "4a925e3e5c249afa1db6c952deb973e65c91a504fc9185d470e19adc725f44d2"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f0f0",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f160",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385008",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403802ec",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "4038034c",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "40380490",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403804a8",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "403804fc",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c448",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038d9e4",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038da0c",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038da28",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038db10",
+        "bytes": 1306
+      },
+      {
+        "name": "may_run",
+        "address": "4038e764",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f1ec",
+        "bytes": 123
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f0a8",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e02c",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f0cc",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f268",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f36c",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e590",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f614",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": -4992,
+    "iram_delta_bytes": 0
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1436688,
+    "sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+    "flow_version": "1.0.0"
+  }
+}

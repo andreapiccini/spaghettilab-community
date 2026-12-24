@@ -58,3 +58,7 @@ Quattro scelte iniziali: senza radio, solo Wi-Fi, solo Bluetooth, Wi-Fi+Bluetoot
 ## Dati di banco23dicembre2026 da usare nel budget
 
 52eb con LED corretti: WiFiTCP+BLEready e3cattureADCda15000campioni/60s, minimo ordinario conservativo5159B ePSRAM120116B. RTC7788B separati, non una riservaDMA. Margine interno stretto: non dedurre ammissibilità di ulteriori periferiche dal soloHeapUsed. [Misure e condizioni](../../tools/LED_OTA_RAM_2026-12-23.md). La futura validazione dei profili deve considerare questi picchi; nessun profilo implementato qui. CacheFlow682e promette altri4992B interni al costoPSRAM ma non è stata caricata né provata, pausa utente: non usarne la stima come budget garantito.
+
+## Misura aggiornata 24 dicembre 2026
+
+[Cache Flow e radio/ADC](../../tools/FLOW_REPLY_CACHE_RAM_2026-12-24.md): recupero interno4992B a capacità invariata, 8/8 owner persistenti. TCP autenticato/BLE READY/3×15000ADC60s PASS, minimi conservativi9403B ordinari/115144BPSRAM. Margini dipendenti dal profilo e dalla storia degli heap: non sono un budget universale per programmi/periferiche. Il requisito di profili progetto resta futuro e richiede contratti/approvazione; nessun profilo o riduzione di buffer implementati qui.

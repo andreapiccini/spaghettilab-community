@@ -3503,7 +3503,7 @@
     "failure_reproduction": null,
     "notes": null
   },
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-24",
   "ci_download_followup_2026_12_18": {
     "original_row": "FND-03/2",
     "proven": true,
@@ -3596,6 +3596,26 @@
     "candidate_loaded": false,
     "candidate_adopted": false,
     "paused_by_user": true,
+    "full_v1_qualification": false
+  },
+  "flow_reply_cache_checkpoint_2026_12_24": {
+    "report": "tools/FLOW_REPLY_CACHE_RAM_2026-12-24.md",
+    "image_sha256": "682e1013e80f436dd9b83d462613700fdcfbbef842ad5c5541dae2c4f3395f10",
+    "last_verified_boot": 437,
+    "crash_counter": 0,
+    "internal_recovered_bytes": 4992,
+    "persistent_slots_used": 8,
+    "persistent_slots_limit": 8,
+    "radio_adc_60s_pass": true,
+    "ble_scope": "READY, no simultaneous GATT traffic claimed",
+    "internal_conservative_min_bytes": 9403,
+    "psram_conservative_min_bytes": 115144,
+    "timer_samples": 33380,
+    "timer_mean_extra_us": 43.99700419412822,
+    "timer_max_extra_us": 342,
+    "ota_exit_pass": true,
+    "owner_closed": true,
+    "default_flag": "OFF",
     "full_v1_qualification": false
   }
 }

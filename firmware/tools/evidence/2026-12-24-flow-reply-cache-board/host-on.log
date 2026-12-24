@@ -1,0 +1,17 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/power-10hz-checks/sim
+    Start  43: capture_flow
+1/6 Test  #43: capture_flow .....................   Passed    0.37 sec
+    Start  71: firmware_update
+2/6 Test  #71: firmware_update ..................   Passed    0.28 sec
+    Start  72: flow_channel
+3/6 Test  #72: flow_channel .....................   Passed    0.25 sec
+    Start  89: message_codec
+4/6 Test  #89: message_codec ....................   Passed    0.12 sec
+    Start 108: radio_flow
+5/6 Test #108: radio_flow .......................   Passed    0.24 sec
+    Start 161: flow_cli
+6/6 Test #161: flow_cli .........................   Passed    3.33 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   4.60 sec
