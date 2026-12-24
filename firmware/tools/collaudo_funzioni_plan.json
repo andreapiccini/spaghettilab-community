@@ -509,8 +509,8 @@
         "RADIO_BLE.md",
         "ACCEPTANCE_FW_RADIO.md"
       ],
-      "status": "PARZIALE: GATT+ADCconWiFiacceso provati sulprofilo682e, BLE_READY anche conVM/digitale sul4b09. Nessuna qualifica di duecontrolloriTCP/GATT simultanei, non richiesti. Il vecchio blocco provisioning è storico.",
-      "current_evidence": "BLE_ADC_COEXISTENCE_2026-12-24.md"
+      "status": "PARZIALE:GATTautenticato+WiFiconnesso+3ADC15000/60s PASS sulprofilod241,Powerzero;errori/ripristino/copertura completa aperti",
+      "current_evidence": "BLE_ADC_AFTER_I2C_2026-12-24.md"
     },
     {
       "id": "T24",
@@ -4026,5 +4026,19 @@
     ],
     "final_guard_pass": true,
     "selected_image": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93"
+  },
+  "ble_data_after_i2c_2026_12_24": {
+    "report": "BLE_ADC_AFTER_I2C_2026-12-24.md",
+    "remaining_single_board_report": "SINGLE_BOARD_REMAINING_2026-12-24.md",
+    "physical_pass": true,
+    "image_sha256": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+    "seconds": 60.02744995802641,
+    "adc_captures": 3,
+    "samples_per_capture": 15000,
+    "status_replies": 44,
+    "power_failures": 0,
+    "power_retries": 0,
+    "final_guard": true,
+    "all_tests_closed": false
   }
 }

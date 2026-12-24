@@ -1,0 +1,68 @@
+{
+  "source_commit": "ec3a149d95fa23c56f88b27e2ded45ee689d9861",
+  "image_sha256": "d2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93",
+  "running_elf_sha256": "6b34636dc8144e2d95336e25bc0c1fefcd1764d328ecf3ba8a32cf72914f58ae",
+  "physical_pass": true,
+  "files": [
+    {
+      "path": "after-ble/controller-result.json",
+      "bytes": 3029,
+      "sha256": "a1276550a512394c6eecbefea50649fb2772adfe54f015edd6cb949fe6193afd"
+    },
+    {
+      "path": "after-ble/probe.py",
+      "bytes": 4146,
+      "sha256": "cd72a1b933de784c55ece0ce2d8047f6f686f6cc7941e9433204ef71af91b5fa"
+    },
+    {
+      "path": "after-ble/result.json",
+      "bytes": 679,
+      "sha256": "f65af2e7953228051a6a570f55744237439dfc02bbef8e4e17014586aa4a7cab"
+    },
+    {
+      "path": "after-ble/screen_persistent.py",
+      "bytes": 1168,
+      "sha256": "4f6e9a72fa24e30daf9c923aedab826919e79d8c57ff1e0c1ca30ae300f4ad13"
+    },
+    {
+      "path": "bench_common.py",
+      "bytes": 2044,
+      "sha256": "c47e26ed6c7847fe57b4426c077478d70bf4bf5183a0697c1c51339cb5cc5928"
+    },
+    {
+      "path": "ble-data/client.py",
+      "bytes": 3546,
+      "sha256": "bd41b577ef713d7242f81c68b67b3b4c68b810239b830a2563d8bc4ddf5a447a"
+    },
+    {
+      "path": "ble-data/controller-result.json",
+      "bytes": 3539,
+      "sha256": "586850d5bec5cbc1bfd76c2dfc0d2a572ab6654c9fa9d67c621dafe5f8471027"
+    },
+    {
+      "path": "ble-data/result.json",
+      "bytes": 15882,
+      "sha256": "9377a82a03cbc72d6c1455ae7d7327f63fda0e30ed67ad7abaa3160a7d18e39a"
+    },
+    {
+      "path": "ble-data/screen_persistent.py",
+      "bytes": 2204,
+      "sha256": "443091af890475e82c692a20fd5b0e5eddfec0532bd5a363d06d7c9d71b2f313"
+    },
+    {
+      "path": "final-guard/result.json",
+      "bytes": 2627,
+      "sha256": "f2e60a2fb8bd63e3602eddcd7426005a319574bf7a90adc0561e310a36fdfd40"
+    },
+    {
+      "path": "final-guard/screen_persistent.py",
+      "bytes": 994,
+      "sha256": "19b724f23c88f3df38e895f1dc9d7c98f940f064991df6e7f96a3666e58103e7"
+    },
+    {
+      "path": "session-summary.json",
+      "bytes": 1434,
+      "sha256": "321581f06d00692eb275c69b81157fd50213cf2b7282e0be518e8008573065c8"
+    }
+  ]
+}

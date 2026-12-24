@@ -1,3 +1,5 @@
+> **Bluetooth aggiornato:** [GATT+Wi-Fi+ADC sul firmware d241](../../tools/BLE_ADC_AFTER_I2C_2026-12-24.md) PASS60s,3×15000campioni,Power0failure/0retry,boot457/crash0,16isolate/radioOFF,owner107chiuso. [Collaudi singola scheda ancora aperti](../../tools/SINGLE_BOARD_REMAINING_2026-12-24.md). Questo esito supera il precedente setupBluetoothfallito;non chiude tutte lefunzioni.
+
 > **Esito qualificaPower:** [rapporto finale](../../tools/I2C_PAIR_URGENT_HOUR_2026-12-24.md):SUPERATA per questo carico,3604.6s/719catture;Power[0, 0],guardiaTrue,rollbackFalse. Owner106porta chiusa; questo esito prevale sullo statoIN CORSO storico sotto.
 
 > **Checkpoint I2C aggiornato:** [ripresa24dicembre](../../tools/RESUME_2026-12-24.md) e [misure](../../tools/I2C_STAGE_DIAGNOSIS_2026-12-24.md). Correzione circoscritta d2419a10,provebrevi Powerzero/timer/TCP positive; ora IN CORSO,non PASS; GATTda riprovare conMacsbloccato. Prevale sui checkpoint storici sotto.

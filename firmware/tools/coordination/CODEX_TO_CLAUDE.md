@@ -1646,3 +1646,8 @@ Andrea chiede soluzione autonoma senza soglie allargate. Piano prima codice:I2C_
 ## CODEX-096 — Esito qualificaPower con precedenza circoscritta
 
 [Rapporto](../I2C_PAIR_URGENT_HOUR_2026-12-24.md):SUPERATA per questo carico,3604.6s,719catture,Power[0, 0],guardiaTrue,immagined2419a1002bbbb8fb447f9d68351572c85aa51a752497683fe3b7cc94305ba93. Owner106chiuso. Soglie/timestamp/protezioni invariati. GATTdati da riprovare conMacsbloccato; guasti elettrici/WCETSafety/stackglobali non qualificati. Nessun main/tag/release.
+
+
+## CODEX-097 — GATT dopo sbloccoMac e residuo singola scheda
+
+[Bluetooth+Wi-Fi+ADC](../BLE_ADC_AFTER_I2C_2026-12-24.md):stesso firmwared241,no flash,60,027s/44Status/3×15000campioniADC trasferiti viaGATTautenticato;Power0failure/0retry,boot457/crash0,16isolate/radioOFF,owner107chiuso4. Nessuna nuovaCPU percore o accuratezza analogica dedotta. [Residui con setup ecampagne](../SINGLE_BOARD_REMAINING_2026-12-24.md):USB/negativi/persistenza/recorder/stack e banco elettrico/IO separati daCANmultischeda/matrice;non tutti106ticket/256criteri chiusi. Nessuna modifica firmware o architettura.
