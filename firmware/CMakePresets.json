@@ -170,7 +170,9 @@
         "SDKCONFIG": "${sourceDir}/build/v1-candidate/sdkconfig",
         "SDKCONFIG_DEFAULTS": "${sourceDir}/sdkconfig.v1-candidate.defaults",
         "SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT": "ON",
-        "SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX": "OFF"
+        "SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX": "OFF",
+        "SBB_EXPERIMENT_VM_BUS_RETRY": "ON",
+        "SBB_EXPERIMENT_REGISTRY_QUIET_GUARD": "ON"
       }
     }
   ],

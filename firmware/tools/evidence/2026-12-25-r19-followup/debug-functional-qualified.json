@@ -1,0 +1,76 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "name": "Breakpoint stops on third true visit, after eleven false visits",
+      "passed": true,
+      "stop": {
+        "protothread": 0,
+        "position": 8,
+        "reason": 0,
+        "sequence": 4
+      },
+      "local0": 13
+    },
+    {
+      "name": "Paused snapshots do not change VM data",
+      "passed": true
+    },
+    {
+      "name": "Independent peer advances while the first PT is paused",
+      "passed": true,
+      "before": 1027,
+      "after": 1045
+    },
+    {
+      "name": "Single step executes only LOAD_L and stops at next instruction",
+      "passed": true,
+      "stop": {
+        "protothread": 0,
+        "position": 10,
+        "reason": 1,
+        "sequence": 7
+      },
+      "stack": [
+        13
+      ]
+    },
+    {
+      "name": "Log-only breakpoint permits program progress",
+      "passed": true,
+      "local0": 30
+    },
+    {
+      "name": "Condition with side effect refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a03 at 0: "
+    },
+    {
+      "name": "Hit count above65535 refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a03 at 0: "
+    },
+    {
+      "name": "Float threshold29to31 starts correlated10000sample1MHz capture",
+      "passed": true,
+      "handle": {
+        "watchpoint": 16,
+        "generation": 1
+      },
+      "capture_id": 24,
+      "blocks": 40,
+      "bytes": 20000,
+      "sha256": "28b4f41a7f3ee6d8cc87272db6e09c6d3566551fd4d18702b041a21658272a85",
+      "signal_source": "VM-generated float, static row2 input"
+    }
+  ],
+  "fixture_hashes": {
+    "conditional.sbp": "02cb3cd538a7ba81e4d606936a87ca5777ce0a66b4b64ee37170d315471479b5",
+    "watch-capture.sbp": "29043a2916873b25b22fb1333a680dd0cef111a4bd970f739c6705f65d1a096c"
+  },
+  "boot_before": 510,
+  "boot_after": 510,
+  "crash_before": 0,
+  "crash_after": 0,
+  "cleanup_completed": true
+}

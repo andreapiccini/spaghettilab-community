@@ -1,0 +1,34 @@
+{
+  "selected": false,
+  "reason": "Mean51.386/51.665us remains worse than normal41.397; three-write max1407us/1over1ms. Not selected; R3 restores original fast instruction loop.",
+  "control": {
+    "samples": 28291,
+    "min_extra_us": 7,
+    "mean_extra_us": 51.386271252341736,
+    "max_extra_us": 842,
+    "sum_extra_us": 1453769,
+    "early_count": 0,
+    "over_10us": 25217,
+    "over_100us": 2489,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000834,
+    "max_at_us_mod32": 30756527,
+    "max_at_from_start_us": 641310
+  },
+  "writes": {
+    "samples": 28282,
+    "min_extra_us": 7,
+    "mean_extra_us": 51.66491054380878,
+    "max_extra_us": 1407,
+    "sum_extra_us": 1461187,
+    "early_count": 0,
+    "over_10us": 25216,
+    "over_100us": 2427,
+    "over_1000us": 1,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000319,
+    "max_at_us_mod32": 188300751,
+    "max_at_from_start_us": 50058611
+  }
+}

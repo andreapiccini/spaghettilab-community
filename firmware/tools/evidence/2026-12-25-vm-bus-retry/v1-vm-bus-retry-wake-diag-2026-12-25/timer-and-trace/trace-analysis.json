@@ -1,0 +1,29 @@
+{
+  "scope": "Temporary read-only wake observer. Diagnostic timings are not normal qualification; CPU wall time is not exclusive task cost. No unmeasured cause inferred.",
+  "resume_header": {
+    "count": 26758,
+    "invalid": 0,
+    "canceled": 0
+  },
+  "resume": {
+    "deadline_us": 52557348,
+    "entered_us": 52556385,
+    "armed_us": 52556493,
+    "irq_us": 52557348,
+    "ready_us": 52558512,
+    "resume_us": 52558536,
+    "phase": 4,
+    "irq_phase": 2,
+    "flags": 15,
+    "extra_us": 1188,
+    "irq_late_us": 0,
+    "irq_to_ready_us": 1164,
+    "ready_to_resume_us": 24
+  },
+  "task_at_irq": {
+    "coherent": true,
+    "name": "runtime",
+    "same_as_runtime": true
+  },
+  "lock_sampling_disabled": true
+}

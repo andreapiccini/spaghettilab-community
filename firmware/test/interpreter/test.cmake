@@ -26,3 +26,15 @@ add_dependencies(test_services program_interpreter_binding_traps)
 sbb_test_program(interpreter test/programs/health_traps.sbs)
 add_dependencies(test_services program_interpreter_health_traps)
 sbb_test_program(interpreter test/programs/vm_acceptance.sbs)
+
+# DEC-VM-BUS-RETRY: deterministic contention tests assert state, never MCU timing.
+if(SBB_EXPERIMENT_VM_BUS_RETRY AND NOT SBB_SIM_THREADS)
+  sbb_test_program(interpreter test/programs/bus_retry.sbs)
+  add_executable(test_vm_bus_retry ${CMAKE_CURRENT_LIST_DIR}/test_vm_bus_retry.c)
+  target_link_libraries(test_vm_bus_retry PRIVATE unity test_support interpreter
+                        scheduler internal_bus diagnostics device_registry generated)
+  target_include_directories(test_vm_bus_retry PRIVATE ${CMAKE_BINARY_DIR}/test/programs
+                             ${CMAKE_SOURCE_DIR}/app/interpreter)
+  add_dependencies(test_vm_bus_retry program_interpreter_bus_retry)
+  add_test(NAME vm_bus_retry COMMAND test_vm_bus_retry)
+endif()

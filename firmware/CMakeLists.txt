@@ -514,6 +514,11 @@ if(SBB_DIAG_DEADLINE_TRACE)
   add_compile_definitions(SBB_DIAG_DEADLINE_TRACE=1)
 endif()
 
+option(SBB_EXPERIMENT_REGISTRY_QUIET_GUARD "Skip only authoritatively empty Registry maintenance" OFF)
+if(SBB_EXPERIMENT_REGISTRY_QUIET_GUARD)
+  add_compile_definitions(SBB_EXPERIMENT_REGISTRY_QUIET_GUARD=1)
+endif()
+
 option(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE "Bench-only IRQ-correlated VM syscall context" OFF)
 if(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE)
   if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_DIAG_DEADLINE_TRACE)
@@ -539,6 +544,10 @@ if(SBB_DIAG_R2_PUBLISH_COST_TRACE)
 endif()
 
 option(SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX "Visit used topics and skip unchanged quality subscription scans without new state" OFF)
+option(SBB_EXPERIMENT_VM_BUS_RETRY "VM publication yields its turn instead of blocking on the bus mutex" OFF)
+if(SBB_EXPERIMENT_VM_BUS_RETRY)
+  add_compile_definitions(SBB_EXPERIMENT_VM_BUS_RETRY=1)
+endif()
 
 option(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT "Skip idle Runtime row/VPORT scans using mutex-published work hint" OFF)
 if(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT AND NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)

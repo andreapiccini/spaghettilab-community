@@ -1,0 +1,575 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -539,6 +539,10 @@
+ endif()
+ 
+ option(SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX "Visit used topics and skip unchanged quality subscription scans without new state" OFF)
++option(SBB_EXPERIMENT_VM_BUS_RETRY "VM publication yields its turn instead of blocking on the bus mutex" OFF)
++if(SBB_EXPERIMENT_VM_BUS_RETRY)
++  add_compile_definitions(SBB_EXPERIMENT_VM_BUS_RETRY=1)
++endif()
+ 
+ option(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT "Skip idle Runtime row/VPORT scans using mutex-published work hint" OFF)
+ if(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT AND NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+diff --git a/firmware/CMakePresets.json b/firmware/CMakePresets.json
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -170,7 +170,8 @@
+         "SDKCONFIG": "${sourceDir}/build/v1-candidate/sdkconfig",
+         "SDKCONFIG_DEFAULTS": "${sourceDir}/sdkconfig.v1-candidate.defaults",
+         "SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT": "ON",
+-        "SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX": "OFF"
++        "SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX": "OFF",
++        "SBB_EXPERIMENT_VM_BUS_RETRY": "OFF"
+       }
+     }
+   ],
+diff --git a/firmware/platform/sim/hal_platform_services_threads.c b/firmware/platform/sim/hal_platform_services_threads.c
+--- a/firmware/platform/sim/hal_platform_services_threads.c
++++ b/firmware/platform/sim/hal_platform_services_threads.c
+@@ -343,6 +343,19 @@
+     return pthread_mutex_lock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
+ #endif
+ }
++ErrorCode hal_try_lock(HalLock *lock)
++{
++    if(!lock)return HAL_INVALID_PARAM;
++#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
++    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
++#endif
++    int taken=pthread_mutex_trylock(&lock->mutex);
++#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
++    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==0);
++#endif
++    return taken==0?ERR_OK:taken==EBUSY?HAL_BUSY:HAL_IO;
++}
++
+ ErrorCode hal_unlock(HalLock *lock)
+ {
+     if (!lock) return HAL_INVALID_PARAM;
+diff --git a/firmware/platform/sim/hal_platform_services_sim.c b/firmware/platform/sim/hal_platform_services_sim.c
+--- a/firmware/platform/sim/hal_platform_services_sim.c
++++ b/firmware/platform/sim/hal_platform_services_sim.c
+@@ -56,6 +56,8 @@
+ static unsigned queue_count;
+ static HalLock *locks[SIM_MAX_QUEUES];
+ static unsigned lock_count;
++static uint32_t try_busy_remaining;
++void sim_try_lock_busy(uint32_t attempts) {try_busy_remaining=attempts;}
+ static SimTimer timers[SIM_MAX_TIMERS];
+ static unsigned timer_count;
+ static SimOp ops[SIM_MAX_OPS];
+@@ -111,7 +113,7 @@
+         free(big_blocks[i]);
+     }
+     big_used=big_peak=big_limit=0;
+-    queue_count = lock_count = big_count = timer_count = 0;
++    queue_count = lock_count = big_count = timer_count = 0;try_busy_remaining=0;
+     memset(ops, 0, sizeof ops);
+     memset(rounds, 0, sizeof rounds);
+     memset(paused_contexts,0,sizeof paused_contexts);
+@@ -263,6 +265,14 @@
+     hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),1);
+ #endif
+     return ERR_OK;
++}
++
++ErrorCode hal_try_lock(HalLock *lock)
++{
++    if(!lock)return HAL_INVALID_PARAM;
++    if(lock->taken)return HAL_BUSY;
++    if(try_busy_remaining){--try_busy_remaining;return HAL_BUSY;}
++    return hal_lock(lock);
+ }
+ 
+ ErrorCode hal_unlock(HalLock *lock)
+diff --git a/firmware/platform/esp32s3/hal_platform_services_esp32s3.c b/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
+--- a/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
+@@ -273,6 +273,19 @@
+     return ERR_OK;
+ }
+ 
++ErrorCode hal_try_lock(HalLock *lock)
++{
++    if(!lock || xPortInIsrContext())return HAL_INVALID_PARAM;
++#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
++    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
++#endif
++    BaseType_t taken=xSemaphoreTake((SemaphoreHandle_t)lock,0);
++#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
++    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==pdTRUE);
++#endif
++    return taken==pdTRUE?ERR_OK:HAL_BUSY;
++}
++
+ ErrorCode hal_unlock(HalLock *lock)
+ {
+     if (lock == NULL) {
+diff --git a/firmware/hal/platform_services/include/hal_platform_services.h b/firmware/hal/platform_services/include/hal_platform_services.h
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -47,6 +47,8 @@
+ ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us);
+ ErrorCode hal_lock_create(HalLock **lock);
+ ErrorCode hal_lock(HalLock *lock);
++/** Task-only immediate attempt: ERR_OK owns the lock; HAL_BUSY owns nothing. */
++ErrorCode hal_try_lock(HalLock *lock);
+ ErrorCode hal_unlock(HalLock *lock);
+ /** Large memory (PSRAM on the micro), released by hal_big_free when transient. */
+ ErrorCode hal_big_alloc(uint32_t size, void **ptr);
+diff --git a/firmware/app/interpreter/svc_bus.c b/firmware/app/interpreter/svc_bus.c
+--- a/firmware/app/interpreter/svc_bus.c
++++ b/firmware/app/interpreter/svc_bus.c
+@@ -91,6 +91,27 @@
+     return ERR_OK; /* Reads of other declared topics retain their network id. */
+ }
+ 
++/* A failed attempt has not executed the syscall. Keep arguments and its PC. */
++static ErrorCode publish_result(ProtothreadContext *ctx,TurnResult *result,ErrorCode err,uint8_t args)
++{
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    uint32_t bit=UINT32_C(1)<<pt_of(ctx);
++    if(err==HAL_BUSY) {
++        ctx->pc-=3;vm_bus_retry_mask|=bit;*result=TURN_READY;return ERR_OK;
++    }
++    vm_bus_retry_mask&=~bit;
++#else
++    (void)result;
++#endif
++    if(err==ERR_OK)ctx->sp-=args;
++    return err;
++}
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++#define VM_BUS_PUBLISH internal_bus_try_publish
++#else
++#define VM_BUS_PUBLISH internal_bus_publish
++#endif
++
+ /* Backlog: VM-05. publish(topic, value i or f). */
+ ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
+ {
+@@ -105,11 +126,8 @@
+     uint8_t bytes[4];
+     const uint32_t value = ARG(ctx, 2, 1);
+     memcpy(bytes, &value, sizeof bytes); /* little-endian target */
+-    err = internal_bus_publish(target, OWNER_PROTOTHREAD(pt_of(ctx)), bytes, 4);
+-    if (err == ERR_OK) {
+-        ctx->sp -= 2;
+-    }
+-    return err;
++    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)), bytes, 4);
++    return publish_result(ctx,result,err,2);
+ }
+ 
+ ErrorCode interpreter_owned_topic(ProtothreadContext *ctx,uint32_t topic,uint16_t *target)
+@@ -132,12 +150,9 @@
+     if (ref >= package.n_buffers || len == 0 || len > 8 || len > buffers[ref].size) {
+         return VM_INVALID_ARGUMENT;
+     }
+-    err = internal_bus_publish(target, OWNER_PROTOTHREAD(pt_of(ctx)),
++    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)),
+                                buffers[ref].data, (uint8_t)len);
+-    if (err == ERR_OK) {
+-        ctx->sp -= 3;
+-    }
+-    return err;
++    return publish_result(ctx,result,err,3);
+ }
+ 
+ /* Backlog: VM-05. read(topic) -> value, i quality. */
+diff --git a/firmware/app/interpreter/interpreter_private.h b/firmware/app/interpreter/interpreter_private.h
+--- a/firmware/app/interpreter/interpreter_private.h
++++ b/firmware/app/interpreter/interpreter_private.h
+@@ -38,6 +38,10 @@
+ extern Package package;
+ extern ProtothreadContext contexts[MAX_PROTOTHREADS];
+ extern uint8_t context_count;
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++/* Runtime-owned instruction already begun, no bus effects committed yet. */
++extern uint32_t vm_bus_retry_mask;
++#endif
+ extern uint32_t globals[VM_GLOBALS];
+ extern uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
+ extern VmBuffer buffers[VM_MAX_BUFFERS];
+@@ -105,6 +109,7 @@
+ 
+ /** "turn continues" marker for run_control / run_service. */
+ #define TURN_CONTINUE ((TurnResult)0xFF)
++
+ 
+ /* ---- Services (VM-05) ---------------------------------------------- */
+ 
+diff --git a/firmware/app/interpreter/debug.c b/firmware/app/interpreter/debug.c
+--- a/firmware/app/interpreter/debug.c
++++ b/firmware/app/interpreter/debug.c
+@@ -58,6 +58,10 @@
+     if(skip_once[pt]) {
+         skip_once[pt]=0;activity();if(skip_pc[pt]==ctx->pc)return 0;
+     }
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    /* Explicit pause/step above still apply. Do not recount a begun syscall. */
++    if(vm_bus_retry_mask&(UINT32_C(1)<<pt))return 0;
++#endif
+     for(unsigned i=0;i<16;i++)if((enabled&(1u<<i))&&points[i].protothread==pt&&points[i].pc==ctx->pc) {
+         Breakpoint *point=&points[i];int32_t truth;++*work;
+         if(vm_eval_verified_condition(pt,point->condition,point->condition_len,&truth,work)!=ERR_OK) {
+@@ -113,6 +117,9 @@
+ uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult next)
+ {
+     if(!(ctx->debug_flags&2u))return 0;
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    if(vm_bus_retry_mask&(UINT32_C(1)<<pt))return 0; /* Step waits for commit. */
++#endif
+     ctx->debug_flags=1;stopped_bp[pt]=skip_once[pt]=0;
+     ctx->state=next==TURN_ERROR?PT_ERROR:next==TURN_FINISHED?PT_DONE:next==TURN_WAITING?PT_WAITING:PT_READY;
+     activity();if(hook)hook(pt,ctx->pc,DEBUG_HOOK_STEP);
+diff --git a/firmware/app/interpreter/interpreter.c b/firmware/app/interpreter/interpreter.c
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -32,6 +32,11 @@
+ Package package;
+ ProtothreadContext contexts[MAX_PROTOTHREADS];
+ uint8_t context_count;
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++uint32_t vm_bus_retry_mask;
++_Static_assert(MAX_PROTOTHREADS<=32,"Bus retry bitmap must cover every context");
++void interpreter_cancel_bus_retries(void) {vm_bus_retry_mask=0;}
++#endif
+ uint32_t globals[VM_GLOBALS];
+ uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
+ VmBuffer buffers[VM_MAX_BUFFERS];
+@@ -52,6 +57,9 @@
+ /* Backlog: FND-01, VM-01. */
+ ErrorCode interpreter_init(void)
+ {
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    interpreter_cancel_bus_retries();
++#endif
+     (void)io_access_load(NULL,0);
+     memset(pending_operations, 0, sizeof pending_operations);
+     next_operation = 1;
+@@ -150,6 +158,9 @@
+ /* Backlog: VM-01. */
+ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
+ {
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    interpreter_cancel_bus_retries();
++#endif
+     interpreter_debug_new_program();context_count = 0;
+     ErrorCode err = read_sections(package_bytes, size);
+     if (err != ERR_OK) {
+@@ -212,6 +223,9 @@
+     }
+     ProtothreadContext *ctx = &contexts[pt];
+     const uint16_t chapter = ctx->chapter;
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
++#endif
+     const uint16_t device = ctx->device;
+     memset(ctx, 0, sizeof *ctx);
+     ctx->chapter = chapter;
+@@ -272,6 +286,9 @@
+  * 0, code u16, position u32) and writes an error record in the log (D67). */
+ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint32_t at)
+ {
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
++#endif
+     meter_cancel_pt(pt);generator_cancel_pt(pt);
+     ctx->error_code = err;
+     ctx->error_pc = at;
+@@ -514,6 +531,9 @@
+ /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
+ ErrorCode interpreter_unload(void)
+ {
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++    interpreter_cancel_bus_retries();
++#endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_cancel();
+ #endif
+diff --git a/firmware/app/scheduler/scheduler.c b/firmware/app/scheduler/scheduler.c
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -265,6 +265,9 @@
+ #endif
+     } else if (command == CMD_STOP) {
+         if (stopped) return PRG_STATE_NOT_ALLOWED;
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++        interpreter_cancel_bus_retries();
++#endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+         hal_deadline_trace_cancel();
+ #endif
+diff --git a/firmware/app/interpreter/include/interpreter.h b/firmware/app/interpreter/include/interpreter.h
+--- a/firmware/app/interpreter/include/interpreter.h
++++ b/firmware/app/interpreter/include/interpreter.h
+@@ -79,6 +79,10 @@
+ /** Context back to the start of its chapter, empty stacks, READY.
+  *  Backlog: VM-01. */
+ ErrorCode interpreter_reset_context(uint8_t pt);
++#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++/** Runtime Stop boundary: no queued publication exists; retire pending attempts. */
++void interpreter_cancel_bus_retries(void);
++#endif
+ 
+ /** Pointer to the context of protothread pt. Backlog: VM-01. */
+ ErrorCode interpreter_context(uint8_t pt, ProtothreadContext **context);
+diff --git a/firmware/middleware/internal_bus/internal_bus.c b/firmware/middleware/internal_bus/internal_bus.c
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -316,7 +316,7 @@
+ /* Backlog: BUS-01 (check, store, changed), BUS-02 (queues, actions, wake),
+  * BUS-04 (time given by the caller: the interrupt time for the ring). */
+ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+-                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality)
++                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate)
+ {
+     SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
+     SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
+@@ -330,7 +330,9 @@
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+     hal_publish_trace_bus_begin();
+ #endif
+-    (void)hal_lock(lock);
++    /* The try wrapper already owns the mutex; blocking callers acquire here. */
++    ErrorCode acquired=immediate?ERR_OK:hal_lock(lock);
++    if(acquired!=ERR_OK)return acquired; /* No bus state changed before ownership. */
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+     hal_publish_trace_phase(2);
+ #endif
+@@ -437,7 +439,17 @@
+                                uint8_t len)
+ {
+     if(!cold)return HAL_BUSY;
+-    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD);
++    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0);
++}
++
++/* DEC-VM-BUS-RETRY: the same commit, callbacks and validation; no effect on BUSY. */
++ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len)
++{
++    if(!cold)return HAL_BUSY;
++    uint64_t timestamp_us=hal_time_us();
++    ErrorCode acquired=hal_try_lock(lock);
++    if(acquired!=ERR_OK)return acquired;
++    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1);
+ }
+ 
+ /* Backlog: BUS-04. Empty the interrupt ring (HAL-12), oldest first, and
+@@ -450,7 +462,7 @@
+     while (hal_irq_take(&e) == ERR_OK) {
+         uint8_t value[4];
+         memcpy(value, &e.value, sizeof value);
+-        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD);
++        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0);
+     }
+     return ERR_OK;
+ }
+@@ -990,7 +1002,7 @@
+ {
+     if(!cold)return HAL_BUSY;
+     if(!binding||binding->source_board>=32||binding->can_channel>999||binding->can_channel==990)return SYS_INVALID_VALUE;
+-    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality);
++    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0);
+ }
+ 
+ ErrorCode internal_bus_received_unreachable(uint16_t network,const ReceivedTopic *binding)
+diff --git a/firmware/middleware/internal_bus/include/internal_bus.h b/firmware/middleware/internal_bus/include/internal_bus.h
+--- a/firmware/middleware/internal_bus/include/internal_bus.h
++++ b/firmware/middleware/internal_bus/include/internal_bus.h
+@@ -102,6 +102,9 @@
+  */
+ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *value,
+                                uint8_t len);
++/** Same publication; HAL_BUSY means no ownership and no bus effects. Task-only.
++ *  Caller retains arguments and retries; all validations run again at commit. */
++ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
+ 
+ /** Last value, its time and quality. *len = 0 if never published.
+  *  Errors: BUS_UNKNOWN_TOPIC. Backlog: BUS-01. */
+diff --git a/firmware/platform/sim/sim_control.h b/firmware/platform/sim/sim_control.h
+--- a/firmware/platform/sim/sim_control.h
++++ b/firmware/platform/sim/sim_control.h
+@@ -36,6 +36,11 @@
+ ErrorCode sim_set_unique_id(uint64_t id);
+ /** Move time forward, deliver timer ticks and finish due operations. */
+ void sim_advance_us(uint64_t us);
++#ifndef SBB_SIM_THREADS
++/** Test-only deterministic contention: next valid, otherwise-free try attempts
++ * return HAL_BUSY without taking a lock. Reset clears the schedule. */
++void sim_try_lock_busy(uint32_t attempts);
++#endif
+ /** Run exactly one round of a context created with hal_context_create. */
+ void sim_step(ContextId id);
+ 
+diff --git a/firmware/test/interpreter/test.cmake b/firmware/test/interpreter/test.cmake
+--- a/firmware/test/interpreter/test.cmake
++++ b/firmware/test/interpreter/test.cmake
+@@ -26,3 +26,15 @@
+ sbb_test_program(interpreter test/programs/health_traps.sbs)
+ add_dependencies(test_services program_interpreter_health_traps)
+ sbb_test_program(interpreter test/programs/vm_acceptance.sbs)
++
++# DEC-VM-BUS-RETRY: deterministic contention tests assert state, never MCU timing.
++if(SBB_EXPERIMENT_VM_BUS_RETRY AND NOT SBB_SIM_THREADS)
++  sbb_test_program(interpreter test/programs/bus_retry.sbs)
++  add_executable(test_vm_bus_retry ${CMAKE_CURRENT_LIST_DIR}/test_vm_bus_retry.c)
++  target_link_libraries(test_vm_bus_retry PRIVATE unity test_support interpreter
++                        scheduler internal_bus diagnostics device_registry generated)
++  target_include_directories(test_vm_bus_retry PRIVATE ${CMAKE_BINARY_DIR}/test/programs
++                             ${CMAKE_SOURCE_DIR}/app/interpreter)
++  add_dependencies(test_vm_bus_retry program_interpreter_bus_retry)
++  add_test(NAME vm_bus_retry COMMAND test_vm_bus_retry)
++endif()
+diff --git a/firmware/test/interpreter/test_vm_bus_retry.c b/firmware/test/interpreter/test_vm_bus_retry.c
+new file mode 100644
+--- /dev/null
++++ b/firmware/test/interpreter/test_vm_bus_retry.c
+@@ -0,0 +1,105 @@
++/* State/lifecycle regression only. Physical timing is measured on the board. */
++#include <string.h>
++#include "unity.h"
++#include "test_support.h"
++#include "sim_control.h"
++#include "diagnostics.h"
++#include "internal_bus.h"
++#include "interpreter.h"
++#include "interpreter_private.h"
++#include "device_registry.h"
++#include "scheduler.h"
++#include "error_codes.h"
++#include "bus_retry_sbp.h"
++#define INTEGER_NET 0x5d00u
++#define BYTES_NET 0x5d01u
++static uint8_t subscriber;static unsigned step_notices;
++static void stopped(uint8_t pt,uint32_t pc,uint8_t reason)
++{(void)pt;(void)pc;if(reason==DEBUG_HOOK_STEP)++step_notices;}
++void setUp(void)
++{
++ test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,diagnostics_init(0));
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());TEST_ASSERT_EQUAL(ERR_OK,device_registry_init());
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_init());TEST_ASSERT_EQUAL(ERR_OK,scheduler_init(NULL));
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(bus_retry_sbp,sizeof bus_retry_sbp));
++ uint8_t local;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(INTEGER_NET,TOPIC_KIND_EVENT,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(0),0,0,&local));
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(BYTES_NET,TOPIC_KIND_EVENT,TOPIC_FORMAT_BYTES,0,OWNER_PROTOTHREAD(2),0,0,&local));
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_PROTOTHREAD,NULL,&subscriber));
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(INTEGER_NET,subscriber,NULL));
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(BYTES_NET,subscriber,NULL));
++ step_notices=0;TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_debug_hook(stopped));
++}
++void tearDown(void) {}
++static ProtothreadContext *run(uint8_t pt,TurnResult expected)
++{
++ TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(expected,result);
++ ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(pt,&ctx));return ctx;
++}
++static void empty(void) {Event event;TEST_ASSERT_EQUAL(BUS_EMPTY,internal_bus_next_event(subscriber,&event));}
++static void integer_once(void)
++{
++ Event event;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(subscriber,&event));
++ uint32_t value=0;memcpy(&value,event.data,4);TEST_ASSERT_EQUAL(42,value);empty();
++}
++static void test_hal_try_preserves_ownership(void)
++{
++ HalLock *lock;TEST_ASSERT_EQUAL(ERR_OK,hal_lock_create(&lock));TEST_ASSERT_EQUAL(ERR_OK,hal_lock(lock));
++ TEST_ASSERT_EQUAL(HAL_BUSY,hal_try_lock(lock));TEST_ASSERT_EQUAL(ERR_OK,hal_unlock(lock));
++ TEST_ASSERT_EQUAL(ERR_OK,hal_try_lock(lock));TEST_ASSERT_EQUAL(HAL_BUSY,hal_try_lock(lock));
++ TEST_ASSERT_EQUAL(ERR_OK,hal_unlock(lock));TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_try_lock(NULL));
++}
++static void test_busy_retains_instruction_and_peer_advances_then_exactly_one_commit(void)
++{
++ sim_try_lock_busy(3);ProtothreadContext *ctx=run(0,TURN_READY);
++ TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);TEST_ASSERT_EQUAL(INTEGER_NET,ctx->stack[0]);TEST_ASSERT_EQUAL(42,ctx->stack[1]);
++ TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);empty();
++ TEST_ASSERT_EQUAL(1,run(1,TURN_READY)->locals[0]);
++ for(unsigned i=0;i<2;++i){ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);empty();}
++ ctx=run(0,TURN_FINISHED);TEST_ASSERT_EQUAL(0,ctx->sp);TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);integer_once();
++}
++static void test_bytes_commit_once_after_retries(void)
++{
++ sim_try_lock_busy(2);ProtothreadContext *ctx=run(2,TURN_READY);uint32_t pc=ctx->pc;
++ TEST_ASSERT_EQUAL(3,ctx->sp);TEST_ASSERT_EQUAL(BYTES_NET,ctx->stack[0]);TEST_ASSERT_EQUAL(3,ctx->stack[2]);empty();
++ ctx=run(2,TURN_READY);TEST_ASSERT_EQUAL(pc,ctx->pc);TEST_ASSERT_EQUAL(3,ctx->sp);empty();
++ run(2,TURN_FINISHED);Event event;const uint8_t expected[3]={18,52,86};
++ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(subscriber,&event));TEST_ASSERT_EQUAL(3,event.len);TEST_ASSERT_EQUAL_MEMORY(expected,event.data,3);empty();
++}
++static void test_breakpoint_hits_not_recounted_for_pending_instruction(void)
++{
++ Breakpoint point={.id=0,.protothread=0,.pc=7,.count_target=2};TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_breakpoint(&point));
++ sim_try_lock_busy(10);
++ for(unsigned i=0;i<10;++i){ProtothreadContext *ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(0,ctx->debug_flags&1u);empty();}
++ run(0,TURN_FINISHED);integer_once();
++}
++static void test_step_waits_for_commit_while_peer_runs(void)
++{
++ sim_try_lock_busy(2);run(0,TURN_READY);
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_PAUSE));
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_STEP));
++ ProtothreadContext *ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(2,ctx->debug_flags);TEST_ASSERT_EQUAL(0,step_notices);empty();
++ TEST_ASSERT_EQUAL(1,run(1,TURN_READY)->locals[0]);
++ ctx=run(0,TURN_WAITING);TEST_ASSERT_EQUAL(10,ctx->pc);TEST_ASSERT_EQUAL(1,ctx->debug_flags);TEST_ASSERT_EQUAL(1,step_notices);integer_once();
++}
++static void test_stop_discards_retry_without_late_publication(void)
++{
++ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);
++ TEST_ASSERT_EQUAL(ERR_OK,scheduler_stop_all());TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);
++ TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());empty();
++}
++static void test_reset_and_reload_clear_pending_attempts(void)
++{
++ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(ERR_OK,interpreter_reset_context(0));TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);
++ run(0,TURN_FINISHED);integer_once();
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(bus_retry_sbp,sizeof bus_retry_sbp));
++ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);
++ TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);empty();
++}
++int main(void)
++{
++ UNITY_BEGIN();RUN_TEST(test_hal_try_preserves_ownership);
++ RUN_TEST(test_busy_retains_instruction_and_peer_advances_then_exactly_one_commit);
++ RUN_TEST(test_bytes_commit_once_after_retries);RUN_TEST(test_breakpoint_hits_not_recounted_for_pending_instruction);
++ RUN_TEST(test_step_waits_for_commit_while_peer_runs);RUN_TEST(test_stop_discards_retry_without_late_publication);
++ RUN_TEST(test_reset_and_reload_clear_pending_attempts);return UNITY_END();
++}
+diff --git a/firmware/test/programs/bus_retry.sbs b/firmware/test/programs/bus_retry.sbs
+new file mode 100644
+--- /dev/null
++++ b/firmware/test/programs/bus_retry.sbs
+@@ -0,0 +1,34 @@
++.topic integer 0x5D00 event int none publisher 0
++.topic bytes_signal 0x5D01 event bytes none payload 0
++.buffer data 8
++.chapter publisher protothread autostart
++    PUSH_I32 integer
++    PUSH_I8 42
++    SYSCALL publish
++    HALT
++.chapter peer protothread autostart
++again:
++    LOAD_L 0
++    PUSH_I8 1
++    ADD_I
++    STORE_L 0
++    YIELD
++    JMP again
++.chapter payload protothread autostart
++    PUSH_B data
++    PUSH_I8 0
++    PUSH_I8 18
++    BUF_SET
++    PUSH_B data
++    PUSH_I8 1
++    PUSH_I8 52
++    BUF_SET
++    PUSH_B data
++    PUSH_I8 2
++    PUSH_I8 86
++    BUF_SET
++    PUSH_I32 bytes_signal
++    PUSH_B data
++    PUSH_I8 3
++    SYSCALL publish_bytes
++    HALT

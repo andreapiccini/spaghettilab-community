@@ -56,6 +56,8 @@ static HalQueue *queues[SIM_MAX_QUEUES];
 static unsigned queue_count;
 static HalLock *locks[SIM_MAX_QUEUES];
 static unsigned lock_count;
+static uint32_t try_busy_remaining;
+void sim_try_lock_busy(uint32_t attempts) {try_busy_remaining=attempts;}
 static SimTimer timers[SIM_MAX_TIMERS];
 static unsigned timer_count;
 static SimOp ops[SIM_MAX_OPS];
@@ -111,7 +113,7 @@ void sim_services_reset(int power_on)
         free(big_blocks[i]);
     }
     big_used=big_peak=big_limit=0;
-    queue_count = lock_count = big_count = timer_count = 0;
+    queue_count = lock_count = big_count = timer_count = 0;try_busy_remaining=0;
     memset(ops, 0, sizeof ops);
     memset(rounds, 0, sizeof rounds);
     memset(paused_contexts,0,sizeof paused_contexts);
@@ -263,6 +265,14 @@ ErrorCode hal_lock(HalLock *lock)
     hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),1);
 #endif
     return ERR_OK;
+}
+
+ErrorCode hal_try_lock(HalLock *lock)
+{
+    if(!lock)return HAL_INVALID_PARAM;
+    if(lock->taken)return HAL_BUSY;
+    if(try_busy_remaining){--try_busy_remaining;return HAL_BUSY;}
+    return hal_lock(lock);
 }
 
 ErrorCode hal_unlock(HalLock *lock)

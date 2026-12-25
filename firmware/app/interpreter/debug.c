@@ -58,6 +58,10 @@ uint8_t interpreter_debug_match(uint8_t pt,ProtothreadContext *ctx,uint32_t *wor
     if(skip_once[pt]) {
         skip_once[pt]=0;activity();if(skip_pc[pt]==ctx->pc)return 0;
     }
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    /* Explicit pause/step above still apply. Do not recount a begun syscall. */
+    if(vm_bus_retry_mask&(UINT32_C(1)<<pt))return 0;
+#endif
     for(unsigned i=0;i<16;i++)if((enabled&(1u<<i))&&points[i].protothread==pt&&points[i].pc==ctx->pc) {
         Breakpoint *point=&points[i];int32_t truth;++*work;
         if(vm_eval_verified_condition(pt,point->condition,point->condition_len,&truth,work)!=ERR_OK) {
@@ -113,6 +117,9 @@ ErrorCode interpreter_debug_control(uint8_t pt,DebugCommand command)
 uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult next)
 {
     if(!(ctx->debug_flags&2u))return 0;
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    if(vm_bus_retry_mask&(UINT32_C(1)<<pt))return 0; /* Step waits for commit. */
+#endif
     ctx->debug_flags=1;stopped_bp[pt]=skip_once[pt]=0;
     ctx->state=next==TURN_ERROR?PT_ERROR:next==TURN_FINISHED?PT_DONE:next==TURN_WAITING?PT_WAITING:PT_READY;
     activity();if(hook)hook(pt,ctx->pc,DEBUG_HOOK_STEP);

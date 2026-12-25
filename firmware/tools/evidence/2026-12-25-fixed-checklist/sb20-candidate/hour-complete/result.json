@@ -1,0 +1,109 @@
+{
+  "no_JTAG_after_confirmed_clean_boot": true,
+  "clean_boot_proof": "candidate-install-2/result.json",
+  "completed": true,
+  "target_seconds": 3600,
+  "open_limits": [
+    "Finite timer screening, not universal jitter guarantee; no external waveform"
+  ],
+  "scope": "Physical1hour USB combined VM10/20ms, Wi-Fi+BLE READY, repeated alternating ADC15k/digital150k captures; no debugger, no external waveform, no simultaneous TCP/GATT traffic",
+  "captures": 571,
+  "analog_captures": 285,
+  "digital_captures": 286,
+  "sample_bytes": 94350000,
+  "memory_percent_max": 94.11659240722656,
+  "safety_events": [],
+  "boot": 532,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "radios": {
+    "board": "<board-under-test>",
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "package_sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b",
+  "mcu_window_start_us": 3328233071,
+  "power_publish_first_us": 3328295464,
+  "power_publish_last_us": 6935195134,
+  "memory_observations": 3436,
+  "elapsed": 3607.1999283750774,
+  "last_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      1,
+      2
+    ],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 1595
+  },
+  "mcu_window_end_us": 6935451405,
+  "counter_snapshots": [
+    {
+      "protothread": 1,
+      "counter": 343326
+    },
+    {
+      "protothread": 2,
+      "counter": 175929
+    }
+  ],
+  "functional_window_completed": true,
+  "post_window_metadata_scope": "After3600s and Stop/Delete, rowsFREE, SAME radio workersREADY; only health/DMA counters, no new heap/stack scan; debugger effects excluded from functional window",
+  "after_hour_metadata": {
+    "completed": true,
+    "scope": "Only five health/DMA counters after completed hour and Stop/Delete with same radio workersREADY; no heap/stack/user/key reads or firmware calls, outside qualification window",
+    "running_elf_sha256": "c3d4b9b291d470f5008a0e12259e9e1373bae39de6ac91d3c0f7d55e5325729a",
+    "power_retry_words": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "power_pending_failures": 0,
+    "safety_history_count": 0,
+    "safety_state": 0,
+    "last_digital_dma_failure": 0,
+    "halt_seconds": 0.023428083048202097,
+    "cores_resumed": true
+  },
+  "power_last_failure_us": 0,
+  "power_last_failure_in_window": false,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 48.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 532,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

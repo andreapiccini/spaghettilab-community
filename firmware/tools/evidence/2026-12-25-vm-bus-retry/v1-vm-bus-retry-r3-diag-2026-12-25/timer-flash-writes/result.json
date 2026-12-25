@@ -1,0 +1,168 @@
+{
+  "completed": true,
+  "scope": "Three nonsecret configuration writes during physical60s sustained1ms absolute-target-per-call waits, local VM aggregates, continuous original math compute; no recorder, no GPIO accuracy or CPU-free claim",
+  "package_sha256": "b2e427c85a385118dc714e66a46271b528b9b22e1862547e3a164743e126a477",
+  "criterion_passed": true,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 37.0,
+    "slowest_turn_us": 0
+  },
+  "configuration_writes": [
+    {
+      "target_host_seconds": 1,
+      "host_elapsed_seconds": 1.0647617910290137,
+      "host_write_request_seconds": 0.01939925004262477,
+      "mcu_before_us": 25976131,
+      "mcu_after_us": 26003891,
+      "scope": "request interval includes host/transport/scheduling, not pure flash duration"
+    },
+    {
+      "target_host_seconds": 3,
+      "host_elapsed_seconds": 3.072684583021328,
+      "host_write_request_seconds": 0.020647458033636212,
+      "mcu_before_us": 27979094,
+      "mcu_after_us": 28008031,
+      "scope": "request interval includes host/transport/scheduling, not pure flash duration"
+    },
+    {
+      "target_host_seconds": 7,
+      "host_elapsed_seconds": 7.039350374951027,
+      "host_write_request_seconds": 0.01706858305260539,
+      "mcu_before_us": 31955000,
+      "mcu_after_us": 31978618,
+      "scope": "request interval includes host/transport/scheduling, not pure flash duration"
+    }
+  ],
+  "boot_before": 526,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "crash_counter_before": 0,
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 93.0,
+    "slowest_turn_us": 1269
+  },
+  "host_guard_elapsed_s": 62.024021583027206,
+  "timed_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 192,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      23308,
+      19920489,
+      79920643,
+      362,
+      23,
+      625,
+      5707739,
+      0,
+      0,
+      61106805,
+      79921005,
+      60000516,
+      21174,
+      23308,
+      0,
+      4294966322
+    ]
+  },
+  "timing": {
+    "samples": 23308,
+    "min_extra_us": 23,
+    "mean_extra_us": 244.88325896687832,
+    "max_extra_us": 625,
+    "sum_extra_us": 5707739,
+    "early_count": 0,
+    "over_10us": 23308,
+    "over_100us": 21174,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000516,
+    "max_at_us_mod32": 61106805,
+    "max_at_from_start_us": 41186316
+  },
+  "compute_pause": {
+    "protothread": 1,
+    "position": 226,
+    "reason": 2,
+    "sequence": 1
+  },
+  "compute_progress": {
+    "snapshot": 2,
+    "protothread": 1,
+    "position": 226,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [
+      1607299,
+      1
+    ],
+    "locals": [
+      354534365,
+      1607299,
+      701,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "crash_counter_after": 0,
+  "original_name_restored": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 93.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 526,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "largest_extra_inside_setting_request": false,
+  "comparison_limit": "Only request interval correlation; no claim of pure flash time or garbage-collection causality"
+}

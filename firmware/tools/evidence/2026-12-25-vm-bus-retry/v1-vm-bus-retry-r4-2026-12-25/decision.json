@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "adopted": false,
+  "scope": "Approved DEC-VM-BUS-RETRY physical screening, thresholds unchanged",
+  "reason": "No demonstrated overall improvement against qualified R19: normal mean44.258us vs41.397us, compute1977786 vs2001437; two normal R4 windows without >1ms do not establish elimination of rare outliers. R3 lightweight diagnostic still caught punctual IRQ then1164us to ready in registry phase. Preserve experiment, restore qualified reference.",
+  "physical_bus_checks_passed": 15,
+  "logical_groups_passed": 6,
+  "new_retry_cases_passed": 7,
+  "normal_windows": [
+    {
+      "samples": 28822,
+      "min_extra_us": 7,
+      "mean_extra_us": 44.2577891888141,
+      "max_extra_us": 907,
+      "sum_extra_us": 1275598,
+      "early_count": 0,
+      "over_10us": 24892,
+      "over_100us": 1689,
+      "over_1000us": 0,
+      "already_due_before_wait": 0,
+      "mcu_window_us": 60001869,
+      "max_at_us_mod32": 40718100,
+      "max_at_from_start_us": 26425602
+    },
+    {
+      "samples": 28861,
+      "min_extra_us": 7,
+      "mean_extra_us": 43.8635528914452,
+      "max_extra_us": 887,
+      "sum_extra_us": 1265946,
+      "early_count": 0,
+      "over_10us": 24834,
+      "over_100us": 1644,
+      "over_1000us": 0,
+      "already_due_before_wait": 0,
+      "mcu_window_us": 60001070,
+      "max_at_us_mod32": 132696719,
+      "max_at_from_start_us": 19693867
+    }
+  ],
+  "next": "Selectively attribute registry-phase latency to mutex wait, actual work or descheduling before any new architectural change."
+}

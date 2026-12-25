@@ -79,6 +79,10 @@ ErrorCode interpreter_set_big_zone(uint8_t *memory, uint32_t size);
 /** Context back to the start of its chapter, empty stacks, READY.
  *  Backlog: VM-01. */
 ErrorCode interpreter_reset_context(uint8_t pt);
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+/** Runtime Stop boundary: no queued publication exists; retire pending attempts. */
+void interpreter_cancel_bus_retries(void);
+#endif
 
 /** Pointer to the context of protothread pt. Backlog: VM-01. */
 ErrorCode interpreter_context(uint8_t pt, ProtothreadContext **context);

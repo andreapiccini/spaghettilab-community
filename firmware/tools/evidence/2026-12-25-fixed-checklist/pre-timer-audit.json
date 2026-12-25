@@ -1,0 +1,136 @@
+{
+  "completed": true,
+  "scope": "SB19 read-only pre-timer closure audit, same R19 image last ordinary OTA, no deploy/start/reset or intrusive probe",
+  "samples": [
+    {
+      "host_seconds": 1.334003172814846e-06,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 32.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 1.0303575420984998,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 2.06089183408767,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 3.079729584045708,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 4.1179006670136005,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 5.151382417068817,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 6.192855167086236,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 7.232498334022239,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 8.259934125002474,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 9.293732417048886,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 33.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "reference_image_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+  "identity_method": "Last verified ordinary OTA + unchanged boot and exclusive target ownership; no new cryptographic image readback claimed",
+  "boot_before": 529,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "boot_matches_last_verified_ota": true,
+  "boot_after": 529,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "slot": "ff"
+}

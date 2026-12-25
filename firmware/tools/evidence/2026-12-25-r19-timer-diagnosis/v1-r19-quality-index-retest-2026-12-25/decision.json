@@ -1,0 +1,20 @@
+{
+  "selected": false,
+  "reason": "No benefit: mean43.897us worse than fresh normal41.397us, max1172us and1over+1ms versus normal813/0. Keep existing flagOFF; no repeated three-write window on rejected variant.",
+  "timing": {
+    "samples": 28860,
+    "min_extra_us": 7,
+    "mean_extra_us": 43.8972972972973,
+    "max_extra_us": 1172,
+    "sum_extra_us": 1266876,
+    "early_count": 0,
+    "over_10us": 24311,
+    "over_100us": 1716,
+    "over_1000us": 1,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000078,
+    "max_at_us_mod32": 15822606,
+    "max_at_from_start_us": 5321518
+  },
+  "cleanup_completed": true
+}

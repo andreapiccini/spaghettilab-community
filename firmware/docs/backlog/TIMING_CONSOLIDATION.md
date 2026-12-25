@@ -1,3 +1,9 @@
+> **Stato corrente — qualifica USB/rete chiusa20/20:** candidato `06263594…` consolidato, Bluetoothdati e ora continua superati; ultimo boot 533, nessunprogramma,16righeisolate,radioOFF. Preset `v1-candidate` allineata ai flag realmente provati. [Rapporto finale](../../tools/SINGLE_BOARD_FIXED_QUALIFICATION_2026-12-25.md). I NEXT sottostanti sono cronologia e non riaprono il perimetro fisso. Nessun tagV1 o qualifica elettrica/cluster implicita.
+
+> **Aggiornamento DEC-VM-BUS-RETRY:** piano approvato, quattro varianti e confronti fisici da60s completati,15controlli fisici bus e6gruppi host passati. Nessuna variante adottata: R4 media44,258µs contro41,397µs del riferimento; due finestre da un minuto senza extra>1ms non eliminano la possibilità di picchi rari. Sonda R3: IRQ puntuale,1164µs fino aREADY, task Runtime/faseRegistry; causa esclusiva ancora da attribuire. Codice ripristinato e patch conservata. Scheda R19/boot529/crash0,16righe isolate,nessun programma,radioOFF,USBchiusa. [Rapporto e ripresa](../../tools/VM_BUS_RETRY_2026-12-25.md).
+
+> **25 dicembre, diagnosi aggiuntiva:** [prove](../../tools/TIMER_OUTLIER_DIAG_2026-12-25.md) e [proposta non implementata](../architecture/PROPOSED_VM_BUS_RETRY_2026-12-25.md). Attesa bus osservata mentre System/Core0 controllaqualità; algoritmi compatibili senza beneficio, scartati. Il timer normale resta non universalmente qualificato sui picchi.
+
 > Aggiornamento RAM/CPU del 22 dicembre: [checkpoint corrente](RAM_CPU_CONSOLIDATION_2026-12-22.md). Prevale sui checkpoint storici sotto: timer/VM07/32/ADC superati, finale7adc installato; CPU sotto carico e qualifica v1 restano aperte.
 
 # Consolidamento temporale — priorità21dicembre2026

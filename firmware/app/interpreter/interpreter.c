@@ -32,6 +32,11 @@
 Package package;
 ProtothreadContext contexts[MAX_PROTOTHREADS];
 uint8_t context_count;
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+uint32_t vm_bus_retry_mask;
+_Static_assert(MAX_PROTOTHREADS<=32,"Bus retry bitmap must cover every context");
+void interpreter_cancel_bus_retries(void) {vm_bus_retry_mask=0;}
+#endif
 uint32_t globals[VM_GLOBALS];
 uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
 VmBuffer buffers[VM_MAX_BUFFERS];
@@ -52,6 +57,9 @@ static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
 /* Backlog: FND-01, VM-01. */
 ErrorCode interpreter_init(void)
 {
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    interpreter_cancel_bus_retries();
+#endif
     (void)io_access_load(NULL,0);
     memset(pending_operations, 0, sizeof pending_operations);
     next_operation = 1;
@@ -150,6 +158,9 @@ static ErrorCode assign_buffers(void)
 /* Backlog: VM-01. */
 ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
 {
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    interpreter_cancel_bus_retries();
+#endif
     interpreter_debug_new_program();context_count = 0;
     ErrorCode err = read_sections(package_bytes, size);
     if (err != ERR_OK) {
@@ -212,6 +223,9 @@ ErrorCode interpreter_reset_context(uint8_t pt)
     }
     ProtothreadContext *ctx = &contexts[pt];
     const uint16_t chapter = ctx->chapter;
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
+#endif
     const uint16_t device = ctx->device;
     memset(ctx, 0, sizeof *ctx);
     ctx->chapter = chapter;
@@ -272,6 +286,9 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
  * 0, code u16, position u32) and writes an error record in the log (D67). */
 static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint32_t at)
 {
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
+#endif
     meter_cancel_pt(pt);generator_cancel_pt(pt);
     ctx->error_code = err;
     ctx->error_pc = at;
@@ -514,6 +531,9 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    interpreter_cancel_bus_retries();
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_cancel();
 #endif

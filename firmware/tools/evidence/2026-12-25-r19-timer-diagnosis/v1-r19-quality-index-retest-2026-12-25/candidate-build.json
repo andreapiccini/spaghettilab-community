@@ -1,0 +1,181 @@
+{
+  "completed": true,
+  "scope": "R19 existing BUS_QUALITY_SCAN_INDEX retest, no new state, observersOFF",
+  "source_commit": "cc22cb71138147a212316b91dfa9265d8988b02d",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "v1-candidate",
+        "-B",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-DSDKCONFIG=<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=ON",
+        "-USBB_DIAG_R2_BUS_LOCK_WITNESS"
+      ],
+      "exit": 0,
+      "seconds": 4.277191207977012
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 23.643030625069514
+    },
+    {
+      "step": "image",
+      "args": [
+        "<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "<WORKDIR>/v1-r19-quality-index-retest-2026-12-25/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06441629095934331
+    }
+  ],
+  "source_files": {},
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f11c",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f18c",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385034",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "40380318",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380378",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403804bc",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403804d4",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380528",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c474",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038da10",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038da38",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038da54",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038db3c",
+        "bytes": 1306
+      },
+      {
+        "name": "may_run",
+        "address": "4038e790",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f218",
+        "bytes": 123
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f0d4",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e058",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f0f8",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f294",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f398",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e5bc",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f640",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1439328,
+    "sha256": "272ff2f0287eb8cb107fc983be1a3e2d8890fbaebf478c70d58ebf4fbf802383",
+    "flow_version": "1.0.0"
+  }
+}

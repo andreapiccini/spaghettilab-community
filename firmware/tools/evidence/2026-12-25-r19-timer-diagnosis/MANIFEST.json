@@ -1,0 +1,331 @@
+{
+  "scope": "Measured short-window physical experiments; no diagnostic result substitutes normal-image performance. Selected metadata only, no keys/credentials or raw serial logs.",
+  "normal_bin_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+  "records": [
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/PLAN.md",
+      "original_sha256": "9090ff7ebc831f179bed41afd689d21fc71646429883612629e164ae4834eb9a",
+      "published_sha256": "9090ff7ebc831f179bed41afd689d21fc71646429883612629e164ae4834eb9a"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/candidate-build.json",
+      "original_sha256": "5ef1eb9e30d73d1013c29dc4867c0d1609cfc0beb6235d9b6ddb6d393667612d",
+      "published_sha256": "c9a1fe4e9f891070074dc1b65b8df72b59bf0eda95bfbed96dc52b96e1a1f7f2"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/rapid-preflash.json",
+      "original_sha256": "6181871d212109d7ab21d5d1b8a6e53e74c36acd1f1f52533ba9beabfb277072",
+      "published_sha256": "6181871d212109d7ab21d5d1b8a6e53e74c36acd1f1f52533ba9beabfb277072"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/attribution-summary.json",
+      "original_sha256": "a9cb8d45cb2d59b1bc1b593fe2ab426267acf4a1d6fcc30dd020e6e7bb4348e6",
+      "published_sha256": "a9cb8d45cb2d59b1bc1b593fe2ab426267acf4a1d6fcc30dd020e6e7bb4348e6"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/timer/result.json",
+      "original_sha256": "73ae470f1de3724c52c80f81b6891e1610a37386f1852d28c4a27b94cbe69b90",
+      "published_sha256": "73ae470f1de3724c52c80f81b6891e1610a37386f1852d28c4a27b94cbe69b90"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "744afc65d205bcb1abde724e252b57e7bc877cbcffa77c132b340327f40e9a0d",
+      "published_sha256": "c4acf9a13ec3f1bfb4766e1bbf9e622f3ef0e79d538854845bf9ffd5aad02e9b"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "aded9333b06fbfecaf29f65d59fb8298be196cc035caf6111da70e272ad026cc",
+      "published_sha256": "aded9333b06fbfecaf29f65d59fb8298be196cc035caf6111da70e272ad026cc"
+    },
+    {
+      "path": "v1-r19-timer-outlier-diag-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "bbf9e685b6df342593df5e2a0902398d06e6e4bbab3f32d84e0bce529da15c15",
+      "published_sha256": "621c863649b3f2683f16e2783edf90979a42e3e65cdac51a94c2ecf2552b91e9"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/PLAN.md",
+      "original_sha256": "27d4165e0433f7048e11fc6b198b8cb653ac07164c741d388d68dc4b7a174534",
+      "published_sha256": "27d4165e0433f7048e11fc6b198b8cb653ac07164c741d388d68dc4b7a174534"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/candidate-build.json",
+      "original_sha256": "0ff1a26c37dba61d302f8cea562f27832bef66bb69e1a4a3888a7a687b957dd7",
+      "published_sha256": "8921eb2930913502d096add223a19d679ea6903e01ba01b05c538c016212acea"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/rapid-preflash.json",
+      "original_sha256": "47ff47b82a7c069e855eda867f617105be36c8a771bf740d5e8376b136c3de81",
+      "published_sha256": "47ff47b82a7c069e855eda867f617105be36c8a771bf740d5e8376b136c3de81"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/frame-budget.json",
+      "original_sha256": "8e87be4cb329145b6466728bafbd3222020221cdb1fc2d0c85203527072a0c67",
+      "published_sha256": "8e87be4cb329145b6466728bafbd3222020221cdb1fc2d0c85203527072a0c67"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/decision.json",
+      "original_sha256": "d8b399864fc593fb9a8ef20adadc269990e4e96a821da8fbe65f7b20f6045435",
+      "published_sha256": "d8b399864fc593fb9a8ef20adadc269990e4e96a821da8fbe65f7b20f6045435"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/timer/result.json",
+      "original_sha256": "08733b6ff119a4e53378fd5b2ceeb7fb3e2330fbd6400b26370f61d988e76920",
+      "published_sha256": "08733b6ff119a4e53378fd5b2ceeb7fb3e2330fbd6400b26370f61d988e76920"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "264c77f6333c4568b7790fe6580542e8b5c8f94871ad13a1e8bf783179a31cf4",
+      "published_sha256": "264c77f6333c4568b7790fe6580542e8b5c8f94871ad13a1e8bf783179a31cf4"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "091646c75584e8bd875efaa8b00dbdbccb0ddd1f053ba23ff3aa15481d0a2a87",
+      "published_sha256": "ac0d2eeb19db36ec686300f39812de7a04e96f538029e95e37fca36dced64150"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "6880576bde29e7850348ddde04716941e0aab62ecdac2beccabb9e8ce064ae41",
+      "published_sha256": "10abf9b399be1349900e8fd79364d59f03a8d823ef6d20923ef8d6d5312b49ea"
+    },
+    {
+      "path": "v1-r19-quality-nochange-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "e5f1d364f7a90095c2b786b8091b58a63d99a89b5f7890b2c717d3024c7bd6c5",
+      "published_sha256": "e5f1d364f7a90095c2b786b8091b58a63d99a89b5f7890b2c717d3024c7bd6c5"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/PLAN.md",
+      "original_sha256": "721a7fb39b5f42cbdcfe8694105a2d83aee8ea3f76bc048863c2b67983cc4065",
+      "published_sha256": "721a7fb39b5f42cbdcfe8694105a2d83aee8ea3f76bc048863c2b67983cc4065"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/candidate-build.json",
+      "original_sha256": "bc6309f2000850e0fccbb7a1308ce439e6b0cea50cfddf10088e7e72b5adbea5",
+      "published_sha256": "703d4f82ea5d4cc8a62017e5d9e04dbf4e7125394b5e82e4aa75f1c82e5b999c"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/rapid-preflash.json",
+      "original_sha256": "42b08bea9b90367e644a242de042118d51d1e114786b9a5435a49b9030603ffc",
+      "published_sha256": "42b08bea9b90367e644a242de042118d51d1e114786b9a5435a49b9030603ffc"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/source-restored.json",
+      "original_sha256": "b5c6c5ed4a9a8bbb8b681dbbf27496951024095304f16a3ec5b4ea1ed0ee18be",
+      "published_sha256": "b5c6c5ed4a9a8bbb8b681dbbf27496951024095304f16a3ec5b4ea1ed0ee18be"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/timer/result.json",
+      "original_sha256": "dae859639ae53e6a06265dd4c4e0e815d994f26a8eb4cd1ac9c7913a025dafce",
+      "published_sha256": "dae859639ae53e6a06265dd4c4e0e815d994f26a8eb4cd1ac9c7913a025dafce"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "912c0def551ed8d87c025bb82364f6a297bc9b4bf082fe71bc1066f6a0ad07b5",
+      "published_sha256": "f9e0e5c0ff2cbd37208d3c55f5ce8c99092569f4478fa8a9cca038d50580cf96"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "29cc6bc76bf8b2e1b374e871a6f0d291bbdf7d8f00af6eef36b875dc6df57fc8",
+      "published_sha256": "29cc6bc76bf8b2e1b374e871a6f0d291bbdf7d8f00af6eef36b875dc6df57fc8"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "29ca5d72f56f4975124d322f7ee69b21f165c7b5af89b4c1d40ae958c7348f42",
+      "published_sha256": "11d338533417cb6b6dec5fff4fec6d11910485cfde606ab367bfbe4473ec78d8"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe",
+      "published_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/source-overlay/firmware/middleware/row_manager/row_manager.c",
+      "original_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d",
+      "published_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d"
+    },
+    {
+      "path": "v1-r19-bus-lock-witness-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e",
+      "published_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/PLAN.md",
+      "original_sha256": "b6cb0ab357f7cb5d8f1169cb5a4a1af949093413b13d432048d56011b4429c4e",
+      "published_sha256": "b6cb0ab357f7cb5d8f1169cb5a4a1af949093413b13d432048d56011b4429c4e"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/candidate-build.json",
+      "original_sha256": "acd6edad79eace9991c213597ac348220653ebf03151fae99497433eb651fc5a",
+      "published_sha256": "693fb772ea55ae26bf843cd480a86f13ce3d27fa5e4e9888107fa59fd4f9f66b"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/rapid-preflash.json",
+      "original_sha256": "8c00ac013ec2f3c9ef5669073e585eaf15c85e43c0e36dbb04c3d867f219bfde",
+      "published_sha256": "8c00ac013ec2f3c9ef5669073e585eaf15c85e43c0e36dbb04c3d867f219bfde"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/source-restored.json",
+      "original_sha256": "0968285dd896837060b0703052b477c8ca488a2d1cce3daabab115424d91dc6d",
+      "published_sha256": "0968285dd896837060b0703052b477c8ca488a2d1cce3daabab115424d91dc6d"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/timer/result.json",
+      "original_sha256": "e4152fbe1d2e41bfbaf244b385c976785ae53672addd4a3ec599080ef2cb2c24",
+      "published_sha256": "e4152fbe1d2e41bfbaf244b385c976785ae53672addd4a3ec599080ef2cb2c24"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "11051ce4c365e635330f93add8591a461b6e2088baab6ffe1c27dc0de3f3ab72",
+      "published_sha256": "5de40e511d9bbeb092aeb049586145a06d9217f3ff5fcbc1cc3b55c7c4c694b9"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "b6c4440f56e70b78f514f10cec0acf2ade8678b0571e9ab263770ece82118d79",
+      "published_sha256": "b6c4440f56e70b78f514f10cec0acf2ade8678b0571e9ab263770ece82118d79"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/timer-and-trace/fast-analysis.json",
+      "original_sha256": "c58dbe8d0c0c33de412b93344c10ea80f146b99c9f857cb22fadfae4f63cfbeb",
+      "published_sha256": "74a1dad718a19860ffba0814f9ef7e19605e91d76aa2282031461fb78e34c470"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "36e431633e3ca9c14a67029b56489daaf144809d74c3923522f7cf4fcd77706f",
+      "published_sha256": "113432275f0a36dc743b5c469094b93c5f5b2227499960622cc3282730019f5e"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe",
+      "published_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "86cb4cbbebed0bd5096d7ab891b98daf0b1d9d085398b41851d5cd820689d8a7",
+      "published_sha256": "86cb4cbbebed0bd5096d7ab891b98daf0b1d9d085398b41851d5cd820689d8a7"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/source-overlay/firmware/middleware/row_manager/row_manager.c",
+      "original_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d",
+      "published_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d"
+    },
+    {
+      "path": "v1-r19-mutex-fast-witness-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e",
+      "published_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/PLAN.md",
+      "original_sha256": "3dad0ef929baa9926c2316067dd85320fc72add1d5bb5ab475bc9c5a6a25520c",
+      "published_sha256": "3dad0ef929baa9926c2316067dd85320fc72add1d5bb5ab475bc9c5a6a25520c"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/candidate-build.json",
+      "original_sha256": "90dde10681d1b13714c4b53caac1854a78c19d59e46c02e763ae4fc717a76478",
+      "published_sha256": "e8c5b8f9eebc3ebbfa6707b5e5d66bad15d09a710f8c16ef03da2b11b3bd6505"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/rapid-preflash.json",
+      "original_sha256": "19abef0d78389decf660c14b6a5133cc9b78e89433f1986a8667f5c3c0a5f5db",
+      "published_sha256": "19abef0d78389decf660c14b6a5133cc9b78e89433f1986a8667f5c3c0a5f5db"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/source-restored.json",
+      "original_sha256": "fe16029751514cb30fe7c8f9127f50577b93c23e2d2c49b94b104ea785b4de9a",
+      "published_sha256": "fe16029751514cb30fe7c8f9127f50577b93c23e2d2c49b94b104ea785b4de9a"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/timer/result.json",
+      "original_sha256": "74508eaa533d1cb153edf8e2598fce508e6a5a55ddc5f4c0b59bdf78d1826108",
+      "published_sha256": "74508eaa533d1cb153edf8e2598fce508e6a5a55ddc5f4c0b59bdf78d1826108"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "945e549ad6c6c2d7ccf6fb320681749ab20d81d5841cf0140e1202fcfd69107a",
+      "published_sha256": "c9eddb784dd246022512008277576f2733b5c7c06bc5f3485000a0b76a305744"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "b1a461db8dacd6fb279c8d65af1f7e5546e59ffa71ef55abc8e8c2b3576613dc",
+      "published_sha256": "b1a461db8dacd6fb279c8d65af1f7e5546e59ffa71ef55abc8e8c2b3576613dc"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/timer-and-trace/split-analysis.json",
+      "original_sha256": "c783f8602372dd5e80580d7ad4ee8b7e613e35021686dfa434222496a660335a",
+      "published_sha256": "3f2b8d82547f6f55801330b1917eb988f5b9c05f8192a170ec2ab62a72a8c8b7"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "0e7d223f56fce8ea1a2c4d8d39425bc49a52e3dd2a3808859bbd126f1e1efc01",
+      "published_sha256": "035e58a2303f1a99efe14b507728a3baceca9f7f4716fbf29bc737bf71cabc8c"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe",
+      "published_sha256": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "357cb25f8d5f6629fd06eba9b1471595942a20ae66965bb72933084caa2e014c",
+      "published_sha256": "357cb25f8d5f6629fd06eba9b1471595942a20ae66965bb72933084caa2e014c"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/source-overlay/firmware/middleware/row_manager/row_manager.c",
+      "original_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d",
+      "published_sha256": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d"
+    },
+    {
+      "path": "v1-r19-mutex-split-witness-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e",
+      "published_sha256": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/PLAN.md",
+      "original_sha256": "a6961e432654abb78de8fd05fbe320bf69442dfb6929b89f7868db1b8e1b1dac",
+      "published_sha256": "a6961e432654abb78de8fd05fbe320bf69442dfb6929b89f7868db1b8e1b1dac"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/candidate-build.json",
+      "original_sha256": "8a37acd2e711801aad70fb792475617ded8de81525aeea66b3094215b9ecac82",
+      "published_sha256": "cf98ff153b927bf8079b0d3a93d3f1f812f57b47c0d7044eafe4ede2cf6aa874"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/rapid-preflash.json",
+      "original_sha256": "d891d67412d3ff4ebbd5e99f6140178584c66a39a2ff22c2e068bede81b210a8",
+      "published_sha256": "d891d67412d3ff4ebbd5e99f6140178584c66a39a2ff22c2e068bede81b210a8"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/frame-budget.json",
+      "original_sha256": "9bbe691c44e1c906e026c2a92ee2a0f05f90c6c6a6c035b2de9eb78625efff32",
+      "published_sha256": "9bbe691c44e1c906e026c2a92ee2a0f05f90c6c6a6c035b2de9eb78625efff32"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/decision.json",
+      "original_sha256": "b21161c546e1cacfe88ac93a93db4d6a37b53ee4ddc8d32cc90c726df71a52c9",
+      "published_sha256": "b21161c546e1cacfe88ac93a93db4d6a37b53ee4ddc8d32cc90c726df71a52c9"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/timer/result.json",
+      "original_sha256": "e81327be3aac750d708bb75bb552fe66372ea14d16af521b633320f5426e6627",
+      "published_sha256": "e81327be3aac750d708bb75bb552fe66372ea14d16af521b633320f5426e6627"
+    },
+    {
+      "path": "v1-r19-quality-index-retest-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "048571e88a1c65bba5a91e5daf956238ddaf6c294b61bdc016869389fcce01e6",
+      "published_sha256": "a2bc500b172267fef3c136538d16e7ae215c0fe83060ca3566a72ac554c77368"
+    },
+    {
+      "path": "v1-r19-timer-final-restore-2026-12-25/timer/result.json",
+      "original_sha256": "af888dddfb0eab4be5d28453c65032134f4481fce62a1e808de2d979224e6a82",
+      "published_sha256": "af888dddfb0eab4be5d28453c65032134f4481fce62a1e808de2d979224e6a82"
+    },
+    {
+      "path": "v1-r19-timer-handoff-2026-12-25/guard/result.json",
+      "original_sha256": "3ba97b3fc24e1e80c8f6dbee6351cafb11c104fd9f599da7a43450003fd373d6",
+      "published_sha256": "3ba97b3fc24e1e80c8f6dbee6351cafb11c104fd9f599da7a43450003fd373d6"
+    },
+    {
+      "path": "v1-r19-timer-handoff-2026-12-25/normal-install.json",
+      "original_sha256": "2b1e029bda18b391f730886841d9ed1faf422b79d741fee41420011dcf3147b5",
+      "published_sha256": "91db5346c8df9c8a00b0b93b8c2dddc8fb51455561a1b46645087b063e6608a0"
+    }
+  ]
+}

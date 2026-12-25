@@ -1,0 +1,43 @@
+{
+  "selected": false,
+  "reason": "No physical benefit: both means worse and three-write tail persists. Rejected; source original restored before bus witness build. No promotion or threshold change.",
+  "control_reference": {
+    "mean_extra_us": 40.53006421482779,
+    "max_extra_us": 768
+  },
+  "write_reference": {
+    "mean_extra_us": 40.937892676897725,
+    "max_extra_us": 1331
+  },
+  "candidate_control": {
+    "samples": 28453,
+    "min_extra_us": 7,
+    "mean_extra_us": 50.81917548237444,
+    "max_extra_us": 870,
+    "sum_extra_us": 1445958,
+    "early_count": 0,
+    "over_10us": 25289,
+    "over_100us": 2310,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60002264,
+    "max_at_us_mod32": 65910211,
+    "max_at_from_start_us": 47900199
+  },
+  "candidate_writes": {
+    "samples": 28439,
+    "min_extra_us": 7,
+    "mean_extra_us": 51.164597911318964,
+    "max_extra_us": 1362,
+    "sum_extra_us": 1455070,
+    "early_count": 0,
+    "over_10us": 25207,
+    "over_100us": 2395,
+    "over_1000us": 1,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001048,
+    "max_at_us_mod32": 137317909,
+    "max_at_from_start_us": 33016738
+  },
+  "cleanup_completed": true
+}

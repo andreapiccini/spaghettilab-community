@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "adopted": true,
+  "candidate_for_consolidation": false,
+  "finite_timer_screens_passed": 2,
+  "total_waits": 66253,
+  "extra_over1000us": 0,
+  "early": 0,
+  "mean_tradeoff_us": 47.65,
+  "reference_mean_us": 41.39679641749914,
+  "compute_counter_new": 2286267,
+  "compute_counter_reference": 2001437,
+  "scope": "Same fixed checklist; logical regressions and physical impacted rows before adoption, no universal timing guarantee",
+  "reference_result": "v1-r19-timer-final-restore-2026-12-25/timer/result.json",
+  "qualification": "Fixed20-row USB/network scope completed; no universal timing or full-hardware claim",
+  "hour_result": "hour-complete/result.json",
+  "bluetooth_result": "ble-data-now/result.json",
+  "final_guard": "guard-final-3/result.json"
+}

@@ -1,0 +1,61 @@
+{
+  "scope": "Selected nonsecret observed fields; exact raw result hashes retained. Private credentials and original board name excluded. No original evidence rewritten.",
+  "firmware_bin_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+  "records": [
+    {
+      "case": "ble-data",
+      "raw_result_sha256": "4f60c48fba08835571c7bc5574edecac7a83b518fbe9d0184b003556d35e07d6",
+      "selected_result_sha256": "0fb7e9d457d8eb1ddf914e10e1371dd0dc4bf054759330639f9eaf0f311f261f"
+    },
+    {
+      "case": "wifi-overlap",
+      "raw_result_sha256": "a59dede0e2c0935610e10b4c5d5789507fe41e4b593ed5e671039d3600f8a175",
+      "selected_result_sha256": "ab4ce7cd26ae8270284e213b6666b0d6f9a0d09cde0b16e62bde6fc2ffbd6a7e"
+    },
+    {
+      "case": "debug-functional-qualified",
+      "raw_result_sha256": "6d928782adae1cb4a3b0146088867479badbe0c9335e0f054f34ed38ac1fb428",
+      "selected_result_sha256": "34b1002c45c290d9a664a3cc211878e7a6d208f06bb93bddbe6e3435cc4e6903"
+    },
+    {
+      "case": "program-session",
+      "raw_result_sha256": "cabc767ee7ad9abb55332d5d48bce8cbac30d6573d5fa81df609d3c895d16e4c",
+      "selected_result_sha256": "d10193c8bb429db27fd037cd51bb1af30d7379973829da3fa129c839998504e2"
+    },
+    {
+      "case": "program-session-cleanup",
+      "raw_result_sha256": "87ae4b1b61adf20402bfe1ac333a75eebf6da2a7f802fdbc10d7d55f1a3a1f5c",
+      "selected_result_sha256": "c84d1a7cdc49573fdc81f5505c51f30b56aa78875a1927b65cce45dffee1b5be"
+    },
+    {
+      "case": "vm07-qualified",
+      "raw_result_sha256": "61a1ce562c831d854505790c1a3bb5d75ad179763a7d61fb825b71a65c4aa0ec",
+      "selected_result_sha256": "1856b6c2d785f270f8f2303f55aab6c9ac3ba4fa76b4a4cf5de7b60aec416806"
+    },
+    {
+      "case": "timer-control",
+      "raw_result_sha256": "10636b3964e031027bc80b228b2e10cee71df880ad9614c29a8d53764bbed3c1",
+      "selected_result_sha256": "3d1a66a597ed075dcbe9b1a258e3f797253240f471a755cfe67af6c02203c6de"
+    },
+    {
+      "case": "timer-flash-writes",
+      "raw_result_sha256": "e01150ef22e89eabb3577df16027a02e31b7f616bb276cd8febf946742839e05",
+      "selected_result_sha256": "9b7d18bdf45a6da98fcfab0d7f2ef7b2d2c55accfd844fd2e182ce8c93235a75"
+    },
+    {
+      "case": "coldboot-verify",
+      "raw_result_sha256": "6a0d03e21eeb986dfb1864d062ae6cef37f01622e6fafbb4f1226d909922d98b",
+      "selected_result_sha256": "5c3b4ba062bae9f022b3442866f813a23d61c46f9f07763ea20ffec148950f6b"
+    },
+    {
+      "case": "coldboot-delete-verify",
+      "raw_result_sha256": "e2ab37f928ed1621a6f5b6393b65467fb8350810be8dfc778d53415cca2e4bc0",
+      "selected_result_sha256": "b0cb49c5c5dc815efc797ba3fb03331b1438cd1fca7cc0e554458b13711ce079"
+    },
+    {
+      "case": "events-overflow-qualified",
+      "raw_result_sha256": "2d2bf043ae82320111605f0ac54d2ada1ebafc26ae816ea36d87d983a394f97c",
+      "selected_result_sha256": "94ee332d829c9fe32da4d2ff06f66c1b22d88b9388a5adf6d94919fe79a9584f"
+    }
+  ]
+}

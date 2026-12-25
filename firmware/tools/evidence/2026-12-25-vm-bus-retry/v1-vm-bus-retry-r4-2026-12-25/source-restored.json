@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "scope": "All implementation and temporary observer source reverted to pre-approval reference. Experimental patch and artefacts retained. Existing docs/generated/user files preserved.",
+  "restored_files": {
+    "CMakeLists.txt": "dedacbf6ef003b96c02bef55392cd1b1823ff5299038bf61e4afb2931dbee5e6",
+    "CMakePresets.json": "592fe2e78241a15c10e6d11bcb05700b62c384bfe2c16c1fd8b1fef07621f66b",
+    "platform/sim/hal_platform_services_threads.c": "763b5cd1df366af25bf21155801c5a4ae19d6d976df27540bc04d0ee433b0935",
+    "platform/sim/hal_platform_services_sim.c": "fa3e0b2bf18a74c02e0a4b7ec3a3037fbad456fac8c8567a47a13eb377429110",
+    "platform/esp32s3/hal_platform_services_esp32s3.c": "f00e7a48d1611a2e9be6a6c405443b2f7440ebae5622a8eaeeb9f1af9e73afc2",
+    "hal/platform_services/include/hal_platform_services.h": "376313cb4dcf602b6b0ca1cded92da5022e6626ddf92f2eae188bb6ad64f5ce7",
+    "app/interpreter/svc_bus.c": "ba46b50c16b671ec4fd18842cb625f2cb9909c297223301bb944dbe906cc46de",
+    "app/interpreter/turn_loop.inc": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938",
+    "app/interpreter/interpreter_private.h": "febe645e96cef79ad2b97b6e831cab3153d6a7bb51f0b25833c8a35be5796ddf",
+    "app/interpreter/debug.c": "66fb4ac27e7b819f665cf34351b18de2f6f93fc68949ab01d5b5fbcd11718bfc",
+    "app/interpreter/interpreter.c": "c57392a8524a6a6e3649e95a880dd86a90b12e58df3ae554c3db077a572389aa",
+    "app/scheduler/scheduler.c": "1fbe702b35e14f95eb2ed9fe36952daac38f566e1523df7b092ef85490c3bf43",
+    "app/interpreter/include/interpreter.h": "bb722a24eb98fd32f0bdb3f040aba01a01ae42601c39fa4f11b1af7395ef8ac8",
+    "middleware/internal_bus/internal_bus.c": "de5a795a59092c19c4b5bd1a547464dbbadd0a1acd4f058b4ed16c9a16cdaa64",
+    "middleware/internal_bus/include/internal_bus.h": "ad6d690d5ebdbf63ae5a8400f75ba72416c9dd4b642742f8d5a85e0ca4d887ba",
+    "platform/sim/sim_control.h": "35b272da0e3fac54383710da227756eda3c2014e9205501f0e9b03567be17912",
+    "test/interpreter/test.cmake": "dbee90426f7a4d05fd2892559b8ca3894c8f39b5fc0e8fbb82828c4531c09414"
+  },
+  "own_new_test_files_removed_after_snapshot": [
+    "test/interpreter/test_vm_bus_retry.c",
+    "test/programs/bus_retry.sbs"
+  ],
+  "experimental_patch_sha256": "b4f9adb060bd4af232e0a146a22da116d61f116a3f2f6bbb61e5300fc064e940"
+}

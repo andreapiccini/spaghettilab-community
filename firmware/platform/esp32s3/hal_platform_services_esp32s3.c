@@ -273,6 +273,19 @@ ErrorCode hal_lock(HalLock *lock)
     return ERR_OK;
 }
 
+ErrorCode hal_try_lock(HalLock *lock)
+{
+    if(!lock || xPortInIsrContext())return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+#endif
+    BaseType_t taken=xSemaphoreTake((SemaphoreHandle_t)lock,0);
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==pdTRUE);
+#endif
+    return taken==pdTRUE?ERR_OK:HAL_BUSY;
+}
+
 ErrorCode hal_unlock(HalLock *lock)
 {
     if (lock == NULL) {

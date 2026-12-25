@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "scope": "Only five health/DMA counters after completed hour and Stop/Delete with same radio workersREADY; no heap/stack/user/key reads or firmware calls, outside qualification window",
+  "running_elf_sha256": "c3d4b9b291d470f5008a0e12259e9e1373bae39de6ac91d3c0f7d55e5325729a",
+  "power_retry_words": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "power_pending_failures": 0,
+  "safety_history_count": 0,
+  "safety_state": 0,
+  "last_digital_dma_failure": 0,
+  "halt_seconds": 0.023428083048202097,
+  "cores_resumed": true
+}

@@ -265,6 +265,9 @@ static ErrorCode execute(SchedulerCommand command)
 #endif
     } else if (command == CMD_STOP) {
         if (stopped) return PRG_STATE_NOT_ALLOWED;
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+        interpreter_cancel_bus_retries();
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
         hal_deadline_trace_cancel();
 #endif

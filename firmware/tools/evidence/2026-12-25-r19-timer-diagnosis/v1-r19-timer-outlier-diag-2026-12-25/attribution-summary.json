@@ -1,0 +1,17 @@
+{
+  "scope": "Measured diagnostic attribution, not proof of cause for historical1331us tail or normal-image performance",
+  "diagnostic_bin_sha256": "c702da6233e316425be020ef739c16c76d7534767637792a9f58119e70137842",
+  "normal_reference_mean_extra_us": 40.53006421482779,
+  "instrumented_mean_extra_us": 298.12038151267996,
+  "same_deadline": true,
+  "irq_late_us": -1,
+  "irq_to_ready_us": 855,
+  "ready_to_resume_us": 16,
+  "critical_resume_extra_us": 870,
+  "vm_measured_extra_us": 990,
+  "lock_wait_us": 631,
+  "lock_caller": "publish_at, internal_bus.c:339",
+  "row_contention_witness_present": false,
+  "lock_holder_identified": false,
+  "candidate_hypothesis": "Skip equivalent no-transition subscription notification scan in periodic quality check; not proven holder attribution."
+}

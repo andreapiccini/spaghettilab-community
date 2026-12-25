@@ -1,0 +1,84 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "name": "Active program continues while first512bytes enter inactive slot",
+      "passed": true,
+      "status": {
+        "program_state": 1,
+        "board_mode": 2,
+        "running": [
+          0,
+          1
+        ],
+        "cpu_load": 76.0,
+        "slowest_turn_us": 4153
+      }
+    },
+    {
+      "name": "New session cannot finish abandoned partial upload",
+      "passed": true,
+      "error": "load_end: error 0x0906 at 0: "
+    },
+    {
+      "name": "Hello aborts reception without deploying or restarting active program",
+      "passed": true,
+      "counter_before": 51,
+      "counter_after": 55
+    },
+    {
+      "name": "Superseded variable snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "Previous-session snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "New session clears debug pause and preserves program progress",
+      "passed": true
+    },
+    {
+      "name": "Runtime trap after1s rolls back to prior confirmed program",
+      "passed": true,
+      "trial_result": {
+        "ok": false,
+        "error": 2309
+      },
+      "during_trial": {
+        "program_state": 3,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 82.0,
+        "slowest_turn_us": 57
+      }
+    },
+    {
+      "name": "Reconnect to stopped program does not deploy reset or Start",
+      "passed": true,
+      "status_before": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 47.0,
+        "slowest_turn_us": 2146
+      },
+      "status_after": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 60.0,
+        "slowest_turn_us": 2146
+      }
+    }
+  ],
+  "trial_result": {
+    "ok": false,
+    "error": 2309
+  },
+  "cleanup_error": "RuntimeError('stop: error 0x0906 at 0: ')"
+}

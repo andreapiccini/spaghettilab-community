@@ -1,0 +1,105 @@
+/* State/lifecycle regression only. Physical timing is measured on the board. */
+#include <string.h>
+#include "unity.h"
+#include "test_support.h"
+#include "sim_control.h"
+#include "diagnostics.h"
+#include "internal_bus.h"
+#include "interpreter.h"
+#include "interpreter_private.h"
+#include "device_registry.h"
+#include "scheduler.h"
+#include "error_codes.h"
+#include "bus_retry_sbp.h"
+#define INTEGER_NET 0x5d00u
+#define BYTES_NET 0x5d01u
+static uint8_t subscriber;static unsigned step_notices;
+static void stopped(uint8_t pt,uint32_t pc,uint8_t reason)
+{(void)pt;(void)pc;if(reason==DEBUG_HOOK_STEP)++step_notices;}
+void setUp(void)
+{
+ test_reset_all();TEST_ASSERT_EQUAL(ERR_OK,diagnostics_init(0));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());TEST_ASSERT_EQUAL(ERR_OK,device_registry_init());
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_init());TEST_ASSERT_EQUAL(ERR_OK,scheduler_init(NULL));
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(bus_retry_sbp,sizeof bus_retry_sbp));
+ uint8_t local;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(INTEGER_NET,TOPIC_KIND_EVENT,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(0),0,0,&local));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(BYTES_NET,TOPIC_KIND_EVENT,TOPIC_FORMAT_BYTES,0,OWNER_PROTOTHREAD(2),0,0,&local));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_PROTOTHREAD,NULL,&subscriber));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(INTEGER_NET,subscriber,NULL));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(BYTES_NET,subscriber,NULL));
+ step_notices=0;TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_debug_hook(stopped));
+}
+void tearDown(void) {}
+static ProtothreadContext *run(uint8_t pt,TurnResult expected)
+{
+ TurnResult result;TEST_ASSERT_EQUAL(ERR_OK,interpreter_run_turn(pt,&result));TEST_ASSERT_EQUAL(expected,result);
+ ProtothreadContext *ctx;TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(pt,&ctx));return ctx;
+}
+static void empty(void) {Event event;TEST_ASSERT_EQUAL(BUS_EMPTY,internal_bus_next_event(subscriber,&event));}
+static void integer_once(void)
+{
+ Event event;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(subscriber,&event));
+ uint32_t value=0;memcpy(&value,event.data,4);TEST_ASSERT_EQUAL(42,value);empty();
+}
+static void test_hal_try_preserves_ownership(void)
+{
+ HalLock *lock;TEST_ASSERT_EQUAL(ERR_OK,hal_lock_create(&lock));TEST_ASSERT_EQUAL(ERR_OK,hal_lock(lock));
+ TEST_ASSERT_EQUAL(HAL_BUSY,hal_try_lock(lock));TEST_ASSERT_EQUAL(ERR_OK,hal_unlock(lock));
+ TEST_ASSERT_EQUAL(ERR_OK,hal_try_lock(lock));TEST_ASSERT_EQUAL(HAL_BUSY,hal_try_lock(lock));
+ TEST_ASSERT_EQUAL(ERR_OK,hal_unlock(lock));TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,hal_try_lock(NULL));
+}
+static void test_busy_retains_instruction_and_peer_advances_then_exactly_one_commit(void)
+{
+ sim_try_lock_busy(3);ProtothreadContext *ctx=run(0,TURN_READY);
+ TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);TEST_ASSERT_EQUAL(INTEGER_NET,ctx->stack[0]);TEST_ASSERT_EQUAL(42,ctx->stack[1]);
+ TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);empty();
+ TEST_ASSERT_EQUAL(1,run(1,TURN_READY)->locals[0]);
+ for(unsigned i=0;i<2;++i){ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);empty();}
+ ctx=run(0,TURN_FINISHED);TEST_ASSERT_EQUAL(0,ctx->sp);TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);integer_once();
+}
+static void test_bytes_commit_once_after_retries(void)
+{
+ sim_try_lock_busy(2);ProtothreadContext *ctx=run(2,TURN_READY);uint32_t pc=ctx->pc;
+ TEST_ASSERT_EQUAL(3,ctx->sp);TEST_ASSERT_EQUAL(BYTES_NET,ctx->stack[0]);TEST_ASSERT_EQUAL(3,ctx->stack[2]);empty();
+ ctx=run(2,TURN_READY);TEST_ASSERT_EQUAL(pc,ctx->pc);TEST_ASSERT_EQUAL(3,ctx->sp);empty();
+ run(2,TURN_FINISHED);Event event;const uint8_t expected[3]={18,52,86};
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(subscriber,&event));TEST_ASSERT_EQUAL(3,event.len);TEST_ASSERT_EQUAL_MEMORY(expected,event.data,3);empty();
+}
+static void test_breakpoint_hits_not_recounted_for_pending_instruction(void)
+{
+ Breakpoint point={.id=0,.protothread=0,.pc=7,.count_target=2};TEST_ASSERT_EQUAL(ERR_OK,interpreter_set_breakpoint(&point));
+ sim_try_lock_busy(10);
+ for(unsigned i=0;i<10;++i){ProtothreadContext *ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(0,ctx->debug_flags&1u);empty();}
+ run(0,TURN_FINISHED);integer_once();
+}
+static void test_step_waits_for_commit_while_peer_runs(void)
+{
+ sim_try_lock_busy(2);run(0,TURN_READY);
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_PAUSE));
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_STEP));
+ ProtothreadContext *ctx=run(0,TURN_READY);TEST_ASSERT_EQUAL(2,ctx->debug_flags);TEST_ASSERT_EQUAL(0,step_notices);empty();
+ TEST_ASSERT_EQUAL(1,run(1,TURN_READY)->locals[0]);
+ ctx=run(0,TURN_WAITING);TEST_ASSERT_EQUAL(10,ctx->pc);TEST_ASSERT_EQUAL(1,ctx->debug_flags);TEST_ASSERT_EQUAL(1,step_notices);integer_once();
+}
+static void test_stop_discards_retry_without_late_publication(void)
+{
+ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);
+ TEST_ASSERT_EQUAL(ERR_OK,scheduler_stop_all());TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);
+ TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());empty();
+}
+static void test_reset_and_reload_clear_pending_attempts(void)
+{
+ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(ERR_OK,interpreter_reset_context(0));TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);
+ run(0,TURN_FINISHED);integer_once();
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(bus_retry_sbp,sizeof bus_retry_sbp));
+ sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);
+ TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);empty();
+}
+int main(void)
+{
+ UNITY_BEGIN();RUN_TEST(test_hal_try_preserves_ownership);
+ RUN_TEST(test_busy_retains_instruction_and_peer_advances_then_exactly_one_commit);
+ RUN_TEST(test_bytes_commit_once_after_retries);RUN_TEST(test_breakpoint_hits_not_recounted_for_pending_instruction);
+ RUN_TEST(test_step_waits_for_commit_while_peer_runs);RUN_TEST(test_stop_discards_retry_without_late_publication);
+ RUN_TEST(test_reset_and_reload_clear_pending_attempts);return UNITY_END();
+}

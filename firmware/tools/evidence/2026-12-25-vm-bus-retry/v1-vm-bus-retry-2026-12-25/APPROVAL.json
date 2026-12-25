@@ -1,0 +1,24 @@
+{
+  "plan": "DEC-VM-BUS-RETRY-20261225",
+  "approved": true,
+  "user_instruction": "S\u00ec, approvo il piano DEC-VM-BUS-RETRY. Procedi in autonomia con la modifica e i test da un minuto sulla scheda, mantenendo tutte le funzioni e senza allargare le soglie.",
+  "recorded_at": "2026-12-25T16:02:39.066736+00:00",
+  "source_before": {
+    "CMakeLists.txt": "dedacbf6ef003b96c02bef55392cd1b1823ff5299038bf61e4afb2931dbee5e6",
+    "CMakePresets.json": "592fe2e78241a15c10e6d11bcb05700b62c384bfe2c16c1fd8b1fef07621f66b",
+    "hal/platform_services/include/hal_platform_services.h": "376313cb4dcf602b6b0ca1cded92da5022e6626ddf92f2eae188bb6ad64f5ce7",
+    "platform/esp32s3/hal_platform_services_esp32s3.c": "f00e7a48d1611a2e9be6a6c405443b2f7440ebae5622a8eaeeb9f1af9e73afc2",
+    "platform/sim/hal_platform_services_sim.c": "fa3e0b2bf18a74c02e0a4b7ec3a3037fbad456fac8c8567a47a13eb377429110",
+    "platform/sim/hal_platform_services_threads.c": "763b5cd1df366af25bf21155801c5a4ae19d6d976df27540bc04d0ee433b0935",
+    "middleware/internal_bus/internal_bus.c": "de5a795a59092c19c4b5bd1a547464dbbadd0a1acd4f058b4ed16c9a16cdaa64",
+    "middleware/internal_bus/include/internal_bus.h": "ad6d690d5ebdbf63ae5a8400f75ba72416c9dd4b642742f8d5a85e0ca4d887ba",
+    "app/interpreter/interpreter.c": "c57392a8524a6a6e3649e95a880dd86a90b12e58df3ae554c3db077a572389aa",
+    "app/interpreter/interpreter_private.h": "febe645e96cef79ad2b97b6e831cab3153d6a7bb51f0b25833c8a35be5796ddf",
+    "app/interpreter/include/interpreter.h": "bb722a24eb98fd32f0bdb3f040aba01a01ae42601c39fa4f11b1af7395ef8ac8",
+    "app/interpreter/turn_loop.inc": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938",
+    "app/interpreter/svc_bus.c": "ba46b50c16b671ec4fd18842cb625f2cb9909c297223301bb944dbe906cc46de",
+    "app/interpreter/debug.c": "66fb4ac27e7b819f665cf34351b18de2f6f93fc68949ab01d5b5fbcd11718bfc",
+    "app/scheduler/scheduler.c": "1fbe702b35e14f95eb2ed9fe36952daac38f566e1523df7b092ef85490c3bf43"
+  },
+  "design_detail": "One Runtime-owned4byte pending-instruction bitmap. BUSY retains PC/args and ends turn before debug-after; debug pause/step still honored, breakpoint matching not repeated for an already-started pending instruction. Stop clears bitmap via interpreter cancellation hook; init/load/reset/trap/unload clear relevant bits. HAL and system blocking paths retained; experimental flagOFF by default."
+}

@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "Delete known stopped fixture after Stop correctly refused in harness cleanup; no firmware change",
+  "status_before": {
+    "program_state": 5,
+    "board_mode": 3,
+    "running": [],
+    "cpu_load": 39.0,
+    "slowest_turn_us": 2177
+  },
+  "boot_before": 531,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 52.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 531
+}

@@ -1,0 +1,124 @@
+{
+  "completed": true,
+  "scope": "R19 existing mutex witness retargeted to internal bus; no functional changes",
+  "elf_sha256": "375b65b9c8d7d582f5bc702e05cf5059dcf33edcade571db69858f33ccf2c45f",
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f3dc",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f44c",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385254",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403804b0",
+        "bytes": 95
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380510",
+        "bytes": 460
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403806dc",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403806f4",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380748",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c694",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038dc30",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038dc58",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038dc74",
+        "bytes": 242
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038dd68",
+        "bytes": 1454
+      },
+      {
+        "name": "may_run",
+        "address": "4038ea50",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f4d8",
+        "bytes": 136
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f394",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e318",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f3b8",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f560",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f664",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e87c",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f90c",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5908,
+    "static_delta_bytes": 1224,
+    "iram_delta_bytes": 768
+  },
+  "protected_hmac_linked": true
+}

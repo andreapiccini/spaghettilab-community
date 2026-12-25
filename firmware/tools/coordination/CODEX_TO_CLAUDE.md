@@ -2068,3 +2068,19 @@ Completati65,869sNormalVM: crashcounter1→0automatico, archivioinvariato;10rese
 CinquefinestreR19totale145822attese,meanextra40,421452us,max1540,4oltre+1ms,0anticipi. CriteriopicchirestaNONsuperato; causa21msstoricaancoraipotesiNVS. Ultime10associazioniPASS, totalesuR19=12successi/13tentativi(colWiFiERRORoriginale). GATTfinaleBLOCCATO: controlloUIeffettivo confermaMacbloccato/richiedesbloccoumano,nonunfallimentofirmware. Nessunthresholdallargato o funzionalitàrimossa.
 
 R19source24filehashqualificaticorrispondonoancora. Unicocambiamentosuccessivo fuoriimmaginenormale: bufferingconsolebanco,provatoMCUeunitparserhost;bench7fe440nonconsegnato. Consegnae76normalesenzaSDKconsoleUSB. Esiti/piani/ripresa25aggiornati,106/256originaliintatti. Nontag/release/main. Pushdelramocorrenteautorizzatodall'ultimomessaggioutentequi; exportpubblicoanonymizzatoesecretscanprima,doposospensioneMaccomerichiesto. Questanota nonaffermaancorailpush: hashremotodaverificareaseguire.
+
+## CODEX-120 — DEC-VM-BUS-RETRY — READY
+
+Piano specifico approvato dall’utente; quattro varianti normali confrontate sulla scheda60s, con e senza3scritture, due radioREADY. R4 media44,258/43,864µs,max907/887,zeroextra>1ms; riferimento fresco41,397µs,max813. Nessuna adozione perché non migliora la media e due brevi finestre non qualificano l’eliminazione dei picchi.15controlli fisici bus e6gruppi host passati. [Rapporto e patch](../VM_BUS_RETRY_2026-12-25.md).
+
+Sonda leggera R3,non prestazioni normali:26758attese,media102,799µs,max1241,unextra>1ms. Stessa scadenza coerente:IRQ0µs,IRQ→READY1164µs,READY→ripresa24µs;task corrente inIRQ runtime/fase2Registry. R2_REGISTRY_WORKER èOFF. Non attribuire tutto alla Registry o a un mutex senza ulteriore misura;TmrSvc non è iltask corrente diquelcampione. Prossimo esperimento utile: attribuzione selettiva lavoro/mutex/descheduling della Registry. Nessun altro cambio architetturale implementato.
+
+Sorgente applicativo ripristinato,patch R4 completa salvata e gitapplycheck passato. Scheda R19e76c50f7,boot529/crash0,16righeisolate,no programma/radio,USBchiusa,nessunJTAGdopoOTAfinale. CacheSDKcontieneR4:non caricarla. Solo Codex opera sorgente/banco. Non è stato eseguito nuovo push.
+
+## CODEX-121 — qualifica USB/rete chiusa, nessun altro esperimento
+
+Andrea ha fissato 20 righe, timer ultimo, e richiesto di completare senza altri obiettivi. Candidato combinato R4+Registry quiet guard: BIN06263594, due finestre da60s, 66.253attese, zero anticipi o extra>1ms, medie47,680/47,621us e massimi819/783us. Media circa6us sopra R19, contatore calcolo concorrente +14,2%; non è una misura percentuale della CPU libera. RAM statica e IRAM invariate, nessun servizio attivo diradato.
+
+Pairing confermato dall’utente: GATT60,091s,45Status,3ADC15000, Wi-FiREADY PASS. Ora continua3607,200s/571catture(285ADC/286digitali), zeroSafety/reset/crash; dopo finestra contatori Power/I2C/DMA a zero. Nuova OTA ordinaria dello stesso BIN e guard10s PASS, boot533/crash0/slotFF/nessun programma/16righe isolate/radioOFF. Owner127 chiuso, USB libera; nessun processo di banco rimasto. I tentativi parziali75,892s e2596,263s non sono ore superate. Nessuna soglia allargata.
+
+Preset v1-candidate ora rende espliciti VM_BUS_RETRY e REGISTRY_QUIET_GUARD ON come nell’immagine provata; sondeOFF. Nuovi contratti documentati, 11gruppi host già passati, risultati e riuso motivato di boot/rollback/persistenza R19 nel [rapporto finale](../SINGLE_BOARD_FIXED_QUALIFICATION_2026-12-25.md). Checklist20/20 soltanto nel perimetro USB/rete, non tagV1 né qualifica elettrica/cluster. Nessun push/tag/main in questa sessione. Non riaprire i NEXT storici automaticamente.

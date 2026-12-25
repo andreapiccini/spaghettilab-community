@@ -271,6 +271,15 @@ ErrorCode device_registry_quiescent(void)
 ErrorCode device_registry_round(void)
 {
     if(!registry.lock)return SYS_INVALID_VALUE;
+#if defined(SBB_EXPERIMENT_REGISTRY_QUIET_GUARD) && SBB_EXPERIMENT_REGISTRY_QUIET_GUARD
+    /* No derived hint: all authoritative fields are checked under their lock.
+     * Producers retain their ordinary wake; active maintenance is unchanged. */
+    hal_lock(registry.lock);
+    uint8_t quiet=!registry.count && !registry.wake_pending &&
+        registry_remote_idle_locked() && registry_quiet_locked();
+    hal_unlock(registry.lock);
+    if(quiet)return ERR_OK;
+#endif
 #if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_B) && SBB_EXPERIMENT_R2_EVENT_SERVICES_B
     extern atomic_uint registry_work_needed;
     if(!atomic_load_explicit(&registry_work_needed,memory_order_acquire))return ERR_OK;

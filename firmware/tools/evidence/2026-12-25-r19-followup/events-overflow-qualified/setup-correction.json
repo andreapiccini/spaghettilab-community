@@ -1,0 +1,4 @@
+{
+  "prior": "events-overflow",
+  "cause": "Test fixture used local registers16..19, exceeding ISA16-local limit; verifier correctly refused it. Fixed fixture uses locals0..13. Original failed result preserved."
+}

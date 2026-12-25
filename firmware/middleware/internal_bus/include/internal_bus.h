@@ -102,6 +102,9 @@ ErrorCode internal_bus_declare(uint16_t network, TopicKind kind, TopicFormat for
  */
 ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *value,
                                uint8_t len);
+/** Same publication; HAL_BUSY means no ownership and no bus effects. Task-only.
+ *  Caller retains arguments and retries; all validations run again at commit. */
+ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
 
 /** Last value, its time and quality. *len = 0 if never published.
  *  Errors: BUS_UNKNOWN_TOPIC. Backlog: BUS-01. */

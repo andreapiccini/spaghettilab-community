@@ -1,0 +1,9 @@
+# BUS-05: evitare la sola notifica vuota nel controllo qualità
+
+Autorizzazione utente: diagnosi/correzione picchi, prima60s fisici, senza peggiorare funzioni o allargare soglie. Classificazione: ottimizzazione locale equivalente, nessun impatto architetturale. Stessi lock, durata/proprietà dati, API, scheduler, task, formati,256topic/256iscrizioni e controllo100ms. Nessuna nuova cache o flag condiviso. Nessuna funzione disabilitata. Non riattivare il precedente esperimento di indice topic scartato.
+
+Prima: internal_bus_check_quality verifica256topic, poi scansiona256iscrizioni anche se changed[] è tuttozero. Dopo: una variabile locale registra se almeno una qualità è davvero diventataSTALE. Solo in quel caso chiama la stessa quality_changed_locked; altrimenti il valore wake corretto èzero e non può esservi alcuna modifica di s.changed. La scansione completa dei topic e l'istante now restano nello stesso lock. Altri percorsi/set_source_lost/pubblicazioni/filtri immutati. Nessuna RAMstatica; verificare framecompilato (massimo16B aggiuntivi).
+
+Evidenza iniziale diagnosticaR19: interruzione puntuale, attesa631µs sulmutex inpublish_at; extra870µs fino alla ripresaVM (990µs fino alla misura utente). Non attribuisce il detentore delmutex e non dimostra che il picco storico1331µs abbia questa causa. Questo esperimento misura un candidato locale, non una conclusione anticipata.
+
+Prima prova fisica60s sul profilo normale, bytecode originale e due radioREADY. Conservare medie,code,picchi,nessunanticipo,progressopeer,crash,archivio ecleanup. Qualificare solo dopo beneficio; prima della promozione regressioniBus/qualità/filtri/concorrenza ed effetti pertinenti su acquisizioni. Se nessunbeneficio dimostrato ripristinare file e firmware normale e76c50f7. Una modifica a sincronizzazione oarchitettura richiederà piano/conferma nuovi.

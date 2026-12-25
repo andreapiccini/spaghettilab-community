@@ -1,0 +1,870 @@
+{
+  "scope": "Approved DEC-VM-BUS-RETRY short physical comparisons and focused logical regressions; diagnostics are not normal-image timing guarantees. No raw USB logs, keys, credentials, BIN/ELF or SDK modified sources.",
+  "records": [
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/APPROVAL.json",
+      "original_sha256": "e053bba427dc6ee56e36d37af2bb5f43bd045b25f6ac44f0bd1b0d0897082fde",
+      "published_sha256": "e053bba427dc6ee56e36d37af2bb5f43bd045b25f6ac44f0bd1b0d0897082fde"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/candidate-build.json",
+      "original_sha256": "d628d6f0c5a32f3ad95adc57e2a087efbe97c24159f6fecdc0a656cc3dbd368a",
+      "published_sha256": "26bafee23f5223fd9711673a42f8da2b9fc19bb1cd2aeae645428ca8f232a99a"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/rapid-preflash.json",
+      "original_sha256": "170988ad1aba5610f451440f63ce1f8ac03ced24e1f9db5b85c3948d0368591a",
+      "published_sha256": "170988ad1aba5610f451440f63ce1f8ac03ced24e1f9db5b85c3948d0368591a"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/frame-budget.json",
+      "original_sha256": "d307bb0e1fdb7a4f9101e3b19ac25ba69a3a389dd9b423e3e1b9a364b4d7e39f",
+      "published_sha256": "d307bb0e1fdb7a4f9101e3b19ac25ba69a3a389dd9b423e3e1b9a364b4d7e39f"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/decision.json",
+      "original_sha256": "3fa0d7ec5c7ed38a7da11aeb1bcb63c1cd5fdf6e12b6d15f63c8c87b42c005cf",
+      "published_sha256": "3fa0d7ec5c7ed38a7da11aeb1bcb63c1cd5fdf6e12b6d15f63c8c87b42c005cf"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/timer/result.json",
+      "original_sha256": "c3a5352c42ba9e296f9cd07ba0dbe4a0a2c46edfa228185a11a5e8b07851f8b1",
+      "published_sha256": "c3a5352c42ba9e296f9cd07ba0dbe4a0a2c46edfa228185a11a5e8b07851f8b1"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "8da223ddb86b0c63a21b622357f99ce70e333cd068c6c9b5c0f4b0a28a247d21",
+      "published_sha256": "8da223ddb86b0c63a21b622357f99ce70e333cd068c6c9b5c0f4b0a28a247d21"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "5fb5d563aee2bfc74446c18c165ca27f7bdef65282f9c9f03c470e11060cdf75",
+      "published_sha256": "4872ffa848b5a33750bbd7010511c2dae88f356598b199df41767a1a21104332"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "cadc9579cdfc0d4676fb09ac4f2413943e094289f69bc3805ee5c34b5e5b1e74",
+      "published_sha256": "9776ddbf959c7a3aec5a32c7779eaa1a8c5458e8a7d7f2f06be9c33bc2bb7c45"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5",
+      "published_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/turn_loop.inc",
+      "original_sha256": "dc7bb12f902dc98a499963e1bc0338f84a807d9a9521762af3969743e7814307",
+      "published_sha256": "dc7bb12f902dc98a499963e1bc0338f84a807d9a9521762af3969743e7814307"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "a028afc0db451c59e6e4f420c2cf1de83342d0e5dfd3fe8c36f6a7abbc36114c",
+      "published_sha256": "a028afc0db451c59e6e4f420c2cf1de83342d0e5dfd3fe8c36f6a7abbc36114c"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "8d380465a455aee3f3909fbde863796031083c3ed18e6e4641dacb92af539a3c",
+      "published_sha256": "8d380465a455aee3f3909fbde863796031083c3ed18e6e4641dacb92af539a3c"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+      "published_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/PLAN.md",
+      "original_sha256": "156e44ce04bc63411a41fd0cfe82e370a3e455b48aad800bd526fab32b9acd44",
+      "published_sha256": "156e44ce04bc63411a41fd0cfe82e370a3e455b48aad800bd526fab32b9acd44"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/candidate-build.json",
+      "original_sha256": "caca219532b29d7fa2f8e8bbe04bc7e7f692f281a63f110558a90912c3105e14",
+      "published_sha256": "df3dae6e590b78a243fb9d7315a9cb6252c78fdadc9ca086e4e5e2b24dc31438"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/rapid-preflash.json",
+      "original_sha256": "c2e392eab7528f31f9e44e8bdbfe5fb844e8b1d73fed77ff2ed18e86cb12cfd0",
+      "published_sha256": "c2e392eab7528f31f9e44e8bdbfe5fb844e8b1d73fed77ff2ed18e86cb12cfd0"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/frame-budget.json",
+      "original_sha256": "7c1b1b3fdc9109f9d9a3cabc2ea50e4b50272584ff9df67c0d6b1423bb28be57",
+      "published_sha256": "7c1b1b3fdc9109f9d9a3cabc2ea50e4b50272584ff9df67c0d6b1423bb28be57"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/decision.json",
+      "original_sha256": "0b7ee0c094a6ad32a9b492f63d5291804dc8d4252f696c40baa0218e5b165b39",
+      "published_sha256": "0b7ee0c094a6ad32a9b492f63d5291804dc8d4252f696c40baa0218e5b165b39"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/timer/result.json",
+      "original_sha256": "792672a02383d7f499152851993a607ca884b75d3b6ceb519f39cc52dd9c375e",
+      "published_sha256": "792672a02383d7f499152851993a607ca884b75d3b6ceb519f39cc52dd9c375e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "675e379c8beacfb0b6890ddab3c5eb7c3cc0acda411f1caa53f9a69d44758bec",
+      "published_sha256": "675e379c8beacfb0b6890ddab3c5eb7c3cc0acda411f1caa53f9a69d44758bec"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "549c1c592137ee0419a49680048a0c077b8213ada48ffc472de1fff1e96b56d6",
+      "published_sha256": "8f9f21de288da0da004b151c40b436bcf60e984d3c419518cd9f7b2fe0fc4da7"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "6638443666245c5403d2549818a6f18f5f0156a77e6319370f919cd0f239e43e",
+      "published_sha256": "c187ea4b3ec5fa2ccd9939075d74a86efbe49d475a9d5e8d43620bc4e2750d92"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5",
+      "published_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "87d948c9fbe71751c263dbb21c34638b8e17cc69ea98b723e1aa6b6aa94bef56",
+      "published_sha256": "87d948c9fbe71751c263dbb21c34638b8e17cc69ea98b723e1aa6b6aa94bef56"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/turn_loop.inc",
+      "original_sha256": "5ee4a2c0d932aefd3192daa73ceb06c2bcbde13939db3f1718e762a05bda377b",
+      "published_sha256": "5ee4a2c0d932aefd3192daa73ceb06c2bcbde13939db3f1718e762a05bda377b"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "3e8938bd828ba419d496096fb60b207cae1facfe145a25ebf4b18e2c805fde65",
+      "published_sha256": "3e8938bd828ba419d496096fb60b207cae1facfe145a25ebf4b18e2c805fde65"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "8d380465a455aee3f3909fbde863796031083c3ed18e6e4641dacb92af539a3c",
+      "published_sha256": "8d380465a455aee3f3909fbde863796031083c3ed18e6e4641dacb92af539a3c"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+      "published_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r2-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/PLAN.md",
+      "original_sha256": "e437ca5f14cb2e393ffcee2579172a47028e6b7cbcd197ea069b8579106b7d6f",
+      "published_sha256": "e437ca5f14cb2e393ffcee2579172a47028e6b7cbcd197ea069b8579106b7d6f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/candidate-build.json",
+      "original_sha256": "b5c3b4069b0a2bb1c1f564c29bf2a80e3b7a413d45c8999984ca5eda4e2a4d6c",
+      "published_sha256": "26e823b1c6bf17d7700aa4bac683856ab6403b091854c2c45481fbea442e2bc8"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/rapid-preflash.json",
+      "original_sha256": "d4c949163fe5d146fb5470efe224ef599083a7c8db4d3be51fa0f4f2b7753a07",
+      "published_sha256": "d4c949163fe5d146fb5470efe224ef599083a7c8db4d3be51fa0f4f2b7753a07"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/frame-budget.json",
+      "original_sha256": "3b350eeda4b6b79428311ad1b5cf7295356ae616075488ecf698e583dba96fa3",
+      "published_sha256": "3b350eeda4b6b79428311ad1b5cf7295356ae616075488ecf698e583dba96fa3"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/decision.json",
+      "original_sha256": "b6e33d70bbc27555568e18aee4dd859964c6300835d895ae2685af15be00ca8f",
+      "published_sha256": "b6e33d70bbc27555568e18aee4dd859964c6300835d895ae2685af15be00ca8f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/host-checks.json",
+      "original_sha256": "510f389ea060c468cd7a077f61e346b7cf0dd6684b84909fb4553c9c9f3d079a",
+      "published_sha256": "30d0cd028b749ed5c14fd58a98635565b0d18ec14cfeaa224457cdeddc942f72"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/timer/result.json",
+      "original_sha256": "e72a841fee6c4c269d71f31d54693154120cabfd1edf364a1988714278af09dd",
+      "published_sha256": "e72a841fee6c4c269d71f31d54693154120cabfd1edf364a1988714278af09dd"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "e9fbaf5a20339198df6caba12383d3867097eaa16dd91054a265a2999c7231d9",
+      "published_sha256": "e9fbaf5a20339198df6caba12383d3867097eaa16dd91054a265a2999c7231d9"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "4e97506f23c184a84ac22155ab7894566e715f0bf760393cafe0be1118caa8e1",
+      "published_sha256": "2e61eebeccbd32f1046ecc7b1aca904012d4ad5f390b05d8a89ce2876d057e42"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "facb602d10fc236193ca493aeef52d99fdf7832492eec673dc0337aeb81b3907",
+      "published_sha256": "ebbf6511b07f96c7184300b6841d596b64ea8a5df5012150c71e85362ec5417c"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5",
+      "published_sha256": "5d2871820edc684b269fcc6fbbf45bf92364b8abfbb9a0bbfced08dac3bfead5"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+      "published_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+      "published_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+      "published_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/host-checks.json.attempt1",
+      "original_sha256": "ccedd796029dd39017df25669d23110b66fa6bf1b1653d562301e6f78c080ea0",
+      "published_sha256": "6b1a0077a1b5f07d734ddd536393bc536494c2b08868876cf1089a62cb6bdb90"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-2026-12-25/host/Testing/Temporary/LastTest.log",
+      "original_sha256": "2d4045529f787203be0f5d28f36c4e5ffe7269bb8f8095296eb4219c25308876",
+      "published_sha256": "82dd1425d802aa3996c38aeceb734554b82a92b4ad4c14daf92234e6c9ddbedd"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/PLAN.md",
+      "original_sha256": "7de17eb4a7a9720f9675f0e9b44be3b4c4f1cbaa5b3dc54641dad01e5063b5e2",
+      "published_sha256": "7de17eb4a7a9720f9675f0e9b44be3b4c4f1cbaa5b3dc54641dad01e5063b5e2"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/candidate-build.json",
+      "original_sha256": "33f0ee9ee75bbcbb008e572b8d0502b4a86112d234a6fc943c760a662a934d27",
+      "published_sha256": "9fbb18fa9263fff3347fedcd91daba960f3629a99a50082fc019dff677f4a110"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/rapid-preflash.json",
+      "original_sha256": "0b561b6ceb4acdb15c80b9ad6c25014617935bee30351c2799287159b6744932",
+      "published_sha256": "0b561b6ceb4acdb15c80b9ad6c25014617935bee30351c2799287159b6744932"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/frame-budget.json",
+      "original_sha256": "3af99ebe462c495c5f6ed38d916b7737635839f3ee450439ff9b20d8d6cea70a",
+      "published_sha256": "3af99ebe462c495c5f6ed38d916b7737635839f3ee450439ff9b20d8d6cea70a"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/decision.json",
+      "original_sha256": "1c95d5393d2301fe7f9808be03a13d6ded09c5b031f4145bccc4cd9aee53219c",
+      "published_sha256": "1c95d5393d2301fe7f9808be03a13d6ded09c5b031f4145bccc4cd9aee53219c"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-restored.json",
+      "original_sha256": "9eec7e397b01a67b2ed2bb4655e7fc674e0b2aa6d1099bbba0b907f8617b169d",
+      "published_sha256": "9eec7e397b01a67b2ed2bb4655e7fc674e0b2aa6d1099bbba0b907f8617b169d"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/development-patch.json",
+      "original_sha256": "0b123ae20153e77cb60198357bdeb401e06e761f656d6f6f6fb7a2d34c2cecb1",
+      "published_sha256": "0b123ae20153e77cb60198357bdeb401e06e761f656d6f6f6fb7a2d34c2cecb1"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/DEC-VM-BUS-RETRY-R4.patch",
+      "original_sha256": "b4f9adb060bd4af232e0a146a22da116d61f116a3f2f6bbb61e5300fc064e940",
+      "published_sha256": "b4f9adb060bd4af232e0a146a22da116d61f116a3f2f6bbb61e5300fc064e940"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/host-checks.json",
+      "original_sha256": "76d69d9b8f39edb5ff71255d0a43987d216fcb596f7efc1155605c487bf0224f",
+      "published_sha256": "993376e098044b4d234214704d1837534a6c02535af2998c79631322cfd580e6"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/timer/result.json",
+      "original_sha256": "ef2be156c0dc1ff4986140e6cef85fc07a49fa505eede2f7c2e953f2f700ea5a",
+      "published_sha256": "ef2be156c0dc1ff4986140e6cef85fc07a49fa505eede2f7c2e953f2f700ea5a"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "8e538233056a304b3b07a0b1854e6e1fb78e4e434f2c91b3180f3b9d3d9a123f",
+      "published_sha256": "8e538233056a304b3b07a0b1854e6e1fb78e4e434f2c91b3180f3b9d3d9a123f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/events/result.json",
+      "original_sha256": "0912fea5b6dc3ba05e95c33b87757aab5546c4a9fc7992f80426ba277ba0a89c",
+      "published_sha256": "0912fea5b6dc3ba05e95c33b87757aab5546c4a9fc7992f80426ba277ba0a89c"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/timer/radio-setup-attempts.jsonl",
+      "original_sha256": "855839e48f95905a532ebaf765a7014485e0a4eee2b1239fcc5c2be15e6531f6",
+      "published_sha256": "16085b019a3b4cd87faf30c1ac0987b67dc2c43f641c967f560158da12e0fe88"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "19cbb939113ac3355c563a3d93ceebbdfc4c47d323304ee3f39b9b13df04f125",
+      "published_sha256": "a8e46cfb9a9c4fe7979046a80b0b86ff8941c36638f639948713f89d75091584"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+      "published_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/platform/sim/sim_control.h",
+      "original_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+      "published_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/test/interpreter/test_vm_bus_retry.c",
+      "original_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+      "published_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/test/interpreter/test.cmake",
+      "original_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+      "published_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+      "published_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+      "published_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "97b02c2c3777f25e4751e4d15ef5b354b391ebc7fa7784d66becb5055f560db0",
+      "published_sha256": "97b02c2c3777f25e4751e4d15ef5b354b391ebc7fa7784d66becb5055f560db0"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/CMakePresets.json",
+      "original_sha256": "5332de53b0efccb21fbf8dfedfd6b641c432f1d4c23653e2b601ceb02134f4c4",
+      "published_sha256": "5332de53b0efccb21fbf8dfedfd6b641c432f1d4c23653e2b601ceb02134f4c4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+      "published_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/platform/sim/sim_control.h",
+      "original_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+      "published_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/test/interpreter/test_vm_bus_retry.c",
+      "original_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+      "published_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/test/interpreter/test.cmake",
+      "original_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+      "published_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/test/programs/bus_retry.sbs",
+      "original_sha256": "cecef08425508afd99b84c3a7b89964faab1e67630808b88b3bf9ddab17b435d",
+      "published_sha256": "cecef08425508afd99b84c3a7b89964faab1e67630808b88b3bf9ddab17b435d"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/turn_loop.inc",
+      "original_sha256": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938",
+      "published_sha256": "97f870bd989f7ddbd2636d9eac7bbdbd9eed0021ff13a9e697af5292c5121938"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+      "published_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+      "published_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "97b02c2c3777f25e4751e4d15ef5b354b391ebc7fa7784d66becb5055f560db0",
+      "published_sha256": "97b02c2c3777f25e4751e4d15ef5b354b391ebc7fa7784d66becb5055f560db0"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/complete-source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r4-2026-12-25/host/Testing/Temporary/LastTest.log",
+      "original_sha256": "e3715bc8226f18a6fd92771982fdbcd8cca5f3e26024d6574cc38d192dbf256e",
+      "published_sha256": "73b267dcefe89aa57a18c86a9d7598dcbae24046b9f021bfe25e0228ccf8ceae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/PLAN.md",
+      "original_sha256": "bcb2ac6e8182c38e339aad633c7ad88d4d58d5935e81bbd19e0722d295c678d5",
+      "published_sha256": "bcb2ac6e8182c38e339aad633c7ad88d4d58d5935e81bbd19e0722d295c678d5"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/candidate-build.json",
+      "original_sha256": "46efc98a53038f429646108b3862790fb1bb26ce9e9e5922ea37682cd70ebff0",
+      "published_sha256": "062bd4d0b1ade3c7a763482aa0038be368aa2bc37e0b13ef4123fee1507280f5"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/rapid-preflash.json",
+      "original_sha256": "b706b81231a8d546ca80cbd52ea84269fb9e763a450044bedd9c8d7f69ad0b9c",
+      "published_sha256": "b706b81231a8d546ca80cbd52ea84269fb9e763a450044bedd9c8d7f69ad0b9c"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "0b00cd512dd21ca2f1a905add19e5b760348ffe38cca9996a0e630e9f9cc0521",
+      "published_sha256": "0b00cd512dd21ca2f1a905add19e5b760348ffe38cca9996a0e630e9f9cc0521"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "0c1e53b606bbf1a57d104c67736f6c0edf2f1627b847e6f7ce4c1ee3b9231d35",
+      "published_sha256": "8294e364fccd37f0c98404cfe6307ce37e1b4e9a8f9e95e736b77c59a12d629e"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "dcd9ca51f5da820f84da569cba9cbefac04c54fc55f13745416e7f3596a0e0ad",
+      "published_sha256": "dcd9ca51f5da820f84da569cba9cbefac04c54fc55f13745416e7f3596a0e0ad"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "5efc5f914549659d97743035edc7876fe584dcdf863f996413000fe4f035e903",
+      "published_sha256": "dd817f6d95017a5734d655b3fb352fe7c75bc67b0849c815413b47792a0197ce"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae",
+      "published_sha256": "ce1418d14e298eddafa780756d25dcf0731523d767b3116bea4c6651172b38ae"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+      "published_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/platform/sim/sim_control.h",
+      "original_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+      "published_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+      "published_sha256": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/test/interpreter/test_vm_bus_retry.c",
+      "original_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+      "published_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/test/interpreter/test.cmake",
+      "original_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+      "published_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+      "published_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+      "published_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+      "published_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-r3-diag-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/PLAN.md",
+      "original_sha256": "f8845f8eb2606ef9c7f6ddbf0ea57b69f4b64820671c3e55c3d1a2d9fc581425",
+      "published_sha256": "f8845f8eb2606ef9c7f6ddbf0ea57b69f4b64820671c3e55c3d1a2d9fc581425"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/candidate-build.json",
+      "original_sha256": "e58030eb59c8cc26572bc054d95f935c02c0e7e481f680fa368d45da7408c1f5",
+      "published_sha256": "aaa389f753ebe7498f7a023bee7c2fa244d1f27f282836ea3ac28af134be0b6b"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/rapid-preflash.json",
+      "original_sha256": "46e5a73d62333bad53b32b5d965fd1d9d7125fe7ac3877e878868aae98c8304d",
+      "published_sha256": "46e5a73d62333bad53b32b5d965fd1d9d7125fe7ac3877e878868aae98c8304d"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-restored.json",
+      "original_sha256": "bfd291c24bdf2bf6c6ca3720f9a435b7317d223254585ab857c38a6044ef8354",
+      "published_sha256": "bfd291c24bdf2bf6c6ca3720f9a435b7317d223254585ab857c38a6044ef8354"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/timer-flash-writes/result.json",
+      "original_sha256": "7473df2ba2146a349e17b300f3db02ffdfcd7094b45b2c794ea158328b5c8543",
+      "published_sha256": "7473df2ba2146a349e17b300f3db02ffdfcd7094b45b2c794ea158328b5c8543"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/timer-and-trace/trace-analysis.json",
+      "original_sha256": "fbc5b8ebb1dd7def17be82f7a872e60a5cfc3ad7ccc24d12d53e27a6f447ccfb",
+      "published_sha256": "fbc5b8ebb1dd7def17be82f7a872e60a5cfc3ad7ccc24d12d53e27a6f447ccfb"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/timer-and-trace/trace-result.json",
+      "original_sha256": "6e8adb0aa73395a8d2652c82100790068eecdeb7d272346bbe70ba997e2b2685",
+      "published_sha256": "6e8adb0aa73395a8d2652c82100790068eecdeb7d272346bbe70ba997e2b2685"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/timer-flash-writes/radio-setup-attempts.jsonl",
+      "original_sha256": "0b2ded75a34d39b63014a1d15abbee1a018fa13478702b7dcae9636e6c5db1cf",
+      "published_sha256": "acf8ae01f270b126c68d396944f8b3fed9f1d2dbdba43d03a76cef8278b538cb"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/CMakeLists.txt",
+      "original_sha256": "be686c58674aff7818ccd881c52c2d22aa2024fac5df1cac5d8503a954f94d63",
+      "published_sha256": "be686c58674aff7818ccd881c52c2d22aa2024fac5df1cac5d8503a954f94d63"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/deadline_trace.inc",
+      "original_sha256": "f16c6021ac824ea1a107a6de8eadba3775408560665a4f0c0c743e346118fe7e",
+      "published_sha256": "f16c6021ac824ea1a107a6de8eadba3775408560665a4f0c0c743e346118fe7e"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_threads.c",
+      "original_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+      "published_sha256": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/sim/hal_platform_services_sim.c",
+      "original_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+      "published_sha256": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/sim/sim_control.h",
+      "original_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+      "published_sha256": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_deadline_esp32s3.c",
+      "original_sha256": "0bb40977500e3a3f478876ca94823883465e2627630bea9de01d6bc830d3673e",
+      "published_sha256": "0bb40977500e3a3f478876ca94823883465e2627630bea9de01d6bc830d3673e"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "original_sha256": "349e92b8ab43518577d8cb98b436d4028f0827aa099da7eaf8280da9124da9a0",
+      "published_sha256": "349e92b8ab43518577d8cb98b436d4028f0827aa099da7eaf8280da9124da9a0"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/hal/platform_services/include/hal_platform_services.h",
+      "original_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+      "published_sha256": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/test/interpreter/test_vm_bus_retry.c",
+      "original_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+      "published_sha256": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/test/interpreter/test.cmake",
+      "original_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+      "published_sha256": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/interpreter/svc_bus.c",
+      "original_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+      "published_sha256": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/interpreter/interpreter_private.h",
+      "original_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+      "published_sha256": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/interpreter/debug.c",
+      "original_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+      "published_sha256": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/interpreter/interpreter.c",
+      "original_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+      "published_sha256": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/scheduler/scheduler.c",
+      "original_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+      "published_sha256": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/app/interpreter/include/interpreter.h",
+      "original_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+      "published_sha256": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/middleware/internal_bus/internal_bus.c",
+      "original_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+      "published_sha256": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/source-overlay/firmware/middleware/internal_bus/include/internal_bus.h",
+      "original_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+      "published_sha256": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e"
+    },
+    {
+      "path": "v1-vm-bus-retry-wake-diag-2026-12-25/candidate-build.json.attempt1",
+      "original_sha256": "d2cc7465eb62509d6f8a9d1da8c22974864d7be0d655f32d28f486d7afc392cd",
+      "published_sha256": "9ac063828672dc5bdc53c3ddbf79bfe2d4d9559db0ee9d1579a5bb9785a80a7f"
+    },
+    {
+      "path": "v1-vm-bus-retry-final-restore-2026-12-25/guard/result.json",
+      "original_sha256": "704a2c49d4946ad320a94e49e52c76e23efc67d765c38a2980c377ae33e1161b",
+      "published_sha256": "704a2c49d4946ad320a94e49e52c76e23efc67d765c38a2980c377ae33e1161b"
+    },
+    {
+      "path": "v1-vm-bus-retry-final-restore-2026-12-25/normal-install.json",
+      "original_sha256": "537524e650266f950122e76b84ba0c644eaea344fad08d887542800210f063c8",
+      "published_sha256": "1c8074c26a2de72f44968ee1913369c3a7caaa80cfe05038b3a4ba1a8b305ff4"
+    }
+  ]
+}

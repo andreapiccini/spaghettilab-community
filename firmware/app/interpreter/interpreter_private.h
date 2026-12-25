@@ -38,6 +38,10 @@ typedef struct {
 extern Package package;
 extern ProtothreadContext contexts[MAX_PROTOTHREADS];
 extern uint8_t context_count;
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+/* Runtime-owned instruction already begun, no bus effects committed yet. */
+extern uint32_t vm_bus_retry_mask;
+#endif
 extern uint32_t globals[VM_GLOBALS];
 extern uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
 extern VmBuffer buffers[VM_MAX_BUFFERS];
@@ -105,6 +109,7 @@ ErrorCode run_service(ProtothreadContext *ctx, uint16_t id, TurnResult *result);
 
 /** "turn continues" marker for run_control / run_service. */
 #define TURN_CONTINUE ((TurnResult)0xFF)
+
 
 /* ---- Services (VM-05) ---------------------------------------------- */
 

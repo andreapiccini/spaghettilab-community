@@ -1,0 +1,184 @@
+{
+  "completed": true,
+  "scope": "Physical VM scalar/buffer/control instructions, isolated delayed traps, verifier negatives and128KiB boundary; no physical outputs or firmware changes",
+  "cases": [
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "load_start_seconds": 5.2555104159982875,
+      "expected": {
+        "0": [
+          12,
+          2,
+          35,
+          4294967294,
+          4294967295,
+          1,
+          1,
+          1,
+          1,
+          5,
+          95,
+          90,
+          256,
+          4,
+          5,
+          4294967295
+        ],
+        "1": [
+          1076887552,
+          1074790400,
+          1084227584,
+          1080033280,
+          1,
+          1,
+          1,
+          1,
+          3214934016,
+          1091567616,
+          4294967294
+        ],
+        "2": [
+          14,
+          42
+        ],
+        "3": [
+          16,
+          255,
+          4660,
+          13330,
+          52,
+          18,
+          151
+        ]
+      }
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error_code": 2052,
+      "position": 28
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error_code": 2051,
+      "position": 43
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error_code": 2055,
+      "position": 57
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "before": 862,
+      "after": 883
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 5: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 7: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0904 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0907 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_begin: error 0x0901 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_begin: error 0x0904 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_begin: error 0x0906 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "load_end: error 0x0903 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "bytes": 131072,
+      "load_start_seconds": 12.632460874971002,
+      "marker": 4660,
+      "limits": "Does not resolve contradictory PRG-01/70KB requirement"
+    }
+  ],
+  "both_ready": {
+    "board": "<board-under-test>",
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "boot_before": 531,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 55.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 531,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

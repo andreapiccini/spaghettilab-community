@@ -36,6 +36,11 @@ uint64_t sim_max_engine_sleep_us(void);
 ErrorCode sim_set_unique_id(uint64_t id);
 /** Move time forward, deliver timer ticks and finish due operations. */
 void sim_advance_us(uint64_t us);
+#ifndef SBB_SIM_THREADS
+/** Test-only deterministic contention: next valid, otherwise-free try attempts
+ * return HAL_BUSY without taking a lock. Reset clears the schedule. */
+void sim_try_lock_busy(uint32_t attempts);
+#endif
 /** Run exactly one round of a context created with hal_context_create. */
 void sim_step(ContextId id);
 

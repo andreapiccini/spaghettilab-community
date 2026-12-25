@@ -125,3 +125,8 @@ eFuse/chiavi/erase e dispositivi estranei. Codex è l'unico operatore della
 scheda e del sorgente; Claude analizza e propone tramite tools/coordination/.
 A ogni scambio mostrare all'utente una sintesi di prove, motivazioni e decisioni.
 Testo e contesto della nuova direttiva in CODEX-015 del registro condiviso.
+
+
+### Checklist definitiva: singola scheda, USB e rete
+
+Istruzione esplicita dell’utente: creare e completare una checklist definitiva senza aggiungere altri obiettivi; il picco sporadico del timer va affrontato per ultimo. Per questa campagna usare esclusivamente `tools/SINGLE_BOARD_USB_NETWORK_CHECKLIST.md` e il relativo JSON: 20 righe fisse, SB-20 timer ultima. Le altre liste sono cronologia e copertura generale, non nuove condizioni automatiche di chiusura del banco. Non ripetere PASS validi sulla stessa immagine; dopo modifiche motivare e rieseguire solo le righe impattate. Conservare fallimenti e limiti; nessuna soglia allargata né chiusura di tutti i106ticket/256criteri dal solo sottoinsieme. Nuove funzionalità o ulteriori ottimizzazioni restano fuori; guasti reali durante le prove riaprono la riga pertinente. Restano le regole sulle modifiche architetturali e la distinzione tra prova funzionale, diagnosi e prestazioni normali.

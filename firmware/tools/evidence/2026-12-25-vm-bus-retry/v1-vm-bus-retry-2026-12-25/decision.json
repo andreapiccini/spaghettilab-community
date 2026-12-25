@@ -1,0 +1,35 @@
+{
+  "selected": false,
+  "reason": "Peak screening improves but mean60.4/60.5us and compute throughput worsen versus fresh normal41.4us. Not selected; local R2 removes per-opcode bitmap checking within same approved plan.",
+  "control": {
+    "samples": 27995,
+    "min_extra_us": 7,
+    "mean_extra_us": 60.38667619217718,
+    "max_extra_us": 716,
+    "sum_extra_us": 1690525,
+    "early_count": 0,
+    "over_10us": 25235,
+    "over_100us": 4336,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001362,
+    "max_at_us_mod32": 67113380,
+    "max_at_from_start_us": 20172239
+  },
+  "writes": {
+    "samples": 27957,
+    "min_extra_us": 7,
+    "mean_extra_us": 60.53693171656472,
+    "max_extra_us": 699,
+    "sum_extra_us": 1692431,
+    "early_count": 0,
+    "over_10us": 25194,
+    "over_100us": 4426,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000484,
+    "max_at_us_mod32": 191900176,
+    "max_at_from_start_us": 45411000
+  },
+  "cleanup_completed": true
+}

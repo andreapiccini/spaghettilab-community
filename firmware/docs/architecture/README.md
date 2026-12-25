@@ -1,3 +1,5 @@
+> **Qualifica corrente USB/rete: 20/20 PASS.** [Contratti VM/bus e Registry](VM_BUS_RETRY_AND_QUIET_REGISTRY.md); profilo `v1-candidate` allineato al binario qualificato. Il rapporto finale distingue nuove prove e riuso delle evidenze storiche. Nessun nuovo obiettivo automatico.
+
 > **Checkpoint 25 dicembre:** [stato e ripresa](../../tools/RESUME_2026-12-25.md), [prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md). Profilo `v1-candidate`, Wi-Fi priorità 3, PSRAM 80 MHz e hint Runtime righe. Prevale sui NEXT storici; leggere i criteri temporali e di riconnessione ancora aperti. Nessun tag/release e nessuna chiusura indistinta dei criteri originali.
 
 > **Checkpoint digitale24dicembre:** [4b09 e provePSRAM](../../tools/DIGITAL_PSRAM_2026-12-24.md). Due radioREADY+TCP+3×15000campioni a10k/100k/1MHz60sPASS, minimi conservativi11443B interni/111652BPSRAM; nessun nuovo pool, slot8/8. Fallback262000/1MHz conradioOFF,ADC/digitale,timer eOTAuscitaPASS. Ultimo443/crash0/VMferma/16isolate/radioOFF, owner101chiuso21. FlagdefaultOFF e restantiqualifiche aperte; autorizzata la prosecuzione autonoma su singola scheda. Prevale sulle proposte/stati storici sotto.

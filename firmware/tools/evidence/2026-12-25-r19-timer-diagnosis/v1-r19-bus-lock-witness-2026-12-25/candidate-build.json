@@ -1,0 +1,195 @@
+{
+  "completed": true,
+  "scope": "R19 existing mutex witness retargeted to internal bus; no functional changes",
+  "source_commit": "cc22cb71138147a212316b91dfa9265d8988b02d",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "v1-candidate",
+        "-B",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-DSDKCONFIG=<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSBB_DIAG_R2_BUS_LOCK_WITNESS=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=ON",
+        "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=ON",
+        "-DSBB_DIAG_R2_ROW_LOCK_TRACE=ON",
+        "-DSBB_DIAG_RADIO_START_REASON=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=OFF"
+      ],
+      "exit": 0,
+      "seconds": 4.371295124990866
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 23.78895424993243
+    },
+    {
+      "step": "image",
+      "args": [
+        "<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "<WORKDIR>/v1-r19-bus-lock-witness-2026-12-25/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06537358299829066
+    }
+  ],
+  "source_files": {
+    "firmware/CMakeLists.txt": "9791bccd95244dd3433e2417d544042e85600072929822fbe75ac2ba5c4378fe",
+    "firmware/middleware/internal_bus/internal_bus.c": "a93f7660fd928af990c7c5a9e34e3c03ecc1c07aaad902e4d5e57b68ea43c45e",
+    "firmware/middleware/row_manager/row_manager.c": "4038d3f06ccbc16be39688dc50ec4cfeb35b91a9b3f7f9fc8670698edcb9620d"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_DEADLINE_TRACE=1",
+    "-DSBB_DIAG_R2_BUS_LOCK_WITNESS=1",
+    "-DSBB_DIAG_R2_CRITICAL_WINDOW_TRACE=1",
+    "-DSBB_DIAG_R2_ROW_LOCK_TRACE=1",
+    "-DSBB_DIAG_R2_SYSCALL_CONTEXT_TRACE=1",
+    "-DSBB_DIAG_RADIO_START_REASON=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f3dc",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f44c",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385254",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403804b0",
+        "bytes": 95
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380510",
+        "bytes": 460
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403806dc",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403806f4",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380748",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c694",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038dc30",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038dc58",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038dc74",
+        "bytes": 242
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038dd68",
+        "bytes": 1454
+      },
+      {
+        "name": "may_run",
+        "address": "4038ea50",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f4d8",
+        "bytes": 136
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f394",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e318",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f3b8",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f560",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f664",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e87c",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f90c",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5908,
+    "static_delta_bytes": 928,
+    "iram_delta_bytes": 768
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1446320,
+    "sha256": "f97cacf9155c94cdb545a848bfdb108227d42c31f19082665971ff304c8fea88",
+    "flow_version": "1.0.0"
+  }
+}

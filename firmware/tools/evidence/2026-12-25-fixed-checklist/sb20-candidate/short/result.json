@@ -1,0 +1,98 @@
+{
+  "completed": true,
+  "scope": "Digital block candidate, BOTH radiosREADY, three identical150000sample1MHz captures; negative outcomes preserved, no frequency/capacity changes",
+  "image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "cases": [
+    {
+      "index": 1,
+      "completed": true,
+      "capture": {
+        "capture_id": 6,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.370658583007753
+    },
+    {
+      "index": 2,
+      "completed": true,
+      "capture": {
+        "capture_id": 7,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.364202458062209
+    },
+    {
+      "index": 3,
+      "completed": true,
+      "capture": {
+        "capture_id": 8,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.357937084045261
+    }
+  ],
+  "faults": [],
+  "boot_before": 531,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "both_ready": {
+    "board": "<board-under-test>",
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "clock_reference": {
+    "host_monotonic": 785904.38906925,
+    "device_us": 793586887
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 54.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 531,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

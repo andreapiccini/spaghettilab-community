@@ -1,0 +1,7 @@
+# Diagnosi acquisizione immediata o bloccante del mutex
+
+Estende solo il precedente selettore diagnostico temporaneoBUS_LOCK_WITNESS, senza API/stati/contratti di prodotto nuovi. Nel backendbanco HAL effettua un tentativoxSemaphoreTake(0); se fallisce usa lo stessoxSemaphoreTake(portMAX_DELAY) originale, se riesce non prende una seconda volta. Tutte le chiamate ritornano ancora solo con ilmutexacquisito: niente returnBUSY, nuova sospensione VM o rimozione di servizi. Può cambiare il timing osservato: non è una qualifica prestazionale né il disegno try-publish proposto, che resta da approvare.
+
+Scopo: distinguere tempo reale dentroTake e tempo degliobserver, e annotare successoimmediato/fallimento del primo tentativo. Se il primo tentativo fallisce ma non finisce alcunattesa lunga, non dedurne costo; se riesce, il ritardo elapsed può comunque includere preemption nella sezione interna SDK.
+
+Bufferdiagnostico privato:8recordcircolari da32B più massimo32B e contatori8B =296Bstatici, nessunaheap/coda/task, nessuna log inISR. Recordsolo seacquisizione≥100µs durante finestra breve osservata:deadline,begin,end,lock,caller,immediate,taken,index. Finestra60s,due radioREADY ebytecodeoriginale. Riportare overwritecount ecorrelare deadline. DumpGDBsoloafterStop/Delete/radioOFF. Ripristino quattrofilesorgente dopo congelamento e normaleR19 viaOTA/boot dopoJTAG. NessunSDKmodificato o funzionedisabilitata. Non risolve la causa: la misura deve decidere la fase successiva.

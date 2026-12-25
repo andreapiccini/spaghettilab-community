@@ -1,0 +1,122 @@
+{
+  "scope": "Private observer with nonblocking first attempt then original indefinite blocking fallback; diagnostic timing differs from production",
+  "record_count": 19,
+  "overwritten": 11,
+  "worst_take": {
+    "deadline_us": 33067695,
+    "take_begin_us": 33067266,
+    "take_end_us": 33068196,
+    "lock": 1070505156,
+    "caller_pc": 1107381994,
+    "immediate": 0,
+    "taken": 1,
+    "ordinal": 2,
+    "take_span_us": 930
+  },
+  "retained_records": [
+    {
+      "deadline_us": 50607793,
+      "take_begin_us": 50607433,
+      "take_end_us": 50607560,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 11,
+      "take_span_us": 127
+    },
+    {
+      "deadline_us": 59060627,
+      "take_begin_us": 59060372,
+      "take_end_us": 59061088,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 12,
+      "take_span_us": 716
+    },
+    {
+      "deadline_us": 61196543,
+      "take_begin_us": 61196444,
+      "take_end_us": 61196644,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 13,
+      "take_span_us": 200
+    },
+    {
+      "deadline_us": 69055416,
+      "take_begin_us": 69055306,
+      "take_end_us": 69055432,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 14,
+      "take_span_us": 126
+    },
+    {
+      "deadline_us": 69746400,
+      "take_begin_us": 69746265,
+      "take_end_us": 69747089,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 15,
+      "take_span_us": 824
+    },
+    {
+      "deadline_us": 72356005,
+      "take_begin_us": 72355461,
+      "take_end_us": 72356079,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 16,
+      "take_span_us": 618
+    },
+    {
+      "deadline_us": 72654832,
+      "take_begin_us": 72654305,
+      "take_end_us": 72654768,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 17,
+      "take_span_us": 463
+    },
+    {
+      "deadline_us": 81179041,
+      "take_begin_us": 81178553,
+      "take_end_us": 81178783,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 18,
+      "take_span_us": 230
+    }
+  ],
+  "critical_deadline": 69746400,
+  "matching_critical_records": [
+    {
+      "deadline_us": 69746400,
+      "take_begin_us": 69746265,
+      "take_end_us": 69747089,
+      "lock": 1070505156,
+      "caller_pc": 1107381994,
+      "immediate": 0,
+      "taken": 1,
+      "ordinal": 15,
+      "take_span_us": 824
+    }
+  ],
+  "pc_sources": "0x42014eea: publish_at at <WORKDIR>/cpu-diagnostic-counters/firmware/middleware/internal_bus/internal_bus.c:342\n",
+  "interpretation_limit": "immediate=0 proves first attempt failed, not duration blocked or pure CPU cost; immediate=1 excludes fallback wait but not preemption/SDK critical-section wait"
+}

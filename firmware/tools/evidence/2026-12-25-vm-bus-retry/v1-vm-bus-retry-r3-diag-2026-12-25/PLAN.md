@@ -1,0 +1,5 @@
+# R3: attribuzione del picco residuo con osservatori esistenti
+
+PrimoR3normale43,411µs/max726; con3scritture43,496µs/max1407/2oltre+1ms. Nessuna promozione. Usare soloDEADLINE_TRACE+SYSCALL_CONTEXT+CRITICAL_WINDOW esistenti,nonROW_LOCK(ilTryBUSYèatteso),nonPUBLISH_COST(ilritornoBUSYrichiederebbe bilanciareprofiler). Nessunmodifica codicefunzionale oSDK. Diagnostica separata dalbudget normali16B;entro2KiB staticidiagnostici e8KiB clusterIRAM.
+
+Stessotest60s con3scritture,due radioREADY. Source7WARNpoiINFO abilitaosservatoreprimaLoad/Start. Nessunablationenoriduzioneletture. DopoStop/Delete/radioOFF leggere soloquattrosondenominate,coerenzadeadline/ID;nessunaattribuzionemaxindipendenti. Le sonde alteranocarico:nonconfrontarlecomeperformance normale. JTAGsolo dopo finestra;successivaOTA ordinaria/avvio pulito obbligatorio perwatchdog. Ripristino642dc(R3) oppuree76(R19)secondodecisione. Obiettivodistinguereblocchi diversi ocontenutopub/callbackdaIRQ/VMcheckpoint;nessunastoriacausaleanticipata.

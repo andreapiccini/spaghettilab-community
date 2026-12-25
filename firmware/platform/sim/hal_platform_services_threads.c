@@ -343,6 +343,19 @@ ErrorCode hal_lock(HalLock *lock)
     return pthread_mutex_lock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
 #endif
 }
+ErrorCode hal_try_lock(HalLock *lock)
+{
+    if(!lock)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+#endif
+    int taken=pthread_mutex_trylock(&lock->mutex);
+#if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),taken==0);
+#endif
+    return taken==0?ERR_OK:taken==EBUSY?HAL_BUSY:HAL_IO;
+}
+
 ErrorCode hal_unlock(HalLock *lock)
 {
     if (!lock) return HAL_INVALID_PARAM;

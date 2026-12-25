@@ -1,0 +1,12 @@
+{
+  "qualified": false,
+  "reason": "Controlled user request to retry Bluetooth; only75.891839seconds and12captures, not1hour",
+  "raw_result_completed": false,
+  "historical_power_retry_before_window": true,
+  "power_last_failure_us": 560286855,
+  "first_hour_power_sample_us": 2043725149,
+  "hardware_or_safety_fault_in_partial_window_observed": false,
+  "harness_issue": "An added absolute-zero lifetime counter assertion saw an earlier recovered3.031ms pair timeout, not a new failure in this partial window. Future hour retains original Safety/pending/DMA criteria and reports retry timestamps. No firmware threshold changed.",
+  "raw_functional_window_completed_field_not_qualification": true,
+  "normal_boot_restored_after_debugger": "candidate-install-2/result.json"
+}

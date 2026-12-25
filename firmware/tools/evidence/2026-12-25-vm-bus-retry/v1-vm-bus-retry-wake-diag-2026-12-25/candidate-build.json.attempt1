@@ -1,0 +1,60 @@
+{
+  "completed": false,
+  "scope": "DEC-VM-BUS-RETRY approved; publication-only immediate attempt and VM turn retry; observersOFF",
+  "source_commit": "cc22cb71138147a212316b91dfa9265d8988b02d",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "v1-candidate",
+        "-B",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-DSDKCONFIG=<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=OFF",
+        "-DSBB_EXPERIMENT_VM_BUS_RETRY=ON",
+        "-DSBB_DIAG_DEADLINE_TRACE=ON",
+        "-DSBB_DIAG_DEADLINE_WAKE_ONLY=ON",
+        "-USBB_DIAG_R2_BUS_LOCK_WITNESS"
+      ],
+      "exit": 0,
+      "seconds": 4.422392082982697
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "<WORKDIR>/v1-single-board-final-2026-12-25/sdk-work",
+        "-j6"
+      ],
+      "exit": 1,
+      "seconds": 12.98199158301577
+    }
+  ],
+  "source_files": {
+    "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+    "firmware/CMakeLists.txt": "be686c58674aff7818ccd881c52c2d22aa2024fac5df1cac5d8503a954f94d63",
+    "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+    "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+    "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+    "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+    "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+    "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+    "firmware/middleware/internal_bus/include/internal_bus.h": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+    "firmware/middleware/internal_bus/internal_bus.c": "91aa33c7022cae21bf614639b076f2669959a0b6240172387daacb2cb24cf4d4",
+    "firmware/platform/deadline_trace.inc": "f16c6021ac824ea1a107a6de8eadba3775408560665a4f0c0c743e346118fe7e",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "e00f2eb25d80cb8bb45e309ab8cd32ea2ea40f7c94df49d55491282bad8e06c5",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "349e92b8ab43518577d8cb98b436d4028f0827aa099da7eaf8280da9124da9a0",
+    "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+    "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+    "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+    "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+  },
+  "error": "AssertionError('build')"
+}

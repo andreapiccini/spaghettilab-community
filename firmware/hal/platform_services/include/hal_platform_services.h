@@ -47,6 +47,8 @@ ErrorCode hal_queue_send(HalQueue *queue, const void *item);
 ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us);
 ErrorCode hal_lock_create(HalLock **lock);
 ErrorCode hal_lock(HalLock *lock);
+/** Task-only immediate attempt: ERR_OK owns the lock; HAL_BUSY owns nothing. */
+ErrorCode hal_try_lock(HalLock *lock);
 ErrorCode hal_unlock(HalLock *lock);
 /** Large memory (PSRAM on the micro), released by hal_big_free when transient. */
 ErrorCode hal_big_alloc(uint32_t size, void **ptr);

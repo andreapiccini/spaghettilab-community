@@ -1,0 +1,33 @@
+{
+  "scope": "Preserved first-attempt harness failures; do not erase or infer a firmware regression from an invalid fixture or assertion",
+  "cases": [
+    {
+      "case": "debug-functional",
+      "raw_result_sha256": "a159d2eee66ce8b73b93b029dc5f3553f76f9123fd9c6932e80e1454ee33f8e1",
+      "completed": false,
+      "error": "AssertionError()",
+      "cleanup_error": null
+    },
+    {
+      "case": "debug-functional-observed",
+      "raw_result_sha256": "7a9e372653769a00e0e5247f01589cc113f24bb340feef0eb60ebbd5f666bb4e",
+      "completed": false,
+      "error": "AssertionError()",
+      "cleanup_error": null
+    },
+    {
+      "case": "vm07-original",
+      "raw_result_sha256": "180213b76dcc69cab489bea5dff607bf49cc0e283d0fd4a758405bba705f7616",
+      "completed": false,
+      "error": "AssertionError()",
+      "cleanup_error": null
+    },
+    {
+      "case": "events-overflow",
+      "raw_result_sha256": "e47c2503ef8410ccb40e6acda477899528718395ddd5a41c5cd508d3a7e92869",
+      "completed": false,
+      "error": "RuntimeError('load_end: error 0x0904 at 157: ')",
+      "cleanup_error": "AssertionError({'program_state': 6, 'board_mode': 1, 'running': [], 'cpu_load': 39.0, 'slowest_turn_us': 0})"
+    }
+  ]
+}

@@ -316,7 +316,7 @@ static uint64_t quality_changed_locked(const uint8_t changed[INTERNAL_BUS_TOPICS
 /* Backlog: BUS-01 (check, store, changed), BUS-02 (queues, actions, wake),
  * BUS-04 (time given by the caller: the interrupt time for the ring). */
 static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
-                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality)
+                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate)
 {
     SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
     SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
@@ -330,7 +330,9 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_bus_begin();
 #endif
-    (void)hal_lock(lock);
+    /* The try wrapper already owns the mutex; blocking callers acquire here. */
+    ErrorCode acquired=immediate?ERR_OK:hal_lock(lock);
+    if(acquired!=ERR_OK)return acquired; /* No bus state changed before ownership. */
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_phase(2);
 #endif
@@ -437,7 +439,17 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
                                uint8_t len)
 {
     if(!cold)return HAL_BUSY;
-    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD);
+    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0);
+}
+
+/* DEC-VM-BUS-RETRY: the same commit, callbacks and validation; no effect on BUSY. */
+ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len)
+{
+    if(!cold)return HAL_BUSY;
+    uint64_t timestamp_us=hal_time_us();
+    ErrorCode acquired=hal_try_lock(lock);
+    if(acquired!=ERR_OK)return acquired;
+    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1);
 }
 
 /* Backlog: BUS-04. Empty the interrupt ring (HAL-12), oldest first, and
@@ -450,7 +462,7 @@ ErrorCode internal_bus_dispatch_irq(void)
     while (hal_irq_take(&e) == ERR_OK) {
         uint8_t value[4];
         memcpy(value, &e.value, sizeof value);
-        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD);
+        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0);
     }
     return ERR_OK;
 }
@@ -990,7 +1002,7 @@ ErrorCode internal_bus_publish_received(uint16_t network,const ReceivedTopic *bi
 {
     if(!cold)return HAL_BUSY;
     if(!binding||binding->source_board>=32||binding->can_channel>999||binding->can_channel==990)return SYS_INVALID_VALUE;
-    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality);
+    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0);
 }
 
 ErrorCode internal_bus_received_unreachable(uint16_t network,const ReceivedTopic *binding)

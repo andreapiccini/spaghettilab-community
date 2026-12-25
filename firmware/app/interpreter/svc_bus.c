@@ -91,6 +91,27 @@ static ErrorCode instance_topic(ProtothreadContext *ctx,uint16_t topic,uint16_t 
     return ERR_OK; /* Reads of other declared topics retain their network id. */
 }
 
+/* A failed attempt has not executed the syscall. Keep arguments and its PC. */
+static ErrorCode publish_result(ProtothreadContext *ctx,TurnResult *result,ErrorCode err,uint8_t args)
+{
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+    uint32_t bit=UINT32_C(1)<<pt_of(ctx);
+    if(err==HAL_BUSY) {
+        ctx->pc-=3;vm_bus_retry_mask|=bit;*result=TURN_READY;return ERR_OK;
+    }
+    vm_bus_retry_mask&=~bit;
+#else
+    (void)result;
+#endif
+    if(err==ERR_OK)ctx->sp-=args;
+    return err;
+}
+#if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+#define VM_BUS_PUBLISH internal_bus_try_publish
+#else
+#define VM_BUS_PUBLISH internal_bus_publish
+#endif
+
 /* Backlog: VM-05. publish(topic, value i or f). */
 ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
 {
@@ -105,11 +126,8 @@ ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
     uint8_t bytes[4];
     const uint32_t value = ARG(ctx, 2, 1);
     memcpy(bytes, &value, sizeof bytes); /* little-endian target */
-    err = internal_bus_publish(target, OWNER_PROTOTHREAD(pt_of(ctx)), bytes, 4);
-    if (err == ERR_OK) {
-        ctx->sp -= 2;
-    }
-    return err;
+    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)), bytes, 4);
+    return publish_result(ctx,result,err,2);
 }
 
 ErrorCode interpreter_owned_topic(ProtothreadContext *ctx,uint32_t topic,uint16_t *target)
@@ -132,12 +150,9 @@ ErrorCode svc_publish_bytes(ProtothreadContext *ctx, TurnResult *result)
     if (ref >= package.n_buffers || len == 0 || len > 8 || len > buffers[ref].size) {
         return VM_INVALID_ARGUMENT;
     }
-    err = internal_bus_publish(target, OWNER_PROTOTHREAD(pt_of(ctx)),
+    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)),
                                buffers[ref].data, (uint8_t)len);
-    if (err == ERR_OK) {
-        ctx->sp -= 3;
-    }
-    return err;
+    return publish_result(ctx,result,err,3);
 }
 
 /* Backlog: VM-05. read(topic) -> value, i quality. */

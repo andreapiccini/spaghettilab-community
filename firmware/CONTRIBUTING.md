@@ -1,3 +1,7 @@
+> **Qualifica corrente USB/rete: 20/20 PASS.** [Contratti VM/bus e Registry](docs/architecture/VM_BUS_RETRY_AND_QUIET_REGISTRY.md); profilo `v1-candidate` allineato al binario qualificato. Il rapporto finale distingue nuove prove e riuso delle evidenze storiche. Nessun nuovo obiettivo automatico.
+
+> **Banco singola scheda, USB e rete:** [checklist definitiva di 20 righe](tools/SINGLE_BOARD_USB_NETWORK_CHECKLIST.md). Per questa campagna usare quel perimetro fisso; il timer è l’ultimo punto. Le coperture generali e gli stati storici sotto non aggiungono obiettivi automaticamente.
+
 > Profilo e ripresa correnti: [campagna 25 dicembre](tools/RESUME_2026-12-25.md). Ricostruire il candidato con la preset esplicita `v1-candidate`; le preset baseline restano confronti storici.
 
 # Modificare ed estendere il firmware

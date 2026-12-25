@@ -1,0 +1,159 @@
+{
+  "completed": true,
+  "scope": "Physical VM-generated integer/event/bytes topics, rate/deadband/threshold, GOOD/STALE recovery, refusal and unsubscribe; no external signals",
+  "cases": [
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "samples": 20,
+      "minimum_interval_us": 202109
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "values": [
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5
+      ]
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "samples": 81,
+      "first": 0,
+      "last": 80
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "samples": 70,
+      "hex_payload": "123456"
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "reader_locals": [
+        1,
+        123,
+        0,
+        123
+      ],
+      "observed_qualities": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "values": [
+        87,
+        92,
+        97,
+        102,
+        107,
+        112,
+        117,
+        122,
+        127,
+        132,
+        137,
+        142
+      ]
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "subscribe: error 0x0706 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "subscribe: error 0x0706 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "subscribe: error 0x0702 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "write: error 0x0705"
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "<redacted>",
+      "passed": true
+    }
+  ],
+  "boot_before": 531,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 57.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 531,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

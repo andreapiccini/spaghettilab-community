@@ -1,0 +1,34 @@
+.topic integer 0x5D00 event int none publisher 0
+.topic bytes_signal 0x5D01 event bytes none payload 0
+.buffer data 8
+.chapter publisher protothread autostart
+    PUSH_I32 integer
+    PUSH_I8 42
+    SYSCALL publish
+    HALT
+.chapter peer protothread autostart
+again:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    YIELD
+    JMP again
+.chapter payload protothread autostart
+    PUSH_B data
+    PUSH_I8 0
+    PUSH_I8 18
+    BUF_SET
+    PUSH_B data
+    PUSH_I8 1
+    PUSH_I8 52
+    BUF_SET
+    PUSH_B data
+    PUSH_I8 2
+    PUSH_I8 86
+    BUF_SET
+    PUSH_I32 bytes_signal
+    PUSH_B data
+    PUSH_I8 3
+    SYSCALL publish_bytes
+    HALT

@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "scope_id": "SINGLE-BOARD-USB-NETWORK-R1",
+  "scope_frozen": true,
+  "authorization": "Utente: checklist definitiva per chiudere una sola scheda,USB e rete; completarla senza altri obiettivi. Steering: timer/picco sporadico come ultimo punto.",
+  "scope": "Qualifica funzionale del banco a singola scheda senza strumenti/periferiche esterni; non chiusura indistinta dei106ticket/256criteri o autorizzazione al tagV1.",
+  "reference_bin_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+  "rows": [
+    {
+      "id": "SB-01",
+      "title": "Avvio, USB e variante senza matrice",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Identità corretta, USB operativa, 16 righe libere e isolate; matrice assente riconosciuta senza errore.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/guard-final-3/result.json",
+          "sha256": "f1813fc9666750de0ca0a907690183d2ccd34ecd60808ff7ad41d4b4e7ee0020"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-vm-bus-retry/v1-vm-bus-retry-final-restore-2026-12-25/guard/result.json",
+          "sha256": "704a2c49d4946ad320a94e49e52c76e23efc67d765c38a2980c377ae33e1161b"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-02",
+      "title": "VM e verifica dei programmi",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "17 casi funzionali e negativi passati, compreso il limite implementato di 128 KiB; il requisito contraddittorio di 70 KB resta distinto.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/vm/result.json",
+          "sha256": "08a06d505f62f57ab67269e947f2ea6265ef008d015e2a5ff5e0fc39ba8c00ec"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/vm/result.json",
+          "sha256": "74b5270c83dbec0b95db1b17bdc6f70a542b2b6196945cc621b4aba2b89072ec"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-03",
+      "title": "Sessioni e gestione programmi",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Caricamento parziale, cambio sessione, risposte obsolete rifiutate, pausa e rollback; la riconnessione non invia Start.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/program-session/result.json",
+          "sha256": "5e6cc17040ba549f90b31640a6a4a3bffa932ea426897444275a848b4b4af6f1"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/program-session-cleanup/result.json",
+          "sha256": "4b26244ce1830eac3ef1f22f5b9e0ed105e988b55112a22809d63b864ecd0f8c"
+        }
+      ],
+      "notes": "Eight cases passed; initial Stop cleanup on already STOPPED returned0x0906, retained; exact-fixture Delete cleanup separately passed.",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/program-session.json",
+          "sha256": "d10193c8bb429db27fd037cd51bb1af30d7379973829da3fa129c839998504e2"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/program-session-cleanup.json",
+          "sha256": "c84d1a7cdc49573fdc81f5505c51f30b56aa78875a1927b65cce45dffee1b5be"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-04",
+      "title": "Segnali ed eventi",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "15 casi su ordine, filtri, byte e permessi; overflow della coda da 8: conserva 3…10, poi timeout.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/events/result.json",
+          "sha256": "30cb390dc1117d17f4776136b1da7d9131334b00186a6803343d91e1023cf1b5"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/events-overflow-qualified/result.json",
+          "sha256": "35dff4a072d2e0aa4f2c89300e16e5eec354bb96c495a10d532c65b65f11f102"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/events-retry/result.json",
+          "sha256": "71d691105efbbdd63b9b19ef141d5cf6e2666e5ffea25dfb4c667f93e6ee50e8"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/events-overflow-qualified.json",
+          "sha256": "94ee332d829c9fe32da4d2ff06f66c1b22d88b9388a5adf6d94919fe79a9584f"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-05",
+      "title": "Debug e watchpoint",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "11 casi più 8 aggiuntivi: breakpoint, condizioni, step, pausa, altro programma indipendente e watchpoint con cattura correlata.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/debug-retry/result.json",
+          "sha256": "b293aedd63d0f0d6020c15451407b97f150dcf25c5b73e50c354042ca375b05e"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/debug-functional-qualified/result.json",
+          "sha256": "f1c4088a70d9d8912a80930348c0047ea467d9f98450a2602509dbbb0192b2f9"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/debug-retry/result.json",
+          "sha256": "c8cef50c255be1b464cd7675a4889a52f4f9a954ec937e033f85cfbd105056bb"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/debug-functional-qualified.json",
+          "sha256": "34b1002c45c290d9a664a3cc211878e7a6d208f06bb93bddbe6e3435cc4e6903"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-06",
+      "title": "Impostazioni",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "17 casi di lettura, scrittura e validazione; persistenza dopo spegnimento nei casi provati.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/settings/result.json",
+          "sha256": "206c61013d3f784de7bce369c3ea52aeed95379c939037bf0593232479885fa2"
+        }
+      ],
+      "notes": "Candidate17 settings cases; real power-off persistence reused only for unchanged R19 persistence/boot mechanisms.",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/settings/result.json",
+          "sha256": "9f0662d35ff60989c23f58c41d666d7889678cff4c7bcd0a93679515bc29d0b4"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/coldboot-verify.json",
+          "sha256": "5c3b4ba062bae9f022b3442866f813a23d61c46f9f07763ea20ffec148950f6b"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-07",
+      "title": "Recorder",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "16 segnali registrati e consegnati per 60 secondi.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/recorder/result.json",
+          "sha256": "7b5def8af8aa6b0055b56f5e851852884f685713be2cac31f20c873f914391dd"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/recorder/result.json",
+          "sha256": "4558908ad6c5028de3b75438bf22e66ac186fb9b52c6624fa095dc8dcb6e632b"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-08",
+      "title": "ADC1 e trasporto dati",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Tre catture da 15.000 campioni con TCP e digitale: conteggi, flusso e rilascio risorse corretti.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/tcp-protected/result.json",
+          "sha256": "24217f967a54f61316e794b6169ca0a0ee11aa8e045edcedc4d93ce179da06ff"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/tcp-protected/result.json",
+          "sha256": "f1a5a66b1d95e4dfed7c7998246ffb4301cc34ab48f2506072b8966f89268e74"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-09",
+      "title": "ADC2 con radio",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "ADC2 one-shot con entrambe le radio; DMA non supportato rifiutato senza lasciare risorse pendenti.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/adc2-protected/result.json",
+          "sha256": "8e7db76304179749ba68225a335319d3c71f88978eca4bc3c822c363a356479a"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/adc2-protected/result.json",
+          "sha256": "65f099f787f388db8f695517a951c1d6f89f5a8172e7a70db340ce1eafd6b6e6"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-10",
+      "title": "Cattura digitale lunga e limiti",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "20 catture da 150.000 campioni a 1 MHz; 12 casi su capacità, frequenze e maschere.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/twenty/result.json",
+          "sha256": "4a2fc5d5b69f5b84a286838fde05eadb1ed29a8a300ce58dc1490e44c5fc855f"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/limits/result.json",
+          "sha256": "ae0a367337284c24c0abf489e2bdd12eae8d93766e26704d2e15bba4676bf22e"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/twenty/result.json",
+          "sha256": "5a9bc6ae62dde36769f564f224069f45ba5ee8fd01e96abb76cfdb53d0c429ba"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/limits/result.json",
+          "sha256": "2f5af761baf93623f6f3670ae3ae548643090be116effce13275dbfe06be9fa9"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-11",
+      "title": "Trigger e preistoria",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "4 casi di trigger di livello e preistoria su ingresso statico.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/trigger-level/result.json",
+          "sha256": "d141814d66c411726fdcdca03f8934e54e65d2bd6feafe28154be8cb08d875ff"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/trigger-level/result.json",
+          "sha256": "27ee7c712ec127ccb9ce56033e00895b68b54f5dc49629bf12061cdb95b4a7a6"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-12",
+      "title": "Wi-Fi dati",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Trasferimento TCP per 60 secondi con acquisizioni, senza crash o reset.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/tcp-protected/result.json",
+          "sha256": "24217f967a54f61316e794b6169ca0a0ee11aa8e045edcedc4d93ce179da06ff"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/tcp-protected/result.json",
+          "sha256": "f1a5a66b1d95e4dfed7c7998246ffb4301cc34ab48f2506072b8966f89268e74"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-13",
+      "title": "Bluetooth dati",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "GATT60seconds on qualified final image, Wi-FiREADY and threeADC15000sample captures; pairing confirmed by user.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/ble-data-now/result.json",
+          "sha256": "d3b1cdc8c731cffcc8c2b8e3d665c3a5d1a15739f97256f842f6e3ca8bbfcec6"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/ble-data-now/controller-result.json",
+          "sha256": "6bb3c9583b4eadd153a9c19ac5b69ae18ab9a4c4260f9eeed25cb413e35b04a1"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/ble-data.json",
+          "sha256": "0fb7e9d457d8eb1ddf914e10e1371dd0dc4bf054759330639f9eaf0f311f261f"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-14",
+      "title": "Coesistenza radio, riconnessione ed errori",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "10 associazioni consecutive con BLE pronto e digitale armato; errore di rete, Stop e recupero con ADC gestiti.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/wifi-overlap/result.json",
+          "sha256": "8f2c94da2018a3a7d410e5cac0c983f44e19bb7ed6147005f8d338238feccc72"
+        }
+      ],
+      "notes": "Ten associations repeated on candidate. Historical invalid-network/Stop/recovery cases reused for unchanged radio state machine; reference evidence retained.",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/wifi-overlap.json",
+          "sha256": "ab4ce7cd26ae8270284e213b6666b0d6f9a0d09cde0b16e62bde6fc2ffbd6a7e"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/radio-negative-retry/result.json",
+          "sha256": "14b5e4687a417daa41bdf3505c151b7ca21867a9ba32489b7e0c5d8fa62ef484"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-15",
+      "title": "OTA normale, rifiuti e LED",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Installazione OTA e conferma SDK; hardware errato e immagine malformata rifiutati; LED già confermati senza lampi.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/candidate-install-3/result.json",
+          "sha256": "907362d5f5c750afacd01464d8d89bd16fe4507e5cbf716beddecc1b2d84675d"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/ota-negative/result.json",
+          "sha256": "d53be6d87db94b3d32a91937231e11151510982c5c3b4644c94f8040df71600e"
+        }
+      ],
+      "notes": "Il codice errore generico per immagine malformata è una precisione diagnostica annotata, non accettazione di immagine invalida.",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/candidate-install-3/result.json",
+          "sha256": "19f1e5ca0f01389ea72910f7c384d54fb11ab0ce465dd01c194979f583baa9e1"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/ota-negative/result.json",
+          "sha256": "e170d7ecca02a0b26fb1766151350315a6958093dac8f88d4ecd971b1ade06f9"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-16",
+      "title": "Watchdog, rollback e recupero",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Watchdog, rollback e riavvio richiesto passati; recupero VM di 65 secondi senza errori.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-bench-console-2026-12-25/trial-verified/result.json",
+          "sha256": "57c1792746d68aa8c6845c08cb8e68c6b1a361d3982191f61a03e3915fe8ff12"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-bench-console-2026-12-25/trial-restart/result.json",
+          "sha256": "ed579ff1f90cee4cbc9595f0657e469e8f58ea0fda35ec842cad3c3e1a489e45"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/healthy-recovery/result.json",
+          "sha256": "45f0079fe6fbd94b6d937818d56dc5a6c8b28ac242ba3af756a657f22988f801"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-bench-console-2026-12-25/trial-verified/result.json",
+          "sha256": "57c1792746d68aa8c6845c08cb8e68c6b1a361d3982191f61a03e3915fe8ff12"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-bench-console-2026-12-25/trial-restart/result.json",
+          "sha256": "ed579ff1f90cee4cbc9595f0657e469e8f58ea0fda35ec842cad3c3e1a489e45"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/healthy-recovery/result.json",
+          "sha256": "45f0079fe6fbd94b6d937818d56dc5a6c8b28ac242ba3af756a657f22988f801"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Historical R19 boot/rollback/persistence mechanisms reused as unaffected; not fresh power cuts or fault injection on this BIN. See final report."
+    },
+    {
+      "id": "SB-17",
+      "title": "Spegnimento, autoboot e Delete",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Due veri spegnimenti: programma e impostazione persistono; dopo Delete, slot FF e programma assente.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/coldboot-verify.json",
+          "sha256": "5c3b4ba062bae9f022b3442866f813a23d61c46f9f07763ea20ffec148950f6b"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/coldboot-delete-verify.json",
+          "sha256": "b0cb49c5c5dc815efc797ba3fb03331b1438cd1fca7cc0e554458b13711ce079"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/coldboot-verify.json",
+          "sha256": "5c3b4ba062bae9f022b3442866f813a23d61c46f9f07763ea20ffec148950f6b"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/coldboot-delete-verify.json",
+          "sha256": "b0cb49c5c5dc815efc797ba3fb03331b1438cd1fca7cc0e554458b13711ce079"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Historical R19 boot/rollback/persistence mechanisms reused as unaffected; not fresh power cuts or fault injection on this BIN. See final report."
+    },
+    {
+      "id": "SB-18",
+      "title": "Stabilità e memoria nel carico concordato",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Continuous 3607.200s: 571 captures, two radiosREADY, USBdata; no newSafety/reset/crash.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/hour-complete/result.json",
+          "sha256": "19bd334591367ffde9c33a4b76152727ee3d1e513789d74f40dc484609003744"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/after-hour-final/result.json",
+          "sha256": "ff32e186494b5b0a24d300ca77f40e45aa70a4b0764f8ee9c729c9eb06779502"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/hour-retry/result.json",
+          "sha256": "fc3bbfb75e5b6caf459b2fc0bdfe24cbca6361cd63e6eb204ec41da42b8dec5f"
+        },
+        {
+          "path": "evidence/2026-12-25-single-board/v1-single-board-consolidated-2026-12-25/after-hour/result.json",
+          "sha256": "9d172971d60985c8657b276e4ff16717c27f63e1b51d20dbb299a93262cca138"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-19",
+      "title": "Chiusura delle prove precedenti al timer",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Original pre-timer audit retained; exact candidate source/evidence linked and protected final boot/state verified10seconds.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/guard-final-3/result.json",
+          "sha256": "f1813fc9666750de0ca0a907690183d2ccd34ecd60808ff7ad41d4b4e7ee0020"
+        }
+      ],
+      "notes": "",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/pre-timer-audit.json",
+          "sha256": "9cad662177d96b10a676d5ff08aaab62ec50e1493bbf8367ffcfbb63f5394184"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/evidence-audit.json",
+          "sha256": "b2d94bed210070cb46ea069c11ceaaeaba12c46a3db2704740ed741a778a3f9b"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    },
+    {
+      "id": "SB-20",
+      "title": "ULTIMO: picco sporadico del timer",
+      "status": "PASS",
+      "blocks_closure": false,
+      "criterion": "Correggere il picco noto. Sul candidato normale senza sonde: 60 secondi ordinari e 60 con tre scritture, stesse attese da 1 ms, calcolo concorrente e due radio pronte; in ciascuna finestra zero anticipi e zero extra oltre 1.000 µs. Non allargare soglie o perdere funzioni. Un PASS isolato non cancella controesempi noti della stessa soluzione.",
+      "evidence": [
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/timer/result.json",
+          "sha256": "ee5ebd1e0db3cf8c98f715e5a62145af304f8cb442cc091140c85f723e58f66f"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/timer-flash-writes/result.json",
+          "sha256": "7e32049655275464ecd0254f0dbcd0064a5e5260c078752dc8597d6616e2eb41"
+        },
+        {
+          "path": "evidence/2026-12-25-fixed-checklist/sb20-candidate/screen-decision.json",
+          "sha256": "07eb9abe1b2e8d6c0638e82f7a8c77e498245ccbbfbf3ac143b7a8490a3803b1"
+        }
+      ],
+      "notes": "Two60s normal screens:66253waits, zeroearly/extra>1000us, means47.680/47.621us, maxima819/783us. Finite qualification, historical failures retained.",
+      "reference_evidence": [
+        {
+          "path": "evidence/2026-12-25-r19-followup/timer-control.json",
+          "sha256": "3d1a66a597ed075dcbe9b1a258e3f797253240f471a755cfe67af6c02203c6de"
+        },
+        {
+          "path": "evidence/2026-12-25-r19-followup/timer-flash-writes.json",
+          "sha256": "9b7d18bdf45a6da98fcfab0d7f2ef7b2d2c55accfd844fd2e182ce8c93235a75"
+        },
+        {
+          "path": "evidence/2026-12-25-vm-bus-retry/v1-vm-bus-retry-r4-2026-12-25/decision.json",
+          "sha256": "1c95d5393d2301fe7f9808be03a13d6ded09c5b031f4145bccc4cd9aee53219c"
+        }
+      ],
+      "qualified_image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "evidence_basis": "Affected-row consolidation on exact normal candidate; reference evidence retained separately."
+    }
+  ],
+  "rules": [
+    "20righe fisse; nessun requisito nuovo o perfezionamento aggiunto automaticamente.",
+    "PASS riusato sullo stessoR19,con limiti/evidenze originali; fallimenti storici non cancellati.",
+    "Se cambia firmware invalidare solo prove influenzate e motivare; mai attribuire esitiR19 a un nuovoBIN.",
+    "Un guasto concreto durante queste prove riapre la riga pertinente,non crea obiettivi arbitrari.",
+    "SB20 affrontato soltanto dopoSB01..SB19PASS.",
+    "Nessuna variazione a soglie,capacità,protezione o prestazioni funzionali per ottenerePASS.",
+    "CHIUSA soltanto con20/20PASS e stato finale verificato;altrimenti specificare righe bloccanti."
+  ],
+  "outside_scope": [
+    {
+      "item": "AccuratezzaADC/fronti/PWM/RMT/IRQ e bus esterni,Power/Safety con guasti/carichi reali",
+      "reason": "Richiedono segnali,carichi,strumenti o periferiche."
+    },
+    {
+      "item": "CAN/cluster/OTAremota e matriceU77/CH446",
+      "reason": "Richiedono altre schede/variantehardware."
+    },
+    {
+      "item": "Togliere alimentazione durante flash,slot fisicamente corrotto",
+      "reason": "Campagna invasiva con recupero/intervento fisico dedicato;normaleOTA,rifiuti e rollback sono già nella checklist."
+    },
+    {
+      "item": "PRG-01/70KB in conflitto,wrapordinale2^32 e lettura diretta contatoreeventipersi",
+      "reason": "Decisione requisito e/o casi esaustivi interni distinti dai casi funzionali concordati.Non dichiaratiPASS o riscritti nei256criteri."
+    },
+    {
+      "item": "InfallibilitàWiFi in ogni condizioneAP,raffinamento diagnosticaOTA",
+      "reason": "Limiti/anomalie storiche conservati;checklist comprendeconnessioni/dati/rifiutoimmagine/recupero con criterifiniti,non una garanziainfinita."
+    },
+    {
+      "item": "NuovefunzioniFlow/MCP/profili,clock160/adattivo e ulteriori ottimizzazioni",
+      "reason": "Backlog successivo,non blocca questa campagna."
+    }
+  ],
+  "summary": {
+    "passed": 20,
+    "not_passed": 0,
+    "blockers": [],
+    "closed": true
+  },
+  "candidate": {
+    "bin_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+    "state": "QUALIFICATO_PERIMETRO_USB_RETE",
+    "timer_screen_windows": 2,
+    "timer_samples": 66253,
+    "early": 0,
+    "extra_over1000us": 0,
+    "mean_extra_us": [
+      47.68025116222906,
+      47.62079270685543
+    ],
+    "reference_mean_extra_us": 41.39679641749914,
+    "tradeoff": "Average extra about6us higher, concurrent compute counter about14percent higher, no addedRAM; requires impacted-function consolidation before adoption.",
+    "host_regression_groups_passed": 11,
+    "new_bus_retry_state_cases_passed": 7,
+    "physical_signal_cases_passed": 15,
+    "unchanged_goals": true,
+    "live_state": {
+      "boot": 533,
+      "image": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "normal_sdk_boot": "candidate-install-3/result.json",
+      "one_hour": "PASS hour-complete/result.json",
+      "bluetooth_data": "PASS ble-data-now/result.json",
+      "radios": "OFF",
+      "program": "NONE",
+      "rows": "16FREE/ISOLATED",
+      "no_new_checklist_rows": true
+    },
+    "adopted": true,
+    "bluetooth_data_passed": true,
+    "one_hour_passed": true,
+    "final_state_verified": true
+  },
+  "current_image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685"
+}

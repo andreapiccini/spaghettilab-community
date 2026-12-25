@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "scope": "Physical negativeOTA: wrong hardware rejected before staging; malformed512Bimage rejected by ordinary image validation, no boot selection/reset; frame source isPSRAM",
+  "cases": [
+    {
+      "name": "<redacted>",
+      "error_code": "0xe04",
+      "passed": true
+    },
+    {
+      "name": "<redacted>",
+      "error_code": "0xe01",
+      "passed": true
+    }
+  ],
+  "boot_before": 531,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "crash_before": 0,
+  "status_after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 531,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "crash_after": 0
+}

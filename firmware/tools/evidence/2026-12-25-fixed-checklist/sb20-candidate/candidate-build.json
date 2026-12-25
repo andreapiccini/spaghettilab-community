@@ -1,0 +1,203 @@
+{
+  "completed": true,
+  "scope": "SB20 local empty Registry guard with approved VM bus retry R4; normal observersOFF",
+  "source_commit": "cc22cb71138147a212316b91dfa9265d8988b02d",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "v1-candidate",
+        "-B",
+        "<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work",
+        "-DSDKCONFIG=<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=OFF",
+        "-DSBB_EXPERIMENT_VM_BUS_RETRY=ON",
+        "-DSBB_EXPERIMENT_REGISTRY_QUIET_GUARD=ON",
+        "-USBB_DIAG_REGISTRY_LOCKS",
+        "-USBB_DIAG_R2_BUS_LOCK_WITNESS"
+      ],
+      "exit": 0,
+      "seconds": 4.258459249977022
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 23.25146133301314
+    },
+    {
+      "step": "image",
+      "args": [
+        "<HOME>/.espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-sb20-quiet-guard-2026-12-25/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06441037496551871
+    }
+  ],
+  "source_files": {
+    "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+    "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+    "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+    "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+    "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+    "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+    "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+    "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+    "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+    "firmware/middleware/internal_bus/include/internal_bus.h": "077fbb825343ae4f699bccde5a06574bb170fee6c567df0ff187b0eb67ab5a8e",
+    "firmware/middleware/internal_bus/internal_bus.c": "97b02c2c3777f25e4751e4d15ef5b354b391ebc7fa7784d66becb5055f560db0",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+    "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+    "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+    "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+    "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_EXPERIMENT_REGISTRY_QUIET_GUARD=1",
+    "-DSBB_EXPERIMENT_VM_BUS_RETRY=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "<redacted>",
+        "address": "4038f11c",
+        "bytes": 112
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f18c",
+        "bytes": 139
+      },
+      {
+        "name": "<redacted>",
+        "address": "40385034",
+        "bytes": 24
+      },
+      {
+        "name": "<redacted>",
+        "address": "40380318",
+        "bytes": 96
+      },
+      {
+        "name": "<redacted>",
+        "address": "40380378",
+        "bytes": 323
+      },
+      {
+        "name": "<redacted>",
+        "address": "403804bc",
+        "bytes": 21
+      },
+      {
+        "name": "<redacted>",
+        "address": "403804d4",
+        "bytes": 82
+      },
+      {
+        "name": "<redacted>",
+        "address": "40380528",
+        "bytes": 15
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038c474",
+        "bytes": 30
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038da10",
+        "bytes": 38
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038da38",
+        "bytes": 26
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038da54",
+        "bytes": 230
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038db3c",
+        "bytes": 1306
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038e790",
+        "bytes": 44
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f218",
+        "bytes": 123
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f0d4",
+        "bytes": 33
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038e058",
+        "bytes": 1378
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f0f8",
+        "bytes": 35
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f294",
+        "bytes": 260
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f398",
+        "bytes": 680
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038e5bc",
+        "bytes": 36
+      },
+      {
+        "name": "<redacted>",
+        "address": "4038f640",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1439664,
+    "sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+    "flow_version": "1.0.0"
+  }
+}
