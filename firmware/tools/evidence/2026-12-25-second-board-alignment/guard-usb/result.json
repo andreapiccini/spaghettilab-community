@@ -1,0 +1,187 @@
+{
+  "completed": true,
+  "scope": "Second board alone on nativeUSB: qualified exact image installation, identity and10s boot/isolation check; no VMStart, no radio activation, no JTAG",
+  "image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "samples": [
+    {
+      "seconds": 0.01257608295418322,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 1.0333541668951511,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 30.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 2.0524114998988807,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 3.07631162495818,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 4.1117975829401985,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 5.147777374950238,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 6.190501124947332,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 7.208381249918602,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 8.24357858300209,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    },
+    {
+      "seconds": 9.265927582979202,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      },
+      "radio": {
+        "available": false,
+        "error": "HAL_NOT_SUPPORTED 0x0F0A",
+        "activation_attempted": false
+      }
+    }
+  ],
+  "identity": {
+    "unique_id": "<second-board>",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "boot_before": 1,
+  "crash_before": 0,
+  "archive_before": {
+    "empty": true
+  },
+  "radio_note": "Factory board radio prerequisites unavailable; no provisioning or activation performed. This verifiesUSB/CAN startup only, not radio functionality.",
+  "boot_after": 1,
+  "crash_after": 0,
+  "archive_after": {
+    "empty": true
+  },
+  "slot": "ff",
+  "seconds": 10.288376541924663
+}

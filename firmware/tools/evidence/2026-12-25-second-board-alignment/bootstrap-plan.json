@@ -1,0 +1,42 @@
+{
+  "target_usb_serial": "<second-board-usb>",
+  "target_uid": "<second-board>",
+  "primary_disconnected": true,
+  "source_commit": "e6090635fa9bdfaba09903ff04e851926e3f664d",
+  "app_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "hardware": "ESP32-S3 revision0.2; embedded4MBflash and2MBPSRAM, read by esptool",
+  "reason": "ROM invalid header0xffffffff and watchdog reboot before Flow; normal ROM download works",
+  "scope": "Authorized initial bootloader/partition/otadata/application installation, no full erase, no eFuse, no radio provisioning, no user program Start",
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "4MB",
+    "flash_freq": "80m"
+  },
+  "files": [
+    {
+      "offset": "0x0",
+      "name": "bootloader.bin",
+      "bytes": 20912,
+      "sha256": "a8b343383ad1552ea6cb5e66ce723561f40ba7db1aa2fb89b26eea471e1b5c0d"
+    },
+    {
+      "offset": "0x20000",
+      "name": "backbone.bin",
+      "bytes": 1439664,
+      "sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685"
+    },
+    {
+      "offset": "0x8000",
+      "name": "partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7ae486a8cfad7d7d51cdae50fe5322123afc2212f94b173dc0bc66dfdf1d2e06"
+    },
+    {
+      "offset": "0xf000",
+      "name": "ota_data_initial.bin",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    }
+  ],
+  "before_write": "Read bootloader/table and initial OTA metadata; refuse conflicting nonblank partition table"
+}

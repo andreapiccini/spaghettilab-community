@@ -1,0 +1,40 @@
+{
+  "scope": "Isolated gateway contrast, not successful two-board communication",
+  "records": [
+    {
+      "path": "PLAN.json",
+      "source_sha256": "d5505913328e2c4e559a9408706e51bf950eceaf23a41d811408e7800e96e7f7",
+      "public_sha256": "d5505913328e2c4e559a9408706e51bf950eceaf23a41d811408e7800e96e7f7"
+    },
+    {
+      "path": "SUMMARY.json",
+      "source_sha256": "29adffa54ef3c694bfda1e469688ac39b21e53dd9916bc85dbddcd72b2d7d4f4",
+      "public_sha256": "29adffa54ef3c694bfda1e469688ac39b21e53dd9916bc85dbddcd72b2d7d4f4"
+    },
+    {
+      "path": "capture/result.json",
+      "source_sha256": "998940746b249a444abeea83d0297bf3038b19d38a13d4e71d74ca8ab3417901",
+      "public_sha256": "2f6e88f8e97006f63f58ed1b8debe0663ab8660cdf6e643cec5ea80b97a021a1"
+    },
+    {
+      "path": "capture/decoded.json",
+      "source_sha256": "b4d660fa65d61074466ed0173befea47d178f50f6cb0995d935add56f7ab19de",
+      "public_sha256": "b4d660fa65d61074466ed0173befea47d178f50f6cb0995d935add56f7ab19de"
+    },
+    {
+      "path": "normal-guard/result.json",
+      "source_sha256": "1dfe4ea5b2bd710cbcbd13d6d93d8685b0919422838d52d4e000b9601f279b2f",
+      "public_sha256": "1dfe4ea5b2bd710cbcbd13d6d93d8685b0919422838d52d4e000b9601f279b2f"
+    },
+    {
+      "path": "diagnostic-install/result.json",
+      "source_sha256": "7154de3838bb9d9248741641d356ef974603cf66d3a730d399ad14279b9ee5af",
+      "public_sha256": "4be947d6a512b8e85d0edbcdf49add49eb5cf9a43680ce7c651b5dd565c522ea"
+    },
+    {
+      "path": "restoration/result.json",
+      "source_sha256": "3e8b1193d3d9616648c58d47fb0260717ddccdd003eb28c8456313310d5cca79",
+      "public_sha256": "b3991ac80b833dbd6781c47397f300c9273eead004281f3a5a4d2bc8e9368e88"
+    }
+  ]
+}

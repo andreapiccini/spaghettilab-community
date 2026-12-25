@@ -1,0 +1,357 @@
+{
+  "snapshots": [
+    {
+      "time_ms": 1074,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 2928,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 0,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 2134,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 6387,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 2,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 3184,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 9699,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 5,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 4244,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 13163,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 16,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 5295,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 16682,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 22,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 6344,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 20195,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 28,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 7366,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 23662,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 33,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 8405,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 27253,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 38,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 9484,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 31035,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 43,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 10514,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 34787,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 48,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 11557,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 38669,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 57,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 12604,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 42633,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 62,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 13655,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 46650,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 68,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 14724,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 50073,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 74,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 15766,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 53470,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 79,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 16826,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 56952,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 84,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 17864,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 60371,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 90,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 18935,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 63962,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 95,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 19984,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 67536,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 100,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 21025,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 71154,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 105,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 22074,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 74812,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 110,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    },
+    {
+      "time_ms": 23124,
+      "boot": 27,
+      "state": "passive",
+      "tx_errors": 128,
+      "rx_errors": 0,
+      "bus_errors": 78503,
+      "error_flags": 16,
+      "error_categories": [
+        "missing_ack"
+      ],
+      "tx_ok": 0,
+      "tx_failed": 115,
+      "rx_valid": 0,
+      "rx_dropped": 0
+    }
+  ],
+  "issues": []
+}

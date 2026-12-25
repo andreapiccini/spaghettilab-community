@@ -1,0 +1,8 @@
+{
+  "completed": true,
+  "scope": "Standard Espressif temporary download-latch clear followed by full RTC watchdog reset; same flashed image, no eFuse/flash/security changes",
+  "flash_write": false,
+  "efuse_write": false,
+  "target_mac_verified": true,
+  "volatile_download_latch_cleared": true
+}

@@ -1,0 +1,85 @@
+{
+  "completed": true,
+  "scope": "Existing approved CAN counters observer only; functional settings match qualified baseline",
+  "image_sha256": "dad7404b647fa44ad6d74bfc45754bb3333c73e3ed383c895bf33e6bb0390059",
+  "image_bytes": 1440096,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "<gateway-15:24>",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 28.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "boot_count_before_upload": 536,
+  "firmware_begin_seconds": 12.206772499950603,
+  "last_chunk_sent": 2812,
+  "firmware_end_request_id": 109577789,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 109577789
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 109577789
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.409066166030243,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 68.89121783396695,
+  "startup_watchdog_lines": [
+    "E (977) task_wdt: esp_task_wdt_reset(707): task not found"
+  ],
+  "info_after": {
+    "unique_id": "<gateway-15:24>",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true
+}

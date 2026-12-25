@@ -1,0 +1,212 @@
+{
+  "scope": "Read-only schematic and PCBpadnet control review, not electrical proof of assembled boards",
+  "branch": "backbone-55x55",
+  "hardware_files_changed": false,
+  "raw_CAD_published": false,
+  "source_sha256": {
+    "backbone.kicad_sch": "82b581f3d9612b4a3187b4587d10059098773d4424b6ee96245a5e16ad880ede",
+    "backbone.kicad_pcb": "61848d524318ba7f5152517ea489cc8669741beb8511daabc488b9bea5697071",
+    "can-termination.kicad_sch": "31304a6cb06a081c26b16db72aa6a6bdc9ec189247baf16afc5aabe0919f7f94",
+    "can-expansion.kicad_sch": "1b51a5d9e3303dbd2d1b7fc30251667f37ec671bec9ca0a7b96477f609417c8b"
+  },
+  "transceiver": {
+    "value": "SIT1051AQTK/3",
+    "pads": {
+      "": {
+        "net": null,
+        "function": null
+      },
+      "1": {
+        "net": "CAN_TX",
+        "function": "TXD_1"
+      },
+      "2": {
+        "net": "GND",
+        "function": "GND_2"
+      },
+      "3": {
+        "net": "5V",
+        "function": "VCC_3"
+      },
+      "4": {
+        "net": "CAN_RX",
+        "function": "RXD_4"
+      },
+      "5": {
+        "net": "VCORE",
+        "function": "VIO_5"
+      },
+      "6": {
+        "net": "CAN_N",
+        "function": "CANL_6"
+      },
+      "7": {
+        "net": "CAN_P",
+        "function": "CANH_7"
+      },
+      "8": {
+        "net": "GND",
+        "function": "S_8"
+      },
+      "9": {
+        "net": "GND",
+        "function": "EP_9"
+      }
+    }
+  },
+  "termination": {
+    "Q2": {
+      "value": "AO3401A",
+      "pads": {
+        "1": {
+          "net": "TERM_GATE_N",
+          "function": "G_1"
+        },
+        "2": {
+          "net": "5V",
+          "function": "S_2"
+        },
+        "3": {
+          "net": "/TERM_DRIVE",
+          "function": "D_3"
+        }
+      }
+    },
+    "R4": {
+      "value": "10k",
+      "pads": {
+        "1": {
+          "net": "5V",
+          "function": null
+        },
+        "2": {
+          "net": "TERM_GATE_N",
+          "function": null
+        }
+      }
+    },
+    "R5": {
+      "value": "470R",
+      "pads": {
+        "1": {
+          "net": "/TERM_LED",
+          "function": null
+        },
+        "2": {
+          "net": "/TERM_DRIVE",
+          "function": null
+        }
+      }
+    },
+    "R8": {
+      "value": "120R",
+      "pads": {
+        "1": {
+          "net": "CAN_P",
+          "function": null
+        },
+        "2": {
+          "net": "/TERM_R",
+          "function": null
+        }
+      }
+    },
+    "U8": {
+      "value": "GAQY221S",
+      "pads": {
+        "1": {
+          "net": "/TERM_LED",
+          "function": "1_1"
+        },
+        "2": {
+          "net": "GND",
+          "function": "2_2"
+        },
+        "3": {
+          "net": "/TERM_R",
+          "function": "3_3"
+        },
+        "4": {
+          "net": "CAN_N",
+          "function": "4_4"
+        }
+      }
+    },
+    "J2": {
+      "value": "FROM_PREVIOUS",
+      "pads": {
+        "1": {
+          "net": "5V",
+          "function": "Pin_1_1"
+        },
+        "2": {
+          "net": "CAN_N",
+          "function": "Pin_2_2"
+        },
+        "3": {
+          "net": "CAN_P",
+          "function": "Pin_3_3"
+        },
+        "4": {
+          "net": "GND",
+          "function": "Pin_4_4"
+        },
+        "5": {
+          "net": "TERM_CTRL_IN",
+          "function": "Pin_5_5"
+        }
+      }
+    },
+    "J9": {
+      "value": "TO NEXT",
+      "pads": {
+        "1": {
+          "net": "5V",
+          "function": "Pin_1_1"
+        },
+        "2": {
+          "net": "CAN_N",
+          "function": "Pin_2_2"
+        },
+        "3": {
+          "net": "CAN_P",
+          "function": "Pin_3_3"
+        },
+        "4": {
+          "net": "GND",
+          "function": "Pin_4_4"
+        },
+        "5": {
+          "net": "TERM_CTRL_OUT",
+          "function": "Pin_5_5"
+        }
+      }
+    }
+  },
+  "term_nets_to_mcu": false,
+  "expected_truth_table": [
+    {
+      "previous_neighbor": false,
+      "next_neighbor": false,
+      "termination": "ON"
+    },
+    {
+      "previous_neighbor": true,
+      "next_neighbor": false,
+      "termination": "ON"
+    },
+    {
+      "previous_neighbor": false,
+      "next_neighbor": true,
+      "termination": "ON"
+    },
+    {
+      "previous_neighbor": true,
+      "next_neighbor": true,
+      "termination": "OFF"
+    }
+  ],
+  "annotation_mismatch": "Termination sheet text saysconnectorpin4, but actual root schematic/PCBpin4GND andpin5TERM. Use actual padnets, not stale prose.",
+  "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/49c4e3e83bf6124167bcd1cc80ff1757.pdf?productCode=C5382549",
+  "next_measurements": "TERM_GATE_N atQ2pin1/R4pad2 and5Vrail relativeGND, thenU8LEDdrive; no bridge/bypass/hardware modification proposed"
+}

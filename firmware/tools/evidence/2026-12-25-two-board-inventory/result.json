@@ -1,0 +1,479 @@
+{
+  "completed": false,
+  "scope": "Two Backbone pogo connected, one nativeUSB only; inventory and remoteHello/Ping/Status/rows/settings reads, no firmware/settings/program writes or Start",
+  "gateway_uid": "<gateway-15:24>",
+  "peer_uid": "<peer-11:50>",
+  "inventory_samples": [
+    {
+      "seconds": 0.006606291979551315,
+      "snapshot": 1,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 68215767,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 2.017172541934997,
+      "snapshot": 2,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 70226467,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 4.026435541920364,
+      "snapshot": 3,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 72234223,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6.057339416933246,
+      "snapshot": 4,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 74266134,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 8.08184012491256,
+      "snapshot": 5,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 76290588,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 10.105230374960229,
+      "snapshot": 6,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 78314440,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 12.126789291971363,
+      "snapshot": 7,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 80335512,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 14.152535916888155,
+      "snapshot": 8,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 82361044,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 16.17740549996961,
+      "snapshot": 9,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 84386456,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 18.184337666956708,
+      "snapshot": 10,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 86393325,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 20.20971974998247,
+      "snapshot": 11,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 88418783,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 22.228217333904468,
+      "snapshot": 12,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 90436104,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 24.243913333979435,
+      "snapshot": 13,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 92452137,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 26.256125541985966,
+      "snapshot": 14,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 94464681,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 28.281158500001766,
+      "snapshot": 15,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 96489625,
+          "source_index": 0
+        }
+      ]
+    }
+  ],
+  "remote_checks": [],
+  "gateway_identity": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "gateway_before": {
+    "status": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 28.0,
+      "slowest_turn_us": 0
+    },
+    "boot": 536,
+    "crash": 0,
+    "rows": [
+      {
+        "row": 0,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 1,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 2,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 3,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 4,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 5,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 6,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 7,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 8,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 9,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 10,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 11,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 12,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 13,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 14,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      },
+      {
+        "row": 15,
+        "mode": 0,
+        "state": 0,
+        "net": 0,
+        "last_error": 0,
+        "volts": null
+      }
+    ]
+  },
+  "error": "RuntimeError('Expected remote board not discovered within30seconds')",
+  "traceback": "Traceback (most recent call last):\n  File \"<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/two-board-can-inventory-2026-12-25/screen_persistent.py\", line 22, in <module>\n    else:raise RuntimeError('Expected remote board not discovered within30seconds')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Expected remote board not discovered within30seconds\n"
+}

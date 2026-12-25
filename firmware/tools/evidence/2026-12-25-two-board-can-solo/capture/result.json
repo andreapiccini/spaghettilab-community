@@ -1,0 +1,186 @@
+{
+  "completed": true,
+  "scope": "20s same gateway ALONE, existing CAN observer; normal500kbit/s and no user program, no radio. Diagnosis only, not CPU/timer evidence or CANqualification.",
+  "seconds_target": 20,
+  "inventories": [
+    {
+      "seconds": 0.03496550000272691,
+      "snapshot": 1,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 3382401,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 5.062120457994752,
+      "snapshot": 2,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 8409623,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 10.075742874993011,
+      "snapshot": 3,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 13424444,
+          "source_index": 0
+        }
+      ]
+    },
+    {
+      "seconds": 15.096236666082405,
+      "snapshot": 4,
+      "generation": 2,
+      "boards": [
+        {
+          "unique_id": "<gateway-15:24>",
+          "node": 44,
+          "name": "",
+          "firmware": "1.0.0",
+          "isa_major": 1,
+          "isa_minor": 0,
+          "api_level": 1,
+          "state": 1,
+          "quota_ma": 0,
+          "topology_version": 0,
+          "last_seen_us": 18444467,
+          "source_index": 0
+        }
+      ]
+    }
+  ],
+  "statuses": [
+    {
+      "seconds": 0.0349610410630703,
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 42.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "seconds": 5.062117833062075,
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 29.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "seconds": 10.075738291023299,
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 29.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "seconds": 15.09623579098843,
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 29.0,
+      "slowest_turn_us": 0
+    }
+  ],
+  "identity": {
+    "unique_id": "<gateway-15:24>",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "boot_before": 539,
+  "crash_before": 0,
+  "seconds": 20.02261470805388,
+  "boot_after": 539,
+  "crash_after": 0,
+  "profile_snapshots": 22,
+  "decoder_issues": [],
+  "first": {
+    "time_ms": 1074,
+    "boot": 27,
+    "state": "passive",
+    "tx_errors": 128,
+    "rx_errors": 0,
+    "bus_errors": 2928,
+    "error_flags": 16,
+    "error_categories": [
+      "missing_ack"
+    ],
+    "tx_ok": 0,
+    "tx_failed": 0,
+    "rx_valid": 0,
+    "rx_dropped": 0
+  },
+  "last": {
+    "time_ms": 23124,
+    "boot": 27,
+    "state": "passive",
+    "tx_errors": 128,
+    "rx_errors": 0,
+    "bus_errors": 78503,
+    "error_flags": 16,
+    "error_categories": [
+      "missing_ack"
+    ],
+    "tx_ok": 0,
+    "tx_failed": 115,
+    "rx_valid": 0,
+    "rx_dropped": 0
+  },
+  "states": [
+    "passive"
+  ],
+  "error_categories": [
+    "missing_ack"
+  ],
+  "tx_ok_delta": 0,
+  "tx_failed_delta": 115,
+  "rx_valid_delta": 0,
+  "both_boards_in_inventory": false
+}

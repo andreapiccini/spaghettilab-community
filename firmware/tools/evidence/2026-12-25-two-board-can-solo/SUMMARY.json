@@ -1,0 +1,54 @@
+{
+  "completed": true,
+  "CAN_pair_qualification": false,
+  "scope": "Same gateway15:24 ALONE; pogo removal confirmed, same frozen CANobserver used as paired case",
+  "host_seconds": 20.02261470805388,
+  "snapshots": 22,
+  "states": [
+    "passive"
+  ],
+  "error_categories": [
+    "missing_ack"
+  ],
+  "tx_ok_delta": 0,
+  "tx_failed_delta": 115,
+  "rx_valid_delta": 0,
+  "first": {
+    "time_ms": 1074,
+    "boot": 27,
+    "state": "passive",
+    "tx_errors": 128,
+    "rx_errors": 0,
+    "bus_errors": 2928,
+    "error_flags": 16,
+    "error_categories": [
+      "missing_ack"
+    ],
+    "tx_ok": 0,
+    "tx_failed": 0,
+    "rx_valid": 0,
+    "rx_dropped": 0
+  },
+  "last": {
+    "time_ms": 23124,
+    "boot": 27,
+    "state": "passive",
+    "tx_errors": 128,
+    "rx_errors": 0,
+    "bus_errors": 78503,
+    "error_flags": 16,
+    "error_categories": [
+      "missing_ack"
+    ],
+    "tx_ok": 0,
+    "tx_failed": 115,
+    "rx_valid": 0,
+    "rx_dropped": 0
+  },
+  "normal_image_restored": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "final_boot": 540,
+  "crash": 0,
+  "usb_closed": true,
+  "peer_powered": false,
+  "conclusion": "Alone only missingACK and PASSIVE, no biterror/BUS_OFF flags. Paired biterrors indicate coupling-dependent bus effect; actual component cause not established."
+}

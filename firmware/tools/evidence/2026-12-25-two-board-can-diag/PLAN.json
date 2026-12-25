@@ -1,0 +1,23 @@
+{
+  "scope": "Enable existing approved DEC-CAN-DIAG-20261219 observer only on USB gateway, no new architecture/API, timings, thresholds, tasks, queues, radio or capacities",
+  "classification": "Compatible activation of existing bounded diagnostic; original observer already approved. No functional source edits.",
+  "source_commit": "e6090635fa9bdfaba09903ff04e851926e3f664d",
+  "gateway_uid": "<gateway-15:24>",
+  "peer_uid": "<peer-11:50>",
+  "target_serial": "<gateway-usb>",
+  "baseline_image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "change": "SBB_DIAG_CAN_PROFILE=ON only, CPU/deadline/other observers remainOFF",
+  "budget": "Existing five32bit counters, bounded32B snapshot, up to4records/s; verify staticdelta<=32B",
+  "physical_window_seconds": 60,
+  "outputs": [
+    "TXsuccess/fail",
+    "RXvalid/dropped",
+    "TEC/REC andACTIVE/PASSIVE/BUS_OFF",
+    "bus errors and cumulative error flags",
+    "inventory before/after"
+  ],
+  "risk": "Temporary observation can perturb timing; not CPU/timer evidence. Single gatewayOTA, peer firmware unchanged.",
+  "restore": "Frozen normal06263594 image through ordinaryOTA, SDK confirmation and10s final state; no debugger access",
+  "no_user_program_start": true,
+  "no_efuse_or_keys": true
+}

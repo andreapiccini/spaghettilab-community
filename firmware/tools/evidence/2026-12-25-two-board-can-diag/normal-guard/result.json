@@ -1,0 +1,140 @@
+{
+  "completed": true,
+  "scope": "10second final guard after ordinary normalSB20candidate OTA/SDK confirmation; no JTAG, no Start, all16rowsFREE/isolated and radioOFF",
+  "samples": [
+    {
+      "host_seconds": 4.207948222756386e-06,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 43.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 1.0820924579165876,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 44.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 2.1287623749813065,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 43.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 3.190611333004199,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 34.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 4.212925166008063,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 5.232533040922135,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 6.254476582980715,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 29.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 7.287876999936998,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 8.312733290949836,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "host_seconds": 9.345451249973848,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 28.0,
+        "slowest_turn_us": 0
+      }
+    }
+  ],
+  "boot_before": 538,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "crash_before": 0,
+  "boot_after": 538,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "crash_after": 0,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "slot": "ff"
+}

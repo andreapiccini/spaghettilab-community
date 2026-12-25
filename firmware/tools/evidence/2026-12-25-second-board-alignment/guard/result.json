@@ -1,0 +1,30 @@
+{
+  "completed": false,
+  "scope": "Second board alone on nativeUSB: qualified exact image installation, identity and10s boot/isolation check; no VMStart, no radio activation, no JTAG",
+  "image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "samples": [],
+  "identity": {
+    "unique_id": "<second-board>",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "features": {
+    "known": true,
+    "matrix_connections": false,
+    "buffered_reference": false
+  },
+  "boot_before": 1,
+  "crash_before": 0,
+  "archive_before": {
+    "empty": true
+  },
+  "error": "RuntimeError('radio control: error 0x0f0a')",
+  "traceback": "Traceback (most recent call last):\n  File \"<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/two-board-alignment-2026-12-25/guard/screen_persistent.py\", line 18, in <module>\n    radio=c.radio_control('status');assert not radio['enabled'] and radio['wifi_state']==radio['ble_state']==0\n  File \"<HOME>/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 462, in radio_control\n    raise RuntimeError(f'radio control: error 0x{response.error:04x}')\nRuntimeError: radio control: error 0x0f0a\n"
+}

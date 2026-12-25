@@ -1,0 +1,37 @@
+{
+  "scope": "Second-board firmware alignment and10s boot/isolation check only, not a second full20row qualification or a CAN communication test",
+  "raw_flash_and_logs_excluded": true,
+  "identity_normalized": true,
+  "records": [
+    {
+      "path": "bootstrap-plan.json",
+      "source_sha256": "7f9ad09cacc7964f68b6aaa9044955d11730191dbf76037b4bd690cc59601fc1",
+      "public_sha256": "c67dd9ed7146b5d4e02b1840386899b1e8ef38ff901615a7b60e83a53b832f74"
+    },
+    {
+      "path": "before-flash-check.json",
+      "source_sha256": "afdf82e306ca07f1e1f9c4552bf94208a9166c71ae064a61a1c49baaf7425b13",
+      "public_sha256": "afdf82e306ca07f1e1f9c4552bf94208a9166c71ae064a61a1c49baaf7425b13"
+    },
+    {
+      "path": "flash-result.json",
+      "source_sha256": "0b8e5f60b61d318b280807c9acd9efc914864f9fb7175c0573502789751c837f",
+      "public_sha256": "3d1260b8ffc9e99537c29b5a1adf830e93081b7bdc32f7587b7ff317306072d9"
+    },
+    {
+      "path": "normal-boot-reset.json",
+      "source_sha256": "9100e35e1ba3b85ec5c4f32697c0f018a2a502a34b0a4038809a4f3a7a9bf0f7",
+      "public_sha256": "9100e35e1ba3b85ec5c4f32697c0f018a2a502a34b0a4038809a4f3a7a9bf0f7"
+    },
+    {
+      "path": "guard/result.json",
+      "source_sha256": "182a11d975a68e689bc32d110a83e4537ac6d427aec51f240f8f44809ca7bf5e",
+      "public_sha256": "ffd9c8d38cd7d09f4acc345a684011b1e2adddb951fcccd09dc33281d0dfd11b"
+    },
+    {
+      "path": "guard-usb/result.json",
+      "source_sha256": "5a23950c7c7766a80304c7e510d953f54c754a53ca38f530e854af6f74024b36",
+      "public_sha256": "4bc6252c29b4e9d91c00a0b659b7fb52a6652c1843b77d3292e566affc7af1a9"
+    }
+  ]
+}

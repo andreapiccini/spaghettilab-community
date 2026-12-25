@@ -1,0 +1,50 @@
+{
+  "scope": "CANframe diagnosis, negative result, normal image restored; no general/timer performance claim",
+  "records": [
+    {
+      "path": "PLAN.json",
+      "source_sha256": "dc55c583818b11d8865c504c34820baad2b0a69168197ad034627a65df740e6d",
+      "public_sha256": "ff12d1e250b2acc25f9731df018906e1e7faa5eb9c33c5e1391fccfc7c746a7c"
+    },
+    {
+      "path": "SUMMARY.json",
+      "source_sha256": "953b5f2e86737e80b1bfabf495ff72d622bb098bb234af5a4248e28d0843173c",
+      "public_sha256": "953b5f2e86737e80b1bfabf495ff72d622bb098bb234af5a4248e28d0843173c"
+    },
+    {
+      "path": "candidate-build.json",
+      "source_sha256": "62d0bd03a5c34ce9fab316da932b7d4fb6be40fcf51f8b84ab625afd7faf3d26",
+      "public_sha256": "a3fbad605899e97ad01a32d3e06add44cc3f184435809ba49bcf285ef597697f"
+    },
+    {
+      "path": "led-cache-audit.json",
+      "source_sha256": "e2e959bcc4940890c7796896db829d0029960ea95d56bff6d526f55d72b3da03",
+      "public_sha256": "e2e959bcc4940890c7796896db829d0029960ea95d56bff6d526f55d72b3da03"
+    },
+    {
+      "path": "diagnostic-install/result.json",
+      "source_sha256": "93f5856eb3e5447d78916b839759ff3476e28c88d9e1b9cae19d4cdf7d6171e2",
+      "public_sha256": "9113fc79caeef5d2da5ecae1d1fd8b83d9aaff210ed39ca1032c5f4a45fd6b88"
+    },
+    {
+      "path": "capture/result.json",
+      "source_sha256": "ca4d8ca05784d8256c9c23f2aa72b0608caf81c4784140178258f8192a7b0b41",
+      "public_sha256": "92826f8615a8462f9bb475b3c6d0e58cbac320b2f625e80b90aa2d5eaef76e8e"
+    },
+    {
+      "path": "capture/decoded.json",
+      "source_sha256": "4a5b83e3d0b2267bae8caa13d5a07960d655a14206c49b150996ae0cc71e1876",
+      "public_sha256": "4a5b83e3d0b2267bae8caa13d5a07960d655a14206c49b150996ae0cc71e1876"
+    },
+    {
+      "path": "normal-guard/result.json",
+      "source_sha256": "f32486a911cb8777613cd55bdf94949597987d13a9c4c881806a891f8cc02841",
+      "public_sha256": "f32486a911cb8777613cd55bdf94949597987d13a9c4c881806a891f8cc02841"
+    },
+    {
+      "path": "restoration/result.json",
+      "source_sha256": "756594ca087534a99c4fa9e677d0c81eb79f118dc9daa627898e45a70ce20132",
+      "public_sha256": "80cdd4a720ca0bac8973d82fd71dae8cec05e7aa24a7a788cbb7a96a0dedd7c7"
+    }
+  ]
+}

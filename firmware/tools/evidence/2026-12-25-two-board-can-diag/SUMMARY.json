@@ -1,0 +1,35 @@
+{
+  "completed": true,
+  "CAN_communication_proven": false,
+  "scope": "One60s existing CANobserver on gateway, both boards joined and moving rainbow as userconfirmed; no user programs or radio",
+  "tx_ok_delta": 0,
+  "tx_failed_delta": 308,
+  "rx_valid_delta": 0,
+  "snapshots": 59,
+  "states": {
+    "active": 56,
+    "bus_off": 2,
+    "passive": 1
+  },
+  "error_categories": [
+    "bit_error"
+  ],
+  "max_TEC": 176,
+  "max_REC": 0,
+  "max_bus_errors_in_snapshot": 7,
+  "host_window_seconds": 60.01178829197306,
+  "reported_snapshot_span_seconds": 61.33,
+  "initial_setup_records_included": true,
+  "sdk_bus_error_counter_reset_on_recovery": true,
+  "decoder_issues": [],
+  "conclusion": "Failure already at CANcontroller/frame level before discovery/Flow routing. Driver/pin setup versus physical bus/transceiver/power not yet separated.",
+  "restored_image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+  "final_boot": 538,
+  "crash": 0,
+  "program": "NONE",
+  "rows": "16FREE/ISOLATED",
+  "radio": "OFF",
+  "usb_session_closed": true,
+  "mutable_sdk_cache": "Contains CANdiagnostic image; NEVER flash without fresh preset configure/build or use frozen qualified06263594 image",
+  "next_comparison": "Same USB gateway alone versus joined pair; user must separate pogo leaving USB on same board. No further experiment started."
+}

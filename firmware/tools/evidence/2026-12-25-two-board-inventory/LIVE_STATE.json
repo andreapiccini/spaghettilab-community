@@ -1,0 +1,19 @@
+{
+  "completed": false,
+  "verification_finished": true,
+  "scope": "Inventory and remoteCAN read verification, no writes or VMStart",
+  "observed_usb_gateway_uid": "<gateway-15:24>",
+  "expected_peer_uid": "<peer-11:50>",
+  "inventory_samples": 15,
+  "observed_inventory_sizes": [
+    1
+  ],
+  "gateway_boot": 536,
+  "gateway_crash": 0,
+  "peer_identified": false,
+  "remote_status_read": false,
+  "can_warning": "CAN_QUEUE_FULL0x0C02; emitted here withlost0/failed1or2 bycan_bridge_round; does not establish hardware fault or exactHALcause",
+  "usb_session_closed": true,
+  "needed_observation": "Are both boards showing moving rainbow LEDs? Do not change wiring until this is known.",
+  "single_board_qualification_unchanged": true
+}

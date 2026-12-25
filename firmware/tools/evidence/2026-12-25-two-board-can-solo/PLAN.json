@@ -1,0 +1,9 @@
+{
+  "scope": "Same gateway15:24 alone, peer powered off by pogo removal confirmed by user; existing frozen CANobserver reused without rebuild",
+  "change": "Physical coupling only; firmware diagnostic SHA unchangeddad7404b",
+  "observer_window_seconds": 20,
+  "source_commit": "e6090635fa9bdfaba09903ff04e851926e3f664d",
+  "no_user_program_or_radio_start": true,
+  "restore": "Frozen normal06263594 ordinaryOTA and10s final guard",
+  "purpose": "Separate local CAN TX/RX path from effects present only when two boards joined; no requirement or threshold changes"
+}
