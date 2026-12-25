@@ -1,8 +1,10 @@
+> Stato successivo: [ripresa 25 dicembre](RESUME_2026-12-25.md). Le misure sotto restano storiche; leggere il limite JTAG/watchdog e la nuova campagna prima di riutilizzarle.
+
 # Qualifica radio e acquisizioni — 24 dicembre 2026
 
 **La qualifica non è completa.** I controlli brevi della variante R1 sono passati;
-la prova combinata di un’ora è in corso. Restano aperti Bluetooth sul nuovo
-profilo, la cattura digitale lunga e i criteri elencati nel
+la prova combinata di un’ora è passata, così come GATT con Wi-Fi e ADC dopo
+la conferma di abbinamento sul Mac. Restano la cattura digitale lunga e i criteri del
 [piano restante](SINGLE_BOARD_REMAINING_2026-12-24.md).
 Nessuna release, tag o chiusura globale dei 106 ticket / 256 criteri.
 
@@ -63,7 +65,7 @@ per far passare questa campagna.
 | Annullamento connessione, timeout su rete assente, ritorno alla rete valida con ADC | Passati | Passati |
 | ADC2 con entrambe le radio pronte | 10/10 letture singole riuscite; DMA rifiutato come previsto; pulizia confermata | Non ripetuto in questa campagna |
 | VM, segnali/eventi, debug, impostazioni | Esiti precedenti sul riferimento, non attribuiti a R1 | 17 / 15 / 11 / 17 casi passati |
-| GATT con Wi-Fi pronto | Da completare | Collegamento chiuso prima dell’autenticazione, nessun PASS dati |
+| GATT con Wi-Fi pronto | PASS: 60 s, 45 risposte Status, tre ADC15000; conferma PIN sul Mac | Collegamento chiuso prima dell’autenticazione, nessun PASS dati |
 
 I timer R1 e R2 hanno carichi diversi: **non sono un confronto puro di priorità**.
 I relativi PASS riguardano il criterio dello script, non ogni requisito temporale.
@@ -108,8 +110,7 @@ osservati, Wi-Fi e Bluetooth hanno almeno 1024 B di prefisso stack ancora libero
 la scansione è limitata a 1024 B, quindi è un **limite inferiore**, non il valore
 esatto. Prefissi esatti più piccoli: IDLE1 744 B, IDLE0 688 B, sys_evt 604 B,
 ipc0 384 B, ipc1 216 B. Conservare questi stack SDK. Non sono stati osservati
-overflow; restano da coprire percorsi non esercitati, incluso GATT sul nuovo
-profilo. `stack_range_bytes` indica l’intervallo nel TCB, non una nuova misura
+overflow; restano da coprire percorsi non esercitati, inclusi carichi più intensi di quelli provati. `stack_range_bytes` indica l’intervallo nel TCB, non una nuova misura
 della dimensione richiesta. Non sono state misurate nuove percentuali CPU per core.
 
 ## Errori degli strumenti, conservati separatamente
@@ -127,12 +128,20 @@ I tentativi precedenti non sono stati sovrascritti.
 
 ## Ora combinata e passi restanti
 
-**IN CORSO, nessun PASS anticipato:** target 3600 s, VM a 10/20 ms,
+**SUPERATA nel carico dichiarato:** 3604,569 s, 719 catture (359 ADC, 360 digitali), VM a 10/20 ms,
 Wi-Fi e Bluetooth pronti, ADC da 1000 e digitale da 15000 campioni alternati,
 circa 5 s fra catture. Nessun traffico TCP/GATT simultaneo e nessun debugger.
-Alla fine sono previsti lettura dei metadati dopo isolamento, registrazione
-dell’esito effettivo, esportazione locale e chiusura USB. Questo carico non
-prova il digitale lungo fallito o il GATT ancora da abbinare.
+Alla fine sono stati confermati zero eventi Safety, zero failure/retry Power,
+zero scadenze della lease I2C, boot467/crash0 invariati, programma rimosso,
+16 righe isolate e radio spente. La porta è stata chiusa. Il massimo di memoria
+pubblicato era93,962%. Questo carico non prova il digitale lungo fallito;
+il GATT è stato provato separatamente per60s il25dicembre, sullo stesso R1.
+
+I massimi Power cumulativi dopo l’ora includono sonde precedenti al carico: non
+dimostrano il margine temporale nell’ora. Non ripetere una qualifica sana solo
+per leggere quel massimo: nella prossima finestra partire da un boot pulito
+e leggere i metadati prima di altre sonde. Il PASS dell’ora si fonda sui dati
+e contatori effettivi, non su un massimo attribuito alla finestra sbagliata.
 
 Restano inoltre guasti/watchdog/OTA negativi non coperti, altri massimi,
 overflow e qualità previsti dal piano originale. Precisione ADC, segnali noti,

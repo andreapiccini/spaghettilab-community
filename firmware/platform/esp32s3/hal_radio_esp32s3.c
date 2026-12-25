@@ -49,13 +49,20 @@ static void wifi_trace_mark(uint32_t marker)
 #else
 #define WIFI_TRACE_MARK(n) ((void)0)
 #endif
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+static void radio_diag_disconnected(uint32_t reason);
+#endif
 static void wifi_event(void *arg,esp_event_base_t base,int32_t id,void *data)
 {
     WifiBackend *b=atomic_load(&backend);uint32_t operation=(uint32_t)(uintptr_t)arg;
     if(!b||atomic_load(&b->active)!=operation||atomic_load(&b->wanted)!=operation)return;
     if(base==WIFI_EVENT&&(id==WIFI_EVENT_STA_STOP||id==WIFI_EVENT_AP_STOP)){
         atomic_store(&b->entropy_operation,0);atomic_store(&b->ip_ready,0);
-    } else if(base==WIFI_EVENT&&id==WIFI_EVENT_STA_DISCONNECTED){atomic_store(&b->ip_ready,0);atomic_store(&b->reconnect,1);}
+    } else if(base==WIFI_EVENT&&id==WIFI_EVENT_STA_DISCONNECTED){
+#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
+        if(data)radio_diag_disconnected(((const wifi_event_sta_disconnected_t *)data)->reason);
+#endif
+        atomic_store(&b->ip_ready,0);atomic_store(&b->reconnect,1);}
     else if(base==IP_EVENT&&id==IP_EVENT_STA_GOT_IP&&data) {
         const ip_event_got_ip_t *event=data;
         if(event->esp_netif==atomic_load(&b->netif))atomic_store(&b->ip_ready,1);
@@ -82,8 +89,14 @@ static struct {
     atomic_uint capturing,failures;
     volatile uint32_t step,size[4],caps[4],dma_before,dma_largest,dma_minimum;
     volatile int32_t sdk_error,hal_error,callback_error;
+    atomic_uint disconnected_reason,disconnected_count;
 } sbb_radio_start_diag;
 _Static_assert(sizeof(sbb_radio_start_diag)<=80,"Radio bench metadata budget");
+static void radio_diag_disconnected(uint32_t reason)
+{
+    atomic_store(&sbb_radio_start_diag.disconnected_reason,reason);
+    atomic_fetch_add(&sbb_radio_start_diag.disconnected_count,1);
+}
 static void IRAM_ATTR radio_alloc_failed(size_t size,uint32_t caps,const char *function)
 {
     (void)function;
@@ -166,6 +179,8 @@ static ErrorCode start(WifiBackend *b,uint32_t operation)
     atomic_store(&sbb_radio_start_diag.capturing,0);atomic_store(&sbb_radio_start_diag.failures,0);
     sbb_radio_start_diag.step=1;sbb_radio_start_diag.sdk_error=ESP_OK;
     sbb_radio_start_diag.hal_error=ERR_OK;
+    atomic_store(&sbb_radio_start_diag.disconnected_reason,0);
+    atomic_store(&sbb_radio_start_diag.disconnected_count,0);
     sbb_radio_start_diag.dma_before=heap_caps_get_free_size(caps);
     sbb_radio_start_diag.dma_largest=heap_caps_get_largest_free_block(caps);
     sbb_radio_start_diag.callback_error=heap_caps_register_failed_alloc_callback(radio_alloc_failed);

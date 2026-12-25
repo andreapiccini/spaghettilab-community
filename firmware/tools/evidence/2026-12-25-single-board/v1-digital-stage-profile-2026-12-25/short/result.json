@@ -1,0 +1,88 @@
+{
+  "completed": true,
+  "scope": "Digital block candidate, BOTH radiosREADY, three identical150000sample1MHz captures; negative outcomes preserved, no frequency/capacity changes",
+  "image_sha256": "49c2870386a0ea055e14a2123b1553e8d982293fa20001b67c2bb769a605ccc0",
+  "cases": [
+    {
+      "index": 1,
+      "completed": true,
+      "capture": {
+        "capture_id": 1,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.648772416985594
+    },
+    {
+      "index": 2,
+      "completed": true,
+      "capture": {
+        "capture_id": 2,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.5995049169287086
+    },
+    {
+      "index": 3,
+      "completed": false,
+      "error": "capture aborted: 0x0f08"
+    }
+  ],
+  "faults": [],
+  "boot_before": 473,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "both_ready": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "clock_reference": {
+    "host_monotonic": 736495.431560083,
+    "device_us": 15043792
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 60.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 473,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

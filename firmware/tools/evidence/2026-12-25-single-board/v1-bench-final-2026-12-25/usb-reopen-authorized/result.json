@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "One native USB serial cold reopen after exclusiveowner ended; listen and one readonly FlowHELLO, no DTR/RTS pulses, reset, deploy or VM start",
+  "location": "0-1",
+  "port": "/dev/cu.usbmodem101",
+  "received_bytes": 0,
+  "bench_ready_seen": false,
+  "error": "TimeoutError('hello: no reply; board state must be checked before retrying')",
+  "port_closed": true
+}

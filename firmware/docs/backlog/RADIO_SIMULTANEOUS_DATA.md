@@ -1,3 +1,11 @@
+## Esito MEAS-RAD-DMA del 25 dicembre
+
+La variante selezionata usa il prestito disgiunto dell'arena esistente, copie a blocchi e PSRAM 80 MHz; non richiede un nuovo pool interno. Catture immediate/limiti/trigger e ora combinata sul R19 superati, senza ridurre buffer o frequenze. Preservare il limite di ammissione e il rifiuto esplicito quando arena + DMA non entrano; non promettere la finestra massima in ogni combinazione radio. Segnale elettrico noto ancora da provare. Le associazioni Wi-Fi già armate hanno anche un errore di rete conservato: non è una qualifica 20/20. [Stato, numeri e criteri aperti](../../tools/RESUME_2026-12-25.md).
+
+Questo esito riguarda la coesistenza dei driver con **un controllore Flow**, richiesta dall'utente. Non implementa due sessioni simultanee, non modifica autenticazione/autorità e non chiude RAD-CONC-01.
+
+> **Checkpoint 25 dicembre:** [stato e ripresa](../../tools/RESUME_2026-12-25.md), [prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md). Profilo `v1-candidate`, Wi-Fi priorità 3, PSRAM 80 MHz e hint Runtime righe. Prevale sui NEXT storici; leggere i criteri temporali e di riconnessione ancora aperti. Nessun tag/release e nessuna chiusura indistinta dei criteri originali.
+
 > **MEAS-RAD-DMA aggiornato24dicembre:** [prestitoarena e collaudo](../../tools/DIGITAL_PSRAM_2026-12-24.md) risolve il caso digitale15000campioni con entrambe radioREADY;1MHz verificato nello screening. Massimafinestra con due radio, segnale noto e negativi restano aperti. CollegamentoFlowunico confermato dall’utente. Il vecchio budget32256B interni sotto riguarda il percorso originale, non la variante in prestito.
 
 # RAD-CONC-01 — dati Wi-Fi e Bluetooth contemporanei

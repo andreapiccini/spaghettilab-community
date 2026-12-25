@@ -19,7 +19,7 @@ BaseType_t __wrap_xTaskCreatePinnedToCore(TaskFunction_t entry,const char *name,
                                         void *arg,UBaseType_t priority,TaskHandle_t *handle,BaseType_t core)
 {
     uint8_t selected=name && strcmp(name,"wifi")==0 && priority==23 && core==0;
-    UBaseType_t chosen=selected?4:priority;
+    UBaseType_t chosen=selected?3:priority;
     BaseType_t result=__real_xTaskCreatePinnedToCore(entry,name,stack,arg,chosen,handle,core);
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
     /* Only the serialized SDK WiFi creator writes these optional counters. */

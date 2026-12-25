@@ -1,0 +1,159 @@
+{
+  "completed": true,
+  "scope": "Physical VM-generated integer/event/bytes topics, rate/deadband/threshold, GOOD/STALE recovery, refusal and unsubscribe; no external signals",
+  "cases": [
+    {
+      "name": "5Hz rate limit at20Hz nominal publisher",
+      "passed": true,
+      "samples": 20,
+      "minimum_interval_us": 201996
+    },
+    {
+      "name": "Threshold crossings in both directions",
+      "passed": true,
+      "values": [
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5,
+        0,
+        5
+      ]
+    },
+    {
+      "name": "Event delivery preserves order without duplicates in this load",
+      "passed": true,
+      "samples": 80,
+      "first": 0,
+      "last": 79
+    },
+    {
+      "name": "Three-byte values preserved",
+      "passed": true,
+      "samples": 71,
+      "hex_payload": "123456"
+    },
+    {
+      "name": "Stale value retained then GOOD on republish",
+      "passed": true,
+      "reader_locals": [
+        1,
+        123,
+        0,
+        123
+      ],
+      "observed_qualities": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Deadband suppresses smaller integer changes",
+      "passed": true,
+      "values": [
+        87,
+        92,
+        97,
+        102,
+        107,
+        112,
+        117,
+        122,
+        127,
+        132,
+        137,
+        142
+      ]
+    },
+    {
+      "name": "Negative deadband refused",
+      "passed": true,
+      "error": "subscribe: error 0x0706 at 0: "
+    },
+    {
+      "name": "Infinite threshold refused",
+      "passed": true,
+      "error": "subscribe: error 0x0706 at 0: "
+    },
+    {
+      "name": "Unknown topic refused",
+      "passed": true,
+      "error": "subscribe: error 0x0702 at 0: "
+    },
+    {
+      "name": "Flow cannot write VM-owned topic",
+      "passed": true,
+      "error": "write: error 0x0705"
+    },
+    {
+      "name": "Recorder rejects event selection",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Recorder rejects bytes selection",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Recorder rejects duplicate selection",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Recorder rejects empty selection",
+      "passed": true,
+      "error": "recorder: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Unsubscribe drains queued topic values and stops further delivery",
+      "passed": true
+    }
+  ],
+  "boot_before": 492,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 58.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 492,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

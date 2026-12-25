@@ -14,12 +14,12 @@ on:
   workflow_dispatch:
     inputs:
       compiler_profile:
-        description: 'Project compiler profile; SDK protections remain Debug'
+        description: 'Host/USB bench profile; board uses fixed v1-candidate, SDK Debug'
         type: choice
         options: [sdk-default, performance]
         default: sdk-default
 
-# Manual candidate verification does not change the generic production default.
+# Host/USB bench choice; board artifacts always use the measured v1-candidate preset.
 env:
   SBB_CI_COMPILER_PROFILE: ${{ inputs.compiler_profile || 'sdk-default' }}
   SBB_CI_HOST_FLAGS: ${{ inputs.compiler_profile == 'performance' && '-O2' || '' }}
@@ -83,11 +83,13 @@ jobs:
         shell: bash
         run: |
           . $IDF_PATH/export.sh
-          cmake --preset board -DSBB_FIRMWARE_OPTIMIZATION="$SBB_CI_COMPILER_PROFILE"
-          cmake --build --preset board
-          python tools/check_alert_iram.py build/board/backbone.elf
-          python tools/check_sampler_iram.py build/board/backbone.elf
-          cmake --preset usb_echo -DSBB_FIRMWARE_OPTIMIZATION="$SBB_CI_COMPILER_PROFILE"
+          # Publish the explicit candidate profile; its project Performance
+          # setting is part of the measured configuration, not a workflow toggle.
+          cmake --preset v1-candidate
+          cmake --build --preset v1-candidate
+          python tools/check_alert_iram.py build/v1-candidate/backbone.elf
+          python tools/check_sampler_iram.py build/v1-candidate/backbone.elf
+          cmake --preset usb_echo -DSBB_FIRMWARE_OPTIMIZATION="$SBB_CI_COMPILER_PROFILE" -DSBB_EXPERIMENT_LED_OTA_CACHE_SAFE=ON
           cmake --build --preset usb_echo
       - name: Validate built image through simulated Flow
         shell: bash
@@ -95,7 +97,7 @@ jobs:
           . $IDF_PATH/export.sh
           cmake --preset sim -DCMAKE_C_FLAGS="$SBB_CI_HOST_FLAGS"
           cmake --build --preset sim --target firmware_image_artifact
-          python tools/check_firmware_artifact.py build/sim/test/firmware_image_artifact build/board/backbone.bin --validate-image --output build/firmware-image-audit.json
+          python tools/check_firmware_artifact.py build/sim/test/firmware_image_artifact build/v1-candidate/backbone.bin --validate-image --output build/firmware-image-audit.json
       - name: Show image audit in log
         shell: bash
         run: cat build/firmware-image-audit.json
@@ -112,7 +114,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backbone.bin
-          path: firmware/build/board/backbone.bin
+          path: firmware/build/v1-candidate/backbone.bin
           if-no-files-found: error
           retention-days: 1
 # Standard runners only; public-only artifacts expire after one day. No cache upload.

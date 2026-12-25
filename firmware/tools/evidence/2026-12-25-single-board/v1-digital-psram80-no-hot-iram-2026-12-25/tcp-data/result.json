@@ -1,0 +1,21 @@
+{
+  "completed": false,
+  "scope": "Physical homeLAN authenticated TCP with BOTH radios enabled;60s status/memory and3large ADC captures15000samples each, 15times baseline capture data; no artificial RAM fill, single Flow controller",
+  "samples": [],
+  "captures": [],
+  "error": "RuntimeError('wifi_state ERROR')",
+  "boot_after": 476,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_error": "KeyError('boot_before')"
+}

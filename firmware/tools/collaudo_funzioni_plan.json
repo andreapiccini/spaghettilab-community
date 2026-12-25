@@ -3504,7 +3504,7 @@
     "failure_reproduction": null,
     "notes": null
   },
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "ci_download_followup_2026_12_18": {
     "original_row": "FND-03/2",
     "proven": true,
@@ -4130,7 +4130,7 @@
     "final_state": "tools/evidence/2026-12-24-usb-network-qualification/final-state.json"
   },
   "wifi_system_precedence_2026_12_24": {
-    "status": "experimental_screenings_pass_hour_in_progress_not_release",
+    "status": "experimental_hour_and_GATT_pass_digital_long_open_not_release",
     "report": "tools/WIFI_SYSTEM_PRECEDENCE_2026-12-24.md",
     "evidence": "tools/evidence/2026-12-24-wifi-system-precedence/",
     "running_image_sha256": "3375a16aa82d09cc880c476adfa23d5887cf263daf058f185cb54f704b452667",
@@ -4142,7 +4142,8 @@
       "timer1ms_60s_both_radios_READY",
       "stop_invalid_config_cancel_absent_network_timeout_recovery",
       "ADC2_10_oneshot_DMA_refusal",
-      "25_task_stack_prefix_census_allocator_free_and_largest_blocks"
+      "25_task_stack_prefix_census_allocator_free_and_largest_blocks",
+      "GATT_60s_three_ADC15000_WiFi_READY_Mac_pairing_confirmed_2026_12_25"
     ],
     "r2_completed": [
       "3+10_radio_restart_cycles_with_ADC",
@@ -4153,11 +4154,260 @@
     ],
     "open": [
       "FW-DIG-RAD-01 digital150000_1MHz_with_both_radios",
-      "GATT_new_profile_setup_failed_pending_Mac_pairing_check",
-      "hour_not_yet_passed",
       "remaining_original_criteria_and_external_bench"
     ],
     "original_coverage_unchanged": true,
-    "all_functions_qualified": false
+    "all_functions_qualified": false,
+    "hour": {
+      "completed": true,
+      "scope_passed": true,
+      "seconds": 3604.569091415964,
+      "captures": 719,
+      "analog_captures": 359,
+      "digital_captures": 360,
+      "safety_events": 0,
+      "Power_failures_retries": 0,
+      "boot": 467,
+      "crash": 0
+    }
+  },
+  "single_board_qualification_2026_12_25": {
+    "report": "DIGITAL_CAPTURE_2026-12-25.md",
+    "final_image_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+    "profile": "v1-candidate",
+    "results": [
+      {
+        "group": "GATT sul candidato esatto",
+        "path": "ble-retry/mac-locked.json",
+        "status": "BLOCCATO"
+      },
+      {
+        "group": "Scrittura impostazione con digitale armato e due radio",
+        "path": "flash-write-load/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Installazione e conferma SDK",
+        "path": "candidate-install-1/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Prime 3 catture digitali150k/1MHz",
+        "path": "short/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "20 catture digitali consecutive",
+        "path": "twenty/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Capacità, frequenze e maschere:12casi",
+        "path": "limits/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Triggerlivello/preistoria:4casi",
+        "path": "trigger-level/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Rifiuto OTA:2casi",
+        "path": "ota-negative/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "VM:17casi,128KiB",
+        "path": "vm/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Segnali/eventi:15casi",
+        "path": "events-retry/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Debug:11casi",
+        "path": "debug-retry/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Impostazioni:17casi",
+        "path": "settings/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Recorder16segnali/60s",
+        "path": "recorder/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "TCP60s+ADC15k×3+digitale150k",
+        "path": "tcp-retry/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "ADC2 con due radio e rifiutoDMA",
+        "path": "adc2-both/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Errore rete/Stop/recupero con ADC",
+        "path": "radio-negative-retry/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "RAM/stack prima delbootpulito",
+        "path": "memory-stack-retry/controller-result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "OTA ordinaria per bootpulito",
+        "path": "candidate-install-2/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "TCP dopo bootpulito",
+        "path": "tcp-protected/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "ADC2 dopo bootpulito",
+        "path": "adc2-protected/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Ora combinata senzaJTAG",
+        "path": "hour-retry/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "RAM/stack dopo Stop/Delete,radioREADY",
+        "path": "after-hour/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "10resetnormali",
+        "path": "warm-resets/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "Recuperoautomatico65sVM",
+        "path": "healthy-recovery/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "UltimaOTAordinaria dopo tutte le sonde",
+        "path": "candidate-install-3/result.json",
+        "status": "SUPERATO"
+      },
+      {
+        "group": "GuardiafinaleUSB10s",
+        "path": "final-guard/result.json",
+        "status": "SUPERATO"
+      }
+    ],
+    "timing_windows": [
+      {
+        "path": "timer/result.json",
+        "criterion_passed": false,
+        "timing": {
+          "samples": 29158,
+          "min_extra_us": 7,
+          "mean_extra_us": 40.38699499279786,
+          "max_extra_us": 1540,
+          "sum_extra_us": 1177604,
+          "early_count": 0,
+          "over_10us": 24270,
+          "over_100us": 1186,
+          "over_1000us": 2,
+          "already_due_before_wait": 0,
+          "mcu_window_us": 60000254,
+          "max_at_us_mod32": 17960713,
+          "max_at_from_start_us": 3717071
+        }
+      },
+      {
+        "path": "timer-retry/result.json",
+        "criterion_passed": false,
+        "timing": {
+          "samples": 29163,
+          "min_extra_us": 7,
+          "mean_extra_us": 40.49387923053184,
+          "max_extra_us": 1061,
+          "sum_extra_us": 1180923,
+          "early_count": 0,
+          "over_10us": 24273,
+          "over_100us": 1239,
+          "over_1000us": 1,
+          "already_due_before_wait": 0,
+          "mcu_window_us": 60001604,
+          "max_at_us_mod32": 937195449,
+          "max_at_from_start_us": 4562917
+        }
+      },
+      {
+        "path": "timer-protected/result.json",
+        "criterion_passed": true,
+        "timing": {
+          "samples": 29178,
+          "min_extra_us": 7,
+          "mean_extra_us": 39.98029337171842,
+          "max_extra_us": 485,
+          "sum_extra_us": 1166545,
+          "early_count": 0,
+          "over_10us": 24147,
+          "over_100us": 1188,
+          "over_1000us": 0,
+          "already_due_before_wait": 0,
+          "mcu_window_us": 60001435,
+          "max_at_us_mod32": 122706024,
+          "max_at_from_start_us": 12640877
+        }
+      },
+      {
+        "path": "timer-repeat-4/result.json",
+        "criterion_passed": true,
+        "timing": {
+          "samples": 29152,
+          "min_extra_us": 7,
+          "mean_extra_us": 40.82954857299671,
+          "max_extra_us": 940,
+          "sum_extra_us": 1190263,
+          "early_count": 0,
+          "over_10us": 24169,
+          "over_100us": 1250,
+          "over_1000us": 0,
+          "already_due_before_wait": 0,
+          "mcu_window_us": 60000942,
+          "max_at_us_mod32": 15963446,
+          "max_at_from_start_us": 1764816
+        }
+      },
+      {
+        "path": "timer-repeat-5/result.json",
+        "criterion_passed": false,
+        "timing": {
+          "samples": 29171,
+          "min_extra_us": 7,
+          "mean_extra_us": 40.416920914606976,
+          "max_extra_us": 1464,
+          "sum_extra_us": 1179002,
+          "early_count": 0,
+          "over_10us": 24295,
+          "over_100us": 1232,
+          "over_1000us": 1,
+          "already_due_before_wait": 0,
+          "mcu_window_us": 60000261,
+          "max_at_us_mod32": 100435159,
+          "max_at_from_start_us": 8721215
+        }
+      }
+    ],
+    "gatt": "not_repeated_on_final_profile_requires_Mac_interaction",
+    "thresholds_unchanged": true,
+    "original_coverage_unchanged": true,
+    "no_release_or_tag": true,
+    "resume": "RESUME_2026-12-25.md"
   }
 }

@@ -1,0 +1,9 @@
+import json,subprocess,shlex,os
+from pathlib import Path
+r=Path(__file__).resolve().parent;w=r.parent;f=w/'cpu-diagnostic-counters/firmware';old=r/'baseline-internal_bus.c';old.write_bytes(subprocess.check_output(['git','show','HEAD:firmware/middleware/internal_bus/internal_bus.c'],cwd=f));cmd=next(x for x in json.loads((r/'sdk-board/compile_commands.json').read_text()) if x['file']==str(f/'middleware/internal_bus/internal_bus.c'));xtenv=dict(os.environ,XTENSA_GNU_CONFIG='/opt/espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/lib/xtensa_esp32s3.so');frames={}
+for label,source in [('old',old),('new',f/'middleware/internal_bus/internal_bus.c')]:
+ args=shlex.split(cmd['command']);o=r/(label+'-internal_bus.o');args[args.index('-o')+1]=str(o);args[args.index('-c')+1]=str(source)
+ for flag in ['-MF','-MT']:
+  if flag in args:i=args.index(flag);del args[i:i+2]
+ args=[x for x in args if x!='-MD' and not(label=='old' and x.startswith('-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX'))]+['-I'+str(f/'middleware/internal_bus'),'-fstack-usage'];p=subprocess.run(args,cwd=cmd['directory'],env=xtenv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True);assert p.returncode==0,p.stdout;frames[label]={line.split('\t')[0].rsplit(':',1)[1]:int(line.split('\t')[1]) for line in o.with_suffix('.su').read_text().splitlines()}
+delta={k:z-frames['old'][k] for k,z in frames['new'].items() if k in frames['old']};new={k:z for k,z in frames['new'].items() if k not in frames['old']};v={'completed':False,'same_compileflags_exceptprivatehint':True,'per_function_deltas':delta,'new_functions':new,'frames':frames};(r/'bus-frame-budget.json').write_text(json.dumps(v,indent=2)+'\n');assert all(z<=32 for z in delta.values()),delta;assert all(z<=32 for z in new.values()),new;v['completed']=True;(r/'bus-frame-budget.json').write_text(json.dumps(v,indent=2)+'\n');print('Stackdelta<=32B',max(delta.values(),default=0),'new',new)

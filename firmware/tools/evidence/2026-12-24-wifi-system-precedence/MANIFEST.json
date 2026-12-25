@@ -1,6 +1,6 @@
 {
   "scope": "Physical experiment evidence snapshot; completed:false is never PASS. Results refer to each frozen image, not all firmware functions. No private payload/credentials/images.",
-  "source_head_at_export": "060030da174dc0dac1d4a57b19b9d1fb77d0c47b",
+  "source_head_at_export": "29418c615beae37906774ac8da36ba37340f2a6f",
   "files": [
     {
       "path": "v1-radio-freshness-2026-12-24/candidate-build.json",
@@ -1089,8 +1089,10 @@
     },
     {
       "path": "v1-wifi-system-precedence-final-2026-12-24/hour/result.json",
-      "bytes": 1434,
-      "sha256": "7d08a656a6fc90f49a3bf7497e6ae084c6c97860ec66cbfad0cd90b814cfb2cc"
+      "bytes": 2082,
+      "sha256": "12212b55b7f4052807f9d9a70780466c4d128e9e9174c9e97dc3fef3d5a72efd",
+      "original_sha256": "765646979b6a351c601c504ec89b5060aa40e5eb1d6eb5d8c47eeacb5676c18c",
+      "publication_anonymized": true
     },
     {
       "path": "v1-wifi-system-precedence-final-2026-12-24/hour/screen_persistent.py",
@@ -1154,13 +1156,37 @@
     },
     {
       "path": "orchestrator/session-117-state.json",
-      "bytes": 77779,
-      "sha256": "c94a1a52f17f370bbe2d5294e8279c8d88c13dabbe9d8703d70a072214ce3a92"
+      "bytes": 76726,
+      "sha256": "aa29db2587824f1e6d206c5e850cdfe586c1e5228e631dc7cccaddbf30acea35",
+      "original_sha256": "98275385de7702a10ed51fb91ea44ff4acc08698dec35b8e03138b2eab5adf7a",
+      "publication_anonymized": true
     },
     {
       "path": "orchestrator/export_checkpoint.py",
       "bytes": 3868,
       "sha256": "de1ee0a085435f4b29db9339b6f924417877262bddaf537ed90931fad8128283"
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/after-hour/controller-result.json",
+      "bytes": 8696,
+      "sha256": "0f8bf214b76c8de0db9e8ac02908a6787871df3739f5a6e9765f657c5974c111",
+      "original_sha256": "8320acf04ec6b776eb2864758be32dd2b0a7c708a49145be05c837a224354e0b",
+      "publication_anonymized": true
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/after-hour/result.json",
+      "bytes": 3300,
+      "sha256": "8d457e11a85ab0595da15325b7068aa73f80697b5027ce3ed6cf82202b0c5fb8",
+      "original_sha256": "8d457e11a85ab0595da15325b7068aa73f80697b5027ce3ed6cf82202b0c5fb8",
+      "publication_anonymized": false
+    },
+    {
+      "path": "v1-wifi-system-precedence-final-2026-12-24/final-guard/result.json",
+      "bytes": 8846,
+      "sha256": "6abfac577a56791ed29645a6f41dea19cdc3ceb090efac747ad4bb646f0d0744",
+      "original_sha256": "68371904fc67bfe2cc7f22f34b8ab57f3352d62c0baf1fa4a622288c55b098c2",
+      "publication_anonymized": true
     }
-  ]
+  ],
+  "publication_anonymization_update": "Only newly completed/updated hour, post-hour, final guard and session117 records normalized for publication; original hashes recorded and private originals retained locally. Earlier published records unchanged."
 }

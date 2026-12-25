@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "11 targeted host functional regressions, not physical performance evidence",
+  "tests": 11,
+  "failures": 0,
+  "physical_comparison": "see frozen image/results for MCU tests",
+  "initial_network_dependency_fetch": "blocked; resolved by read-only reuse of already available pinned Unity source",
+  "asan": "not qualified; previous hang preserved in differential report"
+}

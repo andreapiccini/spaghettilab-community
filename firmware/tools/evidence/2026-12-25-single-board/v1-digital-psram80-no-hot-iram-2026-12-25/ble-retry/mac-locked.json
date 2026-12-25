@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "status": "BLOCKED",
+  "scope": "MacGATT repeat on R8",
+  "reason": "Native GUI tool reports Mac locked; cannot confirm the fresh pairing prompt while user absent. No authentication weakened. Prior R1 GATT passed, R8 not qualified.",
+  "next": "Unlock Mac and retry same authenticated test; other USB/network tests continue."
+}

@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "blocked": true,
+  "scope": "New GATT data qualification on exact R19; BLE READY alone is not data qualification",
+  "reason": "Mac locked; native UI explicitly requires manual user unlock. No GATT transfer claimed.",
+  "observed_via": "Native computer-use System Settings access",
+  "recorded_at": "2026-12-25T06:16:21.068668+00:00",
+  "requires_user_unlock": true,
+  "no_radio_or_security_setting_changed": true
+}

@@ -1,3 +1,4 @@
+#include "sampler_profile_esp32s3.h"
 /** MEAS-03: cyclic LCD_CAM/GDMA, without per-block stop/reset gaps.
  * RX descriptors remain CPU-owned until completely consumed. Falling behind
  * stops acquisition with a descriptor error instead of overwriting history.
@@ -267,12 +268,38 @@ ErrorCode sampler_digital_read(uint16_t *samples,uint16_t max,uint16_t *count)
     atomic_thread_fence(memory_order_acquire);
     if(descriptor->dw0.err_eof || descriptor->dw0.length!=BLOCK_BYTES)return HAL_IO;
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
-    if(borrowed_ring&&!offset&&esp_cache_msync(buffers[reading],BLOCK_BYTES,ESP_CACHE_MSYNC_FLAG_DIR_M2C)!=ESP_OK)return HAL_IO;
+    if(borrowed_ring&&!offset) {
+#if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
+        uint64_t sync_at=(uint64_t)esp_timer_get_time();
+#endif
+        esp_err_t sync=esp_cache_msync(buffers[reading],BLOCK_BYTES,ESP_CACHE_MSYNC_FLAG_DIR_M2C);
+#if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
+        sampler_stage_note(2,sync_at);
+#endif
+        if(sync!=ESP_OK)return HAL_IO;
+    }
+#endif
+#if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
+    uint64_t transform_at=(uint64_t)esp_timer_get_time();
+#endif
+#if defined(SBB_EXPERIMENT_SAMPLER_NATIVE_BLOCK) && SBB_EXPERIMENT_SAMPLER_NATIVE_BLOCK
+    if(rate==NATIVE_HZ) {
+        /* Native rate never discards a sample. Keep phase unchanged, exactly
+         * as adding then subtracting NATIVE_HZ in the scalar loop. */
+        uint16_t n=(uint16_t)(BLOCK_SAMPLES-offset);if(n>max)n=max;
+        const uint16_t *source=buffers[reading]+offset;
+        uint16_t mask=rows;
+        for(unsigned i=0;i<n;++i)samples[i]=source[i]&mask;
+        offset+=n;*count=n;
+    } else
 #endif
     while(offset<BLOCK_SAMPLES && *count<max) {
         uint16_t value=buffers[reading][offset++];phase+=rate;
         if(phase>=NATIVE_HZ) {phase-=NATIVE_HZ;samples[(*count)++]=value&rows;}
     }
+#if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
+    sampler_stage_note(1,transform_at);
+#endif
     if(offset==BLOCK_SAMPLES) {
         descriptor->dw0.length=0;descriptor->dw0.err_eof=0;descriptor->dw0.suc_eof=0;
         atomic_thread_fence(memory_order_release);descriptor->dw0.owner=1;

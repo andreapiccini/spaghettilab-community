@@ -1,0 +1,291 @@
+{
+  "completed": true,
+  "scope": "SameR19, three normal nonsecret board-name writes while digital1MHz/150000sample50percentprehistory is continuously armed on absent static level, bothradiosREADY; no GC forcing, no physical signal or universal flash-stall guarantee",
+  "writes": [
+    {
+      "index": 1,
+      "host_elapsed_seconds": 0.6360332079930231,
+      "host_request_seconds": 0.03935087495483458,
+      "mcu_before_us": 414905128,
+      "mcu_after_us": 414979844,
+      "roundtrip_upper_bound_only": true,
+      "readback_match": true
+    },
+    {
+      "index": 2,
+      "host_elapsed_seconds": 2.146083250059746,
+      "host_request_seconds": 0.0553020000224933,
+      "mcu_before_us": 416402121,
+      "mcu_after_us": 416481473,
+      "roundtrip_upper_bound_only": true,
+      "readback_match": true
+    },
+    {
+      "index": 3,
+      "host_elapsed_seconds": 6.135675500030629,
+      "host_request_seconds": 0.04612404096405953,
+      "mcu_before_us": 420400670,
+      "mcu_after_us": 420470150,
+      "roundtrip_upper_bound_only": true,
+      "readback_match": true
+    }
+  ],
+  "faults": [],
+  "boot_before": 494,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "ready_trace": {
+    "wifi_start": {
+      "board": 1,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    "states": [
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 0
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      }
+    ],
+    "ble_start": {
+      "board": 1,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    }
+  },
+  "capture_request": 8256362,
+  "armed_seconds": 8.006352333002724,
+  "radios_after": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "terminals": [
+    {
+      "error": 1282,
+      "during_cancellation": true
+    }
+  ],
+  "original_name_restored": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 85.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 494,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

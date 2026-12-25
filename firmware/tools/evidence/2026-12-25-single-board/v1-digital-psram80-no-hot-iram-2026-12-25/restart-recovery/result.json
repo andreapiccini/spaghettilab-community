@@ -1,0 +1,2202 @@
+{
+  "completed": true,
+  "scope": "Bounded recovery and ten radio stop/start cycles with ADC, exact errors preserved, no reset or parameter changes",
+  "cycles": [
+    {
+      "index": 1,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 34,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "6ae644834bf5f44b7760b581377cfe4b8ca18c550e0cc1f56948b0452e359c27",
+        "host_seconds": 0.15842337498907
+      },
+      "completed": true
+    },
+    {
+      "index": 2,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 35,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "614e3ad1dd25ff27856c500341b62e97515068ec83fd514c012e7e35724d4681",
+        "host_seconds": 0.17515916703268886
+      },
+      "completed": true
+    },
+    {
+      "index": 3,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 36,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "c1ce1055d461083133e21e331a6585c7da919bdf3c6ce0ef0cd08317910575db",
+        "host_seconds": 0.1669899580301717
+      },
+      "completed": true
+    },
+    {
+      "index": 4,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 37,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "740b83638a0cf53a041204f58f2df8a1f7509d30197c658aba93b571d793538a",
+        "host_seconds": 0.15410108398646116
+      },
+      "completed": true
+    },
+    {
+      "index": 5,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 38,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "10f81b8e5d49ab8539b4112a8345d77753d80f1313956ac8871eb2f23b183a61",
+        "host_seconds": 0.16017758299130946
+      },
+      "completed": true
+    },
+    {
+      "index": 6,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 39,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "9a4ba39b6618b272af2dfd41d2c435f005f5c3e600b744bbd45f09458fda803e",
+        "host_seconds": 0.16009125008713454
+      },
+      "completed": true
+    },
+    {
+      "index": 7,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 40,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "a1d35f9ab3ceb8f62c39ae255addb21761eaa2ae9194fed81df5a709674e692a",
+        "host_seconds": 0.15959004196338356
+      },
+      "completed": true
+    },
+    {
+      "index": 8,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 41,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "9110111f11cac6ae1d672d1cd8176d891adaa0e1678e34366d6b48c14a364b23",
+        "host_seconds": 0.15911100001540035
+      },
+      "completed": true
+    },
+    {
+      "index": 9,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 42,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "97f4dc2775c6cd2cce2c739994d485ee56a7a04a43a9735b08012bfe9d2134c7",
+        "host_seconds": 0.15478587499819696
+      },
+      "completed": true
+    },
+    {
+      "index": 10,
+      "stopped": {
+        "board": 1,
+        "enabled": false,
+        "paired": true,
+        "wifi_state": 0,
+        "ble_state": 0
+      },
+      "wifi_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 0
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 0
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 2
+        }
+      ],
+      "ble_start": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 1
+      },
+      "ready": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "capture": {
+        "capture_id": 43,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "781c6a61f560ca4423f680858b9092c2f5940e5290689dcca3631523f6a6edd7",
+        "host_seconds": 0.1583725829841569
+      },
+      "completed": true
+    }
+  ],
+  "faults": [],
+  "logs": [
+    [
+      799317,
+      61442,
+      22,
+      114,
+      1,
+      2
+    ],
+    [
+      935430,
+      61442,
+      22,
+      114,
+      2,
+      3
+    ],
+    [
+      935701,
+      61442,
+      22,
+      114,
+      3,
+      1
+    ]
+  ],
+  "boot_before": 476,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "initial_radio": {
+    "board": 1,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 54.0,
+    "slowest_turn_us": 0
+  },
+  "radio_final": {
+    "board": 1,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 476,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

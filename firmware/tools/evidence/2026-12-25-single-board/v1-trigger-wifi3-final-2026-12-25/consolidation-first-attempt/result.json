@@ -1,0 +1,28 @@
+{
+  "completed": false,
+  "scope": "Same exact R15 firmware, targeted physical consolidation after10 armed WiFi associations",
+  "steps": [
+    {
+      "name": "short",
+      "completed": true
+    },
+    {
+      "name": "twenty",
+      "completed": true
+    },
+    {
+      "name": "limits",
+      "completed": true
+    },
+    {
+      "name": "trigger-level",
+      "completed": true
+    },
+    {
+      "name": "ota-negative",
+      "completed": false
+    }
+  ],
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/consolidation/screen_persistent.py\", line 10, in <module>\n    runpy.run_path(str(r/name/'screen_persistent.py'),init_globals={key:globals()[key] for key in ['EXISTING_CLIENT','EXISTING_PORT','KEEP_PORT_OPEN','PERSISTENT_BENCH'] if key in globals()})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/ota-negative/screen_persistent.py\", line 16, in <module>\n    rejected('Hardware mismatch refused',lambda:c.firmware(r/'invalid-image.bin','not_backbone','1.0.0'),0x0e04)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/ota-negative/screen_persistent.py\", line 10, in rejected\n    try:fn()\n        ~~^^\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/ota-negative/screen_persistent.py\", line 16, in <lambda>\n    rejected('Hardware mismatch refused',lambda:c.firmware(r/'invalid-image.bin','not_backbone','1.0.0'),0x0e04)\n                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 533, in firmware\n    data=pathlib.Path(path).read_bytes()\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py\", line 777, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/ota-negative/invalid-image.bin'\n"
+}

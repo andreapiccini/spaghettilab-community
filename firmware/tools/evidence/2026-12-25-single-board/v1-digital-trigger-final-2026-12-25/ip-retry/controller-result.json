@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "scope": "Refresh exact board netifIP after DHCP, metadata only, no scan or payload reads",
+  "ready": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "probe": {
+    "completed": true,
+    "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, no payload/stack/credential reads or firmware calls",
+    "running_elf_sha256": "0415983b48ce005b5313265000c3440beb2ec09ba7739b0bb878bc1e001bfb84",
+    "ip_info": {
+      "ip": "192.0.2.1",
+      "netmask": "255.255.255.0",
+      "gateway": "192.0.2.1"
+    },
+    "halt_seconds": 0.018630416016094387,
+    "cores_resumed": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 45.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

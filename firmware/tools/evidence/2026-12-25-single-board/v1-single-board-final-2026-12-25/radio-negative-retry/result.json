@@ -1,0 +1,93 @@
+{
+  "completed": true,
+  "scope": "Absent testSSID association timeout and cancellation while ADC continues, duplicateStop, malformed config rejection, recovery to real network; no router/Mac changes, no pairing/revoke",
+  "cases": [
+    {
+      "name": "stop-is-idempotent",
+      "passed": true
+    },
+    {
+      "name": "malformed-start-rejected",
+      "passed": true,
+      "cases": 3
+    },
+    {
+      "name": "cancel-during-association",
+      "passed": true,
+      "capture": {
+        "capture_id": 5,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "caf8ff918153cefc561d08381dbf9e1594a63473f2266612315de69a671cd4a3",
+        "host_seconds": 0.15075045905541629
+      }
+    },
+    {
+      "name": "association-timeout",
+      "passed": true,
+      "seconds": 30.818272708915174,
+      "captures": 26,
+      "status": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 4,
+        "ble_state": 2
+      }
+    },
+    {
+      "name": "valid-network-recovery",
+      "passed": true,
+      "capture": {
+        "capture_id": 32,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 1000,
+        "bytes": 2000,
+        "sha256": "4b7259afdcaea5f664912454cb8cd1e9a7af0289201c8e48ec5c9bafde251fc4",
+        "host_seconds": 0.15429029089864343
+      }
+    }
+  ],
+  "faults": [],
+  "boot_before": 480,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 56.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 480,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

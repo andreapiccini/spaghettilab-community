@@ -1,0 +1,76 @@
+{
+  "completed": false,
+  "scope": "Same firmware3b: ordinaryOTA after post-hourJTAG, three additional60s timer windows and ten additionalarmed WiFi associations. Existing first2timer and10armed results retained. No baselinecomparison or new code. Bench only afterward",
+  "steps": [
+    {
+      "name": "supplemental-ota",
+      "completed": true
+    },
+    {
+      "name": "timer-repeat-3",
+      "completed": true,
+      "timing_criterion_passed": false,
+      "timing": {
+        "samples": 27982,
+        "min_extra_us": 7,
+        "mean_extra_us": 44.6135730112215,
+        "max_extra_us": 20729,
+        "sum_extra_us": 1248377,
+        "early_count": 0,
+        "over_10us": 22955,
+        "over_100us": 2619,
+        "over_1000us": 1,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000019,
+        "max_at_us_mod32": 15613324,
+        "max_at_from_start_us": 5025337
+      }
+    },
+    {
+      "name": "timer-repeat-4",
+      "completed": true,
+      "timing_criterion_passed": true,
+      "timing": {
+        "samples": 27983,
+        "min_extra_us": 7,
+        "mean_extra_us": 43.518993674731085,
+        "max_extra_us": 906,
+        "sum_extra_us": 1217792,
+        "early_count": 0,
+        "over_10us": 22981,
+        "over_100us": 2550,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001826,
+        "max_at_us_mod32": 92895027,
+        "max_at_from_start_us": 5782410
+      }
+    },
+    {
+      "name": "timer-repeat-5",
+      "completed": true,
+      "timing_criterion_passed": true,
+      "timing": {
+        "samples": 27972,
+        "min_extra_us": 7,
+        "mean_extra_us": 43.8474545974546,
+        "max_extra_us": 578,
+        "sum_extra_us": 1226501,
+        "early_count": 0,
+        "over_10us": 22990,
+        "over_100us": 2593,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000232,
+        "max_at_us_mod32": 195325112,
+        "max_at_from_start_us": 31364490
+      }
+    },
+    {
+      "name": "overlap-repeat",
+      "completed": false
+    }
+  ],
+  "error": "RuntimeError('wifi_state ERROR')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/supplemental/screen_persistent.py\", line 10, in <module>\n    runpy.run_path(str(r/name/'screen_persistent.py'),init_globals={key:globals()[key] for key in ['EXISTING_CLIENT','EXISTING_PORT','KEEP_PORT_OPEN','PERSISTENT_BENCH'] if key in globals()})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/spaghettilab/work/v1-trigger-wifi3-final-2026-12-25/overlap-repeat/screen_persistent.py\", line 48, in <module>\n    cred=json.loads((W/'v1-flow-reply-cache-psram-2026-12-23/private/wifi-current.json').read_text());row['start_reply']=c.radio_control('wifi',ssid=cred['ssid'],password=cred['password'],station=True);del cred;row['ready']=ready(c,'wifi_state',row);pump(c,1);row['armed_seconds']=(int(c.request('ping',expected='pong').time_us)-started)/1e6\n                                                                                                                                                                                                                                ~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-digital-bulk-2026-12-25/bench_common.py\", line 28, in ready\n    if status[field]==4:raise RuntimeError(field+' ERROR')\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: wifi_state ERROR\n"
+}

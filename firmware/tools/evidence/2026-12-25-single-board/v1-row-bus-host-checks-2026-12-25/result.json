@@ -1,0 +1,59 @@
+{
+  "completed": true,
+  "scope": "Functional native regressions of actual Row/Bus code with selected RowHintON/admission snapshot, rejected BusQualityOFF and baseline subscriptionindexOFF; not MCU timing or real electrical safety proof",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "sim",
+        "-B",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "-DPython3_EXECUTABLE=/workspace/shared-tools/venv/bin/python",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/workspace/shared-tools/firmware/build/sim/_deps/unity-src",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=OFF",
+        "-DSBB_SIM_THREADS=OFF"
+      ],
+      "exit": 0,
+      "seconds": 0.7077968750381842
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "--target",
+        "test_row_manager",
+        "test_internal_bus",
+        "test_settings_flow",
+        "test_manual_rows",
+        "test_scheduler",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 0.1721637920709327
+    },
+    {
+      "step": "ctest",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "-R",
+        "^(row_manager|internal_bus|settings_flow|manual_rows|scheduler)$",
+        "--output-on-failure",
+        "--timeout",
+        "30",
+        "--output-junit",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/regressions.xml"
+      ],
+      "exit": 0,
+      "seconds": 2.0742535840254277
+    }
+  ]
+}

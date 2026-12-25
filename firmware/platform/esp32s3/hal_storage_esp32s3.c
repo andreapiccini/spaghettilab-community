@@ -258,7 +258,11 @@ ErrorCode storage_boot_select_private(uint8_t slot, uint8_t trial)
     if (p == NULL) {
         return HAL_UNKNOWN_ID;
     }
-    return esp_ota_set_boot_partition(p) == ESP_OK ? ERR_OK : HAL_IO;
+    esp_err_t selected = esp_ota_set_boot_partition(p);
+    /* A failed SDK image validation never selects the partition. Preserve
+     * genuine I/O/selection failures as HAL_IO instead of disguising them. */
+    if (selected == ESP_ERR_OTA_VALIDATE_FAILED) return FW_INVALID_IMAGE;
+    return selected == ESP_OK ? ERR_OK : HAL_IO;
 }
 
 ErrorCode hal_boot_confirm(void)

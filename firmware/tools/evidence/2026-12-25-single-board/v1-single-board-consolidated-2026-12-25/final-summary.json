@@ -1,0 +1,203 @@
+{
+  "delivery_guard_completed": true,
+  "recorded_at": "2026-12-25T06:35:56.995704+00:00",
+  "image_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+  "profile": "v1-candidate",
+  "hour_completed": true,
+  "hour_seconds": 3601.918823999935,
+  "captures": 574,
+  "timer_aggregate": {
+    "samples": 145822,
+    "sum_extra_us": 5894337,
+    "max_extra_us": 1540,
+    "early_count": 0,
+    "over_1000us": 4,
+    "all_window_criteria_passed": false,
+    "mean_extra_us": 40.42145218142667
+  },
+  "timer_windows": [
+    {
+      "path": "timer/result.json",
+      "criterion_passed": false,
+      "timing": {
+        "samples": 29158,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.38699499279786,
+        "max_extra_us": 1540,
+        "sum_extra_us": 1177604,
+        "early_count": 0,
+        "over_10us": 24270,
+        "over_100us": 1186,
+        "over_1000us": 2,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000254,
+        "max_at_us_mod32": 17960713,
+        "max_at_from_start_us": 3717071
+      }
+    },
+    {
+      "path": "timer-retry/result.json",
+      "criterion_passed": false,
+      "timing": {
+        "samples": 29163,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.49387923053184,
+        "max_extra_us": 1061,
+        "sum_extra_us": 1180923,
+        "early_count": 0,
+        "over_10us": 24273,
+        "over_100us": 1239,
+        "over_1000us": 1,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001604,
+        "max_at_us_mod32": 937195449,
+        "max_at_from_start_us": 4562917
+      }
+    },
+    {
+      "path": "timer-protected/result.json",
+      "criterion_passed": true,
+      "timing": {
+        "samples": 29178,
+        "min_extra_us": 7,
+        "mean_extra_us": 39.98029337171842,
+        "max_extra_us": 485,
+        "sum_extra_us": 1166545,
+        "early_count": 0,
+        "over_10us": 24147,
+        "over_100us": 1188,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001435,
+        "max_at_us_mod32": 122706024,
+        "max_at_from_start_us": 12640877
+      }
+    },
+    {
+      "path": "timer-repeat-4/result.json",
+      "criterion_passed": true,
+      "timing": {
+        "samples": 29152,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.82954857299671,
+        "max_extra_us": 940,
+        "sum_extra_us": 1190263,
+        "early_count": 0,
+        "over_10us": 24169,
+        "over_100us": 1250,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000942,
+        "max_at_us_mod32": 15963446,
+        "max_at_from_start_us": 1764816
+      }
+    },
+    {
+      "path": "timer-repeat-5/result.json",
+      "criterion_passed": false,
+      "timing": {
+        "samples": 29171,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.416920914606976,
+        "max_extra_us": 1464,
+        "sum_extra_us": 1179002,
+        "early_count": 0,
+        "over_10us": 24295,
+        "over_100us": 1232,
+        "over_1000us": 1,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000261,
+        "max_at_us_mod32": 100435159,
+        "max_at_from_start_us": 8721215
+      }
+    }
+  ],
+  "armed_associations": [
+    {
+      "path": "overlap/result.json",
+      "completed": false,
+      "successes": 2,
+      "attempts": 3,
+      "error": "RuntimeError('wifi_state ERROR')",
+      "cleanup_completed": true,
+      "faults": []
+    },
+    {
+      "path": "overlap-repeat/result.json",
+      "completed": true,
+      "successes": 10,
+      "attempts": 10,
+      "error": null,
+      "cleanup_completed": true,
+      "faults": []
+    }
+  ],
+  "memory": {
+    "ordinary_internal_free_bytes": 16427,
+    "rtc_free_bytes": 7788,
+    "psram_free_bytes": 126724,
+    "psram_pool_bytes": 2097132,
+    "ordinary_internal_pool_bytes": 245779,
+    "ordinary_internal_minimum_free_sum_bytes": 9675,
+    "psram_minimum_free_sum_bytes": 116732,
+    "ordinary_internal_largest_allocable_bytes": 10752,
+    "psram_largest_allocable_bytes": 124928
+  },
+  "watchdog_and_rollback_pass": true,
+  "bench_clock_timer_pass": true,
+  "final_guard": {
+    "completed": true,
+    "scope": "USB-only delivery guard after last ordinaryOTA/SDKconfirmation; no JTAG after clean boot, VM stopped, radiosOFF, sixteen isolated rows",
+    "image_sha256": "e76c50f72159f46d9405937fd9ae696d8acf37d4fb2f2594dd61d2d2b9f88501",
+    "boot": 509,
+    "crash_before": 0,
+    "archive_before": {
+      "generation": 28,
+      "boot_count": 496,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": -1,
+      "isolation_confirmed": false,
+      "cleanup_error": 0,
+      "total_records": 19,
+      "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+    },
+    "before": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 46.0,
+      "slowest_turn_us": 0
+    },
+    "seconds": 10.28384275001008,
+    "after": {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 33.0,
+      "slowest_turn_us": 0
+    },
+    "radio": {
+      "board": 1,
+      "enabled": false,
+      "paired": true,
+      "wifi_state": 0,
+      "ble_state": 0
+    },
+    "boot_after": 509,
+    "crash_after": 0,
+    "archive_after": {
+      "generation": 28,
+      "boot_count": 496,
+      "reset_reason": 1,
+      "cause": 3332,
+      "detail": -1,
+      "isolation_confirmed": false,
+      "cleanup_error": 0,
+      "total_records": 19,
+      "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+    }
+  },
+  "no_release_or_tag": true,
+  "not_all_106_256_closed": true
+}

@@ -1,0 +1,11 @@
+# Ordinary task code, not cache-off safe. Exact existing functions only.
+[mapping:sbb_sampler_hot_backend]
+archive: libesp32s3.a
+entries:
+    sampler_digital:sampler_digital_read (noflash_text)
+    hal_sampler_esp32s3:hal_sampler_read (noflash_text)
+
+[mapping:sbb_sampler_hot_ring]
+archive: libmeter.a
+entries:
+    capture_ring:capture_ring_push_block (noflash_text)

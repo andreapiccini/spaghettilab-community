@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "exit": 0,
+  "seconds": 0.6465992500307038,
+  "stdout": "cases=12000 blocks=480000 all_fields_and_storage_equal=1\n",
+  "stderr": "",
+  "sanitizer": "UBSan",
+  "scope": "Original scalar versus R12, all fields/storage and long untriggered prefixes/wrap/forced"
+}

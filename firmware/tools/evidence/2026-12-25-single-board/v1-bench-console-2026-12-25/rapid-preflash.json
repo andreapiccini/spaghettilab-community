@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "R20 diagnostic console unbuffered only; same SDK/protections, unconfirmed30s bench, normal R19 unchanged",
+  "elf_sha256": "ea598d1b018c3a2e046e56ee8fadbbd3208c4e2030351b6205ee422a13ca52a2",
+  "placement": {
+    "scope": "Existing diagnostic entrypoint does not link ordinary runtime; no ordinary CPU/RAM inference"
+  },
+  "radio_auth_scope": "Not applicable to console bench; normal R19 protected path verified separately"
+}

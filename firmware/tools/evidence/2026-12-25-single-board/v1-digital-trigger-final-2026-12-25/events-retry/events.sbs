@@ -1,0 +1,69 @@
+.topic counter 64272 value int none publisher 50
+.topic saw 64273 value int none publisher 50
+.topic edge 64274 event int none publisher 0
+.topic bytes_signal 64275 value bytes none publisher 50
+.topic slow 64276 value int none publisher 100
+.buffer payload 8
+.chapter publisher protothread autostart
+    PUSH_I32 10000
+    SYSCALL wait_ms
+    PUSH_B payload
+    PUSH_I8 0
+    PUSH_I8 18
+    BUF_SET
+    PUSH_B payload
+    PUSH_I8 1
+    PUSH_I8 52
+    BUF_SET
+    PUSH_B payload
+    PUSH_I8 2
+    PUSH_I8 86
+    BUF_SET
+    PUSH_I32 slow
+    PUSH_I8 123
+    SYSCALL publish
+loop:
+    PUSH_I32 counter
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I32 saw
+    LOAD_L 0
+    PUSH_I8 10
+    MOD_I
+    SYSCALL publish
+    PUSH_I32 edge
+    LOAD_L 0
+    SYSCALL publish
+    PUSH_I32 bytes_signal
+    PUSH_B payload
+    PUSH_I8 3
+    SYSCALL publish_bytes
+    LOAD_L 0
+    PUSH_I8 50
+    EQ_I
+    JZ no_refresh
+    PUSH_I32 slow
+    PUSH_I8 123
+    SYSCALL publish
+no_refresh:
+    LOAD_L 0
+    PUSH_I8 1
+    ADD_I
+    STORE_L 0
+    PUSH_I8 50
+    SYSCALL wait_ms
+    JMP loop
+.chapter reader protothread autostart
+    PUSH_I32 12000
+    SYSCALL wait_ms
+    PUSH_I32 slow
+    SYSCALL read
+    STORE_L 0
+    STORE_L 1
+    PUSH_I32 1000
+    SYSCALL wait_ms
+    PUSH_I32 slow
+    SYSCALL read
+    STORE_L 2
+    STORE_L 3
+    HALT

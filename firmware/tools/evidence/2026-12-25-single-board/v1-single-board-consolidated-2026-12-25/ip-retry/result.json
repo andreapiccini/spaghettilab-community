@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, no payload/stack/credential reads or firmware calls",
+  "running_elf_sha256": "0c5089166eb5b5f43874d6411c310c64d6448e0499f29cb84f6f7c29b22e7eea",
+  "ip_info": {
+    "ip": "192.0.2.1",
+    "netmask": "255.255.255.0",
+    "gateway": "192.0.2.1"
+  },
+  "halt_seconds": 0.01895600010175258,
+  "cores_resumed": true
+}

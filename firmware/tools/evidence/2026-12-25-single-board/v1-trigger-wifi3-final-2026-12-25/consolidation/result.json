@@ -1,0 +1,87 @@
+{
+  "resumed_from": "consolidation-first-attempt/result.json",
+  "completed": true,
+  "scope": "Same exact R15 firmware, targeted physical consolidation after10 armed WiFi associations",
+  "steps": [
+    {
+      "name": "short",
+      "completed": true
+    },
+    {
+      "name": "twenty",
+      "completed": true
+    },
+    {
+      "name": "limits",
+      "completed": true
+    },
+    {
+      "name": "trigger-level",
+      "completed": true
+    },
+    {
+      "name": "ota-negative",
+      "completed": true
+    },
+    {
+      "name": "vm",
+      "completed": true
+    },
+    {
+      "name": "events-retry",
+      "completed": true
+    },
+    {
+      "name": "debug-retry",
+      "completed": true
+    },
+    {
+      "name": "settings",
+      "completed": true
+    },
+    {
+      "name": "recorder",
+      "completed": true
+    },
+    {
+      "name": "ip-retry",
+      "completed": true
+    },
+    {
+      "name": "tcp-retry",
+      "completed": true
+    },
+    {
+      "name": "timer-retry",
+      "completed": true
+    },
+    {
+      "name": "radio-negative-retry",
+      "completed": true
+    },
+    {
+      "name": "adc2-both",
+      "completed": true
+    },
+    {
+      "name": "memory-stack-retry",
+      "completed": true
+    },
+    {
+      "name": "restore-after-negative",
+      "completed": true
+    },
+    {
+      "name": "tcp-protected",
+      "completed": true
+    },
+    {
+      "name": "adc2-protected",
+      "completed": true
+    },
+    {
+      "name": "timer-protected",
+      "completed": true
+    }
+  ]
+}

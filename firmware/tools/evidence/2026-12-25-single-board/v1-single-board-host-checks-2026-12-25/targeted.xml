@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="11"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="2"
+	timestamp="2026-12-25T02:14:41"
+	>
+	<testcase name="capture_ring" classname="capture_ring" time="0.0084165" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/capture_ring/test_capture_ring.c:86:test_full_512kb_window_keeps_guards_and_order_after_wrap:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/capture_ring/test_capture_ring.c:86:test_rising_trigger_at_twenty_percent_after_wrap:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/capture_ring/test_capture_ring.c:87:test_analog_falling_and_level_triggers:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/capture_ring/test_capture_ring.c:87:test_immediate_forced_and_full_prehistory:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/capture_ring/test_capture_ring.c:88:test_re...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_usb" classname="firmware_usb" time="0.915808" status="run">
+		<properties/>
+		<system-out>backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_usb.c:338:test_slow_finalization_keeps_comm_alive_and_defers_reply:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_usb.c:338:test_new_epoch_during_finalization_does_not_cancel_or_reply_to_old_end:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_usb.c:338:test_disconnected_admitted_job_keeps_lease_and_restarts:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_usb.c:338:test_finalization_allocation_failure_precedes_persistence:PASS
+backbone firmware 1.0.0
+/Users/andreap...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_boot" classname="firmware_boot" time="0.271444" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_boot.c:176:test_zero_trial_hint_does_not_confirm_a_new_image:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_boot.c:176:test_switch_back_to_previously_confirmed_image_still_requires_confirmation:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_boot.c:176:test_trial_is_not_failed_until_its_second_unconfirmed_reset:PASS
+backbone firmware 1.0.0
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_boot.c:177:test_complete_startup_confirms_without_usb_then_reports_once:PASS
+backbone firmware 1.0.0
+/Users/USER/.codex/.chatgpt-projects/g-p-69ec...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_manifest" classname="firmware_manifest" time="0.228144" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_manifest.c:110:test_golden_path_matches_stable_wire_contract:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_manifest.c:111:test_maximum_path_and_empty_version_roundtrip:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_manifest.c:111:test_version_bytes_are_hex_not_path_syntax:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_manifest.c:112:test_invalid_manifest_never_overwrites_output:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_manifest.c:112:test_small_ou...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_plan" classname="firmware_plan" time="0.22797" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_plan.c:77:test_three_board_plan_moves_master_last_and_requires_each_completion:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_plan.c:78:test_disconnect_allows_only_current_target_to_finish:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_plan.c:78:test_failed_destination_prevents_master_reboot:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_plan.c:79:test_maximum_plan_and_full_width_uids:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_plan.c:79:test_bad_pla...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_master" classname="firmware_master" time="0.22857" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_master.c:196:test_three_board_plan_uses_standard_commands_and_master_is_only_ready_last:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_master.c:197:test_file_reads_are_deferred_and_cached_replay_never_reads_flash:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_master.c:198:test_wrong_source_identity_filename_and_offset_cannot_read:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_master.c:199:test_success_without_exact_confirmed_image_proof_does_not_advance:PASS
+/workspace/spaghettilab/work/cpu-diagnos...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_proof" classname="firmware_proof" time="0.242544" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_proof.c:106:test_terminal_work_signal_cannot_bypass_fresh_boot_query:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_proof.c:106:test_absent_record_cannot_prove_even_matching_flash:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_proof.c:107:test_selected_but_not_running_and_trial_do_not_prove:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_proof.c:107:test_full_readback_waits_for_health_and_is_bounded:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_proof.c:...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_target" classname="firmware_target" time="0.229095" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_target.c:147:test_command_defers_stop_and_retries_never_erase_twice:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_target.c:148:test_exact_multiple_requires_empty_eof_then_sha_and_trial_proof:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_target.c:148:test_three_timeouts_stop_at_same_offset_without_boot_selection:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_target.c:149:test_short_file_and_oversized_last_block_fail_closed:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/fir...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="firmware_update" classname="firmware_update" time="0.236641" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_firmware_update.c:134:test_init:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_firmware_update.c:134:test_valid_image_and_active_slot_preserved:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_firmware_update.c:135:test_bad_hash_discarded:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_firmware_update.c:135:test_incomplete_discarded:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/firmware_update/test_firmware_update.c:136:test_bounds_and_order:PASS
+/Users/USER/.codex/....
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="meter" classname="meter" time="0.00260288" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/meter/test_meter.c:174:test_factory_gain_applies_once_to_mean_and_voltage_cache:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/meter/test_meter.c:174:test_frequency_rising_edges_and_cancel_lifetime:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/meter/test_meter.c:174:test_continuous_cadence_pause_stop_and_invalid_owner:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/meter/test_meter.c:174:test_continuous_failure_stops_and_invalidates_signal:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/meter/test_meter.c:174:test_eight_sample_mean_and_digital:PASS
+/Users/a...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="storage_finalize" classname="storage_finalize" time="0.22554" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/storage_finalize/test_storage_finalize.c:79:test_owned_copy_pending_stale_and_single_consumption:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/storage_finalize/test_storage_finalize.c:79:test_worker_creation_failure_has_no_effect_and_can_retry:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/storage_finalize/test_storage_finalize.c:79:test_kv_failure_never_selects:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/storage_finalize/test_storage_finalize.c:79:test_sdk_failure_is_terminal_and_worker_reused:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/storage_fin...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,47 @@
+{
+  "completed": false,
+  "scope": "Existing USBbench unconfirmedSDKtrial; time/timer10s then intentional1sWDT and SDKrollback; no KV/retained/partition manipulation",
+  "image_sha256": "c1d5993caad886fea0c73d0a6dd3457a078d25b2ad2e9550d29dd6ba5d949838",
+  "image_bytes": 422304,
+  "readback_deferred": true,
+  "events": [],
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 85.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 494,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "firmware_begin_seconds": 3.740933624911122,
+  "last_chunk_sent": 824,
+  "firmware_end_request_id": 3029740381,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3029740381
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 1.6697892919182777,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 23.747507542022504,
+  "error": "TimeoutError('startup')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-bench-final-2026-12-25/run/screen_persistent.py\", line 42, in <module>\n    start=time.monotonic();d['ota']=c.firmware(image,'backbone',version='1.0.0');d['transfer_seconds']=time.monotonic()-start;save();read_until(b'bench ready',8,'startup');d['bench_ready']=True;trial_started=time.monotonic()\n                                                                                                                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-bench-final-2026-12-25/run/screen_persistent.py\", line 39, in read_until\n    (out/('private-'+label+'.bin')).write_bytes(data);raise TimeoutError(label)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: startup\n",
+  "guard_recovery_error": "TimeoutError('hello: no reply; board state must be checked before retrying')"
+}

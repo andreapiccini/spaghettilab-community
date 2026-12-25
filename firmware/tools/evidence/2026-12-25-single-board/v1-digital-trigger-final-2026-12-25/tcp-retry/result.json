@@ -1,0 +1,1200 @@
+{
+  "completed": true,
+  "scope": "Physical homeLAN authenticated TCP with BOTH radios enabled;60s status/memory and3large ADC captures15000samples each, 15times baseline capture data; no artificial RAM fill, single Flow controller",
+  "samples": [
+    {
+      "host_s": 0.07778541697189212,
+      "roundtrip_s": 0.02622029196936637,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 71.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 1.1116301669972017,
+      "roundtrip_s": 0.02461933298036456,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 2.149107833043672,
+      "roundtrip_s": 0.03378841595258564,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 3.2609212920069695,
+      "roundtrip_s": 0.07169150002300739,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 4.3664651670260355,
+      "roundtrip_s": 0.07935645803809166,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 7.643611083040014,
+      "roundtrip_s": 0.08553074998781085,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 80.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 8.681904750061221,
+      "roundtrip_s": 0.03072783292736858,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 72.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 9.717654917039908,
+      "roundtrip_s": 0.02625416696537286,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 10.817399417050183,
+      "roundtrip_s": 0.07117220794316381,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 11.860727249993943,
+      "roundtrip_s": 0.03806479193735868,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 12.896910874987952,
+      "roundtrip_s": 0.030196042032912374,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 14.018243583035655,
+      "roundtrip_s": 0.0773479170165956,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 15.119800291955471,
+      "roundtrip_s": 0.075883167097345,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 16.238526458037086,
+      "roundtrip_s": 0.0684955419274047,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 17.29289050004445,
+      "roundtrip_s": 0.022170249954797328,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 18.322319958009757,
+      "roundtrip_s": 0.026773166959173977,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 19.449773792061023,
+      "roundtrip_s": 0.07933679199777544,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 20.53897287498694,
+      "roundtrip_s": 0.07476258301176131,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 21.585116958012804,
+      "roundtrip_s": 0.032331040943972766,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 22.61832641705405,
+      "roundtrip_s": 0.02304112503770739,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 23.735723457997665,
+      "roundtrip_s": 0.0670945419697091,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 24.848337542032823,
+      "roundtrip_s": 0.08805749996099621,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 27.74886950000655,
+      "roundtrip_s": 0.023709916975349188,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 80.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 28.843491708044894,
+      "roundtrip_s": 0.08599808299914002,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 74.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 29.889354791957885,
+      "roundtrip_s": 0.035841708071529865,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 30.990401249960996,
+      "roundtrip_s": 0.07553762500174344,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 32.051422417047434,
+      "roundtrip_s": 0.02773312502540648,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 33.165682291961275,
+      "roundtrip_s": 0.06432537501677871,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 34.29029204195831,
+      "roundtrip_s": 0.08541029202751815,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 35.39807674998883,
+      "roundtrip_s": 0.09512479195836931,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 36.51571279205382,
+      "roundtrip_s": 0.11557716608513147,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 37.853401500033215,
+      "roundtrip_s": 0.3227305420441553,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 38.980647832970135,
+      "roundtrip_s": 0.08738070901017636,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 40.10635000001639,
+      "roundtrip_s": 0.12157716602087021,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 41.16502137505449,
+      "roundtrip_s": 0.02951779100112617,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 42.27593700005673,
+      "roundtrip_s": 0.0662460409803316,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 43.381364417029545,
+      "roundtrip_s": 0.0695641670608893,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 44.43440845794976,
+      "roundtrip_s": 0.023506792029365897,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 47.6816907080356,
+      "roundtrip_s": 0.08504720800556242,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 48.8097369580064,
+      "roundtrip_s": 0.08033279201481491,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 74.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 49.94104895798955,
+      "roundtrip_s": 0.08184604195412248,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 50.98806887504179,
+      "roundtrip_s": 0.045171833015047014,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 52.09266616695095,
+      "roundtrip_s": 0.07780416694004089,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 53.23288975004107,
+      "roundtrip_s": 0.08826962497550994,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 68.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 54.27140450000297,
+      "roundtrip_s": 0.028472292004153132,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 55.365643250057474,
+      "roundtrip_s": 0.07707229210063815,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 56.48943254200276,
+      "roundtrip_s": 0.07631983305327594,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 57.720791750005446,
+      "roundtrip_s": 0.22854995809029788,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 69.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 58.86552691704128,
+      "roundtrip_s": 0.09586033306550235,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 862
+      }
+    },
+    {
+      "host_s": 60.09732525004074,
+      "roundtrip_s": 0.21364770794752985,
+      "status": {
+        "program_state": 4,
+        "board_mode": 2,
+        "running": [],
+        "cpu_load": 70.0,
+        "slowest_turn_us": 862
+      }
+    }
+  ],
+  "captures": [
+    {
+      "capture_id": 44,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 15000,
+      "bytes": 30000,
+      "sha256": "356c1d2da64123a39d72ce14f9b7232ca6e6516ed153c493dd649cd3a0314db1",
+      "host_seconds": 2.5490721670212224
+    },
+    {
+      "capture_id": 45,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 15000,
+      "bytes": 30000,
+      "sha256": "dec003640d612c4dbce0481c8f0fb26c7ec3a3fe098851420b543d51276381ee",
+      "host_seconds": 2.7035713330842555
+    },
+    {
+      "capture_id": 46,
+      "trigger_sample": 0,
+      "rows": 4,
+      "analog": true,
+      "rate_hz": 10000,
+      "samples": 15000,
+      "bytes": 30000,
+      "sha256": "b1d317aae44d322ed9f702167ae42281183e13fff4b8a12ce490a489e8e9373e",
+      "host_seconds": 2.576338749960996
+    }
+  ],
+  "boot_before": 482,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "ready_trace": {
+    "setup_attempts": [
+      {
+        "attempt": 1,
+        "completed": true,
+        "wifi_start": {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 0
+        },
+        "states": [
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 1,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 2,
+            "ble_state": 0
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 2,
+            "ble_state": 1
+          },
+          {
+            "board": 1,
+            "enabled": true,
+            "paired": true,
+            "wifi_state": 2,
+            "ble_state": 2
+          }
+        ],
+        "ble_start": {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 2,
+          "ble_state": 1
+        },
+        "seconds": 20.11001645901706
+      }
+    ]
+  },
+  "radio_before": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "authenticated": true,
+  "connect_seconds": 0.28662433405406773,
+  "boards": {
+    "snapshot": 1,
+    "generation": 2,
+    "boards": [
+      {
+        "unique_id": 1,
+        "node": 44,
+        "name": "",
+        "firmware": "1.0.0",
+        "isa_major": 1,
+        "isa_minor": 0,
+        "api_level": 1,
+        "state": 1,
+        "quota_ma": 0,
+        "topology_version": 0,
+        "last_seen_us": 529204727,
+        "source_index": 0
+      }
+    ]
+  },
+  "memory_percent": [
+    94.0481185913086,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97468566894531,
+    93.9779281616211,
+    93.97945404052734,
+    94.12307739257812,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97945404052734,
+    93.97945404052734,
+    94.0481185913086,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    94.0542221069336,
+    93.9779281616211,
+    94.19746398925781,
+    93.97468566894531,
+    93.97468566894531,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97315979003906,
+    93.97468566894531,
+    94.28176879882812,
+    94.0481185913086,
+    94.19746398925781,
+    94.2718505859375,
+    94.04964447021484,
+    94.12155151367188,
+    94.1965103149414,
+    94.12155151367188,
+    94.12307739257812,
+    94.12059783935547,
+    93.97125244140625
+  ],
+  "program_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [],
+    "cpu_load": 71.0,
+    "slowest_turn_us": 862
+  },
+  "data_seconds": 60.09832141699735,
+  "digital_long": {
+    "capture_id": 47,
+    "trigger_sample": 0,
+    "rows": 4,
+    "analog": false,
+    "rate_hz": 1000000,
+    "samples": 150000,
+    "bytes": 300000,
+    "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+  },
+  "rows_before_probe": [
+    {
+      "row": 0,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 1,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 2,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 3,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 4,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 5,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 6,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 7,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 8,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 9,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 10,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 11,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 12,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 13,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 14,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    },
+    {
+      "row": 15,
+      "mode": 0,
+      "state": 0,
+      "net": 0,
+      "last_error": 0,
+      "volts": null
+    }
+  ],
+  "memory_probe_timing": "After60s data/ADC window, TCP remains authenticated, both radio drivers ready; source DMA stopped, region minima preserve earlier low-water marks",
+  "functional_pass": true,
+  "boot_after": 482,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "radio_after": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "stop_reply": {
+    "board": 1,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 0
+  },
+  "cleanup_completed": true
+}

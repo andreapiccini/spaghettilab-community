@@ -1,3 +1,4 @@
+#include "runtime_event_esp32s3.h"
 #include "hal_cpu_tasks_esp32s3.h"
 /**
  * @file hal_platform_services_esp32s3.c
@@ -20,6 +21,10 @@
 #include "error_codes.h"
 #include "hal_platform_services.h"
 #include "../big_static_storage.inc"
+#if defined(SBB_DIAG_PSRAM_INTEGRITY) && SBB_DIAG_PSRAM_INTEGRITY
+#include "psram_integrity_esp32s3.h"
+static ContextRound psram_integrity_owner;
+#endif
 
 /* Trust group -> core (D83): system on core 0, user programs on core 1. */
 static const BaseType_t group_core[] = {
@@ -83,6 +88,14 @@ static void runtime_notify(void)
     TaskHandle_t task=(TaskHandle_t)atomic_load_explicit(&runtime_receiver,memory_order_acquire);
     if(task)(void)xTaskNotify(task,1u,eSetBits);
 }
+#if defined(SBB_EXPERIMENT_SAMPLER_DATA_WAKE) && SBB_EXPERIMENT_SAMPLER_DATA_WAKE
+void platform_runtime_data_ready(HalQueue *queue)
+{
+    /* The existing notification owner/lifetime remains bound to Runtime.
+     * eSetBits coalesces repeated data-ready signals without queue pressure. */
+    if(queue && queue==runtime_events)runtime_notify();
+}
+#endif
 ErrorCode hal_runtime_receive(HalQueue *queue,void *item,uint32_t timeout_us)
 {
     if(!queue||queue!=runtime_events||!item)return HAL_INVALID_PARAM;
@@ -113,6 +126,9 @@ static void context_task(void *arg)
     ContextRound round = (ContextRound)arg;
     for (;;) {
         round();
+#if defined(SBB_DIAG_PSRAM_INTEGRITY) && SBB_DIAG_PSRAM_INTEGRITY
+        if (round == psram_integrity_owner) psram_integrity_round();
+#endif
     }
 }
 
@@ -125,6 +141,9 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
         (unsigned)group > GROUP_USER) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_PSRAM_INTEGRITY) && SBB_DIAG_PSRAM_INTEGRITY
+    if (id == CONTEXT_SYSTEM) psram_integrity_owner = round;
+#endif
     BaseType_t core=group_core[group];
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     if(id==CONTEXT_SERVICE)core=SBB_RUNTIME_SERVICE_CORE;

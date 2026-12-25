@@ -1,0 +1,149 @@
+{
+  "completed": true,
+  "scope": "Physical debug pool capacity, slot reuse, watch generations and invalid requests; no electrical outputs",
+  "cases": [
+    {
+      "name": "Seventeenth breakpoint refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a02 at 0: "
+    },
+    {
+      "name": "Sixteen breakpoint slots and reuse",
+      "passed": true,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "reused": 7
+    },
+    {
+      "name": "Ninth watchpoint refused",
+      "passed": true,
+      "error": "watchpoint: error 0x0a02 at 0: "
+    },
+    {
+      "name": "Eight watchpoint slots and generation changes on reuse",
+      "passed": true,
+      "handles": [
+        {
+          "watchpoint": 16,
+          "generation": 1
+        },
+        {
+          "watchpoint": 17,
+          "generation": 2
+        },
+        {
+          "watchpoint": 18,
+          "generation": 3
+        },
+        {
+          "watchpoint": 19,
+          "generation": 4
+        },
+        {
+          "watchpoint": 20,
+          "generation": 5
+        },
+        {
+          "watchpoint": 21,
+          "generation": 6
+        },
+        {
+          "watchpoint": 22,
+          "generation": 7
+        },
+        {
+          "watchpoint": 23,
+          "generation": 8
+        }
+      ],
+      "reused": {
+        "watchpoint": 16,
+        "generation": 9
+      }
+    },
+    {
+      "name": "Invalid protothread refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a01 at 0: "
+    },
+    {
+      "name": "Invalid instruction position refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a01 at 0: "
+    },
+    {
+      "name": "Invalid point id refused",
+      "passed": true,
+      "error": "remove_breakpoint: error 0x0a01 at 0: "
+    },
+    {
+      "name": "Watch compare out of range refused",
+      "passed": true,
+      "error": "watchpoint: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Watch action out of range refused",
+      "passed": true,
+      "error": "watchpoint: error 0x0d02 at 0: "
+    },
+    {
+      "name": "Watch NaN comparison refused",
+      "passed": true,
+      "error": "watchpoint: error 0x0706 at 0: "
+    },
+    {
+      "name": "Program remains running with no debug stop requested",
+      "passed": true
+    }
+  ],
+  "boot_before": 492,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 57.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 492,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

@@ -1,0 +1,5 @@
+{
+  "completed": true,
+  "scope": "Actual Xtensa frames; configured task stacks unchanged, not a full call-chain/interrupt bound",
+  "stack_usage": "/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c:5:11:capture_ring_init\t48\tstatic\n/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c:16:6:capture_ring_trigger\t32\tstatic\n/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c:21:9:capture_ring_push\t32\tstatic\n/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c:46:11:capture_ring_get\t32\tstatic\n/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c:53:6:capture_ring_push_block\t48\tstatic\n"
+}

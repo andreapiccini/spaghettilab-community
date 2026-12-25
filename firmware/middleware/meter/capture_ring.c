@@ -48,3 +48,46 @@ ErrorCode capture_ring_get(const CaptureRing *r,uint32_t index,uint16_t *sample)
     if(!r || !sample || !r->complete || index>=r->window)return SYS_INVALID_VALUE;
     *sample=r->data[(r->start+index)%r->capacity];return ERR_OK;
 }
+
+#if defined(SBB_EXPERIMENT_CAPTURE_RING_BLOCK) && SBB_EXPERIMENT_CAPTURE_RING_BLOCK
+void capture_ring_push_block(CaptureRing *r,const uint16_t *samples,uint16_t count)
+{
+    if(!r || !r->data || !samples)return;
+    while(count && !r->complete) {
+        uint32_t n;
+        uint32_t contiguous=r->capacity-r->write;
+        if(!r->triggered && r->count>=r->pre) {
+            /* Search first, then append the non-triggering history in bulk.
+             * The scalar owner applies the actual trigger sample unchanged. */
+            n=0;
+            if(!r->forced && r->kind) {
+                uint32_t limit=count<contiguous?count:contiguous;
+                uint8_t previous=high(r,r->previous),have=r->have_previous;
+                for(;n<limit;++n) {
+                    uint8_t current=high(r,samples[n]),trigger=0;
+                    switch(r->kind) {
+                    case 1:trigger=have && !previous && current;break;
+                    case 2:trigger=have && previous && !current;break;
+                    case 3:trigger=current;break;
+                    case 4:trigger=!current;break;
+                    }
+                    if(trigger)break;
+                    previous=current;have=1;
+                }
+            }
+            if(!n) {
+                (void)capture_ring_push(r,*samples++);--count;
+                continue;
+            }
+        } else n=r->triggered?r->remaining:r->pre-r->count;
+        if(n>count)n=count;
+        if(n>contiguous)n=contiguous;
+        memcpy(r->data+r->write,samples,n*sizeof *samples);
+        r->write+=n;if(r->write==r->capacity)r->write=0;
+        if(n>=r->capacity-r->count)r->count=r->capacity;else r->count+=n;
+        r->previous=samples[n-1];r->have_previous=1;
+        if(r->triggered) {r->remaining-=n;if(!r->remaining)r->complete=1;}
+        samples+=n;count-=(uint16_t)n;
+    }
+}
+#endif

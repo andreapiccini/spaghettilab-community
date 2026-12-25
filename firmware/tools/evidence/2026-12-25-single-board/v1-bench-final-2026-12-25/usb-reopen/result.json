@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "scope": "One native USB serial cold reopen after exclusiveowner ended; listen and one readonly FlowHELLO, no DTR/RTS pulses, reset, deploy or VM start",
+  "location": "0-1",
+  "port": "/dev/cu.usbmodem101",
+  "error": "SerialException(1, \"could not open port /dev/cu.usbmodem101: [Errno 1] Operation not permitted: '/dev/cu.usbmodem101'\")",
+  "port_closed": true
+}

@@ -71,6 +71,11 @@ static void bench_dispatch(char *line)
 #endif
 void bench_main(void)
 {
+    /* The USB console may not be recognized as an interactive tty after an
+     * OTA switch. Do not retain readiness/errors or command input in libc
+     * buffers: the unconfirmed bench has a bounded boot-trial lifetime. */
+    (void)setvbuf(stdout,NULL,_IONBF,0);
+    (void)setvbuf(stdin,NULL,_IONBF,0);
     char line[BENCH_LINE_LEN];unsigned used=0;int invalid=0;
 #if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
     ErrorCode storage=hal_pulse_storage_init();

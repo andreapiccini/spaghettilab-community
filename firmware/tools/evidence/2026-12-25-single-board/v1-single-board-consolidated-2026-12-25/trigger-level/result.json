@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "scope": "Digital level trigger and prehistory0/20/50/100percent on observed static input,150000samples/1MHz, both radiosREADY; not edge timing or arbitrary late trigger qualification",
+  "cases": [
+    {
+      "pre_percent": 0,
+      "completed": true,
+      "capture": {
+        "capture_id": 43,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      }
+    },
+    {
+      "pre_percent": 20,
+      "completed": true,
+      "capture": {
+        "capture_id": 44,
+        "trigger_sample": 30000,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      }
+    },
+    {
+      "pre_percent": 50,
+      "completed": true,
+      "capture": {
+        "capture_id": 45,
+        "trigger_sample": 75000,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      }
+    },
+    {
+      "pre_percent": 100,
+      "completed": true,
+      "capture": {
+        "capture_id": 46,
+        "trigger_sample": 150000,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      }
+    }
+  ],
+  "boot_before": 492,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "both_ready": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "observed_level": false,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 62.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 492,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

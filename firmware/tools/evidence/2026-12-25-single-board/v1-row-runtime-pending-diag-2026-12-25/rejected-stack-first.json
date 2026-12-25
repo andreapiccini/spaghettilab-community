@@ -1,0 +1,11 @@
+{
+  "scope": "Unflashed first R17 build rejected at preflash stack check, not a physical test",
+  "image_sha256": "c64ef2fba74bbee7119727437d5bda08ecd05189ee80a449e8ab1b08daa32164",
+  "flashed": false,
+  "old_row_round_frame": 224,
+  "new_row_round_frame": 208,
+  "outlined_recovery_frame": 64,
+  "conservative_added_chain_bytes": 48,
+  "plan_limit": 32,
+  "correction": "Single shared recovery call site instead of duplicate lexical call sites, preserving unchanged recovery logic"
+}

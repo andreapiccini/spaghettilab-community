@@ -1,3 +1,5 @@
+> **Checkpoint 25 dicembre:** [stato e ripresa](../../tools/RESUME_2026-12-25.md), [prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md). Profilo `v1-candidate`, Wi-Fi priorità 3, PSRAM 80 MHz e hint Runtime righe. Prevale sui NEXT storici; leggere i criteri temporali e di riconnessione ancora aperti. Nessun tag/release e nessuna chiusura indistinta dei criteri originali.
+
 > **Esito USB/rete:** [rapporto finale](../../tools/USB_NETWORK_QUALIFICATION_2026-12-24.md). Recorder1ora/VM17/segnali15/debug11/impostazioni17/rollover timestamp/recupero/persistenzaPASS nei casi documentati. **Terzo ciclo radio+ADC FALLITO**, PWR_READING_FAILED: FW-RAD-FRESH-01 aperto, nessuna correzione applicata. Finaleboot461/crash0/Idle/16isolate/radioOFF; owner112chiuso. Leggere questo checkpoint prima degli stati storici sotto.
 
 > **Campagna USB/rete successiva:** [stato e risultati](../../tools/USB_NETWORK_QUALIFICATION_2026-12-24.md). Recorder3600s, VM, segnali, debug, impostazioni, cicli radio e persistenza: leggere gli esiti effettivi nel rapporto; nessun PASS anticipato o nuova chiusura integrale dei ticket. Prevale sui riferimenti agli owner precedenti per questa campagna.

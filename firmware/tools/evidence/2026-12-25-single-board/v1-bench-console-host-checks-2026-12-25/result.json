@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "scope": "Existing actual bench console parser/table regression after unbuffered diagnostic stdio; no MCU timing claim",
+  "steps": [
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "--target",
+        "test_bench_console",
+        "-j4"
+      ],
+      "exit": 0,
+      "seconds": 0.14518283295910805
+    },
+    {
+      "step": "test",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "-R",
+        "^bench_console$",
+        "--output-on-failure",
+        "--timeout",
+        "30",
+        "--output-junit",
+        "/workspace/spaghettilab/work/v1-bench-console-host-checks-2026-12-25/regressions.xml"
+      ],
+      "exit": 0,
+      "seconds": 0.5021572089754045
+    }
+  ]
+}

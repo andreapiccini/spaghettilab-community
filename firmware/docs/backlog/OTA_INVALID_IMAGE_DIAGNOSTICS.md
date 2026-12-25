@@ -1,3 +1,9 @@
+> **Checkpoint 25 dicembre:** [stato e ripresa](../../tools/RESUME_2026-12-25.md), [prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md). Profilo `v1-candidate`, Wi-Fi priorità 3, PSRAM 80 MHz e hint Runtime righe. Prevale sui NEXT storici; leggere i criteri temporali e di riconnessione ancora aperti. Nessun tag/release e nessuna chiusura indistinta dei criteri originali.
+
+## Esito 25 dicembre — contratto FW-NEG-01 verificato
+
+Il singolo chiarimento è implementato e verificato sul R19: solo `ESP_ERR_OTA_VALIDATE_FAILED` diventa `FW_INVALID_IMAGE` (0x0e01); altri errori restano HAL_IO. Due negativi fisici (contenuto invalido con trasporto valido e hardware errato) e successiva OTA ordinaria/conferma SDK superati. Il vecchio fallimento rimane sotto come evidenza originale. Non chiude tutti i criteri FW-01/FW-02: errore fisico di scrittura e perdita di alimentazione non iniettati. [Prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md).
+
 # FW-NEG-01 — Diagnostica del rifiuto di un'immagine OTA non valida
 
 Stato: **APERTO, chiarimento del contratto**, collegato a FW-01/FW-02; non sostituisce i criteri originali. Osservazione fisica24dicembre2026, immagine4b09220c e sorgente6fcab42.

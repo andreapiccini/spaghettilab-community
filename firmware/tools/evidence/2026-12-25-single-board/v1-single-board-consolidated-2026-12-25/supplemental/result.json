@@ -1,0 +1,65 @@
+{
+  "completed": true,
+  "scope": "Same selectedR19: ordinaryOTA after post-hourJTAG, two additional60s timer windows and ten additionalarmed WiFi associations. Existing first3timer windows and firstarmed association outcomes retained. No baselinecomparison or new code. Bench only afterward",
+  "steps": [
+    {
+      "name": "supplemental-ota",
+      "completed": true,
+      "scenario_passed": true
+    },
+    {
+      "name": "timer-repeat-4",
+      "completed": true,
+      "scenario_passed": true,
+      "timing_criterion_passed": true,
+      "timing": {
+        "samples": 29152,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.82954857299671,
+        "max_extra_us": 940,
+        "sum_extra_us": 1190263,
+        "early_count": 0,
+        "over_10us": 24169,
+        "over_100us": 1250,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000942,
+        "max_at_us_mod32": 15963446,
+        "max_at_from_start_us": 1764816
+      }
+    },
+    {
+      "name": "timer-repeat-5",
+      "completed": true,
+      "scenario_passed": true,
+      "timing_criterion_passed": false,
+      "timing": {
+        "samples": 29171,
+        "min_extra_us": 7,
+        "mean_extra_us": 40.416920914606976,
+        "max_extra_us": 1464,
+        "sum_extra_us": 1179002,
+        "early_count": 0,
+        "over_10us": 24295,
+        "over_100us": 1232,
+        "over_1000us": 1,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000261,
+        "max_at_us_mod32": 100435159,
+        "max_at_from_start_us": 8721215
+      }
+    },
+    {
+      "name": "overlap-repeat",
+      "completed": true,
+      "scenario_passed": true
+    },
+    {
+      "name": "flash-write-load",
+      "completed": true,
+      "scenario_passed": true
+    }
+  ],
+  "error": "TimeoutError('startup')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-single-board-consolidated-2026-12-25/supplemental/screen_persistent.py\", line 22, in <module>\n    runpy.run_path(str(w/'v1-bench-final-2026-12-25/run/screen_persistent.py'),init_globals={key:globals()[key] for key in ['EXISTING_CLIENT','EXISTING_PORT','KEEP_PORT_OPEN','PERSISTENT_BENCH'] if key in globals()})\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 294, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/spaghettilab/work/v1-bench-final-2026-12-25/run/screen_persistent.py\", line 42, in <module>\n    start=time.monotonic();d['ota']=c.firmware(image,'backbone',version='1.0.0');d['transfer_seconds']=time.monotonic()-start;save();read_until(b'bench ready',8,'startup');d['bench_ready']=True;trial_started=time.monotonic()\n                                                                                                                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-bench-final-2026-12-25/run/screen_persistent.py\", line 39, in read_until\n    (out/('private-'+label+'.bin')).write_bytes(data);raise TimeoutError(label)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: startup\n"
+}

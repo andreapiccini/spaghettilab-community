@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "scope": "One host-side reset of exact nativeUSB target only, no hub/controller reset, no interface detach, flash/eFuse/key/boot metadata changes",
+  "reset_attempted": true,
+  "identity": {
+    "USB Serial Number": "02:00:00:00:00:01",
+    "locationID": 1048576,
+    "USB Address": 1,
+    "USB Product Name": "USB JTAG_serial debug unit"
+  },
+  "expected_route": {
+    "bus": 0,
+    "address": 1,
+    "ports": [
+      1
+    ]
+  },
+  "native_candidates": [
+    {
+      "bus": 0,
+      "address": 1,
+      "ports": [
+        1
+      ]
+    }
+  ],
+  "open_code": 0,
+  "reset_code": 0,
+  "reset_result": "LIBUSB_SUCCESS / LIBUSB_TRANSFER_COMPLETED"
+}

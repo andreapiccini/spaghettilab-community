@@ -1,0 +1,252 @@
+{
+  "completed": true,
+  "scope": "Same firmware, input-only16rows; largest admitted native captures and unchanged decimation rates, exact counts/byte lengths/mask; not electrical accuracy or external trigger qualification",
+  "cases": [
+    {
+      "name": "native262000-radioOFF",
+      "mask": 65535,
+      "rate_hz": 1000000,
+      "duration_ms": 262,
+      "completed": true,
+      "capture": {
+        "capture_id": 44,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 262000,
+        "bytes": 524000,
+        "sha256": "1cfded7363b03102f535e1471bf8224b55f2df3396690402ae5648bc83b9b831"
+      },
+      "host_seconds": 12.051471500075422
+    },
+    {
+      "name": "nominal262144-radioOFF",
+      "mask": 65535,
+      "rate_hz": 4096,
+      "duration_ms": 64000,
+      "completed": true,
+      "capture": {
+        "capture_id": 45,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 4096,
+        "samples": 262144,
+        "bytes": 524288,
+        "sha256": "8f6ae3eeaa01a7d371405117ef6936bebf8383402ed3f11ceb058df6dd6332c7"
+      },
+      "host_seconds": 75.77766620798502
+    },
+    {
+      "name": "native245000-both-1",
+      "mask": 65535,
+      "rate_hz": 1000000,
+      "duration_ms": 245,
+      "completed": true,
+      "capture": {
+        "capture_id": 46,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 245000,
+        "bytes": 490000,
+        "sha256": "6ec93a58d066c24d53556cccf26c6ccb527e818443a5d7cc803c82be0c1a6e08"
+      },
+      "host_seconds": 12.027362499968149
+    },
+    {
+      "name": "native245000-both-2",
+      "mask": 65535,
+      "rate_hz": 1000000,
+      "duration_ms": 245,
+      "completed": true,
+      "capture": {
+        "capture_id": 47,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 245000,
+        "bytes": 490000,
+        "sha256": "28130bc4374a191417ceebad58e03a1e068e009cc7f56690ad491d256b9e95e2"
+      },
+      "host_seconds": 11.98675858299248
+    },
+    {
+      "name": "native245000-both-3",
+      "mask": 65535,
+      "rate_hz": 1000000,
+      "duration_ms": 245,
+      "completed": true,
+      "capture": {
+        "capture_id": 48,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 245000,
+        "bytes": 490000,
+        "sha256": "9bc3a61a4a58dbbbd38866efe047911d9585ffb00941bf0589d0a8506a1b1d8a"
+      },
+      "host_seconds": 11.984512916998938
+    },
+    {
+      "name": "maximum-loaned245984-both",
+      "mask": 65535,
+      "rate_hz": 32000,
+      "duration_ms": 7687,
+      "completed": true,
+      "capture": {
+        "capture_id": 49,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 32000,
+        "samples": 245984,
+        "bytes": 491968,
+        "sha256": "3f62a05b54056e3dea9ef9f9fb75fe55a2c7bc9f3d966ccdf225428f56bd989b"
+      },
+      "host_seconds": 19.46235087502282
+    },
+    {
+      "name": "100kHz-long150000-both",
+      "mask": 65535,
+      "rate_hz": 100000,
+      "duration_ms": 1500,
+      "completed": true,
+      "capture": {
+        "capture_id": 50,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 100000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "673ce7c740acc17f6ef2895756146ed799d652adc2dcc3dbc293dacc7c01d9ba"
+      },
+      "host_seconds": 8.804829541011713
+    },
+    {
+      "name": "10kHz-long15000-both",
+      "mask": 65535,
+      "rate_hz": 10000,
+      "duration_ms": 1500,
+      "completed": true,
+      "capture": {
+        "capture_id": 51,
+        "trigger_sample": 0,
+        "rows": 65535,
+        "analog": false,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "92574dcda9436fff3a706aa56f34bd69eb9a6db91071045214e2b88e0cb0721b"
+      },
+      "host_seconds": 2.2405890830559656
+    },
+    {
+      "name": "above-loaned-budget-explicit-refusal",
+      "completed": true,
+      "samples_requested": 245985,
+      "error": "capture aborted: 0x0d03"
+    },
+    {
+      "name": "small-capture-after-resource-refusal",
+      "mask": 4,
+      "rate_hz": 1000000,
+      "duration_ms": 15,
+      "completed": true,
+      "capture": {
+        "capture_id": 53,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "3755862355e2e7d0e0dc0f6b98a89978c0710890982862dd17975829e35be6b4"
+      },
+      "host_seconds": 0.7352673329878598
+    },
+    {
+      "name": "selected-even-rows-native",
+      "mask": 21845,
+      "rate_hz": 1000000,
+      "duration_ms": 150,
+      "completed": true,
+      "capture": {
+        "capture_id": 54,
+        "trigger_sample": 0,
+        "rows": 21845,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "a4f7b813a71684d8da44975cc0e63db6fbd615da9702668ade7e77d9ff353056"
+      },
+      "host_seconds": 7.267029333044775
+    },
+    {
+      "name": "selected-odd-rows-native",
+      "mask": 43690,
+      "rate_hz": 1000000,
+      "duration_ms": 150,
+      "completed": true,
+      "capture": {
+        "capture_id": 55,
+        "trigger_sample": 0,
+        "rows": 43690,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "0a55b527597ab7ccd957ab505e0fea38cfa04d8974bfb16017761572f58d505c"
+      },
+      "host_seconds": 7.367564833955839
+    }
+  ],
+  "faults": [],
+  "boot_before": 485,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "both_ready": {
+    "board": 1,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 64.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 485,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

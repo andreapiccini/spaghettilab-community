@@ -1,0 +1,101 @@
+{
+  "scalar_buffers": {
+    "bytes": 657,
+    "sha256": "ef4a9bb8df9a311712323b486777c600fb575ba5f740e7ff11aba4ff4f64bba5",
+    "expected_locals": {
+      "0": [
+        12,
+        2,
+        35,
+        4294967294,
+        4294967295,
+        1,
+        1,
+        1,
+        1,
+        5,
+        95,
+        90,
+        256,
+        4,
+        5,
+        4294967295
+      ],
+      "1": [
+        1076887552,
+        1074790400,
+        1084227584,
+        1080033280,
+        1,
+        1,
+        1,
+        1,
+        3214934016,
+        1091567616,
+        4294967294
+      ],
+      "2": [
+        14,
+        42
+      ],
+      "3": [
+        16,
+        255,
+        4660,
+        13330,
+        52,
+        18,
+        151
+      ]
+    },
+    "expected_global0": 42
+  },
+  "delayed_traps": {
+    "bytes": 210,
+    "sha256": "1bd410afd87bbf83ce245da6b3e69a9babd0b16fcb753e47856ca9076374e76e",
+    "expected_errors": {
+      "1": 2052,
+      "2": 2051,
+      "3": 2055
+    }
+  },
+  "operand_jump": {
+    "bytes": 105,
+    "sha256": "9e609557ba1e22a58cf9b87c060368b91954d489ba88dc95254f4bd389871005",
+    "expected_refusal": 2308
+  },
+  "underflow": {
+    "bytes": 98,
+    "sha256": "01c7c120f6b1a1ff29ddd137ce2590d8af26f66bd9a0790bede68f3f482d3c8a",
+    "expected_refusal": 2308
+  },
+  "type_mismatch": {
+    "bytes": 105,
+    "sha256": "f62ff128e99879d2817dc981cf1f7a93652166310b6e7ec5fae6fa70b0b0e7e6",
+    "expected_refusal": 2308
+  },
+  "unknown_service": {
+    "bytes": 100,
+    "sha256": "ee623dc4b70239fbe2d0ee0b851ae07a1322b58b3ebff0fdad75d7f7d1559c32",
+    "expected_refusal": 2308
+  },
+  "bad_buffer_ref": {
+    "bytes": 100,
+    "sha256": "e28b894beda13846f5ebdca0be94465953d7459b7075663bed1cd60c0c0b15de",
+    "expected_refusal": 2308
+  },
+  "too_many_threads": {
+    "bytes": 641,
+    "sha256": "dc1c97f3b93be70ad57946af2a9b4e9e1d9911f9a2b33ad1adc116bce1dc0915",
+    "expected_refusal": 2311
+  },
+  "max128k": {
+    "bytes": 131072,
+    "sha256": "719f46417f24b3c6779f8c9b1ff90913ad922bd35a5dde220711526c7321c1c2",
+    "expected_locals": {
+      "0": [
+        4660
+      ]
+    }
+  }
+}

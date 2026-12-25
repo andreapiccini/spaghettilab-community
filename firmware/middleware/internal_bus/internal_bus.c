@@ -668,6 +668,13 @@ ErrorCode internal_bus_dropped(uint8_t subscriber, uint16_t *dropped)
  * watch/capture trigger, fresh timestamp or empty initial sample. Lock held. */
 static uint64_t quality_changed_locked(const uint8_t changed[INTERNAL_BUS_TOPICS])
 {
+#if defined(SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX) && SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX
+    /* Existing topic index, not a new subscription index. With no transition
+     * the original loop cannot change a flag or wake anyone. */
+    uint8_t any=0;
+    for(unsigned n=0;n<topic_count;++n)if(changed[index_local[n]]){any=1;break;}
+    if(!any)return 0;
+#endif
     uint64_t wake=0;
     for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIPTIONS;i++) {
         Subscription *s=&subscriptions[i];
@@ -677,6 +684,7 @@ static uint64_t quality_changed_locked(const uint8_t changed[INTERNAL_BUS_TOPICS
     }
     return wake;
 }
+
 static void quality_wake(WakeHook hook,uint64_t wake)
 {if(hook)for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIBERS;i++)if(wake&(1ull<<i))hook((uint8_t)i);}
 /* Backlog: BUS-05. Periodic check (every 100 ms, system round): values not
@@ -688,7 +696,12 @@ ErrorCode internal_bus_check_quality(void)
     uint8_t changed[INTERNAL_BUS_TOPICS]={0};
     (void)hal_lock(lock);
     const uint64_t now = hal_time_us();
+#if defined(SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX) && SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX
+    for(unsigned n=0;n<topic_count;++n) {
+        unsigned i=index_local[n];
+#else
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++) {
+#endif
         Topic *t = &topics[i];
         if (!(t->flags & TOPIC_FLAG_IN_USE) || t->kind != TOPIC_KIND_VALUE ||
             t->period_ms == 0 || t->quality != QUALITY_GOOD) {

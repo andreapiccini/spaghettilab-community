@@ -1,0 +1,28 @@
+{
+  "completed": false,
+  "target_seconds": 600,
+  "open_limits": [
+    "Pattern observer4KiB active; diagnostic image, not final product profile"
+  ],
+  "scope": "Physical10min USB combined VM10/20ms, Wi-Fi+BLE READY, repeated alternating ADC15k/digital150k captures; private PSRAM writeback/invalidation pattern observer; no debugger, no external waveform, no simultaneous TCP/GATT traffic",
+  "captures": 0,
+  "analog_captures": 0,
+  "digital_captures": 0,
+  "sample_bytes": 0,
+  "memory_percent_max": 0,
+  "safety_events": [],
+  "boot": 477,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "RuntimeError('wifi_state ERROR')"
+}

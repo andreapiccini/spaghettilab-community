@@ -15,3 +15,8 @@ void capture_ring_trigger(CaptureRing *ring);
 /** Push one true acquired sample. Returns 1 when the fixed window is complete. */
 uint8_t capture_ring_push(CaptureRing *ring,uint16_t sample);
 ErrorCode capture_ring_get(const CaptureRing *ring,uint32_t index,uint16_t *sample);
+
+#if defined(SBB_EXPERIMENT_CAPTURE_RING_BLOCK) && SBB_EXPERIMENT_CAPTURE_RING_BLOCK
+/** Same scalar state and acquired sample order; buffers must not overlap. */
+void capture_ring_push_block(CaptureRing *ring,const uint16_t *samples,uint16_t count);
+#endif

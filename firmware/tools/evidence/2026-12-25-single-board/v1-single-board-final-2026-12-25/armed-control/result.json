@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "scope": "Same static absent level, digital1MHz150000windowpre50 held3s; control with radioOFF and bothREADY, explicitcancel and reuse, no external waveform",
+  "cases": [
+    {
+      "both_ready": false,
+      "completed": true,
+      "armed_seconds": 3.023398375022225
+    },
+    {
+      "both_ready": true,
+      "completed": true,
+      "radio": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 2,
+        "ble_state": 2
+      },
+      "armed_seconds": 3.0162584169302136
+    }
+  ],
+  "faults": [],
+  "boot_before": 480,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 75.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 480,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

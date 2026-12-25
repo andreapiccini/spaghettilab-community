@@ -1,0 +1,66 @@
+{
+  "completed": false,
+  "scope": "Existing USBbench unconfirmedSDKtrial; time/timer10s then intentional1sWDT and SDKrollback; no KV/retained/partition manipulation",
+  "image_sha256": "7fe440f07b332f9c70f4412918299c17023b846fb4eb4ede4e905a0674c6ed53",
+  "image_bytes": 422752,
+  "readback_deferred": true,
+  "events": [],
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 495,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "firmware_begin_seconds": 3.8303621660452336,
+  "last_chunk_sent": 825,
+  "firmware_end_request_id": 1377588493,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 1377588493
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 1.728938499931246,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 32.322384917060845,
+  "readiness": "banner",
+  "bench_ready": true,
+  "help_pass": true,
+  "hello_pass": true,
+  "unknown_pass": true,
+  "error": "TimeoutError('invalid-nul')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-bench-console-2026-12-25/run/screen_persistent.py\", line 50, in <module>\n    p.write(b'he\\x00llo\\n');read_until(b'ERR 0x0F01',2,'invalid-nul');d['nul_refused']=True\n                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-bench-console-2026-12-25/run/screen_persistent.py\", line 39, in read_until\n    (out/('private-'+label+'.bin')).write_bytes(data);raise TimeoutError(label)\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: invalid-nul\n",
+  "guard_recovery_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "guard_recovery_radio": {
+    "board": 1,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "guard_recovery_completed": true
+}

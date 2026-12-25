@@ -194,6 +194,12 @@ void meter_capture_round(void)
                 uint16_t samples[512],count=0;err=hal_sampler_read(samples,512,&count);
                 if(err==HAL_BUSY)break;
                 if(err!=ERR_OK) {stop(err);break;}
+#if defined(SBB_EXPERIMENT_CAPTURE_RING_BLOCK) && SBB_EXPERIMENT_CAPTURE_RING_BLOCK
+                if(!job.command.request.analog) {
+                    capture_ring_push_block(&job.ring,samples,count);
+                    continue;
+                }
+#endif
                 for(unsigned i=0;i<count && !job.ring.complete;++i) {
                     if(job.command.request.analog) {
                         float corrected;err=row_adc_apply(samples[i],job.adc_gain,HAL_ANALOG_MAX_MV,&corrected);

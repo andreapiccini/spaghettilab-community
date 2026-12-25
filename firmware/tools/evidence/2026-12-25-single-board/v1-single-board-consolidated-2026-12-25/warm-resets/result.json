@@ -1,0 +1,87 @@
+{
+  "completed": true,
+  "scope": "Ten normal nativeJTAG resets with exact image/guard checks and unchanged archive/crash counter; not cold power cycles",
+  "cycles": [
+    {
+      "index": 1,
+      "boot": 498,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 2,
+      "boot": 499,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 3,
+      "boot": 500,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 4,
+      "boot": 501,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 5,
+      "boot": 502,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 6,
+      "boot": 503,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 7,
+      "boot": 504,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 8,
+      "boot": 505,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 9,
+      "boot": 506,
+      "crash": 1,
+      "completed": true
+    },
+    {
+      "index": 10,
+      "boot": 507,
+      "crash": 1,
+      "completed": true
+    }
+  ],
+  "boot_before": 497,
+  "crash_before": 1,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 34.0,
+    "slowest_turn_us": 0
+  }
+}

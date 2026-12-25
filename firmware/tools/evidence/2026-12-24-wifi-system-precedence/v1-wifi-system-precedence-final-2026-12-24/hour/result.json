@@ -1,15 +1,15 @@
 {
-  "completed": false,
+  "completed": true,
   "target_seconds": 3600,
   "open_limits": [
     "GATT new-image qualification pending Mac pairing",
     "FW-DIG-RAD-01 digital150k with BOTH radios fails on tested experimental variants, hour uses15k only"
   ],
   "scope": "Physical1hour USB combined VM10/20ms, Wi-Fi+BLE READY, repeated alternating ADC1k/digital15k captures; no debugger, no external waveform, no simultaneous TCP/GATT traffic",
-  "captures": 42,
-  "analog_captures": 21,
-  "digital_captures": 21,
-  "sample_bytes": 672000,
+  "captures": 719,
+  "analog_captures": 359,
+  "digital_captures": 360,
+  "sample_bytes": 11518000,
   "memory_percent_max": 93.96190643310547,
   "safety_events": [],
   "boot": 467,
@@ -26,7 +26,7 @@
     "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
   },
   "radios": {
-    "board": 30962499065124,
+    "board": 1,
     "enabled": true,
     "paired": true,
     "wifi_state": 2,
@@ -34,9 +34,9 @@
   },
   "package_sha256": "2212b02a249da9dea7cd071e0fb117808f8c53e9a72c85a319b7755c66583d1b",
   "power_publish_first_us": 343080478,
-  "power_publish_last_us": 547660589,
-  "memory_observations": 196,
-  "elapsed": 205.7692795828916,
+  "power_publish_last_us": 3947750413,
+  "memory_observations": 3432,
+  "elapsed": 3604.569091415964,
   "last_status": {
     "program_state": 4,
     "board_mode": 2,
@@ -44,7 +44,38 @@
       1,
       2
     ],
-    "cpu_load": 74.0,
-    "slowest_turn_us": 7472
-  }
+    "cpu_load": 75.0,
+    "slowest_turn_us": 9087
+  },
+  "counter_snapshots": [
+    {
+      "protothread": 1,
+      "counter": 346860
+    },
+    {
+      "protothread": 2,
+      "counter": 176874
+    }
+  ],
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 52.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 467,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
 }

@@ -54,6 +54,11 @@ static struct {
 /* Only Runtime recovery_round owns this cache; init precedes all contexts. */
 static uint32_t recovery_done_epoch;
 #endif
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+enum { ROW_SETTING_PENDING=1u, ROW_PHYSICAL_PENDING=2u };
+static atomic_uint row_runtime_pending;
+_Static_assert(sizeof(row_runtime_pending)==sizeof(uint32_t),"Bounded private Runtime row hint");
+#endif
 /* Original result/precedence; caller owns rm.lock. */
 #define detach_status_locked() (rm.barrier||rm.vport.stage!=VP_IDLE?HAL_BUSY:rm.detach_error)
 #if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
@@ -72,6 +77,15 @@ static atomic_uint comm_commit_pending;
 #if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
 static inline void row_unlock(void)
 {
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+    /* Hint only: never substitutes a physical/safety check. All publishers
+     * own rm.lock; release precedes Give and every existing Runtime wake. */
+    uint32_t pending=(rm.setting.stage==1 || rm.setting.stage==2)?ROW_SETTING_PENDING:0;
+    if(rm.vport.stage!=VP_IDLE)pending|=ROW_PHYSICAL_PENDING;
+    for(unsigned row=0;!(pending&ROW_PHYSICAL_PENDING)&&row<16;++row)
+        if(rm.changes[row].stage!=IDLE || rm.changes[row].event)pending|=ROW_PHYSICAL_PENDING;
+    atomic_store_explicit(&row_runtime_pending,pending,memory_order_release);
+#endif
     atomic_store_explicit(&runtime_admission,detach_status_locked(),memory_order_release);
 #if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
     atomic_store_explicit(&comm_commit_pending,rm.vport.stage==VP_COMMIT,memory_order_release);
@@ -114,6 +128,9 @@ static void settings_changed(uint8_t local,const Event *event)
 }
 ErrorCode row_manager_init(void)
 {
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+    atomic_store_explicit(&row_runtime_pending,0,memory_order_relaxed);
+#endif
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
     recovery_done_epoch=0;
 #endif
@@ -347,6 +364,10 @@ ErrorCode row_manager_round(void)
         rm.recheck_seen=verify;uint16_t locked=0;safety_supervisor_locked_rows(&locked);
         if(locked)(void)detach_rows(locked,1);
     }
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+    if(!(atomic_load_explicit(&row_runtime_pending,memory_order_acquire)&ROW_PHYSICAL_PENDING))
+        goto runtime_recovery;
+#endif
     uint8_t events[16][6];unsigned count=0;
     hal_lock(rm.lock);
     vport_round();
@@ -416,6 +437,9 @@ ErrorCode row_manager_round(void)
     }
     row_unlock();
     for(unsigned i=0;i<count;++i)(void)internal_bus_publish(TOPIC_ROW_CHANGED,LOG_SOURCE_ROW_MANAGER,events[i],6);
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+runtime_recovery:
+#endif
     recovery_round();
     return ERR_OK;
 }
@@ -574,6 +598,10 @@ static void recovery_round(void)
 /* Runtime owns all physical VPORT changes; Comm only supplies a copied request. */
 static void setting_vport_round(void)
 {
+#if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
+    if(!(atomic_load_explicit(&row_runtime_pending,memory_order_acquire)&ROW_SETTING_PENDING)&&
+       !atomic_load(&source_changed))return;
+#endif
     if(atomic_load(&source_changed)) {
         uint8_t source=0;uint16_t len;
         ErrorCode read=settings_read(SETTING_VPORT_SOURCE,&source,1,&len);

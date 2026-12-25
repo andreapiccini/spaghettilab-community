@@ -1,0 +1,143 @@
+{
+  "completed": true,
+  "scope": "R20 diagnostic console unbuffered only; same SDK/protections, unconfirmed30s bench, normal R19 unchanged",
+  "source_commit": "29418c615beae37906774ac8da36ba37340f2a6f",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "v1-candidate",
+        "-DSBB_BENCH=ON",
+        "-DSDKCONFIG_DEFAULTS=/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/sdkconfig.v1-candidate.defaults;/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/sdkconfig.bench",
+        "-B",
+        "/workspace/spaghettilab/work/v1-bench-final-2026-12-25/sdk-work",
+        "-DSDKCONFIG=/workspace/spaghettilab/work/v1-bench-final-2026-12-25/sdk-work/sdkconfig",
+        "-DPython3_EXECUTABLE=/opt/espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "exit": 0,
+      "seconds": 5.768194834003225
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/workspace/spaghettilab/work/v1-bench-final-2026-12-25/sdk-work",
+        "-j6"
+      ],
+      "exit": 0,
+      "seconds": 7.225844000000507
+    },
+    {
+      "step": "image",
+      "args": [
+        "/opt/espressif/python_env/idf5.5_py3.15_env/bin/python",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image_info",
+        "--version",
+        "2",
+        "/workspace/spaghettilab/work/v1-bench-console-2026-12-25/sdk-board/backbone.bin"
+      ],
+      "exit": 0,
+      "seconds": 0.06596904201433063
+    }
+  ],
+  "source_files": {
+    "firmware/platform/esp32s3/psram_integrity_esp32s3.c": "c5b9948357e70aca9e560096238f0dbf5788faba518bb566d3719e07699ea469",
+    "firmware/platform/esp32s3/psram_integrity_esp32s3.h": "1d1bc187de7f1903f929450b4f66bd96a83a517c265d62a522b4190680b1d186",
+    "firmware/platform/esp32s3/runtime_event_esp32s3.h": "baaa7a8c79ea0fa951f85edf375be15ee22ed4439f209c2efc5a12bf4017c14f",
+    "firmware/platform/esp32s3/sampler_hot_code.lf": "1bb5c4e1d62327980061dcf96a62b09455ab00b04f39e5201306a331ea6e5527",
+    "firmware/platform/esp32s3/sampler_profile_esp32s3.c": "72c347112e3fc9adbd9e7c2db15c4979724a9a57c622d54cc764a2fe1927cf22",
+    "firmware/platform/esp32s3/sampler_profile_esp32s3.h": "fd3f354d7cf9060635e12d74cbf28a2fc7f4d25cac322052c55e358d1a883050",
+    "firmware/test/capture_ring/reference_scalar.c": "34f8e06a1f9e50ee3e4fdd1cee67a307f0219feee6f096ebb55d03c039197e1b",
+    "firmware/test/capture_ring/test_block.c": "e9ffdbd3d2e9993eb46e58fdff2b270a12c871653c6487f9946689ca184394df",
+    "firmware/CMakeLists.txt": "dedacbf6ef003b96c02bef55392cd1b1823ff5299038bf61e4afb2931dbee5e6",
+    "firmware/middleware/internal_bus/CMakeLists.txt": "bf914952de59315b912233fa913ab7fd0934c47434b7b18466e1b618b69f6377",
+    "firmware/middleware/internal_bus/internal_bus.c": "de5a795a59092c19c4b5bd1a547464dbbadd0a1acd4f058b4ed16c9a16cdaa64",
+    "firmware/middleware/meter/capture.c": "97473fdc6c4c9131a7cd6ed6428dee00f046daafce9759391c2bfd1bc3b18c7e",
+    "firmware/middleware/meter/capture_ring.c": "f0fbfd5ff093e06115673024d0b8c8f5327422bfdebb684e45e2a571decf8204",
+    "firmware/middleware/meter/capture_ring.h": "a6896f2e999465a58c164df08d4bf0fabe2cd1afde052efb7bb2f873e855b60d",
+    "firmware/middleware/row_manager/CMakeLists.txt": "02993524073f35433b9b47073731b0222905ef037174bde61dde20520c658568",
+    "firmware/middleware/row_manager/row_manager.c": "eb98c8bb6311a86c8dab6d282738d119675dc9bc42bc471d746abf30316627f2",
+    "firmware/platform/esp32s3/CMakeLists.txt": "b8c0ef2d4919ab7ecf1793d7a3bc1c990ff7bd1ef5d7e0798670f17f65080b94",
+    "firmware/platform/esp32s3/bench/bench_main.c": "066fb02747d449c7017ba505270b4f8e691fe64be545dcf0c45d73d0d3de389d",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "f00e7a48d1611a2e9be6a6c405443b2f7440ebae5622a8eaeeb9f1af9e73afc2",
+    "firmware/platform/esp32s3/hal_radio_esp32s3.c": "f876066c086a8b834a2fbeb9a496771cc1db7c0efec1f15d7ccc175fa28ba3ff",
+    "firmware/platform/esp32s3/hal_sampler_esp32s3.c": "20a0168b63168e3c5bd2bbadeb053b84d5f114c8a87b0324b15854b0bf1f2437",
+    "firmware/platform/esp32s3/hal_storage_esp32s3.c": "94479bc195231d17c82cbb0addb28702e8e36b205b01402116416a5148660192",
+    "firmware/platform/esp32s3/hal_wifi_priority_esp32s3.c": "1f61fdd3fdfdaf353fb10e41ddae0bae30bf527b5fe5ba62fe3a4041fd3029c0",
+    "firmware/platform/esp32s3/sampler_digital.c": "1877c08a2a6055df1959e0ab0436d51b2be8f58c635c387ad84aef792d2b7ebf",
+    "firmware/test/capture_ring/test.cmake": "620b0e867eabbbb5690b58aea7533da6fcff7a951b828e2767db8c8549b3f6d8"
+  },
+  "sdkconfig_delta": {
+    "CONFIG_CONSOLE_UART_DEFAULT": [
+      "y",
+      "n"
+    ],
+    "CONFIG_CONSOLE_UART_NUM": [
+      "0",
+      "-1"
+    ],
+    "CONFIG_ESP_CONSOLE_UART_DEFAULT": [
+      "y",
+      "n"
+    ],
+    "CONFIG_CONSOLE_UART": [
+      "y",
+      null
+    ],
+    "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG": [
+      "n",
+      "y"
+    ],
+    "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG_ENABLED": [
+      null,
+      "y"
+    ],
+    "CONFIG_CONSOLE_UART_BAUDRATE": [
+      "115200",
+      null
+    ],
+    "CONFIG_ESP_CONSOLE_ROM_SERIAL_PORT_NUM": [
+      "0",
+      "4"
+    ],
+    "CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG": [
+      "n",
+      null
+    ],
+    "CONFIG_APPTRACE_DEST_UART0": [
+      null,
+      "n"
+    ],
+    "CONFIG_ESP_CONSOLE_UART_NUM": [
+      "0",
+      "-1"
+    ],
+    "CONFIG_ESP_CONSOLE_UART": [
+      "y",
+      null
+    ],
+    "CONFIG_ESP_CONSOLE_UART_BAUDRATE": [
+      "115200",
+      null
+    ]
+  },
+  "macro_delta": [
+    "-DSBB_BENCH=1"
+  ],
+  "placement": {
+    "scope": "Existing diagnostic entrypoint does not link ordinary runtime; no ordinary CPU/RAM inference"
+  },
+  "image": {
+    "bytes": 422752,
+    "sha256": "7fe440f07b332f9c70f4412918299c17023b846fb4eb4ede4e905a0674c6ed53",
+    "flow_version": "1.0.0"
+  }
+}

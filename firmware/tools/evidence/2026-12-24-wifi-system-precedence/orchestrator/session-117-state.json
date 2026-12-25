@@ -6,7 +6,7 @@
       "command": 1,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/preinstall-recovery/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/preinstall-recovery/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -19,7 +19,7 @@
       "command": 2,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/install/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/install/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -32,7 +32,7 @@
       "command": 3,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-short/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/both-short/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -45,7 +45,7 @@
       "command": 4,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/both-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -58,7 +58,7 @@
       "command": 5,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/both-ten/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/both-ten/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -71,7 +71,7 @@
       "command": 6,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/ten-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/ten-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -84,7 +84,7 @@
       "command": 7,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/overlap/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/overlap/screen_persistent.py",
       "error": "RuntimeError('capture aborted: 0x0f08')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -231,7 +231,7 @@
       "command": 8,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-2026-12-24/overlap-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-2026-12-24/overlap-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -244,7 +244,7 @@
       "command": 9,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/install/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/install/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -257,7 +257,7 @@
       "command": 10,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-short/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/both-short/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -270,7 +270,7 @@
       "command": 11,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/both-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -283,7 +283,7 @@
       "command": 12,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/both-ten/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/both-ten/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -296,7 +296,7 @@
       "command": 13,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/ten-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -309,7 +309,7 @@
       "command": 14,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/overlap/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/overlap/screen_persistent.py",
       "error": "RuntimeError('capture aborted: 0x0f08')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -456,7 +456,7 @@
       "command": 15,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/overlap-metadata/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -469,7 +469,7 @@
       "command": 16,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/digital-controls/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/digital-controls/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -482,7 +482,7 @@
       "command": 17,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-data/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-data/screen_persistent.py",
       "error": "TimeoutError('radio connection/handshake deadline expired')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -629,7 +629,7 @@
       "command": 18,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ble-data/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/ble-data/screen_persistent.py",
       "error": "KeyError('boot_before')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -776,7 +776,7 @@
       "command": 19,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/timer/screen_persistent.py",
       "error": "AssertionError()",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -923,7 +923,7 @@
       "command": 20,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative/screen_persistent.py",
       "error": "FileNotFoundError(2, 'No such file or directory')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1070,7 +1070,7 @@
       "command": 21,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack/screen_persistent.py",
       "error": "KeyError('boot_before')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1217,7 +1217,7 @@
       "command": 22,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ip-refresh/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/ip-refresh/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -1230,7 +1230,7 @@
       "command": 23,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-current-ip/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/tcp-current-ip/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -1243,7 +1243,7 @@
       "command": 24,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/ble-current-ip/screen_persistent.py",
       "error": "AssertionError('NativeBLE client failed, inspect bounded result')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1390,7 +1390,7 @@
       "command": 25,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer-retry/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/timer-retry/screen_persistent.py",
       "error": "AssertionError()",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1537,7 +1537,7 @@
       "command": 26,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-retry/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-retry/screen_persistent.py",
       "error": "FileNotFoundError(2, 'No such file or directory')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1684,7 +1684,7 @@
       "command": 27,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-retry/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-retry/screen_persistent.py",
       "error": "FileNotFoundError(2, 'No such file or directory')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -1831,7 +1831,7 @@
       "command": 28,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/functional-chain/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/functional-chain/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -1844,7 +1844,7 @@
       "command": 29,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/timer-usb/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/timer-usb/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -1857,7 +1857,7 @@
       "command": 30,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-usb/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/radio-negative-usb/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -1870,7 +1870,7 @@
       "command": 31,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-r2-2026-12-24/memory-stack-usb/screen_persistent.py",
       "error": "AssertionError('Metadata probe failed; no data window was interrupted')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -2017,7 +2017,7 @@
       "command": 32,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/install/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/install/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2030,7 +2030,7 @@
       "command": 33,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/ip-refresh/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/ip-refresh/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2043,7 +2043,7 @@
       "command": 34,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/tcp-data/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/tcp-data/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2056,7 +2056,7 @@
       "command": 35,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/timer/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/timer/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2069,7 +2069,7 @@
       "command": 36,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/radio-negative/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/radio-negative/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2082,7 +2082,7 @@
       "command": 37,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/adc2-both/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/adc2-both/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2095,7 +2095,7 @@
       "command": 38,
       "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack/screen_persistent.py",
       "error": "AssertionError('Metadata probe failed; no data window was interrupted')",
       "failed_before_readonly_recovery": true,
       "readonly_recovery_status": {
@@ -2242,7 +2242,7 @@
       "command": 39,
       "action": "run",
       "completed": true,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/screen_persistent.py",
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/memory-stack-corrected/screen_persistent.py",
       "status_after": {
         "program_state": 0,
         "board_mode": 1,
@@ -2254,8 +2254,47 @@
     {
       "command": 40,
       "action": "run",
+      "completed": true,
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/hour/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 52.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 41,
+      "action": "run",
+      "completed": true,
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/after-hour/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 39.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 42,
+      "action": "run",
+      "completed": true,
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/final-guard/screen_persistent.py",
+      "status_after": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 39.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "command": 43,
+      "action": "run",
       "completed": false,
-      "script": "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-wifi-system-precedence-final-2026-12-24/hour/screen_persistent.py"
+      "script": "/workspace/spaghettilab/work/v1-wifi-system-precedence-final-2026-12-24/after-export/screen_persistent.py"
     }
   ],
   "first_boot_count": 464,
@@ -2552,9 +2591,9 @@
   "initial_boot_count": 464,
   "connected": true,
   "usb_stable_seconds": 2,
-  "drained_bytes": 65395,
+  "drained_bytes": 66637,
   "max_host_pending": 525,
-  "last_pump_monotonic": 729185.518274291,
+  "last_pump_monotonic": 732804.428968208,
   "idle_replies": [
     {
       "at": 726893.623948833,
@@ -3543,6 +3582,16 @@
         "board_mode": 1,
         "running": [],
         "cpu_load": 35.0,
+        "slowest_turn_us": 0
+      }
+    },
+    {
+      "at": 732804.428965458,
+      "status": {
+        "program_state": 0,
+        "board_mode": 1,
+        "running": [],
+        "cpu_load": 52.0,
         "slowest_turn_us": 0
       }
     }

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="5"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="1"
+	timestamp="2026-12-25T05:32:36"
+	>
+	<testcase name="internal_bus" classname="internal_bus" time="0.318638" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:571:test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_subscriber_and_subscription_limits_preserve_existing_pairs:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_invalid_filter_does_not_replace_an_existing_subscription:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/internal_bus/test_internal_bus.c:572:test_psram_table_failure_does_not_publish_partial_bus:PASS
+/workspace/spaghettilab/work/cpu...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="manual_rows" classname="manual_rows" time="0.254654" status="run">
+		<properties/>
+		<system-out>backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/manual_rows/test_manual_rows.c:201:test_active_capture_blocks_row_reconfiguration_and_cancels_on_disconnect:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/manual_rows/test_manual_rows.c:201:test_full_sixteen_row_batch_and_foreign_owner:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/manual_rows/test_manual_rows.c:201:test_usb_takeover_cancels_can_queued_command:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/manual_rows/test_manual_rows.c:201:test_new_owner_must_wait_for_previous_rows_to_isolate:PASS
+backbone firmware 1.0.0
+/Users/USER/....
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="row_manager" classname="row_manager" time="0.276054" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:595:test_admission_snapshot_preserves_barrier_error_and_idempotent_detach:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:595:test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_source_cut:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:595:test_idle_requires_free_verified_rows_and_fault_callback_posts_wake:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/row_manager/test_row_manager.c:595:test_power_readback_uses_corrected_voltage_without_changing_existing_limits:PASS
+/Users/USER/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="scheduler" classname="scheduler" time="0.241735" status="run">
+		<properties/>
+		<system-out>/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:722:test_exact_topic400_event_at_20ms_resumes_waiter:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:722:test_exact_topic400_timeout_at_50ms_not_before:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:723:test_operation_ids_recycle_after_completion:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:724:test_stop_at_turn_boundary_and_slow_round_log:PASS
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/scheduler/test_scheduler.c:725:test_filtered_delivery_keeps_acce...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="settings_flow" classname="settings_flow" time="0.257931" status="run">
+		<properties/>
+		<system-out>backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/settings_flow/test_settings_flow.c:152:test_vport_busy_is_not_a_successful_commit:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/settings_flow/test_settings_flow.c:152:test_factory_erase_failure_reports_error_and_allows_retry:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/settings_flow/test_settings_flow.c:152:test_read_default_write_live_led_and_reject_calibration:PASS
+backbone firmware 1.0.0
+/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/test/settings_flow/test_settings_flow.c:153:test_current_limit_only_replies_after_hardware_and_nvs:PASS
+backbone firmware 1.0.0
+/Users/andre...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,6 @@
+{
+  "completed": true,
+  "scope": "Exact source loop fragments, scalar and fast path, no peripheral/timing simulation",
+  "sanitizer": "UBSan",
+  "output": "20000 kernels equal, offset/max/mask/phase and six rates including1MHz\n"
+}

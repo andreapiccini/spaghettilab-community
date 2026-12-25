@@ -1,0 +1,102 @@
+{
+  "completed": true,
+  "scope": "Existing USBbench unconfirmedSDKtrial; time/timer10s then intentional1sWDT and SDKrollback; no KV/retained/partition manipulation",
+  "image_sha256": "7fe440f07b332f9c70f4412918299c17023b846fb4eb4ede4e905a0674c6ed53",
+  "image_bytes": 422752,
+  "readback_deferred": true,
+  "events": [],
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 496,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "firmware_begin_seconds": 3.8351112089585513,
+  "last_chunk_sent": 825,
+  "firmware_end_request_id": 505032507,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 505032507
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 1.7367625000188127,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 32.32541820802726,
+  "readiness": "banner",
+  "bench_ready": true,
+  "help_pass": true,
+  "hello_pass": true,
+  "unknown_pass": true,
+  "nul_refused": true,
+  "clock": {
+    "first_us": 138359,
+    "second_us": 1138235,
+    "difference_us": 999876
+  },
+  "clock_plusminus1000us_pass": true,
+  "timer_ticks": 10000,
+  "timer_10000_plusminus1_pass": true,
+  "bench_reset_reason": "COMMAND",
+  "intentional_watchdog_requested": true,
+  "watchdog_starved": true,
+  "sdk_watchdog_output_seen": true,
+  "post_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 33.0,
+    "slowest_turn_us": 0
+  },
+  "post_radio": {
+    "board": 1,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "boot_after": 497,
+  "crash_after": 1,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "expected_application_boot_increments": 1,
+  "bench_does_not_run_settings_boot_counter": true,
+  "rollback_proof": {
+    "completed": true,
+    "scope": "Allocator bookkeeping only after rows isolated, exact running image, radio state supplied by controller; region minima are conservative, no payload/stack/credential reads or firmware calls",
+    "running_elf_sha256": "0c5089166eb5b5f43874d6411c310c64d6448e0499f29cb84f6f7c29b22e7eea",
+    "boot_guard_armed": 0,
+    "reset_reason_sdk": 6,
+    "halt_seconds": 0.01483208395075053,
+    "cores_resumed": true
+  },
+  "watchdog_and_rollback_pass": true,
+  "cleanup_completed": true
+}

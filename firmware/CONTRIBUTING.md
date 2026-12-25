@@ -1,3 +1,5 @@
+> Profilo e ripresa correnti: [campagna 25 dicembre](tools/RESUME_2026-12-25.md). Ricostruire il candidato con la preset esplicita `v1-candidate`; le preset baseline restano confronti storici.
+
 # Modificare ed estendere il firmware
 
 Questa guida vale per sviluppatori e agenti. L'obiettivo è estendere il firmware
@@ -8,7 +10,7 @@ gli agenti sono anche in [AGENTS.md](AGENTS.md).
 
 | Documento | Uso |
 |---|---|
-| [Ripresa corrente](tools/RESUME_2026-12-20.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
+| [Ripresa corrente](tools/RESUME_2026-12-25.md) | Stato reale, immagini, decisioni approvate e passi ancora da confermare |
 | [Architettura corrente](docs/architecture/README.md) | Strati, contesti, invarianti e mappa del codice |
 | [Registro di implementazione](docs/architecture/IMPLEMENTATION_NOTES.md) | Precisazioni, differenze e decisioni ancora da approvare |
 | [Stato dei 106 ticket](docs/backlog/STATUS.md) | Esiti per ticket; ogni riga originale rimane tracciata |

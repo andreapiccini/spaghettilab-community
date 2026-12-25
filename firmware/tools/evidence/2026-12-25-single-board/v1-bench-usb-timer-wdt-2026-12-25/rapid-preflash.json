@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "scope": "Temporary existing USB bench; boot trial30s unconfirmed, timer/time/WDT only, rollback to prior verified application",
+  "elf_sha256": "f9899d8b2e9b87a880b15f6e9319d5f476d45e9b95e08da33271879a7ca23fbe",
+  "placement": {
+    "scope": "Existing diagnostic entrypoint does not link ordinary runtime; no ordinary CPU/RAM inference"
+  },
+  "protected_hmac_linked": true
+}

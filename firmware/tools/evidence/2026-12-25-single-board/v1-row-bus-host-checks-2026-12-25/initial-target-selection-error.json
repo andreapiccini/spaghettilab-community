@@ -1,0 +1,44 @@
+{
+  "completed": false,
+  "scope": "Functional native regressions of actual Row/Bus code with new private hints/index and existingadmissionsnapshot/subscriptionindex; not MCU timing or real electrical safety proof",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "--preset",
+        "sim",
+        "-B",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "-DPython3_EXECUTABLE=/workspace/shared-tools/venv/bin/python",
+        "-DFETCHCONTENT_SOURCE_DIR_UNITY=/workspace/shared-tools/firmware/build/sim/_deps/unity-src",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=ON",
+        "-DSBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=ON",
+        "-DSBB_SIM_THREADS=OFF"
+      ],
+      "exit": 0,
+      "seconds": 1.2104350839508697
+    },
+    {
+      "step": "build",
+      "args": [
+        "cmake",
+        "--build",
+        "/workspace/spaghettilab/work/v1-row-bus-host-checks-2026-12-25/build",
+        "--target",
+        "test_row_manager",
+        "test_internal_bus",
+        "test_settings_flow",
+        "test_manual_rows",
+        "test_scheduler",
+        "test_runtime_commands",
+        "-j6"
+      ],
+      "exit": 1,
+      "seconds": 0.026978416019119322
+    }
+  ],
+  "error": "AssertionError('build')"
+}

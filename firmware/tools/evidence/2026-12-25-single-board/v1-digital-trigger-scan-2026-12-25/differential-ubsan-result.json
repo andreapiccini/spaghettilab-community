@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "exit": 0,
+  "seconds": 0.7700116250198334,
+  "stdout": "cases=12000 blocks=480000 all_fields_and_storage_equal=1\n",
+  "stderr": "",
+  "sanitizer": "UBSan",
+  "scope": "Original scalar reference versus real trigger-search/block-write implementation, all fields and complete storage"
+}

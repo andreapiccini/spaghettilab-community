@@ -1,0 +1,174 @@
+{
+  "completed": false,
+  "scope": "Three WiFi associations with BLEready and digital1MHz engine already armed150000sample50percentprehistory on absent static level; continuous DMA until explicitStop, then complete150000sample capture to verify reuse. No artificial trigger or external timing claim",
+  "cycles": [
+    {
+      "index": 1,
+      "capture_request": 3003729431,
+      "start_reply": {
+        "board": 1,
+        "enabled": true,
+        "paired": true,
+        "wifi_state": 1,
+        "ble_state": 2
+      },
+      "states": [
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        },
+        {
+          "board": 1,
+          "enabled": true,
+          "paired": true,
+          "wifi_state": 1,
+          "ble_state": 2
+        }
+      ],
+      "terminal": [
+        {
+          "error": 3848,
+          "during_cancellation": false
+        }
+      ]
+    }
+  ],
+  "faults": [],
+  "boot_before": 480,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "error": "RuntimeError('Armed native capture terminated: 0xf08')",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/spaghettilab/work/v1-single-board-final-2026-12-25/overlap/screen_persistent.py\", line 44, in <module>\n    cred=json.loads((W/'v1-flow-reply-cache-psram-2026-12-23/private/wifi-current.json').read_text());row['start_reply']=c.radio_control('wifi',ssid=cred['ssid'],password=cred['password'],station=True);del cred;row['ready']=ready(c,'wifi_state',row);pump(c,1);row['armed_seconds']=(int(c.request('ping',expected='pong').time_us)-started)/1e6\n                                                                                                                                                                                                                                ~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-digital-bulk-2026-12-25/bench_common.py\", line 30, in ready\n    assert time.monotonic()<until; pump(c,.5)\n                                   ~~~~^^^^^^\n  File \"/workspace/spaghettilab/work/v1-digital-bulk-2026-12-25/bench_common.py\", line 8, in pump\n    while time.monotonic()<until:c.keepalive();c.receive()\n                                               ~~~~~~~~~^^\n  File \"/workspace/spaghettilab/work/runtime-usb-preflight-session119-2026-12-25/session_119.py\", line 34, in receive\n    begin=time.monotonic();message=super().receive();end=time.monotonic()\n                                   ~~~~~~~~~~~~~~~^^\n  File \"/workspace/spaghettilab/work/cpu-diagnostic-counters/firmware/tools/flow_cli.py\", line 400, in receive\n    self.notify(message)\n    ~~~~~~~~~~~^^^^^^^^^\n  File \"/workspace/spaghettilab/work/v1-single-board-final-2026-12-25/overlap/screen_persistent.py\", line 37, in observe\n    if not cancelling:raise RuntimeError('Armed native capture terminated: '+hex(error))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Armed native capture terminated: 0xf08\n",
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 77.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 480,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 27,
+    "boot_count": 427,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": 1,
+    "isolation_confirmed": true,
+    "cleanup_error": 0,
+    "total_records": 17,
+    "data_sha256": "a44e222ac7dd2b93a9b2365d926aafb27bd024a2e97fc2da9fdc100b57836788"
+  },
+  "cleanup_completed": true
+}

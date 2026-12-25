@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "scope": "Same executable sections R19 versus selectedR17; metadata/buildidentity separated",
+  "sections": {
+    ".flash.text": {
+      "r17": {
+        "bytes": 1101490,
+        "sha256": "03ba0c07a298c33f69e2170d199ab75f0257e36f038fb07323d6314fa24ac7a6"
+      },
+      "r19": {
+        "bytes": 1101490,
+        "sha256": "03ba0c07a298c33f69e2170d199ab75f0257e36f038fb07323d6314fa24ac7a6"
+      },
+      "identical": true
+    },
+    ".iram0.text": {
+      "r17": {
+        "bytes": 123111,
+        "sha256": "9d60c435afb2c8db6f3e8624970052084362300b605afb17aca5b2d72b76d249"
+      },
+      "r19": {
+        "bytes": 123111,
+        "sha256": "9d60c435afb2c8db6f3e8624970052084362300b605afb17aca5b2d72b76d249"
+      },
+      "identical": true
+    },
+    ".flash.rodata": {
+      "r17": {
+        "bytes": 190156,
+        "sha256": "cba102fcedb1b2131602f66f6d63c1ab7f4f0d4ad16bf1eb4b1bd4a73d237512"
+      },
+      "r19": {
+        "bytes": 190156,
+        "sha256": "cba102fcedb1b2131602f66f6d63c1ab7f4f0d4ad16bf1eb4b1bd4a73d237512"
+      },
+      "identical": true
+    },
+    ".dram0.data": {
+      "r17": {
+        "bytes": 23072,
+        "sha256": "be38c199f7e73a0c4c14eeb33e35f3477e8be4ee3677d776bb2f4b26c0214168"
+      },
+      "r19": {
+        "bytes": 23072,
+        "sha256": "be38c199f7e73a0c4c14eeb33e35f3477e8be4ee3677d776bb2f4b26c0214168"
+      },
+      "identical": true
+    }
+  },
+  "executable_sections_identical": true
+}
