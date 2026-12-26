@@ -1,3 +1,5 @@
+> **Manutenzione corrente del timer:** [risultati e limiti](tools/TIMER_100US_FOLLOWUP_2026-12-25.md), [contratti epoch/hint](docs/architecture/NONBLOCKING_EPOCHS_AND_MANAGER_QUIET.md). Per spostamentiIRAM verificare codice+letterali+allineamenti con `tools/check_r2_iram.py`; i soli simboli non bastano.
+
 > **Qualifica corrente USB/rete: 20/20 PASS.** [Contratti VM/bus e Registry](docs/architecture/VM_BUS_RETRY_AND_QUIET_REGISTRY.md); profilo `v1-candidate` allineato al binario qualificato. Il rapporto finale distingue nuove prove e riuso delle evidenze storiche. Nessun nuovo obiettivo automatico.
 
 > **Banco singola scheda, USB e rete:** [checklist definitiva di 20 righe](tools/SINGLE_BOARD_USB_NETWORK_CHECKLIST.md). Per questa campagna usare quel perimetro fisso; il timer è l’ultimo punto. Le coperture generali e gli stati storici sotto non aggiungono obiettivi automaticamente.

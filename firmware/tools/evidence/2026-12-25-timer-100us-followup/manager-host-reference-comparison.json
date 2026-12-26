@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "same_seven_failures": true,
+  "baseline_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+  "failures": [
+    "test_usb.c:303:test_slow_finalization_keeps_comm_alive_and_defers_reply:FAIL: Expected FALSE Was TRUE",
+    "test_usb.c:312:test_new_epoch_during_finalization_does_not_cancel_or_reply_to_old_end:FAIL: Expected 1 Was 0",
+    "test_usb.c:105:test_remote_upload_is_staged_on_gateway_and_cannot_reboot_it_without_proof:FAIL: Expected 0 Was 16",
+    "test_usb.c:105:test_wrong_chunk_or_end_destination_does_not_consume_upload:FAIL: Expected 0 Was 16",
+    "test_usb.c:78:test_saved_dormant_program_stays_dormant_after_update_abort:FAIL: Expected 16 Was 0",
+    "test_usb.c:78:test_running_program_is_preserved_and_stays_stopped_on_bad_image:FAIL: Expected 16 Was 0",
+    "test_usb.c:78:test_standby_program_can_update_without_being_started:FAIL: Expected 16 Was 0"
+  ],
+  "note": "No promotion: firmware_usb fixture omits CONTEXT_SERVICE while finalize-background flag is ON; separate fixture validation needed."
+}

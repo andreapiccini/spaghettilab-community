@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "scope": "Real retained ELF/map: positive baseline and bounded placement, negative omitted-literal regression; no hardware or timing claim",
+  "cases": [
+    {
+      "name": "baseline",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "code_bytes": 5599,
+      "literal_bytes": 460,
+      "minimum_bytes": 6059,
+      "conservative_padding_bytes": 600,
+      "upper_bound_bytes": 6659,
+      "cap_bytes": 8192,
+      "symbols": 22,
+      "reason": "within conservative bound"
+    },
+    {
+      "name": "rejected",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": false,
+      "code_bytes": 8036,
+      "literal_bytes": 568,
+      "minimum_bytes": 8604,
+      "conservative_padding_bytes": 780,
+      "upper_bound_bytes": 9384,
+      "cap_bytes": 8192,
+      "symbols": 28,
+      "reason": "code+literal exceeds cap"
+    },
+    {
+      "name": "bounded",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "code_bytes": 6224,
+      "literal_bytes": 496,
+      "minimum_bytes": 6720,
+      "conservative_padding_bytes": 795,
+      "upper_bound_bytes": 7515,
+      "cap_bytes": 8192,
+      "symbols": 29,
+      "reason": "within conservative bound"
+    }
+  ]
+}

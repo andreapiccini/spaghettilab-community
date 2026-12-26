@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Same worst event on epoch-only observer; lock maximum is a separate event",
+  "deadline_us": 26892251,
+  "irq_minus_deadline_us": -16,
+  "irq_to_ready_us": 325,
+  "ready_to_resume_us": 15,
+  "resume_minus_deadline_us": 324,
+  "irq_phase": 10,
+  "flags": 15,
+  "largest_lock": {
+    "caller": "program_manual_round",
+    "caller_pc": "0x4203affe",
+    "begin_us": 63142488,
+    "end_us": 63143294,
+    "duration_us": 806,
+    "deadline_us": 63143178,
+    "same_deadline": false
+  },
+  "decision": "No addition of unrelated maxima; inspect ProgramManager quiet polls",
+  "lock_sampling_scope": "Core1 only; may include non-Runtime SDK tasks"
+}

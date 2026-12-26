@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Same completed publish and critical wait/epoch; instrumented elapsed phase times, never pure CPU or normal timing",
+  "wait_id": 10162,
+  "program_epoch": 1,
+  "same_critical_window": true,
+  "publish_us": 319,
+  "phase_us": {
+    "validation": 121,
+    "lock_wait": 27,
+    "locked_body": 101,
+    "callbacks": 13,
+    "remote_hooks": 7,
+    "wake_overflow": 32,
+    "service_return": 18,
+    "reserved": 0
+  },
+  "critical_total_us": 498,
+  "critical_other_fragment_us": 411,
+  "note": "Publish phases sum to nested publication span; do not add publication to enclosing fragment/window. Includes observer overhead.",
+  "lock_sampling_scope": "Runtime task only"
+}

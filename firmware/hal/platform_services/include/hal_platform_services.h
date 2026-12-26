@@ -118,7 +118,8 @@ void hal_deadline_trace_lock_begin(HalDeadlineLockSample *sample);
 void hal_deadline_trace_lock_end(const HalDeadlineLockSample *sample,uint32_t lock,uint32_t caller_pc);
 
 /** Phase2: only bench PT0. Ready/first instruction are Runtime observations,
- * not user callbacks in ISR. flags:1active,2armed,4ready,8coherent fresh IRQ.
+ * not user callbacks in ISR. flags:1active,2armed,4ready,8coherent fresh IRQ,
+ * 16 IRQ interrupted the same Runtime task that later resumed (ESP only).
  * Separate counters mark cancellation/incomplete/ambiguous samples. */
 typedef struct {uint32_t deadline_us,entered_us,armed_us,ready_us,irq_entry,flags;} HalDeadlineWaitSample;
 typedef struct {uint32_t deadline_us,entered_us,armed_us,irq_us,ready_us,resume_us,phase,irq_phase,flags;} HalDeadlineResumeRecord;

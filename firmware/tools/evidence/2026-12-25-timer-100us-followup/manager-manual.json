@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "scope": "Affected manual quiet-hint: physical INPUT/FREE readback, session cancellation, repeated admissions, no energized outputs or external signal accuracy claim",
+  "cleanup_completed": true,
+  "cases": [
+    {
+      "name": "Quiet-to-active input request completes readback and remains owned",
+      "passed": true
+    },
+    {
+      "name": "Session change cancels manual ownership and isolates rows without Start",
+      "passed": true
+    },
+    {
+      "name": "Two repeated batches wake after quiet and release both input rows",
+      "passed": true
+    },
+    {
+      "name": "Manual input refused while program is executing",
+      "passed": true
+    }
+  ]
+}

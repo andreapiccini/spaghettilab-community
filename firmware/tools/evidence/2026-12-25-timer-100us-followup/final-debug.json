@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": "Physical conditional/count/step/log-only breakpoints, independent peer progress, invalid condition refusal and VM-generated float watchpoint-triggered digital capture; no external signal accuracy claim",
+  "cleanup_completed": true,
+  "cases": [
+    {
+      "name": "Breakpoint stops on third true visit, after eleven false visits",
+      "passed": true
+    },
+    {
+      "name": "Paused snapshots do not change VM data",
+      "passed": true
+    },
+    {
+      "name": "Independent peer advances while the first PT is paused",
+      "passed": true
+    },
+    {
+      "name": "Single step executes only LOAD_L and stops at next instruction",
+      "passed": true
+    },
+    {
+      "name": "Log-only breakpoint permits program progress",
+      "passed": true
+    },
+    {
+      "name": "Condition with side effect refused",
+      "passed": true
+    },
+    {
+      "name": "Hit count above65535 refused",
+      "passed": true
+    },
+    {
+      "name": "Float threshold29to31 starts correlated10000sample1MHz capture",
+      "passed": true
+    }
+  ]
+}

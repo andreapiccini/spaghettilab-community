@@ -1,3 +1,5 @@
+> **Timer25dicembre — consolidato24B, nuovo obiettivo100µs ancoraaperto:** [prove e ripresa](../../tools/TIMER_100US_FOLLOWUP_2026-12-25.md), [contratti](NONBLOCKING_EPOCHS_AND_MANAGER_QUIET.md). Conferma35341attese,extra medio37,254µs,max322µs,1863oltre100; nessuna soglia allargata. La checklist20/20 storica resta distinta.
+
 > **Qualifica corrente USB/rete: 20/20 PASS.** [Contratti VM/bus e Registry](VM_BUS_RETRY_AND_QUIET_REGISTRY.md); profilo `v1-candidate` allineato al binario qualificato. Il rapporto finale distingue nuove prove e riuso delle evidenze storiche. Nessun nuovo obiettivo automatico.
 
 > **Checkpoint 25 dicembre:** [stato e ripresa](../../tools/RESUME_2026-12-25.md), [prove](../../tools/DIGITAL_CAPTURE_2026-12-25.md). Profilo `v1-candidate`, Wi-Fi priorità 3, PSRAM 80 MHz e hint Runtime righe. Prevale sui NEXT storici; leggere i criteri temporali e di riconnessione ancora aperti. Nessun tag/release e nessuna chiusura indistinta dei criteri originali.

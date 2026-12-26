@@ -2,6 +2,11 @@
 #include "hal_platform_services.h"
 #include "error_codes.h"
 #include "esp_attr.h"
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#define SBB_DEADLINE_TRACE_TASK() ((uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle())
+#endif
 #define SBB_SYSCALL_TRACE_IRAM IRAM_ATTR
 #include "../deadline_trace.inc"
 #define SBB_CAUSAL_IRAM IRAM_ATTR
@@ -33,6 +38,9 @@ volatile int sbb_deadline_irq_core=-1;
 static esp_err_t initialized;
 static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
 {
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+    atomic_store_explicit(&trace_irq_task,SBB_DEADLINE_TRACE_TASK(),memory_order_release);
+#endif
     (void)timer;(void)event;(void)arg;
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     causal_irq(event->alarm_value,(uint32_t)esp_timer_get_time());

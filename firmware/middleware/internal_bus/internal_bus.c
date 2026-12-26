@@ -96,6 +96,10 @@ static WakeHook wake_hook;
 static RemoteHook remote_hook;static RemoteObserver remote_observer;
 static uint32_t sharing_versions[INTERNAL_BUS_TOPICS],sharing_serial;
 static uint32_t program_epoch;static uint64_t publication_serial;
+/* Invalidation token only: readers must still use the locked APIs for tables
+ * and coherent value/epoch pairs. Publish after the complete mutation. */
+static atomic_uint program_epoch_snapshot;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"aligned 32-bit epoch snapshot");
 
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
 /* Lock-owned derived index. Ascending physical slot order preserves callback
@@ -220,6 +224,7 @@ ErrorCode internal_bus_init(void)
     memset(subscribers, 0, sizeof subscribers);
     topic_count = 0;
     program_epoch = 0;publication_serial=0;
+    atomic_store_explicit(&program_epoch_snapshot,0,memory_order_release);
     wake_hook = NULL;remote_hook=NULL;remote_observer=NULL;sharing_serial=0;
     memset(sharing_versions,0,sizeof sharing_versions);
     ErrorCode err = ERR_OK;
@@ -910,11 +915,12 @@ ErrorCode internal_bus_remove_user_topics(void)
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
     subscription_index_rebuild();
 #endif
+    atomic_store_explicit(&program_epoch_snapshot,program_epoch,memory_order_release);
     (void)hal_unlock(lock);return ERR_OK;
 }
 uint32_t internal_bus_program_epoch(void)
 {
-    (void)hal_lock(lock);uint32_t epoch=program_epoch;(void)hal_unlock(lock);return epoch;
+    return atomic_load_explicit(&program_epoch_snapshot,memory_order_acquire);
 }
 
 ErrorCode internal_bus_bind_owner(uint16_t network,OwnerId expected,OwnerId owner)

@@ -3,6 +3,7 @@
  * remains pinned so a new reply cannot split the byte stream mid-packet. */
 #include <stddef.h>
 #include <string.h>
+#include <stdatomic.h>
 #include "flow_private.h"
 #include "radio_flow.h"
 #include "hal_radio.h"
@@ -21,6 +22,10 @@ static Tx entries[TX_ENTRIES];
 static uint16_t used, count;
 static uint64_t sequence,pinned[CHANNEL_COUNT],inflight;
 static uint32_t dropped,generation,log_evicted,log_loss_delivered;
+/* Invalidation token only. Queue/cache access still requires lock. Publish the
+ * new token at retirement start so stale work cannot outlive queue cleanup. */
+static atomic_uint generation_snapshot;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"bounded Flow epoch snapshot");
 static uint32_t diff_delivered;static uint8_t diff_offset;static uint64_t diff_ordinal;
 static uint32_t stop_delivered[32];static uint64_t stop_ordinal[32];
 static uint32_t add_loss(uint32_t a,uint32_t b) {return UINT32_MAX-a<b?UINT32_MAX:a+b;}
@@ -108,6 +113,7 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
 /* COM-03/04. */
 ErrorCode flow_tx_init(void)
 {
+    atomic_store_explicit(&generation_snapshot,0,memory_order_release);
 #if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
     ErrorCode storage_error=hal_big_static_alloc(sizeof replies,&replies_storage);
     if(storage_error!=ERR_OK){lock=NULL;return storage_error;}
@@ -118,7 +124,9 @@ ErrorCode flow_tx_init(void)
     diff_delivered=diff_offset=0;diff_ordinal=0;
     memset(replies, 0, sizeof replies);
     memset(pending, 0, sizeof pending);memset(receipts,0,sizeof receipts);
-    return hal_lock_create(&lock);
+    ErrorCode err=hal_lock_create(&lock);
+    if(err==ERR_OK)atomic_store_explicit(&generation_snapshot,generation,memory_order_release);
+    return err;
 }
 /* CAN-04: cache keys include transport and destination. Endpoint packets stay
  * raw; USB packets use COBS/CRC. Both must fit the USB return path. */
@@ -229,8 +237,7 @@ ErrorCode flow_channel_send_session(FlowChannel channel,const sbb_Frame *frame,F
 }
 uint32_t flow_channel_epoch(void)
 {
-    if(!lock)return 0;
-    hal_lock(lock);uint32_t epoch=generation;hal_unlock(lock);return epoch;
+    return atomic_load_explicit(&generation_snapshot,memory_order_acquire);
 }
 uint8_t flow_channel_retained_pending(uint32_t epoch)
 {
@@ -317,6 +324,7 @@ void flow_tx_clear(void)
     if(!reply_cache_ready())return;
     (void)hal_lock(lock);
     if(++generation==0)++generation;
+    atomic_store_explicit(&generation_snapshot,generation,memory_order_release);
     uint8_t partial = 0;
     for(unsigned i=0;i<count;i++)if(entries[i].channel==CHANNEL_USB&&(entries[i].sent||(entries[i].len==1&&!storage[entries[i].start])))partial=1;
     used = count = reply_next = 0;memset(pinned,0,sizeof pinned);inflight = 0;

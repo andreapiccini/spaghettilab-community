@@ -190,6 +190,8 @@ ErrorCode internal_bus_set_owner_lost(OwnerId owner);
 /** PRG-03/04: remove user topics and protothread subscribers, retaining
  * system topics, system actions and Flow subscriber identity. */
 ErrorCode internal_bus_remove_user_topics(void);
+/** Non-blocking invalidation token, published after user-topic removal.
+ * Does not grant table access or replace the locked value/epoch APIs. */
 uint32_t internal_bus_program_epoch(void);
 
 /** Runtime package-load boundary: bind an unstarted user topic to its driver.

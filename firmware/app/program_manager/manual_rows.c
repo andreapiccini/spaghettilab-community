@@ -3,6 +3,7 @@
  * isolates touched rows. Success means actual row-manager readback completed.
  */
 #include <string.h>
+#include <stdatomic.h>
 #include "manager_private.h"
 #include "row_manager.h"
 #include "meter.h"
@@ -21,6 +22,20 @@ static struct {
     uint64_t deadline;
     ErrorCode error;
 } manual;
+/* Authoritative quiet predicate, published under manager.lock before release.
+ * Every future writer must use manual_unlock or publish before its caller
+ * releases the manager lock. This is not a periodic cache. */
+static atomic_uint manual_work;
+_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"bounded manual hint");
+static void manual_publish_locked(void)
+{
+    atomic_store_explicit(&manual_work,
+        manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel||manual.id,
+        memory_order_release);
+}
+static void manual_unlock(void)
+{manual_publish_locked();hal_unlock(manager.lock);}
+
 /* Caller holds manager.lock. No code may run while manual hardware changes. */
 static ErrorCode allowed(void)
 {
@@ -66,14 +81,14 @@ static void set_rows(FlowChannel channel,const sbb_Frame *frame)
         err=scheduler_post_command(&command);
         if(err!=ERR_OK){manual.stage=MANUAL_IDLE;manual.id=0;}
     }
-    hal_unlock(manager.lock);
+    manual_unlock();
     if(err!=ERR_OK)(void)flow_channel_reply_result(channel,frame->request_id,err,position);
 }
 ErrorCode program_manual_init(void)
-{memset(&manual,0,sizeof manual);return flow_channel_register(sbb_Frame_set_rows_tag,set_rows);}
+{memset(&manual,0,sizeof manual);atomic_store_explicit(&manual_work,0,memory_order_release);return flow_channel_register(sbb_Frame_set_rows_tag,set_rows);}
 ErrorCode program_manual_release(void)
 {
-    if(manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel){manual.cancel=1;return HAL_BUSY;}
+    if(manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel){manual.cancel=1;manual_publish_locked();return HAL_BUSY;}
     return ERR_OK;
 }
 void program_manual_command(const RuntimeCommand *command)
@@ -94,10 +109,11 @@ void program_manual_command(const RuntimeCommand *command)
         if(err==ERR_OK){manual.stage=MANUAL_APPLY;manual.deadline=hal_time_us()+500000;manual.position=0;}
         else{reply(err);manual.id=0;manual.stage=MANUAL_IDLE;}
     }
-    hal_unlock(manager.lock);
+    manual_unlock();
 }
 void program_manual_round(void)
 {
+    if(!atomic_load_explicit(&manual_work,memory_order_acquire))return;
     hal_lock(manager.lock);
     uint8_t stale=manual.session!=manager.session||manual.epoch!=flow_channel_epoch();
     if((manual.stage!=MANUAL_IDLE||manual.owned)&&(stale||manual.cancel||allowed()!=ERR_OK)) {
@@ -130,7 +146,7 @@ void program_manual_round(void)
     }
     if(manual.stage==MANUAL_CLEAN) {
         if(!manual.clean_started){meter_capture_cancel();manual.clean_started=1;}
-        if(meter_quiescent()!=ERR_OK){hal_unlock(manager.lock);return;}
+        if(meter_quiescent()!=ERR_OK){manual_unlock();return;}
         uint16_t mask=manual.owned;
         if(mask){(void)row_manager_detach(mask);manual.owned=0;}
         ErrorCode err=row_manager_detach_status();
@@ -138,7 +154,7 @@ void program_manual_round(void)
     }
     /* A cancelled queued command with no active rows needs no physical work. */
     if(manual.stage==MANUAL_IDLE&&!manual.owned)manual.cancel=0;
-    hal_unlock(manager.lock);
+    manual_unlock();
 }
 
 uint8_t program_manual_idle_locked(void)

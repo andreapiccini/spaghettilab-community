@@ -1,0 +1,30 @@
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -87,7 +87,15 @@
+ static uint16_t topic_count;
+ /* Task-only tables; IRQ ingress is dispatched by its owning context. Keep
+  * topic values/internal IRQ storage in DRAM, account these tables in PSRAM. */
+-typedef struct {Subscription subscriptions[INTERNAL_BUS_SUBSCRIPTIONS];Subscriber subscribers[INTERNAL_BUS_SUBSCRIBERS];} BusCold;
++typedef struct {
++    Subscription subscriptions[INTERNAL_BUS_SUBSCRIPTIONS];
++    Subscriber subscribers[INTERNAL_BUS_SUBSCRIBERS];
++#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
++    /* Task-only derived index shares the existing PSRAM allocation/lifetime. */
++    uint16_t subscription_head[INTERNAL_BUS_TOPICS];
++    uint16_t subscription_next[INTERNAL_BUS_SUBSCRIPTIONS];
++#endif
++} BusCold;
+ static _Atomic(BusCold *) cold;
+ #define subscriptions (cold->subscriptions)
+ #define subscribers (cold->subscribers)
+@@ -105,8 +113,8 @@
+ /* Lock-owned derived index. Ascending physical slot order preserves callback
+  * order even when registration reuses a hole. The large tables stay in PSRAM. */
+ #define SUBSCRIPTION_NONE UINT16_MAX
+-static uint16_t subscription_head[INTERNAL_BUS_TOPICS];
+-static uint16_t subscription_next[INTERNAL_BUS_SUBSCRIPTIONS];
++#define subscription_head (cold->subscription_head)
++#define subscription_next (cold->subscription_next)
+ _Static_assert(INTERNAL_BUS_SUBSCRIPTIONS<UINT16_MAX,"subscription sentinel");
+ _Static_assert(sizeof subscription_head+sizeof subscription_next==1024,"subscription index budget");
+ static void subscription_index_rebuild(void)

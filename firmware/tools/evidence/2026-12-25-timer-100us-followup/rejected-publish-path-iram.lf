@@ -1,0 +1,19 @@
+# Placement only. Ordinary task code, not cache-off or ISR safe.
+[mapping:sbb_publish_path_bus]
+archive: libinternal_bus.a
+entries:
+    internal_bus:internal_bus_try_publish (noflash_text)
+    internal_bus:find_topic (noflash_text)
+
+[mapping:sbb_publish_path_vm]
+archive: libinterpreter.a
+entries:
+    svc_bus:svc_publish (noflash_text)
+    svc_bus:check_owner (noflash_text)
+    svc_bus:instance_topic (noflash_text)
+
+[mapping:sbb_publish_path_platform]
+archive: libesp32s3.a
+entries:
+    hal_platform_services_esp32s3:hal_try_lock (noflash_text)
+    hal_platform_services_esp32s3:hal_unlock (noflash_text)

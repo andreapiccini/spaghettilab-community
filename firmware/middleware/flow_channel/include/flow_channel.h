@@ -43,6 +43,8 @@ uint8_t flow_channel_gateway_linked(void);
 
 /** Session-scoped traffic. A retained Samples packet cannot be evicted; at
  * most one is queued so higher-priority replies keep space. Retry queue-full. */
+/** Non-blocking invalidation token, advanced at session retirement start.
+ * Does not signal completion of cleanup or replace locked TX access. */
 uint32_t flow_channel_epoch(void);
 ErrorCode flow_channel_send_session(FlowChannel channel,const sbb_Frame *frame,FlowPriority priority,uint32_t epoch,uint8_t retain);
 uint8_t flow_channel_retained_pending(uint32_t epoch);

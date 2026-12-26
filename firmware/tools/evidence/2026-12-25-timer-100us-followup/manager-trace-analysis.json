@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "scope": "Same deadline in base trace, critical window and longest lock; instrumented, not normal timing",
+  "deadline_us": 26971598,
+  "irq_minus_deadline_us": -13,
+  "irq_to_ready_us": 1819,
+  "ready_to_resume_us": 33,
+  "resume_minus_deadline_us": 1839,
+  "critical_window": {
+    "id": 8241,
+    "program_epoch": 1,
+    "flags": 7,
+    "phase_us": [
+      0,
+      0,
+      0,
+      1726,
+      113,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sum_phase_us": 1839,
+    "other_vm_us": 0,
+    "syscall_us": 0
+  },
+  "matching_lock": {
+    "caller": "flow_channel_epoch",
+    "caller_pc": "0x4201b04c",
+    "begin_us": 26971608,
+    "end_us": 26973139,
+    "duration_us": 1531,
+    "deadline_us": 26971598,
+    "same_deadline": true
+  },
+  "note": "Duration is elapsed task wait, including scheduling; no pure CPU cost claim.",
+  "lock_sampling_scope": "Core1 only; may include non-Runtime SDK tasks"
+}

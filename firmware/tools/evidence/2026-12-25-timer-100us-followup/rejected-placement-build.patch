@@ -1,0 +1,42 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 9ea4d38..628bfbd 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -255,6 +255,11 @@ option(SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM "Extend the R2 wake cluster
+ if(SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM AND NOT SBB_EXPERIMENT_R2_WAKE_CLUSTER_IRAM)
+   message(FATAL_ERROR "Extended R2 placement requires the bounded wake cluster profile")
+ endif()
++option(SBB_EXPERIMENT_PUBLISH_PATH_IRAM "Place bounded publication helpers within the approved8KiB R2 IRAM cap" OFF)
++if(SBB_EXPERIMENT_PUBLISH_PATH_IRAM AND
++   (NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM))
++  message(FATAL_ERROR "Publish placement requires the bounded extended R2 wake cluster")
++endif()
+ 
+ # DEC-REGISTRY-TOKEN-PSRAM-20261222: preserve full token space in persistent PSRAM.
+ option(SBB_EXPERIMENT_DEADLINE_LEAD_32US "Compare 32us early wake with the unchanged true-deadline guard" OFF)
+diff --git a/firmware/CMakePresets.json b/firmware/CMakePresets.json
+index 2323818..ecf92dd 100644
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -134,6 +134,7 @@
+         "SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH": "ON",
+         "SBB_EXPERIMENT_R2_HOT_CODE_IRAM": "OFF",
+         "SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY": "OFF",
++        "SBB_EXPERIMENT_PUBLISH_PATH_IRAM": "OFF",
+         "SBB_EXPERIMENT_R2_OPERAND_CACHE": "OFF",
+         "SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT": "OFF",
+         "SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH": "ON",
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 83e205a..9640bd6 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -29,6 +29,9 @@ if(SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM)
+ elseif(SBB_EXPERIMENT_R2_WAKE_CLUSTER_IRAM)
+   list(APPEND _timing_ldfragments r2_wake_cluster.lf)
+ endif()
++if(SBB_EXPERIMENT_PUBLISH_PATH_IRAM)
++  list(APPEND _timing_ldfragments publish_path_iram.lf)
++endif()
+ if(SBB_USB_ECHO)
+   list(APPEND _usb_echo_src usb_echo.c)
+ endif()

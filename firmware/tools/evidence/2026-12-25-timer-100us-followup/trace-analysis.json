@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "scope": "Same worst trace event on instrumented firmware; no causal claim for all normal samples",
+  "deadline_us": 29025397,
+  "irq_minus_deadline_us": -9,
+  "irq_to_ready_us": 1485,
+  "ready_to_resume_us": 21,
+  "resume_minus_deadline_us": 1497,
+  "irq_phase": 3,
+  "flags": 15,
+  "matching_lock": {
+    "caller": "internal_bus_program_epoch",
+    "caller_pc": "0x4201631a",
+    "begin_us": 29025372,
+    "end_us": 29026624,
+    "duration_us": 1252,
+    "deadline_us": 29025397,
+    "same_deadline": true,
+    "overlaps_irq_to_ready": true
+  },
+  "note": "Lock duration includes scheduling/interrupt time; it is not pure CPU cost.",
+  "lock_sampling_scope": "Core1 only; may include non-Runtime SDK tasks"
+}

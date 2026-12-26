@@ -1,0 +1,22 @@
+{
+  "scope": "Enriched hist counters, not byte-identical to old benchmark; same original math source",
+  "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+  "source_sha256": "67f5f2ad9de2e15780cfed48f5ed3b2635321017a48916634e622549eb33c277",
+  "runner_sha256": "64cfd8506ed0bedabfefc21db66bbe8c323c2c40de9a91c130c13998b6e2d779",
+  "duration_us": 60000000,
+  "requested_per_call_us": 1000,
+  "thresholds_extra_us": [
+    100,
+    500,
+    800,
+    1000
+  ],
+  "local_mapping": {
+    "over800": 4,
+    "over500": 13,
+    "over100": 12,
+    "over1000": 7,
+    "early": 8
+  },
+  "additional_runtime_memory": 0
+}

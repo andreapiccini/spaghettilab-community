@@ -1,0 +1,453 @@
+diff --git a/firmware/app/program_manager/manual_rows.c b/firmware/app/program_manager/manual_rows.c
+index 3892cc2..e44fc58 100644
+--- a/firmware/app/program_manager/manual_rows.c
++++ b/firmware/app/program_manager/manual_rows.c
+@@ -3,6 +3,7 @@
+  * isolates touched rows. Success means actual row-manager readback completed.
+  */
+ #include <string.h>
++#include <stdatomic.h>
+ #include "manager_private.h"
+ #include "row_manager.h"
+ #include "meter.h"
+@@ -21,6 +22,20 @@ static struct {
+     uint64_t deadline;
+     ErrorCode error;
+ } manual;
++/* Authoritative quiet predicate, published under manager.lock before release.
++ * Every future writer must use manual_unlock or publish before its caller
++ * releases the manager lock. This is not a periodic cache. */
++static atomic_uint manual_work;
++_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"bounded manual hint");
++static void manual_publish_locked(void)
++{
++    atomic_store_explicit(&manual_work,
++        manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel||manual.id,
++        memory_order_release);
++}
++static void manual_unlock(void)
++{manual_publish_locked();hal_unlock(manager.lock);}
++
+ /* Caller holds manager.lock. No code may run while manual hardware changes. */
+ static ErrorCode allowed(void)
+ {
+@@ -66,14 +81,14 @@ static void set_rows(FlowChannel channel,const sbb_Frame *frame)
+         err=scheduler_post_command(&command);
+         if(err!=ERR_OK){manual.stage=MANUAL_IDLE;manual.id=0;}
+     }
+-    hal_unlock(manager.lock);
++    manual_unlock();
+     if(err!=ERR_OK)(void)flow_channel_reply_result(channel,frame->request_id,err,position);
+ }
+ ErrorCode program_manual_init(void)
+-{memset(&manual,0,sizeof manual);return flow_channel_register(sbb_Frame_set_rows_tag,set_rows);}
++{memset(&manual,0,sizeof manual);atomic_store_explicit(&manual_work,0,memory_order_release);return flow_channel_register(sbb_Frame_set_rows_tag,set_rows);}
+ ErrorCode program_manual_release(void)
+ {
+-    if(manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel){manual.cancel=1;return HAL_BUSY;}
++    if(manual.stage!=MANUAL_IDLE||manual.owned||manual.cancel){manual.cancel=1;manual_publish_locked();return HAL_BUSY;}
+     return ERR_OK;
+ }
+ void program_manual_command(const RuntimeCommand *command)
+@@ -94,10 +109,11 @@ void program_manual_command(const RuntimeCommand *command)
+         if(err==ERR_OK){manual.stage=MANUAL_APPLY;manual.deadline=hal_time_us()+500000;manual.position=0;}
+         else{reply(err);manual.id=0;manual.stage=MANUAL_IDLE;}
+     }
+-    hal_unlock(manager.lock);
++    manual_unlock();
+ }
+ void program_manual_round(void)
+ {
++    if(!atomic_load_explicit(&manual_work,memory_order_acquire))return;
+     hal_lock(manager.lock);
+     uint8_t stale=manual.session!=manager.session||manual.epoch!=flow_channel_epoch();
+     if((manual.stage!=MANUAL_IDLE||manual.owned)&&(stale||manual.cancel||allowed()!=ERR_OK)) {
+@@ -130,7 +146,7 @@ void program_manual_round(void)
+     }
+     if(manual.stage==MANUAL_CLEAN) {
+         if(!manual.clean_started){meter_capture_cancel();manual.clean_started=1;}
+-        if(meter_quiescent()!=ERR_OK){hal_unlock(manager.lock);return;}
++        if(meter_quiescent()!=ERR_OK){manual_unlock();return;}
+         uint16_t mask=manual.owned;
+         if(mask){(void)row_manager_detach(mask);manual.owned=0;}
+         ErrorCode err=row_manager_detach_status();
+@@ -138,7 +154,7 @@ void program_manual_round(void)
+     }
+     /* A cancelled queued command with no active rows needs no physical work. */
+     if(manual.stage==MANUAL_IDLE&&!manual.owned)manual.cancel=0;
+-    hal_unlock(manager.lock);
++    manual_unlock();
+ }
+ 
+ uint8_t program_manual_idle_locked(void)
+diff --git a/firmware/app/program_manager/reconfigure.c b/firmware/app/program_manager/reconfigure.c
+index 769a453..0fc5995 100644
+--- a/firmware/app/program_manager/reconfigure.c
++++ b/firmware/app/program_manager/reconfigure.c
+@@ -1,6 +1,7 @@
+ /** TOP-02: non-erasing configuration barrier. Runtime exclusively owns the VM
+  * and callbacks; Comm exclusively owns the reservation and durable decision. */
+ #include <string.h>
++#include <stdatomic.h>
+ #include "manager_private.h"
+ #include "verify_devices.h"
+ #include "error_codes.h"
+@@ -19,12 +20,22 @@ static struct {
+  void (*control)(uint8_t);
+  const uint8_t *bytes;uint32_t size;uint64_t deadline;
+ } config;
+-void program_reconfigure_init(void) {memset(&config,0,sizeof config);}
++/* Only a committed CONFIG_IDLE may skip the Runtime poll. All mutations stay
++ * under manager.lock and publish before release, including Comm transitions. */
++static atomic_uint config_phase_hint;
++_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"bounded config hint");
++static void config_unlock(void)
++{
++ atomic_store_explicit(&config_phase_hint,config.phase,memory_order_release);
++ hal_unlock(manager.lock);
++}
++
++void program_reconfigure_init(void) {memset(&config,0,sizeof config);atomic_store_explicit(&config_phase_hint,CONFIG_IDLE,memory_order_release);}
+ void program_manager_set_reconfigure_control(void (*control)(uint8_t)) {config.control=control;}
+ uint8_t program_manager_reconfiguring(void)
+ {
+  if(!manager.lock)return 0;
+- hal_lock(manager.lock);uint8_t active=config.phase!=CONFIG_IDLE;hal_unlock(manager.lock);return active;
++ hal_lock(manager.lock);uint8_t active=config.phase!=CONFIG_IDLE;config_unlock();return active;
+ }
+ ErrorCode program_manager_reconfigure_reserve(void)
+ {
+@@ -32,14 +43,14 @@ ErrorCode program_manager_reconfigure_reserve(void)
+  hal_lock(manager.lock);ErrorCode err=ERR_OK;
+  if(config.phase||manager.busy||manager.ready||manager.state==PACKAGE_RECEIVING||manager.state==PACKAGE_VERIFYING||health_supervisor_is_stopping())err=PRG_STATE_NOT_ALLOWED;
+  else {config.phase=CONFIG_RESERVED;config.staged=config.result=HAL_BUSY;config.installed=config.isolated=config.update=0;manager.busy=1;manager.token++;}
+- hal_unlock(manager.lock);return err;
++ config_unlock();return err;
+ }
+ ErrorCode program_manager_reconfigure_cancel(void)
+ {
+  if(!manager.lock)return HAL_INVALID_PARAM;
+  hal_lock(manager.lock);ErrorCode err=PRG_STATE_NOT_ALLOWED;
+  if(config.phase==CONFIG_RESERVED){config.phase=CONFIG_IDLE;manager.busy=0;err=ERR_OK;}
+- hal_unlock(manager.lock);return err;
++ config_unlock();return err;
+ }
+ ErrorCode program_manager_reconfigure_begin(ProgramReconfigureChange install,ProgramReconfigureChange rollback,void *context)
+ {
+@@ -49,14 +60,14 @@ ErrorCode program_manager_reconfigure_begin(ProgramReconfigureChange install,Pro
+  if(config.phase==CONFIG_RESERVED) {
+   config.install=install;config.rollback=rollback;config.context=context;config.phase=CONFIG_REQUESTED;err=ERR_OK;
+  }
+- hal_unlock(manager.lock);if(err==ERR_OK)scheduler_on_event(0);return err;
++ config_unlock();if(err==ERR_OK)scheduler_on_event(0);return err;
+ }
+ ErrorCode program_manager_reconfigure_poll(void)
+ {
+  if(!manager.lock)return HAL_INVALID_PARAM;
+  hal_lock(manager.lock);ErrorCode err=config.phase==CONFIG_PREPARED?config.staged:
+   config.phase>=CONFIG_REQUESTED&&config.phase<CONFIG_PREPARED?HAL_BUSY:PRG_STATE_NOT_ALLOWED;
+- hal_unlock(manager.lock);return err;
++ config_unlock();return err;
+ }
+ ErrorCode program_manager_reconfigure_finish(uint8_t commit)
+ {
+@@ -65,7 +76,7 @@ ErrorCode program_manager_reconfigure_finish(uint8_t commit)
+  if(config.phase==CONFIG_PREPARED&&(!commit||config.staged==ERR_OK)) {
+   config.commit=commit!=0;config.phase=CONFIG_DECIDED;err=ERR_OK;
+  }
+- hal_unlock(manager.lock);if(err==ERR_OK)scheduler_on_event(0);return err;
++ config_unlock();if(err==ERR_OK)scheduler_on_event(0);return err;
+ }
+ ErrorCode program_manager_reconfigure_done(void)
+ {
+@@ -73,11 +84,11 @@ ErrorCode program_manager_reconfigure_done(void)
+  hal_lock(manager.lock);ErrorCode err=HAL_BUSY;
+  if(config.phase==CONFIG_IDLE||config.phase==CONFIG_RESERVED)err=PRG_STATE_NOT_ALLOWED;
+  else if(config.phase==CONFIG_DONE){err=config.result;config.phase=CONFIG_IDLE;manager.busy=0;}
+- hal_unlock(manager.lock);return err;
++ config_unlock();return err;
+ }
+ static void prepared(ErrorCode error)
+ {
+- hal_lock(manager.lock);config.staged=error;config.phase=CONFIG_PREPARED;hal_unlock(manager.lock);
++ hal_lock(manager.lock);config.staged=error;config.phase=CONFIG_PREPARED;config_unlock();
+ #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+  (void)runtime_services_registry_open();
+ #endif
+@@ -85,19 +96,19 @@ static void prepared(ErrorCode error)
+ ErrorCode program_manager_update_begin(void)
+ {
+  ErrorCode err=program_manager_reconfigure_reserve();if(err!=ERR_OK)return err;
+- hal_lock(manager.lock);config.update=1;config.phase=CONFIG_REQUESTED;hal_unlock(manager.lock);
++ hal_lock(manager.lock);config.update=1;config.phase=CONFIG_REQUESTED;config_unlock();
+  scheduler_on_event(0);return ERR_OK;
+ }
+ ErrorCode program_manager_update_poll(void)
+ {
+  if(!manager.lock)return HAL_INVALID_PARAM;
+- hal_lock(manager.lock);uint8_t update=config.update;hal_unlock(manager.lock);
++ hal_lock(manager.lock);uint8_t update=config.update;config_unlock();
+  return update?program_manager_reconfigure_poll():PRG_STATE_NOT_ALLOWED;
+ }
+ ErrorCode program_manager_update_end(void)
+ {
+  if(!manager.lock)return HAL_INVALID_PARAM;
+- hal_lock(manager.lock);uint8_t update=config.update,phase=config.phase;hal_unlock(manager.lock);
++ hal_lock(manager.lock);uint8_t update=config.update,phase=config.phase;config_unlock();
+  if(!update)return PRG_STATE_NOT_ALLOWED;
+  if(phase==CONFIG_PREPARED) {
+   ErrorCode err=program_manager_reconfigure_finish(0);if(err!=ERR_OK)return err;
+@@ -117,7 +128,8 @@ static ErrorCode quiet(void)
+ }
+ void program_reconfigure_round(void)
+ {
+- hal_lock(manager.lock);uint8_t phase=config.phase;hal_unlock(manager.lock);
++ if(atomic_load_explicit(&config_phase_hint,memory_order_acquire)==CONFIG_IDLE)return;
++ hal_lock(manager.lock);uint8_t phase=config.phase;config_unlock();
+  if(phase==CONFIG_REQUESTED) {
+ #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+   (void)runtime_services_registry_close();
+@@ -132,7 +144,7 @@ void program_reconfigure_round(void)
+   ErrorCode err=row_manager_detach_all();
+   if(err!=ERR_OK){prepared(err);return;}
+   config.deadline=hal_time_us()+500000;
+-  hal_lock(manager.lock);config.phase=CONFIG_ISOLATING;hal_unlock(manager.lock);
++  hal_lock(manager.lock);config.phase=CONFIG_ISOLATING;config_unlock();
+   return;
+  }
+  if(phase==CONFIG_ISOLATING) {
+@@ -175,7 +187,7 @@ void program_reconfigure_round(void)
+  if(config.update)manager.state=manager.base_state=config.bytes?PACKAGE_STOPPED:PACKAGE_EMPTY;
+  else if(err!=ERR_OK||!config.isolated)manager.state=manager.base_state=manager.active==255?PACKAGE_EMPTY:PACKAGE_STOPPED;
+  config.result=err!=ERR_OK?err:config.staged;config.phase=CONFIG_DONE;
+- hal_unlock(manager.lock);
++ config_unlock();
+ #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
+  (void)runtime_services_registry_open();
+ #endif
+@@ -185,7 +197,7 @@ ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8
+ {
+  if(!manager.lock)return HAL_INVALID_PARAM;
+  hal_lock(manager.lock);uint8_t valid=config.phase==CONFIG_RESERVED;
+- const uint8_t *bytes=manager.attached;uint32_t size=manager.attached_size;hal_unlock(manager.lock);
++ const uint8_t *bytes=manager.attached;uint32_t size=manager.attached_size;config_unlock();
+  if(!valid)return PRG_STATE_NOT_ALLOWED;
+  if(count>32||(count&&!ids))return SYS_INVALID_VALUE;
+  if(!bytes)return ERR_OK;
+diff --git a/firmware/hal/platform_services/include/hal_platform_services.h b/firmware/hal/platform_services/include/hal_platform_services.h
+index c4c7c1b..67c1c65 100644
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -118,7 +118,8 @@ void hal_deadline_trace_lock_begin(HalDeadlineLockSample *sample);
+ void hal_deadline_trace_lock_end(const HalDeadlineLockSample *sample,uint32_t lock,uint32_t caller_pc);
+ 
+ /** Phase2: only bench PT0. Ready/first instruction are Runtime observations,
+- * not user callbacks in ISR. flags:1active,2armed,4ready,8coherent fresh IRQ.
++ * not user callbacks in ISR. flags:1active,2armed,4ready,8coherent fresh IRQ,
++ * 16 IRQ interrupted the same Runtime task that later resumed (ESP only).
+  * Separate counters mark cancellation/incomplete/ambiguous samples. */
+ typedef struct {uint32_t deadline_us,entered_us,armed_us,ready_us,irq_entry,flags;} HalDeadlineWaitSample;
+ typedef struct {uint32_t deadline_us,entered_us,armed_us,irq_us,ready_us,resume_us,phase,irq_phase,flags;} HalDeadlineResumeRecord;
+diff --git a/firmware/middleware/flow_channel/include/flow_channel.h b/firmware/middleware/flow_channel/include/flow_channel.h
+index 7949e41..2e6941d 100644
+--- a/firmware/middleware/flow_channel/include/flow_channel.h
++++ b/firmware/middleware/flow_channel/include/flow_channel.h
+@@ -43,6 +43,8 @@ uint8_t flow_channel_gateway_linked(void);
+ 
+ /** Session-scoped traffic. A retained Samples packet cannot be evicted; at
+  * most one is queued so higher-priority replies keep space. Retry queue-full. */
++/** Non-blocking invalidation token, advanced at session retirement start.
++ * Does not signal completion of cleanup or replace locked TX access. */
+ uint32_t flow_channel_epoch(void);
+ ErrorCode flow_channel_send_session(FlowChannel channel,const sbb_Frame *frame,FlowPriority priority,uint32_t epoch,uint8_t retain);
+ uint8_t flow_channel_retained_pending(uint32_t epoch);
+diff --git a/firmware/middleware/flow_channel/tx.c b/firmware/middleware/flow_channel/tx.c
+index c796385..dda6c4a 100644
+--- a/firmware/middleware/flow_channel/tx.c
++++ b/firmware/middleware/flow_channel/tx.c
+@@ -3,6 +3,7 @@
+  * remains pinned so a new reply cannot split the byte stream mid-packet. */
+ #include <stddef.h>
+ #include <string.h>
++#include <stdatomic.h>
+ #include "flow_private.h"
+ #include "radio_flow.h"
+ #include "hal_radio.h"
+@@ -21,6 +22,10 @@ static Tx entries[TX_ENTRIES];
+ static uint16_t used, count;
+ static uint64_t sequence,pinned[CHANNEL_COUNT],inflight;
+ static uint32_t dropped,generation,log_evicted,log_loss_delivered;
++/* Invalidation token only. Queue/cache access still requires lock. Publish the
++ * new token at retirement start so stale work cannot outlive queue cleanup. */
++static atomic_uint generation_snapshot;
++_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"bounded Flow epoch snapshot");
+ static uint32_t diff_delivered;static uint8_t diff_offset;static uint64_t diff_ordinal;
+ static uint32_t stop_delivered[32];static uint64_t stop_ordinal[32];
+ static uint32_t add_loss(uint32_t a,uint32_t b) {return UINT32_MAX-a<b?UINT32_MAX:a+b;}
+@@ -108,6 +113,7 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
+ /* COM-03/04. */
+ ErrorCode flow_tx_init(void)
+ {
++    atomic_store_explicit(&generation_snapshot,0,memory_order_release);
+ #if defined(SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM) && SBB_EXPERIMENT_FLOW_REPLY_CACHE_PSRAM
+     ErrorCode storage_error=hal_big_static_alloc(sizeof replies,&replies_storage);
+     if(storage_error!=ERR_OK){lock=NULL;return storage_error;}
+@@ -118,7 +124,9 @@ ErrorCode flow_tx_init(void)
+     diff_delivered=diff_offset=0;diff_ordinal=0;
+     memset(replies, 0, sizeof replies);
+     memset(pending, 0, sizeof pending);memset(receipts,0,sizeof receipts);
+-    return hal_lock_create(&lock);
++    ErrorCode err=hal_lock_create(&lock);
++    if(err==ERR_OK)atomic_store_explicit(&generation_snapshot,generation,memory_order_release);
++    return err;
+ }
+ /* CAN-04: cache keys include transport and destination. Endpoint packets stay
+  * raw; USB packets use COBS/CRC. Both must fit the USB return path. */
+@@ -229,8 +237,7 @@ ErrorCode flow_channel_send_session(FlowChannel channel,const sbb_Frame *frame,F
+ }
+ uint32_t flow_channel_epoch(void)
+ {
+-    if(!lock)return 0;
+-    hal_lock(lock);uint32_t epoch=generation;hal_unlock(lock);return epoch;
++    return atomic_load_explicit(&generation_snapshot,memory_order_acquire);
+ }
+ uint8_t flow_channel_retained_pending(uint32_t epoch)
+ {
+@@ -317,6 +324,7 @@ void flow_tx_clear(void)
+     if(!reply_cache_ready())return;
+     (void)hal_lock(lock);
+     if(++generation==0)++generation;
++    atomic_store_explicit(&generation_snapshot,generation,memory_order_release);
+     uint8_t partial = 0;
+     for(unsigned i=0;i<count;i++)if(entries[i].channel==CHANNEL_USB&&(entries[i].sent||(entries[i].len==1&&!storage[entries[i].start])))partial=1;
+     used = count = reply_next = 0;memset(pinned,0,sizeof pinned);inflight = 0;
+diff --git a/firmware/middleware/internal_bus/include/internal_bus.h b/firmware/middleware/internal_bus/include/internal_bus.h
+index be0a47d..b47fbd0 100644
+--- a/firmware/middleware/internal_bus/include/internal_bus.h
++++ b/firmware/middleware/internal_bus/include/internal_bus.h
+@@ -190,6 +190,8 @@ ErrorCode internal_bus_set_owner_lost(OwnerId owner);
+ /** PRG-03/04: remove user topics and protothread subscribers, retaining
+  * system topics, system actions and Flow subscriber identity. */
+ ErrorCode internal_bus_remove_user_topics(void);
++/** Non-blocking invalidation token, published after user-topic removal.
++ * Does not grant table access or replace the locked value/epoch APIs. */
+ uint32_t internal_bus_program_epoch(void);
+ 
+ /** Runtime package-load boundary: bind an unstarted user topic to its driver.
+diff --git a/firmware/middleware/internal_bus/internal_bus.c b/firmware/middleware/internal_bus/internal_bus.c
+index 3807652..f7ab8a3 100644
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -96,6 +96,10 @@ static WakeHook wake_hook;
+ static RemoteHook remote_hook;static RemoteObserver remote_observer;
+ static uint32_t sharing_versions[INTERNAL_BUS_TOPICS],sharing_serial;
+ static uint32_t program_epoch;static uint64_t publication_serial;
++/* Invalidation token only: readers must still use the locked APIs for tables
++ * and coherent value/epoch pairs. Publish after the complete mutation. */
++static atomic_uint program_epoch_snapshot;
++_Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"aligned 32-bit epoch snapshot");
+ 
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+ /* Lock-owned derived index. Ascending physical slot order preserves callback
+@@ -220,6 +224,7 @@ ErrorCode internal_bus_init(void)
+     memset(subscribers, 0, sizeof subscribers);
+     topic_count = 0;
+     program_epoch = 0;publication_serial=0;
++    atomic_store_explicit(&program_epoch_snapshot,0,memory_order_release);
+     wake_hook = NULL;remote_hook=NULL;remote_observer=NULL;sharing_serial=0;
+     memset(sharing_versions,0,sizeof sharing_versions);
+     ErrorCode err = ERR_OK;
+@@ -910,11 +915,12 @@ ErrorCode internal_bus_remove_user_topics(void)
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+     subscription_index_rebuild();
+ #endif
++    atomic_store_explicit(&program_epoch_snapshot,program_epoch,memory_order_release);
+     (void)hal_unlock(lock);return ERR_OK;
+ }
+ uint32_t internal_bus_program_epoch(void)
+ {
+-    (void)hal_lock(lock);uint32_t epoch=program_epoch;(void)hal_unlock(lock);return epoch;
++    return atomic_load_explicit(&program_epoch_snapshot,memory_order_acquire);
+ }
+ 
+ ErrorCode internal_bus_bind_owner(uint16_t network,OwnerId expected,OwnerId owner)
+diff --git a/firmware/platform/deadline_trace.inc b/firmware/platform/deadline_trace.inc
+index 6699923..6271369 100644
+--- a/firmware/platform/deadline_trace.inc
++++ b/firmware/platform/deadline_trace.inc
+@@ -3,7 +3,7 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+ #include <stdatomic.h>
+ #include <limits.h>
+-static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase;
++static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase,trace_irq_task;
+ #include "critical_window_trace.inc"
+ #include "syscall_trace.inc"
+ volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
+@@ -11,7 +11,7 @@ static uint32_t trace_short_target;
+ static uint8_t trace_short;
+ volatile HalDeadlineLockTrace sbb_deadline_lock_trace;
+ _Static_assert(sizeof(HalDeadlineLockTrace)+sizeof(trace_request)+sizeof(trace_irq)+
+-    sizeof(trace_short_target)+sizeof(trace_short)+sizeof(sbb_deadline_resume_trace)+sizeof(trace_phase)+sizeof(trace_irq_phase)<=160,"phase2 total static budget");
++    sizeof(trace_short_target)+sizeof(trace_short)+sizeof(sbb_deadline_resume_trace)+sizeof(trace_phase)+sizeof(trace_irq_phase)+sizeof(trace_irq_task)<=160,"phase2 total static budget");
+ void hal_deadline_trace_request(uint8_t on)
+ {
+     unsigned old=atomic_load_explicit(&trace_request,memory_order_relaxed),next;
+@@ -135,8 +135,14 @@ void hal_deadline_trace_resume(void)
+ #endif
+     uint32_t irq=atomic_load_explicit(&trace_irq,memory_order_acquire);
+     uint32_t irq_phase=atomic_load_explicit(&trace_irq_phase,memory_order_acquire);
++    uint32_t irq_task=atomic_load_explicit(&trace_irq_task,memory_order_acquire);
+     uint32_t irq_check=atomic_load_explicit(&trace_irq,memory_order_acquire);
+     if(irq==irq_check&&irq!=c.irq_entry&&irq-c.entered_us<0x80000000u&&now-irq<0x80000000u)c.flags|=8u;
++#ifdef SBB_DEADLINE_TRACE_TASK
++    if((c.flags&8u)&&irq_task&&irq_task==SBB_DEADLINE_TRACE_TASK())c.flags|=16u;
++#else
++    (void)irq_task;
++#endif
+     trace_increment(&sbb_deadline_resume_trace.count);
+     if(sbb_deadline_resume_trace.count==1||elapsed>sbb_deadline_resume_trace.worst.resume_us-sbb_deadline_resume_trace.worst.deadline_us){
+         sbb_deadline_resume_trace.worst=(HalDeadlineResumeRecord){.deadline_us=c.deadline_us,.entered_us=c.entered_us,.armed_us=c.armed_us,
+diff --git a/firmware/platform/esp32s3/hal_deadline_esp32s3.c b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+index 567a4b8..923a40d 100644
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -2,6 +2,11 @@
+ #include "hal_platform_services.h"
+ #include "error_codes.h"
+ #include "esp_attr.h"
++#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++#define SBB_DEADLINE_TRACE_TASK() ((uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle())
++#endif
+ #define SBB_SYSCALL_TRACE_IRAM IRAM_ATTR
+ #include "../deadline_trace.inc"
+ #define SBB_CAUSAL_IRAM IRAM_ATTR
+@@ -33,6 +38,9 @@ volatile int sbb_deadline_irq_core=-1;
+ static esp_err_t initialized;
+ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
+ {
++#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
++    atomic_store_explicit(&trace_irq_task,SBB_DEADLINE_TRACE_TASK(),memory_order_release);
++#endif
+     (void)timer;(void)event;(void)arg;
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     causal_irq(event->alarm_value,(uint32_t)esp_timer_get_time());
+diff --git a/firmware/platform/esp32s3/hal_platform_services_esp32s3.c b/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
+index 4dccfe0..53884f1 100644
+--- a/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_platform_services_esp32s3.c
+@@ -257,7 +257,11 @@ ErrorCode hal_lock(HalLock *lock)
+     }
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     HalDeadlineLockSample sample={0};
+-    if(xPortGetCoreID()==1)hal_deadline_trace_lock_begin(&sample);
++    if(xPortGetCoreID()==1
++#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
++       && atomic_load_explicit(&runtime_receiver,memory_order_acquire)==(uintptr_t)xTaskGetCurrentTaskHandle()
++#endif
++      )hal_deadline_trace_lock_begin(&sample);
+ #endif
+ #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
+     hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));

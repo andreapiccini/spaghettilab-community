@@ -1,0 +1,944 @@
+{
+  "scope": "Additional requested target <=100us extra; original fixed20 qualification remains historical and closed on0626, not automatically copied to new candidates",
+  "rows": [
+    {
+      "name": "reference",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "06263594a7193c3025f2d9b0a61f356eda620d4bf11bad0bfd964ff6d811b685",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 33183,
+        "mean_extra_us": 47.802368682759244,
+        "max_extra_us": 930,
+        "sum_extra_us": 1586226,
+        "early_count": 0,
+        "over_500us": 2,
+        "over_800us": 1,
+        "over_100us": 3753,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000636,
+        "max_at_us_mod32": 1286563531,
+        "max_at_from_start_us": 51375
+      },
+      "over_100us_percent": 11.310008136696501,
+      "compute_iterations": 2292713,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 0,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "decision": "historical control"
+    },
+    {
+      "name": "bus-epoch",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "c05bebcc9417ba0de67d194cd28e3975ace4943b3b0e6502e001987d732284fb",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 32186,
+        "mean_extra_us": 48.905238302367486,
+        "max_extra_us": 631,
+        "sum_extra_us": 1574064,
+        "early_count": 0,
+        "over_500us": 1,
+        "over_800us": 0,
+        "over_100us": 3104,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000979,
+        "max_at_us_mod32": 52653474,
+        "max_at_from_start_us": 43698269
+      },
+      "over_100us_percent": 9.643944572174238,
+      "compute_iterations": 2215366,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 8,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "decision": "retained only in consolidated bundle"
+    },
+    {
+      "name": "instruction-poll",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "a5ebd5b11e97bef9ae6061df64ba1904e1c1a64c147d736bc700fa2d8cee400c",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 31477,
+        "mean_extra_us": 47.997712615560566,
+        "max_extra_us": 1432,
+        "sum_extra_us": 1510824,
+        "early_count": 0,
+        "over_500us": 2,
+        "over_800us": 1,
+        "over_100us": 3188,
+        "over_1000us": 1,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001882,
+        "max_at_us_mod32": 62495202,
+        "max_at_from_start_us": 53574400
+      },
+      "over_100us_percent": 10.12802999015154,
+      "compute_iterations": 2156034,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": false,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 8,
+      "iram_delta_bytes": 256,
+      "eligible_for_adoption": false,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [
+        "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=1"
+      ],
+      "decision": "rejected"
+    },
+    {
+      "name": "manager-quiet",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "57b483b446244342f0d7e01adb0025b7f9ab3d5f2b3b3a8e6599f51cd91c5857",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 34080,
+        "mean_extra_us": 40.74137323943662,
+        "max_extra_us": 311,
+        "sum_extra_us": 1388466,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1820,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000382,
+        "max_at_us_mod32": 26304932,
+        "max_at_from_start_us": 17333608
+      },
+      "over_100us_percent": 5.34037558685446,
+      "compute_iterations": 2339536,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 16,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "decision": "retained in consolidated bundle"
+    },
+    {
+      "name": "flow-epoch",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "899f738abcc43940f27d619fd37565afb570c783c69271329a3184e3dca8e858",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 35291,
+        "mean_extra_us": 36.817347199002576,
+        "max_extra_us": 287,
+        "sum_extra_us": 1299321,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1745,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000058,
+        "max_at_us_mod32": 34435562,
+        "max_at_from_start_us": 25448978
+      },
+      "over_100us_percent": 4.944603439970531,
+      "compute_iterations": 2448810,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 24,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "5ccddf23bc7934bf93557ee1a1cbb4c24dac32e4b6a7a4c7e8693a3c8f4d4901",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "ce34f47acb88a01f6269a08c051299c05b90e5904294bef19ec821e841ad04eb",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "decision": "lighter control retained"
+    },
+    {
+      "name": "index-psram",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "1c2a48b34f85ebaf35c93cb7e8402f106baf1bd7443de39b5e446a84931e1e3c",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 34534,
+        "mean_extra_us": 47.26678056408178,
+        "max_extra_us": 303,
+        "sum_extra_us": 1632311,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 3064,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000837,
+        "max_at_us_mod32": 65101711,
+        "max_at_from_start_us": 55620752
+      },
+      "over_100us_percent": 8.872415590432617,
+      "compute_iterations": 2415437,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 24,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "4f57872a82707612659a77111fb672169e1541a07ac60a4c406d213a530d958c",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1"
+      ],
+      "index_memory": {
+        "completed": true,
+        "buscold_before_bytes": 18176,
+        "buscold_after_bytes": 19200,
+        "requested_psram_delta_bytes": 1024,
+        "new_allocation_count": 0,
+        "internal_static_delta_vs_original_bytes": 24,
+        "index_in_psram": true
+      },
+      "decision": "rejected"
+    },
+    {
+      "name": "index-dram",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "3cbffc55649ea825c5dbf7ba7a86eb95583391245741adcca81e84eb441042cd",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 33998,
+        "mean_extra_us": 43.23836696276251,
+        "max_extra_us": 285,
+        "sum_extra_us": 1470018,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 2823,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001906,
+        "max_at_us_mod32": 32793839,
+        "max_at_from_start_us": 23742629
+      },
+      "over_100us_percent": 8.303429613506676,
+      "compute_iterations": 2368007,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 1048,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1"
+      ],
+      "index_memory": {
+        "completed": true,
+        "buscold_bytes": 18176,
+        "requested_psram_delta_bytes": 0,
+        "internal_index_bytes": 1024,
+        "internal_static_delta_vs_original_bytes": 1048
+      },
+      "decision": "rejected"
+    },
+    {
+      "name": "publish-iram-overbudget",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "d9168bd6189b4246123b0962f2e094d2b032ad00fc32205a0c2c329f759a8505",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 36003,
+        "mean_extra_us": 41.03191400716607,
+        "max_extra_us": 174,
+        "sum_extra_us": 1477272,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1473,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000927,
+        "max_at_us_mod32": 19688368,
+        "max_at_from_start_us": 10705132
+      },
+      "over_100us_percent": 4.091325722856428,
+      "compute_iterations": 2569242,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 24,
+      "iram_delta_bytes": 2560,
+      "eligible_for_adoption": false,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "83f24b6db3ce69b8da86e5fd71ec472367c87dc64001b27887a0cd1e9ba435b0",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+        "firmware/CMakePresets.json": "b635f309909b5e6344733eb6ce5ded00f79b26f9c6378f92d3075068c183921d",
+        "firmware/platform/esp32s3/CMakeLists.txt": "52adbcad8a71063c075fbd83dcc12b288c85e0701848330726fbfb2f7acb63d3",
+        "firmware/platform/esp32s3/publish_path_iram.lf": "5fd28eccb347162e69b4d11550b01c263a2b4804395ceb7c220aac095542c257",
+        "firmware/platform/deadline_trace.inc": "4e7c5b6e5e2154f0bc59818e0c9fc868503e3191ca1421c8c8940f42ccb3117b",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "5ebf367df1bf9030f8e00444bc13a34b2cfa0e522f67364597fb45ef8858231d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "decision": "rejected and ineligible"
+    },
+    {
+      "name": "publish-helpers-r2",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "ed8895759f56941a88d4e0153c026e4705f7ee2b944471e89d91d2fac61a8c55",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 36061,
+        "mean_extra_us": 39.42048196112143,
+        "max_extra_us": 281,
+        "sum_extra_us": 1421542,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1403,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000853,
+        "max_at_us_mod32": 31464509,
+        "max_at_from_start_us": 22534221
+      },
+      "over_100us_percent": 3.8906297662294445,
+      "compute_iterations": 2563042,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 24,
+      "iram_delta_bytes": 768,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "ce2f1106b9e4a43e5a0994aeb401ca4026b7c96fff8074aedc01c60a3d1e7a17",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+        "firmware/CMakePresets.json": "b635f309909b5e6344733eb6ce5ded00f79b26f9c6378f92d3075068c183921d",
+        "firmware/platform/esp32s3/CMakeLists.txt": "52adbcad8a71063c075fbd83dcc12b288c85e0701848330726fbfb2f7acb63d3",
+        "firmware/platform/esp32s3/publish_path_iram.lf": "bd67dfb8404cbe8f02aca921c41e4cf9ec816bf156e7d92ce0d820638a8a0b1c",
+        "firmware/platform/deadline_trace.inc": "4e7c5b6e5e2154f0bc59818e0c9fc868503e3191ca1421c8c8940f42ccb3117b",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "5ebf367df1bf9030f8e00444bc13a34b2cfa0e522f67364597fb45ef8858231d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "full_iram_budget": {
+        "completed": true,
+        "code_bytes": 6224,
+        "literal_bytes": 496,
+        "conservative_padding_bytes": 795,
+        "upper_bound_bytes": 7515,
+        "cap_bytes": 8192,
+        "literal_sections": [
+          {
+            "name": "hal_deadline_ack",
+            "bytes": 4
+          },
+          {
+            "name": "hal_deadline_arm",
+            "bytes": 24
+          },
+          {
+            "name": "hal_deadline_pending",
+            "bytes": 0
+          },
+          {
+            "name": "hal_queue_receive",
+            "bytes": 8
+          },
+          {
+            "name": "hal_time_us",
+            "bytes": 0
+          },
+          {
+            "name": "hal_try_lock",
+            "bytes": 4
+          },
+          {
+            "name": "hal_unlock",
+            "bytes": 0
+          },
+          {
+            "name": "firmware_update_active",
+            "bytes": 4
+          },
+          {
+            "name": "health_supervisor_is_stopping",
+            "bytes": 8
+          },
+          {
+            "name": "find_topic",
+            "bytes": 16
+          },
+          {
+            "name": "internal_bus_try_publish",
+            "bytes": 12
+          },
+          {
+            "name": "interpreter_context",
+            "bytes": 12
+          },
+          {
+            "name": "interpreter_count",
+            "bytes": 0
+          },
+          {
+            "name": "interpreter_resume",
+            "bytes": 8
+          },
+          {
+            "name": "interpreter_run_fragment",
+            "bytes": 40
+          },
+          {
+            "name": "run_service",
+            "bytes": 188
+          },
+          {
+            "name": "check_owner",
+            "bytes": 4
+          },
+          {
+            "name": "instance_topic",
+            "bytes": 4
+          },
+          {
+            "name": "svc_publish",
+            "bytes": 4
+          },
+          {
+            "name": "svc_time_now",
+            "bytes": 0
+          },
+          {
+            "name": "may_run",
+            "bytes": 4
+          },
+          {
+            "name": "row_manager_runtime_detach_status",
+            "bytes": 8
+          },
+          {
+            "name": "runtime_services_admission",
+            "bytes": 12
+          },
+          {
+            "name": "deadline_allowed",
+            "bytes": 24
+          },
+          {
+            "name": "drain_commands",
+            "bytes": 28
+          },
+          {
+            "name": "r2_run",
+            "bytes": 8
+          },
+          {
+            "name": "scheduler_deadline_refresh",
+            "bytes": 8
+          },
+          {
+            "name": "scheduler_executor_checkpoint",
+            "bytes": 20
+          },
+          {
+            "name": "wake_waits",
+            "bytes": 44
+          }
+        ]
+      },
+      "decision": "rejected"
+    },
+    {
+      "name": "publish-combined",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "9c843c4798c28832b35384e3bd8a7022f397d493b79c9ae562dd5510e925ecae",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 35809,
+        "mean_extra_us": 40.40791421151107,
+        "max_extra_us": 201,
+        "sum_extra_us": 1446967,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1572,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000033,
+        "max_at_us_mod32": 67534711,
+        "max_at_from_start_us": 58590767
+      },
+      "over_100us_percent": 4.389957831829987,
+      "compute_iterations": 2554739,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 1048,
+      "iram_delta_bytes": 768,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "ce2f1106b9e4a43e5a0994aeb401ca4026b7c96fff8074aedc01c60a3d1e7a17",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+        "firmware/CMakePresets.json": "b635f309909b5e6344733eb6ce5ded00f79b26f9c6378f92d3075068c183921d",
+        "firmware/platform/esp32s3/CMakeLists.txt": "52adbcad8a71063c075fbd83dcc12b288c85e0701848330726fbfb2f7acb63d3",
+        "firmware/platform/esp32s3/publish_path_iram.lf": "bd67dfb8404cbe8f02aca921c41e4cf9ec816bf156e7d92ce0d820638a8a0b1c",
+        "firmware/platform/deadline_trace.inc": "4e7c5b6e5e2154f0bc59818e0c9fc868503e3191ca1421c8c8940f42ccb3117b",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "5ebf367df1bf9030f8e00444bc13a34b2cfa0e522f67364597fb45ef8858231d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=1"
+      ],
+      "full_iram_budget": {
+        "completed": true,
+        "code_bytes": 6224,
+        "literal_bytes": 496,
+        "conservative_padding_bytes": 795,
+        "upper_bound_bytes": 7515,
+        "cap_bytes": 8192,
+        "literal_sections": [
+          {
+            "name": "hal_deadline_ack",
+            "bytes": 4
+          },
+          {
+            "name": "hal_deadline_arm",
+            "bytes": 24
+          },
+          {
+            "name": "hal_deadline_pending",
+            "bytes": 0
+          },
+          {
+            "name": "hal_queue_receive",
+            "bytes": 8
+          },
+          {
+            "name": "hal_time_us",
+            "bytes": 0
+          },
+          {
+            "name": "hal_try_lock",
+            "bytes": 4
+          },
+          {
+            "name": "hal_unlock",
+            "bytes": 0
+          },
+          {
+            "name": "firmware_update_active",
+            "bytes": 4
+          },
+          {
+            "name": "health_supervisor_is_stopping",
+            "bytes": 8
+          },
+          {
+            "name": "find_topic",
+            "bytes": 16
+          },
+          {
+            "name": "internal_bus_try_publish",
+            "bytes": 12
+          },
+          {
+            "name": "interpreter_context",
+            "bytes": 12
+          },
+          {
+            "name": "interpreter_count",
+            "bytes": 0
+          },
+          {
+            "name": "interpreter_resume",
+            "bytes": 8
+          },
+          {
+            "name": "interpreter_run_fragment",
+            "bytes": 40
+          },
+          {
+            "name": "run_service",
+            "bytes": 188
+          },
+          {
+            "name": "check_owner",
+            "bytes": 4
+          },
+          {
+            "name": "instance_topic",
+            "bytes": 4
+          },
+          {
+            "name": "svc_publish",
+            "bytes": 4
+          },
+          {
+            "name": "svc_time_now",
+            "bytes": 0
+          },
+          {
+            "name": "may_run",
+            "bytes": 4
+          },
+          {
+            "name": "row_manager_runtime_detach_status",
+            "bytes": 8
+          },
+          {
+            "name": "runtime_services_admission",
+            "bytes": 12
+          },
+          {
+            "name": "deadline_allowed",
+            "bytes": 24
+          },
+          {
+            "name": "drain_commands",
+            "bytes": 28
+          },
+          {
+            "name": "r2_run",
+            "bytes": 8
+          },
+          {
+            "name": "scheduler_deadline_refresh",
+            "bytes": 8
+          },
+          {
+            "name": "scheduler_executor_checkpoint",
+            "bytes": 20
+          },
+          {
+            "name": "wake_waits",
+            "bytes": 44
+          }
+        ]
+      },
+      "decision": "rejected"
+    },
+    {
+      "name": "consolidated",
+      "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+      "image_sha256": "1bb48e23120b4997ae1c690010c32193dded9381853c33236155f1db71694e81",
+      "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+      "timing": {
+        "samples": 35341,
+        "mean_extra_us": 37.2540109221584,
+        "max_extra_us": 322,
+        "sum_extra_us": 1316594,
+        "early_count": 0,
+        "over_500us": 0,
+        "over_800us": 0,
+        "over_100us": 1863,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000027,
+        "max_at_us_mod32": 24689936,
+        "max_at_from_start_us": 15757913
+      },
+      "over_100us_percent": 5.271497693896607,
+      "compute_iterations": 2450187,
+      "no_early": true,
+      "within_100us_all": false,
+      "within_original_1000us_all": true,
+      "cleanup_completed": true,
+      "boot_unchanged": true,
+      "crash_counter_after": 0,
+      "archive_unchanged": true,
+      "scheduler_log_level": "WARN during window, restored INFO after",
+      "setup": "one board USB, WiFi+BLE READY, fixed math peer, no radio data/ADC in timing window",
+      "static_delta_bytes": 24,
+      "iram_delta_bytes": 0,
+      "eligible_for_adoption": true,
+      "source_files": {
+        "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+        "firmware/CMakeLists.txt": "828235e38a6a549ad9f712fb46f8849f757924ff22091362fed61c83986dd930",
+        "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+        "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+        "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+        "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+        "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+        "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "132ec4498085357853523d812515fb81307f23c0897f90ec5d11f5b1a76bef8d",
+        "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+        "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+        "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+        "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "a3b36bc8dfb18ae14a61b6dbfea1d9fa11b59ca9d23ab57bb15c96844ff71e41",
+        "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+        "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+        "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+        "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+        "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+        "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+        "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+        "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+        "firmware/platform/deadline_trace.inc": "4e7c5b6e5e2154f0bc59818e0c9fc868503e3191ca1421c8c8940f42ccb3117b",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "5ebf367df1bf9030f8e00444bc13a34b2cfa0e522f67364597fb45ef8858231d"
+      },
+      "source_base_commit": "18926ddd4ce720f3d0ad4c604c186246ce8e7d9f",
+      "sdkconfig_delta": {},
+      "macro_delta": [],
+      "decision": "selected and physically checked"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": "Physical known-package partial-transfer cancellation by new Hello, frozen snapshot invalidation, one-second trial trap rollback and stopped-program reconnect without Start; no physical USB power cut, keys or calibration changes",
+  "cleanup_completed": true,
+  "cases": [
+    {
+      "name": "Active program continues while first512bytes enter inactive slot",
+      "passed": true
+    },
+    {
+      "name": "New session cannot finish abandoned partial upload",
+      "passed": true
+    },
+    {
+      "name": "Hello aborts reception without deploying or restarting active program",
+      "passed": true
+    },
+    {
+      "name": "Superseded variable snapshot page refused",
+      "passed": true
+    },
+    {
+      "name": "Previous-session snapshot page refused",
+      "passed": true
+    },
+    {
+      "name": "New session clears debug pause and preserves program progress",
+      "passed": true
+    },
+    {
+      "name": "Runtime trap after1s rolls back to prior confirmed program",
+      "passed": true
+    },
+    {
+      "name": "Reconnect to stopped program does not deploy reset or Start",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "scope": "Consolidated candidate, BOTH radiosREADY, three identical150000sample1MHz captures; negative outcomes preserved, no frequency/capacity changes",
+  "cleanup_completed": true,
+  "functional_pass": true,
+  "cases": [
+    {
+      "name": "capture 1",
+      "passed": true,
+      "samples": 150000,
+      "bytes": 300000,
+      "data_sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+    },
+    {
+      "name": "capture 2",
+      "passed": true,
+      "samples": 150000,
+      "bytes": 300000,
+      "data_sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+    },
+    {
+      "name": "capture 3",
+      "passed": true,
+      "samples": 150000,
+      "bytes": 300000,
+      "data_sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+    }
+  ]
+}

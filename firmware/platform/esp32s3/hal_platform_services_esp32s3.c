@@ -257,7 +257,11 @@ ErrorCode hal_lock(HalLock *lock)
     }
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     HalDeadlineLockSample sample={0};
-    if(xPortGetCoreID()==1)hal_deadline_trace_lock_begin(&sample);
+    if(xPortGetCoreID()==1
+#if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+       && atomic_load_explicit(&runtime_receiver,memory_order_acquire)==(uintptr_t)xTaskGetCurrentTaskHandle()
+#endif
+      )hal_deadline_trace_lock_begin(&sample);
 #endif
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
     hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));

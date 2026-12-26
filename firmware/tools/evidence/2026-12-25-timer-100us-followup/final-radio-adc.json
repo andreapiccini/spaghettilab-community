@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "scope": "Consolidated candidate, WiFi+BLE READY, three15000sample ADC1 captures at10kHz; negative outcomes preserved, no frequency/capacity changes",
+  "cleanup_completed": true,
+  "functional_pass": true,
+  "cases": [
+    {
+      "name": "capture 1",
+      "passed": true,
+      "samples": 15000,
+      "bytes": 30000,
+      "data_sha256": "5336a25e491939ea7c9dbba88540e8db1f787c21ecaf889fc812f52a9ea7536e"
+    },
+    {
+      "name": "capture 2",
+      "passed": true,
+      "samples": 15000,
+      "bytes": 30000,
+      "data_sha256": "bc7a890c3c5269eb84f6c9a1581b1b602dc7c8b4c36a20f8bb6b43ab587ee6c2"
+    },
+    {
+      "name": "capture 3",
+      "passed": true,
+      "samples": 15000,
+      "bytes": 30000,
+      "data_sha256": "72ffb7862d56924e195a5390c711979ed783ff86b2269d50fa0136b6e66a93f7"
+    }
+  ]
+}

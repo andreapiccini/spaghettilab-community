@@ -3,7 +3,7 @@
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
 #include <stdatomic.h>
 #include <limits.h>
-static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase;
+static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase,trace_irq_task;
 #include "critical_window_trace.inc"
 #include "syscall_trace.inc"
 volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
@@ -11,7 +11,7 @@ static uint32_t trace_short_target;
 static uint8_t trace_short;
 volatile HalDeadlineLockTrace sbb_deadline_lock_trace;
 _Static_assert(sizeof(HalDeadlineLockTrace)+sizeof(trace_request)+sizeof(trace_irq)+
-    sizeof(trace_short_target)+sizeof(trace_short)+sizeof(sbb_deadline_resume_trace)+sizeof(trace_phase)+sizeof(trace_irq_phase)<=160,"phase2 total static budget");
+    sizeof(trace_short_target)+sizeof(trace_short)+sizeof(sbb_deadline_resume_trace)+sizeof(trace_phase)+sizeof(trace_irq_phase)+sizeof(trace_irq_task)<=160,"phase2 total static budget");
 void hal_deadline_trace_request(uint8_t on)
 {
     unsigned old=atomic_load_explicit(&trace_request,memory_order_relaxed),next;
@@ -135,8 +135,14 @@ void hal_deadline_trace_resume(void)
 #endif
     uint32_t irq=atomic_load_explicit(&trace_irq,memory_order_acquire);
     uint32_t irq_phase=atomic_load_explicit(&trace_irq_phase,memory_order_acquire);
+    uint32_t irq_task=atomic_load_explicit(&trace_irq_task,memory_order_acquire);
     uint32_t irq_check=atomic_load_explicit(&trace_irq,memory_order_acquire);
     if(irq==irq_check&&irq!=c.irq_entry&&irq-c.entered_us<0x80000000u&&now-irq<0x80000000u)c.flags|=8u;
+#ifdef SBB_DEADLINE_TRACE_TASK
+    if((c.flags&8u)&&irq_task&&irq_task==SBB_DEADLINE_TRACE_TASK())c.flags|=16u;
+#else
+    (void)irq_task;
+#endif
     trace_increment(&sbb_deadline_resume_trace.count);
     if(sbb_deadline_resume_trace.count==1||elapsed>sbb_deadline_resume_trace.worst.resume_us-sbb_deadline_resume_trace.worst.deadline_us){
         sbb_deadline_resume_trace.worst=(HalDeadlineResumeRecord){.deadline_us=c.deadline_us,.entered_us=c.entered_us,.armed_us=c.armed_us,
