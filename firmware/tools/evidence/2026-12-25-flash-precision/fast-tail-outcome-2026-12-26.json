@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "scope": "USB recovered, requested board trial completed, no new variant adopted",
+  "initial_running_image": {
+    "label": "B",
+    "bin_sha256": "1e271fb862a56f931e9ccd85549e0669500869cfe93aa04b545db44fcb0db7cf"
+  },
+  "initial_boot": 648,
+  "initial_crash": 0,
+  "identity_read_only_elf_sha256": "2eda613496ea40feea5e6e1a490a4d46b1190347fad0735eb860263137fdbc6f",
+  "candidate_image_sha256": "364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147",
+  "candidate_sdk_confirmed": true,
+  "program_session_cases": 8,
+  "decision": "Do not adopt fast-tail standalone: flash max1831us/27over1ms versus previous B1496us/13over1ms; one-window comparison is not a universal regression claim",
+  "restored_image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+  "restored_sdk_confirmed": true,
+  "final_guard_seconds": 10,
+  "final_guard_completed": true,
+  "final_boot": 650,
+  "final_crash": 0,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 25.0,
+    "slowest_turn_us": 0
+  },
+  "all16_rows_free": true,
+  "faults": [],
+  "radio_off": true,
+  "program_empty": true,
+  "no_jtag_after_protected_return": true,
+  "owner": "150, idle exclusive connection; commands1-8 completed, no later command queued"
+}

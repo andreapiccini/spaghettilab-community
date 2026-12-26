@@ -31,20 +31,39 @@
   "current_trial": {
     "scope": "Optional bytecode mirror into unassigned existing4096B internal VM fast-buffer tail; full user capacity and fallback retained",
     "image_sha256": "364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147",
-    "status": "READY NOT LOADED, hardware timing unknown",
+    "status": "PHYSICALLY SCREENED, NOT ADOPTED",
     "selected_cluster_bytes": 7787,
     "cap": 8192,
     "static_net_delta_bytes": 8,
     "new_heap_bytes": 0,
     "native_ubsan_suites_passed": 6,
-    "asan": "Host runtime blocked before main, no pass claimed"
+    "asan": "Host runtime blocked before main, no pass claimed",
+    "normal": {
+      "samples": 35439,
+      "mean_extra_us": 7.8241203194,
+      "max_extra_us": 85,
+      "over100": 0
+    },
+    "flash": {
+      "samples": 35231,
+      "mean_extra_us": 9.1809769805,
+      "max_extra_us": 1831,
+      "over100": 49,
+      "over1000": 27
+    },
+    "witness": {
+      "copied_bytes": 266,
+      "offset": 0,
+      "available": 4096
+    },
+    "decision": "No sufficient standalone flash benefit, no early event or crash,8physical program/session cases passed; exact3ca restored"
   },
   "goals": {
     "all_extra_at_most100us": "normal two windows achieved, flash OPEN; no hard guarantee",
     "mean_below10us": "normal achieved, Bflash mean achieved provisionally with ms spikes; no adoption"
   },
   "ownership": "Codex only board flashing; no concurrent USB client; do not modify working sources while a build manifest is being captured",
-  "request_for_review": "Review the measured exclusions and remaining VM Flash C-code/metadata versus external memory access stalls. Next controlled test is internal fast-tail bytecode266B with no new heap; do not claim a definitive cause or alter the8192B cap. Codex hardware tests paused at an actual unresponsive USB; no concurrent firmware upload or frozen source mutation.",
+  "request_for_review": "Review the now measured failure of bytecode-only internal copy(266B verified) versus prior local-handler-only IRAM trial. C-code and operand accesses were moved separately; a combined test is unproven and must remain within8192B. Other small Flash helpers are possible investigation points, not established causes. No new firmware test or source change is currently queued.",
   "previous_trial": {
     "image_sha256": "a627efb651a95c4f9ee8adf70689046719149a96ed44c13ec1f15e17367daebc",
     "change": "Unchanged program_manager_runtime_round into IRAM, original SDK flash suspendOFF",
@@ -147,9 +166,10 @@
     "scope": "Diagnostic with MAPrelease; preemption included in SDK wall. Invalidation not the explanation for the largest timer event in this window; no definitive alternative cause assigned."
   },
   "hardware_state": {
-    "owner148": "Closed after command41 returnOTA transferred but no startup/SDKconfirmation",
-    "owner149": "Fresh read-only Hello also failed, closed",
-    "current_image": "Unverified; last verified6c3e3adf, requested returnB1e271fb8 not attested",
-    "next": "Physical USB reconnect then fresh exclusive read-only preflight, known protected reference restore/SDKconfirmation before candidate; no more uploads until response"
+    "owner150": "Live exclusiveUSB in idle, commands1-8 complete; no later command queued",
+    "verified_before_trial": "B1e271fb8 via ELF hash, boot648/crash0/16FREE",
+    "current_image": "3ca9da3f exact restored with SDK confirmation after witness",
+    "final": "10sPASS,boot650/crash0/16FREE/radioOFF/empty program, no faults, no JTAG after protected return",
+    "next": "Reuse existing owner after state check, or new read-only preflight if closed; no blind upload"
   }
 }

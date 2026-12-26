@@ -1,47 +1,48 @@
 # Ripresa: picchi timer durante scritture flash
 
-Questo file sostituisce le vecchie intestazioni «banco live» della cronologia25dicembre. Non aggiunge obiettivi alla checklist di qualifica: resta aperto soltanto il miglioramento del picco timer richiesto dall’utente in questa campagna.
+## Stato corrente verificato
 
-## Stato fermo e risultato da preservare
+La ripresa dopo il ricollegamentoUSB è completata. Era avviata la varianteB(BIN1e271fb8), identificata tramite hashELF; boot648/crash0/16FREE. La copia interna fast-tail36441611 è stata caricata con confermaSDK e misurata: **non migliora i picchiFlash e non è adottata**.
 
-- Ramo `firmware/cpu-diagnostic-counters`; checkpoint normale pubblicato `4f426c8`.
-- Riferimento fisico3ca: SHA256 `3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0`.72769attese,7,660061µs medi extra,96max,zerooltre100/anticipi, due finestre60s. Non è una garanzia per ogni carico.
-- Nessuna nuova variante flash adottata. V1candidate e timer-precision-candidate non incorporano automaticamente i nuovi tentativi: tutte le nuove flag sonoOFF.
-- Report e numeri: [TIMER_FLASH_FOLLOWUP_2026-12-25.md](TIMER_FLASH_FOLLOWUP_2026-12-25.md); evidenze filtrate in `tools/evidence/2026-12-25-flash-precision`.
+Sulla scheda è stato ripristinato l’esatto riferimento3ca: SHA256 `3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0`. ConfermaSDK e controllo10s passati dopo l’ultimoJTAG. Ultimo stato: **boot650,crash0,Standby,programma vuoto,16righeFREE,radioOFF**, nessunfault. Il risultato normale precedente resta72769attese/7,660061µs medi aggiuntivi/96max/zerooltre100 in due finestre60s. Non è garanzia hard real-time per ogni carico.
 
-## Prima operazione necessaria
+Tutte le nuove flag sperimentali restanoOFF nelle preset. Nessunmain/tag/release o criterio allargato. I precedenti record «fast-tail non caricato» e «USB bloccata» sono storici e non vanno riscritti come nuove qualifiche.
 
-La USB della sola SpaghettiLAB va scollegata e ricollegata fisicamente. L’ultimo ritornoOTA versoB è stato trasferito ma non confermato. **Immagine attualmente avviata non verificata.** Non descrivere il ripristino come riuscito.
+## Ultima prova fisica
 
-Owner148(`work/runtime-usb-preflight-session148-2026-12-25`) è chiuso dopo il comando41; owner149 è chiuso dopo il primo Hello fallito. Non hanno comandi successivi e non devono essere riavviati riutilizzando i vecchi state/commandfile. Nessun clientUSB attivo lasciato dalla sessione.
+| Assetto60s | Campioni | Media extraµs | Maxµs | >100µs | >1ms |
+|---|---:|---:|---:|---:|---:|
+|Normale|35439|7,824120|85|0|0|
+|Con3uploadinattivi|35231|9,180977|1831|49|27|
 
-Creare un nuovo owner150, con file di stato nuovo e nessun comando automatico. Selezionare esclusivamente nativeVID303a/PID1001, serial `1C:29:04:C2:15:24`, UID `30962499065124`. Non toccare l’adattatore/camera su cui lavoraClaude. Un solo proprietario mantiene porta, keepalive e drain fra le prove.
+Zero anticipi/crash/already-due. Gli8casi programma/sessione/rollback passano. Witness dopoStop/Delete/radioOFF: **266B copiati inRAMinterna,offset0,4096B disponibili**, hashELF corretto. Non era un fallback. Il massimo1831µs è aggiuntivo: un’attesa da1ms può quindi durare2,831ms nel campione peggiore di questa prova. Rispetto alla precedente finestraB1496max non c’è un beneficio da promuovere; non è una dimostrazione di regressione universale.
 
-Prima di inviare qualsiasi aggiornamento: Hello, stato,16righe, boot/crash/archivio e livelli originaliINFO. Se non risponde o le condizioni non sono quelle del banco vuoto, fermare le azioni dipendenti. Non ripetere caricamenti alla cieca e non effettuare resetUSBglobali.
+RadioREADY non significa traffico dati simultaneo; nessuna acquisizioneADC concorrente in questa fixture. Sono screening, non qualifiche di un’ora o di tutte le funzioni. Non riaprire altre righe della checklist definitiva: il criterio timerFlash resta aperto.
 
-Con risposte stabili e righeFREE, ripristinare prima l’esatto3ca protetto conOTAappordinaria e confermaSDK: il normale SDK deve essere nuovamente attestato dopo l’ultimo usoJTAG/ritornoincompleto. SeSafe o un’altra condizione impedisce l’operazione, seguire il percorso documentato della causa; non saltare controlli o azzerare archivi. Non Start automatico del programma alla riconnessione.
+## Connessione di banco
 
-## Prova pronta dopo il recupero
+Owner150 mantiene la sola connessioneUSB esclusiva in attesa, senza comandi successivi accodati. Sessione locale91175, PID55919; cartella `work/runtime-usb-preflight-session150-2026-12-26`. Comandi1–8 completati: identità,OTA candidata,8casi programma,minuto normale,minutoFlash,witness,ritorno3ca,guardia10s. Non aprire un secondo client e non rieseguire file con output già esistente.
 
-Candidato fast-tail: `364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147`,1442128B, build/audit completati, **non caricato e non qualificato**. Rivedere [piano](../docs/architecture/PROPOSED_PRECISION_VM_CODE_FAST_TAIL_2026-12-25.md). L’utente ha delegato le modifiche necessarie sul timing; il piano resta limitato a preservare funzioni/capacità/soglie/protezioni e a una variante per volta.
+Se l’owner è ancora vivo, riusare i successivi `command-N.json` solo dopo aver controllato lo stato corrente; nessun replay automatico. Se è chiuso o la scheda è stata spostata, nuova preflight read-only prima di ogni aggiornamento: nativeVID303a/PID1001, serial `1C:29:04:C2:15:24`, UID `30962499065124`, stato/righe/boot/crash/archivio. Non toccare il dispositivo camera estraneo. Su un altroPC creare un owner nuovo: PID/sessioni del Mac non sono trasferibili.
 
-Percorsi locali sul Mac, relativi alla radice del progettoChatGPT:
+## Evidenze e ricostruzione
 
-- pronto: `work/timer-precision-flash-vm-code-fast-tail-ready-2026-12-25`;
-- riferimento e ripristino3ca: `work/timer-deadline-lead64-2026-12-25` e `work/timer-precision-flash-rollback-2026-12-25/install/screen_persistent.py`;
-- UBSan6suite: `work/timer-precision-fast-tail-ubsan-2026-12-25`;
-- ritornoB obbligatorio dopo il futuro witnessJTAG: `work/timer-precision-flash-vm-code-fast-tail-return-2026-12-25/install/screen_persistent.py`.
+Report: [TIMER_FLASH_FOLLOWUP_2026-12-25.md](TIMER_FLASH_FOLLOWUP_2026-12-25.md). JSON in `tools/evidence/2026-12-25-flash-precision/fast-tail-*-physical.json`, `fast-tail-physical-witness.json`, `fast-tail-outcome-2026-12-26.json`. Il file `fast-tail-ready.json` è il manifest pre-prova congelato, non lo stato corrente.
 
-I comandi devono essere nuovi `command-N.json` dell’owner nuovo, dopo verifica positiva; i vecchi file non sono una coda da riprodurre. Sequenza: installazione candidata conconfermaSDK, `program-session/screen_persistent.py`(8casi), `screen/screen_persistent.py`(60s normale), `flash-stress/screen_persistent.py`(60s/3upload), `witness/screen_persistent.py` dopoStop/Delete/radioOFF. Il witness deve attestare266B eoffset+bytes≤4096. Accodare il ritorno normale protetto PRIMA di eseguire il witness; JTAG disabilitaWDTSDK e richiedeOTA+conferma prima di altre misure o fine. Il ritornoB ripristina le protezioni, non lo promuove a riferimento; alla fine mantenere3ca se non vi è un beneficio qualificato.
+Percorsi locali relativi alla radice del progettoChatGPT:
 
-## Ricostruzione su un altro PC
+- candidato/prove: `work/timer-precision-flash-vm-code-fast-tail-ready-2026-12-25`;
+- identità iniziale e decisione di ripresa: `work/timer-fast-tail-resume-2026-12-26`;
+- ritorno3ca e guardia finale: `work/timer-fast-tail-final-reference-2026-12-26`;
+- riferimento congelato: `work/timer-deadline-lead64-2026-12-25`;
+- UBSan6suite: `work/timer-precision-fast-tail-ubsan-2026-12-25`.
 
-Usare SDKESP-IDFv5.5.4 e gli strumenti fissati dal repository; cache nuova. La preset `timer-precision-candidate` riproduce il profilo normale3ca, non le nuove prove flash. Per il confronto flashB applicare soltanto le opzioni sperimentali descritte in `tools/evidence/2026-12-25-flash-precision/sdk-flash-options.json`: AUTO_SUSPEND eAUTO_CHECK_SUSPEND_STATUS, preservando il selettoreIRAM del progetto e tutte le protezioni originali. Non forzare supporto chip o diminuire tSUS50µs.
+SDKv5.5.4. Preset `timer-precision-candidate` riproduce il riferimento normale, non adotta gli esperimenti flash. Per ricostruire il solo confrontoB usare le opzioni in `sdk-flash-options.json`, preservando tSUS50µs, RMTIRAM e protezioni originali, senza forzare supporto chip. Per riprodurre fast-tail aggiungere soltanto `SBB_EXPERIMENT_VM_CODE_FAST_TAIL=ON`, le altre nuove flagOFF. `SBB_TEST_VM_CODE_FAST_TAIL` è soloSIM:6suiteUBSan passate,ASan bloccato nel runtimehost prima di main(nonPASS). Verificare su ogni nuovoBIN SDK/macros/sourcehash/sezioni/audit; non attribuirgli automaticamente la prova del vecchioBIN.
 
-Per fast-tail aggiungere soltanto `SBB_EXPERIMENT_VM_CODE_FAST_TAIL=ON`. Tutti gli altri tentativi nuovi, le sonde e `SBB_TEST_VM_CODE_FAST_TAIL` restanoOFF sulla scheda. Quest’ultima opzione è soltanto per regressioninativeSIM; abilita il ramo e i due nuovi casi di capacità, non misura tempi hardware. Manifest pubblico `fast-tail-ready.json`: verificare SDKdelta/macros/sezioni/sourcehash e rifare audit su ogni ricompilazione, senza attribuire la qualifica del vecchioBIN a uno nuovo.
+Asset invariato:390Bpackage/266Bbytecode, SHA256 `d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0`. I primi5s includono il trial e le sue scrittureNVS ordinarie; non filtrarli né rimuovere anticipi/already-due. «Normale» significa senza i3upload concorrenti aggiuntivi.
 
-Asset invariato:390Bpackage,266Bbytecode, SHA256 `d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0`. Non togliere i primi5s, gli anticipi o i casi already-due dai conteggi. RadioREADY non significa traffico dati simultaneo. Prima minuto fisico; solo se il beneficio è reale consolidare memoria/debug/ADC/digital pertinenti. Nessuna nuova campagna di un’ora o ampliamento di obiettivi in questa fase.
+## Punto aperto e possibile indagine successiva
 
-## Decisione da prendere dai dati
+Spostare il solo bytecode inRAM interna non basta. Spostare separatamente i soli handler brevi inIRAM lasciava invece gli operandiFlash: restano due percorsi distinti. Un’eventuale prova combinata va pianificata e misurata, senza presumere che i benefici si sommino e senza superare8192B di codice/letterali/padding. Altre piccole funzioni richiamate nel percorso di ripresa sono ancoraFlash: non è una prova della loro colpa. Prima localizzare/misurare; nessuna nuova soglia o riduzione di servizi.
 
-Obiettivo: ridurre gli extra oltre100µs, idealmente avvicinare i picchi a10µs e abbassare la media senza peggiorare le funzioni. La media normale sotto10µs è già conservata nel riferimento. I picchi flash sono aperti. Se fast-tail non migliora, conservare dati e ripristinare; non adottare perché «sembra più veloce». Eventuali combinazioni di collocazioni devono avere un nuovo piano e rispettare8192B di codice/letterali/padding: non alzare il tetto.
+Dopo qualsiasiJTAG: normaleOTA con confermaSDK prima di misure o fine. La delega timing consente piani ragionati e una variante alla volta; non nuove release, interventi elettrici, eFuse/chiavi/erase o nuovi obiettivi di qualifica.

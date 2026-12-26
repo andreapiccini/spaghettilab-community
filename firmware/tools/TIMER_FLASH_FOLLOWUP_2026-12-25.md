@@ -1,3 +1,5 @@
+> **Ripresa26dicembre completata:** USB recuperata, avvioB verificato dall’hashELF. Fast-tail realmente provato: normale7,824µs medi/85max, flash9,181µs medi/1831max. Copiati266B nellaRAMinterna, confermati dopo la misura. Nessun anticipo o crash,8casi programmaPASS. Variante nonadottata. Riferimento3ca ripristinato con confermaSDK e guardia10s, boot650/crash0/16FREE/radioOFF/programma vuoto. Le precedenti sezioni «non caricato» e «USB bloccata» sotto descrivono lo stato storico prima della ripresa.
+
 # Timer durante le scritture flash: esiti del secondo confronto
 
 Aggiornato il26 dicembre2026. Il checkpoint normale `4f426c8` è già pubblicato sul ramo `firmware/cpu-diagnostic-counters`. Il riferimento misurato `3ca9da3f…` resta congelato: **72.769 attese, media aggiuntiva7,660µs, massimo96µs, zero oltre100µs**, su due finestre normali da60s. La media sotto10µs è stata raggiunta in questo assetto; non è una garanzia per ogni carico.
@@ -69,3 +71,18 @@ Owner148 ha completato i comandi1–40. Il ritornoB al41 ha terminato il trasfer
 Ultima immagine verificata: copiaPSRAM `6c3e3adf…`; B `1e271fb8…` è soltanto il ritorno richiesto, **non attestato in esecuzione**. Ultimo stato letto prima di quel ritorno: Standby, programma vuoto,16righeFREE, radioOFF. Non attribuirlo allo stato successivo al reset.
 
 Dopo il ricollegamento fisicoUSB: nuova identificazione/read-only di UID/stato/righe/boot; solo con risposta e condizioni stabili ripristinare il riferimento protetto3ca tramiteOTA ordinaria e ottenere confermaSDK. Poi provare il candidato fast-tail60s normale/flash. Nessun caricamento su Hello senza risposta, nessun resetUSBglobale o intervento sul dispositivo camera estraneo. Dettagli operativi in [RESUME_FLASH_TIMING_2026-12-26.md](RESUME_FLASH_TIMING_2026-12-26.md).
+
+## Esito della copia interna — ripresa26dicembre
+
+Identità iniziale B: BIN1e271fb8, boot648/crash0/Standby/16FREE/radioOFF; hashELF corrispondente letto senza modifiche alla flash. Il candidato normale protetto è stato caricato e confermato dall’SDK prima di qualsiasi misura: nessuna prova con watchdogSDK lasciati disabilitati dal debugger.
+
+| Assetto60s | Campioni | Extra medioµs | Maxµs | Oltre100µs | Oltre1ms |
+|---|---:|---:|---:|---:|---:|
+|Normale|35439|7,824120|85|0|0|
+|Tre upload parziali inattivi|35231|9,180977|1831|49|27|
+
+Nessun anticipo, crash o caso already-due. Calcolo concorrente:2407697/2397057 iterazioni osservate rispettivamente; non sono percentuali di CPU libera. Entrambe le radioREADY, non traffico dati/ADC simultaneo. Gli8casi programma/sessione/rollback passano. Rispetto alla precedente finestraB(8,726µs/1496max/13oltre1ms) non si osserva il beneficio richiesto nello stressFlash: non adottare. Non attribuire una regressione universale a due finestre con stato fisicoFlash non congelato.
+
+Il witness dopoStop/Delete/radioOFF attesta266B effettivi,offset0,4096B disponibili e hashELF del candidato; lettura17,38ms, core ripresi. La copia è quindi realmente avvenuta inRAMinterna, non un fallback. Questo esclude che spostare il solo flusso di bytecode sia sufficiente; non identifica ancora la singola funzione o contesa responsabile. Le funzioniC dell’esecutore e altri metadati restanoFlash. La precedente variante di soli handler breviIRAM lasciava invece il bytecodeFlash: eventuale prova combinata richiede piano e misura propri, nessuna somma di benefici teorici.
+
+Subito dopo il witness: OTA ordinaria dell’esatto3ca, confermaSDK, nessun altroJTAG, guardia10sPASS. Stato finale letto: boot650/crash0,nessunfault,Standby/16FREE/radioOFF/programma vuoto. Soglie,frequenze,capacità eprotezioni invariate. Flagfast-tail restaOFF nella preset. Prova fisica completata, criterio picchiFlash ancoraAPERTO; nessunmain/tag/release.

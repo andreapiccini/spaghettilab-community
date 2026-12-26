@@ -103,3 +103,8 @@ Nuova istruzione dell’utente dopo il candidato: pubblicare codice/evidenze/rip
 Il checkpoint normale4f426c8 conserva72769attese/7,660061µs medi/96max/zerooltre100. Nei tre uploadinattivi/minuto il migliore massimo osservato è1496µs extra(B), non adottato; i tentativi locali/map/tabelle/PSRAM non chiudono il criterio. SondaSDK: zero invalidazioni su123chiamate e picco timer1968µs inaltroistante; non attribuire più il picco maggiore a un’invalidazione senza una nuova prova. IRQin tempo, ritardo residuo principalmente prima della ripresa nel campione osservato.
 
 Prossimo fast-tail: usa solo coda nonassegnata degli esistenti4KiBVM, preserva capacità e fallback; compilato/audit7787/8192B,6suiteUBSanPASS,**NONcaricato**. USB bloccata dopo ritornoOTA; richiede ricollegamento e preflight positivo, nessuna prova fisica inventata. Seguire tools/RESUME_FLASH_TIMING_2026-12-26.md e tools/TIMER_FLASH_FOLLOWUP_2026-12-25.md. CriterioflashrestaAPERTO; nessunmain/tag/release o sogliaallargata.
+
+
+### Ripresa dopoUSB — copia interna realmente provata
+
+Bidentificataall’avvio;fast-tail36441611 caricatoSDKconfermato.60snormale35439attese/7,824120µs medi/85max/0oltre100;60sflash35231/9,180977µs/1831max/49oltre100/27oltre1ms. Nessunanticipo/crash,8casi programmaPASS. Witness266B reali inRAMinterna,offset0/4096disponibili. Nonèfallback e nonmigliora ilcriterioFlash:nonadottare. Ritornoesatto3ca conconfermaSDK,10sguardiaPASS,boot650/crash0/16FREE/radioOFF/programmavuoto. CriterioFlash ancoraAPERTO; nessunnuovoobiettivo. Evidenze fast-tail-*-physical e outcome26dicembre;Resume aggiornato.

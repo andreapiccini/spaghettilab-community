@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35231,
+    "mean_extra_us": 9.180976980500128,
+    "max_extra_us": 1831,
+    "sum_extra_us": 323455,
+    "early_count": 0,
+    "over_500us": 35,
+    "over_800us": 30,
+    "over_100us": 49,
+    "over_1000us": 27,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000055,
+    "max_at_us_mod32": 148228046,
+    "max_at_from_start_us": 20136972
+  },
+  "criterion_passed": false,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "crash_counter_after": 0,
+  "scope": "Physical60s, original histogram and first5s retained, two radiosREADY; not simultaneous data/ADC, not a long qualification",
+  "image_sha256": "364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147",
+  "compute_iterations": 2397057
+}
