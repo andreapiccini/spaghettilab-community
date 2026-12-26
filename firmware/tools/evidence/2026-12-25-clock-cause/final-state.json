@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "scope": "10second final guard after ordinary post-capture clock candidate OTA/SDK confirmation; no JTAG, no Start, all16rowsFREE/isolated and radioOFF",
+  "boot_before": 577,
+  "boot_after": 577,
+  "crash_before": 0,
+  "crash_after": 0,
+  "slot": "ff",
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 28.0,
+    "slowest_turn_us": 0
+  },
+  "archive_unchanged": true,
+  "session_completed": true,
+  "port_closed": true,
+  "no_jtag_after_normal_boot": true
+}

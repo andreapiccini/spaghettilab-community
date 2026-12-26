@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "scope": "Consolidated candidate, WiFi+BLE READY, three15000sample ADC1 captures at10kHz; negative outcomes preserved, no frequency/capacity changes",
+  "image_sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322",
+  "cases": [
+    {
+      "index": 1,
+      "completed": true,
+      "capture": {
+        "capture_id": 2,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "52615d06b1c8f1ef529cdffca20d53b94cdd6fa68ebc5354444319a16a3f20a8"
+      },
+      "seconds": 2.1907803749199957
+    },
+    {
+      "index": 2,
+      "completed": true,
+      "capture": {
+        "capture_id": 3,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "3cea4d03e1ab54696e6c73d591e91db0b29aa70de024eae3cafef3a099f87df7"
+      },
+      "seconds": 2.214027374982834
+    },
+    {
+      "index": 3,
+      "completed": true,
+      "capture": {
+        "capture_id": 4,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "7511d7b48f152b98257eccf018996b084595a2b133f128d98daaa52519ce4b9a"
+      },
+      "seconds": 2.2183341659838334
+    }
+  ],
+  "faults": [],
+  "functional_pass": true,
+  "cleanup_completed": true,
+  "boot_unchanged": true,
+  "crash_unchanged": true,
+  "archive_unchanged": true
+}

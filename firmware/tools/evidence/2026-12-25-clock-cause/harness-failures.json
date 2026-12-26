@@ -1,0 +1,13 @@
+{
+  "scope": "Preserved bench preparation failures, not silently counted as MCU PASS",
+  "ota_command18": {
+    "firmware_written": false,
+    "failure": "Missing local cache-audit JSON because copied audit script still named prior experiment root; corrected to script-relative root and re-run on exact final ELF",
+    "readonly_recovery": true
+  },
+  "native_initial": {
+    "failure": "test_runtime_services_threads cannot find device_registry.h in existing target include path",
+    "source_modified_to_hide_failure": false,
+    "followup": "Runtime telemetry experiment was rejected; unchanged original3 concurrent groups tested instead and passed"
+  }
+}

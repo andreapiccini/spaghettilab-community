@@ -25,6 +25,17 @@ o periferiche non provate deriva automaticamente da questo contratto.
   La delega timing registrata consente gli interventi nel suo perimetro, non
   una modifica silenziosa della semantica dei servizi o delle protezioni.
 
+## Diagnosi e correzione orologi —25dicembre2026
+
+[Rapporto](../../tools/TIMER_CLOCK_CAUSE_2026-12-25.md): notificaISR~2µs,
+READY→resume~6µs, prima lettura~2µs; attesa maggiore prima diREADY.
+Abbinamento contatore/timestamp corretto senza nuova RAM/IRAM, lead32 invariata.
+Due finestre normali70276attese:media27,526µs,max283µs,1571oltre100µs(2,235%),
+nessun anticipo o caso oltre500µs. **Il criterio stretto resta aperto.**
+Checkpoint/registro/prefisso telemetria non adottati: vantaggio complessivo non
+confermato. Non riaprire altre qualifiche; non promettere hard-real-time o CPU
+invariata dal solo numero di attese. Consolidamento fisico mirato PASS: immagine28669d0e,35107attese,media27,565µs,max299µs,753oltre100µs. VM/debug/sessioni e3ADC+3digitali con due radioREADY passati. Nessun criterio100µs chiuso.
+
 ## Cinque confronti successivi su publish — nessuna adozione
 
 [Risultati e patch](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md):

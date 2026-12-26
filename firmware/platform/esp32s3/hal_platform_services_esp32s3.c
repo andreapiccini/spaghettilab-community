@@ -255,7 +255,7 @@ ErrorCode hal_lock(HalLock *lock)
     if (lock == NULL) {
         return HAL_INVALID_PARAM;
     }
-#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE && (!defined(SBB_DIAG_R2_LATENCY_LIGHT) || !SBB_DIAG_R2_LATENCY_LIGHT)
     HalDeadlineLockSample sample={0};
     if(xPortGetCoreID()==1
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
@@ -270,7 +270,7 @@ ErrorCode hal_lock(HalLock *lock)
 #else
     xSemaphoreTake((SemaphoreHandle_t)lock, portMAX_DELAY);
 #endif
-#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+#if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE && (!defined(SBB_DIAG_R2_LATENCY_LIGHT) || !SBB_DIAG_R2_LATENCY_LIGHT)
     if(sample.active)hal_deadline_trace_lock_end(&sample,(uint32_t)(uintptr_t)lock,
         (uint32_t)(uintptr_t)__builtin_return_address(0));
 #endif

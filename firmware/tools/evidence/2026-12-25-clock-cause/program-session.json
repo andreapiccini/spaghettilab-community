@@ -1,0 +1,86 @@
+{
+  "completed": true,
+  "scope": "Physical known-package partial-transfer cancellation by new Hello, frozen snapshot invalidation, one-second trial trap rollback and stopped-program reconnect without Start; no physical USB power cut, keys or calibration changes",
+  "cases": [
+    {
+      "name": "Active program continues while first512bytes enter inactive slot",
+      "passed": true,
+      "status": {
+        "program_state": 1,
+        "board_mode": 2,
+        "running": [
+          0,
+          1
+        ],
+        "cpu_load": 73.0,
+        "slowest_turn_us": 4039
+      }
+    },
+    {
+      "name": "New session cannot finish abandoned partial upload",
+      "passed": true,
+      "error": "load_end: error 0x0906 at 0: "
+    },
+    {
+      "name": "Hello aborts reception without deploying or restarting active program",
+      "passed": true,
+      "counter_before": 51,
+      "counter_after": 55
+    },
+    {
+      "name": "Superseded variable snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "Previous-session snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "New session clears debug pause and preserves program progress",
+      "passed": true
+    },
+    {
+      "name": "Runtime trap after1s rolls back to prior confirmed program",
+      "passed": true,
+      "trial_result": {
+        "ok": false,
+        "error": 2309
+      },
+      "during_trial": {
+        "program_state": 3,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 80.0,
+        "slowest_turn_us": 67
+      }
+    },
+    {
+      "name": "Reconnect to stopped program does not deploy reset or Start",
+      "passed": true,
+      "status_before": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 40.0,
+        "slowest_turn_us": 2179
+      },
+      "status_after": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 2179
+      }
+    }
+  ],
+  "cleanup_completed": true,
+  "boot_unchanged": true,
+  "crash_unchanged": true,
+  "archive_unchanged": true,
+  "faults": [],
+  "image_sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322"
+}

@@ -1,0 +1,74 @@
+{
+  "completed": true,
+  "scope": "Physical conditional/count/step/log-only breakpoints, independent peer progress, invalid condition refusal and VM-generated float watchpoint-triggered digital capture; no external signal accuracy claim",
+  "cases": [
+    {
+      "name": "Breakpoint stops on third true visit, after eleven false visits",
+      "passed": true,
+      "stop": {
+        "protothread": 0,
+        "position": 8,
+        "reason": 0,
+        "sequence": 3
+      },
+      "local0": 13
+    },
+    {
+      "name": "Paused snapshots do not change VM data",
+      "passed": true
+    },
+    {
+      "name": "Independent peer advances while the first PT is paused",
+      "passed": true,
+      "before": 1028,
+      "after": 1046
+    },
+    {
+      "name": "Single step executes only LOAD_L and stops at next instruction",
+      "passed": true,
+      "stop": {
+        "protothread": 0,
+        "position": 10,
+        "reason": 1,
+        "sequence": 6
+      },
+      "stack": [
+        13
+      ]
+    },
+    {
+      "name": "Log-only breakpoint permits program progress",
+      "passed": true,
+      "local0": 29
+    },
+    {
+      "name": "Condition with side effect refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a03 at 0: "
+    },
+    {
+      "name": "Hit count above65535 refused",
+      "passed": true,
+      "error": "breakpoint: error 0x0a03 at 0: "
+    },
+    {
+      "name": "Float threshold29to31 starts correlated10000sample1MHz capture",
+      "passed": true,
+      "handle": {
+        "watchpoint": 16,
+        "generation": 1
+      },
+      "capture_id": 1,
+      "blocks": 40,
+      "bytes": 20000,
+      "sha256": "28b4f41a7f3ee6d8cc87272db6e09c6d3566551fd4d18702b041a21658272a85",
+      "signal_source": "VM-generated float, static row2 input"
+    }
+  ],
+  "cleanup_completed": true,
+  "boot_unchanged": true,
+  "crash_unchanged": true,
+  "archive_unchanged": true,
+  "faults": [],
+  "image_sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322"
+}

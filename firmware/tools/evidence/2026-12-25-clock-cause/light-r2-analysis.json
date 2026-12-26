@@ -1,0 +1,130 @@
+{
+  "completed": true,
+  "scope": "Light probe records the original clock value after it is captured; counts exactly match fixture; still diagnostic, not normal qualification",
+  "header": {
+    "version": 2,
+    "seen": 32754,
+    "late": 1891,
+    "unmatched": 0,
+    "canceled": 0,
+    "early": 0,
+    "saturated": 0,
+    "reserved": 0
+  },
+  "timing": {
+    "samples": 32754,
+    "mean_extra_us": 44.457928802588995,
+    "max_extra_us": 313,
+    "sum_extra_us": 1456175,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 1891,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001170,
+    "max_at_us_mod32": 62975660,
+    "max_at_from_start_us": 53339452
+  },
+  "groups": [
+    {
+      "phase": 10,
+      "irq_in_runtime": true,
+      "count": 706,
+      "mean_extra_us": 122.4900849858357,
+      "max_extra_us": 201,
+      "mean_irq_to_ready_us": 128.40651558073654,
+      "mean_ready_to_resume_us": 5.572237960339943,
+      "mean_resume_to_clock_value_us": 2.1161473087818696,
+      "mean_irq_lag_us": -13.604815864022664
+    },
+    {
+      "phase": 7,
+      "irq_in_runtime": true,
+      "count": 530,
+      "mean_extra_us": 105.77547169811321,
+      "max_extra_us": 136,
+      "mean_irq_to_ready_us": 106.48679245283019,
+      "mean_ready_to_resume_us": 5.664150943396226,
+      "mean_resume_to_clock_value_us": 2.169811320754717,
+      "mean_irq_lag_us": -8.545283018867925
+    },
+    {
+      "phase": 13,
+      "irq_in_runtime": true,
+      "count": 178,
+      "mean_extra_us": 110.43820224719101,
+      "max_extra_us": 163,
+      "mean_irq_to_ready_us": 112.34269662921348,
+      "mean_ready_to_resume_us": 5.657303370786517,
+      "mean_resume_to_clock_value_us": 2.0842696629213484,
+      "mean_irq_lag_us": -9.646067415730338
+    },
+    {
+      "phase": 3,
+      "irq_in_runtime": true,
+      "count": 134,
+      "mean_extra_us": 127.09701492537313,
+      "max_extra_us": 181,
+      "mean_irq_to_ready_us": 122.64179104477611,
+      "mean_ready_to_resume_us": 11.567164179104477,
+      "mean_resume_to_clock_value_us": 2.08955223880597,
+      "mean_irq_lag_us": -9.201492537313433
+    },
+    {
+      "phase": 4,
+      "irq_in_runtime": true,
+      "count": 132,
+      "mean_extra_us": 136.21212121212122,
+      "max_extra_us": 313,
+      "mean_irq_to_ready_us": 137.58333333333334,
+      "mean_ready_to_resume_us": 5.613636363636363,
+      "mean_resume_to_clock_value_us": 2.0681818181818183,
+      "mean_irq_lag_us": -9.053030303030303
+    },
+    {
+      "phase": 9,
+      "irq_in_runtime": true,
+      "count": 111,
+      "mean_extra_us": 107.96396396396396,
+      "max_extra_us": 132,
+      "mean_irq_to_ready_us": 111.62162162162163,
+      "mean_ready_to_resume_us": 5.594594594594595,
+      "mean_resume_to_clock_value_us": 2.099099099099099,
+      "mean_irq_lag_us": -11.35135135135135
+    },
+    {
+      "phase": 2,
+      "irq_in_runtime": true,
+      "count": 65,
+      "mean_extra_us": 148.6153846153846,
+      "max_extra_us": 225,
+      "mean_irq_to_ready_us": 145.41538461538462,
+      "mean_ready_to_resume_us": 11.553846153846154,
+      "mean_resume_to_clock_value_us": 2.0307692307692307,
+      "mean_irq_lag_us": -10.384615384615385
+    },
+    {
+      "phase": 12,
+      "irq_in_runtime": true,
+      "count": 19,
+      "mean_extra_us": 115.63157894736842,
+      "max_extra_us": 161,
+      "mean_irq_to_ready_us": 117.42105263157895,
+      "mean_ready_to_resume_us": 5.631578947368421,
+      "mean_resume_to_clock_value_us": 2.1052631578947367,
+      "mean_irq_lag_us": -9.526315789473685
+    },
+    {
+      "phase": 11,
+      "irq_in_runtime": true,
+      "count": 16,
+      "mean_extra_us": 128.1875,
+      "max_extra_us": 175,
+      "mean_irq_to_ready_us": 131.5,
+      "mean_ready_to_resume_us": 5.625,
+      "mean_resume_to_clock_value_us": 2.125,
+      "mean_irq_lag_us": -11.0625
+    }
+  ]
+}

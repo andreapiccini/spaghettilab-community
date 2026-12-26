@@ -3,10 +3,15 @@
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
 #include <stdatomic.h>
 #include <limits.h>
+#ifndef SBB_LIGHT_TRACE_ATTR
+#define SBB_LIGHT_TRACE_ATTR
+#endif
 static atomic_uint trace_request,trace_irq,trace_phase,trace_irq_phase,trace_irq_task;
 #include "critical_window_trace.inc"
 #include "syscall_trace.inc"
+#include "latency_census.inc"
 volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
+#include "latency_light.inc"
 static uint32_t trace_short_target;
 static uint8_t trace_short;
 volatile HalDeadlineLockTrace sbb_deadline_lock_trace;
@@ -28,8 +33,14 @@ void hal_deadline_trace_poll(void)
     unsigned request=atomic_load_explicit(&trace_request,memory_order_acquire);
     if(request==sbb_deadline_lock_trace.applied_request)return;
     if(request&1u){
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+        light_reset();
+#endif
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
         syscall_trace_reset();
+#if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+        census_reset();
+#endif
 #if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
         critical_reset();
 #endif
@@ -42,6 +53,12 @@ static void deadline_trace_arm(uint64_t at,uint64_t now)
 {
     int64_t delta=(int64_t)(at-now);
     trace_short=delta>0&&delta<=2000;trace_short_target=(uint32_t)at;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    atomic_store_explicit(&light_alarm_due,(uint32_t)at,memory_order_release);
+#endif
+#if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+    atomic_store_explicit(&census_alarm_deadline,(uint32_t)at,memory_order_release);
+#endif
 }
 void hal_deadline_trace_lock_begin(HalDeadlineLockSample *sample)
 {
@@ -70,7 +87,7 @@ static void trace_increment(volatile uint32_t *value)
 {
     if(*value!=UINT32_MAX)++*value;else sbb_deadline_resume_trace.invalid=UINT32_MAX;
 }
-void hal_deadline_trace_phase(uint32_t phase)
+void SBB_LIGHT_TRACE_ATTR hal_deadline_trace_phase(uint32_t phase)
 {
     if(sbb_deadline_lock_trace.enabled){
 #if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
@@ -81,6 +98,10 @@ void hal_deadline_trace_phase(uint32_t phase)
 }
 void hal_deadline_trace_cancel(void)
 {
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    if(light_pending.valid)light_add(&sbb_light_latency.canceled,1);
+    light_pending.valid=0;
+#endif
     if(sbb_deadline_resume_trace.current.flags&1u)trace_increment(&sbb_deadline_resume_trace.canceled);
     sbb_deadline_resume_trace.current.flags=0;
 #if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
@@ -109,7 +130,7 @@ static void deadline_trace_armed(uint64_t at)
 #endif
     }
 }
-void hal_deadline_trace_ready(void)
+void SBB_LIGHT_TRACE_ATTR hal_deadline_trace_ready(void)
 {
     if(!(sbb_deadline_resume_trace.current.flags&1u))return;
     if(sbb_deadline_resume_trace.current.flags&4u){trace_increment(&sbb_deadline_resume_trace.invalid);return;}
@@ -118,8 +139,11 @@ void hal_deadline_trace_ready(void)
     critical_ready(sbb_deadline_resume_trace.current.ready_us);
 #endif
 }
-void hal_deadline_trace_resume(void)
+void SBB_LIGHT_TRACE_ATTR hal_deadline_trace_resume(void)
 {
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    light_resume();
+#else
     HalDeadlineWaitSample c=sbb_deadline_resume_trace.current;
     if(!(c.flags&1u))return;
     uint32_t now=(uint32_t)hal_time_us(),elapsed=now-c.deadline_us;
@@ -143,6 +167,9 @@ void hal_deadline_trace_resume(void)
 #else
     (void)irq_task;
 #endif
+#if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+    census_record(&c,now,irq,irq_phase);
+#endif
     trace_increment(&sbb_deadline_resume_trace.count);
     if(sbb_deadline_resume_trace.count==1||elapsed>sbb_deadline_resume_trace.worst.resume_us-sbb_deadline_resume_trace.worst.deadline_us){
         sbb_deadline_resume_trace.worst=(HalDeadlineResumeRecord){.deadline_us=c.deadline_us,.entered_us=c.entered_us,.armed_us=c.armed_us,
@@ -151,5 +178,6 @@ void hal_deadline_trace_resume(void)
         syscall_trace_record(irq,c.deadline_us,(c.flags&8u)!=0);
 #endif
     }
+#endif
 }
 #endif

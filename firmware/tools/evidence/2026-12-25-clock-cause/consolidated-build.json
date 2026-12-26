@@ -1,0 +1,159 @@
+{
+  "completed": true,
+  "scope": "Normal protected firmware; Normal post-capture clock pairing, unchanged lead32, all observersOFF",
+  "source_commit": "a5d9f75b5cc2767715134abca6bbb44e48e9e795",
+  "source_files": {
+    "firmware/test/interpreter/test_vm_bus_retry.c": "35c9a7a1ee2266d27f279503632c27889e2fbfc0374662dcd629c9eee4bc13e9",
+    "firmware/CMakeLists.txt": "b1e9438f3b8a383f017334add7d2f21f4e5e1937c257ac7b3c96dbe9e0967d01",
+    "firmware/app/interpreter/debug.c": "f6733113b0e2e569bf2ce5fec6a1f94e2d7a5226339137d08695a14362f46c70",
+    "firmware/app/interpreter/include/interpreter.h": "6e69ee7e68a421c0752251cb46679d56cb186801cbbc1e5b73e1bcb6534aee13",
+    "firmware/app/interpreter/interpreter.c": "f5c303605caf5b162ac0f92bddb815e844e182582d3118a5be563e0151c27943",
+    "firmware/app/interpreter/interpreter_private.h": "d06b90bbaa6d7be9836f1ff1e2ac3c61d26529600f970151b9a88808678adf58",
+    "firmware/app/interpreter/svc_bus.c": "44570187532c5536f4f27f2703dc94585080fdbbcbdc24fcbed6940df4d5381f",
+    "firmware/app/scheduler/scheduler.c": "820df1b41ab47b241216cf136b0fc6e9e8469645b68e2bfd2b60153929b2c768",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "55b77901481f49e1696d56342710f57a010ce192f7321bc2f346d91608f45dfe",
+    "firmware/middleware/device_registry/commands.c": "6b7e51881eb93f8f8db50165c8aae1823164b8d8370b8ccb129f381782bb2d09",
+    "firmware/middleware/internal_bus/include/internal_bus.h": "23601444c876d8439922251f2642614a86d560aebc85e3ea22c16c347463fe6c",
+    "firmware/middleware/internal_bus/internal_bus.c": "dc643db7ff744426ef86072a6d62dc62dc3594c4c643e7d3bb6de88124eaf478",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "98682d43a80142d14f4b05bdc32fd767adc76efdf35bc0ef229883f5610bbf17",
+    "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+    "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+    "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+    "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+    "firmware/app/entry/contexts.c": "87883dc8cd1ca2d76c23dce9bd4ef0aee90586cd92da69281b1064fdaa3dba5c",
+    "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+    "firmware/app/program_manager/reconfigure.c": "7cee9582c26cac643d33ce7cc6d898a09685661cbf02b986a5d7399a5927ae4a",
+    "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+    "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+    "firmware/platform/deadline_trace.inc": "947eb089736512df9763f854b54ed9d6be006c10b70a80b9d578e035a3b783bb",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "833e1d3dac303fc92ecff7bc4b997a5d7879cc692be969e39eaef599970b0e99"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_EXPERIMENT_DEADLINE_POST_CAPTURE_TIME=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f11c",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f18c",
+        "bytes": 139
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385034",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "40380318",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380378",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403804bc",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403804d4",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380528",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c474",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038da10",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038da38",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038da54",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038db3c",
+        "bytes": 1306
+      },
+      {
+        "name": "may_run",
+        "address": "4038e790",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f218",
+        "bytes": 123
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f0d4",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e058",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f0f8",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f294",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f398",
+        "bytes": 680
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e5bc",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f640",
+        "bytes": 568
+      }
+    ],
+    "total_r2_iram_bytes": 5599,
+    "static_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "protected_hmac_linked": true,
+  "image": {
+    "bytes": 1440016,
+    "sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322",
+    "flow_version": "1.0.0"
+  }
+}

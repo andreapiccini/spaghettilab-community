@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "scope": "Consolidated candidate, BOTH radiosREADY, three identical150000sample1MHz captures; negative outcomes preserved, no frequency/capacity changes",
+  "image_sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322",
+  "cases": [
+    {
+      "index": 1,
+      "completed": true,
+      "capture": {
+        "capture_id": 5,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.184844792005606
+    },
+    {
+      "index": 2,
+      "completed": true,
+      "capture": {
+        "capture_id": 6,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.210339000099339
+    },
+    {
+      "index": 3,
+      "completed": true,
+      "capture": {
+        "capture_id": 7,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": false,
+        "rate_hz": 1000000,
+        "samples": 150000,
+        "bytes": 300000,
+        "sha256": "886715e4051e827f4fe215df3053af3f85ad0d352db2c829c7487af6d78efe30"
+      },
+      "seconds": 7.22852654196322
+    }
+  ],
+  "faults": [],
+  "functional_pass": true,
+  "cleanup_completed": true,
+  "boot_unchanged": true,
+  "crash_unchanged": true,
+  "archive_unchanged": true
+}

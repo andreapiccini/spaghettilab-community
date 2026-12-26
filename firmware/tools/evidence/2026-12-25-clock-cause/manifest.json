@@ -1,0 +1,26 @@
+{
+  "scope": "Sanitized physical clock-cause evidence; no keys, credentials, firmware binaries or raw logs",
+  "source_base": "a5d9f75b5cc2767715134abca6bbb44e48e9e795",
+  "image_sha256": "28669d0e01d38b8aeed878eaf897507c0e64e05e30e8d89d5453328061a76322",
+  "target100us_passed": false,
+  "files": {
+    "consolidated-build.json": "0338d0f902a7b2cb6a07d7e36ba1d6bd554a3ca5619c06ce2c46ba8b7b4cc74f",
+    "consolidated-screen.json": "1282f5bc94bc71827350204f5465e405556c0066224abf17cf5c219803e310a3",
+    "debug.json": "cb3eba571e5c49dc20f1418046fe5e1c5ab1286780e9da10ec2a4108b4b2867d",
+    "final-state.json": "56f9488ec2055ecc3c070f8363a37e758e5aaf2b82ec6ebff255583b0d6ab2e2",
+    "full-iram-audit.json": "ca073784c749219cad452e279b3b55bf983a36e62c133d2894444cbd4e77b3a7",
+    "harness-failures.json": "0542db02afc4c73c44cd8565af0dd6c0dbb252bc6313a4d346e2ef4db6990387",
+    "host-checks.json": "545aecffecc42b3d1b8d98479730d074fb041b9feb5ddf79501183afb33e5b3b",
+    "light-r2-analysis.json": "5b4361467b1537f82f77bea5876494652011f1587205c8d7b100a72acd6ca789",
+    "native-checks.json": "b12739fa602c7a2f3d94ca3a6f866d684559237fe8607b75f9437667615b3bcd",
+    "program-session.json": "9f1c546c8138a8db78b9e3803184211727ce81d9dc215cb2fb49caa69047097d",
+    "radio-adc.json": "2aac06f501ab0c5b6549a9a85dc4d3b21082ebed7a38ba4ebc5ed3a40b49917a",
+    "radio-digital.json": "1d97e9838ecb73300591ae22ed9b0114259f69cbb8b56c2311f34bbffeda2c32",
+    "rejected-source.json": "6d0d3589b9599631841d207ca5121e010e270e1ed9cd5f098df1f2a3da15759f",
+    "screen-repeat.json": "6762dde87539201b373b85c7c432bf89e2b5674894e69466eb552cb5aa5a1c9b",
+    "screen.json": "185a8d45b07f3212ea7238e4a508a8df09d6daa425d35203194cb7f89c9ca294",
+    "timer-registry-empty-first.json": "fd50a27259396f051ec746e74cc76c096953d69f953295f68f225b8d09dfb58a",
+    "timer-runtime-service-safepoints.json": "d69e6633adebc428eef3f53db7151d401992ce679ba0493154913b16669f7995",
+    "timer-runtime-status-prefix.json": "940336e40d7db317ed1e196225325ddf52162e2b6bc8108de2043323d21c71c4"
+  }
+}

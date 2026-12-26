@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+  "package_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0",
+  "target100us_passed": false,
+  "host_guard_elapsed_s": 62.010594583000056,
+  "timing": {
+    "samples": 36278,
+    "mean_extra_us": 35.57246816252274,
+    "max_extra_us": 304,
+    "sum_extra_us": 1290498,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 1900,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001018,
+    "max_at_us_mod32": 11355614,
+    "max_at_from_start_us": 1868497
+  },
+  "crash_counter_before": 0,
+  "crash_counter_after": 0,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "boot_unchanged": true,
+  "archive_unchanged": true,
+  "image_sha256": "33dea0fc7edeea5dc7e47f7d6ebff9772707c983478ad5a0d1ef81e9ad941106",
+  "adopted": false
+}

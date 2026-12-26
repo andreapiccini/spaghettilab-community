@@ -1,3 +1,5 @@
+> **Timer1ms: abbinamento dei contatori.** Correzione locale con0B RAM/IRAM aggiunti: due minuti fisici,70276attese,extra27,526µs medio,max283µs,2,235%oltre100µs. Nessuna soglia/frequenza/capacità cambiata; criterio tutte≤100µs ancora aperto. [Diagnosi e confronti](../../tools/TIMER_CLOCK_CAUSE_2026-12-25.md).
+
 > **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).
 
 > **Timer25dicembre — consolidato24B, nuovo obiettivo100µs ancoraaperto:** [prove e ripresa](../../tools/TIMER_100US_FOLLOWUP_2026-12-25.md), [contratti](NONBLOCKING_EPOCHS_AND_MANAGER_QUIET.md). Conferma35341attese,extra medio37,254µs,max322µs,1863oltre100; nessuna soglia allargata. La checklist20/20 storica resta distinta.

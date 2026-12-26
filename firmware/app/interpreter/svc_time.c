@@ -28,6 +28,9 @@ ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
     uint64_t now=hal_time_us();
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    if(pt_of(ctx)==0)hal_latency_light_value((uint32_t)now);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     if(pt_of(ctx)==0)hal_causal_value(now);
 #endif

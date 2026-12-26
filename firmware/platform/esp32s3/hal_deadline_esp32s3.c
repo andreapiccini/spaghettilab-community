@@ -8,6 +8,9 @@
 #define SBB_DEADLINE_TRACE_TASK() ((uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle())
 #endif
 #define SBB_SYSCALL_TRACE_IRAM IRAM_ATTR
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define SBB_LIGHT_TRACE_ATTR IRAM_ATTR
+#endif
 #include "../deadline_trace.inc"
 #define SBB_CAUSAL_IRAM IRAM_ATTR
 #include "../causal_timing_trace.inc"
@@ -38,8 +41,17 @@ volatile int sbb_deadline_irq_core=-1;
 static esp_err_t initialized;
 static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
 {
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    uint32_t light_entry_us=(uint32_t)esp_timer_get_time();
+#endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     atomic_store_explicit(&trace_irq_task,SBB_DEADLINE_TRACE_TASK(),memory_order_release);
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    atomic_store_explicit(&light_irq_due,atomic_load_explicit(&light_alarm_due,memory_order_acquire),memory_order_release);
+#endif
+#if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+    atomic_store_explicit(&census_irq_deadline,atomic_load_explicit(&census_alarm_deadline,memory_order_acquire),memory_order_release);
+#endif
 #endif
     (void)timer;(void)event;(void)arg;
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
@@ -53,13 +65,24 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
     atomic_store_explicit(&trace_irq,when,memory_order_release);
     syscall_trace_irq(when,syscall_before);
 #else
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    atomic_store_explicit(&trace_irq,light_entry_us,memory_order_release);
+#else
     atomic_store_explicit(&trace_irq,(uint32_t)esp_timer_get_time(),memory_order_release);
+#endif
 #endif
 #endif
     atomic_store_explicit(&active,0,memory_order_release);
     atomic_store_explicit(&pending,1,memory_order_release);
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+#if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+    uint32_t notify_begin=(uint32_t)esp_timer_get_time();
+    uint8_t notify_woken=hal_runtime_deadline_signal();
+    atomic_store_explicit(&census_notify_us,(uint32_t)esp_timer_get_time()-notify_begin,memory_order_release);
+    return notify_woken!=0;
+#else
     return hal_runtime_deadline_signal()!=0; /* Driver yields once; pending persists. */
+#endif
 #else
     BaseType_t woken=pdFALSE;
     const HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};
@@ -119,7 +142,13 @@ ErrorCode hal_deadline_arm(uint64_t absolute_us)
     if((int64_t)(wake_at-now)<=0){atomic_store(&pending,1);return ERR_OK;}
     uint64_t count=0;
     if(gptimer_get_raw_count(deadline_timer,&count)!=ESP_OK)return HAL_IO;
-    if((int64_t)(wake_at-hal_time_us())<=0){atomic_store(&pending,1);return ERR_OK;}
+    uint64_t after_count=hal_time_us();
+    if((int64_t)(wake_at-after_count)<=0){atomic_store(&pending,1);return ERR_OK;}
+#if defined(SBB_EXPERIMENT_DEADLINE_POST_CAPTURE_TIME) && SBB_EXPERIMENT_DEADLINE_POST_CAPTURE_TIME
+    /* Pair the count with its following clock bound. User wake is still
+     * guarded against the ORIGINAL absolute deadline, even for an early IRQ. */
+    now=after_count;
+#endif
 #else
     uint64_t count=0;
     if(gptimer_get_raw_count(deadline_timer,&count)!=ESP_OK)return HAL_IO;
