@@ -80,7 +80,7 @@ ErrorCode interpreter_set_big_zone(uint8_t *memory, uint32_t size);
  *  Backlog: VM-01. */
 ErrorCode interpreter_reset_context(uint8_t pt);
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
-/** Runtime Stop boundary: no queued publication exists; retire pending attempts. */
+/** Runtime Stop boundary: retire attempts and, when selected, the worker publication. */
 void interpreter_cancel_bus_retries(void);
 #endif
 
@@ -181,4 +181,15 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
  * Budget/pending preserves logical instr_count; explicit yield/wait/trap closes.
  * No new ISA or callback and no concurrent access to the context. */
 ErrorCode interpreter_run_fragment(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt,uint8_t *continuation);
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+/** Runtime/pre-task only. Invalidation token, never concurrent VM authorization. */
+uint32_t interpreter_status_revision(void);
+void interpreter_status_changed(void);
+#endif
+
+#endif
+
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+/** Runtime only, exact epoch/continuation correlation; never called by worker. */
+ErrorCode interpreter_publication_done(uint8_t pt,uint32_t epoch,uint32_t pc,uint8_t args,ErrorCode result);
 #endif

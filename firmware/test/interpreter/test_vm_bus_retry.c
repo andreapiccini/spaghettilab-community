@@ -11,6 +11,9 @@
 #include "scheduler.h"
 #include "error_codes.h"
 #include "bus_retry_sbp.h"
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#include "runtime_services.h"
+#endif
 #define INTEGER_NET 0x5d00u
 #define BYTES_NET 0x5d01u
 static uint8_t subscriber;static unsigned step_notices;
@@ -95,11 +98,60 @@ static void test_reset_and_reload_clear_pending_attempts(void)
  sim_try_lock_busy(1);run(0,TURN_READY);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);
  TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);empty();
 }
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+static void test_worker_continuation_busy_step_and_stop_are_exactly_once(void)
+{
+    HalQueue *queue;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(32,sizeof(HalCompletion),&queue));
+    TEST_ASSERT_EQUAL(ERR_OK,runtime_services_init(queue));runtime_services_round();
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_start(queue));
+#endif
+    sim_try_lock_busy(1);ProtothreadContext *ctx=run(0,TURN_WAITING);
+    TEST_ASSERT_EQUAL(WAIT_PUBLICATION,ctx->wait_reason);TEST_ASSERT_EQUAL(10,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);empty();
+#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_deadline_refresh());
+    TEST_ASSERT_FALSE(hal_deadline_active()); /* Only an untimed publication waits. */
+#endif
+    runtime_services_round();scheduler_poll_async_services();
+    TEST_ASSERT_EQUAL(PT_READY,ctx->state);TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);empty();
+    runtime_services_publish_round_end();runtime_services_publish_round_end();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_PAUSE));
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_STEP));
+    ctx=run(0,TURN_WAITING);TEST_ASSERT_EQUAL(0,step_notices);TEST_ASSERT_EQUAL(2,ctx->debug_flags);
+    runtime_services_round();scheduler_poll_async_services();
+    TEST_ASSERT_EQUAL(10,ctx->pc);TEST_ASSERT_EQUAL(0,ctx->sp);TEST_ASSERT_EQUAL(1,step_notices);TEST_ASSERT_EQUAL(1,ctx->debug_flags);integer_once();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_debug_control(0,DEBUG_RESUME));run(0,TURN_FINISHED);empty();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_reset_context(0));runtime_services_publish_round_end();runtime_services_publish_round_end();
+    run(0,TURN_WAITING);TEST_ASSERT_EQUAL(ERR_OK,scheduler_stop_all());
+    runtime_services_round();scheduler_poll_async_services();empty();TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);
+}
+#endif
+#if defined(SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE) && SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE
+static void test_pending_deadline_defers_without_effect_then_commits_once(void)
+{
+ HalQueue *queue;TEST_ASSERT_EQUAL(ERR_OK,hal_queue_create(4,sizeof(HalCompletion),&queue));
+ TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_init(queue));
+ TEST_ASSERT_EQUAL(ERR_OK,hal_deadline_arm(hal_time_us()+10));sim_advance_us(10);
+ TEST_ASSERT_TRUE(hal_deadline_pending());
+ ProtothreadContext *ctx=run(0,TURN_READY);
+ TEST_ASSERT_EQUAL(7,ctx->pc);TEST_ASSERT_EQUAL(2,ctx->sp);TEST_ASSERT_EQUAL(1,vm_bus_retry_mask);empty();
+ TEST_ASSERT_EQUAL(1,run(1,TURN_READY)->locals[0]);
+ hal_deadline_ack();TEST_ASSERT_FALSE(hal_deadline_pending());
+ ctx=run(0,TURN_FINISHED);TEST_ASSERT_EQUAL(0,ctx->sp);TEST_ASSERT_EQUAL(0,vm_bus_retry_mask);integer_once();
+}
+#endif
 int main(void)
 {
  UNITY_BEGIN();RUN_TEST(test_hal_try_preserves_ownership);
+#if defined(SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE) && SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE
+ RUN_TEST(test_pending_deadline_defers_without_effect_then_commits_once);
+#endif
  RUN_TEST(test_busy_retains_instruction_and_peer_advances_then_exactly_one_commit);
  RUN_TEST(test_bytes_commit_once_after_retries);RUN_TEST(test_breakpoint_hits_not_recounted_for_pending_instruction);
  RUN_TEST(test_step_waits_for_commit_while_peer_runs);RUN_TEST(test_stop_discards_retry_without_late_publication);
- RUN_TEST(test_reset_and_reload_clear_pending_attempts);return UNITY_END();
+ RUN_TEST(test_reset_and_reload_clear_pending_attempts);
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ RUN_TEST(test_worker_continuation_busy_step_and_stop_are_exactly_once);
+#endif
+ return UNITY_END();
 }

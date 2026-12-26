@@ -1,0 +1,46 @@
+{
+  "scope": "Current autonomous physical60s exploration, not release adoption",
+  "normal_reference": {
+    "image_sha256": "e8e3ed57041afccdd954d2dd32e29acb08c3ebdf64f481dff06f220d990f7820",
+    "samples": 35350,
+    "mean_extra_us": 17.1385572843,
+    "max_extra_us": 162,
+    "over100us": 25
+  },
+  "flash_auto_suspend": "Rejected provisionally: identical partial-upload stress worsens mean/max versus E8; no SDK/eFuse/bootloader modifications",
+  "normal_stress_comparison": {
+    "E8": {
+      "mean": 19.1819885299,
+      "max": 1833,
+      "over1000": 43
+    },
+    "auto_suspend": {
+      "mean": 20.7962446824,
+      "max": 4197,
+      "over1000": 32
+    }
+  },
+  "causal_observation": {
+    "diagnostic_max_extra_us": 3442,
+    "irq_lag_us": -33,
+    "irq_to_ready_us": 3466,
+    "context_switch_us_in_window": 0,
+    "scope_limit": "Runtime wall time or unmeasured interrupts, not pure CPU cost",
+    "phase": "ProgramManager runtime, markers103-1041339us,105-1061741us; coincident inactive-slot erase; trigger host15/30/45s after Start ACK corresponds MCU~20/35/50s"
+  },
+  "current_trial": {
+    "image_sha256": "a627efb651a95c4f9ee8adf70689046719149a96ed44c13ec1f15e17367daebc",
+    "change": "Unchanged program_manager_runtime_round into IRAM, original SDK flash suspendOFF",
+    "iram_delta_bytes": 1536,
+    "static_delta_bytes": 0,
+    "exact_cluster_code_literal_padding_bytes": 7783,
+    "approved_cap_bytes": 8192,
+    "status": "normal60s in progress, not accepted yet"
+  },
+  "goals": {
+    "all_extra_at_most100us": "OPEN",
+    "mean_below10us": "OPEN"
+  },
+  "ownership": "Codex only board flashing; no concurrent USB client; do not modify working sources while a build manifest is being captured",
+  "request_for_review": "Independent review of placement-only tradeoff and safe remaining service boundaries; evidence-based suggestions, no new flash or user-visible reductions."
+}

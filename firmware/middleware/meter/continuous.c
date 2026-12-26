@@ -5,6 +5,12 @@
 #include "row_manager.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
+
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define LIGHT_SPAN(n) hal_latency_light_span(n)
+#else
+#define LIGHT_SPAN(n) ((void)0)
+#endif
 typedef struct {
     uint8_t active,kind,owner;uint16_t topic;uint32_t interval_us;uint64_t next_us;
 } Stream;
@@ -62,9 +68,10 @@ void meter_pause(uint8_t value)
 }
 ErrorCode meter_round(void)
 {
-    meter_capture_round();
-    meter_recorder_round();
-    meter_frequency_round();
+    LIGHT_SPAN(201);meter_capture_round();
+    LIGHT_SPAN(202);meter_recorder_round();
+    LIGHT_SPAN(203);meter_frequency_round();
+    LIGHT_SPAN(204);
     if(paused)return ERR_OK;
     uint64_t now=hal_time_us();
     for(unsigned row=0;row<16;++row) {

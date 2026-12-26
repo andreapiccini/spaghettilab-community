@@ -254,4 +254,5 @@ void hal_causal_cancel(void);
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
 /** Diagnostic only: value captured before observation; never replaces clock. */
 void hal_latency_light_value(uint32_t value);
+void hal_latency_light_span(uint32_t span);
 #endif

@@ -45,4 +45,19 @@ extern volatile uint32_t sbb_runtime_registry_round_count;
 uint8_t runtime_services_worker_ready(void);
 /** ERR_OK=started,HAL_BUSY=initializing,NOT_SUPPORTED=module not initialized. */
 ErrorCode runtime_services_admission(void);
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+typedef struct {
+    uint32_t epoch,continuation_pc;ErrorCode result;
+    uint8_t pt,arg_count,retired;
+} RuntimePublishOutput;
+/** Runtime only. OK is admission, never publication completion. Data copied. */
+ErrorCode runtime_services_publish_submit(uint8_t pt,uint32_t epoch,uint32_t pc,uint16_t network,const uint8_t *value,uint8_t len,uint8_t args);
+uint8_t runtime_services_publish_take(RuntimePublishOutput *output);
+uint8_t runtime_services_publish_active(void);
+uint8_t runtime_services_publish_pending(void);
+void runtime_services_publish_retire(uint8_t pt); /* 255 retires all owners. */
+ErrorCode runtime_services_publish_close(void);
+ErrorCode runtime_services_publish_open(void);
+void runtime_services_publish_round_end(void);
+#endif
 #endif

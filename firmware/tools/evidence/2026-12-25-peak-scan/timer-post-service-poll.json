@@ -1,0 +1,23 @@
+{
+  "variant": "timer-post-service-poll",
+  "completed": true,
+  "image_sha256": "0778e3b7b5b2dcfd638640107b3df0e939da08d32e91e299d3f7ebddb2802a83",
+  "timing": {
+    "samples": 35094,
+    "mean_extra_us": 27.795264147717557,
+    "max_extra_us": 197,
+    "sum_extra_us": 975447,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 661,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001475,
+    "max_at_us_mod32": 38224635,
+    "max_at_from_start_us": 15666294
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

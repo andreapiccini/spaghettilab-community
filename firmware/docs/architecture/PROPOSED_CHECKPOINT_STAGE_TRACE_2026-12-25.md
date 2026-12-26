@@ -1,0 +1,7 @@
+# DEC-CHECKPOINT-STAGE-TRACE-20261225
+
+Autonomia corrente,funzioni/soglie/capacità/protezioniinvariate. DiagnosiPrepared32 72ed:29178campioni,23,172usmedi/204max/168oltre100(solo diagnostico),avgcoverage100%:IRQlag−35,347;IRQ→ready49,765;ready→entry5,595;entry→clock3,159. Sommaricostruisceextraesatto.7top8NONpublish,maxphase9row,poiPMmarker101+88...snapshot105+135/106+192/113+226 e ready+234;nessuncambioTasknei242us. NonspiegatoperchécheckpointfraRowePMnonrisumeprima: verificarebranch eack,nonattribuire aPMopureCPUesclusiva. Normale843f giàripristinatoDOPOJTAG/SDKconfermato,watchdogattivi.
+
+Sola nuova sondecondizionale defaultOFF DIAG_R2_CHECKPOINT_STAGES, richiedeLight/R2. In scheduler_executor_checkpoint marker900/901entry(pendingbool),909fastreturn,902dopodrain,903admissiontrue/904false,905dopoACK,906dopowake,907primadiframmento. Stessiauthoritativechecks/semantica,nessun controllorimosso oqueuehintattivatoinquestaprova. Unicaquerypendingdiagnosticaextraall'ingresso evariabilelocale permittedchevalutadeadline_allowed una volta comeprima. Static0,IRAMdiagnosticaextra≤300B;conteggiare COMPLETOentro8192 primaOTA,nonalzarecap.Seilbudgetfallisce ridurremarkerprimadiOTA,noncaricarefallimento.
+
+Stessafixture60s/dueREADY,stessaSDK;sondeperturbanti nonqualificanoprestazioninormali. Solo5struct+handleSDKcomeprobeprecedente dopoStop/Delete/radioOFF,halt50ms,no payload/stack/key. AccodareritornoNORMALE843f eSDKconfirmprimaaltremisurenormali/fineperwatchdog. Restano100us/10usAPERti,eacccriferimentomiglioremedio/peerqualificato;nontagliareservizi.

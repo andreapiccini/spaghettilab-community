@@ -1,0 +1,23 @@
+{
+  "variant": "timer-active-subscriptions",
+  "completed": true,
+  "image_sha256": "5be34b3b0e7f25e6fed1e00adb1451db4231e30cd898bb7c2733574d7022b162",
+  "timing": {
+    "samples": 34497,
+    "mean_extra_us": 31.78774965939067,
+    "max_extra_us": 275,
+    "sum_extra_us": 1096582,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 786,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001889,
+    "max_at_us_mod32": 49942008,
+    "max_at_from_start_us": 2862854
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

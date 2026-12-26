@@ -1,0 +1,23 @@
+{
+  "variant": "timer-safety-recheck",
+  "completed": true,
+  "image_sha256": "9eb167a25ca4a8c2f68937fe77b35ca4ba470aa721e14df409d000dcc68effea",
+  "timing": {
+    "samples": 34232,
+    "mean_extra_us": 30.122546155643843,
+    "max_extra_us": 308,
+    "sum_extra_us": 1031155,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 456,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000750,
+    "max_at_us_mod32": 103916898,
+    "max_at_from_start_us": 51842199
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

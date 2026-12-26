@@ -3,3 +3,11 @@ config SBB_SAMPLER_CACHE_SAFE
     bool
     default y
     select ADC_CONTINUOUS_ISR_IRAM_SAFE
+
+# Preserve the audited LED callbacks and hardware helpers during the optional
+# flash-suspend experiment. SDK hides these prompts when auto-suspend is on.
+config SBB_FLASH_SUSPEND_PRESERVE_IRAM
+    bool
+    default y if SPI_FLASH_AUTO_SUSPEND
+    select RMT_TX_ISR_CACHE_SAFE
+    select ESP_HW_SUPPORT_FUNC_IN_IRAM

@@ -431,6 +431,9 @@ static void round_runtime(void)
         }
         device_registry_cancel_all();meter_capture_cancel();(void)row_manager_detach_all();
     }
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    scheduler_poll_async_services();
+#endif
     if(!stopping)(void)internal_bus_dispatch_irq();
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     runtime_deadline_checkpoint();
@@ -451,7 +454,13 @@ static void round_runtime(void)
     /* Explicit diagnostic build only; never used by the functional worker. */
     if(!hal_causal_registry_excluded())
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    if(!runtime_services_publish_pending()) /* Registry callbacks may reset VM instances. */
+#endif
     (void)device_registry_round();
+#endif
+#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES) && SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES
+    runtime_deadline_checkpoint();
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(3,&runtime_at);
@@ -463,6 +472,9 @@ static void round_runtime(void)
     hal_causal_phase(3);
 #endif
     if(!stopping)(void)debug_control_round();
+#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES) && SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES
+    runtime_deadline_checkpoint();
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(4,&runtime_at);
 #endif
@@ -488,6 +500,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     /* Explicit diagnostic build only; never used by the functional worker. */
     if(!hal_causal_registry_excluded())
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    if(!runtime_services_publish_pending()) /* Registry callbacks may reset VM instances. */
 #endif
     (void)device_registry_round();
 #endif
@@ -515,6 +530,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(7);
+#endif
+#if defined(SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) && SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS
+    if(!meter_runtime_idle())
 #endif
     (void)meter_round();
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
@@ -580,6 +598,9 @@ static void round_runtime(void)
     }
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample)runtime_timing_mark(0,&runtime_at); /* end-of-round policy, not ProgramManager work */
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    runtime_services_publish_round_end();
 #endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if(runtime_sample){++runtime_timing.samples;runtime_timing_report(runtime_at);}
@@ -871,7 +892,8 @@ ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *
      * R2 admission remains closed until the real worker has made progress. */
     if (err == ERR_OK && startup_mode!=BOARD_MODE_RECOVERY) {
         err = hal_context_create(context_runtime, CONTEXT_RUNTIME, GROUP_USER,
-#if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
+#if (defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) || \
+    (defined(SBB_EXPERIMENT_RUNTIME_PRIORITY_TWO) && SBB_EXPERIMENT_RUNTIME_PRIORITY_TWO)
                                  2,
 #else
                                  1,

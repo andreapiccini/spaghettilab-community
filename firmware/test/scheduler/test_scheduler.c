@@ -40,7 +40,8 @@ static ProtothreadContext *context(uint8_t pt)
     return ctx;
 }
 #if (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
-    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) || \
+    (defined(SBB_EXPERIMENT_R2_POST_SERVICE_POLL) && SBB_EXPERIMENT_R2_POST_SERVICE_POLL)
 static unsigned ordinary_irq_publications,ordinary_irq_expected;
 static uint8_t ordinary_irq_require_arm;
 static void ordinary_irq_publication(uint8_t topic,const Event *event)
@@ -666,11 +667,46 @@ static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
     command(CMD_STOP);TEST_ASSERT_EQUAL(PT_DONE,context(0)->state);TEST_ASSERT_EQUAL(ERR_OK,scheduler_executor_checkpoint());TEST_ASSERT_FALSE(hal_deadline_active());
 }
 #endif
+#if defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) && SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT
+static unsigned command_seen,command_append_until;
+static void count_hint_command(const RuntimeCommand *command)
+{
+    TEST_ASSERT_EQUAL(command_seen+1u,command->value);++command_seen;
+    if(command_seen<command_append_until) {
+        RuntimeCommand next={.kind=CMD_SET_ROWS,.value=command_seen+1u};
+        TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&next));
+    }
+}
+static void test_command_hint_preserves_bounded_refills_and_fifo(void)
+{
+    command_seen=0;command_append_until=40;scheduler_set_command_handler(count_hint_command);
+    RuntimeCommand first={.kind=CMD_SET_ROWS,.value=1};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&first));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(16,command_seen);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(32,command_seen);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(40,command_seen);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(40,command_seen);
+    RuntimeCommand fresh={.kind=CMD_SET_ROWS,.value=41};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&fresh));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(41,command_seen);
+}
+static void test_command_hint_preserves_full_queue_refusal_and_no_duplicates(void)
+{
+    command_seen=command_append_until=0;scheduler_set_command_handler(count_hint_command);
+    for(unsigned i=1;i<=16;++i){RuntimeCommand command={.kind=CMD_SET_ROWS,.value=i};TEST_ASSERT_EQUAL(ERR_OK,scheduler_post_command(&command));}
+    RuntimeCommand rejected={.kind=CMD_SET_ROWS,.value=17};TEST_ASSERT_EQUAL(HAL_QUEUE_FULL,scheduler_post_command(&rejected));
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(16,command_seen);
+    TEST_ASSERT_EQUAL(ERR_OK,scheduler_round());TEST_ASSERT_EQUAL(16,command_seen);
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) && SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT
+    RUN_TEST(test_command_hint_preserves_bounded_refills_and_fifo);
+    RUN_TEST(test_command_hint_preserves_full_queue_refusal_and_no_duplicates);
+#endif
 #if (defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) || \
-    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+    (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) && SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) || \
+    (defined(SBB_EXPERIMENT_R2_POST_SERVICE_POLL) && SBB_EXPERIMENT_R2_POST_SERVICE_POLL)
     RUN_TEST(test_ordinary_irq_stops_after_syscall_before_another_publication);
 #if defined(SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT) && SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT
     RUN_TEST(test_checkpoint_arms_new_wait_before_ordinary_fragment);

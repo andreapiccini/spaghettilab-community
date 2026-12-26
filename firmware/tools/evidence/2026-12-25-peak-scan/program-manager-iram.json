@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 36894,
+    "mean_extra_us": 13.777877161598092,
+    "max_extra_us": 144,
+    "sum_extra_us": 508321,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 8,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000046,
+    "max_at_us_mod32": 25898889,
+    "max_at_from_start_us": 16417739
+  },
+  "criterion_passed": true,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "firmware_image": {
+    "bytes": 1441744,
+    "sha256": "a627efb651a95c4f9ee8adf70689046719149a96ed44c13ec1f15e17367daebc",
+    "flow_version": "1.0.0"
+  },
+  "compute_peer_progress": 2534094,
+  "raw_result_sha256": "1ec572674dab73763ee4b178d5e47931a83a837485d6d2192d7bd0fa41d1253d",
+  "source_commit": "deb18c859b7922e6a69ba18371edf125b2083e29",
+  "placement": {
+    "internal_ram_extra_bytes": 1536,
+    "static_delta_bytes": 0,
+    "exact_cluster_bytes": 7783,
+    "approved_cap_bytes": 8192
+  }
+}

@@ -122,6 +122,7 @@ uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult ne
 #endif
     ctx->debug_flags=1;stopped_bp[pt]=skip_once[pt]=0;
     ctx->state=next==TURN_ERROR?PT_ERROR:next==TURN_FINISHED?PT_DONE:next==TURN_WAITING?PT_WAITING:PT_READY;
+    if(ctx->state==PT_DONE||ctx->state==PT_ERROR)VM_STATUS_DIRTY();
     activity();if(hook)hook(pt,ctx->pc,DEBUG_HOOK_STEP);
     return 1;
 }

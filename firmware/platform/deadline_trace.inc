@@ -93,6 +93,9 @@ void SBB_LIGHT_TRACE_ATTR hal_deadline_trace_phase(uint32_t phase)
 #if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
         critical_phase(phase);
 #endif
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+        atomic_store_explicit(&light_span,0,memory_order_release);
+#endif
         atomic_store_explicit(&trace_phase,phase,memory_order_release);
     }
 }

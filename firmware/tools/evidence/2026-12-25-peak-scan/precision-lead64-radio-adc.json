@@ -1,0 +1,99 @@
+{
+  "completed": true,
+  "scope": "Consolidated candidate, WiFi+BLE READY, three15000sample ADC1 captures at10kHz; negative outcomes preserved, no frequency/capacity changes",
+  "image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+  "cases": [
+    {
+      "index": 1,
+      "completed": true,
+      "capture": {
+        "capture_id": 2,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "673725958b238694d56b49c1bf7383024483d91be6f7b488ddd797a389b82a77"
+      },
+      "seconds": 2.223662207950838
+    },
+    {
+      "index": 2,
+      "completed": true,
+      "capture": {
+        "capture_id": 3,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "f2d25b858a269a5569a1d19c651af4055ff4d2169610823a3e1fda4dc9869502"
+      },
+      "seconds": 2.2377784999553114
+    },
+    {
+      "index": 3,
+      "completed": true,
+      "capture": {
+        "capture_id": 4,
+        "trigger_sample": 0,
+        "rows": 4,
+        "analog": true,
+        "rate_hz": 10000,
+        "samples": 15000,
+        "bytes": 30000,
+        "sha256": "c82c339b03c54ee140420031822c9a8d32152656999d7862c254f872a5023997"
+      },
+      "seconds": 2.2351727079367265
+    }
+  ],
+  "faults": [],
+  "boot_before": 633,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "both_ready": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "clock_reference": {
+    "host_monotonic": 854081.9724335,
+    "device_us": 272323984
+  },
+  "functional_pass": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 50.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 633,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

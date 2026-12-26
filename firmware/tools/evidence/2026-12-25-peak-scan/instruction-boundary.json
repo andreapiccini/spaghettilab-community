@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "image_sha256": "132b3787dc4c2a31b9ba86dc0bafd3771809661ad701a1dd668006881fadc9b2",
+  "timing": {
+    "samples": 33897,
+    "mean_extra_us": 24.33451337876508,
+    "max_extra_us": 364,
+    "sum_extra_us": 824867,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 295,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001088,
+    "max_at_us_mod32": 59063616,
+    "max_at_from_start_us": 31861669
+  },
+  "screening_only": true,
+  "adopted": false
+}

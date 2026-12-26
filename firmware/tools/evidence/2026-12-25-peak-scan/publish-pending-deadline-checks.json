@@ -1,0 +1,166 @@
+{
+  "debug": {
+    "completed": true,
+    "scope": "Physical conditional/count/step/log-only breakpoints, independent peer progress, invalid condition refusal and VM-generated float watchpoint-triggered digital capture; no external signal accuracy claim",
+    "cases": [
+      {
+        "name": "Breakpoint stops on third true visit, after eleven false visits",
+        "passed": true,
+        "stop": {
+          "protothread": 0,
+          "position": 8,
+          "reason": 0,
+          "sequence": 3
+        },
+        "local0": 13
+      },
+      {
+        "name": "Paused snapshots do not change VM data",
+        "passed": true
+      },
+      {
+        "name": "Independent peer advances while the first PT is paused",
+        "passed": true,
+        "before": 1029,
+        "after": 1045
+      },
+      {
+        "name": "Single step executes only LOAD_L and stops at next instruction",
+        "passed": true,
+        "stop": {
+          "protothread": 0,
+          "position": 10,
+          "reason": 1,
+          "sequence": 6
+        },
+        "stack": [
+          13
+        ]
+      },
+      {
+        "name": "Log-only breakpoint permits program progress",
+        "passed": true,
+        "local0": 29
+      },
+      {
+        "name": "Condition with side effect refused",
+        "passed": true,
+        "error": "breakpoint: error 0x0a03 at 0: "
+      },
+      {
+        "name": "Hit count above65535 refused",
+        "passed": true,
+        "error": "breakpoint: error 0x0a03 at 0: "
+      },
+      {
+        "name": "Float threshold29to31 starts correlated10000sample1MHz capture",
+        "passed": true,
+        "handle": {
+          "watchpoint": 16,
+          "generation": 1
+        },
+        "capture_id": 1,
+        "blocks": 40,
+        "bytes": 20000,
+        "sha256": "28b4f41a7f3ee6d8cc87272db6e09c6d3566551fd4d18702b041a21658272a85",
+        "signal_source": "VM-generated float, static row2 input"
+      }
+    ],
+    "cleanup_completed": true,
+    "boot_before": 612,
+    "boot_after": 612,
+    "crash_before": 0,
+    "crash_after": 0
+  },
+  "program-session": {
+    "completed": true,
+    "scope": "Physical known-package partial-transfer cancellation by new Hello, frozen snapshot invalidation, one-second trial trap rollback and stopped-program reconnect without Start; no physical USB power cut, keys or calibration changes",
+    "cases": [
+      {
+        "name": "Active program continues while first512bytes enter inactive slot",
+        "passed": true,
+        "status": {
+          "program_state": 1,
+          "board_mode": 2,
+          "running": [
+            0,
+            1
+          ],
+          "cpu_load": 73.0,
+          "slowest_turn_us": 4173
+        }
+      },
+      {
+        "name": "New session cannot finish abandoned partial upload",
+        "passed": true,
+        "error": "load_end: error 0x0906 at 0: "
+      },
+      {
+        "name": "Hello aborts reception without deploying or restarting active program",
+        "passed": true,
+        "counter_before": 51,
+        "counter_after": 55
+      },
+      {
+        "name": "Superseded variable snapshot page refused",
+        "passed": true,
+        "error": "read_variables: error 0x0906 at 0: "
+      },
+      {
+        "name": "Previous-session snapshot page refused",
+        "passed": true,
+        "error": "read_variables: error 0x0906 at 0: "
+      },
+      {
+        "name": "New session clears debug pause and preserves program progress",
+        "passed": true
+      },
+      {
+        "name": "Runtime trap after1s rolls back to prior confirmed program",
+        "passed": true,
+        "trial_result": {
+          "ok": false,
+          "error": 2309
+        },
+        "during_trial": {
+          "program_state": 3,
+          "board_mode": 2,
+          "running": [
+            0
+          ],
+          "cpu_load": 80.0,
+          "slowest_turn_us": 76
+        }
+      },
+      {
+        "name": "Reconnect to stopped program does not deploy reset or Start",
+        "passed": true,
+        "status_before": {
+          "program_state": 5,
+          "board_mode": 3,
+          "running": [],
+          "cpu_load": 39.0,
+          "slowest_turn_us": 2273
+        },
+        "status_after": {
+          "program_state": 5,
+          "board_mode": 3,
+          "running": [],
+          "cpu_load": 52.0,
+          "slowest_turn_us": 2273
+        }
+      }
+    ],
+    "cleanup_completed": true,
+    "boot_before": 612,
+    "boot_after": 612,
+    "crash_before": 0,
+    "crash_after": 0
+  },
+  "logical_vm_retry": {
+    "completed": true,
+    "cases": 8,
+    "purpose": "State/PC/arguments/exactly-once including deadline guard, not timing",
+    "test_source_sha256": "7e3ff415c67d1814675affe711bdcc83a61082c4b3e0df434be5d89a9acfb54c"
+  }
+}

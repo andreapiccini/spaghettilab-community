@@ -1,3 +1,5 @@
+> Nuovo confronto temporale separato: [profilo misurato, costi e limiti](docs/architecture/TIMER_PRECISION_CANDIDATE_2026-12-25.md). La preset `timer-precision-candidate` riproduce le scelte sperimentali; `v1-candidate` resta il riferimento precedente. Non è un tag/release.
+
 > **Ultimo intervento temporale:** [causa, confronto normale e limiti](tools/TIMER_CLOCK_CAUSE_2026-12-25.md). Preset v1-candidate abilita soltanto la correzione orologi selezionata; sonde di attribuzione restanoOFF. Il target100µs non è una garanzia raggiunta.
 
 > **Manutenzione corrente del timer:** [risultati e limiti](tools/TIMER_100US_FOLLOWUP_2026-12-25.md), [contratti epoch/hint](docs/architecture/NONBLOCKING_EPOCHS_AND_MANAGER_QUIET.md). Per spostamentiIRAM verificare codice+letterali+allineamenti con `tools/check_r2_iram.py`; i soli simboli non bastano.

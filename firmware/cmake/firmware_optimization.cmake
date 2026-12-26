@@ -95,5 +95,23 @@ function(sbb_apply_firmware_optimization)
   _sbb_profile_json_string(flag_json "${flag}")
   file(WRITE "${CMAKE_BINARY_DIR}/sbb-compiler-profile.json"
     "{\"profile\":${profile_json},\"project_flag\":${flag_json},\"sdk_optimization\":${sdk_mode_json},\"sdk_configuration_profile\":\"debug\",\"sdk_flag\":${sdk_flag_json},\"sdk_root\":${sdk_root_json},\"sdk_components\":[${sdk_entries}],\"sdk_task_wrapper\":true,\"components\":[${entries}]}\n")
+  # DEC-FREERTOS-PERFORMANCE-20261225: explicit isolated experiment, not an
+  # SDK Kconfig choice change. Assembly and other components keep their flags.
+  if(SBB_EXPERIMENT_FREERTOS_PERFORMANCE)
+    if(NOT SBB_FIRMWARE_OPTIMIZATION STREQUAL "performance")
+      message(FATAL_ERROR "Kernel experiment requires project Performance and SDK Debug")
+    endif()
+    idf_component_get_property(kernel_library freertos COMPONENT_LIB)
+    idf_component_get_property(kernel_directory freertos COMPONENT_DIR)
+    get_filename_component(kernel_directory "${kernel_directory}" REALPATH)
+    if(NOT kernel_directory STREQUAL "${sdk_root}/freertos")
+      message(FATAL_ERROR "Kernel experiment cannot affect a non-SDK component")
+    endif()
+    target_compile_options(${kernel_library} PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:-O2>")
+    file(WRITE "${CMAKE_BINARY_DIR}/sbb-kernel-override.json"
+      "{\"experimental\":true,\"component\":\"freertos\",\"flag\":\"-O2\",\"sdk_configuration_profile\":\"debug\",\"task_wrapper\":true,\"assertion_level\":2}\n")
+  else()
+    file(REMOVE "${CMAKE_BINARY_DIR}/sbb-kernel-override.json")
+  endif()
   message(STATUS "Project compiler profile: ${SBB_FIRMWARE_OPTIMIZATION} ${flag}; SDK features Debug/task wrapper preserved, SDK codegen ${sdk_mode} ${sdk_flag}")
 endfunction()

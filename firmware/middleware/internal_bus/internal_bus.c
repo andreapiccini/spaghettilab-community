@@ -101,6 +101,25 @@ static uint32_t program_epoch;static uint64_t publication_serial;
 static atomic_uint program_epoch_snapshot;
 _Static_assert(sizeof(atomic_uint)==4 && _Alignof(atomic_uint)>=4,"aligned 32-bit epoch snapshot");
 
+#if defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM
+/* Lock-owned exact prefilter; the canonical PSRAM record is still validated. */
+static uint16_t subscription_topic_key[INTERNAL_BUS_SUBSCRIPTIONS];
+_Static_assert(sizeof subscription_topic_key==512,"bounded hot topic keys");
+#endif
+
+#if defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS
+/* Same mutex and ascending physical order as the canonical subscription table. */
+static uint32_t active_subscriptions[8];
+_Static_assert(INTERNAL_BUS_SUBSCRIPTIONS==256,"bitmap covers the full table");
+static inline unsigned active_subscription_next(unsigned from)
+{
+    if(from>=INTERNAL_BUS_SUBSCRIPTIONS)return INTERNAL_BUS_SUBSCRIPTIONS;
+    unsigned word=from>>5;uint32_t bits=active_subscriptions[word]&(UINT32_MAX<<(from&31u));
+    while(!bits&&++word<8)bits=active_subscriptions[word];
+    return bits?word*32u+(unsigned)__builtin_ctz(bits):INTERNAL_BUS_SUBSCRIPTIONS;
+}
+#endif
+
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
 /* Lock-owned derived index. Ascending physical slot order preserves callback
  * order even when registration reuses a hole. The large tables stay in PSRAM. */
@@ -218,6 +237,12 @@ ErrorCode internal_bus_init(void)
     atomic_store_explicit(&cold,created,memory_order_release);
     memset(topics, 0, sizeof topics);
     memset(subscriptions, 0, sizeof subscriptions);
+#if defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM
+    memset(subscription_topic_key,0,sizeof subscription_topic_key);
+#endif
+#if defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS
+    memset(active_subscriptions,0,sizeof active_subscriptions);
+#endif
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
     subscription_index_rebuild();
 #endif
@@ -318,10 +343,69 @@ static uint8_t received_matches(const Topic *topic,uint8_t local,const ReceivedT
 }
 static uint64_t quality_changed_locked(const uint8_t changed[INTERNAL_BUS_TOPICS]);
 
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM) && SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM
+typedef struct {
+    SystemAction *pending_actions;SystemObserver *pending_observers;
+    unsigned actions_count,observers_count;uint64_t wake_mask,overflow_mask;
+} BusPublicationDelivery;
+/* Ordinary task only, same bus mutex; no retained VM or topic pointer. */
+#if defined(__clang__)
+#define BUS_SLICE_ATTR __attribute__((noinline))
+#else
+#define BUS_SLICE_ATTR __attribute__((noinline,noclone))
+#endif
+static BUS_SLICE_ATTR void bus_publish_subscribers(Topic *topic,uint8_t local,const Event *published_event,BusPublicationDelivery *work)
+{
+    Subscription *const scan_subscriptions=subscriptions;
+    Subscriber *const scan_subscribers=subscribers;
+#define BUS_SCAN_HELPER_LOCAL 1
+#define BUS_SCAN_SUBSCRIPTIONS scan_subscriptions
+#define BUS_SCAN_SUBSCRIBERS scan_subscribers
+#define actions (work->pending_actions)
+#define observers (work->pending_observers)
+#define action_count (work->actions_count)
+#define observer_count (work->observers_count)
+#define to_wake (work->wake_mask)
+#define overflow (work->overflow_mask)
+#define event (*published_event)
+#include "publish_subscriptions.inc"
+#undef event
+#undef overflow
+#undef to_wake
+#undef observer_count
+#undef action_count
+#undef observers
+#undef actions
+#undef BUS_SCAN_SUBSCRIBERS
+#undef BUS_SCAN_SUBSCRIPTIONS
+#undef BUS_SCAN_HELPER_LOCAL
+}
+#undef BUS_SLICE_ATTR
+#endif
+
 /* Backlog: BUS-01 (check, store, changed), BUS-02 (queues, actions, wake),
  * BUS-04 (time given by the caller: the interrupt time for the ring). */
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define LIGHT_PUBLISH_SPAN(n) do{if(immediate)hal_latency_light_span(n);}while(0)
+#else
+#define LIGHT_PUBLISH_SPAN(n) ((void)0)
+#endif
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+#define PREPARED_PARAMETERS , const uint32_t *prepared, BusPublicationAdmission admission
+#define NO_PREPARED_PUBLICATION , NULL, NULL
+static unsigned publication_selection_next(const uint32_t selected[8],unsigned from)
+{
+    if(from>=INTERNAL_BUS_SUBSCRIPTIONS)return INTERNAL_BUS_SUBSCRIPTIONS;
+    unsigned word=from>>5;uint32_t bits=selected[word]&(UINT32_MAX<<(from&31u));
+    while(!bits&&++word<8)bits=selected[word];
+    return bits?word*32u+(unsigned)__builtin_ctz(bits):INTERNAL_BUS_SUBSCRIPTIONS;
+}
+#else
+#define PREPARED_PARAMETERS
+#define NO_PREPARED_PUBLICATION
+#endif
 static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
-                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate)
+                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate PREPARED_PARAMETERS)
 {
     SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
     SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
@@ -342,6 +426,13 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
     hal_publish_trace_phase(2);
 #endif
 
+#if defined(SBB_EXPERIMENT_BUS_TABLE_SNAPSHOT) && SBB_EXPERIMENT_BUS_TABLE_SNAPSHOT
+    /* The arena lives from pre-task init onward. Record mutations still use
+     * this same mutex; do not repeat the initialization-token atomic in loops. */
+    Subscription *const publication_subscriptions=subscriptions;
+    Subscriber *const publication_subscribers=subscribers;
+#endif
+    LIGHT_PUBLISH_SPAN(601);
     uint8_t local = 0;
     Topic *topic = find_topic(network, &local);
     if (topic == NULL) {
@@ -356,6 +447,11 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
                (topic->format != TOPIC_FORMAT_BYTES && len != 4)) {
         err = SYS_INVALID_VALUE;
     } else {
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+        /* Last effect-free boundary. No partially updated topic/filter/queue. */
+        if(admission&&!admission()){(void)hal_unlock(lock);return HAL_BUSY;}
+#endif
+        LIGHT_PUBLISH_SPAN(602);
         const uint64_t now = timestamp_us;uint8_t old_quality=topic->quality;
         observation.previous_len=topic->value_len;memcpy(observation.previous,topic->value,sizeof topic->value);
         memcpy(topic->value, value, len);
@@ -371,37 +467,35 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
         if(topic->role==TOPIC_ROLE_PUBLISHED) {
             remote_topic=*topic;forward=remote_hook;observe_remote=remote_observer;
         }
-#if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
-        for(unsigned i=subscription_head[local];i!=SUBSCRIPTION_NONE;i=subscription_next[i]) {
+        LIGHT_PUBLISH_SPAN(603);
+#if defined(SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM) && SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM
+        BusPublicationDelivery delivery={actions,observers,0,0,0,0};
+        bus_publish_subscribers(topic,local,&event,&delivery);
+        action_count=delivery.actions_count;observer_count=delivery.observers_count;
+        to_wake=delivery.wake_mask;overflow=delivery.overflow_mask;
 #else
-        for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIPTIONS; i++) {
+#define BUS_SCAN_SUBSCRIPTIONS publication_subscriptions
+#define BUS_SCAN_SUBSCRIBERS publication_subscribers
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+        if(prepared) {
+            for(unsigned i=publication_selection_next(prepared,0);i<INTERNAL_BUS_SUBSCRIPTIONS;i=publication_selection_next(prepared,i+1u)) {
+#include "publish_subscription_body.inc"
+            }
+        } else
 #endif
-            Subscription *s = &subscriptions[i];
-            if (!s->used || s->topic != local) {
-                continue;
-            }
-            if (!filter_pass(s, topic)) {
-                continue;
-            }
-            Subscriber *sub = &subscribers[s->subscriber];
-            if (sub->kind == SUBSCRIBER_SYSTEM_ACTION) {
-                if(sub->observer)observers[observer_count++]=sub->observer;
-                else actions[action_count++] = sub->action;
-                continue;
-            }
-            if (topic->kind == TOPIC_KIND_EVENT) {
-                if (enqueue(sub, &event)) {
-                    overflow |= 1ull << s->subscriber;
-                }
-            } else {
-                s->changed = 1;
-            }
-            to_wake |= 1ull << s->subscriber;
+        {
+#include "publish_subscriptions.inc"
         }
+#undef BUS_SCAN_SUBSCRIPTIONS
+#undef BUS_SCAN_SUBSCRIBERS
+#endif
+        LIGHT_PUBLISH_SPAN(604);
         if(old_quality!=quality){uint8_t changed[INTERNAL_BUS_TOPICS]={0};changed[local]=1;to_wake|=quality_changed_locked(changed);}
     }
     const WakeHook hook = wake_hook;
+    LIGHT_PUBLISH_SPAN(605);
     (void)hal_unlock(lock);
+    LIGHT_PUBLISH_SPAN(606);
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_phase(3);
 #endif
@@ -409,6 +503,7 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
     if (err == BUS_NOT_OWNER) {
         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);
     }
+    LIGHT_PUBLISH_SPAN(607);
     for (unsigned i = 0; i < action_count; i++) {
         actions[i](local, &event);
     }
@@ -417,13 +512,23 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_phase(4);
 #endif
+    LIGHT_PUBLISH_SPAN(608);
     if(forward)forward(local,&remote_topic);
     if(observe_remote)observe_remote(local,&remote_topic,&observation);
 
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_phase(5);
 #endif
+    LIGHT_PUBLISH_SPAN(609);
+#if defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS
+    uint64_t recipients=to_wake|overflow;
+    while(recipients) {
+        uint32_t low=(uint32_t)recipients;
+        unsigned i=low?(unsigned)__builtin_ctz(low):32u+(unsigned)__builtin_ctz((uint32_t)(recipients>>32));
+        recipients&=recipients-1u;
+#else
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++) {
+#endif
         if (overflow & (1ull << i)) {
             diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL,
                             (int32_t)i, network);
@@ -444,7 +549,7 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
                                uint8_t len)
 {
     if(!cold)return HAL_BUSY;
-    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0);
+    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0 NO_PREPARED_PUBLICATION);
 }
 
 /* DEC-VM-BUS-RETRY: the same commit, callbacks and validation; no effect on BUSY. */
@@ -452,10 +557,53 @@ ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *v
 {
     if(!cold)return HAL_BUSY;
     uint64_t timestamp_us=hal_time_us();
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(600);
+#endif
     ErrorCode acquired=hal_try_lock(lock);
     if(acquired!=ERR_OK)return acquired;
-    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1);
+    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1 NO_PREPARED_PUBLICATION);
 }
+
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+ErrorCode internal_bus_try_publish_prepared(uint16_t network,OwnerId who,
+    const uint8_t *value,uint8_t len,BusPublicationAdmission admission)
+{
+    if(!cold)return HAL_BUSY;
+    if(!admission)return HAL_INVALID_PARAM;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(610);
+#endif
+    if(!admission())return HAL_BUSY;
+    uint64_t timestamp_us=hal_time_us();
+    ErrorCode acquired=hal_try_lock(lock);if(acquired!=ERR_OK)return acquired;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(611);
+#endif
+    uint32_t selected[8]={0};uint8_t local=0;
+    Topic *topic=find_topic(network,&local);
+    if(topic) {
+        const Subscription *const table=subscriptions;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+        hal_latency_light_span(612);
+#endif
+        for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIPTIONS;++i) {
+            if((i%SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS)==0&&!admission()){
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+                hal_latency_light_span(614);
+#endif
+                (void)hal_unlock(lock);return HAL_BUSY;
+            }
+            if(table[i].used&&table[i].topic==local)selected[i>>5]|=UINT32_C(1)<<(i&31u);
+        }
+    }
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(613);hal_latency_light_span(615);
+#endif
+    /* Still the same mutex: selection cannot go stale before full commit. */
+    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1,selected,admission);
+}
+#endif
 
 /* Backlog: BUS-04. Empty the interrupt ring (HAL-12), oldest first, and
  * publish each event with the time of the interrupt. Interrupt topics are
@@ -467,7 +615,7 @@ ErrorCode internal_bus_dispatch_irq(void)
     while (hal_irq_take(&e) == ERR_OK) {
         uint8_t value[4];
         memcpy(value, &e.value, sizeof value);
-        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0);
+        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0 NO_PREPARED_PUBLICATION);
     }
     return ERR_OK;
 }
@@ -567,6 +715,12 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
             if (target != NULL) {
                 *target = (Subscription){.used = 1, .topic = local,
                                          .subscriber = subscriber};
+#if defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM
+                subscription_topic_key[target-subscriptions]=(uint16_t)(local+1u);
+#endif
+#if defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS
+                unsigned slot=(unsigned)(target-subscriptions);active_subscriptions[slot>>5]|=UINT32_C(1)<<(slot&31u);
+#endif
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
                 subscription_index_insert((uint16_t)(target-subscriptions),local);
 #endif
@@ -647,6 +801,12 @@ ErrorCode internal_bus_unsubscribe(uint16_t network, uint8_t subscriber)
             Subscription *s = &subscriptions[i];
             if (s->used && s->topic == local && s->subscriber == subscriber) {
                 s->used = 0;
+#if defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM
+                subscription_topic_key[i]=0;
+#endif
+#if defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS
+                active_subscriptions[i>>5]&=~(UINT32_C(1)<<(i&31u));
+#endif
 #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
                 subscription_index_rebuild();
 #endif
@@ -904,7 +1064,15 @@ ErrorCode internal_bus_remove_user_topics(void)
     }
     for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIPTIONS;i++) {
         Subscription *s=&subscriptions[i];
-        if(s->used&&(topics[s->topic].network>=256||!subscribers[s->subscriber].used))s->used=0;
+        if(s->used&&(topics[s->topic].network>=256||!subscribers[s->subscriber].used)) {
+            s->used=0;
+#if defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM
+            subscription_topic_key[i]=0;
+#endif
+#if defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS
+            active_subscriptions[i>>5]&=~(UINT32_C(1)<<(i&31u));
+#endif
+        }
     }
     for(unsigned i=0;i<INTERNAL_BUS_TOPICS;i++)if(topics[i].network>=256)memset(&topics[i],0,sizeof topics[i]);
     unsigned kept=0;
@@ -1008,7 +1176,7 @@ ErrorCode internal_bus_publish_received(uint16_t network,const ReceivedTopic *bi
 {
     if(!cold)return HAL_BUSY;
     if(!binding||binding->source_board>=32||binding->can_channel>999||binding->can_channel==990)return SYS_INVALID_VALUE;
-    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0);
+    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0 NO_PREPARED_PUBLICATION);
 }
 
 ErrorCode internal_bus_received_unreachable(uint16_t network,const ReceivedTopic *binding)

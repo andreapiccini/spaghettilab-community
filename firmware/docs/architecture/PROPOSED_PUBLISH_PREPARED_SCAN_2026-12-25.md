@@ -1,0 +1,24 @@
+# DEC-PUBLISH-PREPARED-SCAN-20261225
+
+## Perimetro e prova causale
+Autonomia rinnovata esplicitamente dall'utente per picchi e media<10us, invarianti/funzioni/capacità/soglie/protezioni conservate. Normaleacccb379:17,060usmedio/196max/35oltre100. Diagnostica9a806009(sonde perturbanti)31429attese/24,311medio/303max/150oltre100: tutti top8 nelpublish, massimoIRQalmarker603/scan e224usprimauscitascan604, nessun cambio task nei341usIRQ→lettura. Altri5top8 prima/duranteammissione. Non sono tempiCPU esclusivi né normale303us. Ritorno normaleacccb dopoJTAG confermato prima di altre misure.
+
+## Unica revisione coerente: preparare senza effetti, poi commit completo
+Nuovo flagdefaultOFF PUBLISH_PREPARED_SCAN sul profiloprovvisorioacccb379; richiedeR2/deadline/VM_BUS_RETRY/PUBLISH_PENDING_DEADLINE, escludeWorker/altrevariantiindice/scan/slice. Nuova APIBus condizionale internal_bus_try_publish_prepared(...,BusPublicationAdmission): callback sincrona nonretained, sola query bounded/nonbloccante, NON chiamaBus/lock/log/VM né modificastatoBus. LaVM passaunaquery dihal_deadline_pending; nessundependenzaMiddleware→VM. Normali APIBus ecallerCore0mantengono percorso originale.
+
+Nuova API prende stessoBusmutex tramitehal_try_lock, legge localtopic e prepara bitmap256slot(32Bstack) con coppie canonicali used/topic. TabellaimmutabileperdurataBusmutex; un solo puntatorecold letto. Ogni16slot consultaadmission: seIRQpending,unlock eHAL_BUSY SENZAmodificavalore,qualità,seriale,code,filtri,changed ocallback. ArgomentiVM/PCretrygiàesistenti. Non si sospendementremutexdetenuto: lo rilascia prima di restituire.
+
+Passa bitmap ecallback al publish_at privato: tuttevalidazioni originali ripetute,sotto stesso mutex,ultimaquerysubitoprima del primoaggiornamento. Poi commit originale completo e consegna su soli slotselezionati in ordinefisicocrescente; bodycondiviso medianteinclude,nonduplicare logicafiltri/overflow/eventi/wake. FiltriprecedentiNONtoccati inpreparazione: valutatiuna volta conTopicgiàaggiornato,comeprima. Massimo48coppie perun topic,nessuncapacitáridotta. Observer/action/forward/wake dopounlock comeprima,VMritorna solo alla fine. Noninterrompe uncommit giàiniziato, né quality_changed_locked per cambiqualità (restapercorso completo).
+
+Firma publish_at condizionaleaggiungepuntatori temporanei preparati/callback;gli altri callsitepassanoNULL e mantengonoscansione originale con una sola selezione percorso, nonbranchaggiuntiva per slot. Nessun puntatore sopravviveallachiamata;nessun task/coda/heap/PSRAM/stato persistente. Stessitimestampprimaacquisizione e validazioneowner;tentativoabortitoricalcola tuttoallaretry,comeHAL_BUSYesistente.
+
+## Risorse e verifiche
+Static0B/heap0/PSRAM0;bitmap32B eframeaggiuntivo stimato≤128B massimi in più nella catena publish, rispettoAPItryoriginale: misurare frameXtensa primaOTA,nonridurrestack. Codiceflash≤4KiBaggiuntivi previsto,IRAMdelta≤256 entro8192 invariato;LEDcache eSDKconfig/protezioni/frequenze invariati.
+Minimo preflightlogico: APIpreparatacontestata da vecchia suiteBus(filtri,eventi,ordine/riuso/capacità/qualità) instradata su nuova API, nuovo abortoscansione cheverifica valore/timestamp/changed/filtriinvariati e successounico; VMretry/Stop/Step/bytes esistenti. Non evidenzatemporale. Poi build/OTAconfermata e60s fisici stesso fixture/dueREADY. Conservare solo beneficio netto; seutiledebug/sessione/ADC/digitalmirati e margini primaadozione,nonqualificatutto da60s. Ripristino: immagineacccb379 congelata/confermaSDK,flagOFF,guard10s. Nessuna tolleranzaallargata.
+
+Rischi: callbackerrata potrebbe deadlock (contratto esplicito, unicaqueryVMbounded), maggiorcostoperpublish/retry, starvationseIRQcontinui, tempipreparazionediversi e framecresciuto; verificarepeer/D10/Stop/debug e limiteframe. Selevatoerrore/fallimento,nessunPASSinventato e non eseguirealtreflashcieche. Nesunaadopreset/tag/main/release daesperimento.
+
+
+## Esito R1 e revisione R2 (blocco32)
+E65883normale60s:34984attese,19,696004µsmedio/167max/25oltre100,0anticipi/oltre500/crash,peer2390109; targetancoraaperto. Rispettoaccc17,060/196/35oltre100/peer2444840 riducecoda ma peggiora media/progresso, NONadottatoR1.
+R2isolata: dimezzaresolequeryadmission dellapreparazione,ogni32slot invece16. Tutti256slotsemprevisitati,stessocapacità/filtri/consegne e checkfinale;NONcambiafrequenzeacquisizione/safety/CAN/task,NONallargasoglia100us. Richiestatimerpotràattendere finoalprossimoblocco32invece16primaabortoscansionenonmutante;restacontrollofinaleprecommit. Rischiocodaunpo'piùlunga, darespingeresepeggiora; ilminoreoverheadèipotesi, nonmisuradiagnosticaseparata. NuovoflagdefaultOFFPUBLISH_PREPARED_BLOCK32richiedePreparedScan e imposta32;OFFresta16. Static/heap/PSRAM0;stessobitmap32B ecapstack128delpiano,IRAMcap8192;SDK/protezioni/frequenzeimmutati. Nativecasiadmissiongeneralizzanoconteggio2+256/blocco,stessoinvarianti,poi60sMCU identici. Nessunaconsolidazione finoadbeneficionetto econtrollimirati.

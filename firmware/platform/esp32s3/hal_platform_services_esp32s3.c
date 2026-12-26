@@ -11,6 +11,11 @@
 #include <stdatomic.h>
 #include "esp_attr.h"
 
+#if defined(SBB_DIAG_FLASH_BOOT_META) && SBB_DIAG_FLASH_BOOT_META
+#include "esp_ota_ops.h"
+volatile struct {int32_t error;uint32_t done;char idf_ver[32];} sbb_flash_bootloader_meta;
+_Static_assert(sizeof sbb_flash_bootloader_meta==40,"only public bootloader version metadata");
+#endif
 #include "esp_heap_caps.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -52,6 +57,11 @@ volatile uint32_t sbb_runtime_service_task_heap_bytes;
 volatile uint32_t sbb_runtime_service_internal_free, sbb_runtime_service_internal_largest;
 static HalQueue *runtime_events;
 static atomic_uintptr_t runtime_receiver;
+#if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
+#include "deadline_notify_esp32s3.h"
+static atomic_uint timer_receiver_waiting;
+_Static_assert(sizeof timer_receiver_waiting==4,"bounded timer wait handshake");
+#endif
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
 static atomic_uintptr_t row_trace_tasks[CONTEXT_COUNT];
 uint32_t hal_row_lock_trace_context(void)
@@ -83,6 +93,15 @@ uint8_t IRAM_ATTR hal_runtime_deadline_signal(void)
     if(task)(void)xTaskNotifyFromISR(task,1u,eSetBits,&woken);
     return woken==pdTRUE;
 }
+#if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
+uint8_t platform_runtime_timer_signal(void)
+{
+    /* pending is already published by the core1 IRQ. The owner rechecks it
+     * AFTER publishing waiting, so skipping a running owner cannot lose wake. */
+    return atomic_load_explicit(&timer_receiver_waiting,memory_order_seq_cst)
+        ?hal_runtime_deadline_signal():0;
+}
+#endif
 static void runtime_notify(void)
 {
     TaskHandle_t task=(TaskHandle_t)atomic_load_explicit(&runtime_receiver,memory_order_acquire);
@@ -111,7 +130,19 @@ ErrorCode hal_runtime_receive(HalQueue *queue,void *item,uint32_t timeout_us)
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     uint32_t causal_before=(uint32_t)hal_time_us();
 #endif
+#if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
+    if(ticks) {
+        atomic_store_explicit(&timer_receiver_waiting,1,memory_order_seq_cst);
+        if(hal_deadline_pending()) {
+            atomic_store_explicit(&timer_receiver_waiting,0,memory_order_seq_cst);
+            return HAL_EMPTY;
+        }
+    }
+#endif
     BaseType_t notified=xTaskNotifyWait(0,UINT32_MAX,&bits,ticks);
+#if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
+    if(ticks)atomic_store_explicit(&timer_receiver_waiting,0,memory_order_seq_cst);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_receive(causal_before,(uint32_t)hal_time_us());
 #endif
@@ -141,6 +172,14 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
         (unsigned)group > GROUP_USER) {
         return HAL_INVALID_PARAM;
     }
+#if defined(SBB_DIAG_FLASH_BOOT_META) && SBB_DIAG_FLASH_BOOT_META
+    if(id==CONTEXT_SAFETY&&!sbb_flash_bootloader_meta.done) {
+        esp_bootloader_desc_t description={0};
+        esp_err_t error=esp_ota_get_bootloader_description(NULL,&description);
+        for(unsigned i=0;i<32;++i)sbb_flash_bootloader_meta.idf_ver[i]=error==ESP_OK?description.idf_ver[i]:0;
+        sbb_flash_bootloader_meta.error=error;sbb_flash_bootloader_meta.done=1;
+    }
+#endif
 #if defined(SBB_DIAG_PSRAM_INTEGRITY) && SBB_DIAG_PSRAM_INTEGRITY
     if (id == CONTEXT_SYSTEM) psram_integrity_owner = round;
 #endif

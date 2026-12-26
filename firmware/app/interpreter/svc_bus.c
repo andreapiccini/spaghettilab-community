@@ -17,6 +17,14 @@
 #include "hal_platform_services.h"
 #include "interpreter_private.h"
 
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define LIGHT_SPAN(n) hal_latency_light_span(n)
+#else
+#define LIGHT_SPAN(n) ((void)0)
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#include "runtime_services.h"
+#endif
 #define RESOURCE_ENTRY 8u
 #define RESOURCE_SUBSCRIPTION 3u
 #define ALL_CHAPTERS 0xFFFFu
@@ -112,13 +120,44 @@ static ErrorCode publish_result(ProtothreadContext *ctx,TurnResult *result,Error
 #define VM_BUS_PUBLISH internal_bus_publish
 #endif
 
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+/* Bus admission is a bounded HAL query, not VM work under the bus mutex. */
+static uint8_t publication_admitted(void){return !hal_deadline_pending();}
+#endif
+static ErrorCode publish_request(ProtothreadContext *ctx,TurnResult *result,uint16_t target,const uint8_t *value,uint8_t len,uint8_t args)
+{
+#if defined(SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE) && SBB_EXPERIMENT_PUBLISH_PENDING_DEADLINE
+    /* No bus effect yet: let the existing R2 checkpoint serve the deadline,
+     * then retry this exact instruction with its arguments still intact. */
+    if(hal_deadline_pending())return publish_result(ctx,result,HAL_BUSY,args);
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    ErrorCode accepted=runtime_services_publish_submit(pt_of(ctx),interpreter_program_epoch(),ctx->pc,target,value,len,args);
+    if(accepted!=HAL_NOT_SUPPORTED) {
+        if(accepted==ERR_OK) {
+            vm_bus_retry_mask|=UINT32_C(1)<<pt_of(ctx);
+            ctx->wait_reason=WAIT_PUBLICATION;ctx->wake_us=UINT64_MAX;
+            *result=TURN_WAITING;return ERR_OK; /* PC already denotes continuation. */
+        }
+        return publish_result(ctx,result,accepted,args);
+    }
+#endif
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+    return publish_result(ctx,result,internal_bus_try_publish_prepared(target,OWNER_PROTOTHREAD(pt_of(ctx)),value,len,publication_admitted),args);
+#else
+    return publish_result(ctx,result,VM_BUS_PUBLISH(target,OWNER_PROTOTHREAD(pt_of(ctx)),value,len),args);
+#endif
+}
+
 /* Backlog: VM-05. publish(topic, value i or f). */
 ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
     const uint32_t topic = ARG(ctx, 2, 0);
+    LIGHT_SPAN(501);
     ErrorCode err = check_owner(ctx, topic);
     uint16_t target=(uint16_t)topic;
+    LIGHT_SPAN(502);
     if(err==ERR_OK)err=instance_topic(ctx,(uint16_t)topic,&target);
     if (err != ERR_OK) {
         return err;
@@ -126,8 +165,10 @@ ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
     uint8_t bytes[4];
     const uint32_t value = ARG(ctx, 2, 1);
     memcpy(bytes, &value, sizeof bytes); /* little-endian target */
-    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)), bytes, 4);
-    return publish_result(ctx,result,err,2);
+    LIGHT_SPAN(503);
+    err = publish_request(ctx,result,target,bytes,4,2);
+    LIGHT_SPAN(504);
+    return err;
 }
 
 ErrorCode interpreter_owned_topic(ProtothreadContext *ctx,uint32_t topic,uint16_t *target)
@@ -150,9 +191,7 @@ ErrorCode svc_publish_bytes(ProtothreadContext *ctx, TurnResult *result)
     if (ref >= package.n_buffers || len == 0 || len > 8 || len > buffers[ref].size) {
         return VM_INVALID_ARGUMENT;
     }
-    err = VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(pt_of(ctx)),
-                               buffers[ref].data, (uint8_t)len);
-    return publish_result(ctx,result,err,3);
+    return publish_request(ctx,result,target,buffers[ref].data,(uint8_t)len,3);
 }
 
 /* Backlog: VM-05. read(topic) -> value, i quality. */

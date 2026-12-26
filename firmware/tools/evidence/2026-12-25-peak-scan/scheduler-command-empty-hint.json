@@ -1,0 +1,148 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35350,
+    "mean_extra_us": 17.138557284299857,
+    "max_extra_us": 162,
+    "sum_extra_us": 605848,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 25,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000406,
+    "max_at_us_mod32": 58401867,
+    "max_at_from_start_us": 48902654
+  },
+  "criterion_passed": true,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "firmware_image": {
+    "bytes": 1441344,
+    "sha256": "e8e3ed57041afccdd954d2dd32e29acb08c3ebdf64f481dff06f220d990f7820",
+    "flow_version": "1.0.0"
+  },
+  "source_commit": "deb18c859b7922e6a69ba18371edf125b2083e29",
+  "raw_result_sha256": "deed401b1286bbbc350f64f9fc10213838efccd26899050edd7a6d44d62cc4be",
+  "qualification_scope": "Physical60s, same1ms histogram fixture plus math/publish peer; two radiosREADY; not simultaneous network data or ADC. All experiment flags defaultOFF; no release adoption.",
+  "memory_delta": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f1b4",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f224",
+        "bytes": 159
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "40385040",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "40380324",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380384",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "403804c8",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403804e0",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380534",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c480",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038da1c",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038da44",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038da60",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038db48",
+        "bytes": 1446
+      },
+      {
+        "name": "may_run",
+        "address": "4038e828",
+        "bytes": 44
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f2c4",
+        "bytes": 130
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f16c",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e0f0",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f190",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f348",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038f44c",
+        "bytes": 696
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e654",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038f704",
+        "bytes": 572
+      }
+    ],
+    "total_r2_iram_bytes": 5786,
+    "static_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  }
+}

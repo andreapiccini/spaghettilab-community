@@ -1,0 +1,55 @@
+{
+  "completed": true,
+  "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+  "image_sha256": "4059b034d8a003c2c283de1175aaf86c78f5a5e5da826281a4e33291ee6bcba5",
+  "timing": {
+    "samples": 35242,
+    "mean_extra_us": 18.74138811645196,
+    "max_extra_us": 239,
+    "sum_extra_us": 660484,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 47,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001149,
+    "max_at_us_mod32": 24222927,
+    "max_at_from_start_us": 14740858
+  },
+  "compute_progress": {
+    "snapshot": 2,
+    "protothread": 1,
+    "position": 225,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [
+      1537281215,
+      31
+    ],
+    "locals": [
+      1101008847,
+      2418562,
+      438,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "crash_counter_before": 0,
+  "crash_counter_after": 0,
+  "adopted": false,
+  "status": "Improved screening, 100us target NOT met; no full functional qualification"
+}

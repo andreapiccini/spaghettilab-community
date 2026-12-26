@@ -1,6 +1,10 @@
 # Module interpreter (app). Backlog: FND-01, VM-01, VM-05 (services), VM-06 (diagnostics).
 include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/sbb_module.cmake)
-sbb_module(REQUIRES common generated platform_services internal_bus diagnostics row_manager safety_supervisor io_access device_registry meter generator)
+set(_sbb_publish_worker_deps)
+if(SBB_EXPERIMENT_VM_PUBLISH_WORKER)
+  list(APPEND _sbb_publish_worker_deps runtime_services)
+endif()
+sbb_module(REQUIRES ${_sbb_publish_worker_deps} common generated platform_services internal_bus diagnostics row_manager safety_supervisor io_access device_registry meter generator)
 
 # SYS-03: deliberately blocking test service exists only in embedded demos.
 if(SBB_DEMO_PACKAGE AND NOT CMAKE_BUILD_EARLY_EXPANSION)

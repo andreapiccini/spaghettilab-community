@@ -51,6 +51,9 @@ typedef enum {
     WAIT_TOPIC = 2,
     WAIT_OPERATION = 3,
     WAIT_COMMAND = 4
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    ,WAIT_PUBLICATION = 5 /* Runtime continuation, no HAL operation or timer. */
+#endif
 } WaitReason;
 
 /** Who owns a topic or subscribes: a log source (0-31, system_tables.h),

@@ -1,3 +1,8 @@
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+#define STATUS_DIRTY() interpreter_status_changed()
+#else
+#define STATUS_DIRTY() ((void)0)
+#endif
 /** Round-robin execution and waits. Backlog: SCH-01..04; D11, D12, D85. */
 #include "io_access.h"
 #include "device_registry.h"
@@ -17,6 +22,12 @@
 #include "interpreter.h"
 #include "row_manager.h"
 #include "system_tables.h"
+
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define LIGHT_SPAN(n) hal_latency_light_span(n)
+#else
+#define LIGHT_SPAN(n) ((void)0)
+#endif
 
 typedef struct {
     RuntimeCommand command;
@@ -67,7 +78,7 @@ static ErrorCode r2_run(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t pre
 #endif
     logical_us[pt]=total>UINT32_MAX?UINT32_MAX:(uint32_t)total;
     ProtothreadContext *ctx;interpreter_context(pt,&ctx);
-    if(logical_us[pt]>ctx->turn_us_max)ctx->turn_us_max=logical_us[pt];
+    if(logical_us[pt]>ctx->turn_us_max){ctx->turn_us_max=logical_us[pt];STATUS_DIRTY();}
 #if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
     r2_finish_urgency(pt,ctx);
 #endif
@@ -145,6 +156,9 @@ static void wake_waits(void)
         ProtothreadContext *ctx;
         (void)interpreter_context(pt, &ctx);
         if (ctx->state != PT_WAITING) continue;
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        if(ctx->wait_reason==WAIT_PUBLICATION)continue;
+#endif
         if(ctx->wait_reason==WAIT_COMMAND) {
             if((int64_t)(now-ctx->wake_us)>=0) {
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
@@ -283,7 +297,7 @@ static ErrorCode execute(SchedulerCommand command)
             if(device_registry_cancel_operation(ctx->operation_id)==1)interpreter_release_operation(ctx->operation_id);
             (void)io_access_cancel_operation(ctx->operation_id);io_access_cancel_pt(pt);meter_cancel_pt(pt);generator_cancel_pt(pt);
             ctx->retry_pending=0;
-            ctx->state = PT_DONE;
+            ctx->state = PT_DONE;STATUS_DIRTY();
             ctx->wait_reason = WAIT_NONE;
             ctx->operation_id = 0;
         }
@@ -321,14 +335,36 @@ static ErrorCode execute(SchedulerCommand command)
     return ERR_OK;
 }
 
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+void scheduler_poll_async_services(void)
+{
+    RuntimePublishOutput output;
+    if(runtime_services_publish_take(&output)&&!output.retired) {
+        LIGHT_SPAN(820);
+        ErrorCode err=interpreter_publication_done(output.pt,output.epoch,output.continuation_pc,output.arg_count,output.result);
+        LIGHT_SPAN(821);
+        if(err!=ERR_OK)diagnostics_log(LOG_WARNING,LOG_SOURCE_SCHEDULER,err,output.pt,(int32_t)output.continuation_pc);
+    }
+}
+#endif
+#if ((defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER) || (defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) && SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT)) && defined(__GNUC__) && !defined(__clang__)
+__attribute__((noipa)) /* Keep the exact audited IRAM symbol, no $part$ clone. */
+#endif
 static void drain_commands(void)
 {
-#if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    scheduler_poll_async_services();
+    if(runtime_services_publish_pending())return; /* Keep command wake/queue until atomic service retires. */
+#endif
+#if defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) && SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT
+    if(!atomic_exchange_explicit(&deadline_commands_pending,0,memory_order_acq_rel))return;
+#elif defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     atomic_store_explicit(&deadline_commands_pending,0,memory_order_release);
 #endif
     SchedulerQueuedCommand item;
     /* Bound work even if producers continuously enqueue new commands. */
-    for (unsigned i = 0; i < 16 && hal_queue_receive(commands, &item, 0) == ERR_OK; i++) {
+    unsigned drained=0;
+    for (; drained < 16 && hal_queue_receive(commands, &item, 0) == ERR_OK; drained++) {
         ErrorCode err;
         if(item.command.kind==CMD_PAUSE_ALL&&item.command.pt==0xff&&debug_pause_handler) {
             debug_pause_handler(item.command.arg,item.command.value);err=ERR_OK;
@@ -340,6 +376,11 @@ static void drain_commands(void)
         } else err = execute((SchedulerCommand)item.command.kind);
         if (item.reply != NULL) item.reply(item.token, err);
     }
+#if defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) && SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT
+    /* A full drain may leave concurrently queued work. One conservative
+     * extra empty probe is preferable to forgetting a published command. */
+    if(drained==16)atomic_store_explicit(&deadline_commands_pending,1,memory_order_release);
+#endif
 }
 
 uint32_t scheduler_wait_us(void)
@@ -357,6 +398,9 @@ uint32_t scheduler_wait_us(void)
         ProtothreadContext *ctx;
         (void)interpreter_context(pt, &ctx);
         if (ctx->state == PT_READY && !(ctx->debug_flags & 1u)) return 0;
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        if(ctx->wait_reason==WAIT_PUBLICATION)continue;
+#endif
         if (ctx->state != PT_WAITING ||
             (ctx->wait_reason == WAIT_TOPIC && ctx->wake_us == UINT64_MAX)) continue;
         const int64_t delta = (int64_t)(ctx->wake_us - now);
@@ -371,7 +415,8 @@ ErrorCode scheduler_round(void)
     const uint64_t start = hal_time_us();
     uint8_t slowest_pt = 0;
     uint64_t slowest_us = 0;
-    drain_commands();
+    LIGHT_SPAN(401);drain_commands();
+    LIGHT_SPAN(402);
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     if(deadline_failed)return HAL_IO;
     ErrorCode deadline_result=scheduler_deadline_refresh();
@@ -382,12 +427,13 @@ ErrorCode scheduler_round(void)
     if(deadline_result!=ERR_OK)return deadline_result;
 #endif
 #endif
+    LIGHT_SPAN(403);
     if (
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
         r2_service_allowed() &&
 #endif
         !configuration_held && !paused && !stopped && (!run_guard || run_guard()) && (!rows_bound || scheduler_rows_detach_status() == ERR_OK)) {
-        wake_waits();
+        LIGHT_SPAN(404);wake_waits();
 #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
         /* Dispatch the expirations we just discovered through the bounded
          * urgent path, before the ordinary D10 loop. Same checkpoint, moved. */
@@ -420,6 +466,7 @@ ErrorCode scheduler_round(void)
 #if !defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) || !SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
             urgent_mask&=~(UINT32_C(1)<<pt);
 #endif
+            LIGHT_SPAN(405);
             (void)r2_run(pt,&result,D10_INSTRUCTIONS_PER_TURN,deadline_ready&&hal_deadline_active());
 #elif defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
             urgent_mask&=~(UINT32_C(1)<<pt);
@@ -428,13 +475,17 @@ ErrorCode scheduler_round(void)
 #else
             (void)interpreter_run_turn(pt, &result);
 #endif
+            LIGHT_SPAN(406);
             ran = 1;
             uint64_t elapsed = hal_time_us() - turn_start;
             if (elapsed > slowest_us) { slowest_us = elapsed; slowest_pt = pt; }
-            if (elapsed > ctx->turn_us_max)
+            if (elapsed > ctx->turn_us_max) {
                 ctx->turn_us_max = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+                STATUS_DIRTY();
+            }
             cursor = (uint8_t)((pt + 1u) % count);
-            drain_commands();
+            LIGHT_SPAN(407);drain_commands();
+            LIGHT_SPAN(408);
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
             deadline_result=scheduler_deadline_refresh();
             if(deadline_result!=ERR_OK)return deadline_result;
@@ -445,6 +496,7 @@ ErrorCode scheduler_round(void)
 #endif
         }
     }
+    LIGHT_SPAN(410);
     const uint64_t elapsed = hal_time_us() - start;
     if (elapsed > D12_SLOW_ROUND_US)
         diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, 0xF004,
@@ -541,6 +593,9 @@ ErrorCode scheduler_deadline_refresh(void)
     for(uint8_t pt=0;pt<count;++pt) {
         ProtothreadContext *ctx;interpreter_context(pt,&ctx);
         if(ctx->state!=PT_READY||ctx->debug_flags&1u)urgent_mask&=~(UINT32_C(1)<<pt);
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        if(ctx->wait_reason==WAIT_PUBLICATION)continue;
+#endif
         if(ctx->state!=PT_WAITING||(ctx->wait_reason==WAIT_TOPIC&&ctx->wake_us==UINT64_MAX))continue;
         if(earliest==UINT64_MAX||(int64_t)(ctx->wake_us-earliest)<0)earliest=ctx->wake_us;
     }
@@ -553,20 +608,43 @@ ErrorCode scheduler_deadline_refresh(void)
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 ErrorCode scheduler_executor_checkpoint(void)
 {
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+    hal_latency_light_span(900u+hal_deadline_pending());
+#endif
     if(!deadline_ready)return ERR_OK;
-    if(!deadline_failed&&!hal_deadline_pending()&&!urgent_mask&&!atomic_load_explicit(&deadline_commands_pending,memory_order_acquire))return ERR_OK;
+    if(!deadline_failed&&!hal_deadline_pending()&&!urgent_mask&&!atomic_load_explicit(&deadline_commands_pending,memory_order_acquire)){
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+        hal_latency_light_span(909);
+#endif
+        return ERR_OK;
+    }
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     if(hal_deadline_pending())hal_causal_checkpoint(0);
 #endif
     drain_commands();uint32_t epoch=program_epoch,served=0;
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+    hal_latency_light_span(902);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_checkpoint(1);
 #endif
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+    uint8_t permitted=deadline_allowed();hal_latency_light_span(permitted?903:904);
+    if(!permitted){hal_deadline_cancel();urgent_mask=0;return deadline_failed?HAL_IO:ERR_OK;}
+#else
     if(!deadline_allowed()){hal_deadline_cancel();urgent_mask=0;return deadline_failed?HAL_IO:ERR_OK;}
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_checkpoint(2);
 #endif
-    hal_deadline_ack();wake_waits();
+    hal_deadline_ack();
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+    hal_latency_light_span(905);
+#endif
+    wake_waits();
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+    hal_latency_light_span(906);
+#endif
     uint8_t count;interpreter_count(&count);
 #if defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
     uint32_t remainder=0;uint8_t first_left=count;
@@ -589,6 +667,9 @@ ErrorCode scheduler_executor_checkpoint(void)
         uint32_t bit=UINT32_C(1)<<chosen;served|=bit;remainder&=~bit;
         if(fresh){urgent_mask&=~bit;--first_left;}
         urgent_cursor=(uint8_t)((chosen+1u)%count);
+#if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+        hal_latency_light_span(907);
+#endif
         TurnResult result;ErrorCode err=r2_run(chosen,&result,fresh?1:SBB_RUNTIME_FRAGMENT_INSTRUCTIONS-1u,0);ran=1;
         if(err!=ERR_OK)return err;
         if(epoch!=program_epoch)break;
@@ -717,7 +798,7 @@ static inline __attribute__((always_inline)) ErrorCode deadline_checkpoint_one(u
 #endif
         (void)interpreter_run_deadline_turn(chosen,&result,quantum,0);ran=1;
         ProtothreadContext *ctx;interpreter_context(chosen,&ctx);uint64_t elapsed=hal_time_us()-start;
-        if(elapsed>ctx->turn_us_max)ctx->turn_us_max=elapsed>UINT32_MAX?UINT32_MAX:(uint32_t)elapsed;
+        if(elapsed>ctx->turn_us_max){ctx->turn_us_max=elapsed>UINT32_MAX?UINT32_MAX:(uint32_t)elapsed;STATUS_DIRTY();}
         if(elapsed>D12_SLOW_ROUND_US)diagnostics_log(LOG_WARNING,LOG_SOURCE_SCHEDULER,0xF004,chosen,(int32_t)elapsed);
         drain_commands();
     }

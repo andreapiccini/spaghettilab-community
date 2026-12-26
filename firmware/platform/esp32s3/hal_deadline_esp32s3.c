@@ -24,12 +24,22 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "esp_attr.h"
-#if defined(SBB_EXPERIMENT_DEADLINE_LEAD_32US) && SBB_EXPERIMENT_DEADLINE_LEAD_32US
+#if defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
+#define DEADLINE_WAKE_LEAD_US 64u
+#elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_48US) && SBB_EXPERIMENT_DEADLINE_LEAD_48US
+#define DEADLINE_WAKE_LEAD_US 48u
+#elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_32US) && SBB_EXPERIMENT_DEADLINE_LEAD_32US
 #define DEADLINE_WAKE_LEAD_US 32u
 #elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_16US) && SBB_EXPERIMENT_DEADLINE_LEAD_16US
 #define DEADLINE_WAKE_LEAD_US 16u
 #else
 #define DEADLINE_WAKE_LEAD_US 0u
+#endif
+#if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
+#include "deadline_notify_esp32s3.h"
+#define SBB_TIMER_DEADLINE_SIGNAL() platform_runtime_timer_signal()
+#else
+#define SBB_TIMER_DEADLINE_SIGNAL() hal_runtime_deadline_signal()
 #endif
 static gptimer_handle_t deadline_timer;
 static HalQueue *deadline_queue;
@@ -43,10 +53,12 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
 {
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
     uint32_t light_entry_us=(uint32_t)esp_timer_get_time();
+    atomic_store_explicit(&light_marks_active,1,memory_order_release);
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     atomic_store_explicit(&trace_irq_task,SBB_DEADLINE_TRACE_TASK(),memory_order_release);
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    atomic_store_explicit(&light_irq_span,atomic_load_explicit(&light_span,memory_order_acquire),memory_order_release);
     atomic_store_explicit(&light_irq_due,atomic_load_explicit(&light_alarm_due,memory_order_acquire),memory_order_release);
 #endif
 #if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
@@ -77,11 +89,11 @@ static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 #if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
     uint32_t notify_begin=(uint32_t)esp_timer_get_time();
-    uint8_t notify_woken=hal_runtime_deadline_signal();
+    uint8_t notify_woken=SBB_TIMER_DEADLINE_SIGNAL();
     atomic_store_explicit(&census_notify_us,(uint32_t)esp_timer_get_time()-notify_begin,memory_order_release);
     return notify_woken!=0;
 #else
-    return hal_runtime_deadline_signal()!=0; /* Driver yields once; pending persists. */
+    return SBB_TIMER_DEADLINE_SIGNAL()!=0; /* Driver yields once; pending persists. */
 #endif
 #else
     BaseType_t woken=pdFALSE;

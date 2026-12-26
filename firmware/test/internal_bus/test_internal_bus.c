@@ -18,6 +18,13 @@
 #include "internal_bus.h"
 #include "system_tables.h"
 
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+static uint8_t admit_all_publications(void){return 1;}
+#define TEST_PUBLISH(network,who,value,len) internal_bus_try_publish_prepared(network,who,value,len,admit_all_publications)
+#else
+#define TEST_PUBLISH internal_bus_publish
+#endif
+
 #define OWNER_A OWNER_PROTOTHREAD(1)
 #define OWNER_B OWNER_PROTOTHREAD(2)
 
@@ -36,7 +43,7 @@ static void publish_real(uint16_t network, OwnerId who, float v, ErrorCode expec
 {
     uint8_t bytes[4];
     memcpy(bytes, &v, 4);
-    TEST_ASSERT_EQUAL_UINT16(expected, internal_bus_publish(network, who, bytes, 4));
+    TEST_ASSERT_EQUAL_UINT16(expected, TEST_PUBLISH(network, who, bytes, 4));
 }
 
 static float read_real(uint16_t network, uint64_t *t, Quality *q)
@@ -195,7 +202,7 @@ static void declare_event_400(void)
 static void publish_int(uint16_t network, int32_t v)
 {
     TEST_ASSERT_EQUAL_UINT16(ERR_OK,
-                             internal_bus_publish(network, OWNER_A, (const uint8_t *)&v, 4));
+                             TEST_PUBLISH(network, OWNER_A, (const uint8_t *)&v, 4));
 }
 
 /* BUS-02 row 1: X and Y on event 400 -> in both queues, both woken; a
@@ -414,7 +421,7 @@ static void test_source_lost_unreachable(void)
                                                           100, 0, &local));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_set_received(0x0201, 3));
     int32_t v = 5;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_publish(0x0201, OWNER_CAN, (uint8_t *)&v, 4));
+    TEST_ASSERT_EQUAL_UINT16(ERR_OK, TEST_PUBLISH(0x0201, OWNER_CAN, (uint8_t *)&v, 4));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_set_source_lost(2));
     TEST_ASSERT_EQUAL_INT(QUALITY_GOOD, quality_of(0x0201));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_set_source_lost(3));
@@ -447,7 +454,7 @@ static void test_quality_loss_wakes_byte_value_without_system_action_or_empty_sa
  internal_bus_add_subscriber(LOG_SOURCE_DEBUG_CONTROL,SUBSCRIBER_SYSTEM_ACTION,record_action,&action);internal_bus_subscribe(0x200,action,NULL);
  internal_bus_set_wake_hook(count_wake);action_calls=0;memset(woken,0,sizeof woken);
  internal_bus_set_source_lost(3);Event event;TEST_ASSERT_EQUAL(BUS_EMPTY,internal_bus_take_delivery(reader,local,&event));TEST_ASSERT_EQUAL(0,woken[reader]);TEST_ASSERT_EQUAL(0,action_calls);
- uint8_t byte=9;sim_advance_us(123);internal_bus_publish(0x200,OWNER_CAN,&byte,1);internal_bus_take_delivery(reader,local,&event);memset(woken,0,sizeof woken);
+ uint8_t byte=9;sim_advance_us(123);TEST_PUBLISH(0x200,OWNER_CAN,&byte,1);internal_bus_take_delivery(reader,local,&event);memset(woken,0,sizeof woken);
  internal_bus_set_source_lost(3);TEST_ASSERT_EQUAL(1,woken[reader]);TEST_ASSERT_EQUAL(1,action_calls);
  TEST_ASSERT_EQUAL(ERR_OK,internal_bus_take_delivery(reader,local,&event));TEST_ASSERT_EQUAL(1,event.len);TEST_ASSERT_EQUAL(9,event.data[0]);TEST_ASSERT_EQUAL(123,event.timestamp_us);
  internal_bus_mark_stale(0x200);TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE,quality_of(0x200));TEST_ASSERT_EQUAL(1,woken[reader]);
@@ -456,9 +463,9 @@ static void test_filtered_value_quality_recovers_without_replacing_filtered_data
 {
  uint8_t local;internal_bus_declare(0x200,TOPIC_KIND_VALUE,TOPIC_FORMAT_REAL,0,OWNER_CAN,100,0,&local);internal_bus_set_received(0x200,3);
  uint8_t reader=add_pt(1);SubscribeFilter filter={.deadband=10};internal_bus_subscribe(0x200,reader,&filter);internal_bus_set_wake_hook(count_wake);
- float value=1;sim_advance_us(100);internal_bus_publish(0x200,OWNER_CAN,(uint8_t *)&value,4);Event event;internal_bus_take_delivery(reader,local,&event);
+ float value=1;sim_advance_us(100);TEST_PUBLISH(0x200,OWNER_CAN,(uint8_t *)&value,4);Event event;internal_bus_take_delivery(reader,local,&event);
  internal_bus_set_source_lost(3);internal_bus_take_delivery(reader,local,&event);memset(woken,0,sizeof woken);
- value=1.1f;sim_advance_us(100);internal_bus_publish(0x200,OWNER_CAN,(uint8_t *)&value,4);
+ value=1.1f;sim_advance_us(100);TEST_PUBLISH(0x200,OWNER_CAN,(uint8_t *)&value,4);
  TEST_ASSERT_EQUAL(QUALITY_GOOD,quality_of(0x200));TEST_ASSERT_EQUAL(1,woken[reader]);TEST_ASSERT_EQUAL(ERR_OK,internal_bus_take_delivery(reader,local,&event));
  float filtered;memcpy(&filtered,event.data,4);TEST_ASSERT_EQUAL_FLOAT(1,filtered);TEST_ASSERT_EQUAL(100,event.timestamp_us);
 }
@@ -565,10 +572,64 @@ static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic
     index_order_count=0;publish_real(TOPIC_VPORT_VOLTAGE,LOG_SOURCE_POWER,5,ERR_OK);
     TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(3,index_order[0]);
 }
+#if (defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) || (defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) || (defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS) || (defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN)
+static uint8_t sparse_order[64];static unsigned sparse_calls;
+static void record_sparse_order(uint8_t subscriber){if(sparse_calls<64)sparse_order[sparse_calls]=subscriber;++sparse_calls;}
+static void test_active_slots_preserve_capacity_and_wakes_across_word_boundaries(void)
+{
+ uint8_t ids[INTERNAL_BUS_SUBSCRIBERS],local;
+ for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIBERS;i++)TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_A,i<32?SUBSCRIBER_PROTOTHREAD:SUBSCRIBER_FLOW,NULL,&ids[i]));
+ for(unsigned topic=0;topic<7;topic++)TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare((uint16_t)(0x3100+topic),TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,UNIT_NONE,OWNER_A,0,0,&local));
+ for(unsigned slot=0;slot<256;slot++)TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe((uint16_t)(0x3100+slot/INTERNAL_BUS_SUBSCRIBERS),ids[slot%INTERNAL_BUS_SUBSCRIBERS],NULL));
+ const unsigned holes[]={1,31,32,63,255};const uint8_t expected[]={47,32,31,0,46};
+ for(unsigned n=0;n<5;n++)TEST_ASSERT_EQUAL(ERR_OK,internal_bus_unsubscribe((uint16_t)(0x3100+holes[n]/INTERNAL_BUS_SUBSCRIBERS),ids[holes[n]%INTERNAL_BUS_SUBSCRIBERS]));
+ for(unsigned n=0;n<5;n++)TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x3106,ids[expected[n]],NULL));
+ sparse_calls=0;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_set_wake_hook(record_sparse_order));publish_int(0x3106,42);
+ const uint8_t expected_wake[]={0,31,32,46,47};
+ TEST_ASSERT_EQUAL(5,sparse_calls);TEST_ASSERT_EQUAL_UINT8_ARRAY(expected_wake,sparse_order,5);
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_remove_user_topics());
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_A,SUBSCRIBER_FLOW,NULL,&ids[0]));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x3106,TOPIC_KIND_VALUE,TOPIC_FORMAT_INT,UNIT_NONE,OWNER_A,0,0,&local));
+ TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x3106,ids[0],NULL));sparse_calls=0;publish_int(0x3106,77);
+ TEST_ASSERT_EQUAL(1,sparse_calls);TEST_ASSERT_EQUAL(ids[0],sparse_order[0]);
+}
+#endif
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+static unsigned admission_queries,admission_reject_at;
+static uint8_t controlled_admission(void){return ++admission_queries!=admission_reject_at;}
+static void test_preparation_abort_preserves_value_time_filter_and_changed(void)
+{
+    declare_300();uint8_t subscriber,changed;uint64_t before,after;Quality quality;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_FLOW,NULL,&subscriber));
+    SubscribeFilter filter={.deadband=10.0f};
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x012c,subscriber,&filter));
+    sim_advance_us(1);publish_real(0x012c,OWNER_A,10.0f,ERR_OK);
+    TEST_ASSERT_EQUAL_FLOAT(10.0f,read_real(0x012c,&before,&quality));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(subscriber,0x012c,&changed));TEST_ASSERT_EQUAL(1,changed);
+    float aborted=20.0f;admission_queries=0;admission_reject_at=5;sim_advance_us(10);
+    TEST_ASSERT_EQUAL(HAL_BUSY,internal_bus_try_publish_prepared(0x012c,OWNER_A,(const uint8_t *)&aborted,4,controlled_admission));
+    TEST_ASSERT_EQUAL(5,admission_queries);
+    TEST_ASSERT_EQUAL_FLOAT(10.0f,read_real(0x012c,&after,&quality));TEST_ASSERT_EQUAL_UINT64(before,after);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(subscriber,0x012c,&changed));TEST_ASSERT_EQUAL(0,changed);
+    float accepted=21.0f;admission_queries=0;admission_reject_at=0;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_try_publish_prepared(0x012c,OWNER_A,(const uint8_t *)&accepted,4,controlled_admission));
+    TEST_ASSERT_EQUAL(2+INTERNAL_BUS_SUBSCRIPTIONS/SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS,admission_queries); /* initial +blocks +final commit */
+    TEST_ASSERT_EQUAL_FLOAT(21.0f,read_real(0x012c,&after,&quality));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(subscriber,0x012c,&changed));TEST_ASSERT_EQUAL(1,changed);
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_changed(subscriber,0x012c,&changed));TEST_ASSERT_EQUAL(0,changed);
+}
+#endif
 int main(void)
 {
     /* Also runs with the index OFF: expected behavior comes from the original implementation. */
-    UNITY_BEGIN();RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+    RUN_TEST(test_preparation_abort_preserves_value_time_filter_and_changed);
+#endif
+#if (defined(SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) && SBB_EXPERIMENT_BUS_ACTIVE_SUBSCRIPTIONS) || (defined(SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) && SBB_EXPERIMENT_BUS_TOPIC_KEYS_DRAM) || (defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS) || (defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN)
+    RUN_TEST(test_active_slots_preserve_capacity_and_wakes_across_word_boundaries);
+#endif
+RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
     RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
     RUN_TEST(test_system_topics_declared);
     RUN_TEST(test_owner_publishes);

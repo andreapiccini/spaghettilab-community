@@ -203,3 +203,9 @@ ErrorCode vm_eval_verified_condition(uint8_t pt,const uint8_t *code,uint8_t len,
 uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult next);
 
 void interpreter_debug_reset(uint8_t pt);
+
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+#define VM_STATUS_DIRTY() interpreter_status_changed()
+#else
+#define VM_STATUS_DIRTY() ((void)0)
+#endif

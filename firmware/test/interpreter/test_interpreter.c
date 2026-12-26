@@ -278,9 +278,38 @@ static void test_exact_pt2_division_trap_reports_full_position_and_isolates_heal
     for(unsigned n=0;n<3;++n)TEST_ASSERT_EQUAL(TURN_READY,turn(3));
     TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(2,&ctx));TEST_ASSERT_EQUAL(PT_ERROR,ctx->state);
 }
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+static void test_status_revision_tracks_alive_changes_and_failed_replacement(void)
+{
+    uint32_t previous=interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_acceptance_sbp,sizeof vm_acceptance_sbp));
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    previous=interpreter_status_revision();
+    TEST_ASSERT_EQUAL(TURN_READY,turn(3)); /* Alive before/after, no telemetry change. */
+    TEST_ASSERT_EQUAL(previous,interpreter_status_revision());
+    TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    previous=interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_reset_context(0));
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    previous=interpreter_status_revision();
+    TEST_ASSERT_EQUAL(TURN_ERROR,turn(2));
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    previous=interpreter_status_revision();
+    TEST_ASSERT_NOT_EQUAL(ERR_OK,interpreter_load(nops_sbp,1));
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    previous=interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());
+    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+}
+#endif
 int main(void)
 {
-    UNITY_BEGIN();RUN_TEST(test_exact_jnz_counter_reaches_ten);RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
+    UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+    RUN_TEST(test_status_revision_tracks_alive_changes_and_failed_replacement);
+#endif
+    RUN_TEST(test_exact_jnz_counter_reaches_ten);RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
     RUN_TEST(test_three_protothreads);
     RUN_TEST(test_too_many_protothreads);
     RUN_TEST(test_driver_instance_and_reset);

@@ -92,6 +92,9 @@ static void prepared(ErrorCode error)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
  (void)runtime_services_registry_open();
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ (void)runtime_services_publish_open();
+#endif
 }
 ErrorCode program_manager_update_begin(void)
 {
@@ -121,6 +124,9 @@ static ErrorCode quiet(void)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
  ErrorCode lease=runtime_services_registry_close();if(lease!=ERR_OK)return lease;
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ ErrorCode publication_lease=runtime_services_publish_close();if(publication_lease!=ERR_OK)return publication_lease;
+#endif
  ErrorCode err=row_manager_detach_status();if(err!=ERR_OK)return err;
  if(io_access_quiescent()!=ERR_OK||device_registry_quiescent()!=ERR_OK||meter_quiescent()!=ERR_OK||
     generator_quiescent()!=ERR_OK||meter_recorder_quiescent()!=ERR_OK)return HAL_BUSY;
@@ -133,6 +139,9 @@ void program_reconfigure_round(void)
  if(phase==CONFIG_REQUESTED) {
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
   (void)runtime_services_registry_close();
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+  (void)runtime_services_publish_close();
 #endif
   config.was_running=scheduler_execution_enabled();config.was_paused=scheduler_globally_paused();
   program_runtime_attached(&config.bytes,&config.size);
@@ -167,6 +176,9 @@ void program_reconfigure_round(void)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
  if(runtime_services_registry_close()!=ERR_OK)return;
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ if(runtime_services_publish_close()!=ERR_OK)return;
+#endif
  ErrorCode err=ERR_OK;
  if(!config.update&&!config.commit&&config.installed) {
   err=program_runtime_detach();
@@ -190,6 +202,9 @@ void program_reconfigure_round(void)
  config_unlock();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
  (void)runtime_services_registry_open();
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ (void)runtime_services_publish_open();
 #endif
 }
 

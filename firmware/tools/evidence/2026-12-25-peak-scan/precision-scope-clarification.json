@@ -1,0 +1,8 @@
+{
+  "scope": "Metadata correction only, original raw measurements/files retained unchanged",
+  "original_template_label": "lead32 unchanged",
+  "actual_compiler_profile": "DEADLINE_LEAD_64US=1, LEAD_32US absent, LEAD_48US absent; PM_RUNTIME_IRAM ON; TIMER_NOTIFY_ONLY_WAITING and PM_STATUS_HELPERS_IRAM OFF; protected SDK unchanged",
+  "image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+  "evidence": "candidate-build.json macro_delta and frozen compile_commands.json; first screen timings valid despite stale copied narrative scope label",
+  "no_measurement_rewritten": true
+}

@@ -21,6 +21,10 @@
 #include "interpreter_private.h"
 #include "io_access.h"
 
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#include "runtime_services.h"
+#include "services.h"
+#endif
 #define HEADER_BYTES 16u
 #define INDEX_BYTES 64u
 #define SECTION_COUNT 8u
@@ -32,10 +36,20 @@
 Package package;
 ProtothreadContext contexts[MAX_PROTOTHREADS];
 uint8_t context_count;
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+static uint32_t status_revision;
+uint32_t interpreter_status_revision(void){return status_revision;}
+void interpreter_status_changed(void){++status_revision;}
+#endif
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
 uint32_t vm_bus_retry_mask;
 _Static_assert(MAX_PROTOTHREADS<=32,"Bus retry bitmap must cover every context");
-void interpreter_cancel_bus_retries(void) {vm_bus_retry_mask=0;}
+void interpreter_cancel_bus_retries(void) {
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    runtime_services_publish_retire(255);
+#endif
+    vm_bus_retry_mask=0;
+}
 #endif
 uint32_t globals[VM_GLOBALS];
 uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
@@ -57,6 +71,7 @@ static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
 /* Backlog: FND-01, VM-01. */
 ErrorCode interpreter_init(void)
 {
+    VM_STATUS_DIRTY();
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
     interpreter_cancel_bus_retries();
 #endif
@@ -158,6 +173,7 @@ static ErrorCode assign_buffers(void)
 /* Backlog: VM-01. */
 ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
 {
+    VM_STATUS_DIRTY();
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
     interpreter_cancel_bus_retries();
 #endif
@@ -224,9 +240,13 @@ ErrorCode interpreter_reset_context(uint8_t pt)
     ProtothreadContext *ctx = &contexts[pt];
     const uint16_t chapter = ctx->chapter;
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    runtime_services_publish_retire(pt);
+#endif
     vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
 #endif
     const uint16_t device = ctx->device;
+    VM_STATUS_DIRTY();
     memset(ctx, 0, sizeof *ctx);
     ctx->chapter = chapter;
     ctx->device = device;
@@ -278,6 +298,7 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
     contexts[context_count].device = device;
     (void)interpreter_reset_context(context_count);
     *pt = context_count++;
+    VM_STATUS_DIRTY();
     return ERR_OK;
 }
 
@@ -287,12 +308,16 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
 static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint32_t at)
 {
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    runtime_services_publish_retire(pt);
+#endif
     vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
 #endif
     meter_cancel_pt(pt);generator_cancel_pt(pt);
     ctx->error_code = err;
     ctx->error_pc = at;
     ctx->state = PT_ERROR;
+    VM_STATUS_DIRTY();
     const uint8_t event[8] = {pt, 0, (uint8_t)err, (uint8_t)(err >> 8),
                               (uint8_t)at, (uint8_t)(at >> 8), (uint8_t)(at >> 16),
                               (uint8_t)(at >> 24)};
@@ -301,6 +326,38 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
     diagnostics_log(LOG_ERROR, LOG_SOURCE_INTERPRETER, err, pt, (int32_t)at);
     return TURN_ERROR;
 }
+
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+ErrorCode interpreter_publication_done(uint8_t pt,uint32_t epoch,uint32_t pc,uint8_t args,ErrorCode status)
+{
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(830);
+#endif
+    if(pt>=context_count||epoch!=interpreter_program_epoch()||pc<3||pc>package.code_size)return HAL_EMPTY;
+    ProtothreadContext *ctx=&contexts[pt];uint32_t bit=UINT32_C(1)<<pt;
+    if(ctx->state!=PT_WAITING||ctx->wait_reason!=WAIT_PUBLICATION||ctx->pc!=pc||!(vm_bus_retry_mask&bit)||ctx->sp<args)return HAL_EMPTY;
+    uint16_t service=rd16(package.code+pc-2);
+    if(package.code[pc-3]!=OP_SYSCALL||!((args==2&&service==SERVICE_PUBLISH)||(args==3&&service==SERVICE_PUBLISH_BYTES)))return HAL_EMPTY;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(831);
+#endif
+    ctx->wait_reason=WAIT_NONE;ctx->wake_us=0;ctx->state=PT_READY;
+    if(status==HAL_BUSY) {ctx->pc-=3;return ERR_OK;} /* No commit: retry same arguments. */
+    vm_bus_retry_mask&=~bit;
+    if(status!=ERR_OK) {
+        (void)trap(pt,ctx,status,pc-3);(void)interpreter_debug_after(pt,ctx,TURN_ERROR);return ERR_OK;
+    }
+    ctx->sp-=args;
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(832);
+#endif
+    (void)interpreter_debug_after(pt,ctx,TURN_CONTINUE);
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+    hal_latency_light_span(833);
+#endif
+    return ERR_OK;
+}
+#endif
 
 /* Backlog: VM-03. */
 /* DBG-01: select once per turn. The fast instantiation contains no debug
@@ -419,6 +476,9 @@ ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t l
 #define VM_TURN_INIT if(!*continuation)ctx->instr_count=0; VM_FRAGMENT_START uint32_t stop=ctx->instr_count+limit; if(stop>D10_INSTRUCTIONS_PER_TURN)stop=D10_INSTRUCTIONS_PER_TURN; *continuation=0;
 #define VM_TURN_LIMIT stop
 #define VM_TURN_EXHAUSTED *continuation=ctx->instr_count<D10_INSTRUCTIONS_PER_TURN;
+#if defined(SBB_EXPERIMENT_R2_POST_SERVICE_POLL) && SBB_EXPERIMENT_R2_POST_SERVICE_POLL
+#define VM_TURN_SERVICE_POLL if(code==OP_SYSCALL && ctx->instr_count<D10_INSTRUCTIONS_PER_TURN && hal_deadline_pending()) {*continuation=1;ctx->state=PT_READY;*result=TURN_READY;return ERR_OK;}
+#endif
 #define VM_TURN_FUNCTION run_fast_fragment
 #define VM_DEBUG_BEGIN
 #define VM_DEBUG_ERROR
@@ -440,6 +500,9 @@ static uint32_t fragment_debug_work[MAX_PROTOTHREADS];
 #define VM_DEBUG_CHECK if(interpreter_debug_match(pt,ctx,&debug_work)){fragment_debug_work[pt]=debug_work;*continuation=0;*result=TURN_WAITING;return ERR_OK;}
 #include "turn_loop.inc"
 #undef VM_TURN_FUNCTION
+#ifdef VM_TURN_SERVICE_POLL
+#undef VM_TURN_SERVICE_POLL
+#endif
 #undef VM_TURN_PARAMETERS
 #undef VM_TURN_LIMIT
 #undef VM_TURN_INIT
@@ -531,6 +594,7 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+    VM_STATUS_DIRTY();
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
     interpreter_cancel_bus_retries();
 #endif

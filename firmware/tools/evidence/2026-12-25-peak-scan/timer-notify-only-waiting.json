@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 36197,
+    "mean_extra_us": 13.441804569439457,
+    "max_extra_us": 131,
+    "sum_extra_us": 486553,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 22,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000444,
+    "max_at_us_mod32": 47451765,
+    "max_at_from_start_us": 38464525
+  },
+  "criterion_passed": true,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "firmware_image": {
+    "bytes": 1441840,
+    "sha256": "62ccafed9eb839748039ab2524f79e285bebc65daf868e4408b34adef9fcc834",
+    "flow_version": "1.0.0"
+  },
+  "compute_peer_progress": 2478585,
+  "raw_result_sha256": "112ed246121b246d5b58153844908846386679c73d1e5425107f3c1d916392f1",
+  "qualification_scope": "Physical60s same1ms histogram and math/publish peer, two radiosREADY; not a hard real-time guarantee or per-core free CPU measurement"
+}

@@ -1,0 +1,23 @@
+{
+  "variant": "timer-tcpip-system-core",
+  "completed": true,
+  "image_sha256": "899a6b18f1b63cc8cc1e60966bbe5733135c9b6c15ff698a7755ccdfb5858da4",
+  "timing": {
+    "samples": 35084,
+    "mean_extra_us": 27.76764337019724,
+    "max_extra_us": 187,
+    "sum_extra_us": 974200,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 731,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000474,
+    "max_at_us_mod32": 45026394,
+    "max_at_from_start_us": 13547116
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

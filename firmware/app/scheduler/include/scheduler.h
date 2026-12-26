@@ -75,3 +75,8 @@ ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits);
 /** One bounded due group and one fair ordinary fragment; Runtime only. */
 ErrorCode scheduler_executor_checkpoint(void);
 #endif
+
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+/** Runtime-only collection, before lifecycle/debug commands; executes no VM turn. */
+void scheduler_poll_async_services(void);
+#endif

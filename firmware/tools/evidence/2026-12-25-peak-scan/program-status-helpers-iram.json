@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 37583,
+    "mean_extra_us": 13.87986589681505,
+    "max_extra_us": 121,
+    "sum_extra_us": 521647,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 17,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001360,
+    "max_at_us_mod32": 21860555,
+    "max_at_from_start_us": 12320336
+  },
+  "criterion_passed": true,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "firmware_image": {
+    "bytes": 1441728,
+    "sha256": "e37bb563f3bdec743ea832476a49ae3a6842698ba9f028a79ceacd57473a6381",
+    "flow_version": "1.0.0"
+  },
+  "compute_peer_progress": 2583115,
+  "raw_result_sha256": "47d52bee9bd78f433d96434b93816745e7c46b1a4b5ac324c707affbc8cba528",
+  "decision": "Not selected standalone: mean13.879866 vs13.777877,17over100 vs8, though maximum121 vs144 and peer progress slightly higher; no confident overall benefit for extra256BIRAM"
+}

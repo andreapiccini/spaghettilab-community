@@ -5,6 +5,22 @@ tutte le attese nominali1 ms entro 1,1 ms sul carico di prova, preservando funzi
 capacità, frequenze e protezioni. Non allargare le soglie né nascondere campioni.
 Non aggiunge altre righe o obiettivi alla checklist USB/rete storica 20/20.
 
+## Ordine richiesto e campagna in corso
+
+Andrea richiede prima individuare e ridurre i picchi299us senza peggiorare
+le funzioni, poi cercare extra medio<10us. Prove fisiche60s,nessuna soglia
+allargata. [Diagnosi e confronti progressivi](../../tools/TIMER_PEAK_SCAN_2026-12-25.md).
+Correzioni ancora sperimentali/defaultOFF: VMtelemetria152B ha prodotto
+34112attese/media19,954us/max248/108oltre100; nessun nuovo PASS100us.
+Quattrogruppihost e thread2000job passano,non sostituiscono le misureMCU.
+ControlloNOP sullo stessofirmware successivo:extra>100da134a6,media19us
+invariata; nessuna funzionalità firmware rimossa nel candidato normale.
+La pubblicazione contribuisce quindi fortemente alla coda,non spiega tutta
+la media né ogni outlier. Sonda di unpicco249us esclude cambi task/kernel
+switch inqueltratto,non altriIRQ/cachemiss. Non attribuire retroattivamente
+il299storico a un solo evento nontracciato. Nuova provasliceIRAM in corso:
+cap8192,funzioni/commit/consegna preservati,nessun dato definitivo ancora.
+
 ## Contratto di prova
 
 Una scheda USB, Wi-Fi e BLE READY, fixture pubblica con un PT che attende una scadenza
@@ -62,3 +78,21 @@ La prossima proposta deve ridurre il costo dei percorsi non preemptibili senza
 spezzare commit, ordine, filtri, ownership, consegna, debug o cancellazioni.
 Non differire/rimuovere funzioni o sostituire il carico per ottenere il PASS.
 CAN e misure elettriche su due schede restano in pausa.
+
+
+### Esito Worker+confini, prova fisica60s dopo recupero USB
+3fcc effettivamente identificato daELF e riavvio ordinario confermato prima della misura:33581attese,media21,372µs,max180µs,137oltre100µs,0anticipi/crash;peer2074437. Non adottato rispetto4059b0(18,741µs,max239,47oltre100,peer2418562): massimoinferiore ma media/frequenza/progresso peggiorano. Ripristinare4059b0; nessuna soglia allargata né capacità/funzioni rimosse. Entrambiobiettivi ancoraaperti,nessunPASS100µs oqualifica completa. Dati in tools/evidence/2026-12-25-peak-scan/worker-service-boundaries.json.
+
+
+### Guardia pre-publish IRQpending: beneficio verificato, obiettivi ancora aperti
+acccb379su4059b0:35658misure60s,extra17,060µsmedio/196max/35oltre100(0,0982%),0anticipi/crash,peer2444840. Contro18,741/239/47oltre100(0,1334%)/peer2418562. Rinviasoltanto tentativo SENZAeffetti prima della pubblicazione se richiestaIRQgiàpresente(lead32us),viaPCretryesistente;argomenti econtrolli/consegnepreservati,commitnoninterrotto. Nessuna RAMstatica/IRAMaggiuntiva.8logici+8debugfisici+8sessionefisiciPASS;nonqualificacompleta négaranziaworstcase. Candidatoprovvisoriosulbanco,presetreleaseinvariato,nessunsogliaallargata. Restano35superamenti100us e media>10us;nonchiudereticket. Evidenze tools/evidence/2026-12-25-peak-scan/publish-pending-deadline*.json e piano PROPOSED_PUBLISH_PENDING_DEADLINE_2026-12-25.md.
+
+Aggiornamento esplorativo: E8,35350campioni/17,138557µs medio/162max/25oltre100,0anticipi/oltre500/crash. Nessuna chiusura target100µs o10µs. CodaScheduler vuota ottimizzata senza capacità ridotte; prove native funzionali PASS, regressioni fisiche mirate e consolidamento ancora da completare. Diagnostica separata osserva un caso21703µs legato aIRQflash tardivo; verificare standardSDKauto-suspend dopo compatibilità chip/bootloader. Conservare fallimento, non filtrare primi5s trial. Dettagli nel rapporto TIMER_PEAK_SCAN_2026-12-25.md.
+
+## Candidato precisione: obiettivi osservati, limite flash aperto
+
+Profilo separato `timer-precision-candidate`, BIN3ca9da3f: due finestre fisiche da60s,72769attese,7,660061µs medi,96µs massimo,zero anticipi e zero sforamenti oltre100µs. Superati controlli attese/debug8/gestioneprogramma8/ADC3×15000@10kHz/digitale3×150000@1MHz con due radioREADY. Standby finale16FREE/radioOFF,nessun crash o reset; nessun JTAG dopo boot SDK confermato.
+
+Il requisito è osservato in questo carico, non garantito per tutti: flash concorrente e precedente casoNVS21,703ms restano aperti. Il margine interno64µs non allarga il criterio100µs e non permette riprese anticipate; può costare CPU(upper3,2%a1kHz vs32µs,peer−1,7%vsPMIRAM32). PMIRAM occupa1536B interni in più, nessuno stack/buffer ridotto. Nessuna promozione della preset `v1-candidate`, main, tag o release. [Profilo e manutenzione](../architecture/TIMER_PRECISION_CANDIDATE_2026-12-25.md); evidenze `tools/evidence/2026-12-25-peak-scan/precision-candidate-summary.json`.
+
+Nuova istruzione dell’utente dopo il candidato: pubblicare codice/evidenze/ripresa e proseguire sui picchi durante scritture flash, prove fisiche60s senza perdere progressi o funzioni. Obiettivo aspirazionale picchi vicini10µs e media ancora inferiore; nessuna modifica dei criteri per promuovere i test. Riferimento congelato3ca, due finestre normali72769attese. La nuova campagna flash deve confrontarsi con questo riferimento e mantenere una via di ripristino esatta.

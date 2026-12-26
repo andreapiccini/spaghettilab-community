@@ -1,0 +1,13 @@
+# DEC-SCHEDULER-COMMAND-EMPTY-HINT-20261225
+
+Autonomia utente corrente(picchi/media<10us),nessunafunzione/soglia/capacità/frequenza/protezioneridotta. Prepared32 843f norm18,502/138max/29oltre100;accc17,060/196/35. Diagnostica72edavg100%copertura:IRQlag−35,347,IRQ→ready49,765,ready→entry5,595,entry→clock3,159. Non equivalgono a normaletiming,sondeperturbanti. Esistedrain_commands all'iniziocheckpoint eancora DOPOwake_waits/prima r2_run, con xQueueReceive(...0) che prende un lockSDK anche a coda vuota.
+
+## Modifica privata isolata
+FlagdefaultOFF SCHEDULER_COMMAND_EMPTY_HINT richiedeR2/deadline. Riutilizza deadline_commands_pending giàautorevole per fastpathR2: i DUEproduttori scheduler_command e scheduler_post_command pubblicanocoda PRIMA dello store-releaseflag1 e poi notificanoRuntime. Nessunaltrowriterdirettodellacoda. AccettazionepostritornaOK solo dopoflag/notify;RPCack solodopoesecuzione. Consumatoreruntimeunico.
+Dopo eventuale guardiapubworker esistente(nonclearflagfinchépendente), exchange-acqrelflag0: seera0 saltare SOLO iltentativoqueuevuota;se1 stessa scansionecomandi/callback/ordine/limite16. Dopo16elementi RIASSERIREflag1 conservativamente per nondimenticarelavororesiduo duranteproducerconcurrenti; sevuota successivopassofaràunasolalettura vuota. Unproducerchepubblicadoposcambioimpostacomunque1,nonazzerarloallafine. Il brevegap fraenqueueeflagègiàcoperto dalla linearizzazionedellapost,flagvieneimpostatoprimadelritorno e dellanotifica;nessunComandoaccettatopuòrestaredimenticato. Safetyguard/stopatomico restano controllatiimmediatamente primaVMcomeprima.
+
+Static0B(dato4Bgiàesiste),nessunAPI/format/heap/PSRAM/task/codaaggiunta,capacitàqueue16edrain16immutati. ManteneresimboloIRAMesattodrain_commands connoipaGCCsoloflagONcomealtroesperimentoWorker;capR2tot8192,IRAMdelta−256..+256quantificato,stack≤32aggiuntivoatteso. SDK/protezioni/clockimmutati.
+
+MinimocontrolloStatiScheduler/VMretry/Bus: raffica16+queuefull,riempimentodacallback40FIFO,pubblicazionenuovodopovuoto,nodoppieesecuzioni;testscenario/logici nonprovatempo. PoiunaOTAconfermata e60sMCU stessofixture/twoREADY su843f. Mantenere solo benefici,poi debug/sessionefisicimirati. Ripristinoacccriferimentoqualificatomedio o843fsecontinuanoesperimenti,nessunaadopreset/tag.
+
+Evento separato daNONnascondere: tracer a310 mostra1/29121 ritardo21,703ms,maxIRQlag21,612ms a5,048s/inIPC1,presso commitpersistenzatrial. CodiceNVSscrive3settingsdopoTrial e AUTO_SUSPENDOFF,IRQGPTnoncachesafe. Correlazione forte,nonattribuire picco aVMpublish;indagareflashcapabilitysenzaeFuse/chiavi/flashcieche. QuestoguaridacodanonrisolvebloccoIRQflash e non consente chiudere100us.

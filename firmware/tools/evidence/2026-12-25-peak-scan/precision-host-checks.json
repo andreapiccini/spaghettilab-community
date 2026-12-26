@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "scope": "Focused host logical/state regressions only, not MCU timing or full CI qualification",
+  "tests": [
+    "vm_bus_retry",
+    "internal_bus",
+    "scheduler"
+  ],
+  "result": "3/3 PASS",
+  "source_profile": "same experimental boolean flags as measured precision candidate"
+}

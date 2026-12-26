@@ -1,8 +1,13 @@
 #define _POSIX_C_SOURCE 200809L
 #include <time.h>
 #include <stdatomic.h>
+#include <string.h>
+#if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
 #include "device_registry.h"
+#endif
+#if (defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER) || (defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER)
 #include "internal_bus.h"
+#endif
 #include "unity.h"
 #include "test_support.h"
 #include "runtime_services.h"
@@ -66,7 +71,41 @@ static void test_registry_lease_includes_resolver_outside_its_mutex(void)
  TEST_ASSERT_TRUE(runtime_services_registry_idle());TEST_ASSERT_EQUAL(1,sbb_runtime_registry_round_count);TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_close());TEST_ASSERT_EQUAL(ERR_OK,runtime_services_registry_open());
 }
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+static unsigned publication_callbacks;
+static void publication_action(uint8_t local,const Event *event)
+{(void)local;TEST_ASSERT_EQUAL(4,event->len);++publication_callbacks;}
+static void test_publication_copy_full_delivery_retirement_and_lease(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_init());uint8_t local,sub;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_declare(0x5d00,TOPIC_KIND_EVENT,TOPIC_FORMAT_INT,0,OWNER_PROTOTHREAD(0),0,0,&local));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(OWNER_FLOW,SUBSCRIBER_SYSTEM_ACTION,publication_action,&sub));
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(0x5d00,sub,NULL));publication_callbacks=0;
+    runtime_services_round();TEST_ASSERT_TRUE(runtime_services_worker_ready());
+    uint32_t value=42;TEST_ASSERT_EQUAL(ERR_OK,runtime_services_publish_submit(0,17,10,0x5d00,(uint8_t *)&value,4,2));
+    value=99;TEST_ASSERT_EQUAL(0,publication_callbacks);TEST_ASSERT_TRUE(runtime_services_publish_pending());
+    TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_publish_close());
+    runtime_services_round();TEST_ASSERT_EQUAL(1,publication_callbacks);
+    TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_publish_close());
+    RuntimePublishOutput output;TEST_ASSERT_TRUE(runtime_services_publish_take(&output));
+    TEST_ASSERT_EQUAL(ERR_OK,output.result);TEST_ASSERT_EQUAL(17,output.epoch);TEST_ASSERT_EQUAL(10,output.continuation_pc);TEST_ASSERT_FALSE(output.retired);
+    TEST_ASSERT_FALSE(runtime_services_publish_pending());
+    uint8_t bytes[8],len;uint64_t at;Quality quality;
+    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_read(0x5d00,bytes,&len,&at,&quality));memcpy(&value,bytes,4);TEST_ASSERT_EQUAL(42,value);
+    TEST_ASSERT_EQUAL(ERR_OK,runtime_services_publish_open());
+    TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_publish_submit(0,18,10,0x5d00,(uint8_t *)&value,4,2));
+    runtime_services_publish_round_end();runtime_services_publish_round_end();
+    TEST_ASSERT_EQUAL(ERR_OK,runtime_services_publish_submit(0,18,10,0x5d00,(uint8_t *)&value,4,2));
+    runtime_services_publish_retire(255);TEST_ASSERT_EQUAL(HAL_BUSY,runtime_services_publish_close());
+    runtime_services_round();TEST_ASSERT_TRUE(runtime_services_publish_take(&output));TEST_ASSERT_TRUE(output.retired);
+    TEST_ASSERT_EQUAL(1,publication_callbacks);TEST_ASSERT_EQUAL(ERR_OK,runtime_services_publish_open());
+}
+#endif
 int main(void){UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+RUN_TEST(test_publication_copy_full_delivery_retirement_and_lease);
+#endif
+
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
 RUN_TEST(test_registry_lease_includes_resolver_outside_its_mutex);
 #endif

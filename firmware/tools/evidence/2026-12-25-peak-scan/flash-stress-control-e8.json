@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35222,
+    "mean_extra_us": 19.18198852989609,
+    "max_extra_us": 1833,
+    "sum_extra_us": 675628,
+    "early_count": 0,
+    "over_500us": 60,
+    "over_800us": 60,
+    "over_100us": 85,
+    "over_1000us": 43,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000079,
+    "max_at_us_mod32": 59743245,
+    "max_at_from_start_us": 50151112
+  },
+  "criterion_passed": false,
+  "target100us_passed": false,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "raw_result_sha256": "1c1c089cf7365d1b15a4addee5c885af4d207a17433fe1e39f19bbb8a6fe3de9",
+  "source_commit": "deb18c859b7922e6a69ba18371edf125b2083e29",
+  "image_sha256": "e8e3ed57041afccdd954d2dd32e29acb08c3ebdf64f481dff06f220d990f7820",
+  "scope": "Same60s1ms histogram+math/publish peer, two radiosREADY; stress cases add three partial inactive uploads at15/30/45s AFTER Start ACK (MCU about20/35/50s due5s trial); no radio data/ADC"
+}

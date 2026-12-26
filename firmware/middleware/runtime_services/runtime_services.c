@@ -20,6 +20,9 @@ uint8_t runtime_services_registry_handoff(void)
 #endif
 volatile uint32_t sbb_runtime_registry_round_count;
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#include "internal_bus.h"
+#endif
 /* Descriptor channels retain32jobs; two private telemetry buffers are enough
  * because telemetry is coalescible, not an IO capacity limit. No VM pointers. */
 typedef struct {uint32_t epoch,sequence,kind,slot;} Descriptor;
@@ -34,11 +37,86 @@ static uint8_t used,last_valid,ready;
 /* Only the worker accesses this pending reply; a full queue never frees it. */
 static Descriptor pending;
 static uint8_t pending_valid;
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define PUBLICATION_MARK(n) hal_latency_light_span(n)
+#else
+#define PUBLICATION_MARK(n) ((void)0)
+#endif
+enum {PUB_STATE=3u,PUB_QUEUED=1u,PUB_RUNNING=2u,PUB_DONE=3u,PUB_RETIRED=4u,PUB_CLOSED=8u};
+typedef struct {
+    RuntimePublishOutput output;uint32_t sequence;
+    uint16_t network;uint8_t len,value[8];
+} PublicationJob;
+static PublicationJob publication_job;
+static atomic_uint publication_control;
+static uint32_t publication_sequence;
+static uint8_t publication_hold;
+_Static_assert(sizeof(PublicationJob)+sizeof publication_control+sizeof publication_sequence+sizeof publication_hold<=64,"bounded single publication job");
+uint8_t runtime_services_publish_active(void)
+{
+    unsigned state=atomic_load_explicit(&publication_control,memory_order_acquire)&PUB_STATE;
+    return ready&&(state==PUB_QUEUED||state==PUB_RUNNING);
+}
+uint8_t runtime_services_publish_pending(void)
+{return ready&&(atomic_load_explicit(&publication_control,memory_order_acquire)&PUB_STATE)!=0;}
+ErrorCode runtime_services_publish_submit(uint8_t pt,uint32_t epoch,uint32_t pc,uint16_t network,const uint8_t *value,uint8_t len,uint8_t args)
+{
+    PUBLICATION_MARK(800);
+    if(!ready)return HAL_NOT_SUPPORTED;
+    if(pt>=32||!value||!len||len>8||(args!=2&&args!=3)||pc<3)return SYS_INVALID_VALUE;
+    if(!runtime_services_worker_ready()||publication_hold||atomic_load_explicit(&publication_control,memory_order_acquire))return HAL_BUSY;
+    uint32_t seq=++publication_sequence;if(!seq)seq=++publication_sequence;
+    publication_job.output=(RuntimePublishOutput){.epoch=epoch,.continuation_pc=pc,.pt=pt,.arg_count=args};
+    publication_job.sequence=seq;publication_job.network=network;publication_job.len=len;
+    memcpy(publication_job.value,value,len);
+    atomic_store_explicit(&publication_control,PUB_QUEUED,memory_order_release);
+    Descriptor request={seq,seq,3,0};PUBLICATION_MARK(801);ErrorCode err=hal_queue_send(requests,&request);PUBLICATION_MARK(802);
+    if(err!=ERR_OK)atomic_store_explicit(&publication_control,0,memory_order_release);
+    return err;
+}
+uint8_t runtime_services_publish_take(RuntimePublishOutput *output)
+{
+    if(!ready||!output)return 0;
+    unsigned control=atomic_load_explicit(&publication_control,memory_order_acquire);
+    if((control&PUB_STATE)!=PUB_DONE)return 0;
+    PUBLICATION_MARK(810);
+    *output=publication_job.output;output->retired=(control&PUB_RETIRED)!=0;
+    /* Worker touches no job field after publishing DONE. */
+    atomic_store_explicit(&publication_control,control&PUB_CLOSED,memory_order_release);
+    publication_hold=2;PUBLICATION_MARK(811);return 1;
+}
+void runtime_services_publish_round_end(void)
+{if(publication_hold)--publication_hold;}
+void runtime_services_publish_retire(uint8_t pt)
+{
+    if(!ready)return;
+    unsigned control=atomic_load_explicit(&publication_control,memory_order_acquire);
+    if((control&PUB_STATE)&&(pt==255||pt==publication_job.output.pt))
+        atomic_fetch_or_explicit(&publication_control,PUB_RETIRED,memory_order_acq_rel);
+}
+ErrorCode runtime_services_publish_close(void)
+{
+    if(!ready)return ERR_OK;
+    atomic_fetch_or_explicit(&publication_control,PUB_CLOSED,memory_order_acq_rel);
+    return runtime_services_publish_pending()?HAL_BUSY:ERR_OK;
+}
+ErrorCode runtime_services_publish_open(void)
+{
+    if(!ready)return ERR_OK;
+    if(runtime_services_publish_pending())return HAL_BUSY;
+    atomic_fetch_and_explicit(&publication_control,~(unsigned)PUB_CLOSED,memory_order_release);return ERR_OK;
+}
+#endif
 _Static_assert(sizeof(Descriptor)==16,"bounded descriptor layout");
 ErrorCode runtime_services_init(HalQueue *runtime)
 {
     if(!runtime)return HAL_INVALID_PARAM;
     ready=used=last_valid=pending_valid=0;sequence=last_epoch=0;
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    atomic_init(&publication_control,0);publication_sequence=0;publication_hold=0;
+    memset(&publication_job,0,sizeof publication_job);
+#endif
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
     atomic_init(&registry_control,0);atomic_init(&registry_ticket,0);sbb_runtime_registry_round_count=0;
 #if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
@@ -83,6 +161,10 @@ ErrorCode runtime_services_status_submit(const RuntimeStatusInput *in)
 uint8_t runtime_services_status_take(RuntimeStatusOutput *out)
 {
     if(!ready||!out)return 0;
+#if (defined(SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) && SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) || \
+    (defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION)
+    if(!used)return 0; /* Runtime retains every accepted slot until its reply is taken. */
+#endif
     Descriptor reply;uint8_t have=0;
     for(unsigned n=0;n<32&&hal_queue_receive(completions,&reply,0)==ERR_OK;++n) {
         if(reply.kind!=1||reply.slot>=2||!(used&(1u<<reply.slot)))continue;
@@ -98,7 +180,11 @@ uint8_t runtime_services_worker_ready(void)
 {return ready&&atomic_load_explicit(&worker_started,memory_order_acquire)!=0;}
 ErrorCode runtime_services_admission(void)
 {return !ready?HAL_NOT_SUPPORTED:runtime_services_worker_ready()?ERR_OK:HAL_BUSY;}
-uint8_t runtime_services_telemetry_idle(void){return ready&&!used;}
+uint8_t runtime_services_telemetry_idle(void){return ready&&!used
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    &&!runtime_services_publish_pending()
+#endif
+    ;}
 uint8_t runtime_services_worker_idle(void)
 {
  return runtime_services_telemetry_idle()
@@ -171,6 +257,21 @@ void runtime_services_round(void)
                 }
             }
             pending_valid=0;return; /* No empty-job feedback loop to Runtime. */
+        }
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        if(pending.kind==3) {
+            unsigned control=atomic_load_explicit(&publication_control,memory_order_acquire);
+            if((control&PUB_STATE)==PUB_QUEUED&&publication_job.sequence==pending.sequence&&pending.epoch==pending.sequence) {
+                while(!atomic_compare_exchange_weak_explicit(&publication_control,&control,(control&~(unsigned)PUB_STATE)|PUB_RUNNING,memory_order_acq_rel,memory_order_acquire)){}
+                ErrorCode result=(control&PUB_RETIRED)?PRG_STATE_NOT_ALLOWED:
+                    internal_bus_try_publish(publication_job.network,OWNER_PROTOTHREAD(publication_job.output.pt),publication_job.value,publication_job.len);
+                publication_job.output.result=result;
+                control=atomic_load_explicit(&publication_control,memory_order_acquire);
+                while(!atomic_compare_exchange_weak_explicit(&publication_control,&control,(control&~(unsigned)PUB_STATE)|PUB_DONE,memory_order_acq_rel,memory_order_acquire)){}
+                const HalCompletion wake={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(runtime_queue,&wake);
+            }
+            pending_valid=0;return;
         }
 #endif
         if(pending.kind==1&&pending.slot<2) {

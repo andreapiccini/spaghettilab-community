@@ -1,0 +1,544 @@
+{
+  "completed": true,
+  "scope": "Light probe records the original clock value after it is captured; counts exactly match fixture; still diagnostic, not normal qualification",
+  "header": {
+    "version": 3,
+    "seen": 30252,
+    "late": 248,
+    "unmatched": 0,
+    "canceled": 0,
+    "early": 0,
+    "saturated": 0,
+    "reserved": 0
+  },
+  "timing": {
+    "samples": 30252,
+    "mean_extra_us": 25.571168848340605,
+    "max_extra_us": 286,
+    "sum_extra_us": 773579,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 248,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000169,
+    "max_at_us_mod32": 45005074,
+    "max_at_from_start_us": 35339033
+  },
+  "groups": [
+    {
+      "phase": 7,
+      "irq_in_runtime": true,
+      "count": 47,
+      "mean_extra_us": 104.93617021276596,
+      "max_extra_us": 112,
+      "mean_irq_to_ready_us": 127.23404255319149,
+      "mean_ready_to_resume_us": 5.659574468085107,
+      "mean_resume_to_clock_value_us": 3.0851063829787235,
+      "mean_irq_lag_us": -31.04255319148936
+    },
+    {
+      "phase": 10,
+      "irq_in_runtime": true,
+      "count": 45,
+      "mean_extra_us": 117.91111111111111,
+      "max_extra_us": 154,
+      "mean_irq_to_ready_us": 140.62222222222223,
+      "mean_ready_to_resume_us": 5.688888888888889,
+      "mean_resume_to_clock_value_us": 3.2,
+      "mean_irq_lag_us": -31.6
+    },
+    {
+      "phase": 11,
+      "irq_in_runtime": true,
+      "count": 43,
+      "mean_extra_us": 116.16279069767442,
+      "max_extra_us": 151,
+      "mean_irq_to_ready_us": 140.37209302325581,
+      "mean_ready_to_resume_us": 5.558139534883721,
+      "mean_resume_to_clock_value_us": 3.116279069767442,
+      "mean_irq_lag_us": -32.883720930232556
+    },
+    {
+      "phase": 13,
+      "irq_in_runtime": true,
+      "count": 40,
+      "mean_extra_us": 106.9,
+      "max_extra_us": 127,
+      "mean_irq_to_ready_us": 128.95,
+      "mean_ready_to_resume_us": 5.5,
+      "mean_resume_to_clock_value_us": 3.05,
+      "mean_irq_lag_us": -30.6
+    },
+    {
+      "phase": 9,
+      "irq_in_runtime": true,
+      "count": 33,
+      "mean_extra_us": 109.63636363636364,
+      "max_extra_us": 133,
+      "mean_irq_to_ready_us": 131.63636363636363,
+      "mean_ready_to_resume_us": 5.666666666666667,
+      "mean_resume_to_clock_value_us": 3.1515151515151514,
+      "mean_irq_lag_us": -30.818181818181817
+    },
+    {
+      "phase": 4,
+      "irq_in_runtime": true,
+      "count": 19,
+      "mean_extra_us": 155.26315789473685,
+      "max_extra_us": 286,
+      "mean_irq_to_ready_us": 179.47368421052633,
+      "mean_ready_to_resume_us": 5.7368421052631575,
+      "mean_resume_to_clock_value_us": 3.210526315789474,
+      "mean_irq_lag_us": -33.1578947368421
+    },
+    {
+      "phase": 3,
+      "irq_in_runtime": true,
+      "count": 16,
+      "mean_extra_us": 106.75,
+      "max_extra_us": 117,
+      "mean_irq_to_ready_us": 129.6875,
+      "mean_ready_to_resume_us": 5.5,
+      "mean_resume_to_clock_value_us": 3.5625,
+      "mean_irq_lag_us": -32.0
+    },
+    {
+      "phase": 12,
+      "irq_in_runtime": true,
+      "count": 3,
+      "mean_extra_us": 114.33333333333333,
+      "max_extra_us": 120,
+      "mean_irq_to_ready_us": 137.33333333333334,
+      "mean_ready_to_resume_us": 6.0,
+      "mean_resume_to_clock_value_us": 3.0,
+      "mean_irq_lag_us": -32.0
+    },
+    {
+      "phase": 6,
+      "irq_in_runtime": true,
+      "count": 1,
+      "mean_extra_us": 110.0,
+      "max_extra_us": 110,
+      "mean_irq_to_ready_us": 135.0,
+      "mean_ready_to_resume_us": 11.0,
+      "mean_resume_to_clock_value_us": 3.0,
+      "mean_irq_lag_us": -39.0
+    },
+    {
+      "phase": 12,
+      "irq_in_runtime": false,
+      "count": 1,
+      "mean_extra_us": 103.0,
+      "max_extra_us": 103,
+      "mean_irq_to_ready_us": 124.0,
+      "mean_ready_to_resume_us": 5.0,
+      "mean_resume_to_clock_value_us": 4.0,
+      "mean_irq_lag_us": -30.0
+    }
+  ],
+  "peaks": [
+    {
+      "extra": 286,
+      "due": 45004788,
+      "irq": 45004755,
+      "ready": 45005066,
+      "resume": 45005071,
+      "value": 45005074,
+      "phase": 4,
+      "span": 502,
+      "flags": 24,
+      "irq_lag": -33,
+      "irq_to_ready": 311,
+      "ready_to_resume": 5,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 234,
+      "due": 26593383,
+      "irq": 26593352,
+      "ready": 26593608,
+      "resume": 26593613,
+      "value": 26593617,
+      "phase": 4,
+      "span": 603,
+      "flags": 24,
+      "irq_lag": -31,
+      "irq_to_ready": 256,
+      "ready_to_resume": 5,
+      "resume_to_value": 4
+    },
+    {
+      "extra": 224,
+      "due": 27703438,
+      "irq": 27703405,
+      "ready": 27703653,
+      "resume": 27703659,
+      "value": 27703662,
+      "phase": 4,
+      "span": 501,
+      "flags": 24,
+      "irq_lag": -33,
+      "irq_to_ready": 248,
+      "ready_to_resume": 6,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 216,
+      "due": 15652510,
+      "irq": 15652477,
+      "ready": 15652717,
+      "resume": 15652723,
+      "value": 15652726,
+      "phase": 4,
+      "span": 503,
+      "flags": 24,
+      "irq_lag": -33,
+      "irq_to_ready": 240,
+      "ready_to_resume": 6,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 204,
+      "due": 63108646,
+      "irq": 63108612,
+      "ready": 63108841,
+      "resume": 63108847,
+      "value": 63108850,
+      "phase": 4,
+      "span": 603,
+      "flags": 24,
+      "irq_lag": -34,
+      "irq_to_ready": 229,
+      "ready_to_resume": 6,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 182,
+      "due": 15616056,
+      "irq": 15616025,
+      "ready": 15616229,
+      "resume": 15616235,
+      "value": 15616238,
+      "phase": 4,
+      "span": 600,
+      "flags": 24,
+      "irq_lag": -31,
+      "irq_to_ready": 204,
+      "ready_to_resume": 6,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 173,
+      "due": 15549578,
+      "irq": 15549549,
+      "ready": 15549743,
+      "resume": 15549748,
+      "value": 15549751,
+      "phase": 4,
+      "span": 502,
+      "flags": 24,
+      "irq_lag": -29,
+      "irq_to_ready": 194,
+      "ready_to_resume": 5,
+      "resume_to_value": 3
+    },
+    {
+      "extra": 160,
+      "due": 37723493,
+      "irq": 37723460,
+      "ready": 37723639,
+      "resume": 37723647,
+      "value": 37723653,
+      "phase": 4,
+      "span": 603,
+      "flags": 24,
+      "irq_lag": -33,
+      "irq_to_ready": 179,
+      "ready_to_resume": 8,
+      "resume_to_value": 6
+    }
+  ],
+  "worst_milestones": [
+    {
+      "span": 503,
+      "after_irq_us": 14
+    },
+    {
+      "span": 600,
+      "after_irq_us": 30
+    },
+    {
+      "span": 601,
+      "after_irq_us": 70
+    },
+    {
+      "span": 602,
+      "after_irq_us": 124
+    },
+    {
+      "span": 603,
+      "after_irq_us": 154
+    },
+    {
+      "span": 604,
+      "after_irq_us": 210
+    },
+    {
+      "span": 605,
+      "after_irq_us": 214
+    },
+    {
+      "span": 606,
+      "after_irq_us": 218
+    },
+    {
+      "span": 607,
+      "after_irq_us": 222
+    },
+    {
+      "span": 608,
+      "after_irq_us": 234
+    },
+    {
+      "span": 609,
+      "after_irq_us": 242
+    },
+    {
+      "span": 504,
+      "after_irq_us": 280
+    },
+    {
+      "span": 405,
+      "after_irq_us": 281
+    },
+    {
+      "span": 406,
+      "after_irq_us": 284
+    },
+    {
+      "span": 407,
+      "after_irq_us": 301
+    },
+    {
+      "span": 408,
+      "after_irq_us": 303
+    }
+  ],
+  "milestones_may_be_truncated": true,
+  "switch_census": {
+    "version": 1,
+    "coherent": true,
+    "history_covers_irq": true,
+    "transition_consistent": true,
+    "sequence_first": 569,
+    "sequence_last": 601,
+    "owner": 1070463076,
+    "initial_task": 1070463076,
+    "known_handles": {
+      "timer_task": 1070370068,
+      "ipc_task1": 1070354572
+    },
+    "window_us": 319,
+    "kernel_switch_us": 0,
+    "other_task_us": 0,
+    "runtime_or_unmeasured_interrupt_us": 319,
+    "events_in_window": [],
+    "history": [
+      {
+        "begin_us": -4718954,
+        "end_us": -4718949,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -4715977,
+        "end_us": -4715971,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -4715959,
+        "end_us": -4715952,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -4181168,
+        "end_us": -4181162,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -3739977,
+        "end_us": -3739972,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -3739959,
+        "end_us": -3739954,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -3716977,
+        "end_us": -3716972,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -3716959,
+        "end_us": -3716954,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -3602977,
+        "end_us": -3602973,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2831092,
+        "end_us": -2831086,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2796977,
+        "end_us": -2796972,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2795977,
+        "end_us": -2795972,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -2795959,
+        "end_us": -2795953,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2781977,
+        "end_us": -2781973,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2771082,
+        "end_us": -2771076,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2716977,
+        "end_us": -2716972,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -2716959,
+        "end_us": -2716954,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -2642977,
+        "end_us": -2642973,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -1999728,
+        "end_us": -1999721,
+        "from": 1070463076,
+        "to": 1070367660
+      },
+      {
+        "begin_us": -1999691,
+        "end_us": -1999684,
+        "from": 1070367660,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -1831129,
+        "end_us": -1831124,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -1815977,
+        "end_us": -1815971,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -1815952,
+        "end_us": -1815946,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -1011050,
+        "end_us": -1011043,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -712977,
+        "end_us": -712972,
+        "from": 1070463076,
+        "to": 1070370068
+      },
+      {
+        "begin_us": -712959,
+        "end_us": -712954,
+        "from": 1070370068,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -459541,
+        "end_us": -459533,
+        "from": 1070463076,
+        "to": 1070367660
+      },
+      {
+        "begin_us": -459528,
+        "end_us": -459521,
+        "from": 1070367660,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -241039,
+        "end_us": -241032,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -221124,
+        "end_us": -221117,
+        "from": 1070463076,
+        "to": 1070463076
+      },
+      {
+        "begin_us": -129585,
+        "end_us": -129577,
+        "from": 1070463076,
+        "to": 1070367660
+      },
+      {
+        "begin_us": -129569,
+        "end_us": -129562,
+        "from": 1070367660,
+        "to": 1070463076
+      }
+    ],
+    "attribution_valid": true
+  }
+}

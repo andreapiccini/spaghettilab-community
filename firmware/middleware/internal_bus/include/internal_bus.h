@@ -105,6 +105,22 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
 /** Same publication; HAL_BUSY means no ownership and no bus effects. Task-only.
  *  Caller retains arguments and retries; all validations run again at commit. */
 ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
+#if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
+#ifndef SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS
+#define SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS 16u
+#endif
+#if SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS != 16 && SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS != 32
+#error "Qualified preparation experiment blocks are16 or32 slots"
+#endif
+/** Synchronous, task-only admission query. Called with the bus mutex held:
+ * must be bounded and nonblocking, must not call bus/locks/logging or mutate
+ * bus/VM state. Never retained. Nonzero permits the next preparation/commit.
+ * HAL_BUSY means no value, filter, queue, serial or callback effect occurred.
+ * Successful return still includes all original delivery/forward/wake work. */
+typedef uint8_t (*BusPublicationAdmission)(void);
+ErrorCode internal_bus_try_publish_prepared(uint16_t network,OwnerId who,
+    const uint8_t *value,uint8_t len,BusPublicationAdmission admission);
+#endif
 
 /** Last value, its time and quality. *len = 0 if never published.
  *  Errors: BUS_UNKNOWN_TOPIC. Backlog: BUS-01. */

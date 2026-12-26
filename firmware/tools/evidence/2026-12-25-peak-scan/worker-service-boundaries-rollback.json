@@ -1,0 +1,89 @@
+{
+  "completed": true,
+  "scope": "10s idle output/identity/log/radio guard after normal rollback, no timing requalification",
+  "image_sha256": "4059b034d8a003c2c283de1175aaf86c78f5a5e5da826281a4e33291ee6bcba5",
+  "samples": [
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 41.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 42.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 42.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 42.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 33.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 26.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 27.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 27.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 27.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 27.0,
+      "slowest_turn_us": 0
+    },
+    {
+      "program_state": 0,
+      "board_mode": 1,
+      "running": [],
+      "cpu_load": 27.0,
+      "slowest_turn_us": 0
+    }
+  ],
+  "boot": 609,
+  "crash_counter": 0,
+  "all16_rows_free": true,
+  "radio_OFF": true,
+  "log_levels_INFO": true
+}

@@ -1,0 +1,23 @@
+{
+  "variant": "timer-empty-work-guards",
+  "completed": true,
+  "image_sha256": "c95254c50f18ff71f4ef31ce2cea2d72759d9626c15174bb0d4a226d56e83b01",
+  "timing": {
+    "samples": 35820,
+    "mean_extra_us": 26.991233947515354,
+    "max_extra_us": 249,
+    "sum_extra_us": 966826,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 726,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000274,
+    "max_at_us_mod32": 56734629,
+    "max_at_from_start_us": 3883562
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

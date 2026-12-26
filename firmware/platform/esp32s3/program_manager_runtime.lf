@@ -1,0 +1,5 @@
+# Placement only. Ordinary task code, not cache-off safe.
+[mapping:sbb_pm_runtime_round]
+archive: libprogram_manager.a
+entries:
+    swap:program_manager_runtime_round (noflash_text)

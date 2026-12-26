@@ -1,0 +1,12 @@
+# Placement only; ordinary task code, not an ISR/cache-off contract.
+[mapping:sbb_bus_publish_lookup]
+archive: libinternal_bus.a
+entries:
+    internal_bus:find_topic (noflash_text)
+    internal_bus:internal_bus_try_publish (noflash_text)
+
+[mapping:sbb_bus_publish_validation]
+archive: libinterpreter.a
+entries:
+    svc_bus:check_owner (noflash_text)
+    svc_bus:instance_topic (noflash_text)

@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 36393,
+    "mean_extra_us": 7.636001428846207,
+    "max_extra_us": 95,
+    "sum_extra_us": 277897,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 0,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000785,
+    "max_at_us_mod32": 14011924,
+    "max_at_from_start_us": 5011716
+  },
+  "criterion_passed": true,
+  "target100us_passed": true,
+  "cleanup_completed": true,
+  "levels_restored": true,
+  "firmware_image": {
+    "bytes": 1441744,
+    "sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+    "flow_version": "1.0.0"
+  },
+  "compute_peer_progress": 2489749,
+  "raw_result_sha256": "bb4d814fe091c23418cc528d497447c1aefe5800eba5300d571456f7fe5d0266",
+  "qualification_scope": "First exploratory60s, same1ms histogram+math/publish peer, two radiosREADY; not a hard real-time guarantee, not simultaneous network data/ADC",
+  "timing_policy": "Pre-wake64us, original absolute1ms guard and acceptance100us unchanged",
+  "tradeoff": "Up to32us extra active settling per wait vs32us lead, at most3.2% of one core at1kHz; observed peer work1.75% lower vsPM-IRAM32us, about2.9% higher vsE8 beforePMplacement; not an actual per-core load measurement"
+}

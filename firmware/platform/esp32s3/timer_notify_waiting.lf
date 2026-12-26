@@ -1,0 +1,5 @@
+# Mandatory IRQ wrapper placement and budget selector.
+[mapping:sbb_timer_wait]
+archive: libesp32s3.a
+entries:
+    hal_platform_services_esp32s3:platform_runtime_timer_signal (noflash_text)

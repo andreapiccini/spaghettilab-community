@@ -47,7 +47,12 @@ static struct {
     SafetyState state;
     uint16_t limit_ma,fixed_ma,config_limit,limit_old,limit_target;
     LimitStage limit_stage;ErrorCode limit_error;
-    uint32_t recovery_epoch,recheck_epoch;
+    uint32_t recovery_epoch;
+#if defined(SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC) && SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC
+    atomic_uint recheck_epoch;
+#else
+    uint32_t recheck_epoch;
+#endif
     uint64_t recoveries[3];uint8_t recovery_count,recovery_head;
     uint8_t over, published;
     uint64_t last_sample;
@@ -87,6 +92,10 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
 {
     if (!queue) return HAL_INVALID_PARAM;
     memset(&safety, 0, sizeof safety);
+#if defined(SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC) && SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC
+    _Static_assert(sizeof(atomic_uint)==sizeof(uint32_t)&&_Alignof(atomic_uint)==_Alignof(uint32_t),"same epoch representation");
+    atomic_init(&safety.recheck_epoch,0);
+#endif
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
     memset(&sbb_safety_freshness_diag,0,sizeof sbb_safety_freshness_diag);
 #endif
@@ -560,7 +569,14 @@ ErrorCode safety_supervisor_recover(OwnerId who)
        (uint32_t)lroundf(fabsf(reading.amps)*1000000.0f) > (uint32_t)safety.limit_ma*1000u ||
        (who!=OWNER_FLOW && recent>=3))err=SAF_RECOVER_REFUSED;
     if(err==SAF_RECOVER_REFUSED && !active && (safety.intervened || safety.locked_rows) && safety.isolated_rows!=0xffff)
+    {
+#if defined(SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC) && SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC
+        uint32_t next=atomic_load_explicit(&safety.recheck_epoch,memory_order_relaxed)+1u;
+        atomic_store_explicit(&safety.recheck_epoch,next,memory_order_release);
+#else
         ++safety.recheck_epoch;
+#endif
+    }
     uint8_t attempted=err==ERR_OK;
     if(err==ERR_OK)err=hal_safety_alert_clear();
     if(err==ERR_OK)err=hal_signal_write(SIGNAL_VPORT_EN,1);
@@ -629,7 +645,11 @@ ErrorCode safety_supervisor_comm_round(void)
 uint32_t safety_supervisor_recheck_epoch(void)
 {
     if(!safety.lock)return 0;
+#if defined(SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC) && SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC
+    return atomic_load_explicit(&safety.recheck_epoch,memory_order_acquire);
+#else
     hal_lock(safety.lock);uint32_t epoch=safety.recheck_epoch;hal_unlock(safety.lock);return epoch;
+#endif
 }
 
 ErrorCode safety_supervisor_startup_fault(void)

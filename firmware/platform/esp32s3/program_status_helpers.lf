@@ -1,0 +1,16 @@
+# Placement only. Ordinary task calls, not cache-off safe.
+[mapping:sbb_pm_status_interpreter]
+archive: libinterpreter.a
+entries:
+    interpreter:interpreter_status_revision (noflash_text)
+
+[mapping:sbb_pm_status_scheduler]
+archive: libscheduler.a
+entries:
+    scheduler:scheduler_execution_enabled (noflash_text)
+
+[mapping:sbb_pm_status_worker]
+archive: libruntime_services.a
+entries:
+    runtime_services:runtime_services_generation (noflash_text)
+    runtime_services:runtime_services_status_take (noflash_text)

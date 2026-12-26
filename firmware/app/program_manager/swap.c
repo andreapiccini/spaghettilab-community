@@ -1,4 +1,10 @@
 /** Runtime-only program replacement and five-second trial. PRG-03..05. */
+
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+#define LIGHT_SPAN(n) hal_latency_light_span(n)
+#else
+#define LIGHT_SPAN(n) ((void)0)
+#endif
 #include <stdatomic.h>
 #include <string.h>
 #include "manager_private.h"
@@ -21,6 +27,11 @@
 /* Runtime-owned admission cache; telemetry output never owns these decisions. */
 static uint8_t status_valid,status_loaded,status_executing;
 static uint32_t status_generation,status_alive;
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+static RuntimeStatusInput status_input_cache;
+static uint32_t status_input_revision;
+static uint8_t status_input_valid,status_input_posted;
+#endif
 #endif
 static uint8_t trial;
 static ErrorCode (*topics_ready)(void);
@@ -58,8 +69,14 @@ static void emit(uint8_t kind,uint16_t token,ErrorCode error,uint8_t slot,uint8_
 /* PRG-03/04: system topics/actions survive; program bindings never do. */
 ErrorCode program_runtime_detach(void)
 {
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    scheduler_poll_async_services();
+#endif
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
     ErrorCode lease=runtime_services_registry_close();if(lease!=ERR_OK)return lease;
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    ErrorCode publication_lease=runtime_services_publish_close();if(publication_lease!=ERR_OK)return publication_lease;
 #endif
     ErrorCode err=row_manager_detach_status();
     if(err==ERR_OK)err=io_access_quiescent();
@@ -74,6 +91,9 @@ ErrorCode program_runtime_detach(void)
     scheduler_program_changed();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
     (void)runtime_services_registry_open();
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    (void)runtime_services_publish_open();
 #endif
     return err;
 }
@@ -220,6 +240,9 @@ static void restore(uint16_t token,ErrorCode reason,uint8_t old,uint8_t kind)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
     (void)runtime_services_registry_close();
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    (void)runtime_services_publish_close();
+#endif
     (void)scheduler_stop_all();(void)row_manager_detach_all();
     restore_token=token;restore_reason=reason;restore_old=old;restore_kind=kind;pending=2;
 }
@@ -228,6 +251,9 @@ ErrorCode program_runtime_init(void)
 {
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     status_valid=0;status_generation=status_alive=0;status_loaded=status_executing=0;
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+    status_input_valid=status_input_posted=0;
+#endif
 #endif
     topics_ready=NULL;attached_bytes=NULL;attached_size=0;trial=0;pending=replay=0;atomic_store(&trial_state,0);atomic_store(&trial_start_low,0);
     uint8_t sub;ErrorCode err=internal_bus_add_subscriber(LOG_SOURCE_PROGRAM_MANAGER,SUBSCRIBER_SYSTEM_ACTION,fault,&sub);
@@ -255,6 +281,9 @@ void program_runtime_command(const RuntimeCommand *command)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
         (void)runtime_services_registry_close();
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        (void)runtime_services_publish_close();
+#endif
         (void)scheduler_stop_all();
         (void)row_manager_detach_all();
         pending_command=*command;pending=1;
@@ -268,6 +297,9 @@ void program_runtime_command(const RuntimeCommand *command)
         ErrorCode err=replay?ERR_OK:scheduler_stop_all();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
         (void)runtime_services_registry_open();
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        (void)runtime_services_publish_open();
 #endif
         emit(PM_STOPPED,command->arg,err,old,old);return;
     }
@@ -292,16 +324,27 @@ void program_runtime_command(const RuntimeCommand *command)
  * before a success event. Timer/fault CAS linearizes trial completion. */
 ErrorCode program_manager_runtime_round(void)
 {
-    program_manual_round();
-    program_reconfigure_round();
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    scheduler_poll_async_services();
+    if(runtime_services_publish_pending())return ERR_OK;
+#endif
+    LIGHT_SPAN(101);program_manual_round();
+    LIGHT_SPAN(102);program_reconfigure_round();
+    LIGHT_SPAN(103);
     if(pending) {
         ErrorCode isolated=row_manager_detach_status();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
         ErrorCode lease=runtime_services_registry_close();
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        ErrorCode publication_lease=runtime_services_publish_close();
+#endif
         if(io_access_quiescent()!=ERR_OK || device_registry_quiescent()!=ERR_OK || meter_quiescent()!=ERR_OK || generator_quiescent()!=ERR_OK)isolated=HAL_BUSY;
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
         if(lease!=ERR_OK)isolated=HAL_BUSY;
+#endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+        if(publication_lease!=ERR_OK)isolated=HAL_BUSY;
 #endif
         if(isolated != HAL_BUSY) {
             uint8_t action=pending;pending=0;
@@ -313,11 +356,15 @@ ErrorCode program_manager_runtime_round(void)
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
                 (void)runtime_services_registry_open();
 #endif
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+                (void)runtime_services_publish_open();
+#endif
                 emit(PM_FAILED,action == 1 ? pending_command.arg : restore_token,isolated,255,old);
             } else if(action == 2)restore_now(restore_token,restore_reason,restore_old,restore_kind);
             else { replay=1;program_runtime_command(&pending_command);replay=0; }
         }
     }
+    LIGHT_SPAN(104);
     if(trial) {
         unsigned state=atomic_load(&trial_state);
         if(state==2)restore(trial_token,PRG_TRIAL_FAILED,previous_slot,PM_FAILED);
@@ -329,6 +376,22 @@ ErrorCode program_manager_runtime_round(void)
         }
     }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+    LIGHT_SPAN(105);
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+    uint8_t count;uint32_t revision=interpreter_status_revision();
+    if(!status_input_valid||revision!=status_input_revision) {
+        RuntimeStatusInput fresh={0};
+        (void)interpreter_count(&count);fresh.count=count;
+        for(uint8_t pt=0;pt<count;++pt) {
+            ProtothreadContext *ctx;(void)interpreter_context(pt,&ctx);
+            if(ctx->state!=PT_DONE&&ctx->state!=PT_ERROR)fresh.alive_mask|=UINT32_C(1)<<pt;
+            fresh.turn_max[pt]=ctx->turn_us_max;
+        }
+        status_input_cache=fresh;status_input_revision=revision;status_input_valid=1;status_input_posted=0;
+    }
+    count=status_input_cache.count;
+#define input status_input_cache
+#else
     RuntimeStatusInput input={0};uint8_t count;
     (void)interpreter_count(&count);input.count=count;
     for(uint8_t pt=0;pt<count;++pt) {
@@ -336,11 +399,22 @@ ErrorCode program_manager_runtime_round(void)
         if(ctx->state!=PT_DONE&&ctx->state!=PT_ERROR)input.alive_mask|=UINT32_C(1)<<pt;
         input.turn_max[pt]=ctx->turn_us_max;
     }
+#endif
     uint8_t loaded=count!=0,executing=loaded&&scheduler_execution_enabled();
     uint32_t epoch=runtime_services_generation();
+    LIGHT_SPAN(106);
     RuntimeStatusOutput output;uint8_t have=runtime_services_status_take(&output);
     uint8_t changed=!status_valid||status_generation!=epoch||status_alive!=input.alive_mask||status_loaded!=loaded||status_executing!=executing;
+    LIGHT_SPAN(107);
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+    ErrorCode posted=ERR_OK;
+    if(!status_input_posted||!status_valid||status_generation!=epoch) {
+        posted=runtime_services_status_submit(&input);status_input_posted=posted==ERR_OK;
+    }
+#else
     ErrorCode posted=runtime_services_status_submit(&input);
+#endif
+    LIGHT_SPAN(108);
     if(changed||posted==HAL_NOT_SUPPORTED) {
         /* Lifecycle publication is immediate, not held behind worker telemetry.
          * This bounded fallback also keeps standalone fixtures functional. */
@@ -349,15 +423,18 @@ ErrorCode program_manager_runtime_round(void)
             if((input.alive_mask&(UINT32_C(1)<<pt))&&n<16)running[n++]=pt;
             if(input.turn_max[pt]>slowest)slowest=input.turn_max[pt];
         }
-        hal_lock(manager.lock);manager.loaded=loaded;manager.executing=executing;
+        LIGHT_SPAN(109);hal_lock(manager.lock);LIGHT_SPAN(110);manager.loaded=loaded;manager.executing=executing;
         manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;hal_unlock(manager.lock);
         status_valid=1;status_generation=epoch;status_alive=input.alive_mask;status_loaded=loaded;status_executing=executing;
     } else if(have&&output.alive_mask==input.alive_mask) {
-        hal_lock(manager.lock);
+        LIGHT_SPAN(111);hal_lock(manager.lock);LIGHT_SPAN(112);
         if(output.slowest>manager.slowest)manager.slowest=output.slowest;
         manager.running_count=output.count;memcpy(manager.running,output.running,output.count);
         hal_unlock(manager.lock);
     }
+#if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+#undef input
+#endif
 #else
     uint8_t count,n=0,running[16];uint32_t slowest=0;
     (void)interpreter_count(&count);
@@ -368,6 +445,7 @@ ErrorCode program_manager_runtime_round(void)
     }
     (void)hal_lock(manager.lock);manager.loaded=count!=0;manager.executing=count!=0 && scheduler_execution_enabled();manager.running_count=n;memcpy(manager.running,running,n);manager.slowest=slowest;(void)hal_unlock(manager.lock);
 #endif
+    LIGHT_SPAN(113);
     return ERR_OK;
 }
 

@@ -1,0 +1,56 @@
+{
+  "completed": true,
+  "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+  "timing": {
+    "samples": 33581,
+    "mean_extra_us": 21.3719960692058,
+    "max_extra_us": 180,
+    "sum_extra_us": 717693,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 137,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000324,
+    "max_at_us_mod32": 31572222,
+    "max_at_from_start_us": 22081771
+  },
+  "compute_progress": {
+    "snapshot": 2,
+    "protothread": 1,
+    "position": 226,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [
+      3379265515
+    ],
+    "locals": [
+      1967296268,
+      2074437,
+      563,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "crash_counter_before": 0,
+  "crash_counter_after": 0,
+  "cleanup_completed": true,
+  "image_sha256": "3fcc2e0808a50d2c0ab0f8cac0cc8b9c0ae109933fd309cb4feb180600d2b9c7",
+  "adopted": false,
+  "decision": "Reject: lower single-window maximum but worse mean, frequency over100us and compute peer progress; restore4059b0",
+  "qualification": "60s physical screening, not all-function qualification"
+}

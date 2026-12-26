@@ -1,0 +1,7 @@
+# Attribuzione residui checkpoint con flash sospendibile
+
+Delega timing corrente. Solo dopo screening normale e prova flash del candidato standardSDK. Stessa immagine funzionale4dd con sole sonde esistentiLight/Switch/Deadline/Checkpoint ON. Nessun altro cambiamento. Lo scopo è ottenere i marker del peggiore evento ordinario prima nascosti dal massimo21ms; non filtrare eventuali picchi flash persistenti. Tre sonde+checkpoint perturbano media e massimo, non usarle come prova di miglioramento. Budget aggregato codice/letterali/padding≤8192B; massimo3000B statici diagnostici e1400B IRAM aggiuntivi, esclusi dal candidato normale. SDKconfig byteidentica4dd. Prova fisica60s identica+due radioREADY, poi Stop/Delete/radioOFF, letturaJTAG limitata; ritorno OTA normale con confermaSDK obbligatorio per ripristinare watchdog prima altre misure/fine. Nessuna scrittura bootloader/eFuse/key, nessuna variazione soglie/capacità.
+
+## Carico di riproduzione prima della cattura
+
+La prova flash separata4dd ha osservato34085attese/20,796µs medio/4197max/108oltre100/32oltre1000. Nessun anticipo o crash,3upload parziali slot inattivo completati e programma attivo preservato. Quindi il criterio timing fallisce. La cattura diagnostica ripete ANCHE gli stessi3upload a15/30/45s, senza alterare bytecode/frequenze/bin/timeout; registra separatamente gli eventihost. Lo scopo è attribuire il nuovo massimo sotto scritture, non confrontare direttamente con carico normale. Non considerare la funzione flash risolutiva né adottata prima di tale verifica.

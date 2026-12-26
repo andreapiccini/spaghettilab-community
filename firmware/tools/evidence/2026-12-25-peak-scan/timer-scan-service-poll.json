@@ -1,0 +1,23 @@
+{
+  "variant": "timer-scan-service-poll",
+  "completed": true,
+  "image_sha256": "b9efdd63e265c7a88d26f631bdc0791421eb6c806417b23bee4e2c9e3d8eb0a1",
+  "timing": {
+    "samples": 34299,
+    "mean_extra_us": 31.570891279629144,
+    "max_extra_us": 232,
+    "sum_extra_us": 1082850,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 657,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000326,
+    "max_at_us_mod32": 31420668,
+    "max_at_from_start_us": 6138600
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

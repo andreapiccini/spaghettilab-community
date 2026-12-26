@@ -73,7 +73,13 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
             hal_deadline_syscall_enter(pt,at,rd16(operands));
 #endif
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+            hal_latency_light_span(0x10000u+rd16(operands));
+#endif
             err = run_service(ctx, rd16(operands), &next);
+#if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+            hal_latency_light_span(405);
+#endif
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
             hal_deadline_syscall_exit(); /* Before all error/wait/debug exits. */
 #endif
@@ -92,9 +98,13 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
             ctx->state = next == TURN_READY     ? PT_READY
                          : next == TURN_WAITING ? PT_WAITING
                                                 : PT_DONE;
+            if(ctx->state==PT_DONE)VM_STATUS_DIRTY();
             *result = next;
             return ERR_OK;
         }
+#ifdef VM_TURN_SERVICE_POLL
+        VM_TURN_SERVICE_POLL
+#endif
     }
 }
 

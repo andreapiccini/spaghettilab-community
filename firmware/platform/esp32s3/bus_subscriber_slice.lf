@@ -1,0 +1,5 @@
+# Task placement only; PSRAM and ordinary task callees are not cache-off safe.
+[mapping:sbb_bus_subscriber_slice]
+archive: libinternal_bus.a
+entries:
+    internal_bus:bus_publish_subscribers (noflash_text)

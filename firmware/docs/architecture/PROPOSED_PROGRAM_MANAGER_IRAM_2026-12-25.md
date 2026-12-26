@@ -1,0 +1,11 @@
+# DEC-PROGRAM-MANAGER-IRAM — placement only
+
+Delega timing corrente. Causa misurata: diagnostica2847 sucaricoflash haIRQ−33µs,3466µsIRQ→ready nelPMround; marker103→1041339µs e105→1061741µs,nessuncambiotask. Scritturehost15/30/45s sono rispettoStartACK,che arriva dopotrial5s: finestreMCUcirca20/35/50s,coincidono coi picchi misurati. NON interpretare50scomeevento5sdopola scrittura. Flashconauto-suspend conservaIRQ ma fetchcodice può ancora rallentare. Nel carico normale precedente diversi picchi ordinari eranoPMround.
+
+Proposta isolata sul riferimento E8senzaauto-suspend: flagdefaultOFF SBB_EXPERIMENT_PM_RUNTIME_IRAM seleziona SOLO program_manager_runtime_round con linkerfragment. Stesso codice/comandi/trial/snapshot/lock/ordine/frequenze,nessun nuovi task/API/dati statici/PSRAM/stack. Non è promessa cache-off safe: chiamanti e altri chiamati possono essereflash. Non usare duranteflash per dichiararegaranzia. Nessun callback VM inISR. Il codice selezionato1265B deve rientrare insieme a22simboli precedenti con letterali/allineamenti nel capapprovato8192B; se non entra non alzarecap e noncaricare. RAMinterna sottrattaheap esattamentequantificata primaOTA.
+
+Percorso: CMakeflag, platformfragment e listaSDK; nessun codicefunzionalemodificato. SDK/protezioni/clock/radio/capacità invariati. Build/hash/LED/23simboliR2auditconservativo, normaleOTAconfermata poi60sfisico stessofixture/tworadioREADY. Non testhostperplacementidentico. Se media/picchi/progresso non migliorano ripristinareE8. Tenere solo benefici,nessuna adozionepresetfinchéregressionimirate non completate. FlashstressA/Brimaneseparto,nonoccultarlo.
+
+## Esame layout prima di qualsiasi OTA
+
+Build ha misurato0statici/+1536BIRAM, oltre la stima iniziale1500; guardia ha bloccato primaOTA, fallimento conservato. Codice+letterali23simboli=7747B, massimo conservativo con15Bpaddingperinput8377B,cap8192 NONmodificato. Necessario esame esatto delle sezioni e *fill* delmapa: contare interamente ogni text/literal selezionato e tutto padding contiguo precedente,confrontare textsize/address con simboliELF. Flash solo se esame esatto≤8192B;conservareancheFAILdelboundpiùlargo. +1536BIRAM non è costoRAMzero: heapinterno ridotto di1536B rispettoE8. Il limite locale delta build1600B copre il1536misurato e non sostituisce captotale8192B.

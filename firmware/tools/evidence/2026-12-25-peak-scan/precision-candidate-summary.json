@@ -1,0 +1,137 @@
+{
+  "completed": true,
+  "scope": "Same protected normal image: two60s1ms-wait windows plus focused physical regressions; no full V1 or all-workload hard real-time claim",
+  "image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+  "source_base_commit": "deb18c859b7922e6a69ba18371edf125b2083e29",
+  "source_state": "dirty experimental overlay, recorded source hashes; later commit/descriptors do not inherit timing automatically",
+  "preset": "timer-precision-candidate",
+  "preset_fresh_config_matches": true,
+  "timing": {
+    "samples": 72769,
+    "sum_extra_us": 557415,
+    "mean_extra_us": 7.660061289834958,
+    "max_extra_us": 96,
+    "over100us": 0,
+    "early_count": 0
+  },
+  "windows": [
+    {
+      "samples": 36393,
+      "mean_extra_us": 7.636001428846207,
+      "max_extra_us": 95,
+      "sum_extra_us": 277897,
+      "early_count": 0,
+      "over_500us": 0,
+      "over_800us": 0,
+      "over_100us": 0,
+      "over_1000us": 0,
+      "already_due_before_wait": 0,
+      "mcu_window_us": 60000785,
+      "max_at_us_mod32": 14011924,
+      "max_at_from_start_us": 5011716
+    },
+    {
+      "samples": 36376,
+      "mean_extra_us": 7.6841323949857046,
+      "max_extra_us": 96,
+      "sum_extra_us": 279518,
+      "early_count": 0,
+      "over_500us": 0,
+      "over_800us": 0,
+      "over_100us": 0,
+      "over_1000us": 0,
+      "already_due_before_wait": 0,
+      "mcu_window_us": 60000515,
+      "max_at_us_mod32": 132765269,
+      "max_at_from_start_us": 5013805
+    }
+  ],
+  "compute_peer_progress": [
+    2489749,
+    2491075
+  ],
+  "internal_ram_delta_vs_E8_bytes": 1536,
+  "approved_cluster_bytes": 7783,
+  "approved_cluster_cap_bytes": 8192,
+  "pm_stack_frame_bytes": 224,
+  "static_or_capacity_reductions": false,
+  "cpu_tradeoff": "Up to32us extra active settling per wait vslead32, max3.2% of one core at1kHz; math peer about1.7% less vsPM-IRAM32us and2.9% more vsE8; not per-core free CPU measurement",
+  "known_open_limit": "Concurrent flash operations can still exceed100us: control inactive-slot stress1833us max; earlier diagnostic NVS case21703us. Auto-suspend rejected. No guarantee for these workloads.",
+  "functional": {
+    "screen": {
+      "completed": true,
+      "cases": 0,
+      "cleanup_completed": true
+    },
+    "screen-repeat": {
+      "completed": true,
+      "cases": 0,
+      "cleanup_completed": true
+    },
+    "idle-wake": {
+      "completed": true,
+      "cases": 0,
+      "cleanup_completed": true
+    },
+    "debug": {
+      "completed": true,
+      "cases": 8,
+      "cleanup_completed": true
+    },
+    "program-session": {
+      "completed": true,
+      "cases": 8,
+      "cleanup_completed": true
+    },
+    "radio-adc": {
+      "completed": true,
+      "cases": 3,
+      "cleanup_completed": true
+    },
+    "radio-digital": {
+      "completed": true,
+      "cases": 3,
+      "cleanup_completed": true
+    },
+    "final-guard": {
+      "completed": true,
+      "cases": 0,
+      "cleanup_completed": true
+    }
+  },
+  "files": {
+    "precision-lead64-screen.json": {
+      "raw_sha256": "bb4d814fe091c23418cc528d497447c1aefe5800eba5300d571456f7fe5d0266"
+    },
+    "precision-lead64-screen-repeat.json": {
+      "raw_sha256": "c83c67810b389e1aeb42b64ee39854fc1a545c8200bef7730fca6e6cc483bddb"
+    },
+    "precision-lead64-idle-wake.json": {
+      "raw_sha256": "ab50dd187f36fa0c1108f0f4b56f817bd21237dca73bfd3924569c1224de370e"
+    },
+    "precision-lead64-debug.json": {
+      "raw_sha256": "5f094616aa7a9abf7e7836c3686bc42e660b0ff3233a9980806e9f418913b925"
+    },
+    "precision-lead64-program-session.json": {
+      "raw_sha256": "df17685fdf7e79338eb311fa6db8cbebb870f6917197a2a98b105b9f6033c50c"
+    },
+    "precision-lead64-radio-adc.json": {
+      "raw_sha256": "aac45d5e9db4de4c92ea29ecc673d2835721a0f2bb30db7f7e45e818d07032d8"
+    },
+    "precision-lead64-radio-digital.json": {
+      "raw_sha256": "8fc7d11428d600d78e3c62611e79eca2c9d68d64968d4089994ad61c30beb070"
+    },
+    "precision-lead64-final-guard.json": {
+      "raw_sha256": "ec8ceedadf892c2041ec559b399f0cbbc358ced82842547c360d4b40275a0d17"
+    },
+    "precision-lead64-exact-budget.json": {
+      "raw_sha256": "1c6b38e6a04a9f916a4e145c79c2e47099a64699d9e5e36d8cb1e83b582fda3d"
+    },
+    "precision-preset-config-check.json": {
+      "raw_sha256": "4fcc6604e282a47239c5efbd6ef8c0c337e77e7d22e280bfd730d6253eb87c06"
+    },
+    "precision-scope-clarification.json": {
+      "raw_sha256": "e1fd0352260bedef4b2131d15aabcde86b6d51a360cf407c41c443467ad5ccb7"
+    }
+  }
+}

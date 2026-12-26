@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35126,
+    "mean_extra_us": 18.936884359164154,
+    "max_extra_us": 274,
+    "sum_extra_us": 665177,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 95,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001592,
+    "max_at_us_mod32": 38791508,
+    "max_at_from_start_us": 17742257
+  },
+  "compute_iterations": 2410712,
+  "screening_only": true,
+  "adopted": false,
+  "causal_control_not_acceptance": false
+}

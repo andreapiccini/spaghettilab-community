@@ -11,6 +11,9 @@
 #include "internal_bus.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+#include "runtime_services.h"
+#endif
 typedef struct {
     uint32_t id,epoch,program,vm;FlowChannel channel;uint8_t kind;
     sbb_Breakpoint point;sbb_Watchpoint watch;sbb_ReadVariables variables;uint32_t arg;
@@ -167,7 +170,12 @@ static void clear_session_debug(void)
 ErrorCode debug_control_round(void)
 {
     if(!debug.commands)return ERR_OK;
-#if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
+#if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+    scheduler_poll_async_services();
+    if(runtime_services_publish_pending())return ERR_OK;
+#endif
+#if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) || \
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
     if(debug_control_runtime_idle())return ERR_OK;
 #endif
     uint32_t epoch=flow_channel_epoch(),program=internal_bus_program_epoch(),vm=interpreter_program_epoch(),disconnect=atomic_load(&debug.disconnect);

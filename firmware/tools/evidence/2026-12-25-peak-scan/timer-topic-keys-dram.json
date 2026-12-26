@@ -1,0 +1,23 @@
+{
+  "variant": "timer-topic-keys-dram",
+  "completed": true,
+  "image_sha256": "d8eb03f0ef26a53bec8b50d46f2d90a46fcc26ef2a80914ab1968dee75d07c62",
+  "timing": {
+    "samples": 35019,
+    "mean_extra_us": 27.341071989491418,
+    "max_extra_us": 233,
+    "sum_extra_us": 957457,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 840,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000988,
+    "max_at_us_mod32": 44162727,
+    "max_at_from_start_us": 26571531
+  },
+  "screening_only": true,
+  "adopted": false,
+  "causal_control": false
+}

@@ -1,0 +1,60 @@
+{
+  "completed": true,
+  "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+  "timing": {
+    "samples": 35658,
+    "mean_extra_us": 17.060042627180437,
+    "max_extra_us": 196,
+    "sum_extra_us": 608327,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 35,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000284,
+    "max_at_us_mod32": 40184817,
+    "max_at_from_start_us": 30705578
+  },
+  "compute_progress": {
+    "snapshot": 2,
+    "protothread": 1,
+    "position": 225,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [
+      1934036521,
+      31
+    ],
+    "locals": [
+      3650798745,
+      2444840,
+      160,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "crash_counter_before": 0,
+  "crash_counter_after": 0,
+  "cleanup_completed": true,
+  "image_sha256": "acccb379fe4e0688bfcd1c93303a1da85d45a68c03aaa6f56f1a4cbf9669bd28",
+  "static_internal_delta_bytes": 0,
+  "iram_delta_bytes": 0,
+  "sdkconfig_delta": {},
+  "decision": "Keep on bench as provisional candidate after improved60s and focused state/function regressions; targets100us and10us remain open",
+  "release_adopted": false,
+  "fixture_sha256": "d1f620393d46a5298b9dc9dd066fe906204c2648f22553a91d8904f32731bbd0"
+}
