@@ -1,0 +1,4 @@
+[mapping:sbb_flash_cache_probe]
+archive: libesp32s3.a
+entries:
+    flash_cache_probe:__wrap_spi_flash_check_and_flush_cache (noflash_text)

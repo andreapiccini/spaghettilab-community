@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35262,
+    "mean_extra_us": 8.726249220123647,
+    "max_extra_us": 1496,
+    "sum_extra_us": 307705,
+    "early_count": 0,
+    "over_500us": 27,
+    "over_800us": 17,
+    "over_100us": 49,
+    "over_1000us": 13,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001793,
+    "max_at_us_mod32": 318482690,
+    "max_at_from_start_us": 50115687
+  },
+  "criterion_passed": false,
+  "target100us_passed": false,
+  "crash_counter_after": 0,
+  "cleanup_completed": true,
+  "image_sha256": "1e271fb862a56f931e9ccd85549e0669500869cfe93aa04b545db44fcb0db7cf",
+  "scope": "60s same fixture; both radios READY, not simultaneous data traffic"
+}

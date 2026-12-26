@@ -49,8 +49,19 @@ static uint64_t target;
 volatile uint32_t sbb_deadline_heap_bytes;
 volatile int sbb_deadline_irq_core=-1;
 static esp_err_t initialized;
-static bool IRAM_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+#include "timer_mini_trace.inc"
+#define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
+#else
+#define SBB_DEADLINE_CALLBACK_ATTR IRAM_ATTR
+#endif
+static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
 {
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    sbb_timer_mini.irq_time=(uint32_t)esp_timer_get_time();
+    sbb_timer_mini.irq_due=(uint32_t)target;
+    sbb_timer_mini.irq_phase=hal_timer_mini_current_phase;
+#endif
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
     uint32_t light_entry_us=(uint32_t)esp_timer_get_time();
     atomic_store_explicit(&light_marks_active,1,memory_order_release);

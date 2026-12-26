@@ -1,0 +1,22 @@
+{
+  "label": "Control3ca",
+  "completed": true,
+  "timing": {
+    "samples": 36216,
+    "mean_extra_us": 10.890959796774906,
+    "max_extra_us": 18942,
+    "sum_extra_us": 394427,
+    "early_count": 0,
+    "over_500us": 63,
+    "over_800us": 63,
+    "over_100us": 66,
+    "over_1000us": 53,
+    "already_due_before_wait": 1,
+    "mcu_window_us": 60000750,
+    "max_at_us_mod32": 2644098152,
+    "max_at_from_start_us": 50080417
+  },
+  "cleanup_completed": true,
+  "raw_sha256": "4f743417d80c92d30ec861c0dffa13bf14700ba6976271a9c82bdfc6dc11411e",
+  "image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0"
+}

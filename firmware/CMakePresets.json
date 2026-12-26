@@ -292,7 +292,14 @@
         "SBB_EXPERIMENT_VM_PUBLISH_WORKER": "OFF",
         "SBB_EXPERIMENT_VM_STATUS_REVISION": "ON",
         "SBB_EXPERIMENT_WIFI_TASK_PRIORITY": "ON",
-        "SDKCONFIG": "${sourceDir}/build/timer-precision-candidate/sdkconfig"
+        "SDKCONFIG": "${sourceDir}/build/timer-precision-candidate/sdkconfig",
+        "SBB_DIAG_TIMER_RESIDUAL_MINI": "OFF",
+        "SBB_EXPERIMENT_FLASH_LOCAL_IRAM": "OFF",
+        "SBB_EXPERIMENT_INACTIVE_MAP_RELEASE": "OFF",
+        "SBB_DIAG_FLASH_CACHE_PROBE": "OFF",
+        "SBB_EXPERIMENT_VM_TABLES_DRAM": "OFF",
+        "SBB_EXPERIMENT_VM_CODE_PSRAM": "OFF",
+        "SBB_EXPERIMENT_VM_CODE_FAST_TAIL": "OFF"
       }
     }
   ],

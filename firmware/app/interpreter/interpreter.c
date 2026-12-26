@@ -60,6 +60,22 @@ static uint8_t pending_operations[4096];
 static uint16_t next_operation;
 static uint8_t *big_zone;
 static uint32_t big_zone_size;
+#if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
+volatile uint32_t sbb_vm_code_tail_bytes,sbb_vm_code_tail_offset,sbb_vm_code_tail_available;
+#endif
+
+#if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
+static uint8_t *code_mirror;
+volatile uint32_t sbb_vm_code_copy_bytes,sbb_vm_code_copy_error,sbb_vm_code_copy_address;
+static ErrorCode retire_code_mirror(void)
+{
+    if(!code_mirror)return ERR_OK;
+    ErrorCode err=hal_big_free(code_mirror);
+    if(err==ERR_OK)code_mirror=NULL;
+    return err;
+}
+#endif
+
 
 #if defined(SBB_EXPERIMENT_R2_OPERAND_CACHE) && SBB_EXPERIMENT_R2_OPERAND_CACHE
 /* Runtime owns Load and execution; immutable until the next Load. */
@@ -71,6 +87,9 @@ static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
 /* Backlog: FND-01, VM-01. */
 ErrorCode interpreter_init(void)
 {
+#if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
+    ErrorCode retired=retire_code_mirror();if(retired!=ERR_OK)return retired;
+#endif
     VM_STATUS_DIRTY();
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
     interpreter_cancel_bus_retries();
@@ -178,6 +197,10 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
     interpreter_cancel_bus_retries();
 #endif
     interpreter_debug_new_program();context_count = 0;
+#if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
+    ErrorCode retired=retire_code_mirror();if(retired!=ERR_OK)return retired;
+    sbb_vm_code_copy_bytes=sbb_vm_code_copy_error=sbb_vm_code_copy_address=0;
+#endif
     ErrorCode err = read_sections(package_bytes, size);
     if (err != ERR_OK) {
         memset(&package, 0, sizeof package);
@@ -225,6 +248,33 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
         ctx->state = (entry[1] & CHAPTER_FLAG_AUTOSTART) ? PT_READY : PT_DONE;
         context_count++;
     }
+#if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
+    uint32_t assigned=0;
+    for(uint16_t i=0;i<package.n_buffers;++i)
+        if(!(package.buffers[i*BUFFER_ENTRY+4]&BUFFER_FLAG_BIG))assigned+=buffers[i].size;
+    sbb_vm_code_tail_bytes=0;sbb_vm_code_tail_offset=assigned;
+    sbb_vm_code_tail_available=assigned<=sizeof fast_buffers?sizeof fast_buffers-assigned:0;
+    if(assigned<=sizeof fast_buffers && package.code_size<=sizeof fast_buffers-assigned) {
+        memcpy(fast_buffers+assigned,package.code,package.code_size);
+        package.code=fast_buffers+assigned;sbb_vm_code_tail_bytes=package.code_size;
+    }
+#endif
+#if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
+    if(package.code_size) {
+        void *copy=NULL;ErrorCode copied=hal_big_alloc(package.code_size,&copy);
+        sbb_vm_code_copy_error=copied;
+        if(copied==ERR_OK) {
+            memcpy(copy,package.code,package.code_size);code_mirror=copy;package.code=copy;
+            sbb_vm_code_copy_bytes=package.code_size;sbb_vm_code_copy_address=(uint32_t)(uintptr_t)copy;
+        }
+    }
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_reset();
+#endif
+#if defined(SBB_DIAG_FLASH_CACHE_PROBE) && SBB_DIAG_FLASH_CACHE_PROBE
+    hal_flash_cache_probe_reset();
+#endif
     return ERR_OK;
 }
 
@@ -542,6 +592,9 @@ ErrorCode interpreter_resume(uint8_t pt, const uint32_t *values, uint8_t count)
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_causal_ready();
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_timer_mini_ready((uint32_t)ctx->wake_us);
+#endif
     ctx->sp += count;
     ctx->result_count = count;
     ctx->wait_reason = WAIT_NONE;
@@ -594,6 +647,10 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+#if defined(SBB_DIAG_FLASH_CACHE_PROBE) && SBB_DIAG_FLASH_CACHE_PROBE
+    hal_flash_cache_probe_freeze();
+#endif
+
     VM_STATUS_DIRTY();
 #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
     interpreter_cancel_bus_retries();
@@ -605,5 +662,10 @@ ErrorCode interpreter_unload(void)
     (void)io_access_load(NULL,0);
     memset(&package,0,sizeof package);memset(contexts,0,sizeof contexts);
     memset(pt_subscriber,NO_SUBSCRIBER,sizeof pt_subscriber);
-    memset(globals,0,sizeof globals);context_count=0;return ERR_OK;
+    memset(globals,0,sizeof globals);context_count=0;
+#if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
+    return retire_code_mirror();
+#else
+    return ERR_OK;
+#endif
 }

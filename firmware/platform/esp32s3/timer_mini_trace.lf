@@ -1,0 +1,7 @@
+# Include complete callback and helpers in the unchanged8192B diagnostic budget.
+[mapping:sbb_timer_mini]
+archive: libesp32s3.a
+entries:
+    hal_deadline_esp32s3:alarm_callback (noflash_text)
+    hal_deadline_esp32s3:hal_timer_mini_ready (noflash_text)
+    hal_deadline_esp32s3:hal_timer_mini_value (noflash_text)

@@ -1,0 +1,7 @@
+# Same generated immutable table objects, no ISA or descriptor format change.
+[mapping:sbb_vm_tables_dram]
+archive: libgenerated.a
+entries:
+    isa:opcode_table (noflash_data)
+    services:service_count (noflash_data)
+    services:service_table (noflash_data)

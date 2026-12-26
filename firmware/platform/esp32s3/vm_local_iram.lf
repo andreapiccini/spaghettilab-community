@@ -1,0 +1,5 @@
+# Exact function only; normal task code, not a claim of cache-off safety.
+[mapping:sbb_vm_local]
+archive: libinterpreter.a
+entries:
+    ops_local:run_local (noflash_text)

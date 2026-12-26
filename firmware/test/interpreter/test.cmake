@@ -38,3 +38,11 @@ if(SBB_EXPERIMENT_VM_BUS_RETRY AND NOT SBB_SIM_THREADS)
   add_dependencies(test_vm_bus_retry program_interpreter_bus_retry)
   add_test(NAME vm_bus_retry COMMAND test_vm_bus_retry)
 endif()
+
+# Memory placement source branch only; never MCU timing/performance evidence.
+if(SBB_TEST_VM_CODE_FAST_TAIL)
+  target_compile_definitions(interpreter PRIVATE SBB_EXPERIMENT_VM_CODE_FAST_TAIL=1)
+  target_compile_definitions(test_interpreter PRIVATE SBB_EXPERIMENT_VM_CODE_FAST_TAIL=1)
+  sbb_test_program(interpreter test/programs/vm_fast_tail_full.sbs)
+  sbb_test_program(interpreter test/programs/vm_fast_tail_partial.sbs)
+endif()

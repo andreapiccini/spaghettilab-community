@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "timing": {
+    "samples": 35204,
+    "mean_extra_us": 7.872031587319623,
+    "max_extra_us": 104,
+    "sum_extra_us": 277127,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 1,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001564,
+    "max_at_us_mod32": 43793256,
+    "max_at_from_start_us": 24307257
+  },
+  "criterion_passed": true,
+  "target100us_passed": false,
+  "crash_counter_after": 0,
+  "cleanup_completed": true,
+  "image_sha256": "4e8aeb34f29e02f9a14af7df930fae38ab8a913bc6b0d3219ebc30dfa644fc07",
+  "compute_iterations": 2399726,
+  "scope": "Physical60s, two radiosREADY, not simultaneous data traffic; not adopted"
+}

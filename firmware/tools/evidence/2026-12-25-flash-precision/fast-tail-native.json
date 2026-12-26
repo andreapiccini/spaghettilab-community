@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "tests_exit": 0,
+  "scope": "Native logical/state/bounds checks with UBSan; selected fast-tail branch, not physical timing or ASan",
+  "suites": [
+    "debug_control",
+    "ops_local",
+    "services",
+    "vm_bus_retry",
+    "interpreter",
+    "scheduler"
+  ],
+  "new_cases": [
+    "Full4096B user buffer retains last-byte access with mirror fallback",
+    "Partial32B buffer and16 Load/run/Unload repetitions preserve last-byte value and zero context count"
+  ],
+  "seconds": 1.81,
+  "test_log_sha256": "97b90dff9be46f3f900dc55dcfd55032ca5ea2274ec7633c8842ce7ec561e91f",
+  "asan": "Not passed: runtime initialization deadlocked before main in this host run; canceled exact test processes, firmware test code never started. See private native stack sample; no ASan qualification."
+}

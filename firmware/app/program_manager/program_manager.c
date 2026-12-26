@@ -218,6 +218,12 @@ void program_manager_set_start_guard(ProgramStartGuard guard) {manager.start_gua
  * between SDK flash critical sections; a stuck sector gets no heartbeat. */
 ErrorCode program_erase_slot(PartitionId part)
 {
+#if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
+    /* Loader: inactive candidate only; Delete: successful PM_DETACHED first.
+     * Never invalidate a live program pointer to make a flash write faster. */
+    if(part!=PARTITION_PKG_0&&part!=PARTITION_PKG_1)return HAL_INVALID_PARAM;
+    ErrorCode release=hal_storage_release_map(part);if(release!=ERR_OK)return release;
+#endif
     for(uint32_t offset=0;offset<131072;offset+=4096) {
         if(health_supervisor_is_stopping())return SYS_WATCHDOG;
         ErrorCode err=hal_storage_erase(part,offset,4096);if(err!=ERR_OK)return err;

@@ -1,0 +1,20 @@
+{
+  "completed": false,
+  "scope": "Hardware access blocked after return OTA; no further upload attempted",
+  "last_verified_image_sha256": "6c3e3adfb318c3f4ec70616cc04225f076d19ae0d93c40ace7f61229c5ce0a1f",
+  "attempted_return_image_sha256": "1e271fb862a56f931e9ccd85549e0669500869cfe93aa04b545db44fcb0db7cf",
+  "transfer_seconds": 76.42809641698841,
+  "gateway_trial_selected": true,
+  "sdk_confirmation_observed": false,
+  "rom_boot_observed": "RTC_SW_CPU_RST, SPI_FAST_FLASH_BOOT, app loaded at0x20000",
+  "current_running_image": "UNVERIFIED",
+  "native_device_present": true,
+  "read_only_recovery": "Persistent Hello failed; one fresh exclusive connection also failed Hello; both ports closed",
+  "last_read_status_before_return": "Standby, no program,16FREE rows, radioOFF; not attested after return reset",
+  "owners_closed": [
+    148,
+    149
+  ],
+  "next_candidate_loaded": false,
+  "manual_next_step": "Reconnect native USB, then fresh read-only UID/status/rows/boot preflight; never flash on an unanswered Hello"
+}

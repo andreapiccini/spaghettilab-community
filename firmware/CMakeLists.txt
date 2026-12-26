@@ -461,6 +461,80 @@ if(SBB_EXPERIMENT_DEADLINE_LEAD_64US)
   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD_64US=1)
 endif()
 
+option(SBB_EXPERIMENT_FLASH_LOCAL_IRAM "Canonical short local VM cases in IRAM within approved cap" OFF)
+if(SBB_EXPERIMENT_FLASH_LOCAL_IRAM)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM OR SBB_DIAG_TIMER_RESIDUAL_MINI)
+    message(FATAL_ERROR "Flash local placement requires board/R2/extended cluster without MINI")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_FLASH_LOCAL_IRAM=1)
+endif()
+
+option(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE "Retire quiescent package mappings before inactive writes" OFF)
+if(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     SBB_EXPERIMENT_FLASH_LOCAL_IRAM OR SBB_DIAG_TIMER_RESIDUAL_MINI)
+    message(FATAL_ERROR "Mapping experiment requires isolated board/R2 profile")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE=1)
+endif()
+
+option(SBB_DIAG_FLASH_CACHE_PROBE "Bounded SDK cache invalidation timing, original call retained" OFF)
+if(SBB_DIAG_FLASH_CACHE_PROBE)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_INACTIVE_MAP_RELEASE OR SBB_DIAG_TIMER_RESIDUAL_MINI)
+    message(FATAL_ERROR "Cache probe requires isolated board/R2/mapping profile")
+  endif()
+  add_compile_definitions(SBB_DIAG_FLASH_CACHE_PROBE=1)
+endif()
+
+option(SBB_EXPERIMENT_VM_TABLES_DRAM "Place immutable hot VM tables in internal RAM" OFF)
+if(SBB_EXPERIMENT_VM_TABLES_DRAM)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     SBB_EXPERIMENT_INACTIVE_MAP_RELEASE OR SBB_EXPERIMENT_FLASH_LOCAL_IRAM OR
+     SBB_DIAG_TIMER_RESIDUAL_MINI OR SBB_DIAG_FLASH_CACHE_PROBE)
+    message(FATAL_ERROR "VM table placement requires isolated board/R2 profile")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_VM_TABLES_DRAM=1)
+endif()
+
+option(SBB_EXPERIMENT_VM_CODE_PSRAM "Optional immutable active bytecode mirror in external RAM" OFF)
+if(SBB_EXPERIMENT_VM_CODE_PSRAM)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     SBB_EXPERIMENT_INACTIVE_MAP_RELEASE OR SBB_EXPERIMENT_FLASH_LOCAL_IRAM OR
+     SBB_EXPERIMENT_VM_TABLES_DRAM OR SBB_DIAG_TIMER_RESIDUAL_MINI OR SBB_DIAG_FLASH_CACHE_PROBE)
+    message(FATAL_ERROR "Bytecode mirror requires isolated board/R2 profile")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_VM_CODE_PSRAM=1)
+endif()
+
+option(SBB_TEST_VM_CODE_FAST_TAIL "Exercise VM fast-tail branch in native regression tests" OFF)
+if(SBB_TEST_VM_CODE_FAST_TAIL AND NOT SBB_TARGET STREQUAL "sim")
+  message(FATAL_ERROR "Native VM fast-tail test mode is SIM only")
+endif()
+
+option(SBB_EXPERIMENT_VM_CODE_FAST_TAIL "Mirror bytecode only into unassigned existing VM fast-buffer tail" OFF)
+if(SBB_EXPERIMENT_VM_CODE_FAST_TAIL)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     SBB_EXPERIMENT_INACTIVE_MAP_RELEASE OR SBB_EXPERIMENT_FLASH_LOCAL_IRAM OR
+     SBB_EXPERIMENT_VM_TABLES_DRAM OR SBB_EXPERIMENT_VM_CODE_PSRAM OR
+     SBB_DIAG_TIMER_RESIDUAL_MINI OR SBB_DIAG_FLASH_CACHE_PROBE)
+    message(FATAL_ERROR "Fast tail requires isolated board/R2 profile")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_VM_CODE_FAST_TAIL=1)
+endif()
+
+option(SBB_DIAG_TIMER_RESIDUAL_MINI "Small per-program IRQ/ready/original-clock diagnostic, no logging" OFF)
+if(SBB_DIAG_TIMER_RESIDUAL_MINI)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2
+      OR NOT SBB_EXPERIMENT_DEADLINE_TIMER OR SBB_DIAG_DEADLINE_TRACE
+      OR SBB_DIAG_R2_LATENCY_LIGHT OR SBB_DIAG_R2_SWITCH_CENSUS
+      OR SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING)
+    message(FATAL_ERROR "Mini trace requires the normal ESP R2 timer without other observers")
+  endif()
+  add_compile_definitions(SBB_DIAG_TIMER_RESIDUAL_MINI=1)
+endif()
+
 option(SBB_DIAG_FLASH_BOOT_META "Read public bootloader version once before contexts start for flash-feature compatibility" OFF)
 if(SBB_DIAG_FLASH_BOOT_META)
   add_compile_definitions(SBB_DIAG_FLASH_BOOT_META=1)

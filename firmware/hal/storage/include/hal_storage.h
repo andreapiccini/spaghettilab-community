@@ -19,6 +19,12 @@ ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len);
 /** Read the partition as an array; map again after a write. */
 ErrorCode hal_storage_map(PartitionId part, const uint8_t **data,
                           uint32_t *size);
+#if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
+/** Owner must retire ALL readers first. Invalidates prior mapped pointers;
+ * does not erase/change bytes. Idempotent; map again before any future read.
+ * ProgramManager serializes package ownership; not a new concurrency lock. */
+ErrorCode hal_storage_release_map(PartitionId part);
+#endif
 /** Key0x0070 is radio-secret-only: generic KV get/set reject it. */
 ErrorCode hal_kv_get(uint16_t key, uint8_t *data, uint16_t max, uint16_t *len);
 ErrorCode hal_kv_set(uint16_t key, const uint8_t *data, uint16_t len);

@@ -21,6 +21,12 @@
 #include "too_many_protothreads_sbp.h"
 #include "vm_acceptance_sbp.h"
 
+#if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
+#include "vm_fast_tail_full_sbp.h"
+#include "vm_fast_tail_partial_sbp.h"
+extern volatile uint32_t sbb_vm_code_tail_bytes,sbb_vm_code_tail_offset,sbb_vm_code_tail_available;
+#endif
+
 static uint8_t big_zone[4096];
 
 void setUp(void)
@@ -303,9 +309,39 @@ static void test_status_revision_tracks_alive_changes_and_failed_replacement(voi
     TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
 }
 #endif
+#if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
+static void test_fast_tail_full_user_capacity_keeps_last_byte_and_falls_back(void)
+{
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_fast_tail_full_sbp,sizeof vm_fast_tail_full_sbp));
+    TEST_ASSERT_EQUAL(0,sbb_vm_code_tail_bytes);
+    TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES,sbb_vm_code_tail_offset);
+    TEST_ASSERT_EQUAL(0,sbb_vm_code_tail_available);
+    TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));ProtothreadContext *ctx;
+    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
+    TEST_ASSERT_EQUAL(42,ctx->locals[0]);
+}
+static void test_fast_tail_copy_preserves_declared_buffer_and_repeated_lifecycle(void)
+{
+    for(unsigned n=0;n<16;++n) {
+        TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_fast_tail_partial_sbp,sizeof vm_fast_tail_partial_sbp));
+        TEST_ASSERT_GREATER_THAN(0,sbb_vm_code_tail_bytes);
+        TEST_ASSERT_EQUAL(32,sbb_vm_code_tail_offset);
+        TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES-32,sbb_vm_code_tail_available);
+        TEST_ASSERT_LESS_OR_EQUAL(sbb_vm_code_tail_available,sbb_vm_code_tail_bytes);
+        TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));ProtothreadContext *ctx;
+        TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));TEST_ASSERT_EQUAL(42,ctx->locals[0]);
+        TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());uint8_t count=99;
+        TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(0,count);
+    }
+}
+#endif
 int main(void)
 {
     UNITY_BEGIN();
+#if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
+    RUN_TEST(test_fast_tail_full_user_capacity_keeps_last_byte_and_falls_back);
+    RUN_TEST(test_fast_tail_copy_preserves_declared_buffer_and_repeated_lifecycle);
+#endif
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
     RUN_TEST(test_status_revision_tracks_alive_changes_and_failed_replacement);
 #endif

@@ -1,0 +1,17 @@
+# DEC-PRECISION-FLASH-MAP-RELEASE
+
+La sola separazioneSTORE_L nonmigliora: normale36016/8,731980µs/104max/1oltre100;flash35848/9,895364µs/2025max/56oltre100/14oltre1ms. Nessunanticipo/crash e8casiprogrammaPASS; esclusa e ritornoB normale. Non trattare markeropcodecomeprova diunparticolareaccesso.
+
+## Ipotesi verificabile
+
+HAL conserva una mmap perpartizione anchequando il programma èstato ritirato. program_erase_slot cancella32settori4096B; SDK spi_flash_check_and_flush_cache invalida lapaginaMMU64KiB scritta seancoramappata, sotto esp_cache_sync_ops criticalsection. Le ripetute invalidazioni potrebbero ritardare il lettoreVM attivo sull’altra partizione. Non èdimostrato che spieghino tutti ipicchi; ancheAflashfresh aveva picchi,condizione mappingnonmisurata direttamente.
+
+## Contratto prima del codice
+
+Nuovaflag defaultOFF SBB_EXPERIMENT_INACTIVE_MAP_RELEASE, soloBoard/R2,baseB senzaFAST/MINI. HALaggiunge release idempotente esplicito, non cancella/scriveFlash. Il chiamante deve avere ritirato TUTTI i lettori della partizione; nessun puntatore sopravvive e occorre mapnuova prima dirileggere. Non rende automaticamente thread-safe lemap: resta il proprietarioProgramManager e la sua serializzazione giàesistente. BackendESP rilascia solo il propriohandle SDK;SIM nocomponenteMMU/no-opdopovalidazioneID. Nessunaltrobackendnuovo.
+
+Punti di rilascio: (1) program_runtime_detach SOLO dopo quiescenza I/O/registry/meter/generator, rimozionetopics,unloadVM,attachedNULL,device_registry_detach riusciti e prima di preparare/ripartire un nuovo programma: rilasciaentrambiPKG; (2) program_erase_slot PRIMA delprimoflash erase, soloPKG0/1. Caricamento scegliecandidate!=active conmanagerbusyfalse e azzera readyprimaerase;Runtime continua sull’altra partizione. Delete arriva aComm solo dopoeventoPM_DETACHED riuscito: lettori giàritirati,anche semanager.active siaggiorna dopoerase. BootSaved verifica termina prima della consegna Runtime; loader_endverifica termina prima diStart, e load_slot mappa dinuovo dopoil detach. Slotprecedente resta suFlashperrollback e viene rimappato quando necessario. Registrare questipunti comecontratto: futuri lettoripersistenti richiedono revisione. Nonunmap attivo a caricamento, nonunmap sequalunque fase detachfallisce,nessunrilascio topologia/blackbox/firmware.
+
+Nessun nuovo task/coda/lock,zero nuova RAMstatica(trasferimentodegli stessiarrayhandlemappedda localistatici a privatidifile solo aflagON). Nessun cambiamento a dati/protocolli/ISA/capacità/frequenze/soglie/protezioni;nessun eFuse/key/bootloader/full-erase. Piano nelperimetro timingautorizzato. SDKidenticoB e macro nuova soltanto, cap23simboli/letterali/padding8192 invariato, auditLED/OTAconferma. Prima8casi programma/snapshot/rollback perprimaregli slot,60snormale e60sflash stessa fixture/3uploadinattivi. Guardare max/media/count/timingdelle3scritture eprogmath,nessun filtrofirst5s/alreadydue. Se beneficio: regressioni hostHAL/PM+prove fisicheADC/digital/debug e ulterioreripetizione. Se negativo: conservarepatch/dati e ritornare3ca oBnormale;nessunapromozione.
+
+PrimaOTA, rendere identico anche l’ordine dei casi a FASTOFF: includeprivato diviso con due selettori PUSH/ACCESS negli stessi punti dello switchoriginale. Nessuna logica cambia; evita una differenza di codegen residua dall’esperimento scartato. Primo build0eda noncaricato,nuovoartefattoordered con manifest comprendente anche ops_local.c/fast.inc. Il confronto normale/flash usa solo quest’ultimo.

@@ -29,6 +29,23 @@
     "phase": "ProgramManager runtime, markers103-1041339us,105-1061741us; coincident inactive-slot erase; trigger host15/30/45s after Start ACK corresponds MCU~20/35/50s"
   },
   "current_trial": {
+    "scope": "Optional bytecode mirror into unassigned existing4096B internal VM fast-buffer tail; full user capacity and fallback retained",
+    "image_sha256": "364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147",
+    "status": "READY NOT LOADED, hardware timing unknown",
+    "selected_cluster_bytes": 7787,
+    "cap": 8192,
+    "static_net_delta_bytes": 8,
+    "new_heap_bytes": 0,
+    "native_ubsan_suites_passed": 6,
+    "asan": "Host runtime blocked before main, no pass claimed"
+  },
+  "goals": {
+    "all_extra_at_most100us": "normal two windows achieved, flash OPEN; no hard guarantee",
+    "mean_below10us": "normal achieved, Bflash mean achieved provisionally with ms spikes; no adoption"
+  },
+  "ownership": "Codex only board flashing; no concurrent USB client; do not modify working sources while a build manifest is being captured",
+  "request_for_review": "Review the measured exclusions and remaining VM Flash C-code/metadata versus external memory access stalls. Next controlled test is internal fast-tail bytecode266B with no new heap; do not claim a definitive cause or alter the8192B cap. Codex hardware tests paused at an actual unresponsive USB; no concurrent firmware upload or frozen source mutation.",
+  "previous_trial": {
     "image_sha256": "a627efb651a95c4f9ee8adf70689046719149a96ed44c13ec1f15e17367daebc",
     "change": "Unchanged program_manager_runtime_round into IRAM, original SDK flash suspendOFF",
     "iram_delta_bytes": 1536,
@@ -37,10 +54,102 @@
     "approved_cap_bytes": 8192,
     "status": "normal60s in progress, not accepted yet"
   },
-  "goals": {
-    "all_extra_at_most100us": "OPEN",
-    "mean_below10us": "OPEN"
+  "normal_precision_checkpoint": {
+    "commit": "4f426c8",
+    "image_sha256": "3ca9da3f22ae06add0bd70b03ef549adcdee900d827223a5e582032a80843af0",
+    "samples": 72769,
+    "weighted_mean_extra_us": 7.660061289835,
+    "max_extra_us": 96,
+    "over100us": 0,
+    "early": 0,
+    "scope": "two normal60s windows, not flash guarantee; selected IRAM7783B within8192"
   },
-  "ownership": "Codex only board flashing; no concurrent USB client; do not modify working sources while a build manifest is being captured",
-  "request_for_review": "Independent review of placement-only tradeoff and safe remaining service boundaries; evidence-based suggestions, no new flash or user-visible reductions."
+  "flash_status": {
+    "control_3ca": {
+      "samples": 36216,
+      "mean": 10.89096,
+      "max": 18942,
+      "over1000": 53
+    },
+    "auto_suspend_A": {
+      "normal_mean": 8.459903,
+      "normal_max": 127,
+      "flash_primed_max": 3905
+    },
+    "auto_status_B": {
+      "normal_mean": 7.803075,
+      "normal_max": 113,
+      "flash_mean": 8.726249,
+      "flash_max": 1496,
+      "over1000": 13
+    },
+    "adoption": "neither A nor B adopted; reference3ca frozen"
+  },
+  "mini_diagnostic": {
+    "samples": 34456,
+    "mean": 11.868702,
+    "max": 2527,
+    "irq_unmatched": 4,
+    "peak_irq_minus_due_us": -68,
+    "peak_irq_to_ready_us": 2590,
+    "peak_ready_to_original_value_us": 5,
+    "irq_phase": 4,
+    "scope": "diagnostic perturbation, same60s three inactive-slot partial uploads; original clock retained, no early event; does not yet identify a particular opcode/lock"
+  },
+  "previous_mini_trial": {
+    "scope": "MINI opcode marker only, temporary defaultOFF, no functional change",
+    "image_sha256": "19f5b2b03f32eabc71325d1f4e48eb323efd8e8b94baee26ff04d4a2c361bf27",
+    "selected_cluster_bytes": 8177,
+    "cap": 8192,
+    "static_delta_bytes": 80,
+    "status": "installed, slot preparation then60s flash and bounded diagnostic read; mandatory normalBOTA after debugger"
+  },
+  "flash_followup_after_minis": {
+    "fast_local": {
+      "normal_mean": 8.73198,
+      "normal_max": 104,
+      "flash_mean": 9.895364,
+      "flash_max": 2025,
+      "adopted": false
+    },
+    "map_release": {
+      "normal_mean": 7.872032,
+      "normal_max": 104,
+      "flash_mean": 9.242295,
+      "flash_max": 1812,
+      "adopted": false
+    },
+    "tables_dram": {
+      "normal_mean": 7.786411,
+      "normal_max": 80,
+      "flash_mean": 9.091873,
+      "flash_max": 1857,
+      "internal_static_cost_bytes": 1892,
+      "adopted": false
+    },
+    "bytecode_psram": {
+      "normal_mean": 7.829681,
+      "normal_max": 108,
+      "flash_mean": 9.212876,
+      "flash_max": 1810,
+      "copied_bytes_verified": 266,
+      "allocation_error": 0,
+      "adopted": false
+    }
+  },
+  "sdk_cache_probe": {
+    "calls": 123,
+    "real_invalidations": 0,
+    "sdk_max_wall_us": 203,
+    "sdk_max_at_fixture_us": 5019515,
+    "timer_max_extra_us": 1968,
+    "timer_max_at_fixture_us": 35142473,
+    "scope": "Diagnostic with MAPrelease; preemption included in SDK wall. Invalidation not the explanation for the largest timer event in this window; no definitive alternative cause assigned."
+  },
+  "hardware_state": {
+    "owner148": "Closed after command41 returnOTA transferred but no startup/SDKconfirmation",
+    "owner149": "Fresh read-only Hello also failed, closed",
+    "current_image": "Unverified; last verified6c3e3adf, requested returnB1e271fb8 not attested",
+    "next": "Physical USB reconnect then fresh exclusive read-only preflight, known protected reference restore/SDKconfirmation before candidate; no more uploads until response"
+  }
 }

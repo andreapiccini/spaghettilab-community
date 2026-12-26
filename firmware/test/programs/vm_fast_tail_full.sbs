@@ -1,0 +1,12 @@
+; Full declared user capacity and copy/fallback must preserve last-byte access.
+.buffer user 4096
+.chapter main protothread autostart
+    PUSH_B user
+    PUSH_I32 4095
+    PUSH_I8 42
+    BUF_SET
+    PUSH_B user
+    PUSH_I32 4095
+    BUF_GET
+    STORE_L 0
+    HALT

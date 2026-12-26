@@ -96,3 +96,10 @@ Profilo separato `timer-precision-candidate`, BIN3ca9da3f: due finestre fisiche 
 Il requisito è osservato in questo carico, non garantito per tutti: flash concorrente e precedente casoNVS21,703ms restano aperti. Il margine interno64µs non allarga il criterio100µs e non permette riprese anticipate; può costare CPU(upper3,2%a1kHz vs32µs,peer−1,7%vsPMIRAM32). PMIRAM occupa1536B interni in più, nessuno stack/buffer ridotto. Nessuna promozione della preset `v1-candidate`, main, tag o release. [Profilo e manutenzione](../architecture/TIMER_PRECISION_CANDIDATE_2026-12-25.md); evidenze `tools/evidence/2026-12-25-peak-scan/precision-candidate-summary.json`.
 
 Nuova istruzione dell’utente dopo il candidato: pubblicare codice/evidenze/ripresa e proseguire sui picchi durante scritture flash, prove fisiche60s senza perdere progressi o funzioni. Obiettivo aspirazionale picchi vicini10µs e media ancora inferiore; nessuna modifica dei criteri per promuovere i test. Riferimento congelato3ca, due finestre normali72769attese. La nuova campagna flash deve confrontarsi con questo riferimento e mantenere una via di ripristino esatta.
+
+
+## Aggiornamento26dicembre — scrittureFlash, non nuova checklist
+
+Il checkpoint normale4f426c8 conserva72769attese/7,660061µs medi/96max/zerooltre100. Nei tre uploadinattivi/minuto il migliore massimo osservato è1496µs extra(B), non adottato; i tentativi locali/map/tabelle/PSRAM non chiudono il criterio. SondaSDK: zero invalidazioni su123chiamate e picco timer1968µs inaltroistante; non attribuire più il picco maggiore a un’invalidazione senza una nuova prova. IRQin tempo, ritardo residuo principalmente prima della ripresa nel campione osservato.
+
+Prossimo fast-tail: usa solo coda nonassegnata degli esistenti4KiBVM, preserva capacità e fallback; compilato/audit7787/8192B,6suiteUBSanPASS,**NONcaricato**. USB bloccata dopo ritornoOTA; richiede ricollegamento e preflight positivo, nessuna prova fisica inventata. Seguire tools/RESUME_FLASH_TIMING_2026-12-26.md e tools/TIMER_FLASH_FOLLOWUP_2026-12-25.md. CriterioflashrestaAPERTO; nessunmain/tag/release o sogliaallargata.

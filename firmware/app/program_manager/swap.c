@@ -87,6 +87,11 @@ ErrorCode program_runtime_detach(void)
     if(err==ERR_OK) {err=interpreter_unload();attached_bytes=NULL;attached_size=0;
         hal_lock(manager.lock);manager.attached=NULL;manager.attached_size=0;hal_unlock(manager.lock);}
     if(err==ERR_OK)err=device_registry_detach();
+#if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
+    /* Every package reader has retired; rollback remaps the stored slot. */
+    if(err==ERR_OK)err=hal_storage_release_map(PARTITION_PKG_0);
+    if(err==ERR_OK)err=hal_storage_release_map(PARTITION_PKG_1);
+#endif
     /* interpreter_unload clears I/O declarations while retaining queue binding. */
     scheduler_program_changed();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER

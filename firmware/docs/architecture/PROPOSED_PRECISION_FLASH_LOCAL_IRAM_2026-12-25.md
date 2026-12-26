@@ -1,0 +1,15 @@
+# DEC-PRECISION-FLASH-LOCAL-IRAM
+
+MINI-opcodeinline fisica60s:34082attese,10,426706µs medi,1833max,59oltre100/25oltre1ms,zeroanticipi/crash. Conteggio/massimo coincidenti confixture;9IRQnoncorrispondenti conservati. PiccoIRQ−65µs,IRQ→ready1893µs,ready→valore5µs; marker0x04001104=OP_STORE_L immediatamente prima del dispatcher. Il marker individua l’istruzione in corso,non un singolo accesso. run_local risiedeFlash(962B),STORE_L conserva solo bounds euno stack check prima della scrittura. Bytecode,metadataISA ealtre funzioni risiedono ancoraFlash: questa prova non pretende di eliminare tutte le cause.
+
+## Esperimento funzionale unico
+
+Nuovaflag defaultOFF SBB_EXPERIMENT_FLASH_LOCAL_IRAM, soloBoard/R2/clusteresteso, incompatibile MINI. Stessa B(suspend/statusSDK,lead64,PMIRAM,protezioni/radio/buffer/frequenze invariati). Sposta l’intera run_local invariata inIRAM. Per rispettarecap8192,compila SOLO services.c eops_local.c constandardGCC-Os; nessuna modifica SDK ologicaISA,nessuna nuova API/cache/task/coda. Tutti gli errori,ordine checkprima dellamutazione,retry/PC/Stop/debug rimangono nel codice originale. Nessuna nuova DRAMstatica; variazioneIRAM limitata dal conteggio esatto dei24simboli precedenti+run_local,letterali epadding. Il valorecap non cambia; se oltre8192 noncaricare.
+
+Prima del codice piano registrato nel perimetro di delega timing rinnovata. Buildmanifest deve dimostrare SDKidenticoB,unica macro nuova,ultimaopzione di ottimizzazione-Os peridue file eflags identici perglialtri file. AuditLED/conteggioIRAM/confermaOTA. Stessa preparazione slot8casi,60snormale,60sflashcon3uploadslotinattivo. Valutareanchethroughputmathpeer: non chiamarloCPUlibera. Conservare tutti i risultati;nonpromuovere se normaleregredisce oserviziperdo capacità/frequenze/protezioni. Dopo beneficio,regressioniVM/servizi/errori/debug/rollback eADC/digital pertinenti. B normale ritorno obbligatorio dopoMINIJTAG prima di questa prova;ripristino3ca semprepronto. Niente eFuse/key/bootloader/full-erase/main/tag/release.
+
+## Revisione R2 prima di qualsiasi caricamento
+
+Lo spostamento intero+Size richiede8579B e NON è stato caricato. Non aumentarecap. R2: nessun override-Os. Estrarre SOLO casi locali breviNOP,PUSH_I8/I32/F32,LOAD/STORE_L/G inun include privato canonico; corpo eordinecheck identici. AflagOFF include nello switchoriginale; aON run_local èun piccolo dispatcherIRAM con quegli stessi casi e delega glialtri alla funzioneprivataFlash run_local_other. Non duplicareimplementazioni. Tutte le istruzioni restano disponibili,nessuna nuovaDRAM oAPI. Contare l’intera run_local IRAM piùi23simboli precedenti/letterali/padding. Non rende automaticamentecache-offsafe tutti gli operandi/altre istruzioni. Prima60snormale,8casiperpriming e60sflash;criteri/restauro precedenti invariati. Nuova variante separata e storic8579conservato.
+
+Il compilatore ha riassorbito la delega privata nella funzioneIRAM(+1024B),prima diOTA. Imporre noinline SOLO al percorsoaltreistruzioni a flagON per mantenere il confine previsto;flagOFFnessunattributo. Nessuna mutazione di una buildgiàcongelata,nuovoartefattoboundary.

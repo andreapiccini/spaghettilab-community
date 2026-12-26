@@ -1,0 +1,194 @@
+{
+  "completed": true,
+  "scope": "Normal protected firmware; Optional immutable bytecode mirror to PSRAM, original B SDK unchanged, fallback preserves program semantics; screening only",
+  "source_commit": "4f426c82d1b7b04c2cc5f42d071984025bb2a292",
+  "source_files": {
+    "firmware/test/interpreter/test_vm_bus_retry.c": "7e3ff415c67d1814675affe711bdcc83a61082c4b3e0df434be5d89a9acfb54c",
+    "firmware/CMakeLists.txt": "031cf4f6bfe96a1dc426e51ed17d532209ca6317d6e8403f1577b5252b3f5c83",
+    "firmware/app/interpreter/debug.c": "46b93c4d60f31ae74c16e7cfc25ad5741a8efc3007077549c9ea93b8d47834c3",
+    "firmware/app/interpreter/include/interpreter.h": "9ae3a3b7c27f4a8491badd7c97ec99122ac59b705af7e7cdebcf34bb81be2028",
+    "firmware/app/interpreter/interpreter.c": "31fb2cc1beb5063ece21b54b2ed785a26c38c352ea3480b30944d10e8a0e87ca",
+    "firmware/app/interpreter/interpreter_private.h": "297b2fa090303ce8774b7d71b80b97497e52a66efa14e24e005bd0a9989803d5",
+    "firmware/app/interpreter/svc_bus.c": "fd44a021895ac018251b6a21012c688d6e33afec7d49e9e26c321582e05aa42a",
+    "firmware/app/scheduler/scheduler.c": "401042aeab5c1f7ef0a5eb98baafb607612e17e35cca04c170035b4dd6e4e74e",
+    "firmware/hal/platform_services/include/hal_platform_services.h": "cefcf4e542f9ea08ffcbe9aa7b9beb7ad8d161d770705b6b43bf0312130568ea",
+    "firmware/middleware/device_registry/commands.c": "9a2a32d95c310b694f822947719cd46b22d6ddb48e1e1b31fbbd40d78666e269",
+    "firmware/middleware/internal_bus/include/internal_bus.h": "a7cf27d745131840440889905defe60b697ff3f48494ce4867f5894ed02cff1e",
+    "firmware/middleware/internal_bus/internal_bus.c": "f0474cf9e91486793cd00dae08aee9bfcc0b7851becd41f4dc9a470610f14993",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c": "82ff709a0384f49e85851c36884a968f3ab247cc70bce7f6806b41fbee262a9d",
+    "firmware/platform/sim/hal_platform_services_sim.c": "488b0b2b48373978f449d63f7707d98039059c542383b8f45b866d5f7dd2e4d4",
+    "firmware/platform/sim/hal_platform_services_threads.c": "745a1e6189c7fc12dd1a42dea269824638fd8b6b0f6af96956edfcd91bb8aa71",
+    "firmware/platform/sim/sim_control.h": "0b51adf5e4c7082ae69afde8e45bd8f58f233491855ef269fd7ab4eb6af6a49a",
+    "firmware/test/interpreter/test.cmake": "8d23d7eeb99375a0d99382e9cbb089f26f333768325d606f0a9676761018773d",
+    "firmware/platform/esp32s3/vm_tables_dram.lf": "5a01abd5a7bbadeed47f53092d37fd83c1fc7137bf736b3998635ac81aca7b55",
+    "firmware/lib/generated/isa.c": "3d80ccc91ec135066f6160a2f1ca1ee61d43ff701d01bb91553e4a4ca3ab5254",
+    "firmware/lib/generated/services.c": "59c31b08a6cfc1e704899f29ecb593a0933cf3105809bbffbacefe1bc4633ba5",
+    "firmware/app/interpreter/ops_local.c": "cb259d3c32987581d7c140190a56ceecfeea124a2a19f675aa0edbdb4e0bd424",
+    "firmware/app/interpreter/ops_local_fast.inc": "d75a5d34fb09508a9de89d68a93e6609fb5840264f8f6a4810e2bfbb184d6af6",
+    "firmware/hal/storage/include/hal_storage.h": "53dc6810969babfa139cb35428a0b8b99c9a4da1ad2c653d84b74c87cf015362",
+    "firmware/platform/esp32s3/hal_storage_esp32s3.c": "2e21c4f776ea18c59299dcb84be50d022af343d0d8f290eb907bed7056c4ed82",
+    "firmware/platform/sim/hal_storage_sim.c": "17ec63ff0b2608ab468f72b35e5159f5789d056dcfbdcf37b45f294124326b4a",
+    "firmware/app/program_manager/program_manager.c": "548f9b4fa5c8084a41fb5f07b71ae74b8817c1ce76b8e5a3bdbfbbd3085aed15",
+    "firmware/app/interpreter/svc_time.c": "85ccc7b2a52a6ba46a54e3ab3150e4803779c95a45e1f0bc954cbdd80bfe150b",
+    "firmware/CMakePresets.json": "3d08832141a3ca1884328c5607073106f81a1cf484ac352fa24d62c7aaeafd3a",
+    "firmware/platform/esp32s3/Kconfig.projbuild": "128fffd8e0e25ae3cef7208ba09b45325376052f61a3c307e01f93dcbe2ae6ff",
+    "firmware/platform/esp32s3/program_manager_runtime.lf": "043f63c59d7e63a36e6a7ee3caebb49ccf8d05c438a6d4c9f3ac3902dd112101",
+    "firmware/middleware/internal_bus/publish_subscription_body.inc": "73550ce8d464efd75d2049081b99fd1e8a82d43398dcf2415dad75d3a0fdf351",
+    "firmware/platform/latency_light.inc": "75500b164eee872c0e9c7b09d9f7fb0300c751576c27e919466b8d4d03dcdcd8",
+    "firmware/app/interpreter/turn_loop.inc": "fb278731ae068ba0861ef2801b523db323e012fa525794fdd7554d42e8987834",
+    "firmware/middleware/meter/continuous.c": "d30b8859ca58589a6e728d98a9df6b1d88782959f5fecbc685e6b84ec8bb31d4",
+    "firmware/app/program_manager/swap.c": "e3358a41280b07a22dd84911d4bdfb35fb38e16efdddbd0d45ae5adde2d6c2df",
+    "firmware/middleware/safety_supervisor/safety_supervisor.c": "0d84f3b841c2d210239fc45f101c7053441a1adc782527227c8dcaa47609e2f0",
+    "firmware/app/entry/contexts.c": "f5f716e70373f4052f44abf23e0490c22fd0e0f504af71de2cb45a7c60db293f",
+    "firmware/middleware/runtime_services/runtime_services.c": "3718ece83f1ce36e42fda72889c6ee3f4e9688c1d79807e5ac66a2795daa760e",
+    "firmware/lib/common/include/sbb_types.h": "5ea0313e6388174045d64ed7964615c6acff2a6ca54d293486af903081d06345",
+    "firmware/middleware/runtime_services/include/runtime_services.h": "7b9010640673d4db085741b275ec19ac14a05569079640f5661f1e589736c2f9",
+    "firmware/middleware/runtime_services/CMakeLists.txt": "51d9fb406d6c08a2cc7afcded10cfcd8d6a26d9f5eacd503edfc1d0ab9c80c79",
+    "firmware/app/interpreter/CMakeLists.txt": "1c8bdf22d788cbc43257c80f3d05e56a74720fee8c7c31e08e92e652a1bda7f7",
+    "firmware/app/scheduler/include/scheduler.h": "00e863dbfea95d8757899b8a39b028cde5174d4b9805431f38ed57751b80ef4a",
+    "firmware/app/debug_control/debug_control.c": "1ca0df1501b283d427bcc96eaa687080de3e1f6d5faabcc80e5f0f3e223e8fcd",
+    "firmware/app/program_manager/reconfigure.c": "468b484c5cc4e5a6defad6305a4091a32bcf6307abdcf65c1761be21880208d8",
+    "firmware/middleware/internal_bus/publish_subscriptions.inc": "f39ce0a86e05e6b1d29f84a406a47727dad8c9e427032e8fbd080d726ecc151d",
+    "firmware/cmake/firmware_optimization.cmake": "6cca31f948ec6039c52171924f3b3055ffd0d15e18ceec8ce4c7217ae940668c",
+    "firmware/platform/esp32s3/CMakeLists.txt": "f2dacd57b8a03926a23ea7b0459950c81756e856b1448ef05b355e0010979fb8",
+    "firmware/app/program_manager/manual_rows.c": "1ecaa6f35e9b57df57675b5c80328b25c1bce77364124f6af1f94af364d17a49",
+    "firmware/middleware/flow_channel/tx.c": "8d4c53df45647457d7a80bdd9123c8932f75001e04b75a936dfdeb50485c8ed5",
+    "firmware/middleware/flow_channel/include/flow_channel.h": "2956682d06cb21f3315617d06787f7133a749995e95ce85e2bf74e8209b07111",
+    "firmware/platform/deadline_trace.inc": "c2bc13345673cfd25c6522308ae97c0715e8e0a95a3fcb2c731cf2b6437bf169",
+    "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "82f8941e2054b3da5c47775e548001ed665d8155fddc4b2cd31d51c5837979a1"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_EXPERIMENT_VM_CODE_PSRAM=1"
+  ],
+  "placement": {
+    "completed": true,
+    "exact_symbols": [
+      {
+        "name": "deadline_allowed",
+        "address": "4038f790",
+        "bytes": 112
+      },
+      {
+        "name": "drain_commands",
+        "address": "4038f800",
+        "bytes": 159
+      },
+      {
+        "name": "firmware_update_active",
+        "address": "4038510c",
+        "bytes": 24
+      },
+      {
+        "name": "hal_deadline_ack",
+        "address": "403803f0",
+        "bytes": 96
+      },
+      {
+        "name": "hal_deadline_arm",
+        "address": "40380450",
+        "bytes": 323
+      },
+      {
+        "name": "hal_deadline_pending",
+        "address": "40380594",
+        "bytes": 21
+      },
+      {
+        "name": "hal_queue_receive",
+        "address": "403805ac",
+        "bytes": 82
+      },
+      {
+        "name": "hal_time_us",
+        "address": "40380600",
+        "bytes": 15
+      },
+      {
+        "name": "health_supervisor_is_stopping",
+        "address": "4038c54c",
+        "bytes": 30
+      },
+      {
+        "name": "interpreter_context",
+        "address": "4038dae8",
+        "bytes": 38
+      },
+      {
+        "name": "interpreter_count",
+        "address": "4038db10",
+        "bytes": 26
+      },
+      {
+        "name": "interpreter_resume",
+        "address": "4038db2c",
+        "bytes": 230
+      },
+      {
+        "name": "interpreter_run_fragment",
+        "address": "4038dc14",
+        "bytes": 1450
+      },
+      {
+        "name": "may_run",
+        "address": "4038e8f8",
+        "bytes": 44
+      },
+      {
+        "name": "program_manager_runtime_round",
+        "address": "4038f23c",
+        "bytes": 1289
+      },
+      {
+        "name": "r2_run",
+        "address": "4038f8a0",
+        "bytes": 130
+      },
+      {
+        "name": "row_manager_runtime_detach_status",
+        "address": "4038f748",
+        "bytes": 33
+      },
+      {
+        "name": "run_service",
+        "address": "4038e1c0",
+        "bytes": 1378
+      },
+      {
+        "name": "runtime_services_admission",
+        "address": "4038f76c",
+        "bytes": 35
+      },
+      {
+        "name": "scheduler_deadline_refresh",
+        "address": "4038f924",
+        "bytes": 260
+      },
+      {
+        "name": "scheduler_executor_checkpoint",
+        "address": "4038fa28",
+        "bytes": 696
+      },
+      {
+        "name": "svc_time_now",
+        "address": "4038e724",
+        "bytes": 36
+      },
+      {
+        "name": "wake_waits",
+        "address": "4038fce0",
+        "bytes": 572
+      }
+    ],
+    "total_r2_iram_bytes": 7079,
+    "static_delta_bytes": 16,
+    "iram_delta_bytes": 0
+  },
+  "image": {
+    "bytes": 1442128,
+    "sha256": "6c3e3adfb318c3f4ec70616cc04225f076d19ae0d93c40ace7f61229c5ce0a1f",
+    "flow_version": "1.0.0"
+  },
+  "adopted": false,
+  "scope_note": "Frozen build metadata; physical windows are in separate files. Never transfer their qualification to a rebuilt image."
+}

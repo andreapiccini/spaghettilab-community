@@ -1,0 +1,50 @@
+{
+  "scope": "Experimental B relative to frozen3ca, no forced chip enable; preserve all baseline SDK/project protections",
+  "sdk": "ESP-IDF v5.5.4",
+  "delta": {
+    "CONFIG_GPTIMER_ISR_CACHE_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_GPTIMER_ISR_IRAM_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_MCPWM_ISR_CACHE_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_MCPWM_ISR_IRAM_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_RMT_ISR_IRAM_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_RMT_RX_ISR_CACHE_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_SBB_FLASH_SUSPEND_PRESERVE_IRAM": [
+      null,
+      "y"
+    ],
+    "CONFIG_SPI_FLASH_AUTO_CHECK_SUSPEND_STATUS": [
+      null,
+      "y"
+    ],
+    "CONFIG_SPI_FLASH_AUTO_SUSPEND": [
+      "n",
+      "y"
+    ],
+    "CONFIG_TWAI_ISR_CACHE_SAFE": [
+      "n",
+      null
+    ],
+    "CONFIG_UHCI_ISR_CACHE_SAFE": [
+      "n",
+      null
+    ]
+  }
+}

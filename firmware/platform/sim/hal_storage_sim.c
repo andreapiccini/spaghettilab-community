@@ -182,6 +182,14 @@ ErrorCode hal_storage_map(PartitionId part, const uint8_t **data,
     return err;
 }
 
+#if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
+ErrorCode hal_storage_release_map(PartitionId part)
+{
+    uint8_t *bytes;
+    return partition(part,&bytes); /* No MMU mapping resource in SIM. */
+}
+#endif
+
 static KvEntry *kv_find(uint16_t key)
 {
     for (unsigned i = 0; i < KV_ENTRIES; i++) {

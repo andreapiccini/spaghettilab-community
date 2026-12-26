@@ -31,6 +31,17 @@ static const char *const partition_label[PARTITION_COUNT] = {
     [PARTITION_FW_1] = "fw_1",
 };
 
+#if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
+static esp_partition_mmap_handle_t handles[PARTITION_COUNT];
+static uint8_t mapped[PARTITION_COUNT];
+ErrorCode hal_storage_release_map(PartitionId part)
+{
+    if((unsigned)part>=PARTITION_COUNT)return HAL_UNKNOWN_ID;
+    if(mapped[part]) {esp_partition_munmap(handles[part]);mapped[part]=0;handles[part]=0;}
+    return ERR_OK;
+}
+#endif
+
 /* Survives a restart (not a power cycle). */
 static RTC_NOINIT_ATTR uint8_t retained[RETAINED_BYTES];
 
@@ -107,8 +118,10 @@ ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len)
 ErrorCode hal_storage_map(PartitionId part, const uint8_t **data,
                           uint32_t *size)
 {
+#if !defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) || !SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
     static esp_partition_mmap_handle_t handles[PARTITION_COUNT];
     static uint8_t mapped[PARTITION_COUNT];
+#endif
     const esp_partition_t *p = find(part);
     if (p == NULL) {
         return HAL_UNKNOWN_ID;

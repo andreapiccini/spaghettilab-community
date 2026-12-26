@@ -256,3 +256,19 @@ void hal_causal_cancel(void);
 void hal_latency_light_value(uint32_t value);
 void hal_latency_light_span(uint32_t span);
 #endif
+
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+/* Temporary per-loaded-program observer. Reset before Start; value is recorded
+ * only AFTER the original time_now timestamp. Never a scheduling decision. */
+void hal_timer_mini_reset(void);
+extern volatile uint32_t hal_timer_mini_current_phase;
+static inline void hal_timer_mini_phase(uint32_t phase)
+{hal_timer_mini_current_phase=phase;}
+void hal_timer_mini_ready(uint32_t due);
+void hal_timer_mini_value(uint32_t value);
+#endif
+
+#if defined(SBB_DIAG_FLASH_CACHE_PROBE) && SBB_DIAG_FLASH_CACHE_PROBE
+void hal_flash_cache_probe_reset(void);
+void hal_flash_cache_probe_freeze(void);
+#endif

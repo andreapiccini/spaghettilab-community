@@ -36,17 +36,29 @@ static const VmBuffer *buffer_of(uint32_t ref)
 }
 
 /* Backlog: VM-02. */
-ErrorCode run_local(ProtothreadContext *ctx, uint8_t code, const uint8_t *operands)
+#if defined(SBB_EXPERIMENT_FLASH_LOCAL_IRAM) && SBB_EXPERIMENT_FLASH_LOCAL_IRAM
+static ErrorCode run_local_other(ProtothreadContext *, uint8_t, const uint8_t *);
+ErrorCode run_local(ProtothreadContext *ctx,uint8_t code,const uint8_t *operands)
+{
+    ErrorCode err;
+    switch(code) {
+#include "ops_local_fast.inc"
+    default:return run_local_other(ctx,code,operands);
+    }
+}
+#define SBB_LOCAL_ENTRY static __attribute__((noinline)) ErrorCode run_local_other
+#else
+#define SBB_LOCAL_ENTRY ErrorCode run_local
+#endif
+SBB_LOCAL_ENTRY(ProtothreadContext *ctx, uint8_t code, const uint8_t *operands)
 {
     ErrorCode err;
     switch (code) {
-    case OP_NOP:
-        return ERR_OK;
-    case OP_PUSH_I8:
-        return push(ctx, (uint32_t)(int32_t)(int8_t)operands[0]);
-    case OP_PUSH_I32:
-    case OP_PUSH_F32:
-        return push(ctx, rd32(operands));
+#if !defined(SBB_EXPERIMENT_FLASH_LOCAL_IRAM) || !SBB_EXPERIMENT_FLASH_LOCAL_IRAM
+#define SBB_LOCAL_FAST_PUSH_ONLY
+#include "ops_local_fast.inc"
+#undef SBB_LOCAL_FAST_PUSH_ONLY
+#endif
     case OP_PUSH_K: {
         const uint16_t k = rd16(operands);
         if (k >= package.n_constants) {
@@ -83,28 +95,11 @@ ErrorCode run_local(ProtothreadContext *ctx, uint8_t code, const uint8_t *operan
         TOP(1) = t;
         return ERR_OK;
     }
-    case OP_LOAD_L:
-        if (operands[0] >= VM_LOCALS) {
-            return VM_OUT_OF_BOUNDS;
-        }
-        return push(ctx, ctx->locals[operands[0]]);
-    case OP_STORE_L:
-        if (operands[0] >= VM_LOCALS) {
-            return VM_OUT_OF_BOUNDS;
-        }
-        if ((err = need(ctx, 1, 0)) != ERR_OK) {
-            return err;
-        }
-        ctx->locals[operands[0]] = ctx->stack[--ctx->sp];
-        return ERR_OK;
-    case OP_LOAD_G: /* u8 index: always < 256 */
-        return push(ctx, globals[operands[0]]);
-    case OP_STORE_G:
-        if ((err = need(ctx, 1, 0)) != ERR_OK) {
-            return err;
-        }
-        globals[operands[0]] = ctx->stack[--ctx->sp];
-        return ERR_OK;
+#if !defined(SBB_EXPERIMENT_FLASH_LOCAL_IRAM) || !SBB_EXPERIMENT_FLASH_LOCAL_IRAM
+#define SBB_LOCAL_FAST_ACCESS_ONLY
+#include "ops_local_fast.inc"
+#undef SBB_LOCAL_FAST_ACCESS_ONLY
+#endif
     case OP_ADD_I: case OP_SUB_I: case OP_MUL_I: case OP_DIV_I: case OP_MOD_I: case OP_NEG_I:
     case OP_EQ_I: case OP_NE_I: case OP_LT_I: case OP_LE_I:
     case OP_AND: case OP_OR: case OP_XOR: case OP_SHL: case OP_SHR: case OP_NOT:

@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": "SDK cache-call diagnostic with MAP-RELEASE, not timing qualification; wall times include preemption",
+  "image_sha256": "a56320c6d5e9e4c551d710f20e2c7c1b5bdd2404e21703458cbd73e1b25114c3",
+  "epoch": 9,
+  "selected_bank": 0,
+  "stats": {
+    "version": 1,
+    "calls": 123,
+    "flushed": 0,
+    "sum_us": 428,
+    "max_us": 203,
+    "max_addr": 51232,
+    "max_size": 32,
+    "max_start": 24448872,
+    "max_end": 24449075,
+    "true_max": 0,
+    "false_max": 203,
+    "reset_us": 19419574,
+    "max_from_fixture_start_us": 5019515
+  },
+  "timing": {
+    "samples": 34577,
+    "mean_extra_us": 10.692280996037828,
+    "max_extra_us": 1968,
+    "sum_extra_us": 369707,
+    "early_count": 0,
+    "over_500us": 36,
+    "over_800us": 26,
+    "over_100us": 90,
+    "over_1000us": 22,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001050,
+    "max_at_us_mod32": 54571830,
+    "max_at_from_start_us": 35142473
+  },
+  "halt_seconds": 0.01522950001526624,
+  "cores_resumed": true
+}

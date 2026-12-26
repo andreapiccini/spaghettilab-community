@@ -317,6 +317,9 @@ static void deadline_checkpoint(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(13);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(13);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(13);
 #endif
@@ -363,6 +366,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_poll();hal_deadline_trace_phase(12);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(12);
+#endif
     health_supervisor_heartbeat(PART_RUNTIME);
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
@@ -391,6 +397,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(0);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(0);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(0);
 #endif
@@ -415,6 +424,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(1);
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(1);
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(1);
@@ -444,6 +456,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(2);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(2);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(2);
 #endif
@@ -468,6 +483,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(3);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(3);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(3);
 #endif
@@ -481,6 +499,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(4);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(4);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(4);
 #endif
@@ -490,6 +511,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(2);
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(2);
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(2);
@@ -515,6 +539,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(6);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(6);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(6);
 #endif
@@ -527,6 +554,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(7);
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(7);
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(7);
@@ -544,6 +574,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(8);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(8);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(8);
 #endif
@@ -556,6 +589,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(9);
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(9);
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(9);
@@ -570,6 +606,9 @@ static void round_runtime(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(10);
 #endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(10);
+#endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(10);
 #endif
@@ -582,6 +621,9 @@ static void round_runtime(void)
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     hal_deadline_trace_phase(11);
+#endif
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+    hal_timer_mini_phase(11);
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_phase(11);
