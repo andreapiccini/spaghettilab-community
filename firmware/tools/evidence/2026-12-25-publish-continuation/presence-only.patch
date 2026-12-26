@@ -1,0 +1,81 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 9ea4d38..709ce1c 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -549,6 +549,12 @@ if(SBB_EXPERIMENT_VM_BUS_RETRY)
+   add_compile_definitions(SBB_EXPERIMENT_VM_BUS_RETRY=1)
+ endif()
+ 
++# DEC-VM-PUBLISH-CONTINUATION-20261225 R3: no deferred completion/state.
++option(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP "Skip subscription scans only when proven empty" OFF)
++if(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP)
++  add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP=1)
++endif()
++
+ option(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT "Skip idle Runtime row/VPORT scans using mutex-published work hint" OFF)
+ if(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT AND NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+   message(FATAL_ERROR "Runtime row work hint requires the existing admission snapshot publisher")
+diff --git a/firmware/middleware/internal_bus/internal_bus.c b/firmware/middleware/internal_bus/internal_bus.c
+index f7ab8a3..fc9ba46 100644
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -96,6 +96,12 @@ static WakeHook wake_hook;
+ static RemoteHook remote_hook;static RemoteObserver remote_observer;
+ static uint32_t sharing_versions[INTERNAL_BUS_TOPICS],sharing_serial;
+ static uint32_t program_epoch;static uint64_t publication_serial;
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++/* Conservative positive hint, owned by lock. An unset bit proves no subscriber.
++ * Unsubscribe may leave a false positive; program retirement rebuilds exactly. */
++static uint8_t subscribed_hint[INTERNAL_BUS_TOPICS/8];
++#endif
++
+ /* Invalidation token only: readers must still use the locked APIs for tables
+  * and coherent value/epoch pairs. Publish after the complete mutation. */
+ static atomic_uint program_epoch_snapshot;
+@@ -218,6 +224,10 @@ ErrorCode internal_bus_init(void)
+     atomic_store_explicit(&cold,created,memory_order_release);
+     memset(topics, 0, sizeof topics);
+     memset(subscriptions, 0, sizeof subscriptions);
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++    memset(subscribed_hint,0,sizeof subscribed_hint);
++#endif
++
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+     subscription_index_rebuild();
+ #endif
+@@ -371,6 +381,9 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+         if(topic->role==TOPIC_ROLE_PUBLISHED) {
+             remote_topic=*topic;forward=remote_hook;observe_remote=remote_observer;
+         }
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++        if(subscribed_hint[local/8]&(1u<<(local%8)))
++#endif
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+         for(unsigned i=subscription_head[local];i!=SUBSCRIPTION_NONE;i=subscription_next[i]) {
+ #else
+@@ -575,6 +588,9 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
+         if (target == NULL) {
+             err = BUS_TOO_MANY_SUBSCRIPTIONS;
+         } else {
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++            subscribed_hint[local/8]|=(uint8_t)(1u<<(local%8));
++#endif
+             target->deadband = filter->deadband;
+             target->min_interval_us = filter->min_interval_us;
+             target->threshold = filter->threshold;
+@@ -902,9 +918,15 @@ ErrorCode internal_bus_remove_user_topics(void)
+             sub->count=(uint8_t)kept;
+         }
+     }
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++    memset(subscribed_hint,0,sizeof subscribed_hint);
++#endif
+     for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIPTIONS;i++) {
+         Subscription *s=&subscriptions[i];
+         if(s->used&&(topics[s->topic].network>=256||!subscribers[s->subscriber].used))s->used=0;
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP) && SBB_EXPERIMENT_BUS_EMPTY_SUBSCRIBER_SKIP
++        if(s->used)subscribed_hint[s->topic/8]|=(uint8_t)(1u<<(s->topic%8));
++#endif
+     }
+     for(unsigned i=0;i<INTERNAL_BUS_TOPICS;i++)if(topics[i].network>=256)memset(&topics[i],0,sizeof topics[i]);
+     unsigned kept=0;

@@ -1,3 +1,5 @@
+> **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).
+
 > **Timer25dicembre — consolidato24B, nuovo obiettivo100µs ancoraaperto:** [prove e ripresa](../../tools/TIMER_100US_FOLLOWUP_2026-12-25.md), [contratti](NONBLOCKING_EPOCHS_AND_MANAGER_QUIET.md). Conferma35341attese,extra medio37,254µs,max322µs,1863oltre100; nessuna soglia allargata. La checklist20/20 storica resta distinta.
 
 > **Qualifica corrente USB/rete: 20/20 PASS.** [Contratti VM/bus e Registry](VM_BUS_RETRY_AND_QUIET_REGISTRY.md); profilo `v1-candidate` allineato al binario qualificato. Il rapporto finale distingue nuove prove e riuso delle evidenze storiche. Nessun nuovo obiettivo automatico.

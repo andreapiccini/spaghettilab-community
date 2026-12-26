@@ -1,0 +1,29 @@
+{
+  "name": "deferred",
+  "completed": true,
+  "image_sha256": "b0c2b8cbc04e01436e40703a78f0b3ac60b3b9f2dfc5b841a00da1b3804e25a5",
+  "additional_static_bytes_vs_1bb4": 520,
+  "timing": {
+    "samples": 34330,
+    "mean_extra_us": 44.13140110690358,
+    "max_extra_us": 289,
+    "sum_extra_us": 1515031,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 2061,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000127,
+    "max_at_us_mod32": 40629627,
+    "max_at_from_start_us": 31613180
+  },
+  "math_iterations": 2438687,
+  "boot_before": 563,
+  "boot_after": 563,
+  "crash_counter_after": 0,
+  "archive_unchanged": true,
+  "cleanup_completed": true,
+  "log_levels_restored": true,
+  "target100us_passed": false
+}

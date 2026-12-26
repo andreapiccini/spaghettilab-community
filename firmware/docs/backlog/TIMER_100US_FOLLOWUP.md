@@ -25,7 +25,19 @@ o periferiche non provate deriva automaticamente da questo contratto.
   La delega timing registrata consente gli interventi nel suo perimetro, non
   una modifica silenziosa della semantica dei servizi o delle protezioni.
 
-## Ultimo risultato e ripresa
+## Cinque confronti successivi su publish — nessuna adozione
+
+[Risultati e patch](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md):
+consegna differita, bitmap delle iscrizioni vuote, validazione immutabile e
+combinazioni provate fisicamente per60s. Nessuna migliora insieme media e
+frequenza degli extra oltre100us; tutte ripristinate. Riferimento fresco1bb4:
+35325attese,media37,277us,max353,1813oltre100 (5,13%). Non promettere il100%
+entro1,1ms. Nessuna nuova soglia, funzione ridotta, ora o CI dichiarata.
+Prossima indagine: attribuzione degli sforamenti frequenti a fase/PC e distinzione
+tra lavoro CPU e attese prima di ulteriori cambi permanenti. CAN resta in pausa.
+
+## Risultato precedente conservato
+
 
 1bb48e23:35341 campioni, extra medio37,254 µs,massimo 322 µs,1863oltre100 µs (5,27%),
 0oltre500/800/1000 e 0 anticipi. Il criterio100 µs quindi NONèsuperato.

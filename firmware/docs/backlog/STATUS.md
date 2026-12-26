@@ -1,3 +1,5 @@
+> **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).
+
 > **Follow-up100µs: APERTO, consolidamento completato.** [Ticket circoscritto](TIMER_100US_FOLLOWUP.md), [prove](../../tools/TIMER_100US_FOLLOWUP_2026-12-25.md).1bb4 confermato37,254µsmedio/max322;24Bstatici, getterepoch/hintProgramManager, esperimenti ulteriori scartati. Qualifica20/20 storica separata e CANinpausa.
 
 > **Stato corrente — qualifica USB/rete chiusa20/20:** candidato `06263594…` consolidato, Bluetoothdati e ora continua superati; ultimo boot 533, nessunprogramma,16righeisolate,radioOFF. Preset `v1-candidate` allineata ai flag realmente provati. [Rapporto finale](../../tools/SINGLE_BOARD_FIXED_QUALIFICATION_2026-12-25.md). I NEXT sottostanti sono cronologia e non riaprono il perimetro fisso. Nessun tagV1 o qualifica elettrica/cluster implicita.

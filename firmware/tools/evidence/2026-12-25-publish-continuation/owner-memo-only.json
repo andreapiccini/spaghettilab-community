@@ -1,0 +1,29 @@
+{
+  "name": "owner-memo-only",
+  "completed": true,
+  "image_sha256": "0676f01db6314b77f3beda27307412f5775f6c5c25cb6e412b3400507aab3333",
+  "additional_static_bytes_vs_1bb4": 8,
+  "timing": {
+    "samples": 34805,
+    "mean_extra_us": 40.946501939376525,
+    "max_extra_us": 285,
+    "sum_extra_us": 1425143,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 2664,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000757,
+    "max_at_us_mod32": 16023032,
+    "max_at_from_start_us": 7055725
+  },
+  "math_iterations": 2404622,
+  "boot_before": 566,
+  "boot_after": 566,
+  "crash_counter_after": 0,
+  "archive_unchanged": true,
+  "cleanup_completed": true,
+  "log_levels_restored": true,
+  "target100us_passed": false
+}

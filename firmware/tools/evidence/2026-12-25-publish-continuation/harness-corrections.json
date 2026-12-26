@@ -1,0 +1,15 @@
+{
+  "initial_failures": [
+    {
+      "where": "R1 host compile",
+      "cause": "Native host pointers are64bit, descriptor is920B on host; initial32bit target768B assertion was incorrectly applied there",
+      "correction": "Enforce cap on32bit target; physical target delta520B unchanged, no limit increased on ESP32"
+    },
+    {
+      "where": "R1 added unit test",
+      "cause": "Wake hook was not registered by the new test setup",
+      "correction": "Register count_wake and clear counters before delivery assertions"
+    }
+  ],
+  "note": "Target build/physical failures are not hidden by these harness corrections. Final focused tests passed; no full-suite/new-hour claim."
+}

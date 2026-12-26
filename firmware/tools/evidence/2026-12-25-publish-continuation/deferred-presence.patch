@@ -1,0 +1,431 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 9ea4d38..d80042b 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -549,6 +549,15 @@ if(SBB_EXPERIMENT_VM_BUS_RETRY)
+   add_compile_definitions(SBB_EXPERIMENT_VM_BUS_RETRY=1)
+ endif()
+ 
++# DEC-VM-PUBLISH-CONTINUATION-20261225: temporary two-stage delivery.
++option(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION "Yield VM publication between commit and delivery" OFF)
++if(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION)
++  if(NOT SBB_EXPERIMENT_VM_BUS_RETRY OR NOT SBB_EXPERIMENT_RUNTIME_R2)
++    message(FATAL_ERROR "Publication continuation requires VM bus retry and Runtime R2")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION=1)
++endif()
++
+ option(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT "Skip idle Runtime row/VPORT scans using mutex-published work hint" OFF)
+ if(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT AND NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+   message(FATAL_ERROR "Runtime row work hint requires the existing admission snapshot publisher")
+diff --git a/firmware/app/interpreter/interpreter.c b/firmware/app/interpreter/interpreter.c
+index b7af744..778c131 100644
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -35,7 +35,12 @@ uint8_t context_count;
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+ uint32_t vm_bus_retry_mask;
+ _Static_assert(MAX_PROTOTHREADS<=32,"Bus retry bitmap must cover every context");
+-void interpreter_cancel_bus_retries(void) {vm_bus_retry_mask=0;}
++void interpreter_cancel_bus_retries(void) {
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    internal_bus_vm_delivery_drain();
++#endif
++    vm_bus_retry_mask=0;
++}
+ #endif
+ uint32_t globals[VM_GLOBALS];
+ uint8_t fast_buffers[VM_FAST_BUFFER_BYTES];
+@@ -224,6 +229,9 @@ ErrorCode interpreter_reset_context(uint8_t pt)
+     ProtothreadContext *ctx = &contexts[pt];
+     const uint16_t chapter = ctx->chapter;
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    internal_bus_vm_delivery_drain();
++#endif
+     vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
+ #endif
+     const uint16_t device = ctx->device;
+@@ -287,6 +295,9 @@ ErrorCode interpreter_add_instance(uint16_t chapter, uint16_t device, uint8_t *p
+ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint32_t at)
+ {
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    internal_bus_vm_delivery_drain();
++#endif
+     vm_bus_retry_mask&=~(UINT32_C(1)<<pt);
+ #endif
+     meter_cancel_pt(pt);generator_cancel_pt(pt);
+diff --git a/firmware/app/interpreter/svc_bus.c b/firmware/app/interpreter/svc_bus.c
+index 5508ad9..d283758 100644
+--- a/firmware/app/interpreter/svc_bus.c
++++ b/firmware/app/interpreter/svc_bus.c
+@@ -107,7 +107,11 @@ static ErrorCode publish_result(ProtothreadContext *ctx,TurnResult *result,Error
+     return err;
+ }
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++#define VM_BUS_PUBLISH internal_bus_vm_publish
++#else
+ #define VM_BUS_PUBLISH internal_bus_try_publish
++#endif
+ #else
+ #define VM_BUS_PUBLISH internal_bus_publish
+ #endif
+diff --git a/firmware/app/scheduler/scheduler.c b/firmware/app/scheduler/scheduler.c
+index 0df6a8a..82efcb5 100644
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -258,6 +258,9 @@ static ErrorCode execute(SchedulerCommand command)
+ #endif
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+         runtime_services_invalidate();
++#endif
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++        internal_bus_vm_delivery_drain();
+ #endif
+         paused = 1;device_registry_pause(1);meter_pause(1);
+ #if defined(SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION) && SBB_EXPERIMENT_R2_DEADLINE_CONTINUATION
+diff --git a/firmware/middleware/internal_bus/include/internal_bus.h b/firmware/middleware/internal_bus/include/internal_bus.h
+index b47fbd0..cb7bc33 100644
+--- a/firmware/middleware/internal_bus/include/internal_bus.h
++++ b/firmware/middleware/internal_bus/include/internal_bus.h
+@@ -105,6 +105,14 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
+ /** Same publication; HAL_BUSY means no ownership and no bus effects. Task-only.
+  *  Caller retains arguments and retries; all validations run again at commit. */
+ ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++/** Runtime-only continuation: HAL_BUSY may mean committed but not delivered.
++ * Retry same owner/arguments until terminal. Caller must not report success or
++ * mutate/unload the program before completion/drain. Never call from callbacks. */
++ErrorCode internal_bus_vm_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
++/** Runtime lifecycle boundary: finish committed delivery before invalidation. */
++void internal_bus_vm_delivery_drain(void);
++#endif
+ 
+ /** Last value, its time and quality. *len = 0 if never published.
+  *  Errors: BUS_UNKNOWN_TOPIC. Backlog: BUS-01. */
+diff --git a/firmware/middleware/internal_bus/internal_bus.c b/firmware/middleware/internal_bus/internal_bus.c
+index f7ab8a3..8ac63b5 100644
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -24,6 +24,7 @@
+  * CAN-02 uses the forwarding observers; COM-06 uses normal subscriptions.
+  */
+ #include <math.h>
++#include <stddef.h>
+ #include <stdbool.h>
+ #include <string.h>
+ #include <stdatomic.h>
+@@ -96,6 +97,12 @@ static WakeHook wake_hook;
+ static RemoteHook remote_hook;static RemoteObserver remote_observer;
+ static uint32_t sharing_versions[INTERNAL_BUS_TOPICS],sharing_serial;
+ static uint32_t program_epoch;static uint64_t publication_serial;
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++/* Conservative positive hint, owned by lock. An unset bit proves no subscriber.
++ * Unsubscribe may leave a false positive; program retirement rebuilds exactly. */
++static uint8_t subscribed_hint[INTERNAL_BUS_TOPICS/8];
++#endif
++
+ /* Invalidation token only: readers must still use the locked APIs for tables
+  * and coherent value/epoch pairs. Publish after the complete mutation. */
+ static atomic_uint program_epoch_snapshot;
+@@ -218,6 +225,10 @@ ErrorCode internal_bus_init(void)
+     atomic_store_explicit(&cold,created,memory_order_release);
+     memset(topics, 0, sizeof topics);
+     memset(subscriptions, 0, sizeof subscriptions);
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    memset(subscribed_hint,0,sizeof subscribed_hint);
++#endif
++
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+     subscription_index_rebuild();
+ #endif
+@@ -318,18 +329,44 @@ static uint8_t received_matches(const Topic *topic,uint8_t local,const ReceivedT
+ }
+ static uint64_t quality_changed_locked(const uint8_t changed[INTERNAL_BUS_TOPICS]);
+ 
++/* Value snapshots only; no pointer into mutable bus/VM storage. */
++typedef struct {
++    SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
++    SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
++    unsigned action_count,observer_count;
++    PublishObservation observation;
++    uint64_t to_wake,overflow;
++    Event event;Topic remote_topic;
++    RemoteHook forward;RemoteObserver observe_remote;WakeHook hook;
++    uint16_t network;
++} PublishDelivery;
++static void publish_deliver(PublishDelivery *d)
++{
++    const uint8_t local=d->event.topic;
++    for(unsigned i=0;i<d->action_count;i++)d->actions[i](local,&d->event);
++    for(unsigned i=0;i<d->observer_count;i++)d->observers[i](local,&d->event,&d->observation);
++    if(d->forward)d->forward(local,&d->remote_topic);
++    if(d->observe_remote)d->observe_remote(local,&d->remote_topic,&d->observation);
++    for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIBERS;i++) {
++        if(d->overflow&(UINT64_C(1)<<i))diagnostics_log(LOG_WARNING,LOG_SOURCE_INTERNAL_BUS,BUS_QUEUE_FULL,(int32_t)i,d->network);
++        if((d->to_wake&(UINT64_C(1)<<i))&&d->hook)d->hook((uint8_t)i);
++    }
++}
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++/* Runtime-only, one publication at a time. Other task APIs stay synchronous. */
++static struct {PublishDelivery delivery;OwnerId owner;uint8_t active;} vm_delivery;
++_Static_assert(sizeof(void*)!=4 || sizeof vm_delivery<=768,"bounded publication continuation");
++#endif
++
+ /* Backlog: BUS-01 (check, store, changed), BUS-02 (queues, actions, wake),
+  * BUS-04 (time given by the caller: the interrupt time for the ring). */
+ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+-                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate)
++                            uint8_t len, uint64_t timestamp_us,const ReceivedTopic *received,Quality quality,uint8_t immediate,PublishDelivery *deferred)
+ {
+-    SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
+-    SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
+-    unsigned action_count = 0,observer_count=0;
+-    PublishObservation observation={0};
+-    uint64_t to_wake = 0;  /* bit per subscriber */
+-    uint64_t overflow = 0; /* bit per subscriber whose queue was full */
+-    Event event = {0};Topic remote_topic={0};RemoteHook forward=NULL;RemoteObserver observe_remote=NULL;
++    PublishDelivery stack_delivery;
++    PublishDelivery *d=deferred?deferred:&stack_delivery;
++    memset((uint8_t *)d+offsetof(PublishDelivery,action_count),0,
++           sizeof *d-offsetof(PublishDelivery,action_count));d->network=network;
+     ErrorCode err = ERR_OK;
+ 
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+@@ -357,20 +394,23 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+         err = SYS_INVALID_VALUE;
+     } else {
+         const uint64_t now = timestamp_us;uint8_t old_quality=topic->quality;
+-        observation.previous_len=topic->value_len;memcpy(observation.previous,topic->value,sizeof topic->value);
++        d->observation.previous_len=topic->value_len;memcpy(d->observation.previous,topic->value,sizeof topic->value);
+         memcpy(topic->value, value, len);
+         topic->value_len = len;
+         topic->timestamp_us = now;
+         topic->quality = quality;
+-        event.topic = local;
+-        event.len = len;
+-        memcpy(event.data, value, len);
+-        event.timestamp_us = now;observation.publication=++publication_serial;observation.program_epoch=program_epoch;
+-        event.publication=(uint32_t)observation.publication;event.program_epoch=(uint16_t)program_epoch;
+-        observation.sharing_version=sharing_versions[local];
++        d->event.topic = local;
++        d->event.len = len;
++        memcpy(d->event.data, value, len);
++        d->event.timestamp_us = now;d->observation.publication=++publication_serial;d->observation.program_epoch=program_epoch;
++        d->event.publication=(uint32_t)d->observation.publication;d->event.program_epoch=(uint16_t)program_epoch;
++        d->observation.sharing_version=sharing_versions[local];
+         if(topic->role==TOPIC_ROLE_PUBLISHED) {
+-            remote_topic=*topic;forward=remote_hook;observe_remote=remote_observer;
++            d->remote_topic=*topic;d->forward=remote_hook;d->observe_remote=remote_observer;
+         }
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++        if(subscribed_hint[local/8]&(1u<<(local%8)))
++#endif
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX) && SBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX
+         for(unsigned i=subscription_head[local];i!=SUBSCRIPTION_NONE;i=subscription_next[i]) {
+ #else
+@@ -385,22 +425,22 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+             }
+             Subscriber *sub = &subscribers[s->subscriber];
+             if (sub->kind == SUBSCRIBER_SYSTEM_ACTION) {
+-                if(sub->observer)observers[observer_count++]=sub->observer;
+-                else actions[action_count++] = sub->action;
++                if(sub->observer)d->observers[d->observer_count++]=sub->observer;
++                else d->actions[d->action_count++] = sub->action;
+                 continue;
+             }
+             if (topic->kind == TOPIC_KIND_EVENT) {
+-                if (enqueue(sub, &event)) {
+-                    overflow |= 1ull << s->subscriber;
++                if (enqueue(sub, &d->event)) {
++                    d->overflow |= 1ull << s->subscriber;
+                 }
+             } else {
+                 s->changed = 1;
+             }
+-            to_wake |= 1ull << s->subscriber;
++            d->to_wake |= 1ull << s->subscriber;
+         }
+-        if(old_quality!=quality){uint8_t changed[INTERNAL_BUS_TOPICS]={0};changed[local]=1;to_wake|=quality_changed_locked(changed);}
++        if(old_quality!=quality){uint8_t changed[INTERNAL_BUS_TOPICS]={0};changed[local]=1;d->to_wake|=quality_changed_locked(changed);}
+     }
+-    const WakeHook hook = wake_hook;
++    d->hook = wake_hook;
+     (void)hal_unlock(lock);
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+     hal_publish_trace_phase(3);
+@@ -409,30 +449,7 @@ static ErrorCode publish_at(uint16_t network, OwnerId who, const uint8_t *value,
+     if (err == BUS_NOT_OWNER) {
+         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);
+     }
+-    for (unsigned i = 0; i < action_count; i++) {
+-        actions[i](local, &event);
+-    }
+-    for(unsigned i=0;i<observer_count;i++)observers[i](local,&event,&observation);
+-
+-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+-    hal_publish_trace_phase(4);
+-#endif
+-    if(forward)forward(local,&remote_topic);
+-    if(observe_remote)observe_remote(local,&remote_topic,&observation);
+-
+-#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+-    hal_publish_trace_phase(5);
+-#endif
+-    for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++) {
+-        if (overflow & (1ull << i)) {
+-            diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL,
+-                            (int32_t)i, network);
+-        }
+-        if ((to_wake & (1ull << i)) && hook != NULL) {
+-            hook((uint8_t)i);
+-        }
+-    }
+-
++    if(!deferred)publish_deliver(d);
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+     hal_publish_trace_bus_end();
+ #endif
+@@ -444,7 +461,7 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
+                                uint8_t len)
+ {
+     if(!cold)return HAL_BUSY;
+-    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0);
++    return publish_at(network, who, value, len, hal_time_us(),NULL,QUALITY_GOOD,0,NULL);
+ }
+ 
+ /* DEC-VM-BUS-RETRY: the same commit, callbacks and validation; no effect on BUSY. */
+@@ -454,9 +471,31 @@ ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *v
+     uint64_t timestamp_us=hal_time_us();
+     ErrorCode acquired=hal_try_lock(lock);
+     if(acquired!=ERR_OK)return acquired;
+-    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1);
++    return publish_at(network,who,value,len,timestamp_us,NULL,QUALITY_GOOD,1,NULL);
+ }
+ 
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++ErrorCode internal_bus_vm_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len)
++{
++    if(vm_delivery.active) {
++        if(vm_delivery.owner!=who)return HAL_BUSY;
++        publish_deliver(&vm_delivery.delivery);
++        vm_delivery.active=0;return ERR_OK;
++    }
++    if(!cold)return HAL_BUSY;
++    uint64_t now=hal_time_us();ErrorCode err=hal_try_lock(lock);
++    if(err!=ERR_OK)return err;
++    err=publish_at(network,who,value,len,now,NULL,QUALITY_GOOD,1,&vm_delivery.delivery);
++    if(err!=ERR_OK)return err;
++    vm_delivery.owner=who;vm_delivery.active=1;
++    return HAL_BUSY; /* Already committed: next call completes, never recommits. */
++}
++void internal_bus_vm_delivery_drain(void)
++{
++    if(vm_delivery.active){publish_deliver(&vm_delivery.delivery);vm_delivery.active=0;}
++}
++#endif
++
+ /* Backlog: BUS-04. Empty the interrupt ring (HAL-12), oldest first, and
+  * publish each event with the time of the interrupt. Interrupt topics are
+  * owned by the HAL (LOG_SOURCE_HAL, see system topics row_edge_*). */
+@@ -467,7 +506,7 @@ ErrorCode internal_bus_dispatch_irq(void)
+     while (hal_irq_take(&e) == ERR_OK) {
+         uint8_t value[4];
+         memcpy(value, &e.value, sizeof value);
+-        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0);
++        (void)publish_at(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us,NULL,QUALITY_GOOD,0,NULL);
+     }
+     return ERR_OK;
+ }
+@@ -575,6 +614,9 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
+         if (target == NULL) {
+             err = BUS_TOO_MANY_SUBSCRIPTIONS;
+         } else {
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++            subscribed_hint[local/8]|=(uint8_t)(1u<<(local%8));
++#endif
+             target->deadband = filter->deadband;
+             target->min_interval_us = filter->min_interval_us;
+             target->threshold = filter->threshold;
+@@ -902,9 +944,15 @@ ErrorCode internal_bus_remove_user_topics(void)
+             sub->count=(uint8_t)kept;
+         }
+     }
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    memset(subscribed_hint,0,sizeof subscribed_hint);
++#endif
+     for(unsigned i=0;i<INTERNAL_BUS_SUBSCRIPTIONS;i++) {
+         Subscription *s=&subscriptions[i];
+         if(s->used&&(topics[s->topic].network>=256||!subscribers[s->subscriber].used))s->used=0;
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++        if(s->used)subscribed_hint[s->topic/8]|=(uint8_t)(1u<<(s->topic%8));
++#endif
+     }
+     for(unsigned i=0;i<INTERNAL_BUS_TOPICS;i++)if(topics[i].network>=256)memset(&topics[i],0,sizeof topics[i]);
+     unsigned kept=0;
+@@ -1008,7 +1056,7 @@ ErrorCode internal_bus_publish_received(uint16_t network,const ReceivedTopic *bi
+ {
+     if(!cold)return HAL_BUSY;
+     if(!binding||binding->source_board>=32||binding->can_channel>999||binding->can_channel==990)return SYS_INVALID_VALUE;
+-    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0);
++    return publish_at(network,OWNER_CAN,value,len,origin_us,binding,quality,0,NULL);
+ }
+ 
+ ErrorCode internal_bus_received_unreachable(uint16_t network,const ReceivedTopic *binding)
+diff --git a/firmware/test/internal_bus/test_internal_bus.c b/firmware/test/internal_bus/test_internal_bus.c
+index cf933b6..308ab0f 100644
+--- a/firmware/test/internal_bus/test_internal_bus.c
++++ b/firmware/test/internal_bus/test_internal_bus.c
+@@ -565,10 +565,49 @@ static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic
+     index_order_count=0;publish_real(TOPIC_VPORT_VOLTAGE,LOG_SOURCE_POWER,5,ERR_OK);
+     TEST_ASSERT_EQUAL(1,index_order_count);TEST_ASSERT_EQUAL(3,index_order[0]);
+ }
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++static unsigned deferred_calls;static Event deferred_event;
++static void deferred_action(uint8_t local,const Event *event)
++{(void)local;deferred_calls++;deferred_event=*event;}
++static void test_vm_publish_commits_once_then_delivers_immutable_snapshot(void)
++{
++    declare_event_400();uint8_t action,pt=add_pt(1);
++    memset(woken,0,sizeof woken);TEST_ASSERT_EQUAL(ERR_OK,internal_bus_set_wake_hook(count_wake));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(20,SUBSCRIBER_SYSTEM_ACTION,deferred_action,&action));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(400,action,NULL));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(400,pt,NULL));
++    deferred_calls=0;uint32_t value=42;Event first;
++    TEST_ASSERT_EQUAL(HAL_BUSY,internal_bus_vm_publish(400,OWNER_A,(const uint8_t *)&value,4));
++    TEST_ASSERT_EQUAL(0,deferred_calls);TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(pt,&first));
++    TEST_ASSERT_EQUAL_MEMORY(&value,first.data,4);TEST_ASSERT_EQUAL(0,woken[pt]);
++    TEST_ASSERT_EQUAL(HAL_BUSY,internal_bus_vm_publish(400,OWNER_B,(const uint8_t *)&value,4));
++    value=99;
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_vm_publish(400,OWNER_A,(const uint8_t *)&value,4));
++    TEST_ASSERT_EQUAL(1,deferred_calls);TEST_ASSERT_EQUAL_MEMORY(&first,&deferred_event,sizeof first);
++    TEST_ASSERT_EQUAL(1,woken[pt]);TEST_ASSERT_EQUAL(BUS_EMPTY,internal_bus_next_event(pt,&first));
++}
++static void test_vm_publish_drain_finishes_delivery_without_republication(void)
++{
++    declare_event_400();uint8_t action;
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(20,SUBSCRIBER_SYSTEM_ACTION,deferred_action,&action));
++    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(400,action,NULL));
++    uint32_t value=21;deferred_calls=0;
++    TEST_ASSERT_EQUAL(HAL_BUSY,internal_bus_vm_publish(400,OWNER_A,(const uint8_t *)&value,4));
++    internal_bus_vm_delivery_drain();internal_bus_vm_delivery_drain();
++    TEST_ASSERT_EQUAL(1,deferred_calls);TEST_ASSERT_EQUAL_MEMORY(&value,deferred_event.data,4);
++    TEST_ASSERT_EQUAL(BUS_NOT_OWNER,internal_bus_vm_publish(400,OWNER_B,(const uint8_t *)&value,4));
++    TEST_ASSERT_EQUAL(1,deferred_calls);
++}
++#endif
+ int main(void)
+ {
+     /* Also runs with the index OFF: expected behavior comes from the original implementation. */
+-    UNITY_BEGIN();RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
++    UNITY_BEGIN();
++#if defined(SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION) && SBB_EXPERIMENT_VM_PUBLISH_CONTINUATION
++    RUN_TEST(test_vm_publish_commits_once_then_delivers_immutable_snapshot);
++    RUN_TEST(test_vm_publish_drain_finishes_delivery_without_republication);
++#endif
++    RUN_TEST(test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement);
+     RUN_TEST(test_subscriber_and_subscription_limits_preserve_existing_pairs);RUN_TEST(test_invalid_filter_does_not_replace_an_existing_subscription);RUN_TEST(test_psram_table_failure_does_not_publish_partial_bus);RUN_TEST(test_unresolved_received_owner_is_fenced_across_program_replacement);RUN_TEST(test_quality_loss_wakes_byte_value_without_system_action_or_empty_sample);RUN_TEST(test_filtered_value_quality_recovers_without_replacing_filtered_data);RUN_TEST(test_publication_boundary_distinguishes_equal_time_and_topic_reuse);
+     RUN_TEST(test_system_topics_declared);
+     RUN_TEST(test_owner_publishes);

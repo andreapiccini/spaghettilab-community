@@ -1,0 +1,177 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 9ea4d38..e9cf542 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -549,6 +549,12 @@ if(SBB_EXPERIMENT_VM_BUS_RETRY)
+   add_compile_definitions(SBB_EXPERIMENT_VM_BUS_RETRY=1)
+ endif()
+ 
++# R4: exact immutable chapter/topic ownership proof, never bus permissions.
++option(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE "Memoize one immutable package ownership lookup" OFF)
++if(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE)
++  add_compile_definitions(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE=1)
++endif()
++
+ option(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT "Skip idle Runtime row/VPORT scans using mutex-published work hint" OFF)
+ if(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT AND NOT SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT)
+   message(FATAL_ERROR "Runtime row work hint requires the existing admission snapshot publisher")
+diff --git a/firmware/app/interpreter/interpreter.c b/firmware/app/interpreter/interpreter.c
+index b7af744..94f39ef 100644
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -57,6 +57,9 @@ static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
+ /* Backlog: FND-01, VM-01. */
+ ErrorCode interpreter_init(void)
+ {
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    interpreter_bus_owner_cache_reset();
++#endif
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+     interpreter_cancel_bus_retries();
+ #endif
+@@ -158,6 +161,9 @@ static ErrorCode assign_buffers(void)
+ /* Backlog: VM-01. */
+ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
+ {
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    interpreter_bus_owner_cache_reset();
++#endif
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+     interpreter_cancel_bus_retries();
+ #endif
+@@ -215,6 +221,9 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
+ /* Backlog: VM-01. */
+ ErrorCode interpreter_reset_context(uint8_t pt)
+ {
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    interpreter_bus_owner_cache_reset();
++#endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     if(pt==0)hal_deadline_trace_cancel();
+ #endif
+@@ -531,6 +540,9 @@ ErrorCode interpreter_release_operation(uint16_t id)
+ /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
+ ErrorCode interpreter_unload(void)
+ {
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    interpreter_bus_owner_cache_reset();
++#endif
+ #if defined(SBB_EXPERIMENT_VM_BUS_RETRY) && SBB_EXPERIMENT_VM_BUS_RETRY
+     interpreter_cancel_bus_retries();
+ #endif
+diff --git a/firmware/app/interpreter/interpreter_private.h b/firmware/app/interpreter/interpreter_private.h
+index 415e20f..b2f59cb 100644
+--- a/firmware/app/interpreter/interpreter_private.h
++++ b/firmware/app/interpreter/interpreter_private.h
+@@ -203,3 +203,8 @@ ErrorCode vm_eval_verified_condition(uint8_t pt,const uint8_t *code,uint8_t len,
+ uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult next);
+ 
+ void interpreter_debug_reset(uint8_t pt);
++
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++/** Invalidate exact immutable package ownership proof at every lifetime boundary. */
++void interpreter_bus_owner_cache_reset(void);
++#endif
+diff --git a/firmware/app/interpreter/svc_bus.c b/firmware/app/interpreter/svc_bus.c
+index 5508ad9..a75b19a 100644
+--- a/firmware/app/interpreter/svc_bus.c
++++ b/firmware/app/interpreter/svc_bus.c
+@@ -66,13 +66,27 @@ static ErrorCode subscriber_of(ProtothreadContext *ctx, uint8_t *subscriber)
+     return ERR_OK;
+ }
+ 
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++/* Runtime owns immutable package lifetime. Exact positive proof only. */
++static uint32_t owner_cache_key;
++static uint8_t owner_cache_valid;
++void interpreter_bus_owner_cache_reset(void) {owner_cache_valid=0;}
++#endif
+ static ErrorCode check_owner(const ProtothreadContext *ctx, uint32_t topic)
+ {
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    if(topic>UINT16_MAX)return IO_NOT_DECLARED;
++    const uint32_t key=((uint32_t)ctx->chapter<<16)|topic;
++    if(owner_cache_valid&&owner_cache_key==key)return ERR_OK;
++#endif
+     uint16_t owner;
+     if (topic > 0xFFFFu || !topic_in_package((uint16_t)topic, &owner) ||
+         owner != ctx->chapter) {
+         return IO_NOT_DECLARED;
+     }
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    owner_cache_key=key;owner_cache_valid=1;
++#endif
+     return ERR_OK;
+ }
+ 
+diff --git a/firmware/test/interpreter/test.cmake b/firmware/test/interpreter/test.cmake
+index 309458b..e8a508d 100644
+--- a/firmware/test/interpreter/test.cmake
++++ b/firmware/test/interpreter/test.cmake
+@@ -17,6 +17,7 @@ add_executable(test_services ${CMAKE_CURRENT_LIST_DIR}/test_services.c)
+ target_link_libraries(test_services PRIVATE unity test_support interpreter internal_bus
+                       diagnostics generated)
+ target_include_directories(test_services PRIVATE ${CMAKE_BINARY_DIR}/test/programs)
++target_include_directories(test_services PRIVATE ${CMAKE_SOURCE_DIR}/app/interpreter)
+ add_dependencies(test_services program_interpreter_services)
+ add_test(NAME services COMMAND test_services)
+ 
+diff --git a/firmware/test/interpreter/test_services.c b/firmware/test/interpreter/test_services.c
+index b937325..5b70d2e 100644
+--- a/firmware/test/interpreter/test_services.c
++++ b/firmware/test/interpreter/test_services.c
+@@ -13,6 +13,7 @@
+ #include "hal_platform_services.h"
+ #include "internal_bus.h"
+ #include "interpreter.h"
++#include "interpreter_private.h"
+ #include "services_sbp.h"
+ #include "binding_traps_sbp.h"
+ #include "health_traps_sbp.h"
+@@ -139,9 +140,45 @@ static void test_report_error_requires_a_driver_and_driver_code_range(void)
+     TEST_ASSERT_EQUAL(VM_INVALID_ARGUMENT,run(2,TURN_ERROR)->error_code);
+     TEST_ASSERT_EQUAL(DEV_UNKNOWN,run(3,TURN_ERROR)->error_code);
+ }
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++static void test_owner_memo_rejects_other_chapter_and_oversize_topic(void)
++{
++    ProtothreadContext *ctx;uint16_t target;
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(4,&ctx));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_owned_topic(ctx,0x200,&target));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_owned_topic(ctx,0x200,&target));
++    TEST_ASSERT_EQUAL(0x200,target);
++    TEST_ASSERT_EQUAL(IO_NOT_DECLARED,interpreter_owned_topic(ctx,0x10200,&target));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(3,&ctx));
++    TEST_ASSERT_EQUAL(IO_NOT_DECLARED,interpreter_owned_topic(ctx,0x200,&target));
++}
++static void test_owner_memo_invalidated_by_new_and_failed_load(void)
++{
++    ProtothreadContext *ctx;uint16_t target;
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(4,&ctx));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_owned_topic(ctx,0x200,&target));
++    uint8_t replacement[sizeof services_sbp];memcpy(replacement,services_sbp,sizeof replacement);
++    uint32_t offset=rd32(replacement+16+4*8);TEST_ASSERT_LESS_THAN(sizeof replacement,offset+7);
++    replacement[offset+6]=0;replacement[offset+7]=0; /* Now chapter0 owns same topic. */
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(replacement,sizeof replacement));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(4,&ctx));
++    TEST_ASSERT_EQUAL(IO_NOT_DECLARED,interpreter_owned_topic(ctx,0x200,&target));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(services_sbp,sizeof services_sbp));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(4,&ctx));
++    TEST_ASSERT_EQUAL(ERR_OK,interpreter_owned_topic(ctx,0x200,&target));
++    TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED,interpreter_load(NULL,0));
++    /* White-box stale context after failed load must not reuse cached proof. */
++    TEST_ASSERT_EQUAL(IO_NOT_DECLARED,interpreter_owned_topic(ctx,0x200,&target));
++}
++#endif
+ int main(void)
+ {
+-    UNITY_BEGIN();RUN_TEST(test_report_error_requires_a_driver_and_driver_code_range);RUN_TEST(test_binding_is_driver_only_and_validates_field_and_instance);
++    UNITY_BEGIN();
++#if defined(SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE) && SBB_EXPERIMENT_VM_TOPIC_OWNER_CACHE
++    RUN_TEST(test_owner_memo_rejects_other_chapter_and_oversize_topic);
++    RUN_TEST(test_owner_memo_invalidated_by_new_and_failed_load);
++#endif
++    RUN_TEST(test_report_error_requires_a_driver_and_driver_code_range);RUN_TEST(test_binding_is_driver_only_and_validates_field_and_instance);
+     RUN_TEST(test_time_now);
+     RUN_TEST(test_unknown_service);
+     RUN_TEST(test_wait_ms);

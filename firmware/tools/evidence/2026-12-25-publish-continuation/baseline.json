@@ -1,0 +1,29 @@
+{
+  "name": "baseline",
+  "completed": true,
+  "image_sha256": "1bb48e23120b4997ae1c690010c32193dded9381853c33236155f1db71694e81",
+  "additional_static_bytes_vs_1bb4": 0,
+  "timing": {
+    "samples": 35325,
+    "mean_extra_us": 37.27725406935598,
+    "max_extra_us": 353,
+    "sum_extra_us": 1316819,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 1813,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001726,
+    "max_at_us_mod32": 307092763,
+    "max_at_from_start_us": 56595640
+  },
+  "math_iterations": 2449298,
+  "boot_before": 562,
+  "boot_after": 562,
+  "crash_counter_after": 0,
+  "archive_unchanged": true,
+  "cleanup_completed": true,
+  "log_levels_restored": true,
+  "target100us_passed": false
+}
