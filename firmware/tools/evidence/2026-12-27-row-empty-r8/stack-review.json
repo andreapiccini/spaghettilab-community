@@ -1,0 +1,26 @@
+{
+  "scope": "Xtensa ENTRY frame sizes read from ELF bytes, hot/cold row chain versus R6; not whole task stack high-water proof",
+  "reference": {
+    "row_manager_round": {
+      "frame_bytes": 208,
+      "code_bytes": 3908
+    }
+  },
+  "candidate": {
+    "rowManagerRoundActive": {
+      "frame_bytes": 208,
+      "code_bytes": 3912
+    },
+    "row_manager_round": {
+      "frame_bytes": 48,
+      "code_bytes": 121
+    },
+    "safety_supervisor_row_epochs_match": {
+      "frame_bytes": 32,
+      "code_bytes": 42
+    }
+  },
+  "extra_row_chain_bytes": 48,
+  "cap_extra_bytes": 64,
+  "passed": true
+}

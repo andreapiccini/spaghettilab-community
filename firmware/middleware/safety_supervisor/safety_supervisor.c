@@ -1638,3 +1638,13 @@ ErrorCode safety_supervisor_shutdown_poll(void)
     hal_unlock(safety.io);
     return err;
 }
+
+#if defined(SBB_EXPERIMENT_ROW_EMPTY_PREFIX) && SBB_EXPERIMENT_ROW_EMPTY_PREFIX
+uint8_t safety_supervisor_row_epochs_match(uint32_t recheck, uint32_t recovery)
+{
+    /* Both are independent hints; neither read admits a physical operation. */
+    uint32_t changed = atomic_load_explicit(&safety.recheckEpoch, memory_order_acquire) ^ recheck;
+    changed |= atomic_load_explicit(&recoveryEpochHint, memory_order_acquire) ^ recovery;
+    return changed == 0;
+}
+#endif

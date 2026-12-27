@@ -384,6 +384,13 @@
         "SBB_EXPERIMENT_DEBUG_EMPTY_GUARD": "ON",
         "SBB_EXPERIMENT_BUS_WAKE_BITS": "OFF"
       }
+    },
+    {
+      "name": "timer-row-empty-prefix-candidate",
+      "inherits": "timer-debug-empty-candidate",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "ON"
+      }
     }
   ],
   "buildPresets": [

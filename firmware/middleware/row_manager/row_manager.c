@@ -827,7 +827,31 @@ static void finish(unsigned row, ErrorCode error, uint8_t isolated)
 static void vportRound(void);
 static void recoveryRound(void);
 
+#if defined(SBB_EXPERIMENT_ROW_EMPTY_PREFIX) && SBB_EXPERIMENT_ROW_EMPTY_PREFIX
+static __attribute__((noinline)) ErrorCode rowManagerRoundActive(const HalCompletion *first);
+
 ErrorCode row_manager_round(void)
+{
+    HalCompletion first;
+    if (hal_queue_receive(rm.local, &first, 0) == ERR_OK)
+    {
+        return rowManagerRoundActive(&first);
+    }
+    uint32_t pending = atomic_load_explicit(&row_runtime_pending, memory_order_acquire);
+    pending |= atomic_load(&source_changed);
+    pending |= atomic_load(&fault_rows);
+    if (rm.lock && !pending &&
+        safety_supervisor_row_epochs_match(rm.recheckSeen, recoveryDoneEpoch))
+    {
+        return ERR_OK;
+    }
+    return rowManagerRoundActive(NULL);
+}
+
+static __attribute__((noinline)) ErrorCode rowManagerRoundActive(const HalCompletion *first)
+#else
+ErrorCode row_manager_round(void)
+#endif
 {
     if (!rm.lock)
     {
@@ -835,8 +859,17 @@ ErrorCode row_manager_round(void)
     }
     settingVportRound();
     HalCompletion local;
+    unsigned completed = 0;
+#if defined(SBB_EXPERIMENT_ROW_EMPTY_PREFIX) && SBB_EXPERIMENT_ROW_EMPTY_PREFIX
+    /* The copied first notice still follows setting changes, as before. */
+    if (first)
+    {
+        (void)row_manager_on_completion(first);
+        completed = 1;
+    }
+#endif
 
-    for (unsigned i = 0; i < 32 && hal_queue_receive(rm.local, &local, 0) == ERR_OK; ++i)
+    for (unsigned i = completed; i < 32 && hal_queue_receive(rm.local, &local, 0) == ERR_OK; ++i)
     {
         (void)row_manager_on_completion(&local);
     }

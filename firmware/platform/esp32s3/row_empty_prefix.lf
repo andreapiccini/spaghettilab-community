@@ -1,0 +1,6 @@
+# Include the complete quiet-path wrapper in the selected IRAM budget.
+# The read-only epoch helper remains ordinary Flash code.
+[mapping:sbb_row_empty_prefix]
+archive: librow_manager.a
+entries:
+    row_manager:row_manager_round (noflash_text)

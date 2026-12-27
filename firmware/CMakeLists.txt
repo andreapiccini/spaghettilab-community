@@ -1033,6 +1033,15 @@ foreach(_demo IN LISTS _demo_packages)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_source}" "${CMAKE_CURRENT_LIST_DIR}/test/programs/tmp102_driver.sbs")
 endforeach()
 
+option(SBB_EXPERIMENT_ROW_EMPTY_PREFIX "Consolidate authoritative empty row maintenance checks" OFF)
+if(SBB_EXPERIMENT_ROW_EMPTY_PREFIX)
+  if(NOT SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT OR NOT SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC OR NOT SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT)
+    message(FATAL_ERROR "Empty row prefix requires original published work and atomic epoch hints")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_ROW_EMPTY_PREFIX=1)
+endif()
+
+
 if(NOT SBB_TARGET)
   set(SBB_TARGET sim)
 endif()

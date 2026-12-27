@@ -133,3 +133,15 @@ La traccia nativa localizza tutti gli otto picchi maggiori nel giro Meter senza 
 ## Ciclo atomico residuiR4–R6 — ancora aperto
 
 [Cause,pianoedati](../architecture/TIMER_CAUSES_AND_PLAN_2026-12-27.md):letturasonda via log finale senzaJTAG,R5WakeBitsnonadottata(picco1440),R6DebugEmpty positiva e verificata. R6normal5c8,due60smedia7,062453/max53/1.145oltre10su78.827,CPUaggregata89,972%,work39.121,09/s. RAMstatica+0,IRAM8.007B invariata,defaultOFF. Regressioni3gruppiUBSan eThreadeddebug+9casi fisiciPASS,guardfresco/SDKconfermati boot732/crash0. Targettutti<10ancoraaperto:nuovalocalizzazione prima dialtra correzione,nonchiuderesessioneperrisultatoparziale. Ricevuteguardcopiate17/22NONvalide conservatecomeerrore;nuoviguardfreschi. Nonqualifica totale e nessun nuovo criterio della checklist20.
+
+
+### Checkpoint R8, ciclo atomico ancora aperto
+
+R8 c4e18959, preset timer-row-empty-prefix-candidate:82.248attese/due60s,
+media7,021447µs/max38/897oltre10/zeroanticipi/crash,CPUaggregata89,009%,
+work41.401,07/s. RAMstatica+0,stackcatena+48Bentro64,IRAM8155/8192B,SDKinvariato.
+3gruppiUBSan+2threaded+nuovocasocompletamentilocali+8casifisicidebugPASS.
+Guard49frescoPASS,boot735/crash0/Standby/vuoto/16FREE/radioOFF/INFO.
+Piano/cause/limiti inTIMER_CAUSES_AND_PLAN_2026-12-27.md ed evidenze row-empty-r8.
+Solo checkpoint,nonchiusuratarget<10;continuare diagnosi mirata sulresiduo.
+Nessunmain/tag/release;ritorno5c8R6. Owner156attivo,dopocomando49,prossimo50.

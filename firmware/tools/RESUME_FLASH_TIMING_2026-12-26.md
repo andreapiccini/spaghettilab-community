@@ -92,3 +92,15 @@ Asset invariato:390Bpackage/266Bbytecode, SHA256 `d1f620393d46a5298b9dc9dd066fe9
 Spostare il solo bytecode inRAM interna non basta. Spostare separatamente i soli handler brevi inIRAM lasciava invece gli operandiFlash: restano due percorsi distinti. Un’eventuale prova combinata va pianificata e misurata, senza presumere che i benefici si sommino e senza superare8192B di codice/letterali/padding. Altre piccole funzioni richiamate nel percorso di ripresa sono ancoraFlash: non è una prova della loro colpa. Prima localizzare/misurare; nessuna nuova soglia o riduzione di servizi.
 
 Dopo qualsiasiJTAG: normaleOTA con confermaSDK prima di misure o fine. La delega timing consente piani ragionati e una variante alla volta; non nuove release, interventi elettrici, eFuse/chiavi/erase o nuovi obiettivi di qualifica.
+
+
+### Checkpoint R8, ciclo atomico ancora aperto
+
+R8 c4e18959, preset timer-row-empty-prefix-candidate:82.248attese/due60s,
+media7,021447µs/max38/897oltre10/zeroanticipi/crash,CPUaggregata89,009%,
+work41.401,07/s. RAMstatica+0,stackcatena+48Bentro64,IRAM8155/8192B,SDKinvariato.
+3gruppiUBSan+2threaded+nuovocasocompletamentilocali+8casifisicidebugPASS.
+Guard49frescoPASS,boot735/crash0/Standby/vuoto/16FREE/radioOFF/INFO.
+Piano/cause/limiti inTIMER_CAUSES_AND_PLAN_2026-12-27.md ed evidenze row-empty-r8.
+Solo checkpoint,nonchiusuratarget<10;continuare diagnosi mirata sulresiduo.
+Nessunmain/tag/release;ritorno5c8R6. Owner156attivo,dopocomando49,prossimo50.

@@ -81,3 +81,8 @@ ErrorCode safety_supervisor_startup_fault(void);
 /** HLT-01: Safety context only; isolate all rows and verify gate readback. */
 ErrorCode safety_supervisor_shutdown_begin(void);
 ErrorCode safety_supervisor_shutdown_poll(void);
+
+#if defined(SBB_EXPERIMENT_ROW_EMPTY_PREFIX) && SBB_EXPERIMENT_ROW_EMPTY_PREFIX
+/** Runtime only: compares hints; never grants row admission or recovery. */
+uint8_t safety_supervisor_row_epochs_match(uint32_t recheck, uint32_t recovery);
+#endif

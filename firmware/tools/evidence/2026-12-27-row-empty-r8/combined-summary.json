@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Two physical60s on one bare board, same timed+compute/publish fixture, two radiosREADY; screening not all-load hard realtime",
+  "image_sha256": "c4e18959622444d487c7348646a3cdac38d479ab37ef82d30e3c239160b55054",
+  "samples": 82248,
+  "mean_extra_us": 7.021447330026262,
+  "max_extra_us": 38,
+  "over10": 897,
+  "early": 0,
+  "compute_per_second": 41401.07412851025,
+  "aggregate_cpu_percent": 89.00925925925925,
+  "target_all_under10_passed": false,
+  "adoption": "Useful qualified checkpoint, continue atomic cycle; defaultOFF, no main/tag/release"
+}

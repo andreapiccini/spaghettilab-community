@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "code_bytes": 7447,
+  "literal_bytes": 656,
+  "minimum_bytes": 8103,
+  "conservative_padding_bytes": 810,
+  "upper_bound_bytes": 8913,
+  "cap_bytes": 8192,
+  "symbols": 30,
+  "reason": "padding bound needs exact layout review; do not flash yet"
+}

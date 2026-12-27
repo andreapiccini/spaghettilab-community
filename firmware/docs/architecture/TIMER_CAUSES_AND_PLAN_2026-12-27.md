@@ -131,3 +131,78 @@ R6: tre gruppi UBSan debug_condition/debug_control/watchpoints passati, anche la
 Due vecchi guard di ritorno(17 e22) erano bloccati dal controllo «output già esistente» perché la copia delle cartelle aveva incluso una ricevuta precedente. Le copie sono etichettate come NON valide; i ripristini16/21 avevano proprie confermeSDK e controlli di sola lettura ai boot727/729. I nuovi guard usano cartelle vuote, con risultati freschi. Le catture temporali conservano i propri dati iniziali/finali e non sono qualificate dalle ricevute copiate.
 
 Prossimo passo: traccia sul normaleR6, con dettaglio del percorso righe già osservato e controllo degli altri rami. Nessuna nuova correzione prima dei dati. La sessione continua fino al criterio definito o a un blocco fisico non recuperabile.
+
+
+## Nuova localizzazione R7: giro righe dopo il controllo della scadenza
+
+La traccia sulla candidata R6 contiene 38.401 attese, 709 oltre 10 µs e 5 oltre
+40 µs. Gli otto massimi hanno una timeline valida; altre 354 timeline non valide
+sono contate e conservate. Sei degli otto massimi attraversano il gestore delle
+righe, due lo Scheduler ordinario. La sonda altera il costo: la sua media di
+7,218093 µs non si confronta come beneficio con il firmware normale.
+
+Nel massimo da 53 µs, l'interrupt arriva a −64,47 µs mentre la fase indicata è
+il controllo della scadenza. Poi inizia il giro righe. La VM diventa pronta a
++47,55 µs e legge l'orologio a +53 µs. La ripresa pronta→orologio costa 5,45 µs.
+Il ritardo maggiore è dunque precedente alla disponibilità della VM.
+
+| Tratto osservato | Durata inclusiva | Termine rispetto alla scadenza |
+|---|---:|---:|
+| Impostazione VPORT | 20,30 µs | −26,94 µs |
+| Completamenti e fault | 17,40 µs | −9,54 µs |
+| Controllo epoca Safety | 29,46 µs | +19,92 µs |
+| Ammissione lavoro pendente | 3,53 µs | +23,45 µs |
+| Ripristino righe | 16,41 µs | +39,86 µs |
+| Ritorno al chiamante | 3,76 µs | +43,62 µs |
+| Controllo scadenza e ripresa | 9,38 µs | +53,00 µs |
+
+**Causa accertata del percorso:** esiste una finestra fra la lettura iniziale di
+`pending` e l'ingresso nel servizio successivo. L'interrupt può arrivare in
+quella finestra; il servizio termina prima che il checkpoint successivo riprenda
+la VM. Non è dimostrato che i 29,46 µs siano attesa di un mutex: il getter
+principale dell'epoca usa già una lettura atomica in questo profilo. Le durate
+includono interruzioni, accessi alla memoria e costo della sonda.
+
+**Correzione R8 da provare:** riunire i controlli del caso senza lavoro in un
+prefisso breve, senza saltare completamenti, fault, cambi di epoca o richieste.
+Il corpo completo resta disponibile quando necessario. Il piano dettaglia
+proprietà del primo completamento copiato, limite di 32, rischi, regressioni e
+ritorno esatto alla R6. Nessun risultato fisico R8 è ancora attestato.
+
+La sonda R7 è archiviata, rimossa dal sorgente attivo e sostituita sulla scheda
+dalla R6 normale: conferma SDK e nuovo guard 41 passati. Il target resta aperto.
+
+
+## R8 — miglioramento confermato, residuo ancora aperto
+
+Il prefisso delle righe riunisce i controlli del caso senza lavoro. Consuma al
+massimo lo stesso numero di completamenti e applica il primo dopo le impostazioni,
+come prima. Fault, richieste e cambi di epoca conservano il percorso completo.
+Non concede ammissione alle righe e non modifica verifiche fisiche o Safety.
+
+| Confronto normale, due finestre da 60 s | R6 | R8 |
+|---|---:|---:|
+| Attese osservate | 78.827 | 82.248 |
+| Extra medio | 7,062453 µs | 7,021447 µs |
+| Extra massimo | 53 µs | 38 µs |
+| Oltre 10 µs | 1.145 | 897 |
+| Lavoro utile del peer | 39.121,09 giri/s | 41.401,07 giri/s |
+| CPU aggregata occupata | 89,972% | 89,009% |
+
+Nessun anticipo o crash. RAM statica aggiuntiva zero; catena dello stack +48 B,
+entro 64 B previsti. Codice veloce selezionato 8.155/8.192 B inclusi letterali e
+allineamenti. Nessuno stack allocato o buffer ridotto. SDK invariato.
+
+Passano tre gruppi UBSan (righe, Safety, Scheduler), due test con task concorrenti
+(isolamento e shutdown I2C), il nuovo caso di completamenti sulla coda locale e
+otto casi fisici di debug/cattura. Il primo avvio della prova debug era fallito
+prima dei comandi per due asset non copiati: errore conservato, poi asset copiati
+e nuova esecuzione positiva. Guard finale nuovo positivo, boot735/crash0,
+Standby/programma vuoto/16FREE/radioOFF/INFO.
+
+Immagine c4e18959622444d487c7348646a3cdac38d479ab37ef82d30e3c239160b55054,
+preset `timer-row-empty-prefix-candidate`, default della modifica OFF. È un
+checkpoint utile, non la soluzione del target di tutti i picchi sotto 10 µs.
+Il residuo normale da38 µs non è ancora attribuito a una specifica istruzione;
+la precedente traccia ha anche eventi Scheduler/publish da affrontare.
+Evidenze: tools/evidence/2026-12-27-row-empty-r8. Ritorno esatto alla R6 5c8.

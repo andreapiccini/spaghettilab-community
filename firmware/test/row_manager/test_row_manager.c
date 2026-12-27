@@ -1131,9 +1131,28 @@ static void test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_s
     TEST_ASSERT_FALSE(enabled);
 }
 
+static void test_unbound_local_completions_preserve_row_transitions(void)
+{
+    /* Without a Runtime queue, HAL notices use the private local queue. */
+    TEST_ASSERT_EQUAL(ERR_OK, row_manager_init());
+    pump(150000);
+    TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_status());
+    simSetRowMv(3, 0);
+    TEST_ASSERT_EQUAL(ERR_OK, row_manager_configure_row(3, ROW_MODE_GROUND, OWNER_FLOW, 0));
+    pump(10000);
+    TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED, status(3).state);
+    TEST_ASSERT_EQUAL(GATES_GND, simGetGates(3));
+    TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_all());
+    pump(150000);
+    TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_status());
+    TEST_ASSERT_EQUAL(ROW_STATE_FREE, status(3).state);
+    TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(3));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_unbound_local_completions_preserve_row_transitions);
     RUN_TEST(test_admission_snapshot_preserves_barrier_error_and_idempotent_detach);
     RUN_TEST(test_admission_snapshot_waits_for_comm_commit_and_preserves_failed_source_cut);
     RUN_TEST(test_idle_requires_free_verified_rows_and_fault_callback_posts_wake);
