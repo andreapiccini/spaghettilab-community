@@ -1,0 +1,81 @@
+{
+  "completed": true,
+  "scope": "Physical60s diagnostic, same normal histogram and both radiosREADY; observer changes distribution, not standalone qualification and not exact earlier85us sample",
+  "work_root": "timer-normal-task-trace-r2-2026-12-26",
+  "image": {
+    "bytes": 1442624,
+    "sha256": "accf248e070215ddf25d0e7b18ac749dddabbdaefbdccc033969901582e1a7a2",
+    "flow_version": "1.0.0"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_MINI_TASK=1",
+    "-DSBB_DIAG_TIMER_RESIDUAL_MINI=1"
+  ],
+  "selected_iram_total_bytes": 8181,
+  "timing": {
+    "samples": 33960,
+    "mean_extra_us": 9.264104829210837,
+    "max_extra_us": 133,
+    "sum_extra_us": 314609,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 5,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001680,
+    "max_at_us_mod32": 14482633,
+    "max_at_from_start_us": 4967762
+  },
+  "trace": {
+    "completed": true,
+    "scope": "Bounded existing trace/radio metadata after Stop/Delete/radioOFF only; no payload, stack or key reads, no firmware calls; outside functional window",
+    "running_elf_sha256": "d976b6823e50b410ad698e1f1cdb2bc409028a2293500d526cd8bcc2450c6d32",
+    "sbb_timer_mini": [
+      3,
+      33960,
+      0,
+      0,
+      133,
+      14482500,
+      14482431,
+      14482627,
+      14482633,
+      1070461652,
+      0,
+      69516543,
+      69516478,
+      1070461652,
+      69516543,
+      69516546,
+      69516478,
+      1070461652,
+      0
+    ],
+    "known_handles": {
+      "runtime_task": 1070461652,
+      "ipc1": 1070353148,
+      "timer_task": 1070368644
+    },
+    "halt_seconds": 0.021687582950107753,
+    "cores_resumed": true
+  },
+  "segments": {
+    "irq_minus_due_us": -69,
+    "irq_to_ready_us": 196,
+    "ready_to_original_clock_us": 6,
+    "interrupted_task_is_runtime": true,
+    "woken": false
+  },
+  "boot_before": 655,
+  "boot_after": 655,
+  "crash_before": 0,
+  "crash_after": 0,
+  "cleanup_completed": true,
+  "raw_source_hashes": {
+    "timer-normal-task-trace-r2-2026-12-26/capture/result.json": "4b4bd7e10298a698dd8793084e664a31eee38aa7ce23dd382a58cfa64fb083e0",
+    "timer-normal-task-trace-r2-2026-12-26/capture/trace-result.json": "f7d20db7ab9602d27f1389258e6290c814bbd1e87b4660478e9fd6fef4ec54c1",
+    "timer-normal-task-trace-r2-2026-12-26/candidate-build.json": "9e1329b5fe7f347df61aa54281b1f95a8a6bd164134ec3e1a59e10ac6f5a8f85"
+  }
+}

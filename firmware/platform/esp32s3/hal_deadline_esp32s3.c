@@ -17,6 +17,10 @@
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 #include <stdatomic.h>
 #include "driver/gptimer.h"
+#if defined(SBB_DIAG_MINI_TASK) && SBB_DIAG_MINI_TASK
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#endif
 #include "esp_ipc.h"
 #include "esp_heap_caps.h"
 #include "esp_cpu.h"
@@ -60,7 +64,11 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,con
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
     sbb_timer_mini.irq_time=(uint32_t)esp_timer_get_time();
     sbb_timer_mini.irq_due=(uint32_t)target;
+#if defined(SBB_DIAG_MINI_TASK) && SBB_DIAG_MINI_TASK
+    sbb_timer_mini.irq_phase=(uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+#elif !defined(SBB_DIAG_MINI_IRQ_EXIT) || !SBB_DIAG_MINI_IRQ_EXIT
     sbb_timer_mini.irq_phase=hal_timer_mini_current_phase;
+#endif
 #endif
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
     uint32_t light_entry_us=(uint32_t)esp_timer_get_time();
@@ -104,7 +112,17 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,con
     atomic_store_explicit(&census_notify_us,(uint32_t)esp_timer_get_time()-notify_begin,memory_order_release);
     return notify_woken!=0;
 #else
+#if defined(SBB_DIAG_MINI_TASK) && SBB_DIAG_MINI_TASK
+    bool woken=SBB_TIMER_DEADLINE_SIGNAL()!=0;
+    if(woken)sbb_timer_mini.irq_phase|=0x80000000u;
+    return woken;
+#elif defined(SBB_DIAG_MINI_IRQ_EXIT) && SBB_DIAG_MINI_IRQ_EXIT
+    bool woken=SBB_TIMER_DEADLINE_SIGNAL()!=0;
+    sbb_timer_mini.irq_phase=(uint32_t)esp_timer_get_time();
+    return woken; /* Same single signal/yield, timestamp only. */
+#else
     return SBB_TIMER_DEADLINE_SIGNAL()!=0; /* Driver yields once; pending persists. */
+#endif
 #endif
 #else
     BaseType_t woken=pdFALSE;

@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "scope": "Physical known-package partial-transfer cancellation by new Hello, frozen snapshot invalidation, one-second trial trap rollback and stopped-program reconnect without Start; no physical USB power cut, keys or calibration changes",
+  "cases": [
+    {
+      "name": "Active program continues while first512bytes enter inactive slot",
+      "passed": true,
+      "status": {
+        "program_state": 1,
+        "board_mode": 2,
+        "running": [
+          0,
+          1
+        ],
+        "cpu_load": 72.0,
+        "slowest_turn_us": 2221
+      }
+    },
+    {
+      "name": "New session cannot finish abandoned partial upload",
+      "passed": true,
+      "error": "load_end: error 0x0906 at 0: "
+    },
+    {
+      "name": "Hello aborts reception without deploying or restarting active program",
+      "passed": true,
+      "counter_before": 51,
+      "counter_after": 55
+    },
+    {
+      "name": "Superseded variable snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "Previous-session snapshot page refused",
+      "passed": true,
+      "error": "read_variables: error 0x0906 at 0: "
+    },
+    {
+      "name": "New session clears debug pause and preserves program progress",
+      "passed": true
+    },
+    {
+      "name": "Runtime trap after1s rolls back to prior confirmed program",
+      "passed": true,
+      "trial_result": {
+        "ok": false,
+        "error": 2309
+      },
+      "during_trial": {
+        "program_state": 3,
+        "board_mode": 2,
+        "running": [
+          0
+        ],
+        "cpu_load": 79.0,
+        "slowest_turn_us": 74
+      }
+    },
+    {
+      "name": "Reconnect to stopped program does not deploy reset or Start",
+      "passed": true,
+      "status_before": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 56.0,
+        "slowest_turn_us": 2239
+      },
+      "status_after": {
+        "program_state": 5,
+        "board_mode": 3,
+        "running": [],
+        "cpu_load": 55.0,
+        "slowest_turn_us": 2239
+      }
+    }
+  ],
+  "faults": [],
+  "boot_before": 662,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "during_trial": {
+    "program_state": 3,
+    "board_mode": 2,
+    "running": [
+      0
+    ],
+    "cpu_load": 79.0,
+    "slowest_turn_us": 74
+  },
+  "trial_result": {
+    "ok": false,
+    "error": 2309
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 40.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 662,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true,
+  "work_root": "timer-runtime-receive-iram-2026-12-26",
+  "image_sha256": "caff0e79f781598f6281aa531d8699018dbe19454bba172610544256f1855939",
+  "raw_result_sha256": "42c5c9b0c805a9add9286162316517fd6140be9caf6d547c26e74084004393f7"
+}

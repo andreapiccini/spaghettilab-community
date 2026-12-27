@@ -1,0 +1,76 @@
+{
+  "completed": true,
+  "scope": "Physical60s diagnostic, same normal histogram and both radiosREADY; observer changes distribution, not standalone qualification and not exact earlier85us sample",
+  "work_root": "timer-normal-irq-exit-2026-12-26",
+  "image": {
+    "bytes": 1442608,
+    "sha256": "2b9b2e8520220e8f7e24837ce2a4f46c255c3cbe3c9d130f97939ef81c85f081",
+    "flow_version": "1.0.0"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_MINI_IRQ_EXIT=1",
+    "-DSBB_DIAG_TIMER_RESIDUAL_MINI=1"
+  ],
+  "selected_iram_total_bytes": 8165,
+  "timing": {
+    "samples": 34016,
+    "mean_extra_us": 9.2512347130762,
+    "max_extra_us": 130,
+    "sum_extra_us": 314690,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 7,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000441,
+    "max_at_us_mod32": 38595435,
+    "max_at_from_start_us": 29198477
+  },
+  "trace": {
+    "completed": true,
+    "scope": "Bounded existing trace/radio metadata after Stop/Delete/radioOFF only; no payload, stack or key reads, no firmware calls; outside functional window",
+    "running_elf_sha256": "4761142522d11b782826526c1a195052c122db5b0b53ef0da03d71fbc92d8900",
+    "sbb_timer_mini": [
+      2,
+      34016,
+      0,
+      0,
+      130,
+      38595305,
+      38595234,
+      38595430,
+      38595435,
+      38595236,
+      0,
+      69397377,
+      69397314,
+      69397316,
+      69397377,
+      69397394,
+      69397314,
+      69397316,
+      0
+    ],
+    "halt_seconds": 0.01686879200860858,
+    "cores_resumed": true
+  },
+  "segments": {
+    "irq_minus_due_us": -71,
+    "irq_to_ready_us": 196,
+    "ready_to_original_clock_us": 5,
+    "callback_us": 2,
+    "callback_exit_to_ready_us": 194
+  },
+  "boot_before": 653,
+  "boot_after": 653,
+  "crash_before": 0,
+  "crash_after": 0,
+  "cleanup_completed": true,
+  "raw_source_hashes": {
+    "timer-normal-irq-exit-2026-12-26/capture/result.json": "9845dec748fcd89e4d40f8bc0692762ed8c62fe4c9285ad110d924167264d6c0",
+    "timer-normal-irq-exit-2026-12-26/capture/trace-result.json": "cea879c3d36bdbb8b280a9b5eea2a38b8a7bb8c29b8e70005edab19dd587b693",
+    "timer-normal-irq-exit-2026-12-26/candidate-build.json": "9757c43cdb175eaf2b11f896b283cc5e6d6a6acb9c4b3b5694229d14d1d4e134"
+  }
+}

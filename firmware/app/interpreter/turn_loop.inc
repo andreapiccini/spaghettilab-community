@@ -55,8 +55,8 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
         ctx->instr_count++;
         TurnResult next = TURN_CONTINUE;
         ErrorCode err = ERR_OK;
-#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
-        hal_timer_mini_phase(0x04000004u|((uint32_t)code<<8));
+#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI && !defined(SBB_DIAG_MINI_PREFIX)
+        hal_timer_mini_phase(0x04000004u|((uint32_t)pt<<16)|((uint32_t)code<<8));
 #endif
         switch (code) {
         case OP_YIELD:

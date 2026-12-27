@@ -355,6 +355,9 @@ static void causal_report(void)
 #endif
 static void round_runtime(void)
 {
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+    hal_timer_mini_prefix(0);
+#endif
     HalCompletion item;
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     if(hal_causal_poll()){causal_report();}
@@ -370,13 +373,22 @@ static void round_runtime(void)
     hal_timer_mini_phase(12);
 #endif
     health_supervisor_heartbeat(PART_RUNTIME);
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+    hal_timer_mini_prefix(1);
+#endif
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     uint64_t runtime_at=0;uint8_t runtime_sample=runtime_timing_begin(&runtime_at);
 #endif
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
     if(scheduler_deadline_refresh()!=ERR_OK){(void)shutdown_begin();(void)scheduler_stop_all();}
 #endif
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+    hal_timer_mini_prefix(2);
+#endif
     uint32_t runtime_wait=scheduler_wait_us();
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+    hal_timer_mini_prefix(3);
+#endif
 #if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
     /* Notification wait, NOT tick sleep: IRQ or completion immediately resumes
      * this sole VM owner. A ready compute loop must not starve the low worker. */
@@ -407,6 +419,9 @@ static void round_runtime(void)
     ErrorCode runtime_received=hal_runtime_receive(queue_runtime,&item,runtime_wait);
 #else
     ErrorCode runtime_received=hal_queue_receive(queue_runtime,&item,runtime_wait);
+#endif
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+    hal_timer_mini_prefix(4);
 #endif
     if(runtime_received!=HAL_TIMEOUT)runtime_idle_cached=0;
 #if defined(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE) && SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE

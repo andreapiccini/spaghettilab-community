@@ -266,6 +266,15 @@ static inline void hal_timer_mini_phase(uint32_t phase)
 {hal_timer_mini_current_phase=phase;}
 void hal_timer_mini_ready(uint32_t due);
 void hal_timer_mini_value(uint32_t value);
+#if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+extern volatile uint32_t sbb_timer_mini_stages[5];
+static inline void hal_timer_mini_prefix(unsigned stage)
+{
+    if(stage>=5)return;
+    if(stage==0)for(unsigned i=1;i<5;++i)sbb_timer_mini_stages[i]=0;
+    sbb_timer_mini_stages[stage]=(uint32_t)hal_time_us();
+}
+#endif
 #endif
 
 #if defined(SBB_DIAG_FLASH_CACHE_PROBE) && SBB_DIAG_FLASH_CACHE_PROBE

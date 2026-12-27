@@ -1,0 +1,87 @@
+{
+  "completed": true,
+  "scope": "Physical60s diagnostic, same normal histogram and both radiosREADY; observer changes distribution, not standalone qualification and not exact earlier85us sample",
+  "work_root": "timer-normal-prefix-trace-2026-12-26",
+  "image": {
+    "bytes": 1442736,
+    "sha256": "1f02a501778c51e8c49b767506a4c30334e92a80eaa11ae55d8c841f68a74ab3",
+    "flow_version": "1.0.0"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_MINI_PREFIX=1",
+    "-DSBB_DIAG_TIMER_RESIDUAL_MINI=1"
+  ],
+  "selected_iram_total_bytes": 8173,
+  "timing": {
+    "samples": 34998,
+    "mean_extra_us": 9.052517286702097,
+    "max_extra_us": 124,
+    "sum_extra_us": 316820,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 1,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000505,
+    "max_at_us_mod32": 25447208,
+    "max_at_from_start_us": 15938269
+  },
+  "trace": {
+    "completed": true,
+    "scope": "Bounded existing trace/radio metadata after Stop/Delete/radioOFF only; no payload, stack or key reads, no firmware calls; outside functional window",
+    "running_elf_sha256": "86aad0174511f8eb6532ac4eb84d39fe77cd56f6f7352624630726f6d152c8b0",
+    "sbb_timer_mini": [
+      4,
+      34998,
+      0,
+      0,
+      124,
+      25447084,
+      25447019,
+      25447202,
+      25447208,
+      11,
+      0,
+      69509436,
+      69509373,
+      2,
+      69509436,
+      69509439,
+      69509373,
+      2,
+      0,
+      25447041,
+      25447063,
+      25447070,
+      25447104,
+      25447150
+    ],
+    "halt_seconds": 0.014441999956034124,
+    "cores_resumed": true
+  },
+  "segments": {
+    "irq_minus_due_us": -65,
+    "irq_to_ready_us": 183,
+    "ready_to_original_clock_us": 6,
+    "prefix_intervals_us": [
+      22,
+      22,
+      7,
+      34,
+      46,
+      52
+    ]
+  },
+  "boot_before": 657,
+  "boot_after": 657,
+  "crash_before": 0,
+  "crash_after": 0,
+  "cleanup_completed": true,
+  "raw_source_hashes": {
+    "timer-normal-prefix-trace-2026-12-26/capture/result.json": "55853f57e499ea5b182fa7151d145d994186d0a5a942fcf879454f3dd6f84749",
+    "timer-normal-prefix-trace-2026-12-26/capture/trace-result.json": "49f62142938534bad1baf3d56293fa1471802d122c0942b5a444ea198b83e089",
+    "timer-normal-prefix-trace-2026-12-26/candidate-build.json": "a20a5d2e31c0de0b5fde61289eeddd79abedf2d6e9be80b1248fc464e8f91641"
+  }
+}

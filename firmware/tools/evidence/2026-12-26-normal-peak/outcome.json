@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "scope": "SB-20 normal peak investigation and60s placement screens; no new goals or whole-firmware qualification",
+  "selected_for_further_work": "receive placement, defaultOFF, not v1/main/tag promotion",
+  "image_sha256": "caff0e79f781598f6281aa531d8699018dbe19454bba172610544256f1855939",
+  "samples": 75910,
+  "mean_extra_us": 7.692965353708339,
+  "max_extra_us": 86,
+  "over100us": 0,
+  "early": 0,
+  "physical_program_session_cases": 8,
+  "final_guard_seconds": 10,
+  "boot": 662,
+  "crash": 0,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 25.0,
+    "slowest_turn_us": 0
+  },
+  "all16_rows_free": true,
+  "radio_off": true,
+  "program_empty": true,
+  "normal_sdk_confirmed": true,
+  "no_jtag_after_selected_ota": true,
+  "port_closed": true,
+  "pending_commands": false,
+  "peak85us_eliminated": false,
+  "cause_limit": "Callback is short; measured accumulation in Runtime prefix. Wall intervals do not establish exclusive attribution to CPU/cache/locks. Placement screens improve throughput/mean slightly, not the original85us maximum. No fixed85us hardware floor demonstrated.",
+  "next": "Do not repeat whole qualification. For further peak reduction, discriminate Runtime preemption/critical-section versus cache delay at the already measured prefix; avoid speculative production changes. Flash-write peaks remain separate and open."
+}

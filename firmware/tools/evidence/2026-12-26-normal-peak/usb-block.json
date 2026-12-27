@@ -1,0 +1,20 @@
+{
+  "completed": false,
+  "scope": "Protected normal fast-tail return after diagnostic JTAG; upload complete but boot identity and SDK confirmation NOT verified",
+  "image_sha256": "364416114e5460ea5672157caa789279ef2d90cae78be750fa61dcf1a4a37147",
+  "transfer_seconds": 77.9973111669533,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "error": "Post-upload Hello timeout; exclusive owner150 read-only retry failed; fresh read-only owner151 failed; narrow native debug failed before target access with LIBUSB_ERROR_IO. Both serial owners closed. No further upload or target reset. Physical USB reconnect needed.",
+  "candidate_correction_not_loaded": true,
+  "no_new_qualifications": true,
+  "resolved_by_physical_reconnect": true,
+  "identity_after_reconnect": {
+    "image": "fast-tail36441611",
+    "boot": 659,
+    "crash": 0
+  },
+  "correction_cold_boot_confirmed": true
+}

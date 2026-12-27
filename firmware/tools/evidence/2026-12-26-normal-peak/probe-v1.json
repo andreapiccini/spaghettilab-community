@@ -1,0 +1,73 @@
+{
+  "completed": true,
+  "scope": "Physical60s diagnostic, same normal histogram and both radiosREADY; observer changes distribution, not standalone qualification and not exact earlier85us sample",
+  "work_root": "timer-normal-peak-trace-2026-12-26",
+  "image": {
+    "bytes": 1442608,
+    "sha256": "3dffc3a647a086e32f6bd851d0ea8a85d7e09a4e21f40b380b985fcd39ad210c",
+    "flow_version": "1.0.0"
+  },
+  "sdkconfig_delta": {},
+  "macro_delta": [
+    "-DSBB_DIAG_TIMER_RESIDUAL_MINI=1"
+  ],
+  "selected_iram_total_bytes": 8169,
+  "timing": {
+    "samples": 34013,
+    "mean_extra_us": 9.176285537882574,
+    "max_extra_us": 113,
+    "sum_extra_us": 312113,
+    "early_count": 0,
+    "over_500us": 0,
+    "over_800us": 0,
+    "over_100us": 6,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000557,
+    "max_at_us_mod32": 57316600,
+    "max_at_from_start_us": 47846678
+  },
+  "trace": {
+    "completed": true,
+    "scope": "Bounded existing trace/radio metadata after Stop/Delete/radioOFF only; no payload, stack or key reads, no firmware calls; outside functional window",
+    "running_elf_sha256": "865465588f99ecb98c4f755c78be9fce840d998ec956691e0f0c2af3e1228e1b",
+    "sbb_timer_mini": [
+      1,
+      34013,
+      0,
+      0,
+      113,
+      57316487,
+      57316421,
+      57316594,
+      57316600,
+      11,
+      0,
+      69470471,
+      69470406,
+      6,
+      69470471,
+      69470473,
+      69470406,
+      6,
+      0
+    ],
+    "halt_seconds": 0.01908358302898705,
+    "cores_resumed": true
+  },
+  "segments": {
+    "irq_minus_due_us": -66,
+    "irq_to_ready_us": 173,
+    "ready_to_original_clock_us": 6
+  },
+  "boot_before": 651,
+  "boot_after": 651,
+  "crash_before": 0,
+  "crash_after": 0,
+  "cleanup_completed": true,
+  "raw_source_hashes": {
+    "timer-normal-peak-trace-2026-12-26/capture/result.json": "91706489a166326d61d62a9180b791c3ffd1dde9cb65d27a95d0f9505e65343c",
+    "timer-normal-peak-trace-2026-12-26/capture/trace-result.json": "41cc26bea47fa125cb9cb89ef6e2908e05abbb9b99b0a4e9ed5892dd174632b5",
+    "timer-normal-peak-trace-2026-12-26/candidate-build.json": "940784802bb355c40ecb3166f78c638d61a1dda1a53df72d957e228e667b2afb"
+  }
+}

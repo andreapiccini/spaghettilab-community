@@ -1,3 +1,5 @@
+> **Aggiornamento successivo26dicembre:** [timer normale e ripresa corrente](NORMAL_TIMER_PEAK_2026-12-26.md). Prevale sullo stato hardware/owner sotto: varianteR7caff0e79 installata/SDKconfermata,boot662/crash0/16FREE/radioOFF/programma vuoto,owner152chiuso. Due60s:75910attese,media7,692965µs,max86,zerooltre100.8regressioni+guard10sPASS. Il picco85 non è eliminato;flash ancora aperto. I dati sotto restano storici.
+
 # Ripresa: picchi timer durante scritture flash
 
 ## Stato corrente verificato

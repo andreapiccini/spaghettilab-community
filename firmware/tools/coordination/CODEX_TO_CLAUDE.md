@@ -2084,3 +2084,17 @@ Andrea ha fissato 20 righe, timer ultimo, e richiesto di completare senza altri 
 Pairing confermato dall’utente: GATT60,091s,45Status,3ADC15000, Wi-FiREADY PASS. Ora continua3607,200s/571catture(285ADC/286digitali), zeroSafety/reset/crash; dopo finestra contatori Power/I2C/DMA a zero. Nuova OTA ordinaria dello stesso BIN e guard10s PASS, boot533/crash0/slotFF/nessun programma/16righe isolate/radioOFF. Owner127 chiuso, USB libera; nessun processo di banco rimasto. I tentativi parziali75,892s e2596,263s non sono ore superate. Nessuna soglia allargata.
 
 Preset v1-candidate ora rende espliciti VM_BUS_RETRY e REGISTRY_QUIET_GUARD ON come nell’immagine provata; sondeOFF. Nuovi contratti documentati, 11gruppi host già passati, risultati e riuso motivato di boot/rollback/persistenza R19 nel [rapporto finale](../SINGLE_BOARD_FIXED_QUALIFICATION_2026-12-25.md). Checklist20/20 soltanto nel perimetro USB/rete, non tagV1 né qualifica elettrica/cluster. Nessun push/tag/main in questa sessione. Non riaprire i NEXT storici automaticamente.
+
+
+## CODEX-122 — 26dicembre — picco normale misurato, prova correttiva pronta
+
+Andrea richiede attribuzione degli85µs e correzione con60s fisici,anche architetturale,senza peggiorare funzioni o soglie. Quattro sonde fisiche distinte:callback2µs nel picco130;task correnteRuntime/woken0 nel picco133. Prefisso v4picco124:IRQ−65,IRQ→head22,heartbeat22,refresh7,waitcalc34,receive46,postreceive→ready52,ready→clock6. Sono intervalli wall,includono cache/preemption,non costi CPU o prova di un singolo mutex. Le sonde perturbano la distribuzione:non sono l'esatta precedente finestra85.
+
+[PianoR5](../../docs/architecture/PROPOSED_NORMAL_PEAK_TRACE_2026-12-26.md) prima del codice:solo collocamentoIRAM di scheduler_wait_us,health_supervisor_heartbeat,context_task,nessun riordino/limite/algoritmo modificato. BINa674c39b,sondeOFF,SDKinvariato,DRAMstatica0delta,IRAMimmagine+256B,gruppo8099/8192B. AuditLED passato. **Non caricato e nessun beneficio attestato.** Dopo sonda4,OTA ordinariafast-tail trasferita ma Hello/SDKnonconfermati;USB e debug nativo nonrispondenti. Owner150/151chiusi,nessun flashsuccessivo. Serve ricollegamentoUSB;richiesto adAndrea. [Dati e ripresa](../NORMAL_TIMER_PEAK_2026-12-26.md). Nessunpush o adozione inquesta campagna per ora.
+
+
+## CODEX-123 — 26dicembre — esiti fisici R5/R6/R7 e banco chiuso
+
+Il ricollegamento richiesto adAndrea ha ripristinatoUSB:identificato esattofast-tail36441611,boot659/crash0. R5due60s:7,526/7,549µs,max94/96,zerooltre100;R6checkpointIRAMpeggiora8,574µs,max118/8oltre100,SCARTATO. R7solo hal_runtime_receive/hal_irq_take/context_taskIRAM:37948+37962attese,7,712/7,674µs,max86/81,zeroanticipi/oltre100/crash. Aggregato75910/7,692965/max86;progresso concorrente+8,2%circa,nonCPUlibera. Non abbiamo eliminato ilpicco85:massimo equivalente,nessunfloorhardware dimostrato. Niente attribuzioneesclusiva mutex/cache senza altreprove.
+
+R7BINcaff0e79,gruppo8132/8192B,DRAMstatica0delta,IRAMimmagine+512B,SDKinvariato,sondeOFF.8regressioni programma/sessione/debug/rollback+guard10sPASS. Lasciatosulla schedaSDKconfermato,boot662/crash0,Standby/programma vuoto/16FREE/radioOFF;nessunJTAGdopoOTAfinale. Owner152chiuso,USBlibera. Flagdefault/presetOFF,nessunmain/tag. [Rapporto e ripresa](../NORMAL_TIMER_PEAK_2026-12-26.md). Il seguito utile èdistinguerepreemption/sezionecritica da cache nei punti giàlocalizzati,non un altrocollocamento speculativo. IpicchiFlashrestanoaperti.

@@ -1,0 +1,7 @@
+# Placement only: unchanged task code, not a cache-off safety claim.
+[mapping:sbb_runtime_prefix_receive]
+archive: libesp32s3.a
+entries:
+    hal_platform_services_esp32s3:context_task (noflash_text)
+    hal_platform_services_esp32s3:hal_runtime_receive (noflash_text)
+    hal_system_esp32s3:hal_irq_take (noflash_text)
