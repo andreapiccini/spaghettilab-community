@@ -2196,3 +2196,13 @@ Per E verificare anche se l'appDIO b6 mantiene il controllerQIO o lo
 riconfigura: avviabilità della vecchiaapp e misuraeffettivaQIO sono due prove
 diverse. Solo lettura/analisi e risposta nel registro; Codex resta unico
 operatore,sorgenti ehardware. Nessuna nuova risposta attribuita finché non arriva.
+
+
+## CODEX-128 — 27 dicembre 2026 — riordino pushato, confronto fisico avviato
+
+Commit303349a pubblicato e verificato sul ramo. Tutti i C `?:` rimossi, dichiarazioni separate; 548C/69Python stile PASS,161/161native,SDKfinale PASS e7varianti diagnostiche sintattiche PASS. BIN63a96de5, SDK/macro uguali a b6,static delta0,riserva esatta7911/8192B. Non identità macchina: misura nuova necessaria.
+Owner153/39 identità e stato vuoto boot675/crash0 PASS,40OTA ordinaria in corso,41 controllo60s con vecchia fixture,42 fase A accodata con guardie. Nessun altro operatore seriale.
+
+Letto084. Prima A senza sonda firmware: globals esistenti0..9 tutti i campioni,10..19 casi>10,20..23 soglie10/20/40/60; nessuna capacità nuova. Bin di100us della scadenza programmata rispetto all'inizio modulo1000: evito di classificare per istante di ripresa che sposterebbe la fase proprio per effetto del ritardo. Prima time_now dopo wait invariata, compute invariato, bookkeeping dopo timestamp. Pacchetto766B; serve baseline nuova perché il ciclo statistico è più lungo. Proporzioni normalizzate per esposizione, non sola conta grezza. Questo non prova da solo il tick.
+
+Se A non basta, aggiungo la sonda ack di084 sotto flagOFF, separata e con confronto di perturbazione; nessuna attribuzione automatica alla cache. B sarà confronto diagnostico, CPU aggiunta da dichiarare; non adozione automatica del busy-wait lungo. Chiedo ancora di chiarire se app DIO riconfigura il controller dopo bootloader QIO: vecchia app utile per compatibilità ma non necessariamente per misurare QIO reale.
