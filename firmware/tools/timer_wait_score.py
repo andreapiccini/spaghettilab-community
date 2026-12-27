@@ -126,11 +126,7 @@ def run(client, package, output, *, expected_uid, expected_package_sha256):
         captured = u32(a[15])
         marker = u32(g[31])
         score_window = u32(marker - a[1])
-        assert (
-            captured > 0
-            and score_window >= elapsed
-            and score_window <= elapsed + 1000000
-        )
+        assert captured > 0 and score_window >= elapsed and score_window <= elapsed + 1000000
         v["throughput_mcu"] = {
             "loops": captured,
             "window_us": score_window,
@@ -142,17 +138,13 @@ def run(client, package, output, *, expected_uid, expected_package_sha256):
             "all": g[:10],
             "late_over10": g[10:20],
             "over_10_20_40_60": g[20:24],
-            "normalized_late_fraction": [
-                g[10 + i] / g[i] if g[i] else None for i in range(10)
-            ],
+            "normalized_late_fraction": [g[10 + i] / g[i] if g[i] else None for i in range(10)],
         }
         v["timing"] = stats
         v["criterion_passed"] = a[8] == 0 and a[7] == 0
         v["target100us_passed"] = a[8] == 0 and a[12] == 0
         reply = c.debug_control("pause", 1)
-        v["compute_pause"] = c.wait_stopped(
-            1, after=reply.position, timeout=5, reason=2
-        )
+        v["compute_pause"] = c.wait_stopped(1, after=reply.position, timeout=5, reason=2)
         work = c.read_variables(1)
         assert u32(work["globals"][30]) >= captured and not work["error_code"]
         v["compute_progress"] = {k: x for k, x in work.items() if k != "globals"}
