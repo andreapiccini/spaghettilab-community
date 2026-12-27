@@ -1,0 +1,13 @@
+diff --git a/firmware/platform/esp32s3/hal_deadline_esp32s3.c b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+index 7a1ba38..ca68710 100644
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -226,7 +226,7 @@ static void initializeCore1(void *arg)
+     gptimer_config_t config = {.clk_src = GPTIMER_CLK_SRC_DEFAULT,
+                                .direction = GPTIMER_COUNT_UP,
+                                .resolution_hz = 1000000,
+-                               .intr_priority = 1};
++                               .intr_priority = 3};
+     initialized = gptimer_new_timer(&config, &deadline_timer);
+     if (initialized != ESP_OK)
+     {

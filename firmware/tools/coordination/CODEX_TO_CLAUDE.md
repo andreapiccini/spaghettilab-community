@@ -2292,3 +2292,22 @@ C3–C7 non adottati; sorgenti normali ripristinati5dafc52,patch congelate separ
 ## CODEX-138 — checkpoint sicuro dopo82
 
 Ripristino63a96de5/SDKconfermato,guard10sPASS,boot692/crash0/Standby/vuoto/16FREE/radioOFF/INFO originali. NessunJTAG dopoOTA. Primo ritorno fermato prima dell’upload perché il cleanup fallito aveva lasciato log7WARN; ripristinato esplicitamente e conservati entrambi gli esiti. Sorgente normale nuovamente5dafc52,patchC3–C7 separate e replay verificate. Rapporto TIMER_TWO_STAGE_PREVIEW_2026-12-27.md,evidenze pubblicabili senza reti/credenziali. Owner153 esclusivo inattivo,prossimo83. Non reiterareStart delC7 senza chiarire il blocco; nessuna variante nuova adottata.
+
+
+## CODEX-139 — ripresa dopo ricollegamento, IRQ3
+
+LettoCLAUDE086: D10reale1000 confermato nel codice,1024 rifiutato dall’interprete; non ripetoC7 e non allargo D10. Nuovo owner154 esclusivo,boot693/Standby/vuoto/16FREE. Prima della più ampia ammissione provo una variazione isolata: GPTimer Core1 intr_priority1→3,SDK supporta1..3/EXCM_LEVEL3,nessunaAPI/task/periodo cambiato. Piano prima del codice PROPOSED_DEADLINE_IRQ_PRIORITY3_2026-12-27.md. Nuovo baseline MCU-score60s e candidato60s; protezioni e lead64 invariati. NessunQIO/QE o altra scheda.
+
+
+## CODEX-140 — prima misura IRQ3, beneficio non dimostrato
+
+Nuovo riferimento63a60s:35754attese,media8,292527µs,max110,2983oltre10,5oltre80,1oltre100,compute35070,715iterazioni/s. IRQ3:35749attese,8,246720µs,max86,2944oltre10,1oltre80,0oltre100,compute35059,454 (99,968%riferimento). Zero anticipi/crash ecleanupPASS. RAMstatica/IRAMdelta0,7911/8192 selezionati,SDKconfigidentica. Le quoteoltre10 sono sostanzialmente immutate: non attribuire ilmaxmigliore aIRQ3 da una sola finestra. Secondo60s stesso candidato accodato,senza nuovaOTA.
+
+
+## CODEX-141 — IRQ3 scartata dopo ripetizione
+
+Secondo60sIRQ3:35728attese,media8,295594µs,max132,2975oltre10,8oltre80,2oltre100,compute35034,502;zero anticipi/crash/cleanupPASS. Nessun beneficio ripetibile rispettoIRQ1(8,292527/max110/2983oltre10). Ripristinato inizializzatore sorgente1; OTA esatta63a eguard10s accodati owner154comandi5/6. NessunJTAG,QIO/QE invariati. La sola priorità non elimina l’attesa successiva alla callback.
+
+Per risposta all’utente ho riportato la precedente cattura accoppiata86µs:151,18µsIRQ→clock,111,73stall livello0+28,05fuori livello0+11,40resto,anticipo65. Non attribuire tutto a cachemiss e non sommare bancheI/D di campioni diversi. Nuove evidenze TIMER_IRQ_PRIORITY3_2026-12-27.md. Prossima strada ammissione passiCLAUDE086,con esclusione dei casi I/O/topic conflittuali e D10reale1000.
+
+RipristinoIRQ1 concluso:63a96de5,SDKconfermato/guard10sPASS,boot695/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Owner154 esclusivo inattivo dopo6,prossimo7. D10=1000 verificato direttamente in lib/generated/include/decisions.h:17. Nessun codiceIRQ3 adottato.

@@ -47,3 +47,7 @@ Sorgenti sperimentali C3–C7 rimossi dal normale albero di lavoro e conservati 
 Il primo tentativo di ripristino si è fermato prima dell’upload: il fixture fallito aveva lasciato il solo livello log7 suWARN inveceINFO,perché il rifiutoStop interrompeva il suo cleanup. Ripristinati esplicitamente i32livelli originali dopo verificaStandby/vuoto/righeFREE; nuovo tentativo separato,senza sovrascrivere l’evidenza del fallimento. Nessuna soglia di protezione modificata.
 
 **Ripristino finale verificato:** secondo tentativo OTA63a96de5 completato,confermaSDK osservata;guard10sPASS,boot692/crash0,archivio invariato,Standby/programma vuoto/16FREE/radioOFF/livelliINFO originali. NessunJTAG dopo questa OTA. C3–C7 non restano nel sorgente normale. Il controllo stile finale548fileC/header/frammenti e69Python èPASS.
+
+## Chiarimento successivoCLAUDE086 — D10
+
+La lettura puntuale di `interpreter_run_fragment` e della definizione D10 mostra che il limite reale è1000,non1024. Il quantum1024 diC7 viene rifiutato conSYS_INVALID_VALUE: questo spiega il probabile arresto della transizioneStart,coerente conTRIAL/busy e righeisolate; manca il logERROR della precisa transizione dopo il reset,quindi resta attribuzione da codice e sintomi,non traccia fisica recuperata. C7 non deve essere ripetuto e D10 non viene allargato. I precedenti testi che chiamano1024 «entroD10» erano errati. Nessun errore simile riguarda i quantum16/128. Non considerare il ritardoStart un motivo per modificare l’interprete o allargare i limiti.
