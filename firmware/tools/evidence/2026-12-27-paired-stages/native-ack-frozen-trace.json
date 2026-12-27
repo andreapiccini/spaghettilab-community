@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "scope": "Bounded existing trace/radio metadata after Stop/Delete/radioOFF only; no payload, stack or key reads, no firmware calls; outside functional window",
+  "running_elf_sha256": "936afd8e7c7b35c946900f3164d311e9c63c85a70749f0528f2da12a77635cc8",
+  "sbb_deadline_ack_histogram": [
+    69445448,
+    0,
+    17320,
+    9579,
+    4569,
+    1075,
+    1588,
+    1314,
+    306,
+    8,
+    96,
+    49
+  ],
+  "halt_seconds": 0.01758129196241498,
+  "cores_resumed": true
+}

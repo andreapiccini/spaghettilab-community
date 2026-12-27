@@ -1,0 +1,966 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -615,6 +615,16 @@
+     message(FATAL_ERROR "Heartbeat placement requires established wait prefix profile")
+   endif()
+   add_compile_definitions(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT=1)
++endif()
++
++option(SBB_DIAG_TIMER_PAIRED_STAGES "Temporary same-event IRQ to VM stage recorder" OFF)
++if(SBB_DIAG_TIMER_PAIRED_STAGES)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR SBB_DIAG_TIMER_PERF OR
++     SBB_DIAG_TIMER_RESIDUAL_MINI OR SBB_DIAG_DEADLINE_TRACE OR SBB_DIAG_R2_LATENCY_LIGHT)
++    message(FATAL_ERROR "Paired stages requires isolated normal board R2 timing profile")
++  endif()
++  add_compile_definitions(SBB_DIAG_TIMER_PAIRED_STAGES=1)
+ endif()
+ 
+ option(SBB_DIAG_TIMER_PERF "Temporary paired cache/normal-level cycle attribution after original VM clock" OFF)
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -88,6 +88,7 @@
+         "SBB_DIAG_CPU_PROFILE": "OFF",
+         "SBB_DIAG_CPU_SKIP_TASKS": "OFF",
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
++        "SBB_DIAG_TIMER_PAIRED_STAGES": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+@@ -190,6 +191,7 @@
+         "SBB_DIAG_CPU_PROFILE": "OFF",
+         "SBB_DIAG_CPU_SKIP_TASKS": "OFF",
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
++        "SBB_DIAG_TIMER_PAIRED_STAGES": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+--- a/firmware/app/debug_control/debug_control.c
++++ b/firmware/app/debug_control/debug_control.c
+@@ -499,6 +499,9 @@
+     if (!debug.replying)
+     {
+         Command command;
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(231);
++#endif
+         if (hal_queue_receive(debug.commands, &command, 0) == ERR_OK)
+         {
+             if (command.epoch != epoch)
+@@ -514,6 +517,9 @@
+             }
+         }
+     }
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(232);
++#endif
+     if (debug.replying)
+     {
+         ErrorCode sent = ERR_OK;
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -753,6 +753,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(13);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(13);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(13);
+ #endif
+@@ -835,7 +838,13 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(12);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(14);
++#endif
+     health_supervisor_heartbeat(PART_RUNTIME);
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(15);
++#endif
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(1);
+ #endif
+@@ -853,7 +862,13 @@
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(2);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(16);
++#endif
+     uint32_t runtimeWait = scheduler_wait_us();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(17);
++#endif
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(3);
+ #endif
+@@ -892,6 +907,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(0);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(0);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(0);
+ #endif
+@@ -939,6 +957,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(1);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(1);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(1);
+ #endif
+@@ -949,6 +970,9 @@
+     {
+         routeCompletion(&item);
+     }
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(18);
++#endif
+     uint8_t stopping = atomic_load_explicit(&shutdown_requested, memory_order_acquire);
+     if (stopping && !runtime_stopping)
+     {
+@@ -966,10 +990,16 @@
+         (void)row_manager_detach_all();
+     }
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(19);
++#endif
+     scheduler_poll_async_services();
+ #endif
+     if (!stopping)
+     {
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(20);
++#endif
+         (void)internal_bus_dispatch_irq();
+     }
+ #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+@@ -983,6 +1013,9 @@
+ #endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(2);
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(2);
+ #endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(2);
+@@ -1022,6 +1055,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(3);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(3);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(3);
+ #endif
+@@ -1044,6 +1080,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(4);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(4);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(4);
+ #endif
+@@ -1062,6 +1101,9 @@
+ #endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(2);
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(2);
+ #endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(2);
+@@ -1101,6 +1143,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(6);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(6);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(6);
+ #endif
+@@ -1120,6 +1165,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(7);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(7);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(7);
+ #endif
+@@ -1145,6 +1193,9 @@
+ #endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(8);
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(8);
+ #endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(8);
+@@ -1165,6 +1216,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(9);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(9);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(9);
+ #endif
+@@ -1184,6 +1238,9 @@
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(10);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(10);
++#endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(10);
+ #endif
+@@ -1205,6 +1262,9 @@
+ #endif
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+     hal_deadline_trace_phase(11);
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(11);
+ #endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(11);
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -378,6 +378,9 @@
+ #endif
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+     hal_timer_perf_reset();
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_reset();
+ #endif
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_reset();
+@@ -1010,6 +1013,9 @@
+ /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
+ ErrorCode interpreter_unload(void)
+ {
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_stop();
++#endif
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+     hal_timer_perf_stop();
+ #endif
+--- a/firmware/app/interpreter/svc_time.c
++++ b/firmware/app/interpreter/svc_time.c
+@@ -34,6 +34,13 @@
+ {
+     (void)result;
+     uint64_t now = hal_time_us();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    if (ctx == contexts && sbb_timer_stage_state.enabled && sbb_timer_stage_state.ready)
++    {
++        uint32_t cycles = hal_timer_stage_cycles();
++        hal_timer_stage_value((uint32_t)now, cycles);
++    }
++#endif
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+     if (ctx == contexts && sbb_perf_ready)
+     {
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -25,6 +25,8 @@
+ 
+ #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+ #define LIGHT_SPAN(n) hal_latency_light_span(n)
++#elif defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++#define LIGHT_SPAN(n) hal_timer_stage_mark(n)
+ #else
+ #define LIGHT_SPAN(n) ((void)0)
+ #endif
+@@ -74,6 +76,9 @@
+ #endif
+ static ErrorCode r2_run(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t preempt)
+ {
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(0x80000000u | pt);
++#endif
+     if (!logical_open[pt])
+     {
+         logical_us[pt] = 0;
+@@ -251,6 +256,14 @@
+ #endif
+             if (ctx->wait_reason == WAIT_TIME)
+             {
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++                if (pt == 0)
++                {
++                    sbb_timer_stage_state.due = (uint32_t)ctx->wake_us;
++                    sbb_timer_stage_state.cycles = hal_timer_stage_cycles();
++                    sbb_timer_stage_state.ready = sbb_timer_stage_state.enabled;
++                }
++#endif
+                 (void)interpreter_resume(pt, NULL, 0);
+             }
+             else if (ctx->wait_reason == WAIT_TOPIC)
+@@ -758,6 +771,9 @@
+     {
+         LIGHT_SPAN(404);
+         wake_waits();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(906);
++#endif
+ #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+         /* Dispatch the expirations we just discovered through the bounded
+          * urgent path, before the ordinary D10 loop. Same checkpoint, moved. */
+@@ -1123,6 +1139,9 @@
+ #endif
+     drain_commands();
+     uint32_t epoch = program_epoch;
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(22);
++#endif
+     uint32_t served = 0;
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+     hal_latency_light_span(902);
+@@ -1173,7 +1192,13 @@
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_checkpoint(2);
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(23);
++#endif
+     hal_deadline_ack();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(25);
++#endif
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+     hal_latency_light_span(905);
+ #endif
+@@ -1279,6 +1304,9 @@
+             remainder |= bit;
+         }
+         wake_waits();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(906);
++#endif
+     }
+ #else
+ #if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+@@ -1346,6 +1374,9 @@
+         /* Reentry admits a NEW expired wait, not an unfinished ready turn.
+          * The count-bounded loop and total instruction budget stay unchanged. */
+         wake_waits();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(906);
++#endif
+     }
+ #if defined(SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP) && SBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP
+     /* Finish the SAME bounded fragment only after every due peer's first step.
+@@ -1392,6 +1423,9 @@
+             break;
+         }
+         wake_waits();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(906);
++#endif
+     }
+ #endif
+ #endif
+@@ -1485,7 +1519,13 @@
+         }
+     }
+     /* Wake checks retain existing event-vs-timeout/cancellation semantics. */
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(23);
++#endif
+     hal_deadline_ack();
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(25);
++#endif
+     wake_waits();
+     uint8_t count;
+     interpreter_count(&count);
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -464,3 +464,27 @@
+ void hal_flash_cache_probe_reset(void);
+ void hal_flash_cache_probe_freeze(void);
+ #endif
++
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++typedef struct
++{
++    uint32_t enabled;
++    uint32_t phase;
++    uint32_t ready;
++    uint32_t due;
++    uint32_t cycles;
++} HalTimerStageState;
++
++extern volatile HalTimerStageState sbb_timer_stage_state;
++void hal_timer_stage_reset(void);
++void hal_timer_stage_stop(void);
++void hal_timer_stage_mark(uint32_t phase);
++void hal_timer_stage_value(uint32_t value, uint32_t cycles);
++
++static inline __attribute__((always_inline)) uint32_t hal_timer_stage_cycles(void)
++{
++    uint32_t value;
++    __asm__ volatile("rsr.ccount %0" : "=r"(value)::"memory");
++    return value;
++}
++#endif
+--- a/firmware/middleware/diagnostics/diagnostics.c
++++ b/firmware/middleware/diagnostics/diagnostics.c
+@@ -154,7 +154,8 @@
+ }
+ 
+ #if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
+-    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
++    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
++    (defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES)
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
+ {
+     if (!level)
+--- a/firmware/middleware/diagnostics/include/diagnostics.h
++++ b/firmware/middleware/diagnostics/include/diagnostics.h
+@@ -52,7 +52,8 @@
+ /** Highest level written for the source. Backlog: LOG-01. */
+ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level);
+ #if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
+-    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
++    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
++    (defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES)
+ /** Temporary read-only profile gate. Same source mapping as set_level;
+  * no NVS access. Output is unchanged on failure. */
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
+--- a/firmware/middleware/meter/capture.c
++++ b/firmware/middleware/meter/capture.c
+@@ -461,10 +461,19 @@
+     if (job.state == IDLE)
+     {
+         Request command;
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(211);
++#endif
+         if (!commands || hal_queue_receive(commands, &command, 0) != ERR_OK)
+         {
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++            hal_timer_stage_mark(212);
++#endif
+             return;
+         }
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        hal_timer_stage_mark(213);
++#endif
+         memset(&job, 0, sizeof job);
+         job.command = command;
+         if (command.epoch != flow_channel_epoch())
+--- a/firmware/middleware/meter/continuous.c
++++ b/firmware/middleware/meter/continuous.c
+@@ -8,6 +8,8 @@
+ 
+ #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
+ #define LIGHT_SPAN(n) hal_latency_light_span(n)
++#elif defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++#define LIGHT_SPAN(n) hal_timer_stage_mark(n)
+ #else
+ #define LIGHT_SPAN(n) ((void)0)
+ #endif
+--- a/firmware/middleware/meter/recorder.c
++++ b/firmware/middleware/meter/recorder.c
+@@ -506,6 +506,9 @@
+         return;
+     }
+     Command command;
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(221);
++#endif
+     if (hal_queue_receive(recorder.commands, &command, 0) == ERR_OK)
+     {
+         if (command.epoch != flow_channel_epoch())
+@@ -535,6 +538,9 @@
+             }
+         }
+     }
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(223);
++#endif
+     if (download->state == DOWNLOAD_SEND)
+     {
+         if (meter_samples_pending(METER_SAMPLES_RECORDER, download->epoch))
+--- a/firmware/middleware/row_manager/row_manager.c
++++ b/firmware/middleware/row_manager/row_manager.c
+@@ -836,10 +836,16 @@
+     settingVportRound();
+     HalCompletion local;
+ 
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(241);
++#endif
+     for (unsigned i = 0; i < 32 && hal_queue_receive(rm.local, &local, 0) == ERR_OK; ++i)
+     {
+         (void)row_manager_on_completion(&local);
+     }
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    hal_timer_stage_mark(242);
++#endif
+     unsigned faults = atomic_exchange(&fault_rows, 0);
+     if (faults)
+     {
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -24,7 +24,9 @@
+ if(SBB_EXPERIMENT_R2_HOT_CODE_IRAM)
+   list(APPEND _timing_ldfragments r2_hot_code.lf)
+ endif()
+-if(SBB_DIAG_TIMER_PERF)
++if(SBB_DIAG_TIMER_PAIRED_STAGES)
++  list(APPEND _timing_ldfragments timer_paired_stages.lf)
++elseif(SBB_DIAG_TIMER_PERF)
+   list(APPEND _timing_ldfragments timer_perf.lf)
+ elseif(SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM)
+   list(APPEND _timing_ldfragments r2_wake_cluster_extended.lf)
+@@ -32,7 +34,7 @@
+   list(APPEND _timing_ldfragments r2_wake_cluster.lf)
+ endif()
+ if(SBB_EXPERIMENT_RUNTIME_PREFIX_IRAM)
+-  if(SBB_DIAG_TIMER_PERF)
++  if(SBB_DIAG_TIMER_PERF OR SBB_DIAG_TIMER_PAIRED_STAGES)
+     list(APPEND _timing_ldfragments runtime_perf_receive.lf)
+   else()
+     list(APPEND _timing_ldfragments runtime_prefix.lf)
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -105,7 +105,8 @@
+ #include "timer_mini_trace.inc"
+ #define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
+ #else
+-#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
++#if (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
++    (defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES)
+ #define SBB_DEADLINE_CALLBACK_ATTR
+ #else
+ #define SBB_DEADLINE_CALLBACK_ATTR IRAM_ATTR
+@@ -113,6 +114,9 @@
+ #endif
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+ #include "timer_perf_trace.inc"
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++#include "timer_paired_stages.inc"
+ #endif
+ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,
+                                                       const gptimer_alarm_event_data_t *event,
+@@ -177,6 +181,9 @@
+     atomic_store_explicit(&traceIrq, (uint32_t)esp_timer_get_time(), memory_order_release);
+ #endif
+ #endif
++#endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++    stageIrq((uint32_t)target);
+ #endif
+     atomic_store_explicit(&active, 0, memory_order_release);
+     atomic_store_explicit(&pending, 1, memory_order_release);
+@@ -461,6 +468,12 @@
+             sbb_deadline_ack_histogram.bins[bin]++;
+         }
+ #endif
++#if defined(SBB_DIAG_TIMER_PAIRED_STAGES) && SBB_DIAG_TIMER_PAIRED_STAGES
++        if ((int32_t)remaining > (int32_t)DEADLINE_WAKE_LEAD_US)
++        {
++            stageIrqState.ackSequence = stageIrqState.sequence;
++        }
++#endif
+         if (remaining > 0 && remaining <= DEADLINE_WAKE_LEAD_US)
+         {
+             while ((int64_t)(target - hal_time_us()) > 0)
+--- /dev/null
++++ b/firmware/platform/esp32s3/timer_paired_stages.inc
+@@ -0,0 +1,307 @@
++/* Temporary Core1 observer. The collector runs after the original VM clock. */
++#include <string.h>
++#include "diagnostics.h"
++
++typedef struct
++{
++    uint32_t phase;
++    uint32_t cycles;
++} StageMark;
++
++typedef struct
++{
++    uint32_t extra;
++    uint32_t due;
++    uint32_t irqUs;
++    uint32_t irqCycle;
++    uint32_t irqPhase;
++    uint32_t readyCycle;
++    uint32_t valueUs;
++    uint32_t valueCycle;
++    uint32_t count;
++    uint32_t flags;
++    StageMark mark[32];
++} StagePeak;
++
++typedef struct
++{
++    uint32_t segments;
++    uint32_t totalCycles;
++    uint32_t maxCycles;
++    uint32_t dominantCount;
++} StageBucket;
++
++typedef struct
++{
++    uint32_t version;
++    uint32_t mode;
++    uint32_t frozen;
++    uint32_t seen;
++    uint32_t unmatched;
++    uint32_t invalid;
++    uint32_t early;
++    uint32_t over10;
++    uint32_t over40;
++    uint32_t over80;
++    uint32_t over100;
++    uint32_t overflow;
++    StageBucket bucket[32];
++    StagePeak peak[8];
++    uint32_t earlyAckEvents;
++} StageReport;
++
++volatile StageReport sbb_timer_stage_report;
++volatile HalTimerStageState sbb_timer_stage_state;
++
++static volatile struct
++{
++    uint32_t sequence;
++    uint32_t ackSequence;
++    uint32_t due;
++    uint32_t us;
++    uint32_t cycles;
++    uint32_t phase;
++} stageIrqState;
++
++static uint32_t stageConsumed;
++
++static struct
++{
++    uint32_t sequence;
++    uint32_t count;
++    uint32_t overflow;
++    StageMark mark[32];
++} stageLive;
++
++_Static_assert(sizeof(StageReport) + sizeof stageLive + 12u * sizeof(uint32_t) <= 4096,
++               "bounded temporary stage observer");
++
++/* Same-core ISR publishes its serial last. It never writes Runtime's buffer. */
++static inline __attribute__((always_inline)) void stageIrq(uint32_t due)
++{
++    if (sbb_timer_stage_state.enabled)
++    {
++        stageIrqState.cycles = hal_timer_stage_cycles();
++        stageIrqState.us = (uint32_t)esp_timer_get_time();
++        stageIrqState.due = due;
++        stageIrqState.phase = sbb_timer_stage_state.phase;
++        __asm__ volatile("memw" ::: "memory");
++        ++stageIrqState.sequence;
++    }
++}
++
++void hal_timer_stage_mark(uint32_t phase)
++{
++    if (!sbb_timer_stage_state.enabled)
++    {
++        return;
++    }
++    sbb_timer_stage_state.phase = phase;
++    uint32_t serial = stageIrqState.sequence;
++    if (!serial || serial == stageConsumed)
++    {
++        return;
++    }
++    uint32_t cycles = hal_timer_stage_cycles();
++    if (stageLive.sequence != serial)
++    {
++        stageLive.sequence = serial;
++        stageLive.count = 0;
++        stageLive.overflow = 0;
++    }
++    if (serial != stageIrqState.sequence)
++    {
++        return;
++    }
++    if (stageLive.count < 32)
++    {
++        stageLive.mark[stageLive.count++] = (StageMark){phase, cycles};
++    }
++    else
++    {
++        ++stageLive.overflow;
++    }
++    if (serial != stageIrqState.sequence)
++    {
++        stageLive.sequence = 0;
++    }
++}
++
++void hal_timer_stage_reset(void)
++{
++    sbb_timer_stage_state.enabled = 0;
++    memset((void *)&sbb_timer_stage_report, 0, sizeof sbb_timer_stage_report);
++    memset(&stageLive, 0, sizeof stageLive);
++    stageIrqState.sequence = 0;
++    stageConsumed = 0;
++    stageIrqState.ackSequence = 0;
++    sbb_timer_stage_state.ready = 0;
++    sbb_timer_stage_state.phase = 0;
++    LogLevel level;
++    uint32_t enabled = diagnostics_profile_level(31, &level) == ERR_OK && level >= LOG_INFO;
++    sbb_timer_stage_report.version = 2;
++    sbb_timer_stage_report.mode = enabled;
++    sbb_timer_stage_state.enabled = enabled;
++}
++
++void hal_timer_stage_stop(void)
++{
++    sbb_timer_stage_state.enabled = 0;
++    sbb_timer_stage_report.frozen = 1;
++}
++
++static unsigned stageBucket(uint32_t phase)
++{
++    if (phase <= 30)
++    {
++        return phase;
++    }
++    if (phase >= 900 && phase <= 909)
++    {
++        return phase - 879u;
++    }
++    return 31;
++}
++
++void hal_timer_stage_value(uint32_t value, uint32_t cycles)
++{
++    sbb_timer_stage_state.ready = 0;
++    volatile StageReport *report = &sbb_timer_stage_report;
++    ++report->seen;
++    uint32_t serial = stageIrqState.sequence;
++    uint32_t due = sbb_timer_stage_state.due;
++    if (!serial || due != stageIrqState.due)
++    {
++        ++report->unmatched;
++        return;
++    }
++    stageConsumed = serial;
++    int32_t extra = (int32_t)(value - due);
++    if (extra < 0)
++    {
++        ++report->early;
++        return;
++    }
++    report->over10 += extra > 10;
++    report->over40 += extra > 40;
++    report->over80 += extra > 80;
++    report->over100 += extra > 100;
++    StagePeak peak = {0};
++    peak.extra = (uint32_t)extra;
++    peak.due = due;
++    peak.irqUs = stageIrqState.us;
++    peak.irqCycle = stageIrqState.cycles;
++    peak.irqPhase = stageIrqState.phase;
++    peak.readyCycle = sbb_timer_stage_state.cycles;
++    peak.valueUs = value;
++    peak.valueCycle = cycles;
++    if (stageIrqState.ackSequence == serial)
++    {
++        peak.flags |= 4u;
++        ++report->earlyAckEvents;
++    }
++    if (stageLive.sequence == serial)
++    {
++        peak.count = stageLive.count;
++        memcpy(peak.mark, stageLive.mark, peak.count * sizeof(StageMark));
++        if (stageLive.overflow)
++        {
++            peak.flags |= 2u;
++            ++report->overflow;
++        }
++    }
++    if (stageLive.sequence != serial)
++    {
++        peak.flags |= 8u;
++    }
++    uint32_t span = cycles - peak.irqCycle;
++    uint32_t wall = value - peak.irqUs;
++    uint32_t expected = wall * 240u;
++    uint32_t previous = 0;
++    uint8_t valid = !(peak.flags & 10u) && wall < 100000u && span + 960u >= expected &&
++                    span <= expected + 960u && peak.readyCycle - peak.irqCycle <= span;
++
++    for (unsigned i = 0; i < peak.count; ++i)
++    {
++        uint32_t offset = peak.mark[i].cycles - peak.irqCycle;
++        if (offset < previous || offset > span)
++        {
++            valid = 0;
++        }
++        previous = offset;
++    }
++    if (serial != stageIrqState.sequence)
++    {
++        valid = 0;
++    }
++    if (!valid)
++    {
++        ++report->invalid;
++        peak.flags |= 1u;
++    }
++    else
++    {
++        int64_t dueOffset = (int64_t)(int32_t)(due - peak.irqUs) * 240;
++        uint32_t begin = 0;
++        uint32_t phase = peak.irqPhase;
++        uint32_t largest = 0;
++        unsigned dominant = 31;
++
++        for (unsigned i = 0; i <= peak.count; ++i)
++        {
++            uint32_t end = span;
++            if (i < peak.count)
++            {
++                end = peak.mark[i].cycles - peak.irqCycle;
++            }
++            int64_t lateBegin = begin;
++            if (lateBegin < dueOffset)
++            {
++                lateBegin = dueOffset;
++            }
++            if ((int64_t)end > lateBegin)
++            {
++                uint32_t amount = (uint32_t)((int64_t)end - lateBegin);
++                unsigned bucket = stageBucket(phase);
++                volatile StageBucket *row = &report->bucket[bucket];
++                ++row->segments;
++                if (UINT32_MAX - row->totalCycles < amount)
++                {
++                    ++report->invalid;
++                }
++                else
++                {
++                    row->totalCycles += amount;
++                }
++                if (amount > row->maxCycles)
++                {
++                    row->maxCycles = amount;
++                }
++                if (amount > largest)
++                {
++                    largest = amount;
++                    dominant = bucket;
++                }
++            }
++            begin = end;
++            if (i < peak.count)
++            {
++                phase = peak.mark[i].phase;
++            }
++        }
++        ++report->bucket[dominant].dominantCount;
++    }
++
++    for (unsigned i = 0; i < 8; ++i)
++    {
++        if (peak.extra > report->peak[i].extra)
++        {
++            for (unsigned j = 7; j > i; --j)
++            {
++                report->peak[j] = report->peak[j - 1];
++            }
++            report->peak[i] = peak;
++            break;
++        }
++    }
++}
+--- /dev/null
++++ b/firmware/platform/esp32s3/timer_paired_stages.lf
+@@ -0,0 +1,60 @@
++# Placement only; ordinary task code, not cache-off safe. Exact symbols only.
++
++[mapping:sbb_r2_wake_extended_scheduler]
++archive: libscheduler.a
++entries:
++    scheduler:scheduler_executor_checkpoint (noflash_text)
++    scheduler:wake_waits (noflash_text)
++    scheduler:drain_commands (noflash_text)
++    scheduler:r2_run (noflash_text)
++    scheduler:deadline_allowed (noflash_text)
++    scheduler:scheduler_deadline_refresh (noflash_text)
++
++[mapping:sbb_r2_wake_extended_interpreter]
++archive: libinterpreter.a
++entries:
++    interpreter:interpreter_resume (noflash_text)
++    interpreter:interpreter_context (noflash_text)
++    interpreter:interpreter_count (noflash_text)
++    interpreter:interpreter_run_fragment (noflash_text)
++    services:run_service (noflash_text)
++    svc_time:svc_time_now (noflash_text)
++
++[mapping:sbb_r2_wake_extended_esp32s3]
++archive: libesp32s3.a
++entries:
++    hal_platform_services_esp32s3:hal_time_us (noflash_text)
++    hal_deadline_esp32s3:hal_deadline_pending (noflash_text)
++    hal_deadline_esp32s3:hal_deadline_ack (noflash_text)
++    hal_deadline_esp32s3:hal_deadline_arm (noflash_text)
++
++[mapping:sbb_r2_wake_extended_mode_manager]
++archive: libmode_manager.a
++entries:
++    mode_manager:may_run (noflash_text)
++
++[mapping:sbb_r2_wake_extended_runtime_services]
++archive: libruntime_services.a
++entries:
++    runtime_services:runtime_services_admission (noflash_text)
++
++[mapping:sbb_r2_wake_extended_row_manager]
++archive: librow_manager.a
++entries:
++    row_manager:row_manager_runtime_detach_status (noflash_text)
++
++[mapping:sbb_r2_wake_extended_health_supervisor]
++archive: libhealth_supervisor.a
++entries:
++    health_supervisor:health_supervisor_is_stopping (noflash_text)
++
++[mapping:sbb_r2_wake_extended_firmware_update]
++archive: libfirmware_update.a
++entries:
++    firmware_update:firmware_update_active (noflash_text)
++
++[mapping:sbb_timer_paired_stages]
++archive: libesp32s3.a
++entries:
++    hal_deadline_esp32s3:alarm_callback (noflash_text)
++    hal_deadline_esp32s3:hal_timer_stage_mark (noflash_text)

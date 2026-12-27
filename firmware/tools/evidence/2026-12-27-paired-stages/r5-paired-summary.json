@@ -1,0 +1,827 @@
+{
+  "header": {
+    "version": 1,
+    "mode": 1,
+    "frozen": 1,
+    "seen": 32613,
+    "unmatched": 0,
+    "invalid": 15,
+    "early": 0,
+    "over10": 3946,
+    "over40": 591,
+    "over80": 0,
+    "over100": 0,
+    "overflow": 0
+  },
+  "scope": "Same-event wall intervals, inclusive of IRQ, critical sections, stalls and probe cost; not exclusive CPU or proof of a mutex/cache miss",
+  "peaks": [
+    {
+      "extra_us": 78,
+      "due_us": 93151144,
+      "irq_us": 93151079,
+      "irq_cycles": 950199868,
+      "irq_phase": 3,
+      "ready_cycles": 950233057,
+      "value_us": 93151222,
+      "value_cycles": 950234495,
+      "mark_count": 5,
+      "flags": 0,
+      "irq_phase_name": "debug control",
+      "irq_relative_to_due_us": -65,
+      "irq_to_ready_us": 138.2875,
+      "ready_to_value_us": 5.991666666666666,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug control",
+          "wall_us": 134.03333333333333,
+          "after_due_us": 69.03333333333333,
+          "start_relative_us": -65.0,
+          "end_relative_us": 69.03333333333333
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 0.7083333333333334,
+          "after_due_us": 0.7083333333333428,
+          "start_relative_us": 69.03333333333333,
+          "end_relative_us": 69.74166666666667
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666458,
+          "start_relative_us": 69.74166666666667,
+          "end_relative_us": 70.60833333333332
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.2458333333333333,
+          "after_due_us": 1.2458333333333371,
+          "start_relative_us": 70.60833333333332,
+          "end_relative_us": 71.85416666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8041666666666667,
+          "after_due_us": 3.8041666666666742,
+          "start_relative_us": 71.85416666666666,
+          "end_relative_us": 75.65833333333333
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.620833333333333,
+          "after_due_us": 3.620833333333337,
+          "start_relative_us": 75.65833333333333,
+          "end_relative_us": 79.27916666666667
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 3,
+          "name": "debug control",
+          "wall_us": 134.03333333333333,
+          "after_due_us": 69.03333333333333,
+          "start_relative_us": -65.0,
+          "end_relative_us": 69.03333333333333
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8041666666666667,
+          "after_due_us": 3.8041666666666742,
+          "start_relative_us": 71.85416666666666,
+          "end_relative_us": 75.65833333333333
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.620833333333333,
+          "after_due_us": 3.620833333333337,
+          "start_relative_us": 75.65833333333333,
+          "end_relative_us": 79.27916666666667
+        }
+      ]
+    },
+    {
+      "extra_us": 74,
+      "due_us": 130699715,
+      "irq_us": 130699651,
+      "irq_cycles": 1371922781,
+      "irq_phase": 7,
+      "ready_cycles": 1371954506,
+      "value_us": 130699789,
+      "value_cycles": 1371955930,
+      "mark_count": 5,
+      "flags": 0,
+      "irq_phase_name": "meter section",
+      "irq_relative_to_due_us": -64,
+      "irq_to_ready_us": 132.1875,
+      "ready_to_value_us": 5.933333333333334,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 123.98333333333333,
+          "after_due_us": 59.983333333333334,
+          "start_relative_us": -64.0,
+          "end_relative_us": 59.983333333333334
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 4.766666666666667,
+          "after_due_us": 4.766666666666666,
+          "start_relative_us": 59.983333333333334,
+          "end_relative_us": 64.75
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666742,
+          "start_relative_us": 64.75,
+          "end_relative_us": 65.61666666666667
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.1375,
+          "after_due_us": 1.1374999999999886,
+          "start_relative_us": 65.61666666666667,
+          "end_relative_us": 66.75416666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8125,
+          "after_due_us": 3.8125,
+          "start_relative_us": 66.75416666666666,
+          "end_relative_us": 70.56666666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.5541666666666667,
+          "after_due_us": 3.5541666666666742,
+          "start_relative_us": 70.56666666666666,
+          "end_relative_us": 74.12083333333334
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 123.98333333333333,
+          "after_due_us": 59.983333333333334,
+          "start_relative_us": -64.0,
+          "end_relative_us": 59.983333333333334
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 4.766666666666667,
+          "after_due_us": 4.766666666666666,
+          "start_relative_us": 59.983333333333334,
+          "end_relative_us": 64.75
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8125,
+          "after_due_us": 3.8125,
+          "start_relative_us": 66.75416666666666,
+          "end_relative_us": 70.56666666666666
+        }
+      ]
+    },
+    {
+      "extra_us": 70,
+      "due_us": 84237369,
+      "irq_us": 84237306,
+      "irq_cycles": 3105861659,
+      "irq_phase": 7,
+      "ready_cycles": 3105892565,
+      "value_us": 84237439,
+      "value_cycles": 3105893980,
+      "mark_count": 5,
+      "flags": 0,
+      "irq_phase_name": "meter section",
+      "irq_relative_to_due_us": -63,
+      "irq_to_ready_us": 128.775,
+      "ready_to_value_us": 5.895833333333333,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 124.63333333333334,
+          "after_due_us": 61.63333333333334,
+          "start_relative_us": -63.0,
+          "end_relative_us": 61.63333333333334
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 0.6958333333333333,
+          "after_due_us": 0.6958333333333258,
+          "start_relative_us": 61.63333333333334,
+          "end_relative_us": 62.329166666666666
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666742,
+          "start_relative_us": 62.329166666666666,
+          "end_relative_us": 63.19583333333334
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.2458333333333333,
+          "after_due_us": 1.245833333333323,
+          "start_relative_us": 63.19583333333334,
+          "end_relative_us": 64.44166666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.6875,
+          "after_due_us": 3.6875,
+          "start_relative_us": 64.44166666666666,
+          "end_relative_us": 68.12916666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.5416666666666665,
+          "after_due_us": 3.541666666666657,
+          "start_relative_us": 68.12916666666666,
+          "end_relative_us": 71.67083333333332
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 124.63333333333334,
+          "after_due_us": 61.63333333333334,
+          "start_relative_us": -63.0,
+          "end_relative_us": 61.63333333333334
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.6875,
+          "after_due_us": 3.6875,
+          "start_relative_us": 64.44166666666666,
+          "end_relative_us": 68.12916666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.5416666666666665,
+          "after_due_us": 3.541666666666657,
+          "start_relative_us": 68.12916666666666,
+          "end_relative_us": 71.67083333333332
+        }
+      ]
+    },
+    {
+      "extra_us": 70,
+      "due_us": 117282999,
+      "irq_us": 117282932,
+      "irq_cycles": 2446877514,
+      "irq_phase": 9,
+      "ready_cycles": 2446909164,
+      "value_us": 117283069,
+      "value_cycles": 2446910603,
+      "mark_count": 5,
+      "flags": 0,
+      "irq_phase_name": "row manager",
+      "irq_relative_to_due_us": -67,
+      "irq_to_ready_us": 131.875,
+      "ready_to_value_us": 5.995833333333334,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "row manager",
+          "wall_us": 127.01666666666667,
+          "after_due_us": 60.016666666666666,
+          "start_relative_us": -67.0,
+          "end_relative_us": 60.016666666666666
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 1.4166666666666667,
+          "after_due_us": 1.4166666666666714,
+          "start_relative_us": 60.016666666666666,
+          "end_relative_us": 61.43333333333334
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666742,
+          "start_relative_us": 61.43333333333334,
+          "end_relative_us": 62.30000000000001
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.1416666666666666,
+          "after_due_us": 1.1416666666666515,
+          "start_relative_us": 62.30000000000001,
+          "end_relative_us": 63.44166666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 63.44166666666666,
+          "end_relative_us": 67.22916666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.6416666666666666,
+          "after_due_us": 3.64166666666668,
+          "start_relative_us": 67.22916666666666,
+          "end_relative_us": 70.87083333333334
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 9,
+          "name": "row manager",
+          "wall_us": 127.01666666666667,
+          "after_due_us": 60.016666666666666,
+          "start_relative_us": -67.0,
+          "end_relative_us": 60.016666666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 63.44166666666666,
+          "end_relative_us": 67.22916666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.6416666666666666,
+          "after_due_us": 3.64166666666668,
+          "start_relative_us": 67.22916666666666,
+          "end_relative_us": 70.87083333333334
+        }
+      ]
+    },
+    {
+      "extra_us": 70,
+      "due_us": 118385173,
+      "irq_us": 118385103,
+      "irq_cycles": 2711398561,
+      "irq_phase": 408,
+      "ready_cycles": 2711430888,
+      "value_us": 118385243,
+      "value_cycles": 2711432318,
+      "mark_count": 10,
+      "flags": 0,
+      "irq_phase_name": "scheduler tail refresh/checkpoint",
+      "irq_relative_to_due_us": -70,
+      "irq_to_ready_us": 134.69583333333333,
+      "ready_to_value_us": 5.958333333333333,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 408,
+          "name": "scheduler tail refresh/checkpoint",
+          "wall_us": 3.1791666666666667,
+          "after_due_us": 0,
+          "start_relative_us": -70.0,
+          "end_relative_us": -66.82083333333334
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.9041666666666667,
+          "after_due_us": 0,
+          "start_relative_us": -66.82083333333334,
+          "end_relative_us": -65.91666666666667
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.175,
+          "after_due_us": 0,
+          "start_relative_us": -65.91666666666667,
+          "end_relative_us": -64.74166666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 54.84166666666667,
+          "after_due_us": 0,
+          "start_relative_us": -64.74166666666666,
+          "end_relative_us": -9.899999999999999
+        },
+        {
+          "phase": 410,
+          "name": "scheduler return",
+          "wall_us": 13.258333333333333,
+          "after_due_us": 3.3583333333333343,
+          "start_relative_us": -9.899999999999999,
+          "end_relative_us": 3.3583333333333343
+        },
+        {
+          "phase": 2,
+          "name": "device registry",
+          "wall_us": 50.454166666666666,
+          "after_due_us": 50.454166666666666,
+          "start_relative_us": 3.3583333333333343,
+          "end_relative_us": 53.8125
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 7.266666666666667,
+          "after_due_us": 7.26666666666668,
+          "start_relative_us": 53.8125,
+          "end_relative_us": 61.07916666666668
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666458,
+          "start_relative_us": 61.07916666666668,
+          "end_relative_us": 61.945833333333326
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.2708333333333333,
+          "after_due_us": 1.2708333333333428,
+          "start_relative_us": 61.945833333333326,
+          "end_relative_us": 63.21666666666667
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8333333333333335,
+          "after_due_us": 3.833333333333343,
+          "start_relative_us": 63.21666666666667,
+          "end_relative_us": 67.05000000000001
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.6041666666666665,
+          "after_due_us": 3.604166666666657,
+          "start_relative_us": 67.05000000000001,
+          "end_relative_us": 70.65416666666667
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 2,
+          "name": "device registry",
+          "wall_us": 50.454166666666666,
+          "after_due_us": 50.454166666666666,
+          "start_relative_us": 3.3583333333333343,
+          "end_relative_us": 53.8125
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 7.266666666666667,
+          "after_due_us": 7.26666666666668,
+          "start_relative_us": 53.8125,
+          "end_relative_us": 61.07916666666668
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8333333333333335,
+          "after_due_us": 3.833333333333343,
+          "start_relative_us": 63.21666666666667,
+          "end_relative_us": 67.05000000000001
+        }
+      ]
+    },
+    {
+      "extra_us": 69,
+      "due_us": 108767667,
+      "irq_us": 108767603,
+      "irq_cycles": 403198557,
+      "irq_phase": 13,
+      "ready_cycles": 403229052,
+      "value_us": 108767736,
+      "value_cycles": 403230521,
+      "mark_count": 6,
+      "flags": 0,
+      "irq_phase_name": "checkpoint entry / command drain",
+      "irq_relative_to_due_us": -64,
+      "irq_to_ready_us": 127.0625,
+      "ready_to_value_us": 6.120833333333334,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 2.8,
+          "after_due_us": 0,
+          "start_relative_us": -64.0,
+          "end_relative_us": -61.2
+        },
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 120.10833333333333,
+          "after_due_us": 58.90833333333333,
+          "start_relative_us": -61.2,
+          "end_relative_us": 58.90833333333333
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 0.7125,
+          "after_due_us": 0.7125000000000057,
+          "start_relative_us": 58.90833333333333,
+          "end_relative_us": 59.62083333333334
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.86666666666666,
+          "start_relative_us": 59.62083333333334,
+          "end_relative_us": 60.4875
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.1416666666666666,
+          "after_due_us": 1.1416666666666657,
+          "start_relative_us": 60.4875,
+          "end_relative_us": 61.62916666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8375,
+          "after_due_us": 3.8375000000000057,
+          "start_relative_us": 61.62916666666666,
+          "end_relative_us": 65.46666666666667
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.716666666666667,
+          "after_due_us": 3.7166666666666686,
+          "start_relative_us": 65.46666666666667,
+          "end_relative_us": 69.18333333333334
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 120.10833333333333,
+          "after_due_us": 58.90833333333333,
+          "start_relative_us": -61.2,
+          "end_relative_us": 58.90833333333333
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.8375,
+          "after_due_us": 3.8375000000000057,
+          "start_relative_us": 61.62916666666666,
+          "end_relative_us": 65.46666666666667
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.716666666666667,
+          "after_due_us": 3.7166666666666686,
+          "start_relative_us": 65.46666666666667,
+          "end_relative_us": 69.18333333333334
+        }
+      ]
+    },
+    {
+      "extra_us": 68,
+      "due_us": 84309383,
+      "irq_us": 84309317,
+      "irq_cycles": 3123144506,
+      "irq_phase": 7,
+      "ready_cycles": 3123175442,
+      "value_us": 84309451,
+      "value_cycles": 3123176860,
+      "mark_count": 5,
+      "flags": 0,
+      "irq_phase_name": "meter section",
+      "irq_relative_to_due_us": -66,
+      "irq_to_ready_us": 128.9,
+      "ready_to_value_us": 5.908333333333333,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 124.64583333333333,
+          "after_due_us": 58.64583333333333,
+          "start_relative_us": -66.0,
+          "end_relative_us": 58.64583333333333
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 0.7083333333333334,
+          "after_due_us": 0.7083333333333428,
+          "start_relative_us": 58.64583333333333,
+          "end_relative_us": 59.35416666666667
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.86666666666666,
+          "start_relative_us": 59.35416666666667,
+          "end_relative_us": 60.22083333333333
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.2458333333333333,
+          "after_due_us": 1.2458333333333371,
+          "start_relative_us": 60.22083333333333,
+          "end_relative_us": 61.46666666666667
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 61.46666666666667,
+          "end_relative_us": 65.25416666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.5541666666666667,
+          "after_due_us": 3.5541666666666742,
+          "start_relative_us": 65.25416666666666,
+          "end_relative_us": 68.80833333333334
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 124.64583333333333,
+          "after_due_us": 58.64583333333333,
+          "start_relative_us": -66.0,
+          "end_relative_us": 58.64583333333333
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 61.46666666666667,
+          "end_relative_us": 65.25416666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.5541666666666667,
+          "after_due_us": 3.5541666666666742,
+          "start_relative_us": 65.25416666666666,
+          "end_relative_us": 68.80833333333334
+        }
+      ]
+    },
+    {
+      "extra_us": 68,
+      "due_us": 112514645,
+      "irq_us": 112514582,
+      "irq_cycles": 1302473307,
+      "irq_phase": 13,
+      "ready_cycles": 1302503532,
+      "value_us": 112514713,
+      "value_cycles": 1302504971,
+      "mark_count": 6,
+      "flags": 0,
+      "irq_phase_name": "checkpoint entry / command drain",
+      "irq_relative_to_due_us": -63,
+      "irq_to_ready_us": 125.9375,
+      "ready_to_value_us": 5.995833333333334,
+      "early_ack_observed": false,
+      "valid_timeline": true,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 4.841666666666667,
+          "after_due_us": 0,
+          "start_relative_us": -63.0,
+          "end_relative_us": -58.15833333333333
+        },
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 116.84166666666667,
+          "after_due_us": 58.68333333333334,
+          "start_relative_us": -58.15833333333333,
+          "end_relative_us": 58.68333333333334
+        },
+        {
+          "phase": 13,
+          "name": "checkpoint entry / command drain",
+          "wall_us": 0.7125,
+          "after_due_us": 0.7124999999999915,
+          "start_relative_us": 58.68333333333334,
+          "end_relative_us": 59.39583333333333
+        },
+        {
+          "phase": 902,
+          "name": "admission guards",
+          "wall_us": 0.8666666666666667,
+          "after_due_us": 0.8666666666666742,
+          "start_relative_us": 59.39583333333333,
+          "end_relative_us": 60.2625
+        },
+        {
+          "phase": 903,
+          "name": "deadline acknowledgement",
+          "wall_us": 1.2416666666666667,
+          "after_due_us": 1.24166666666666,
+          "start_relative_us": 60.2625,
+          "end_relative_us": 61.50416666666666
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 61.50416666666666,
+          "end_relative_us": 65.29166666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.6416666666666666,
+          "after_due_us": 3.64166666666668,
+          "start_relative_us": 65.29166666666666,
+          "end_relative_us": 68.93333333333334
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 7,
+          "name": "meter section",
+          "wall_us": 116.84166666666667,
+          "after_due_us": 58.68333333333334,
+          "start_relative_us": -58.15833333333333,
+          "end_relative_us": 58.68333333333334
+        },
+        {
+          "phase": 905,
+          "name": "wake / ready selection",
+          "wall_us": 3.7875,
+          "after_due_us": 3.7874999999999943,
+          "start_relative_us": 61.50416666666666,
+          "end_relative_us": 65.29166666666666
+        },
+        {
+          "phase": 2147483648,
+          "name": "VM fragment PT0",
+          "wall_us": 3.6416666666666666,
+          "after_due_us": 3.64166666666668,
+          "start_relative_us": 65.29166666666666,
+          "end_relative_us": 68.93333333333334
+        }
+      ]
+    }
+  ]
+}

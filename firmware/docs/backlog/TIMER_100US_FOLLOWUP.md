@@ -1,3 +1,5 @@
+> 27 dicembre: [localizzazione dei picchi sullo stesso evento](../../tools/TIMER_PAIRED_STAGE_DIAG_2026-12-27.md). Trovato un percorso early wake→manutenzioni→ripresa tardiva; confermata la ricorrenza anche con collocazione normale del codice. Nessuna correzione ancora adottata,criterio APERTO. Prossimo intervento mirato su questo passaggio; debug senza earlyflag distinto. Normale ripristinato,nessuna soglia modificata.
+
 > 27 dicembre: [prova di ammissione dei servizi](../../tools/TIMER_SERVICE_ADMISSION_2026-12-27.md). Media conservata e meno ritardi intermedi, ma circa 2,5% di calcolo in meno e nessun beneficio dimostrato sui picchi più rari. Varianti non adottate; riferimento ripristinato dopo la prova. Obiettivo ancora aperto, nessuna soglia modificata.
 
 # FW-TIM-100US — richiesta aggiuntiva al collaudo20/20

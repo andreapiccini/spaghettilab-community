@@ -1,0 +1,7 @@
+# Controllo del ramo early-ack sulla mappatura normale
+
+DopoR8:144eventi con remaining>64 su31491attese; tutti5picchi>100 hanno il bit,su8massimi6lo hanno. Il ritorno dall’ack precede il target e la manutenzione continua prima del successivo controllo. Non chiamare però il costo dei servizi della sonda costo normale: per il budget della sonda queueReceive/contextTask eranoFlash.
+
+Ultimo controllo diagnostico mirato,prima di correggere: stesso firmware63a con TUTTI i collocamenti normali (queueReceive econtextTaskIRAM),nessuna sonda di fase. Riutilizzare SBB_DIAG_DEADLINE_ACK_HISTOGRAM giàpresente,aggiungendo un contatore beyondLead nel padding finale della struttura48B. Conteggio nel solo binremaining>40,confronto diagnostico signed32>64 nel banco1ms; guardia reale64bit,limiti,soglie e politicaimmutati. Nessun byte RAMaggiuntivo previsto rispetto alla precedente sondaACK,solo codice da ricontare entro8192.
+
+60s,stesso pacchettofd32c056,due radioREADY/CPU1Hz; verificare contatore con schema e confrontare timing al riferimento normale. Se il ramo ricorre sulla mappa originale,l’ipotesi non dipende dal collocamento temporaneo della sonda. Questo conta la ricorrenza ma non ricostruisce i picchi normali individuali: non confondere con gli eventiappaiatiR8. Lettura sola struttura48B dopoStop/Delete,identitàELF,halt≤50ms,ripresa eOTA63aSDKconfermata/guard10s finale. NessunJTAG dentro la finestra,nessuna chiave/eFuse/clock/priorità modificata. Delega diagnostica esplicita dell’utente in vigore.

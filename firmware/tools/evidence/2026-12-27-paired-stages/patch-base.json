@@ -1,0 +1,68 @@
+{
+  "base": "8f257bf27de4122922265c0c20b25dea050f6258",
+  "patches": {
+    "r5": {
+      "sha256": "5cf8e5a251dc886aa023d9bd52e0068307026c47002415387c1861213ece4c15",
+      "source_files": {
+        "firmware/CMakeLists.txt": "82c8a6becc3e66f019674329b67f0ad3378d386289b7be829dda9f4159d7f990",
+        "firmware/CMakePresets.json": "5929b39d182969e96900c7b3a9348fcfc87f4102d2de82d4a39353ab49fb104b",
+        "firmware/app/entry/contexts.c": "dce6ec288c5fab0dd77220343aee0cb39a986a57ee07e0c8d94dc62b0ba1b949",
+        "firmware/app/interpreter/interpreter.c": "f30420214ac2491d1ac70a3e080ec68703972f1f4ff0c59d5d1854e482db1ab8",
+        "firmware/app/interpreter/svc_time.c": "b02c9903268bb39698d20d14fe26b76567efeae71c7d17eb4afe4f1e852c4e96",
+        "firmware/app/scheduler/scheduler.c": "5f9a23b5eb03d2ad54842dbe2bcfc40dada004e8d347045c66ab0efc51ab726e",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "60a5e27259216beb7329c15a6a1b1415c90db002d2acfa4e1902b35e3a20966b",
+        "firmware/middleware/diagnostics/diagnostics.c": "b5dcd01ef15f7c433f08b5f3c4bea54dbe06931e0970012862eb14e373651ff7",
+        "firmware/middleware/diagnostics/include/diagnostics.h": "83f2f0f26efa907ab0910737aa2e2989744795682cca50b3c8dac636eac8a2cd",
+        "firmware/platform/esp32s3/CMakeLists.txt": "e17437bcedb7441c1f43748bc74bf75a73fbc7e3fb4f3beb8adbbe45086ce9b9",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "679232b28deb5fccc3721d94f3ca47a0376c0f2c2e80553ea15402b85f47d438",
+        "firmware/platform/esp32s3/timer_paired_stages.inc": "5d77e4b41eb916620b3f823eef6c9c1946aa0170e71819fcb317f6e0afd6ad71",
+        "firmware/platform/esp32s3/timer_paired_stages.lf": "fbc91d9090c84cd242979258ba114b661c90aee00ae30a44004ef6fe3e7fb52a"
+      }
+    },
+    "r8": {
+      "sha256": "58ee0db93fd0ecc7cf8ca8efe16a087aa91fa270fc6ab3b8446a96bc21ef08a1",
+      "source_files": {
+        "firmware/CMakeLists.txt": "82c8a6becc3e66f019674329b67f0ad3378d386289b7be829dda9f4159d7f990",
+        "firmware/CMakePresets.json": "5929b39d182969e96900c7b3a9348fcfc87f4102d2de82d4a39353ab49fb104b",
+        "firmware/app/debug_control/debug_control.c": "12d07c0694f4fdad2586ea90c347f113b8680511f7cbace0f3618b8aefdd883b",
+        "firmware/app/entry/contexts.c": "dce6ec288c5fab0dd77220343aee0cb39a986a57ee07e0c8d94dc62b0ba1b949",
+        "firmware/app/interpreter/interpreter.c": "f30420214ac2491d1ac70a3e080ec68703972f1f4ff0c59d5d1854e482db1ab8",
+        "firmware/app/interpreter/svc_time.c": "b02c9903268bb39698d20d14fe26b76567efeae71c7d17eb4afe4f1e852c4e96",
+        "firmware/app/scheduler/scheduler.c": "911b29c9a3be71c253413646162c453fc23900d98d1617ce6b6db39e85f88f40",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "60a5e27259216beb7329c15a6a1b1415c90db002d2acfa4e1902b35e3a20966b",
+        "firmware/middleware/diagnostics/diagnostics.c": "b5dcd01ef15f7c433f08b5f3c4bea54dbe06931e0970012862eb14e373651ff7",
+        "firmware/middleware/diagnostics/include/diagnostics.h": "83f2f0f26efa907ab0910737aa2e2989744795682cca50b3c8dac636eac8a2cd",
+        "firmware/middleware/meter/capture.c": "b3883bdf190fec2e6575271af45a3d6c2363932b641eabc459dbcbfda244988c",
+        "firmware/middleware/meter/continuous.c": "27c8fca2adae70adeefe4a7a2dfb1356a3a6cdc84b30094a3631f9fcb9387546",
+        "firmware/middleware/meter/recorder.c": "1703c92554e6005a2b48d203c551cb4da149e5d132704f15e118594c9b66096f",
+        "firmware/middleware/row_manager/row_manager.c": "5d6432f376caf7a43e1d62c54e73e78a4ea978e289096d9c05cb76d75a35574b",
+        "firmware/platform/esp32s3/CMakeLists.txt": "e17437bcedb7441c1f43748bc74bf75a73fbc7e3fb4f3beb8adbbe45086ce9b9",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "0aa363e13a144a8b27c9099f471931b226d21d04af3f0c6a46d92a4f10e648cd",
+        "firmware/platform/esp32s3/timer_paired_stages.inc": "576243b219ba1056a5071114a485ddc8b7b4cac67570e9ef5b8d7bc94f2b5f77",
+        "firmware/platform/esp32s3/timer_paired_stages.lf": "fbc91d9090c84cd242979258ba114b661c90aee00ae30a44004ef6fe3e7fb52a"
+      }
+    },
+    "native-ack": {
+      "sha256": "2b479d54e03d954f01a0312b7b98c32b2be3a6ac3608757e3af3abfd364e4e9d",
+      "source_files": {
+        "firmware/CMakeLists.txt": "82c8a6becc3e66f019674329b67f0ad3378d386289b7be829dda9f4159d7f990",
+        "firmware/CMakePresets.json": "5929b39d182969e96900c7b3a9348fcfc87f4102d2de82d4a39353ab49fb104b",
+        "firmware/app/debug_control/debug_control.c": "12d07c0694f4fdad2586ea90c347f113b8680511f7cbace0f3618b8aefdd883b",
+        "firmware/app/entry/contexts.c": "dce6ec288c5fab0dd77220343aee0cb39a986a57ee07e0c8d94dc62b0ba1b949",
+        "firmware/app/interpreter/interpreter.c": "f30420214ac2491d1ac70a3e080ec68703972f1f4ff0c59d5d1854e482db1ab8",
+        "firmware/app/interpreter/svc_time.c": "b02c9903268bb39698d20d14fe26b76567efeae71c7d17eb4afe4f1e852c4e96",
+        "firmware/app/scheduler/scheduler.c": "911b29c9a3be71c253413646162c453fc23900d98d1617ce6b6db39e85f88f40",
+        "firmware/hal/platform_services/include/hal_platform_services.h": "60a5e27259216beb7329c15a6a1b1415c90db002d2acfa4e1902b35e3a20966b",
+        "firmware/middleware/diagnostics/diagnostics.c": "b5dcd01ef15f7c433f08b5f3c4bea54dbe06931e0970012862eb14e373651ff7",
+        "firmware/middleware/diagnostics/include/diagnostics.h": "83f2f0f26efa907ab0910737aa2e2989744795682cca50b3c8dac636eac8a2cd",
+        "firmware/middleware/meter/capture.c": "b3883bdf190fec2e6575271af45a3d6c2363932b641eabc459dbcbfda244988c",
+        "firmware/middleware/meter/continuous.c": "27c8fca2adae70adeefe4a7a2dfb1356a3a6cdc84b30094a3631f9fcb9387546",
+        "firmware/middleware/meter/recorder.c": "1703c92554e6005a2b48d203c551cb4da149e5d132704f15e118594c9b66096f",
+        "firmware/middleware/row_manager/row_manager.c": "5d6432f376caf7a43e1d62c54e73e78a4ea978e289096d9c05cb76d75a35574b",
+        "firmware/platform/esp32s3/CMakeLists.txt": "e17437bcedb7441c1f43748bc74bf75a73fbc7e3fb4f3beb8adbbe45086ce9b9",
+        "firmware/platform/esp32s3/hal_deadline_esp32s3.c": "321d9ea9ef5b2562a3b3546e8228bcef947ce9b07de5f6c9d2af46d69ce1ea21"
+      }
+    }
+  },
+  "policy": "Independent diagnostic overlays, not adopted production changes. Apply ONE patch to base. SDK configs frozen per image. Keep selected IRAM <=8192. Restore normal protected image after debugger before functional tests."
+}

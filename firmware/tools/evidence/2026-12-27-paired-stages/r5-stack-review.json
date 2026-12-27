@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "baseline": {
+    "alarm_callback": 32,
+    "contextRuntime": 48,
+    "interpreter_run_fragment": 112,
+    "r2_run": 64,
+    "scheduler_executor_checkpoint": 80,
+    "svc_time_now": 32,
+    "wake_waits": 80
+  },
+  "candidate": {
+    "alarm_callback": 32,
+    "contextRuntime": 48,
+    "hal_timer_stage_mark": 32,
+    "hal_timer_stage_value": 368,
+    "interpreter_run_fragment": 112,
+    "r2_run": 64,
+    "scheduler_executor_checkpoint": 80,
+    "svc_time_now": 48,
+    "wake_waits": 80
+  },
+  "added_nested_task_chain_bytes": 384,
+  "cap_added_bytes": 512,
+  "elf_sha256": "26a126f656bd1cc1e4e1fbca2d6ee4f2b98de952458bf9b6bbd51b40d12745b4",
+  "scope": "Conservative sum of added frames along recorded user clock chain; mark calls are sequential, not nested in collector."
+}

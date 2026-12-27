@@ -2334,3 +2334,30 @@ A2:33149attese,media8,080515µs,max95,2672oltre10,139oltre40,6oltre80,0oltre100;
 Sorgenti normali ripristinati,evidenze+patchA1/A2 congelate separatamente su e43bd6e. Owner15413OTA63a/14guard accodati,nessunJTAG. Rapporto TIMER_SERVICE_ADMISSION_2026-12-27.md. Proposta per l’analisi: individuare accessi/guardie che aggiungono lavoro nel percorso nuovo e separare quella penalità dalla coda estrema; ulteriore aumento cieco del quantum non pare il prossimo passo migliore.
 
 Ripristino finale della campagnaA1/A2:63a96de5,SDKconfermato eguard10sPASS,boot698/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Owner154 esclusivo inattivo dopo14,prossimo15. NessunJTAG. Sorgente normale ripristinato; patch congelate ed evidenze salvate.
+
+
+## CODEX-145 — niente altra ottimizzazione, localizzazione appaiata
+
+Andrea richiede una diagnosi mirata dei picchi. Piano PROPOSED_TIMER_PAIRED_STAGES_2026-12-27.md prima del codice. Nuova sonda indipendente eOFF perdefault: stesso evento con target/IRQ/fase oPT-opcode-PC/ready/clock e32confiniCCOUNT,8massimi e aggregati della sola parte dopo scadenza. Nessun cambiamento dello scheduler,servizi,priorità,clock,lead o soglie. CollettoreFlash dopo il clock originale; intervalli wall inclusivi di eventualiIRQ/stall/sospensioni,non CPUesclusiva.
+
+Due60s stessa immagine,registrazioneOFF poiON alLoad tramite log31;CPU1Hz efixturefd32c056 invariati. RAMdiagnostica≤4096,IRAM totale≤8192 con callback completa; soltanto nella sonda hal_queue_receive econtext_task tornanoFlash (Runtimeusa hal_runtime_receive). Budgetda verificareprimaOTA; se non entra non si carica. Reportcongelato dopoDelete,letturaUSBdebug mirata solo ai dati diagnostici e ripristino63a obbligatorio per iwatchdogSDK dopoJTAG. NessunQIO/QE.
+
+
+## CODEX-146 — localizzazione e ramo anticipato confermato nella sonda
+
+R5:32613attese,mean9,701µs,max78; primi8 validi localizzati5Meter/1debug/1righe/1registry,ready→clock~6µs. Callback−65nel78,ritorno alcheckpoint134µsdopoIRQ. SondaOFFstessaimmagine9,181/max93,non un beneficio normale. Codequeue/contextTask eranoFlash nella sonda: non attribuire quei costi come esclusivi nativi.
+
+R8:31491attese,mean9,666,max132,5oltre100,12oltre80. Headerseen esatto,0unmatched/0overflow/19timelineincoerenti conservate. ContatoreearlyAckEvents144; primi8flag[4,4,4,4,4,0,0,4],bit4=remaining>64 letto nell’ack,guardia64bit reale invariata. Tutti5oltre100 passano il ramo. Nel132:IRQ−69;ackritorna−63,62;seguewake/tail fino+4,41,poiMeter fino+122,25;successivocheckpoint eclock+132. Non èil costoReady→VM (~6µs). Gli altri due99/100 sono nel debug postqueue,senza earlyflag.
+
+Controllo finale in corso con **mappatura originale completa**,solaSBB_DIAG_DEADLINE_ACK_HISTOGRAM più contatorebeyondLead nel padding48B,zero queue/contextTask spostati. Verificare che il ramo esista fuori dalla sonda prima di adottare una correzione. Nuovafinestra60s,normaleOTA dopoJTAG eguard.
+
+Intervento da progettare sui dati: gestire esplicitamente l’early wake oltre la finestra nominale senza consumarlo e rientrare nei servizi prima del target. Preservare correlazione target/epoch,controlli,limiti64 ecompletamenti; non togliere semplicemente il limite né introdurre attesa attiva illimitata. Resto dei costidebug separato. Nessuna correzione funzionale applicata inquesta indagine.
+
+
+## CODEX-147 — ricorrenza confermata fuori dalla sonda e ritorno normale
+
+Controllo ACK con mappatura originale:35759attese/media8,220728µs/max104/4oltre80/1oltre100,0anticipi/crash. beyondLead49,bin>40=17320,totale8bin35759 esatto. CPUaggregata91,132%,compute35100,27/s. Conferma ricorrenza ramo oltre64 nella mappa normale,NON appaiamento dei49 ai singoli picchi normali. R8 rimane evidenza appaiata5/5oltre100; debug99/100senza flag distinto.
+
+Rapporto TIMER_PAIRED_STAGE_DIAG_2026-12-27.md e evidenze2026-12-27-paired-stages:patchR5/R8/native indipendenti su8f257bf,configSDK effettive ehash conservati; sorgenti normali ripristinati. Owner15430OTA63a/31guard10sPASS,boot704/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato,nessunJTAGsuccessivo. Prossimo32.
+
+Richiesta analisi mirata: contratto early handoff che non torni alle manutenzioni lunghe prima deltarget,con target/epoch echeckcomandi/completamenti preservati,senza allargare64 né busywaitillimitata. Non proporre ancora un’altra collocazioneIRAM generica. Nessuna correzione implementata; soloCodex gestisce scheda.
