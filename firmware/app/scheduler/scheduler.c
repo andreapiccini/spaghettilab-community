@@ -1098,6 +1098,30 @@ ErrorCode scheduler_deadline_refresh(void)
 /* Apply commands at a turn boundary, then serve expired waits with bounded
  * fragments. Ordinary work still gets a turn, so frequent deadlines cannot
  * monopolize the VM. No service lock is retained across user execution. */
+#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
+static __attribute__((noinline)) void deadlineAcknowledge(void)
+{
+    hal_deadline_ack();
+    if (!hal_deadline_pending())
+    {
+        return;
+    }
+    uint64_t started = hal_time_us();
+
+    /* Yield to commands, stop or the retry budget. The original deadline
+     * check still prevents an early user instruction. */
+    while (hal_deadline_pending() && hal_time_us() - started < 64u)
+    {
+        if (atomic_load_explicit(&deadline_commands_pending, memory_order_acquire) ||
+            !deadline_allowed())
+        {
+            break;
+        }
+        hal_deadline_ack();
+    }
+}
+#endif
+
 ErrorCode scheduler_executor_checkpoint(void)
 {
 #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
@@ -1173,7 +1197,11 @@ ErrorCode scheduler_executor_checkpoint(void)
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     hal_causal_checkpoint(2);
 #endif
+#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
+    deadlineAcknowledge();
+#else
     hal_deadline_ack();
+#endif
 #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
     hal_latency_light_span(905);
 #endif
@@ -1485,7 +1513,11 @@ static inline __attribute__((always_inline)) ErrorCode deadlineCheckpointOne(uin
         }
     }
     /* Wake checks retain existing event-vs-timeout/cancellation semantics. */
+#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
+    deadlineAcknowledge();
+#else
     hal_deadline_ack();
+#endif
     wake_waits();
     uint8_t count;
     interpreter_count(&count);

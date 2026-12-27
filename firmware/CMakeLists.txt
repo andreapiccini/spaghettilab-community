@@ -479,6 +479,15 @@ if(SBB_DIAG_CORE1_TICK_PHASE)
   add_compile_definitions(SBB_DIAG_CORE1_TICK_PHASE=1)
 endif()
 
+option(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF "Bounded Runtime handoff for an early deadline IRQ" OFF)
+if(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
+    message(FATAL_ERROR "Early wake handoff requires board R2 deadline lead64 profile")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF=1)
+endif()
+
 option(SBB_DIAG_DEADLINE_ACK_HISTOGRAM "Bench-only first-ack margin histogram; no steady-state logging" OFF)
 if(SBB_DIAG_DEADLINE_ACK_HISTOGRAM)
   if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR

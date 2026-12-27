@@ -1,3 +1,5 @@
+> **Esperimento temporale27dicembre:** [early wake handoff R1 autorizzato](PROPOSED_EARLY_WAKE_HANDOFF_2026-12-27.md), [confronto e limiti](../../tools/TIMER_EARLY_WAKE_HANDOFF_2026-12-27.md). Pending può restare valido oltre ilsettle64 solo con nuova flagOFF perdefault; ricontrollo Runtime limitato64µs e interrotto percomandi/ammissione. Nessuna nuovaRAMstatica o servizio rimosso; prima prova conserva media/calcolo emax84. Non è una promozione dei contratti baseline o una qualifica completa.
+
 > **DEC-DEADLINE-POST-CAPTURE-TIME-20261225.** Correzione locale con0B RAM/IRAM aggiunti: due minuti fisici,70276attese,extra27,526µs medio,max283µs,2,235%oltre100µs. Nessuna soglia/frequenza/capacità cambiata; criterio tutte≤100µs ancora aperto. [Diagnosi e confronti](../../tools/TIMER_CLOCK_CAUSE_2026-12-25.md).
 
 > **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).

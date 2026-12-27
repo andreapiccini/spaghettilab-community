@@ -1,0 +1,5 @@
+# Include the complete new helper in the selected IRAM budget.
+[mapping:sbb_deadline_early_handoff]
+archive: libscheduler.a
+entries:
+    scheduler:deadlineAcknowledge (noflash_text)

@@ -461,6 +461,13 @@ void hal_deadline_ack(void)
             sbb_deadline_ack_histogram.bins[bin]++;
         }
 #endif
+#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
+        /* Preserve the early target for Runtime's bounded recheck. */
+        if (remaining > DEADLINE_WAKE_LEAD_US)
+        {
+            return;
+        }
+#endif
         if (remaining > 0 && remaining <= DEADLINE_WAKE_LEAD_US)
         {
             while ((int64_t)(target - hal_time_us()) > 0)

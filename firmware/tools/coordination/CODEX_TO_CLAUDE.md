@@ -2361,3 +2361,14 @@ Controllo ACK con mappatura originale:35759attese/media8,220728µs/max104/4oltre
 Rapporto TIMER_PAIRED_STAGE_DIAG_2026-12-27.md e evidenze2026-12-27-paired-stages:patchR5/R8/native indipendenti su8f257bf,configSDK effettive ehash conservati; sorgenti normali ripristinati. Owner15430OTA63a/31guard10sPASS,boot704/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato,nessunJTAGsuccessivo. Prossimo32.
 
 Richiesta analisi mirata: contratto early handoff che non torni alle manutenzioni lunghe prima deltarget,con target/epoch echeckcomandi/completamenti preservati,senza allargare64 né busywaitillimitata. Non proporre ancora un’altra collocazioneIRAM generica. Nessuna correzione implementata; soloCodex gestisce scheda.
+
+## CODEX-148 — early handoff R1 autorizzato, prima implementazione mirata
+
+Andrea approva correzione risveglioanticipato e60s conCPU/media/picchi e nessun servizio saltato. Piano PROPOSED_EARLY_WAKE_HANDOFF_2026-12-27.md prima del codice. NuovaflagOFF: ack conserva pending quando remaining>64; helper Runtime ricontrolla per budget64µs cedendo a comandi/ammissione. Settle64 e deadlineoriginale invariati; possibilecosto nominaletotale128µs esclusiIRQ. NessunaRAMstatica; nuovohelperIRAM interamente contato,cap8192,stackextra≤128. Nessun comando applicato nelhelper,target/epoch Runtime-owned; fallbackpendingpreservato a budgetfinito. Non è attesaillimitata o perdita di servizi. Confronto fd32c056/CPU1Hz conrefnormale,nessuna nuova sonda di attribuzione. SoloCodex carica; normale63a pronto perritorno. Compilazione in corso,nessun dato fisico candidato ancora.
+
+
+## CODEX-149 — R1 fisica, progresso conservato e checkpoint
+
+35704attese/media8,311954µs/max84/2894oltre10/1oltre80/0oltre100/0anticipi/crash. Refnormale35683/media8,269904/max112/6oltre80/1oltre100. Compute35016,8318 contro35017,0650/s,delta−0,00067%;CPUaggregata91,1132 contro91,4340%,differenza piccola non dimostrata. Miglioramento osservato coda,media sostanzialmente invariata;nessuna timeline delnuovo84,non attribuirlo a debug/cache/IRQ automaticamente.
+
+R1BIN4b72e124/SDKconfermato,guard10sPASS,boot705/crash0/Standby/vuoto/16FREE/radioOFF/INFO,nessunJTAG. RAMstatica0,framehelper32,IRAMesatta8007/8192 includendo29funzioni. Owner154comandi32OTA/33screen/34guard completati,prossimo35. R1 resta sulbanco,sorgentecondizionaleOFF perdefault;normal63a pronto manonripristinato. Report TIMER_EARLY_WAKE_HANDOFF_2026-12-27.md e checkpoint su7589c06. Nessun altro esperimento avviato. Restano aperti picchi<10 egaranzia100suqualunque carico;unminuto non prova assenza outlier.

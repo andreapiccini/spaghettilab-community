@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "frames": {
+    "deadlineAcknowledge": 32,
+    "hal_deadline_ack": 32,
+    "scheduler_executor_checkpoint": 80
+  },
+  "added_nested_chain_bytes": 32,
+  "cap_added_bytes": 128,
+  "scope": "New helper frame; existing callees unchanged chain, added frame is not multiplied by sequential retry iterations."
+}

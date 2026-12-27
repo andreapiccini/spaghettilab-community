@@ -1,0 +1,40 @@
+{
+  "scope": "One physical60s screen per image, same fixture and SDK; prior normal reference reused, no statistical worst-case or universal functional claim",
+  "reference": {
+    "samples": 35683,
+    "mean_extra_us": 8.269904436286186,
+    "max_extra_us": 112,
+    "sum_extra_us": 295095,
+    "early_count": 0,
+    "over_10us": 2963,
+    "over_80us": 6,
+    "over_100us": 1,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000873,
+    "max_at_us_mod32": 625741404,
+    "max_at_from_start_us": 48563489
+  },
+  "candidate": {
+    "samples": 35704,
+    "mean_extra_us": 8.3119538427067,
+    "max_extra_us": 84,
+    "sum_extra_us": 296770,
+    "early_count": 0,
+    "over_10us": 2894,
+    "over_80us": 1,
+    "over_100us": 0,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60000756,
+    "max_at_us_mod32": 33698350,
+    "max_at_from_start_us": 24792513
+  },
+  "mean_extra_delta_us": 0.04204940642051369,
+  "reference_aggregate_busy_percent": 91.43396226415095,
+  "candidate_aggregate_busy_percent": 91.11320754716981,
+  "aggregate_busy_delta_points": -0.320754716981142,
+  "reference_compute_loops_per_second": 35017.06516836532,
+  "candidate_compute_loops_per_second": 35016.83182946902,
+  "compute_delta_percent": -0.000666357660694672
+}

@@ -100,6 +100,8 @@ void hal_context_cooperate(void);
 ErrorCode hal_deadline_init(HalQueue *queue);
 ErrorCode hal_deadline_arm(uint64_t absolute_us);
 void hal_deadline_cancel(void);
+/* Early-handoff experiment may retain pending beyond the settle window.
+ * Runtime owns bounded rechecks and cancellation of the same target. */
 void hal_deadline_ack(void);
 uint8_t hal_deadline_pending(void);
 uint8_t hal_deadline_active(void);

@@ -1,0 +1,144 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -477,6 +477,15 @@
+     message(FATAL_ERROR "Tick phase probe requires isolated board R2 diagnostic lead192")
+   endif()
+   add_compile_definitions(SBB_DIAG_CORE1_TICK_PHASE=1)
++endif()
++
++option(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF "Bounded Runtime handoff for an early deadline IRQ" OFF)
++if(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
++    message(FATAL_ERROR "Early wake handoff requires board R2 deadline lead64 profile")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF=1)
+ endif()
+ 
+ option(SBB_DIAG_DEADLINE_ACK_HISTOGRAM "Bench-only first-ack margin histogram; no steady-state logging" OFF)
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -176,7 +176,8 @@
+         "SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX": "OFF",
+         "SBB_EXPERIMENT_VM_BUS_RETRY": "ON",
+         "SBB_EXPERIMENT_REGISTRY_QUIET_GUARD": "ON",
+-        "SBB_EXPERIMENT_DEADLINE_POST_CAPTURE_TIME": "ON"
++        "SBB_EXPERIMENT_DEADLINE_POST_CAPTURE_TIME": "ON",
++        "SBB_EXPERIMENT_EARLY_WAKE_HANDOFF": "OFF"
+       }
+     },
+     {
+@@ -312,7 +313,8 @@
+         "SBB_DIAG_TIMER_PERF": "OFF",
+         "SBB_EXPERIMENT_COMMAND_DRAIN_COLD_SPLIT": "OFF",
+         "SBB_EXPERIMENT_RUNTIME_PREFIX_WAIT_IRAM": "OFF",
+-        "SBB_DIAG_MINI_PREFIX": "OFF"
++        "SBB_DIAG_MINI_PREFIX": "OFF",
++        "SBB_EXPERIMENT_EARLY_WAKE_HANDOFF": "OFF"
+       }
+     }
+   ],
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -1098,6 +1098,30 @@
+ /* Apply commands at a turn boundary, then serve expired waits with bounded
+  * fragments. Ordinary work still gets a turn, so frequent deadlines cannot
+  * monopolize the VM. No service lock is retained across user execution. */
++#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
++static __attribute__((noinline)) void deadlineAcknowledge(void)
++{
++    hal_deadline_ack();
++    if (!hal_deadline_pending())
++    {
++        return;
++    }
++    uint64_t started = hal_time_us();
++
++    /* Yield to commands, stop or the retry budget. The original deadline
++     * check still prevents an early user instruction. */
++    while (hal_deadline_pending() && hal_time_us() - started < 64u)
++    {
++        if (atomic_load_explicit(&deadline_commands_pending, memory_order_acquire) ||
++            !deadline_allowed())
++        {
++            break;
++        }
++        hal_deadline_ack();
++    }
++}
++#endif
++
+ ErrorCode scheduler_executor_checkpoint(void)
+ {
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+@@ -1173,7 +1197,11 @@
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_checkpoint(2);
+ #endif
++#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
++    deadlineAcknowledge();
++#else
+     hal_deadline_ack();
++#endif
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+     hal_latency_light_span(905);
+ #endif
+@@ -1485,7 +1513,11 @@
+         }
+     }
+     /* Wake checks retain existing event-vs-timeout/cancellation semantics. */
++#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
++    deadlineAcknowledge();
++#else
+     hal_deadline_ack();
++#endif
+     wake_waits();
+     uint8_t count;
+     interpreter_count(&count);
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -100,6 +100,8 @@
+ ErrorCode hal_deadline_init(HalQueue *queue);
+ ErrorCode hal_deadline_arm(uint64_t absolute_us);
+ void hal_deadline_cancel(void);
++/* Early-handoff experiment may retain pending beyond the settle window.
++ * Runtime owns bounded rechecks and cancellation of the same target. */
+ void hal_deadline_ack(void);
+ uint8_t hal_deadline_pending(void);
+ uint8_t hal_deadline_active(void);
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -37,6 +37,9 @@
+   else()
+     list(APPEND _timing_ldfragments runtime_prefix.lf)
+   endif()
++endif()
++if(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF)
++  list(APPEND _timing_ldfragments deadline_early_handoff.lf)
+ endif()
+ if(SBB_EXPERIMENT_RUNTIME_PREFIX_WAIT_IRAM)
+   list(APPEND _timing_ldfragments runtime_prefix_wait.lf)
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -461,6 +461,13 @@
+             sbb_deadline_ack_histogram.bins[bin]++;
+         }
+ #endif
++#if defined(SBB_EXPERIMENT_EARLY_WAKE_HANDOFF) && SBB_EXPERIMENT_EARLY_WAKE_HANDOFF
++        /* Preserve the early target for Runtime's bounded recheck. */
++        if (remaining > DEADLINE_WAKE_LEAD_US)
++        {
++            return;
++        }
++#endif
+         if (remaining > 0 && remaining <= DEADLINE_WAKE_LEAD_US)
+         {
+             while ((int64_t)(target - hal_time_us()) > 0)
+--- /dev/null
++++ b/firmware/platform/esp32s3/deadline_early_handoff.lf
+@@ -0,0 +1,5 @@
++# Include the complete new helper in the selected IRAM budget.
++[mapping:sbb_deadline_early_handoff]
++archive: libscheduler.a
++entries:
++    scheduler:deadlineAcknowledge (noflash_text)
