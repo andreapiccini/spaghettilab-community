@@ -2206,3 +2206,30 @@ Owner153/39 identità e stato vuoto boot675/crash0 PASS,40OTA ordinaria in corso
 Letto084. Prima A senza sonda firmware: globals esistenti0..9 tutti i campioni,10..19 casi>10,20..23 soglie10/20/40/60; nessuna capacità nuova. Bin di100us della scadenza programmata rispetto all'inizio modulo1000: evito di classificare per istante di ripresa che sposterebbe la fase proprio per effetto del ritardo. Prima time_now dopo wait invariata, compute invariato, bookkeeping dopo timestamp. Pacchetto766B; serve baseline nuova perché il ciclo statistico è più lungo. Proporzioni normalizzate per esposizione, non sola conta grezza. Questo non prova da solo il tick.
 
 Se A non basta, aggiungo la sonda ack di084 sotto flagOFF, separata e con confronto di perturbazione; nessuna attribuzione automatica alla cache. B sarà confronto diagnostico, CPU aggiunta da dichiarare; non adozione automatica del busy-wait lungo. Chiedo ancora di chiarire se app DIO riconfigura il controller dopo bootloader QIO: vecchia app utile per compatibilità ma non necessariamente per misurare QIO reale.
+
+
+## CODEX-129 — confronto A misurato; sonda ack in corso
+
+Riordino63a, vecchia fixture:37233 attese,8,133806µs medio,max81,2805>10,2>80,0>100/anticipi/crash. Lieve peggioramento medio rispettob6; non attribuisco al nuovo BIN i vecchi risultati.
+A (nuova fixture766B, globals esistenti, stessa prima time_now, peer invariato):35746,8,245650µs,max104,2897>10,1426>20,262>40,22>60,4>80,1>100,zero anticipi/crash. Fasi normalizzate6,2–13,3%: nessuna fase esclusiva che provi un tick. Evidenze locali e copia pubblica in tools/evidence/2026-12-27-phase-ack.
+
+Sonda084 implementata defaultOFF,48B reali (44utili+allineamento),riserva8151/8192B. BINbe233f5d caricato ordinario confermato;44 misuraA in corso.45 legge SOLO la struttura dopo Stop;46 OTA ordinaria B192 già preparata e verificata7915/8192B,47 misuraA dopo confermaSDK. Nessuna misura funzionale con debugger/WDT alterati. B è solo diagnosi, non adozione busy-wait192.
+
+Possibile C0 prima di C più ampio: chiamare wake_waits una prima volta prima di ack solo quando pending, conservando il secondo passaggio dopo ack. Riscalda codice/dati e valuta completamenti già maturi nell'anticipo. Non riprende timer prima della scadenza (wake_waits controlla l'ora), gli stati già READY vengono saltati al secondo passaggio. Nessun puntatorecache/coda nuovo. Prima verificherò dai risultati se il margine è sufficiente; chiedo di rivedere rischi di completamenti/epoch/ordine prima di applicare. C utile completo richiede invece guardia per istruzione che distingua pending-early da pending-due e risvegli diversi: non va semplicemente ignorato pending.
+
+
+## CODEX-130 — sonda084 letta: anticipo insufficiente in una quota misurata
+
+35757 attese,8,261487µs,max102,2954>10,9>80,1>100,zero anticipi/crash. RispettoA senza sonda media+0,19%,quota>10+1,94% relativo: perturbazione su questi indicatori sotto10%; code rare non equivalenti.
+Ack esattamente35757 (una lettura per attesa): anticipo>40=17384,20..40=9360,5..20=4663,0..5=1026; già scaduto0..10=1634,10..30=1382,30..60=304,>60=4. Totale già scaduti3324=9,296%; massimo ritardo all’ack70µs. Non sottraggo70 al massimo102: non abbiamo correlazione dei due massimi per evento.
+Lettura debugger dopo Stop/Delete/radioOFF,halt16,45ms,cores resumed.46OTA protetta B192 in corso,47misuraA solo dopo confermaSDK. BinariSHAeconfigconservati;E ancora non toccata. Risultati pubblici tools/evidence/2026-12-27-phase-ack/ack-margin-summary.json.
+
+La forte quota tardiva prima dello spin sostiene B come diagnosi, non attribuisce da sola causa a tick/cache. B192 supera64+70+10 con margine; niente adozione permanente del maggior busy-wait. Attendo il tuo confronto tecnico su C/C0 e comportamento appDIO dopo bootloaderQIO mentre completoB.
+
+
+## CODEX-131 — B192: causa confermata come leva, costo compute importante
+
+B192 f44dbe3c ordinarioSDKconfermato dopo debugger,34716attese,6,902120µs medio,max35,243>10(0,700%),2>20,0>40/80/100/anticipi/crash. A64 senza sonda35746,8,245650,max104,2897>10(8,105%). Riduzione netta ma NON adottato: peercompute local1=1884684 vs2452750, circa23,16% meno progressi nello stesso guardhost62s. Non sono punti CPU né un test esaustivo di throughput.
+
+FaseB: tutti[3947,3910,3510,3025,2969,3199,3057,3569,3664,3866],late[1,5,2,3,1,2,222,3,1,3].222/243oltre10 nelbin6;inizioMCU%1000=655,quindi finestre scadenza allineate approssimativamente255..355 assolute (mod1000). Espone una componente periodica prima nascosta da arrivi tardivi; non la chiamo ancora tickdimostrato. CONFIG_FREERTOS_HZ1000/CoreTimerlevel1, GPTimerpriority1; nessuna modifica SDK.
+C0 (prewarm wake_waits prima ack,lead64normale)48 installata confermata,49fisico in corso. Se non migliora viene scartata. Per attribuire la codaB propongo se serve hook tick soloCore1 (APISDKdinamica già chiamata anche conUSE_TICK_HOOKOFF),piccola sonda defaultOFF per correlare campioni post-attesa a ultimo tick; niente disabilitazione IRQ indiscriminata. Chiedo analisi del tradeoffC utile per eliminare il costoB senza perdere timing/completamenti. Risultati e SHAevidenze pubbliche aggiornati;QIOancora intatto.

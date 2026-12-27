@@ -461,6 +461,33 @@ if(SBB_EXPERIMENT_DEADLINE_LEAD_64US)
   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD_64US=1)
 endif()
 
+option(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC "Bench-only override of lead64 to 192us; not a production CPU tradeoff" OFF)
+if(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
+    message(FATAL_ERROR "Diagnostic lead192 requires board R2 lead64 reference")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC=1)
+endif()
+
+option(SBB_DIAG_CORE1_TICK_PHASE "Bench-only Core1 tick phase histogram through SDK hook" OFF)
+if(SBB_DIAG_CORE1_TICK_PHASE)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC OR SBB_DIAG_DEADLINE_ACK_HISTOGRAM)
+    message(FATAL_ERROR "Tick phase probe requires isolated board R2 diagnostic lead192")
+  endif()
+  add_compile_definitions(SBB_DIAG_CORE1_TICK_PHASE=1)
+endif()
+
+option(SBB_DIAG_DEADLINE_ACK_HISTOGRAM "Bench-only first-ack margin histogram; no steady-state logging" OFF)
+if(SBB_DIAG_DEADLINE_ACK_HISTOGRAM)
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
+    message(FATAL_ERROR "Ack histogram requires board R2 deadline lead64 profile")
+  endif()
+  add_compile_definitions(SBB_DIAG_DEADLINE_ACK_HISTOGRAM=1)
+endif()
+
 option(SBB_EXPERIMENT_FLASH_LOCAL_IRAM "Canonical short local VM cases in IRAM within approved cap" OFF)
 if(SBB_EXPERIMENT_FLASH_LOCAL_IRAM)
   if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR

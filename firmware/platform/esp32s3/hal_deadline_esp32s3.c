@@ -28,7 +28,10 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "esp_attr.h"
-#if defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
+#if defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                         \
+    SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC
+#define DEADLINE_WAKE_LEAD_US 192u
+#elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
 #define DEADLINE_WAKE_LEAD_US 64u
 #elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_48US) && SBB_EXPERIMENT_DEADLINE_LEAD_48US
 #define DEADLINE_WAKE_LEAD_US 48u
@@ -50,10 +53,54 @@ static HalQueue *deadline_queue;
 static atomic_uint pending;
 static atomic_uint active;
 static uint64_t target;
+#if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
+/* Runtime-only counters, inspected after Stop; no logging on the timed path. */
+volatile struct
+{
+    uint64_t lastTarget;
+    uint32_t bins[8];
+    uint32_t maximumLateUs;
+} sbb_deadline_ack_histogram;
+#endif
+
 /* Read-only bench evidence; no API or allocation in the steady-state. */
 volatile uint32_t sbb_deadline_heap_bytes;
 volatile int sbb_deadline_irq_core = -1;
 static esp_err_t initialized;
+#if defined(SBB_DIAG_CORE1_TICK_PHASE) && SBB_DIAG_CORE1_TICK_PHASE
+#include "esp_freertos_hooks.h"
+
+volatile struct
+{
+    uint32_t bins[10];
+    uint32_t firstUs;
+    uint32_t lastUs;
+    uint32_t minimumPhaseUs;
+    uint32_t maximumPhaseUs;
+} sbb_core1_tick_phase = {.minimumPhaseUs = UINT32_MAX};
+
+/* Core1 ISR-only writer; read after the functional test has stopped. */
+static void deadlineTickPhase(void)
+{
+    uint32_t now = (uint32_t)esp_timer_get_time();
+    uint32_t phaseUs = now % 1000u;
+    sbb_core1_tick_phase.bins[phaseUs / 100u]++;
+    if (!sbb_core1_tick_phase.firstUs)
+    {
+        sbb_core1_tick_phase.firstUs = now;
+    }
+    sbb_core1_tick_phase.lastUs = now;
+    if (phaseUs < sbb_core1_tick_phase.minimumPhaseUs)
+    {
+        sbb_core1_tick_phase.minimumPhaseUs = phaseUs;
+    }
+    if (phaseUs > sbb_core1_tick_phase.maximumPhaseUs)
+    {
+        sbb_core1_tick_phase.maximumPhaseUs = phaseUs;
+    }
+}
+#endif
+
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
 #include "timer_mini_trace.inc"
 #define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
@@ -195,6 +242,12 @@ static void initializeCore1(void *arg)
     {
         initialized = gptimer_start(deadline_timer);
     }
+#if defined(SBB_DIAG_CORE1_TICK_PHASE) && SBB_DIAG_CORE1_TICK_PHASE
+    if (initialized == ESP_OK)
+    {
+        initialized = esp_register_freertos_tick_hook_for_cpu(deadlineTickPhase, 1);
+    }
+#endif
     if (initialized == ESP_OK)
     {
         sbb_deadline_irq_core = esp_cpu_get_core_id();
@@ -360,6 +413,54 @@ void hal_deadline_ack(void)
     {
         uint64_t now = hal_time_us();
         int64_t remaining = (int64_t)(target - now);
+#if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
+        if (sbb_deadline_ack_histogram.lastTarget != target)
+        {
+            sbb_deadline_ack_histogram.lastTarget = target;
+            unsigned bin;
+            if (remaining > 40)
+            {
+                bin = 0;
+            }
+            else if (remaining > 20)
+            {
+                bin = 1;
+            }
+            else if (remaining > 5)
+            {
+                bin = 2;
+            }
+            else if (remaining > 0)
+            {
+                bin = 3;
+            }
+            else
+            {
+                uint64_t lateUs = (uint64_t)(-remaining);
+                if (lateUs <= 10)
+                {
+                    bin = 4;
+                }
+                else if (lateUs <= 30)
+                {
+                    bin = 5;
+                }
+                else if (lateUs <= 60)
+                {
+                    bin = 6;
+                }
+                else
+                {
+                    bin = 7;
+                }
+                if (lateUs > sbb_deadline_ack_histogram.maximumLateUs)
+                {
+                    sbb_deadline_ack_histogram.maximumLateUs = (uint32_t)lateUs;
+                }
+            }
+            sbb_deadline_ack_histogram.bins[bin]++;
+        }
+#endif
         if (remaining > 0 && remaining <= DEADLINE_WAKE_LEAD_US)
         {
             while ((int64_t)(target - hal_time_us()) > 0)

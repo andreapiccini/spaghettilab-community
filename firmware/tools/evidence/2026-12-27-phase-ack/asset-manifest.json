@@ -1,0 +1,8 @@
+{
+  "package_sha256": "190f0991a1f04d4aabd3964137e62d695fe0f47b7e17bcfa921c88897afe5b29",
+  "source_sha256": "1702b842ab12a63d03efb4d9611534aa2570c56eca9ca45b12a7da369f690667",
+  "package_bytes": 766,
+  "phase": "scheduled target relative to run start, modulo1000us; ten100us bins",
+  "counters": "globals0..9 all,10..19 extra>10us,20..23 extra>10/20/40/60us",
+  "scope": "fixture-only; first post-wait time_now unchanged, compute PT unchanged; fresh baseline required"
+}

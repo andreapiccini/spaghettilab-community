@@ -1,0 +1,5 @@
+# Diagnostic callback and literals, counted in the same 8KiB timing reserve.
+[mapping:sbb_core1_tick_phase]
+archive: libesp32s3.a
+entries:
+    hal_deadline_esp32s3:deadlineTickPhase (noflash_text)

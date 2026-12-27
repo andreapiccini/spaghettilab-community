@@ -1,3 +1,5 @@
+> Nuova indagine: [margine ack, fase e confronto192](TIMER_PHASE_ACK_2026-12-27.md). B192 diagnostico migliora timing ma perde circa23% di progressi compute: NON adottato. C0 scartato. Owner153 completa50–54: sonda fase tick, lettura dopo Stop e ripristino obbligatorio63a protetto. Nessun bootloader/QE modificato.
+
 > Aggiornamento: [riordino completato e verifiche](READABILITY_FOLLOWUP_2026-12-27.md). Nuovo BIN compilato, misura fisica ancora da eseguire; owner153 ha completato38 comandi, prossimo39. Scheda al riferimento b6, boot675/crash0, radio spente e programma vuoto. Le risposte inattive USB hanno richiesto recuperi logici: nuova barriera di identità prima del caricamento.
 
 > **Stato corrente verificato:** [due prove scartate e ritorno](TIMER_OVER10_DISPATCH_2026-12-27.md).

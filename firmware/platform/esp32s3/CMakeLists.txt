@@ -45,6 +45,10 @@ if(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT)
   list(APPEND _timing_ldfragments runtime_prefix_heartbeat.lf)
 endif()
 
+if(SBB_DIAG_CORE1_TICK_PHASE)
+  list(APPEND _timing_ldfragments timer_tick_phase.lf)
+endif()
+
 if(SBB_EXPERIMENT_PM_RUNTIME_IRAM)
   list(APPEND _timing_ldfragments program_manager_runtime.lf)
 endif()

@@ -1,0 +1,139 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -459,6 +459,34 @@
+     message(FATAL_ERROR "Select exactly one R2 deadline lead, legacy burst excluded")
+   endif()
+   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD_64US=1)
++endif()
++
++option(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC "Bench-only override of lead64 to 192us; not a production CPU tradeoff" OFF)
++if(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
++    message(FATAL_ERROR "Diagnostic lead192 requires board R2 lead64 reference")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC=1)
++endif()
++
++option(SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS "Bench-only early wait scan; preserve final true-deadline scan" OFF)
++if(SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US OR SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC OR
++     SBB_DIAG_DEADLINE_ACK_HISTOGRAM)
++    message(FATAL_ERROR "Prewarm comparison requires isolated board R2 lead64 profile")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS=1)
++endif()
++
++option(SBB_DIAG_DEADLINE_ACK_HISTOGRAM "Bench-only first-ack margin histogram; no steady-state logging" OFF)
++if(SBB_DIAG_DEADLINE_ACK_HISTOGRAM)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US)
++    message(FATAL_ERROR "Ack histogram requires board R2 deadline lead64 profile")
++  endif()
++  add_compile_definitions(SBB_DIAG_DEADLINE_ACK_HISTOGRAM=1)
+ endif()
+ 
+ option(SBB_EXPERIMENT_FLASH_LOCAL_IRAM "Canonical short local VM cases in IRAM within approved cap" OFF)
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -28,7 +28,10 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/queue.h"
+ #include "esp_attr.h"
+-#if defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
++#if defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                         \
++    SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC
++#define DEADLINE_WAKE_LEAD_US 192u
++#elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
+ #define DEADLINE_WAKE_LEAD_US 64u
+ #elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_48US) && SBB_EXPERIMENT_DEADLINE_LEAD_48US
+ #define DEADLINE_WAKE_LEAD_US 48u
+@@ -50,6 +53,16 @@
+ static atomic_uint pending;
+ static atomic_uint active;
+ static uint64_t target;
++#if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
++/* Runtime-only counters, inspected after Stop; no logging on the timed path. */
++volatile struct
++{
++    uint64_t lastTarget;
++    uint32_t bins[8];
++    uint32_t maximumLateUs;
++} sbb_deadline_ack_histogram;
++#endif
++
+ /* Read-only bench evidence; no API or allocation in the steady-state. */
+ volatile uint32_t sbb_deadline_heap_bytes;
+ volatile int sbb_deadline_irq_core = -1;
+@@ -360,6 +373,54 @@
+     {
+         uint64_t now = hal_time_us();
+         int64_t remaining = (int64_t)(target - now);
++#if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
++        if (sbb_deadline_ack_histogram.lastTarget != target)
++        {
++            sbb_deadline_ack_histogram.lastTarget = target;
++            unsigned bin;
++            if (remaining > 40)
++            {
++                bin = 0;
++            }
++            else if (remaining > 20)
++            {
++                bin = 1;
++            }
++            else if (remaining > 5)
++            {
++                bin = 2;
++            }
++            else if (remaining > 0)
++            {
++                bin = 3;
++            }
++            else
++            {
++                uint64_t lateUs = (uint64_t)(-remaining);
++                if (lateUs <= 10)
++                {
++                    bin = 4;
++                }
++                else if (lateUs <= 30)
++                {
++                    bin = 5;
++                }
++                else if (lateUs <= 60)
++                {
++                    bin = 6;
++                }
++                else
++                {
++                    bin = 7;
++                }
++                if (lateUs > sbb_deadline_ack_histogram.maximumLateUs)
++                {
++                    sbb_deadline_ack_histogram.maximumLateUs = (uint32_t)lateUs;
++                }
++            }
++            sbb_deadline_ack_histogram.bins[bin]++;
++        }
++#endif
+         if (remaining > 0 && remaining <= DEADLINE_WAKE_LEAD_US)
+         {
+             while ((int64_t)(target - hal_time_us()) > 0)
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -1173,6 +1173,13 @@
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_checkpoint(2);
+ #endif
++#if defined(SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS) && SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS
++    if (hal_deadline_pending())
++    {
++        /* Prepare existing waits; the final scan still checks the true deadline. */
++        wake_waits();
++    }
++#endif
+     hal_deadline_ack();
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+     hal_latency_light_span(905);

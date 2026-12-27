@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "bins": [
+    17384,
+    9360,
+    4663,
+    1026,
+    1634,
+    1382,
+    304,
+    4
+  ],
+  "max_late_us": 70,
+  "last_target": 69505253,
+  "total_acks": 35757,
+  "late_acks": 3324,
+  "scope": "One ack per distinct target, includes setup/cleanup waits; debugger only after functional window; next action MUST normal protected OTA"
+}

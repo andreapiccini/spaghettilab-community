@@ -1,0 +1,8 @@
+{
+  "base": "555225b6bb21568ecf0f20dc0deba7d8088cfb4d",
+  "patch": "prewarm-rejected.patch",
+  "flag": "SBB_EXPERIMENT_DEADLINE_PREWARM_WAITS=ON",
+  "other_new_flags": "ACK_HISTOGRAM=OFF, LEAD192_DIAGNOSTIC=OFF",
+  "profile": "same explicit b6 placement flags described in readability build evidence; historical source overlay frozen before new tick probe",
+  "status": "rejected, not production"
+}
