@@ -1,0 +1,1041 @@
+{
+  "header": {
+    "version": 1,
+    "frozen": 1,
+    "seen": 36046,
+    "unmatched": 0,
+    "invalid": 216,
+    "early": 0,
+    "over10": 583,
+    "over40": 26,
+    "over80": 0,
+    "over100": 0
+  },
+  "scope": "Same-event callback/phase/ready/clock; wall time includes interruptions, cache stalls and probe cost. Original placements retained. Does not reconstruct a historical normal-image event.",
+  "peaks": [
+    {
+      "extra": 79,
+      "due": 37705437,
+      "value": 37705516,
+      "value_cycles": 528313790,
+      "irq_cycles": 528278479,
+      "irq_phase": 602,
+      "ready_cycles": 528311783,
+      "count": 12,
+      "flags": 0,
+      "irq_relative_us": -68.12916666666666,
+      "ready_relative_us": 70.6375,
+      "ready_to_value_us": 8.3625,
+      "segments": [
+        {
+          "phase": 602,
+          "name": "publish value commit",
+          "start_us": -68.12916666666666,
+          "end_us": -39.875,
+          "wall_us": 28.254166666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 603,
+          "name": "publish subscriber delivery",
+          "start_us": -39.875,
+          "end_us": -25.84166666666667,
+          "wall_us": 14.033333333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 604,
+          "name": "publish quality propagation",
+          "start_us": -25.84166666666667,
+          "end_us": -20.691666666666663,
+          "wall_us": 5.150000000000006,
+          "after_due_us": 0
+        },
+        {
+          "phase": 605,
+          "name": "publish unlock entry",
+          "start_us": -20.691666666666663,
+          "end_us": -12.870833333333337,
+          "wall_us": 7.820833333333326,
+          "after_due_us": 0
+        },
+        {
+          "phase": 606,
+          "name": "publish after unlock",
+          "start_us": -12.870833333333337,
+          "end_us": -11.837500000000006,
+          "wall_us": 1.0333333333333314,
+          "after_due_us": 0
+        },
+        {
+          "phase": 607,
+          "name": "publish local callbacks",
+          "start_us": -11.837500000000006,
+          "end_us": -4.412499999999994,
+          "wall_us": 7.425000000000011,
+          "after_due_us": 0
+        },
+        {
+          "phase": 608,
+          "name": "publish remote callbacks",
+          "start_us": -4.412499999999994,
+          "end_us": 3.0999999999999943,
+          "wall_us": 7.512499999999989,
+          "after_due_us": 3.0999999999999943
+        },
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": 3.0999999999999943,
+          "end_us": 34.075,
+          "wall_us": 30.97500000000001,
+          "after_due_us": 30.97500000000001
+        },
+        {
+          "phase": 504,
+          "name": "publish exit",
+          "start_us": 34.075,
+          "end_us": 36.75,
+          "wall_us": 2.674999999999997,
+          "after_due_us": 2.674999999999997
+        },
+        {
+          "phase": 405,
+          "name": "ordinary VM fragment",
+          "start_us": 36.75,
+          "end_us": 41.50416666666667,
+          "wall_us": 4.75416666666667,
+          "after_due_us": 4.75416666666667
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 41.50416666666667,
+          "end_us": 58.575,
+          "wall_us": 17.070833333333333,
+          "after_due_us": 17.070833333333333
+        },
+        {
+          "phase": 407,
+          "name": "commands after fragment",
+          "start_us": 58.575,
+          "end_us": 61.50833333333333,
+          "wall_us": 2.93333333333333,
+          "after_due_us": 2.93333333333333
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 61.50833333333333,
+          "end_us": 79.0,
+          "wall_us": 17.491666666666667,
+          "after_due_us": 17.491666666666667
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": 3.0999999999999943,
+          "end_us": 34.075,
+          "wall_us": 30.97500000000001,
+          "after_due_us": 30.97500000000001
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 61.50833333333333,
+          "end_us": 79.0,
+          "wall_us": 17.491666666666667,
+          "after_due_us": 17.491666666666667
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 41.50416666666667,
+          "end_us": 58.575,
+          "wall_us": 17.070833333333333,
+          "after_due_us": 17.070833333333333
+        }
+      ]
+    },
+    {
+      "extra": 71,
+      "due": 23640762,
+      "value": 23640833,
+      "value_cycles": 1447757037,
+      "irq_cycles": 1447723985,
+      "irq_phase": 602,
+      "ready_cycles": 1447755720,
+      "count": 12,
+      "flags": 0,
+      "irq_relative_us": -66.71666666666667,
+      "ready_relative_us": 65.5125,
+      "ready_to_value_us": 5.4875,
+      "segments": [
+        {
+          "phase": 602,
+          "name": "publish value commit",
+          "start_us": -66.71666666666667,
+          "end_us": -36.12083333333334,
+          "wall_us": 30.59583333333333,
+          "after_due_us": 0
+        },
+        {
+          "phase": 603,
+          "name": "publish subscriber delivery",
+          "start_us": -36.12083333333334,
+          "end_us": -19.91666666666667,
+          "wall_us": 16.204166666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 604,
+          "name": "publish quality propagation",
+          "start_us": -19.91666666666667,
+          "end_us": -14.766666666666666,
+          "wall_us": 5.150000000000006,
+          "after_due_us": 0
+        },
+        {
+          "phase": 605,
+          "name": "publish unlock entry",
+          "start_us": -14.766666666666666,
+          "end_us": -9.4375,
+          "wall_us": 5.329166666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 606,
+          "name": "publish after unlock",
+          "start_us": -9.4375,
+          "end_us": -7.683333333333337,
+          "wall_us": 1.7541666666666629,
+          "after_due_us": 0
+        },
+        {
+          "phase": 607,
+          "name": "publish local callbacks",
+          "start_us": -7.683333333333337,
+          "end_us": 5.970833333333331,
+          "wall_us": 13.654166666666669,
+          "after_due_us": 5.970833333333331
+        },
+        {
+          "phase": 608,
+          "name": "publish remote callbacks",
+          "start_us": 5.970833333333331,
+          "end_us": 14.237499999999997,
+          "wall_us": 8.266666666666666,
+          "after_due_us": 8.266666666666666
+        },
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": 14.237499999999997,
+          "end_us": 41.11666666666667,
+          "wall_us": 26.87916666666667,
+          "after_due_us": 26.87916666666667
+        },
+        {
+          "phase": 504,
+          "name": "publish exit",
+          "start_us": 41.11666666666667,
+          "end_us": 43.79166666666667,
+          "wall_us": 2.6750000000000043,
+          "after_due_us": 2.6750000000000043
+        },
+        {
+          "phase": 405,
+          "name": "ordinary VM fragment",
+          "start_us": 43.79166666666667,
+          "end_us": 48.54166666666667,
+          "wall_us": 4.75,
+          "after_due_us": 4.75
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 48.54166666666667,
+          "end_us": 57.3125,
+          "wall_us": 8.770833333333329,
+          "after_due_us": 8.770833333333329
+        },
+        {
+          "phase": 407,
+          "name": "commands after fragment",
+          "start_us": 57.3125,
+          "end_us": 60.24583333333334,
+          "wall_us": 2.933333333333337,
+          "after_due_us": 2.933333333333337
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 60.24583333333334,
+          "end_us": 71.0,
+          "wall_us": 10.754166666666663,
+          "after_due_us": 10.754166666666663
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": 14.237499999999997,
+          "end_us": 41.11666666666667,
+          "wall_us": 26.87916666666667,
+          "after_due_us": 26.87916666666667
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 60.24583333333334,
+          "end_us": 71.0,
+          "wall_us": 10.754166666666663,
+          "after_due_us": 10.754166666666663
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 48.54166666666667,
+          "end_us": 57.3125,
+          "wall_us": 8.770833333333329,
+          "after_due_us": 8.770833333333329
+        }
+      ]
+    },
+    {
+      "extra": 66,
+      "due": 38073406,
+      "value": 38073472,
+      "value_cycles": 616623206,
+      "irq_cycles": 616591738,
+      "irq_phase": 603,
+      "ready_cycles": 616621898,
+      "count": 11,
+      "flags": 0,
+      "irq_relative_us": -65.11666666666667,
+      "ready_relative_us": 60.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 603,
+          "name": "publish subscriber delivery",
+          "start_us": -65.11666666666667,
+          "end_us": -56.84166666666667,
+          "wall_us": 8.275000000000006,
+          "after_due_us": 0
+        },
+        {
+          "phase": 604,
+          "name": "publish quality propagation",
+          "start_us": -56.84166666666667,
+          "end_us": -51.704166666666666,
+          "wall_us": 5.137500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 605,
+          "name": "publish unlock entry",
+          "start_us": -51.704166666666666,
+          "end_us": -44.7375,
+          "wall_us": 6.966666666666669,
+          "after_due_us": 0
+        },
+        {
+          "phase": 606,
+          "name": "publish after unlock",
+          "start_us": -44.7375,
+          "end_us": -38.3,
+          "wall_us": 6.4375,
+          "after_due_us": 0
+        },
+        {
+          "phase": 607,
+          "name": "publish local callbacks",
+          "start_us": -38.3,
+          "end_us": -26.83333333333333,
+          "wall_us": 11.466666666666669,
+          "after_due_us": 0
+        },
+        {
+          "phase": 608,
+          "name": "publish remote callbacks",
+          "start_us": -26.83333333333333,
+          "end_us": -18.49166666666666,
+          "wall_us": 8.341666666666669,
+          "after_due_us": 0
+        },
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": -18.49166666666666,
+          "end_us": 19.258333333333333,
+          "wall_us": 37.74999999999999,
+          "after_due_us": 19.258333333333333
+        },
+        {
+          "phase": 504,
+          "name": "publish exit",
+          "start_us": 19.258333333333333,
+          "end_us": 22.424999999999997,
+          "wall_us": 3.1666666666666643,
+          "after_due_us": 3.1666666666666643
+        },
+        {
+          "phase": 405,
+          "name": "ordinary VM fragment",
+          "start_us": 22.424999999999997,
+          "end_us": 27.174999999999997,
+          "wall_us": 4.75,
+          "after_due_us": 4.75
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 27.174999999999997,
+          "end_us": 47.545833333333334,
+          "wall_us": 20.370833333333337,
+          "after_due_us": 20.370833333333337
+        },
+        {
+          "phase": 407,
+          "name": "commands after fragment",
+          "start_us": 47.545833333333334,
+          "end_us": 51.3375,
+          "wall_us": 3.7916666666666643,
+          "after_due_us": 3.7916666666666643
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 51.3375,
+          "end_us": 66.0,
+          "wall_us": 14.662500000000001,
+          "after_due_us": 14.662500000000001
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 27.174999999999997,
+          "end_us": 47.545833333333334,
+          "wall_us": 20.370833333333337,
+          "after_due_us": 20.370833333333337
+        },
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": -18.49166666666666,
+          "end_us": 19.258333333333333,
+          "wall_us": 37.74999999999999,
+          "after_due_us": 19.258333333333333
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 51.3375,
+          "end_us": 66.0,
+          "wall_us": 14.662500000000001,
+          "after_due_us": 14.662500000000001
+        }
+      ]
+    },
+    {
+      "extra": 65,
+      "due": 51750173,
+      "value": 51750238,
+      "value_cycles": 3899047100,
+      "irq_cycles": 3899016052,
+      "irq_phase": 602,
+      "ready_cycles": 3899045797,
+      "count": 12,
+      "flags": 0,
+      "irq_relative_us": -64.36666666666667,
+      "ready_relative_us": 59.57083333333333,
+      "ready_to_value_us": 5.429166666666666,
+      "segments": [
+        {
+          "phase": 602,
+          "name": "publish value commit",
+          "start_us": -64.36666666666667,
+          "end_us": -50.63333333333334,
+          "wall_us": 13.733333333333334,
+          "after_due_us": 0
+        },
+        {
+          "phase": 603,
+          "name": "publish subscriber delivery",
+          "start_us": -50.63333333333334,
+          "end_us": -34.42916666666666,
+          "wall_us": 16.20416666666668,
+          "after_due_us": 0
+        },
+        {
+          "phase": 604,
+          "name": "publish quality propagation",
+          "start_us": -34.42916666666666,
+          "end_us": -29.27916666666667,
+          "wall_us": 5.1499999999999915,
+          "after_due_us": 0
+        },
+        {
+          "phase": 605,
+          "name": "publish unlock entry",
+          "start_us": -29.27916666666667,
+          "end_us": -23.950000000000003,
+          "wall_us": 5.329166666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 606,
+          "name": "publish after unlock",
+          "start_us": -23.950000000000003,
+          "end_us": -22.19583333333334,
+          "wall_us": 1.7541666666666629,
+          "after_due_us": 0
+        },
+        {
+          "phase": 607,
+          "name": "publish local callbacks",
+          "start_us": -22.19583333333334,
+          "end_us": -8.529166666666669,
+          "wall_us": 13.666666666666671,
+          "after_due_us": 0
+        },
+        {
+          "phase": 608,
+          "name": "publish remote callbacks",
+          "start_us": -8.529166666666669,
+          "end_us": -0.24166666666666003,
+          "wall_us": 8.287500000000009,
+          "after_due_us": 0
+        },
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": -0.24166666666666003,
+          "end_us": 33.84583333333333,
+          "wall_us": 34.08749999999999,
+          "after_due_us": 33.84583333333333
+        },
+        {
+          "phase": 504,
+          "name": "publish exit",
+          "start_us": 33.84583333333333,
+          "end_us": 38.17916666666667,
+          "wall_us": 4.333333333333336,
+          "after_due_us": 4.333333333333336
+        },
+        {
+          "phase": 405,
+          "name": "ordinary VM fragment",
+          "start_us": 38.17916666666667,
+          "end_us": 42.92916666666667,
+          "wall_us": 4.75,
+          "after_due_us": 4.75
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 42.92916666666667,
+          "end_us": 47.75416666666666,
+          "wall_us": 4.824999999999996,
+          "after_due_us": 4.824999999999996
+        },
+        {
+          "phase": 407,
+          "name": "commands after fragment",
+          "start_us": 47.75416666666666,
+          "end_us": 50.4875,
+          "wall_us": 2.7333333333333343,
+          "after_due_us": 2.7333333333333343
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 50.4875,
+          "end_us": 65.0,
+          "wall_us": 14.512500000000003,
+          "after_due_us": 14.512500000000003
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 609,
+          "name": "publish wake recipients",
+          "start_us": -0.24166666666666003,
+          "end_us": 33.84583333333333,
+          "wall_us": 34.08749999999999,
+          "after_due_us": 33.84583333333333
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 50.4875,
+          "end_us": 65.0,
+          "wall_us": 14.512500000000003,
+          "after_due_us": 14.512500000000003
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 42.92916666666667,
+          "end_us": 47.75416666666666,
+          "wall_us": 4.824999999999996,
+          "after_due_us": 4.824999999999996
+        }
+      ]
+    },
+    {
+      "extra": 59,
+      "due": 52931288,
+      "value": 52931347,
+      "value_cycles": 4182513125,
+      "irq_cycles": 4182482896,
+      "irq_phase": 3,
+      "ready_cycles": 4182511784,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -66.95416666666667,
+      "ready_relative_us": 53.4125,
+      "ready_to_value_us": 5.5875,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -66.95416666666667,
+          "end_us": -58.62916666666666,
+          "wall_us": 8.325000000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -58.62916666666666,
+          "end_us": -46.795833333333334,
+          "wall_us": 11.833333333333329,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -46.795833333333334,
+          "end_us": -38.6375,
+          "wall_us": 8.158333333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -38.6375,
+          "end_us": -15.075000000000003,
+          "wall_us": 23.5625,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -15.075000000000003,
+          "end_us": -6.566666666666663,
+          "wall_us": 8.50833333333334,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -6.566666666666663,
+          "end_us": 1.12916666666667,
+          "wall_us": 7.695833333333333,
+          "after_due_us": 1.12916666666667
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.12916666666667,
+          "end_us": 29.429166666666667,
+          "wall_us": 28.299999999999997,
+          "after_due_us": 28.299999999999997
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 29.429166666666667,
+          "end_us": 49.2125,
+          "wall_us": 19.78333333333333,
+          "after_due_us": 19.78333333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.2125,
+          "end_us": 59.0,
+          "wall_us": 9.787500000000001,
+          "after_due_us": 9.787500000000001
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.12916666666667,
+          "end_us": 29.429166666666667,
+          "wall_us": 28.299999999999997,
+          "after_due_us": 28.299999999999997
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 29.429166666666667,
+          "end_us": 49.2125,
+          "wall_us": 19.78333333333333,
+          "after_due_us": 19.78333333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.2125,
+          "end_us": 59.0,
+          "wall_us": 9.787500000000001,
+          "after_due_us": 9.787500000000001
+        }
+      ]
+    },
+    {
+      "extra": 56,
+      "due": 47814109,
+      "value": 47814165,
+      "value_cycles": 2954389616,
+      "irq_cycles": 2954360452,
+      "irq_phase": 615,
+      "ready_cycles": 2954387585,
+      "count": 6,
+      "flags": 0,
+      "irq_relative_us": -65.51666666666667,
+      "ready_relative_us": 47.5375,
+      "ready_to_value_us": 8.4625,
+      "segments": [
+        {
+          "phase": 615,
+          "name": "prepared full commit",
+          "start_us": -65.51666666666667,
+          "end_us": -52.787499999999994,
+          "wall_us": 12.729166666666671,
+          "after_due_us": 0
+        },
+        {
+          "phase": 601,
+          "name": "publish validation",
+          "start_us": -52.787499999999994,
+          "end_us": 6.845833333333331,
+          "wall_us": 59.633333333333326,
+          "after_due_us": 6.845833333333331
+        },
+        {
+          "phase": 504,
+          "name": "publish exit",
+          "start_us": 6.845833333333331,
+          "end_us": 9.5,
+          "wall_us": 2.6541666666666686,
+          "after_due_us": 2.6541666666666686
+        },
+        {
+          "phase": 405,
+          "name": "ordinary VM fragment",
+          "start_us": 9.5,
+          "end_us": 11.279166666666669,
+          "wall_us": 1.7791666666666686,
+          "after_due_us": 1.7791666666666686
+        },
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 11.279166666666669,
+          "end_us": 34.62083333333334,
+          "wall_us": 23.34166666666667,
+          "after_due_us": 23.34166666666667
+        },
+        {
+          "phase": 407,
+          "name": "commands after fragment",
+          "start_us": 34.62083333333334,
+          "end_us": 38.4125,
+          "wall_us": 3.7916666666666643,
+          "after_due_us": 3.7916666666666643
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 38.4125,
+          "end_us": 56.0,
+          "wall_us": 17.5875,
+          "after_due_us": 17.5875
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 406,
+          "name": "turn accounting",
+          "start_us": 11.279166666666669,
+          "end_us": 34.62083333333334,
+          "wall_us": 23.34166666666667,
+          "after_due_us": 23.34166666666667
+        },
+        {
+          "phase": 408,
+          "name": "rearm and urgent checkpoint",
+          "start_us": 38.4125,
+          "end_us": 56.0,
+          "wall_us": 17.5875,
+          "after_due_us": 17.5875
+        },
+        {
+          "phase": 601,
+          "name": "publish validation",
+          "start_us": -52.787499999999994,
+          "end_us": 6.845833333333331,
+          "wall_us": 59.633333333333326,
+          "after_due_us": 6.845833333333331
+        }
+      ]
+    },
+    {
+      "extra": 56,
+      "due": 63276114,
+      "value": 63276170,
+      "value_cycles": 2370303364,
+      "irq_cycles": 2370274101,
+      "irq_phase": 13,
+      "ready_cycles": 2370302104,
+      "count": 9,
+      "flags": 0,
+      "irq_relative_us": -65.92916666666666,
+      "ready_relative_us": 50.75,
+      "ready_to_value_us": 5.25,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -65.92916666666666,
+          "end_us": -64.0,
+          "wall_us": 1.92916666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -64.0,
+          "end_us": -48.52916666666667,
+          "wall_us": 15.470833333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -48.52916666666667,
+          "end_us": -44.87916666666666,
+          "wall_us": 3.6500000000000057,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -44.87916666666666,
+          "end_us": -37.0,
+          "wall_us": 7.879166666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -37.0,
+          "end_us": -16.262500000000003,
+          "wall_us": 20.737499999999997,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -16.262500000000003,
+          "end_us": -7.00416666666667,
+          "wall_us": 9.258333333333333,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -7.00416666666667,
+          "end_us": -4.208333333333336,
+          "wall_us": 2.7958333333333343,
+          "after_due_us": 0
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -4.208333333333336,
+          "end_us": 20.6875,
+          "wall_us": 24.895833333333336,
+          "after_due_us": 20.6875
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 20.6875,
+          "end_us": 46.45,
+          "wall_us": 25.762500000000003,
+          "after_due_us": 25.762500000000003
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 46.45,
+          "end_us": 56.0,
+          "wall_us": 9.549999999999997,
+          "after_due_us": 9.549999999999997
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 20.6875,
+          "end_us": 46.45,
+          "wall_us": 25.762500000000003,
+          "after_due_us": 25.762500000000003
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -4.208333333333336,
+          "end_us": 20.6875,
+          "wall_us": 24.895833333333336,
+          "after_due_us": 20.6875
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 46.45,
+          "end_us": 56.0,
+          "wall_us": 9.549999999999997,
+          "after_due_us": 9.549999999999997
+        }
+      ]
+    },
+    {
+      "extra": 55,
+      "due": 53351288,
+      "value": 53351343,
+      "value_cycles": 4283312258,
+      "irq_cycles": 4283283157,
+      "irq_phase": 3,
+      "ready_cycles": 4283310974,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -66.25416666666666,
+      "ready_relative_us": 49.65,
+      "ready_to_value_us": 5.35,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -66.25416666666666,
+          "end_us": -61.54166666666667,
+          "wall_us": 4.7124999999999915,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -61.54166666666667,
+          "end_us": -49.712500000000006,
+          "wall_us": 11.829166666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -49.712500000000006,
+          "end_us": -41.55416666666666,
+          "wall_us": 8.158333333333346,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -41.55416666666666,
+          "end_us": -15.908333333333331,
+          "wall_us": 25.64583333333333,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -15.908333333333331,
+          "end_us": -7.391666666666666,
+          "wall_us": 8.516666666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -7.391666666666666,
+          "end_us": -3.8583333333333343,
+          "wall_us": 3.5333333333333314,
+          "after_due_us": 0
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -3.8583333333333343,
+          "end_us": 24.441666666666666,
+          "wall_us": 28.3,
+          "after_due_us": 24.441666666666666
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 24.441666666666666,
+          "end_us": 45.74583333333334,
+          "wall_us": 21.30416666666667,
+          "after_due_us": 21.30416666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 45.74583333333334,
+          "end_us": 55.0,
+          "wall_us": 9.254166666666663,
+          "after_due_us": 9.254166666666663
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -3.8583333333333343,
+          "end_us": 24.441666666666666,
+          "wall_us": 28.3,
+          "after_due_us": 24.441666666666666
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 24.441666666666666,
+          "end_us": 45.74583333333334,
+          "wall_us": 21.30416666666667,
+          "after_due_us": 21.30416666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 45.74583333333334,
+          "end_us": 55.0,
+          "wall_us": 9.254166666666663,
+          "after_due_us": 9.254166666666663
+        }
+      ]
+    }
+  ]
+}

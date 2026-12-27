@@ -367,6 +367,23 @@
       "cacheVariables": {
         "SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT": "ON"
       }
+    },
+    {
+      "name": "timer-publish-wake-bits-candidate",
+      "inherits": "timer-post-scheduler-candidate",
+      "displayName": "Experimental actual publication wake recipients screen",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_BUS_WAKE_BITS": "ON"
+      }
+    },
+    {
+      "name": "timer-debug-empty-candidate",
+      "inherits": "timer-post-scheduler-candidate",
+      "displayName": "Experimental empty debug service guard screen",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_DEBUG_EMPTY_GUARD": "ON",
+        "SBB_EXPERIMENT_BUS_WAKE_BITS": "OFF"
+      }
     }
   ],
   "buildPresets": [

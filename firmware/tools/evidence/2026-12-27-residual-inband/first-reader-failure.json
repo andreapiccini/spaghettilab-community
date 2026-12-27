@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "Read complete frozen timing report through existing authenticated Flow log stream after Stop/Delete/radioOFF; no JTAG or core halt",
+  "debugger_connected": false,
+  "core_halt_used": false,
+  "transport": "existing_log_records",
+  "image_identity_method": "Exact OTA image receipt plus SDK confirmation and Hello before physical window",
+  "image_sha256": "230579301abbb5525110297ab19c69934681acdde29ab1badb71e0c6c5738e3d",
+  "error": "AssertionError('Incomplete frozen report: 0/594 words')"
+}

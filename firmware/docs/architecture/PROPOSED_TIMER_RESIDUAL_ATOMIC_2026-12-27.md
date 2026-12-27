@@ -1,0 +1,75 @@
+# DEC-TIMER-RESIDUAL-ATOMIC — ciclo R4 e seguenti
+
+Andrea richiede una sessione unica: iterare sulle cause del residuo fino all'obiettivo osservato di tutti i picchi sotto10µs, senza peggiorare media,CPU o funzioni. La delega temporale autorizza modifiche ragionate anche architetturali; ogni variante mantiene un checkpoint e viene provata60s. Non fermare la sessione soltanto per comunicare un miglioramento parziale. Se il banco non è recuperabile senza intervento fisico,registrare il blocco e chiedere quel solo intervento.
+
+## Riferimento e questioni aperte
+
+Base df4b74d, normale3dab8419:77407attese/media7,096632/max55/1326oltre10/7oltre40,compute38447,64/s,CPUaggregata89,648%. SondeOFF,stessaSDK,240MHz,radioREADY,noADC/traffico radio. Owner156 vivo dopo7. Non assegnare i sette eventi alla causa precedente senza una nuova traccia.
+
+## R4 — localizzazione con lettura finale via log
+
+Riutilizzare la sonda nativa solo-fasi,stesse collocazioni e callback appaiato. Eliminare la necessità di JTAG per leggere il report: la USB ha perso risposte dopo le precedenti sessioni con debugger; è una correlazione,non una causa elettrica dimostrata.
+
+Aggiungere soltanto sotto SBB_DIAG_NATIVE_TIMER_PHASE un getter HAL di una parola del report congelato e un numero di parole costante verificato staticamente. Il getter rifiuta report non congelato o raccolta ancora abilitata. Application Entry emette una parola per giro nei log esistenti, solo dopo Delete e ripristino del livello INFO. Durante il programma non emette log né copia il report. La raccolta rimane a valle del clockVM,otto eventi maggiori,ring64/32confini; i tempi diagnostici non attestano prestazioni normali.
+
+Confine diagnosticoHAL→Entry→diagnostics,nessuna nuova APIFlow/persistenza/chiave. Nessun puntatore arbitrario o dato utente: solo il report temporale privato di questa sonda. Report2376B,594parole,meno di10KiB di log finali nelring esistente64KiB. Nuovo cursore4B,nessuna allocazione/task/coda. Totale dati diagnostici≤4096B,IRAMselezionata≤8192B contando callback/literal/padding. Lettura autenticata attraverso canaleFlow/log già esistente. Nessun arresto core/debugger/reset durante la prova o lettura; getter/cursore/sonda rimossi dal normale prima delle correzioni.
+
+File:headerHAL,hal_deadline/native_timer_phase,interpreter/svc_time/debug,Entry,CMake. Rischi: log persi o incompleti,costo della sonda e marcatori,nuovo indice tra Load/Delete. Validare594indici e payload coerenti,versione/frozen/count,stato privo di programma e radioOFF. Un report parziale non è un risultato valido. Conservare timeline invalide e non attribuire gli intervalli a CPU esclusiva.
+
+## Sequenza e decisioni
+
+1.Compilare e verificare SDK invariata,budget effettivo e percorsi ISR originali.
+2.Caricare sonda con confermaSDK;misurare60s stessafixturefd32 e radioREADY.
+3.Stop/Delete/radioOFF,leggere tutti i log congelati senzaJTAG.
+4.Archiviare e rimuovere sonde;ritorno normale esatto3dab protetto/confermatoSDK.
+5.Localizzare la causa e rivedere implementazione/chiamanti/ownership prima di scegliere una correzione;aggiornare il piano con quella causa.
+6.Prova60s senza sonda,confronto media,massimo,quoteoltre10/40,anticipi,CPU e lavoro compute. Non tenere varianti peggiorative o che risparmiano lavoro togliendolo.
+7.Se utile,conferma e regressioni pertinenti. Se resta un residuo,nuova localizzazione sul candidato,senza chiudere il ciclo come risolto.
+
+Per R5 e successive registrare prima del codice i file e contratti della causa specifica,risorse,rischi e rollback; la delega non autorizza cambi di soglie/capacità,protezioni,clock,SDK,bootloader,eFuse/chiavi/erase o main/tag/release in questo ciclo.
+
+### Revisione della lettura R4 prima del caricamento
+
+La prima compilazione si ferma prima di produrre un'immagine: il getter già esistente diagnostics_profile_level è compilato solo per altri profili diagnostici. Estendere il medesimo guard aNATIVE_TIMER_PHASE in diagnostics.c/header,senza attivare quei profili e senza cambiare la funzione. È usato soltanto a raccolta disabilitata. Il getter del report rifiuta anche versioni diverse da1 o report privi di campioni,evitando emissioni vuote durante init/Load. Conservare il fallimento di compilazione; nessuna immagineR4 iniziale caricata.
+
+## R4b esito e R4c prima della correzione
+
+Report completo letto senzaJTAG:594parole,37014attese/media7,149457/max48,460oltre10/4oltre40,0anticipi/crash;157timelineinvalide contate,8massimi validi.5/8 attraversano Scheduler ordinario,1Rows,2debug. Primo48:callback−66,52µs,pronto+42,65µs,pronto→clock5,35µs,nessun confineEntryintermedio. Non sappiamo ancora se sia il frammento di istruzioni,una syscall o il prefisso Scheduler.
+
+Il primo lettore cercava erroneamente source7:il sorgente generato definisce Scheduler20. Dati già presenti,corretti offline senza nuova misura;1124copie identiche dei record,594indici senza conflitti. Errore conservato. Ritorno normale3dab conSDK eguard passato,boot725/crash0;nessun bloccoUSB in questo ciclo senzaJTAG. Flagattentionowner156 si riferisce al lettore fallito,non a un fault della scheda.
+
+R4c aggiunge marcatori soltanto nelle funzioniFlash scheduler_round (drain/refresh/wake/turno/contabilità) e svc_publish (validazione/istanza/commit/ritorno). Nessun cambiamento funzionale,nessuna istruzione aggiunta al corpoIRAM dell'interprete,nessun dato statico nuovo;stesso tettoIRAM e dati delR4b. Stesso minuto e lettura finale via log con source derivata dalheader. Se la classe diventa interna al frammento o a publish,leggere quel percorso prima di pianificare R5;non abilitare flag di preemption senza verificarne impatto su lavoro utile.
+
+## R4c esito e R4d di localizzazione interna
+
+Report36553attese/max66:due eventi maggiori callback nella richiesta publish,seguiti da contabilità/riarmo;cinque neldebug,unoRows. Primo66:publishoccupa33,48µs dopo la scadenza,poi7,45µs di resto frammento,9,79contabilità,3,51comandi,10,83checkpoint;pronto→clock5,46. Secondopublish53ha22,23µs residui inrichiesta. Tutti8validi,114timelineinvalide contate. Ritorno normale3dab previsto dalciclo.
+
+R4d inserisce marcatoriFlash solo sul percorso preparedVM:prima/dopo trylock,selezione inblocchi32,ultimo confine senzaeffetti,commit,unlock,callback/remoti/risvegli. Gli altri publisherCore0 non scrivono la sonda:marcatori di publishAt ammessi soltanto con prepared nonNULL,unico chiamanteattuale RuntimeVM. Nessun campo o comportamento nuovo,stessi budget. Serve distinguere scansione preparatoria dal commit e distribuzione;non ridurre granulosità o cambiare algoritmo prima deldato. Gli intervalli restano wall inclusivi di interrupt/cache/sonda.
+
+## R5 — enumerazione dei soli risvegli effettivi
+
+R4d localizza i maggiori eventi nel tratto finale publish:il ciclo destinatari occupa26,88–37,75µs nei casi mostrati,seguito dalla contabilità/riarmo delturno. La preparazione non è la causa di questi eventi:callback incommit/delivery,poi ilritardo attraversa risvegli e turno. Source attuale INTERNAL_BUS_SUBSCRIBERS=48,maschera64bit. Corretto il numero64 inizialmente comunicato come numero destinatarî.
+
+Provare il percorso esistente SBB_EXPERIMENT_BUS_WAKE_BITS=ON,senza nuove logiche. Enumera to_wake|overflow conctz e cancellazione delbit meno significativo,in ordine crescente. Per ogniindice mantiene prima warningoverflow,poi hook;nullhook e mascheravuota conservano comportamento. Le maschere sono prodotte da sottoscrizioni validate entro48;ctz chiamato solo suwordnonzero. Capacità48/256,filtri,commit,code,callback eordine restano invariati. Effetto su publisherCore0 eCore1,stessa semantica per entrambi.
+
+Filemodificato per il candidato:soltanto nuova preset timer-publish-wake-bits-candidate derivata daR3. Flag già esistente eOFFdefault. RAMstatica0B prevista,framepublishAt da confrontare(incremento massimo64B ammesso perquesta prova),IRAMselezionata≤8192B eSDKinvariata. Nessun nuovo task/API/persistenza. Rischio:ordinecallback/overflow o limiti maschera; verificare testbus attraverso confine31/32 ecapacità48 dopo beneficio. Prima60s stessafixture,poi conferma e regressioni pertinenti. Ritorno esatto3dab8419 se peggiora. Se altri picchi restano,continuare la localizzazione senza chiudere il ciclo.
+
+### Correzione del riuso delle ricevute prima del consolidamentoR5
+
+I guard17 e22 non hanno girato:assertout-esistente li ha fermati perché la copia delle cartelle aveva incluso una ricevuta precedente(boot725). Tali file sono rinominati come copie non valide,non usati come prova di nuovi guard. Restauri16 e21 invece completati e confermatiSDK;recuperi di sola lettura dopo i guard falliti attestanoStandby/vuoto/16FREE ai boot727 e729. Le cattureR4c/R4d hanno proprie ricevuteOTA/SDK e propri stati iniziale/finale,quindi non dipendono da quelle copie per i valori misurati. Errore conservato e guardfresco R5 accodato dopo24;in seguito copiare solo script/fixture,mai risultati. La precondizione basata sulla copia ininstallR5 non costituisce un nuovo guard;il preflight realeR5 eSDKrestano necessari e registrati.
+
+## R5 non qualificata: ripristino e controllo interleavato
+
+Prima60s:media7,033283/max47,CPU89,963%,compute38329,58/s. Ripetizione:media7,079503/max1440,2oltre100/1oltre1000,CPU90,000%,compute38275,47/s. Nessuna adozione:CPU/lavoro non migliori e picco aggiuntivo reale. Non attribuire automaticamente il1440alla enumerazione dei bit;si verifica a+5,029s dall'inizio della misura,causa nonaccertata. Ripristinare3dabesatta conSDK/guardfresco,e fare60s di controllo nelle condizioni correnti prima di un'altra variante. R5 resta solo preset sperimentale/archivio del tentativo.
+
+## R6 condizionata al controllo R3 — debug realmente inattivo
+
+La classe debug è riprodotta inR4b/c/d. Il giro attuale,anche con activeWatches=0,visita la coda e il ciclo32notifiche. Provare la flag esistente DEBUG_EMPTY_GUARD sulla solaR3,con BUS_WAKE_BITS esplicitamenteOFF(R5nonqualificata). Se il controlloR3 rivela un picco comparabile al1440,prima chiarire quella causa;non avanzare attribuendolaR5.
+
+La guardia include mailboxclaimed,triggerpending,reply,notices,allocated,snapshot,reconfig e tutte le epoche. Le trelettureepoca attuali sono atomiche:Flowtx.c,bus program_epoch_snapshot,VMdebug.c. Ogni differenza impone il percorso completo di cleanup. Watchidle usa la maschera atomica già mantenuta nelriferimento. Publisher mettegliHit sotto watches.lock;remove disabilita sotto lo stesso lock e,quando non restanowatch,svuota i soli eventi vecchi prima delriuso. Unpublisher partito prima può finire prima della rimozione;uno partito dopo vedeenabled0 e non accoda. Ilfiltro publication/cut impedisce che una nuova watch riceva dati precedenti. Nessuna nuova cache o API. Non serve un nuovo contatorependenti:la serializzazione giàesistente copre quelcaso.
+
+Precedentetentativo25dicembre conaltroprofilo:media18,936884/max274;non presumere unbeneficio nella nuovaVM. R6deve superare unnuovo confronto fisico. RAMstatica0B prevista(activeWatches giàpresenteperWATCH_ROUND_ACTIVE_MASK),stack massimo aggiuntivo64B,IRAMselezionata eSDKinvariati. Solo nuova presetderivataR3 conflagON eWakeBitsOFF,nessun cambioalgoritmo o codicedei moduli. Rischi lifecycle,risposte inbackpressure,ultimawatch rimossa/riaggiunta;dopo beneficio verificaretestdebug/watch e casi fisici di generazione2. Rollback3dab esatto se peggiora.
+
+### Controllo interleavato completato e avvioR6
+
+R3esatta dopo rollback:38562attese/media7,101317/max49/679oltre10/zerooltre80/100/1000/anticipi,compute38290,53/s,CPU89,981%. Quindi la piccola differenzaCPU R5 non è attribuibile con certezza alla variante;R5 resta nonadottata per il picco1440 e il risultato misto. R6 viene confrontata conquesta R3contemporanea oltre alla cronologia,senza ereditareWAKE_BITS. Nessuna nuova provaè chiamataqualifica completa.

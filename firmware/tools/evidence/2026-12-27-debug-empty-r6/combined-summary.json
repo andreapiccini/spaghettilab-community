@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "scope": "R6 normal two60s against interleaved exact R3 control, no observer; CPU aggregate only",
+  "candidate": {
+    "samples": 78827,
+    "mean_extra_us": 7.062453220343284,
+    "max_extra_us": 53,
+    "over10": 1145,
+    "over40": 2,
+    "compute_loops_per_second": 39121.08561584867,
+    "aggregate_cpu_percent": 89.97196261682242
+  },
+  "target_all_under10": false,
+  "reference_control": {
+    "timing": {
+      "samples": 38562,
+      "mean_extra_us": 7.10131735905814,
+      "max_extra_us": 49,
+      "sum_extra_us": 273841,
+      "early_count": 0,
+      "over_10us": 679,
+      "over_80us": 0,
+      "over_100us": 0,
+      "over_1000us": 0,
+      "already_due_before_wait": 0,
+      "mcu_window_us": 60001376,
+      "max_at_us_mod32": 67151046,
+      "max_at_from_start_us": 48101223
+    },
+    "throughput_mcu": {
+      "loops": 2297498,
+      "window_us": 60001734,
+      "loops_per_second": 38290.52673711063,
+      "score_at_us_mod32": 79051557,
+      "method": "Counter in G30 copied to PT0L15 at final MCU campaign point; markerG31 after copy; excludes host snapshot/pause delays"
+    },
+    "aggregate_cpu_percent": 89.98113207547169
+  }
+}

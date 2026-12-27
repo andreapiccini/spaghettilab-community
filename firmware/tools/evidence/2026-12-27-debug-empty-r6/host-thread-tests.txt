@@ -1,0 +1,20 @@
+Start testing: Dec 28 00:24 CET
+----------------------------------------------------------
+48/160 Testing: debug_threads
+48/160 Test: debug_threads
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-debug-empty-r6-2026-12-27/host-threads/test/test_debug_threads"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-debug-empty-r6-2026-12-27/host-threads/test
+"debug_threads" start time: Dec 28 00:24 CET
+Output:
+----------------------------------------------------------
+backbone firmware 1.0.0
+Threaded conditional breakpoint, single step, resume/re-hit, 256 frozen globals, independent pause and live watchdog passed; disconnect resumed execution
+<end of output>
+Test time =   2.05 sec
+----------------------------------------------------------
+Test Passed.
+"debug_threads" end time: Dec 28 00:24 CET
+"debug_threads" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 28 00:24 CET

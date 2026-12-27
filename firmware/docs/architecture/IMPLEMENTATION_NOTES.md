@@ -926,3 +926,8 @@ La traccia nativa localizza tutti gli otto picchi maggiori nel giro Meter senza 
 ## 27 dicembre — cause accertate e due interventi misurati
 
 [Registro chiaro di cause, TODO, piani e limiti](TIMER_CAUSES_AND_PLAN_2026-12-27.md): recorder inattivo ottimizzato, poi nuovo checkpoint fra turno VM e servizio dispositivi. Due60s finali77.407attese/media7,096632µs/max55/1.326oltre10;CPUaggregata89,648%,lavoro utile38.447,64/s. RAMstatica+0B,IRAMselezionata8.007B invariata,defaultOFF. R3 confermataSDK eguard10sPASS,boot723/crash0/Standby/vuoto/16FREE/radioOFF.75casiUBSan e8casi fisicidebugPASS;Entryprofilocompatto9/10confallimentomemoria minima preesistente riprodottoOFF,profilooriginale10/10:nonqualifica totale. Targettutti<10aperto;residui55da localizzare prima dialtra correzione. Nessun nuovo obiettivo della checklist fissa e nessun tag/main/release.
+
+
+## Ciclo atomico residuiR4–R6 — ancora aperto
+
+[Cause,pianoedati](TIMER_CAUSES_AND_PLAN_2026-12-27.md):letturasonda via log finale senzaJTAG,R5WakeBitsnonadottata(picco1440),R6DebugEmpty positiva e verificata. R6normal5c8,due60smedia7,062453/max53/1.145oltre10su78.827,CPUaggregata89,972%,work39.121,09/s. RAMstatica+0,IRAM8.007B invariata,defaultOFF. Regressioni3gruppiUBSan eThreadeddebug+9casi fisiciPASS,guardfresco/SDKconfermati boot732/crash0. Targettutti<10ancoraaperto:nuovalocalizzazione prima dialtra correzione,nonchiuderesessioneperrisultatoparziale. Ricevuteguardcopiate17/22NONvalide conservatecomeerrore;nuoviguardfreschi. Nonqualifica totale e nessun nuovo criterio della checklist20.

@@ -1,5 +1,7 @@
 # Timer: cause accertate, TODO e piano delle modifiche
 
+> **Ciclo atomico in corso, non chiuso.** R5 risvegli a bit non adottata: un picco aggiuntivo da 1.440 µs nella ripetizione. R6 debug inattivo confermata in due minuti e regressioni mirate; normale `5c8a232e`, media 7,062453 µs, massimo 53 µs, 1.145 eventi oltre 10 su 78.827. CPU aggregata 89,972%, sostanzialmente uguale al controllo R3 contemporaneo; lavoro utile +2,17%. Nessuna RAM statica aggiunta. Guard fresco passato, boot 732, crash 0. Il residuo richiede nuova localizzazione sul candidato, senza chiudere l'obiettivo sotto 10 µs.
+
 ## Stato attuale
 
 Due correzioni sono state provate e ripetute sulla scheda. L'ultima candidata normale è `3dab8419`, preset `timer-post-scheduler-candidate`, senza sonda diagnostica. Nei due minuti: **77.407 attese, extra medio 7,096632 µs, massimo 55 µs**. Restano 1.326 eventi oltre 10 µs: l'obiettivo di tutti i picchi sotto 10 µs è aperto.
@@ -32,11 +34,15 @@ Il callback arriva circa 63–67 µs prima della scadenza. Il turno VM termina p
 
 Il servizio resta eseguito. Nei due minuti senza sonda il massimo osservato scende da 64 a 55 µs, la media migliora leggermente e CPU/lavoro utile non peggiorano. Non è una garanzia worst-case.
 
-### C3 — residui attuali fino a 55 µs
+### C3 — ciclo atomico sui residui: localizzazione in corso
 
-**Da accertare:** la posizione esatta dei sette eventi oltre 40 µs nella candidata finale e la causa degli altri eventi oltre 10 µs. Non sono stati tracciati individualmente sull'immagine finale, quindi non vengono assegnati automaticamente a Registry, Meter, cache o interrupt.
+Andrea richiede di continuare senza chiudere il ciclo per un risultato parziale. Il riferimento normale resta3dab8419. La prima tracciaR4b, letta tramite i log dopo la prova senzaJTAG, ha37.014attese e massimo48µs:cinque degli otto massimi attraversano Scheduler ordinario,unoRows,due debug. Il dettaglioR4c distingue due massimi nella richiesta publish,cinque neldebug eunoRows. Sono classi riprodotte con sonde,non una ricostruzione retroattiva del55normale.
 
-Il precedente evento normale da 64 µs non è ricostruito retroattivamente dalla sonda: sono finestre e immagini diverse. Le sonde localizzano classi di eventi riprodotte, non tutti gli eventi storici.
+Nel maggiore eventoR4c,publish prosegue per33,48µs dopo la scadenza,poi terminano il frammento,la contabilità e il riarmo prima della ripresa;pronto→clock circa5,46µs. Non è ancora dimostrato quale parte interna di publish consumi queltempo:la cattura successivaR4d distingue selezione,commit e distribuzione. Gli altri rami restano nella lista e non sono eliminati dai test.
+
+La lettura via log produce594parole complete;il primo lettore aveva la categoria sbagliata,corretta dalheader generato(Scheduler20). Dati recuperati senza ripetere il minuto,duplicati identici verificati e fallimento conservato. Ritorno normale dopoR4b eR4c:confermaSDK,nessun bloccoUSB segnalato. Questo non prova cheJTAG fosse la causa dei blocchi precedenti.
+
+Piano e budget del ciclo in [DEC-TIMER-RESIDUAL-ATOMIC](PROPOSED_TIMER_RESIDUAL_ATOMIC_2026-12-27.md). Non applicare una correzione interna prima di localizzare il relativo tempo. Obiettivo di chiusura:nessun evento osservato oltre o uguale a10µs nelle prove normali di conferma sul carico definito,media/CPU/lavoro utile conservati e regressioni pertinenti positive;non garanziahard real-time universale.
 
 ## 2. TODO ordinato
 
@@ -111,3 +117,17 @@ Sono regressioni mirate, non una nuova qualifica completa di tutte le funzioni d
 La USB si è bloccata dopo la diagnostica e dopo un tentativo di ritorno normale. I fallimenti sono conservati: trasferimento completo ma Hello dopo riavvio assente, singolo reset debug fallito con LIBUSB_ERROR_IO. Dopo il ricollegamento fisico confermato dall'utente, il riferimento normale è stato ricaricato, confermato SDK e verificato (boot 722); poi caricata C2 e verificata fino al guard finale (boot 723). Non resta una sonda installata.
 
 La sonda C2 ha 123 timeline non coerenti contate, nessun unmatched e flag validi per gli otto massimi. I suoi tempi non sostituiscono le misure normali. Un'etichetta observerOFF ereditata nel provenance grezzo del wrapper è errata per quell'immagine diagnostica: chiarimento conservato separatamente, valori grezzi immutati. Nessun nuovo messaggio Claude oltre CLAUDE-086; analisi e risultati comunicati tramite registro condiviso.
+
+## Aggiornamento del ciclo atomico: R4–R6
+
+Le tracce R4b/R4c/R4d sono conservate, con sorgente/configurazione e report completo, e sono lette dopo la prova tramite i log: nessun halt JTAG. La fase finale dei risvegli di publish visita 48 destinatari nel codice attuale;64 è il numero di bit della maschera. La prima comunicazione aveva confuso i due numeri, poi corretti dal contratto dell'header.
+
+R5 attiva il percorso esistente di enumerazione dei bit. Prima prova: media7,033283/max47; ripetizione: media7,079503/max1440, due eventi oltre100 e uno oltre1000. Non adottata. Il successivo controllo R3 esatto dà media7,101317/max49/CPU89,981%: la piccola differenza CPU iniziale non è attribuita con certezza aR5. Il picco1440 rimane un dato reale del tentativo scartato, non eliminato dal calcolo né attribuito senza traccia.
+
+R6 usa soltanto DEBUG_EMPTY_GUARD sullaR3, con BUS_WAKE_BITS esplicitamenteOFF. La guardia include mailbox,trigger,risposte,notifiche,allocazioni,snapshot,reconfigurazione e epoche; ogni lavoro o cambio richiede il percorso originale. La coda dell'ultima watch viene svuotata dopo la disabilitazione serializzata con i publisher. Nessuna nuova cache o capacità persa. Due60s:39.368/media7,059388/max44 e39.459/media7,065511/max53. Insieme78.827/media7,062453/max53/1.145oltre10/2oltre40/zeroanticipi/crash. Lavoro39.121,09giri/s contro38.290,53delcontrollo contemporaneo, CPU89,972contro89,981%. BloccoIRAM selezionato8.007B invariato, RAMstatica+0.
+
+R6: tre gruppi UBSan debug_condition/debug_control/watchpoints passati, anche la prova con Comm/Runtime/Safety/System concorrenti. Otto casi fisici debug e successiva riaggiunta watchpoint con generazione2 e cattura correlata passati. Guard fresco10s passato. Non è qualifica integrale o prova di tutti gli eventi sotto10µs.
+
+Due vecchi guard di ritorno(17 e22) erano bloccati dal controllo «output già esistente» perché la copia delle cartelle aveva incluso una ricevuta precedente. Le copie sono etichettate come NON valide; i ripristini16/21 avevano proprie confermeSDK e controlli di sola lettura ai boot727/729. I nuovi guard usano cartelle vuote, con risultati freschi. Le catture temporali conservano i propri dati iniziali/finali e non sono qualificate dalle ricevute copiate.
+
+Prossimo passo: traccia sul normaleR6, con dettaglio del percorso righe già osservato e controllo degli altri rami. Nessuna nuova correzione prima dei dati. La sessione continua fino al criterio definito o a un blocco fisico non recuperabile.

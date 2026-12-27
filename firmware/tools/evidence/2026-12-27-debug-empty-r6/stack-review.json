@@ -1,0 +1,41 @@
+{
+  "completed": true,
+  "scope": "ENTRY frames from actual ELF bytes, not maximum task-stack measurement",
+  "before": {
+    "debug_control_round": {
+      "frame_bytes": 32,
+      "symbol_bytes": 17
+    },
+    "debug_control_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 148
+    },
+    "debug_watch_round": {
+      "frame_bytes": 160,
+      "symbol_bytes": 430
+    },
+    "debug_watch_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 54
+    }
+  },
+  "after": {
+    "debug_control_round": {
+      "frame_bytes": 32,
+      "symbol_bytes": 24
+    },
+    "debug_control_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 148
+    },
+    "debug_watch_round": {
+      "frame_bytes": 160,
+      "symbol_bytes": 426
+    },
+    "debug_watch_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 31
+    }
+  },
+  "extra_chain_bound_bytes": 64
+}
