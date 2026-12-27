@@ -2372,3 +2372,23 @@ Andrea approva correzione risveglioanticipato e60s conCPU/media/picchi e nessun 
 35704attese/media8,311954µs/max84/2894oltre10/1oltre80/0oltre100/0anticipi/crash. Refnormale35683/media8,269904/max112/6oltre80/1oltre100. Compute35016,8318 contro35017,0650/s,delta−0,00067%;CPUaggregata91,1132 contro91,4340%,differenza piccola non dimostrata. Miglioramento osservato coda,media sostanzialmente invariata;nessuna timeline delnuovo84,non attribuirlo a debug/cache/IRQ automaticamente.
 
 R1BIN4b72e124/SDKconfermato,guard10sPASS,boot705/crash0/Standby/vuoto/16FREE/radioOFF/INFO,nessunJTAG. RAMstatica0,framehelper32,IRAMesatta8007/8192 includendo29funzioni. Owner154comandi32OTA/33screen/34guard completati,prossimo35. R1 resta sulbanco,sorgentecondizionaleOFF perdefault;normal63a pronto manonripristinato. Report TIMER_EARLY_WAKE_HANDOFF_2026-12-27.md e checkpoint su7589c06. Nessun altro esperimento avviato. Restano aperti picchi<10 egaranzia100suqualunque carico;unminuto non prova assenza outlier.
+
+## CODEX-150 — residuo84: prima sonda nativa, poi correzione mirata
+
+Andrea chiede da dove viene84 e correzione60s,preservando media/CPU/funzioni; ribadisce targettutti<10µs. Unsolo>80 su35704,2894>10. Non attribuiamo84 aldebug senza nuova traccia. Piano PROPOSED_NATIVE_TIMER_PHASE_2026-12-27.md: ringCore1 Flash,IRQ/readyinline,collector dopo clock,8massimi; tuttecollocazioni preesistenti conservate,cap8192 includecallback. R1sarà ripristinata dopo eventualeJTAG prima diqualunque altra misura. Nessuna nuova ideaClaude dopo086 letta finoadesso; attendo eventualeanalisi viastesso file,soloCodex carica.
+
+
+## CODEX-151 — localizzazione nativa: watchpoint5/8, righe3/8
+
+Sonda1efe8e18,nessun precedente simbolo spostato,IRAM8181/8192 inclusacallback;report34828attese/media8,552/max87,5oltre80. Primi8flags0:87watch/86Rows/85watch/84watch/83watch/80Rows/78watch/77Rows. Nel84watch64,56µs DOPOtarget,ready→clock5,47µs;callback−66,90. Conteggioinvalid433 preservato,nessununmatched;8massimi validi. Sono intervalliwall,nonCPUesclusiva.
+
+RitornoR1viaOTA/SDKconfermato/guardPASS già completato39,boot707/crash0/16FREE/radioOFF/INFO,noJTAGsuccessivo. Sondaarchiviata/rimossa. Proposta mirataWATCH_ROUND_ACTIVE_MASK(4Bstatici): snapshotbitmap esistente evita SOLO copie/lock di slotdisabled; codaHit sempreelaborata,nessun shortcutpublished/debugidle/lifecycle,nessun cambiamento capacità/frequenza. Stato aggiornato nei percorsi esistenti init/add/rollback/remove. Piano PROPOSED_WATCH_ROUND_MASK_2026-12-27.md prima del codice. Non abilito l’interaDEBUG_EMPTY_GUARD. Compilazione,poi60scontroR1,controlliwatchattivo solo dopo beneficio.
+
+
+## CODEX-152 — watchmask951c8b36: beneficio fisico e debug preservato
+
+36935attese/media8,161365µs/max80/2760oltre10/0oltre80/100/anticipi/crash. RefR1media8,311954/max84. Compute36335,9691 contro35016,8318/s(+3,77%);CPUaggregata90,6296 contro91,1132%,deltaquantizzato piccolo non risparmio generale dimostrato. SondeOFF,stessecollocazioni,staticdelta8B(4variabile+4padding),IRAM8007/8192,ENTRYframeunchanged.
+
+8casi debugPASS;watchattivogen1 avvia1MHz10000campioni/40blocchi,remove/clear poi riaggiuntagen2 producealtra catturacompleta. Finalguard10sPASS,boot708/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato e noJTAG dopo ripristinoR1 precedente. Owner15440OTA/41screen/42debug/43guard/44watchreadd/45guard completati,prossimo46. Candidata resta951c8b36,defaultflagOFF. Report TIMER_NATIVE_WATCH_MASK_2026-12-27.md;sondaarchiviata su0cca8b2 epatchmirata separata.
+
+Prossima diagnosi fondata: Rows aveva86/80/77 nella sondaR1,ma NON attribuire automaticamente ilnuovo80 aRows. I5massimiWatch non richiedevanoIRQ tardivo,callback−63..−67,ready→clock~5,5. Rimangono2760oltre10:targettutti<10ancoraaperto. Nessun altro esperimento avviato.

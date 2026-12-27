@@ -1,0 +1,769 @@
+{
+  "header": {
+    "version": 1,
+    "frozen": 1,
+    "seen": 34828,
+    "unmatched": 0,
+    "invalid": 433,
+    "early": 0,
+    "over10": 3159,
+    "over40": 260,
+    "over80": 5,
+    "over100": 0
+  },
+  "scope": "Same-event callback/phase/ready/clock; wall time includes interruptions, cache stalls and probe cost. Original placements retained. Does not reconstruct historical84us event.",
+  "peaks": [
+    {
+      "extra": 87,
+      "due": 48182404,
+      "value": 48182491,
+      "value_cycles": 3042701744,
+      "irq_cycles": 3042665407,
+      "irq_phase": 3,
+      "ready_cycles": 3042700434,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -64.40416666666667,
+      "ready_relative_us": 81.54166666666667,
+      "ready_to_value_us": 5.458333333333333,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -64.40416666666667,
+          "end_us": -44.29166666666666,
+          "wall_us": 20.11250000000001,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -44.29166666666666,
+          "end_us": -36.5125,
+          "wall_us": 7.779166666666654,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -36.5125,
+          "end_us": -24.950000000000003,
+          "wall_us": 11.5625,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -24.950000000000003,
+          "end_us": -7.575000000000003,
+          "wall_us": 17.375,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -7.575000000000003,
+          "end_us": 0.9500000000000028,
+          "wall_us": 8.525000000000006,
+          "after_due_us": 0.9500000000000028
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": 0.9500000000000028,
+          "end_us": 6.099999999999994,
+          "wall_us": 5.1499999999999915,
+          "after_due_us": 5.1499999999999915
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 6.099999999999994,
+          "end_us": 66.125,
+          "wall_us": 60.025000000000006,
+          "after_due_us": 60.025000000000006
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 66.125,
+          "end_us": 77.37916666666666,
+          "wall_us": 11.254166666666663,
+          "after_due_us": 11.254166666666663
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 77.37916666666666,
+          "end_us": 87.0,
+          "wall_us": 9.620833333333337,
+          "after_due_us": 9.620833333333337
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 6.099999999999994,
+          "end_us": 66.125,
+          "wall_us": 60.025000000000006,
+          "after_due_us": 60.025000000000006
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 66.125,
+          "end_us": 77.37916666666666,
+          "wall_us": 11.254166666666663,
+          "after_due_us": 11.254166666666663
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 77.37916666666666,
+          "end_us": 87.0,
+          "wall_us": 9.620833333333337,
+          "after_due_us": 9.620833333333337
+        }
+      ]
+    },
+    {
+      "extra": 86,
+      "due": 29374998,
+      "value": 29375084,
+      "value_cycles": 2823891534,
+      "irq_cycles": 2823855020,
+      "irq_phase": 13,
+      "ready_cycles": 2823890223,
+      "count": 2,
+      "flags": 0,
+      "irq_relative_us": -66.14166666666668,
+      "ready_relative_us": 80.5375,
+      "ready_to_value_us": 5.4625,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -66.14166666666668,
+          "end_us": -64.1875,
+          "wall_us": 1.95416666666668,
+          "after_due_us": 0
+        },
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -64.1875,
+          "end_us": 76.63333333333333,
+          "wall_us": 140.82083333333333,
+          "after_due_us": 76.63333333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 76.63333333333333,
+          "end_us": 86.0,
+          "wall_us": 9.366666666666674,
+          "after_due_us": 9.366666666666674
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -64.1875,
+          "end_us": 76.63333333333333,
+          "wall_us": 140.82083333333333,
+          "after_due_us": 76.63333333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 76.63333333333333,
+          "end_us": 86.0,
+          "wall_us": 9.366666666666674,
+          "after_due_us": 9.366666666666674
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -66.14166666666668,
+          "end_us": -64.1875,
+          "wall_us": 1.95416666666668,
+          "after_due_us": 0
+        }
+      ]
+    },
+    {
+      "extra": 85,
+      "due": 23208218,
+      "value": 23208303,
+      "value_cycles": 1343864058,
+      "irq_cycles": 1343828567,
+      "irq_phase": 3,
+      "ready_cycles": 1343862750,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -62.87916666666666,
+      "ready_relative_us": 79.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -62.87916666666666,
+          "end_us": -60.179166666666674,
+          "wall_us": 2.6999999999999886,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -60.179166666666674,
+          "end_us": -51.8125,
+          "wall_us": 8.366666666666674,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -51.8125,
+          "end_us": -38.175,
+          "wall_us": 13.637500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -38.175,
+          "end_us": -14.575000000000003,
+          "wall_us": 23.599999999999994,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -14.575000000000003,
+          "end_us": -3.9749999999999943,
+          "wall_us": 10.600000000000009,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -3.9749999999999943,
+          "end_us": 1.1749999999999972,
+          "wall_us": 5.1499999999999915,
+          "after_due_us": 1.1749999999999972
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.1749999999999972,
+          "end_us": 62.3625,
+          "wall_us": 61.1875,
+          "after_due_us": 61.1875
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 62.3625,
+          "end_us": 75.63333333333333,
+          "wall_us": 13.270833333333329,
+          "after_due_us": 13.270833333333329
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 75.63333333333333,
+          "end_us": 85.0,
+          "wall_us": 9.366666666666674,
+          "after_due_us": 9.366666666666674
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.1749999999999972,
+          "end_us": 62.3625,
+          "wall_us": 61.1875,
+          "after_due_us": 61.1875
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 62.3625,
+          "end_us": 75.63333333333333,
+          "wall_us": 13.270833333333329,
+          "after_due_us": 13.270833333333329
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 75.63333333333333,
+          "end_us": 85.0,
+          "wall_us": 9.366666666666674,
+          "after_due_us": 9.366666666666674
+        }
+      ]
+    },
+    {
+      "extra": 84,
+      "due": 48689199,
+      "value": 48689283,
+      "value_cycles": 3164331941,
+      "irq_cycles": 3164295724,
+      "irq_phase": 3,
+      "ready_cycles": 3164330627,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -66.90416666666667,
+      "ready_relative_us": 78.525,
+      "ready_to_value_us": 5.475,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -66.90416666666667,
+          "end_us": -49.866666666666674,
+          "wall_us": 17.037499999999994,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -49.866666666666674,
+          "end_us": -44.47083333333333,
+          "wall_us": 5.395833333333343,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -44.47083333333333,
+          "end_us": -34.08333333333333,
+          "wall_us": 10.387500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -34.08333333333333,
+          "end_us": -16.620833333333337,
+          "wall_us": 17.46249999999999,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -16.620833333333337,
+          "end_us": -3.9708333333333314,
+          "wall_us": 12.650000000000006,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -3.9708333333333314,
+          "end_us": 1.17916666666666,
+          "wall_us": 5.1499999999999915,
+          "after_due_us": 1.17916666666666
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.17916666666666,
+          "end_us": 65.7375,
+          "wall_us": 64.55833333333334,
+          "after_due_us": 64.55833333333334
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 65.7375,
+          "end_us": 74.44166666666666,
+          "wall_us": 8.704166666666666,
+          "after_due_us": 8.704166666666666
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 74.44166666666666,
+          "end_us": 84.0,
+          "wall_us": 9.558333333333337,
+          "after_due_us": 9.558333333333337
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": 1.17916666666666,
+          "end_us": 65.7375,
+          "wall_us": 64.55833333333334,
+          "after_due_us": 64.55833333333334
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 74.44166666666666,
+          "end_us": 84.0,
+          "wall_us": 9.558333333333337,
+          "after_due_us": 9.558333333333337
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 65.7375,
+          "end_us": 74.44166666666666,
+          "wall_us": 8.704166666666666,
+          "after_due_us": 8.704166666666666
+        }
+      ]
+    },
+    {
+      "extra": 83,
+      "due": 31483368,
+      "value": 31483451,
+      "value_cycles": 3329899455,
+      "irq_cycles": 3329864063,
+      "irq_phase": 3,
+      "ready_cycles": 3329898171,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -64.46666666666667,
+      "ready_relative_us": 77.65,
+      "ready_to_value_us": 5.35,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -64.46666666666667,
+          "end_us": -48.15416666666667,
+          "wall_us": 16.3125,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -48.15416666666667,
+          "end_us": -39.79166666666667,
+          "wall_us": 8.362499999999997,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -39.79166666666667,
+          "end_us": -32.36666666666666,
+          "wall_us": 7.425000000000011,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -32.36666666666666,
+          "end_us": -8.75,
+          "wall_us": 23.61666666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -8.75,
+          "end_us": -3.924999999999997,
+          "wall_us": 4.825000000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -3.924999999999997,
+          "end_us": -0.8499999999999943,
+          "wall_us": 3.075000000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -0.8499999999999943,
+          "end_us": 57.08333333333333,
+          "wall_us": 57.93333333333332,
+          "after_due_us": 57.08333333333333
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 57.08333333333333,
+          "end_us": 70.86666666666667,
+          "wall_us": 13.783333333333346,
+          "after_due_us": 13.783333333333346
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 70.86666666666667,
+          "end_us": 83.0,
+          "wall_us": 12.133333333333326,
+          "after_due_us": 12.133333333333326
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -0.8499999999999943,
+          "end_us": 57.08333333333333,
+          "wall_us": 57.93333333333332,
+          "after_due_us": 57.08333333333333
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 57.08333333333333,
+          "end_us": 70.86666666666667,
+          "wall_us": 13.783333333333346,
+          "after_due_us": 13.783333333333346
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 70.86666666666667,
+          "end_us": 83.0,
+          "wall_us": 12.133333333333326,
+          "after_due_us": 12.133333333333326
+        }
+      ]
+    },
+    {
+      "extra": 80,
+      "due": 22889414,
+      "value": 22889494,
+      "value_cycles": 1267349793,
+      "irq_cycles": 1267314623,
+      "irq_phase": 13,
+      "ready_cycles": 1267348477,
+      "count": 2,
+      "flags": 0,
+      "irq_relative_us": -66.54166666666666,
+      "ready_relative_us": 74.51666666666667,
+      "ready_to_value_us": 5.483333333333333,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -66.54166666666666,
+          "end_us": -64.55833333333334,
+          "wall_us": 1.98333333333332,
+          "after_due_us": 0
+        },
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -64.55833333333334,
+          "end_us": 70.57083333333333,
+          "wall_us": 135.12916666666666,
+          "after_due_us": 70.57083333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 70.57083333333333,
+          "end_us": 80.0,
+          "wall_us": 9.429166666666674,
+          "after_due_us": 9.429166666666674
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -64.55833333333334,
+          "end_us": 70.57083333333333,
+          "wall_us": 135.12916666666666,
+          "after_due_us": 70.57083333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 70.57083333333333,
+          "end_us": 80.0,
+          "wall_us": 9.429166666666674,
+          "after_due_us": 9.429166666666674
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -66.54166666666666,
+          "end_us": -64.55833333333334,
+          "wall_us": 1.98333333333332,
+          "after_due_us": 0
+        }
+      ]
+    },
+    {
+      "extra": 78,
+      "due": 60688331,
+      "value": 60688409,
+      "value_cycles": 1749154840,
+      "irq_cycles": 1749120124,
+      "irq_phase": 3,
+      "ready_cycles": 1749153523,
+      "count": 8,
+      "flags": 0,
+      "irq_relative_us": -66.65,
+      "ready_relative_us": 72.5125,
+      "ready_to_value_us": 5.4875,
+      "segments": [
+        {
+          "phase": 3,
+          "name": "debug entry/idle",
+          "start_us": -66.65,
+          "end_us": -52.320833333333326,
+          "wall_us": 14.32916666666668,
+          "after_due_us": 0
+        },
+        {
+          "phase": 301,
+          "name": "debug Flow epoch",
+          "start_us": -52.320833333333326,
+          "end_us": -45.375,
+          "wall_us": 6.945833333333326,
+          "after_due_us": 0
+        },
+        {
+          "phase": 302,
+          "name": "debug Bus epoch",
+          "start_us": -45.375,
+          "end_us": -35.8875,
+          "wall_us": 9.487499999999997,
+          "after_due_us": 0
+        },
+        {
+          "phase": 303,
+          "name": "debug VM epoch/lifecycle",
+          "start_us": -35.8875,
+          "end_us": -16.412499999999994,
+          "wall_us": 19.47500000000001,
+          "after_due_us": 0
+        },
+        {
+          "phase": 304,
+          "name": "debug command receive",
+          "start_us": -16.412499999999994,
+          "end_us": -7.908333333333331,
+          "wall_us": 8.504166666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 305,
+          "name": "debug reply",
+          "start_us": -7.908333333333331,
+          "end_us": -1.32083333333334,
+          "wall_us": 6.5874999999999915,
+          "after_due_us": 0
+        },
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -1.32083333333334,
+          "end_us": 59.65416666666667,
+          "wall_us": 60.97500000000001,
+          "after_due_us": 59.65416666666667
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 59.65416666666667,
+          "end_us": 68.39583333333333,
+          "wall_us": 8.74166666666666,
+          "after_due_us": 8.74166666666666
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 68.39583333333333,
+          "end_us": 78.0,
+          "wall_us": 9.604166666666671,
+          "after_due_us": 9.604166666666671
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 306,
+          "name": "watchpoint round",
+          "start_us": -1.32083333333334,
+          "end_us": 59.65416666666667,
+          "wall_us": 60.97500000000001,
+          "after_due_us": 59.65416666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 68.39583333333333,
+          "end_us": 78.0,
+          "wall_us": 9.604166666666671,
+          "after_due_us": 9.604166666666671
+        },
+        {
+          "phase": 307,
+          "name": "debug notices",
+          "start_us": 59.65416666666667,
+          "end_us": 68.39583333333333,
+          "wall_us": 8.74166666666666,
+          "after_due_us": 8.74166666666666
+        }
+      ]
+    },
+    {
+      "extra": 77,
+      "due": 58004345,
+      "value": 58004422,
+      "value_cycles": 1104998002,
+      "irq_cycles": 1104964188,
+      "irq_phase": 9,
+      "ready_cycles": 1104996715,
+      "count": 1,
+      "flags": 0,
+      "irq_relative_us": -63.89166666666668,
+      "ready_relative_us": 71.6375,
+      "ready_to_value_us": 5.3625,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -63.89166666666668,
+          "end_us": 67.59166666666667,
+          "wall_us": 131.48333333333335,
+          "after_due_us": 67.59166666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 67.59166666666667,
+          "end_us": 77.0,
+          "wall_us": 9.408333333333331,
+          "after_due_us": 9.408333333333331
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -63.89166666666668,
+          "end_us": 67.59166666666667,
+          "wall_us": 131.48333333333335,
+          "after_due_us": 67.59166666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 67.59166666666667,
+          "end_us": 77.0,
+          "wall_us": 9.408333333333331,
+          "after_due_us": 9.408333333333331
+        }
+      ]
+    }
+  ]
+}

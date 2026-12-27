@@ -57,7 +57,8 @@ static struct
     Watch points[WATCHES];
 } watches;
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
 static atomic_uint activeWatches;
 _Static_assert(sizeof(atomic_uint) == 4 && _Alignof(atomic_uint) >= 4, "Aligned active watch hint");
 #endif
@@ -230,7 +231,8 @@ static void pauseAll(uint16_t id, uint32_t token)
 ErrorCode debug_watch_init(void)
 {
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
     atomic_store_explicit(&activeWatches, 0, memory_order_relaxed);
 #endif
     memset(&watches, 0, sizeof watches);
@@ -315,7 +317,8 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request, uint32_t epoch, uint32_
     uint32_t current;
     hal_lock(watches.lock);
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
     /* Publish BEFORE the Bus cut. A post-cut publication synchronizes through
      * the Bus lock and cannot bypass this watch via an old empty hint. */
     uint32_t before = atomic_load_explicit(&activeWatches, memory_order_relaxed);
@@ -349,7 +352,8 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request, uint32_t epoch, uint32_
         *generation = watches.serial;
     }
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
     if (err != ERR_OK)
     {
         atomic_store_explicit(&activeWatches, before, memory_order_release);
@@ -376,7 +380,8 @@ ErrorCode debug_watch_remove(uint32_t id)
     removed = watches.points[slot];
     watches.points[slot].enabled = 0;
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
     uint32_t remaining = atomic_load_explicit(&activeWatches, memory_order_relaxed) & ~(1u << slot);
     atomic_store_explicit(&activeWatches, remaining, memory_order_release);
 #endif
@@ -461,17 +466,24 @@ void debug_watch_round(void)
         return;
     }
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
+    /* Runtime owns lifecycle; disabled slots need no locked copy. */
     uint32_t active = atomic_load_explicit(&activeWatches, memory_order_acquire);
+#if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
     if (!active)
     {
         return;
     }
 #endif
+#endif
+
     for (unsigned i = 0; i < WATCHES; i++)
     {
 #if (defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A) ||         \
-    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD)
+    (defined(SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) && SBB_EXPERIMENT_DEBUG_EMPTY_GUARD) ||             \
+    (defined(SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK) && SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK)
         if (!(active & (1u << i)))
         {
             continue;

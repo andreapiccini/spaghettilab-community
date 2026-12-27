@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "entry_instruction_bytes": {
+    "reference": "364101",
+    "candidate": "364101"
+  },
+  "entry_frame_unchanged": true,
+  "scope": "Same Xtensa ENTRY machine instruction in both images; no added callees in round; mask is a scalar local"
+}
