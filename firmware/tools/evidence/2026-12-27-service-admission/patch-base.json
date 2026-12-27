@@ -1,0 +1,9 @@
+{
+  "base": "e43bd6e",
+  "patches": [
+    "a1-source.patch",
+    "a2-source.patch"
+  ],
+  "git_apply_cached_check_passed": true,
+  "scope": "Replay separately; source tree normal restored; neither adopted"
+}

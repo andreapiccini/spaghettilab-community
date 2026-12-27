@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "baseline": {
+    "contextRuntime": 48,
+    "interpreter_run_fragment": 112,
+    "r2_run": 64,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "candidate": {
+    "contextRuntime": 48,
+    "interpreterDebugActive": 32,
+    "interpreter_run_fragment": 112,
+    "r2_run": 64,
+    "runtimeServiceAdmission": 32,
+    "schedulerServiceAdmission": 64,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80,
+    "serviceAdmissionReady": 64
+  },
+  "added_nested_task_chain_bytes": 96,
+  "cap_added_bytes": 128,
+  "elf_sha256": "c5aaf995005a39d68619701c85df739f7067fbba8143fe292f8ca5a461b9b1ad",
+  "scope": "Admission may call existing checkpoint/r2 paths; sum wrappers conservatively without assuming tail calls. Ready/debug probes are sequential and do not nest the checkpoint."
+}

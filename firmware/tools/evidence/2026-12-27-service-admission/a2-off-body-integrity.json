@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "New experiment blocks removed: all five changed C/header files identical to HEAD modulo whitespace; default-OFF existing source bodies preserved",
+  "files": [
+    "app/entry/contexts.c",
+    "app/scheduler/scheduler.c",
+    "app/scheduler/include/scheduler.h",
+    "app/interpreter/debug.c",
+    "app/interpreter/include/interpreter.h"
+  ]
+}

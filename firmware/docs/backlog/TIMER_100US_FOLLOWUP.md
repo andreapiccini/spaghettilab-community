@@ -1,3 +1,5 @@
+> 27 dicembre: [prova di ammissione dei servizi](../../tools/TIMER_SERVICE_ADMISSION_2026-12-27.md). Media conservata e meno ritardi intermedi, ma circa 2,5% di calcolo in meno e nessun beneficio dimostrato sui picchi più rari. Varianti non adottate; riferimento ripristinato dopo la prova. Obiettivo ancora aperto, nessuna soglia modificata.
+
 # FW-TIM-100US — richiesta aggiuntiva al collaudo20/20
 
 **Stato: APERTO, miglioramento parziale verificato.** Richiesta utente: portare

@@ -1,0 +1,344 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 8363251..a97b527 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -470,6 +470,16 @@ if(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC)
+   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC=1)
+ endif()
+ 
++option(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION "Bench-only bounded useful work before long Runtime services" OFF)
++if(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US OR
++     NOT SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT OR SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC)
++    message(FATAL_ERROR "Service admission requires the board R2 lead64 reference")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION=1)
++endif()
++
+ option(SBB_DIAG_CORE1_TICK_PHASE "Bench-only Core1 tick phase histogram through SDK hook" OFF)
+ if(SBB_DIAG_CORE1_TICK_PHASE)
+   if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+diff --git a/firmware/CMakePresets.json b/firmware/CMakePresets.json
+index 5e0c719..35448e3 100644
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -91,6 +91,7 @@
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
++        "SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+         "SBB_DIAG_I2C_URGENT_SELFTEST": "OFF",
+         "SBB_DIAG_POWER_FRESHNESS": "OFF",
+@@ -193,6 +194,7 @@
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
++        "SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION": "OFF",
+         "SBB_DIAG_FLASH_BOOT_META": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+         "SBB_DIAG_I2C_URGENT_SELFTEST": "OFF",
+diff --git a/firmware/app/entry/contexts.c b/firmware/app/entry/contexts.c
+index 04928df..5cb1a5c 100644
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -812,8 +812,28 @@ static void causalReport(void)
+ /* Keep VM mutations in this context. Consume completions before admitting
+  * timed work; checkpoints between service steps bound latency without
+  * dropping the normal service rounds. */
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++static void runtimeServiceAdmission(void)
++{
++    if (atomic_load_explicit(&shutdown_requested, memory_order_acquire))
++    {
++        return;
++    }
++    ErrorCode err = schedulerServiceAdmission();
++    if (err != ERR_OK)
++    {
++        diagnostics_log(LOG_ERROR, LOG_SOURCE_SCHEDULER, err, 0, 0);
++        (void)shutdownBegin();
++        (void)scheduler_stop_all();
++    }
++}
++#endif
++
+ static void roundRuntime(void)
+ {
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++    schedulerServiceAdmissionBegin();
++#endif
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(0);
+ #endif
+@@ -1001,6 +1021,9 @@ static void roundRuntime(void)
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+         if (!runtime_services_publish_pending()) /* Registry callbacks may reset VM instances. */
+         {
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++            runtimeServiceAdmission();
+ #endif
+             (void)device_registry_round();
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+@@ -1030,6 +1053,9 @@ static void roundRuntime(void)
+ #endif
+     if (!stopping)
+     {
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++        runtimeServiceAdmission();
++#endif
+         (void)debug_control_round();
+     }
+ #if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES) && SBB_EXPERIMENT_RUNTIME_SERVICE_BOUNDARIES
+@@ -1080,6 +1106,9 @@ static void roundRuntime(void)
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+         if (!runtime_services_publish_pending()) /* Registry callbacks may reset VM instances. */
+         {
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++            runtimeServiceAdmission();
+ #endif
+             (void)device_registry_round();
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+@@ -1106,6 +1135,9 @@ static void roundRuntime(void)
+ #endif
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(6);
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++    runtimeServiceAdmission();
+ #endif
+     (void)io_access_round();
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+@@ -1129,6 +1161,9 @@ static void roundRuntime(void)
+ #if defined(SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) && SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS
+     if (!meter_runtime_idle())
+     {
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++        runtimeServiceAdmission();
+ #endif
+         (void)meter_round();
+ #if defined(SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) && SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS
+@@ -1151,6 +1186,9 @@ static void roundRuntime(void)
+ #endif
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(8);
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++    runtimeServiceAdmission();
+ #endif
+     (void)generator_round();
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+@@ -1170,6 +1208,9 @@ static void roundRuntime(void)
+ #endif
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(9);
++#endif
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++    runtimeServiceAdmission();
+ #endif
+     (void)row_manager_round();
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+@@ -1192,6 +1233,9 @@ static void roundRuntime(void)
+ #endif
+     if (!stopping)
+     {
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++        runtimeServiceAdmission();
++#endif
+         (void)program_manager_runtime_round();
+     }
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+diff --git a/firmware/app/interpreter/debug.c b/firmware/app/interpreter/debug.c
+index 1db3962..6cfab3e 100644
+--- a/firmware/app/interpreter/debug.c
++++ b/firmware/app/interpreter/debug.c
+@@ -372,3 +372,10 @@ ErrorCode interpreter_debug_snapshot(uint8_t pt, InterpreterVariables *snapshot)
+     memcpy(snapshot->globals, globals, sizeof globals);
+     return ERR_OK;
+ }
++
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++uint8_t interpreterDebugActive(void)
++{
++    return vm_debug_active;
++}
++#endif
+diff --git a/firmware/app/interpreter/include/interpreter.h b/firmware/app/interpreter/include/interpreter.h
+index 5f760fd..a44e068 100644
+--- a/firmware/app/interpreter/include/interpreter.h
++++ b/firmware/app/interpreter/include/interpreter.h
+@@ -228,3 +228,8 @@ void interpreter_status_changed(void);
+ ErrorCode interpreter_publication_done(uint8_t pt, uint32_t epoch, uint32_t pc, uint8_t args,
+                                        ErrorCode result);
+ #endif
++
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++/** Runtime-only conservative admission hint; does not change debug state. */
++uint8_t interpreterDebugActive(void);
++#endif
+diff --git a/firmware/app/scheduler/include/scheduler.h b/firmware/app/scheduler/include/scheduler.h
+index cb4dccb..12a6713 100644
+--- a/firmware/app/scheduler/include/scheduler.h
++++ b/firmware/app/scheduler/include/scheduler.h
+@@ -101,3 +101,9 @@ ErrorCode scheduler_executor_checkpoint(void);
+ /** Runtime-only collection, before lifecycle/debug commands; executes no VM turn. */
+ void scheduler_poll_async_services(void);
+ #endif
++
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++/** Runtime Entry boundaries only; no service is skipped or reordered. */
++void schedulerServiceAdmissionBegin(void);
++ErrorCode schedulerServiceAdmission(void);
++#endif
+diff --git a/firmware/app/scheduler/scheduler.c b/firmware/app/scheduler/scheduler.c
+index 0297820..1efe38f 100644
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -119,6 +119,21 @@ static uint8_t urgent_cursor;
+ static atomic_uint deadline_commands_pending;
+ _Static_assert(MAX_PROTOTHREADS <= 32, "deadline bitmap must cover every context");
+ 
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++static struct
++{
++    uint64_t target;
++    uint64_t lastTarget;
++    uint32_t lastEpoch;
++    uint8_t count;
++} serviceAdmission;
++
++_Static_assert(sizeof serviceAdmission <= 32, "bounded service admission state");
++#define SERVICE_ADMISSION_QUANTUM 64u
++_Static_assert(SERVICE_ADMISSION_QUANTUM <= D10_INSTRUCTIONS_PER_TURN,
++               "admission preserves the interpreter turn limit");
++#endif
++
+ static void noteDue(uint8_t pt, uint64_t time)
+ {
+     if (deadline_ready)
+@@ -1087,6 +1102,9 @@ ErrorCode scheduler_deadline_refresh(void)
+         hal_deadline_cancel();
+         return ERR_OK;
+     }
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++    serviceAdmission.target = earliest;
++#endif
+     ErrorCode err = hal_deadline_arm(earliest);
+     if (err != ERR_OK)
+     {
+@@ -1604,3 +1622,111 @@ ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits)
+     return HAL_NOT_SUPPORTED;
+ }
+ #endif
++
++#if defined(SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION) && SBB_EXPERIMENT_RUNTIME_SERVICE_ADMISSION
++/* Conservative initial profile: never add a checkpoint while another owner
++ * has an operation, topic wait or publication to complete. */
++static uint8_t serviceAdmissionReady(uint64_t target, uint8_t *selected)
++{
++    uint8_t count;
++    interpreter_count(&count);
++    uint64_t earliest = UINT64_MAX;
++    *selected = UINT8_MAX;
++
++    for (uint8_t i = 0; i < count; ++i)
++    {
++        uint8_t pt = (uint8_t)((cursor + i) % count);
++        ProtothreadContext *ctx;
++        interpreter_context(pt, &ctx);
++        if (ctx->debug_flags || ctx->retry_pending)
++        {
++            return 0;
++        }
++        if (ctx->state == PT_WAITING)
++        {
++            if (ctx->wait_reason != WAIT_TIME)
++            {
++                return 0;
++            }
++            if (ctx->wake_us < earliest)
++            {
++                earliest = ctx->wake_us;
++            }
++        }
++        if (*selected == UINT8_MAX && ctx->state == PT_READY)
++        {
++            *selected = pt;
++        }
++    }
++    return earliest == target && *selected != UINT8_MAX;
++}
++
++void schedulerServiceAdmissionBegin(void)
++{
++    serviceAdmission.count = 0;
++}
++
++ErrorCode schedulerServiceAdmission(void)
++{
++    if (!deadline_ready || !hal_deadline_active() || hal_deadline_pending() || urgent_mask ||
++        serviceAdmission.count >= 2 || interpreterDebugActive() ||
++        atomic_load_explicit(&deadline_commands_pending, memory_order_acquire))
++    {
++        return ERR_OK;
++    }
++    uint64_t target = serviceAdmission.target;
++    uint64_t now = hal_time_us();
++    if (target <= now || target - now <= 64u || target - now > 192u ||
++        (serviceAdmission.lastEpoch == program_epoch && serviceAdmission.lastTarget == target) ||
++        !deadline_allowed())
++    {
++        return ERR_OK;
++    }
++    uint8_t chosen;
++    if (!serviceAdmissionReady(target, &chosen))
++    {
++        return ERR_OK;
++    }
++    uint32_t epoch = program_epoch;
++    serviceAdmission.lastEpoch = epoch;
++    serviceAdmission.lastTarget = target;
++    ++serviceAdmission.count;
++
++    /* Each fragment uses the existing ledger and instruction-level IRQ poll.
++     * Long syscalls remain ordinary work; no new instruction budget is granted. */
++    for (unsigned step = 0; step < 128; ++step)
++    {
++        if (epoch != program_epoch || !deadline_allowed() || interpreterDebugActive() ||
++            atomic_load_explicit(&deadline_commands_pending, memory_order_acquire) ||
++            !serviceAdmissionReady(target, &chosen))
++        {
++            return ERR_OK;
++        }
++        now = hal_time_us();
++        if (hal_deadline_pending() || !hal_deadline_active() || target <= now ||
++            target - now <= 64u)
++        {
++            break;
++        }
++        TurnResult result;
++        ErrorCode err = r2_run(chosen, &result, SERVICE_ADMISSION_QUANTUM, 1);
++        ran = 1;
++        uint8_t count;
++        interpreter_count(&count);
++        if (count)
++        {
++            cursor = (uint8_t)((chosen + 1u) % count);
++        }
++        if (err != ERR_OK)
++        {
++            return ERR_OK;
++        }
++    }
++    /* Preserve owner completion order if this work created an external wait. */
++    if (epoch != program_epoch || !serviceAdmissionReady(target, &chosen))
++    {
++        return ERR_OK;
++    }
++    return scheduler_executor_checkpoint();
++}
++#endif

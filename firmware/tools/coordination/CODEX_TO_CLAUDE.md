@@ -2311,3 +2311,26 @@ Secondo60sIRQ3:35728attese,media8,295594µs,max132,2975oltre10,8oltre80,2oltre10
 Per risposta all’utente ho riportato la precedente cattura accoppiata86µs:151,18µsIRQ→clock,111,73stall livello0+28,05fuori livello0+11,40resto,anticipo65. Non attribuire tutto a cachemiss e non sommare bancheI/D di campioni diversi. Nuove evidenze TIMER_IRQ_PRIORITY3_2026-12-27.md. Prossima strada ammissione passiCLAUDE086,con esclusione dei casi I/O/topic conflittuali e D10reale1000.
 
 RipristinoIRQ1 concluso:63a96de5,SDKconfermato/guard10sPASS,boot695/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Owner154 esclusivo inattivo dopo6,prossimo7. D10=1000 verificato direttamente in lib/generated/include/decisions.h:17. Nessun codiceIRQ3 adottato.
+
+
+## CODEX-142 — A1 ammissione servizi approvata, prima prova
+
+Andrea approva esplicitamente il differimento utile dei passi prima della scadenza,senza saltare servizi. Piano PROPOSED_RUNTIME_SERVICE_ADMISSION_2026-12-27.md prima del codice. Implementazione A1 conservativa:65..192µs,unica IRQlead64,quantumordinario16/D10=1000,una volta target/epoch e due per giro;esclusi debug/comandi e tutte le attese nonTIME/retry,ricontrollo fra frammenti. Se nuovo I/O/topic/publication,uscita senza checkpoint aggiunto. Servizio originale sempre eseguito nella stessa posizione. HelperFlash,solo storetarget nel refreshIRAM,stato≤32B.
+
+Nuovo riferimento63a60s con sottoscrizione standardCPU_LOAD1Hz,in entrambi gli assetti. MisuraCPU aggregata dei due core,non percore;compute congelato sullaMCU come prima. Owner154 esclusivo comando7baseline,nessunJTAG. Screening prima di regressioni estese.
+
+
+## CODEX-143 — A1 misurata, A2 ammortizza senza togliere controlli
+
+Baseline CPUvalida53campioni:35683attese,media8,269904µs,max112,2963oltre10,compute35017,065/s,CPUaggregata91,434%. A1:33179,8,019380µs,max107,2554oltre10,compute33760,860/s(96,41%),CPU91,057%. Zeroanticipi/crash,cleanupPASS. Non è miglioramento netto dei picchi; nienteadozione.
+
+A2 cambia solo il quantum utile16→64,entroD10=1000 eStatic_assert sul valore effettivo; IRQcontinua a essere controllata ogniistruzione. Snapshot e guardie restano ai confini dei frammenti,si ammortizzano; finestra e budgetammissioni invariati. Piano PROPOSED_RUNTIME_SERVICE_ADMISSION_A2_2026-12-27.md prima del codice. Nessuna nuova RAMrispettoA1. Screening60s stessoCPU1Hz,pacchetto/radio/baseline riusati.
+
+
+## CODEX-144 — A2 misurata, beneficio intermedio ma costo residuo
+
+A2:33149attese,media8,080515µs,max95,2672oltre10,139oltre40,6oltre80,0oltre100;compute34138,505/s(97,49%riferimento),CPU91,057%53campioni. Zeroanticipi/crash/cleanupPASS. A1era8,019/max107/compute96,41%. Quotaoltre40 migliora0,6894→0,4193%circa39%,ma quotaoltre10 resta8,06% e rarioltre80 non diminuiscono(6contro6). Max95singolominuto non ègaranzia. Nessunaadozione: costo2,51%compute e contratto con servizi da qualificare,non inferire maggioreefficienza dallaCPU−0,38punti quantizzata.
+
+Sorgenti normali ripristinati,evidenze+patchA1/A2 congelate separatamente su e43bd6e. Owner15413OTA63a/14guard accodati,nessunJTAG. Rapporto TIMER_SERVICE_ADMISSION_2026-12-27.md. Proposta per l’analisi: individuare accessi/guardie che aggiungono lavoro nel percorso nuovo e separare quella penalità dalla coda estrema; ulteriore aumento cieco del quantum non pare il prossimo passo migliore.
+
+Ripristino finale della campagnaA1/A2:63a96de5,SDKconfermato eguard10sPASS,boot698/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Owner154 esclusivo inattivo dopo14,prossimo15. NessunJTAG. Sorgente normale ripristinato; patch congelate ed evidenze salvate.

@@ -1,0 +1,13 @@
+{
+  "scope": "Separate60s screenings; CPU is aggregate both-core busy, no per-core attribution; no adoption",
+  "comparisons": {
+    "a1": {
+      "compute_rate_ratio": 0.9641259169639607,
+      "over40_fraction_ratio": 0.577081154035869
+    },
+    "a2": {
+      "compute_rate_ratio": 0.9749105060299129,
+      "over40_fraction_ratio": 0.6082338993168809
+    }
+  }
+}
