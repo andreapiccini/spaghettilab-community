@@ -1,0 +1,15 @@
+{
+  "base": "d846bc72457baf37de8ccc54ce6a6509367bb61a",
+  "c1": {
+    "patch": "c1-rejected.patch",
+    "flag": "SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW=ON"
+  },
+  "c2": {
+    "patch": "c2-rejected.patch",
+    "flags": [
+      "SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW=ON",
+      "SBB_EXPERIMENT_DEADLINE_PREVIEW_BATCH8=ON"
+    ]
+  },
+  "both": "Same five explicit b6/63a placement flags plus timer-precision-candidate and frozen SDK, B192/ACK/TICK flagsOFF. Both rejected; no production adoption."
+}

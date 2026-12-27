@@ -1,0 +1,345 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -468,6 +468,16 @@
+     message(FATAL_ERROR "Diagnostic lead192 requires board R2 lead64 reference")
+   endif()
+   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC=1)
++endif()
++
++option(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW "Bench-only bounded pure-instruction preview before true deadline" OFF)
++if(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US OR SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC OR
++     SBB_DIAG_DEADLINE_ACK_HISTOGRAM OR SBB_DIAG_CORE1_TICK_PHASE)
++    message(FATAL_ERROR "Useful preview requires isolated board R2 lead64 reference")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW=1)
+ endif()
+ 
+ option(SBB_DIAG_CORE1_TICK_PHASE "Bench-only Core1 tick phase histogram through SDK hook" OFF)
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -90,6 +90,7 @@
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
++        "SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+         "SBB_DIAG_I2C_URGENT_SELFTEST": "OFF",
+@@ -192,6 +193,7 @@
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
++        "SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+         "SBB_DIAG_FLASH_BOOT_META": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -859,6 +859,61 @@
+ #undef VM_DEBUG_AFTER
+ #undef VM_DEBUG_CHECK
+ 
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++uint8_t interpreter_preview_eligible(uint8_t pt)
++{
++    if (vm_debug_active || pt >= context_count)
++    {
++        return 0;
++    }
++    const ProtothreadContext *ctx = &contexts[pt];
++    if (ctx->state != PT_READY || ctx->debug_flags & 1u)
++    {
++        return 0;
++    }
++    uint32_t start = chapterCodeOffset(ctx->chapter);
++    uint32_t end = start + chapterCodeSize(ctx->chapter);
++    if (ctx->pc < start || ctx->pc >= end)
++    {
++        return 0;
++    }
++    /* Only bounded local work; all excluded instructions retain the normal path. */
++    switch (package.code[ctx->pc])
++    {
++        case OP_NOP:
++        case OP_PUSH_I8:
++        case OP_PUSH_I32:
++        case OP_DUP:
++        case OP_DROP:
++        case OP_SWAP:
++        case OP_LOAD_L:
++        case OP_STORE_L:
++        case OP_LOAD_G:
++        case OP_STORE_G:
++        case OP_ADD_I:
++        case OP_SUB_I:
++        case OP_MUL_I:
++        case OP_NEG_I:
++        case OP_EQ_I:
++        case OP_NE_I:
++        case OP_LT_I:
++        case OP_LE_I:
++        case OP_AND:
++        case OP_OR:
++        case OP_XOR:
++        case OP_NOT:
++        case OP_SHL:
++        case OP_SHR:
++        case OP_JMP:
++        case OP_JZ:
++        case OP_JNZ:
++            return 1;
++        default:
++            return 0;
++    }
++}
++#endif
++
+ /* A continuation belongs to the same logical turn. Keep its instruction
+  * and debug accounting across fragments instead of granting a fresh budget. */
+ ErrorCode interpreter_run_fragment(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t preempt,
+--- a/firmware/app/interpreter/include/interpreter.h
++++ b/firmware/app/interpreter/include/interpreter.h
+@@ -215,6 +215,10 @@
+  * No new ISA or callback and no concurrent access to the context. */
+ ErrorCode interpreter_run_fragment(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t preempt,
+                                    uint8_t *continuation);
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++/** Runtime-only readiness hint. The normal interpreter still validates execution. */
++uint8_t interpreter_preview_eligible(uint8_t pt);
++#endif
+ #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+ /** Runtime/pre-task only. Invalidation token, never concurrent VM authorization. */
+ uint32_t interpreter_status_revision(void);
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -1053,11 +1053,20 @@
+     uint8_t count;
+     interpreter_count(&count);
+     uint64_t earliest = UINT64_MAX;
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++    uint8_t previewAllowed = 0;
++#endif
+ 
+     for (uint8_t pt = 0; pt < count; ++pt)
+     {
+         ProtothreadContext *ctx;
+         interpreter_context(pt, &ctx);
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++        if (!previewAllowed && interpreter_preview_eligible(pt))
++        {
++            previewAllowed = 1;
++        }
++#endif
+         if (ctx->state != PT_READY || ctx->debug_flags & 1u)
+         {
+             urgent_mask &= ~(UINT32_C(1) << pt);
+@@ -1087,6 +1096,9 @@
+         hal_deadline_cancel();
+         return ERR_OK;
+     }
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++    hal_deadline_preview_admit(previewAllowed);
++#endif
+     ErrorCode err = hal_deadline_arm(earliest);
+     if (err != ERR_OK)
+     {
+@@ -1095,6 +1107,47 @@
+     return err;
+ }
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++/* No syscall or external I/O is admitted here. Preserve the existing D10 ledger. */
++static __attribute__((noinline)) ErrorCode deadlinePreview(uint32_t epoch)
++{
++    for (unsigned step = 0; step < 256 && hal_deadline_preview_remaining(); ++step)
++    {
++        drain_commands();
++        if (epoch != program_epoch || !deadline_allowed() || urgent_mask)
++        {
++            return ERR_OK;
++        }
++        uint8_t count;
++        interpreter_count(&count);
++        uint8_t chosen = UINT8_MAX;
++
++        for (uint8_t i = 0; i < count; ++i)
++        {
++            uint8_t pt = (uint8_t)((cursor + i) % count);
++            if (interpreter_preview_eligible(pt))
++            {
++                chosen = pt;
++                break;
++            }
++        }
++        if (chosen == UINT8_MAX || !hal_deadline_preview_remaining())
++        {
++            break;
++        }
++        TurnResult result;
++        ErrorCode err = r2_run(chosen, &result, 1, 0);
++        ran = 1;
++        cursor = (uint8_t)((chosen + 1u) % count);
++        if (err != ERR_OK)
++        {
++            return err;
++        }
++    }
++    return ERR_OK;
++}
++#endif
++
+ /* Apply commands at a turn boundary, then serve expired waits with bounded
+  * fragments. Ordinary work still gets a turn, so frequent deadlines cannot
+  * monopolize the VM. No service lock is retained across user execution. */
+@@ -1172,6 +1225,17 @@
+ #endif
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_checkpoint(2);
++#endif
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++    ErrorCode previewResult = deadlinePreview(epoch);
++    if (previewResult != ERR_OK)
++    {
++        return previewResult;
++    }
++    if (epoch != program_epoch || !deadline_allowed())
++    {
++        return scheduler_deadline_refresh();
++    }
+ #endif
+     hal_deadline_ack();
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -103,6 +103,12 @@
+ void hal_deadline_ack(void);
+ uint8_t hal_deadline_pending(void);
+ uint8_t hal_deadline_active(void);
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++/** Runtime-only experiment: admission applies to the next arm, never a VM permission. */
++void hal_deadline_preview_admit(uint8_t allowed);
++/** Remaining true-deadline margin above20us, only for an admitted pending preview. */
++uint32_t hal_deadline_preview_remaining(void);
++#endif
+ 
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+ /** Temporary bench observer. Level requests may come from Comm; poll/reset and
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -47,6 +47,10 @@
+ 
+ if(SBB_DIAG_CORE1_TICK_PHASE)
+   list(APPEND _timing_ldfragments timer_tick_phase.lf)
++endif()
++
++if(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW)
++  list(APPEND _timing_ldfragments deadline_preview.lf)
+ endif()
+ 
+ if(SBB_EXPERIMENT_PM_RUNTIME_IRAM)
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -28,8 +28,9 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/queue.h"
+ #include "esp_attr.h"
+-#if defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                         \
+-    SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC
++#if (defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                        \
++     SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) ||                                                \
++    (defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW)
+ #define DEADLINE_WAKE_LEAD_US 192u
+ #elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
+ #define DEADLINE_WAKE_LEAD_US 64u
+@@ -53,6 +54,56 @@
+ static atomic_uint pending;
+ static atomic_uint active;
+ static uint64_t target;
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++static struct
++{
++    uint64_t windowUs;
++    uint16_t reservedUs;
++    uint8_t armed;
++    uint8_t admitted;
++} deadlinePreviewBudget;
++
++void hal_deadline_preview_admit(uint8_t allowed)
++{
++    deadlinePreviewBudget.admitted = allowed != 0;
++}
++
++/* Cold admission runs before programming the timer, not after its deadline. */
++static __attribute__((noinline)) uint32_t previewWakeLead(uint64_t absoluteUs, uint64_t now)
++{
++    deadlinePreviewBudget.armed = 0;
++    if (!deadlinePreviewBudget.admitted || (int64_t)(absoluteUs - now) < 200)
++    {
++        return 64;
++    }
++    if (!deadlinePreviewBudget.windowUs || now - deadlinePreviewBudget.windowUs >= 1000)
++    {
++        deadlinePreviewBudget.windowUs = now;
++        deadlinePreviewBudget.reservedUs = 0;
++    }
++    if (deadlinePreviewBudget.reservedUs + 128u > 200u)
++    {
++        return 64;
++    }
++    deadlinePreviewBudget.reservedUs += 128u;
++    deadlinePreviewBudget.armed = 1;
++    return 192;
++}
++
++uint32_t hal_deadline_preview_remaining(void)
++{
++    if (!deadlinePreviewBudget.armed || !atomic_load_explicit(&pending, memory_order_acquire))
++    {
++        return 0;
++    }
++    int64_t remaining = (int64_t)(target - hal_time_us());
++    if (remaining <= 20)
++    {
++        return 0;
++    }
++    return (uint32_t)(remaining - 20);
++}
++#endif
+ #if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
+ /* Runtime-only counters, inspected after Stop; no logging on the timed path. */
+ volatile struct
+@@ -312,6 +363,9 @@
+     atomic_store_explicit(&active, 0, memory_order_release);
+     atomic_store_explicit(&pending, 0, memory_order_release);
+     target = 0;
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++    deadlinePreviewBudget.armed = 0;
++#endif
+ }
+ 
+ ErrorCode hal_deadline_arm(uint64_t absolute_us)
+@@ -327,7 +381,13 @@
+     hal_deadline_cancel();
+     target = absolute_us;
+     uint64_t wakeAt = absolute_us;
+-#if DEADLINE_WAKE_LEAD_US
++#if defined(SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW) && SBB_EXPERIMENT_DEADLINE_USEFUL_PREVIEW
++    uint32_t wakeLeadUs = previewWakeLead(absolute_us, hal_time_us());
++    if (wakeAt > wakeLeadUs)
++    {
++        wakeAt -= wakeLeadUs;
++    }
++#elif DEADLINE_WAKE_LEAD_US
+     if (wakeAt > DEADLINE_WAKE_LEAD_US)
+     {
+         wakeAt -= DEADLINE_WAKE_LEAD_US;
+--- a/firmware/platform/esp32s3/deadline_preview.lf
++++ b/firmware/platform/esp32s3/deadline_preview.lf
+@@ -0,0 +1,5 @@
++# Only the hot margin getter is extra IRAM; preview work remains ordinary task code.
++[mapping:sbb_deadline_preview]
++archive: libesp32s3.a
++entries:
++    hal_deadline_esp32s3:hal_deadline_preview_remaining (noflash_text)

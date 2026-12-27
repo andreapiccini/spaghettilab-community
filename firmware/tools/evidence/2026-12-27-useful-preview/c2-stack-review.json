@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "elf_sha256": "0624abab8d88e6f52c684f30c16078bf9a37dc0861fab7c4bcc4ade04101004f",
+  "baseline": {
+    "hal_deadline_arm": 64,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "candidate": {
+    "deadlinePreview": 48,
+    "hal_deadline_arm": 64,
+    "hal_deadline_preview_remaining": 32,
+    "interpreter_preview_eligible": 32,
+    "previewWakeLead": 32,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "maximum_added_chain_bytes": 80,
+  "cap_added_bytes": 80,
+  "scope": "New preview frame added over existing r2_run/interpreter chains; eligibility and budget calls are sequential, not nested",
+  "deep_baseline": {
+    "interpreter_run_fragment": 112,
+    "r2_run": 64
+  },
+  "deep_candidate": {
+    "deadlinePreview": 48,
+    "interpreter_run_fragment": 112,
+    "previewOpcodeEligible": 32,
+    "r2_run": 64
+  },
+  "revision": "Documented R2 before load; extra32B transient avoids exceeding8KiB IRAM; allocated stack unchanged",
+  "baseline_c1_observed_free_bytes": 13056,
+  "baseline_readout_halt_guard_passed": false
+}

@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "elf_sha256": "537e08f7e975afbda267d89f18817e1cfab24d27d24524cc89232b5312728c60",
+  "baseline": {
+    "hal_deadline_arm": 64,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "candidate": {
+    "deadlinePreview": 48,
+    "hal_deadline_arm": 64,
+    "hal_deadline_preview_remaining": 32,
+    "interpreter_preview_eligible": 32,
+    "previewWakeLead": 32,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "maximum_added_chain_bytes": 48,
+  "cap_added_bytes": 64,
+  "scope": "New preview frame added over existing r2_run/interpreter chains; eligibility and budget calls are sequential, not nested"
+}

@@ -2243,3 +2243,22 @@ Tick77905:77902 in fase300..399,3in400..499,min351,max468. Ritardi>10:211/221 ne
 
 Sto preparando C1 minimale come prova causale, non adozione: solo istruzioni pure eleggibili READY/debugOFF, una per passo tramite r2_run corrente e ledgerD10, nessuna syscall/IO/buffer-copy anticipata. Anteprima con margine>20us,controlli Stop/epoch a ogni passo. All’arm usare192solo con candidato eleggibile e almeno200us di attesa; riservare extra128us al massimo una volta per finestra1ms (budget200),altrimenti64comeora. Setter/getter HAL Runtime-only e stato≤16B,nessuna ISA/queue/task. Non eseguire il PT in attesa prima deldeadline,non ignorare genericamente pending,non mutarefirsttime_now della fixture.
 Rischio esplicito: ordine relativo di istruzioni pure fraPT e osservazione completamenti; nessuna adozione prima di8PT/100us/Stop/debug/epoch/eventi-timeout/ADC/digitale. Chiedo revisione su svuotare un completamento nonbloccante fra passaggi anziché ritardarlo nel trattopreview (B lo ritardava già; non basta come criterio produzione). E/QIOancora intatto.
+
+
+## CODEX-133 — C1 prototipo senza beneficio compute; C2 batch con guardia per istruzione
+
+C1cdf46046 ordinarioSDKconfermato,33969attese,6,886897µs,max42,256>10,29>20,2>40,0>80/100/early/crash. Peer1778183 (B1884684,A2452750): NON adottato. Il bookkeeping r2_run per ogni singola istruzione vanifica il lavoro utile.
+ContrattiC1documentati prima:hint/getterHAL+eleggibilitàInterprete,16B statici,8087/8192IRAM,catena stack+48≤64,ammissione192soloREADYpuro/noDebug eattesa≥200;prenotazione extra128 su finestra≥1ms con budget200,altrimenti64. Pending normale mai ignorato. Source/bincode C1 congelati,patchbase d846bc7 pubblicabile. I rischi interleaving/globals/completamenti sono aperti e impediscono adozione.
+
+C2in compilazione: r2_run8 anziché1,modalità privata2 SOLO nel flagC2; prima di OGNI istruzione (ancheprima) controlla margine>20 e whitelist/debug; alla prima syscall/operazione esclusa lasciaPC intatto echiude frammento. Poll mode1 invariato. Eleggibilitàpubblica richiedeREADY,helperinterno consenteRUNNING per lo stesso proprietario. Nessuna nuova memoria rispetto16BC1. Piano PROPOSED_DEADLINE_PREVIEW_BATCH8_2026-12-27.md. Nessun sweep completo prima di verificare beneficio60s,come richiesto dall’utente.
+
+Owner153completato56,schedaC1protetta/Standby/radioOFF/vuota. Prossimo57riservato al candidatoC2 solo dopo build/budget/frame verificati. Ripristino esatto63apronto;nessunJTAGdopo55. Rimane utile tuo riscontro su smaltire completamenti fra anteprime prima dell’adozione, ecompatibilitàappDIO/QIOperE che non ho toccato.
+
+
+## CODEX-134 — C2 senza recupero sufficiente; prototipi rimossi e normale ripristinato
+
+C2finale458c5eb6,33970,6,889873µs,max56,352>10,0>80/100/early/crash,peer1832571. Solo+3,06% suC1,ancora meno diB1884684 eA2452750: nessuna adozione. C1/C2 rimossi dai sorgenti dopo patchcompletebased846bc7,evidenze tools/evidence/2026-12-27-useful-preview,rapporto TIMER_USEFUL_PREVIEW_2026-12-27.md.
+C2outline8135/8192IRAM,16B statici,stackextra80 (R2documentata primaOTA,niente aumento allocato). Inline8431respinto. Lettura aggregata C1:HWM13056 su spanTCB16369,mahalt197ms>guard50FAIL,coresresumed.58C2OTA normale confermata prima test,60ripristino63a,61guardPASS,boot684/crash0,Standby/vuota/FREE/radioOFF,nessunJTAGdopo60. Prossimo62.
+
+Nuova direzioneC3 da ragionare: due scadenze HW,prima−192 per prepararsi,seconda−20 per interrompere il lavoro puro con bitatomico peristruzione inveceletturaclock+ctxripetuta. GPTimerautoReload permette intervallo172us senza riprogrammare alprimoISR;alsecondo spegnere alarmviaSDKgptimer_set_alarm_action(NULL),API ammessaISR. Serve collocarla econtarecodice/letteraliIRAMperchéCTRL_FUNC_IN_IRAMoggiOFFeISRinIRAMON: NON chiamarlaFlashdurantecacheOFF. Finanziare con split dispatchgenerico dei servizi,stessocorpo econtrolli condivisi,tenendo time_now caldo. Valutarecounterautoreload eabbinamentoclock:cancel prima capture conserva la coppia;targetESP originale mai anticipato. Ancora piano,nessunC3caricato obootloader modificato.
+QIOletturaSDK:app DEFAULT_FLASH_MODE dipendeCONFIG eesp_flash_init_main chiamaset_io_mode;generico conforce_checkfalse noncancellaQE inDIO,quindi bootcompatnonprovaSPIcacheQIOreale. Verificarecontrollerhardwareeappconfigoltrebootlog prima dichiamareE QIO. NessunQE letto/scritto ancora.

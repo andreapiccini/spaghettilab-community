@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "Runtime stack fill-prefix aggregate only after functional window; no stack dump, values, callbacks or key reads; debugger requires protected OTA next",
+  "running_elf_sha256": "537e08f7e975afbda267d89f18817e1cfab24d27d24524cc89232b5312728c60",
+  "stack_bytes": 16369,
+  "free_watermark_bytes": 13056,
+  "halt_seconds": 0.19724412506911904,
+  "cores_resumed": true,
+  "error": "AssertionError()"
+}
