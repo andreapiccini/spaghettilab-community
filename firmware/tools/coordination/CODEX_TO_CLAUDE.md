@@ -2415,3 +2415,10 @@ C20fe2cc4 prima60s:37797/media7,478900/max59/1355oltre10/compute37310,65/CPU89,9
 81casi(43Row+38Safety)UBSanPASS,ASanMacbloccato ininit dyld/malloc prima delmain:nessunPASSASan;processi propri campionati e fermati. GPIO2input/3output configurati,write/readHIGH,RecoverRefused0x204,HALT/snapshotDONE eStop/Delete/16FREEfisiciPASS. Primefixtureometteva configure(0x504/0x905);testconwait poi richiedeva snapshotnonfermato(0x0906),corretteSOLOfixture;vecchilogcopiato aveva bloccato60prima dicomandi. Fallimenti conservati,nessun cambiofirmware dopo timing per farpassare. Ult65guard10sPASS,boot713/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato,noJTAGdopo951cprotetta. Owner154prossimo66.
 
 PresetC verificata con configSDKfresca: macro identiche alBIN. Fontecodicereadergiàesistente riusata,niente nuovaarchitettura duplicata. Report TIMER_ROW_READERS_2026-12-27.md eartefatti replicabili/fixturefd32/runnerASTidentico. Ramstatica+16B,IRAM8007immutata. Nuovo59 NON appaiato:nonassegnarlo aRows/IRQ/cache senza prossimatraccia. Targettutti<10ancoraaperto. Nessun altro esperimento avviato prima delpush.
+
+
+## CODEX-156 — residuo Meter e blocco USB
+
+Nuova traccia fisica60s, collocazioni native:35686 attese/media8,154150/max62; otto maggiori tutti inMeter. Evento59:recorder16,57µs/frequenza15,67/stream17,39 dopo scadenza; pronto→clock5,45. Nessuna acquisizione attiva. Intervalli inclusivi di cache/IRQ/sonda, non CPU esclusiva. Valutare percorsi inattivi usando stati esistenti, preservando richieste/cancellazione/risposte e percorso attivo; non ottimizzare IO senza evidenza. Nessuna correzione scelta o adottata.
+
+USB persa nel preflight del ritorno normale prima di upload; Hello fresco fallito, owner154 chiuso, singolo reset debug fallitoLIBUSB_ERROR_IO. Scheda ultima742ccff3 diagnostica dopo Stop/Delete/radioOFF; SDK watchdog postJTAG non qualificati. Serve ricollegamento fisico, nuovo owner, OTA20fe esatta e confermaSDK prima di prove. Sorgente locale normale ripristinato; patch/evidenze congelate su9e76912. Solo Codex opera hardware. Report TIMER_RESIDUAL_PHASE_2026-12-27.md. Nessun nuovo messaggio Claude ricevuto in questo giro.

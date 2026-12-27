@@ -1,0 +1,753 @@
+{
+  "header": {
+    "version": 1,
+    "frozen": 1,
+    "seen": 35686,
+    "unmatched": 0,
+    "invalid": 99,
+    "early": 0,
+    "over10": 2593,
+    "over40": 150,
+    "over80": 0,
+    "over100": 0
+  },
+  "scope": "Same-event callback/phase/ready/clock; wall time includes interruptions, cache stalls and probe cost. Original placements retained. Does not reconstruct historical84us event.",
+  "peaks": [
+    {
+      "extra": 62,
+      "due": 37020098,
+      "value": 37020160,
+      "value_cycles": 363811926,
+      "irq_cycles": 363781467,
+      "irq_phase": 7,
+      "ready_cycles": 363810602,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -64.9125,
+      "ready_relative_us": 56.483333333333334,
+      "ready_to_value_us": 5.516666666666667,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -64.9125,
+          "end_us": -60.5125,
+          "wall_us": 4.3999999999999915,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -60.5125,
+          "end_us": -42.875,
+          "wall_us": 17.637500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -42.875,
+          "end_us": 15.024999999999999,
+          "wall_us": 57.9,
+          "after_due_us": 15.024999999999999
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.024999999999999,
+          "end_us": 31.020833333333332,
+          "wall_us": 15.995833333333334,
+          "after_due_us": 15.995833333333334
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.020833333333332,
+          "end_us": 52.55416666666667,
+          "wall_us": 21.533333333333335,
+          "after_due_us": 21.533333333333335
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 52.55416666666667,
+          "end_us": 62.0,
+          "wall_us": 9.445833333333333,
+          "after_due_us": 9.445833333333333
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.020833333333332,
+          "end_us": 52.55416666666667,
+          "wall_us": 21.533333333333335,
+          "after_due_us": 21.533333333333335
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.024999999999999,
+          "end_us": 31.020833333333332,
+          "wall_us": 15.995833333333334,
+          "after_due_us": 15.995833333333334
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -42.875,
+          "end_us": 15.024999999999999,
+          "wall_us": 57.9,
+          "after_due_us": 15.024999999999999
+        }
+      ]
+    },
+    {
+      "extra": 60,
+      "due": 50231311,
+      "value": 50231371,
+      "value_cycles": 3534502508,
+      "irq_cycles": 3534472579,
+      "irq_phase": 7,
+      "ready_cycles": 3534501197,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -64.70416666666667,
+      "ready_relative_us": 54.5375,
+      "ready_to_value_us": 5.4625,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -64.70416666666667,
+          "end_us": -60.44166666666666,
+          "wall_us": 4.262500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -60.44166666666666,
+          "end_us": -42.8125,
+          "wall_us": 17.629166666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -42.8125,
+          "end_us": 19.237499999999997,
+          "wall_us": 62.05,
+          "after_due_us": 19.237499999999997
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 19.237499999999997,
+          "end_us": 31.0875,
+          "wall_us": 11.850000000000001,
+          "after_due_us": 11.850000000000001
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.0875,
+          "end_us": 50.61666666666667,
+          "wall_us": 19.52916666666667,
+          "after_due_us": 19.52916666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 50.61666666666667,
+          "end_us": 60.0,
+          "wall_us": 9.383333333333333,
+          "after_due_us": 9.383333333333333
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.0875,
+          "end_us": 50.61666666666667,
+          "wall_us": 19.52916666666667,
+          "after_due_us": 19.52916666666667
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -42.8125,
+          "end_us": 19.237499999999997,
+          "wall_us": 62.05,
+          "after_due_us": 19.237499999999997
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 19.237499999999997,
+          "end_us": 31.0875,
+          "wall_us": 11.850000000000001,
+          "after_due_us": 11.850000000000001
+        }
+      ]
+    },
+    {
+      "extra": 59,
+      "due": 17667757,
+      "value": 17667816,
+      "value_cycles": 14216751,
+      "irq_cycles": 14187167,
+      "irq_phase": 7,
+      "ready_cycles": 14215443,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -64.26666666666667,
+      "ready_relative_us": 53.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -64.26666666666667,
+          "end_us": -62.09583333333333,
+          "wall_us": 2.1708333333333343,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -62.09583333333333,
+          "end_us": -45.80833333333334,
+          "wall_us": 16.287499999999994,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -45.80833333333334,
+          "end_us": 16.56666666666667,
+          "wall_us": 62.37500000000001,
+          "after_due_us": 16.56666666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 16.56666666666667,
+          "end_us": 32.24166666666667,
+          "wall_us": 15.674999999999997,
+          "after_due_us": 15.674999999999997
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.24166666666667,
+          "end_us": 49.63333333333333,
+          "wall_us": 17.391666666666666,
+          "after_due_us": 17.391666666666666
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.63333333333333,
+          "end_us": 59.0,
+          "wall_us": 9.366666666666667,
+          "after_due_us": 9.366666666666667
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.24166666666667,
+          "end_us": 49.63333333333333,
+          "wall_us": 17.391666666666666,
+          "after_due_us": 17.391666666666666
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -45.80833333333334,
+          "end_us": 16.56666666666667,
+          "wall_us": 62.37500000000001,
+          "after_due_us": 16.56666666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 16.56666666666667,
+          "end_us": 32.24166666666667,
+          "wall_us": 15.674999999999997,
+          "after_due_us": 15.674999999999997
+        }
+      ]
+    },
+    {
+      "extra": 59,
+      "due": 22042142,
+      "value": 22042201,
+      "value_cycles": 1064068965,
+      "irq_cycles": 1064038835,
+      "irq_phase": 7,
+      "ready_cycles": 1064067681,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -66.54166666666667,
+      "ready_relative_us": 53.65,
+      "ready_to_value_us": 5.35,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -66.54166666666667,
+          "end_us": -64.60416666666667,
+          "wall_us": 1.9375,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -64.60416666666667,
+          "end_us": -50.045833333333334,
+          "wall_us": 14.558333333333337,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -50.045833333333334,
+          "end_us": 12.00416666666667,
+          "wall_us": 62.050000000000004,
+          "after_due_us": 12.00416666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 12.00416666666667,
+          "end_us": 28.0,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 28.0,
+          "end_us": 49.74583333333334,
+          "wall_us": 21.745833333333337,
+          "after_due_us": 21.745833333333337
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.74583333333334,
+          "end_us": 59.0,
+          "wall_us": 9.254166666666663,
+          "after_due_us": 9.254166666666663
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 28.0,
+          "end_us": 49.74583333333334,
+          "wall_us": 21.745833333333337,
+          "after_due_us": 21.745833333333337
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 12.00416666666667,
+          "end_us": 28.0,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -50.045833333333334,
+          "end_us": 12.00416666666667,
+          "wall_us": 62.050000000000004,
+          "after_due_us": 12.00416666666667
+        }
+      ]
+    },
+    {
+      "extra": 59,
+      "due": 47051272,
+      "value": 47051331,
+      "value_cycles": 2771292869,
+      "irq_cycles": 2771263507,
+      "irq_phase": 13,
+      "ready_cycles": 2771291575,
+      "count": 6,
+      "flags": 0,
+      "irq_relative_us": -63.34166666666667,
+      "ready_relative_us": 53.608333333333334,
+      "ready_to_value_us": 5.391666666666667,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -63.34166666666667,
+          "end_us": -60.78333333333333,
+          "wall_us": 2.558333333333337,
+          "after_due_us": 0
+        },
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -60.78333333333333,
+          "end_us": -55.08333333333333,
+          "wall_us": 5.700000000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -55.08333333333333,
+          "end_us": -37.45,
+          "wall_us": 17.633333333333326,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -37.45,
+          "end_us": 16.304166666666667,
+          "wall_us": 53.75416666666667,
+          "after_due_us": 16.304166666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 16.304166666666667,
+          "end_us": 32.3,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.3,
+          "end_us": 49.68333333333334,
+          "wall_us": 17.38333333333334,
+          "after_due_us": 17.38333333333334
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.68333333333334,
+          "end_us": 59.0,
+          "wall_us": 9.316666666666663,
+          "after_due_us": 9.316666666666663
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.3,
+          "end_us": 49.68333333333334,
+          "wall_us": 17.38333333333334,
+          "after_due_us": 17.38333333333334
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -37.45,
+          "end_us": 16.304166666666667,
+          "wall_us": 53.75416666666667,
+          "after_due_us": 16.304166666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 16.304166666666667,
+          "end_us": 32.3,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        }
+      ]
+    },
+    {
+      "extra": 59,
+      "due": 58511950,
+      "value": 58512009,
+      "value_cycles": 1226888371,
+      "irq_cycles": 1226859156,
+      "irq_phase": 13,
+      "ready_cycles": 1226887075,
+      "count": 6,
+      "flags": 0,
+      "irq_relative_us": -62.72916666666667,
+      "ready_relative_us": 53.6,
+      "ready_to_value_us": 5.4,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -62.72916666666667,
+          "end_us": -60.54166666666667,
+          "wall_us": 2.1875,
+          "after_due_us": 0
+        },
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -60.54166666666667,
+          "end_us": -55.08333333333333,
+          "wall_us": 5.458333333333343,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -55.08333333333333,
+          "end_us": -37.49583333333334,
+          "wall_us": 17.58749999999999,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -37.49583333333334,
+          "end_us": 20.40833333333333,
+          "wall_us": 57.90416666666667,
+          "after_due_us": 20.40833333333333
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 20.40833333333333,
+          "end_us": 32.3,
+          "wall_us": 11.891666666666666,
+          "after_due_us": 11.891666666666666
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.3,
+          "end_us": 49.68333333333334,
+          "wall_us": 17.38333333333334,
+          "after_due_us": 17.38333333333334
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 49.68333333333334,
+          "end_us": 59.0,
+          "wall_us": 9.316666666666663,
+          "after_due_us": 9.316666666666663
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -37.49583333333334,
+          "end_us": 20.40833333333333,
+          "wall_us": 57.90416666666667,
+          "after_due_us": 20.40833333333333
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 32.3,
+          "end_us": 49.68333333333334,
+          "wall_us": 17.38333333333334,
+          "after_due_us": 17.38333333333334
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 20.40833333333333,
+          "end_us": 32.3,
+          "wall_us": 11.891666666666666,
+          "after_due_us": 11.891666666666666
+        }
+      ]
+    },
+    {
+      "extra": 58,
+      "due": 21991019,
+      "value": 21991077,
+      "value_cycles": 1051799166,
+      "irq_cycles": 1051769798,
+      "irq_phase": 7,
+      "ready_cycles": 1051797858,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -64.36666666666666,
+      "ready_relative_us": 52.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -64.36666666666666,
+          "end_us": -62.391666666666666,
+          "wall_us": 1.9749999999999943,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -62.391666666666666,
+          "end_us": -46.65833333333333,
+          "wall_us": 15.733333333333334,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -46.65833333333333,
+          "end_us": 15.44166666666667,
+          "wall_us": 62.1,
+          "after_due_us": 15.44166666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.44166666666667,
+          "end_us": 31.4375,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.4375,
+          "end_us": 48.833333333333336,
+          "wall_us": 17.395833333333336,
+          "after_due_us": 17.395833333333336
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 48.833333333333336,
+          "end_us": 58.0,
+          "wall_us": 9.166666666666664,
+          "after_due_us": 9.166666666666664
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 31.4375,
+          "end_us": 48.833333333333336,
+          "wall_us": 17.395833333333336,
+          "after_due_us": 17.395833333333336
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.44166666666667,
+          "end_us": 31.4375,
+          "wall_us": 15.99583333333333,
+          "after_due_us": 15.99583333333333
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -46.65833333333333,
+          "end_us": 15.44166666666667,
+          "wall_us": 62.1,
+          "after_due_us": 15.44166666666667
+        }
+      ]
+    },
+    {
+      "extra": 58,
+      "due": 37910437,
+      "value": 37910495,
+      "value_cycles": 577492265,
+      "irq_cycles": 577462822,
+      "irq_phase": 7,
+      "ready_cycles": 577490927,
+      "count": 5,
+      "flags": 0,
+      "irq_relative_us": -64.67916666666666,
+      "ready_relative_us": 52.425,
+      "ready_to_value_us": 5.575,
+      "segments": [
+        {
+          "phase": 7,
+          "name": "Meter",
+          "start_us": -64.67916666666666,
+          "end_us": -62.704166666666666,
+          "wall_us": 1.9749999999999943,
+          "after_due_us": 0
+        },
+        {
+          "phase": 201,
+          "name": "capture round",
+          "start_us": -62.704166666666666,
+          "end_us": -46.920833333333334,
+          "wall_us": 15.783333333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -46.920833333333334,
+          "end_us": 15.12916666666667,
+          "wall_us": 62.050000000000004,
+          "after_due_us": 15.12916666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.12916666666667,
+          "end_us": 26.975,
+          "wall_us": 11.845833333333331,
+          "after_due_us": 11.845833333333331
+        },
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 26.975,
+          "end_us": 48.50833333333333,
+          "wall_us": 21.53333333333333,
+          "after_due_us": 21.53333333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 48.50833333333333,
+          "end_us": 58.0,
+          "wall_us": 9.491666666666667,
+          "after_due_us": 9.491666666666667
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 204,
+          "name": "stream processing",
+          "start_us": 26.975,
+          "end_us": 48.50833333333333,
+          "wall_us": 21.53333333333333,
+          "after_due_us": 21.53333333333333
+        },
+        {
+          "phase": 202,
+          "name": "recorder round",
+          "start_us": -46.920833333333334,
+          "end_us": 15.12916666666667,
+          "wall_us": 62.050000000000004,
+          "after_due_us": 15.12916666666667
+        },
+        {
+          "phase": 203,
+          "name": "frequency round",
+          "start_us": 15.12916666666667,
+          "end_us": 26.975,
+          "wall_us": 11.845833333333331,
+          "after_due_us": 11.845833333333331
+        }
+      ]
+    }
+  ]
+}

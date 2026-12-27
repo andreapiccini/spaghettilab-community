@@ -916,3 +916,8 @@ precisati; ora combinata in corso, GATT nuovo profilo da completare e digitale
 150k/due radio fallito. Non attivare come profilo release o dichiarareV1 chiusa
 dai soli screening. ConservarePAIR_URGENT durante questa campagna: rimuoverlo
 sarebbe una seconda variabile. Nessun aggiornamentoSDK senza riesame della mappa.
+
+
+## 27 dicembre — residuo Meter, ripristino bloccato
+
+La traccia nativa localizza tutti gli otto picchi maggiori nel giro Meter senza acquisizioni attive. Nessuna correzione funzionale adottata: USB persa prima del ripristino normale. Sonda archiviata e rimossa dal sorgente, ma ancora ultima immagine confermata sulla scheda. Dettagli, limiti e procedura obbligatoria in [TIMER_RESIDUAL_PHASE_2026-12-27](../../tools/TIMER_RESIDUAL_PHASE_2026-12-27.md). Target tutti sotto10µs aperto.

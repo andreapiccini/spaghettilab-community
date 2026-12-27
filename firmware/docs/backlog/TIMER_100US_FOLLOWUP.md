@@ -118,3 +118,8 @@ Prossimo fast-tail: usa solo coda nonassegnata degli esistenti4KiBVM, preserva c
 ### Ripresa dopoUSB — copia interna realmente provata
 
 Bidentificataall’avvio;fast-tail36441611 caricatoSDKconfermato.60snormale35439attese/7,824120µs medi/85max/0oltre100;60sflash35231/9,180977µs/1831max/49oltre100/27oltre1ms. Nessunanticipo/crash,8casi programmaPASS. Witness266B reali inRAMinterna,offset0/4096disponibili. Nonèfallback e nonmigliora ilcriterioFlash:nonadottare. Ritornoesatto3ca conconfermaSDK,10sguardiaPASS,boot650/crash0/16FREE/radioOFF/programmavuoto. CriterioFlash ancoraAPERTO; nessunnuovoobiettivo. Evidenze fast-tail-*-physical e outcome26dicembre;Resume aggiornato.
+
+
+## 27 dicembre — residuo Meter, ripristino bloccato
+
+La traccia nativa localizza tutti gli otto picchi maggiori nel giro Meter senza acquisizioni attive. Nessuna correzione funzionale adottata: USB persa prima del ripristino normale. Sonda archiviata e rimossa dal sorgente, ma ancora ultima immagine confermata sulla scheda. Dettagli, limiti e procedura obbligatoria in [TIMER_RESIDUAL_PHASE_2026-12-27](../../tools/TIMER_RESIDUAL_PHASE_2026-12-27.md). Target tutti sotto10µs aperto.
