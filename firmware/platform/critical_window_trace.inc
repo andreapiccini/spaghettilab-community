@@ -5,8 +5,14 @@ static HalCriticalWindowSample criticalCurrent;
 
 static struct
 {
-    uint32_t serial, phase, phaseAt, fragmentAt, fragment_pt;
-    uint32_t syscallAt, syscall_meta, syscall_pc;
+    uint32_t serial;
+    uint32_t phase;
+    uint32_t phaseAt;
+    uint32_t fragmentAt;
+    uint32_t fragment_pt;
+    uint32_t syscallAt;
+    uint32_t syscall_meta;
+    uint32_t syscall_pc;
 } criticalLive;
 
 volatile HalCriticalWindowTrace sbb_critical_window_trace;
@@ -46,7 +52,16 @@ static uint32_t criticalAdd(uint32_t a, uint32_t b)
 
 static void criticalCount(uint8_t syscall)
 {
-    uint32_t shift = syscall ? 16 : 0, count = (criticalCurrent.counts >> shift) & 65535u;
+    uint32_t shift;
+    if (syscall)
+    {
+        shift = 16;
+    }
+    else
+    {
+        shift = 0;
+    }
+    uint32_t count = (criticalCurrent.counts >> shift) & 65535u;
     if (count == 65535u)
     {
         criticalCurrent.flags |= 8u;
@@ -81,7 +96,8 @@ static uint32_t criticalClip(uint32_t begin, uint32_t end, uint32_t *clipped)
 
 static void criticalPhaseFlush(uint32_t now)
 {
-    uint32_t begin = 0, span = criticalClip(criticalLive.phaseAt, now, &begin);
+    uint32_t begin = 0;
+    uint32_t span = criticalClip(criticalLive.phaseAt, now, &begin);
     if (span)
     {
         if (criticalLive.phase >= 14)
@@ -143,12 +159,14 @@ void hal_critical_window_program(uint32_t epoch)
 
 static void criticalReset(void)
 {
-    uint32_t serial = criticalLive.serial, epoch = sbb_critical_window_trace.current_epoch;
+    uint32_t serial = criticalLive.serial;
+    uint32_t epoch = sbb_critical_window_trace.current_epoch;
     memset(&criticalCurrent, 0, sizeof criticalCurrent);
     memset(&criticalLive, 0, sizeof criticalLive);
     criticalLive.serial = serial;
     /* Character copy avoids a large volatile structure temporary on the stack. */
     volatile unsigned char *p = (volatile unsigned char *)&sbb_critical_window_trace;
+
     for (unsigned i = 0; i < sizeof sbb_critical_window_trace; ++i)
     {
         p[i] = 0;
@@ -222,7 +240,8 @@ static void criticalFragmentAccount(uint32_t end)
     {
         return;
     }
-    uint32_t begin = 0, span = criticalClip(criticalLive.fragmentAt, end, &begin);
+    uint32_t begin = 0;
+    uint32_t span = criticalClip(criticalLive.fragmentAt, end, &begin);
     if (!span)
     {
         return;
@@ -263,7 +282,8 @@ static void criticalSyscallAccount(uint32_t end)
     {
         return;
     }
-    uint32_t begin = 0, span = criticalClip(criticalLive.syscallAt, end, &begin);
+    uint32_t begin = 0;
+    uint32_t span = criticalClip(criticalLive.syscallAt, end, &begin);
     if (!span)
     {
         return;
@@ -271,8 +291,15 @@ static void criticalSyscallAccount(uint32_t end)
     uint32_t post = 0;
     if ((criticalCurrent.flags & 2u) && (int32_t)(end - criticalCurrent.ready_us) > 0)
     {
-        uint32_t after =
-            (int32_t)(begin - criticalCurrent.ready_us) < 0 ? criticalCurrent.ready_us : begin;
+        uint32_t after;
+        if ((int32_t)(begin - criticalCurrent.ready_us) < 0)
+        {
+            after = criticalCurrent.ready_us;
+        }
+        else
+        {
+            after = begin;
+        }
         post = end - after;
     }
     criticalCurrent.syscall_pre_us = criticalAdd(criticalCurrent.syscall_pre_us, span - post);
@@ -332,6 +359,7 @@ static void criticalFinish(uint32_t now)
 #endif
         const unsigned char *a = (const unsigned char *)&criticalCurrent;
         volatile unsigned char *b = (volatile unsigned char *)&sbb_critical_window_trace.worst;
+
         for (unsigned i = 0; i < sizeof criticalCurrent; ++i)
         {
             b[i] = a[i];

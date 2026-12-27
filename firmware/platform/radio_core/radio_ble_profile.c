@@ -14,7 +14,9 @@ ErrorCode radio_ble_passkey(const uint8_t psk[32], uint64_t uid, uint32_t *pin)
         return HAL_INVALID_PARAM;
     }
     const uint8_t domain[] = "SBB-RADIO-BLE-PASSKEY-v1";
-    uint8_t id[8], digest[32];
+    uint8_t id[8];
+    uint8_t digest[32];
+
     for (unsigned i = 0; i < 8; i++)
     {
         id[i] = (uint8_t)(uid >> (8 * i));

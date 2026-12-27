@@ -21,6 +21,7 @@ static void finalizeTask(void *unused)
 {
     (void)unused;
     SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_FW, xTaskGetCurrentTaskHandle());
+
     for (;;)
     {
         (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
@@ -41,10 +42,15 @@ static ErrorCode finalizeEnsureWorker(void)
 #else
     const unsigned priority = 3;
 #endif
-    return xTaskCreatePinnedToCore(finalizeTask, "hal_fw", 4096, NULL, priority, &finalize_worker,
-                                   0) == pdPASS
-               ? ERR_OK
-               : SYS_OUT_OF_MEMORY;
+    if (xTaskCreatePinnedToCore(
+            finalizeTask, "hal_fw", 4096, NULL, priority, &finalize_worker, 0) == pdPASS)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return SYS_OUT_OF_MEMORY;
+    }
 }
 
 static void finalizeNotify(void)

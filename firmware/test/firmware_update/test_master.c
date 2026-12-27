@@ -18,13 +18,24 @@ static char path[FW_IMAGE_PATH_MAX + 1];
 static uint16_t path_length;
 static uint64_t local_uid;
 static CanManagementPeer peers[2];
-static CanHandler readHandler, reply_handler;
+static CanHandler readHandler;
+static CanHandler reply_handler;
 static CanReplayHandler replayHandler;
-static uint8_t pending, node, tid, nextTid, controlWire[300], responseWire[300];
-static uint16_t controlSize, responseSize;
-static unsigned requests, responses, cancellations;
-static uint8_t permitNode, permitTid;
-static uint32_t permit, serial;
+static uint8_t pending;
+static uint8_t node;
+static uint8_t tid;
+static uint8_t nextTid;
+static uint8_t controlWire[300];
+static uint8_t responseWire[300];
+static uint16_t controlSize;
+static uint16_t responseSize;
+static unsigned requests;
+static unsigned responses;
+static unsigned cancellations;
+static uint8_t permitNode;
+static uint8_t permitTid;
+static uint32_t permit;
+static uint32_t serial;
 
 ErrorCode can_bridge_management_peer(uint64_t uid, CanManagementPeer *out)
 {
@@ -64,7 +75,14 @@ ErrorCode can_bridge_serve_replay(uint16_t service, uint16_t extent, CanHandler 
 
 uint32_t can_bridge_response_token(uint8_t source, uint16_t service, uint8_t id)
 {
-    return source == permitNode && id == permitTid && service == 408 ? permit : 0;
+    if (source == permitNode && id == permitTid && service == 408)
+    {
+        return permit;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode can_bridge_respond_tagged(uint8_t source, uint16_t service, uint8_t id, uint32_t token,
@@ -133,6 +151,7 @@ static void control(uint8_t status, uint8_t proof)
     if (proof)
     {
         response.output.count = 36;
+
         for (unsigned i = 0; i < 4; i++)
         {
             response.output.elements[i] = (uint8_t)(image.size >> (8 * i));
@@ -226,6 +245,7 @@ void setUp(void)
     peers[0] = (CanManagementPeer){.unique_id = 200, .node = 2, .lifetime = 1};
     peers[1] = (CanManagementPeer){.unique_id = 300, .node = 3, .lifetime = 1};
     TEST_ASSERT_EQUAL(ERR_OK, hal_unique_id(&local_uid));
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         bytes[i] = (uint8_t)(i * 17 + 33);
@@ -254,7 +274,11 @@ void tearDown(void)
 
 static void test_three_board_plan_uses_standard_commands_and_master_is_only_ready_last(void)
 {
-    uint64_t boards[] = {local_uid, 200, 300};
+    uint64_t boards[] = {
+        local_uid,
+        200,
+        300,
+    };
     activate(boards, 3);
     command(65533, 2);
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, firmware_update_board(300));
@@ -281,7 +305,9 @@ static void test_three_board_plan_uses_standard_commands_and_master_is_only_read
     roundOnce();
     TEST_ASSERT_EQUAL(ERR_OK, firmware_master_result(&ready));
     TEST_ASSERT_EQUAL(1, ready);
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);
@@ -302,8 +328,9 @@ static void test_file_reads_are_deferred_and_cached_replay_never_reads_flash(voi
     TEST_ASSERT_EQUAL(256, response.data.value.count);
     TEST_ASSERT_EQUAL_MEMORY(bytes, response.data.value.elements, 256);
     uint8_t zero = 0;
-    TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_FW_1, 0, &zero,
-                                                1)); /* injected post-verification corruption */
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        hal_storage_write(PARTITION_FW_1, 0, &zero, 1)); /* injected post-verification corruption */
     permitNode = 2;
     permitTid = 7;
     permit = ++serial;
@@ -349,7 +376,10 @@ static void test_wrong_source_identity_filename_and_offset_cannot_read(void)
 
 static void test_success_without_exact_confirmed_image_proof_does_not_advance(void)
 {
-    uint64_t boards[] = {200, local_uid};
+    uint64_t boards[] = {
+        200,
+        local_uid,
+    };
     activate(boards, 2);
     accepted();
     query();
@@ -365,7 +395,10 @@ static void test_success_without_exact_confirmed_image_proof_does_not_advance(vo
 
 static void test_wrong_image_hash_proof_does_not_advance(void)
 {
-    uint64_t boards[] = {200, local_uid};
+    uint64_t boards[] = {
+        200,
+        local_uid,
+    };
     activate(boards, 2);
     accepted();
     query();
@@ -377,7 +410,11 @@ static void test_wrong_image_hash_proof_does_not_advance(void)
 
 static void test_disconnect_finishes_current_but_does_not_start_next(void)
 {
-    uint64_t boards[] = {200, 300, local_uid};
+    uint64_t boards[] = {
+        200,
+        300,
+        local_uid,
+    };
     activate(boards, 3);
     accepted();
     firmware_master_disconnect();
@@ -425,8 +462,12 @@ static void test_unverified_or_active_slot_and_unknown_peer_are_rejected(void)
 
 static void test_start_timeout_retries_three_times_and_never_reboots(void)
 {
-    uint64_t boards[] = {200, local_uid};
+    uint64_t boards[] = {
+        200,
+        local_uid,
+    };
     activate(boards, 2);
+
     for (unsigned i = 0; i < 3; i++)
     {
         simAdvanceUs(500001);

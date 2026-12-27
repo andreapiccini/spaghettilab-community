@@ -9,7 +9,10 @@
 
 ErrorCode bench_pwm(int argc, char **argv)
 {
-    uint32_t row, hz, duty, real = 0;
+    uint32_t row;
+    uint32_t hz;
+    uint32_t duty;
+    uint32_t real = 0;
     if (argc != 4 || bench_number(argv[1], BOARD_ROW_COUNT - 1, &row) ||
         bench_number(argv[2], UINT32_MAX, &hz) || !hz || bench_number(argv[3], 1000, &duty))
     {
@@ -62,7 +65,8 @@ static ErrorCode captureCollect(uint32_t wait, uint16_t *length)
 
 ErrorCode benchCapture(int argc, char **argv)
 {
-    uint32_t row, ms;
+    uint32_t row;
+    uint32_t ms;
     uint16_t length = 0;
     if (argc != 3 || bench_number(argv[1], BOARD_ROW_COUNT - 1, &row) ||
         bench_number(argv[2], UINT32_MAX / 1000u, &ms) || !ms)
@@ -82,7 +86,14 @@ ErrorCode benchCapture(int argc, char **argv)
         ErrorCode err = captureCollect(0, &length);
         if (capturePending)
         {
-            return err == HAL_TIMEOUT ? HAL_BUSY : err;
+            if (err == HAL_TIMEOUT)
+            {
+                return HAL_BUSY;
+            }
+            else
+            {
+                return err;
+            }
         }
         /* A retired previous result is not the result of this new command. */
     }
@@ -91,14 +102,15 @@ ErrorCode benchCapture(int argc, char **argv)
     {
         captureSerial = 1;
     }
-    ErrorCode err = hal_capture_edges((RowId)row, ms * 1000u, edges, 1024,
-                                      (Completion){captureQueue, captureSerial});
+    ErrorCode err = hal_capture_edges(
+        (RowId)row, ms * 1000u, edges, 1024, (Completion){captureQueue, captureSerial});
     if (err != ERR_OK)
     {
         return err;
     }
     capturePending = 1;
     uint64_t deadline = hal_time_us() + (uint64_t)ms * 1000u + 1000000u;
+
     while (capturePending)
     {
         uint64_t now = hal_time_us();
@@ -106,7 +118,15 @@ ErrorCode benchCapture(int argc, char **argv)
         {
             return IO_TIMEOUT;
         }
-        uint32_t wait = (uint32_t)(deadline - now > 100000 ? 100000 : deadline - now);
+        uint32_t wait;
+        if (deadline - now > 100000)
+        {
+            wait = (uint32_t)(100000);
+        }
+        else
+        {
+            wait = (uint32_t)(deadline - now);
+        }
         err = captureCollect(wait, &length);
         if (err != ERR_OK && err != HAL_TIMEOUT)
         {

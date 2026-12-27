@@ -12,7 +12,9 @@
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
 static struct
 {
-    uint32_t matches, created, lastPriority;
+    uint32_t matches;
+    uint32_t created;
+    uint32_t lastPriority;
 } sbb_wifi_priority_diag;
 
 _Static_assert(sizeof sbb_wifi_priority_diag <= 12, "WiFi priority bench metadata");
@@ -25,7 +27,15 @@ BaseType_t __wrap_xTaskCreatePinnedToCore(TaskFunction_t entry, const char *name
                                           BaseType_t core)
 {
     uint8_t selected = name && strcmp(name, "wifi") == 0 && priority == 23 && core == 0;
-    UBaseType_t chosen = selected ? 3 : priority;
+    UBaseType_t chosen;
+    if (selected)
+    {
+        chosen = 3;
+    }
+    else
+    {
+        chosen = priority;
+    }
     BaseType_t result =
         __real_xTaskCreatePinnedToCore(entry, name, stack, arg, chosen, handle, core);
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS

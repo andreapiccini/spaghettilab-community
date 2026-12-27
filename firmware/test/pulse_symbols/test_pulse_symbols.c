@@ -26,6 +26,7 @@ static void test_long_item_split(void)
     TEST_ASSERT_EQUAL_INT(4, halves);
     TEST_ASSERT_EQUAL_INT(2, n);
     uint32_t sum = 0;
+
     for (int w = 0; w < n; w++)
     {
         TEST_ASSERT_EQUAL_HEX32(0x80008000u, words[w] & 0x80008000u); /* level 1 */
@@ -41,7 +42,11 @@ static void test_long_item_split(void)
 /* HAL-06: odd number of halves ends with a zero half; round trip. */
 static void test_round_trip(void)
 {
-    const uint32_t items[3] = {0x80000000u | 10u, 20u, 0x80000000u | 30u};
+    const uint32_t items[3] = {
+        0x80000000u | 10u,
+        20u,
+        0x80000000u | 30u,
+    };
     uint32_t words[4];
     int halves = 0;
     int n = pulseItemsToWords(items, 3, words, 4, &halves);
@@ -63,13 +68,21 @@ static void test_too_long(void)
 
 static void test_stream_matches_bulk_with_zero_items_and_odd_tail(void)
 {
-    uint32_t items[] = {0, 0x80000064u, 0, 100000u, 0x80000001u};
-    uint32_t expected[8], actual[8];
+    uint32_t items[] = {
+        0,
+        0x80000064u,
+        0,
+        100000u,
+        0x80000001u,
+    };
+    uint32_t expected[8];
+    uint32_t actual[8];
     int halves;
     int count = pulseItemsToWords(items, 5, expected, 8, &halves);
     PulseWordStream stream;
     pulse_stream_init(&stream, items, 5);
     unsigned n = 0;
+
     while (n < 8 && pulse_stream_next(&stream, &actual[n]))
     {
         ++n;
@@ -84,12 +97,17 @@ static void test_stream_matches_bulk_with_zero_items_and_odd_tail(void)
 
 static void test_full_duration_stream_does_not_need_a_large_buffer(void)
 {
-    const uint32_t items[] = {0xffffffffu, 1, 0x80000002u};
+    const uint32_t items[] = {
+        0xffffffffu,
+        1,
+        0x80000002u,
+    };
     PulseWordStream stream;
     pulse_stream_init(&stream, items, 3);
     uint32_t word;
     uint64_t total = 0;
     unsigned words = 0;
+
     while (pulse_stream_next(&stream, &word))
     {
         total += (word & 0x7fffu) + ((word >> 16) & 0x7fffu);
@@ -107,15 +125,22 @@ static void test_full_duration_stream_does_not_need_a_large_buffer(void)
 static void test_stream_all_256_maximum_items_with_bounded_memory(void)
 {
     uint32_t items[256];
+
     for (unsigned i = 0; i < 256; ++i)
     {
-        items[i] = (i & 1 ? 0x80000000u : 0) | 1000000u;
+        uint32_t selectedFlags = (1000000u);
+        if (i & 1)
+        {
+            selectedFlags |= 0x80000000u;
+        }
+        items[i] = selectedFlags;
     }
     PulseWordStream stream;
     pulse_stream_init(&stream, items, 256);
     uint32_t word;
     uint64_t total = 0;
     unsigned count = 0;
+
     while (pulse_stream_next(&stream, &word))
     {
         total += (word & 0x7fffu) + ((word >> 16) & 0x7fffu);
@@ -128,7 +153,8 @@ static void test_stream_all_256_maximum_items_with_bounded_memory(void)
 typedef struct
 {
     uint32_t words[4000];
-    unsigned used, budget;
+    unsigned used;
+    unsigned budget;
 } TestSink;
 
 static uint8_t saveWord(void *arg, const uint32_t *word)
@@ -145,24 +171,47 @@ static uint8_t saveWord(void *arg, const uint32_t *word)
     }
     sink->words[sink->used++] = *word;
     --sink->budget;
-    return PULSE_SINK_CONSUMED | (sink->budget ? 0 : PULSE_SINK_FULL);
+    uint32_t selectedFlags2 = (PULSE_SINK_CONSUMED);
+    if (sink->budget)
+    {
+    }
+    else
+    {
+        selectedFlags2 |= PULSE_SINK_FULL;
+    }
+    return selectedFlags2;
 }
 
 static void test_actual_stream_encoder_survives_empty_and_exact_full_refills(void)
 {
-    uint32_t items[256], expected[4000];
+    uint32_t items[256];
+    uint32_t expected[4000];
+
     for (unsigned i = 0; i < 256; ++i)
     {
-        items[i] = (i & 1 ? 0x80000000u : 0) | 1000000u;
+        uint32_t selectedFlags3 = (1000000u);
+        if (i & 1)
+        {
+            selectedFlags3 |= 0x80000000u;
+        }
+        items[i] = selectedFlags3;
     }
     int count = pulseItemsToWords(items, 256, expected, 4000, NULL);
     TEST_ASSERT_EQUAL(3968, count);
-    const unsigned budgets[] = {0, 1, 7, 48};
+    const unsigned budgets[] = {
+        0,
+        1,
+        7,
+        48,
+    };
+
     for (unsigned pass = 0; pass < 4; ++pass)
     {
         PulseStreamEncoder encoder = {0};
         TestSink sink = {0};
-        uint8_t complete = 0, full = 0;
+        uint8_t complete = 0;
+        uint8_t full = 0;
+
         for (unsigned call = 0; call < 5000 && !complete; ++call)
         {
             sink.budget = budgets[(pass + call) % 4];
@@ -177,10 +226,14 @@ static void test_actual_stream_encoder_survives_empty_and_exact_full_refills(voi
         TEST_ASSERT_EQUAL_HEX32_ARRAY(expected, sink.words, sink.used);
     }
     /* Exactly one symbol of space: both FULL and COMPLETE must be reported. */
-    const uint32_t shortItems[2] = {100, 0x80000064};
+    const uint32_t shortItems[2] = {
+        100,
+        0x80000064,
+    };
     PulseStreamEncoder encoder = {0};
     TestSink sink = {.budget = 1};
-    uint8_t complete, full;
+    uint8_t complete;
+    uint8_t full;
     TEST_ASSERT_EQUAL(
         1, pulse_stream_encode(&encoder, shortItems, 2, saveWord, &sink, &complete, &full));
     TEST_ASSERT_EQUAL(1, complete);

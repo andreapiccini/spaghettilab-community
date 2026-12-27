@@ -24,8 +24,12 @@ _Static_assert(RETAINED_BLACKBOX_OFFSET + 2 * RTC_HEADER + RECORDS * SLOT_BYTES 
 
 typedef struct
 {
-    uint16_t head, count, boot, sequence;
-    uint8_t slot, valid;
+    uint16_t head;
+    uint16_t count;
+    uint16_t boot;
+    uint16_t sequence;
+    uint8_t slot;
+    uint8_t valid;
 } Ring;
 
 typedef struct
@@ -34,24 +38,29 @@ typedef struct
     ErrorCode cause;
     int32_t detail;
     ResetReason reason;
-    uint8_t pending, valid;
+    uint8_t pending;
+    uint8_t valid;
     uint32_t fingerprint;
     ErrorCode cleanup_error;
-    uint8_t isolated, hasCapsule;
+    uint8_t isolated;
+    uint8_t hasCapsule;
 } Meta;
 
 typedef struct
 {
     BlackBoxInfo info;
     uint32_t capsule;
-    uint8_t valid, bank, capsuleValid;
+    uint8_t valid;
+    uint8_t bank;
+    uint8_t capsuleValid;
     LogRecord records[RECORDS];
 } Snapshot;
 
 static struct
 {
     HalLock *lock;
-    uint8_t *zone, enabled;
+    uint8_t *zone;
+    uint8_t enabled;
     Ring ring;
     Meta meta;
     Snapshot *saved;
@@ -68,6 +77,7 @@ static void put(uint8_t *p, uint64_t n, unsigned width)
 static uint64_t get(const uint8_t *p, unsigned width)
 {
     uint64_t n = 0;
+
     for (unsigned i = 0; i < width; ++i)
     {
         n |= (uint64_t)p[i] << (8 * i);
@@ -87,8 +97,12 @@ static void encode(uint8_t *p, const LogRecord *r)
 
 static LogRecord decode(const uint8_t *p)
 {
-    return (LogRecord){(uint32_t)get(p, 4),    (uint16_t)get(p + 4, 2), p[6], p[7],
-                       (int32_t)get(p + 8, 4), (int32_t)get(p + 12, 4)};
+    return (LogRecord){(uint32_t)get(p, 4),
+                       (uint16_t)get(p + 4, 2),
+                       p[6],
+                       p[7],
+                       (int32_t)get(p + 8, 4),
+                       (int32_t)get(p + 12, 4)};
 }
 
 static void commit(uint8_t *to, const uint8_t *bytes, unsigned size, uint32_t magic)
@@ -108,8 +122,12 @@ static Ring header(unsigned slot)
     {
         return r;
     }
-    r = (Ring){(uint16_t)get(p + 4, 2),  (uint16_t)get(p + 6, 2), (uint16_t)get(p + 8, 2),
-               (uint16_t)get(p + 10, 2), (uint8_t)slot,           1};
+    r = (Ring){(uint16_t)get(p + 4, 2),
+               (uint16_t)get(p + 6, 2),
+               (uint16_t)get(p + 8, 2),
+               (uint16_t)get(p + 10, 2),
+               (uint8_t)slot,
+               1};
     if (r.head >= RECORDS || r.count > RECORDS)
     {
         r.valid = 0;
@@ -127,8 +145,8 @@ static void saveHeader(void)
     put(bytes + 10, r->sequence, 2);
     put(bytes + 12, crc32_update(0, bytes + 4, 8), 4);
     r->slot ^= 1;
-    commit(box.zone + RETAINED_BLACKBOX_OFFSET + r->slot * RTC_HEADER, bytes, sizeof bytes,
-           RTC_MAGIC);
+    commit(
+        box.zone + RETAINED_BLACKBOX_OFFSET + r->slot * RTC_HEADER, bytes, sizeof bytes, RTC_MAGIC);
     r->valid = 1;
 }
 
@@ -195,6 +213,7 @@ static uint16_t collect(uint8_t *records)
         return 0;
     }
     uint16_t copied = 0;
+
     for (unsigned i = 0; i < r.count; ++i)
     {
         unsigned slot = (r.head + RECORDS - r.count + i) % RECORDS;
@@ -240,6 +259,7 @@ static void loadSnapshot(const uint8_t *page, unsigned bank)
                              .detail = (int32_t)get(page + 24, 4),
                              .isolation_confirmed = page[32],
                              .cleanup_error = (ErrorCode)get(page + 36, 2)};
+
     for (unsigned i = 0; i < s->info.total; ++i)
     {
         s->records[i] = decode(page + FLASH_HEADER + 16 * i);
@@ -268,7 +288,14 @@ static ErrorCode archive(uint8_t *page, BlackBoxInfo info, uint32_t fingerprint,
 {
     memset(page, 0, BANK_BYTES);
     info.total = collect(page + FLASH_HEADER);
-    info.generation = box.saved->valid ? box.saved->info.generation + 1 : 1;
+    if (box.saved->valid)
+    {
+        info.generation = box.saved->info.generation + 1;
+    }
+    else
+    {
+        info.generation = 1;
+    }
     put(page + 4, 1, 2);
     put(page + 6, FLASH_HEADER, 2);
     put(page + 8, info.generation, 4);
@@ -283,7 +310,15 @@ static ErrorCode archive(uint8_t *page, BlackBoxInfo info, uint32_t fingerprint,
     put(page + 40, fingerprint, 4);
     unsigned length = FLASH_HEADER + info.total * 16;
     put(page + 28, crc32_update(0, page + 4, length - 4), 4);
-    unsigned bank = box.saved->valid ? (box.saved->bank + 1) % BANKS : 0;
+    unsigned bank;
+    if (box.saved->valid)
+    {
+        bank = (box.saved->bank + 1) % BANKS;
+    }
+    else
+    {
+        bank = 0;
+    }
     uint32_t offset = bank * BANK_BYTES;
     ErrorCode err = hal_storage_erase(PARTITION_BLACKBOX, offset, BANK_BYTES);
     if (err == ERR_OK)
@@ -342,14 +377,29 @@ ErrorCode diagnostics_black_box_open(HalLock *lock, uint32_t boot_count)
         return err;
     }
     ErrorCode scanned = scan(page);
-    Ring a = header(0), b = header(1);
-    box.ring = b.valid && (!a.valid || (int16_t)(b.sequence - a.sequence) > 0) ? b : a;
+    Ring a = header(0);
+    Ring b = header(1);
+    if (b.valid && (!a.valid || (int16_t)(b.sequence - a.sequence) > 0))
+    {
+        box.ring = b;
+    }
+    else
+    {
+        box.ring = a;
+    }
     box.meta = loadMeta();
     ResetReason reason = RESET_POWER_ON;
     err = hal_reset_reason(&reason);
-    BlackBoxInfo info = {.reason = reason,
-                         .boot_count = box.meta.valid ? box.meta.boot : box.ring.boot,
-                         .detail = -1};
+    uint32_t selectedBootCount;
+    if (box.meta.valid)
+    {
+        selectedBootCount = box.meta.boot;
+    }
+    else
+    {
+        selectedBootCount = box.ring.boot;
+    }
+    BlackBoxInfo info = {.reason = reason, .boot_count = selectedBootCount, .detail = -1};
     uint32_t fingerprint = 0;
     uint8_t hasCapsule = capsule(&info, &fingerprint);
     uint8_t unexpected = reason == RESET_WATCHDOG || reason == RESET_CRASH;
@@ -361,7 +411,14 @@ ErrorCode diagnostics_black_box_open(HalLock *lock, uint32_t boot_count)
         if (!alreadySaved)
         {
             unexpected = 1;
-            info.reason = info.cause == SYS_WATCHDOG ? RESET_WATCHDOG : RESET_CRASH;
+            if (info.cause == SYS_WATCHDOG)
+            {
+                info.reason = RESET_WATCHDOG;
+            }
+            else
+            {
+                info.reason = RESET_CRASH;
+            }
         }
     }
     if (box.meta.valid && box.meta.pending)
@@ -395,7 +452,14 @@ ErrorCode diagnostics_black_box_open(HalLock *lock, uint32_t boot_count)
                           info.isolation_confirmed,
                           hasCapsule};
         saveMeta();
-        err = scanned == ERR_OK ? archive(page, info, fingerprint, hasCapsule) : scanned;
+        if (scanned == ERR_OK)
+        {
+            err = archive(page, info, fingerprint, hasCapsule);
+        }
+        else
+        {
+            err = scanned;
+        }
     }
     /* Preserve pending crash evidence on a storage failure. New RAM logs still
      * work; RTC logging resumes only after a later startup archives it. */
@@ -409,7 +473,14 @@ ErrorCode diagnostics_black_box_open(HalLock *lock, uint32_t boot_count)
         box.enabled = 1;
     }
     (void)hal_big_free(page);
-    return err != ERR_OK ? err : scanned;
+    if (err != ERR_OK)
+    {
+        return err;
+    }
+    else
+    {
+        return scanned;
+    }
 }
 
 void diagnostics_black_box_append(const LogRecord *record)
@@ -445,7 +516,14 @@ ErrorCode diagnostics_black_box_cause(ErrorCode cause, int32_t detail)
     {
         box.meta.cause = cause;
         box.meta.detail = detail;
-        box.meta.reason = cause == SYS_WATCHDOG ? RESET_WATCHDOG : RESET_CRASH;
+        if (cause == SYS_WATCHDOG)
+        {
+            box.meta.reason = RESET_WATCHDOG;
+        }
+        else
+        {
+            box.meta.reason = RESET_CRASH;
+        }
         box.meta.pending = 1;
         saveMeta();
     }
@@ -462,9 +540,22 @@ ErrorCode diagnostics_read_black_box_page(uint16_t offset, LogRecord *records, u
     }
     hal_lock(box.lock);
     *count = 0;
-    ErrorCode err = !box.saved || !box.saved->valid  ? HAL_EMPTY
-                    : offset > box.saved->info.total ? SYS_INVALID_VALUE
-                                                     : ERR_OK;
+    ErrorCode err;
+    if (!box.saved || !box.saved->valid)
+    {
+        err = HAL_EMPTY;
+    }
+    else
+    {
+        if (offset > box.saved->info.total)
+        {
+            err = SYS_INVALID_VALUE;
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+    }
     if (err == ERR_OK)
     {
         *info = box.saved->info;
@@ -497,7 +588,15 @@ ErrorCode diagnostics_read_black_box(LogRecord *records, uint16_t max, uint16_t 
     {
         return err;
     }
-    uint16_t start = info.total > max ? (uint16_t)(info.total - max) : 0;
+    uint16_t start;
+    if (info.total > max)
+    {
+        start = (uint16_t)(info.total - max);
+    }
+    else
+    {
+        start = 0;
+    }
     err = diagnostics_read_black_box_page(start, records, max, count, &info);
     if (err == ERR_OK)
     {

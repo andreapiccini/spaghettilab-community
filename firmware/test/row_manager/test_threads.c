@@ -15,6 +15,7 @@
 static int waitState(RowState state)
 {
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (hal_time_us() < deadline)
     {
         RowStatus row;

@@ -32,9 +32,14 @@ enum
 
 typedef struct
 {
-    uint64_t offset, uid;
-    uint32_t token, generation, lifetime;
-    uint8_t node, tid, used;
+    uint64_t offset;
+    uint64_t uid;
+    uint32_t token;
+    uint32_t generation;
+    uint32_t lifetime;
+    uint8_t node;
+    uint8_t tid;
+    uint8_t used;
 } ReadJob;
 
 static HalLock *lock;
@@ -47,9 +52,19 @@ typedef struct
     char path[FW_IMAGE_PATH_MAX + 1];
     uint16_t path_length;
     CanManagementPeer peer;
-    uint64_t activeUid, deadline, nextPoll, controlDeadline;
+    uint64_t activeUid;
+    uint64_t deadline;
+    uint64_t nextPoll;
+    uint64_t controlDeadline;
     uint32_t generation;
-    uint8_t phase, canReady, localReady, attempts, pending, received, expectedTid, readCursor;
+    uint8_t phase;
+    uint8_t canReady;
+    uint8_t localReady;
+    uint8_t attempts;
+    uint8_t pending;
+    uint8_t received;
+    uint8_t expectedTid;
+    uint8_t readCursor;
     uint8_t controlReply[48];
     uint16_t controlLength;
     ErrorCode error;
@@ -59,8 +74,11 @@ typedef struct
     {
         uint8_t wire[300];
         uint16_t size;
-        uint8_t node, tid, valid;
-        uint32_t generation, lifetime;
+        uint8_t node;
+        uint8_t tid;
+        uint8_t valid;
+        uint32_t generation;
+        uint32_t lifetime;
     } cache;
 } MasterState;
 
@@ -74,7 +92,9 @@ static uint8_t serving(void)
 
 static void fail(ErrorCode error)
 {
-    uint8_t cancel, node, tid;
+    uint8_t cancel;
+    uint8_t node;
+    uint8_t tid;
     hal_lock(lock);
     cancel = master.pending;
     node = master.peer.node;
@@ -96,7 +116,16 @@ void firmware_master_abort(ErrorCode error)
 {
     if (lock)
     {
-        fail(error == ERR_OK ? FW_TRANSFER_INTERRUPTED : error);
+        ErrorCode selectedError;
+        if (error == ERR_OK)
+        {
+            selectedError = FW_TRANSFER_INTERRUPTED;
+        }
+        else
+        {
+            selectedError = error;
+        }
+        fail(selectedError);
     }
 }
 
@@ -142,6 +171,7 @@ static void read_request(uint8_t node, const uint8_t *data, uint16_t length, uin
         {
             error = uavcan_file_Error_1_0_OUT_OF_SPACE;
             unsigned freeSlot = READ_INBOX;
+
             for (unsigned i = 0; i < READ_INBOX; i++)
             {
                 const ReadJob *job = &master.inbox[i];
@@ -214,6 +244,7 @@ static void serviceRead(void)
     char path[FW_IMAGE_PATH_MAX + 1];
     uint16_t path_length = 0;
     hal_lock(lock);
+
     for (unsigned i = 0; i < READ_INBOX; i++)
     {
         unsigned at = (master.readCursor + i) % READ_INBOX;
@@ -248,12 +279,36 @@ static void serviceRead(void)
     }
     uavcan_file_Read_Response_1_1 response = {0};
     uint16_t count = 0;
-    ErrorCode err = firmware_manifest_read(&image, part, (const uint8_t *)path, path_length,
-                                           job.offset, response.data.value.elements, &count);
-    response._error.value = err == ERR_OK             ? 0
-                            : err == FW_INVALID_IMAGE ? uavcan_file_Error_1_0_INVALID_VALUE
-                                                      : uavcan_file_Error_1_0_IO_ERROR;
-    response.data.value.count = err == ERR_OK ? count : 0;
+    ErrorCode err = firmware_manifest_read(&image,
+                                           part,
+                                           (const uint8_t *)path,
+                                           path_length,
+                                           job.offset,
+                                           response.data.value.elements,
+                                           &count);
+    if (err == ERR_OK)
+    {
+        response._error.value = 0;
+    }
+    else
+    {
+        if (err == FW_INVALID_IMAGE)
+        {
+            response._error.value = uavcan_file_Error_1_0_INVALID_VALUE;
+        }
+        else
+        {
+            response._error.value = uavcan_file_Error_1_0_IO_ERROR;
+        }
+    }
+    if (err == ERR_OK)
+    {
+        response.data.value.count = count;
+    }
+    else
+    {
+        response.data.value.count = 0;
+    }
     uint8_t wire[uavcan_file_Read_Response_1_1_SERIALIZATION_BUFFER_SIZE_BYTES_];
     size_t size = sizeof wire;
     if (uavcan_file_Read_Response_1_1_serialize_(&response, wire, &size) < 0)
@@ -270,8 +325,8 @@ static void serviceRead(void)
     master.cache.lifetime = job.lifetime;
     master.cache.valid = 1;
     hal_unlock(lock);
-    (void)can_bridge_respond_tagged(job.node, FILE_SERVICE, job.tid, job.token, wire,
-                                    (uint16_t)size);
+    (void)can_bridge_respond_tagged(
+        job.node, FILE_SERVICE, job.tid, job.token, wire, (uint16_t)size);
 }
 
 static void controlReply(uint8_t node, const uint8_t *data, uint16_t length, uint8_t tid)
@@ -303,8 +358,14 @@ static ErrorCode sendControl(uint8_t query)
         return err;
     }
     uavcan_node_ExecuteCommand_Request_1_3 request = {0};
-    request.command = query ? FW_CONFIRM_COMMAND
-                            : uavcan_node_ExecuteCommand_Request_1_3_COMMAND_BEGIN_SOFTWARE_UPDATE;
+    if (query)
+    {
+        request.command = FW_CONFIRM_COMMAND;
+    }
+    else
+    {
+        request.command = uavcan_node_ExecuteCommand_Request_1_3_COMMAND_BEGIN_SOFTWARE_UPDATE;
+    }
     request.parameter.count = master.path_length;
     memcpy(request.parameter.elements, master.path, master.path_length);
     uint8_t wire[uavcan_node_ExecuteCommand_Request_1_3_SERIALIZATION_BUFFER_SIZE_BYTES_];
@@ -318,12 +379,25 @@ static ErrorCode sendControl(uint8_t query)
     master.pending = 1;
     master.received = 0;
     master.controlLength = 0;
-    err = can_bridge_request_tagged(peer.node, EXECUTE_SERVICE, LOW_PRIORITY, wire, (uint16_t)size,
-                                    500, controlReply, &master.expectedTid);
+    err = can_bridge_request_tagged(peer.node,
+                                    EXECUTE_SERVICE,
+                                    LOW_PRIORITY,
+                                    wire,
+                                    (uint16_t)size,
+                                    500,
+                                    controlReply,
+                                    &master.expectedTid);
     if (err == ERR_OK)
     {
         master.controlDeadline = hal_time_us() + CONTROL_TIMEOUT_US;
-        master.phase = query ? MASTER_QUERY_WAIT : MASTER_START_WAIT;
+        if (query)
+        {
+            master.phase = MASTER_QUERY_WAIT;
+        }
+        else
+        {
+            master.phase = MASTER_START_WAIT;
+        }
         if (!query)
         {
             master.attempts++;
@@ -407,14 +481,33 @@ ErrorCode firmware_master_start(const FirmwareManifest *image, const FirmwareWri
     {
         return FW_INVALID_IMAGE;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     uint64_t local;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK)
     {
         return err;
     }
-    if (slot > 1 || trial || verified->partition != (slot ? PARTITION_FW_0 : PARTITION_FW_1))
+    int conditionMatches;
+    conditionMatches = (slot > 1) != 0;
+    if (!conditionMatches)
+    {
+        conditionMatches = (trial) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (slot)
+        {
+            conditionMatches = (verified->partition != (PARTITION_FW_0)) != 0;
+        }
+        else
+        {
+            conditionMatches = (verified->partition != (PARTITION_FW_1)) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return PRG_STATE_NOT_ALLOWED;
     }
@@ -436,6 +529,7 @@ ErrorCode firmware_master_start(const FirmwareManifest *image, const FirmwareWri
     {
         return err;
     }
+
     for (unsigned i = 0; i < plan.count; i++)
     {
         if (plan.boards[i] == local)
@@ -551,7 +645,16 @@ ErrorCode firmware_master_round(void)
         }
         if (err != ERR_OK)
         {
-            fail(err == HAL_BUSY ? FW_TRANSFER_INTERRUPTED : err);
+            ErrorCode selectedError2;
+            if (err == HAL_BUSY)
+            {
+                selectedError2 = FW_TRANSFER_INTERRUPTED;
+            }
+            else
+            {
+                selectedError2 = err;
+            }
+            fail(selectedError2);
             return err;
         }
         hal_lock(lock);
@@ -609,7 +712,11 @@ ErrorCode firmware_master_round(void)
         }
         return ERR_OK;
     }
-    uint8_t wire[48], received, pending, node, tid;
+    uint8_t wire[48];
+    uint8_t received;
+    uint8_t pending;
+    uint8_t node;
+    uint8_t tid;
     uint16_t length;
     hal_lock(lock);
     received = master.received;
@@ -661,7 +768,16 @@ ErrorCode firmware_master_round(void)
         }
         else
         {
-            fail(!decoded ? FW_TRANSFER_INTERRUPTED : remoteError(&response, FW_INVALID_IMAGE));
+            ErrorCode selectedError3;
+            if (!decoded)
+            {
+                selectedError3 = FW_TRANSFER_INTERRUPTED;
+            }
+            else
+            {
+                selectedError3 = remoteError(&response, FW_INVALID_IMAGE);
+            }
+            fail(selectedError3);
         }
         return ERR_OK;
     }

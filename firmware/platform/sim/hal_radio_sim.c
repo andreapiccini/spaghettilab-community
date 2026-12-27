@@ -72,8 +72,14 @@ ErrorCode simRadioPeer(RadioTransport kind, uint8_t on, uint32_t *generation)
     {
         return HAL_INVALID_PARAM;
     }
-    return on ? radio_core_attach(kind, operations[kind], generation)
-              : radio_core_detach(kind, operations[kind], *generation);
+    if (on)
+    {
+        return radio_core_attach(kind, operations[kind], generation);
+    }
+    else
+    {
+        return radio_core_detach(kind, operations[kind], *generation);
+    }
 }
 
 ErrorCode simRadioInject(RadioTransport kind, uint32_t generation, const uint8_t *bytes,
@@ -93,7 +99,14 @@ uint16_t simRadioTake(RadioTransport kind, uint32_t generation, uint8_t *bytes, 
     {
         return 0;
     }
-    return radio_core_tx_consume(kind, generation, size) == ERR_OK ? size : 0;
+    if (radio_core_tx_consume(kind, generation, size) == ERR_OK)
+    {
+        return size;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode hal_radio_tx_pending(RadioTransport kind, uint32_t generation, uint16_t *bytes)
@@ -103,7 +116,14 @@ ErrorCode hal_radio_tx_pending(RadioTransport kind, uint32_t generation, uint16_
 
 uint32_t simRadioOperation(RadioTransport transport)
 {
-    return (unsigned)transport < RADIO_TRANSPORT_COUNT ? operations[transport] : 0;
+    if ((unsigned)transport < RADIO_TRANSPORT_COUNT)
+    {
+        return operations[transport];
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode hal_radio_pairing_key(const uint8_t psk[32])

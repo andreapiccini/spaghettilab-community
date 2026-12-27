@@ -34,7 +34,10 @@ ErrorCode benchSample(int argc, char **argv)
     {
         return HAL_INVALID_PARAM;
     }
-    uint32_t mask, analog, rate, total;
+    uint32_t mask;
+    uint32_t analog;
+    uint32_t rate;
+    uint32_t total;
     if (number(argv[1], &mask) || number(argv[2], &analog) || number(argv[3], &rate) ||
         number(argv[4], &total) || !mask || mask > 0xffff || analog > 1 || !rate || !total ||
         total > D53_CAPTURE_BUFFER_BYTES / 2)
@@ -58,9 +61,11 @@ ErrorCode benchSample(int argc, char **argv)
         }
         gatePending = 0;
     }
+
     while (hal_queue_receive(queue, &notice, 0) == ERR_OK)
     {
     }
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (mask & (1u << row))
@@ -99,14 +104,30 @@ ErrorCode benchSample(int argc, char **argv)
     }
     uint64_t deadline = hal_time_us() + (uint64_t)total * 1000000u / rate + 2000000u;
     uint64_t sum = 0;
-    uint32_t got = 0, rising = 0, first = 0, last = 0;
-    uint16_t min = 0xffff, max = 0, previous = 0;
-    uint16_t bit = (uint16_t)(mask & (~mask + 1u)), initial[16];
+    uint32_t got = 0;
+    uint32_t rising = 0;
+    uint32_t first = 0;
+    uint32_t last = 0;
+    uint16_t min = 0xffff;
+    uint16_t max = 0;
+    uint16_t previous = 0;
+    uint16_t bit = (uint16_t)(mask & (~mask + 1u));
+    uint16_t initial[16];
     unsigned saved = 0;
+
     while (got < total)
     {
-        uint16_t values[512], count = 0;
-        uint16_t capacity = (uint16_t)(total - got > 512 ? 512 : total - got);
+        uint16_t values[512];
+        uint16_t count = 0;
+        uint16_t capacity;
+        if (total - got > 512)
+        {
+            capacity = (uint16_t)(512);
+        }
+        else
+        {
+            capacity = (uint16_t)(total - got);
+        }
         err = hal_sampler_read(values, capacity, &count);
         if (err == HAL_BUSY)
         {
@@ -122,6 +143,7 @@ ErrorCode benchSample(int argc, char **argv)
         {
             break;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
             uint16_t value = values[i];
@@ -153,6 +175,7 @@ ErrorCode benchSample(int argc, char **argv)
     }
     (void)hal_sampler_stop();
     uint64_t stopDeadline = hal_time_us() + 2000000;
+
     while (hal_sampler_quiescent() != ERR_OK && hal_time_us() < stopDeadline)
     {
         vTaskDelay(1);
@@ -169,8 +192,18 @@ ErrorCode benchSample(int argc, char **argv)
     {
         err = notice.status;
     }
-    printf("%lu samples, min=%u max=%u mean=%.3f; first:", (unsigned long)got, min, max,
-           got ? (double)sum / got : 0);
+    double selectedMean;
+    if (got)
+    {
+        selectedMean = (double)sum / got;
+    }
+    else
+    {
+        selectedMean = 0;
+    }
+    printf(
+        "%lu samples, min=%u max=%u mean=%.3f; first:", (unsigned long)got, min, max, selectedMean);
+
     for (unsigned i = 0; i < saved; ++i)
     {
         printf(" %04X", initial[i]);

@@ -13,7 +13,8 @@
 #include "error_codes.h"
 #include "device_commands_sbp.h"
 #include "device_commands_slow_sbp.h"
-static atomic_uint failed, reads;
+static atomic_uint failed;
+static atomic_uint reads;
 
 static void reader(void)
 {
@@ -79,17 +80,19 @@ static int execute(const uint8_t *bytes, uint32_t size, int slow)
     interpreter_add_instance(1, 7, &pt);
     device_registry_set_instance(7, pt);
     uint8_t local;
-    internal_bus_declare(0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     if (hal_context_create(reader, CONTEXT_SYSTEM, GROUP_SYSTEM, 2, 8192) != ERR_OK)
     {
         return 0;
     }
     uint64_t deadline = hal_time_us() + 2000000;
     int done = 0;
+
     while (hal_time_us() < deadline)
     {
         HalCompletion c;
+
         while (hal_queue_receive(queue, &c, 0) == ERR_OK)
         {
             if (c.operation_id)
@@ -104,9 +107,15 @@ static int execute(const uint8_t *bytes, uint32_t size, int slow)
         interpreter_context(0, &caller);
         if (caller->state == PT_DONE)
         {
-            done = slow ? caller->locals[0] == IO_TIMEOUT && caller->locals[1] == 0 &&
-                              caller->locals[2] == ERR_OK && caller->locals[3] == 223
-                        : caller->locals[0] == ERR_OK && caller->locals[1] == 123456790;
+            if (slow)
+            {
+                done = caller->locals[0] == IO_TIMEOUT && caller->locals[1] == 0 &&
+                       caller->locals[2] == ERR_OK && caller->locals[3] == 223;
+            }
+            else
+            {
+                done = caller->locals[0] == ERR_OK && caller->locals[1] == 123456790;
+            }
             break;
         }
         struct timespec delay = {0, 100000};

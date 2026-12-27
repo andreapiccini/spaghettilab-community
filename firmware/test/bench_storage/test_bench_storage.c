@@ -4,12 +4,28 @@
 #include "bench.h"
 #include "hal_storage.h"
 #include "error_codes.h"
-static uint8_t flash[3 * 4096], rtc[256], kv[64];
+static uint8_t flash[3 * 4096];
+static uint8_t rtc[256];
+static uint8_t kv[64];
 static uint8_t *retainedPointer;
-static uint32_t retainedSize, erasedOffset, erasedLength;
-static uint16_t keySeen, kvLength;
-static unsigned reads, erases, writes, sets, kvGetCalls, boots, retainedCalls;
-static ErrorCode readError, eraseError, writeError, kvError, retainedError, bootError;
+static uint32_t retainedSize;
+static uint32_t erasedOffset;
+static uint32_t erasedLength;
+static uint16_t keySeen;
+static uint16_t kvLength;
+static unsigned reads;
+static unsigned erases;
+static unsigned writes;
+static unsigned sets;
+static unsigned kvGetCalls;
+static unsigned boots;
+static unsigned retainedCalls;
+static ErrorCode readError;
+static ErrorCode eraseError;
+static ErrorCode writeError;
+static ErrorCode kvError;
+static ErrorCode retainedError;
+static ErrorCode bootError;
 
 void setUp(void)
 {
@@ -33,7 +49,14 @@ static ErrorCode range(PartitionId p, uint32_t off, uint32_t n)
     {
         return HAL_UNKNOWN_ID;
     }
-    return (uint64_t)off + n > sizeof flash ? HAL_INVALID_PARAM : ERR_OK;
+    if ((uint64_t)off + n > sizeof flash)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_storage_read(PartitionId p, uint32_t off, uint8_t *data, uint32_t n)
@@ -84,6 +107,7 @@ ErrorCode hal_storage_write(PartitionId p, uint32_t off, const uint8_t *data, ui
     {
         return e;
     }
+
     for (uint32_t i = 0; i < n; ++i)
     {
         if (data[i] & ~flash[off + i])
@@ -91,6 +115,7 @@ ErrorCode hal_storage_write(PartitionId p, uint32_t off, const uint8_t *data, ui
             return HAL_IO;
         }
     }
+
     for (uint32_t i = 0; i < n; ++i)
     {
         flash[off + i] &= data[i];
@@ -125,7 +150,16 @@ ErrorCode hal_kv_get(uint16_t key, uint8_t *data, uint16_t max, uint16_t *n)
         return kvError;
     }
     TEST_ASSERT_EQUAL(64, max);
-    memcpy(data, kv, kvLength > max ? max : kvLength);
+    size_t selectedLength;
+    if (kvLength > max)
+    {
+        selectedLength = max;
+    }
+    else
+    {
+        selectedLength = kvLength;
+    }
+    memcpy(data, kv, selectedLength);
     *n = kvLength;
     return ERR_OK;
 }
@@ -157,25 +191,42 @@ ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial, uint8_t *failed)
 
 static ErrorCode kv_set(char *key, char *value)
 {
-    char *a[] = {"kv_set", key, value};
+    char *a[] = {
+        "kv_set",
+        key,
+        value,
+    };
     return benchKvSet(3, a);
 }
 
 static ErrorCode part_write(char *p, char *off, char *text)
 {
-    char *a[] = {"part_write", p, off, text};
+    char *a[] = {
+        "part_write",
+        p,
+        off,
+        text,
+    };
     return benchPartWrite(4, a);
 }
 
 static ErrorCode part_read(char *p, char *off, char *n)
 {
-    char *a[] = {"part_read", p, off, n};
+    char *a[] = {
+        "part_read",
+        p,
+        off,
+        n,
+    };
     return benchPartRead(4, a);
 }
 
 static ErrorCode retained_write(char *text)
 {
-    char *a[] = {"retained_write", text};
+    char *a[] = {
+        "retained_write",
+        text,
+    };
     return benchRetainedWrite(2, a);
 }
 
@@ -201,11 +252,20 @@ static void test_kv_exact_little_endian_and_hal_errors(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, kv_set("0x11", "42"));
     TEST_ASSERT_EQUAL(0x11, keySeen);
-    uint8_t expected[4] = {42, 0, 0, 0};
+    uint8_t expected[4] = {
+        42,
+        0,
+        0,
+        0,
+    };
     TEST_ASSERT_EQUAL_MEMORY(expected, kv, 4);
-    char *a[] = {"kv_get", "0x11"};
+    char *a[] = {
+        "kv_get",
+        "0x11",
+    };
     TEST_ASSERT_EQUAL(ERR_OK, benchKvGet(2, a));
     TEST_ASSERT_EQUAL(ERR_OK, kv_set("65535", "4294967295"));
+
     for (unsigned i = 0; i < 4; ++i)
     {
         TEST_ASSERT_EQUAL(255, kv[i]);
@@ -315,7 +375,10 @@ static void test_retained_maximum_and_corrupt_length(void)
 
 static void test_boot_info_errors_and_argument_counts(void)
 {
-    char *a[] = {"boot_info", "extra"};
+    char *a[] = {
+        "boot_info",
+        "extra",
+    };
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchBootInfo(2, a));
     TEST_ASSERT_EQUAL(0, boots);
     TEST_ASSERT_EQUAL(ERR_OK, benchBootInfo(1, a));

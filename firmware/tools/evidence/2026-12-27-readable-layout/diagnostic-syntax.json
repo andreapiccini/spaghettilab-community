@@ -1,0 +1,37 @@
+[
+  {
+    "file": "app/entry/contexts.c",
+    "flag": "SBB_DIAG_RUNTIME_PROFILE",
+    "exit": 0
+  },
+  {
+    "file": "app/entry/contexts.c",
+    "flag": "SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE",
+    "exit": 0
+  },
+  {
+    "file": "app/entry/contexts.c",
+    "flag": "SBB_DIAG_COMM_PROFILE",
+    "exit": 0
+  },
+  {
+    "file": "app/entry/contexts.c",
+    "flag": "SBB_DIAG_CPU_PROFILE",
+    "exit": 0
+  },
+  {
+    "file": "app/entry/contexts.c",
+    "flag": "SBB_DIAG_RX_COMPARE",
+    "exit": 0
+  },
+  {
+    "file": "platform/esp32s3/hal_sampler_esp32s3.c",
+    "flag": "SBB_DIAG_TIMER_PERF",
+    "exit": 0
+  },
+  {
+    "file": "platform/esp32s3/hal_deadline_esp32s3.c",
+    "flag": "SBB_DIAG_TIMER_PERF",
+    "exit": 0
+  }
+]

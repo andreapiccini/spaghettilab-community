@@ -9,8 +9,12 @@
 
 typedef struct
 {
-    uint32_t generation, version, length, checksum;
-    uint8_t bank, repair;
+    uint32_t generation;
+    uint32_t version;
+    uint32_t length;
+    uint32_t checksum;
+    uint8_t bank;
+    uint8_t repair;
 } TopologyStoreTicket;
 
 /** HAL_EMPTY if erased/uncommitted; PRG_INTEGRITY if no valid committed copy

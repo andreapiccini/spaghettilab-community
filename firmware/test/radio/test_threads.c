@@ -10,17 +10,24 @@
 #include "error_codes.h"
 #define PACKETS 10000u
 static uint32_t generation;
-static atomic_uint failed, done, lateDone;
+static atomic_uint failed;
+static atomic_uint done;
+static atomic_uint lateDone;
 
 static void *producer(void *arg)
 {
     (void)arg;
-    unsigned rx = 0, tx = 0;
+    unsigned rx = 0;
+    unsigned tx = 0;
+
     while ((rx < PACKETS || tx < PACKETS) && !atomic_load(&failed))
     {
         if (rx < PACKETS)
         {
-            uint32_t packet[2] = {rx, ~rx};
+            uint32_t packet[2] = {
+                rx,
+                ~rx,
+            };
             ErrorCode err =
                 simRadioInject(RADIO_WIFI, generation, (const uint8_t *)packet, sizeof packet);
             if (err == ERR_OK)
@@ -34,10 +41,13 @@ static void *producer(void *arg)
         }
         if (tx < PACKETS)
         {
-            uint32_t packet[2] = {tx, tx ^ 0xa5a5a5a5u};
+            uint32_t packet[2] = {
+                tx,
+                tx ^ 0xa5a5a5a5u,
+            };
             uint16_t sent = 0;
-            ErrorCode err = hal_radio_send(RADIO_WIFI, generation, (const uint8_t *)packet,
-                                           sizeof packet, &sent);
+            ErrorCode err = hal_radio_send(
+                RADIO_WIFI, generation, (const uint8_t *)packet, sizeof packet, &sent);
             if (err == ERR_OK && sent == sizeof packet)
             {
                 tx++;
@@ -56,7 +66,9 @@ static void *producer(void *arg)
 static void *consumer(void *arg)
 {
     (void)arg;
-    unsigned rx = 0, tx = 0;
+    unsigned rx = 0;
+    unsigned tx = 0;
+
     while ((rx < PACKETS || tx < PACKETS) && !atomic_load(&failed))
     {
         RadioEvent event;
@@ -101,6 +113,7 @@ static void *lateBackend(void *arg)
 {
     (void)arg;
     uint8_t old[8] = {0};
+
     while (!atomic_load(&lateDone))
     {
         (void)simRadioInject(RADIO_WIFI, generation, old, sizeof old);
@@ -127,7 +140,8 @@ int main(void)
     {
         return 2;
     }
-    pthread_t writer, reader;
+    pthread_t writer;
+    pthread_t reader;
     if (pthread_create(&writer, NULL, producer, NULL))
     {
         return 3;

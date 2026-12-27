@@ -20,21 +20,38 @@ static uint32_t rnd(void)
 
 static void test_random_blocks_match_frozen_scalar(void)
 {
-    unsigned cases = 0, blocks = 0;
+    unsigned cases = 0;
+    unsigned blocks = 0;
+
     for (unsigned iter = 0; iter < 12000; ++iter)
     {
-        uint16_t a[1024], b[1024], input[512];
+        uint16_t a[1024];
+        uint16_t b[1024];
+        uint16_t input[512];
         memset(a, 0x33, sizeof a);
         memset(b, 0x33, sizeof b);
-        uint32_t capacity = 1 + rnd() % 1024, window = 1 + rnd() % capacity;
-        unsigned percentages[] = {0, 1, 20, 50, 99, 100};
-        uint8_t pre = percentages[iter % 6], kind = iter % 5, analog = (iter / 5) % 2;
-        CaptureRing x, y;
+        uint32_t capacity = 1 + rnd() % 1024;
+        uint32_t window = 1 + rnd() % capacity;
+        unsigned percentages[] = {
+            0,
+            1,
+            20,
+            50,
+            99,
+            100,
+        };
+        uint8_t pre = percentages[iter % 6];
+        uint8_t kind = iter % 5;
+        uint8_t analog = (iter / 5) % 2;
+        CaptureRing x;
+        CaptureRing y;
         assert(referenceCaptureRingInit(&x, a, capacity, window, pre, analog, kind, 4, 1500) == 0);
         assert(capture_ring_init(&y, b, capacity, window, pre, analog, kind, 4, 1500) == 0);
+
         for (unsigned turn = 0; turn < 40; ++turn)
         {
             uint16_t count = (uint16_t)(rnd() % 513);
+
             for (unsigned i = 0; i < count; ++i)
             {
                 input[i] = (uint16_t)rnd();
@@ -44,12 +61,14 @@ static void test_random_blocks_match_frozen_scalar(void)
                 referenceCaptureRingTrigger(&x);
                 capture_ring_trigger(&y);
             }
+
             for (unsigned i = 0; i < count && !x.complete; ++i)
             {
                 referenceCaptureRingPush(&x, input[i]);
             }
             capture_ring_push_block(&y, input, count);
-            CaptureRing p = x, q = y;
+            CaptureRing p = x;
+            CaptureRing q = y;
             p.data = q.data = NULL;
             assert(memcmp(&p, &q, sizeof p) == 0);
             assert(memcmp(a, b, sizeof a) == 0);
@@ -63,8 +82,23 @@ static void test_random_blocks_match_frozen_scalar(void)
 
 static void test_long_absent_prefix_wrap_and_boundary_trigger(void)
 {
-    unsigned tests = 0, blocks = 0;
-    const unsigned caps[] = {1, 2, 257, 1024}, percent[] = {0, 1, 20, 50, 99, 100};
+    unsigned tests = 0;
+    unsigned blocks = 0;
+    const unsigned caps[] = {
+        1,
+        2,
+        257,
+        1024,
+    };
+    const unsigned percent[] = {
+        0,
+        1,
+        20,
+        50,
+        99,
+        100,
+    };
+
     for (unsigned analog = 0; analog < 2; ++analog)
     {
         for (unsigned kind = 1; kind <= 4; ++kind)
@@ -75,18 +109,67 @@ static void test_long_absent_prefix_wrap_and_boundary_trigger(void)
                 {
                     for (unsigned forced = 0; forced < 2; ++forced)
                     {
-                        uint16_t a[1024], b[1024], input[512];
+                        uint16_t a[1024];
+                        uint16_t b[1024];
+                        uint16_t input[512];
                         memset(a, 0x33, sizeof a);
                         memset(b, 0x33, sizeof b);
-                        CaptureRing x, y;
-                        unsigned cap = caps[ci], window = (cap + 1) / 2;
-                        assert(!referenceCaptureRingInit(&x, a, cap, window, percent[pi], analog,
-                                                         kind, 4, 1500));
-                        assert(!capture_ring_init(&y, b, cap, window, percent[pi], analog, kind, 4,
-                                                  1500));
+                        CaptureRing x;
+                        CaptureRing y;
+                        unsigned cap = caps[ci];
+                        unsigned window = (cap + 1) / 2;
+                        assert(!referenceCaptureRingInit(
+                            &x, a, cap, window, percent[pi], analog, kind, 4, 1500));
+                        assert(!capture_ring_init(
+                            &y, b, cap, window, percent[pi], analog, kind, 4, 1500));
                         unsigned high = (kind == 2 || kind == 4);
-                        uint16_t base = analog ? (high ? 2000 : 100) : (high ? 4 : 0),
-                                 other = analog ? (high ? 100 : 2000) : (high ? 0 : 4);
+                        uint16_t base;
+                        if (analog)
+                        {
+                            if (high)
+                            {
+                                base = 2000;
+                            }
+                            else
+                            {
+                                base = 100;
+                            }
+                        }
+                        else
+                        {
+                            if (high)
+                            {
+                                base = 4;
+                            }
+                            else
+                            {
+                                base = 0;
+                            }
+                        }
+                        uint16_t other;
+                        if (analog)
+                        {
+                            if (high)
+                            {
+                                other = 100;
+                            }
+                            else
+                            {
+                                other = 2000;
+                            }
+                        }
+                        else
+                        {
+                            if (high)
+                            {
+                                other = 0;
+                            }
+                            else
+                            {
+                                other = 4;
+                            }
+                        }
+
                         for (unsigned turn = 0; turn < 50; ++turn)
                         {
                             for (unsigned i = 0; i < 512; ++i)
@@ -105,12 +188,14 @@ static void test_long_absent_prefix_wrap_and_boundary_trigger(void)
                                     input[511] = other;
                                 }
                             }
+
                             for (unsigned i = 0; i < 512 && !x.complete; ++i)
                             {
                                 referenceCaptureRingPush(&x, input[i]);
                             }
                             capture_ring_push_block(&y, input, 512);
-                            CaptureRing p = x, q = y;
+                            CaptureRing p = x;
+                            CaptureRing q = y;
                             p.data = q.data = 0;
                             assert(!memcmp(&p, &q, sizeof p));
                             assert(!memcmp(a, b, sizeof a));

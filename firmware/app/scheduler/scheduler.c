@@ -40,13 +40,19 @@ typedef struct
 #else
 #define scheduler_rows_detach_status row_manager_detach_status
 #endif
-static HalQueue *commands, *runtime;
+static HalQueue *commands;
+static HalQueue *runtime;
 static void (*command_handler)(const RuntimeCommand *);
 static void (*debug_handler)(void);
 static void (*debug_pause_handler)(uint16_t, uint32_t);
 static uint32_t program_epoch;
 static uint8_t (*run_guard)(void);
-static uint8_t cursor, paused, stopped, ran, rows_bound, configuration_held;
+static uint8_t cursor;
+static uint8_t paused;
+static uint8_t stopped;
+static uint8_t ran;
+static uint8_t rows_bound;
+static uint8_t configuration_held;
 #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
 static uint8_t deadline_allowed(void);
 #endif
@@ -77,11 +83,19 @@ static ErrorCode r2_run(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t 
     hal_critical_window_fragment_begin(pt, start);
 #endif
     ErrorCode err = interpreter_run_fragment(pt, result, limit, preempt, &logical_open[pt]);
-    uint64_t span = hal_time_us() - start, total = (uint64_t)logical_us[pt] + span;
+    uint64_t span = hal_time_us() - start;
+    uint64_t total = (uint64_t)logical_us[pt] + span;
 #if defined(SBB_DIAG_R2_CRITICAL_WINDOW_TRACE) && SBB_DIAG_R2_CRITICAL_WINDOW_TRACE
     hal_critical_window_fragment_end(start + span);
 #endif
-    logical_us[pt] = total > UINT32_MAX ? UINT32_MAX : (uint32_t)total;
+    if (total > UINT32_MAX)
+    {
+        logical_us[pt] = UINT32_MAX;
+    }
+    else
+    {
+        logical_us[pt] = (uint32_t)total;
+    }
     ProtothreadContext *ctx;
     interpreter_context(pt, &ctx);
     if (logical_us[pt] > ctx->turn_us_max)
@@ -99,7 +113,9 @@ static ErrorCode r2_run(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t 
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static uint64_t urgent_time[MAX_PROTOTHREADS];
 static uint32_t urgent_mask;
-static uint8_t deadline_ready, deadline_failed, urgent_cursor;
+static uint8_t deadline_ready;
+static uint8_t deadline_failed;
+static uint8_t urgent_cursor;
 static atomic_uint deadline_commands_pending;
 _Static_assert(MAX_PROTOTHREADS <= 32, "deadline bitmap must cover every context");
 
@@ -183,6 +199,7 @@ static void wake_waits(void)
     uint8_t count;
     (void)interpreter_count(&count);
     uint64_t now = hal_time_us();
+
     for (uint8_t pt = 0; pt < count; pt++)
     {
         ProtothreadContext *ctx;
@@ -204,7 +221,12 @@ static void wake_waits(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
                 noteDue(pt, ctx->wake_us);
 #endif
-                const uint32_t timeout[4] = {0, 0, 0, IO_TIMEOUT};
+                const uint32_t timeout[4] = {
+                    0,
+                    0,
+                    0,
+                    IO_TIMEOUT,
+                };
                 interpreter_resume(pt, timeout, 4);
             }
             else
@@ -213,7 +235,10 @@ static void wake_waits(void)
             }
             continue;
         }
-        uint32_t result[2] = {0, ERR_OK};
+        uint32_t result[2] = {
+            0,
+            ERR_OK,
+        };
         if (ctx->wait_reason == WAIT_TOPIC && interpreter_take_topic(pt, &result[0]) == ERR_OK)
         {
             (void)interpreter_resume(pt, result, 2);
@@ -254,10 +279,31 @@ static void wake_waits(void)
                     (void)interpreter_expire_retry(pt, IO_TIMEOUT);
                     continue;
                 }
-                result[0] = measure || device || io == 3 ? 0 : io ? IO_TIMEOUT : HAL_TIMEOUT;
                 if (measure || device || io == 3)
                 {
-                    result[1] = device ? deviceTimeout : IO_TIMEOUT;
+                    result[0] = 0;
+                }
+                else
+                {
+                    if (io)
+                    {
+                        result[0] = IO_TIMEOUT;
+                    }
+                    else
+                    {
+                        result[0] = HAL_TIMEOUT;
+                    }
+                }
+                if (measure || device || io == 3)
+                {
+                    if (device)
+                    {
+                        result[1] = deviceTimeout;
+                    }
+                    else
+                    {
+                        result[1] = IO_TIMEOUT;
+                    }
                 }
                 (void)interpreter_resume(pt, result, ctx->result_count);
             }
@@ -290,6 +336,7 @@ ErrorCode scheduler_operation_done(uint16_t operation_id, ErrorCode status, uint
     (void)interpreter_release_operation(operation_id);
     uint8_t count;
     (void)interpreter_count(&count);
+
     for (uint8_t pt = 0; pt < count; pt++)
     {
         ProtothreadContext *ctx;
@@ -299,14 +346,56 @@ ErrorCode scheduler_operation_done(uint16_t operation_id, ErrorCode status, uint
         {
             continue;
         }
-        const uint32_t result[2] = {measure   ? measured[0]
-                                    : device  ? deviceValues[0]
-                                    : io == 3 ? length
-                                              : status,
-                                    measure   ? measured[1]
-                                    : device  ? deviceValues[1]
-                                    : io == 3 ? status
-                                              : length};
+        uint32_t selectedElement;
+        if (measure)
+        {
+            selectedElement = measured[0];
+        }
+        else
+        {
+            if (device)
+            {
+                selectedElement = deviceValues[0];
+            }
+            else
+            {
+                if (io == 3)
+                {
+                    selectedElement = length;
+                }
+                else
+                {
+                    selectedElement = status;
+                }
+            }
+        }
+        uint32_t selectedElement2;
+        if (measure)
+        {
+            selectedElement2 = measured[1];
+        }
+        else
+        {
+            if (device)
+            {
+                selectedElement2 = deviceValues[1];
+            }
+            else
+            {
+                if (io == 3)
+                {
+                    selectedElement2 = status;
+                }
+                else
+                {
+                    selectedElement2 = length;
+                }
+            }
+        }
+        const uint32_t result[2] = {
+            selectedElement,
+            selectedElement2,
+        };
         /* Arrival after the deadline is a timeout, even before the next scan. */
         if ((int64_t)(hal_time_us() - ctx->wake_us) >= 0)
         {
@@ -320,12 +409,42 @@ ErrorCode scheduler_operation_done(uint16_t operation_id, ErrorCode status, uint
                 (void)io_access_cancel_wait(operation_id);
                 return interpreter_expire_retry(pt, IO_TIMEOUT);
             }
-            const uint32_t timeout[2] = {measure || device || io == 3 ? 0
-                                         : io                         ? IO_TIMEOUT
-                                                                      : HAL_TIMEOUT,
-                                         device               ? deviceTimeout
-                                         : measure || io == 3 ? IO_TIMEOUT
-                                                              : 0};
+            uint32_t selectedElement3;
+            if (measure || device || io == 3)
+            {
+                selectedElement3 = 0;
+            }
+            else
+            {
+                if (io)
+                {
+                    selectedElement3 = IO_TIMEOUT;
+                }
+                else
+                {
+                    selectedElement3 = HAL_TIMEOUT;
+                }
+            }
+            uint32_t selectedElement22;
+            if (device)
+            {
+                selectedElement22 = deviceTimeout;
+            }
+            else
+            {
+                if (measure || io == 3)
+                {
+                    selectedElement22 = IO_TIMEOUT;
+                }
+                else
+                {
+                    selectedElement22 = 0;
+                }
+            }
+            const uint32_t timeout[2] = {
+                selectedElement3,
+                selectedElement22,
+            };
             return interpreter_resume(pt, timeout, ctx->result_count);
         }
         row_manager_complete_operation(operation_id);
@@ -405,6 +524,7 @@ static ErrorCode execute(SchedulerCommand command)
         runtime_services_invalidate();
 #endif
         meter_capture_cancel();
+
         for (uint8_t pt = 0; pt < count; pt++)
         {
             ProtothreadContext *ctx;
@@ -434,7 +554,14 @@ static ErrorCode execute(SchedulerCommand command)
         urgent_mask = 0;
         hal_deadline_cancel();
 #endif
-        return rows_bound ? row_manager_detach_all() : ERR_OK;
+        if (rows_bound)
+        {
+            return row_manager_detach_all();
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     else if (command == CMD_RESUME_ALL)
     {
@@ -495,8 +622,8 @@ void scheduler_poll_async_services(void)
         LIGHT_SPAN(821);
         if (err != ERR_OK)
         {
-            diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, err, output.pt,
-                            (int32_t)output.continuation_pc);
+            diagnostics_log(
+                LOG_WARNING, LOG_SOURCE_SCHEDULER, err, output.pt, (int32_t)output.continuation_pc);
         }
     }
 }
@@ -561,6 +688,7 @@ uint32_t scheduler_wait_us(void)
     uint8_t count;
     (void)interpreter_count(&count);
     const uint64_t now = hal_time_us();
+
     for (uint8_t pt = 0; pt < count; pt++)
     {
         ProtothreadContext *ctx;
@@ -646,9 +774,18 @@ ErrorCode scheduler_round(void)
 #endif
         uint8_t count;
         (void)interpreter_count(&count);
-        uint8_t first = count ? cursor % count : 0;
+        uint8_t first;
+        if (count)
+        {
+            first = cursor % count;
+        }
+        else
+        {
+            first = 0;
+        }
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
         uint8_t urgent = UINT8_MAX;
+
         for (uint8_t n = 0; n < count; ++n)
         {
             uint8_t candidate = (uint8_t)((first + n) % count);
@@ -686,8 +823,8 @@ ErrorCode scheduler_round(void)
             urgent_mask &= ~(UINT32_C(1) << pt);
 #endif
             LIGHT_SPAN(405);
-            (void)r2_run(pt, &result, D10_INSTRUCTIONS_PER_TURN,
-                         deadline_ready && hal_deadline_active());
+            (void)r2_run(
+                pt, &result, D10_INSTRUCTIONS_PER_TURN, deadline_ready && hal_deadline_active());
 #elif defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
             urgent_mask &= ~(UINT32_C(1) << pt);
             if (deadline_ready && hal_deadline_active())
@@ -711,7 +848,14 @@ ErrorCode scheduler_round(void)
             }
             if (elapsed > ctx->turn_us_max)
             {
-                ctx->turn_us_max = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+                if (elapsed > UINT32_MAX)
+                {
+                    ctx->turn_us_max = UINT32_MAX;
+                }
+                else
+                {
+                    ctx->turn_us_max = (uint32_t)elapsed;
+                }
                 STATUS_DIRTY();
             }
             cursor = (uint8_t)((pt + 1u) % count);
@@ -738,8 +882,16 @@ ErrorCode scheduler_round(void)
     const uint64_t elapsed = hal_time_us() - start;
     if (elapsed > D12_SLOW_ROUND_US)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, 0xF004, slowestPt,
-                        elapsed > INT32_MAX ? INT32_MAX : (int32_t)elapsed);
+        int32_t selectedArg1;
+        if (elapsed > INT32_MAX)
+        {
+            selectedArg1 = INT32_MAX;
+        }
+        else
+        {
+            selectedArg1 = (int32_t)elapsed;
+        }
+        diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, 0xF004, slowestPt, selectedArg1);
     }
     return ERR_OK;
 }
@@ -889,11 +1041,19 @@ ErrorCode scheduler_deadline_refresh(void)
     {
         hal_deadline_cancel();
         urgent_mask = 0;
-        return deadline_failed ? HAL_IO : ERR_OK;
+        if (deadline_failed)
+        {
+            return HAL_IO;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     uint8_t count;
     interpreter_count(&count);
     uint64_t earliest = UINT64_MAX;
+
     for (uint8_t pt = 0; pt < count; ++pt)
     {
         ProtothreadContext *ctx;
@@ -962,7 +1122,8 @@ ErrorCode scheduler_executor_checkpoint(void)
     }
 #endif
     drain_commands();
-    uint32_t epoch = program_epoch, served = 0;
+    uint32_t epoch = program_epoch;
+    uint32_t served = 0;
 #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
     hal_latency_light_span(902);
 #endif
@@ -971,19 +1132,42 @@ ErrorCode scheduler_executor_checkpoint(void)
 #endif
 #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
     uint8_t permitted = deadline_allowed();
-    hal_latency_light_span(permitted ? 903 : 904);
+    uint32_t selectedSpan;
+    if (permitted)
+    {
+        selectedSpan = 903;
+    }
+    else
+    {
+        selectedSpan = 904;
+    }
+    hal_latency_light_span(selectedSpan);
     if (!permitted)
     {
         hal_deadline_cancel();
         urgent_mask = 0;
-        return deadline_failed ? HAL_IO : ERR_OK;
+        if (deadline_failed)
+        {
+            return HAL_IO;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
 #else
     if (!deadline_allowed())
     {
         hal_deadline_cancel();
         urgent_mask = 0;
-        return deadline_failed ? HAL_IO : ERR_OK;
+        if (deadline_failed)
+        {
+            return HAL_IO;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
@@ -1002,6 +1186,7 @@ ErrorCode scheduler_executor_checkpoint(void)
 #if defined(SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH) && SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH
     uint32_t remainder = 0;
     uint8_t firstLeft = count;
+
     /* At most count first steps plus count continuations: <=count*16
      * instructions. A NEW wait may reuse a PT, never an old ready turn. */
     for (unsigned n = 0; n < 2u * count; ++n)
@@ -1011,10 +1196,28 @@ ErrorCode scheduler_executor_checkpoint(void)
         {
             break;
         }
-        uint8_t chosen = UINT8_MAX, fresh = 0;
+        uint8_t chosen = UINT8_MAX;
+        uint8_t fresh = 0;
+
         for (unsigned pass = 0; pass < 2 && chosen == UINT8_MAX; ++pass)
         {
-            uint32_t eligible = pass ? remainder : firstLeft ? urgent_mask : 0;
+            uint32_t eligible;
+            if (pass)
+            {
+                eligible = remainder;
+            }
+            else
+            {
+                if (firstLeft)
+                {
+                    eligible = urgent_mask;
+                }
+                else
+                {
+                    eligible = 0;
+                }
+            }
+
             for (uint8_t i = 0; i < count; ++i)
             {
                 uint8_t pt = (uint8_t)((urgent_cursor + i) % count);
@@ -1052,8 +1255,16 @@ ErrorCode scheduler_executor_checkpoint(void)
         hal_latency_light_span(907);
 #endif
         TurnResult result;
-        ErrorCode err =
-            r2_run(chosen, &result, fresh ? 1 : SBB_RUNTIME_FRAGMENT_INSTRUCTIONS - 1u, 0);
+        uint16_t selectedLimit;
+        if (fresh)
+        {
+            selectedLimit = 1;
+        }
+        else
+        {
+            selectedLimit = SBB_RUNTIME_FRAGMENT_INSTRUCTIONS - 1u;
+        }
+        ErrorCode err = r2_run(chosen, &result, selectedLimit, 0);
         ran = 1;
         if (err != ERR_OK)
         {
@@ -1081,6 +1292,7 @@ ErrorCode scheduler_executor_checkpoint(void)
             break;
         }
         uint8_t chosen = UINT8_MAX;
+
         for (uint8_t i = 0; i < count; ++i)
         {
             uint8_t pt = (uint8_t)((urgent_cursor + i) % count);
@@ -1146,6 +1358,7 @@ ErrorCode scheduler_executor_checkpoint(void)
             break;
         }
         uint8_t chosen = UINT8_MAX;
+
         for (uint8_t i = 0; i < count; ++i)
         {
             uint8_t pt = (uint8_t)((urgent_cursor + i) % count);
@@ -1198,6 +1411,7 @@ ErrorCode scheduler_executor_checkpoint(void)
         }
 #endif
         uint8_t chosen = UINT8_MAX;
+
         for (unsigned pass = 0; pass < 2 && chosen == UINT8_MAX; ++pass)
         {
             for (uint8_t i = 0; i < count; ++i)
@@ -1261,7 +1475,14 @@ static inline __attribute__((always_inline)) ErrorCode deadlineCheckpointOne(uin
     {
         hal_deadline_cancel();
         urgent_mask = 0;
-        return deadline_failed ? HAL_IO : ERR_OK;
+        if (deadline_failed)
+        {
+            return HAL_IO;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     /* Wake checks retain existing event-vs-timeout/cancellation semantics. */
     hal_deadline_ack();
@@ -1269,6 +1490,7 @@ static inline __attribute__((always_inline)) ErrorCode deadlineCheckpointOne(uin
     uint8_t count;
     interpreter_count(&count);
     uint8_t chosen = UINT8_MAX;
+
     for (uint8_t i = 0; i < count; ++i)
     {
         uint8_t pt = (uint8_t)((urgent_cursor + i) % count);
@@ -1302,7 +1524,14 @@ static inline __attribute__((always_inline)) ErrorCode deadlineCheckpointOne(uin
         uint64_t elapsed = hal_time_us() - start;
         if (elapsed > ctx->turn_us_max)
         {
-            ctx->turn_us_max = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+            if (elapsed > UINT32_MAX)
+            {
+                ctx->turn_us_max = UINT32_MAX;
+            }
+            else
+            {
+                ctx->turn_us_max = (uint32_t)elapsed;
+            }
             STATUS_DIRTY();
         }
         if (elapsed > D12_SLOW_ROUND_US)
@@ -1338,7 +1567,9 @@ ErrorCode scheduler_deadline_checkpoint_budget(uint8_t *credits)
         }
         return scheduler_deadline_refresh(); /* Lifecycle still progresses without VM credit. */
     }
-    uint32_t served = 0, epoch = program_epoch;
+    uint32_t served = 0;
+    uint32_t epoch = program_epoch;
+
     while (*credits)
     {
         uint8_t selected;

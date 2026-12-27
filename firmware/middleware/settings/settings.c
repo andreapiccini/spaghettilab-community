@@ -21,7 +21,8 @@ static struct
     ErrorCode readError;
 } cache[MAX_SETTINGS];
 
-static HalLock *cache_lock, *write_lock;
+static HalLock *cache_lock;
+static HalLock *write_lock;
 static uint8_t initialized;
 static uint32_t generation;
 
@@ -45,6 +46,7 @@ static int find(uint16_t key)
 static uint32_t get32(const uint8_t *v, unsigned size)
 {
     uint32_t n = 0;
+
     for (unsigned i = 0; i < size; ++i)
     {
         n |= (uint32_t)v[i] << (8 * i);
@@ -101,6 +103,7 @@ static uint8_t textValid(const uint8_t *v, unsigned n)
         {
             return 0;
         }
+
         while (extra--)
         {
             if ((v[i] & 0xc0) != 0x80)
@@ -131,7 +134,14 @@ ErrorCode settings_validate(uint16_t key, const uint8_t *v, uint16_t n)
     }
     if (s->type == SETTING_TYPE_TEXT)
     {
-        return n <= s->size && textValid(v, n) ? ERR_OK : SYS_INVALID_VALUE;
+        if (n <= s->size && textValid(v, n))
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return SYS_INVALID_VALUE;
+        }
     }
     if (n != s->size)
     {
@@ -156,9 +166,14 @@ ErrorCode settings_validate(uint16_t key, const uint8_t *v, uint16_t n)
         uint32_t bits = get32(v, 4);
         float f;
         memcpy(&f, &bits, 4);
-        return isfinite(f) && f >= (float)s->min / 1000 && f <= (float)s->max / 1000
-                   ? ERR_OK
-                   : SYS_INVALID_VALUE;
+        if (isfinite(f) && f >= (float)s->min / 1000 && f <= (float)s->max / 1000)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return SYS_INVALID_VALUE;
+        }
     }
     uint32_t value = get32(v, n);
     if (key == SETTING_CAN_NODE_ID && !(value >= 1 && value <= 125) && value != 255)
@@ -175,7 +190,8 @@ ErrorCode settings_validate(uint16_t key, const uint8_t *v, uint16_t n)
     }
     if (key == SETTING_USER_CURRENT_LIMIT_MA)
     {
-        uint16_t fixed, matrix;
+        uint16_t fixed;
+        uint16_t matrix;
         ErrorCode err = hal_board_limits(&fixed, &matrix);
         if (err != ERR_OK)
         {
@@ -247,6 +263,7 @@ ErrorCode settings_init(void)
     {
         return err;
     }
+
     for (unsigned i = 0; i < setting_count; ++i)
     {
         if (setting_table[i].size > MAX_VALUE)
@@ -323,7 +340,14 @@ static uint8_t permitted(const SettingInfo *s, OwnerId who)
 ErrorCode settings_authorize(uint16_t key, OwnerId who)
 {
     int i = find(key);
-    return i >= 0 && permitted(&setting_table[i], who) ? ERR_OK : SYS_KEY_NOT_ALLOWED;
+    if (i >= 0 && permitted(&setting_table[i], who))
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return SYS_KEY_NOT_ALLOWED;
+    }
 }
 
 ErrorCode settings_write(uint16_t key, const uint8_t *value, uint16_t len, OwnerId who)
@@ -372,6 +396,7 @@ ErrorCode settings_comm_round(void)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (unsigned i = 0; i < setting_count; ++i)
     {
         hal_lock(cache_lock);
@@ -404,12 +429,17 @@ ErrorCode settings_factory_reset(void)
     }
     hal_lock(write_lock);
     ErrorCode err = ERR_OK;
-    const PartitionId erased[] = {PARTITION_TOPOLOGY, PARTITION_BLACKBOX};
+    const PartitionId erased[] = {
+        PARTITION_TOPOLOGY,
+        PARTITION_BLACKBOX,
+    };
+
     for (unsigned part = 0; err == ERR_OK && part < sizeof erased / sizeof erased[0]; ++part)
     {
         const uint8_t *mapped;
         uint32_t size;
         err = hal_storage_map(erased[part], &mapped, &size);
+
         for (uint32_t offset = 0; err == ERR_OK && offset < size; offset += 4096)
         {
             if (health_supervisor_is_stopping())
@@ -432,6 +462,7 @@ ErrorCode settings_factory_reset(void)
     {
         err = health_supervisor_clear_retained();
     }
+
     /* On partial failure, reconcile cache with what is actually persisted.
      * Calibration is untouched by the HAL, including unknown 0x0064..6F. */
     for (unsigned i = 0; i < setting_count; ++i)
@@ -455,7 +486,14 @@ ErrorCode settings_factory_reset(void)
             memcpy(cache[i].value, bytes, size);
             cache[i].size = size;
         }
-        cache[i].readError = read == HAL_UNKNOWN_ID ? ERR_OK : read;
+        if (read == HAL_UNKNOWN_ID)
+        {
+            cache[i].readError = ERR_OK;
+        }
+        else
+        {
+            cache[i].readError = read;
+        }
         cache[i].dirty = 1;
         hal_unlock(cache_lock);
     }

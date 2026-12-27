@@ -249,7 +249,8 @@ static void fillCase(sbb_Frame *frame, unsigned tag, unsigned variant)
                 break;
             case 50:
                 frame->body.firmware_begin.total_size = 124;
-                memset(frame->body.firmware_begin.sha256, 0xA5,
+                memset(frame->body.firmware_begin.sha256,
+                       0xA5,
                        sizeof frame->body.firmware_begin.sha256);
                 strcpy(frame->body.firmware_begin.hardware, "sample");
                 strcpy(frame->body.firmware_begin.version, "sample");
@@ -556,7 +557,8 @@ static void fillCase(sbb_Frame *frame, unsigned tag, unsigned variant)
                 break;
             case 50:
                 frame->body.firmware_begin.total_size = 124;
-                memset(frame->body.firmware_begin.sha256, 0xA5,
+                memset(frame->body.firmware_begin.sha256,
+                       0xA5,
                        sizeof frame->body.firmware_begin.sha256);
                 strcpy(frame->body.firmware_begin.hardware, "sample");
                 strcpy(frame->body.firmware_begin.version, "sample");
@@ -867,7 +869,8 @@ static void fillCase(sbb_Frame *frame, unsigned tag, unsigned variant)
                 break;
             case 50:
                 frame->body.firmware_begin.total_size = 124;
-                memset(frame->body.firmware_begin.sha256, 0xA5,
+                memset(frame->body.firmware_begin.sha256,
+                       0xA5,
                        sizeof frame->body.firmware_begin.sha256);
                 strcpy(frame->body.firmware_begin.hardware, "sample");
                 strcpy(frame->body.firmware_begin.version, "sample");

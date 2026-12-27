@@ -16,7 +16,8 @@ typedef void (*TaskFunction_t)(void *);
 
 typedef struct
 {
-    size_t tx_buffer_size, rx_buffer_size;
+    size_t tx_buffer_size;
+    size_t rx_buffer_size;
 } usb_serial_jtag_driver_config_t;
 
 esp_err_t usb_serial_jtag_driver_install(usb_serial_jtag_driver_config_t *);

@@ -45,6 +45,7 @@ ErrorCode bench_irq(int argc, char **argv)
         return err;
     }
     const uint64_t end = hal_time_us() + 10000000u;
+
     while (hal_time_us() < end)
     {
         HalCompletion c;
@@ -54,6 +55,7 @@ ErrorCode bench_irq(int argc, char **argv)
             break;
         }
         IrqEvent ev;
+
         for (unsigned n = 0; n < 64; ++n)
         {
             err = hal_irq_take(&ev);
@@ -61,7 +63,9 @@ ErrorCode bench_irq(int argc, char **argv)
             {
                 break;
             }
-            printf("network 0x%04x level %lu at %llu us\n", ev.network, (unsigned long)ev.value,
+            printf("network 0x%04x level %lu at %llu us\n",
+                   ev.network,
+                   (unsigned long)ev.value,
                    (unsigned long long)ev.timestamp_us);
         }
         if (err != ERR_OK && err != HAL_EMPTY)
@@ -71,7 +75,14 @@ ErrorCode bench_irq(int argc, char **argv)
         err = ERR_OK;
     }
     ErrorCode detached = hal_irq_set_notify(NULL);
-    return err == ERR_OK ? detached : err;
+    if (err == ERR_OK)
+    {
+        return detached;
+    }
+    else
+    {
+        return err;
+    }
 }
 
 /* HAL-12: lost events, events seen, longest immediate part. */
@@ -79,14 +90,18 @@ ErrorCode benchIrqStats(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
-    uint32_t lost = 0, events = 0, max_us = 0;
+    uint32_t lost = 0;
+    uint32_t events = 0;
+    uint32_t max_us = 0;
     ErrorCode err = hal_irq_lost(&lost);
     if (err != ERR_OK)
     {
         return err;
     }
     esp32s3IrqStats(&events, &max_us);
-    printf("events %lu lost %lu max %lu us\n", (unsigned long)events, (unsigned long)lost,
+    printf("events %lu lost %lu max %lu us\n",
+           (unsigned long)events,
+           (unsigned long)lost,
            (unsigned long)max_us);
     return ERR_OK;
 }
@@ -108,7 +123,14 @@ static ErrorCode ledsCollect(uint32_t wait)
         return HAL_IO;
     }
     ledPending = 0;
-    return c.length ? HAL_IO : c.status;
+    if (c.length)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return c.status;
+    }
 }
 
 static ErrorCode ledsPrepare(void)
@@ -126,7 +148,14 @@ static ErrorCode ledsPrepare(void)
         ErrorCode err = ledsCollect(0);
         if (ledPending)
         {
-            return err == HAL_TIMEOUT ? HAL_BUSY : err;
+            if (err == HAL_TIMEOUT)
+            {
+                return HAL_BUSY;
+            }
+            else
+            {
+                return err;
+            }
         }
     }
     return ERR_OK;
@@ -152,6 +181,7 @@ static ErrorCode ledsWriteWait(const uint8_t colors[16][3], uint64_t deadline)
         return err;
     }
     ledPending = 1;
+
     while (ledPending)
     {
         uint64_t now = hal_time_us();
@@ -159,7 +189,15 @@ static ErrorCode ledsWriteWait(const uint8_t colors[16][3], uint64_t deadline)
         {
             return IO_TIMEOUT;
         }
-        uint32_t wait = (uint32_t)(deadline - now > 100000 ? 100000 : deadline - now);
+        uint32_t wait;
+        if (deadline - now > 100000)
+        {
+            wait = (uint32_t)(100000);
+        }
+        else
+        {
+            wait = (uint32_t)(deadline - now);
+        }
         err = ledsCollect(wait);
         if (!ledPending || (err != ERR_OK && err != HAL_TIMEOUT))
         {
@@ -177,6 +215,7 @@ ErrorCode benchLeds(int argc, char **argv)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (unsigned k = 0; k < 3; ++k)
     {
         if (bench_number(argv[k + 1], 255, &rgb[k]))
@@ -184,6 +223,7 @@ ErrorCode benchLeds(int argc, char **argv)
             return HAL_INVALID_PARAM;
         }
     }
+
     for (unsigned i = 0; i < 16; ++i)
     {
         for (unsigned k = 0; k < 3; ++k)
@@ -197,11 +237,55 @@ ErrorCode benchLeds(int argc, char **argv)
 /* Hue 0-255 -> RGB at 1/4 brightness (bench only). */
 static void wheel(uint8_t hue, uint8_t rgb[3])
 {
-    const uint8_t sector = hue / 86, step = (uint8_t)((hue % 86) * 3);
-    const uint8_t up = step / 4, down = (uint8_t)((255 - step) / 4);
-    rgb[0] = sector == 0 ? down : sector == 1 ? 0 : up;
-    rgb[1] = sector == 0 ? up : sector == 1 ? down : 0;
-    rgb[2] = sector == 0 ? 0 : sector == 1 ? up : down;
+    const uint8_t sector = hue / 86;
+    const uint8_t step = (uint8_t)((hue % 86) * 3);
+    const uint8_t up = step / 4;
+    const uint8_t down = (uint8_t)((255 - step) / 4);
+    if (sector == 0)
+    {
+        rgb[0] = down;
+    }
+    else
+    {
+        if (sector == 1)
+        {
+            rgb[0] = 0;
+        }
+        else
+        {
+            rgb[0] = up;
+        }
+    }
+    if (sector == 0)
+    {
+        rgb[1] = up;
+    }
+    else
+    {
+        if (sector == 1)
+        {
+            rgb[1] = down;
+        }
+        else
+        {
+            rgb[1] = 0;
+        }
+    }
+    if (sector == 0)
+    {
+        rgb[2] = 0;
+    }
+    else
+    {
+        if (sector == 1)
+        {
+            rgb[2] = up;
+        }
+        else
+        {
+            rgb[2] = down;
+        }
+    }
 }
 
 /* HAL-13: leds_rainbow S -> moving rainbow, 50 writes per second, for S
@@ -209,7 +293,8 @@ static void wheel(uint8_t hue, uint8_t rgb[3])
 ErrorCode benchLedsRainbow(int argc, char **argv)
 {
     uint32_t seconds;
-    uint8_t colors[16][3], load = 0;
+    uint8_t colors[16][3];
+    uint8_t load = 0;
     if (argc != 2 || bench_number(argv[1], UINT32_MAX / 50u, &seconds) || !seconds)
     {
         return HAL_INVALID_PARAM;
@@ -224,8 +309,10 @@ ErrorCode benchLedsRainbow(int argc, char **argv)
     {
         return err;
     }
-    uint64_t next = hal_time_us(), end = next + (uint64_t)seconds * 1000000u;
+    uint64_t next = hal_time_us();
+    uint64_t end = next + (uint64_t)seconds * 1000000u;
     const uint32_t frames = seconds * 50u;
+
     for (uint32_t f = 0; f < frames; ++f)
     {
         uint64_t now = hal_time_us();
@@ -233,6 +320,7 @@ ErrorCode benchLedsRainbow(int argc, char **argv)
         {
             return IO_TIMEOUT;
         }
+
         for (unsigned i = 0; i < 16; ++i)
         {
             wheel((uint8_t)(f * 4u + i * 16u), colors[i]);
@@ -248,13 +336,21 @@ ErrorCode benchLedsRainbow(int argc, char **argv)
             return err;
         }
         next += 20000u;
+
         for (now = hal_time_us(); now < next; now = hal_time_us())
         {
             HalCompletion unused;
             err = hal_queue_receive(ledQueue, &unused, (uint32_t)(next - now));
             if (err != HAL_TIMEOUT)
             {
-                return err == ERR_OK ? HAL_IO : err;
+                if (err == ERR_OK)
+                {
+                    return HAL_IO;
+                }
+                else
+                {
+                    return err;
+                }
             }
         }
     }

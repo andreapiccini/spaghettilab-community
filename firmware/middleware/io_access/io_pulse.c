@@ -13,7 +13,9 @@
 typedef struct
 {
     uint16_t id;
-    uint8_t pt, rx, cancel;
+    uint8_t pt;
+    uint8_t rx;
+    uint8_t cancel;
     void *target;
     uint64_t deadline;
     uint16_t max;
@@ -68,12 +70,20 @@ uint8_t io_pulse_cancel_operation(uint16_t id)
     {
         return 0;
     }
+
     for (unsigned r = 0; r < 16; ++r)
     {
         if (jobs[r].id == id)
         {
             detach(r);
-            return jobs[r].rx ? 3 : 2;
+            if (jobs[r].rx)
+            {
+                return 3;
+            }
+            else
+            {
+                return 2;
+            }
         }
     }
     return 0;
@@ -104,10 +114,32 @@ void io_pulse_round(void)
             {
                 (void)hal_safety_output_state(&inhibited);
             }
-            if ((int64_t)(hal_time_us() - jobs[r].deadline) >= 0 || inhibited ||
-                row_manager_row_state((RowId)r, &state) != ERR_OK ||
-                state.state != ROW_STATE_CONNECTED ||
-                state.mode != (jobs[r].rx ? ROW_MODE_INPUT : ROW_MODE_OUTPUT))
+            int conditionMatches;
+            conditionMatches = ((int64_t)(hal_time_us() - jobs[r].deadline) >= 0) != 0;
+            if (!conditionMatches)
+            {
+                conditionMatches = (inhibited) != 0;
+            }
+            if (!conditionMatches)
+            {
+                conditionMatches = (row_manager_row_state((RowId)r, &state) != ERR_OK) != 0;
+            }
+            if (!conditionMatches)
+            {
+                conditionMatches = (state.state != ROW_STATE_CONNECTED) != 0;
+            }
+            if (!conditionMatches)
+            {
+                if (jobs[r].rx)
+                {
+                    conditionMatches = (state.mode != (ROW_MODE_INPUT)) != 0;
+                }
+                else
+                {
+                    conditionMatches = (state.mode != (ROW_MODE_OUTPUT)) != 0;
+                }
+            }
+            if (conditionMatches)
             {
                 detach(r);
             }
@@ -127,7 +159,16 @@ static ErrorCode start(uint8_t pt, uint16_t chapter, RowId row, const void *item
         return SYS_INVALID_VALUE;
     }
     uint8_t rx = target != NULL;
-    ErrorCode err = io_access_check_row(pt, chapter, row, rx ? ROW_MODE_INPUT : ROW_MODE_OUTPUT);
+    RowMode selectedNeeded;
+    if (rx)
+    {
+        selectedNeeded = ROW_MODE_INPUT;
+    }
+    else
+    {
+        selectedNeeded = ROW_MODE_OUTPUT;
+    }
+    ErrorCode err = io_access_check_row(pt, chapter, row, selectedNeeded);
     if (err != ERR_OK)
     {
         return err;
@@ -162,7 +203,16 @@ static ErrorCode start(uint8_t pt, uint16_t chapter, RowId row, const void *item
     job->cancel = 0;
     job->target = target;
     job->max = count;
-    job->deadline = hal_time_us() + (rx ? timeout : (uint64_t)D15_PULSE_TIMEOUT_MS * 1000u);
+    uint64_t timeoutUs;
+    if (rx)
+    {
+        timeoutUs = timeout;
+    }
+    else
+    {
+        timeoutUs = (uint64_t)D15_PULSE_TIMEOUT_MS * 1000u;
+    }
+    job->deadline = hal_time_us() + timeoutUs;
     err = hal_big_alloc((uint32_t)count * 4, (void **)&job->items);
     if (err != ERR_OK)
     {
@@ -174,8 +224,14 @@ static ErrorCode start(uint8_t pt, uint16_t chapter, RowId row, const void *item
         memcpy(job->items, items, (size_t)count * 4); /* May be an unaligned VM buffer. */
     }
     Completion done = {io_runtime_queue(), id};
-    err = rx ? hal_pulse_receive(row, job->items, count, idle, timeout, done)
-             : hal_pulse_send(row, job->items, count, done);
+    if (rx)
+    {
+        err = hal_pulse_receive(row, job->items, count, idle, timeout, done);
+    }
+    else
+    {
+        err = hal_pulse_send(row, job->items, count, done);
+    }
     if (err == ERR_OK)
     {
         /* HAL send snapshots the aligned input before returning. Only RX
@@ -216,6 +272,7 @@ uint8_t io_pulse_on_completion(HalCompletion *c)
     {
         return 0;
     }
+
     for (unsigned row = 0; row < 16; ++row)
     {
         PulseJob *job = &jobs[row];
@@ -223,16 +280,43 @@ uint8_t io_pulse_on_completion(HalCompletion *c)
         {
             continue;
         }
-        uint8_t kind = job->rx ? 3 : 2;
+        uint8_t kind;
+        if (job->rx)
+        {
+            kind = 3;
+        }
+        else
+        {
+            kind = 2;
+        }
         if (job->cancel || (int64_t)(hal_time_us() - job->deadline) >= 0 ||
             c->status == HAL_TIMEOUT)
         {
             c->status = IO_TIMEOUT;
         }
         RowStatus state;
-        if (c->status == ERR_OK && (row_manager_row_state((RowId)row, &state) != ERR_OK ||
-                                    state.state != ROW_STATE_CONNECTED ||
-                                    state.mode != (job->rx ? ROW_MODE_INPUT : ROW_MODE_OUTPUT)))
+        int conditionMatches2;
+        conditionMatches2 = (c->status == ERR_OK) != 0;
+        if (conditionMatches2)
+        {
+            conditionMatches2 = (row_manager_row_state((RowId)row, &state) != ERR_OK) != 0;
+            if (!conditionMatches2)
+            {
+                conditionMatches2 = (state.state != ROW_STATE_CONNECTED) != 0;
+            }
+            if (!conditionMatches2)
+            {
+                if (job->rx)
+                {
+                    conditionMatches2 = (state.mode != (ROW_MODE_INPUT)) != 0;
+                }
+                else
+                {
+                    conditionMatches2 = (state.mode != (ROW_MODE_OUTPUT)) != 0;
+                }
+            }
+        }
+        if (conditionMatches2)
         {
             c->status = IO_ROW_MODE;
         }

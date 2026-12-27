@@ -13,7 +13,10 @@ typedef struct
     uint64_t boards[FW_PLAN_TARGETS];
     uint64_t local_uid;
     ErrorCode error;
-    uint8_t count, index, inflight, halted;
+    uint8_t count;
+    uint8_t index;
+    uint8_t inflight;
+    uint8_t halted;
 } FirmwarePlan;
 
 /** Complete explicit list, 1..32 nonzero distinct UIDs, at most 31 remote.

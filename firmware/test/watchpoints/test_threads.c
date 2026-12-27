@@ -9,7 +9,10 @@
 #include "error_codes.h"
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
-static unsigned waiting, released, count, failed;
+static unsigned waiting;
+static unsigned released;
+static unsigned count;
+static unsigned failed;
 static _Thread_local int heldPublisher;
 static PublishObservation observed[2];
 static Event events[2];
@@ -25,6 +28,7 @@ static void hold(uint8_t local, const Event *event)
     pthread_mutex_lock(&mutex);
     waiting = 1;
     pthread_cond_broadcast(&cond);
+
     while (!released)
     {
         pthread_cond_wait(&cond, &mutex);
@@ -36,7 +40,8 @@ static void observe(uint8_t local, const Event *event, const PublishObservation 
 {
     (void)local;
     /* Reading here proves the callback does not own the Bus lock. */
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t time;
     Quality quality;
     if (internal_bus_read(0x200, bytes, &len, &time, &quality) != ERR_OK)
@@ -72,10 +77,11 @@ static void *publish(void *unused)
 int main(void)
 {
     simReset();
-    uint8_t action, observer;
+    uint8_t action;
+    uint8_t observer;
     if (internal_bus_init() ||
-        internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 0, 0,
-                             NULL) ||
+        internal_bus_declare(
+            0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 0, 0, NULL) ||
         internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, hold, &action) ||
         internal_bus_add_observer(OWNER_FLOW, observe, &observer) ||
         internal_bus_subscribe(0x200, action, NULL) ||
@@ -89,6 +95,7 @@ int main(void)
         return 2;
     }
     pthread_mutex_lock(&mutex);
+
     while (!waiting)
     {
         pthread_cond_wait(&cond, &mutex);

@@ -73,11 +73,17 @@ static void test_defaults_match_shared_palette_and_brightness(void)
     uint8_t n;
     const uint8_t *palette = setting_default_bytes(SETTING_LED_COLORS, &n);
     TEST_ASSERT_EQUAL(21, n);
+
     for (unsigned row = 0; row < 8; ++row)
     {
         for (unsigned ch = 0; ch < 3; ++ch)
         {
-            TEST_ASSERT_EQUAL(palette[(row < 6 ? row : 6) * 3 + ch] * 10 / 100, actual[row][ch]);
+            unsigned paletteRow = row;
+            if (row >= 6)
+            {
+                paletteRow = 6;
+            }
+            TEST_ASSERT_EQUAL(palette[paletteRow * 3 + ch] * 10 / 100, actual[row][ch]);
         }
     }
     TEST_ASSERT_EQUAL(3, actual[8][0]);
@@ -126,6 +132,7 @@ static void test_total_current_never_exceeds_cap(void)
     uint8_t actual[16][3];
     simGetLeds(actual);
     unsigned sum = 0;
+
     for (unsigned row = 0; row < 16; ++row)
     {
         for (unsigned ch = 0; ch < 3; ++ch)
@@ -195,21 +202,26 @@ static void test_idle_wave_is_spatial_and_repeats_after_four_seconds(void)
 {
     led_manager_show_mode(BOARD_MODE_IDLE, 0);
     frame();
-    uint8_t first[16][3], later[16][3];
+    uint8_t first[16][3];
+    uint8_t later[16][3];
     simGetLeds(first);
-    uint8_t minimum[16][3], maximum[16][3];
+    uint8_t minimum[16][3];
+    uint8_t maximum[16][3];
     memcpy(minimum, first, sizeof first);
     memcpy(maximum, first, sizeof first);
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_TRUE(memcmp(first[row], first[(row + 1) % 16], 3) != 0);
     }
+
     for (unsigned phase = 1; phase < 16; phase++)
     {
         simAdvanceUs(20000 + phase * 250000 - hal_time_us());
         led_manager_round();
         finish();
         simGetLeds(later);
+
         for (unsigned row = 0; row < 16; row++)
         {
             for (unsigned channel = 0; channel < 3; channel++)
@@ -225,6 +237,7 @@ static void test_idle_wave_is_spatial_and_repeats_after_four_seconds(void)
             }
         }
     }
+
     for (unsigned row = 0; row < 16; row++)
     {
         for (unsigned channel = 0; channel < 3; channel++)
@@ -264,6 +277,7 @@ static void test_safe_breath_and_recovery_solid_red(void)
     led_manager_show_mode(BOARD_MODE_RECOVERY, 0);
     frame();
     simGetLeds(colors);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(25, colors[row][0]);
@@ -274,13 +288,22 @@ static void test_safe_breath_and_recovery_solid_red(void)
 
 static void test_update_progress_boundaries_and_boot_dark(void)
 {
-    const uint8_t percent[] = {0, 6, 7, 50, 99, 100};
+    const uint8_t percent[] = {
+        0,
+        6,
+        7,
+        50,
+        99,
+        100,
+    };
+
     for (unsigned i = 0; i < sizeof percent; ++i)
     {
         led_manager_show_mode(BOARD_MODE_UPDATING, percent[i]);
         frame();
         uint8_t colors[16][3];
         simGetLeds(colors);
+
         for (unsigned row = 0; row < 16; ++row)
         {
             TEST_ASSERT_EQUAL(0, colors[row][0]);
@@ -301,7 +324,16 @@ static void test_update_progress_boundaries_and_boot_dark(void)
                 TEST_ASSERT_EQUAL(0, colors[row][2]);
             }
 #else
-            TEST_ASSERT_EQUAL(row < percent[i] * 16 / 100 ? 25 : 0, colors[row][2]);
+            UNITY_INT selectedExpected;
+            if (row < percent[i] * 16 / 100)
+            {
+                selectedExpected = 25;
+            }
+            else
+            {
+                selectedExpected = 0;
+            }
+            TEST_ASSERT_EQUAL(selectedExpected, colors[row][2]);
 #endif
         }
     }
@@ -309,6 +341,7 @@ static void test_update_progress_boundaries_and_boot_dark(void)
     frame();
     uint8_t colors[16][3];
     simGetLeds(colors);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         for (unsigned ch = 0; ch < 3; ++ch)
@@ -354,6 +387,7 @@ static void test_mode_override_obeys_current_cap(void)
     uint8_t colors[16][3];
     simGetLeds(colors);
     unsigned sum = 0;
+
     for (unsigned row = 0; row < 16; ++row)
     {
         for (unsigned ch = 0; ch < 3; ++ch)
@@ -374,7 +408,8 @@ static void test_only_next_pixel_pulses_and_current_cap_does_not_modulate_comple
     settings_init();
     led_manager_reload();
     led_manager_show_mode(BOARD_MODE_UPDATING, 75);
-    uint8_t high[16][3], low[16][3];
+    uint8_t high[16][3];
+    uint8_t low[16][3];
     simAdvanceUs(600000 - hal_time_us());
     led_manager_round();
     finish();
@@ -384,12 +419,15 @@ static void test_only_next_pixel_pulses_and_current_cap_does_not_modulate_comple
     finish();
     simGetLeds(low);
     TEST_ASSERT_TRUE(high[12][2] > low[12][2]);
+
     for (unsigned row = 0; row < 12; ++row)
     {
         TEST_ASSERT_GREATER_THAN(0, high[row][2]);
         TEST_ASSERT_EQUAL(high[row][2], low[row][2]);
     }
-    unsigned hsum = 0, lsum = 0;
+    unsigned hsum = 0;
+    unsigned lsum = 0;
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(0, high[row][0]);

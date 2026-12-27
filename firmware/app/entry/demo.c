@@ -35,8 +35,19 @@ static void record(uint8_t local, const Event *event)
         return;
     }
     uint32_t value = 0;
-    memcpy(&value, event->data, event->len < 4 ? event->len : 4);
-    printf("%llu %u %lu\n", (unsigned long long)(event->timestamp_us - origin), networks[local],
+    size_t selectedLength;
+    if (event->len < 4)
+    {
+        selectedLength = event->len;
+    }
+    else
+    {
+        selectedLength = 4;
+    }
+    memcpy(&value, event->data, selectedLength);
+    printf("%llu %u %lu\n",
+           (unsigned long long)(event->timestamp_us - origin),
+           networks[local],
            (unsigned long)value);
     fflush(stdout);
 }
@@ -55,6 +66,7 @@ ErrorCode demoPrepare(const uint8_t *bytes, uint32_t size)
     const uint8_t *topics = bytes + rd32(index);
     uint8_t subscriber;
     err = internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, record, &subscriber);
+
     for (uint16_t i = 0; err == ERR_OK && i < rd16(index + 4); i++)
     {
         const uint8_t *t = topics + i * 12;

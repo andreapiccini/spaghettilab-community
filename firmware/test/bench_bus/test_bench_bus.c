@@ -13,14 +13,25 @@ static struct
 {
     const uint8_t *tx;
     uint8_t *rx;
-    uint16_t count, id;
+    uint16_t count;
+    uint16_t id;
     uint8_t live;
 } ops[2];
 
-static unsigned created, admitted, receives;
+static unsigned created;
+static unsigned admitted;
+static unsigned receives;
 static uint64_t now;
-static ErrorCode queueError, admission, terminal;
-static uint8_t createFail, delayed, unrelated, reverse, failSecond, holdSecond, requireTwo;
+static ErrorCode queueError;
+static ErrorCode admission;
+static ErrorCode terminal;
+static uint8_t createFail;
+static uint8_t delayed;
+static uint8_t unrelated;
+static uint8_t reverse;
+static uint8_t failSecond;
+static uint8_t holdSecond;
+static uint8_t requireTwo;
 static int badLength;
 static uint8_t *heldRx;
 static const uint8_t *heldTx;
@@ -75,6 +86,7 @@ ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx, uint1
         return HAL_BUSY;
     }
     unsigned slot = 0;
+
     while (slot < 2 && ops[slot].live)
     {
         ++slot;
@@ -105,6 +117,7 @@ ErrorCode hal_queue_receive(HalQueue *q, void *out, uint32_t wait)
         return ERR_OK;
     }
     int slot = -1;
+
     for (int n = 0; n < 2; ++n)
     {
         if (ops[n].live)
@@ -139,13 +152,26 @@ ErrorCode hal_queue_receive(HalQueue *q, void *out, uint32_t wait)
     *(HalCompletion *)out =
         (HalCompletion){ops[slot].id, terminal, (uint16_t)(ops[slot].count + badLength)};
     ops[slot].live = 0;
-    now += wait ? 100 : 0;
+    if (wait)
+    {
+        now += 100;
+    }
+    else
+    {
+        now += 0;
+    }
     return ERR_OK;
 }
 
 static ErrorCode i2c(char *b, char *a, char *reg, char *n)
 {
-    char *args[] = {"i2c", b, a, reg, n};
+    char *args[] = {
+        "i2c",
+        b,
+        a,
+        reg,
+        n,
+    };
     return bench_i2c(5, args);
 }
 
@@ -265,7 +291,8 @@ static void test_two_timed_out_buffers_wait_for_both_terminal_notices(void)
     delayed = 1;
     TEST_ASSERT_EQUAL(IO_TIMEOUT, timing());
     TEST_ASSERT_EQUAL(2, admitted);
-    const uint8_t *first = ops[0].tx, *second = ops[1].tx;
+    const uint8_t *first = ops[0].tx;
+    const uint8_t *second = ops[1].tx;
     uint8_t *rx = ops[0].rx;
     delayed = 0;
     holdSecond = 1;

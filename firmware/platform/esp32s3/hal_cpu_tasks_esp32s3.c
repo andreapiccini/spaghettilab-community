@@ -28,8 +28,8 @@ void hal_cpu_task_register_private(unsigned id, TaskHandle_t handle)
         return;
     }
     TaskHandle_t expected = NULL;
-    if (!atomic_compare_exchange_strong_explicit(&handles[id], &expected, handle,
-                                                 memory_order_acq_rel, memory_order_acquire) &&
+    if (!atomic_compare_exchange_strong_explicit(
+            &handles[id], &expected, handle, memory_order_acq_rel, memory_order_acquire) &&
         expected != handle)
     {
         atomic_store(&conflicts, 1);
@@ -64,9 +64,11 @@ ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
         return HAL_INVALID_PARAM;
     }
     registerSdkTasks();
-    uint64_t now = (uint64_t)esp_timer_get_time(), span = now - last;
+    uint64_t now = (uint64_t)esp_timer_get_time();
+    uint64_t span = now - last;
     HalCpuTasksSnapshot next = {.elapsed_us = span};
     uint8_t invalid = atomic_load(&conflicts) != 0 || (last && (now <= last || span > UINT32_MAX));
+
     for (unsigned id = 0; id < HAL_CPU_TASK_COUNT; ++id)
     {
         next.tasks[id].core = -1;
@@ -93,7 +95,14 @@ ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
         primed |= (uint16_t)(1u << id);
         if (id <= HAL_CPU_TASK_LED || id == HAL_CPU_TASK_FW)
         {
-            next.tasks[id].core = id == HAL_CPU_TASK_RUNTIME ? 1 : 0;
+            if (id == HAL_CPU_TASK_RUNTIME)
+            {
+                next.tasks[id].core = 1;
+            }
+            else
+            {
+                next.tasks[id].core = 0;
+            }
         }
 #if configTASKLIST_INCLUDE_COREID == 1
         else if (info.xCoreID == 0 || info.xCoreID == 1)
@@ -119,6 +128,13 @@ ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
 #else
 ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
 {
-    return snapshot ? HAL_NOT_SUPPORTED : HAL_INVALID_PARAM;
+    if (snapshot)
+    {
+        return HAL_NOT_SUPPORTED;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 #endif

@@ -21,7 +21,9 @@
 static HalQueue *queue;
 static uint8_t node;
 static unsigned calls;
-static uint8_t received[602], receivedNode, receivedTid;
+static uint8_t received[602];
+static uint8_t receivedNode;
+static uint8_t receivedTid;
 static uint16_t receivedLen;
 
 static void callback(uint8_t source, const uint8_t *data, uint16_t size, uint8_t tid)
@@ -39,6 +41,7 @@ static void callback(uint8_t source, const uint8_t *data, uint16_t size, uint8_t
 static void drain(void)
 {
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
     }
@@ -47,6 +50,7 @@ static void drain(void)
 static void roundRx(void)
 {
     CanFrame frame;
+
     while (hal_queue_receive(queue, &frame, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&frame));
@@ -56,12 +60,21 @@ static void roundRx(void)
 static uint16_t crc16(const uint8_t *data, unsigned size)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned n = 0; n < 8; n++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -98,7 +111,9 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, unsigned tid
             bytes[length - 1] ^= 1;
         }
     }
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     do
     {
         CanFrame frame = {.id = id, .timestamp_us = hal_time_us()};
@@ -112,8 +127,20 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, unsigned tid
             memcpy(frame.data, bytes + at, n);
         }
         at += n;
-        frame.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == length ? 0x40 : 0) |
-                                  (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == length)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags);
         frame.len = n + 1;
         simCanInject(&frame);
         roundRx();
@@ -133,9 +160,18 @@ static void syncClock(void)
     }
     uint64_t previous = hal_time_us();
     uint8_t bytes[7] = {0};
-    uint8_t source = node == 1 ? 2 : 1;
+    uint8_t source;
+    if (node == 1)
+    {
+        source = 2;
+    }
+    else
+    {
+        source = 1;
+    }
     inject(message_id(source, 7168, 3), bytes, 7, clockTid++ & 31, 0);
     simAdvanceUs(500000);
+
     for (unsigned i = 0; i < 7; i++)
     {
         bytes[i] = (uint8_t)(previous >> (8 * i));
@@ -150,6 +186,7 @@ static void proveClockSource(uint8_t source)
     uint64_t common;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &common));
     uint8_t bytes[8] = {0};
+
     for (unsigned i = 0; i < 7; i++)
     {
         bytes[i] = (uint8_t)(common >> (8 * i));
@@ -167,6 +204,7 @@ static void warmSender(void)
     syncClock();
     can_bridge_round();
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
     }
@@ -176,11 +214,15 @@ static unsigned takeTransfer(uint32_t mask, uint32_t expected, uint8_t *data, un
                              unsigned *tid)
 {
     CanFrame frame;
-    unsigned count = 0, index = 0;
-    uint8_t firstTid = 0, wire[604];
+    unsigned count = 0;
+    unsigned index = 0;
+    uint8_t firstTid = 0;
+    uint8_t wire[604];
+
     for (unsigned rounds = 0; rounds < 32; rounds++)
     {
         can_bridge_round();
+
         while (simCanTake(&frame))
         {
             if ((frame.id & mask) != expected)
@@ -250,6 +292,7 @@ static void test_crc_identity_is_saved_and_reused(void)
     uint64_t unique;
     hal_unique_id(&unique);
     uint8_t bytes[8];
+
     for (unsigned i = 0; i < 8; i++)
     {
         bytes[i] = (uint8_t)(unique >> (8 * i));
@@ -280,12 +323,15 @@ static void test_standard_heartbeat_each_second_with_status_snapshot(void)
     TEST_ASSERT_EQUAL(1, heartbeat.health.value);
     TEST_ASSERT_EQUAL(2, heartbeat.mode.value);
     TEST_ASSERT_EQUAL(0x34, heartbeat.vendor_specific_status_code);
-    uint64_t previous = hal_time_us(), sent = 0;
+    uint64_t previous = hal_time_us();
+    uint64_t sent = 0;
     CanFrame frame;
+
     for (unsigned elapsed = 0; elapsed < 1000000 && !sent; elapsed += 1000)
     {
         simAdvanceUs(1000);
         can_bridge_round();
+
         while (simCanTake(&frame))
         {
             if (frame.id == message_id(node, 7509, 4))
@@ -307,7 +353,16 @@ static void test_standard_heartbeat_each_second_with_status_snapshot(void)
 
 static void test_getinfo_is_standard_multiframe_and_unique_id_stable(void)
 {
-    const uint8_t remote = node == 1 ? 2 : 1;
+    uint8_t selectedRemote;
+    if (node == 1)
+    {
+        selectedRemote = 2;
+    }
+    else
+    {
+        selectedRemote = 1;
+    }
+    const uint8_t remote = selectedRemote;
     inject(service_id(remote, node, 430, 1), NULL, 0, 9, 0);
     uint8_t data[600];
     unsigned tid;
@@ -319,6 +374,7 @@ static void test_getinfo_is_standard_multiframe_and_unique_id_stable(void)
     TEST_ASSERT_EQUAL(0, uavcan_node_GetInfo_Response_1_0_deserialize_(&info, data, &n));
     uint64_t unique;
     hal_unique_id(&unique);
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL((uint8_t)(unique >> (8 * i)), info.unique_id[i]);
@@ -332,11 +388,21 @@ static void test_receive_reassembles_and_rejects_bad_crc_duplicates_and_other_no
 {
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_subscribe(1234, 100, callback));
     uint8_t data[100];
+
     for (unsigned i = 0; i < 100; i++)
     {
         data[i] = i;
     }
-    const uint8_t remote = node == 1 ? 2 : 1;
+    uint8_t selectedRemote2;
+    if (node == 1)
+    {
+        selectedRemote2 = 2;
+    }
+    else
+    {
+        selectedRemote2 = 1;
+    }
+    const uint8_t remote = selectedRemote2;
     inject(message_id(remote, 1234, 4), data, 100, 0, 1);
     TEST_ASSERT_EQUAL(0, calls);
     inject(message_id(remote, 1234, 4), data, 100, 1, 0);
@@ -346,7 +412,16 @@ static void test_receive_reassembles_and_rejects_bad_crc_duplicates_and_other_no
     inject(message_id(remote, 1234, 4), data, 100, 1, 0);
     TEST_ASSERT_EQUAL(1, calls);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_serve(201, 100, callback));
-    inject(service_id(remote, node == 125 ? 124 : node + 1, 201, 1), data, 8, 2, 0);
+    unsigned selectedDestination;
+    if (node == 125)
+    {
+        selectedDestination = 124;
+    }
+    else
+    {
+        selectedDestination = node + 1;
+    }
+    inject(service_id(remote, selectedDestination, 201, 1), data, 8, 2, 0);
     TEST_ASSERT_EQUAL(1, calls);
     inject(service_id(remote, node, 201, 1), data, 8, 2, 0);
     TEST_ASSERT_EQUAL(2, calls);
@@ -356,15 +431,31 @@ static void test_receive_reassembles_and_rejects_bad_crc_duplicates_and_other_no
 static void test_request_reply_timeout_and_callback_can_publish(void)
 {
     simAdvanceUs(2101000);
-    const uint8_t remote = node == 1 ? 2 : 1;
-    uint8_t data[] = {1, 2, 3};
+    uint8_t selectedRemote3;
+    if (node == 1)
+    {
+        selectedRemote3 = 2;
+    }
+    else
+    {
+        selectedRemote3 = 1;
+    }
+    const uint8_t remote = selectedRemote3;
+    uint8_t data[] = {
+        1,
+        2,
+        3,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_request(remote, 201, 2, data, 3, 100, callback));
     TEST_ASSERT_EQUAL(HAL_BUSY, can_bridge_request(remote, 201, 2, data, 3, 100, callback));
     uint8_t wire[600];
     unsigned tid;
-    TEST_ASSERT_EQUAL(3, takeTransfer((1u << 25) | (1u << 24) | (511u << 14) | (127u << 7) | 127u,
-                                      service_id(node, remote, 201, 1) & 0x03ffffff, wire,
-                                      sizeof wire, &tid));
+    TEST_ASSERT_EQUAL(3,
+                      takeTransfer((1u << 25) | (1u << 24) | (511u << 14) | (127u << 7) | 127u,
+                                   service_id(node, remote, 201, 1) & 0x03ffffff,
+                                   wire,
+                                   sizeof wire,
+                                   &tid));
     inject(service_id(remote, node, 201, 0), data, 3, (tid + 1) & 31, 0);
     TEST_ASSERT_EQUAL(0, calls);
     inject(service_id(remote, node, 201, 0), data, 3, tid, 0);
@@ -402,9 +493,19 @@ static void test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_
     for (unsigned i = 0; i < 8; i++)
     {
         timeoutScanNodes[i] = (uint8_t)(1 + (node + i) % 125);
-        TEST_ASSERT_EQUAL(ERR_OK,
-                          can_bridge_request(timeoutScanNodes[i], (uint16_t)(300 + i), 2, NULL, 0,
-                                             100, i == 0 ? timeoutScanReentrant : callback));
+        CanHandler selectedHandler;
+        if (i == 0)
+        {
+            selectedHandler = timeoutScanReentrant;
+        }
+        else
+        {
+            selectedHandler = callback;
+        }
+        TEST_ASSERT_EQUAL(
+            ERR_OK,
+            can_bridge_request(
+                timeoutScanNodes[i], (uint16_t)(300 + i), 2, NULL, 0, 100, selectedHandler));
     }
     simAdvanceUs(100000);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_round());
@@ -419,8 +520,13 @@ static void test_timeout_scan_revalidates_later_slot_after_reentrant_cancel_and_
 static void test_full_hal_queue_retries_without_dropping_queued_transfer(void)
 {
     drain();
-    uint8_t data[] = {1, 2, 3};
+    uint8_t data[] = {
+        1,
+        2,
+        3,
+    };
     unsigned filled = 0;
+
     while (hal_can_send(1, data, 3) == ERR_OK)
     {
         filled++;
@@ -466,13 +572,16 @@ static void injectPresence(uint8_t source, uint8_t tid)
 static void test_unanswered_collision_probes_use_three_bounded_spaced_attempts(void)
 {
     drain();
-    uint64_t start = hal_time_us(), sent[3] = {0};
+    uint64_t start = hal_time_us();
+    uint64_t sent[3] = {0};
     unsigned count = 0;
     injectPresence(node, 0);
+
     for (unsigned elapsed = 0; elapsed <= 2000000; elapsed += 1000)
     {
         can_bridge_round();
         CanFrame frame;
+
         while (simCanTake(&frame))
         {
             if ((frame.id & (1u << 25)) && (frame.id & (1u << 24)) &&
@@ -488,12 +597,14 @@ static void test_unanswered_collision_probes_use_three_bounded_spaced_attempts(v
     TEST_ASSERT_NOT_EQUAL(sent[1] - sent[0], sent[2] - sent[1]);
     TEST_ASSERT_GREATER_OR_EQUAL_UINT64(1000, sent[0] - start);
     TEST_ASSERT_LESS_OR_EQUAL_UINT64(100000, sent[0] - start);
+
     for (unsigned i = 1; i < 3; i++)
     {
         TEST_ASSERT_GREATER_OR_EQUAL_UINT64(501000, sent[i] - sent[i - 1]);
         TEST_ASSERT_LESS_OR_EQUAL_UINT64(600000, sent[i] - sent[i - 1]);
     }
-    uint8_t actual, saved;
+    uint8_t actual;
+    uint8_t saved;
     uint16_t size;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_node_id(&actual));
     TEST_ASSERT_EQUAL(node, actual);
@@ -504,7 +615,16 @@ static void test_unanswered_collision_probes_use_three_bounded_spaced_attempts(v
 static void test_old_probe_response_before_first_attempt_cannot_change_identity(void)
 {
     drain();
-    uint8_t old = node, next = node == 125 ? 1 : node + 1;
+    uint8_t old = node;
+    uint8_t next;
+    if (node == 125)
+    {
+        next = 1;
+    }
+    else
+    {
+        next = node + 1;
+    }
     injectPresence(old, 0);
     uavcan_node_GetInfo_Response_1_0 info = {0};
     info.unique_id[15] = 1;
@@ -526,11 +646,27 @@ static void test_old_probe_response_before_first_attempt_cannot_change_identity(
 static void test_collision_checks_uid_chooses_next_free_and_persists_only_on_comm(void)
 {
     const uint8_t old = node;
-    uint8_t occupied = node == 125 ? 1 : node + 1;
+    uint8_t occupied;
+    if (node == 125)
+    {
+        occupied = 1;
+    }
+    else
+    {
+        occupied = node + 1;
+    }
     injectPresence(old, 0);
     injectPresence(occupied, 0);
     simAdvanceUs(100000);
-    uint8_t next = occupied == 125 ? 1 : occupied + 1;
+    uint8_t next;
+    if (occupied == 125)
+    {
+        next = 1;
+    }
+    else
+    {
+        next = occupied + 1;
+    }
     uint8_t bytes[600];
     unsigned tid;
     TEST_ASSERT_EQUAL(
@@ -567,7 +703,15 @@ static void test_equal_uid_loopback_does_not_change_identity_and_peers_are_obser
     injectPresence(old, 0);
     TEST_ASSERT_EQUAL(1, calls);
     simAdvanceUs(100000);
-    uint8_t next = old == 125 ? 1 : old + 1;
+    uint8_t next;
+    if (old == 125)
+    {
+        next = 1;
+    }
+    else
+    {
+        next = old + 1;
+    }
     uint8_t data[600];
     unsigned tid;
     TEST_ASSERT_EQUAL(
@@ -575,6 +719,7 @@ static void test_equal_uid_loopback_does_not_change_identity_and_peers_are_obser
     uavcan_node_GetInfo_Response_1_0 info = {0};
     uint64_t unique;
     hal_unique_id(&unique);
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(unique >> (8 * i));
@@ -599,19 +744,38 @@ static void replyReentrant(uint8_t source, const uint8_t *data, uint16_t size, u
 static void test_reentrant_server_preserves_request_priority_and_hot_settings_change(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_serve(201, 100, replyReentrant));
-    uint8_t remote = node == 1 ? 2 : 1;
+    uint8_t remote;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
     uint8_t data = 7;
     uint32_t id = (service_id(remote, node, 201, 1) & 0x03ffffff) | (2u << 26);
     inject(id, &data, 1, 7, 0);
     TEST_ASSERT_EQUAL(1, calls);
     uint8_t wire[600];
     unsigned tid;
-    TEST_ASSERT_EQUAL(1, takeTransfer(0x1fffffff,
-                                      (service_id(node, remote, 201, 0) & 0x03ffffff) | (2u << 26),
-                                      wire, sizeof wire, &tid));
+    TEST_ASSERT_EQUAL(1,
+                      takeTransfer(0x1fffffff,
+                                   (service_id(node, remote, 201, 0) & 0x03ffffff) | (2u << 26),
+                                   wire,
+                                   sizeof wire,
+                                   &tid));
     TEST_ASSERT_EQUAL(7, tid);
     TEST_ASSERT_EQUAL(7, wire[0]);
-    uint8_t chosen = node == 125 ? 1 : node + 1;
+    uint8_t chosen;
+    if (node == 125)
+    {
+        chosen = 1;
+    }
+    else
+    {
+        chosen = node + 1;
+    }
     TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAN_NODE_ID, &chosen, 1, OWNER_FLOW));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_comm_round());
     can_bridge_node_id(&node);
@@ -634,7 +798,15 @@ static void test_custom_dsdl_wire_sizes_and_heap_exhaustion_recover(void)
     size_t size = sizeof wire;
     TEST_ASSERT_EQUAL(0, spaghetti_Value_1_0_serialize_(&value, wire, &size));
     TEST_ASSERT_EQUAL(7, size);
-    const uint8_t expected[] = {0x78, 0x56, 0x34, 0x12, 2, 0xcd, 0xab};
+    const uint8_t expected[] = {
+        0x78,
+        0x56,
+        0x34,
+        0x12,
+        2,
+        0xcd,
+        0xab,
+    };
     TEST_ASSERT_EQUAL_MEMORY(expected, wire, 7);
     spaghetti_Event_1_0 event = {.data = {.count = 8}, .time_ms = 0xabcd};
     size = sizeof wire;
@@ -661,12 +833,15 @@ static void test_custom_dsdl_wire_sizes_and_heap_exhaustion_recover(void)
 
 static void test_publish_transfer_id_wrap_and_invalid_calls_do_not_consume_sessions(void)
 {
-    uint8_t data = 7, wire[602];
+    uint8_t data = 7;
+    uint8_t wire[602];
     unsigned tid;
+
     for (unsigned i = 0; i < 300; i++)
     {
         TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, can_bridge_publish((uint16_t)(8192 + i), 4, &data, 1));
     }
+
     for (unsigned i = 0; i < 35; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_publish(1234, 4, &data, 1));
@@ -680,12 +855,14 @@ static void test_publish_transfer_id_wrap_and_invalid_calls_do_not_consume_sessi
 static void test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz(void)
 {
     warmSender();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_FLOW, 100, 0, NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 100, 0, NULL));
     int32_t value = 7;
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     can_bridge_round();
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1007, (frame.id >> 8) & 8191);
@@ -693,12 +870,14 @@ static void test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz(v
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 7));
     unsigned count = 0;
     uint16_t startedMs = (uint16_t)(hal_time_us() / 1000);
+
     for (unsigned i = 0; i < 1000; i++)
     {
         simAdvanceUs(1000);
         value = i;
         internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
         can_bridge_round();
+
         while (simCanTake(&frame))
         {
             if (((frame.id >> 8) & 8191) == 1007)
@@ -720,6 +899,7 @@ static void test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz(v
     simAdvanceUs(10000);
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     can_bridge_round();
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1007, (frame.id >> 8) & 8191);
@@ -731,9 +911,11 @@ static void test_only_shared_topics_forward_with_origin_time_at_one_hundred_hz(v
 static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
 {
     warmSender();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_FLOW, 100, 0, NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 100, 0, NULL));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 7));
+
     for (unsigned batch = 0; batch < 2; batch++)
     {
         for (unsigned i = 0; i < 33; i++)
@@ -743,6 +925,7 @@ static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
             TEST_ASSERT_EQUAL(ERR_OK,
                               internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4));
         }
+
         for (unsigned round = 0; round < 4; round++)
         {
             TEST_ASSERT_EQUAL(ERR_OK, can_bridge_round());
@@ -754,6 +937,7 @@ static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
     uint32_t next;
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(0, records, 32, &count, &next));
     unsigned reports = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (records[i].source == LOG_SOURCE_CAN_BRIDGE && records[i].message_id == CAN_QUEUE_FULL)
@@ -769,6 +953,7 @@ static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
     drain();
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(from, records, 32, &count, &next));
     reports = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (records[i].source == LOG_SOURCE_CAN_BRIDGE && records[i].message_id == CAN_QUEUE_FULL)
@@ -783,19 +968,32 @@ static void test_signal_loss_report_survives_empty_queue_after_throttle(void)
 static void test_event_bytes_priority_and_mapping_validation(void)
 {
     warmSender();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x200, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES, 0,
-                                                   OWNER_FLOW, 1000, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x200, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES, 0, OWNER_FLOW, 1000, 0, NULL));
     TEST_ASSERT_EQUAL(BUS_UNKNOWN_TOPIC, internal_bus_set_sharing(0x201, TOPIC_ROLE_PUBLISHED, 7));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,
                       internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 990));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, internal_bus_set_sharing(0x200, (TopicRole)-1, 7));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 7));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_BYTES, 0,
-                                                   OWNER_FLOW, 1000, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_BYTES, 0, OWNER_FLOW, 1000, 0, NULL));
     TEST_ASSERT_EQUAL(BUS_ALREADY_DECLARED,
                       internal_bus_set_sharing(0x201, TOPIC_ROLE_PUBLISHED, 7));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x201, TOPIC_ROLE_PUBLISHED, 8));
-    uint8_t bytes[] = {1, 2, 3, 4, 5, 6, 7, 8};
+    uint8_t bytes[] = {
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+    };
     simAdvanceUs(65537000);
     internal_bus_publish(0x200, OWNER_FLOW, bytes, 8);
     uint8_t data[602];
@@ -821,6 +1019,7 @@ static void test_remapping_discards_queued_old_samples_and_old_transport_frames(
     uint32_t value = 1;
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     uint8_t dummy = 0;
+
     while (hal_can_send(1, &dummy, 1) == ERR_OK)
     {
     }
@@ -833,6 +1032,7 @@ static void test_remapping_discards_queued_old_samples_and_old_transport_frames(
     can_bridge_round();
     CanFrame frame;
     unsigned count = 0;
+
     while (simCanTake(&frame))
     {
         unsigned subject = (frame.id >> 8) & 8191;
@@ -849,6 +1049,7 @@ static void test_remapping_discards_queued_old_samples_and_old_transport_frames(
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     internal_bus_set_received(0x200, 0);
     can_bridge_round();
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1008, (frame.id >> 8) & 8191);
@@ -859,6 +1060,7 @@ static void test_remapping_discards_queued_old_samples_and_old_transport_frames(
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     internal_bus_remove_user_topics();
     can_bridge_round();
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1008, (frame.id >> 8) & 8191);
@@ -872,11 +1074,21 @@ static void test_urgent_event_evicts_only_lower_priority_complete_transfers(void
     internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 7);
     can_bridge_round();
     drain();
-    uint8_t bytes[] = {1, 2, 3, 4, 5, 6, 7, 8};
+    uint8_t bytes[] = {
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+    };
     unsigned filled = 0;
     uint8_t bulk[602];
     memset(bulk, 0x55, sizeof bulk);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_publish(3001, 7, bulk, sizeof bulk));
+
     while (can_bridge_publish(3000, 4, bytes, 1) == ERR_OK)
     {
         filled++;
@@ -896,6 +1108,7 @@ static void test_urgent_event_evicts_only_lower_priority_complete_transfers(void
     uint32_t next;
     diagnostics_read(0, records, 32, &count, &next);
     unsigned losses = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (records[i].source == LOG_SOURCE_CAN_BRIDGE && records[i].message_id == CAN_QUEUE_FULL)
@@ -904,10 +1117,12 @@ static void test_urgent_event_evicts_only_lower_priority_complete_transfers(void
         }
     }
     TEST_ASSERT_GREATER_THAN(0, losses);
+
     for (unsigned round = 0; round < 10; round++)
     {
         can_bridge_round();
         CanFrame frame;
+
         while (simCanTake(&frame))
         {
             TEST_ASSERT_NOT_EQUAL(3001, (frame.id >> 8) & 8191);
@@ -924,16 +1139,19 @@ static void test_event_cannot_evict_fault_priority_traffic(void)
     drain();
     uint8_t value = 1;
     unsigned filled = 0;
+
     while (can_bridge_publish(3000, 1, &value, 1) == ERR_OK)
     {
         filled++;
     }
     TEST_ASSERT_GREATER_THAN(0, filled);
     internal_bus_publish(0x200, OWNER_FLOW, &value, 1);
+
     for (unsigned round = 0; round < 10; round++)
     {
         can_bridge_round();
         CanFrame frame;
+
         while (simCanTake(&frame))
         {
             TEST_ASSERT_NOT_EQUAL(1007, (frame.id >> 8) & 8191);
@@ -973,6 +1191,7 @@ static void test_delayed_old_mapping_callback_cannot_reset_new_rate_limit(void)
     can_bridge_round();
     CanFrame frame;
     unsigned count = 0;
+
     while (simCanTake(&frame))
     {
         unsigned subject = (frame.id >> 8) & 8191;
@@ -989,7 +1208,14 @@ static void test_delayed_old_mapping_callback_cannot_reset_new_rate_limit(void)
 /* CAN-03: peers use the independent wire encoder above. */
 static uint8_t peerNode(void)
 {
-    return node == 1 ? 2 : 1;
+    if (node == 1)
+    {
+        return 2;
+    }
+    else
+    {
+        return 1;
+    }
 }
 
 static void receiveTopic(uint16_t network, uint16_t channel, uint8_t board, TopicKind kind,
@@ -1007,6 +1233,7 @@ static void injectValue(uint8_t source, uint16_t channel, uint32_t bits, uint8_t
                         uint16_t time_ms, uint8_t tid)
 {
     uint8_t data[7];
+
     for (unsigned i = 0; i < 4; i++)
     {
         data[i] = (uint8_t)(bits >> (8 * i));
@@ -1019,7 +1246,8 @@ static void injectValue(uint8_t source, uint16_t channel, uint32_t bits, uint8_t
 
 static uint32_t receivedValue(uint16_t network, Quality *quality, uint64_t *origin)
 {
-    uint8_t data[8], len;
+    uint8_t data[8];
+    uint8_t len;
     uint32_t value;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(network, data, &len, origin, quality));
     TEST_ASSERT_EQUAL(4, len);
@@ -1049,6 +1277,7 @@ static void test_received_value_reaches_local_readers_without_can_echo(void)
     TEST_ASSERT_EQUAL(31, event.data[0]);
     can_bridge_round();
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1007, (frame.id >> 8) & 8191);
@@ -1060,7 +1289,15 @@ static void test_received_payload_requires_expected_owner_exact_encoding_and_qua
     can_bridge_bind_source(3, peerNode());
     receiveTopic(0x200, 7, 3, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT);
     injectValue(peerNode(), 7, 7, QUALITY_GOOD, 0, 0);
-    uint8_t wrong = peerNode() == 1 ? 3 : 1;
+    uint8_t wrong;
+    if (peerNode() == 1)
+    {
+        wrong = 3;
+    }
+    else
+    {
+        wrong = 1;
+    }
     injectValue(wrong, 7, 99, QUALITY_GOOD, 0, 0);
     injectValue(peerNode(), 7, 99, 3, 0, 1);
     uint8_t malformed[13] = {0};
@@ -1085,7 +1322,8 @@ static void test_received_payload_requires_expected_owner_exact_encoding_and_qua
     TEST_ASSERT_EQUAL(41, receivedValue(0x200, &quality, &time));
 }
 
-static unsigned qualityWakes, qualityActions;
+static unsigned qualityWakes;
+static unsigned qualityActions;
 
 static void qualityWake(uint8_t subscriber)
 {
@@ -1102,7 +1340,9 @@ static void qualityAction(uint8_t local, const Event *event)
 
 /* A quality wake may replace the source while an outer unbind is between
  * invalidation and commit. Maintenance must retain the winning generation. */
-static uint8_t rebindReader, rebindNext, rebindPending;
+static uint8_t rebindReader;
+static uint8_t rebindNext;
+static uint8_t rebindPending;
 static ErrorCode rebindResult;
 
 static void rebindQualityWake(uint8_t subscriber)
@@ -1120,8 +1360,8 @@ static void test_reentrant_unbind_preserves_winning_source_and_lease_maintenance
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_bind_source(3, peerNode()));
     receiveTopic(0x200, 7, 3, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT);
     TEST_ASSERT_EQUAL(ERR_OK,
-                      internal_bus_add_subscriber(OWNER_PROTOTHREAD(1), SUBSCRIBER_PROTOTHREAD,
-                                                  NULL, &rebindReader));
+                      internal_bus_add_subscriber(
+                          OWNER_PROTOTHREAD(1), SUBSCRIBER_PROTOTHREAD, NULL, &rebindReader));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x200, rebindReader, NULL));
     injectValue(peerNode(), 7, 11, QUALITY_GOOD, 0, 0);
     uint8_t local;
@@ -1130,6 +1370,7 @@ static void test_reentrant_unbind_preserves_winning_source_and_lease_maintenance
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_take_delivery(rebindReader, local, &event));
     can_bridge_round();
     rebindNext = 1;
+
     while (rebindNext == node || rebindNext == peerNode())
     {
         ++rebindNext;
@@ -1161,11 +1402,12 @@ static void test_three_second_presence_loss_notifies_without_new_sample_or_watch
 {
     can_bridge_bind_source(3, peerNode());
     receiveTopic(0x200, 7, 3, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT);
-    uint8_t reader, action;
+    uint8_t reader;
+    uint8_t action;
     internal_bus_add_subscriber(OWNER_PROTOTHREAD(1), SUBSCRIBER_PROTOTHREAD, NULL, &reader);
     internal_bus_subscribe(0x200, reader, NULL);
-    internal_bus_add_subscriber(LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION, qualityAction,
-                                &action);
+    internal_bus_add_subscriber(
+        LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION, qualityAction, &action);
     internal_bus_subscribe(0x200, action, NULL);
     internal_bus_set_wake_hook(qualityWake);
     qualityWakes = qualityActions = 0;
@@ -1224,7 +1466,19 @@ static void test_received_event_keeps_bytes_and_origin_wrap_without_echo(void)
     simAdvanceUs(65537000);
     proveClockSource(peerNode());
     injectPresence(peerNode(), 0);
-    uint8_t data[11] = {8, 1, 2, 3, 4, 5, 6, 7, 8, 1, 0};
+    uint8_t data[11] = {
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        0,
+    };
     inject(message_id(peerNode(), 1007, 2), data, 11, 0, 0);
     Event event;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_next_event(reader, &event));
@@ -1240,6 +1494,7 @@ static void test_received_event_keeps_bytes_and_origin_wrap_without_echo(void)
     TEST_ASSERT_EQUAL(BUS_EMPTY, internal_bus_next_event(reader, &event));
     can_bridge_round();
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
         TEST_ASSERT_NOT_EQUAL(1007, (frame.id >> 8) & 8191);
@@ -1267,7 +1522,15 @@ static void test_source_rebinding_and_forget_preserve_monitor_and_reject_old_fen
     TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE, quality);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_listen(7, 0x200));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_unsubscribe(1007));
-    uint8_t next = peerNode() == 1 ? 3 : 1;
+    uint8_t next;
+    if (peerNode() == 1)
+    {
+        next = 3;
+    }
+    else
+    {
+        next = 1;
+    }
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_bind_source(3, next));
     proveClockSource(next);
     injectValue(peerNode(), 7, 3, QUALITY_GOOD, 0, 2);
@@ -1291,7 +1554,8 @@ static void test_program_change_keeps_new_binding_installed_before_can_round(voi
     Quality quality;
     uint64_t time;
     TEST_ASSERT_EQUAL(77, receivedValue(0x300, &quality, &time));
-    uint8_t data[8], length;
+    uint8_t data[8];
+    uint8_t length;
     TEST_ASSERT_EQUAL(BUS_UNKNOWN_TOPIC, internal_bus_read(0x200, data, &length, &time, &quality));
 }
 
@@ -1303,7 +1567,19 @@ static void test_partial_transfer_before_relisten_cannot_finish_in_new_lifetime(
     uint8_t reader;
     internal_bus_add_subscriber(OWNER_PROTOTHREAD(1), SUBSCRIBER_PROTOTHREAD, NULL, &reader);
     internal_bus_subscribe(0x200, reader, NULL);
-    uint8_t data[13] = {8, 1, 2, 3, 4, 5, 6, 7, 8, 0, 0};
+    uint8_t data[13] = {
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0,
+        0,
+    };
     uint16_t crc = crc16(data, 11);
     data[11] = (uint8_t)(crc >> 8);
     data[12] = (uint8_t)crc;
@@ -1331,23 +1607,45 @@ static void test_partial_transfer_before_relisten_cannot_finish_in_new_lifetime(
 
 static void test_device_command_startup_guard_does_not_consume_transfer_id(void)
 {
-    uint8_t remote = node == 1 ? 2 : 1, tid = 42, bytes[8] = {0};
+    uint8_t remote;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
+    uint8_t tid = 42;
+    uint8_t bytes[8] = {0};
     TEST_ASSERT_FALSE(can_bridge_commands_ready());
-    TEST_ASSERT_EQUAL(HAL_BUSY, can_bridge_request_tagged(remote, 201, 2, bytes, sizeof bytes, 100,
-                                                          callback, &tid));
+    TEST_ASSERT_EQUAL(
+        HAL_BUSY,
+        can_bridge_request_tagged(remote, 201, 2, bytes, sizeof bytes, 100, callback, &tid));
     TEST_ASSERT_EQUAL(42, tid);
     simAdvanceUs(2101000);
     TEST_ASSERT_TRUE(can_bridge_commands_ready());
-    TEST_ASSERT_EQUAL(ERR_OK, can_bridge_request_tagged(remote, 201, 2, bytes, sizeof bytes, 100,
-                                                        callback, &tid));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        can_bridge_request_tagged(remote, 201, 2, bytes, sizeof bytes, 100, callback, &tid));
     TEST_ASSERT_EQUAL(0, tid);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_cancel_request(remote, 201));
 }
 
 static void test_management_routes_have_exclusive_uid_node_and_identity_lifetimes(void)
 {
-    CanManagementPeer before, after;
-    uint8_t peer = peerNode(), other = peer == 1 ? 3 : 1;
+    CanManagementPeer before;
+    CanManagementPeer after;
+    uint8_t peer = peerNode();
+    uint8_t other;
+    if (peer == 1)
+    {
+        other = 3;
+    }
+    else
+    {
+        other = 1;
+    }
     TEST_ASSERT_EQUAL(COM_UNKNOWN_BOARD, can_bridge_management_peer(111, &before));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_confirm_management_peer(1, 111, peer, hal_time_us()));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_management_peer(111, &before));
@@ -1407,13 +1705,16 @@ static void test_management_routes_expire_without_discovery_and_require_reconfir
 
 static void test_tunnel_wire_ids_are_quarantined_and_tagged_cancel_cannot_cancel_a_new_rpc(void)
 {
-    uint8_t remote = peerNode(), tid = 99, bytes[2] = {0};
+    uint8_t remote = peerNode();
+    uint8_t tid = 99;
+    uint8_t bytes[2] = {0};
     TEST_ASSERT_FALSE(can_bridge_tunnels_ready());
     TEST_ASSERT_EQUAL(HAL_BUSY,
                       can_bridge_request_tagged(remote, 200, 5, bytes, 2, 100, callback, &tid));
     TEST_ASSERT_EQUAL(99, tid);
     simAdvanceUs(3001000);
     TEST_ASSERT_TRUE(can_bridge_tunnels_ready());
+
     for (unsigned i = 0; i < 32; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK,
@@ -1443,8 +1744,17 @@ static void stampedCallback(uint8_t source, const uint8_t *data, uint16_t size, 
     uint64_t unchanged = 99;
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, can_bridge_message_received_at(source, 1991, &unchanged));
     TEST_ASSERT_EQUAL(99, unchanged);
+    uint8_t selectedSource;
+    if (source == 1)
+    {
+        selectedSource = 2;
+    }
+    else
+    {
+        selectedSource = 1;
+    }
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,
-                      can_bridge_message_received_at(source == 1 ? 2 : 1, 1990, &unchanged));
+                      can_bridge_message_received_at(selectedSource, 1990, &unchanged));
     TEST_ASSERT_EQUAL(99, unchanged);
 }
 
@@ -1456,11 +1766,28 @@ test_message_callback_timestamp_is_first_hal_frame_and_not_available_after_callb
     TEST_ASSERT_EQUAL(99, unchanged);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_subscribe(1990, 8, stampedCallback));
     simAdvanceUs(5000);
-    uint8_t bytes[10] = {1, 2, 3, 4, 5, 6, 7, 8};
+    uint8_t bytes[10] = {
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+    };
     uint16_t crc = crc16(bytes, 8);
     bytes[8] = (uint8_t)(crc >> 8);
     bytes[9] = (uint8_t)crc;
-    uint8_t remote = node == 1 ? 2 : 1;
+    uint8_t remote;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
     CanFrame first = {.id = message_id(remote, 1990, 4), .timestamp_us = 1000, .len = 8};
     memcpy(first.data, bytes, 7);
     first.data[7] = 0xa1;

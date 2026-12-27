@@ -16,6 +16,7 @@ static void le64(uint8_t *p, uint64_t n)
 static uint64_t rd64(const uint8_t *p)
 {
     uint64_t n = 0;
+
     for (unsigned i = 0; i < 8; i++)
     {
         n |= (uint64_t)p[i] << (8 * i);
@@ -46,6 +47,7 @@ ErrorCode radio_security_start(RadioSecurity *s, const uint8_t psk[32], uint64_t
     uint8_t context[17];
     le64(context, uid);
     le64(context + 8, session);
+
     for (unsigned d = 0; d < 2; d++)
     {
         HmacSha256 h;
@@ -68,7 +70,8 @@ typedef struct
 {
     HmacSha256 *h;
     const uint8_t *raw;
-    size_t len, pos;
+    size_t len;
+    size_t pos;
 } Sink;
 
 static bool sinkWrite(pb_ostream_t *stream, const pb_byte_t *buf, size_t count)
@@ -133,9 +136,24 @@ ErrorCode radioSecuritySeal(RadioSecurity *s, sbb_Frame *f, uint8_t *raw, uint16
         memcpy(f->security.bytes + 16, digest, 16);
     }
     crypto_wipe(digest, sizeof digest);
-    ErrorCode err =
-        ok ? message_codec_encode(f, raw, max > CODEC_MAX_PACKET ? CODEC_MAX_PACKET : max, len)
-           : COM_INVALID_MESSAGE;
+    ErrorCode err;
+    if (ok)
+    {
+        uint16_t selectedMax;
+        if (max > CODEC_MAX_PACKET)
+        {
+            selectedMax = CODEC_MAX_PACKET;
+        }
+        else
+        {
+            selectedMax = max;
+        }
+        err = message_codec_encode(f, raw, selectedMax, len);
+    }
+    else
+    {
+        err = COM_INVALID_MESSAGE;
+    }
     if (err == ERR_OK)
     {
         s->tx++;
@@ -172,12 +190,14 @@ ErrorCode radio_security_open(RadioSecurity *s, const uint8_t *raw, uint16_t len
     {
         goto bad;
     }
-    uint8_t supplied[16], digest[32];
+    uint8_t supplied[16];
+    uint8_t digest[32];
     memcpy(supplied, f->security.bytes + 16, 16);
     memset(f->security.bytes + 16, 0, 16);
     int ok = tag(s, f, s->txDirection ^ 1, digest);
     memcpy(f->security.bytes + 16, supplied, 16);
     unsigned diff = 0;
+
     for (unsigned i = 0; i < 16; i++)
     {
         diff |= digest[i] ^ supplied[i];
@@ -198,6 +218,7 @@ bad:
 static int rawVarint(const uint8_t *raw, unsigned len, unsigned *at, uint64_t *value)
 {
     *value = 0;
+
     for (unsigned i = 0; i < 10 && *at < len; i++)
     {
         uint8_t b = raw[(*at)++];
@@ -226,9 +247,18 @@ ErrorCode radio_security_seal_raw(RadioSecurity *s, const uint8_t *raw, uint16_t
     {
         return COM_INVALID_MESSAGE;
     }
-    uintptr_t source = (uintptr_t)raw, destination = (uintptr_t)out;
-    if (source <= destination ? destination - source < len
-                              : source - destination < (unsigned)len + 34u)
+    uintptr_t source = (uintptr_t)raw;
+    uintptr_t destination = (uintptr_t)out;
+    int conditionMatches;
+    if (source <= destination)
+    {
+        conditionMatches = (destination - source < len) != 0;
+    }
+    else
+    {
+        conditionMatches = (source - destination < (unsigned)len + 34u) != 0;
+    }
+    if (conditionMatches)
     {
         return COM_INVALID_MESSAGE;
     }
@@ -251,7 +281,8 @@ ErrorCode radio_security_seal_raw(RadioSecurity *s, const uint8_t *raw, uint16_t
         }
     }
     unsigned prefix = at;
-    uint64_t key = 0, bodyLen = 0;
+    uint64_t key = 0;
+    uint64_t bodyLen = 0;
     if (!rawVarint(raw, len, &at, &key) || key > UINT32_MAX || (key & 7) != 2 || (key >> 3) < 10 ||
         !rawVarint(raw, len, &at, &bodyLen) || bodyLen != len - at)
     {
@@ -265,7 +296,8 @@ ErrorCode radio_security_seal_raw(RadioSecurity *s, const uint8_t *raw, uint16_t
     memset(out + prefix + 18, 0, 16);
     memcpy(out + prefix + 34, raw + prefix, len - prefix);
     HmacSha256 h;
-    uint8_t context[9], digest[32];
+    uint8_t context[9];
+    uint8_t digest[32];
     context[0] = s->txDirection;
     le64(context + 1, s->uid);
     const uint8_t domain[] = "SBB-RADIO-FRAME-v1";

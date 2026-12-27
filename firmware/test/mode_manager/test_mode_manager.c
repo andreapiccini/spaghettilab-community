@@ -19,7 +19,8 @@
 static ProgramExecution execution;
 static ProgramStartGuard guard;
 static uint8_t (*run_guard)(void);
-static ErrorCode bootResult, led_result;
+static ErrorCode bootResult;
+static ErrorCode led_result;
 static unsigned bootCalls;
 static BoardMode shown;
 
@@ -148,8 +149,16 @@ static void reach(BoardMode source)
 static void test_all_canonical_transitions_and_self_loops(void)
 {
     /* rows BOOT IDLE NORMAL STANDBY SAFE RECOVERY UPDATING, same for columns */
-    const char *permitted[] = {"0110110", "0010001", "1101101", "0110000",
-                               "0101000", "0000000", "1000000"};
+    const char *permitted[] = {
+        "0110110",
+        "0010001",
+        "1101101",
+        "0110000",
+        "0101000",
+        "0000000",
+        "1000000",
+    };
+
     for (unsigned from = 0; from < 7; ++from)
     {
         for (unsigned to = 0; to < 7; ++to)
@@ -157,9 +166,26 @@ static void test_all_canonical_transitions_and_self_loops(void)
             setUp();
             reach((BoardMode)from);
             snapshotFor((BoardMode)to);
-            ErrorCode expected = permitted[from][to] == '1' ? ERR_OK : PRG_STATE_NOT_ALLOWED;
+            ErrorCode expected;
+            if (permitted[from][to] == '1')
+            {
+                expected = ERR_OK;
+            }
+            else
+            {
+                expected = PRG_STATE_NOT_ALLOWED;
+            }
             TEST_ASSERT_EQUAL(expected, mode_manager_request((BoardMode)to));
-            TEST_ASSERT_EQUAL(expected == ERR_OK ? to : from, mode());
+            UNITY_INT selectedExpected;
+            if (expected == ERR_OK)
+            {
+                selectedExpected = to;
+            }
+            else
+            {
+                selectedExpected = from;
+            }
+            TEST_ASSERT_EQUAL(selectedExpected, mode());
         }
     }
 }
@@ -171,7 +197,8 @@ static void test_empty_boot_publishes_idle_and_logs_transition(void)
     TEST_ASSERT_EQUAL(1, bootCalls);
     TEST_ASSERT_EQUAL(BOARD_MODE_IDLE, mode());
     TEST_ASSERT_EQUAL(BOARD_MODE_IDLE, shown);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(TOPIC_BOARD_MODE, bytes, &len, &when, &quality));
@@ -256,7 +283,8 @@ static void test_led_failure_does_not_commit_transition_and_periodic_mode_is_fre
     TEST_ASSERT_EQUAL(0, bootCalls);
     simAdvanceUs(1000000);
     mode_manager_round();
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     internal_bus_read(TOPIC_BOARD_MODE, bytes, &len, &when, &quality);
@@ -347,14 +375,18 @@ static void test_delete_cannot_auto_exit_repeated_crash_safe_mode(void)
     TEST_ASSERT_EQUAL(3, persistedCrashes());
 }
 
-static sbb_Frame radioRequestFrame, radioReplyFrame;
+static sbb_Frame radioRequestFrame;
+static sbb_Frame radioReplyFrame;
 
 static void exchangeModeFrame(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t size, framed;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t framed;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&radioRequestFrame, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, wire, sizeof wire, &framed));
+
     for (unsigned at = 0; at < framed;)
     {
         UsbEvent e = {.kind = USB_DATA};
@@ -369,10 +401,13 @@ static void exchangeModeFrame(void)
         at += n;
     }
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
-    unsigned total = simUsbTake(wire, sizeof wire), at = 0;
+    unsigned total = simUsbTake(wire, sizeof wire);
+    unsigned at = 0;
+
     while (at < total)
     {
         unsigned end = at;
+
         while (end < total && wire[end])
         {
             end++;
@@ -399,9 +434,14 @@ static void test_recovery_allows_radio_status_stop_revoke_but_no_enable_or_pair(
     radioRequestFrame.body.hello.protocol_version = 1;
     exchangeModeFrame();
     const sbb_RadioControl_Action actions[] = {
-        sbb_RadioControl_Action_STATUS,    sbb_RadioControl_Action_STOP,
-        sbb_RadioControl_Action_REVOKE,    sbb_RadioControl_Action_WIFI_START,
-        sbb_RadioControl_Action_BLE_START, sbb_RadioControl_Action_PAIR};
+        sbb_RadioControl_Action_STATUS,
+        sbb_RadioControl_Action_STOP,
+        sbb_RadioControl_Action_REVOKE,
+        sbb_RadioControl_Action_WIFI_START,
+        sbb_RadioControl_Action_BLE_START,
+        sbb_RadioControl_Action_PAIR,
+    };
+
     for (unsigned i = 0; i < sizeof actions / sizeof actions[0]; i++)
     {
         memset(&radioRequestFrame, 0, sizeof radioRequestFrame);
@@ -446,8 +486,12 @@ static void test_health_stop_still_blocks_start_execution_and_unsafe_flow_reques
     reach(BOARD_MODE_NORMAL);
     TEST_ASSERT_EQUAL(ERR_OK, guard());
     TEST_ASSERT_TRUE(run_guard());
-    const uint16_t tags[] = {sbb_Frame_start_tag, sbb_Frame_firmware_begin_tag,
-                             sbb_Frame_set_rows_tag};
+    const uint16_t tags[] = {
+        sbb_Frame_start_tag,
+        sbb_Frame_firmware_begin_tag,
+        sbb_Frame_set_rows_tag,
+    };
+
     for (unsigned i = 0; i < 3; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_register(tags[i], mustRemainBlocked));
@@ -462,6 +506,7 @@ static void test_health_stop_still_blocks_start_execution_and_unsafe_flow_reques
     TEST_ASSERT_TRUE(health_supervisor_is_stopping());
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, guard());
     TEST_ASSERT_FALSE(run_guard());
+
     for (unsigned i = 0; i < 3; ++i)
     {
         memset(&radioRequestFrame, 0, sizeof radioRequestFrame);

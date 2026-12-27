@@ -30,10 +30,15 @@ typedef void *SemaphoreHandle_t;
 #define portMAX_DELAY UINT32_MAX
 #define pdMS_TO_TICKS(x) (x)
 static uint64_t fakeNow;
-static int fakeHeapError, fakeNewError;
+static int fakeHeapError;
+static int fakeNewError;
 static int fakeAborts;
-static int fakeNotify, fakeRecover, fakeTransmits, fakeSendError;
-static int fakeQueueFull, fakeReceived;
+static int fakeNotify;
+static int fakeRecover;
+static int fakeTransmits;
+static int fakeSendError;
+static int fakeQueueFull;
+static int fakeReceived;
 static CanFrame fakeDelivered;
 
 static int64_t esp_timer_get_time(void)
@@ -44,7 +49,14 @@ static int64_t esp_timer_get_time(void)
 static inline void *heap_caps_calloc(size_t count, size_t size, int flags)
 {
     assert(flags == (MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
-    return fakeHeapError ? NULL : calloc(count, size);
+    if (fakeHeapError)
+    {
+        return NULL;
+    }
+    else
+    {
+        return calloc(count, size);
+    }
 }
 
 static inline TaskHandle_t xTaskGetCurrentTaskHandle(void)
@@ -136,7 +148,8 @@ typedef struct
 {
     uint32_t id;
     uint16_t dlc;
-    uint8_t ide, rtr;
+    uint8_t ide;
+    uint8_t rtr;
 } twai_frame_header_t;
 
 typedef struct
@@ -159,7 +172,8 @@ typedef struct
 
 typedef struct
 {
-    twai_error_state_t old_sta, new_sta;
+    twai_error_state_t old_sta;
+    twai_error_state_t new_sta;
 } twai_state_change_event_data_t;
 struct FakeNode;
 typedef struct FakeNode *twai_node_handle_t;
@@ -175,7 +189,10 @@ typedef struct
 {
     struct
     {
-        int tx, rx, quanta_clk_out, bus_off_indicator;
+        int tx;
+        int rx;
+        int quanta_clk_out;
+        int bus_off_indicator;
     } io_cfg;
 
     struct
@@ -183,7 +200,8 @@ typedef struct
         int bitrate;
     } bit_timing;
 
-    int fail_retry_cnt, tx_queue_depth;
+    int fail_retry_cnt;
+    int tx_queue_depth;
 
     struct
     {
@@ -193,7 +211,8 @@ typedef struct
 
 typedef struct
 {
-    uint32_t id, mask;
+    uint32_t id;
+    uint32_t mask;
     bool is_ext;
 } twai_mask_filter_config_t;
 
@@ -288,13 +307,32 @@ static inline int twai_node_receive_from_isr(twai_node_handle_t n, twai_frame_t 
 {
     (void)n;
     frame->header = fakeRx.header;
-    size_t bytes = fakeRx.buffer_len < frame->buffer_len ? fakeRx.buffer_len : frame->buffer_len;
+    size_t bytes;
+    if (fakeRx.buffer_len < frame->buffer_len)
+    {
+        bytes = fakeRx.buffer_len;
+    }
+    else
+    {
+        bytes = frame->buffer_len;
+    }
     memcpy(frame->buffer, fakeRx.buffer, bytes);
     return ESP_OK;
 }
 
 #define SOC_TWAI_CONTROLLER_NUM 1
-#define TWAI_LL_GET_HW(id) ((id) == 0 ? &fake_node : NULL)
+
+static inline struct FakeNode *fakeTwaiNode(uint64_t id)
+{
+    if (id == 0)
+    {
+        return &fake_node;
+    }
+
+    return NULL;
+}
+
+#define TWAI_LL_GET_HW(id) fakeTwaiNode(id)
 
 static inline void twai_ll_set_cmd_abort_tx(struct FakeNode *hw)
 {

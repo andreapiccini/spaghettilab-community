@@ -8,7 +8,9 @@
 #include "hal_platform_services.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static atomic_uint enabled, quiet, publishedCount;
+static atomic_uint enabled;
+static atomic_uint quiet;
+static atomic_uint publishedCount;
 static uint64_t nextPublish;
 
 static void producer(void)
@@ -22,7 +24,12 @@ static void producer(void)
         atomic_store(&quiet, 0);
         if (hal_time_us() >= nextPublish)
         {
-            const uint8_t bytes[4] = {42, 0, 0, 0};
+            const uint8_t bytes[4] = {
+                42,
+                0,
+                0,
+                0,
+            };
             internal_bus_publish(0x600, OWNER_PROTOTHREAD(2), bytes, 4);
             nextPublish = hal_time_us() + 10000;
             atomic_fetch_add(&publishedCount, 1);
@@ -34,7 +41,9 @@ static void producer(void)
 
 static int waitState(DeviceState state, unsigned timeout_ms)
 {
-    uint64_t deadline = hal_time_us() + (uint64_t)timeout_ms * 1000, nextQuality = 0;
+    uint64_t deadline = hal_time_us() + (uint64_t)timeout_ms * 1000;
+    uint64_t nextQuality = 0;
+
     while (hal_time_us() < deadline)
     {
         if (hal_time_us() >= nextQuality)
@@ -45,8 +54,20 @@ static int waitState(DeviceState state, unsigned timeout_ms)
         device_registry_round();
         DeviceEntry entry;
         device_registry_entry(0, &entry);
-        if (entry.state == state &&
-            (state == DEVICE_ERROR ? entry.retries == 3 : entry.retries == 0))
+        int conditionMatches;
+        conditionMatches = (entry.state == state) != 0;
+        if (conditionMatches)
+        {
+            if (state == DEVICE_ERROR)
+            {
+                conditionMatches = (entry.retries == 3) != 0;
+            }
+            else
+            {
+                conditionMatches = (entry.retries == 0) != 0;
+            }
+        }
+        if (conditionMatches)
         {
             return 1;
         }
@@ -78,8 +99,8 @@ int main(void)
     }
     device_registry_set_instance(7, 2);
     uint8_t local;
-    internal_bus_declare(0x600, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(2), 10, 0,
-                         &local);
+    internal_bus_declare(
+        0x600, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(2), 10, 0, &local);
     if (device_registry_resolve_topics() != ERR_OK || device_registry_watch_topics() != ERR_OK)
     {
         return 1;
@@ -96,6 +117,7 @@ int main(void)
     }
     atomic_store(&enabled, 0);
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (!atomic_load(&quiet) && hal_time_us() < deadline)
     {
         struct timespec delay = {0, 1000000};

@@ -27,6 +27,7 @@ static void test_every_default_validates(void)
 {
     uint8_t bytes[32];
     uint16_t size;
+
     for (unsigned i = 0; i < setting_count; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, settings_read(setting_table[i].id, bytes, sizeof bytes, &size));
@@ -34,6 +35,7 @@ static void test_every_default_validates(void)
     }
     settings_read(SETTING_LOG_LEVELS, bytes, sizeof bytes, &size);
     TEST_ASSERT_EQUAL(32, size);
+
     for (unsigned i = 0; i < 32; ++i)
     {
         TEST_ASSERT_EQUAL(LOG_INFO, bytes[i]);
@@ -86,7 +88,8 @@ static void test_limits_special_enums_and_invalid_lengths(void)
 
 static void test_failed_commit_keeps_cached_previous_value(void)
 {
-    uint8_t value = 20, got = 0;
+    uint8_t value = 20;
+    uint8_t got = 0;
     uint16_t len;
     TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_LED_BRIGHTNESS_PCT, &value, 1, OWNER_FLOW));
     simStorageFailNext(0, 0, 1);
@@ -108,9 +111,15 @@ static void test_corrupt_storage_defaults_and_text_encoding(void)
     uint16_t n;
     settings_read(SETTING_LED_BRIGHTNESS_PCT, &got, 1, &n);
     TEST_ASSERT_EQUAL(10, got);
-    const uint8_t utf8[] = {0xc3, 0xa8};
+    const uint8_t utf8[] = {
+        0xc3,
+        0xa8,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_BOARD_NAME, utf8, 2, OWNER_FLOW));
-    const uint8_t overlong[] = {0xc0, 0x80};
+    const uint8_t overlong[] = {
+        0xc0,
+        0x80,
+    };
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,
                       settings_write(SETTING_BOARD_NAME, overlong, 2, OWNER_FLOW));
 }
@@ -131,7 +140,11 @@ static void test_setting_change_notification_uses_system_topic(void)
 
 static void test_factory_reset_keeps_unknown_calibration_and_reports_failure(void)
 {
-    uint8_t extra[3] = {11, 22, 33};
+    uint8_t extra[3] = {
+        11,
+        22,
+        33,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, hal_kv_set(0x6e, extra, 3));
     uint8_t brightness = 70;
     TEST_ASSERT_EQUAL(ERR_OK,
@@ -155,7 +168,18 @@ static void test_factory_reset_keeps_unknown_calibration_and_reports_failure(voi
 
 static void test_current_limit_boundaries_and_corrupt_boot_default(void)
 {
-    const uint8_t low[2] = {49, 0}, minimum[2] = {50, 0}, excessive[2] = {0xb8, 0x0b};
+    const uint8_t low[2] = {
+        49,
+        0,
+    };
+    const uint8_t minimum[2] = {
+        50,
+        0,
+    };
+    const uint8_t excessive[2] = {
+        0xb8,
+        0x0b,
+    };
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, settings_validate(SETTING_USER_CURRENT_LIMIT_MA, low, 2));
     TEST_ASSERT_EQUAL(ERR_OK, settings_validate(SETTING_USER_CURRENT_LIMIT_MA, minimum, 2));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE,

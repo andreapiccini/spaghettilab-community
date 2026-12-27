@@ -25,10 +25,20 @@
 
 static struct
 {
-    uint64_t producerLastUs, consumerLastUs;
-    uint32_t producerGapUs, consumerGapUs, fifoHighWater, fullTurns;
-    uint32_t produced, consumed, error_count, error_status, fifoAtError;
-    uint32_t sourceErrors, consumerEmpty, producerWorkMaxUs;
+    uint64_t producerLastUs;
+    uint64_t consumerLastUs;
+    uint32_t producerGapUs;
+    uint32_t consumerGapUs;
+    uint32_t fifoHighWater;
+    uint32_t fullTurns;
+    uint32_t produced;
+    uint32_t consumed;
+    uint32_t error_count;
+    uint32_t error_status;
+    uint32_t fifoAtError;
+    uint32_t sourceErrors;
+    uint32_t consumerEmpty;
+    uint32_t producerWorkMaxUs;
 } samplerPipelineDiag;
 
 _Static_assert(sizeof samplerPipelineDiag == 64, "Bounded sampler bench metadata");
@@ -45,14 +55,16 @@ typedef enum
 static struct
 {
     State state;
-    uint8_t cancel, sourceOpen;
+    uint8_t cancel;
+    uint8_t sourceOpen;
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
     HalSamplerWorkspace workspace;
 #endif
     HalSamplerConfig config;
     Completion done;
     ErrorCode status;
-    uint16_t head, count;
+    uint16_t head;
+    uint16_t count;
 #if FIFO_PSRAM
     uint8_t consumerBusy;
 #else
@@ -86,34 +98,57 @@ static void run(void *argument)
 {
     (void)argument;
     uint16_t samples[BLOCK_SAMPLES];
+
     for (;;)
     {
         portENTER_CRITICAL(&guard);
         State state = sampler.state;
         portEXIT_CRITICAL(&guard);
-        (void)ulTaskNotifyTake(pdTRUE, state == IDLE ? portMAX_DELAY : 1);
+        uint32_t selectedWaitTicks;
+        if (state == IDLE)
+        {
+            selectedWaitTicks = portMAX_DELAY;
+        }
+        else
+        {
+            selectedWaitTicks = 1;
+        }
+        (void)ulTaskNotifyTake(pdTRUE, selectedWaitTicks);
         portENTER_CRITICAL(&guard);
         state = sampler.state;
         uint8_t cancel = sampler.cancel;
         portEXIT_CRITICAL(&guard);
         if (state == QUEUED)
         {
-            ErrorCode err = cancel ? ERR_OK
-                            : sampler.config.analog
-                                ? sampler_analog_start(analogRow(), sampler.config.rate_hz)
-                                :
-
+            ErrorCode err;
+            if (cancel)
+            {
+                err = ERR_OK;
+            }
+            else if (sampler.config.analog)
+            {
+                err = sampler_analog_start(analogRow(), sampler.config.rate_hz);
+            }
+            else
+            {
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
-                                sampler_digital_start_with_workspace(sampler.config.rows,
-                                                                     sampler.config.rate_hz,
-                                                                     &sampler.workspace);
+                err = sampler_digital_start_with_workspace(
+                    sampler.config.rows, sampler.config.rate_hz, &sampler.workspace);
 #else
-                                samplerDigitalStart(sampler.config.rows, sampler.config.rate_hz);
+                err = samplerDigitalStart(sampler.config.rows, sampler.config.rate_hz);
 #endif
+            }
             portENTER_CRITICAL(&guard);
             sampler.sourceOpen = !cancel && err == ERR_OK;
             sampler.status = err;
-            sampler.state = err == ERR_OK && !sampler.cancel ? RUNNING : STOPPING;
+            if (err == ERR_OK && !sampler.cancel)
+            {
+                sampler.state = RUNNING;
+            }
+            else
+            {
+                sampler.state = STOPPING;
+            }
             state = sampler.state;
             portEXIT_CRITICAL(&guard);
         }
@@ -138,8 +173,14 @@ static void run(void *argument)
                 uint64_t gap = now - samplerPipelineDiag.producerLastUs;
                 if (gap > samplerPipelineDiag.producerGapUs)
                 {
-                    samplerPipelineDiag.producerGapUs =
-                        gap > UINT32_MAX ? UINT32_MAX : (uint32_t)gap;
+                    if (gap > UINT32_MAX)
+                    {
+                        samplerPipelineDiag.producerGapUs = UINT32_MAX;
+                    }
+                    else
+                    {
+                        samplerPipelineDiag.producerGapUs = (uint32_t)gap;
+                    }
                 }
             }
             samplerPipelineDiag.producerLastUs = now;
@@ -164,9 +205,15 @@ static void run(void *argument)
 #if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
                 uint64_t readAt = (uint64_t)esp_timer_get_time();
 #endif
-                ErrorCode err = sampler.config.analog
-                                    ? sampler_analog_read(samples, BLOCK_SAMPLES, &count)
-                                    : sampler_digital_read(samples, BLOCK_SAMPLES, &count);
+                ErrorCode err;
+                if (sampler.config.analog)
+                {
+                    err = sampler_analog_read(samples, BLOCK_SAMPLES, &count);
+                }
+                else
+                {
+                    err = sampler_digital_read(samples, BLOCK_SAMPLES, &count);
+                }
 #if defined(SBB_DIAG_SAMPLER_STAGES) && SBB_DIAG_SAMPLER_STAGES
                 samplerStageNote(0, readAt);
 #endif
@@ -261,8 +308,14 @@ static void run(void *argument)
             uint64_t work = (uint64_t)esp_timer_get_time() - now;
             if (work > samplerPipelineDiag.producerWorkMaxUs)
             {
-                samplerPipelineDiag.producerWorkMaxUs =
-                    work > UINT32_MAX ? UINT32_MAX : (uint32_t)work;
+                if (work > UINT32_MAX)
+                {
+                    samplerPipelineDiag.producerWorkMaxUs = UINT32_MAX;
+                }
+                else
+                {
+                    samplerPipelineDiag.producerWorkMaxUs = (uint32_t)work;
+                }
             }
 #endif
 #if defined(SBB_EXPERIMENT_SAMPLER_DATA_WAKE) && SBB_EXPERIMENT_SAMPLER_DATA_WAKE
@@ -292,9 +345,22 @@ static void run(void *argument)
                 continue;
             }
 #endif
-            ErrorCode err = !sampler.sourceOpen     ? ERR_OK
-                            : sampler.config.analog ? sampler_analog_stop()
-                                                    : sampler_digital_stop();
+            ErrorCode err;
+            if (!sampler.sourceOpen)
+            {
+                err = ERR_OK;
+            }
+            else
+            {
+                if (sampler.config.analog)
+                {
+                    err = sampler_analog_stop();
+                }
+                else
+                {
+                    err = sampler_digital_stop();
+                }
+            }
             if (err == ERR_OK)
             {
                 portENTER_CRITICAL(&guard);
@@ -362,9 +428,40 @@ ErrorCode hal_sampler_start_with_workspace(const HalSamplerConfig *config, Compl
 ErrorCode hal_sampler_start(const HalSamplerConfig *config, Completion done)
 #endif
 {
-    if (!config || !config->rows || config->analog > 1 || !config->rate_hz ||
-        config->rate_hz > (config->analog ? D9_ANALOG_RATE_HZ : D9_DIGITAL_RATE_HZ) ||
-        (config->analog && (config->rows & (config->rows - 1u))))
+    int conditionMatches;
+    conditionMatches = (!config) != 0;
+    if (!conditionMatches)
+    {
+        conditionMatches = (!config->rows) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (config->analog > 1) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (!config->rate_hz) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (config->analog)
+        {
+            conditionMatches = (config->rate_hz > (D9_ANALOG_RATE_HZ)) != 0;
+        }
+        else
+        {
+            conditionMatches = (config->rate_hz > (D9_DIGITAL_RATE_HZ)) != 0;
+        }
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (config->analog) != 0;
+        if (conditionMatches)
+        {
+            conditionMatches = ((config->rows & (config->rows - 1u))) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return HAL_INVALID_PARAM;
     }
@@ -385,7 +482,15 @@ ErrorCode hal_sampler_start(const HalSamplerConfig *config, Completion done)
     }
 #endif
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
-    HalSamplerWorkspace loan = workspace ? *workspace : (HalSamplerWorkspace){0};
+    HalSamplerWorkspace loan;
+    if (workspace)
+    {
+        loan = *workspace;
+    }
+    else
+    {
+        loan = (HalSamplerWorkspace){0};
+    }
     if (loan.data || loan.bytes)
     {
         uintptr_t begin = (uintptr_t)loan.data;
@@ -484,7 +589,14 @@ ErrorCode hal_sampler_read(uint16_t *samples, uint16_t max, uint16_t *count)
     uint16_t head = sampler.head;
     if (err == ERR_OK)
     {
-        n = sampler.count < max ? sampler.count : max;
+        if (sampler.count < max)
+        {
+            n = sampler.count;
+        }
+        else
+        {
+            n = max;
+        }
         if (n > BLOCK_SAMPLES)
         {
             n = BLOCK_SAMPLES;
@@ -521,7 +633,14 @@ ErrorCode hal_sampler_read(uint16_t *samples, uint16_t max, uint16_t *count)
             uint64_t gap = now - samplerPipelineDiag.consumerLastUs;
             if (gap > samplerPipelineDiag.consumerGapUs)
             {
-                samplerPipelineDiag.consumerGapUs = gap > UINT32_MAX ? UINT32_MAX : (uint32_t)gap;
+                if (gap > UINT32_MAX)
+                {
+                    samplerPipelineDiag.consumerGapUs = UINT32_MAX;
+                }
+                else
+                {
+                    samplerPipelineDiag.consumerGapUs = (uint32_t)gap;
+                }
             }
         }
         samplerPipelineDiag.consumerLastUs = now;
@@ -542,11 +661,19 @@ ErrorCode hal_sampler_read(uint16_t *samples, uint16_t max, uint16_t *count)
 #else
     if (err == ERR_OK)
     {
-        n = sampler.count < max ? sampler.count : max;
+        if (sampler.count < max)
+        {
+            n = sampler.count;
+        }
+        else
+        {
+            n = max;
+        }
         if (n > BLOCK_SAMPLES)
         {
             n = BLOCK_SAMPLES;
         }
+
         for (unsigned i = 0; i < n; ++i)
         {
             temporary[i] = sampler.fifo[(sampler.head + i) % FIFO_SAMPLES];
@@ -592,7 +719,15 @@ ErrorCode hal_sampler_quiescent(void)
         return HAL_INVALID_PARAM;
     }
     portENTER_CRITICAL(&guard);
-    ErrorCode err = sampler.state == IDLE ? ERR_OK : HAL_BUSY;
+    ErrorCode err;
+    if (sampler.state == IDLE)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = HAL_BUSY;
+    }
     portEXIT_CRITICAL(&guard);
     return err;
 }

@@ -11,7 +11,8 @@
 #include "error_codes.h"
 static uint32_t capacity[2];
 static uint64_t checked_at;
-static uint8_t announced[2], logged[2];
+static uint8_t announced[2];
+static uint8_t logged[2];
 static ErrorCode last_sample_error;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 static struct
@@ -36,19 +37,38 @@ static void cpuProfileReport(uint64_t now)
     {
         err = HAL_IO;
     }
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_WINDOW,
+    int32_t selectedArg1;
+    if (err == ERR_OK)
+    {
+        selectedArg1 = (int32_t)snapshot.elapsed_us;
+    }
+    else
+    {
+        if (span <= INT32_MAX)
+        {
+            selectedArg1 = (int32_t)span;
+        }
+        else
+        {
+            selectedArg1 = 0;
+        }
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CPU_PROFILE_WINDOW,
                     (int32_t)(cpuProfile.sequence * 4u + 2u),
-                    err == ERR_OK       ? (int32_t)snapshot.elapsed_us
-                    : span <= INT32_MAX ? (int32_t)span
-                                        : 0);
+                    selectedArg1);
     if (err != ERR_OK)
     {
         diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_ERROR, err, 0);
     }
     else
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_IDLE,
-                        (int32_t)snapshot.idle_us[0], (int32_t)snapshot.idle_us[1]);
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_HEALTH_SUPERVISOR,
+                        LOG_MSG_CPU_PROFILE_IDLE,
+                        (int32_t)snapshot.idle_us[0],
+                        (int32_t)snapshot.idle_us[1]);
     }
 #if !defined(SBB_DIAG_CPU_SKIP_TASKS) || !SBB_DIAG_CPU_SKIP_TASKS
     HalCpuTasksSnapshot tasks;
@@ -57,15 +77,31 @@ static void cpuProfileReport(uint64_t now)
     {
         taskErr = HAL_IO;
     }
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_WINDOW,
+    int32_t selectedArg12;
+    if (taskErr == ERR_OK)
+    {
+        selectedArg12 = (int32_t)tasks.elapsed_us;
+    }
+    else
+    {
+        if (span <= INT32_MAX)
+        {
+            selectedArg12 = (int32_t)span;
+        }
+        else
+        {
+            selectedArg12 = 0;
+        }
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CPU_PROFILE_WINDOW,
                     (int32_t)(cpuProfile.sequence * 4u + 3u),
-                    taskErr == ERR_OK   ? (int32_t)tasks.elapsed_us
-                    : span <= INT32_MAX ? (int32_t)span
-                                        : 0);
+                    selectedArg12);
     if (taskErr != ERR_OK)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_ERROR, taskErr,
-                        1);
+        diagnostics_log(
+            LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_ERROR, taskErr, 1);
     }
     else
     {
@@ -74,13 +110,19 @@ static void cpuProfileReport(uint64_t now)
             const HalCpuTaskSample *t = &tasks.tasks[id];
             if (t->cpu_us > INT32_MAX)
             {
-                diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR,
-                                LOG_MSG_CPU_PROFILE_OVERFLOW, HAL_IO, (int32_t)id);
+                diagnostics_log(LOG_INFO,
+                                LOG_SOURCE_HEALTH_SUPERVISOR,
+                                LOG_MSG_CPU_PROFILE_OVERFLOW,
+                                HAL_IO,
+                                (int32_t)id);
                 break;
             }
             uint32_t meta = id | ((uint32_t)t->state << 8) | ((uint32_t)(t->core + 1) << 16);
-            diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CPU_PROFILE_TASK,
-                            (int32_t)meta, (int32_t)t->cpu_us);
+            diagnostics_log(LOG_INFO,
+                            LOG_SOURCE_HEALTH_SUPERVISOR,
+                            LOG_MSG_CPU_PROFILE_TASK,
+                            (int32_t)meta,
+                            (int32_t)t->cpu_us);
         }
     }
 #endif
@@ -96,19 +138,31 @@ static void canProfileReport(void)
     ErrorCode err = hal_can_diagnostic_read(&s);
     if (err != ERR_OK)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_STATUS, -1,
-                        err);
+        diagnostics_log(
+            LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_STATUS, -1, err);
         return;
     }
     uint32_t errors = (uint32_t)s.tx_errors | ((uint32_t)s.rx_errors << 16);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_STATUS, s.state,
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CAN_PROFILE_STATUS,
+                    s.state,
                     (int32_t)errors);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_BUS,
-                    (int32_t)s.bus_errors, (int32_t)s.error_flags);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_TX,
-                    (int32_t)s.tx_ok, (int32_t)s.tx_failed);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_HEALTH_SUPERVISOR, LOG_MSG_CAN_PROFILE_RX,
-                    (int32_t)s.rx_valid, (int32_t)s.rx_dropped);
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CAN_PROFILE_BUS,
+                    (int32_t)s.bus_errors,
+                    (int32_t)s.error_flags);
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CAN_PROFILE_TX,
+                    (int32_t)s.tx_ok,
+                    (int32_t)s.tx_failed);
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_HEALTH_SUPERVISOR,
+                    LOG_MSG_CAN_PROFILE_RX,
+                    (int32_t)s.rx_valid,
+                    (int32_t)s.rx_dropped);
 }
 #endif
 
@@ -146,15 +200,42 @@ ErrorCode health_resources_init(void)
 
 static uint8_t tier(float percent)
 {
-    return percent > D59_HEALTH_ERROR_PCT ? 2 : percent > D59_HEALTH_WARNING_PCT ? 1 : 0;
+    if (percent > D59_HEALTH_ERROR_PCT)
+    {
+        return 2;
+    }
+    else
+    {
+        if (percent > D59_HEALTH_WARNING_PCT)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
 }
 
 static ErrorCode report(unsigned resource, float percent, unsigned pool)
 {
     uint8_t level = tier(percent);
-    uint16_t code = resource     ? LOG_MSG_CPU_PRESSURE
-                    : level == 2 ? SYS_OUT_OF_MEMORY
-                                 : LOG_MSG_MEMORY_PRESSURE;
+    uint16_t code;
+    if (resource)
+    {
+        code = LOG_MSG_CPU_PRESSURE;
+    }
+    else
+    {
+        if (level == 2)
+        {
+            code = SYS_OUT_OF_MEMORY;
+        }
+        else
+        {
+            code = LOG_MSG_MEMORY_PRESSURE;
+        }
+    }
     int32_t value = (int32_t)percent;
     if (percent > (float)value)
     {
@@ -162,10 +243,23 @@ static ErrorCode report(unsigned resource, float percent, unsigned pool)
     }
     if (level != logged[resource])
     {
-        diagnostics_log(level == 2   ? LOG_ERROR
-                        : level == 1 ? LOG_WARNING
-                                     : LOG_INFO,
-                        LOG_SOURCE_HEALTH_SUPERVISOR, code, value, (int32_t)pool);
+        LogLevel selectedLevel;
+        if (level == 2)
+        {
+            selectedLevel = LOG_ERROR;
+        }
+        else
+        {
+            if (level == 1)
+            {
+                selectedLevel = LOG_WARNING;
+            }
+            else
+            {
+                selectedLevel = LOG_INFO;
+            }
+        }
+        diagnostics_log(selectedLevel, LOG_SOURCE_HEALTH_SUPERVISOR, code, value, (int32_t)pool);
         logged[resource] = level;
     }
     if (level == announced[resource])
@@ -174,13 +268,17 @@ static ErrorCode report(unsigned resource, float percent, unsigned pool)
     }
     /* Published contract: little-endian code u16, percentage i32; exactly 6 B.
      * Recovery uses the pressure-message id and a value <=80. */
-    uint8_t event[6] = {(uint8_t)code, (uint8_t)(code >> 8)};
+    uint8_t event[6] = {
+        (uint8_t)code,
+        (uint8_t)(code >> 8),
+    };
+
     for (unsigned i = 0; i < 4; ++i)
     {
         event[2 + i] = (uint8_t)((uint32_t)value >> (8 * i));
     }
-    ErrorCode err = internal_bus_publish(TOPIC_HEALTH_WARNING, LOG_SOURCE_HEALTH_SUPERVISOR, event,
-                                         sizeof event);
+    ErrorCode err = internal_bus_publish(
+        TOPIC_HEALTH_WARNING, LOG_SOURCE_HEALTH_SUPERVISOR, event, sizeof event);
     if (err == ERR_OK)
     {
         announced[resource] = level;
@@ -219,15 +317,33 @@ ErrorCode health_resources_round(void)
 #if defined(SBB_DIAG_CAN_PROFILE) && SBB_DIAG_CAN_PROFILE
     canProfileReport();
 #endif
-    float a = used(available[0], capacity[0]), b = used(available[1], capacity[1]);
+    float a = used(available[0], capacity[0]);
+    float b = used(available[1], capacity[1]);
     unsigned pool = b > a;
-    float memory = pool ? b : a, load = cpu > 100 ? 100 : (float)cpu;
+    float memory;
+    if (pool)
+    {
+        memory = b;
+    }
+    else
+    {
+        memory = a;
+    }
+    float load;
+    if (cpu > 100)
+    {
+        load = 100;
+    }
+    else
+    {
+        load = (float)cpu;
+    }
     /* The worst heap controls the memory signal; spare PSRAM cannot conceal
      * exhausted internal memory needed by DMA, task stacks and the SDK. */
-    ErrorCode result = internal_bus_publish(TOPIC_MEMORY_USED, LOG_SOURCE_HEALTH_SUPERVISOR,
-                                            (const uint8_t *)&memory, sizeof memory);
-    err = internal_bus_publish(TOPIC_CPU_LOAD, LOG_SOURCE_HEALTH_SUPERVISOR, (const uint8_t *)&load,
-                               sizeof load);
+    ErrorCode result = internal_bus_publish(
+        TOPIC_MEMORY_USED, LOG_SOURCE_HEALTH_SUPERVISOR, (const uint8_t *)&memory, sizeof memory);
+    err = internal_bus_publish(
+        TOPIC_CPU_LOAD, LOG_SOURCE_HEALTH_SUPERVISOR, (const uint8_t *)&load, sizeof load);
     if (result == ERR_OK)
     {
         result = err;
@@ -242,5 +358,12 @@ ErrorCode health_resources_round(void)
     {
         result = err;
     }
-    return memory > D59_HEALTH_ERROR_PCT ? SYS_OUT_OF_MEMORY : result;
+    if (memory > D59_HEALTH_ERROR_PCT)
+    {
+        return SYS_OUT_OF_MEMORY;
+    }
+    else
+    {
+        return result;
+    }
 }

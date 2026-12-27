@@ -85,7 +85,16 @@ uint32_t hal_row_lock_trace_context(void)
     {
         id = CONTEXT_RUNTIME;
     }
-    return (id == CONTEXT_RUNTIME ? 0x100u : 0u) | (id >= 0 ? (uint32_t)id + 1u : 0u);
+    uint32_t selectedFlags = 0;
+    if (id == CONTEXT_RUNTIME)
+    {
+        selectedFlags |= 0x100u;
+    }
+    if (id >= 0)
+    {
+        selectedFlags |= (uint32_t)id + 1u;
+    }
+    return selectedFlags;
 }
 #endif
 uint8_t hal_runtime_trace_owner(void)
@@ -94,7 +103,10 @@ uint8_t hal_runtime_trace_owner(void)
 }
 #endif
 static void *bigBlocks[512];
-static uint32_t bigSizes[512], bigUsed, bigPeak, bigLimit;
+static uint32_t bigSizes[512];
+static uint32_t bigUsed;
+static uint32_t bigPeak;
+static uint32_t bigLimit;
 static unsigned bigCount;
 
 /* Backlog: HAL-02. power_on is 1 for sim_reset, 0 for sim_restart; both
@@ -121,11 +133,13 @@ void simServicesReset(int power_on)
         free(queues[i]->items);
         free(queues[i]);
     }
+
     for (unsigned i = 0; i < lockCount; i++)
     {
         free(locks[i]);
     }
     bigStaticReset();
+
     for (unsigned i = 0; i < bigCount; i++)
     {
         free(bigBlocks[i]);
@@ -437,6 +451,7 @@ ErrorCode simOpSchedule(Completion done, uint64_t duration_us, ErrorCode status,
 static int nextOp(void)
 {
     int best = -1;
+
     for (unsigned i = 0; i < SIM_MAX_OPS; i++)
     {
         if (!ops[i].used)
@@ -456,6 +471,7 @@ static int nextOp(void)
 void simAdvanceUs(uint64_t us)
 {
     const uint64_t target = nowUs + us;
+
     for (;;)
     {
         uint64_t next = target;
@@ -470,6 +486,7 @@ void simAdvanceUs(uint64_t us)
         {
             next = ops[op].dueUs;
         }
+
         for (unsigned t = 0; t < timerCount; t++)
         {
             if (timers[t].nextUs < next)
@@ -486,6 +503,7 @@ void simAdvanceUs(uint64_t us)
         simAnalogFiniteTick(nowUs);
         simSystemTick(nowUs);
         int fired = 0;
+
         for (unsigned t = 0; t < timerCount; t++)
         {
             if (timers[t].nextUs <= nowUs)
@@ -496,6 +514,7 @@ void simAdvanceUs(uint64_t us)
                 fired = 1;
             }
         }
+
         while ((op = nextOp()) >= 0 && ops[op].dueUs <= nowUs)
         {
             SimOp done = ops[op];
@@ -531,6 +550,7 @@ ErrorCode hal_big_free(void *ptr)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (unsigned i = 0; i < bigCount; i++)
     {
         if (bigBlocks[i] == ptr)
@@ -549,6 +569,7 @@ ErrorCode hal_big_free(void *ptr)
 ErrorCode hal_queue_wait_startup(HalQueue *queue, void *item, uint32_t timeout_us)
 {
     uint64_t deadline = nowUs + timeout_us;
+
     for (;;)
     {
         ErrorCode err = hal_queue_receive(queue, item, 0);
@@ -557,6 +578,7 @@ ErrorCode hal_queue_wait_startup(HalQueue *queue, void *item, uint32_t timeout_u
             return err;
         }
         uint64_t next = deadline;
+
         for (unsigned i = 0; i < SIM_MAX_OPS; ++i)
         {
             if (ops[i].used && ops[i].dueUs < next)
@@ -610,7 +632,22 @@ void simBigMemoryUsage(uint32_t *used, uint32_t *peak)
 
 uint32_t simBigMemoryAvailable(void)
 {
-    uint32_t free = bigLimit ? (bigUsed < bigLimit ? bigLimit - bigUsed : 0) : UINT32_MAX;
+    uint32_t free;
+    if (bigLimit)
+    {
+        if (bigUsed < bigLimit)
+        {
+            free = bigLimit - bigUsed;
+        }
+        else
+        {
+            free = 0;
+        }
+    }
+    else
+    {
+        free = UINT32_MAX;
+    }
     return free;
 }
 

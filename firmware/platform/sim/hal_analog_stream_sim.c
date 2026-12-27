@@ -11,10 +11,13 @@
 
 static struct
 {
-    uint8_t active, claimed;
+    uint8_t active;
+    uint8_t claimed;
     RowId row;
     uint16_t *target;
-    uint32_t rate, count, got;
+    uint32_t rate;
+    uint32_t count;
+    uint32_t got;
     uint64_t start;
     Completion done;
 } stream;
@@ -45,12 +48,14 @@ static void tick(uint64_t now)
 {
     if (stream.active == 1 && now >= stream.start)
     {
-        uint64_t elapsed = now - stream.start, due = elapsed / 1000000u * stream.rate +
-                                                     elapsed % 1000000u * stream.rate / 1000000u;
+        uint64_t elapsed = now - stream.start;
+        uint64_t due =
+            elapsed / 1000000u * stream.rate + elapsed % 1000000u * stream.rate / 1000000u;
         if (due > stream.count)
         {
             due = stream.count;
         }
+
         while (stream.got < due)
         {
             stream.target[stream.got++] = sourceMv[stream.row];
@@ -64,8 +69,16 @@ static void tick(uint64_t now)
     }
     if (stream.active == 2)
     {
-        HalCompletion event = {stream.done.operation_id, ERR_OK,
-                               (uint16_t)(stream.got > 0xffff ? 0xffff : stream.got)};
+        uint16_t selectedLength;
+        if (stream.got > 0xffff)
+        {
+            selectedLength = (uint16_t)(0xffff);
+        }
+        else
+        {
+            selectedLength = (uint16_t)(stream.got);
+        }
+        HalCompletion event = {stream.done.operation_id, ERR_OK, selectedLength};
         if (!stream.done.queue || hal_queue_send(stream.done.queue, &event) == ERR_OK)
         {
             stream.active = 0;

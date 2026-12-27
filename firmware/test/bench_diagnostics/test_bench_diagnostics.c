@@ -8,15 +8,35 @@
 #include "hal_led_strip.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static int capToken, irqToken;
+static int capToken;
+static int irqToken;
 static uint64_t now;
-static ErrorCode createError, admission, terminal, receiveError, notifyError, registerError,
-    takeError, lostError;
-static unsigned created, pwmCalls, stopCalls, refCalls, captureCalls, registerCalls, detachCalls,
-    takes;
-static uint32_t lastWindow, lastHz;
-static uint16_t lastDuty, lastMv, reported;
-static uint8_t last_row, deliver, wrongId, owned, flood;
+static ErrorCode createError;
+static ErrorCode admission;
+static ErrorCode terminal;
+static ErrorCode receiveError;
+static ErrorCode notifyError;
+static ErrorCode registerError;
+static ErrorCode takeError;
+static ErrorCode lostError;
+static unsigned created;
+static unsigned pwmCalls;
+static unsigned stopCalls;
+static unsigned refCalls;
+static unsigned captureCalls;
+static unsigned registerCalls;
+static unsigned detachCalls;
+static unsigned takes;
+static uint32_t lastWindow;
+static uint32_t lastHz;
+static uint16_t lastDuty;
+static uint16_t lastMv;
+static uint16_t reported;
+static uint8_t last_row;
+static uint8_t deliver;
+static uint8_t wrongId;
+static uint8_t owned;
+static uint8_t flood;
 static Edge *borrowed;
 static Completion captureDone;
 static HalQueue *notify;
@@ -53,7 +73,14 @@ ErrorCode hal_queue_create(uint16_t count, uint16_t size, HalQueue **q)
         return createError;
     }
     ++created;
-    *q = (HalQueue *)(count == 2 ? &capToken : &irqToken);
+    if (count == 2)
+    {
+        *q = (HalQueue *)(&capToken);
+    }
+    else
+    {
+        *q = (HalQueue *)(&irqToken);
+    }
     return ERR_OK;
 }
 
@@ -68,7 +95,7 @@ ErrorCode hal_queue_receive(HalQueue *q, void *out, uint32_t wait)
         if (owned && deliver)
         {
             *(HalCompletion *)out = (HalCompletion){
-                (uint16_t)(captureDone.operation_id + (wrongId ? 1 : 0)), terminal, reported};
+                (uint16_t)(captureDone.operation_id + ((wrongId != 0))), terminal, reported};
             if (!wrongId)
             {
                 owned = 0;
@@ -198,19 +225,31 @@ ErrorCode hal_cpu_load(uint8_t *load)
 
 static ErrorCode capture(char *row, char *ms)
 {
-    char *a[] = {"capture", row, ms};
+    char *a[] = {
+        "capture",
+        row,
+        ms,
+    };
     return benchCapture(3, a);
 }
 
 static ErrorCode irq(char *row)
 {
-    char *a[] = {"irq", row};
+    char *a[] = {
+        "irq",
+        row,
+    };
     return bench_irq(2, a);
 }
 
 static void test_invalid_numbers_never_reach_hardware(void)
 {
-    char *a[] = {"pwm", "256", "1000", "500"};
+    char *a[] = {
+        "pwm",
+        "256",
+        "1000",
+        "500",
+    };
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, bench_pwm(4, a));
     a[1] = "0";
     a[3] = "65536";
@@ -222,7 +261,10 @@ static void test_invalid_numbers_never_reach_hardware(void)
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, bench_pwm(4, a));
     a[2] = "0";
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, bench_pwm(4, a));
-    char *b[] = {"ref", "65536"};
+    char *b[] = {
+        "ref",
+        "65536",
+    };
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchRef(2, b));
     b[1] = "-1";
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchRef(2, b));
@@ -238,19 +280,30 @@ static void test_invalid_numbers_never_reach_hardware(void)
 
 static void test_pwm_reference_boundaries_and_errors(void)
 {
-    char *a[] = {"pwm", "15", "1000000", "1000"};
+    char *a[] = {
+        "pwm",
+        "15",
+        "1000000",
+        "1000",
+    };
     TEST_ASSERT_EQUAL(ERR_OK, bench_pwm(4, a));
     TEST_ASSERT_EQUAL(15, last_row);
     TEST_ASSERT_EQUAL(1000000, lastHz);
     TEST_ASSERT_EQUAL(1000, lastDuty);
     admission = HAL_IO;
     TEST_ASSERT_EQUAL(HAL_IO, bench_pwm(4, a));
-    char *b[] = {"pwm_stop", "15"};
+    char *b[] = {
+        "pwm_stop",
+        "15",
+    };
     TEST_ASSERT_EQUAL(HAL_IO, benchPwmStop(2, b));
     b[1] = "16";
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchPwmStop(2, b));
     TEST_ASSERT_EQUAL(1, stopCalls);
-    char *c[] = {"ref", "3300"};
+    char *c[] = {
+        "ref",
+        "3300",
+    };
     TEST_ASSERT_EQUAL(HAL_IO, benchRef(2, c));
     TEST_ASSERT_EQUAL(3300, lastMv);
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, bench_pwm(3, a));

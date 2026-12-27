@@ -33,6 +33,7 @@ ErrorCode benchPulseSquare(int argc, char **argv)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (int i = 0; i < n; i++)
     {
         items[2 * i] = 0x80000000u | ticks;
@@ -45,7 +46,14 @@ ErrorCode benchPulseSquare(int argc, char **argv)
     ErrorCode err =
         hal_pulse_send((RowId)atoi(argv[1]), items, (uint16_t)(2 * n), (Completion){q, 1});
     HalCompletion c;
-    return err != ERR_OK ? err : waitDone(q, &c);
+    if (err != ERR_OK)
+    {
+        return err;
+    }
+    else
+    {
+        return waitDone(q, &c);
+    }
 }
 
 /* HAL-06: 480 us low, then receive for 1 ms and print the items. */
@@ -85,9 +93,19 @@ ErrorCode benchOnewireReset(int argc, char **argv)
     {
         return HAL_IO;
     }
+
     for (uint16_t i = 0; i < c.length; i++)
     {
-        printf("%c%lu ", (rx[i] >> 31) ? 'H' : 'L', (unsigned long)((rx[i] & 0x7FFFFFFFu) / 10u));
+        int selectedValue;
+        if ((rx[i] >> 31))
+        {
+            selectedValue = 'H';
+        }
+        else
+        {
+            selectedValue = 'L';
+        }
+        printf("%c%lu ", selectedValue, (unsigned long)((rx[i] & 0x7FFFFFFFu) / 10u));
     }
     printf("(us)\n");
     return ERR_OK;

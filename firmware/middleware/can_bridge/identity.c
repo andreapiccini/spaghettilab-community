@@ -15,7 +15,8 @@
 #include "isa.h"
 #include "uavcan/node/Heartbeat_1_0.h"
 #include "uavcan/node/GetInfo_1_0.h"
-static uint8_t health, mode = 1;
+static uint8_t health;
+static uint8_t mode = 1;
 static uint64_t persist_retry;
 /* Desynchronize identical-address startup and probes without RF/crypto entropy.
  * Full64-bit UID seed: distinct UIDs with the same CRC32 must not share all
@@ -55,17 +56,32 @@ ErrorCode can_identity_init(void)
     {
         return err;
     }
+
     for (unsigned i = 0; i < 8; i++)
     {
         bridge.uid[i] = (uint8_t)(uid >> (8 * i));
     }
-    contention_state = uid ? uid : UINT64_C(0x9e3779b97f4a7c15);
+    if (uid)
+    {
+        contention_state = uid;
+    }
+    else
+    {
+        contention_state = UINT64_C(0x9e3779b97f4a7c15);
+    }
     uint8_t saved;
     uint16_t size;
     err = settings_read(SETTING_CAN_NODE_ID, &saved, 1, &size);
     if (err != ERR_OK || size != 1)
     {
-        return err != ERR_OK ? err : SYS_INVALID_VALUE;
+        if (err != ERR_OK)
+        {
+            return err;
+        }
+        else
+        {
+            return SYS_INVALID_VALUE;
+        }
     }
     if (saved == 255)
     {
@@ -81,8 +97,8 @@ ErrorCode can_identity_init(void)
     mode = 1;
     persist_retry = 0;
     bridge.heartbeatDue = bridge.boot + identityBackoff(0x48);
-    err = can_subscribe_locked(CanardTransferKindMessage, 7509,
-                               uavcan_node_Heartbeat_1_0_EXTENT_BYTES_, NULL);
+    err = can_subscribe_locked(
+        CanardTransferKindMessage, 7509, uavcan_node_Heartbeat_1_0_EXTENT_BYTES_, NULL);
     if (err == ERR_OK)
     {
         err = can_subscribe_locked(CanardTransferKindRequest, 430, 0, NULL);
@@ -100,10 +116,25 @@ static void infoReply(uint8_t node, uint8_t tid)
     info.protocol_version.major = 1;
     info.protocol_version.minor = 0;
     info.hardware_version.major = 1;
-    unsigned major = 0, minor = 0;
+    unsigned major = 0;
+    unsigned minor = 0;
     (void)sscanf(FW_VERSION, "%u.%u", &major, &minor);
-    info.software_version.major = major > 255 ? 255 : major;
-    info.software_version.minor = minor > 255 ? 255 : minor;
+    if (major > 255)
+    {
+        info.software_version.major = 255;
+    }
+    else
+    {
+        info.software_version.major = major;
+    }
+    if (minor > 255)
+    {
+        info.software_version.minor = 255;
+    }
+    else
+    {
+        info.software_version.minor = minor;
+    }
     info.software_vcs_revision_id =
         ((uint64_t)ISA_MAJOR << 32) | ((uint64_t)ISA_MINOR << 16) | ISA_API_LEVEL;
     memcpy(info.unique_id, bridge.uid, 16);
@@ -122,9 +153,17 @@ static uint8_t freeNode(void)
 {
     uint64_t now = hal_time_us();
     uint8_t node = bridge.node;
+
     for (unsigned i = 0; i < 124; i++)
     {
-        node = node == 125 ? 1 : node + 1;
+        if (node == 125)
+        {
+            node = 1;
+        }
+        else
+        {
+            node = node + 1;
+        }
         if (!bridge.peers[node] || now + 1 - bridge.peers[node] >= 3000000)
         {
             return node;
@@ -136,6 +175,7 @@ static uint8_t freeNode(void)
 static void changeNodeLocked(uint8_t node)
 {
     struct CanardTxQueueItem *item;
+
     while ((item = canardTxPeek(&bridge.tx)))
     {
         canardTxFree(&bridge.tx, &bridge.instance, canardTxPop(&bridge.tx, item));
@@ -147,6 +187,7 @@ static void changeNodeLocked(uint8_t node)
     bridge.probeActive = 0;
     bridge.heartbeatDue = hal_time_us() + identityBackoff(0x48);
     memset(bridge.replies, 0, sizeof bridge.replies);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (bridge.pending[i].used)
@@ -199,6 +240,7 @@ void can_identity_receive(const struct CanardRxTransfer *transfer)
             return;
         }
         uint8_t nonzero = 0;
+
         for (unsigned i = 0; i < 16; i++)
         {
             nonzero |= info.unique_id[i];
@@ -207,7 +249,8 @@ void can_identity_receive(const struct CanardRxTransfer *transfer)
         {
             return;
         }
-        uint8_t old = 0, newNode = 0;
+        uint8_t old = 0;
+        uint8_t newNode = 0;
         hal_lock(bridge.lock);
         if (bridge.probeActive && bridge.probeAttempts && hal_time_us() < bridge.probeDeadline &&
             m->remote_node_id == bridge.node && m->transfer_id == bridge.probeTid)
@@ -217,7 +260,14 @@ void can_identity_receive(const struct CanardRxTransfer *transfer)
             if (order)
             {
                 old = bridge.node;
-                newNode = order > 0 ? bridge.probeNode : old;
+                if (order > 0)
+                {
+                    newNode = bridge.probeNode;
+                }
+                else
+                {
+                    newNode = old;
+                }
                 if (newNode != old)
                 {
                     /* No queued frame may retain the previous source id after commit. */
@@ -259,8 +309,8 @@ void can_identity_round(void)
             uint8_t saved = bridge.instance.node_id;
             bridge.instance.node_id = bridge.probeNode;
             uint8_t tid = (bridge.probeTid + 1) & 31;
-            ErrorCode err = can_push_locked(CanardTransferKindRequest, bridge.node, 430, 5, tid,
-                                            NULL, 0, now + 500000);
+            ErrorCode err = can_push_locked(
+                CanardTransferKindRequest, bridge.node, 430, 5, tid, NULL, 0, now + 500000);
             bridge.instance.node_id = saved;
             if (err == ERR_OK)
             {
@@ -304,7 +354,8 @@ ErrorCode can_identity_comm_round(void)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t node, pending;
+    uint8_t node;
+    uint8_t pending;
     uint32_t version;
     hal_lock(bridge.lock);
     node = bridge.persistNode;
@@ -318,7 +369,14 @@ ErrorCode can_identity_comm_round(void)
         ErrorCode read = settings_read(SETTING_CAN_NODE_ID, &configured, 1, &size);
         if (read != ERR_OK || size != 1)
         {
-            return read != ERR_OK ? read : SYS_INVALID_VALUE;
+            if (read != ERR_OK)
+            {
+                return read;
+            }
+            else
+            {
+                return SYS_INVALID_VALUE;
+            }
         }
         uint8_t automatic = configured == 255;
         if (automatic)

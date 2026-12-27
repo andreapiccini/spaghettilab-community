@@ -56,6 +56,7 @@ int main(int argc, char **argv)
     simAddBackboneExpanders();
     firmware_start_package(data, (uint32_t)size);
     uint64_t startup = hal_time_us();
+
     while (row_manager_detach_status() == HAL_BUSY && hal_time_us() - startup < 2000000)
     {
 #ifdef SBB_SIM_THREADS
@@ -79,6 +80,7 @@ int main(int argc, char **argv)
         return 1;
     }
     uint64_t start = hal_time_us();
+
     while (hal_time_us() - start < RUN_US)
     {
 #ifdef SBB_SIM_THREADS

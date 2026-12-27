@@ -139,7 +139,14 @@ ErrorCode can_clock_local(const CanClock *c, uint64_t common, uint64_t *local)
         }
         *local = common + magnitude;
     }
-    return *local <= INT64_MAX ? ERR_OK : HAL_INVALID_PARAM;
+    if (*local <= INT64_MAX)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 
 static void baseline(CanClock *c, uint8_t source, uint8_t tid, uint64_t at)
@@ -165,6 +172,7 @@ ErrorCode can_clock_receive(CanClock *c, uint8_t source, uint8_t tid, const uint
         return HAL_BUSY;
     }
     uint64_t previous = 0;
+
     for (unsigned i = 0; i < 7; i++)
     {
         previous |= (uint64_t)bytes[i] << (8 * i);
@@ -253,7 +261,16 @@ ErrorCode can_clock_decode_ms(const CanClock *c, uint16_t wire, uint64_t now, ui
     {
         return COM_INVALID_MESSAGE;
     }
-    uint64_t expanded = (delta < 0 ? ms - (uint32_t)(-delta) : ms + (uint32_t)delta) * 1000;
+    uint64_t expanded;
+    if (delta < 0)
+    {
+        expanded = ms - (uint32_t)(-delta);
+    }
+    else
+    {
+        expanded = ms + (uint32_t)delta;
+    }
+    expanded *= 1000;
     err = can_clock_local(c, expanded, local);
     /* Millisecond quantization may round a value from the first local ms to
      * just before local boot. Only that sub-ms underflow is clamped. */
@@ -291,6 +308,7 @@ ErrorCode can_clock_prepare_tx(CanClock *c, uint64_t now, uint8_t tid, uint8_t b
     {
         previous = c->previousTxCommon;
     }
+
     for (unsigned i = 0; i < 7; i++)
     {
         bytes[i] = (uint8_t)(previous >> (8 * i));

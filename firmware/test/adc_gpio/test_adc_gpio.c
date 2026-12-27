@@ -11,14 +11,29 @@
 #include "row_gpio_esp32s3.h"
 #include "decisions.h"
 static gpio_io_config_t pins[64];
-static uint8_t levels[64], inhibited;
-static unsigned configCalls, adcConfigs, adcReads, newUnitFail, gpioFail, channelFail;
-static unsigned dmaConfigFail, dmaStartFail, dmaStopFail, dmaDeleteFail, dmaLive, dmaRunning;
+static uint8_t levels[64];
+static uint8_t inhibited;
+static unsigned configCalls;
+static unsigned adcConfigs;
+static unsigned adcReads;
+static unsigned newUnitFail;
+static unsigned gpioFail;
+static unsigned channelFail;
+static unsigned dmaConfigFail;
+static unsigned dmaStartFail;
+static unsigned dmaStopFail;
+static unsigned dmaDeleteFail;
+static unsigned dmaLive;
+static unsigned dmaRunning;
 static esp_err_t readError;
 static uint8_t dma_channel;
 static uint64_t now;
-static void (*readHook)(void), (*configHook)(void), (*gpioHook)(void), (*levelHook)(void);
-static unsigned notices, taskCreateFail;
+static void (*readHook)(void);
+static void (*configHook)(void);
+static void (*gpioHook)(void);
+static void (*levelHook)(void);
+static unsigned notices;
+static unsigned taskCreateFail;
 static HalCompletion notice;
 
 static void analogPin(int unit, int channel)
@@ -45,6 +60,7 @@ esp_err_t gpio_config(const gpio_config_t *c)
         gpioFail--;
         return ESP_FAIL;
     }
+
     for (unsigned pin = 0; pin < 64; pin++)
     {
         if (c->pin_bit_mask & (UINT64_C(1) << pin))
@@ -87,7 +103,14 @@ int gpio_get_level(gpio_num_t pin)
         levelHook = NULL;
         hook();
     }
-    return pins[pin].ie ? levels[pin] : 0;
+    if (pins[pin].ie)
+    {
+        return levels[pin];
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 esp_err_t gpio_get_io_config(gpio_num_t pin, gpio_io_config_t *out)
@@ -120,7 +143,14 @@ esp_err_t adc_oneshot_config_channel(adc_oneshot_unit_handle_t h, int channel,
     (void)cfg;
     adcConfigs++;
     analogPin((int)(uintptr_t)h - 1, channel);
-    return channelFail ? (channelFail--, ESP_FAIL) : ESP_OK;
+    if (channelFail)
+    {
+        return (channelFail--, ESP_FAIL);
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t adc_oneshot_read(adc_oneshot_unit_handle_t h, int channel, int *raw)
@@ -173,7 +203,14 @@ esp_err_t adc_continuous_config(adc_continuous_handle_t h, const adc_continuous_
         configHook = NULL;
         hook();
     }
-    return dmaConfigFail ? (dmaConfigFail--, ESP_FAIL) : ESP_OK;
+    if (dmaConfigFail)
+    {
+        return (dmaConfigFail--, ESP_FAIL);
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t adc_continuous_register_event_callbacks(adc_continuous_handle_t h,
@@ -233,6 +270,7 @@ esp_err_t adc_continuous_read(adc_continuous_handle_t h, uint8_t *bytes, uint32_
         n = 8;
     }
     adc_digi_output_data_t *out = (void *)bytes;
+
     for (unsigned i = 0; i < n; i++)
     {
         out[i].val = 0;
@@ -263,7 +301,10 @@ esp_err_t sdm_channel_enable(sdm_channel_handle_t h)
     return ESP_OK;
 }
 
-static unsigned ledcStopFail, ledcPauseFail, ledcChannelFail, capDeleteFail;
+static unsigned ledcStopFail;
+static unsigned ledcPauseFail;
+static unsigned ledcChannelFail;
+static unsigned capDeleteFail;
 static uint8_t ledcGpio[4];
 static uint32_t ledcHz[4];
 
@@ -277,7 +318,14 @@ esp_err_t ledc_channel_config(const ledc_channel_config_t *cfg)
 {
     ledcGpio[cfg->channel] = (uint8_t)cfg->gpio_num;
     pins[cfg->gpio_num].oe = pins[cfg->gpio_num].oe_ctrl_by_periph = 1;
-    return ledcChannelFail ? (ledcChannelFail--, ESP_FAIL) : ESP_OK;
+    if (ledcChannelFail)
+    {
+        return (ledcChannelFail--, ESP_FAIL);
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t ledc_stop(int mode, ledc_channel_t channel, uint32_t level)
@@ -296,7 +344,14 @@ esp_err_t ledc_timer_pause(int mode, ledc_timer_t timer)
 {
     (void)mode;
     (void)timer;
-    return ledcPauseFail ? (ledcPauseFail--, ESP_FAIL) : ESP_OK;
+    if (ledcPauseFail)
+    {
+        return (ledcPauseFail--, ESP_FAIL);
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 uint32_t ledc_get_freq(int mode, ledc_timer_t timer)
@@ -360,7 +415,14 @@ esp_err_t mcpwm_capture_channel_disable(mcpwm_cap_channel_handle_t h)
 esp_err_t mcpwm_del_capture_channel(mcpwm_cap_channel_handle_t h)
 {
     (void)h;
-    return capDeleteFail ? (capDeleteFail--, ESP_FAIL) : ESP_OK;
+    if (capDeleteFail)
+    {
+        return (capDeleteFail--, ESP_FAIL);
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t mcpwm_capture_timer_enable(mcpwm_cap_timer_handle_t t)
@@ -395,7 +457,8 @@ esp_err_t mcpwm_del_capture_timer(mcpwm_cap_timer_handle_t t)
 
 static struct
 {
-    unsigned size, full;
+    unsigned size;
+    unsigned full;
     uint8_t bytes[64];
 } queue;
 
@@ -423,7 +486,8 @@ int xQueueSend(QueueHandle_t q, const void *data, unsigned ticks)
 
 static jmp_buf workerExit;
 static uint8_t workerActive;
-static unsigned iterations, limit;
+static unsigned iterations;
+static unsigned limit;
 
 int xQueueReceive(QueueHandle_t q, void *data, unsigned ticks)
 {
@@ -497,6 +561,7 @@ void vTaskDelay(unsigned ticks)
 static void runWorker(const char *name, unsigned turns)
 {
     void (*fn)(void *) = NULL;
+
     for (unsigned i = 0; i < task_count; i++)
     {
         if (!strcmp(tasks[i].name, name))
@@ -555,7 +620,8 @@ ErrorCode hal_big_static_alloc(uint32_t size, void **slot)
 }
 
 static uint8_t test_digital_source;
-static unsigned digitalRemaining, digitalValue;
+static unsigned digitalRemaining;
+static unsigned digitalValue;
 static void (*afterCritical)(void);
 
 void sdk_sampler_after_critical(void)
@@ -601,7 +667,16 @@ ErrorCode sampler_digital_read(uint16_t *out, uint16_t max, uint16_t *count)
 #if defined(SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM) && SBB_EXPERIMENT_SAMPLER_FIFO_PSRAM
     if (test_digital_source && digitalRemaining)
     {
-        unsigned n = digitalRemaining < max ? digitalRemaining : max;
+        unsigned n;
+        if (digitalRemaining < max)
+        {
+            n = digitalRemaining;
+        }
+        else
+        {
+            n = max;
+        }
+
         for (unsigned i = 0; i < n; ++i)
         {
             out[i] = (uint16_t)digitalValue++;
@@ -630,6 +705,7 @@ void setUp(void)
     notices = 0;
     workerActive = 0;
     ledcStopFail = ledcPauseFail = ledcChannelFail = capDeleteFail = taskCreateFail = 0;
+
     for (unsigned row = 0; row < BOARD_ROW_COUNT; row++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_pin_mode(row, PIN_INPUT));
@@ -645,6 +721,7 @@ void tearDown(void)
     inhibited = 0;
     readError = ESP_OK;
     newUnitFail = gpioFail = channelFail = 0;
+
     for (unsigned row = 0; row < BOARD_ROW_COUNT; row++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_pin_mode(row, PIN_INPUT));
@@ -667,6 +744,7 @@ static void test_unit_failure_restores_input_and_releases_all_claims(void)
 static void test_repeated_oneshot_restores_pullup_and_reconfigures_channel(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, hal_pin_mode(4, PIN_INPUT_PULLUP));
+
     for (unsigned i = 0; i < 3; i++)
     {
         uint16_t mv = 0;
@@ -791,7 +869,8 @@ static void test_dma_holds_pin_until_stop_and_delete_are_confirmed(void)
     TEST_ASSERT_EQUAL(HAL_BUSY, hal_pin_read(4, &level));
     TEST_ASSERT_EQUAL(77, level);
     TEST_ASSERT_EQUAL(HAL_BUSY, platform_row_digital_claim(1u << 4));
-    uint16_t values[4], count;
+    uint16_t values[4];
+    uint16_t count;
     TEST_ASSERT_EQUAL(ERR_OK, sampler_analog_read(values, 4, &count));
     TEST_ASSERT_EQUAL(4, count);
     dmaStopFail = 1;
@@ -816,7 +895,8 @@ static void test_dma_start_failures_and_mode_change_restore_gpio(void)
     TEST_ASSERT_EQUAL(0, dmaLive);
     TEST_ASSERT_EQUAL(ERR_OK, sampler_analog_start(4, D9_ANALOG_RATE_HZ));
     TEST_ASSERT_EQUAL(ERR_OK, hal_pin_mode(4, PIN_INPUT_PULLUP));
-    uint16_t values[4], count = 9;
+    uint16_t values[4];
+    uint16_t count = 9;
     TEST_ASSERT_EQUAL(HAL_IO, sampler_analog_read(values, 4, &count));
     TEST_ASSERT_EQUAL(0, count);
     TEST_ASSERT_EQUAL(HAL_IO, sampler_analog_stop());
@@ -962,8 +1042,9 @@ static void test_safety_cancellation_during_dma_configuration_unwinds_all_hardwa
 static void test_actual_finite_stream_reports_gpio_restore_failure(void)
 {
     uint16_t samples[8];
-    TEST_ASSERT_EQUAL(ERR_OK, hal_analog_stream(4, D9_ANALOG_RATE_HZ, samples, 8,
-                                                (Completion){(HalQueue *)1, 73}));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        hal_analog_stream(4, D9_ANALOG_RATE_HZ, samples, 8, (Completion){(HalQueue *)1, 73}));
     gpioFail = 1;
     runWorker("adc_stream", 1);
     TEST_ASSERT_EQUAL(1, notices);
@@ -1005,11 +1086,14 @@ static void test_psram_fifo_wrap_and_stop_during_reserved_read(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){(HalQueue *)1, 123}));
     runWorker("sampler", 1);
     unsigned total = 0;
-    uint16_t samples[512], count = 0;
+    uint16_t samples[512];
+    uint16_t count = 0;
+
     while (total < 10000)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_read(samples, 512, &count));
         TEST_ASSERT_GREATER_THAN(0, count);
+
         for (unsigned i = 0; i < count; ++i)
         {
             TEST_ASSERT_EQUAL(total + i, samples[i]);
@@ -1030,6 +1114,7 @@ static void test_psram_fifo_wrap_and_stop_during_reserved_read(void)
     afterCritical = stopDuringReservedRead;
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_read(samples, 512, &count));
     TEST_ASSERT_EQUAL(512, count);
+
     for (unsigned i = 0; i < count; ++i)
     {
         TEST_ASSERT_EQUAL(i, samples[i]);

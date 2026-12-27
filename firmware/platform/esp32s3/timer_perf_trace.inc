@@ -6,13 +6,34 @@
 
 typedef struct
 {
-    uint32_t extra, due, irq, value, cycles, cache, normal, switches;
+    uint32_t extra;
+    uint32_t due;
+    uint32_t irq;
+    uint32_t value;
+    uint32_t cycles;
+    uint32_t cache;
+    uint32_t normal;
+    uint32_t switches;
 } PerfPeak;
 
 typedef struct
 {
-    uint32_t version, mode, seen, unmatched, invalid, early, over50, over80, over100, maximum,
-        max_count, switched, coherent, cacheTotal, maskedTotal, cycleTotal;
+    uint32_t version;
+    uint32_t mode;
+    uint32_t seen;
+    uint32_t unmatched;
+    uint32_t invalid;
+    uint32_t early;
+    uint32_t over50;
+    uint32_t over80;
+    uint32_t over100;
+    uint32_t maximum;
+    uint32_t max_count;
+    uint32_t switched;
+    uint32_t coherent;
+    uint32_t cacheTotal;
+    uint32_t maskedTotal;
+    uint32_t cycleTotal;
     PerfPeak peak[4];
 } PerfBank;
 
@@ -20,14 +41,24 @@ volatile PerfBank sbb_timer_perf[2];
 
 static volatile struct
 {
-    uint32_t cache, normal, cycles, when, due, switches;
+    uint32_t cache;
+    uint32_t normal;
+    uint32_t cycles;
+    uint32_t when;
+    uint32_t due;
+    uint32_t switches;
 } perf_irq;
 
-volatile uint32_t sbb_perf_ready_due, sbb_perf_ready, sbb_perf_switches;
+volatile uint32_t sbb_perf_ready_due;
+volatile uint32_t sbb_perf_ready;
+volatile uint32_t sbb_perf_switches;
 static uint32_t perf_mode;
-volatile uint32_t sbb_perf_irq_normal_max, sbb_perf_irq_last_cycles;
-volatile uint32_t sbb_perf_calibration[2][8], sbb_perf_calibration_sum;
-volatile uint32_t sbb_perf_config[2][4], sbb_perf_stopped;
+volatile uint32_t sbb_perf_irq_normal_max;
+volatile uint32_t sbb_perf_irq_last_cycles;
+volatile uint32_t sbb_perf_calibration[2][8];
+volatile uint32_t sbb_perf_calibration_sum;
+volatile uint32_t sbb_perf_config[2][4];
+volatile uint32_t sbb_perf_stopped;
 _Static_assert(sizeof sbb_timer_perf + sizeof perf_irq + sizeof(sbb_perf_ready_due) +
                        sizeof(sbb_perf_ready) + sizeof(sbb_perf_switches) + sizeof(perf_mode) +
                        sizeof(sbb_perf_config) + sizeof(sbb_perf_stopped) +
@@ -64,6 +95,7 @@ __attribute__((noipa)) static uint32_t perfCalibrationLoad(void)
 {
     volatile const uint32_t *p = perf_calibration_data;
     uint32_t sum = 0;
+
     for (unsigned i = 0; i < 1024; ++i)
     {
         sum += p[i];
@@ -75,12 +107,22 @@ static void perfCalibrate(void)
 {
     for (unsigned i = 0; i < 2; ++i)
     {
-        uint32_t c = hal_timer_perf_reg(ERI_PERFMON_PM0), n = hal_timer_perf_reg(ERI_PERFMON_PM1),
-                 t = hal_timer_perf_cycles(), q = sbb_perf_switches;
-        sbb_perf_calibration_sum = perf_mode ? perfCalibrationLoad() : perfCalibrationCode();
-        uint32_t endC = hal_timer_perf_reg(ERI_PERFMON_PM0),
-                 endN = hal_timer_perf_reg(ERI_PERFMON_PM1), endT = hal_timer_perf_cycles(),
-                 endQ = sbb_perf_switches;
+        uint32_t c = hal_timer_perf_reg(ERI_PERFMON_PM0);
+        uint32_t n = hal_timer_perf_reg(ERI_PERFMON_PM1);
+        uint32_t t = hal_timer_perf_cycles();
+        uint32_t q = sbb_perf_switches;
+        if (perf_mode)
+        {
+            sbb_perf_calibration_sum = perfCalibrationLoad();
+        }
+        else
+        {
+            sbb_perf_calibration_sum = perfCalibrationCode();
+        }
+        uint32_t endC = hal_timer_perf_reg(ERI_PERFMON_PM0);
+        uint32_t endN = hal_timer_perf_reg(ERI_PERFMON_PM1);
+        uint32_t endT = hal_timer_perf_cycles();
+        uint32_t endQ = sbb_perf_switches;
         sbb_perf_calibration[perf_mode][4 * i] = endT - t;
         sbb_perf_calibration[perf_mode][4 * i + 1] = endC - c;
         sbb_perf_calibration[perf_mode][4 * i + 2] = endN - n;
@@ -102,11 +144,28 @@ void hal_timer_perf_reset(void)
     perfWrite(ERI_PERFMON_PM0, 0);
     perfWrite(ERI_PERFMON_PM1, 0);
     /* KRNLCNT=0: count only CINTLEVEL<=TRACELEVEL=0; no overflow interrupt. */
-    uint32_t select = perf_mode ? XTPERF_CNT_D_STALL : XTPERF_CNT_I_STALL;
-    uint32_t mask = perf_mode ? XTPERF_MASK_D_STALL_ALL : XTPERF_MASK_I_STALL_ALL;
+    uint32_t select;
+    if (perf_mode)
+    {
+        select = XTPERF_CNT_D_STALL;
+    }
+    else
+    {
+        select = XTPERF_CNT_I_STALL;
+    }
+    uint32_t mask;
+    if (perf_mode)
+    {
+        mask = XTPERF_MASK_D_STALL_ALL;
+    }
+    else
+    {
+        mask = XTPERF_MASK_I_STALL_ALL;
+    }
     perfWrite(ERI_PERFMON_PMCTRL0, (select << PMCTRL_SELECT_SHIFT) | (mask << PMCTRL_MASK_SHIFT));
-    perfWrite(ERI_PERFMON_PMCTRL0 + 4, (XTPERF_CNT_CYCLES << PMCTRL_SELECT_SHIFT) |
-                                           (XTPERF_MASK_CYCLES << PMCTRL_MASK_SHIFT));
+    perfWrite(ERI_PERFMON_PMCTRL0 + 4,
+              (XTPERF_CNT_CYCLES << PMCTRL_SELECT_SHIFT) |
+                  (XTPERF_MASK_CYCLES << PMCTRL_MASK_SHIFT));
     perfWrite(ERI_PERFMON_PGM, 1);
     sbb_perf_stopped = 0;
     sbb_perf_config[perf_mode][0] = hal_timer_perf_reg(ERI_PERFMON_PMCTRL0);
@@ -184,9 +243,14 @@ void hal_timer_perf_value(uint32_t value, uint32_t cache, uint32_t normal, uint3
     else
     {
         ++b->coherent;
-        uint64_t c = (uint64_t)b->cacheTotal + p.cache,
-                 m = (uint64_t)b->maskedTotal + (p.cycles > p.normal ? p.cycles - p.normal : 0),
-                 t = (uint64_t)b->cycleTotal + p.cycles;
+        uint64_t c = (uint64_t)b->cacheTotal + p.cache;
+        uint32_t maskedDeltaCycles = 0;
+        if (p.cycles > p.normal)
+        {
+            maskedDeltaCycles = p.cycles - p.normal;
+        }
+        uint64_t m = (uint64_t)b->maskedTotal + maskedDeltaCycles;
+        uint64_t t = (uint64_t)b->cycleTotal + p.cycles;
         if (c > UINT32_MAX || m > UINT32_MAX || t > UINT32_MAX)
         {
             ++b->invalid;
@@ -198,6 +262,7 @@ void hal_timer_perf_value(uint32_t value, uint32_t cache, uint32_t normal, uint3
             b->cycleTotal = (uint32_t)t;
         }
     }
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (p.extra > b->peak[i].extra)

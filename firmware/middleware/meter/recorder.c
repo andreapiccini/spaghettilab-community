@@ -46,14 +46,17 @@ typedef struct
 typedef struct
 {
     sbb_Recorder recorder;
-    uint32_t from, id, epoch;
+    uint32_t from;
+    uint32_t id;
+    uint32_t epoch;
     FlowChannel channel;
     uint8_t read;
 } Command;
 
 typedef struct
 {
-    uint32_t id, epoch;
+    uint32_t id;
+    uint32_t epoch;
     FlowChannel channel;
     ErrorCode result;
     uint8_t active;
@@ -69,21 +72,38 @@ typedef enum
 typedef struct
 {
     DownloadState state;
-    uint32_t id, epoch, cancel, first, slot, bytes, sent, index;
+    uint32_t id;
+    uint32_t epoch;
+    uint32_t cancel;
+    uint32_t first;
+    uint32_t slot;
+    uint32_t bytes;
+    uint32_t sent;
+    uint32_t index;
     FlowChannel channel;
 } Download;
 
 typedef struct
 {
     HalLock *lock;
-    HalQueue *commands, *runtime;
+    HalQueue *commands;
+    HalQueue *runtime;
     uint8_t *storage;
     Selection selected[16];
-    uint8_t selectedCount, subscriber, subscribed, usesUser;
-    atomic_uchar active, commandClaimed;
+    uint8_t selectedCount;
+    uint8_t subscriber;
+    uint8_t subscribed;
+    uint8_t usesUser;
+    atomic_uchar active;
+    atomic_uchar commandClaimed;
     atomic_uint cancel;
-    uint32_t topicEpoch, head, count;
-    uint64_t cut, written, started, deadline;
+    uint32_t topicEpoch;
+    uint32_t head;
+    uint32_t count;
+    uint64_t cut;
+    uint64_t written;
+    uint64_t started;
+    uint64_t deadline;
     Reply reply;
     Download download;
 } RecorderState;
@@ -306,12 +326,14 @@ static ErrorCode start(const sbb_Recorder *request)
     {
         return err;
     }
+
     for (unsigned i = 0; i < request->networks_count; ++i)
     {
         if (request->networks[i] > 0xffff)
         {
             return SYS_INVALID_VALUE;
         }
+
         for (unsigned j = 0; j < i; ++j)
         {
             if (request->networks[j] == request->networks[i])
@@ -337,6 +359,7 @@ static ErrorCode start(const sbb_Recorder *request)
         selected[i] = (Selection){(uint16_t)request->networks[i], info.local};
     }
     unsigned subscribed = 0;
+
     for (; subscribed < request->networks_count; ++subscribed)
     {
         err = internal_bus_subscribe(selected[subscribed].network, recorder.subscriber, NULL);
@@ -369,8 +392,14 @@ static ErrorCode start(const sbb_Recorder *request)
     recorder.cut = boundary;
     recorder.topicEpoch = epoch;
     recorder.started = hal_time_us();
-    recorder.deadline =
-        request->duration_s ? recorder.started + (uint64_t)request->duration_s * 1000000u : 0;
+    if (request->duration_s)
+    {
+        recorder.deadline = recorder.started + (uint64_t)request->duration_s * 1000000u;
+    }
+    else
+    {
+        recorder.deadline = 0;
+    }
     recorder.subscribed = 1;
     atomic_store_explicit(&recorder.active, 1, memory_order_release);
     hal_unlock(recorder.lock);
@@ -390,8 +419,8 @@ static ErrorCode beginDownload(const Command *command)
     }
     hal_lock(recorder.lock);
     RecorderWindow window;
-    err = recorder_window(recorder.written, recorder.count, recorder.head, CAPACITY, command->from,
-                          &window);
+    err = recorder_window(
+        recorder.written, recorder.count, recorder.head, CAPACITY, command->from, &window);
     if (err == ERR_OK)
     {
         recorder.download = (Download){.state = DOWNLOAD_SEND,
@@ -531,14 +560,38 @@ void meter_recorder_round(void)
 #if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
         /* Work in wire-byte coordinates: 512-byte chunks can split records.
          * Never read beyond compact fields or expose padding/stale bytes. */
-        uint32_t written = 0, position = download->sent;
+        uint32_t written = 0;
+        uint32_t position = download->sent;
+
         while (written < n)
         {
             uint32_t field = position % RECORD_BYTES;
             uint32_t slot = (download->slot + position / RECORD_BYTES) % CAPACITY;
 #if defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
             const uint8_t *record = recorder.storage + slot * STORAGE_RECORD_BYTES;
-            uint32_t end = field < 4u ? 4u : field < 6u ? 6u : field < 8u ? 8u : RECORD_BYTES;
+            uint32_t end;
+            if (field < 4u)
+            {
+                end = 4u;
+            }
+            else
+            {
+                if (field < 6u)
+                {
+                    end = 6u;
+                }
+                else
+                {
+                    if (field < 8u)
+                    {
+                        end = 8u;
+                    }
+                    else
+                    {
+                        end = RECORD_BYTES;
+                    }
+                }
+            }
             uint32_t count = end - field;
             if (count > n - written)
             {
@@ -557,6 +610,7 @@ void meter_recorder_round(void)
                 unsigned index = record[4];
 #endif
                 uint16_t network = recorder.selected[index].network;
+
                 for (unsigned j = 0; j < count; ++j)
                 {
                     out->data.bytes[written + j] = (uint8_t)(network >> (8u * (field - 4u + j)));
@@ -568,11 +622,26 @@ void meter_recorder_round(void)
             }
             else
             {
-                memcpy(out->data.bytes + written, record + INDEXED_VALUE_OFFSET + field - 8u,
-                       count);
+                memcpy(
+                    out->data.bytes + written, record + INDEXED_VALUE_OFFSET + field - 8u, count);
             }
 #else
-            uint32_t end = field < 6u ? 6u : field < 8u ? 8u : RECORD_BYTES;
+            uint32_t end;
+            if (field < 6u)
+            {
+                end = 6u;
+            }
+            else
+            {
+                if (field < 8u)
+                {
+                    end = 8u;
+                }
+                else
+                {
+                    end = RECORD_BYTES;
+                }
+            }
             uint32_t count = end - field;
             if (count > n - written)
             {
@@ -584,17 +653,26 @@ void meter_recorder_round(void)
             }
             else
             {
-                uint32_t source = field < 6u ? field : field - 2u;
+                uint32_t source;
+                if (field < 6u)
+                {
+                    source = field;
+                }
+                else
+                {
+                    source = field - 2u;
+                }
                 memcpy(out->data.bytes + written,
-                       recorder.storage + slot * STORAGE_RECORD_BYTES + source, count);
+                       recorder.storage + slot * STORAGE_RECORD_BYTES + source,
+                       count);
             }
 #endif
             written += count;
             position += count;
         }
 #else
-        uint32_t offset = (download->slot * RECORD_BYTES + download->sent) % RING_BYTES,
-                 first = RING_BYTES - offset;
+        uint32_t offset = (download->slot * RECORD_BYTES + download->sent) % RING_BYTES;
+        uint32_t first = RING_BYTES - offset;
         if (first > n)
         {
             first = n;
@@ -608,8 +686,8 @@ void meter_recorder_round(void)
         out->data.size = (pb_size_t)n;
         out->last = download->sent + n == download->bytes;
         uint8_t last = out->last;
-        if (meter_samples_send_acquired(METER_SAMPLES_RECORDER, download->channel,
-                                        download->epoch) == ERR_OK)
+        if (meter_samples_send_acquired(
+                METER_SAMPLES_RECORDER, download->channel, download->epoch) == ERR_OK)
         {
             download->sent += n;
             ++download->index;
@@ -648,10 +726,15 @@ void meter_recorder_cancel(void)
 
 ErrorCode meter_recorder_quiescent(void)
 {
-    return recorder.lock &&
-                   (atomic_load(&recorder.active) || recorder.download.state != DOWNLOAD_NONE)
-               ? HAL_BUSY
-               : ERR_OK;
+    if (recorder.lock &&
+        (atomic_load(&recorder.active) || recorder.download.state != DOWNLOAD_NONE))
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 uint8_t meter_recorder_runtime_idle(void)

@@ -11,7 +11,8 @@
 
 typedef struct
 {
-    uint32_t sentMs[COMMAND_TIDS], used;
+    uint32_t sentMs[COMMAND_TIDS];
+    uint32_t used;
     uint8_t node;
 } CommandHistory;
 
@@ -24,9 +25,11 @@ uint64_t can_command_guard_us(void)
 
 static CommandHistory *history(uint8_t node)
 {
-    CommandHistory *peers = bridge.commandHistory, *free = NULL;
+    CommandHistory *peers = bridge.commandHistory;
+    CommandHistory *free = NULL;
     uint32_t now = (uint32_t)(hal_time_us() / 1000u);
     uint32_t guard = (uint32_t)(can_command_guard_us() / 1000u);
+
     for (unsigned i = 0; i < COMMAND_PEERS; i++)
     {
         if (peers[i].node == node)
@@ -34,6 +37,7 @@ static CommandHistory *history(uint8_t node)
             return &peers[i];
         }
         uint8_t recent = 0;
+
         for (unsigned tid = 0; tid < COMMAND_TIDS; tid++)
         {
             if ((peers[i].used & (1u << tid)) && (uint32_t)(now - peers[i].sentMs[tid]) < guard)
@@ -76,10 +80,16 @@ ErrorCode can_command_tid_ready_locked(uint8_t node, uint8_t tid)
     {
         return CAN_QUEUE_FULL;
     }
-    uint32_t now = (uint32_t)(hal_time_us() / 1000u),
-             guard = (uint32_t)(can_command_guard_us() / 1000u);
-    return (peer->used & (1u << tid)) && (uint32_t)(now - peer->sentMs[tid]) < guard ? HAL_BUSY
-                                                                                     : ERR_OK;
+    uint32_t now = (uint32_t)(hal_time_us() / 1000u);
+    uint32_t guard = (uint32_t)(can_command_guard_us() / 1000u);
+    if ((peer->used & (1u << tid)) && (uint32_t)(now - peer->sentMs[tid]) < guard)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 void can_command_tid_used_locked(uint8_t node, uint8_t tid)
@@ -101,6 +111,7 @@ ErrorCode can_bridge_retry_command(uint8_t node, uint8_t tid)
     }
     hal_lock(bridge.lock);
     ErrorCode err = HAL_UNKNOWN_ID;
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         CanPending *p = &bridge.pending[i];
@@ -115,8 +126,14 @@ ErrorCode can_bridge_retry_command(uint8_t node, uint8_t tid)
             break;
         }
         can_purge_request_locked(node, CAN_DEVICE_COMMAND_SERVICE);
-        err = can_push_locked(CanardTransferKindRequest, node, p->service, p->priority, p->tid,
-                              p->command, 8, p->deadline);
+        err = can_push_locked(CanardTransferKindRequest,
+                              node,
+                              p->service,
+                              p->priority,
+                              p->tid,
+                              p->command,
+                              8,
+                              p->deadline);
         if (err == ERR_OK)
         {
             p->attempts++;
@@ -133,6 +150,7 @@ unsigned can_response_permit_locked(uint8_t node, uint16_t service, uint8_t tid,
     *created = 0;
     unsigned free = CAN_REQUESTS;
     uint64_t now = hal_time_us();
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         const CanResponse *r = &bridge.replies[i];
@@ -189,6 +207,7 @@ uint64_t can_bridge_response_received_at(uint8_t node, uint16_t service, uint8_t
     }
     uint64_t received = 0;
     hal_lock(bridge.lock);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         const CanResponse *r = &bridge.replies[i];

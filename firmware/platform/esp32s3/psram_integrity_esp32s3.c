@@ -8,9 +8,16 @@
  * with both cores halted after electrical outputs have been isolated. */
 volatile struct
 {
-    uint32_t version, pages, cycles, mismatches;
-    uint32_t cacheErrors, allocationErrors, firstBadWord, maxRoundUs;
-    uint64_t started_us, last_us;
+    uint32_t version;
+    uint32_t pages;
+    uint32_t cycles;
+    uint32_t mismatches;
+    uint32_t cacheErrors;
+    uint32_t allocationErrors;
+    uint32_t firstBadWord;
+    uint32_t maxRoundUs;
+    uint64_t started_us;
+    uint64_t last_us;
     uint32_t reserved[4];
 } psramIntegrityDiag;
 
@@ -51,18 +58,20 @@ void psramIntegrityRound(void)
     const uint32_t page = psramIntegrityDiag.pages % 4u;
     const uint32_t generation = psramIntegrityDiag.cycles + 1u;
     uint32_t *words = storage + page * 256u;
+
     for (uint32_t i = 0; i < 256; ++i)
     {
         words[i] = pattern(page * 256u + i, generation);
     }
-    if (esp_cache_msync(words, 1024,
-                        ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE) != ESP_OK)
+    if (esp_cache_msync(
+            words, 1024, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE) != ESP_OK)
     {
         psramIntegrityDiag.cacheErrors++;
         return;
     }
     /* Volatile reads force actual loads after writeback/invalidation. */
     const volatile uint32_t *check = words;
+
     for (uint32_t i = 0; i < 256; ++i)
     {
         if (check[i] != pattern(page * 256u + i, generation))

@@ -15,11 +15,15 @@
 #include "hal_rows.h"
 #include "row_manager.h"
 #include "generator.h"
-static uint8_t power[16], expanders[3][8], wire[8192];
+static uint8_t power[16];
+static uint8_t expanders[3][8];
+static uint8_t wire[8192];
 static unsigned size;
 static uint16_t voltageRaw;
-static sbb_Frame tx, rx;
-static uint32_t ids, wanted;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static uint32_t ids;
+static uint32_t wanted;
 static uint8_t answered;
 
 static void pump(void)
@@ -27,9 +31,11 @@ static void pump(void)
     simStep(CONTEXT_COMM);
     size += simUsbTake(wire + size, sizeof wire - size);
     unsigned at = 0;
+
     while (at < size)
     {
         unsigned end = at;
+
         while (end < size && wire[end])
         {
             ++end;
@@ -43,8 +49,9 @@ static void pump(void)
             uint8_t raw[600];
             uint16_t len;
             sbb_Frame message;
-            TEST_ASSERT_EQUAL(ERR_OK, message_codec_unframe(wire + at, (uint16_t)(end - at), raw,
-                                                            sizeof raw, &len));
+            TEST_ASSERT_EQUAL(
+                ERR_OK,
+                message_codec_unframe(wire + at, (uint16_t)(end - at), raw, sizeof raw, &len));
             TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, len, &message));
             if (message.request_id == wanted)
             {
@@ -72,13 +79,16 @@ static void drive(unsigned us)
 
 static void send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t len, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t len;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, packet, sizeof packet, &n));
     simUsbInject(packet, n);
+
     for (unsigned i = 0; i < 8; ++i)
     {
         pump();
@@ -96,6 +106,7 @@ static void boot(uint8_t present)
     {
         simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, power, sizeof power);
     }
+
     for (unsigned chip = 0; chip < 3; ++chip)
     {
         if (present & (2u << chip))
@@ -120,6 +131,7 @@ static void checkFault(uint8_t address)
     uint32_t next;
     diagnostics_read(0, records, 32, &count, &next);
     uint8_t found = 0;
+
     for (unsigned i = 0; i < count; ++i)
     {
         if (records[i].message_id == SYS_HARDWARE_CHECK &&
@@ -151,6 +163,7 @@ static void test_healthy_start_proves_every_gate_and_creates_runtime(void)
     TEST_ASSERT_EQUAL(BOARD_MODE_IDLE, mode());
     TEST_ASSERT_TRUE(simContextCreated(CONTEXT_RUNTIME));
     TEST_ASSERT_TRUE(simContextCreated(CONTEXT_CAN));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates((RowId)row));
@@ -161,7 +174,13 @@ static void test_healthy_start_proves_every_gate_and_creates_runtime(void)
 
 static void test_missing_each_chip_is_logged_and_has_no_runtime(void)
 {
-    const uint8_t addresses[] = {0x40, 0x20, 0x21, 0x22};
+    const uint8_t addresses[] = {
+        0x40,
+        0x20,
+        0x21,
+        0x22,
+    };
+
     for (unsigned chip = 0; chip < 4; ++chip)
     {
         if (chip == 2)
@@ -191,6 +210,7 @@ static void test_optional_matrix_absent_boots_normally_and_reports_no_features(v
     TEST_ASSERT_EQUAL(ERR_OK, hal_matrix_presence(&presence));
     TEST_ASSERT_EQUAL(MATRIX_ABSENT, presence);
     TEST_ASSERT_EQUAL(0, simMatrixWrites(NULL, 0xffff));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -199,6 +219,7 @@ static void test_optional_matrix_absent_boots_normally_and_reports_no_features(v
     uint16_t count;
     uint32_t next;
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(0, records, 32, &count, &next));
+
     for (unsigned i = 0; i < count; ++i)
     {
         TEST_ASSERT_NOT_EQUAL(SYS_HARDWARE_CHECK, records[i].message_id);
@@ -255,7 +276,11 @@ static void test_optional_matrix_present_is_advertised_to_flow(void)
 
 static void test_optional_probe_io_and_timeout_are_faults_not_absence(void)
 {
-    const ErrorCode failures[] = {HAL_IO, HAL_TIMEOUT};
+    const ErrorCode failures[] = {
+        HAL_IO,
+        HAL_TIMEOUT,
+    };
+
     for (unsigned i = 0; i < 2; ++i)
     {
         setUp();
@@ -282,7 +307,8 @@ static void test_non_hiz_readback_refuses_program_even_with_all_chips(void)
 
 static void test_recovery_keeps_usb_leds_and_diagnostics_without_mutating_flash(void)
 {
-    uint8_t marker[64] = {0}, slot = 0;
+    uint8_t marker[64] = {0};
+    uint8_t slot = 0;
     hal_storage_write(PARTITION_PKG_0, 0, marker, sizeof marker);
     hal_kv_set(SETTING_PACKAGE_ACTIVE_SLOT, &slot, 1);
     boot(7);
@@ -297,8 +323,14 @@ static void test_recovery_keeps_usb_leds_and_diagnostics_without_mutating_flash(
     send();
     TEST_ASSERT_EQUAL(sbb_Frame_status_tag, rx.which_body);
     TEST_ASSERT_EQUAL(BOARD_MODE_RECOVERY, rx.body.status.board_mode);
-    const unsigned blocked[] = {sbb_Frame_start_tag, sbb_Frame_stop_tag, sbb_Frame_delete_tag,
-                                sbb_Frame_capture_tag, sbb_Frame_factory_reset_tag};
+    const unsigned blocked[] = {
+        sbb_Frame_start_tag,
+        sbb_Frame_stop_tag,
+        sbb_Frame_delete_tag,
+        sbb_Frame_capture_tag,
+        sbb_Frame_factory_reset_tag,
+    };
+
     for (unsigned i = 0; i < sizeof blocked / sizeof blocked[0]; ++i)
     {
         memset(&tx, 0, sizeof tx);
@@ -328,6 +360,7 @@ static void test_recovery_keeps_usb_leds_and_diagnostics_without_mutating_flash(
     drive(50000);
     uint8_t colors[16][3];
     simGetLeds(colors);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_GREATER_THAN(0, colors[row][0]);
@@ -375,6 +408,7 @@ static void test_led_driver_failure_warns_without_blocking_healthy_firmware(void
     uint32_t next;
     diagnostics_read(0, records, 32, &count, &next);
     uint8_t found = 0;
+
     for (unsigned i = 0; i < count; ++i)
     {
         if (records[i].source == LOG_SOURCE_LED_MANAGER && records[i].message_id == HAL_IO &&

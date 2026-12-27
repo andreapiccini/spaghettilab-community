@@ -50,29 +50,52 @@ typedef enum
 
 static struct
 {
-    HalLock *lock, *io;
-    HalQueue *queue, *requests;
-    uint16_t lockedRows, matrixRows, gateRows, userRows, operation;
-    uint16_t urgentRows, urgentMatrixRows, knownRows, isolatedRows;
-    uint8_t urgentRow, urgentRetry, intervened;
-    uint8_t shutdown, verifyPending;
+    HalLock *lock;
+    HalLock *io;
+    HalQueue *queue;
+    HalQueue *requests;
+    uint16_t lockedRows;
+    uint16_t matrixRows;
+    uint16_t gateRows;
+    uint16_t userRows;
+    uint16_t operation;
+    uint16_t urgentRows;
+    uint16_t urgentMatrixRows;
+    uint16_t knownRows;
+    uint16_t isolatedRows;
+    uint8_t urgentRow;
+    uint8_t urgentRetry;
+    uint8_t intervened;
+    uint8_t shutdown;
+    uint8_t verifyPending;
     uint16_t verifiedRows;
     GateState verifyGate;
     ErrorCode shutdownError;
-    uint32_t epoch, requestEpoch;
+    uint32_t epoch;
+    uint32_t requestEpoch;
     TxKind tx;
-    uint8_t configPhase, configReady, configTx[3];
+    uint8_t configPhase;
+    uint8_t configReady;
+    uint8_t configTx[3];
     uint64_t configRetryAt;
     Intervention history[16];
-    uint8_t historyHead, historyCount;
+    uint8_t historyHead;
+    uint8_t historyCount;
     SafetyState publishedState;
-    uint8_t sequence, held, active, reply;
+    uint8_t sequence;
+    uint8_t held;
+    uint8_t active;
+    uint8_t reply;
     GateRequest request;
     GateState *readback;
     HalCompletion result;
     ErrorCode deferredError;
     SafetyState state;
-    uint16_t limitMa, fixedMa, configLimit, limitOld, limitTarget;
+    uint16_t limitMa;
+    uint16_t fixedMa;
+    uint16_t configLimit;
+    uint16_t limitOld;
+    uint16_t limitTarget;
     LimitStage limitStage;
     ErrorCode limitError;
     uint32_t recoveryEpoch;
@@ -82,8 +105,10 @@ static struct
     uint32_t recheckEpoch;
 #endif
     uint64_t recoveries[3];
-    uint8_t recoveryCount, recoveryHead;
-    uint8_t over, published;
+    uint8_t recoveryCount;
+    uint8_t recoveryHead;
+    uint8_t over;
+    uint8_t published;
     uint64_t lastSample;
 } safety;
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
@@ -91,9 +116,13 @@ static struct
  * after the functional window. No control decision depends on these fields. */
 static struct
 {
-    uint64_t at_us, sampleUs;
+    uint64_t at_us;
+    uint64_t sampleUs;
     uint32_t ageUs;
-    uint16_t code, rows, status, reserved;
+    uint16_t code;
+    uint16_t rows;
+    uint16_t status;
+    uint16_t reserved;
 } sbb_safety_freshness_diag;
 
 _Static_assert(sizeof sbb_safety_freshness_diag <= 32, "Safety freshness bench metadata");
@@ -112,7 +141,15 @@ static ErrorCode settingLimitBegin(const uint8_t *value, uint16_t len)
 static ErrorCode settingLimitPoll(void)
 {
     hal_lock(safety.io);
-    ErrorCode err = safety.limitStage != LIMIT_IDLE ? HAL_BUSY : safety.limitError;
+    ErrorCode err;
+    if (safety.limitStage != LIMIT_IDLE)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = safety.limitError;
+    }
     hal_unlock(safety.io);
     return err;
 }
@@ -153,7 +190,10 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
     atomic_store_explicit(&recoveryEpochHint, 0, memory_order_relaxed);
 #endif
-    uint16_t fixed, matrix, user = 300, length = 0;
+    uint16_t fixed;
+    uint16_t matrix;
+    uint16_t user = 300;
+    uint16_t length = 0;
     ErrorCode err = hal_board_limits(&fixed, &matrix);
     if (err != ERR_OK)
     {
@@ -166,7 +206,14 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
         user = stored;
     }
     safety.fixedMa = fixed;
-    safety.limitMa = safety.configLimit = user < fixed ? user : fixed;
+    if (user < fixed)
+    {
+        safety.limitMa = safety.configLimit = user;
+    }
+    else
+    {
+        safety.limitMa = safety.configLimit = fixed;
+    }
     if (!safety.limitMa)
     {
         return SYS_INVALID_VALUE;
@@ -194,13 +241,13 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
     uint8_t sub;
     if (err == ERR_OK)
     {
-        err = settings_register_apply(SETTING_USER_CURRENT_LIMIT_MA, settingLimitBegin,
-                                      settingLimitPoll);
+        err = settings_register_apply(
+            SETTING_USER_CURRENT_LIMIT_MA, settingLimitBegin, settingLimitPoll);
     }
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_SAFETY_SUPERVISOR, SUBSCRIBER_SYSTEM_ACTION,
-                                          settingsChanged, &sub);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_SAFETY_SUPERVISOR, SUBSCRIBER_SYSTEM_ACTION, settingsChanged, &sub);
     }
     if (err == ERR_OK)
     {
@@ -253,8 +300,8 @@ static void publishState(void)
     hal_unlock(safety.lock);
     if (changed)
     {
-        (void)internal_bus_publish(TOPIC_SAFETY_STATE, LOG_SOURCE_SAFETY_SUPERVISOR,
-                                   (uint8_t *)&value, 4);
+        (void)internal_bus_publish(
+            TOPIC_SAFETY_STATE, LOG_SOURCE_SAFETY_SUPERVISOR, (uint8_t *)&value, 4);
     }
 }
 
@@ -289,19 +336,35 @@ static ErrorCode safetyRound(void)
         uint32_t ua = (uint32_t)lroundf(fabsf(reading.amps) * 1000000.0f);
         if (ua > (uint32_t)safety.limitMa * 1000u)
         {
-            safety.state = safety.over ? SAFETY_TRIPPED : SAFETY_WARNING;
+            if (safety.over)
+            {
+                safety.state = SAFETY_TRIPPED;
+            }
+            else
+            {
+                safety.state = SAFETY_WARNING;
+            }
             safety.over = 1;
         }
         else
         {
             safety.over = 0;
-            safety.state = ua > (uint32_t)safety.limitMa * 800u ? SAFETY_WARNING : SAFETY_NORMAL;
+            if (ua > (uint32_t)safety.limitMa * 800u)
+            {
+                safety.state = SAFETY_WARNING;
+            }
+            else
+            {
+                safety.state = SAFETY_NORMAL;
+            }
         }
     }
     SafetyState state = safety.state;
     uint8_t hasRows = (safety.userRows | safety.gateRows | safety.matrixRows) != 0;
     hal_unlock(safety.lock);
-    uint8_t active = 0, latched = 0, en = 0;
+    uint8_t active = 0;
+    uint8_t latched = 0;
+    uint8_t en = 0;
     (void)hal_safety_alert_state(&active, &latched);
     (void)hal_signal_read(SIGNAL_VPORT_EN, &en);
     if (active || latched)
@@ -323,9 +386,21 @@ static ErrorCode safetyRound(void)
         return err;
     }
     (void)safety_supervisor_state(&state);
-    return state == SAFETY_TRIPPED   ? SAF_OVERCURRENT
-           : state == SAFETY_WARNING ? SAF_WARNING
-                                     : ERR_OK;
+    if (state == SAFETY_TRIPPED)
+    {
+        return SAF_OVERCURRENT;
+    }
+    else
+    {
+        if (state == SAFETY_WARNING)
+        {
+            return SAF_WARNING;
+        }
+        else
+        {
+            return ERR_OK;
+        }
+    }
 }
 
 /* SAF-03: permission is a snapshot, not an authorization token. Dispatch
@@ -344,16 +419,36 @@ ErrorCode safety_supervisor_allow_change(RowId row, RowMode mode)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t active = 0, latched = 0;
+    uint8_t active = 0;
+    uint8_t latched = 0;
     if (hal_safety_alert_state(&active, &latched) == ERR_OK && (active || latched))
     {
         return SAF_OVERCURRENT;
     }
     hal_lock(safety.lock);
-    ErrorCode err = safety.state == SAFETY_TRIPPED      ? SAF_OVERCURRENT
-                    : (safety.lockedRows & (1u << row)) ? ROW_LOCKED
-                    : !safety.configReady               ? HAL_BUSY
-                                                        : ERR_OK;
+    ErrorCode err;
+    if (safety.state == SAFETY_TRIPPED)
+    {
+        err = SAF_OVERCURRENT;
+    }
+    else
+    {
+        if ((safety.lockedRows & (1u << row)))
+        {
+            err = ROW_LOCKED;
+        }
+        else
+        {
+            if (!safety.configReady)
+            {
+                err = HAL_BUSY;
+            }
+            else
+            {
+                err = ERR_OK;
+            }
+        }
+    }
     hal_unlock(safety.lock);
     if (err != ERR_OK)
     {
@@ -391,8 +486,14 @@ static ErrorCode gatePermission(const GateRequest *request)
     /* De-energizing must remain possible while tripped or measurement lost. */
     if (request->kind == GATE_REQUEST_MATRIX)
     {
-        return !request->value ? ERR_OK
-                               : safety_supervisor_allow_change(request->row, ROW_MODE_NET);
+        if (!request->value)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return safety_supervisor_allow_change(request->row, ROW_MODE_NET);
+        }
     }
     if (request->value != GATES_HIZ)
     {
@@ -404,10 +505,23 @@ static ErrorCode gatePermission(const GateRequest *request)
             return ROW_FORBIDDEN;
         }
     }
-    return request->value == GATES_HIZ
-               ? ERR_OK
-               : safety_supervisor_allow_change(
-                     request->row, request->value == GATES_VCC ? ROW_MODE_POWER : ROW_MODE_GROUND);
+    if (request->value == GATES_HIZ)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        RowMode selectedMode;
+        if (request->value == GATES_VCC)
+        {
+            selectedMode = ROW_MODE_POWER;
+        }
+        else
+        {
+            selectedMode = ROW_MODE_GROUND;
+        }
+        return safety_supervisor_allow_change(request->row, selectedMode);
+    }
 }
 
 ErrorCode safety_supervisor_request_gates(const GateRequest *request)
@@ -420,8 +534,20 @@ ErrorCode safety_supervisor_request_gates(const GateRequest *request)
     {
         return ROW_UNKNOWN;
     }
-    if (request->kind > GATE_REQUEST_MATRIX ||
-        request->value > (request->kind == GATE_REQUEST_MATRIX ? 1 : GATES_GND))
+    int conditionMatches;
+    conditionMatches = (request->kind > GATE_REQUEST_MATRIX) != 0;
+    if (!conditionMatches)
+    {
+        if (request->kind == GATE_REQUEST_MATRIX)
+        {
+            conditionMatches = (request->value > (1)) != 0;
+        }
+        else
+        {
+            conditionMatches = (request->value > (GATES_GND)) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return HAL_FORBIDDEN;
     }
@@ -445,10 +571,16 @@ static ErrorCode onCompletion(const HalCompletion *completion)
     }
     if (completion->operation_id == HAL_OPERATION_SAFETY_ALERT)
     {
-        uint8_t active = 0, latched = 0;
-        return hal_safety_alert_state(&active, &latched) == ERR_OK && (active || latched)
-                   ? onAlert()
-                   : ERR_OK;
+        uint8_t active = 0;
+        uint8_t latched = 0;
+        if (hal_safety_alert_state(&active, &latched) == ERR_OK && (active || latched))
+        {
+            return onAlert();
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     if (!safety.active || completion->operation_id != safety.operation)
     {
@@ -486,7 +618,14 @@ static ErrorCode onCompletion(const HalCompletion *completion)
             safety.configReady = 0;
             if (safety.limitStage == LIMIT_APPLY || safety.limitStage == LIMIT_ROLLBACK)
             {
-                safety.limitError = completion->status != ERR_OK ? completion->status : HAL_IO;
+                if (completion->status != ERR_OK)
+                {
+                    safety.limitError = completion->status;
+                }
+                else
+                {
+                    safety.limitError = HAL_IO;
+                }
                 safety.limitStage = LIMIT_ROLLBACK;
                 safety.configLimit = safety.limitOld;
                 safety.configPhase = 1;
@@ -568,8 +707,8 @@ static ErrorCode onCompletion(const HalCompletion *completion)
         }
         if (completion->status != ERR_OK)
         {
-            diagnostics_log(LOG_ERROR, LOG_SOURCE_SAFETY_SUPERVISOR, completion->status,
-                            safety.urgentRow, 0);
+            diagnostics_log(
+                LOG_ERROR, LOG_SOURCE_SAFETY_SUPERVISOR, completion->status, safety.urgentRow, 0);
         }
         return completion->status;
     }
@@ -581,8 +720,15 @@ static ErrorCode onCompletion(const HalCompletion *completion)
     {
         uint16_t bit = (uint16_t)(1u << safety.request.row);
         hal_lock(safety.lock);
-        uint16_t *rows =
-            safety.request.kind == GATE_REQUEST_MATRIX ? &safety.matrixRows : &safety.gateRows;
+        uint16_t *rows;
+        if (safety.request.kind == GATE_REQUEST_MATRIX)
+        {
+            rows = &safety.matrixRows;
+        }
+        else
+        {
+            rows = &safety.gateRows;
+        }
         if (safety.request.value)
         {
             *rows |= bit;
@@ -603,7 +749,15 @@ static ErrorCode onCompletion(const HalCompletion *completion)
         {
             permission = SAF_OVERCURRENT;
         }
-        ErrorCode err = permission != ERR_OK ? permission : completion->status;
+        ErrorCode err;
+        if (permission != ERR_OK)
+        {
+            err = permission;
+        }
+        else
+        {
+            err = completion->status;
+        }
         if (err != ERR_OK)
         {
             safety.deferredError = err;
@@ -612,10 +766,17 @@ static ErrorCode onCompletion(const HalCompletion *completion)
         }
     }
     safety.reply = 1;
+    ErrorCode selectedStatus;
+    if (completion->status != ERR_OK)
+    {
+        selectedStatus = completion->status;
+    }
+    else
+    {
+        selectedStatus = safety.deferredError;
+    }
     safety.result =
-        (HalCompletion){safety.request.done.operation_id,
-                        completion->status != ERR_OK ? completion->status : safety.deferredError,
-                        completion->length};
+        (HalCompletion){safety.request.done.operation_id, selectedStatus, completion->length};
     return completion->status;
 }
 
@@ -633,8 +794,8 @@ static void requestsRound(void)
     if (safety.verifyPending)
     {
         safety.operation = next_operation();
-        ErrorCode err = hal_row_read_gates(safety.urgentRow, &safety.verifyGate,
-                                           (Completion){safety.queue, safety.operation});
+        ErrorCode err = hal_row_read_gates(
+            safety.urgentRow, &safety.verifyGate, (Completion){safety.queue, safety.operation});
         if (err == ERR_OK)
         {
             safety.active = 1;
@@ -653,8 +814,17 @@ static void requestsRound(void)
     if (safety.urgentRows || safety.urgentMatrixRows)
     {
         uint8_t matrix = safety.urgentRows == 0;
-        uint16_t mask = matrix ? safety.urgentMatrixRows : safety.urgentRows;
+        uint16_t mask;
+        if (matrix)
+        {
+            mask = safety.urgentMatrixRows;
+        }
+        else
+        {
+            mask = safety.urgentRows;
+        }
         unsigned row = 0;
+
         while (!(mask & (1u << row)))
         {
             ++row;
@@ -662,12 +832,26 @@ static void requestsRound(void)
         safety.operation = next_operation();
         safety.urgentRow = row;
         Completion done = {safety.queue, safety.operation};
-        ErrorCode err =
-            matrix ? hal_matrix_connect(row, 7, 0, done) : hal_row_set_gates(row, GATES_HIZ, done);
+        ErrorCode err;
+        if (matrix)
+        {
+            err = hal_matrix_connect(row, 7, 0, done);
+        }
+        else
+        {
+            err = hal_row_set_gates(row, GATES_HIZ, done);
+        }
         if (err == ERR_OK)
         {
             safety.active = 1;
-            safety.tx = matrix ? TX_URGENT_MATRIX : TX_URGENT;
+            if (matrix)
+            {
+                safety.tx = TX_URGENT_MATRIX;
+            }
+            else
+            {
+                safety.tx = TX_URGENT;
+            }
         }
         else if (err != HAL_BUSY && err != HAL_QUEUE_FULL)
         {
@@ -712,14 +896,39 @@ static void requestsRound(void)
         {
             counts = 32767;
         }
-        uint16_t value = safety.configPhase == 0   ? 0
-                         : safety.configPhase == 1 ? (uint16_t)counts
-                                                   : 0x8000;
-        safety.configTx[0] = safety.configPhase == 1 ? 7 : 6;
+        uint16_t value;
+        if (safety.configPhase == 0)
+        {
+            value = 0;
+        }
+        else
+        {
+            if (safety.configPhase == 1)
+            {
+                value = (uint16_t)counts;
+            }
+            else
+            {
+                value = 0x8000;
+            }
+        }
+        if (safety.configPhase == 1)
+        {
+            safety.configTx[0] = 7;
+        }
+        else
+        {
+            safety.configTx[0] = 6;
+        }
         safety.configTx[1] = (uint8_t)(value >> 8);
         safety.configTx[2] = (uint8_t)value;
         safety.operation = next_operation();
-        ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, safety.configTx, 3, NULL, 0,
+        ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL,
+                                         0x40,
+                                         safety.configTx,
+                                         3,
+                                         NULL,
+                                         0,
                                          (Completion){safety.queue, safety.operation});
         if (err == ERR_OK)
         {
@@ -740,7 +949,14 @@ static void requestsRound(void)
         if (!safety.readback && safety.request.value && stale && safety.result.status == ERR_OK)
         {
             ErrorCode permission = gatePermission(&safety.request);
-            safety.result.status = permission == ERR_OK ? SAF_OVERCURRENT : permission;
+            if (permission == ERR_OK)
+            {
+                safety.result.status = SAF_OVERCURRENT;
+            }
+            else
+            {
+                safety.result.status = permission;
+            }
         }
         if (safety.request.done.queue &&
             hal_queue_send(safety.request.done.queue, &safety.result) != ERR_OK)
@@ -768,7 +984,15 @@ static void requestsRound(void)
     hal_lock(safety.lock);
     uint8_t stale = safety.requestEpoch != safety.epoch;
     hal_unlock(safety.lock);
-    ErrorCode err = safety.readback ? ERR_OK : gatePermission(&safety.request);
+    ErrorCode err;
+    if (safety.readback)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = gatePermission(&safety.request);
+    }
     if (!safety.readback && stale && safety.request.value && err == ERR_OK)
     {
         err = SAF_OVERCURRENT;
@@ -788,10 +1012,21 @@ static void requestsRound(void)
     {
         safety.operation = next_operation();
         Completion done = {safety.queue, safety.operation};
-        err = safety.readback ? hal_row_read_gates(safety.request.row, safety.readback, done)
-              : safety.request.kind == GATE_REQUEST_MATRIX
-                  ? hal_matrix_connect(safety.request.row, 7, safety.request.value, done)
-                  : hal_row_set_gates(safety.request.row, (GateState)safety.request.value, done);
+        if (safety.readback)
+        {
+            err = hal_row_read_gates(safety.request.row, safety.readback, done);
+        }
+        else
+        {
+            if (safety.request.kind == GATE_REQUEST_MATRIX)
+            {
+                err = hal_matrix_connect(safety.request.row, 7, safety.request.value, done);
+            }
+            else
+            {
+                err = hal_row_set_gates(safety.request.row, (GateState)safety.request.value, done);
+            }
+        }
         if (err == ERR_OK)
         {
             if (!safety.readback && safety.request.value)
@@ -849,9 +1084,21 @@ ErrorCode safety_supervisor_vport(uint8_t enabled)
     if (enabled)
     {
         PowerReading reading;
-        err = safety.state == SAFETY_TRIPPED ? SAF_OVERCURRENT
-              : !safety.configReady          ? HAL_BUSY
-                                             : power_last_reading(&reading);
+        if (safety.state == SAFETY_TRIPPED)
+        {
+            err = SAF_OVERCURRENT;
+        }
+        else
+        {
+            if (!safety.configReady)
+            {
+                err = HAL_BUSY;
+            }
+            else
+            {
+                err = power_last_reading(&reading);
+            }
+        }
     }
     if (err == ERR_OK)
     {
@@ -902,17 +1149,55 @@ static void intervene(ErrorCode code, const PowerReading *reading)
     safety.isolatedRows &= (uint16_t)~rows;
     safety.urgentRows |= rows;
     safety.urgentMatrixRows |= safety.matrixRows | unknown;
-    int32_t ma = reading && isfinite(reading->amps) ? (int32_t)lroundf(reading->amps * 1000.0f) : 0;
+    int32_t ma;
+    if (reading && isfinite(reading->amps))
+    {
+        ma = (int32_t)lroundf(reading->amps * 1000.0f);
+    }
+    else
+    {
+        ma = 0;
+    }
     Intervention record = {hal_time_us(), code, rows, ma};
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
-    uint64_t sample = reading ? reading->timestamp_us : 0;
-    uint64_t age = record.timestamp_us >= sample ? record.timestamp_us - sample : UINT64_MAX;
+    uint64_t sample;
+    if (reading)
+    {
+        sample = reading->timestamp_us;
+    }
+    else
+    {
+        sample = 0;
+    }
+    uint64_t age;
+    if (record.timestamp_us >= sample)
+    {
+        age = record.timestamp_us - sample;
+    }
+    else
+    {
+        age = UINT64_MAX;
+    }
     sbb_safety_freshness_diag.at_us = record.timestamp_us;
     sbb_safety_freshness_diag.sampleUs = sample;
-    sbb_safety_freshness_diag.ageUs = age > UINT32_MAX ? UINT32_MAX : (uint32_t)age;
+    if (age > UINT32_MAX)
+    {
+        sbb_safety_freshness_diag.ageUs = UINT32_MAX;
+    }
+    else
+    {
+        sbb_safety_freshness_diag.ageUs = (uint32_t)age;
+    }
     sbb_safety_freshness_diag.code = code;
     sbb_safety_freshness_diag.rows = rows;
-    sbb_safety_freshness_diag.status = reading ? reading->status : PWR_READING_FAILED;
+    if (reading)
+    {
+        sbb_safety_freshness_diag.status = reading->status;
+    }
+    else
+    {
+        sbb_safety_freshness_diag.status = PWR_READING_FAILED;
+    }
 #endif
     safety.history[safety.historyHead] = record;
     safety.historyHead = (safety.historyHead + 1) % 16;
@@ -923,6 +1208,7 @@ static void intervene(ErrorCode code, const PowerReading *reading)
     hal_unlock(safety.lock);
     (void)hal_pwm_stop((PinRef){1, SIGNAL_GEN_PWM});
     (void)hal_analog_write(SIGNAL_GEN_PWM, 0);
+
     /* Immediate task-side pin override; publisher callbacks remain atomic-only. */
     for (unsigned row = 0; row < 16; ++row)
     {
@@ -931,14 +1217,16 @@ static void intervene(ErrorCode code, const PowerReading *reading)
             (void)hal_pin_mode(row, PIN_INPUT);
         }
     }
-    uint8_t event[8] = {(uint8_t)code,
-                        (uint8_t)(code >> 8),
-                        (uint8_t)rows,
-                        (uint8_t)(rows >> 8),
-                        (uint8_t)ma,
-                        (uint8_t)((uint32_t)ma >> 8),
-                        (uint8_t)((uint32_t)ma >> 16),
-                        (uint8_t)((uint32_t)ma >> 24)};
+    uint8_t event[8] = {
+        (uint8_t)code,
+        (uint8_t)(code >> 8),
+        (uint8_t)rows,
+        (uint8_t)(rows >> 8),
+        (uint8_t)ma,
+        (uint8_t)((uint32_t)ma >> 8),
+        (uint8_t)((uint32_t)ma >> 16),
+        (uint8_t)((uint32_t)ma >> 24),
+    };
     (void)internal_bus_publish(TOPIC_SAFETY_FAULT, LOG_SOURCE_SAFETY_SUPERVISOR, event, 8);
     diagnostics_log(LOG_ERROR, LOG_SOURCE_SAFETY_SUPERVISOR, 0xf008, code, ma);
 }
@@ -975,8 +1263,17 @@ ErrorCode safety_supervisor_history(Intervention *out, uint8_t capacity, uint8_t
         return HAL_INVALID_PARAM;
     }
     hal_lock(safety.lock);
-    uint8_t n = capacity < safety.historyCount ? capacity : safety.historyCount;
+    uint8_t n;
+    if (capacity < safety.historyCount)
+    {
+        n = capacity;
+    }
+    else
+    {
+        n = safety.historyCount;
+    }
     uint8_t from = (safety.historyHead + 16 - n) % 16;
+
     for (unsigned i = 0; i < n; ++i)
     {
         out[i] = safety.history[(from + i) % 16];
@@ -997,7 +1294,8 @@ ErrorCode safety_supervisor_round(void)
     if (atomic_load(&limit_changed))
     {
         uint8_t bytes[2] = {0};
-        uint16_t len, current = 0;
+        uint16_t len;
+        uint16_t current = 0;
         ErrorCode read = settings_read(SETTING_USER_CURRENT_LIMIT_MA, bytes, 2, &len);
         uint16_t target = (uint16_t)(bytes[0] | ((uint16_t)bytes[1] << 8));
         ErrorCode state = safety_supervisor_limit_state(&current);
@@ -1047,7 +1345,8 @@ ErrorCode safety_supervisor_recover(OwnerId who)
     hal_lock(safety.io);
     hal_lock(safety.lock);
     PowerReading reading;
-    uint8_t active = 1, latched = 1;
+    uint8_t active = 1;
+    uint8_t latched = 1;
     ErrorCode err = power_last_reading(&reading);
     if (err == ERR_OK)
     {
@@ -1055,6 +1354,7 @@ ErrorCode safety_supervisor_recover(OwnerId who)
     }
     uint64_t now = hal_time_us();
     unsigned recent = 0;
+
     for (unsigned i = 0; i < safety.recoveryCount; ++i)
     {
         if (now - safety.recoveries[i] < 60000000u)
@@ -1124,7 +1424,14 @@ ErrorCode safety_supervisor_recover(OwnerId who)
     {
         publishState();
     }
-    return err == ERR_OK ? ERR_OK : SAF_RECOVER_REFUSED;
+    if (err == ERR_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return SAF_RECOVER_REFUSED;
+    }
 }
 
 ErrorCode safety_supervisor_recovery_state(uint32_t *epoch, uint8_t *ready)
@@ -1134,7 +1441,8 @@ ErrorCode safety_supervisor_recovery_state(uint32_t *epoch, uint8_t *ready)
         return HAL_INVALID_PARAM;
     }
     hal_lock(safety.lock);
-    uint8_t active = 0, latched = 0;
+    uint8_t active = 0;
+    uint8_t latched = 0;
     hal_safety_alert_state(&active, &latched);
     *epoch = safety.recoveryEpoch;
     *ready = safety.state != SAFETY_TRIPPED && !safety.lockedRows && safety.configReady &&
@@ -1151,7 +1459,15 @@ ErrorCode safety_supervisor_set_user_limit(uint16_t ma)
     }
     hal_lock(safety.io);
     hal_lock(safety.lock);
-    ErrorCode err = safety.limitStage != LIMIT_IDLE || !safety.configReady ? HAL_BUSY : ERR_OK;
+    ErrorCode err;
+    if (safety.limitStage != LIMIT_IDLE || !safety.configReady)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         safety.limitTarget = ma;
@@ -1175,9 +1491,22 @@ ErrorCode safety_supervisor_limit_state(uint16_t *effective)
     }
     hal_lock(safety.io);
     *effective = safety.limitMa;
-    ErrorCode err = safety.limitError                 ? safety.limitError
-                    : safety.limitStage != LIMIT_IDLE ? HAL_BUSY
-                                                      : ERR_OK;
+    ErrorCode err;
+    if (safety.limitError)
+    {
+        err = safety.limitError;
+    }
+    else
+    {
+        if (safety.limitStage != LIMIT_IDLE)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+    }
     hal_unlock(safety.io);
     return err;
 }
@@ -1276,13 +1605,36 @@ ErrorCode safety_supervisor_shutdown_begin(void)
 ErrorCode safety_supervisor_shutdown_poll(void)
 {
     hal_lock(safety.io);
-    ErrorCode err =
-        !safety.shutdown ? PRG_STATE_NOT_ALLOWED
-        : (safety.active || safety.verifyPending || safety.urgentRows || safety.urgentMatrixRows)
-            ? HAL_BUSY
-        : safety.shutdownError != ERR_OK ? safety.shutdownError
-        : safety.verifiedRows == 0xffff  ? ERR_OK
-                                         : HAL_IO;
+    ErrorCode err;
+    if (!safety.shutdown)
+    {
+        err = PRG_STATE_NOT_ALLOWED;
+    }
+    else
+    {
+        if ((safety.active || safety.verifyPending || safety.urgentRows || safety.urgentMatrixRows))
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            if (safety.shutdownError != ERR_OK)
+            {
+                err = safety.shutdownError;
+            }
+            else
+            {
+                if (safety.verifiedRows == 0xffff)
+                {
+                    err = ERR_OK;
+                }
+                else
+                {
+                    err = HAL_IO;
+                }
+            }
+        }
+    }
     hal_unlock(safety.io);
     return err;
 }

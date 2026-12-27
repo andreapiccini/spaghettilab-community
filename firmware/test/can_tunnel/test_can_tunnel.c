@@ -17,15 +17,19 @@
 #include "sim_control.h"
 #include "error_codes.h"
 static uint8_t firmwareMode;
-static HalQueue *queue, *usb;
-static uint8_t node, remote;
+static HalQueue *queue;
+static HalQueue *usb;
+static uint8_t node;
+static uint8_t remote;
 static uint64_t uid;
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static unsigned calls;
 static FlowChannel calledChannel;
 static uint32_t startupMemory;
 static uint8_t usbBytes[8192];
-static unsigned usbLen, usbAt;
+static unsigned usbLen;
+static unsigned usbAt;
 
 static void roundRx(void)
 {
@@ -35,6 +39,7 @@ static void roundRx(void)
         return;
     }
     CanFrame f;
+
     while (hal_queue_receive(queue, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -44,12 +49,21 @@ static void roundRx(void)
 static uint16_t crc16(const uint8_t *data, unsigned size)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned n = 0; n < 8; n++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -86,7 +100,9 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, unsigned tid
             bytes[length - 1] ^= 1;
         }
     }
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     do
     {
         CanFrame frame = {.id = id, .timestamp_us = hal_time_us()};
@@ -100,8 +116,20 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, unsigned tid
             memcpy(frame.data, bytes + at, n);
         }
         at += n;
-        frame.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == length ? 0x40 : 0) |
-                                  (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == length)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags);
         frame.len = n + 1;
         simCanInject(&frame);
         roundRx();
@@ -112,8 +140,10 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, unsigned tid
 static unsigned takeTransfer(uint32_t mask, uint32_t expected, uint8_t *data, unsigned *tid)
 {
     CanFrame frame;
-    unsigned count = 0, index = 0;
+    unsigned count = 0;
+    unsigned index = 0;
     uint8_t firstTid = 0;
+
     for (unsigned rounds = 0; rounds < 32; rounds++)
     {
         if (firmwareMode)
@@ -124,6 +154,7 @@ static unsigned takeTransfer(uint32_t mask, uint32_t expected, uint8_t *data, un
         {
             can_bridge_round();
         }
+
         while (simCanTake(&frame))
         {
             if ((frame.id & mask) != expected)
@@ -190,7 +221,14 @@ static void boot(uint8_t warm)
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_init(queue));
     simBigMemoryUsage(&startupMemory, NULL);
     can_bridge_node_id(&node);
-    remote = node == 1 ? 2 : 1;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
     hal_unique_id(&uid);
     if (warm)
     {
@@ -218,6 +256,7 @@ static void comm(void)
         return;
     }
     UsbEvent e;
+
     while (hal_queue_receive(usb, &e, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&e));
@@ -242,8 +281,10 @@ static void flush(void)
 
 static void sendUsb(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, size;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t size;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, wire, sizeof wire, &size));
     simUsbInject(wire, size);
@@ -254,6 +295,7 @@ static void sendUsb(void)
 static uint8_t usbReply(void)
 {
     unsigned end = usbAt;
+
     while (end < usbLen && usbBytes[end])
     {
         end++;
@@ -358,6 +400,7 @@ static unsigned drainResponses(void)
     CanFrame f;
     unsigned n = 0;
     can_bridge_round();
+
     while (simCanTake(&f))
     {
         if ((f.id & 0x1fffffff) == service_id(node, remote, 200, 0))
@@ -381,6 +424,7 @@ static void test_forwarded_read_rows_uses_reset_barrier_and_never_calls_local_ha
     TEST_ASSERT_EQUAL(sbb_Frame_rows_state_tag, rx.which_body);
     TEST_ASSERT_EQUAL(0, calls);
     CanFrame f;
+
     while (simCanTake(&f))
     {
         TEST_ASSERT_FALSE((f.id & (1u << 25)) && ((f.id >> 14) & 511) == 200);
@@ -400,7 +444,8 @@ static void test_endpoint_executes_in_comm_and_replays_duplicate_flow_id(void)
     TEST_ASSERT_EQUAL(CHANNEL_CAN_TUNNEL, calledChannel);
     flush();
     uint8_t raw[600];
-    unsigned tid, len = takeTunnel(0, raw, &tid);
+    unsigned tid;
+    unsigned len = takeTunnel(0, raw, &tid);
     TEST_ASSERT_EQUAL(0, tid);
     message_codec_decode(raw, (uint16_t)len, &rx);
     TEST_ASSERT_EQUAL(44, rx.request_id);
@@ -542,7 +587,8 @@ static void test_internal_keepalive_uses_no_client_request_id(void)
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_confirm_management_peer(1, 111, remote, hal_time_us()));
     comm();
     uint8_t raw[600];
-    unsigned tid, len = takeTunnel(1, raw, &tid);
+    unsigned tid;
+    unsigned len = takeTunnel(1, raw, &tid);
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, (uint16_t)len, &rx));
     TEST_ASSERT_EQUAL(0, rx.request_id);
     TEST_ASSERT_EQUAL(sbb_Frame_ping_tag, rx.which_body);
@@ -616,6 +662,7 @@ static void test_tunnel_only_keepalive_refreshes_the_endpoint_without_consuming_
     takeTunnel(0, raw, &tid);
     uint32_t epoch = flow_channel_epoch();
     uint8_t linked;
+
     for (unsigned i = 1; i <= 4; i++)
     {
         simAdvanceUs(1000000);
@@ -632,6 +679,7 @@ static void test_tunnel_only_keepalive_refreshes_the_endpoint_without_consuming_
         TEST_ASSERT_EQUAL(epoch, flow_channel_epoch());
         TEST_ASSERT_EQUAL(1, calls);
     }
+
     for (unsigned i = 0; i < 3; i++)
     {
         simAdvanceUs(1000000);
@@ -747,11 +795,16 @@ static void test_async_reverse_reply_after_usb_disconnect_cannot_take_can_contro
 
 static struct
 {
-    uint8_t bytes[604], tid, toggle;
+    uint8_t bytes[604];
+    uint8_t tid;
+    uint8_t toggle;
     unsigned len;
 } peerRx[2];
 
-static unsigned realSamples, realChunks, realResults, realReceipts;
+static unsigned realSamples;
+static unsigned realChunks;
+static unsigned realResults;
+static unsigned realReceipts;
 static uint32_t realCaptureId;
 static uint8_t realLast;
 
@@ -760,6 +813,7 @@ static uint8_t realLast;
 static void realPeerDrain(void)
 {
     CanFrame f;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)) || ((f.id >> 14) & 511) != 200 || ((f.id >> 7) & 127) != remote)
@@ -823,10 +877,12 @@ static void realPeerDrain(void)
             TEST_ASSERT_EQUAL(realCaptureId, sample->capture_id);
             TEST_ASSERT_EQUAL(0, sample->data.size % 2);
             TEST_ASSERT_LESS_OR_EQUAL(512, sample->data.size);
+
             for (unsigned n = 0; n < sample->data.size; n += 2)
             {
-                TEST_ASSERT_EQUAL(4, (unsigned)sample->data.bytes[n] |
-                                         ((unsigned)sample->data.bytes[n + 1] << 8));
+                TEST_ASSERT_EQUAL(4,
+                                  (unsigned)sample->data.bytes[n] |
+                                      ((unsigned)sample->data.bytes[n + 1] << 8));
             }
             realSamples += sample->data.size / 2;
             realChunks++;
@@ -869,7 +925,14 @@ static void test_real_four_second_capture_over_can_keeps_result_and_samples_sepa
     realDrive(3100000, 0);
     TEST_ASSERT_FALSE(simRestartRequested());
     can_bridge_node_id(&node);
-    remote = node == 1 ? 2 : 1;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
     hal_unique_id(&uid);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_confirm_management_peer(1, 111, remote, hal_time_us()));
     memset(&tx, 0, sizeof tx);
@@ -880,7 +943,8 @@ static void test_real_four_second_capture_over_can_keeps_result_and_samples_sepa
     comm();
     flush();
     uint8_t raw[600];
-    unsigned tid, len = takeTunnel(0, raw, &tid);
+    unsigned tid;
+    unsigned len = takeTunnel(0, raw, &tid);
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, (uint16_t)len, &rx));
     TEST_ASSERT_EQUAL(sbb_Frame_info_tag, rx.which_body);
     memset(&tx, 0, sizeof tx);
@@ -895,6 +959,7 @@ static void test_real_four_second_capture_over_can_keeps_result_and_samples_sepa
     TEST_ASSERT_EQUAL(2, rx.request_id);
     TEST_ASSERT_EQUAL(sbb_Frame_rows_state_tag, rx.which_body);
     TEST_ASSERT_EQUAL(16, rx.body.rows_state.rows_count);
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(row, rx.body.rows_state.rows[row].row);
@@ -936,6 +1001,7 @@ static void test_real_four_second_capture_over_can_keeps_result_and_samples_sepa
     tx.which_body = sbb_Frame_capture_tag;
     tx.body.capture = (sbb_Capture){.rows = 4, .rate_hz = 1000, .duration_ms = 4000};
     injectFrame(1, 4);
+
     for (unsigned second = 0; second < 4; second++)
     {
         realDrive(1000000, 1);
@@ -962,6 +1028,7 @@ static void test_eight_deferred_requests_leave_wire_slots_for_results_and_bound_
     openMasterPeer();
     uint8_t raw[600];
     unsigned tid;
+
     for (unsigned i = 0; i < 8; i++)
     {
         memset(&tx, 0, sizeof tx);
@@ -1008,13 +1075,20 @@ static void test_eight_deferred_requests_leave_wire_slots_for_results_and_bound_
 static void test_deferred_receipt_requires_a_complete_valid_flow_body_before_dispatch(void)
 {
     flow_channel_register(sbb_Frame_start_tag, deferred);
-    const uint8_t malformed[] = {8, 77, 0x8a,
-                                 1, 1,  0xff}; /* Valid envelope, invalid nested Start. */
+    const uint8_t malformed[] = {
+        8,
+        77,
+        0x8a,
+        1,
+        1,
+        0xff,
+    }; /* Valid envelope, invalid nested Start. */
     injectTunnel(1, malformed, sizeof malformed, 0);
     comm();
     flush();
     uint8_t raw[600];
-    unsigned tid, len = takeTunnel(0, raw, &tid);
+    unsigned tid;
+    unsigned len = takeTunnel(0, raw, &tid);
     TEST_ASSERT_GREATER_THAN(0, len);
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, (uint16_t)len, &rx));
     TEST_ASSERT_EQUAL(sbb_Frame_error_tag, rx.which_body);
@@ -1030,6 +1104,7 @@ static void test_bulk_wrap_wait_is_not_counted_as_the_on_wire_rpc_deadline(void)
     openMasterPeer();
     uint8_t raw[600];
     unsigned tid;
+
     for (unsigned i = 0; i < 30; i++)
     {
         simAdvanceUs(10000);
@@ -1061,6 +1136,7 @@ static void test_bulk_wrap_wait_is_not_counted_as_the_on_wire_rpc_deadline(void)
     tx.request_id = 1000;
     tx.which_body = sbb_Frame_ping_tag;
     sendUsb();
+
     while (usbReply())
     {
         TEST_ASSERT_NOT_EQUAL(131, rx.request_id);
@@ -1071,6 +1147,7 @@ static void test_bulk_wrap_wait_is_not_counted_as_the_on_wire_rpc_deadline(void)
     tx.request_id = 1001;
     tx.which_body = sbb_Frame_ping_tag;
     sendUsb();
+
     while (usbReply())
     {
         TEST_ASSERT_NOT_EQUAL(131, rx.request_id);
@@ -1106,15 +1183,26 @@ static void test_cold_guard_queues_known_boards_but_unknown_uid_is_reported_imme
     tx.target_board = 111;
     sendUsb();
     TEST_ASSERT_FALSE(usbReply());
+
     for (unsigned i = 0; i < 3; i++)
     {
-        simAdvanceUs(i == 2 ? 1001000 : 1000000);
+        uint64_t selectedUs;
+        if (i == 2)
+        {
+            selectedUs = 1001000;
+        }
+        else
+        {
+            selectedUs = 1000000;
+        }
+        simAdvanceUs(selectedUs);
         TEST_ASSERT_EQUAL(ERR_OK,
                           can_bridge_confirm_management_peer(1, 111, remote, hal_time_us()));
         memset(&tx, 0, sizeof tx);
         tx.request_id = 1000 + i;
         tx.which_body = sbb_Frame_ping_tag;
         sendUsb();
+
         while (usbReply())
         {
             TEST_ASSERT_NOT_EQUAL(44, rx.request_id);
@@ -1147,7 +1235,8 @@ static void test_lost_reset_reply_retries_receipt_before_forwarding_any_operatio
     tx.which_body = sbb_Frame_start_tag;
     sendUsb();
     uint8_t raw[600];
-    unsigned first, tid;
+    unsigned first;
+    unsigned tid;
     TEST_ASSERT_EQUAL(0, takeTunnel(1, raw, &first));
     simAdvanceUs(100000);
     can_bridge_round();
@@ -1185,6 +1274,7 @@ static void test_competing_controller_busy_is_not_retried_or_reported_as_timeout
     TEST_ASSERT_EQUAL(33, rx.request_id);
     TEST_ASSERT_EQUAL(HAL_BUSY, rx.body.error.code);
     CanFrame f;
+
     while (simCanTake(&f))
     {
         TEST_ASSERT_FALSE((f.id & (1u << 25)) && ((f.id >> 14) & 511) == 200);

@@ -89,11 +89,15 @@ ErrorCode benchStream(int argc, char **argv)
     {
         return err;
     }
-    err = hal_analog_stream((RowId)atoi(argv[1]), (uint32_t)strtoul(argv[2], NULL, 0), buffer,
-                            count, (Completion){queue, 1});
+    err = hal_analog_stream((RowId)atoi(argv[1]),
+                            (uint32_t)strtoul(argv[2], NULL, 0),
+                            buffer,
+                            count,
+                            (Completion){queue, 1});
     if (err == ERR_OK)
     {
         HalCompletion c;
+
         /* Retain the buffer until the asynchronous HAL has relinquished it. */
         while (hal_queue_receive(queue, &c, 100000) != ERR_OK)
         {
@@ -106,14 +110,30 @@ ErrorCode benchStream(int argc, char **argv)
         if (err == ERR_OK)
         {
             uint64_t sum = 0;
+
             for (uint32_t i = 0; i < c.length; i++)
             {
                 sum += buffer[i];
             }
-            printf("%u samples, mean %lu mV\n", c.length,
-                   (unsigned long)(c.length ? sum / c.length : 0));
+            unsigned long selectedValue;
+            if (c.length)
+            {
+                selectedValue = (unsigned long)(sum / c.length);
+            }
+            else
+            {
+                selectedValue = (unsigned long)(0);
+            }
+            printf("%u samples, mean %lu mV\n", c.length, selectedValue);
         }
     }
     ErrorCode released = hal_big_free(buffer);
-    return err == ERR_OK ? released : err;
+    if (err == ERR_OK)
+    {
+        return released;
+    }
+    else
+    {
+        return err;
+    }
 }

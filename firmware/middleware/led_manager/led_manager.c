@@ -16,7 +16,8 @@
 
 typedef struct
 {
-    uint8_t palette[7][3], brightness;
+    uint8_t palette[7][3];
+    uint8_t brightness;
     uint16_t cap;
 } LedConfig;
 
@@ -27,7 +28,9 @@ static struct
     LedConfig config;
     BoardMode mode;
     uint8_t percent;
-    uint8_t colors[16][3], pending, sequence;
+    uint8_t colors[16][3];
+    uint8_t pending;
+    uint8_t sequence;
     uint16_t operation;
     uint64_t next;
 } led;
@@ -36,8 +39,12 @@ static uint8_t readU8(uint16_t key, uint8_t fallback, uint8_t low, uint8_t high)
 {
     uint8_t v;
     uint16_t n;
-    return settings_read(key, &v, 1, &n) == ERR_OK && n == 1 && v >= low && v <= high ? v
-                                                                                      : fallback;
+    if (settings_read(key, &v, 1, &n) == ERR_OK && n == 1 && v >= low && v <= high)
+    {
+        return v;
+    }
+
+    return fallback;
 }
 
 ErrorCode led_manager_reload(void)
@@ -63,10 +70,15 @@ ErrorCode led_manager_reload(void)
     }
     config.brightness = readU8(SETTING_LED_BRIGHTNESS_PCT, 10, 1, 100);
     uint16_t cap;
-    config.cap = settings_read(SETTING_LED_CURRENT_CAP_MA, (uint8_t *)&cap, 2, &n) == ERR_OK &&
-                         n == 2 && cap >= 50 && cap <= 960
-                     ? cap
-                     : 200;
+    if (settings_read(SETTING_LED_CURRENT_CAP_MA, (uint8_t *)&cap, 2, &n) == ERR_OK && n == 2 &&
+        cap >= 50 && cap <= 960)
+    {
+        config.cap = cap;
+    }
+    else
+    {
+        config.cap = 200;
+    }
     hal_lock(led.lock);
     led.config = config;
     hal_unlock(led.lock);
@@ -105,8 +117,8 @@ ErrorCode led_manager_init(HalQueue *queue)
     }
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_LED_MANAGER, SUBSCRIBER_SYSTEM_ACTION,
-                                          settingsChanged, &sub);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_LED_MANAGER, SUBSCRIBER_SYSTEM_ACTION, settingsChanged, &sub);
     }
     if (err == ERR_OK)
     {
@@ -179,6 +191,7 @@ static uint8_t modeColors(BoardMode mode, uint8_t percent, uint64_t now)
     if (mode == BOARD_MODE_IDLE)
     {
         uint16_t hue = (uint16_t)((now % 4000000u) * 1536u / 4000000u);
+
         for (unsigned row = 0; row < 16; ++row)
         {
             rainbow((uint16_t)((hue + row * 96) % 1536), led.colors[row]);
@@ -192,6 +205,7 @@ static uint8_t modeColors(BoardMode mode, uint8_t percent, uint64_t now)
             float phase = (float)(now % 2000000u) / 2000000.0f;
             red = (uint8_t)lroundf(255.0f * (1.0f - cosf(6.28318530718f * phase)) * .5f);
         }
+
         for (unsigned row = 0; row < 16; ++row)
         {
             led.colors[row][0] = red;
@@ -264,16 +278,38 @@ ErrorCode led_manager_round(void)
                 return err;
             }
             uint8_t fault = status.state == ROW_STATE_FAULT || status.state == ROW_STATE_LOCKED;
-            unsigned color = fault                                   ? 6
-                             : (unsigned)status.mode <= ROW_MODE_NET ? status.mode
-                                                                     : ROW_MODE_FREE;
+            unsigned color;
+            if (fault)
+            {
+                color = 6;
+            }
+            else
+            {
+                if ((unsigned)status.mode <= ROW_MODE_NET)
+                {
+                    color = status.mode;
+                }
+                else
+                {
+                    color = ROW_MODE_FREE;
+                }
+            }
             uint8_t dark = fault && ((hal_time_us() / 250000) & 1u);
+
             for (unsigned channel = 0; channel < 3; ++channel)
             {
-                led.colors[row][channel] = dark ? 0 : config.palette[color][channel];
+                if (dark)
+                {
+                    led.colors[row][channel] = 0;
+                }
+                else
+                {
+                    led.colors[row][channel] = config.palette[color][channel];
+                }
             }
         }
     }
+
     for (unsigned row = 0; row < 16; ++row)
     {
         for (unsigned channel = 0; channel < 3; ++channel)

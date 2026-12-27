@@ -13,8 +13,11 @@ static ErrorCode observe_map(PartitionId, const uint8_t **, uint32_t *);
 #include FIRMWARE_WRITER_SOURCE
 #undef hal_storage_map
 static FirmwareWriter writer;
-static uint8_t image[12289], view[12289], digest[32];
-static unsigned maps, failMode;
+static uint8_t image[12289];
+static uint8_t view[12289];
+static uint8_t digest[32];
+static unsigned maps;
+static unsigned failMode;
 static uint32_t previousOffset;
 
 static ErrorCode observe_map(PartitionId part, const uint8_t **bytes, uint32_t *size)
@@ -35,8 +38,22 @@ static ErrorCode observe_map(PartitionId part, const uint8_t **bytes, uint32_t *
         return HAL_IO;
     }
     memcpy(view, actual, sizeof view);
-    *bytes = failMode == 2 ? NULL : view;
-    *size = failMode == 3 ? writer.size - 1 : sizeof view;
+    if (failMode == 2)
+    {
+        *bytes = NULL;
+    }
+    else
+    {
+        *bytes = view;
+    }
+    if (failMode == 3)
+    {
+        *size = writer.size - 1;
+    }
+    else
+    {
+        *size = sizeof view;
+    }
     return ERR_OK;
 }
 
@@ -45,6 +62,7 @@ void setUp(void)
     simReset();
     firmware_writer_cancel(&writer);
     maps = failMode = previousOffset = 0;
+
     for (unsigned i = 0; i < sizeof image; i++)
     {
         image[i] = (uint8_t)(i * 13u + 5u);
@@ -61,7 +79,9 @@ void tearDown(void)
 
 static void bootOld(void)
 {
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_FALSE(trial);
@@ -71,25 +91,32 @@ static void upload(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_prepare(&writer, sizeof image, digest));
     ErrorCode err;
+
     do
     {
         err = firmware_writer_erase(&writer);
     } while (err == HAL_BUSY);
     TEST_ASSERT_EQUAL(ERR_OK, err);
-    for (unsigned offset = 0, index = 0; offset < sizeof image; offset += 512, index++)
     {
-        unsigned n = sizeof image - offset;
-        if (n > 512)
+        unsigned offset = 0;
+        unsigned index = 0;
+
+        for (; offset < sizeof image; offset += 512, index++)
         {
-            n = 512;
+            unsigned n = sizeof image - offset;
+            if (n > 512)
+            {
+                n = 512;
+            }
+            TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_chunk(&writer, index, image + offset, n));
         }
-        TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_chunk(&writer, index, image + offset, n));
     }
 }
 
 static void test_fresh_view_each_round_budget_and_final_tail(void)
 {
     upload();
+
     for (unsigned i = 0; i < 3; i++)
     {
         TEST_ASSERT_EQUAL(HAL_BUSY, firmware_writer_end(&writer));
@@ -120,6 +147,7 @@ static void test_stored_corruption_after_first_round_detected(void)
     uint8_t zero = 0;
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_FW_1, 8192, &zero, 1));
     ErrorCode err;
+
     do
     {
         err = firmware_writer_end(&writer);
@@ -147,6 +175,7 @@ static void test_cancel_reupload_changed_image_gets_new_view(void)
     upload();
     TEST_ASSERT_EQUAL(HAL_BUSY, firmware_writer_end(&writer));
     firmware_writer_cancel(&writer);
+
     for (unsigned i = 0; i < sizeof image; i++)
     {
         image[i] ^= 0x5a;
@@ -157,6 +186,7 @@ static void test_cancel_reupload_changed_image_gets_new_view(void)
     sha256_final(&sha, digest);
     upload();
     ErrorCode err;
+
     do
     {
         err = firmware_writer_end(&writer);

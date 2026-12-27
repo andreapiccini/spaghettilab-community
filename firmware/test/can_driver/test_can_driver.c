@@ -56,7 +56,16 @@ static void result(uint32_t token, ErrorCode expected, uint64_t time)
 
 static void test_admission_copies_payload_and_only_actual_completion_has_time(void)
 {
-    uint8_t bytes[8] = {1, 2, 3, 4, 5, 6, 7, 8};
+    uint8_t bytes[8] = {
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+    };
     uint64_t at;
     ErrorCode code;
     TEST_ASSERT_EQUAL(ERR_OK, hal_can_send_until(0x1234, bytes, 8, 2000000, 42));
@@ -84,6 +93,7 @@ static void test_exact_sixteen_owned_slots_and_backpressure_until_result_consume
     TEST_ASSERT_EQUAL(HAL_QUEUE_FULL, hal_can_send_until(17, NULL, 0, 2000000, 17));
     result(1, ERR_OK, fakeNow);
     TEST_ASSERT_EQUAL(ERR_OK, hal_can_send_until(17, NULL, 0, 2000000, 17));
+
     for (unsigned i = 2; i <= 16; i++)
     {
         canPump();
@@ -159,7 +169,12 @@ static void test_wrong_completion_and_failed_driver_admission_do_not_forge_succe
 
 static void test_rx_timestamp_is_sampled_in_callback_and_standard_or_rtr_frames_are_ignored(void)
 {
-    uint8_t data[8] = {8, 7, 6, 5};
+    uint8_t data[8] = {
+        8,
+        7,
+        6,
+        5,
+    };
     fakeRx = (twai_frame_t){
         .header = {.id = 0x456, .dlc = 4, .ide = 1}, .buffer = data, .buffer_len = 4};
     TEST_ASSERT_EQUAL(ERR_OK, hal_can_set_receiver((HalQueue *)1));
@@ -246,6 +261,7 @@ static void test_legacy_capacity_is_sixteen_waiting_plus_one_hardware_inflight(v
     canPump();
     TEST_ASSERT_EQUAL(ERR_OK, hal_can_send(17, NULL, 0));
     TEST_ASSERT_EQUAL(HAL_QUEUE_FULL, hal_can_send(18, NULL, 0));
+
     for (unsigned i = 1; i <= 17; i++)
     {
         TEST_ASSERT_EQUAL_UINT32(i, fake_node.current->header.id);

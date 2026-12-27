@@ -7,8 +7,14 @@
 static RadioPairing pair;
 static RadioChallenge challenge;
 static RadioSecurity client;
-static sbb_Frame frame, decoded;
-static uint8_t code[16], psk[32], client_nonce[32], proof[32], ack[32], raw[600];
+static sbb_Frame frame;
+static sbb_Frame decoded;
+static uint8_t code[16];
+static uint8_t psk[32];
+static uint8_t client_nonce[32];
+static uint8_t proof[32];
+static uint8_t ack[32];
+static uint8_t raw[600];
 static uint32_t generation;
 
 void setUp(void)
@@ -16,6 +22,7 @@ void setUp(void)
     simReset();
     radio_pairing_init(&pair);
     memset(code, 0xcc, sizeof code);
+
     for (unsigned i = 0; i < 32; i++)
     {
         client_nonce[i] = (uint8_t)(i + 64);
@@ -76,8 +83,9 @@ static void test_generate_mutual_auth_and_real_frame_keys(void)
     TEST_ASSERT_EQUAL_MEMORY(expected, challenge.proof, 32);
     TEST_ASSERT_NULL(radio_pairing_session(&pair, RADIO_WIFI, generation));
     accept(RADIO_WIFI, generation, &challenge);
-    TEST_ASSERT_EQUAL(COM_INTEGRITY, radio_pairing_accept(&pair, RADIO_WIFI, generation,
-                                                          challenge.session, proof, ack));
+    TEST_ASSERT_EQUAL(
+        COM_INTEGRITY,
+        radio_pairing_accept(&pair, RADIO_WIFI, generation, challenge.session, proof, ack));
     zero(ack, 32);
     TEST_ASSERT_NOT_NULL(radio_pairing_session(&pair, RADIO_WIFI, generation));
     uint8_t nonce[32];
@@ -94,8 +102,9 @@ static void test_generate_mutual_auth_and_real_frame_keys(void)
     TEST_ASSERT_NOT_NULL(server);
     TEST_ASSERT_EQUAL(ERR_OK, radio_security_open(server, raw, len, &decoded));
     TEST_ASSERT_EQUAL(7, decoded.request_id);
-    TEST_ASSERT_EQUAL(COM_INTEGRITY, radio_pairing_accept(&pair, RADIO_WIFI, generation,
-                                                          challenge.session, proof, ack));
+    TEST_ASSERT_EQUAL(
+        COM_INTEGRITY,
+        radio_pairing_accept(&pair, RADIO_WIFI, generation, challenge.session, proof, ack));
     TEST_ASSERT_EQUAL_UINT64(1, server->rx); /* old handshake cannot reset anti-replay */
     TEST_ASSERT_EQUAL(COM_INTEGRITY, radio_security_open(server, raw, len, &decoded));
 }
@@ -109,8 +118,9 @@ static void test_reflection_and_failure_cannot_refresh_same_generation(void)
     TEST_ASSERT_EQUAL(HAL_BUSY,
                       radio_pairing_begin(&pair, RADIO_WIFI, generation, client_nonce, &duplicate));
     TEST_ASSERT_EQUAL_UINT64(deadline, pair.links[RADIO_WIFI].deadline);
-    TEST_ASSERT_EQUAL(COM_INTEGRITY, radio_pairing_accept(&pair, RADIO_WIFI, generation,
-                                                          challenge.session, challenge.proof, ack));
+    TEST_ASSERT_EQUAL(COM_INTEGRITY,
+                      radio_pairing_accept(
+                          &pair, RADIO_WIFI, generation, challenge.session, challenge.proof, ack));
     zero(ack, 32);
     TEST_ASSERT_NULL(radio_pairing_session(&pair, RADIO_WIFI, generation));
     TEST_ASSERT_EQUAL(HAL_BUSY,
@@ -123,8 +133,9 @@ static void test_deadline_and_late_generation_do_not_resurrect_keys(void)
     begin(RADIO_WIFI, generation, &challenge);
     radio_pairing_proof(psk, &challenge, 1, proof);
     simAdvanceUs(5000000);
-    TEST_ASSERT_EQUAL(COM_INTEGRITY, radio_pairing_accept(&pair, RADIO_WIFI, generation,
-                                                          challenge.session, proof, ack));
+    TEST_ASSERT_EQUAL(
+        COM_INTEGRITY,
+        radio_pairing_accept(&pair, RADIO_WIFI, generation, challenge.session, proof, ack));
     zero(ack, 32);
     uint32_t old = generation;
     TEST_ASSERT_EQUAL(ERR_OK, simRadioPeer(RADIO_WIFI, 0, &old));
@@ -197,8 +208,9 @@ static void test_read_failure_and_removed_key_during_handshake(void)
     begin(RADIO_WIFI, generation, &challenge);
     radio_pairing_proof(psk, &challenge, 1, proof);
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_secret_erase());
-    TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID, radio_pairing_accept(&pair, RADIO_WIFI, generation,
-                                                           challenge.session, proof, ack));
+    TEST_ASSERT_EQUAL(
+        HAL_UNKNOWN_ID,
+        radio_pairing_accept(&pair, RADIO_WIFI, generation, challenge.session, proof, ack));
     zero(ack, 32);
 }
 
@@ -206,7 +218,9 @@ static void test_nonce_transport_and_phase_domains_are_distinct(void)
 {
     generate();
     begin(RADIO_WIFI, generation, &challenge);
-    uint8_t a[32], b[32], n[32];
+    uint8_t a[32];
+    uint8_t b[32];
+    uint8_t n[32];
     radio_pairing_proof(psk, &challenge, 0, a);
     radio_pairing_proof(psk, &challenge, 1, b);
     TEST_ASSERT_TRUE(memcmp(a, b, 32));
@@ -243,6 +257,7 @@ static void test_random_or_provisioning_failure_revokes_old_pair(void)
 static void expectHex(const uint8_t bytes[32], const char *hex)
 {
     const char digits[] = "0123456789abcdef";
+
     for (unsigned i = 0; i < 32; i++)
     {
         TEST_ASSERT_EQUAL(hex[2 * i], digits[bytes[i] >> 4]);
@@ -252,7 +267,10 @@ static void expectHex(const uint8_t bytes[32], const char *hex)
 
 static void test_independent_python_transcript_vectors(void)
 {
-    uint8_t token[16], key[32], out[32];
+    uint8_t token[16];
+    uint8_t key[32];
+    uint8_t out[32];
+
     for (unsigned i = 0; i < 16; i++)
     {
         token[i] = (uint8_t)i;
@@ -260,6 +278,7 @@ static void test_independent_python_transcript_vectors(void)
     radio_pairing_derive(token, 0x12345678, key);
     expectHex(key, "6d56f96b9fe567def99659c33934efcd7d6ed3ceebce1f277bf2145bf3ae5f73");
     RadioChallenge c = {.uid = 0x12345678, .session = 17, .transport = RADIO_WIFI};
+
     for (unsigned i = 0; i < 32; i++)
     {
         c.client_nonce[i] = (uint8_t)(i + 64);

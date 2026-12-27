@@ -45,11 +45,19 @@ typedef struct
 static uint8_t *partitions[PARTITION_COUNT];
 static KvEntry kv[KV_ENTRIES];
 static uint8_t retained[RETAINED_BYTES];
-static _Atomic uint8_t bootSlot, bootTrial, bootTrialFailed;
-static uint8_t selectedSlot, selectedTrial, selectionPending, rollbackSlot;
-static uint8_t failWrite, failErase, failKv;
+static _Atomic uint8_t bootSlot;
+static _Atomic uint8_t bootTrial;
+static _Atomic uint8_t bootTrialFailed;
+static uint8_t selectedSlot;
+static uint8_t selectedTrial;
+static uint8_t selectionPending;
+static uint8_t rollbackSlot;
+static uint8_t failWrite;
+static uint8_t failErase;
+static uint8_t failKv;
 static _Atomic uint32_t kvFailureCountdown;
-static _Atomic uint32_t topologyAfterWrite, topologyMapFailures;
+static _Atomic uint32_t topologyAfterWrite;
+static _Atomic uint32_t topologyMapFailures;
 
 static void finalizeReset(void);
 
@@ -203,6 +211,7 @@ ErrorCode hal_storage_map(PartitionId part, const uint8_t **data, uint32_t *size
     if (part == PARTITION_TOPOLOGY)
     {
         uint32_t failures = atomic_load(&topologyMapFailures);
+
         while (failures)
         {
             if (atomic_compare_exchange_weak(&topologyMapFailures, &failures, failures - 1))
@@ -282,6 +291,7 @@ ErrorCode hal_kv_set(uint16_t key, const uint8_t *data, uint16_t len)
         return HAL_INVALID_PARAM;
     }
     KvEntry *e = kvFind(key);
+
     for (unsigned i = 0; e == NULL && i < KV_ENTRIES; i++)
     {
         if (!kv[i].used)
@@ -295,6 +305,7 @@ ErrorCode hal_kv_set(uint16_t key, const uint8_t *data, uint16_t len)
     }
     /* Test-only scheduled failure, consumed only by otherwise-valid sets. */
     uint32_t countdown = atomic_load(&kvFailureCountdown);
+
     while (countdown)
     {
         if (atomic_compare_exchange_weak(&kvFailureCountdown, &countdown, countdown - 1))
@@ -339,6 +350,7 @@ ErrorCode hal_kv_reset_settings(void)
         failKv = 0;
         return HAL_IO;
     }
+
     for (unsigned i = 0; i < KV_ENTRIES; ++i)
     {
         if (kv[i].used && (kv[i].key < 0x60 || kv[i].key > 0x6f))

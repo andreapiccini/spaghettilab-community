@@ -20,8 +20,11 @@ static atomic_uint finalize_token;
 static struct
 {
     uint32_t token;
-    uint16_t key, length;
-    uint8_t slot, trial, record[48];
+    uint16_t key;
+    uint16_t length;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t record[48];
     ErrorCode result;
 } finalize_job;
 

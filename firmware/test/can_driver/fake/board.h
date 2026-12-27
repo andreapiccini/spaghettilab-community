@@ -2,5 +2,6 @@
 
 static const struct
 {
-    int tx, rx;
+    int tx;
+    int rx;
 } board_can = {1, 2};

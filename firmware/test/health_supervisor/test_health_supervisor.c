@@ -12,7 +12,8 @@
 #include "system_tables.h"
 #include "retained_layout.h"
 #include "error_codes.h"
-static unsigned begins, polls;
+static unsigned begins;
+static unsigned polls;
 static ErrorCode cleanup;
 
 static ErrorCode begin(void)
@@ -68,14 +69,23 @@ static void test_registration_and_exact_timeout_boundary(void)
 
 static void test_one_hour_alive_has_no_restart_or_hardware_expiry(void)
 {
-    const uint32_t limits[] = {50, 500, 2000, 2000, 1000};
+    const uint32_t limits[] = {
+        50,
+        500,
+        2000,
+        2000,
+        1000,
+    };
+
     for (PartId part = PART_SAFETY; part < PART_COUNT; ++part)
     {
         TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_register(part, limits[part]));
     }
+
     for (unsigned step = 0; step < 360000; ++step)
     {
         simAdvanceUs(10000);
+
         for (PartId part = PART_SAFETY; part < PART_COUNT; ++part)
         {
             health_supervisor_heartbeat(part);
@@ -248,6 +258,7 @@ static void test_service_and_executor_watchdogs_are_independent(void)
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_register(PART_RUNTIME, 500));
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_service_register());
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_round());
+
     for (unsigned n = 0; n < 5; ++n)
     {
         simAdvanceUs(100000);
@@ -265,6 +276,7 @@ static void test_service_progress_does_not_fabricate_executor_heartbeat(void)
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_register(PART_RUNTIME, 500));
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_service_register());
     TEST_ASSERT_EQUAL(ERR_OK, health_supervisor_round());
+
     for (unsigned n = 0; n < 5; ++n)
     {
         simAdvanceUs(100000);

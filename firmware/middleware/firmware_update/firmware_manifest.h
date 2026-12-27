@@ -11,7 +11,8 @@ typedef struct
 {
     uint32_t size;
     uint8_t sha256[32];
-    char hardware[24], version[16];
+    char hardware[24];
+    char version[16];
 } FirmwareManifest;
 
 /** Canonical sbb-fw1/HARDWARE/VERSIONHEX-or--/SIZE6HEX/SHA64HEX.bin.

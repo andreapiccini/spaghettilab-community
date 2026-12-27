@@ -14,8 +14,12 @@ typedef enum
 typedef struct
 {
     RequestState state;
-    uint8_t caller, driver, dispatched, cancelled;
-    uint16_t token, operation;
+    uint8_t caller;
+    uint8_t driver;
+    uint8_t dispatched;
+    uint8_t cancelled;
+    uint16_t token;
+    uint16_t operation;
     uint32_t remoteGeneration;
     uint8_t remote;
     uint64_t deadline;
@@ -26,7 +30,9 @@ typedef struct
 typedef struct
 {
     uint16_t token;
-    uint8_t driver, dispatched, remote;
+    uint8_t driver;
+    uint8_t dispatched;
+    uint8_t remote;
     uint32_t remoteGeneration;
     uint64_t deadline;
 } RawCommandToken;
@@ -43,7 +49,8 @@ typedef struct
 {
     HalLock *lock;
     uint64_t remoteAcceptAfter;
-    uint32_t epoch, remoteSerial;
+    uint32_t epoch;
+    uint32_t remoteSerial;
     DevicePeerResolver peer;
 #if defined(SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM) && SBB_EXPERIMENT_REGISTRY_TABLES_PSRAM
     DeviceEntry *entries;
@@ -52,12 +59,16 @@ typedef struct
 #endif
     uint8_t count;
     uint8_t remoteAccepting;
-    uint8_t remoteKnown[DEVICE_REGISTRY_MAX], remoteReachable[DEVICE_REGISTRY_MAX],
-        remoteDirty[DEVICE_REGISTRY_MAX], remoteLost[DEVICE_REGISTRY_MAX];
+    uint8_t remoteKnown[DEVICE_REGISTRY_MAX];
+    uint8_t remoteReachable[DEVICE_REGISTRY_MAX];
+    uint8_t remoteDirty[DEVICE_REGISTRY_MAX];
+    uint8_t remoteLost[DEVICE_REGISTRY_MAX];
     HalQueue *runtime;
     const uint8_t *commandTable;
     uint16_t commandCount;
-    uint8_t queued[DEVICE_REGISTRY_MAX], wakePending, postCursor;
+    uint8_t queued[DEVICE_REGISTRY_MAX];
+    uint8_t wakePending;
+    uint8_t postCursor;
 #if defined(SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM) && SBB_EXPERIMENT_REGISTRY_BITMAP_PSRAM
     void *token_storage;
     uint32_t tokenUsed;

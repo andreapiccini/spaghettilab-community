@@ -17,12 +17,23 @@
 #include "error_codes.h"
 #include "debug_points_sbp.h"
 #include "../../app/debug_control/debug_private.h"
-static sbb_Frame tx, rx, decoded;
-static uint32_t ids, wanted;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
+static uint32_t ids;
+static uint32_t wanted;
 static uint8_t answered;
-static uint8_t wire[8192], power[16];
-static unsigned used, stops;
-static uint32_t captureRequest, captureWatch, captureGeneration, blocks, total, trigger, capture_id;
+static uint8_t wire[8192];
+static uint8_t power[16];
+static unsigned used;
+static unsigned stops;
+static uint32_t captureRequest;
+static uint32_t captureWatch;
+static uint32_t captureGeneration;
+static uint32_t blocks;
+static uint32_t total;
+static uint32_t trigger;
+static uint32_t capture_id;
 static uint8_t complete;
 static ErrorCode captureError;
 static uint16_t samples[262144];
@@ -35,9 +46,11 @@ static void pump(void)
     }
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             end++;
@@ -83,6 +96,7 @@ static void pump(void)
             TEST_ASSERT_EQUAL(trigger, s->trigger_sample);
             TEST_ASSERT_LESS_OR_EQUAL(512, s->data.size);
             TEST_ASSERT_EQUAL(0, s->data.size % 2);
+
             for (unsigned i = 0; i < s->data.size; i += 2)
             {
                 samples[total++] = s->data.bytes[i] | ((uint16_t)s->data.bytes[i + 1] << 8);
@@ -115,8 +129,10 @@ static void drive(unsigned us)
 
 static void sendOnly(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
@@ -127,6 +143,7 @@ static void sendOnly(void)
 static void request(void)
 {
     sendOnly();
+
     for (unsigned i = 0; i < 100 && !answered; i++)
     {
         drive(100);
@@ -172,6 +189,7 @@ static unsigned countLog(uint16_t message, unsigned id, int32_t *argument)
     uint32_t next;
     unsigned count = 0;
     diagnostics_read(0, records, 128, &n, &next);
+
     for (unsigned i = 0; i < n; i++)
     {
         if (records[i].source == LOG_SOURCE_DEBUG_CONTROL && records[i].message_id == message &&
@@ -216,8 +234,10 @@ void setUp(void)
     drive(150000);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_configure_row(2, ROW_MODE_INPUT, OWNER_FLOW, 0));
     drive(20000);
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL,
-                                                   UNIT_DEGC, OWNER_FLOW, 0, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_FLOW, 0, 0, NULL));
 }
 
 void tearDown(void)
@@ -234,6 +254,7 @@ static void test_validation_capacity_unique_ids_and_reuse(void)
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, watch(0x200, 1, 30, 3, NULL));
     TEST_ASSERT_EQUAL(BUS_INVALID_FILTER, watch(0x200, 1, NAN, 1, NULL));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, watch(0x200, 1, 30, 2, NULL));
+
     for (unsigned id = 16; id < 24; id++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 1, NULL));
@@ -266,19 +287,24 @@ static void test_numeric_and_raw_change_comparisons(void)
     drive(1000);
     TEST_ASSERT_EQUAL(3, countLog(LOG_MSG_WATCHPOINT_HIT, 16, NULL));
     removePoint(16);
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x201, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES,
-                                                   UNIT_NONE, OWNER_FLOW, 0, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x201, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES, UNIT_NONE, OWNER_FLOW, 0, 0, NULL));
     TEST_ASSERT_EQUAL(BUS_INVALID_FILTER, watch(0x201, 1, 1, 1, NULL));
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x201, 0, 0, 1, NULL));
-    uint8_t value[2] = {1, 2};
+    uint8_t value[2] = {
+        1,
+        2,
+    };
     internal_bus_publish(0x201, OWNER_FLOW, value, 1);
     internal_bus_publish(0x201, OWNER_FLOW, value, 1);
     internal_bus_publish(0x201, OWNER_FLOW, value, 2);
     drive(1000);
     TEST_ASSERT_EQUAL(5, countLog(LOG_MSG_WATCHPOINT_HIT, 16, NULL));
     removePoint(16);
-    internal_bus_declare(0x202, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_FLOW, 0, 0,
-                         NULL);
+    internal_bus_declare(
+        0x202, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_FLOW, 0, 0, NULL);
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x202, 1, 16777216.0f, 1, NULL));
     int32_t precise = 16777217;
     internal_bus_publish(0x202, OWNER_FLOW, (uint8_t *)&precise, 4);
@@ -342,9 +368,19 @@ static void test_signal_31_starts_an_unsolicited_analog_capture_with_saved_param
     TEST_ASSERT_EQUAL(generation, captureGeneration);
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10, total);
+
     for (unsigned i = 0; i < total; i++)
     {
-        TEST_ASSERT_EQUAL(i < 5 ? 1200 : 2400, samples[i]);
+        UNITY_INT selectedExpected;
+        if (i < 5)
+        {
+            selectedExpected = 1200;
+        }
+        else
+        {
+            selectedExpected = 2400;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, samples[i]);
     }
     TEST_ASSERT_EQUAL(ERR_OK, meter_quiescent());
 }
@@ -370,6 +406,7 @@ static void test_capture_preserves_rising_trigger_pretrigger_and_separate_row(vo
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10000, total);
     TEST_ASSERT_EQUAL(2000, trigger);
+
     for (unsigned i = 0; i < total; i++)
     {
         TEST_ASSERT_EQUAL(4, samples[i]);
@@ -429,6 +466,7 @@ static void test_removal_cancels_only_its_own_capture_and_old_generation_cannot_
 static void test_overflow_is_reported_and_pause_survives_scheduler_pressure(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 1, NULL));
+
     for (unsigned i = 0; i < 100; i++)
     {
         real(31);
@@ -445,6 +483,7 @@ static void test_overflow_is_reported_and_pause_survives_scheduler_pressure(void
     drive(1000);
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 0, NULL));
     const RuntimeCommand wake = {.kind = CMD_DEBUG};
+
     for (unsigned i = 0; i < 16; i++)
     {
         scheduler_post_command(&wake);
@@ -461,8 +500,8 @@ static void test_old_program_and_disconnected_events_do_not_fire(void)
     uint32_t old = rx.body.result.watch_generation;
     real(31);
     internal_bus_remove_user_topics();
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_FLOW, 0, 0,
-                         NULL);
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_FLOW, 0, 0, NULL);
     drive(1000);
     TEST_ASSERT_EQUAL(0, countLog(LOG_MSG_WATCHPOINT_HIT, 16, NULL));
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 1, NULL));
@@ -485,6 +524,7 @@ static void test_timeout_cancels_owned_capture_and_releases_all_watch_ids(void)
                                  .pre_percent = 20};
     TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 2, &capture));
     uint32_t oldGeneration = rx.body.result.watch_generation;
+
     for (unsigned i = 1; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 1, NULL));
@@ -505,6 +545,7 @@ static void test_timeout_cancels_owned_capture_and_releases_all_watch_ids(void)
     tx.body.hello.protocol_version = 1;
     request();
     drive(1000);
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, watch(0x200, 1, 30, 1, NULL));
@@ -516,18 +557,29 @@ static void test_timeout_cancels_owned_capture_and_releases_all_watch_ids(void)
 static void test_last_remove_releases_stale_hits_before_new_watch_activation(void)
 {
     const sbb_Watchpoint point = {.network = 0x200, .compare = 1, .value = 30, .action = 1};
-    uint32_t id, oldToken, newToken;
+    uint32_t id;
+    uint32_t oldToken;
+    uint32_t newToken;
     TEST_ASSERT_EQUAL(ERR_OK,
-                      debug_watch_add(&point, flow_channel_epoch(), internal_bus_program_epoch(),
-                                      interpreter_program_epoch(), &id, &oldToken));
+                      debug_watch_add(&point,
+                                      flow_channel_epoch(),
+                                      internal_bus_program_epoch(),
+                                      interpreter_program_epoch(),
+                                      &id,
+                                      &oldToken));
+
     for (unsigned i = 0; i < 32; ++i)
     {
         real(31); /* Fill hit queue without a Runtime round. */
     }
     TEST_ASSERT_EQUAL(ERR_OK, debug_watch_remove(id));
     TEST_ASSERT_EQUAL(ERR_OK,
-                      debug_watch_add(&point, flow_channel_epoch(), internal_bus_program_epoch(),
-                                      interpreter_program_epoch(), &id, &newToken));
+                      debug_watch_add(&point,
+                                      flow_channel_epoch(),
+                                      internal_bus_program_epoch(),
+                                      interpreter_program_epoch(),
+                                      &id,
+                                      &newToken));
     TEST_ASSERT_NOT_EQUAL(oldToken, newToken);
     real(31);
     debug_watch_round();

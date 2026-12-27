@@ -49,16 +49,35 @@ static ErrorCode verify(uint32_t *position)
 
 static void code(const uint8_t *bytes, unsigned len)
 {
-    static const unsigned widths[] = {16, 8, 8, 8, 12, 8, 4, 1};
+    static const unsigned widths[] = {
+        16,
+        8,
+        8,
+        8,
+        12,
+        8,
+        4,
+        1,
+    };
     memset(package, 0, sizeof package);
     memcpy(package, "SBBP", 4);
     package[4] = 1;
     u16(package + 6, 1);
     size = 96 + len;
     u32(package + 8, size);
+
     for (unsigned i = 0; i < 8; i++)
     {
-        u32(package + 16 + 8 * i, i ? 96 : 80);
+        uint32_t selectedN;
+        if (i)
+        {
+            selectedN = 96;
+        }
+        else
+        {
+            selectedN = 80;
+        }
+        u32(package + 16 + 8 * i, selectedN);
         u16(package + 16 + 8 * i + 6, widths[i]);
     }
     u16(package + 20, 1);
@@ -85,6 +104,7 @@ void tearDown(void)
 static void test_valid_packages_and_repeated_scratch_release(void)
 {
     uint32_t at;
+
     for (unsigned i = 0; i < 100; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, verify(&at));
@@ -120,20 +140,49 @@ static void test_bad_codes_jumps_and_indexes(void)
     code(bad, sizeof bad);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     TEST_ASSERT_EQUAL(0, at);
-    uint8_t jump[] = {OP_JMP, 0xfe, 0xff, OP_HALT};
+    uint8_t jump[] = {
+        OP_JMP,
+        0xfe,
+        0xff,
+        OP_HALT,
+    };
     code(jump, sizeof jump);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     TEST_ASSERT_EQUAL(0, at);
-    uint8_t local[] = {OP_LOAD_L, 16, OP_HALT};
+    uint8_t local[] = {
+        OP_LOAD_L,
+        16,
+        OP_HALT,
+    };
     code(local, sizeof local);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
-    uint8_t service[] = {OP_SYSCALL, 0xff, 0xff, OP_HALT};
+    uint8_t service[] = {
+        OP_SYSCALL,
+        0xff,
+        0xff,
+        OP_HALT,
+    };
     code(service, sizeof service);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
-    uint8_t missingTopic[] = {OP_PUSH_I32, 0, 3, 0, 0, OP_PUSH_I8, 1, OP_SYSCALL, 0, 4, OP_HALT};
+    uint8_t missingTopic[] = {
+        OP_PUSH_I32,
+        0,
+        3,
+        0,
+        0,
+        OP_PUSH_I8,
+        1,
+        OP_SYSCALL,
+        0,
+        4,
+        OP_HALT,
+    };
     code(missingTopic, sizeof missingTopic);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
-    uint8_t truncated[] = {OP_PUSH_I32, 1};
+    uint8_t truncated[] = {
+        OP_PUSH_I32,
+        1,
+    };
     code(truncated, sizeof truncated);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
 }
@@ -141,10 +190,14 @@ static void test_bad_codes_jumps_and_indexes(void)
 static void test_stack_underflow_overflow_and_types(void)
 {
     uint32_t at;
-    uint8_t drop[] = {OP_DROP, OP_HALT};
+    uint8_t drop[] = {
+        OP_DROP,
+        OP_HALT,
+    };
     code(drop, sizeof drop);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     uint8_t pushes[67];
+
     for (unsigned i = 0; i < 33; i++)
     {
         pushes[2 * i] = OP_PUSH_I8;
@@ -154,14 +207,43 @@ static void test_stack_underflow_overflow_and_types(void)
     code(pushes, sizeof pushes);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     TEST_ASSERT_EQUAL(64, at);
-    uint8_t wrong[] = {OP_PUSH_F32, 0, 0, 0, 0, OP_PUSH_I8, 1, OP_ADD_I, OP_HALT};
+    uint8_t wrong[] = {
+        OP_PUSH_F32,
+        0,
+        0,
+        0,
+        0,
+        OP_PUSH_I8,
+        1,
+        OP_ADD_I,
+        OP_HALT,
+    };
     code(wrong, sizeof wrong);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     TEST_ASSERT_EQUAL(7, at);
-    uint8_t branch[] = {OP_PUSH_I8, 0, OP_JZ, 2, 0, OP_PUSH_I8, 1, OP_HALT};
+    uint8_t branch[] = {
+        OP_PUSH_I8,
+        0,
+        OP_JZ,
+        2,
+        0,
+        OP_PUSH_I8,
+        1,
+        OP_HALT,
+    };
     code(branch, sizeof branch);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
-    uint8_t syscall[] = {OP_PUSH_F32, 0, 0, 0, 0, OP_SYSCALL, 2, 0, OP_HALT};
+    uint8_t syscall[] = {
+        OP_PUSH_F32,
+        0,
+        0,
+        0,
+        0,
+        OP_SYSCALL,
+        2,
+        0,
+        OP_HALT,
+    };
     code(syscall, sizeof syscall);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
 }
@@ -173,8 +255,20 @@ static void test_global_conflict_and_resource_permissions(void)
         PRG_VERIFY_FAILED,
         program_manager_verify(verify_global_conflict_sbp, sizeof verify_global_conflict_sbp, &at));
     TEST_ASSERT_EQUAL(10, at);
-    uint8_t globals[] = {OP_PUSH_I8, 1, OP_STORE_G, 0,          OP_PUSH_F32, 0,
-                         0,          0, 0,          OP_STORE_G, 0,           OP_HALT};
+    uint8_t globals[] = {
+        OP_PUSH_I8,
+        1,
+        OP_STORE_G,
+        0,
+        OP_PUSH_F32,
+        0,
+        0,
+        0,
+        0,
+        OP_STORE_G,
+        0,
+        OP_HALT,
+    };
     code(globals, sizeof globals);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
     TEST_ASSERT_EQUAL(9, at);
@@ -208,6 +302,7 @@ static void test_limits_and_mutated_inputs_do_not_escape_bounds(void)
     TEST_ASSERT_NOT_EQUAL(ERR_OK, verify(&at));
     (void)offset;
     uint32_t seed = 0x5bb;
+
     for (unsigned i = 0; i < 300; i++)
     {
         memcpy(package, counter_sbp, sizeof counter_sbp);
@@ -222,7 +317,8 @@ static void test_limits_and_mutated_inputs_do_not_escape_bounds(void)
 
 static void test_buffer_limits_and_maximum_code_workspace(void)
 {
-    uint32_t at, off = size;
+    uint32_t at;
+    uint32_t off = size;
     memset(package + off, 0, 8);
     u32(package + off, 4097);
     size += 8;
@@ -239,15 +335,34 @@ static void test_buffer_limits_and_maximum_code_workspace(void)
     crc();
     TEST_ASSERT_EQUAL(ERR_OK, verify(&at));
     static uint8_t maximum[96 + 65535];
-    static const unsigned widths[] = {16, 8, 8, 8, 12, 8, 4, 1};
+    static const unsigned widths[] = {
+        16,
+        8,
+        8,
+        8,
+        12,
+        8,
+        4,
+        1,
+    };
     memset(maximum, 0, sizeof maximum);
     memcpy(maximum, "SBBP", 4);
     maximum[4] = 1;
     u16(maximum + 6, 1);
     u32(maximum + 8, sizeof maximum);
+
     for (unsigned i = 0; i < 8; i++)
     {
-        u32(maximum + 16 + 8 * i, i ? 96 : 80);
+        uint32_t selectedN2;
+        if (i)
+        {
+            selectedN2 = 96;
+        }
+        else
+        {
+            selectedN2 = 80;
+        }
+        u32(maximum + 16 + 8 * i, selectedN2);
         u16(maximum + 16 + 8 * i + 6, widths[i]);
     }
     u16(maximum + 20, 1);
@@ -262,11 +377,16 @@ static void test_buffer_limits_and_maximum_code_workspace(void)
 static void test_type_pool_exhaustion_fails_closed_and_releases_scratch(void)
 {
     uint8_t bytes[2048];
-    unsigned n = 0, previous = 0;
+    unsigned n = 0;
+    unsigned previous = 0;
+
     /* 128 distinct local-type states using one changed Gray-code bit. */
     for (unsigned i = 1; i <= 128; i++)
     {
-        unsigned gray = i ^ (i >> 1), changed = gray ^ previous, local = 0;
+        unsigned gray = i ^ (i >> 1);
+        unsigned changed = gray ^ previous;
+        unsigned local = 0;
+
         while (!(changed & (1u << local)))
         {
             local++;
@@ -293,7 +413,9 @@ static void test_type_pool_exhaustion_fails_closed_and_releases_scratch(void)
     }
     bytes[n++] = OP_HALT;
     code(bytes, n);
-    uint32_t at, before, after;
+    uint32_t at;
+    uint32_t before;
+    uint32_t after;
     TEST_ASSERT_EQUAL(ERR_OK, verify(&at));
     simBigMemoryUsage(&before, NULL);
     simSetBigMemoryLimit(before + 10000);
@@ -307,7 +429,12 @@ static void test_type_pool_exhaustion_fails_closed_and_releases_scratch(void)
 
 static void test_demo_block_service_is_rejected_by_production_verifier(void)
 {
-    const uint8_t bytes[] = {OP_SYSCALL, 0xf0, 0xff, OP_HALT};
+    const uint8_t bytes[] = {
+        OP_SYSCALL,
+        0xf0,
+        0xff,
+        OP_HALT,
+    };
     uint32_t at;
     code(bytes, sizeof bytes);
     TEST_ASSERT_EQUAL(PRG_VERIFY_FAILED, verify(&at));
@@ -315,8 +442,20 @@ static void test_demo_block_service_is_rejected_by_production_verifier(void)
 
 static void test_known_device_literals_and_prospective_topology_are_checked(void)
 {
-    uint8_t bytes[] = {OP_PUSH_I8, 7, OP_PUSH_I8, 1,       OP_PUSH_I8, 0,
-                       OP_SYSCALL, 0, 9,          OP_DROP, OP_DROP,    OP_HALT};
+    uint8_t bytes[] = {
+        OP_PUSH_I8,
+        7,
+        OP_PUSH_I8,
+        1,
+        OP_PUSH_I8,
+        0,
+        OP_SYSCALL,
+        0,
+        9,
+        OP_DROP,
+        OP_DROP,
+        OP_HALT,
+    };
     code(bytes, sizeof bytes);
     uint32_t at;
     TEST_ASSERT_EQUAL(DEV_UNKNOWN, verify(&at));

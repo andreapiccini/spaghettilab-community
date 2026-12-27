@@ -3,10 +3,25 @@
 
 typedef struct
 {
-    uint32_t version, seen, unmatched, early, maximum;
-    uint32_t peakDue, peakIrq, peakReady, peakValue, peakPhase;
-    uint32_t phase, irqDue, irqTime, irq_phase;
-    uint32_t readyDue, readyTime, readyIrq, readyPhase, haveReady;
+    uint32_t version;
+    uint32_t seen;
+    uint32_t unmatched;
+    uint32_t early;
+    uint32_t maximum;
+    uint32_t peakDue;
+    uint32_t peakIrq;
+    uint32_t peakReady;
+    uint32_t peakValue;
+    uint32_t peakPhase;
+    uint32_t phase;
+    uint32_t irqDue;
+    uint32_t irqTime;
+    uint32_t irq_phase;
+    uint32_t readyDue;
+    uint32_t readyTime;
+    uint32_t readyIrq;
+    uint32_t readyPhase;
+    uint32_t haveReady;
 #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
     uint32_t peakStages[5];
 #endif
@@ -48,7 +63,14 @@ void hal_timer_mini_ready(uint32_t due)
 {
     sbb_timer_mini.readyDue = due;
     sbb_timer_mini.readyTime = (uint32_t)esp_timer_get_time();
-    sbb_timer_mini.readyIrq = sbb_timer_mini.irqDue == due ? sbb_timer_mini.irqTime : 0;
+    if (sbb_timer_mini.irqDue == due)
+    {
+        sbb_timer_mini.readyIrq = sbb_timer_mini.irqTime;
+    }
+    else
+    {
+        sbb_timer_mini.readyIrq = 0;
+    }
     sbb_timer_mini.readyPhase = sbb_timer_mini.irq_phase;
     sbb_timer_mini.haveReady = 1;
 }

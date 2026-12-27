@@ -143,10 +143,16 @@ static void test_stack_and_constants(void)
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, op(OP_NOP));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, op1(OP_PUSH_I8, 0xFE));
     TEST_ASSERT_EQUAL_INT32(-2, topI());
-    const uint8_t k1[2] = {1, 0};
+    const uint8_t k1[2] = {
+        1,
+        0,
+    };
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, run_local(&ctx, OP_PUSH_K, k1));
     TEST_ASSERT_EQUAL_FLOAT(2.5f, topF());
-    const uint8_t k0[2] = {0, 0};
+    const uint8_t k0[2] = {
+        0,
+        0,
+    };
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, run_local(&ctx, OP_PUSH_K, k0));
     TEST_ASSERT_EQUAL_INT32(-5, topI());
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, op(OP_SWAP));
@@ -155,9 +161,19 @@ static void test_stack_and_constants(void)
     TEST_ASSERT_EQUAL_INT32(-5, topI());
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, op(OP_DUP));
     TEST_ASSERT_EQUAL_UINT8(3, ctx.sp);
-    const uint8_t k2[2] = {2, 0};
+    const uint8_t k2[2] = {
+        2,
+        0,
+    };
     TEST_ASSERT_EQUAL_UINT16(VM_OUT_OF_BOUNDS, run_local(&ctx, OP_PUSH_K, k2));
-    const uint8_t b0[2] = {0, 0}, b1[2] = {1, 0};
+    const uint8_t b0[2] = {
+        0,
+        0,
+    };
+    const uint8_t b1[2] = {
+        1,
+        0,
+    };
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, run_local(&ctx, OP_PUSH_B, b0));
     TEST_ASSERT_EQUAL_UINT16(VM_OUT_OF_BOUNDS, run_local(&ctx, OP_PUSH_B, b1));
 }

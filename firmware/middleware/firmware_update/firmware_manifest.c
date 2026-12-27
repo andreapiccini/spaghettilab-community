@@ -8,7 +8,21 @@ static const char hex[] = "0123456789abcdef";
 
 static int nibble(uint8_t c)
 {
-    return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1;
+    if (c >= '0' && c <= '9')
+    {
+        return c - '0';
+    }
+    else
+    {
+        if (c >= 'a' && c <= 'f')
+        {
+            return c - 'a' + 10;
+        }
+        else
+        {
+            return -1;
+        }
+    }
 }
 
 static uint8_t hardwareChar(uint8_t c)
@@ -19,6 +33,7 @@ static uint8_t hardwareChar(uint8_t c)
 static uint16_t boundedLength(const char *text, uint16_t max)
 {
     uint16_t n = 0;
+
     while (n < max && text[n])
     {
         n++;
@@ -40,6 +55,7 @@ ErrorCode firmware_manifest_path(const FirmwareManifest *m, char *path, uint16_t
     {
         return FW_INVALID_IMAGE;
     }
+
     for (unsigned i = 0; i < hardware; i++)
     {
         if (!hardwareChar((uint8_t)m->hardware[i]))
@@ -58,6 +74,7 @@ ErrorCode firmware_manifest_path(const FirmwareManifest *m, char *path, uint16_t
     {
         result[at++] = '-';
     }
+
     for (unsigned i = 0; i < version; i++)
     {
         uint8_t c = (uint8_t)m->version[i];
@@ -65,11 +82,13 @@ ErrorCode firmware_manifest_path(const FirmwareManifest *m, char *path, uint16_t
         result[at++] = hex[c & 15];
     }
     result[at++] = '/';
+
     for (unsigned i = 0; i < 6; i++)
     {
         result[at++] = hex[(m->size >> (4 * (5 - i))) & 15];
     }
     result[at++] = '/';
+
     for (unsigned i = 0; i < 32; i++)
     {
         result[at++] = hex[m->sha256[i] >> 4];
@@ -99,7 +118,9 @@ ErrorCode firmware_manifest_parse(const uint8_t *path, uint16_t length, Firmware
         return FW_INVALID_IMAGE;
     }
     FirmwareManifest m = {0};
-    unsigned at = sizeof prefix - 1, start = at;
+    unsigned at = sizeof prefix - 1;
+    unsigned start = at;
+
     while (at < length && path[at] != '/')
     {
         if (at - start >= sizeof m.hardware - 1 || !hardwareChar(path[at]))
@@ -114,6 +135,7 @@ ErrorCode firmware_manifest_parse(const uint8_t *path, uint16_t length, Firmware
         return FW_INVALID_IMAGE;
     }
     start = ++at;
+
     while (at < length && path[at] != '/')
     {
         at++;
@@ -129,9 +151,11 @@ ErrorCode firmware_manifest_parse(const uint8_t *path, uint16_t length, Firmware
         {
             return FW_INVALID_IMAGE;
         }
+
         for (unsigned i = 0; i < n / 2; i++)
         {
-            int high = nibble(path[start + 2 * i]), low = nibble(path[start + 2 * i + 1]);
+            int high = nibble(path[start + 2 * i]);
+            int low = nibble(path[start + 2 * i + 1]);
             if (high < 0 || low < 0 || (!high && !low))
             {
                 return FW_INVALID_IMAGE;
@@ -144,6 +168,7 @@ ErrorCode firmware_manifest_parse(const uint8_t *path, uint16_t length, Firmware
     {
         return FW_INVALID_IMAGE;
     }
+
     for (unsigned i = 0; i < 6; i++)
     {
         int digit = nibble(path[at++]);
@@ -157,9 +182,11 @@ ErrorCode firmware_manifest_parse(const uint8_t *path, uint16_t length, Firmware
     {
         return FW_INVALID_IMAGE;
     }
+
     for (unsigned i = 0; i < 32; i++)
     {
-        int high = nibble(path[at++]), low = nibble(path[at++]);
+        int high = nibble(path[at++]);
+        int low = nibble(path[at++]);
         if (high < 0 || low < 0)
         {
             return FW_INVALID_IMAGE;

@@ -13,8 +13,11 @@ int main(int argc, char **argv)
     {
         return 7;
     }
-    uint8_t wire[600], raw[600], encoded[600];
-    uint16_t size, framed;
+    uint8_t wire[600];
+    uint8_t raw[600];
+    uint8_t encoded[600];
+    uint16_t size;
+    uint16_t framed;
     size_t n = fread(wire, 1, sizeof wire, stdin);
     if (!n || wire[n - 1] != 0)
     {
@@ -37,7 +40,10 @@ int main(int argc, char **argv)
         {
             return 8;
         }
-        uint8_t prefix[2] = {(uint8_t)stream.bytes_written, (uint8_t)(stream.bytes_written >> 8)};
+        uint8_t prefix[2] = {
+            (uint8_t)stream.bytes_written,
+            (uint8_t)(stream.bytes_written >> 8),
+        };
         checksum = crc32_update(0, prefix, 2);
         checksum = crc32_update(checksum, raw, (uint32_t)stream.bytes_written);
     }
@@ -52,6 +58,7 @@ int main(int argc, char **argv)
     if (topologyCrc)
     {
         uint8_t prefix[4];
+
         for (unsigned i = 0; i < 4; i++)
         {
             prefix[i] = (uint8_t)(checksum >> (8 * i));
@@ -61,5 +68,12 @@ int main(int argc, char **argv)
             return 9;
         }
     }
-    return fwrite(encoded, 1, framed, stdout) == framed ? 0 : 6;
+    if (fwrite(encoded, 1, framed, stdout) == framed)
+    {
+        return 0;
+    }
+    else
+    {
+        return 6;
+    }
 }

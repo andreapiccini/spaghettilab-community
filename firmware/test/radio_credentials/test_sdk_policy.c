@@ -6,11 +6,26 @@
 #include "hal_radio.h"
 #include "hmac_sha256.h"
 #include "error_codes.h"
-static uint8_t present = 1, readProtected = 1, write_protected = 1, purposeProtected = 1;
-static int purpose = ESP_EFUSE_KEY_PURPOSE_HMAC_UP, failHmac, failInit, failOpen, failRead,
-           failCommit, failErase;
-static unsigned hmacCalls, initCalls, eraseCalls, deinitCalls, stored, stored_size;
-static uint8_t key[32], value[40], output[32];
+static uint8_t present = 1;
+static uint8_t readProtected = 1;
+static uint8_t write_protected = 1;
+static uint8_t purposeProtected = 1;
+static int purpose = ESP_EFUSE_KEY_PURPOSE_HMAC_UP;
+static int failHmac;
+static int failInit;
+static int failOpen;
+static int failRead;
+static int failCommit;
+static int failErase;
+static unsigned hmacCalls;
+static unsigned initCalls;
+static unsigned eraseCalls;
+static unsigned deinitCalls;
+static unsigned stored;
+static unsigned stored_size;
+static uint8_t key[32];
+static uint8_t value[40];
+static uint8_t output[32];
 static nvs_sec_cfg_t seen;
 
 static void label(const char *s)
@@ -24,7 +39,14 @@ const esp_partition_t *esp_partition_find_first(int type, int subtype, const cha
     label(s);
     TEST_ASSERT_EQUAL(1, type);
     TEST_ASSERT_EQUAL(2, subtype);
-    return present ? &p : NULL;
+    if (present)
+    {
+        return &p;
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 int esp_efuse_get_key_purpose(esp_efuse_block_t b)
@@ -74,7 +96,14 @@ esp_err_t nvs_flash_secure_init_partition(const char *s, nvs_sec_cfg_t *cfg)
     TEST_ASSERT_NOT_NULL(cfg);
     seen = *cfg;
     initCalls++;
-    return failInit ? ESP_FAIL : ESP_OK;
+    if (failInit)
+    {
+        return ESP_FAIL;
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t nvs_flash_deinit_partition(const char *s)
@@ -103,7 +132,14 @@ esp_err_t nvs_open_from_partition(const char *s, const char *ns, int mode, nvs_h
     TEST_ASSERT_EQUAL_STRING("sbb", ns);
     TEST_ASSERT_EQUAL(NVS_READWRITE, mode);
     *h = 77;
-    return failOpen ? ESP_FAIL : ESP_OK;
+    if (failOpen)
+    {
+        return ESP_FAIL;
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 void nvs_close(nvs_handle_t h)
@@ -147,7 +183,14 @@ esp_err_t nvs_set_blob(nvs_handle_t h, const char *s, const void *data, size_t n
 esp_err_t nvs_commit(nvs_handle_t h)
 {
     TEST_ASSERT_EQUAL(77, h);
-    return failCommit ? ESP_FAIL : ESP_OK;
+    if (failCommit)
+    {
+        return ESP_FAIL;
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 void setUp(void)
@@ -163,6 +206,7 @@ void setUp(void)
     stored_size = 32;
     memset(&seen, 0, sizeof seen);
     memset(output, 0xcc, sizeof output);
+
     for (unsigned i = 0; i < 32; i++)
     {
         key[i] = (uint8_t)i;
@@ -214,12 +258,16 @@ static void test_derived_keys_and_secure_partition_only(void)
     TEST_ASSERT_EQUAL_MEMORY(key, output, 32);
     TEST_ASSERT_EQUAL(2, hmacCalls);
     TEST_ASSERT_EQUAL(0, eraseCalls);
-    const uint8_t enc[32] = {0xee, 0x79, 0xff, 0x0a, 0x0b, 0xee, 0xc0, 0x60, 0x10, 0xa6, 0x0e,
-                             0xe0, 0xbc, 0x39, 0x89, 0x05, 0x50, 0x14, 0x97, 0x2c, 0xac, 0x10,
-                             0x92, 0x6c, 0xd8, 0x3a, 0x29, 0x4d, 0x35, 0xac, 0x8c, 0xeb};
-    const uint8_t tweak[32] = {0x42, 0x50, 0xcb, 0x44, 0x86, 0x2d, 0x0a, 0xd1, 0xbb, 0x2f, 0xb8,
-                               0x8b, 0xb4, 0xd0, 0x1a, 0xa3, 0x01, 0x20, 0xc0, 0xaf, 0xb2, 0x27,
-                               0x72, 0x38, 0x83, 0x1b, 0x0e, 0x50, 0x19, 0x80, 0x47, 0x58};
+    const uint8_t enc[32] = {
+        0xee, 0x79, 0xff, 0x0a, 0x0b, 0xee, 0xc0, 0x60, 0x10, 0xa6, 0x0e,
+        0xe0, 0xbc, 0x39, 0x89, 0x05, 0x50, 0x14, 0x97, 0x2c, 0xac, 0x10,
+        0x92, 0x6c, 0xd8, 0x3a, 0x29, 0x4d, 0x35, 0xac, 0x8c, 0xeb,
+    };
+    const uint8_t tweak[32] = {
+        0x42, 0x50, 0xcb, 0x44, 0x86, 0x2d, 0x0a, 0xd1, 0xbb, 0x2f, 0xb8,
+        0x8b, 0xb4, 0xd0, 0x1a, 0xa3, 0x01, 0x20, 0xc0, 0xaf, 0xb2, 0x27,
+        0x72, 0x38, 0x83, 0x1b, 0x0e, 0x50, 0x19, 0x80, 0x47, 0x58,
+    };
     TEST_ASSERT_EQUAL_MEMORY(enc, seen.eky, 32);
     TEST_ASSERT_EQUAL_MEMORY(tweak, seen.tky, 32);
 }

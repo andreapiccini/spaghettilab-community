@@ -42,11 +42,17 @@ typedef enum
 typedef struct
 {
     Stage stage;
-    uint16_t operation, caller;
+    uint16_t operation;
+    uint16_t caller;
     uint64_t deadline;
     GateState actual;
     ErrorCode error;
-    uint8_t cancel, locked, retry, event, readValid, matrixOff;
+    uint8_t cancel;
+    uint8_t locked;
+    uint8_t retry;
+    uint8_t event;
+    uint8_t readValid;
+    uint8_t matrixOff;
 } Change;
 
 typedef enum
@@ -62,32 +68,40 @@ typedef enum
 static struct
 {
     HalLock *lock;
-    HalQueue *queue, *local;
+    HalQueue *queue;
+    HalQueue *local;
     RowStatus rows[16];
     Change changes[16];
     float volts[16];
     uint64_t voltageAt[16];
-    uint16_t barrier, sequence, lastCaller[16];
+    uint16_t barrier;
+    uint16_t sequence;
+    uint16_t lastCaller[16];
     ErrorCode detach_error;
     uint8_t hal_fault_latched;
     RowMode savedModes[16];
     OwnerId savedOwners[16];
     uint16_t restorePending;
-    uint32_t recoverySeen, recheckSeen;
+    uint32_t recoverySeen;
+    uint32_t recheckSeen;
 
     struct
     {
-        uint8_t stage, source, flow;
+        uint8_t stage;
+        uint8_t source;
+        uint8_t flow;
         ErrorCode result;
     } setting;
 
     struct
     {
         VportStage stage;
-        VportSource source, requested;
+        VportSource source;
+        VportSource requested;
         uint8_t enable;
         uint32_t generation;
-        uint64_t deadline, enabledAt;
+        uint64_t deadline;
+        uint64_t enabledAt;
         ErrorCode error;
     } vport;
 } rm;
@@ -106,8 +120,15 @@ static atomic_uint row_runtime_pending;
 _Static_assert(sizeof(row_runtime_pending) == sizeof(uint32_t), "Bounded private Runtime row hint");
 #endif
 /* Original result/precedence; caller owns rm.lock. */
-#define detach_status_locked()                                                                     \
-    (rm.barrier || rm.vport.stage != VP_IDLE ? HAL_BUSY : rm.detach_error)
+static inline ErrorCode detachStatusLocked(void)
+{
+    if (rm.barrier || rm.vport.stage != VP_IDLE)
+    {
+        return HAL_BUSY;
+    }
+
+    return rm.detach_error;
+}
 #if defined(SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT) && SBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT
 static atomic_uint runtime_admission = ATOMIC_VAR_INIT(HAL_INVALID_PARAM);
 _Static_assert(sizeof(atomic_uint) == sizeof(uint32_t) && _Alignof(atomic_uint) >= 4,
@@ -130,11 +151,20 @@ static inline void row_unlock(void)
 #if defined(SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT) && SBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT
     /* Hint only: never substitutes a physical/safety check. All publishers
      * own rm.lock; release precedes Give and every existing Runtime wake. */
-    uint32_t pending = (rm.setting.stage == 1 || rm.setting.stage == 2) ? ROW_SETTING_PENDING : 0;
+    uint32_t pending;
+    if ((rm.setting.stage == 1 || rm.setting.stage == 2))
+    {
+        pending = ROW_SETTING_PENDING;
+    }
+    else
+    {
+        pending = 0;
+    }
     if (rm.vport.stage != VP_IDLE)
     {
         pending |= ROW_PHYSICAL_PENDING;
     }
+
     for (unsigned row = 0; !(pending & ROW_PHYSICAL_PENDING) && row < 16; ++row)
     {
         if (rm.changes[row].stage != IDLE || rm.changes[row].event)
@@ -144,7 +174,7 @@ static inline void row_unlock(void)
     }
     atomic_store_explicit(&row_runtime_pending, pending, memory_order_release);
 #endif
-    atomic_store_explicit(&runtime_admission, detach_status_locked(), memory_order_release);
+    atomic_store_explicit(&runtime_admission, detachStatusLocked(), memory_order_release);
 #if defined(SBB_EXPERIMENT_R2_VPORT_COMM_HINT) && SBB_EXPERIMENT_R2_VPORT_COMM_HINT
     atomic_store_explicit(&comm_commit_pending, rm.vport.stage == VP_COMMIT, memory_order_release);
 #endif
@@ -184,7 +214,15 @@ static ErrorCode settingVportBegin(const uint8_t *value, uint16_t len)
         return SYS_INVALID_VALUE;
     }
     hal_lock(rm.lock);
-    ErrorCode err = rm.setting.stage || rm.barrier || rm.vport.stage != VP_IDLE ? HAL_BUSY : ERR_OK;
+    ErrorCode err;
+    if (rm.setting.stage || rm.barrier || rm.vport.stage != VP_IDLE)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         rm.setting.stage = 1;
@@ -203,7 +241,15 @@ static ErrorCode settingVportBegin(const uint8_t *value, uint16_t len)
 static ErrorCode settingVportPoll(void)
 {
     hal_lock(rm.lock);
-    ErrorCode err = rm.setting.stage == 3 ? rm.setting.result : HAL_BUSY;
+    ErrorCode err;
+    if (rm.setting.stage == 3)
+    {
+        err = rm.setting.result;
+    }
+    else
+    {
+        err = HAL_BUSY;
+    }
     if (rm.setting.stage == 3)
     {
         rm.setting.stage = 0;
@@ -254,8 +300,8 @@ ErrorCode row_manager_init(void)
     uint8_t sub;
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_ROW_MANAGER, SUBSCRIBER_SYSTEM_ACTION, fault,
-                                          &sub);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_ROW_MANAGER, SUBSCRIBER_SYSTEM_ACTION, fault, &sub);
     }
     if (err == ERR_OK)
     {
@@ -264,8 +310,8 @@ ErrorCode row_manager_init(void)
     /* Fault and settings callbacks use separate subscribers. */
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_ROW_MANAGER, SUBSCRIBER_SYSTEM_ACTION,
-                                          settingsChanged, &sub);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_ROW_MANAGER, SUBSCRIBER_SYSTEM_ACTION, settingsChanged, &sub);
     }
     if (err == ERR_OK)
     {
@@ -373,12 +419,30 @@ ErrorCode row_manager_configure_row(RowId row, RowMode mode, OwnerId who, uint16
     hal_lock(rm.lock);
     Change *c = &rm.changes[row];
     RowStatus *s = &rm.rows[row];
-    ErrorCode err =
-        s->state == ROW_STATE_LOCKED                                  ? ROW_LOCKED
-        : rm.barrier || rm.vport.stage != VP_IDLE || c->stage != IDLE ? HAL_BUSY
-        : s->net && (mode == ROW_MODE_POWER || mode == ROW_MODE_GROUND || mode == ROW_MODE_OUTPUT)
-            ? ROW_FORBIDDEN
-            : safety_supervisor_allow_change(row, mode);
+    ErrorCode err;
+    if (s->state == ROW_STATE_LOCKED)
+    {
+        err = ROW_LOCKED;
+    }
+    else
+    {
+        if (rm.barrier || rm.vport.stage != VP_IDLE || c->stage != IDLE)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            if (s->net &&
+                (mode == ROW_MODE_POWER || mode == ROW_MODE_GROUND || mode == ROW_MODE_OUTPUT))
+            {
+                err = ROW_FORBIDDEN;
+            }
+            else
+            {
+                err = safety_supervisor_allow_change(row, mode);
+            }
+        }
+    }
     if (err == ERR_OK)
     {
         err = hal_pulse_cancel(row, 0);
@@ -415,6 +479,7 @@ static ErrorCode detachRows(uint16_t mask, uint8_t preserve)
     admissionBusy(); /* Publish refusal before a new detach is observable. */
 #endif
     hal_lock(rm.lock);
+
     for (unsigned row = 0; row < 16; row++)
     {
         if (mask & (1u << row))
@@ -425,6 +490,7 @@ static ErrorCode detachRows(uint16_t mask, uint8_t preserve)
     if (!preserve)
     {
         rm.restorePending &= (uint16_t)~mask;
+
         for (unsigned row = 0; row < 16; ++row)
         {
             if (mask & (1u << row))
@@ -445,6 +511,7 @@ static ErrorCode detachRows(uint16_t mask, uint8_t preserve)
         rm.vport.stage = VP_IDLE;
         rm.vport.error = ROW_CHANGE_FAILED;
     }
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (mask & (1u << row))
@@ -473,7 +540,14 @@ static ErrorCode detachRows(uint16_t mask, uint8_t preserve)
             {
                 c->stage = SEND_OFF;
             }
-            s->state = c->locked ? ROW_STATE_LOCKED : ROW_STATE_CHANGING;
+            if (c->locked)
+            {
+                s->state = ROW_STATE_LOCKED;
+            }
+            else
+            {
+                s->state = ROW_STATE_CHANGING;
+            }
         }
     }
     row_unlock();
@@ -497,7 +571,7 @@ ErrorCode row_manager_detach_status(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(rm.lock);
-    ErrorCode err = detach_status_locked();
+    ErrorCode err = detachStatusLocked();
     row_unlock();
     return err;
 }
@@ -518,7 +592,21 @@ ErrorCode row_manager_runtime_detach_status(void)
 
 static GateState wanted(RowMode mode)
 {
-    return mode == ROW_MODE_POWER ? GATES_VCC : mode == ROW_MODE_GROUND ? GATES_GND : GATES_HIZ;
+    if (mode == ROW_MODE_POWER)
+    {
+        return GATES_VCC;
+    }
+    else
+    {
+        if (mode == ROW_MODE_GROUND)
+        {
+            return GATES_GND;
+        }
+        else
+        {
+            return GATES_HIZ;
+        }
+    }
 }
 
 static uint16_t next_operation(void)
@@ -528,6 +616,7 @@ static uint16_t next_operation(void)
     {
         uint16_t id = (uint16_t)(0x8000u | (LOG_SOURCE_ROW_MANAGER << 8) | (++rm.sequence & 255));
         uint8_t used = 0;
+
         for (unsigned i = 0; i < 16; ++i)
         {
             if (rm.changes[i].operation == id)
@@ -568,6 +657,7 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
         return HAL_INVALID_PARAM;
     }
     hal_lock(rm.lock);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         Change *c = &rm.changes[row];
@@ -578,8 +668,8 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
         c->operation = 0;
         if (done->status != ERR_OK)
         {
-            diagnostics_log(LOG_ERROR, LOG_SOURCE_ROW_MANAGER, done->status, row,
-                            done->operation_id);
+            diagnostics_log(
+                LOG_ERROR, LOG_SOURCE_ROW_MANAGER, done->status, row, done->operation_id);
             /* HAL recovery reinitializes shared expanders. Invalidate every
              * row before that can silently change another row's gates. */
             if ((done->status & 0xff00u) == 0x0f00u)
@@ -593,6 +683,7 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
             else if (c->stage == WAIT_MATRIX_OFF || c->stage == WAIT_MATRIX_ON)
             {
                 unsigned affected = 1u << row;
+
                 for (unsigned i = 0; i < 16; ++i)
                 {
                     if (rm.rows[i].net)
@@ -609,9 +700,21 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
         {
             c->matrixOff = 1;
             rm.rows[row].net = 0;
-            c->stage = c->cancel || rm.rows[row].requested == ROW_MODE_FREE ? SEND_READ
-                       : rm.rows[row].requested == ROW_MODE_NET             ? SEND_MATRIX_ON
-                                                                            : SEND_TARGET;
+            if (c->cancel || rm.rows[row].requested == ROW_MODE_FREE)
+            {
+                c->stage = SEND_READ;
+            }
+            else
+            {
+                if (rm.rows[row].requested == ROW_MODE_NET)
+                {
+                    c->stage = SEND_MATRIX_ON;
+                }
+                else
+                {
+                    c->stage = SEND_TARGET;
+                }
+            }
             break;
         }
         if (c->stage == WAIT_MATRIX_ON)
@@ -630,7 +733,14 @@ ErrorCode row_manager_on_completion(const HalCompletion *done)
         else
         {
             c->deadline = hal_time_us() + 1000;
-            c->stage = c->stage == WAIT_OFF ? SETTLE_OFF : SETTLE_TARGET;
+            if (c->stage == WAIT_OFF)
+            {
+                c->stage = SETTLE_OFF;
+            }
+            else
+            {
+                c->stage = SETTLE_TARGET;
+            }
         }
         break;
     }
@@ -647,7 +757,14 @@ static void finish(unsigned row, ErrorCode error, uint8_t isolated)
         error = ROW_LOCKED;
     }
     s->last_error = error;
-    s->mode = isolated ? ROW_MODE_FREE : s->requested;
+    if (isolated)
+    {
+        s->mode = ROW_MODE_FREE;
+    }
+    else
+    {
+        s->mode = s->requested;
+    }
     if (isolated)
     {
         s->net = 0;
@@ -656,10 +773,28 @@ static void finish(unsigned row, ErrorCode error, uint8_t isolated)
     {
         s->net = 1;
     }
-    s->state = c->locked                  ? ROW_STATE_LOCKED
-               : error                    ? ROW_STATE_FAULT
-               : s->mode == ROW_MODE_FREE ? ROW_STATE_FREE
-                                          : ROW_STATE_CONNECTED;
+    if (c->locked)
+    {
+        s->state = ROW_STATE_LOCKED;
+    }
+    else
+    {
+        if (error)
+        {
+            s->state = ROW_STATE_FAULT;
+        }
+        else
+        {
+            if (s->mode == ROW_MODE_FREE)
+            {
+                s->state = ROW_STATE_FREE;
+            }
+            else
+            {
+                s->state = ROW_STATE_CONNECTED;
+            }
+        }
+    }
     if (c->locked && isolated)
     {
         s->requested = rm.savedModes[row];
@@ -675,7 +810,14 @@ static void finish(unsigned row, ErrorCode error, uint8_t isolated)
         /* Cancellation of the old caller is not an isolation failure. */
         if (!isolated && !rm.detach_error)
         {
-            rm.detach_error = error ? error : ROW_CHANGE_FAILED;
+            if (error)
+            {
+                rm.detach_error = error;
+            }
+            else
+            {
+                rm.detach_error = ROW_CHANGE_FAILED;
+            }
         }
     }
     c->event = 1;
@@ -693,6 +835,7 @@ ErrorCode row_manager_round(void)
     }
     settingVportRound();
     HalCompletion local;
+
     for (unsigned i = 0; i < 32 && hal_queue_receive(rm.local, &local, 0) == ERR_OK; ++i)
     {
         (void)row_manager_on_completion(&local);
@@ -702,6 +845,7 @@ ErrorCode row_manager_round(void)
     {
         (void)safety_supervisor_lock_rows((uint16_t)faults);
         hal_lock(rm.lock);
+
         for (unsigned row = 0; row < 16; ++row)
         {
             if (faults & (1u << row))
@@ -740,6 +884,7 @@ ErrorCode row_manager_round(void)
     unsigned count = 0;
     hal_lock(rm.lock);
     vportRound();
+
     for (unsigned row = 0; row < 16; ++row)
     {
         Change *c = &rm.changes[row];
@@ -761,7 +906,16 @@ ErrorCode row_manager_round(void)
             c->stage == SEND_MATRIX_OFF || c->stage == SEND_MATRIX_ON)
         {
             uint16_t id = next_operation();
-            Completion done = {rm.queue ? rm.queue : rm.local, id};
+            HalQueue *selectedQueue;
+            if (rm.queue)
+            {
+                selectedQueue = rm.queue;
+            }
+            else
+            {
+                selectedQueue = rm.local;
+            }
+            Completion done = {selectedQueue, id};
             ErrorCode err;
             if (c->stage == SEND_READ)
             {
@@ -770,22 +924,68 @@ ErrorCode row_manager_round(void)
             }
             else
             {
-                GateState state = c->stage == SEND_OFF ? GATES_HIZ : wanted(s->requested);
-                uint8_t kind = c->stage == SEND_MATRIX_OFF || c->stage == SEND_MATRIX_ON
-                                   ? GATE_REQUEST_MATRIX
-                                   : GATE_REQUEST_GATES;
-                uint8_t value = kind == GATE_REQUEST_MATRIX ? c->stage == SEND_MATRIX_ON : state;
+                GateState state;
+                if (c->stage == SEND_OFF)
+                {
+                    state = GATES_HIZ;
+                }
+                else
+                {
+                    state = wanted(s->requested);
+                }
+                uint8_t kind;
+                if (c->stage == SEND_MATRIX_OFF || c->stage == SEND_MATRIX_ON)
+                {
+                    kind = GATE_REQUEST_MATRIX;
+                }
+                else
+                {
+                    kind = GATE_REQUEST_GATES;
+                }
+                uint8_t value;
+                if (kind == GATE_REQUEST_MATRIX)
+                {
+                    value = c->stage == SEND_MATRIX_ON;
+                }
+                else
+                {
+                    value = state;
+                }
                 GateRequest request = {row, kind, value, done};
                 err = safety_supervisor_request_gates(&request);
             }
             if (err == ERR_OK)
             {
                 c->operation = id;
-                c->stage = c->stage == SEND_READ         ? WAIT_READ
-                           : c->stage == SEND_OFF        ? WAIT_OFF
-                           : c->stage == SEND_MATRIX_OFF ? WAIT_MATRIX_OFF
-                           : c->stage == SEND_MATRIX_ON  ? WAIT_MATRIX_ON
-                                                         : WAIT_TARGET;
+                if (c->stage == SEND_READ)
+                {
+                    c->stage = WAIT_READ;
+                }
+                else
+                {
+                    if (c->stage == SEND_OFF)
+                    {
+                        c->stage = WAIT_OFF;
+                    }
+                    else
+                    {
+                        if (c->stage == SEND_MATRIX_OFF)
+                        {
+                            c->stage = WAIT_MATRIX_OFF;
+                        }
+                        else
+                        {
+                            if (c->stage == SEND_MATRIX_ON)
+                            {
+                                c->stage = WAIT_MATRIX_ON;
+                            }
+                            else
+                            {
+                                c->stage = WAIT_TARGET;
+                            }
+                        }
+                    }
+                }
             }
             else if (err != HAL_BUSY && err != HAL_QUEUE_FULL)
             {
@@ -795,10 +995,24 @@ ErrorCode row_manager_round(void)
         if (c->stage == VERIFY)
         {
             uint8_t off = c->cancel || s->requested == ROW_MODE_FREE;
-            GateState expected = off ? GATES_HIZ : wanted(s->requested);
-            ErrorCode err = c->readValid && c->actual == expected && (!off || c->matrixOff)
-                                ? ERR_OK
-                                : ROW_CHANGE_FAILED;
+            GateState expected;
+            if (off)
+            {
+                expected = GATES_HIZ;
+            }
+            else
+            {
+                expected = wanted(s->requested);
+            }
+            ErrorCode err;
+            if (c->readValid && c->actual == expected && (!off || c->matrixOff))
+            {
+                err = ERR_OK;
+            }
+            else
+            {
+                err = ROW_CHANGE_FAILED;
+            }
             /* Isolation includes the MCU driver, not just the two gates. */
             if (off && err == ERR_OK)
             {
@@ -810,7 +1024,8 @@ ErrorCode row_manager_round(void)
                 uint16_t mv;
                 PowerReading reading;
                 err = power_last_reading(&reading);
-                float gain, corrected;
+                float gain;
+                float corrected;
                 if (err == ERR_OK)
                 {
                     err = row_adc_snapshot(&gain);
@@ -828,10 +1043,24 @@ ErrorCode row_manager_round(void)
                     rm.volts[row] = corrected / 1000.0f;
                     rm.voltageAt[row] = hal_time_us() + 1;
                 }
-                if (err == ERR_OK &&
-                    (s->requested == ROW_MODE_POWER
-                         ? reading.volts < .1f || corrected < reading.volts * 900.0f
-                         : corrected > reading.volts * 100.0f))
+                int conditionMatches;
+                conditionMatches = (err == ERR_OK) != 0;
+                if (conditionMatches)
+                {
+                    if (s->requested == ROW_MODE_POWER)
+                    {
+                        conditionMatches = (reading.volts < .1f) != 0;
+                        if (!conditionMatches)
+                        {
+                            conditionMatches = (corrected < reading.volts * 900.0f) != 0;
+                        }
+                    }
+                    else
+                    {
+                        conditionMatches = (corrected > reading.volts * 100.0f) != 0;
+                    }
+                }
+                if (conditionMatches)
                 {
                     err = ROW_CHANGE_FAILED;
                 }
@@ -847,7 +1076,16 @@ ErrorCode row_manager_round(void)
             if (!off && err == ERR_OK &&
                 (s->requested == ROW_MODE_INPUT || s->requested == ROW_MODE_OUTPUT))
             {
-                err = hal_pin_mode(row, s->requested == ROW_MODE_OUTPUT ? PIN_OUTPUT : PIN_INPUT);
+                PinMode selectedMode;
+                if (s->requested == ROW_MODE_OUTPUT)
+                {
+                    selectedMode = PIN_OUTPUT;
+                }
+                else
+                {
+                    selectedMode = PIN_INPUT;
+                }
+                err = hal_pin_mode(row, selectedMode);
             }
             if (err == HAL_BUSY)
             { /* configuration is pending; keep the verified transition alive */
@@ -862,7 +1100,16 @@ ErrorCode row_manager_round(void)
                 {
                     (void)hal_signal_write(SIGNAL_VPORT_EN, 0);
                 }
-                finish(row, err != ERR_OK ? err : c->error, off && err == ERR_OK);
+                ErrorCode selectedError;
+                if (err != ERR_OK)
+                {
+                    selectedError = err;
+                }
+                else
+                {
+                    selectedError = c->error;
+                }
+                finish(row, selectedError, off && err == ERR_OK);
             }
         }
         if (c->event)
@@ -888,6 +1135,7 @@ ErrorCode row_manager_round(void)
         }
     }
     row_unlock();
+
     for (unsigned i = 0; i < count; ++i)
     {
         (void)internal_bus_publish(TOPIC_ROW_CHANGED, LOG_SOURCE_ROW_MANAGER, events[i], 6);
@@ -907,6 +1155,7 @@ ErrorCode row_manager_cancel_operation(uint16_t id, uint8_t received)
     }
     uint16_t mask = 0;
     hal_lock(rm.lock);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         Change *c = &rm.changes[row];
@@ -921,7 +1170,14 @@ ErrorCode row_manager_cancel_operation(uint16_t id, uint8_t received)
         }
     }
     row_unlock();
-    return mask ? row_manager_detach(mask) : ERR_OK;
+    if (mask)
+    {
+        return row_manager_detach(mask);
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 void row_manager_complete_operation(uint16_t id)
@@ -931,6 +1187,7 @@ void row_manager_complete_operation(uint16_t id)
         return;
     }
     hal_lock(rm.lock);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (rm.lastCaller[row] == id)
@@ -952,7 +1209,16 @@ ErrorCode row_manager_set_vport(VportSource source, uint8_t enabled)
     admissionBusy(); /* Every return below republishes the actual result. */
 #endif
     hal_lock(rm.lock);
-    ErrorCode err = rm.barrier || rm.vport.stage != VP_IDLE ? HAL_BUSY : ERR_OK;
+    ErrorCode err;
+    if (rm.barrier || rm.vport.stage != VP_IDLE)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
+
     for (unsigned row = 0; err == ERR_OK && row < 16; ++row)
     {
         if (rm.rows[row].state != ROW_STATE_FREE || rm.rows[row].net ||
@@ -989,7 +1255,14 @@ ErrorCode row_manager_vport_state(VportSource *source, uint8_t *enabled)
     ErrorCode err = hal_signal_read(SIGNAL_VPORT_EN, enabled);
     if (err == ERR_OK)
     {
-        err = rm.vport.stage != VP_IDLE ? HAL_BUSY : rm.vport.error;
+        if (rm.vport.stage != VP_IDLE)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            err = rm.vport.error;
+        }
     }
     row_unlock();
     return err;
@@ -1046,7 +1319,15 @@ static void vportRound(void)
         {
             err = hal_signal_read(SIGNAL_VPORT_EN, &enabled);
         }
-        uint32_t target = rm.vport.source == VPORT_5V ? 5000 : 3300;
+        uint32_t target;
+        if (rm.vport.source == VPORT_5V)
+        {
+            target = 5000;
+        }
+        else
+        {
+            target = 3300;
+        }
         if (err == ERR_OK)
         {
             uint32_t mv = (uint32_t)lroundf(reading.volts * 1000.0f);
@@ -1128,6 +1409,7 @@ static void recoveryRound(void)
     uint16_t unlocked = 0;
     hal_lock(rm.lock);
     uint8_t idle = rm.barrier == 0;
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (rm.changes[row].stage != IDLE)
@@ -1140,6 +1422,7 @@ static void recoveryRound(void)
         rm.recoverySeen = epoch;
         rm.hal_fault_latched = 0;
         rm.detach_error = ERR_OK;
+
         for (unsigned row = 0; row < 16; ++row)
         {
             if (rm.changes[row].locked)
@@ -1156,7 +1439,15 @@ static void recoveryRound(void)
             }
         }
     }
-    uint16_t pending = rm.recoverySeen == epoch ? rm.restorePending : 0;
+    uint16_t pending;
+    if (rm.recoverySeen == epoch)
+    {
+        pending = rm.restorePending;
+    }
+    else
+    {
+        pending = 0;
+    }
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
     if (rm.recoverySeen == epoch && !rm.restorePending)
     {
@@ -1164,11 +1455,19 @@ static void recoveryRound(void)
     }
 #endif
     row_unlock();
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (unlocked & (1u << row))
         {
-            uint8_t event[6] = {(uint8_t)row, ROW_STATE_FREE, ROW_MODE_FREE, 0, 0, 0};
+            uint8_t event[6] = {
+                (uint8_t)row,
+                ROW_STATE_FREE,
+                ROW_MODE_FREE,
+                0,
+                0,
+                0,
+            };
             (void)internal_bus_publish(TOPIC_ROW_CHANGED, LOG_SOURCE_ROW_MANAGER, event, 6);
         }
         if (pending & (1u << row))
@@ -1216,7 +1515,8 @@ static void settingVportRound(void)
         row_unlock();
     }
     hal_lock(rm.lock);
-    uint8_t stage = rm.setting.stage, source = rm.setting.source;
+    uint8_t stage = rm.setting.stage;
+    uint8_t source = rm.setting.source;
     row_unlock();
     ErrorCode err = HAL_BUSY;
     if (stage == 1)
@@ -1251,7 +1551,14 @@ static void settingVportRound(void)
     {
         hal_lock(rm.lock);
         rm.setting.result = err;
-        rm.setting.stage = rm.setting.flow ? 3 : 0;
+        if (rm.setting.flow)
+        {
+            rm.setting.stage = 3;
+        }
+        else
+        {
+            rm.setting.stage = 0;
+        }
         row_unlock();
     }
 }
@@ -1275,7 +1582,8 @@ ErrorCode row_manager_voltage(RowId row, float *volts)
         return HAL_INVALID_PARAM;
     }
     hal_lock(rm.lock);
-    uint64_t at = rm.voltageAt[row], now = hal_time_us();
+    uint64_t at = rm.voltageAt[row];
+    uint64_t now = hal_time_us();
     ErrorCode err = HAL_BUSY;
     if (at && now >= at - 1 && now - (at - 1) <= 100000)
     {
@@ -1306,6 +1614,7 @@ uint8_t row_manager_runtime_idle(void)
                    rm.vport.stage == VP_IDLE && !rm.hal_fault_latched &&
                    rm.detach_error == ERR_OK && rm.recheckSeen == recheck &&
                    rm.recoverySeen == recovery;
+
     for (unsigned i = 0; idle && i < 16; ++i)
     {
         const RowStatus *row = &rm.rows[i];

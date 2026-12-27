@@ -12,10 +12,18 @@
 #include "error_codes.h"
 #include "settings.h"
 #include "system_tables.h"
-static sbb_Frame tx, rx;
-static uint8_t powerRegs[16], wire[8192];
+static sbb_Frame tx;
+static sbb_Frame rx;
+static uint8_t powerRegs[16];
+static uint8_t wire[8192];
 static unsigned wireLen;
-static uint32_t ids, results[128], captureRequest, capture_id, chunk_count, total, trigger;
+static uint32_t ids;
+static uint32_t results[128];
+static uint32_t captureRequest;
+static uint32_t capture_id;
+static uint32_t chunk_count;
+static uint32_t total;
+static uint32_t trigger;
 static uint16_t samples[262144];
 static uint8_t complete;
 
@@ -27,9 +35,11 @@ static void pump(void)
     }
     wireLen += simUsbTake(wire + wireLen, sizeof wire - wireLen);
     unsigned at = 0;
+
     while (at < wireLen)
     {
         unsigned end = at;
+
         while (end < wireLen && wire[end])
         {
             ++end;
@@ -42,8 +52,9 @@ static void pump(void)
         {
             uint8_t raw[600];
             uint16_t size;
-            TEST_ASSERT_EQUAL(ERR_OK, message_codec_unframe(wire + at, (uint16_t)(end - at), raw,
-                                                            sizeof raw, &size));
+            TEST_ASSERT_EQUAL(
+                ERR_OK,
+                message_codec_unframe(wire + at, (uint16_t)(end - at), raw, sizeof raw, &size));
             TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, size, &rx));
             if (rx.which_body == sbb_Frame_result_tag && rx.request_id < 128)
             {
@@ -62,6 +73,7 @@ static void pump(void)
                 TEST_ASSERT_EQUAL(trigger, data->trigger_sample);
                 TEST_ASSERT_EQUAL(0, data->data.size % 2);
                 TEST_ASSERT_LESS_OR_EQUAL(512, data->data.size);
+
                 for (unsigned i = 0; i < data->data.size; i += 2)
                 {
                     samples[total++] =
@@ -79,8 +91,10 @@ static void pump(void)
 
 static uint32_t send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, length;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t length;
     tx.request_id = ++ids;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &length));
@@ -105,6 +119,7 @@ void setUp(void)
 {
     test_reset_all();
     wireLen = ids = captureRequest = capture_id = chunk_count = total = trigger = complete = 0;
+
     for (unsigned i = 0; i < 128; ++i)
     {
         results[i] = 0xffffffffu;
@@ -170,9 +185,19 @@ static void test_rising_edge_twenty_percent_and_busy(void)
     TEST_ASSERT_EQUAL(10000, total);
     TEST_ASSERT_EQUAL(2000, trigger);
     TEST_ASSERT_EQUAL(40, chunk_count);
+
     for (unsigned i = 0; i < total; ++i)
     {
-        TEST_ASSERT_EQUAL(i < 2000 ? 0 : 4, samples[i]);
+        UNITY_INT selectedExpected;
+        if (i < 2000)
+        {
+            selectedExpected = 0;
+        }
+        else
+        {
+            selectedExpected = 4;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, samples[i]);
     }
     TEST_ASSERT_EQUAL(ERR_OK, meter_quiescent());
 }
@@ -187,31 +212,55 @@ static void test_analog_capture_keeps_temporal_values(void)
     drive(15000);
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10, total);
+
     for (unsigned i = 0; i < 10; ++i)
     {
-        TEST_ASSERT_EQUAL(i < 5 ? 1200 : 2400, samples[i]);
+        UNITY_INT selectedExpected2;
+        if (i < 5)
+        {
+            selectedExpected2 = 1200;
+        }
+        else
+        {
+            selectedExpected2 = 2400;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected2, samples[i]);
     }
 }
 
 static void test_analog_trigger_and_payload_share_one_factory_gain_snapshot(void)
 {
     float gain = 1.1f;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     simSetRowMv(2, 1000);
     capture(1, 1000, 10, 1, 20);
     drive(5000);
     gain = .9f;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     simSetRowMv(2, 1400);
     drive(20000);
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10, total);
     TEST_ASSERT_EQUAL(2, trigger);
+
     for (unsigned i = 0; i < total; i++)
     {
-        TEST_ASSERT_EQUAL(i < 2 ? 1100 : 1540, samples[i]);
+        UNITY_INT selectedExpected3;
+        if (i < 2)
+        {
+            selectedExpected3 = 1100;
+        }
+        else
+        {
+            selectedExpected3 = 1540;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected3, samples[i]);
     }
     drive(1000);
     capture_id = chunk_count = total = trigger = complete = 0;
@@ -219,6 +268,7 @@ static void test_analog_trigger_and_payload_share_one_factory_gain_snapshot(void
     drive(15000);
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10, total);
+
     for (unsigned i = 0; i < total; i++)
     {
         TEST_ASSERT_EQUAL(1260, samples[i]);
@@ -281,6 +331,7 @@ static void test_reply_pressure_cannot_evict_samples_and_transmission_recovers(v
     uint32_t id = capture(0, 1000000, 10, 0, 0);
     TEST_ASSERT_EQUAL(ERR_OK, results[id]);
     simUsbSetSendLimit(0);
+
     drive(15000); /* acquisition completes, one retained chunk waits */
     for (unsigned i = 0; i < 80; ++i)
     {
@@ -294,6 +345,7 @@ static void test_reply_pressure_cannot_evict_samples_and_transmission_recovers(v
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10000, total);
     TEST_ASSERT_EQUAL(40, chunk_count);
+
     for (unsigned i = 0; i < total; ++i)
     {
         TEST_ASSERT_EQUAL(0, samples[i]);
@@ -322,6 +374,7 @@ static void test_separate_trigger_row_is_not_leaked_in_payload(void)
     TEST_ASSERT_TRUE(complete);
     TEST_ASSERT_EQUAL(10, total);
     TEST_ASSERT_EQUAL(2, trigger);
+
     for (unsigned i = 0; i < total; ++i)
     {
         TEST_ASSERT_EQUAL(4, samples[i]);

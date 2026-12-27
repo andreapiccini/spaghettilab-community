@@ -16,7 +16,8 @@
 #define ECHO_EVENTS 16
 #define ECHO_STALL_US 2000000u
 static HalQueue *queue;
-static uint8_t bytes[ECHO_CAPACITY], started;
+static uint8_t bytes[ECHO_CAPACITY];
+static uint8_t started;
 static uint16_t used;
 static uint64_t progressed;
 static ErrorCode failure;
@@ -61,8 +62,16 @@ ErrorCode usbEchoRound(void)
 {
     if (!started)
     {
-        return failure ? failure : HAL_INVALID_PARAM;
+        if (failure)
+        {
+            return failure;
+        }
+        else
+        {
+            return HAL_INVALID_PARAM;
+        }
     }
+
     /* Drain link changes before submitting more bytes. This cannot retract
      * bytes already accepted by the driver; physical link tests remain needed. */
     for (unsigned n = 0; n < ECHO_EVENTS; ++n)

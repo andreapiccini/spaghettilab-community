@@ -42,16 +42,20 @@ void tearDown(void)
 
 static void topic(uint16_t net)
 {
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(net, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_A, 100, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(net, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_A, 100, 0, NULL));
 }
 #if defined(SBB_SIM_THREADS) && SBB_SIM_THREADS
-static atomic_uint done, workerErrors, workerCalls;
+static atomic_uint done;
+static atomic_uint workerErrors;
+static atomic_uint workerCalls;
 
 static void *worker(void *arg)
 {
     (void)arg;
     uint8_t value[4] = {1};
+
     while (!atomic_load(&done))
     {
         if (hal_runtime_trace_owner())
@@ -81,6 +85,7 @@ static void test_runtime_and_worker_publish_concurrently_without_mixing_trace_st
     TEST_ASSERT_EQUAL(0, pthread_create(&other, NULL, worker, NULL));
     uint8_t value[4] = {2};
     unsigned bad = 0;
+
     for (unsigned i = 0; i < 100; ++i)
     {
         hal_deadline_trace_wait(hal_time_us() + 100);
@@ -134,12 +139,22 @@ static void test_clipped_disjoint_phases_include_nested_bus_in_the_outer_callbac
     simAdvanceUs(10);
     hal_deadline_trace_resume();
     const volatile HalPublishCostSample *s = &sbb_publish_cost_trace.worst;
-    uint16_t expected[8] = {10, 10, 20, 15, 6, 4, 5, 0};
+    uint16_t expected[8] = {
+        10,
+        10,
+        20,
+        15,
+        6,
+        4,
+        5,
+        0,
+    };
     TEST_ASSERT_EQUAL(1, sbb_publish_cost_trace.version);
     TEST_ASSERT_EQUAL(sbb_critical_window_trace.worst.id, s->wait_id);
     TEST_ASSERT_EQUAL(7, s->program_epoch);
     TEST_ASSERT_EQUAL(100, s->begin_us);
     TEST_ASSERT_EQUAL(170, s->end_us);
+
     for (unsigned i = 0; i < 8; ++i)
     {
         TEST_ASSERT_EQUAL(expected[i], s->phase_us[i]);
@@ -166,8 +181,9 @@ static void test_real_bus_nested_callback_and_owner_errors_keep_original_results
     topic(0x500);
     topic(0x501);
     uint8_t subscriber;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_A, SUBSCRIBER_SYSTEM_ACTION, nested,
-                                                          &subscriber));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_A, SUBSCRIBER_SYSTEM_ACTION, nested, &subscriber));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x500, subscriber, NULL));
     nestedCalls = 0;
     hal_deadline_trace_wait(hal_time_us() + 1);
@@ -181,7 +197,8 @@ static void test_real_bus_nested_callback_and_owner_errors_keep_original_results
     TEST_ASSERT_EQUAL(1, nestedCalls);
     TEST_ASSERT_EQUAL(3, sbb_publish_cost_trace.worst.flags);
     TEST_ASSERT_EQUAL(10, sbb_publish_cost_trace.worst.phase_us[3]);
-    uint8_t actual[8], len;
+    uint8_t actual[8];
+    uint8_t len;
     uint64_t time;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(0x501, actual, &len, &time, &quality));

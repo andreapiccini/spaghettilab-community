@@ -28,6 +28,7 @@ ErrorCode hal_big_static_alloc(uint32_t size, void **slot)
         return HAL_INVALID_PARAM;
     }
     unsigned empty = 8;
+
     for (unsigned i = 0; i < 8; ++i)
     {
         BigStaticSlot *s = &big_static_slots[i];
@@ -68,6 +69,7 @@ ErrorCode hal_big_static_release(void **slot)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (unsigned i = 0; i < 8; ++i)
     {
         if (big_static_slots[i].owner == slot)

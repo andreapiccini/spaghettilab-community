@@ -16,9 +16,15 @@ typedef struct
     FirmwareProof proof;
     FirmwareManifest image;
     CanManagementPeer controller;
-    uint64_t deadline, readDeadline;
+    uint64_t deadline;
+    uint64_t readDeadline;
     ErrorCode error;
-    uint8_t active, pending, received, expectedTid, attempts, eof;
+    uint8_t active;
+    uint8_t pending;
+    uint8_t received;
+    uint8_t expectedTid;
+    uint8_t attempts;
+    uint8_t eof;
     uint16_t file_size;
     uint8_t fileWire[260];
 
@@ -28,7 +34,9 @@ typedef struct
         CanManagementPeer peer;
         uint32_t token;
         uint16_t command;
-        uint8_t used, node, tid;
+        uint8_t used;
+        uint8_t node;
+        uint8_t tid;
     } command;
 
     struct
@@ -36,7 +44,9 @@ typedef struct
         CanManagementPeer peer;
         uint8_t wire[48];
         uint16_t size;
-        uint8_t node, tid, valid;
+        uint8_t node;
+        uint8_t tid;
+        uint8_t valid;
     } reply;
 } TargetState;
 
@@ -143,13 +153,18 @@ static void command(uint8_t node, const uint8_t *wire, uint16_t length, uint8_t 
     {
         /* After reboot discovery must re-establish the controller identity.
          * Never expose proof or admit an update until it does; queries may retry. */
-        status = request.command == FW_CONFIRM_COMMAND
-                     ? uavcan_node_ExecuteCommand_Response_1_3_STATUS_BAD_STATE
-                     : uavcan_node_ExecuteCommand_Response_1_3_STATUS_NOT_AUTHORIZED;
+        if (request.command == FW_CONFIRM_COMMAND)
+        {
+            status = uavcan_node_ExecuteCommand_Response_1_3_STATUS_BAD_STATE;
+        }
+        else
+        {
+            status = uavcan_node_ExecuteCommand_Response_1_3_STATUS_NOT_AUTHORIZED;
+        }
         goto rejected;
     }
-    error = firmware_manifest_parse(request.parameter.elements, (uint16_t)request.parameter.count,
-                                    &image);
+    error = firmware_manifest_parse(
+        request.parameter.elements, (uint16_t)request.parameter.count, &image);
     if (error != ERR_OK)
     {
         goto rejected;
@@ -233,7 +248,9 @@ void firmware_target_failed(ErrorCode error)
         return;
     }
     hal_lock(lock);
-    uint8_t pending = target->pending, node = target->controller.node, tid = target->expectedTid;
+    uint8_t pending = target->pending;
+    uint8_t node = target->controller.node;
+    uint8_t tid = target->expectedTid;
     target->active = target->pending = target->received = 0;
     target->error = error;
     hal_unlock(lock);
@@ -257,7 +274,8 @@ void firmware_target_round(uint8_t healthy)
     CanManagementPeer peer;
     uint32_t token = 0;
     uint16_t code = 0;
-    uint8_t node = 0, tid = 0;
+    uint8_t node = 0;
+    uint8_t tid = 0;
     hal_lock(lock);
     if (target->command.used)
     {
@@ -285,7 +303,8 @@ void firmware_target_round(uint8_t healthy)
     {
         return;
     }
-    uint8_t status = uavcan_node_ExecuteCommand_Response_1_3_STATUS_BAD_STATE, proof[36];
+    uint8_t status = uavcan_node_ExecuteCommand_Response_1_3_STATUS_BAD_STATE;
+    uint8_t proof[36];
     ErrorCode err = ERR_OK;
     if (code == 65533)
     {
@@ -329,7 +348,9 @@ void firmware_target_round(uint8_t healthy)
             else
             {
                 err = firmware_proof_query(&target->proof, &image, proof);
-                uint8_t slot, trial, failed;
+                uint8_t slot;
+                uint8_t trial;
+                uint8_t failed;
                 if (err == HAL_BUSY && hal_boot_info(&slot, &trial, &failed) == ERR_OK && failed &&
                     target->proof.size == image.size &&
                     !memcmp(target->proof.expected, image.sha256, 32))
@@ -346,8 +367,25 @@ void firmware_target_round(uint8_t healthy)
                 status = uavcan_node_ExecuteCommand_Response_1_3_STATUS_FAILURE;
             }
         }
-        respond(node, tid, token, &peer, status, err == HAL_BUSY ? ERR_OK : err,
-                status == 0 ? proof : NULL);
+        ErrorCode selectedError;
+        if (err == HAL_BUSY)
+        {
+            selectedError = ERR_OK;
+        }
+        else
+        {
+            selectedError = err;
+        }
+        const uint8_t *selectedProof;
+        if (status == 0)
+        {
+            selectedProof = proof;
+        }
+        else
+        {
+            selectedProof = NULL;
+        }
+        respond(node, tid, token, &peer, status, selectedError, selectedProof);
     }
 }
 
@@ -372,7 +410,9 @@ ErrorCode firmware_target_file_round(FirmwareWriter *writer)
     {
         return FW_TRANSFER_INTERRUPTED;
     }
-    uint8_t wire[260], received, pending;
+    uint8_t wire[260];
+    uint8_t received;
+    uint8_t pending;
     uint16_t length;
     hal_lock(lock);
     received = target->received;
@@ -427,8 +467,8 @@ ErrorCode firmware_target_file_round(FirmwareWriter *writer)
             }
             if (n)
             {
-                ErrorCode err = firmware_writer_chunk(writer, writer->next_index,
-                                                      response.data.value.elements, n);
+                ErrorCode err = firmware_writer_chunk(
+                    writer, writer->next_index, response.data.value.elements, n);
                 if (err != ERR_OK)
                 {
                     return err;
@@ -468,8 +508,14 @@ ErrorCode firmware_target_file_round(FirmwareWriter *writer)
         return FW_INVALID_IMAGE;
     }
     hal_lock(lock);
-    err = can_bridge_request_tagged(peer.node, FILE_SERVICE, 7, requestWire, (uint16_t)size, 500,
-                                    fileReply, &target->expectedTid);
+    err = can_bridge_request_tagged(peer.node,
+                                    FILE_SERVICE,
+                                    7,
+                                    requestWire,
+                                    (uint16_t)size,
+                                    500,
+                                    fileReply,
+                                    &target->expectedTid);
     if (err == ERR_OK)
     {
         target->pending = 1;
@@ -477,5 +523,12 @@ ErrorCode firmware_target_file_round(FirmwareWriter *writer)
         target->readDeadline = now + READ_TIMEOUT_US;
     }
     hal_unlock(lock);
-    return err == ERR_OK || err == HAL_BUSY || err == CAN_QUEUE_FULL ? HAL_BUSY : err;
+    if (err == ERR_OK || err == HAL_BUSY || err == CAN_QUEUE_FULL)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return err;
+    }
 }

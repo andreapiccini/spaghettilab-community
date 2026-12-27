@@ -29,14 +29,21 @@ ErrorCode svc_binding(ProtothreadContext *ctx, TurnResult *result)
 
 static ErrorCode driver(ProtothreadContext *ctx)
 {
-    return ctx->device != VM_NO_DEVICE && package.chapters[ctx->chapter * CHAPTER_ENTRY] == 1
-               ? ERR_OK
-               : IO_NOT_DECLARED;
+    if (ctx->device != VM_NO_DEVICE && package.chapters[ctx->chapter * CHAPTER_ENTRY] == 1)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return IO_NOT_DECLARED;
+    }
 }
 
 ErrorCode svc_device_command(ProtothreadContext *ctx, TurnResult *result)
 {
-    uint32_t device = ARG(ctx, 3, 0), command = ARG(ctx, 3, 1), arg = ARG(ctx, 3, 2);
+    uint32_t device = ARG(ctx, 3, 0);
+    uint32_t command = ARG(ctx, 3, 1);
+    uint32_t arg = ARG(ctx, 3, 2);
     if (device > UINT16_MAX || command > UINT16_MAX)
     {
         return VM_INVALID_ARGUMENT;
@@ -49,8 +56,8 @@ ErrorCode svc_device_command(ProtothreadContext *ctx, TurnResult *result)
         return err;
     }
     ctx->result_count = 2;
-    err = device_registry_submit(ptOf(ctx), id, ctx->wake_us, (uint16_t)device, (uint16_t)command,
-                                 (int32_t)arg);
+    err = device_registry_submit(
+        ptOf(ctx), id, ctx->wake_us, (uint16_t)device, (uint16_t)command, (int32_t)arg);
     ctx->sp -= 3;
     if (err == ERR_OK)
     {
@@ -110,7 +117,9 @@ ErrorCode svc_command_reply(ProtothreadContext *ctx, TurnResult *result)
     {
         return err;
     }
-    uint32_t token = ARG(ctx, 3, 0), value = ARG(ctx, 3, 1), status = ARG(ctx, 3, 2);
+    uint32_t token = ARG(ctx, 3, 0);
+    uint32_t value = ARG(ctx, 3, 1);
+    uint32_t status = ARG(ctx, 3, 2);
     if (token > UINT16_MAX || status > UINT16_MAX)
     {
         return VM_INVALID_ARGUMENT;
@@ -125,7 +134,14 @@ ErrorCode svc_command_reply(ProtothreadContext *ctx, TurnResult *result)
     {
         return ERR_OK; /* late/duplicate reply has no current recipient */
     }
-    return err == DEV_COMMAND_REJECTED ? IO_NOT_DECLARED : err;
+    if (err == DEV_COMMAND_REJECTED)
+    {
+        return IO_NOT_DECLARED;
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode interpreter_take_command(uint8_t pt)
@@ -142,7 +158,12 @@ ErrorCode interpreter_take_command(uint8_t pt)
     {
         return err;
     }
-    const uint32_t values[4] = {command.command, (uint32_t)command.argument, command.token, ERR_OK};
+    const uint32_t values[4] = {
+        command.command,
+        (uint32_t)command.argument,
+        command.token,
+        ERR_OK,
+    };
     return interpreter_resume(pt, values, 4);
 }
 

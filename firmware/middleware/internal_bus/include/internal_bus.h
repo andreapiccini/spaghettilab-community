@@ -194,7 +194,8 @@ ErrorCode internal_bus_take_delivery(uint8_t subscriber, uint8_t local, Event *e
 typedef struct
 {
     uint16_t network;
-    uint8_t local, flags;
+    uint8_t local;
+    uint8_t flags;
     TopicKind kind;
     TopicFormat format;
     Quality quality;
@@ -230,7 +231,8 @@ ErrorCode internal_bus_publication_cursor(uint32_t *publication, uint32_t *epoch
  * it has the same <=100 us / no blocking-work contract as SystemAction. */
 typedef struct
 {
-    uint8_t previous[8], previous_len;
+    uint8_t previous[8];
+    uint8_t previous_len;
     uint64_t publication;
     uint32_t program_epoch;
     uint32_t sharing_version; /**< CAN-02: mapping generation at publication. */
@@ -260,7 +262,8 @@ ErrorCode internal_bus_sharing_generation(uint32_t *epoch, uint32_t *generation)
  * It preserves origin time/quality and never invokes the remote output hook. */
 typedef struct
 {
-    uint32_t program_epoch, sharing_version;
+    uint32_t program_epoch;
+    uint32_t sharing_version;
     uint16_t can_channel;
     uint8_t source_board;
 } ReceivedTopic;

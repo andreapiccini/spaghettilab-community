@@ -6,8 +6,23 @@
 #include "hal_storage.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static const uint8_t first[] = {1, 2, 3, 4, 5}, second[] = {10, 20, 30, 40, 50, 60};
-static TopologyStoreTicket old, newer;
+static const uint8_t first[] = {
+    1,
+    2,
+    3,
+    4,
+    5,
+};
+static const uint8_t second[] = {
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+};
+static TopologyStoreTicket old;
+static TopologyStoreTicket newer;
 
 void setUp(void)
 {
@@ -75,7 +90,12 @@ static void test_prepare_failures_leave_previous_commit(void)
 
 static void test_corruption_falls_back_without_touching_other_partitions(void)
 {
-    const uint8_t guard[] = {0x12, 0x34, 0x56, 0x78};
+    const uint8_t guard[] = {
+        0x12,
+        0x34,
+        0x56,
+        0x78,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_PKG_0, 0, guard, sizeof guard));
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_BLACKBOX, 0, guard, sizeof guard));
     saveFirst();
@@ -114,7 +134,10 @@ static void test_stale_ticket_cannot_commit_replaced_preparation(void)
 
 static void test_torn_initial_header_is_recoverable_until_footer_commit(void)
 {
-    const uint8_t torn[] = {0x53, 0x42};
+    const uint8_t torn[] = {
+        0x53,
+        0x42,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_TOPOLOGY, 0, torn, sizeof torn));
     const uint8_t *payload;
     TopologyStoreTicket ticket;
@@ -127,6 +150,7 @@ static void test_torn_initial_header_is_recoverable_until_footer_commit(void)
 static void test_maximum_payload_bounds_and_flash_pointer_rejection(void)
 {
     static uint8_t full[TOPOLOGY_STORE_MAX_PAYLOAD];
+
     for (unsigned i = 0; i < sizeof full; i++)
     {
         full[i] = (uint8_t)(i * 37);

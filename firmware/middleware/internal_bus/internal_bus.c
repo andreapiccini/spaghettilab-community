@@ -43,8 +43,13 @@
 typedef struct
 {
 #if defined(SBB_EXPERIMENT_COMPACT_BOOKKEEPING) && SBB_EXPERIMENT_COMPACT_BOOKKEEPING
-    uint8_t used : 1, changed : 1, has_threshold : 1, hasLast : 1, lastLen : 4;
-    uint8_t topic, subscriber;
+    uint8_t used : 1;
+    uint8_t changed : 1;
+    uint8_t has_threshold : 1;
+    uint8_t hasLast : 1;
+    uint8_t lastLen : 4;
+    uint8_t topic;
+    uint8_t subscriber;
 #else
     uint8_t used;
     uint8_t topic;
@@ -103,7 +108,8 @@ static HalLock *lock;
 static WakeHook wake_hook;
 static RemoteHook remote_hook;
 static RemoteObserver remote_observer;
-static uint32_t sharing_versions[INTERNAL_BUS_TOPICS], sharing_serial;
+static uint32_t sharing_versions[INTERNAL_BUS_TOPICS];
+static uint32_t sharing_serial;
 static uint32_t program_epoch;
 static uint64_t publication_serial;
 /* Invalidation token only: readers must still use the locked APIs for tables
@@ -131,11 +137,19 @@ static inline unsigned activeSubscriptionNext(unsigned from)
     }
     unsigned word = from >> 5;
     uint32_t bits = activeSubscriptions[word] & (UINT32_MAX << (from & 31u));
+
     while (!bits && ++word < 8)
     {
         bits = activeSubscriptions[word];
     }
-    return bits ? word * 32u + (unsigned)__builtin_ctz(bits) : INTERNAL_BUS_SUBSCRIPTIONS;
+    if (bits)
+    {
+        return word * 32u + (unsigned)__builtin_ctz(bits);
+    }
+    else
+    {
+        return INTERNAL_BUS_SUBSCRIPTIONS;
+    }
 }
 #endif
 
@@ -153,6 +167,7 @@ static void subscriptionIndexRebuild(void)
 {
     memset(subscriptionHead, 0xff, sizeof subscriptionHead);
     memset(subscriptionNext, 0xff, sizeof subscriptionNext);
+
     for (unsigned n = INTERNAL_BUS_SUBSCRIPTIONS; n > 0; --n)
     {
         unsigned i = n - 1;
@@ -169,6 +184,7 @@ static void subscriptionIndexRebuild(void)
 static void subscriptionIndexInsert(uint16_t index, uint8_t topic)
 {
     uint16_t *link = &subscriptionHead[topic];
+
     while (*link != SUBSCRIPTION_NONE && *link < index)
     {
         link = &subscriptionNext[*link];
@@ -182,7 +198,9 @@ static void subscriptionIndexInsert(uint16_t index, uint8_t topic)
  * network is or would be inserted, *found tells which. */
 static uint16_t indexPosition(uint16_t network, bool *found)
 {
-    uint16_t low = 0, high = topic_count;
+    uint16_t low = 0;
+    uint16_t high = topic_count;
+
     while (low < high)
     {
         const uint16_t mid = (uint16_t)((low + high) / 2u);
@@ -233,6 +251,7 @@ static ErrorCode declareLocked(uint16_t network, TopicKind kind, TopicFormat for
         return BUS_TABLE_FULL;
     }
     unsigned slot = 0;
+
     while (topics[slot].flags & TOPIC_FLAG_IN_USE)
     {
         slot++;
@@ -249,7 +268,8 @@ static ErrorCode declareLocked(uint16_t network, TopicKind kind, TopicFormat for
         .can_channel = NO_CAN_CHANNEL,
         .period_ms = period_ms,
     };
-    memmove(&index_network[pos + 1u], &index_network[pos],
+    memmove(&index_network[pos + 1u],
+            &index_network[pos],
             (topic_count - pos) * sizeof index_network[0]);
     memmove(&index_local[pos + 1u], &index_local[pos], (topic_count - pos) * sizeof index_local[0]);
     index_network[pos] = network;
@@ -304,11 +324,18 @@ ErrorCode internal_bus_init(void)
     sharing_serial = 0;
     memset(sharing_versions, 0, sizeof sharing_versions);
     ErrorCode err = ERR_OK;
+
     for (unsigned i = 0; i < system_topic_count && err == ERR_OK; i++)
     {
         const SystemTopicInfo *t = &system_topic_table[i];
-        err = declareLocked(t->network, (TopicKind)t->kind, (TopicFormat)t->format, t->unit,
-                            t->owner, t->period_ms, 0, NULL);
+        err = declareLocked(t->network,
+                            (TopicKind)t->kind,
+                            (TopicFormat)t->format,
+                            t->unit,
+                            t->owner,
+                            t->period_ms,
+                            0,
+                            NULL);
     }
     (void)hal_unlock(lock);
     return err;
@@ -412,8 +439,10 @@ typedef struct
 {
     SystemAction *pending_actions;
     SystemObserver *pending_observers;
-    unsigned actions_count, observers_count;
-    uint64_t wake_mask, overflow_mask;
+    unsigned actions_count;
+    unsigned observers_count;
+    uint64_t wake_mask;
+    uint64_t overflow_mask;
 } BusPublicationDelivery;
 
 /* Ordinary task only, same bus mutex; no retained VM or topic pointer. */
@@ -480,11 +509,19 @@ static unsigned publicationSelectionNext(const uint32_t selected[8], unsigned fr
     }
     unsigned word = from >> 5;
     uint32_t bits = selected[word] & (UINT32_MAX << (from & 31u));
+
     while (!bits && ++word < 8)
     {
         bits = selected[word];
     }
-    return bits ? word * 32u + (unsigned)__builtin_ctz(bits) : INTERNAL_BUS_SUBSCRIPTIONS;
+    if (bits)
+    {
+        return word * 32u + (unsigned)__builtin_ctz(bits);
+    }
+    else
+    {
+        return INTERNAL_BUS_SUBSCRIPTIONS;
+    }
 }
 #else
 #define PREPARED_PARAMETERS
@@ -496,7 +533,8 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
 {
     SystemAction actions[INTERNAL_BUS_SUBSCRIBERS];
     SystemObserver observers[INTERNAL_BUS_SUBSCRIBERS];
-    unsigned action_count = 0, observer_count = 0;
+    unsigned action_count = 0;
+    unsigned observer_count = 0;
     PublishObservation observation = {0};
     uint64_t to_wake = 0;  /* bit per subscriber */
     uint64_t overflow = 0; /* bit per subscriber whose queue was full */
@@ -510,7 +548,15 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
     hal_publish_trace_bus_begin();
 #endif
     /* The try wrapper already owns the mutex; blocking callers acquire here. */
-    ErrorCode acquired = immediate ? ERR_OK : hal_lock(lock);
+    ErrorCode acquired;
+    if (immediate)
+    {
+        acquired = ERR_OK;
+    }
+    else
+    {
+        acquired = hal_lock(lock);
+    }
     if (acquired != ERR_OK)
     {
         return acquired; /* No bus state changed before ownership. */
@@ -632,10 +678,12 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);
     }
     LIGHT_PUBLISH_SPAN(607);
+
     for (unsigned i = 0; i < action_count; i++)
     {
         actions[i](local, &event);
     }
+
     for (unsigned i = 0; i < observer_count; i++)
     {
         observers[i](local, &event, &observation);
@@ -660,11 +708,19 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
     LIGHT_PUBLISH_SPAN(609);
 #if defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS
     uint64_t recipients = to_wake | overflow;
+
     while (recipients)
     {
         uint32_t low = (uint32_t)recipients;
-        unsigned i = low ? (unsigned)__builtin_ctz(low)
-                         : 32u + (unsigned)__builtin_ctz((uint32_t)(recipients >> 32));
+        unsigned i;
+        if (low)
+        {
+            i = (unsigned)__builtin_ctz(low);
+        }
+        else
+        {
+            i = 32u + (unsigned)__builtin_ctz((uint32_t)(recipients >> 32));
+        }
         recipients &= recipients - 1u;
 #else
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++)
@@ -672,8 +728,8 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
 #endif
         if (overflow & (1ull << i))
         {
-            diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL, (int32_t)i,
-                            network);
+            diagnostics_log(
+                LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL, (int32_t)i, network);
         }
         if ((to_wake & (1ull << i)) && hook != NULL)
         {
@@ -694,8 +750,8 @@ ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *val
     {
         return HAL_BUSY;
     }
-    return publishAt(network, who, value, len, hal_time_us(), NULL, QUALITY_GOOD,
-                     0 NO_PREPARED_PUBLICATION);
+    return publishAt(
+        network, who, value, len, hal_time_us(), NULL, QUALITY_GOOD, 0 NO_PREPARED_PUBLICATION);
 }
 
 /* DEC-VM-BUS-RETRY: the same commit, callbacks and validation; no effect on BUSY. */
@@ -714,8 +770,8 @@ ErrorCode internal_bus_try_publish(uint16_t network, OwnerId who, const uint8_t 
     {
         return acquired;
     }
-    return publishAt(network, who, value, len, timestamp_us, NULL, QUALITY_GOOD,
-                     1 NO_PREPARED_PUBLICATION);
+    return publishAt(
+        network, who, value, len, timestamp_us, NULL, QUALITY_GOOD, 1 NO_PREPARED_PUBLICATION);
 }
 
 #if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
@@ -776,8 +832,8 @@ ErrorCode internal_bus_try_publish_prepared(uint16_t network, OwnerId who, const
     hal_latency_light_span(615);
 #endif
     /* Still the same mutex: selection cannot go stale before full commit. */
-    return publishAt(network, who, value, len, timestamp_us, NULL, QUALITY_GOOD, 1, selected,
-                     admission);
+    return publishAt(
+        network, who, value, len, timestamp_us, NULL, QUALITY_GOOD, 1, selected, admission);
 }
 #endif
 
@@ -791,12 +847,19 @@ ErrorCode internal_bus_dispatch_irq(void)
         return HAL_BUSY;
     }
     IrqEvent e;
+
     while (hal_irq_take(&e) == ERR_OK)
     {
         uint8_t value[4];
         memcpy(value, &e.value, sizeof value);
-        (void)publishAt(e.network, LOG_SOURCE_HAL, value, sizeof value, e.timestamp_us, NULL,
-                        QUALITY_GOOD, 0 NO_PREPARED_PUBLICATION);
+        (void)publishAt(e.network,
+                        LOG_SOURCE_HAL,
+                        value,
+                        sizeof value,
+                        e.timestamp_us,
+                        NULL,
+                        QUALITY_GOOD,
+                        0 NO_PREPARED_PUBLICATION);
     }
     return ERR_OK;
 }
@@ -843,6 +906,7 @@ static ErrorCode addSubscriber(OwnerId owner, SubscriberKind kind, SystemAction 
     }
     ErrorCode err = BUS_TABLE_FULL;
     (void)hal_lock(lock);
+
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++)
     {
         if (!subscribers[i].used)
@@ -915,7 +979,9 @@ ErrorCode internal_bus_subscribe(uint16_t network, uint8_t subscriber,
     }
     else
     {
-        Subscription *target = NULL, *freeSlot = NULL;
+        Subscription *target = NULL;
+        Subscription *freeSlot = NULL;
+
         for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIPTIONS; i++)
         {
             Subscription *s = &subscriptions[i];
@@ -1102,6 +1168,7 @@ static uint64_t qualityChangedLocked(const uint8_t changed[INTERNAL_BUS_TOPICS])
     /* Existing topic index, not a new subscription index. With no transition
      * the original loop cannot change a flag or wake anyone. */
     uint8_t any = 0;
+
     for (unsigned n = 0; n < topic_count; ++n)
     {
         if (changed[index_local[n]])
@@ -1116,6 +1183,7 @@ static uint64_t qualityChangedLocked(const uint8_t changed[INTERNAL_BUS_TOPICS])
     }
 #endif
     uint64_t wake = 0;
+
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIPTIONS; i++)
     {
         Subscription *s = &subscriptions[i];
@@ -1246,6 +1314,7 @@ static ErrorCode sourceLost(uint8_t board, uint8_t invalidate)
     }
     uint8_t changed[INTERNAL_BUS_TOPICS] = {0};
     hal_lock(lock);
+
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++)
     {
         Topic *topic = &topics[i];
@@ -1305,7 +1374,16 @@ ErrorCode internal_bus_find(uint16_t network, uint8_t *local)
         return SYS_INVALID_VALUE;
     }
     (void)hal_lock(lock);
-    const ErrorCode err = find_topic(network, local) != NULL ? ERR_OK : BUS_UNKNOWN_TOPIC;
+    ErrorCode selectedErr;
+    if (find_topic(network, local) != NULL)
+    {
+        selectedErr = ERR_OK;
+    }
+    else
+    {
+        selectedErr = BUS_UNKNOWN_TOPIC;
+    }
+    const ErrorCode err = selectedErr;
     (void)hal_unlock(lock);
     return err;
 }
@@ -1329,7 +1407,14 @@ ErrorCode internal_bus_ensure_subscribed(uint16_t network, uint8_t subscriber)
         }
     }
     (void)hal_unlock(lock);
-    return found ? ERR_OK : internal_bus_subscribe(network, subscriber, NULL);
+    if (found)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return internal_bus_subscribe(network, subscriber, NULL);
+    }
 }
 
 /* Backlog: SCH-02. All lookup/consume operations share one bus lock. */
@@ -1359,6 +1444,7 @@ ErrorCode internal_bus_take_delivery(uint8_t subscriber, uint8_t local, Event *e
                     continue;
                 }
                 *event = s->queue[at];
+
                 for (unsigned j = i; j + 1 < s->count; j++)
                 {
                     s->queue[(s->head + j) % INTERNAL_BUS_QUEUE_EVENTS] =
@@ -1417,7 +1503,14 @@ ErrorCode internal_bus_info(uint16_t network, TopicInfo *info)
                             t->period_ms};
     }
     (void)hal_unlock(lock);
-    return t ? ERR_OK : BUS_UNKNOWN_TOPIC;
+    if (t)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return BUS_UNKNOWN_TOPIC;
+    }
 }
 
 /* COM-06: same quality transition as BUS-05 remote-source loss. */
@@ -1429,6 +1522,7 @@ ErrorCode internal_bus_set_owner_lost(OwnerId owner)
     }
     uint8_t changed[INTERNAL_BUS_TOPICS] = {0};
     hal_lock(lock);
+
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++)
     {
         if ((topics[i].flags & TOPIC_FLAG_IN_USE) && topics[i].owner == owner &&
@@ -1453,6 +1547,7 @@ ErrorCode internal_bus_remove_user_topics(void)
         return HAL_BUSY;
     }
     (void)hal_lock(lock);
+
     for (unsigned s = 0; s < INTERNAL_BUS_SUBSCRIBERS; s++)
     {
         Subscriber *sub = &subscribers[s];
@@ -1463,6 +1558,7 @@ ErrorCode internal_bus_remove_user_topics(void)
         else
         {
             unsigned kept = 0;
+
             for (unsigned n = 0; n < sub->count; n++)
             {
                 Event e = sub->queue[(sub->head + n) % INTERNAL_BUS_QUEUE_EVENTS];
@@ -1474,6 +1570,7 @@ ErrorCode internal_bus_remove_user_topics(void)
             sub->count = (uint8_t)kept;
         }
     }
+
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIPTIONS; i++)
     {
         Subscription *s = &subscriptions[i];
@@ -1488,6 +1585,7 @@ ErrorCode internal_bus_remove_user_topics(void)
 #endif
         }
     }
+
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++)
     {
         if (topics[i].network >= 256)
@@ -1496,6 +1594,7 @@ ErrorCode internal_bus_remove_user_topics(void)
         }
     }
     unsigned kept = 0;
+
     for (unsigned i = 0; i < topic_count; i++)
     {
         if (index_network[i] < 256)
@@ -1531,7 +1630,22 @@ ErrorCode internal_bus_bind_owner(uint16_t network, OwnerId expected, OwnerId ow
     }
     hal_lock(lock);
     Topic *t = find_topic(network, NULL);
-    ErrorCode err = !t ? BUS_UNKNOWN_TOPIC : t->owner != expected ? BUS_NOT_OWNER : ERR_OK;
+    ErrorCode err;
+    if (!t)
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
+    else
+    {
+        if (t->owner != expected)
+        {
+            err = BUS_NOT_OWNER;
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+    }
     if (err == ERR_OK)
     {
         t->owner = owner;
@@ -1563,7 +1677,14 @@ ErrorCode internal_bus_mark_stale(uint16_t network)
     WakeHook hook = wake_hook;
     hal_unlock(lock);
     qualityWake(hook, wake);
-    return topic ? ERR_OK : BUS_UNKNOWN_TOPIC;
+    if (topic)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return BUS_UNKNOWN_TOPIC;
+    }
 }
 
 ErrorCode internal_bus_publication_cursor(uint32_t *publication, uint32_t *epoch)
@@ -1697,7 +1818,15 @@ ErrorCode internal_bus_sharing_state(uint16_t network, Topic *out, uint32_t *epo
     hal_lock(lock);
     uint8_t local;
     Topic *topic = find_topic(network, &local);
-    ErrorCode err = topic ? ERR_OK : BUS_UNKNOWN_TOPIC;
+    ErrorCode err;
+    if (topic)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
     if (topic)
     {
         *out = *topic;
@@ -1738,8 +1867,8 @@ ErrorCode internal_bus_publish_received(uint16_t network, const ReceivedTopic *b
     {
         return SYS_INVALID_VALUE;
     }
-    return publishAt(network, OWNER_CAN, value, len, origin_us, binding, quality,
-                     0 NO_PREPARED_PUBLICATION);
+    return publishAt(
+        network, OWNER_CAN, value, len, origin_us, binding, quality, 0 NO_PREPARED_PUBLICATION);
 }
 
 ErrorCode internal_bus_received_unreachable(uint16_t network, const ReceivedTopic *binding)
@@ -1757,10 +1886,29 @@ ErrorCode internal_bus_received_unreachable(uint16_t network, const ReceivedTopi
     hal_lock(lock);
     uint8_t local;
     Topic *topic = find_topic(network, &local);
-    ErrorCode err = !topic                                    ? BUS_UNKNOWN_TOPIC
-                    : topic->owner != OWNER_CAN               ? BUS_NOT_OWNER
-                    : !receivedMatches(topic, local, binding) ? PRG_STATE_NOT_ALLOWED
-                                                              : ERR_OK;
+    ErrorCode err;
+    if (!topic)
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
+    else
+    {
+        if (topic->owner != OWNER_CAN)
+        {
+            err = BUS_NOT_OWNER;
+        }
+        else
+        {
+            if (!receivedMatches(topic, local, binding))
+            {
+                err = PRG_STATE_NOT_ALLOWED;
+            }
+            else
+            {
+                err = ERR_OK;
+            }
+        }
+    }
     if (err == ERR_OK && topic->quality != QUALITY_UNREACHABLE)
     {
         topic->quality = QUALITY_UNREACHABLE;
@@ -1787,10 +1935,29 @@ ErrorCode internal_bus_resolve_received(uint16_t network, const ReceivedTopic *e
     hal_lock(lock);
     uint8_t local;
     Topic *topic = find_topic(network, &local);
-    ErrorCode err = !topic                                     ? BUS_UNKNOWN_TOPIC
-                    : topic->owner != OWNER_CAN                ? BUS_NOT_OWNER
-                    : !receivedMatches(topic, local, expected) ? PRG_STATE_NOT_ALLOWED
-                                                               : ERR_OK;
+    ErrorCode err;
+    if (!topic)
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
+    else
+    {
+        if (topic->owner != OWNER_CAN)
+        {
+            err = BUS_NOT_OWNER;
+        }
+        else
+        {
+            if (!receivedMatches(topic, local, expected))
+            {
+                err = PRG_STATE_NOT_ALLOWED;
+            }
+            else
+            {
+                err = ERR_OK;
+            }
+        }
+    }
     if (err == ERR_OK)
     {
         topic->source_board = board;

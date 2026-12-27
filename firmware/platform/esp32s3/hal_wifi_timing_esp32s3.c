@@ -10,8 +10,12 @@
 
 static struct
 {
-    uint64_t lastStartUs, maxStartUs;
-    uint32_t calls, last_us, max_us, lastPriority;
+    uint64_t lastStartUs;
+    uint64_t maxStartUs;
+    uint32_t calls;
+    uint32_t last_us;
+    uint32_t max_us;
+    uint32_t lastPriority;
 } sbb_wifi_derivation_diag;
 
 _Static_assert(sizeof sbb_wifi_derivation_diag <= 32, "WiFi duration metadata");
@@ -36,7 +40,15 @@ int __wrap_pbkdf2_sha1(const char *passphrase, const uint8_t *ssid, size_t ssid_
     sbb_wifi_derivation_diag.lastPriority = priority;
     int result = __real_pbkdf2_sha1(passphrase, ssid, ssid_len, iterations, buf, buflen);
     uint64_t elapsed = (uint64_t)esp_timer_get_time() - start;
-    uint32_t duration = elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+    uint32_t duration;
+    if (elapsed > UINT32_MAX)
+    {
+        duration = UINT32_MAX;
+    }
+    else
+    {
+        duration = (uint32_t)elapsed;
+    }
     sbb_wifi_derivation_diag.last_us = duration;
     if (duration > sbb_wifi_derivation_diag.max_us)
     {

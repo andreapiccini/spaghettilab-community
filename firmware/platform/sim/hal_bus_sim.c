@@ -39,7 +39,8 @@ typedef struct
     uint16_t rx_len;
     uint16_t start;
     HalBusRegisterPair *pair;
-    uint64_t pairStart, pairEnd;
+    uint64_t pairStart;
+    uint64_t pairEnd;
     uint8_t pairValid;
 } BusJob;
 
@@ -81,6 +82,7 @@ ErrorCode simAddI2cDevice(BusId bus, uint16_t address, uint8_t *registers, uint1
     if (bus == BUS_UART_EXP)
     {
         address = 0;
+
         for (unsigned i = 0; i < DEVICES_PER_BUS; ++i)
         {
             if (devices[bus][i].used)
@@ -89,6 +91,7 @@ ErrorCode simAddI2cDevice(BusId bus, uint16_t address, uint8_t *registers, uint1
             }
         }
     }
+
     for (unsigned i = 0; i < DEVICES_PER_BUS; i++)
     {
         if (!devices[bus][i].used)
@@ -136,8 +139,14 @@ static void busFinish(void *arg)
                 for (unsigned i = 0; i < 2; ++i)
                 {
                     uint32_t reg = (uint32_t)job->pair->registers[j] * job->device->stride + i;
-                    job->pair->data[j * 2 + i] =
-                        reg < job->device->size ? job->device->registers[reg] : 0xff;
+                    if (reg < job->device->size)
+                    {
+                        job->pair->data[j * 2 + i] = job->device->registers[reg];
+                    }
+                    else
+                    {
+                        job->pair->data[j * 2 + i] = 0xff;
+                    }
                 }
             }
         }
@@ -145,10 +154,18 @@ static void busFinish(void *arg)
         unlockJobs();
         return;
     }
+
     for (uint16_t i = 0; i < job->rx_len; i++)
     {
         uint32_t reg = (uint32_t)job->start + i;
-        job->rx[i] = job->device && reg < job->device->size ? job->device->registers[reg] : 0xFF;
+        if (job->device && reg < job->device->size)
+        {
+            job->rx[i] = job->device->registers[reg];
+        }
+        else
+        {
+            job->rx[i] = 0xFF;
+        }
     }
     job->used = 0;
     unlockJobs();
@@ -169,8 +186,16 @@ static ErrorCode transferLocked(BusId bus, uint16_t address, const uint8_t *tx, 
     }
     if (bus == BUS_SPI_EXP && address != 0)
     {
-        return simOpSchedule(done, latency[bus] ? latency[bus] : BUS_OP_US, HAL_INVALID_PARAM, 0,
-                             NULL, NULL);
+        uint64_t selectedDurationUs;
+        if (latency[bus])
+        {
+            selectedDurationUs = latency[bus];
+        }
+        else
+        {
+            selectedDurationUs = BUS_OP_US;
+        }
+        return simOpSchedule(done, selectedDurationUs, HAL_INVALID_PARAM, 0, NULL, NULL);
     }
     if (bus == BUS_UART_EXP)
     {
@@ -178,10 +203,20 @@ static ErrorCode transferLocked(BusId bus, uint16_t address, const uint8_t *tx, 
     }
     if ((bus == BUS_I2C_INTERNAL || bus == BUS_I2C_USER) && i2cResult[bus == BUS_I2C_USER][address])
     {
-        return simOpSchedule(done, latency[bus] ? latency[bus] : BUS_OP_US,
-                             i2cResult[bus == BUS_I2C_USER][address], 0, NULL, NULL);
+        uint64_t selectedDurationUs2;
+        if (latency[bus])
+        {
+            selectedDurationUs2 = latency[bus];
+        }
+        else
+        {
+            selectedDurationUs2 = BUS_OP_US;
+        }
+        return simOpSchedule(
+            done, selectedDurationUs2, i2cResult[bus == BUS_I2C_USER][address], 0, NULL, NULL);
     }
     SimDevice *device = NULL;
+
     for (unsigned i = 0; i < DEVICES_PER_BUS; i++)
     {
         if (devices[bus][i].used && devices[bus][i].address == address)
@@ -191,11 +226,44 @@ static ErrorCode transferLocked(BusId bus, uint16_t address, const uint8_t *tx, 
     }
     if (device == NULL && bus != BUS_SPI_EXP)
     {
-        ErrorCode status = bus == BUS_UART_EXP ? (rx_len ? HAL_TIMEOUT : ERR_OK) : HAL_NO_ACK;
-        uint32_t duration = bus == BUS_UART_EXP && rx_len ? UART_RX_TIMEOUT_US : BUS_OP_US;
-        return simOpSchedule(done, latency[bus] ? latency[bus] : duration, status, 0, NULL, NULL);
+        ErrorCode status;
+        if (bus == BUS_UART_EXP)
+        {
+            if (rx_len)
+            {
+                status = HAL_TIMEOUT;
+            }
+            else
+            {
+                status = ERR_OK;
+            }
+        }
+        else
+        {
+            status = HAL_NO_ACK;
+        }
+        uint32_t duration;
+        if (bus == BUS_UART_EXP && rx_len)
+        {
+            duration = UART_RX_TIMEOUT_US;
+        }
+        else
+        {
+            duration = BUS_OP_US;
+        }
+        uint64_t selectedDurationUs3;
+        if (latency[bus])
+        {
+            selectedDurationUs3 = latency[bus];
+        }
+        else
+        {
+            selectedDurationUs3 = duration;
+        }
+        return simOpSchedule(done, selectedDurationUs3, status, 0, NULL, NULL);
     }
     BusJob *job = NULL;
+
     for (unsigned i = 0; i < 64; ++i)
     {
         if (!jobs[i].used)
@@ -208,15 +276,32 @@ static ErrorCode transferLocked(BusId bus, uint16_t address, const uint8_t *tx, 
     {
         return HAL_BUSY;
     }
-    uint16_t reg = tx_len > 0 && device ? tx[0] * device->stride : 0;
+    uint16_t reg;
+    if (tx_len > 0 && device)
+    {
+        reg = tx[0] * device->stride;
+    }
+    else
+    {
+        reg = 0;
+    }
     *job = (BusJob){.used = 1, .device = device, .rx = rx, .rx_len = rx_len, .start = reg};
-    ErrorCode err = simOpSchedule(done, latency[bus] ? latency[bus] : BUS_OP_US, ERR_OK, rx_len,
-                                  busFinish, job);
+    uint64_t selectedDurationUs4;
+    if (latency[bus])
+    {
+        selectedDurationUs4 = latency[bus];
+    }
+    else
+    {
+        selectedDurationUs4 = BUS_OP_US;
+    }
+    ErrorCode err = simOpSchedule(done, selectedDurationUs4, ERR_OK, rx_len, busFinish, job);
     if (err != ERR_OK)
     {
         job->used = 0;
         return err;
     }
+
     for (uint16_t i = 1; device && i < tx_len; i++)
     {
         uint32_t r = (uint32_t)reg + i - 1;
@@ -253,6 +338,7 @@ ErrorCode hal_bus_probe(BusId bus, uint16_t address, Completion done)
     if (!result)
     {
         result = HAL_NO_ACK;
+
         for (unsigned i = 0; i < DEVICES_PER_BUS; ++i)
         {
             if (devices[bus][i].used && devices[bus][i].address == address)
@@ -262,8 +348,16 @@ ErrorCode hal_bus_probe(BusId bus, uint16_t address, Completion done)
             }
         }
     }
-    ErrorCode err =
-        simOpSchedule(done, latency[bus] ? latency[bus] : BUS_OP_US, result, 0, NULL, NULL);
+    uint64_t selectedDurationUs5;
+    if (latency[bus])
+    {
+        selectedDurationUs5 = latency[bus];
+    }
+    else
+    {
+        selectedDurationUs5 = BUS_OP_US;
+    }
+    ErrorCode err = simOpSchedule(done, selectedDurationUs5, result, 0, NULL, NULL);
     unlockJobs();
     return err;
 }
@@ -279,6 +373,7 @@ ErrorCode hal_bus_read_register_pair(BusId bus, uint16_t address, HalBusRegister
     lockJobs();
     BusJob *job = NULL;
     SimDevice *device = NULL;
+
     for (unsigned i = 0; i < 64; ++i)
     {
         if (!jobs[i].used)
@@ -292,6 +387,7 @@ ErrorCode hal_bus_read_register_pair(BusId bus, uint16_t address, HalBusRegister
         unlockJobs();
         return HAL_BUSY;
     }
+
     for (unsigned i = 0; i < DEVICES_PER_BUS; ++i)
     {
         if (devices[bus][i].used && devices[bus][i].address == address)
@@ -304,13 +400,29 @@ ErrorCode hal_bus_read_register_pair(BusId bus, uint16_t address, HalBusRegister
     {
         status = HAL_NO_ACK;
     }
-    uint32_t one = latency[bus] ? latency[bus] : BUS_OP_US;
+    uint32_t one;
+    if (latency[bus])
+    {
+        one = latency[bus];
+    }
+    else
+    {
+        one = BUS_OP_US;
+    }
     if (one > UINT32_MAX / 2u)
     {
         unlockJobs();
         return HAL_INVALID_PARAM;
     }
-    uint32_t duration = status == ERR_OK ? one * 2u : one;
+    uint32_t duration;
+    if (status == ERR_OK)
+    {
+        duration = one * 2u;
+    }
+    else
+    {
+        duration = one;
+    }
     if (status == ERR_OK && duration > pair->max_span_us)
     {
         status = HAL_TIMEOUT;
@@ -322,7 +434,16 @@ ErrorCode hal_bus_read_register_pair(BusId bus, uint16_t address, HalBusRegister
                     .pairStart = started,
                     .pairEnd = started + duration,
                     .pairValid = status == ERR_OK};
-    ErrorCode err = simOpSchedule(done, duration, status, status == ERR_OK ? 4 : 0, busFinish, job);
+    uint16_t selectedLength;
+    if (status == ERR_OK)
+    {
+        selectedLength = 4;
+    }
+    else
+    {
+        selectedLength = 0;
+    }
+    ErrorCode err = simOpSchedule(done, duration, status, selectedLength, busFinish, job);
     if (err != ERR_OK)
     {
         job->used = 0;
@@ -343,6 +464,7 @@ ErrorCode simRemoveI2cDevice(BusId bus, uint16_t address)
         address = 0;
     }
     lockJobs();
+
     for (unsigned i = 0; i < DEVICES_PER_BUS; ++i)
     {
         if (devices[bus][i].used && devices[bus][i].address == address)
@@ -359,10 +481,16 @@ ErrorCode simRemoveI2cDevice(BusId bus, uint16_t address)
 ErrorCode simAddBackboneExpanders(void)
 {
     static uint8_t registers[3][8];
-    const uint8_t addresses[] = {0x20, 0x21, 0x22};
+    const uint8_t addresses[] = {
+        0x20,
+        0x21,
+        0x22,
+    };
+
     for (unsigned chip = 0; chip < 3; ++chip)
     {
         uint8_t exists = 0;
+
         for (unsigned i = 0; i < DEVICES_PER_BUS; ++i)
         {
             if (devices[BUS_I2C_INTERNAL][i].used &&
@@ -376,8 +504,8 @@ ErrorCode simAddBackboneExpanders(void)
             continue;
         }
         memset(registers[chip], 0xff, sizeof registers[chip]);
-        ErrorCode err = simAddI2cDevice(BUS_I2C_INTERNAL, addresses[chip], registers[chip],
-                                        sizeof registers[chip]);
+        ErrorCode err = simAddI2cDevice(
+            BUS_I2C_INTERNAL, addresses[chip], registers[chip], sizeof registers[chip]);
         if (err != ERR_OK)
         {
             return err;

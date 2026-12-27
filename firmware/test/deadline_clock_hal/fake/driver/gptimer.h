@@ -10,7 +10,8 @@ typedef void *gptimer_handle_t;
 
 typedef struct
 {
-    int clk_src, direction;
+    int clk_src;
+    int direction;
     uint32_t resolution_hz;
     int intr_priority;
 } gptimer_config_t;

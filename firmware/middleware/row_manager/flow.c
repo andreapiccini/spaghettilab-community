@@ -12,6 +12,7 @@ _Static_assert(sizeof(sbb_RowsState) <= 512, "row status must remain bounded sta
 static void read_rows(FlowChannel channel, const sbb_Frame *request)
 {
     sbb_RowsState snapshot = {.rows_count = 16};
+
     for (unsigned row = 0; row < 16; row++)
     {
         RowStatus status;

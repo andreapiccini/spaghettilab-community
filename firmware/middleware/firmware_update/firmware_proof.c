@@ -35,14 +35,36 @@ ErrorCode firmware_proof_encode(const FirmwareWriter *w, uint8_t record[FW_PROOF
     {
         return PRG_STATE_NOT_ALLOWED;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK)
     {
         return err;
     }
-    if (slot > 1 || trial || w->slot != (slot ^ 1u) ||
-        w->partition != (w->slot ? PARTITION_FW_1 : PARTITION_FW_0))
+    int conditionMatches;
+    conditionMatches = (slot > 1) != 0;
+    if (!conditionMatches)
+    {
+        conditionMatches = (trial) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (w->slot != (slot ^ 1u)) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (w->slot)
+        {
+            conditionMatches = (w->partition != (PARTITION_FW_1)) != 0;
+        }
+        else
+        {
+            conditionMatches = (w->partition != (PARTITION_FW_0)) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return PRG_STATE_NOT_ALLOWED;
     }
@@ -59,7 +81,14 @@ ErrorCode firmwareProofSave(const FirmwareWriter *w)
 {
     uint8_t record[FW_PROOF_RECORD_BYTES];
     ErrorCode err = firmware_proof_encode(w, record);
-    return err == ERR_OK ? hal_kv_set(FW_PROOF_KEY, record, sizeof record) : err;
+    if (err == ERR_OK)
+    {
+        return hal_kv_set(FW_PROOF_KEY, record, sizeof record);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode firmware_proof_init(FirmwareProof *p)
@@ -112,7 +141,9 @@ ErrorCode firmware_proof_round(FirmwareProof *p, uint8_t healthy)
     {
         return HAL_BUSY;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK)
     {
@@ -138,6 +169,7 @@ ErrorCode firmware_proof_round(FirmwareProof *p, uint8_t healthy)
     }
     uint8_t bytes[256];
     uint32_t budget = 4096;
+
     while (p->offset < p->size && budget)
     {
         uint32_t n = p->size - p->offset;
@@ -145,7 +177,16 @@ ErrorCode firmware_proof_round(FirmwareProof *p, uint8_t healthy)
         {
             n = sizeof bytes;
         }
-        err = hal_storage_read(slot ? PARTITION_FW_1 : PARTITION_FW_0, p->offset, bytes, n);
+        PartitionId selectedPart;
+        if (slot)
+        {
+            selectedPart = PARTITION_FW_1;
+        }
+        else
+        {
+            selectedPart = PARTITION_FW_0;
+        }
+        err = hal_storage_read(selectedPart, p->offset, bytes, n);
         if (err != ERR_OK)
         {
             p->error = err;
@@ -184,7 +225,9 @@ ErrorCode firmware_proof_query(const FirmwareProof *p, const FirmwareManifest *i
     {
         return HAL_BUSY;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK)
     {

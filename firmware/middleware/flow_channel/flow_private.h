@@ -26,7 +26,9 @@ ErrorCode flow_black_box_init(void);
 
 typedef struct
 {
-    uint32_t evicted, deliveredLoss, pendingLoss;
+    uint32_t evicted;
+    uint32_t deliveredLoss;
+    uint32_t pendingLoss;
     uint8_t pending;
 } FlowLogTxState;
 

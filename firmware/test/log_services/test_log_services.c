@@ -32,7 +32,14 @@ static ErrorCode call(unsigned pt, uint16_t service, uint32_t level, uint32_t me
                       uint32_t b)
 {
     ProtothreadContext *ctx = &contexts[pt];
-    ctx->sp = service == SERVICE_LOG1 ? 3 : 4;
+    if (service == SERVICE_LOG1)
+    {
+        ctx->sp = 3;
+    }
+    else
+    {
+        ctx->sp = 4;
+    }
     ctx->stack[0] = level;
     ctx->stack[1] = message;
     ctx->stack[2] = a;
@@ -69,7 +76,13 @@ static void test_filter_is_honored_without_keeping_stack_arguments(void)
 
 static void test_invalid_ids_levels_and_underflow_do_not_write_or_pop(void)
 {
-    const uint32_t invalid[] = {0x7fff, 0xf000, 0x18000, 0xffffffff};
+    const uint32_t invalid[] = {
+        0x7fff,
+        0xf000,
+        0x18000,
+        0xffffffff,
+    };
+
     for (unsigned i = 0; i < 4; ++i)
     {
         TEST_ASSERT_EQUAL(VM_INVALID_ARGUMENT, call(0, SERVICE_LOG1, LOG_INFO, invalid[i], 3, 0));
@@ -95,6 +108,7 @@ static void test_bad_system_id_traps_only_the_issuing_protothread(void)
     TEST_ASSERT_EQUAL(TURN_FINISHED, result);
     readLog();
     uint8_t found = 0;
+
     for (unsigned i = 0; i < count; ++i)
     {
         TEST_ASSERT_FALSE(records[i].source == 0x80 && records[i].message_id == 0xf001);

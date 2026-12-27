@@ -14,6 +14,7 @@ ErrorCode meter_init(HalQueue *runtime_queue)
 {
     meter_samples_init();
     meter_async_init(runtime_queue);
+
     for (unsigned i = 0; i < METER_RESOURCE_COUNT; ++i)
     {
         holders[i] = 0xff;
@@ -54,6 +55,7 @@ ErrorCode meter_release(uint8_t pt, MeterResource resource)
 void meter_cancel_pt(uint8_t pt)
 {
     meter_async_cancel_pt(pt);
+
     for (unsigned i = 0; i < METER_RESOURCE_COUNT; ++i)
     {
         if (holders[i] == pt && !(i == METER_DIGITAL && meter_frequency_pending(pt)))
@@ -112,6 +114,7 @@ ErrorCode meter_sample_voltage(RowId row, float *volts)
     float gain;
     err = row_adc_snapshot(&gain);
     uint32_t sum = 0;
+
     for (unsigned i = 0; i < 8 && err == ERR_OK; ++i)
     {
         uint16_t mv;

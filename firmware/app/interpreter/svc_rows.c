@@ -9,6 +9,7 @@ static int declared(uint32_t row, uint16_t chapter)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < package.nResources; ++i)
     {
         const uint8_t *e = package.resources + 8 * i;
@@ -22,7 +23,8 @@ static int declared(uint32_t row, uint16_t chapter)
 
 ErrorCode svc_configure_row(ProtothreadContext *ctx, TurnResult *result)
 {
-    uint32_t row = ARG(ctx, 2, 0), mode = ARG(ctx, 2, 1);
+    uint32_t row = ARG(ctx, 2, 0);
+    uint32_t mode = ARG(ctx, 2, 1);
     if (!declared(row, ctx->chapter))
     {
         return IO_NOT_DECLARED;
@@ -34,6 +36,7 @@ ErrorCode svc_configure_row(ProtothreadContext *ctx, TurnResult *result)
     if (mode != ROW_MODE_FREE)
     {
         uint8_t permitted = 0;
+
         for (unsigned i = 0; i < package.nResources; ++i)
         {
             const uint8_t *e = package.resources + 8 * i;

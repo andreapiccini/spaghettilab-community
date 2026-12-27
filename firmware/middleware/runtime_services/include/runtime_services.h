@@ -6,14 +6,19 @@
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 typedef struct
 {
-    uint32_t alive_mask, turn_max[32];
+    uint32_t alive_mask;
+    uint32_t turn_max[32];
     uint8_t count;
 } RuntimeStatusInput;
 
 typedef struct
 {
-    uint32_t epoch, sequence, alive_mask, slowest;
-    uint8_t count, running[16];
+    uint32_t epoch;
+    uint32_t sequence;
+    uint32_t alive_mask;
+    uint32_t slowest;
+    uint8_t count;
+    uint8_t running[16];
 } RuntimeStatusOutput;
 
 /** Startup only. Two32-entry descriptor channels; status buffers stay private. */
@@ -53,9 +58,12 @@ ErrorCode runtime_services_admission(void);
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
 typedef struct
 {
-    uint32_t epoch, continuation_pc;
+    uint32_t epoch;
+    uint32_t continuation_pc;
     ErrorCode result;
-    uint8_t pt, arg_count, retired;
+    uint8_t pt;
+    uint8_t arg_count;
+    uint8_t retired;
 } RuntimePublishOutput;
 
 /** Runtime only. OK is admission, never publication completion. Data copied. */

@@ -29,10 +29,12 @@ static struct
     struct
     {
         uint8_t registered;
-        uint64_t last, max;
+        uint64_t last;
+        uint64_t max;
     } parts[PART_COUNT];
 
-    HealthCleanup begin, poll;
+    HealthCleanup begin;
+    HealthCleanup poll;
     uint8_t armed;
 #if defined(SBB_EXPERIMENT_HEALTH_STOP_ATOMIC) && SBB_EXPERIMENT_HEALTH_STOP_ATOMIC
     atomic_uint state; /* Authoritative sticky state, not a cached copy. */
@@ -45,8 +47,10 @@ static struct
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 /* Aligned32bit owner publications. System samples at100ms; wrap subtraction
  * is bounded by the unchanged watchdog, never a torn64bit cross-core read. */
-static atomic_uint runtime_stamp, service_stamp;
-static uint8_t service_registered, runtime_fast_heartbeat;
+static atomic_uint runtime_stamp;
+static atomic_uint service_stamp;
+static uint8_t service_registered;
+static uint8_t runtime_fast_heartbeat;
 
 ErrorCode health_supervisor_service_register(void)
 {
@@ -55,8 +59,15 @@ ErrorCode health_supervisor_service_register(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(health.lock);
-    ErrorCode err =
-        health.armed || health.state || service_registered ? PRG_STATE_NOT_ALLOWED : ERR_OK;
+    ErrorCode err;
+    if (health.armed || health.state || service_registered)
+    {
+        err = PRG_STATE_NOT_ALLOWED;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         atomic_store(&service_stamp, (uint32_t)hal_time_us());
@@ -85,6 +96,7 @@ static void put(uint8_t *bytes, uint64_t value, unsigned n)
 static uint64_t get(const uint8_t *bytes, unsigned n)
 {
     uint64_t value = 0;
+
     for (unsigned i = 0; i < n; ++i)
     {
         value |= (uint64_t)bytes[i] << (8 * i);
@@ -178,7 +190,15 @@ ErrorCode health_supervisor_clear_retained(void)
     {
         hal_lock(health.lock);
     }
-    ErrorCode err = health.state ? SYS_WATCHDOG : ERR_OK;
+    ErrorCode err;
+    if (health.state)
+    {
+        err = SYS_WATCHDOG;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         err = diagnostics_retained_clear();
@@ -217,9 +237,22 @@ ErrorCode health_supervisor_register(PartId part, uint32_t max_ms)
         return SYS_INVALID_VALUE;
     }
     hal_lock(health.lock);
-    ErrorCode err = health.armed || health.state    ? PRG_STATE_NOT_ALLOWED
-                    : health.parts[part].registered ? SYS_INVALID_VALUE
-                                                    : ERR_OK;
+    ErrorCode err;
+    if (health.armed || health.state)
+    {
+        err = PRG_STATE_NOT_ALLOWED;
+    }
+    else
+    {
+        if (health.parts[part].registered)
+        {
+            err = SYS_INVALID_VALUE;
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+    }
     if (err == ERR_OK)
     {
         health.parts[part].registered = 1;
@@ -269,7 +302,15 @@ ErrorCode health_supervisor_set_cleanup(HealthCleanup begin, HealthCleanup poll)
         return SYS_INVALID_VALUE;
     }
     hal_lock(health.lock);
-    ErrorCode err = health.armed || health.state ? PRG_STATE_NOT_ALLOWED : ERR_OK;
+    ErrorCode err;
+    if (health.armed || health.state)
+    {
+        err = PRG_STATE_NOT_ALLOWED;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         health.begin = begin;
@@ -302,7 +343,15 @@ static ErrorCode progress(void)
     uint64_t deadline = health.deadline;
     ErrorCode cause = health.fault.cause;
     hal_unlock(health.lock);
-    ErrorCode result = poll ? poll() : HAL_NOT_SUPPORTED;
+    ErrorCode result;
+    if (poll)
+    {
+        result = poll();
+    }
+    else
+    {
+        result = HAL_NOT_SUPPORTED;
+    }
     uint64_t now = hal_time_us();
     if (result == HAL_BUSY && now < deadline)
     {
@@ -315,7 +364,14 @@ static ErrorCode progress(void)
         return cause;
     }
     health.fault.isolated = result == ERR_OK;
-    health.fault.cleanup_error = result == HAL_BUSY ? HAL_TIMEOUT : result;
+    if (result == HAL_BUSY)
+    {
+        health.fault.cleanup_error = HAL_TIMEOUT;
+    }
+    else
+    {
+        health.fault.cleanup_error = result;
+    }
     hal_unlock(health.lock);
     return restart();
 }
@@ -335,7 +391,15 @@ static ErrorCode trip(ErrorCode cause, PartId part)
     (void)record();
     hal_unlock(health.lock);
     /* Output cut/enqueue happens before a logger lock that a failed part may hold. */
-    ErrorCode started = health.begin ? health.begin() : HAL_NOT_SUPPORTED;
+    ErrorCode started;
+    if (health.begin)
+    {
+        started = health.begin();
+    }
+    else
+    {
+        started = HAL_NOT_SUPPORTED;
+    }
     (void)diagnostics_black_box_cause(cause, part);
     diagnostics_log(LOG_ERROR, LOG_SOURCE_HEALTH_SUPERVISOR, cause, part, 0);
     if (started != ERR_OK)
@@ -355,7 +419,8 @@ ErrorCode health_supervisor_round(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(health.lock);
-    uint8_t state = health.state, armed = health.armed;
+    uint8_t state = health.state;
+    uint8_t armed = health.armed;
     ErrorCode prior = health.fault.cause;
     hal_unlock(health.lock);
     if (state == 2)
@@ -380,6 +445,7 @@ ErrorCode health_supervisor_round(void)
     hal_lock(health.lock);
     uint64_t now = hal_time_us();
     PartId missing = PART_COUNT;
+
     for (PartId part = PART_SAFETY; part < PART_COUNT; ++part)
     {
         if (health.parts[part].registered)
@@ -389,8 +455,8 @@ ErrorCode health_supervisor_round(void)
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
             if (part == PART_RUNTIME && runtime_fast_heartbeat)
             {
-                late = healthAtomicHeartbeatLate(&runtime_stamp, (uint32_t)health.parts[part].max,
-                                                 hal_time_us);
+                late = healthAtomicHeartbeatLate(
+                    &runtime_stamp, (uint32_t)health.parts[part].max, hal_time_us);
             }
 #endif
             if (late)
@@ -421,7 +487,14 @@ ErrorCode health_supervisor_round(void)
         return trip(SYS_WATCHDOG, missing);
     }
     ErrorCode err = hal_watchdog_feed();
-    return err == ERR_OK ? health_resources_round() : trip(err, PART_SYSTEM);
+    if (err == ERR_OK)
+    {
+        return health_resources_round();
+    }
+    else
+    {
+        return trip(err, PART_SYSTEM);
+    }
 }
 
 ErrorCode health_supervisor_force_restart(ErrorCode cause, PartId part)

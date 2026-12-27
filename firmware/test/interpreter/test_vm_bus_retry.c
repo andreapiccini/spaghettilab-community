@@ -39,10 +39,24 @@ void setUp(void)
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_init(NULL));
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(bus_retry_sbp, sizeof bus_retry_sbp));
     uint8_t local;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(INTEGER_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT,
-                                                   0, OWNER_PROTOTHREAD(0), 0, 0, &local));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(BYTES_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES,
-                                                   0, OWNER_PROTOTHREAD(2), 0, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(INTEGER_NET,
+                                           TOPIC_KIND_EVENT,
+                                           TOPIC_FORMAT_INT,
+                                           0,
+                                           OWNER_PROTOTHREAD(0),
+                                           0,
+                                           0,
+                                           &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(BYTES_NET,
+                                           TOPIC_KIND_EVENT,
+                                           TOPIC_FORMAT_BYTES,
+                                           0,
+                                           OWNER_PROTOTHREAD(2),
+                                           0,
+                                           0,
+                                           &local));
     TEST_ASSERT_EQUAL(
         ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_PROTOTHREAD, NULL, &subscriber));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(INTEGER_NET, subscriber, NULL));
@@ -105,6 +119,7 @@ static void test_busy_retains_instruction_and_peer_advances_then_exactly_one_com
     TEST_ASSERT_EQUAL(1, vm_bus_retry_mask);
     empty();
     TEST_ASSERT_EQUAL(1, run(1, TURN_READY)->locals[0]);
+
     for (unsigned i = 0; i < 2; ++i)
     {
         ctx = run(0, TURN_READY);
@@ -133,7 +148,11 @@ static void test_bytes_commit_once_after_retries(void)
     empty();
     run(2, TURN_FINISHED);
     Event event;
-    const uint8_t expected[3] = {18, 52, 86};
+    const uint8_t expected[3] = {
+        18,
+        52,
+        86,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_next_event(subscriber, &event));
     TEST_ASSERT_EQUAL(3, event.len);
     TEST_ASSERT_EQUAL_MEMORY(expected, event.data, 3);
@@ -145,6 +164,7 @@ static void test_breakpoint_hits_not_recounted_for_pending_instruction(void)
     Breakpoint point = {.id = 0, .protothread = 0, .pc = 7, .count_target = 2};
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_set_breakpoint(&point));
     simTryLockBusy(10);
+
     for (unsigned i = 0; i < 10; ++i)
     {
         ProtothreadContext *ctx = run(0, TURN_READY);

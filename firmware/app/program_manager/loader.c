@@ -47,12 +47,29 @@ static void load_begin(FlowChannel channel, const sbb_Frame *frame)
         return;
     }
     (void)hal_lock(manager.lock);
-    manager.baseState =
-        manager.active == 255
-            ? PACKAGE_EMPTY
-            : (manager.baseState == PACKAGE_STOPPED || state == PACKAGE_STOPPED ? PACKAGE_STOPPED
-                                                                                : PACKAGE_ACTIVE);
-    manager.candidate = manager.active == 255 ? 0 : manager.active ^ 1u;
+    if (manager.active == 255)
+    {
+        manager.baseState = PACKAGE_EMPTY;
+    }
+    else
+    {
+        if (manager.baseState == PACKAGE_STOPPED || state == PACKAGE_STOPPED)
+        {
+            manager.baseState = PACKAGE_STOPPED;
+        }
+        else
+        {
+            manager.baseState = PACKAGE_ACTIVE;
+        }
+    }
+    if (manager.active == 255)
+    {
+        manager.candidate = 0;
+    }
+    else
+    {
+        manager.candidate = manager.active ^ 1u;
+    }
     manager.total = b->total_size;
     manager.received = manager.next = manager.ready = 0;
     manager.minor = (uint8_t)b->isa_minor;
@@ -84,16 +101,25 @@ static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
         (void)flow_channel_reply_result(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
         return;
     }
-    uint32_t left = manager.total - manager.received, want = left > 512 ? 512 : left;
+    uint32_t left = manager.total - manager.received;
+    uint32_t want;
+    if (left > 512)
+    {
+        want = 512;
+    }
+    else
+    {
+        want = left;
+    }
     if (!want || c->index != manager.next || (uint64_t)c->index * 512 != manager.received ||
         c->data.size != want)
     {
-        (void)flow_channel_reply_result(channel, frame->request_id, COM_MISSING_CHUNK,
-                                        manager.received);
+        (void)flow_channel_reply_result(
+            channel, frame->request_id, COM_MISSING_CHUNK, manager.received);
         return;
     }
-    ErrorCode err = hal_storage_write((PartitionId)(PARTITION_PKG_0 + manager.candidate),
-                                      manager.received, c->data.bytes, want);
+    ErrorCode err = hal_storage_write(
+        (PartitionId)(PARTITION_PKG_0 + manager.candidate), manager.received, c->data.bytes, want);
     if (err != ERR_OK)
     {
         (void)flow_channel_reply_result(channel, frame->request_id, err, manager.received);
@@ -126,7 +152,8 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
         return;
     }
     const uint8_t *bytes;
-    uint32_t size, at = 0;
+    uint32_t size;
+    uint32_t at = 0;
     ErrorCode err =
         hal_storage_map((PartitionId)(PARTITION_PKG_0 + manager.candidate), &bytes, &size);
     (void)hal_lock(manager.lock);

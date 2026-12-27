@@ -12,6 +12,7 @@ static void gainWrite(float gain)
     uint32_t bits;
     memcpy(&bits, &gain, sizeof bits);
     uint8_t bytes[4];
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[i] = (uint8_t)(bits >> (8 * i));
@@ -31,7 +32,9 @@ void tearDown(void)
 
 static void test_factory_gain_is_live_but_existing_snapshot_is_immutable(void)
 {
-    float old, current, value;
+    float old;
+    float current;
+    float value;
     TEST_ASSERT_EQUAL(ERR_OK, row_adc_snapshot(&old));
     TEST_ASSERT_EQUAL_FLOAT(1, old);
     gainWrite(.9f);
@@ -64,6 +67,7 @@ static void test_factory_only_gain_and_corrupt_persistent_value_use_validated_de
     TEST_ASSERT_EQUAL(SYS_KEY_NOT_ALLOWED,
                       settings_write(SETTING_CAL_ROW_ADC_GAIN, bytes, 4, OWNER_FLOW));
     uint32_t bits = 0x7fc00000;
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[i] = (uint8_t)(bits >> (8 * i));

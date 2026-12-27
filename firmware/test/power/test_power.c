@@ -37,6 +37,7 @@ static void step(unsigned us)
     power_round();
     simAdvanceUs(us);
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         power_on_completion(&c);
@@ -51,6 +52,7 @@ static void start(void)
     word(2, 2640);
     word(4, 1600);
     TEST_ASSERT_EQUAL(ERR_OK, power_init(queue));
+
     for (unsigned i = 0; i < 20; i++)
     {
         step(100);
@@ -76,7 +78,9 @@ static void test_configuration_and_signed_reading(void)
 
 static void test_factory_calibration(void)
 {
-    float gain = 1.05f, offset = -3, voltage = .95f;
+    float gain = 1.05f;
+    float offset = -3;
+    float voltage = .95f;
     hal_kv_set(0x60, (uint8_t *)&gain, 4);
     hal_kv_set(0x61, (uint8_t *)&offset, 4);
     hal_kv_set(0x62, (uint8_t *)&voltage, 4);
@@ -89,7 +93,8 @@ static void test_factory_calibration(void)
 
 static void test_invalid_calibration_defaults(void)
 {
-    float gain = NAN, voltage = 2;
+    float gain = NAN;
+    float voltage = 2;
     hal_kv_set(0x60, (uint8_t *)&gain, 4);
     hal_kv_set(0x62, (uint8_t *)&voltage, 4);
     start();
@@ -118,12 +123,31 @@ static void test_failed_pairs_and_recovery(void)
     start();
     PowerReading p;
     TEST_ASSERT_EQUAL(ERR_OK, simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40));
+
     for (unsigned n = 0; n < 2; n++)
     {
-        step(n ? 50000 : 100000);
+        unsigned selectedUs;
+        if (n)
+        {
+            selectedUs = 50000;
+        }
+        else
+        {
+            selectedUs = 100000;
+        }
+        step(selectedUs);
         step(100);
         /* First failure retains a recent snapshot; expiry then fails closed. */
-        TEST_ASSERT_EQUAL(n ? PWR_READING_FAILED : ERR_OK, power_last_reading(&p));
+        UNITY_INT selectedExpected;
+        if (n)
+        {
+            selectedExpected = PWR_READING_FAILED;
+        }
+        else
+        {
+            selectedExpected = ERR_OK;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, power_last_reading(&p));
     }
     TEST_ASSERT_EQUAL(ERR_OK, simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, regs, sizeof regs));
     step(100000);
@@ -136,12 +160,14 @@ static void test_delayed_pair_is_not_fresh_data(void)
 {
 #if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
     start();
-    PowerReading before, p;
+    PowerReading before;
+    PowerReading p;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&before));
     step(100000);
     uint64_t submitted = hal_time_us();
     simAdvanceUs(4000);
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         power_on_completion(&c);
@@ -160,11 +186,13 @@ static void test_delayed_pair_is_not_fresh_data(void)
     step(100000); /* voltage pending */
     simAdvanceUs(4000);
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         power_on_completion(&c);
     }
     simAdvanceUs(100);
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         power_on_completion(&c);
@@ -180,7 +208,8 @@ static void test_delayed_pair_is_not_fresh_data(void)
 static void test_physically_slow_pair_is_rejected_without_new_snapshot(void)
 {
     start();
-    PowerReading before, p;
+    PowerReading before;
+    PowerReading p;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&before));
     TEST_ASSERT_EQUAL(ERR_OK, simSetBusLatency(BUS_I2C_INTERNAL, 2000));
     step(100000);
@@ -196,17 +225,21 @@ static void test_physically_slow_pair_is_rejected_without_new_snapshot(void)
 static void test_topic_publication_throttle(void)
 {
     start();
-    uint8_t data[8], len;
-    uint64_t before, after;
+    uint8_t data[8];
+    uint8_t len;
+    uint64_t before;
+    uint64_t after;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(1, data, &len, &before, &quality));
     TEST_ASSERT_EQUAL(4, len);
+
     for (unsigned i = 0; i < 30; i++)
     {
         step(1000);
     }
     internal_bus_read(1, data, &len, &after, &quality);
     TEST_ASSERT_EQUAL_UINT64(before, after);
+
     for (unsigned i = 0; i < 120; i++)
     {
         step(1000);
@@ -217,7 +250,15 @@ static void test_topic_publication_throttle(void)
 
 static void test_overlapping_bus_buffers(void)
 {
-    uint8_t bytes[] = {11, 22, 33}, a = 0, b = 0, ra = 0, rb = 1;
+    uint8_t bytes[] = {
+        11,
+        22,
+        33,
+    };
+    uint8_t a = 0;
+    uint8_t b = 0;
+    uint8_t ra = 0;
+    uint8_t rb = 1;
     simAddI2cDevice(BUS_I2C_USER, 0x50, bytes, sizeof bytes);
     TEST_ASSERT_EQUAL(ERR_OK,
                       hal_bus_transfer(BUS_I2C_USER, 0x50, &ra, 1, &a, 1, (Completion){queue, 1}));
@@ -231,14 +272,17 @@ static void test_overlapping_bus_buffers(void)
 static void test_ten_hz_retains_snapshot_without_catchup_burst(void)
 {
     start();
-    PowerReading first, next;
+    PowerReading first;
+    PowerReading next;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&first));
+
     for (unsigned i = 0; i < 900; i++)
     {
         step(100);
     }
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&next));
     TEST_ASSERT_EQUAL_UINT64(first.timestamp_us, next.timestamp_us);
+
     for (unsigned i = 0; i < 150; i++)
     {
         step(100);
@@ -251,6 +295,7 @@ static void test_ten_hz_retains_snapshot_without_catchup_burst(void)
     step(100);
     step(100);
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&first));
+
     for (unsigned i = 0; i < 20; i++)
     {
         step(1000);
@@ -279,6 +324,7 @@ static void test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage(voi
     step(100); /* Voltage read has started before the simulated change. */
     uint64_t changed = hal_time_us();
     word(2, 4000);
+
     for (unsigned n = 0; n < 8; n++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, power_request_refresh(changed));
@@ -290,6 +336,7 @@ static void test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage(voi
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading_after(changed, &p));
     TEST_ASSERT_FLOAT_WITHIN(.0001, 5.0, p.volts);
     uint64_t stamp = p.timestamp_us;
+
     for (unsigned n = 0; n < 100; n++)
     {
         step(100);
@@ -301,16 +348,19 @@ static void test_refresh_is_coalesced_and_never_promotes_a_prechange_voltage(voi
 static void test_failed_refresh_does_not_create_a_retry_burst(void)
 {
     start();
-    PowerReading before, after;
+    PowerReading before;
+    PowerReading after;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&before));
     TEST_ASSERT_EQUAL(ERR_OK, simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40));
     uint64_t changed = hal_time_us();
     TEST_ASSERT_EQUAL(ERR_OK, power_request_refresh(changed));
+
     for (unsigned n = 0; n < 10; n++)
     {
         step(100);
     }
     TEST_ASSERT_EQUAL(ERR_OK, simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, regs, sizeof regs));
+
     for (unsigned n = 0; n < 100; n++)
     {
         step(100);
@@ -318,6 +368,7 @@ static void test_failed_refresh_does_not_create_a_retry_burst(void)
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&after));
     TEST_ASSERT_EQUAL_UINT64(before.timestamp_us, after.timestamp_us);
     TEST_ASSERT_EQUAL(PWR_READING_FAILED, power_last_reading_after(changed, &after));
+
     for (unsigned n = 0; n < 1000; n++)
     {
         step(100);
@@ -338,11 +389,13 @@ static void failOnePairAfterGoodSample(PowerReading *before)
     step(100000);
     simAdvanceUs(4000);
     HalCompletion item;
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
     }
     simAdvanceUs(100);
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
@@ -357,8 +410,10 @@ static void failOnePairAfterGoodSample(PowerReading *before)
 
 static void test_one_failed_pair_recovers_before_unchanged_freshness_limit(void)
 {
-    PowerReading before, reading;
+    PowerReading before;
+    PowerReading reading;
     failOnePairAfterGoodSample(&before);
+
     for (unsigned i = 0; i < 600; ++i)
     {
         step(100);
@@ -367,12 +422,14 @@ static void test_one_failed_pair_recovers_before_unchanged_freshness_limit(void)
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&reading));
     TEST_ASSERT_TRUE(reading.timestamp_us > before.timestamp_us);
     uint64_t recovered = reading.timestamp_us;
+
     while (hal_time_us() - recovered < 90000u)
     {
         step(100);
     }
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&reading));
     TEST_ASSERT_EQUAL_UINT64(recovered, reading.timestamp_us);
+
     for (unsigned i = 0; i < 200; ++i)
     {
         step(100);
@@ -383,14 +440,17 @@ static void test_one_failed_pair_recovers_before_unchanged_freshness_limit(void)
 
 static void test_fast_retry_does_not_run_before_twenty_ms(void)
 {
-    PowerReading before, reading;
+    PowerReading before;
+    PowerReading reading;
     failOnePairAfterGoodSample(&before);
+
     for (unsigned i = 0; i < 190; ++i)
     {
         step(100);
     }
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&reading));
     TEST_ASSERT_EQUAL_UINT64(before.timestamp_us, reading.timestamp_us);
+
     for (unsigned i = 0; i < 30; ++i)
     {
         step(100);
@@ -402,9 +462,11 @@ static void test_fast_retry_does_not_run_before_twenty_ms(void)
 static void test_two_failed_reads_still_fail_closed_before_expiry(void)
 {
     start();
-    PowerReading before, reading;
+    PowerReading before;
+    PowerReading reading;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&before));
     TEST_ASSERT_EQUAL(ERR_OK, simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40));
+
     for (unsigned i = 0; i < 1300; ++i)
     {
         step(100);
@@ -416,7 +478,8 @@ static void test_two_failed_reads_still_fail_closed_before_expiry(void)
 static void test_fifty_ms_delayed_failure_still_rejects_stale_data(void)
 {
     start();
-    PowerReading before, reading;
+    PowerReading before;
+    PowerReading reading;
     TEST_ASSERT_EQUAL(ERR_OK, power_last_reading(&before));
 #if defined(SBB_EXPERIMENT_POWER_PAIR_JOB) && SBB_EXPERIMENT_POWER_PAIR_JOB
     TEST_ASSERT_EQUAL(ERR_OK, simSetBusLatency(BUS_I2C_INTERNAL, 25000));
@@ -424,11 +487,13 @@ static void test_fifty_ms_delayed_failure_still_rejects_stale_data(void)
     step(100000);
     simAdvanceUs(50000);
     HalCompletion item;
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
     }
     simAdvanceUs(100);
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
@@ -439,8 +504,10 @@ static void test_fifty_ms_delayed_failure_still_rejects_stale_data(void)
 
 static void test_separate_error_episode_gets_one_new_bounded_retry(void)
 {
-    PowerReading before, reading;
+    PowerReading before;
+    PowerReading reading;
     failOnePairAfterGoodSample(&before);
+
     for (unsigned i = 0; i < 600; ++i)
     {
         step(100);
@@ -452,15 +519,18 @@ static void test_separate_error_episode_gets_one_new_bounded_retry(void)
     step((unsigned)(due - hal_time_us()));
     simAdvanceUs(4000);
     HalCompletion item;
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
     }
     simAdvanceUs(100);
+
     while (hal_queue_receive(queue, &item, 0) == ERR_OK)
     {
         power_on_completion(&item);
     }
+
     for (unsigned i = 0; i < 600; ++i)
     {
         step(100);

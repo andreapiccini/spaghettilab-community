@@ -22,10 +22,12 @@
 #include "scheduler.h"
 #include "health_supervisor.h"
 #include "hal_system.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t input[8192];
 static unsigned input_len;
-static uint32_t request_id, lastResultId;
+static uint32_t request_id;
+static uint32_t lastResultId;
 static ErrorCode lastResult;
 
 /* PRG-01: no direct loader calls; use the real comm queue and codec. */
@@ -37,9 +39,11 @@ static void pump(void)
     }
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             end++;
@@ -69,8 +73,10 @@ static void pump(void)
 
 static void send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, framed;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t framed;
     tx.request_id = ++request_id;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, wire, sizeof wire, &framed));
@@ -126,6 +132,7 @@ static void drive(unsigned us)
     for (unsigned n = 0; n < us; n += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned j = 0; j < 4; j++)
         {
             simStep(CONTEXT_SAFETY);
@@ -282,8 +289,10 @@ static void test_duplicate_pending_and_completed_request_are_idempotent(void)
     drive(50000);
     TEST_ASSERT_EQUAL(id, lastResultId);
     TEST_ASSERT_EQUAL(ERR_OK, lastResult);
-    uint8_t bytes[8], length;
-    uint64_t before, after;
+    uint8_t bytes[8];
+    uint8_t length;
+    uint64_t before;
+    uint64_t after;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK,
                       internal_bus_read(TOPIC_ROW_CHANGED, bytes, &length, &before, &quality));
@@ -320,6 +329,7 @@ static void test_full_sixteen_row_batch_and_foreign_owner(void)
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_set_rows_tag;
     tx.body.set_rows.rows_count = 16;
+
     for (unsigned n = 0; n < 16; n++)
     {
         tx.body.set_rows.rows[n] = (sbb_RowRequest){n, ROW_MODE_INPUT};
@@ -329,6 +339,7 @@ static void test_full_sixteen_row_batch_and_foreign_owner(void)
     drive(300000);
     TEST_ASSERT_EQUAL(id, lastResultId);
     TEST_ASSERT_EQUAL(ERR_OK, lastResult);
+
     for (unsigned n = 0; n < 16; n++)
     {
         TEST_ASSERT_EQUAL(ROW_MODE_INPUT, row(n).mode);

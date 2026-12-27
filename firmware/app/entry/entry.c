@@ -46,9 +46,15 @@ static ErrorCode prepareFixture(void *argument)
     LocalFixture *fixture = argument;
     /* TOP-02: fixture metadata is a default only. A committed topology remains
        authoritative even when booting a compiled-in/local test package. */
-    ErrorCode err = topology_discovery_has_saved()
-                        ? ERR_OK
-                        : device_registry_build(fixture->devices, fixture->count, fixture->board);
+    ErrorCode err;
+    if (topology_discovery_has_saved())
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = device_registry_build(fixture->devices, fixture->count, fixture->board);
+    }
 #if defined(SBB_DEMO_PACKAGE) || !defined(ESP_PLATFORM)
     if (err == ERR_OK && fixture->package)
     {
@@ -79,6 +85,7 @@ static void start(const uint8_t *demo, uint32_t demoSize, const DeviceDescriptio
      * hardware check repeats and verifies the gate/matrix work later. */
     (void)hal_signal_write(SIGNAL_VPORT_EN, 0);
     (void)hal_analog_write(SIGNAL_GEN_PWM, 0);
+
     for (RowId row = 0; row < 16; ++row)
     {
         (void)hal_pin_mode(row, PIN_INPUT);
@@ -122,7 +129,16 @@ static void start(const uint8_t *demo, uint32_t demoSize, const DeviceDescriptio
     LocalFixture fixture = {demo, demoSize, devices, count, board};
     if (err == ERR_OK)
     {
-        err = contexts_start(demo == NULL, demo || count ? prepareFixture : NULL, &fixture);
+        ErrorCode (*selectedPrepare)(void *);
+        if (demo || count)
+        {
+            selectedPrepare = prepareFixture;
+        }
+        else
+        {
+            selectedPrepare = NULL;
+        }
+        err = contexts_start(demo == NULL, selectedPrepare, &fixture);
     }
     if (err != ERR_OK)
     {

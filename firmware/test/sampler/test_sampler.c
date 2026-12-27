@@ -24,7 +24,8 @@ void tearDown(void)
 static void test_digital_samples_follow_two_row_history(void)
 {
     HalSamplerConfig cfg = {.rows = 12, .rate_hz = 1000};
-    uint16_t values[16], count;
+    uint16_t values[16];
+    uint16_t count;
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){queue, 77}));
     TEST_ASSERT_EQUAL(HAL_BUSY, hal_sampler_start(&cfg, (Completion){queue, 78}));
     simAdvanceUs(3000);
@@ -34,9 +35,26 @@ static void test_digital_samples_follow_two_row_history(void)
     simAdvanceUs(3000);
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_read(values, 16, &count));
     TEST_ASSERT_EQUAL(8, count);
+
     for (unsigned i = 0; i < 8; ++i)
     {
-        TEST_ASSERT_EQUAL(i < 3 ? 0 : i < 5 ? 4 : 12, values[i]);
+        UNITY_INT selectedExpected;
+        if (i < 3)
+        {
+            selectedExpected = 0;
+        }
+        else
+        {
+            if (i < 5)
+            {
+                selectedExpected = 4;
+            }
+            else
+            {
+                selectedExpected = 12;
+            }
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, values[i]);
     }
     TEST_ASSERT_EQUAL(HAL_BUSY, hal_sampler_read(values, 16, &count));
     TEST_ASSERT_EQUAL(0, count);
@@ -51,7 +69,8 @@ static void test_digital_samples_follow_two_row_history(void)
 static void test_analog_values_are_acquired_at_each_time_not_at_end(void)
 {
     HalSamplerConfig cfg = {.rows = 4, .analog = 1, .rate_hz = 1000};
-    uint16_t values[8], count;
+    uint16_t values[8];
+    uint16_t count;
     simSetRowMv(2, 1200);
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){queue, 79}));
     simAdvanceUs(2000);
@@ -72,7 +91,8 @@ static void test_fifo_overrun_reports_error_and_retains_notice(void)
     hal_queue_send(queue, &filler);
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){queue, 80}));
     simAdvanceUs(10000);
-    uint16_t value, count;
+    uint16_t value;
+    uint16_t count;
     TEST_ASSERT_EQUAL(HAL_IO, hal_sampler_read(&value, 1, &count));
     TEST_ASSERT_EQUAL(0, count);
     TEST_ASSERT_EQUAL(HAL_BUSY, hal_sampler_quiescent());
@@ -91,10 +111,14 @@ static void test_fifo_overrun_reports_error_and_retains_notice(void)
 static void test_full_pipeline_positions_true_edge_at_twenty_percent(void)
 {
     HalSamplerConfig cfg = {.rows = 4, .rate_hz = 1000};
-    uint16_t storage[32], values[8], count, sample;
+    uint16_t storage[32];
+    uint16_t values[8];
+    uint16_t count;
+    uint16_t sample;
     CaptureRing ring;
     capture_ring_init(&ring, storage, 32, 10, 20, 0, 1, 4, 0);
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){queue, 81}));
+
     for (unsigned ms = 1; ms <= 20 && !ring.complete; ++ms)
     {
         simAdvanceUs(1000);
@@ -112,17 +136,28 @@ static void test_full_pipeline_positions_true_edge_at_twenty_percent(void)
     }
     TEST_ASSERT_TRUE(ring.complete);
     TEST_ASSERT_EQUAL(2, ring.pre);
+
     for (unsigned i = 0; i < 10; ++i)
     {
         capture_ring_get(&ring, i, &sample);
-        TEST_ASSERT_EQUAL(i < 2 ? 0 : 4, sample);
+        UNITY_INT selectedExpected2;
+        if (i < 2)
+        {
+            selectedExpected2 = 0;
+        }
+        else
+        {
+            selectedExpected2 = 4;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected2, sample);
     }
 }
 
 static void test_late_clock_observation_does_not_create_false_overrun(void)
 {
     HalSamplerConfig cfg = {.rows = 4, .rate_hz = 1000};
-    uint16_t values[16], count;
+    uint16_t values[16];
+    uint16_t count;
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_start(&cfg, (Completion){queue, 82}));
     simAdvanceUs(10000);
     simSamplerTick(1000); /* another CPU observed this time before taking the lock */
@@ -132,7 +167,9 @@ static void test_late_clock_observation_does_not_create_false_overrun(void)
 
 static void test_legacy_adc_stream_shares_resource_and_keeps_history(void)
 {
-    uint16_t recorded[4], other[4], mv;
+    uint16_t recorded[4];
+    uint16_t other[4];
+    uint16_t mv;
     simSetRowMv(2, 1200);
     TEST_ASSERT_EQUAL(ERR_OK, hal_analog_stream(2, 1000, recorded, 4, (Completion){queue, 83}));
     TEST_ASSERT_EQUAL(HAL_BUSY, hal_analog_stream(2, 1000, other, 4, (Completion){queue, 84}));
@@ -146,9 +183,19 @@ static void test_legacy_adc_stream_shares_resource_and_keeps_history(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(queue, &event, 0));
     TEST_ASSERT_EQUAL(83, event.operation_id);
     TEST_ASSERT_EQUAL(4, event.length);
+
     for (unsigned i = 0; i < 4; ++i)
     {
-        TEST_ASSERT_EQUAL(i < 2 ? 1200 : 2400, recorded[i]);
+        UNITY_INT selectedExpected3;
+        if (i < 2)
+        {
+            selectedExpected3 = 1200;
+        }
+        else
+        {
+            selectedExpected3 = 2400;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected3, recorded[i]);
     }
     TEST_ASSERT_EQUAL(ERR_OK, hal_analog_read(2, &mv));
     TEST_ASSERT_EQUAL(2400, mv);
@@ -158,7 +205,8 @@ static uint8_t loanMemory[HAL_SAMPLER_DIGITAL_WORKSPACE_BYTES];
 
 static void test_optional_workspace_rejects_bad_span_without_claiming_sampler(void)
 {
-    uint32_t bytes, alignment;
+    uint32_t bytes;
+    uint32_t alignment;
     HalSamplerConfig cfg = {.rows = 4, .rate_hz = 1000};
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, hal_sampler_workspace_requirements(NULL, &alignment));
     TEST_ASSERT_EQUAL(ERR_OK, hal_sampler_workspace_requirements(&bytes, &alignment));
@@ -186,7 +234,8 @@ static void test_optional_workspace_waits_for_terminal_notice_before_quiescent(v
 {
     HalSamplerConfig cfg = {.rows = 4, .rate_hz = 1000};
     HalSamplerWorkspace loan = {loanMemory, sizeof loanMemory};
-    HalCompletion filler = {.operation_id = 99}, notice;
+    HalCompletion filler = {.operation_id = 99};
+    HalCompletion notice;
     hal_queue_send(queue, &filler);
     TEST_ASSERT_EQUAL(ERR_OK,
                       hal_sampler_start_with_workspace(&cfg, (Completion){queue, 88}, &loan));

@@ -11,7 +11,21 @@ static uint32_t generation;
 
 static int nibble(char c)
 {
-    return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1;
+    if (c >= '0' && c <= '9')
+    {
+        return c - '0';
+    }
+    else
+    {
+        if (c >= 'a' && c <= 'f')
+        {
+            return c - 'a' + 10;
+        }
+        else
+        {
+            return -1;
+        }
+    }
 }
 
 static int unhex(const char *text, uint8_t *out, unsigned max)
@@ -22,9 +36,11 @@ static int unhex(const char *text, uint8_t *out, unsigned max)
     {
         return -1;
     }
+
     for (size_t i = 0; i < len; i += 2)
     {
-        int a = nibble(text[i]), b = nibble(text[i + 1]);
+        int a = nibble(text[i]);
+        int b = nibble(text[i + 1]);
         if (a < 0 || b < 0 || n == max)
         {
             return -1;
@@ -69,6 +85,7 @@ int main(void)
     fflush(stdout);
     char line[1400];
     uint8_t raw[600];
+
     while (fgets(line, sizeof line, stdin))
     {
         if (!strncmp(line, "WIRE ", 5))
@@ -91,8 +108,11 @@ int main(void)
                 ErrorCode err;
                 if (frame.body.radio_handshake.stage == sbb_RadioHandshake_Stage_BEGIN)
                 {
-                    err = radio_pairing_begin(&pair, RADIO_WIFI, generation,
-                                              frame.body.radio_handshake.client_nonce.bytes, &c);
+                    err = radio_pairing_begin(&pair,
+                                              RADIO_WIFI,
+                                              generation,
+                                              frame.body.radio_handshake.client_nonce.bytes,
+                                              &c);
                     if (err == ERR_OK)
                     {
                         memset(&frame, 0, sizeof frame);
@@ -104,9 +124,12 @@ int main(void)
                 else
                 {
                     c = pair.links[RADIO_WIFI].challenge;
-                    err = radio_pairing_accept(&pair, RADIO_WIFI, generation,
+                    err = radio_pairing_accept(&pair,
+                                               RADIO_WIFI,
+                                               generation,
                                                frame.body.radio_handshake.session,
-                                               frame.body.radio_handshake.proof.bytes, proof);
+                                               frame.body.radio_handshake.proof.bytes,
+                                               proof);
                     if (err == ERR_OK)
                     {
                         memset(&frame, 0, sizeof frame);
@@ -141,8 +164,10 @@ int main(void)
             }
             else
             {
-                printf("CHALLENGE %016llx %016llx %u ", (unsigned long long)c.uid,
-                       (unsigned long long)c.session, c.transport);
+                printf("CHALLENGE %016llx %016llx %u ",
+                       (unsigned long long)c.uid,
+                       (unsigned long long)c.session,
+                       c.transport);
                 hex(c.client_nonce, 32);
                 putchar(' ');
                 hex(c.nonce, 32);
@@ -187,8 +212,8 @@ int main(void)
                     message_codec_encode(&frame, unsignedRaw, sizeof unsignedRaw, &unsignedLen);
                 if (err == ERR_OK)
                 {
-                    err = radio_security_seal_raw(s, unsignedRaw, unsignedLen, raw, sizeof raw,
-                                                  &size);
+                    err = radio_security_seal_raw(
+                        s, unsignedRaw, unsignedLen, raw, sizeof raw, &size);
                 }
                 if (err != ERR_OK)
                 {
@@ -218,7 +243,16 @@ int main(void)
         }
         else if (!strncmp(line, "REVOKE", 6))
         {
-            puts(radio_pairing_revoke(&pair) == ERR_OK ? "DONE" : "ERR");
+            const char *selectedText;
+            if (radio_pairing_revoke(&pair) == ERR_OK)
+            {
+                selectedText = "DONE";
+            }
+            else
+            {
+                selectedText = "ERR";
+            }
+            puts(selectedText);
         }
         else
         {

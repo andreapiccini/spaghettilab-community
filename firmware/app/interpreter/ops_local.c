@@ -150,7 +150,16 @@ SBB_LOCAL_ENTRY(ProtothreadContext *ctx, uint8_t code, const uint8_t *operands)
             }
             unsigned base = ctx->sp - pops;
             uint32_t value;
-            err = vm_scalar(code, ctx->stack[base], pops == 2 ? ctx->stack[base + 1] : 0, &value);
+            uint32_t selectedB;
+            if (pops == 2)
+            {
+                selectedB = ctx->stack[base + 1];
+            }
+            else
+            {
+                selectedB = 0;
+            }
+            err = vm_scalar(code, ctx->stack[base], selectedB, &value);
             if (err != ERR_OK)
             {
                 return err;

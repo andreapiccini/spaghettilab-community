@@ -21,15 +21,29 @@ enum
 static struct
 {
     HalLock *lock;
-    TopologyPlan *plans[2], *active, *previous, *candidate, *published;
+    TopologyPlan *plans[2];
+    TopologyPlan *active;
+    TopologyPlan *previous;
+    TopologyPlan *candidate;
+    TopologyPlan *published;
     TopologyLifecycle lifecycle;
     TopologyStoreTicket ticket;
-    uint32_t revision, publishedVersion, epoch, request_id;
+    uint32_t revision;
+    uint32_t publishedVersion;
+    uint32_t epoch;
+    uint32_t request_id;
     FlowChannel channel;
-    uint8_t phase, replyPending, storageCorrupt, staged, publishedValid;
-    ErrorCode result, commitError;
+    uint8_t phase;
+    uint8_t replyPending;
+    uint8_t storageCorrupt;
+    uint8_t staged;
+    uint8_t publishedValid;
+    ErrorCode result;
+    ErrorCode commitError;
     uint64_t resolveDeadline;
-    uint32_t canEpoch, canRevision, canDiscovery;
+    uint32_t canEpoch;
+    uint32_t canRevision;
+    uint32_t canDiscovery;
     uint64_t canNext;
 } topology;
 
@@ -77,7 +91,16 @@ void topology_discovery_bind_lifecycle(const TopologyLifecycle *hooks)
 static ErrorCode installPlan(TopologyPlan *plan)
 {
     DeviceDescription devices[TOPOLOGY_PLAN_DEVICES];
-    uint8_t count = plan ? plan->device_count : 0;
+    uint8_t count;
+    if (plan)
+    {
+        count = plan->device_count;
+    }
+    else
+    {
+        count = 0;
+    }
+
     for (unsigned i = 0; i < count; i++)
     {
         ErrorCode err = topology_plan_description(plan, (uint8_t)i, &devices[i]);
@@ -136,7 +159,8 @@ static int localIndex(const TopologyPlan *plan)
 static ErrorCode resolve(const TopologyShared *shared, uint64_t uid, uint32_t revision)
 {
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     ErrorCode err = internal_bus_sharing_state(shared->network, &topic, &epoch, &version);
     if (err == BUS_UNKNOWN_TOPIC)
     {
@@ -159,7 +183,15 @@ static ErrorCode resolve(const TopologyShared *shared, uint64_t uid, uint32_t re
         return PRG_STATE_NOT_ALLOWED;
     }
     hal_lock(topology.lock);
-    uint32_t expectedVersion = topology.active ? topology.active->version : 0;
+    uint32_t expectedVersion;
+    if (topology.active)
+    {
+        expectedVersion = topology.active->version;
+    }
+    else
+    {
+        expectedVersion = 0;
+    }
     hal_unlock(topology.lock);
     if (!discovery_source_compatible(uid, expectedVersion))
     {
@@ -185,9 +217,10 @@ static ErrorCode resolve(const TopologyShared *shared, uint64_t uid, uint32_t re
         if (err == PRG_STATE_NOT_ALLOWED)
         {
             Topic actual;
-            uint32_t actualEpoch, actualVersion;
-            if (internal_bus_sharing_state(shared->network, &actual, &actualEpoch,
-                                           &actualVersion) == ERR_OK &&
+            uint32_t actualEpoch;
+            uint32_t actualVersion;
+            if (internal_bus_sharing_state(
+                    shared->network, &actual, &actualEpoch, &actualVersion) == ERR_OK &&
                 actualEpoch == epoch && actual.owner == OWNER_CAN &&
                 actual.role == TOPIC_ROLE_RECEIVED && actual.can_channel == shared->channel &&
                 actual.source_board == board.source_index)
@@ -211,7 +244,14 @@ static ErrorCode resolve(const TopologyShared *shared, uint64_t uid, uint32_t re
         return PRG_STATE_NOT_ALLOWED;
     }
     err = can_bridge_listen(shared->channel, shared->network);
-    return err == CAN_BOARD_LOST ? ERR_OK : err;
+    if (err == CAN_BOARD_LOST)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode topology_discovery_topics_ready(void)
@@ -223,7 +263,15 @@ ErrorCode topology_discovery_topics_ready(void)
     hal_lock(topology.lock);
     TopologyPlan *plan = topology.active;
     uint32_t revision = topology.revision;
-    int local = plan ? localIndex(plan) : -1;
+    int local;
+    if (plan)
+    {
+        local = localIndex(plan);
+    }
+    else
+    {
+        local = -1;
+    }
     hal_unlock(topology.lock);
     if (!plan)
     {
@@ -239,6 +287,7 @@ ErrorCode topology_discovery_topics_ready(void)
             return err;
         }
     }
+
     for (unsigned i = 0; i < plan->shared_count; i++)
     {
         const TopologyShared *s = &plan->shared[i];
@@ -274,8 +323,16 @@ ErrorCode topology_discovery_topics_ready(void)
                 return err;
             }
         }
-        err = internal_bus_set_sharing(
-            s->network, produce ? TOPIC_ROLE_PUBLISHED : TOPIC_ROLE_RECEIVED, s->channel);
+        TopicRole selectedRole;
+        if (produce)
+        {
+            selectedRole = TOPIC_ROLE_PUBLISHED;
+        }
+        else
+        {
+            selectedRole = TOPIC_ROLE_RECEIVED;
+        }
+        err = internal_bus_set_sharing(s->network, selectedRole, s->channel);
         if (err != ERR_OK)
         {
             return err;
@@ -298,7 +355,8 @@ void topology_apply_can_round(void)
     {
         return;
     }
-    uint32_t epoch, sharing;
+    uint32_t epoch;
+    uint32_t sharing;
     internal_bus_sharing_generation(&epoch, &sharing);
     (void)sharing;
     hal_lock(discovery.lock);
@@ -317,6 +375,7 @@ void topology_apply_can_round(void)
     topology.canDiscovery = generation;
     topology.canRevision = revision;
     topology.canNext = now + 100000;
+
     for (unsigned i = 0; i < TOPOLOGY_PLAN_SHARED; i++)
     {
         TopologyShared shared;
@@ -357,6 +416,7 @@ static ErrorCode snapshotInitialRegistry(TopologyPlan *plan)
     {
         return err;
     }
+
     for (unsigned i = 0; i < count; i++)
     {
         DeviceEntry d;
@@ -365,8 +425,17 @@ static ErrorCode snapshotInitialRegistry(TopologyPlan *plan)
         {
             return err;
         }
-        uint64_t uid = d.board ? d.board : discovery.local_uid;
+        uint64_t uid;
+        if (d.board)
+        {
+            uid = d.board;
+        }
+        else
+        {
+            uid = discovery.local_uid;
+        }
         unsigned board = 0;
+
         for (; board < plan->board_count; board++)
         {
             if (plan->boards[board].uid == uid)
@@ -392,8 +461,16 @@ static ErrorCode snapshotInitialRegistry(TopologyPlan *plan)
             .address = d.binding.address,
             .rows_count = 3,
             .rows = {d.binding.rows[0], d.binding.rows[1], d.binding.rows[2]}};
-        err = topology_plan_device_range(plan, &item, d.topic_count ? d.first_topic_network : 0,
-                                         d.topic_count);
+        uint32_t selectedFirst;
+        if (d.topic_count)
+        {
+            selectedFirst = d.first_topic_network;
+        }
+        else
+        {
+            selectedFirst = 0;
+        }
+        err = topology_plan_device_range(plan, &item, selectedFirst, d.topic_count);
         if (err != ERR_OK)
         {
             return err;
@@ -413,8 +490,14 @@ ErrorCode topology_apply_stage(TopologyPlan **plan)
     {
         return HAL_BUSY;
     }
-    topology.candidate =
-        topology.active == topology.plans[0] ? topology.plans[1] : topology.plans[0];
+    if (topology.active == topology.plans[0])
+    {
+        topology.candidate = topology.plans[1];
+    }
+    else
+    {
+        topology.candidate = topology.plans[0];
+    }
     topology.staged = 1;
     *plan = topology.candidate;
     return ERR_OK;
@@ -436,7 +519,8 @@ ErrorCode topology_apply_submit(void)
     {
         return PRG_STATE_NOT_ALLOWED;
     }
-    TopologyPlan *previous = topology.active, *candidate = topology.candidate;
+    TopologyPlan *previous = topology.active;
+    TopologyPlan *candidate = topology.candidate;
     ErrorCode err = topology_plan_canonicalize(candidate);
     if (err != ERR_OK)
     {
@@ -460,12 +544,20 @@ ErrorCode topology_apply_submit(void)
     }
     if (!previous)
     {
-        previous = candidate == topology.plans[0] ? topology.plans[1] : topology.plans[0];
+        if (candidate == topology.plans[0])
+        {
+            previous = topology.plans[1];
+        }
+        else
+        {
+            previous = topology.plans[0];
+        }
         err = snapshotInitialRegistry(previous);
     }
     if (err == ERR_OK && l->validate_devices)
     {
         uint16_t ids[32];
+
         for (unsigned i = 0; i < candidate->device_count; i++)
         {
             ids[i] = candidate->devices[i].id;
@@ -479,10 +571,15 @@ ErrorCode topology_apply_submit(void)
     }
     if (err == ERR_OK)
     {
-        err = topology.storageCorrupt
-                  ? topology_store_prepare_repair(encoded, length, candidate->version,
-                                                  &topology.ticket)
-                  : topology_store_prepare(encoded, length, candidate->version, &topology.ticket);
+        if (topology.storageCorrupt)
+        {
+            err = topology_store_prepare_repair(
+                encoded, length, candidate->version, &topology.ticket);
+        }
+        else
+        {
+            err = topology_store_prepare(encoded, length, candidate->version, &topology.ticket);
+        }
     }
     if (err != ERR_OK)
     {
@@ -529,9 +626,21 @@ ErrorCode topology_discovery_apply(const sbb_Topology *wire)
 
 ErrorCode topology_discovery_apply_result(void)
 {
-    return topology.phase == APPLY_DONE   ? topology.result
-           : topology.phase == APPLY_IDLE ? PRG_STATE_NOT_ALLOWED
-                                          : HAL_BUSY;
+    if (topology.phase == APPLY_DONE)
+    {
+        return topology.result;
+    }
+    else
+    {
+        if (topology.phase == APPLY_IDLE)
+        {
+            return PRG_STATE_NOT_ALLOWED;
+        }
+        else
+        {
+            return HAL_BUSY;
+        }
+    }
 }
 
 static void publish(void)
@@ -608,7 +717,14 @@ ErrorCode topology_apply_comm_round(void)
         if (err == ERR_OK || err == HAL_EMPTY)
         {
             uint8_t committed = err == ERR_OK && sameTicket(&actual, &topology.ticket);
-            topology.result = committed ? ERR_OK : topology.commitError;
+            if (committed)
+            {
+                topology.result = ERR_OK;
+            }
+            else
+            {
+                topology.result = topology.commitError;
+            }
             decide(committed);
         }
         else if (hal_time_us() >= topology.resolveDeadline && topology.lifecycle.fatal)
@@ -631,7 +747,9 @@ ErrorCode topology_apply_comm_round(void)
     if (topology.replyPending && topology.phase == APPLY_DONE)
     {
         if (topology.epoch != flow_channel_epoch() ||
-            flow_channel_reply_result(topology.channel, topology.request_id, topology.result,
+            flow_channel_reply_result(topology.channel,
+                                      topology.request_id,
+                                      topology.result,
                                       topology_discovery_version()) == ERR_OK)
         {
             topology.replyPending = 0;
@@ -659,6 +777,7 @@ ErrorCode topology_apply_init(void)
 {
     memset(&topology, 0, sizeof topology);
     ErrorCode err = hal_lock_create(&topology.lock);
+
     for (unsigned i = 0; err == ERR_OK && i < 2; i++)
     {
         err = hal_big_alloc(sizeof(TopologyPlan), (void **)&topology.plans[i]);
@@ -742,6 +861,7 @@ ErrorCode topology_discovery_expected(TopologyExpected *expected)
     if (plan)
     {
         expected->count = plan->board_count;
+
         for (unsigned i = 0; i < plan->board_count; i++)
         {
             expected->boards[i] = plan->boards[i].uid;

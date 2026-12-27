@@ -102,9 +102,11 @@ static void realContextProfileRecords(void)
     TEST_ASSERT_EQUAL(ERR_OK, simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, regs, sizeof regs));
     simAddBackboneExpanders();
     firmware_start();
+
     while (hal_time_us() < 6500000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 4; ++n)
         {
             simStep(CONTEXT_SAFETY);
@@ -122,6 +124,7 @@ static void realContextProfileRecords(void)
     unsigned owners = 0;
     uint32_t times[64];
     unsigned nr = 0;
+
     for (unsigned n = 0; n < count; ++n)
     {
         LogRecord *v = &records[n];
@@ -137,9 +140,11 @@ static void realContextProfileRecords(void)
         }
     }
     TEST_ASSERT_EQUAL(7, owners);
+
     for (unsigned i = 0; i < nr; ++i)
     {
         unsigned within = 0;
+
         for (unsigned j = 0; j < nr; ++j)
         {
             if ((uint32_t)(times[j] - times[i]) < 1000)

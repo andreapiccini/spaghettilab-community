@@ -38,7 +38,9 @@ static const uint8_t allowed[MODES][MODES] = {
     [BOARD_MODE_UPDATING] = {[BOARD_MODE_BOOT] = 1},
 };
 static atomic_uint update_event;
-static uint8_t update_stop, update_transition, firmware_confirmed;
+static uint8_t update_stop;
+static uint8_t update_transition;
+static uint8_t firmware_confirmed;
 
 static void firmwareRequested(uint8_t topic, const Event *event)
 {
@@ -61,25 +63,33 @@ static BoardMode current;
  * Never expose NORMAL while the corresponding transition is still incomplete. */
 static atomic_uint runtime_mode_admitted;
 #endif
-static uint8_t changing, publish_pending, boot_pending, boot_started;
+static uint8_t changing;
+static uint8_t publish_pending;
+static uint8_t boot_pending;
+static uint8_t boot_started;
 static uint64_t published_at;
 static uint32_t safe_delete_epoch;
-static uint8_t crash_count, normal_tracking, crash_safe;
-static uint8_t safe_exit_waiting, safe_exit_transition;
+static uint8_t crash_count;
+static uint8_t normal_tracking;
+static uint8_t crash_safe;
+static uint8_t safe_exit_waiting;
+static uint8_t safe_exit_transition;
 
 static struct
 {
-    uint32_t id, epoch;
+    uint32_t id;
+    uint32_t epoch;
     FlowChannel channel;
     uint8_t pending;
 } safe_exit;
 
-static uint64_t normal_since, crash_retry_at;
+static uint64_t normal_since;
+static uint64_t crash_retry_at;
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static void mode_unlock(void)
 {
-    atomic_store_explicit(&runtime_mode_admitted, current == BOARD_MODE_NORMAL && !changing,
-                          memory_order_release);
+    atomic_store_explicit(
+        &runtime_mode_admitted, current == BOARD_MODE_NORMAL && !changing, memory_order_release);
     hal_unlock(lock);
 }
 #else
@@ -109,7 +119,8 @@ static void exitSafeRound(void)
     {
         return;
     }
-    uint8_t one = 1, zero = 0;
+    uint8_t one = 1;
+    uint8_t zero = 0;
     if (err == ERR_OK)
     {
         err = settings_write(SETTING_NEXT_BOOT_SAFE, &one, 1, LOG_SOURCE_MODE_MANAGER);
@@ -212,7 +223,15 @@ static ErrorCode countBootCrash(void)
         reason == RESET_WATCHDOG || reason == RESET_CRASH || (reason == RESET_COMMAND && retained);
     if (crash)
     {
-        uint8_t next = crash_count == 255 ? 255 : (uint8_t)(crash_count + 1);
+        uint8_t next;
+        if (crash_count == 255)
+        {
+            next = 255;
+        }
+        else
+        {
+            next = (uint8_t)(crash_count + 1);
+        }
         err = settings_write(SETTING_CRASH_COUNT, &next, 1, LOG_SOURCE_MODE_MANAGER);
         if (err != ERR_OK)
         {
@@ -221,7 +240,10 @@ static ErrorCode countBootCrash(void)
         crash_count = next;
         if (retained)
         {
-            diagnostics_log(LOG_ERROR, LOG_SOURCE_MODE_MANAGER, capsule.cause, capsule.part,
+            diagnostics_log(LOG_ERROR,
+                            LOG_SOURCE_MODE_MANAGER,
+                            capsule.cause,
+                            capsule.part,
                             capsule.cleanup_error);
         }
     }
@@ -246,9 +268,14 @@ static ErrorCode startAllowed(void)
     {
         return err;
     }
-    return mode == BOARD_MODE_NORMAL || mode == BOARD_MODE_IDLE || mode == BOARD_MODE_STANDBY
-               ? ERR_OK
-               : PRG_STATE_NOT_ALLOWED;
+    if (mode == BOARD_MODE_NORMAL || mode == BOARD_MODE_IDLE || mode == BOARD_MODE_STANDBY)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return PRG_STATE_NOT_ALLOWED;
+    }
 }
 
 static uint8_t may_run(void)
@@ -327,17 +354,27 @@ static ErrorCode requestAllowed(const sbb_Frame *request)
         case sbb_Frame_restart_tag:
             return ERR_OK;
         case sbb_Frame_radio_control_tag:
-            return request->body.radio_control.action == sbb_RadioControl_Action_STATUS ||
-                           request->body.radio_control.action == sbb_RadioControl_Action_STOP ||
-                           (!health_supervisor_is_stopping() &&
-                            request->body.radio_control.action == sbb_RadioControl_Action_REVOKE)
-                       ? ERR_OK
-                       : PRG_STATE_NOT_ALLOWED;
+            if (request->body.radio_control.action == sbb_RadioControl_Action_STATUS ||
+                request->body.radio_control.action == sbb_RadioControl_Action_STOP ||
+                (!health_supervisor_is_stopping() &&
+                 request->body.radio_control.action == sbb_RadioControl_Action_REVOKE))
+            {
+                return ERR_OK;
+            }
+            else
+            {
+                return PRG_STATE_NOT_ALLOWED;
+            }
         case sbb_Frame_write_setting_tag:
-            return request->body.write_setting.key == SETTING_VPORT_SOURCE ||
-                           request->body.write_setting.key == SETTING_USER_CURRENT_LIMIT_MA
-                       ? PRG_STATE_NOT_ALLOWED
-                       : ERR_OK;
+            if (request->body.write_setting.key == SETTING_VPORT_SOURCE ||
+                request->body.write_setting.key == SETTING_USER_CURRENT_LIMIT_MA)
+            {
+                return PRG_STATE_NOT_ALLOWED;
+            }
+            else
+            {
+                return ERR_OK;
+            }
         default:
             return PRG_STATE_NOT_ALLOWED;
     }
@@ -379,8 +416,8 @@ ErrorCode mode_manager_init(void)
     uint8_t subscriber;
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_MODE_MANAGER, SUBSCRIBER_SYSTEM_ACTION,
-                                          firmwareRequested, &subscriber);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_MODE_MANAGER, SUBSCRIBER_SYSTEM_ACTION, firmwareRequested, &subscriber);
     }
     if (err == ERR_OK)
     {
@@ -446,7 +483,14 @@ ErrorCode mode_manager_request(BoardMode mode)
     if (changing || (!allowed[previous][mode] && !updateEdge && !safeRollback))
     {
         mode_unlock();
-        return changing ? HAL_BUSY : PRG_STATE_NOT_ALLOWED;
+        if (changing)
+        {
+            return HAL_BUSY;
+        }
+        else
+        {
+            return PRG_STATE_NOT_ALLOWED;
+        }
     }
     if ((mode == BOARD_MODE_NORMAL && !execution.executing) ||
         (mode != BOARD_MODE_NORMAL && (execution.executing || (execution.busy && !updating))) ||
@@ -530,8 +574,8 @@ static ErrorCode boot(uint8_t saved)
     if (crash_count >= 3 || crashError != ERR_OK)
     {
         crash_safe = 1;
-        diagnostics_log(LOG_ERROR, LOG_SOURCE_MODE_MANAGER, SYS_REPEATED_CRASHES, crash_count,
-                        crashError);
+        diagnostics_log(
+            LOG_ERROR, LOG_SOURCE_MODE_MANAGER, SYS_REPEATED_CRASHES, crash_count, crashError);
         return mode_manager_request(BOARD_MODE_SAFE);
     }
     if (safe)
@@ -541,8 +585,8 @@ static ErrorCode boot(uint8_t saved)
             settings_write(SETTING_NEXT_BOOT_SAFE, &clear, 1, LOG_SOURCE_MODE_MANAGER);
         if (persisted != ERR_OK)
         {
-            diagnostics_log(LOG_ERROR, LOG_SOURCE_MODE_MANAGER, persisted, SETTING_NEXT_BOOT_SAFE,
-                            0);
+            diagnostics_log(
+                LOG_ERROR, LOG_SOURCE_MODE_MANAGER, persisted, SETTING_NEXT_BOOT_SAFE, 0);
         }
         return mode_manager_request(BOARD_MODE_SAFE);
     }
@@ -566,7 +610,16 @@ static ErrorCode boot(uint8_t saved)
         boot_pending = 1;
         return ERR_OK;
     }
-    return mode_manager_request(execution.executing ? BOARD_MODE_NORMAL : BOARD_MODE_IDLE);
+    BoardMode selectedMode;
+    if (execution.executing)
+    {
+        selectedMode = BOARD_MODE_NORMAL;
+    }
+    else
+    {
+        selectedMode = BOARD_MODE_IDLE;
+    }
+    return mode_manager_request(selectedMode);
 }
 
 ErrorCode mode_manager_boot(void)
@@ -587,10 +640,16 @@ static void firmwareRound(void)
     {
         BoardMode mode = BOARD_MODE_BOOT;
         (void)mode_manager_current(&mode);
-        ErrorCode err = mode == BOARD_MODE_IDLE || mode == BOARD_MODE_NORMAL ||
-                                mode == BOARD_MODE_STANDBY || mode == BOARD_MODE_SAFE
-                            ? program_manager_update_begin()
-                            : PRG_STATE_NOT_ALLOWED;
+        ErrorCode err;
+        if (mode == BOARD_MODE_IDLE || mode == BOARD_MODE_NORMAL || mode == BOARD_MODE_STANDBY ||
+            mode == BOARD_MODE_SAFE)
+        {
+            err = program_manager_update_begin();
+        }
+        else
+        {
+            err = PRG_STATE_NOT_ALLOWED;
+        }
         if (err == ERR_OK)
         {
             update_stop = 1;
@@ -640,8 +699,16 @@ static void firmwareRound(void)
                 return;
             }
             update_transition = 1;
-            ErrorCode err =
-                mode_manager_request(execution.loaded ? BOARD_MODE_STANDBY : BOARD_MODE_IDLE);
+            BoardMode selectedMode2;
+            if (execution.loaded)
+            {
+                selectedMode2 = BOARD_MODE_STANDBY;
+            }
+            else
+            {
+                selectedMode2 = BOARD_MODE_IDLE;
+            }
+            ErrorCode err = mode_manager_request(selectedMode2);
             update_transition = 0;
             if (err != ERR_OK)
             {
@@ -670,9 +737,23 @@ ErrorCode mode_manager_round(void)
     (void)mode_manager_current(&mode);
     if (mode == BOARD_MODE_BOOT && boot_pending && !execution.busy)
     {
-        err = mode_manager_request(execution.executing ? BOARD_MODE_NORMAL
-                                   : execution.loaded  ? BOARD_MODE_SAFE
-                                                       : BOARD_MODE_IDLE);
+        BoardMode selectedMode3;
+        if (execution.executing)
+        {
+            selectedMode3 = BOARD_MODE_NORMAL;
+        }
+        else
+        {
+            if (execution.loaded)
+            {
+                selectedMode3 = BOARD_MODE_SAFE;
+            }
+            else
+            {
+                selectedMode3 = BOARD_MODE_IDLE;
+            }
+        }
+        err = mode_manager_request(selectedMode3);
         if (err == ERR_OK)
         {
             boot_pending = 0;
@@ -682,9 +763,22 @@ ErrorCode mode_manager_round(void)
     {
         uint8_t waiting = mode == BOARD_MODE_STANDBY && safe_exit_waiting &&
                           execution.delete_epoch == safe_delete_epoch;
-        BoardMode target = execution.executing           ? BOARD_MODE_NORMAL
-                           : execution.loaded || waiting ? BOARD_MODE_STANDBY
-                                                         : BOARD_MODE_IDLE;
+        BoardMode target;
+        if (execution.executing)
+        {
+            target = BOARD_MODE_NORMAL;
+        }
+        else
+        {
+            if (execution.loaded || waiting)
+            {
+                target = BOARD_MODE_STANDBY;
+            }
+            else
+            {
+                target = BOARD_MODE_IDLE;
+            }
+        }
         if (target != mode && (target == BOARD_MODE_NORMAL || !execution.busy))
         {
             err = mode_manager_request(target);

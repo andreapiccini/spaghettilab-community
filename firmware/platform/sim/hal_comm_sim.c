@@ -32,7 +32,8 @@ static uint16_t usbSendLimit;
 static HalQueue *usb_queue;
 static HalQueue *can_queue;
 static uint8_t usbTx[USB_TX_BYTES];
-static uint16_t usbTxHead, usbTxCount;
+static uint16_t usbTxHead;
+static uint16_t usbTxCount;
 static CanFrame canTx[CAN_TX_FRAMES];
 
 static struct
@@ -57,19 +58,28 @@ static void finishTx(uint32_t token, ErrorCode result, uint64_t at)
     {
         return;
     }
+
     for (unsigned i = 0; i < CAN_TRACKED; i++)
     {
         if (tracked[i].token == token)
         {
             tracked[i].result = result;
-            tracked[i].at = result == ERR_OK ? at : 0;
+            if (result == ERR_OK)
+            {
+                tracked[i].at = at;
+            }
+            else
+            {
+                tracked[i].at = 0;
+            }
             tracked[i].done = 1;
             return;
         }
     }
 }
 
-static uint16_t canTxHead, canTxCount;
+static uint16_t canTxHead;
+static uint16_t canTxCount;
 static CanState can_state;
 
 void simCommReset(void)
@@ -93,6 +103,7 @@ ErrorCode hal_usb_send(const uint8_t *data, uint16_t len, uint16_t *accepted)
     }
     USB_LOCK();
     uint16_t n = 0;
+
     while (n < len && n < usbSendLimit && usbTxCount < USB_TX_BYTES)
     {
         usbTx[(usbTxHead + usbTxCount) % USB_TX_BYTES] = data[n++];
@@ -116,6 +127,7 @@ uint16_t simUsbTake(uint8_t *data, uint16_t max)
 {
     USB_LOCK();
     uint16_t n = 0;
+
     while (n < max && usbTxCount > 0)
     {
         data[n++] = usbTx[usbTxHead];
@@ -130,7 +142,16 @@ void simUsbConnect(uint8_t connected)
 {
     if (usb_queue != NULL)
     {
-        UsbEvent ev = {connected ? USB_CONNECTED : USB_DISCONNECTED, 0, {0}};
+        uint8_t selectedKind;
+        if (connected)
+        {
+            selectedKind = USB_CONNECTED;
+        }
+        else
+        {
+            selectedKind = USB_DISCONNECTED;
+        }
+        UsbEvent ev = {selectedKind, 0, {0}};
         (void)hal_queue_send(usb_queue, &ev);
     }
 }
@@ -141,7 +162,14 @@ void simUsbInject(const uint8_t *data, uint16_t len)
     while (usb_queue != NULL && len > 0)
     {
         UsbEvent ev = {USB_DATA, 0, {0}};
-        ev.len = (uint8_t)(len > sizeof ev.data ? sizeof ev.data : len);
+        if (len > sizeof ev.data)
+        {
+            ev.len = (uint8_t)(sizeof ev.data);
+        }
+        else
+        {
+            ev.len = (uint8_t)(len);
+        }
         memcpy(ev.data, data, ev.len);
         (void)hal_queue_send(usb_queue, &ev);
         data += ev.len;
@@ -258,6 +286,7 @@ int simCanTake(CanFrame *frame)
         return 0;
     }
     CAN_LOCK();
+
     while (canTxCount)
     {
         unsigned position = canTxHead;
@@ -266,7 +295,16 @@ int simCanTake(CanFrame *frame)
         canTxCount--;
         if (can_state == CAN_BUS_OFF || now >= canMeta[position].deadline)
         {
-            finishTx(canMeta[position].token, can_state == CAN_BUS_OFF ? HAL_IO : IO_TIMEOUT, 0);
+            ErrorCode selectedResult;
+            if (can_state == CAN_BUS_OFF)
+            {
+                selectedResult = HAL_IO;
+            }
+            else
+            {
+                selectedResult = IO_TIMEOUT;
+            }
+            finishTx(canMeta[position].token, selectedResult, 0);
             continue;
         }
         *frame = canTx[position];
@@ -288,6 +326,7 @@ ErrorCode hal_can_tx_result(uint32_t token, uint64_t *at, ErrorCode *result)
         return HAL_INVALID_PARAM;
     }
     CAN_LOCK();
+
     for (unsigned i = 0; i < CAN_TRACKED; i++)
     {
         if (tracked[i].token == token)
@@ -335,5 +374,12 @@ void simUsbSetSendLimit(uint16_t bytesPerCall)
 
 ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *snapshot)
 {
-    return snapshot ? HAL_NOT_SUPPORTED : HAL_INVALID_PARAM;
+    if (snapshot)
+    {
+        return HAL_NOT_SUPPORTED;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }

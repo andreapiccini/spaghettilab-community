@@ -38,7 +38,10 @@ typedef void *spi_device_handle_t;
 
 typedef struct
 {
-    int i2c_port, sda_io_num, scl_io_num, clk_source;
+    int i2c_port;
+    int sda_io_num;
+    int scl_io_num;
+    int clk_source;
     unsigned glitch_ignore_cnt;
 
     struct
@@ -56,24 +59,37 @@ typedef struct
 
 typedef struct
 {
-    int sclk_io_num, mosi_io_num, miso_io_num, quadwp_io_num, quadhd_io_num;
+    int sclk_io_num;
+    int mosi_io_num;
+    int miso_io_num;
+    int quadwp_io_num;
+    int quadhd_io_num;
 } spi_bus_config_t;
 
 typedef struct
 {
-    int mode, clock_speed_hz, spics_io_num, queue_size;
+    int mode;
+    int clock_speed_hz;
+    int spics_io_num;
+    int queue_size;
 } spi_device_interface_config_t;
 
 typedef struct
 {
-    size_t length, rxlength;
+    size_t length;
+    size_t rxlength;
     const void *tx_buffer;
     void *rx_buffer;
 } spi_transaction_t;
 
 typedef struct
 {
-    int baud_rate, data_bits, parity, stop_bits, flow_ctrl, source_clk;
+    int baud_rate;
+    int data_bits;
+    int parity;
+    int stop_bits;
+    int flow_ctrl;
+    int source_clk;
 } uart_config_t;
 
 QueueHandle_t xQueueCreate(unsigned, unsigned);

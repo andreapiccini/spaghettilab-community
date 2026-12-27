@@ -23,16 +23,20 @@ ErrorCode message_codec_frame(const uint8_t *data, uint16_t len, uint8_t *out, u
         memcpy(raw, data, len);
     }
     uint32_t crc = crc32_update(0, data, len);
+
     for (unsigned i = 0; i < 4; i++)
     {
         raw[len + i] = (uint8_t)(crc >> (8 * i));
     }
-    uint16_t end = len + 4u, write = 1, code_at = 0;
+    uint16_t end = len + 4u;
+    uint16_t write = 1;
+    uint16_t code_at = 0;
     uint8_t code = 1;
     if (max < 2)
     {
         return COM_INTEGRITY;
     }
+
     for (uint16_t read = 0; read < end; read++)
     {
         if (raw[read] == 0)
@@ -87,7 +91,9 @@ ErrorCode message_codec_unframe(const uint8_t *packet, uint16_t len, uint8_t *da
         return COM_INTEGRITY;
     }
     uint8_t raw[CODEC_MAX_PACKET];
-    uint16_t read = 0, write = 0;
+    uint16_t read = 0;
+    uint16_t write = 0;
+
     while (read < len)
     {
         uint8_t code = packet[read++];
@@ -95,6 +101,7 @@ ErrorCode message_codec_unframe(const uint8_t *packet, uint16_t len, uint8_t *da
         {
             return COM_INTEGRITY;
         }
+
         for (unsigned i = 1; i < code; i++)
         {
             if (!packet[read] || write >= sizeof raw)
@@ -118,6 +125,7 @@ ErrorCode message_codec_unframe(const uint8_t *packet, uint16_t len, uint8_t *da
     }
     uint16_t payload = write - 4;
     uint32_t crc = 0;
+
     for (unsigned i = 0; i < 4; i++)
     {
         crc |= (uint32_t)raw[payload + i] << (8 * i);

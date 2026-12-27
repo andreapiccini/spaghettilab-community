@@ -11,9 +11,12 @@
 #include "sim_control.h"
 #include "error_codes.h"
 static HalQueue *queue;
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t received[4096];
-static unsigned size, at, tunnelCalls;
+static unsigned size;
+static unsigned at;
+static unsigned tunnelCalls;
 
 void setUp(void)
 {
@@ -33,6 +36,7 @@ void tearDown(void)
 static void roundFlow(void)
 {
     UsbEvent e;
+
     while (hal_queue_receive(queue, &e, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&e));
@@ -61,6 +65,7 @@ static void sendFrame(void)
 static void reply(void)
 {
     unsigned end = at;
+
     while (end < size && received[end])
     {
         end++;
@@ -108,7 +113,8 @@ static void start(void)
 static void test_status_default_off_allocates_no_radio_state_and_never_echoes_credentials(void)
 {
     hello();
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     control(2, sbb_RadioControl_Action_STATUS);
     sendFrame();
@@ -139,7 +145,9 @@ static void test_usb_start_pair_dedup_stop_revoke_crosses_actual_flow_and_storag
     TEST_ASSERT_EQUAL(ERR_OK, rx.body.radio_control.error);
     TEST_ASSERT_EQUAL(16, rx.body.radio_control.pairing_code.size);
     TEST_ASSERT_TRUE(rx.body.radio_control.paired);
-    uint8_t code[16], expected[32], stored[32];
+    uint8_t code[16];
+    uint8_t expected[32];
+    uint8_t stored[32];
     memcpy(code, rx.body.radio_control.pairing_code.bytes, 16);
     radio_pairing_derive(code, rx.body.radio_control.board, expected);
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_secret_get(stored));
@@ -149,8 +157,8 @@ static void test_usb_start_pair_dedup_stop_revoke_crosses_actual_flow_and_storag
     TEST_ASSERT_FALSE(status.connected);
     sendFrame();
     reply();
-    TEST_ASSERT_EQUAL_MEMORY(code, rx.body.radio_control.pairing_code.bytes,
-                             16); /* dedup never regenerates */
+    TEST_ASSERT_EQUAL_MEMORY(
+        code, rx.body.radio_control.pairing_code.bytes, 16); /* dedup never regenerates */
     control(4, sbb_RadioControl_Action_STOP);
     sendFrame();
     reply();
@@ -288,6 +296,7 @@ static void test_embedded_nul_and_response_only_code_cannot_supply_credentials(v
     uint16_t n;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &n));
     unsigned found = 0;
+
     for (unsigned i = 0; i + 2 < n; i++)
     {
         if (raw[i] == 'a' && raw[i + 1] == 'b' && raw[i + 2] == 'c')

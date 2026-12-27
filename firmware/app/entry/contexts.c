@@ -67,9 +67,11 @@ HalQueue *queue_system;
 #define OPERATION_OWNER_FLAG 0x8000u
 
 /* Only Safety publishes the completion. System never waits on its locks. */
-static atomic_uchar shutdown_requested, shutdown_done;
+static atomic_uchar shutdown_requested;
+static atomic_uchar shutdown_done;
 static atomic_uint shutdown_result;
-static uint8_t safety_stopping, runtime_stopping;
+static uint8_t safety_stopping;
+static uint8_t runtime_stopping;
 /* Runtime-owned scheduling hint, invalidated by every received event/error. */
 static uint8_t runtime_idle_cached;
 static uint64_t health_checked_at;
@@ -92,6 +94,7 @@ static ErrorCode shutdownBegin(void)
     {
         err = stopped;
     }
+
     for (unsigned row = 0; row < 16; ++row)
     {
         stopped = hal_pin_mode(row, PIN_INPUT);
@@ -114,6 +117,7 @@ static ErrorCode shutdownPoll(void)
         return HAL_BUSY;
     }
     ErrorCode err = (ErrorCode)atomic_load_explicit(&shutdown_result, memory_order_relaxed);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         ErrorCode input = hal_pin_mode(row, PIN_INPUT);
@@ -129,31 +133,54 @@ static ErrorCode shutdownPoll(void)
 static struct
 {
     uint64_t last;
-    uint32_t sequence, timers, power, other, timeouts;
+    uint32_t sequence;
+    uint32_t timers;
+    uint32_t power;
+    uint32_t other;
+    uint32_t timeouts;
 } safetyProfile;
 
 static void safetyProfileReport(void)
 {
-    uint64_t now = hal_time_us(), span = now - safetyProfile.last;
+    uint64_t now = hal_time_us();
+    uint64_t span = now - safetyProfile.last;
     if (span < 2000000u)
     {
         return;
     }
     safetyProfile.sequence = (safetyProfile.sequence + 1u) & 0x0fffffffu;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SAFETY_SUPERVISOR, LOG_MSG_CPU_PROFILE_WINDOW,
-                    (int32_t)(safetyProfile.sequence * 4u), span <= INT32_MAX ? (int32_t)span : 0);
-    if (span > INT32_MAX || safetyProfile.timers > INT32_MAX || safetyProfile.power > INT32_MAX ||
-        safetyProfile.other > INT32_MAX || safetyProfile.timeouts > INT32_MAX)
+    int32_t selectedArg1;
+    if (span <= INT32_MAX)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_SAFETY_SUPERVISOR, LOG_MSG_CPU_PROFILE_OVERFLOW,
-                        HAL_IO, 0);
+        selectedArg1 = (int32_t)span;
     }
     else
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_SAFETY_SUPERVISOR, LOG_MSG_CPU_PROFILE_SAFETY_EVENTS,
-                        (int32_t)safetyProfile.timers, (int32_t)safetyProfile.power);
-        diagnostics_log(LOG_INFO, LOG_SOURCE_SAFETY_SUPERVISOR, LOG_MSG_CPU_PROFILE_SAFETY_OTHER,
-                        (int32_t)safetyProfile.other, (int32_t)safetyProfile.timeouts);
+        selectedArg1 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SAFETY_SUPERVISOR,
+                    LOG_MSG_CPU_PROFILE_WINDOW,
+                    (int32_t)(safetyProfile.sequence * 4u),
+                    selectedArg1);
+    if (span > INT32_MAX || safetyProfile.timers > INT32_MAX || safetyProfile.power > INT32_MAX ||
+        safetyProfile.other > INT32_MAX || safetyProfile.timeouts > INT32_MAX)
+    {
+        diagnostics_log(
+            LOG_INFO, LOG_SOURCE_SAFETY_SUPERVISOR, LOG_MSG_CPU_PROFILE_OVERFLOW, HAL_IO, 0);
+    }
+    else
+    {
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_SAFETY_SUPERVISOR,
+                        LOG_MSG_CPU_PROFILE_SAFETY_EVENTS,
+                        (int32_t)safetyProfile.timers,
+                        (int32_t)safetyProfile.power);
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_SAFETY_SUPERVISOR,
+                        LOG_MSG_CPU_PROFILE_SAFETY_OTHER,
+                        (int32_t)safetyProfile.other,
+                        (int32_t)safetyProfile.timeouts);
     }
     safetyProfile.last = now;
     safetyProfile.timers = safetyProfile.power = safetyProfile.other = safetyProfile.timeouts = 0;
@@ -274,9 +301,29 @@ static void runtimeProfileReport(void)
     {
         return;
     }
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_PROFILE_ROUNDS,
-                    runtimeProfile.rounds <= INT32_MAX ? (int32_t)runtimeProfile.rounds : 0,
-                    span <= INT32_MAX ? (int32_t)span : 0);
+    int32_t selectedArg0;
+    if (runtimeProfile.rounds <= INT32_MAX)
+    {
+        selectedArg0 = (int32_t)runtimeProfile.rounds;
+    }
+    else
+    {
+        selectedArg0 = 0;
+    }
+    int32_t selectedArg12;
+    if (span <= INT32_MAX)
+    {
+        selectedArg12 = (int32_t)span;
+    }
+    else
+    {
+        selectedArg12 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SCHEDULER,
+                    LOG_MSG_RUNTIME_PROFILE_ROUNDS,
+                    selectedArg0,
+                    selectedArg12);
     runtimeProfile.last = now;
     runtimeProfile.rounds = 0;
 }
@@ -286,7 +333,12 @@ static void runtimeProfileReport(void)
 static struct
 {
     uint64_t last;
-    uint32_t wall[12], rounds, samples, sequence, requested, wakes;
+    uint32_t wall[12];
+    uint32_t rounds;
+    uint32_t samples;
+    uint32_t sequence;
+    uint32_t requested;
+    uint32_t wakes;
     uint8_t enabled;
 } runtimeTiming;
 
@@ -306,6 +358,7 @@ static uint8_t runtimeTimingBegin(uint64_t *at)
             runtimeTiming.last = 0;
             runtimeTiming.samples = 0;
             runtimeTiming.requested = runtimeTiming.wakes = 0;
+
             for (unsigned i = 0; i < 12; i++)
             {
                 runtimeTiming.wall[i] = 0;
@@ -330,7 +383,8 @@ static uint8_t runtimeTimingBegin(uint64_t *at)
 
 static void runtimeTimingMark(unsigned phase, uint64_t *at)
 {
-    uint64_t now = hal_time_us(), delta = now - *at;
+    uint64_t now = hal_time_us();
+    uint64_t delta = now - *at;
     *at = now;
     if (delta > UINT32_MAX - runtimeTiming.wall[phase])
     {
@@ -352,6 +406,7 @@ static void runtimeTimingReport(uint64_t now)
     uint8_t valid = span <= INT32_MAX && runtimeTiming.rounds <= INT32_MAX &&
                     runtimeTiming.samples <= INT32_MAX && runtimeTiming.requested <= INT32_MAX &&
                     runtimeTiming.wakes <= INT32_MAX;
+
     for (unsigned i = 0; i < 12; i++)
     {
         if (runtimeTiming.wall[i] > INT32_MAX)
@@ -360,22 +415,93 @@ static void runtimeTimingReport(uint64_t now)
         }
     }
     runtimeTiming.sequence = (runtimeTiming.sequence + 1u) & 0x07ffffffu;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_WINDOW,
-                    (int32_t)runtimeTiming.sequence, valid ? (int32_t)span : 0);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_RATE,
-                    (int32_t)runtimeTiming.sequence, 16);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_COUNTS,
-                    valid ? (int32_t)runtimeTiming.rounds : -1,
-                    valid ? (int32_t)runtimeTiming.samples : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_WAIT,
-                    (int32_t)runtimeTiming.sequence, valid ? (int32_t)runtimeTiming.requested : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_WAKES,
-                    (int32_t)runtimeTiming.sequence, valid ? (int32_t)runtimeTiming.wakes : -1);
+    int32_t selectedArg13;
+    if (valid)
+    {
+        selectedArg13 = (int32_t)span;
+    }
+    else
+    {
+        selectedArg13 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_DEVICE_REGISTRY,
+                    LOG_MSG_RUNTIME_PHASE_WINDOW,
+                    (int32_t)runtimeTiming.sequence,
+                    selectedArg13);
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_DEVICE_REGISTRY,
+                    LOG_MSG_RUNTIME_PHASE_RATE,
+                    (int32_t)runtimeTiming.sequence,
+                    16);
+    int32_t selectedArg02;
+    if (valid)
+    {
+        selectedArg02 = (int32_t)runtimeTiming.rounds;
+    }
+    else
+    {
+        selectedArg02 = -1;
+    }
+    int32_t selectedArg122;
+    if (valid)
+    {
+        selectedArg122 = (int32_t)runtimeTiming.samples;
+    }
+    else
+    {
+        selectedArg122 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_DEVICE_REGISTRY,
+                    LOG_MSG_RUNTIME_PHASE_COUNTS,
+                    selectedArg02,
+                    selectedArg122);
+    int32_t selectedArg14;
+    if (valid)
+    {
+        selectedArg14 = (int32_t)runtimeTiming.requested;
+    }
+    else
+    {
+        selectedArg14 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_DEVICE_REGISTRY,
+                    LOG_MSG_RUNTIME_PHASE_WAIT,
+                    (int32_t)runtimeTiming.sequence,
+                    selectedArg14);
+    int32_t selectedArg15;
+    if (valid)
+    {
+        selectedArg15 = (int32_t)runtimeTiming.wakes;
+    }
+    else
+    {
+        selectedArg15 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_DEVICE_REGISTRY,
+                    LOG_MSG_RUNTIME_PHASE_WAKES,
+                    (int32_t)runtimeTiming.sequence,
+                    selectedArg15);
+
     for (unsigned i = 0; i < 12; i++)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_DEVICE_REGISTRY, LOG_MSG_RUNTIME_PHASE_WALL,
+        int32_t selectedArg16;
+        if (valid)
+        {
+            selectedArg16 = (int32_t)runtimeTiming.wall[i];
+        }
+        else
+        {
+            selectedArg16 = -1;
+        }
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_DEVICE_REGISTRY,
+                        LOG_MSG_RUNTIME_PHASE_WALL,
                         (int32_t)(runtimeTiming.sequence * 16u + i),
-                        valid ? (int32_t)runtimeTiming.wall[i] : -1);
+                        selectedArg16);
         runtimeTiming.wall[i] = 0;
     }
     runtimeTiming.last = now;
@@ -414,9 +540,19 @@ static uint8_t runtimeServicesIdle(void)
 static struct
 {
     uint64_t last;
-    uint32_t rounds, extended, timeouts, wakes, timers, notices, owners, other, errors, validations,
-        reuses;
-    uint8_t enabled, armed;
+    uint32_t rounds;
+    uint32_t extended;
+    uint32_t timeouts;
+    uint32_t wakes;
+    uint32_t timers;
+    uint32_t notices;
+    uint32_t owners;
+    uint32_t other;
+    uint32_t errors;
+    uint32_t validations;
+    uint32_t reuses;
+    uint8_t enabled;
+    uint8_t armed;
 } runtimeIdleWait;
 
 _Static_assert(sizeof runtimeIdleWait <= 64, "bounded temporary idle wait observer");
@@ -494,21 +630,111 @@ static void runtimeIdleWaitEnd(ErrorCode result, const HalCompletion *item)
         return;
     }
     uint8_t valid = !runtimeIdleWait.errors && runtimeIdleWait.rounds <= INT32_MAX;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_IDLE_WAIT_PATH,
-                    runtimeIdleWait.enabled, valid ? (int32_t)runtimeIdleWait.extended : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_WAKE_COUNTS,
-                    valid ? (int32_t)runtimeIdleWait.timeouts : -1,
-                    valid ? (int32_t)runtimeIdleWait.wakes : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_WAKE_NOTICES,
-                    valid ? (int32_t)runtimeIdleWait.timers : -1,
-                    valid ? (int32_t)runtimeIdleWait.notices : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_WAKE_OPERATIONS,
-                    valid ? (int32_t)runtimeIdleWait.owners : -1,
-                    valid ? (int32_t)runtimeIdleWait.other : -1);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_IDLE_HINT_COUNTS,
-                    valid ? (int32_t)runtimeIdleWait.validations : -1,
-                    valid ? (int32_t)runtimeIdleWait.reuses : -1);
-    uint8_t enabled = runtimeIdleWait.enabled, armed = runtimeIdleWait.armed;
+    int32_t selectedArg17;
+    if (valid)
+    {
+        selectedArg17 = (int32_t)runtimeIdleWait.extended;
+    }
+    else
+    {
+        selectedArg17 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SCHEDULER,
+                    LOG_MSG_RUNTIME_IDLE_WAIT_PATH,
+                    runtimeIdleWait.enabled,
+                    selectedArg17);
+    int32_t selectedArg03;
+    if (valid)
+    {
+        selectedArg03 = (int32_t)runtimeIdleWait.timeouts;
+    }
+    else
+    {
+        selectedArg03 = -1;
+    }
+    int32_t selectedArg123;
+    if (valid)
+    {
+        selectedArg123 = (int32_t)runtimeIdleWait.wakes;
+    }
+    else
+    {
+        selectedArg123 = -1;
+    }
+    diagnostics_log(
+        LOG_INFO, LOG_SOURCE_SCHEDULER, LOG_MSG_RUNTIME_WAKE_COUNTS, selectedArg03, selectedArg123);
+    int32_t selectedArg04;
+    if (valid)
+    {
+        selectedArg04 = (int32_t)runtimeIdleWait.timers;
+    }
+    else
+    {
+        selectedArg04 = -1;
+    }
+    int32_t selectedArg124;
+    if (valid)
+    {
+        selectedArg124 = (int32_t)runtimeIdleWait.notices;
+    }
+    else
+    {
+        selectedArg124 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SCHEDULER,
+                    LOG_MSG_RUNTIME_WAKE_NOTICES,
+                    selectedArg04,
+                    selectedArg124);
+    int32_t selectedArg05;
+    if (valid)
+    {
+        selectedArg05 = (int32_t)runtimeIdleWait.owners;
+    }
+    else
+    {
+        selectedArg05 = -1;
+    }
+    int32_t selectedArg125;
+    if (valid)
+    {
+        selectedArg125 = (int32_t)runtimeIdleWait.other;
+    }
+    else
+    {
+        selectedArg125 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SCHEDULER,
+                    LOG_MSG_RUNTIME_WAKE_OPERATIONS,
+                    selectedArg05,
+                    selectedArg125);
+    int32_t selectedArg06;
+    if (valid)
+    {
+        selectedArg06 = (int32_t)runtimeIdleWait.validations;
+    }
+    else
+    {
+        selectedArg06 = -1;
+    }
+    int32_t selectedArg126;
+    if (valid)
+    {
+        selectedArg126 = (int32_t)runtimeIdleWait.reuses;
+    }
+    else
+    {
+        selectedArg126 = -1;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SCHEDULER,
+                    LOG_MSG_RUNTIME_IDLE_HINT_COUNTS,
+                    selectedArg06,
+                    selectedArg126);
+    uint8_t enabled = runtimeIdleWait.enabled;
+    uint8_t armed = runtimeIdleWait.armed;
     runtimeIdleWait = (__typeof__(runtimeIdleWait)){0};
     runtimeIdleWait.enabled = enabled;
     runtimeIdleWait.armed = armed;
@@ -569,6 +795,7 @@ static void causalReport(void)
     CLOG(0xCE08, t->stage_max_us[2], t->stage_max_us[3]);
     CLOG(0xCE09, t->receive_us[0], t->receive_us[1]);
     CLOG(0xCE0A, t->phase_mismatch, t->irq_rejected);
+
     for (unsigned i = 0; i < 7; ++i)
     {
         CLOG(0xCE10 + i, t->phase_us[2 * i], t->phase_us[2 * i + 1]);
@@ -727,6 +954,7 @@ static void roundRuntime(void)
     {
         runtime_stopping = 1;
         (void)scheduler_stop_all();
+
         for (unsigned pt = 0; pt < 32; ++pt)
         {
             io_access_cancel_pt(pt);
@@ -1023,7 +1251,10 @@ static void roundRuntime(void)
 static struct
 {
     uint64_t last;
-    uint32_t wall[7], rounds, samples, sequence;
+    uint32_t wall[7];
+    uint32_t rounds;
+    uint32_t samples;
+    uint32_t sequence;
     uint8_t enabled;
 } commTiming;
 
@@ -1042,6 +1273,7 @@ static uint8_t commTimingBegin(uint64_t *at)
             commTiming.enabled = enabled;
             commTiming.last = 0;
             commTiming.samples = 0;
+
             for (unsigned i = 0; i < 7; i++)
             {
                 commTiming.wall[i] = 0;
@@ -1066,7 +1298,8 @@ static uint8_t commTimingBegin(uint64_t *at)
 
 static void commTimingMark(unsigned phase, uint64_t *at)
 {
-    uint64_t now = hal_time_us(), delta = now - *at;
+    uint64_t now = hal_time_us();
+    uint64_t delta = now - *at;
     *at = now;
     if (delta > UINT32_MAX - commTiming.wall[phase])
     {
@@ -1087,6 +1320,7 @@ static void commTimingReport(uint64_t now)
     }
     uint8_t valid =
         span <= INT32_MAX && commTiming.rounds <= INT32_MAX && commTiming.samples <= INT32_MAX;
+
     for (unsigned i = 0; i < 7; i++)
     {
         if (commTiming.wall[i] > INT32_MAX)
@@ -1095,18 +1329,59 @@ static void commTimingReport(uint64_t now)
         }
     }
     commTiming.sequence = (commTiming.sequence + 1u) & 0x07ffffffu;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_WINDOW,
-                    (int32_t)commTiming.sequence, valid ? (int32_t)span : 0);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_RATE,
-                    (int32_t)commTiming.sequence, 16);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_COUNTS,
-                    valid ? (int32_t)commTiming.rounds : -1,
-                    valid ? (int32_t)commTiming.samples : -1);
+    int32_t selectedArg18;
+    if (valid)
+    {
+        selectedArg18 = (int32_t)span;
+    }
+    else
+    {
+        selectedArg18 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_SETTINGS,
+                    LOG_MSG_COMM_PHASE_WINDOW,
+                    (int32_t)commTiming.sequence,
+                    selectedArg18);
+    diagnostics_log(
+        LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_RATE, (int32_t)commTiming.sequence, 16);
+    int32_t selectedArg07;
+    if (valid)
+    {
+        selectedArg07 = (int32_t)commTiming.rounds;
+    }
+    else
+    {
+        selectedArg07 = -1;
+    }
+    int32_t selectedArg127;
+    if (valid)
+    {
+        selectedArg127 = (int32_t)commTiming.samples;
+    }
+    else
+    {
+        selectedArg127 = -1;
+    }
+    diagnostics_log(
+        LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_COUNTS, selectedArg07, selectedArg127);
+
     for (unsigned i = 0; i < 7; i++)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_SETTINGS, LOG_MSG_COMM_PHASE_WALL,
+        int32_t selectedArg19;
+        if (valid)
+        {
+            selectedArg19 = (int32_t)commTiming.wall[i];
+        }
+        else
+        {
+            selectedArg19 = -1;
+        }
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_SETTINGS,
+                        LOG_MSG_COMM_PHASE_WALL,
                         (int32_t)(commTiming.sequence * 8u + i),
-                        valid ? (int32_t)commTiming.wall[i] : -1);
+                        selectedArg19);
         commTiming.wall[i] = 0;
     }
     commTiming.last = now;
@@ -1160,12 +1435,39 @@ static void roundComm(void)
     BoardMode canMode;
     if (mode_manager_current(&canMode) == ERR_OK)
     {
-        uint8_t cyphalMode = canMode == BOARD_MODE_BOOT       ? 1
-                             : canMode == BOARD_MODE_UPDATING ? 3
-                             : canMode == BOARD_MODE_NORMAL   ? 0
-                                                              : 2;
-        can_bridge_status(canMode == BOARD_MODE_SAFE || canMode == BOARD_MODE_RECOVERY ? 1 : 0,
-                          cyphalMode, (uint16_t)topology_discovery_version());
+        uint8_t cyphalMode;
+        if (canMode == BOARD_MODE_BOOT)
+        {
+            cyphalMode = 1;
+        }
+        else
+        {
+            if (canMode == BOARD_MODE_UPDATING)
+            {
+                cyphalMode = 3;
+            }
+            else
+            {
+                if (canMode == BOARD_MODE_NORMAL)
+                {
+                    cyphalMode = 0;
+                }
+                else
+                {
+                    cyphalMode = 2;
+                }
+            }
+        }
+        uint8_t selectedNewHealth;
+        if (canMode == BOARD_MODE_SAFE || canMode == BOARD_MODE_RECOVERY)
+        {
+            selectedNewHealth = 1;
+        }
+        else
+        {
+            selectedNewHealth = 0;
+        }
+        can_bridge_status(selectedNewHealth, cyphalMode, (uint16_t)topology_discovery_version());
     }
 #if defined(SBB_DIAG_COMM_PROFILE) && SBB_DIAG_COMM_PROFILE
     if (commSample)
@@ -1440,7 +1742,8 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
     }
     if (err == ERR_OK)
     {
-        err = settings_register_factory(program_manager_factory_begin, program_manager_factory_poll,
+        err = settings_register_factory(program_manager_factory_begin,
+                                        program_manager_factory_poll,
                                         program_manager_factory_finish);
     }
     if (err == ERR_OK)
@@ -1485,8 +1788,8 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
     uint8_t settingsSubscriber;
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_SYSTEM_ACTION,
-                                          settingsChanged, &settingsSubscriber);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_SYSTEM, SUBSCRIBER_SYSTEM_ACTION, settingsChanged, &settingsSubscriber);
     }
     if (err == ERR_OK)
     {
@@ -1506,7 +1809,14 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
     }
     if (err == ERR_OK)
     {
-        err = bootSavedProgram ? mode_manager_boot() : mode_manager_boot_local();
+        if (bootSavedProgram)
+        {
+            err = mode_manager_boot();
+        }
+        else
+        {
+            err = mode_manager_boot_local();
+        }
     }
     BoardMode startupMode = BOARD_MODE_BOOT;
     if (err == ERR_OK)
@@ -1608,7 +1918,9 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
      * R2 admission remains closed until the real worker has made progress. */
     if (err == ERR_OK && startupMode != BOARD_MODE_RECOVERY)
     {
-        err = hal_context_create(contextRuntime, CONTEXT_RUNTIME, GROUP_USER,
+        err = hal_context_create(contextRuntime,
+                                 CONTEXT_RUNTIME,
+                                 GROUP_USER,
 #if (defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) &&                                           \
      SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) ||                                                   \
     (defined(SBB_EXPERIMENT_RUNTIME_PRIORITY_TWO) && SBB_EXPERIMENT_RUNTIME_PRIORITY_TWO)
@@ -1620,8 +1932,8 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
         if (err != ERR_OK)
         {
-            diagnostics_log(LOG_ERROR, LOG_SOURCE_SYSTEM, err, CONTEXT_RUNTIME,
-                            STACK_RUNTIME_BYTES);
+            diagnostics_log(
+                LOG_ERROR, LOG_SOURCE_SYSTEM, err, CONTEXT_RUNTIME, STACK_RUNTIME_BYTES);
         }
 #endif
     }
@@ -1629,7 +1941,9 @@ ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *),
     if (err == ERR_OK && startupMode != BOARD_MODE_RECOVERY)
     {
         err =
-            hal_context_create(runtime_services_round, CONTEXT_SERVICE, GROUP_SYSTEM,
+            hal_context_create(runtime_services_round,
+                               CONTEXT_SERVICE,
+                               GROUP_SYSTEM,
 #if defined(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS) && SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS
                                3, /* Equal-priority fairness; Safety5 and I2C4 retain precedence. */
 #elif defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT

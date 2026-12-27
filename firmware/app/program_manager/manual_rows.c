@@ -25,9 +25,19 @@ enum
 
 static struct
 {
-    uint8_t stage, count, next, cancel, cleanStarted, modes[16], rows[16];
-    uint16_t touched, owned;
-    uint32_t session, epoch, id, position;
+    uint8_t stage;
+    uint8_t count;
+    uint8_t next;
+    uint8_t cancel;
+    uint8_t cleanStarted;
+    uint8_t modes[16];
+    uint8_t rows[16];
+    uint16_t touched;
+    uint16_t owned;
+    uint32_t session;
+    uint32_t epoch;
+    uint32_t id;
+    uint32_t position;
     FlowChannel channel;
     uint64_t deadline;
     ErrorCode error;
@@ -55,7 +65,8 @@ static void manualUnlock(void)
 /* Caller holds manager.lock. No code may run while manual hardware changes. */
 static ErrorCode allowed(void)
 {
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t at;
     Quality quality;
     if (manager.busy || manager.executing || manager.factoryActive ||
@@ -75,7 +86,14 @@ static ErrorCode allowed(void)
     }
     uint32_t mode = (uint32_t)bytes[0] | ((uint32_t)bytes[1] << 8) | ((uint32_t)bytes[2] << 16) |
                     ((uint32_t)bytes[3] << 24);
-    return mode == BOARD_MODE_IDLE || mode == BOARD_MODE_STANDBY ? ERR_OK : PRG_STATE_NOT_ALLOWED;
+    if (mode == BOARD_MODE_IDLE || mode == BOARD_MODE_STANDBY)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return PRG_STATE_NOT_ALLOWED;
+    }
 }
 
 static void reply(ErrorCode error)
@@ -103,9 +121,11 @@ static void set_rows(FlowChannel channel, const sbb_Frame *frame)
     {
         err = HAL_INVALID_PARAM;
     }
+
     for (unsigned i = 0; err == ERR_OK && i < request->rows_count; i++)
     {
-        uint32_t row = request->rows[i].row, mode = request->rows[i].mode;
+        uint32_t row = request->rows[i].row;
+        uint32_t mode = request->rows[i].mode;
         position = i;
         if (row >= 16)
         {
@@ -125,6 +145,7 @@ static void set_rows(FlowChannel channel, const sbb_Frame *frame)
     {
         err = allowed();
     }
+
     for (unsigned i = 0; err == ERR_OK && i < request->rows_count; ++i)
     {
         position = i;
@@ -151,6 +172,7 @@ static void set_rows(FlowChannel channel, const sbb_Frame *frame)
         manual.touched = 0;
         manual.position = 0;
         manual.error = ERR_OK;
+
         for (unsigned i = 0; i < manual.count; i++)
         {
             manual.rows[i] = (uint8_t)request->rows[i].row;
@@ -194,15 +216,22 @@ void program_manual_command(const RuntimeCommand *command)
     hal_lock(manager.lock);
     if (manual.stage == MANUAL_QUEUED && command->value == manual.epoch)
     {
-        ErrorCode err = manual.session == manager.session && manual.epoch == flow_channel_epoch() &&
-                                !manual.cancel
-                            ? allowed()
-                            : PRG_STATE_NOT_ALLOWED;
+        ErrorCode err;
+        if (manual.session == manager.session && manual.epoch == flow_channel_epoch() &&
+            !manual.cancel)
+        {
+            err = allowed();
+        }
+        else
+        {
+            err = PRG_STATE_NOT_ALLOWED;
+        }
         if (err == ERR_OK && (meter_quiescent() != ERR_OK || generator_quiescent() != ERR_OK ||
                               io_access_quiescent() != ERR_OK))
         {
             err = HAL_BUSY;
         }
+
         /* Validate every row before admitting any physical change. */
         for (unsigned i = 0; err == ERR_OK && i < manual.count; i++)
         {
@@ -298,6 +327,7 @@ void program_manual_round(void)
     if (manual.stage == MANUAL_WAIT)
     {
         uint8_t waiting = 0;
+
         for (unsigned i = 0; i < manual.count; i++)
         {
             RowStatus row;
@@ -330,6 +360,7 @@ void program_manual_round(void)
             reply(ERR_OK);
             manual.id = 0;
             manual.stage = MANUAL_IDLE;
+
             for (unsigned i = 0; i < manual.count; i++)
             {
                 if (manual.modes[i] == ROW_MODE_FREE)
@@ -362,7 +393,16 @@ void program_manual_round(void)
         {
             if (manual.id)
             {
-                reply(manual.error ? manual.error : err);
+                ErrorCode selectedError;
+                if (manual.error)
+                {
+                    selectedError = manual.error;
+                }
+                else
+                {
+                    selectedError = err;
+                }
+                reply(selectedError);
             }
             manual.stage = MANUAL_IDLE;
             manual.cancel = manual.cleanStarted = 0;

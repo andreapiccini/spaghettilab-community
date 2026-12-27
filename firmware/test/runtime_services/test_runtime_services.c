@@ -33,6 +33,7 @@ static RuntimeStatusInput input(void)
     RuntimeStatusInput in = {0};
     in.count = 32;
     in.alive_mask = UINT32_MAX;
+
     for (unsigned i = 0; i < 32; ++i)
     {
         in.turn_max[i] = 10 + i;
@@ -54,6 +55,7 @@ static void test_worker_uses_copied_data_and_preserves_32_contexts(void)
     TEST_ASSERT_EQUAL(16, out.count);
     TEST_ASSERT_TRUE(runtime_services_worker_ready());
     TEST_ASSERT_EQUAL(41, out.slowest);
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(i, out.running[i]);
@@ -110,6 +112,7 @@ static void test_full_runtime_queue_does_not_lose_completion_or_reorder_data(voi
     runtime_services_round();
     RuntimeStatusOutput out;
     TEST_ASSERT_TRUE(runtime_services_status_take(&out));
+
     for (unsigned i = 0; i < 32; ++i)
     {
         HalCompletion c;
@@ -135,7 +138,8 @@ static void test_identical_telemetry_coalesces_but_new_generation_republishes(vo
     RuntimeStatusInput in = input();
     TEST_ASSERT_EQUAL(ERR_OK, runtime_services_status_submit(&in));
     runtime_services_round();
-    RuntimeStatusOutput a, b;
+    RuntimeStatusOutput a;
+    RuntimeStatusOutput b;
     TEST_ASSERT_TRUE(runtime_services_status_take(&a));
     TEST_ASSERT_EQUAL(ERR_OK, runtime_services_status_submit(&in));
     TEST_ASSERT_TRUE(runtime_services_worker_idle());
@@ -170,6 +174,7 @@ static void test_empty_registry_completion_never_creates_a_wake_feedback_loop(vo
 {
     runtime_services_round();
     HalCompletion c;
+
     while (hal_runtime_receive(runtime, &c, 0) == ERR_OK)
     {
     }

@@ -19,11 +19,21 @@
 #include "remote_driver_sbp.h"
 #include "remote_reader_sbp.h"
 #define PEER_UID UINT64_C(0x9988776655443322)
-static uint8_t local, peer, hbTid, requestTid, firstCommand[8], parts[2][16], counts[2],
-    replyCount[2];
+static uint8_t local;
+static uint8_t peer;
+static uint8_t hbTid;
+static uint8_t requestTid;
+static uint8_t firstCommand[8];
+static uint8_t parts[2][16];
+static uint8_t counts[2];
+static uint8_t replyCount[2];
 static uint8_t matchingMajor;
-static uint64_t heartbeatAt, dataAt;
-static uint8_t test_mode, peerAlive, dataAlive, valueTid;
+static uint64_t heartbeatAt;
+static uint64_t dataAt;
+static uint8_t test_mode;
+static uint8_t peerAlive;
+static uint8_t dataAlive;
+static uint8_t valueTid;
 static unsigned commandCount;
 static uint8_t failed;
 static int32_t results[2];
@@ -37,12 +47,21 @@ static void delay(void)
 static uint16_t crc16(const uint8_t *bytes, unsigned size)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)bytes[i] << 8;
+
         for (unsigned b = 0; b < 8; b++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -60,13 +79,23 @@ static void emit(uint16_t service, uint8_t response, const uint8_t *payload, uns
         bytes[total++] = (uint8_t)(crc >> 8);
         bytes[total++] = (uint8_t)crc;
     }
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     do
     {
-        CanFrame f = {.id = ((service == 201 ? 2u : 5u) << 26) | (1u << 25) |
-                            (!response ? (1u << 24) : 0) | ((uint32_t)service << 14) |
-                            ((uint32_t)local << 7) | peer,
-                      .timestamp_us = hal_time_us()};
+        uint32_t priority = 5u;
+        if (service == 201)
+        {
+            priority = 2u;
+        }
+        uint32_t serviceId = (priority << 26) | (1u << 25) | ((uint32_t)service << 14) |
+                             ((uint32_t)local << 7) | peer;
+        if (!response)
+        {
+            serviceId |= 1u << 24;
+        }
+        CanFrame f = {.id = serviceId, .timestamp_us = hal_time_us()};
         unsigned n = total - at;
         if (n > 7)
         {
@@ -74,8 +103,20 @@ static void emit(uint16_t service, uint8_t response, const uint8_t *payload, uns
         }
         memcpy(f.data, bytes + at, n);
         at += n;
-        f.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == total ? 0x40 : 0) |
-                              (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == total)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        f.data[n] = (uint8_t)(selectedFlags);
         f.len = n + 1;
         simCanInject(&f);
         index++;
@@ -85,6 +126,7 @@ static void emit(uint16_t service, uint8_t response, const uint8_t *payload, uns
 static void information(uint8_t tid)
 {
     uavcan_node_GetInfo_Response_1_0 info = {0};
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(PEER_UID >> (8 * i));
@@ -114,8 +156,11 @@ static int32_t signed32(const uint8_t *p)
 /* Independent real wire clock: previous actual peer publication in7168,
  * full source-domain snapshot2000, no firmware clock/owner setter. */
 #define PEER_EPOCH_US UINT64_C(10000000)
-static uint8_t syncTid, domainTid;
-static uint64_t previousSync, nextSync, nextDomain;
+static uint8_t syncTid;
+static uint8_t domainTid;
+static uint64_t previousSync;
+static uint64_t nextSync;
+static uint64_t nextDomain;
 
 static void peerClock(uint64_t now)
 {
@@ -123,6 +168,7 @@ static void peerClock(uint64_t now)
     {
         CanFrame f = {
             .id = (3u << 26) | (3u << 21) | (7168u << 8) | peer, .len = 8, .timestamp_us = now};
+
         for (unsigned n = 0; n < 7; n++)
         {
             f.data[n] = (uint8_t)(previousSync >> (8 * n));
@@ -135,6 +181,7 @@ static void peerClock(uint64_t now)
     if (now >= nextDomain)
     {
         uint8_t data[10] = {0};
+
         for (unsigned n = 0; n < 7; n++)
         {
             data[n] = (uint8_t)((now + PEER_EPOCH_US) >> (8 * n));
@@ -168,6 +215,7 @@ static void sweep(void)
         CanFrame f = {
             .id = (4u << 26) | (3u << 21) | (7509u << 8) | peer, .len = 8, .timestamp_us = now};
         uint32_t uptime = 10 + (uint32_t)(now / 1000000);
+
         for (unsigned i = 0; i < 4; i++)
         {
             f.data[i] = (uint8_t)(uptime >> (8 * i));
@@ -191,6 +239,7 @@ static void sweep(void)
         dataAt = now + 100000;
     }
     CanFrame f;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)))
@@ -225,7 +274,16 @@ static void sweep(void)
         {
             continue;
         }
-        unsigned slot = service == 202 ? 0 : 1, n = f.len - 1;
+        unsigned slot;
+        if (service == 202)
+        {
+            slot = 0;
+        }
+        else
+        {
+            slot = 1;
+        }
+        unsigned n = f.len - 1;
         if (f.data[n] & 0x80)
         {
             counts[slot] = 0;
@@ -255,6 +313,7 @@ static void sweep(void)
         {
             uint8_t bytes[21] = {0};
             memcpy(bytes, parts[slot], 8);
+
             for (unsigned i = 0; i < 8; i++)
             {
                 bytes[8 + i] = (uint8_t)(PEER_UID >> (8 * i));
@@ -279,6 +338,7 @@ static void sweep(void)
             {
                 int32_t value = signed32(parts[slot] + 4) + 1;
                 uint8_t bytes[6] = {0};
+
                 for (unsigned i = 0; i < 4; i++)
                 {
                     bytes[i] = (uint8_t)((uint32_t)value >> (8 * i));
@@ -335,10 +395,28 @@ static int prepare(uint8_t owner)
     {
         return 0;
     }
+    uint64_t selectedBoard;
+    if (owner == 1)
+    {
+        selectedBoard = uid;
+    }
+    else
+    {
+        selectedBoard = PEER_UID;
+    }
+    uint32_t selectedDriverChapter;
+    if (owner == 1)
+    {
+        selectedDriverChapter = 1;
+    }
+    else
+    {
+        selectedDriverChapter = 0xffff;
+    }
     sbb_DeviceEntryMsg device = {.device_id = 13,
                                  .class_id = 5,
-                                 .board = owner == 1 ? uid : PEER_UID,
-                                 .driver_chapter = owner == 1 ? 1 : 0xffff,
+                                 .board = selectedBoard,
+                                 .driver_chapter = selectedDriverChapter,
                                  .bus = 0xff,
                                  .address = 0xffff};
     if (owner == 2)
@@ -373,12 +451,39 @@ static int prepare(uint8_t owner)
     {
         return 0;
     }
-    const uint8_t *package = owner == 2   ? remote_reader_sbp
-                             : owner == 1 ? remote_driver_sbp
-                                          : remote_caller_sbp;
-    uint32_t length = owner == 2   ? sizeof remote_reader_sbp
-                      : owner == 1 ? sizeof remote_driver_sbp
-                                   : sizeof remote_caller_sbp;
+    const uint8_t *selectedPackage;
+    if (owner == 2)
+    {
+        selectedPackage = remote_reader_sbp;
+    }
+    else
+    {
+        if (owner == 1)
+        {
+            selectedPackage = remote_driver_sbp;
+        }
+        else
+        {
+            selectedPackage = remote_caller_sbp;
+        }
+    }
+    const uint8_t *package = selectedPackage;
+    uint32_t length;
+    if (owner == 2)
+    {
+        length = sizeof remote_reader_sbp;
+    }
+    else
+    {
+        if (owner == 1)
+        {
+            length = sizeof remote_driver_sbp;
+        }
+        else
+        {
+            length = sizeof remote_caller_sbp;
+        }
+    }
     firmware_start_package(package, length);
     RemoteBoard own;
     if (topology_discovery_find(uid, &own))
@@ -390,7 +495,14 @@ static int prepare(uint8_t owner)
     {
         return 0;
     }
-    peer = local == 1 ? 2 : 1;
+    if (local == 1)
+    {
+        peer = 2;
+    }
+    else
+    {
+        peer = 1;
+    }
     return 1;
 }
 
@@ -401,9 +513,11 @@ static int caller(void)
         return 0;
     }
     uint64_t until = hal_time_us() + 4000000;
-    uint8_t bytes[8], n;
+    uint8_t bytes[8];
+    uint8_t n;
     uint64_t time;
     Quality quality;
+
     while (hal_time_us() < until && !failed)
     {
         sweep();
@@ -428,7 +542,13 @@ static int caller(void)
 
 static void command(uint8_t tid, int32_t argument)
 {
-    uint8_t bytes[8] = {13, 0, 1, 0};
+    uint8_t bytes[8] = {
+        13,
+        0,
+        1,
+        0,
+    };
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[4 + i] = (uint8_t)((uint32_t)argument >> (8 * i));
@@ -439,6 +559,7 @@ static void command(uint8_t tid, int32_t argument)
 static int waitReply(uint8_t tid, uint8_t count)
 {
     uint64_t until = hal_time_us() + 120000;
+
     while (hal_time_us() < until && !failed)
     {
         sweep();
@@ -460,12 +581,13 @@ static int owner(void)
     uint64_t until = hal_time_us() + 3000000;
     DeviceRemotePeer peer_info;
     uint8_t ready = 0;
+
     while (hal_time_us() < until && !failed)
     {
         sweep();
         if (can_bridge_commands_ready() &&
-            topology_discovery_peer(PEER_UID, 255, &peer_info.board, &peer_info.node,
-                                    &peer_info.lifetime) == ERR_OK)
+            topology_discovery_peer(
+                PEER_UID, 255, &peer_info.board, &peer_info.node, &peer_info.lifetime) == ERR_OK)
         {
             ready = 1;
             break;
@@ -499,6 +621,7 @@ static int owner(void)
 static int waitDevice(DeviceState desired, uint32_t timeout_us)
 {
     uint64_t until = hal_time_us() + timeout_us;
+
     while (hal_time_us() < until && !failed)
     {
         sweep();
@@ -518,7 +641,8 @@ static int reader(void)
     {
         return 0;
     }
-    uint8_t bytes[8], n;
+    uint8_t bytes[8];
+    uint8_t n;
     uint64_t time;
     Quality quality;
     if (internal_bus_read(0x600, bytes, &n, &time, &quality) || n != 4 || quality != QUALITY_GOOD ||
@@ -539,6 +663,7 @@ static int reader(void)
     }
     /* Presence/proof alone cannot turn the retained value into a new reading. */
     uint64_t until = hal_time_us() + 100000;
+
     while (hal_time_us() < until && !failed)
     {
         sweep();

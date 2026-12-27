@@ -7,16 +7,36 @@
 #define SBB_CAUSAL_IRAM
 #endif
 volatile HalCausalTiming sbb_causal_timing;
-static atomic_uint causalRequest, causalEnabled, causalMode;
+static atomic_uint causalRequest;
+static atomic_uint causalEnabled;
+static atomic_uint causalMode;
 static uint32_t causalBadBase;
-static atomic_uint causalArmSeq, causalArmLo, causalArmHi, causalArmDue;
-static atomic_uint causalIrqSeq, causalIrqDue, causalIrqWhen, causalIrqBad;
+static atomic_uint causalArmSeq;
+static atomic_uint causalArmLo;
+static atomic_uint causalArmHi;
+static atomic_uint causalArmDue;
+static atomic_uint causalIrqSeq;
+static atomic_uint causalIrqDue;
+static atomic_uint causalIrqWhen;
+static atomic_uint causalIrqBad;
 
 static struct
 {
-    uint32_t active, due, entered, irq_before, ready, entry, phase, phaseAt;
-    uint32_t receiveBefore, receiveAfter, phase_us[14];
-    uint32_t observed, checkpoint, drained, guarded;
+    uint32_t active;
+    uint32_t due;
+    uint32_t entered;
+    uint32_t irq_before;
+    uint32_t ready;
+    uint32_t entry;
+    uint32_t phase;
+    uint32_t phaseAt;
+    uint32_t receiveBefore;
+    uint32_t receiveAfter;
+    uint32_t phase_us[14];
+    uint32_t observed;
+    uint32_t checkpoint;
+    uint32_t drained;
+    uint32_t guarded;
 } causalCurrent;
 
 _Static_assert(sizeof(atomic_uint) == 4 && _Alignof(atomic_uint) >= 4,
@@ -53,16 +73,32 @@ uint8_t hal_causal_registry_excluded(void)
 
 void hal_causal_request(uint8_t on)
 {
-    unsigned old = atomic_load_explicit(&causalRequest, memory_order_relaxed), next;
+    unsigned old = atomic_load_explicit(&causalRequest, memory_order_relaxed);
+    unsigned next;
+
     do
     {
-        next = on ? (old ? old | 1u : 0u) : ((old & ~1u) + 2u);
+        if (on)
+        {
+            if (old)
+            {
+                next = old | 1u;
+            }
+            else
+            {
+                next = 0u;
+            }
+        }
+        else
+        {
+            next = ((old & ~1u) + 2u);
+        }
         if (!on && !next)
         {
             next = 2u;
         }
-    } while (!atomic_compare_exchange_weak_explicit(&causalRequest, &old, next,
-                                                    memory_order_release, memory_order_relaxed));
+    } while (!atomic_compare_exchange_weak_explicit(
+        &causalRequest, &old, next, memory_order_release, memory_order_relaxed));
 }
 
 void hal_causal_cancel(void)
@@ -86,6 +122,7 @@ uint8_t hal_causal_poll(void)
     if (request & 1u)
     {
         volatile unsigned char *p = (volatile unsigned char *)&sbb_causal_timing;
+
         for (unsigned i = 0; i < sizeof sbb_causal_timing; ++i)
         {
             p[i] = 0;
@@ -164,6 +201,7 @@ void hal_causal_wait(uint64_t due)
         causalCurrent.guarded = 0;
     causalCurrent.receiveBefore = causalCurrent.receiveAfter = 0;
     causalCurrent.phaseAt = now;
+
     for (unsigned i = 0; i < 14; ++i)
     {
         causalCurrent.phase_us[i] = 0;
@@ -248,8 +286,8 @@ static void SBB_CAUSAL_IRAM causalIrq(uint64_t alarm, uint32_t when)
         return;
     }
     uint32_t before = atomic_load_explicit(&causalArmSeq, memory_order_acquire);
-    uint32_t lo = atomic_load_explicit(&causalArmLo, memory_order_relaxed),
-             hi = atomic_load_explicit(&causalArmHi, memory_order_relaxed);
+    uint32_t lo = atomic_load_explicit(&causalArmLo, memory_order_relaxed);
+    uint32_t hi = atomic_load_explicit(&causalArmHi, memory_order_relaxed);
     uint32_t due = atomic_load_explicit(&causalArmDue, memory_order_relaxed);
     if (!before || (before & 1u) ||
         before != atomic_load_explicit(&causalArmSeq, memory_order_acquire) ||
@@ -272,8 +310,11 @@ void hal_causal_value(uint64_t time)
     {
         return;
     }
-    uint32_t now = (uint32_t)time, due = causalCurrent.due, ready = causalCurrent.ready,
-             entry = causalCurrent.entry, total = now - due;
+    uint32_t now = (uint32_t)time;
+    uint32_t due = causalCurrent.due;
+    uint32_t ready = causalCurrent.ready;
+    uint32_t entry = causalCurrent.entry;
+    uint32_t total = now - due;
     if (!ready || total >= 0x80000000u || ready - due >= 0x80000000u ||
         entry - ready >= 0x80000000u || now - entry >= 0x80000000u)
     {
@@ -294,6 +335,7 @@ void hal_causal_value(uint64_t time)
         sbb_causal_timing.max_us = total;
     }
     uint32_t sum = 0;
+
     for (unsigned i = 0; i < 14; ++i)
     {
         sum += causalCurrent.phase_us[i];
@@ -304,8 +346,8 @@ void hal_causal_value(uint64_t time)
         ++sbb_causal_timing.phase_mismatch;
     }
     uint32_t serial = atomic_load_explicit(&causalIrqSeq, memory_order_acquire);
-    uint32_t irq = atomic_load_explicit(&causalIrqWhen, memory_order_relaxed),
-             irqDue = atomic_load_explicit(&causalIrqDue, memory_order_relaxed);
+    uint32_t irq = atomic_load_explicit(&causalIrqWhen, memory_order_relaxed);
+    uint32_t irqDue = atomic_load_explicit(&causalIrqDue, memory_order_relaxed);
     if ((serial & 1u) || serial != atomic_load_explicit(&causalIrqSeq, memory_order_acquire) ||
         serial == causalCurrent.irq_before || irqDue != due || irq - due >= 0x80000000u ||
         ready - irq >= 0x80000000u)
@@ -313,8 +355,14 @@ void hal_causal_value(uint64_t time)
         ++sbb_causal_timing.no_irq;
         return;
     }
-    uint32_t part[4] = {irq - due, ready - irq, entry - ready, now - entry};
+    uint32_t part[4] = {
+        irq - due,
+        ready - irq,
+        entry - ready,
+        now - entry,
+    };
     ++sbb_causal_timing.matched;
+
     for (unsigned i = 0; i < 4; ++i)
     {
         causalAdd(&sbb_causal_timing.stage_us[i], part[i]);
@@ -323,13 +371,21 @@ void hal_causal_value(uint64_t time)
             sbb_causal_timing.stage_max_us[i] = part[i];
         }
     }
-    uint32_t c = causalCurrent.checkpoint, g = causalCurrent.drained, h = causalCurrent.guarded,
-             p = causalCurrent.observed;
+    uint32_t c = causalCurrent.checkpoint;
+    uint32_t g = causalCurrent.drained;
+    uint32_t h = causalCurrent.guarded;
+    uint32_t p = causalCurrent.observed;
     if (c && g && h && c - irq < 0x80000000u && g - c < 0x80000000u && h - g < 0x80000000u &&
         ready - h < 0x80000000u)
     {
         ++sbb_causal_timing.ready_parts_count;
-        uint32_t pieces[4] = {c - irq, g - c, h - g, ready - h};
+        uint32_t pieces[4] = {
+            c - irq,
+            g - c,
+            h - g,
+            ready - h,
+        };
+
         for (unsigned i = 0; i < 4; ++i)
         {
             causalAdd(&sbb_causal_timing.ready_parts_us[i], pieces[i]);
@@ -341,7 +397,8 @@ void hal_causal_value(uint64_t time)
             causalAdd(&sbb_causal_timing.poll_parts_us[1], c - p);
         }
     }
-    uint32_t before = causalCurrent.receiveBefore, after = causalCurrent.receiveAfter;
+    uint32_t before = causalCurrent.receiveBefore;
+    uint32_t after = causalCurrent.receiveAfter;
     if (before && irq - before < 0x80000000u && after - irq < 0x80000000u &&
         ready - after < 0x80000000u)
     {

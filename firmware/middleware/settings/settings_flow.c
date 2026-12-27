@@ -17,15 +17,20 @@ static struct
 } hooks[HOOKS];
 
 static uint32_t hook_generation;
-static SettingsPoll factory_begin, factory_poll;
+static SettingsPoll factory_begin;
+static SettingsPoll factory_poll;
 static SettingsFactoryFinish factory_finish;
 
 typedef struct
 {
-    uint8_t active, factory, done, restarting;
+    uint8_t active;
+    uint8_t factory;
+    uint8_t done;
+    uint8_t restarting;
     unsigned hook;
     FlowChannel channel;
-    uint32_t id, epoch;
+    uint32_t id;
+    uint32_t epoch;
     ErrorCode result;
     uint64_t deadline;
 } SettingsPending;
@@ -51,6 +56,7 @@ ErrorCode settings_register_apply(uint16_t key, SettingsBegin begin, SettingsPol
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < HOOKS; ++i)
     {
         if (!hooks[i].key || hooks[i].key == key)
@@ -80,9 +86,15 @@ ErrorCode settings_register_factory(SettingsPoll begin, SettingsPoll poll,
 
 static void read_setting(FlowChannel channel, const sbb_Frame *frame)
 {
-    ErrorCode err = frame->body.read_setting.key > 0xffff || frame->body.read_setting.value.size
-                        ? SYS_KEY_NOT_ALLOWED
-                        : ERR_OK;
+    ErrorCode err;
+    if (frame->body.read_setting.key > 0xffff || frame->body.read_setting.value.size)
+    {
+        err = SYS_KEY_NOT_ALLOWED;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     sbb_Frame *reply = flow_channel_frame_acquire();
     if (!reply)
     {
@@ -96,7 +108,8 @@ static void read_setting(FlowChannel channel, const sbb_Frame *frame)
     {
         err = settings_read((uint16_t)frame->body.read_setting.key,
                             reply->body.read_setting.value.bytes,
-                            sizeof reply->body.read_setting.value.bytes, &len);
+                            sizeof reply->body.read_setting.value.bytes,
+                            &len);
     }
     if (err != ERR_OK)
     {
@@ -111,8 +124,15 @@ static void read_setting(FlowChannel channel, const sbb_Frame *frame)
 static void write_setting(FlowChannel channel, const sbb_Frame *frame)
 {
     const sbb_WriteSetting *request = &frame->body.write_setting;
-    ErrorCode err = request->key > 0xffff ? SYS_KEY_NOT_ALLOWED
-                                          : settings_authorize((uint16_t)request->key, OWNER_FLOW);
+    ErrorCode err;
+    if (request->key > 0xffff)
+    {
+        err = SYS_KEY_NOT_ALLOWED;
+    }
+    else
+    {
+        err = settings_authorize((uint16_t)request->key, OWNER_FLOW);
+    }
     if (err == ERR_OK)
     {
         err = settings_validate((uint16_t)request->key, request->value.bytes, request->value.size);
@@ -121,6 +141,7 @@ static void write_setting(FlowChannel channel, const sbb_Frame *frame)
     {
         err = HAL_BUSY;
     }
+
     for (unsigned i = 0; err == ERR_OK && i < HOOKS; ++i)
     {
         if (hooks[i].key == request->key)
@@ -149,8 +170,8 @@ static void write_setting(FlowChannel channel, const sbb_Frame *frame)
     }
     if (err == ERR_OK)
     {
-        err = settings_write((uint16_t)request->key, request->value.bytes, request->value.size,
-                             OWNER_FLOW);
+        err = settings_write(
+            (uint16_t)request->key, request->value.bytes, request->value.size, OWNER_FLOW);
     }
     (void)flow_channel_reply_result(channel, frame->request_id, err, 0);
 }
@@ -160,13 +181,19 @@ static void write_setting(FlowChannel channel, const sbb_Frame *frame)
 static void log_levels(FlowChannel channel, const sbb_Frame *frame)
 {
     const sbb_SetLogLevels *request = &frame->body.set_log_levels;
-    ErrorCode err = pending.active ? HAL_BUSY
-                                   : settings_validate(SETTING_LOG_LEVELS, request->levels.bytes,
-                                                       request->levels.size);
+    ErrorCode err;
+    if (pending.active)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = settings_validate(SETTING_LOG_LEVELS, request->levels.bytes, request->levels.size);
+    }
     if (err == ERR_OK)
     {
-        err = settings_write(SETTING_LOG_LEVELS, request->levels.bytes, request->levels.size,
-                             OWNER_FLOW);
+        err = settings_write(
+            SETTING_LOG_LEVELS, request->levels.bytes, request->levels.size, OWNER_FLOW);
     }
     if (err == ERR_OK)
     {
@@ -177,10 +204,29 @@ static void log_levels(FlowChannel channel, const sbb_Frame *frame)
 
 static void factory(FlowChannel channel, const sbb_Frame *frame)
 {
-    ErrorCode err = !frame->body.factory_reset.confirm ? SYS_INVALID_VALUE
-                    : pending.active                   ? HAL_BUSY
-                    : !factory_begin                   ? SYS_KEY_NOT_ALLOWED
-                                                       : factory_begin();
+    ErrorCode err;
+    if (!frame->body.factory_reset.confirm)
+    {
+        err = SYS_INVALID_VALUE;
+    }
+    else
+    {
+        if (pending.active)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            if (!factory_begin)
+            {
+                err = SYS_KEY_NOT_ALLOWED;
+            }
+            else
+            {
+                err = factory_begin();
+            }
+        }
+    }
     if (err == ERR_OK)
     {
         pending = (SettingsPending){.active = 1,
@@ -250,7 +296,15 @@ ErrorCode settings_flow_round(void)
     }
     if (!pending.done)
     {
-        ErrorCode err = pending.factory ? factory_poll() : hooks[pending.hook].poll();
+        ErrorCode err;
+        if (pending.factory)
+        {
+            err = factory_poll();
+        }
+        else
+        {
+            err = hooks[pending.hook].poll();
+        }
         if (err == HAL_BUSY)
         {
             return HAL_BUSY;

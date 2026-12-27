@@ -13,7 +13,8 @@ static struct
 {
     uint64_t at;
     uint16_t subject;
-    uint8_t source, active;
+    uint8_t source;
+    uint8_t active;
 } message_callback;
 
 ErrorCode can_bridge_message_received_at(uint8_t source, uint16_t subject, uint64_t *at)
@@ -41,22 +42,71 @@ static void deallocate(void *reference, size_t size, void *pointer)
 ErrorCode can_push_locked(uint8_t kind, uint8_t node, uint16_t port, uint8_t priority, uint8_t tid,
                           const uint8_t *data, uint16_t size, uint64_t deadline)
 {
-    if (priority > 7 || size > CAN_PAYLOAD_MAX || (!data && size) || tid > 31 ||
-        (kind == CanardTransferKindMessage ? port > 8191 : (port > 511 || node < 1 || node > 125)))
+    int conditionMatches;
+    conditionMatches = (priority > 7) != 0;
+    if (!conditionMatches)
+    {
+        conditionMatches = (size > CAN_PAYLOAD_MAX) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (!data) != 0;
+        if (conditionMatches)
+        {
+            conditionMatches = (size) != 0;
+        }
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (tid > 31) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (kind == CanardTransferKindMessage)
+        {
+            conditionMatches = (port > 8191) != 0;
+        }
+        else
+        {
+            conditionMatches = (port > 511) != 0;
+            if (!conditionMatches)
+            {
+                conditionMatches = (node < 1) != 0;
+            }
+            if (!conditionMatches)
+            {
+                conditionMatches = (node > 125) != 0;
+            }
+        }
+    }
+    if (conditionMatches)
     {
         return SYS_INVALID_VALUE;
     }
-    struct CanardTransferMetadata metadata = {
-        .priority = priority,
-        .transfer_kind = kind,
-        .port_id = port,
-        .remote_node_id = kind == CanardTransferKindMessage ? CANARD_NODE_ID_UNSET : node,
-        .transfer_id = tid};
+    CanardNodeID selectedRemoteNodeId;
+    if (kind == CanardTransferKindMessage)
+    {
+        selectedRemoteNodeId = CANARD_NODE_ID_UNSET;
+    }
+    else
+    {
+        selectedRemoteNodeId = node;
+    }
+    struct CanardTransferMetadata metadata = {.priority = priority,
+                                              .transfer_kind = kind,
+                                              .port_id = port,
+                                              .remote_node_id = selectedRemoteNodeId,
+                                              .transfer_id = tid};
     int32_t result;
+
     do
     {
-        result = canardTxPush(&bridge.tx, &bridge.instance, deadline, &metadata,
-                              (struct CanardPayload){.data = data, .size = size}, hal_time_us(),
+        result = canardTxPush(&bridge.tx,
+                              &bridge.instance,
+                              deadline,
+                              &metadata,
+                              (struct CanardPayload){.data = data, .size = size},
+                              hal_time_us(),
                               &bridge.txExpired);
         if (result != -CANARD_ERROR_OUT_OF_MEMORY)
         {
@@ -69,9 +119,21 @@ ErrorCode can_push_locked(uint8_t kind, uint8_t node, uint16_t port, uint8_t pri
         }
         bridge.txEvicted += dropped;
     } while (1);
-    return result >= 0                             ? ERR_OK
-           : result == -CANARD_ERROR_OUT_OF_MEMORY ? CAN_QUEUE_FULL
-                                                   : SYS_INVALID_VALUE;
+    if (result >= 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        if (result == -CANARD_ERROR_OUT_OF_MEMORY)
+        {
+            return CAN_QUEUE_FULL;
+        }
+        else
+        {
+            return SYS_INVALID_VALUE;
+        }
+    }
 }
 
 uint8_t can_next_tid_locked(uint8_t kind, uint8_t node, uint16_t port, uint8_t *tid)
@@ -82,6 +144,7 @@ uint8_t can_next_tid_locked(uint8_t kind, uint8_t node, uint16_t port, uint8_t *
         return 0;
     }
     CanSession *empty = NULL;
+
     for (unsigned i = 0; i < CAN_SESSIONS; i++)
     {
         CanSession *s = &bridge.sessions[i];
@@ -123,11 +186,25 @@ void can_advance_tid_locked(uint8_t kind, uint8_t node, uint16_t port)
 
 ErrorCode can_subscribe_locked(uint8_t kind, uint16_t port, uint16_t extent, CanHandler handler)
 {
-    if (extent > CAN_PAYLOAD_MAX || (kind == CanardTransferKindMessage ? port > 8191 : port > 511))
+    int conditionMatches2;
+    conditionMatches2 = (extent > CAN_PAYLOAD_MAX) != 0;
+    if (!conditionMatches2)
+    {
+        if (kind == CanardTransferKindMessage)
+        {
+            conditionMatches2 = (port > 8191) != 0;
+        }
+        else
+        {
+            conditionMatches2 = (port > 511) != 0;
+        }
+    }
+    if (conditionMatches2)
     {
         return SYS_INVALID_VALUE;
     }
     unsigned slot = 0;
+
     for (; slot < CAN_SUBSCRIPTIONS; slot++)
     {
         if (bridge.subscriptions[slot] && bridge.subscriptions[slot]->kind == kind &&
@@ -142,6 +219,7 @@ ErrorCode can_subscribe_locked(uint8_t kind, uint16_t port, uint16_t extent, Can
             return ERR_OK;
         }
     }
+
     for (slot = 0; slot < CAN_SUBSCRIPTIONS && bridge.subscriptions[slot]; slot++)
     {
     }
@@ -158,8 +236,8 @@ ErrorCode can_subscribe_locked(uint8_t kind, uint16_t port, uint16_t extent, Can
     memset(s, 0, sizeof *s);
     s->kind = kind;
     s->handler = handler;
-    if (canardRxSubscribe(&bridge.instance, kind, port, extent, CAN_TRANSFER_ID_TIMEOUT_US,
-                          &s->rx) < 0)
+    if (canardRxSubscribe(
+            &bridge.instance, kind, port, extent, CAN_TRANSFER_ID_TIMEOUT_US, &s->rx) < 0)
     {
         hal_big_free(s);
         return SYS_INVALID_VALUE;
@@ -190,6 +268,7 @@ ErrorCode can_bridge_subscribe_port(uint16_t subject, uint16_t extent, CanPortHa
     }
     hal_lock(bridge.lock);
     CanSubscription *sub = NULL;
+
     for (unsigned i = 0; i < CAN_SUBSCRIPTIONS; i++)
     {
         if (bridge.subscriptions[i] && bridge.subscriptions[i]->kind == CanardTransferKindMessage &&
@@ -199,8 +278,17 @@ ErrorCode can_bridge_subscribe_port(uint16_t subject, uint16_t extent, CanPortHa
             break;
         }
     }
+    CanHandler selectedHandler;
+    if (sub)
+    {
+        selectedHandler = sub->handler;
+    }
+    else
+    {
+        selectedHandler = NULL;
+    }
     ErrorCode err =
-        can_subscribe_locked(CanardTransferKindMessage, subject, extent, sub ? sub->handler : NULL);
+        can_subscribe_locked(CanardTransferKindMessage, subject, extent, selectedHandler);
     if (err == ERR_OK)
     {
         if (!sub)
@@ -219,8 +307,12 @@ ErrorCode can_bridge_subscribe_port(uint16_t subject, uint16_t extent, CanPortHa
         if (sub->lifetime != lifetime)
         {
             canardRxUnsubscribe(&bridge.instance, CanardTransferKindMessage, subject);
-            (void)canardRxSubscribe(&bridge.instance, CanardTransferKindMessage, subject, extent,
-                                    CAN_TRANSFER_ID_TIMEOUT_US, &sub->rx);
+            (void)canardRxSubscribe(&bridge.instance,
+                                    CanardTransferKindMessage,
+                                    subject,
+                                    extent,
+                                    CAN_TRANSFER_ID_TIMEOUT_US,
+                                    &sub->rx);
             sub->rx.user_reference = sub;
         }
         sub->portHandler = handler;
@@ -238,6 +330,7 @@ ErrorCode can_bridge_unsubscribe_port(uint16_t subject, uint32_t lifetime)
     }
     hal_lock(bridge.lock);
     ErrorCode err = HAL_UNKNOWN_ID;
+
     for (unsigned i = 0; i < CAN_SUBSCRIPTIONS; i++)
     {
         CanSubscription *sub = bridge.subscriptions[i];
@@ -305,6 +398,7 @@ ErrorCode can_bridge_unsubscribe(uint16_t subject)
     }
     hal_lock(bridge.lock);
     ErrorCode err = HAL_UNKNOWN_ID;
+
     for (unsigned i = 0; i < CAN_SUBSCRIPTIONS; i++)
     {
         CanSubscription *s = bridge.subscriptions[i];
@@ -353,8 +447,8 @@ ErrorCode can_publish_until(uint16_t subject, uint8_t priority, const uint8_t *d
     ErrorCode err = CAN_QUEUE_FULL;
     if (can_next_tid_locked(CanardTransferKindMessage, 0, subject, &tid))
     {
-        err = can_push_locked(CanardTransferKindMessage, 0, subject, priority, tid, data, size,
-                              deadline);
+        err = can_push_locked(
+            CanardTransferKindMessage, 0, subject, priority, tid, data, size, deadline);
         if (err == ERR_OK)
         {
             can_advance_tid_locked(CanardTransferKindMessage, 0, subject);
@@ -382,6 +476,7 @@ ErrorCode can_bridge_request_until(uint8_t node, uint16_t service, uint8_t prior
     hal_lock(bridge.lock);
     unsigned slot = 0;
     ErrorCode err = ERR_OK;
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (bridge.pending[i].used && bridge.pending[i].node == node &&
@@ -390,6 +485,7 @@ ErrorCode can_bridge_request_until(uint8_t node, uint16_t service, uint8_t prior
             err = HAL_BUSY;
         }
     }
+
     while (slot < CAN_REQUESTS && bridge.pending[slot].used)
     {
         slot++;
@@ -417,8 +513,8 @@ ErrorCode can_bridge_request_until(uint8_t node, uint16_t service, uint8_t prior
     }
     if (err == ERR_OK)
     {
-        err = can_push_locked(CanardTransferKindRequest, node, service, priority, tid, data, size,
-                              deadline);
+        err = can_push_locked(
+            CanardTransferKindRequest, node, service, priority, tid, data, size, deadline);
     }
     if (err == ERR_OK)
     {
@@ -457,8 +553,13 @@ ErrorCode can_bridge_request_tagged(uint8_t node, uint16_t service, uint8_t prio
     {
         return SYS_INVALID_VALUE;
     }
-    return can_bridge_request_until(node, service, priority, data, size,
-                                    hal_time_us() + (uint64_t)timeout_ms * 1000u, handler,
+    return can_bridge_request_until(node,
+                                    service,
+                                    priority,
+                                    data,
+                                    size,
+                                    hal_time_us() + (uint64_t)timeout_ms * 1000u,
+                                    handler,
                                     transfer_id);
 }
 
@@ -466,8 +567,8 @@ ErrorCode can_bridge_request(uint8_t node, uint16_t service, uint8_t priority, c
                              uint16_t size, uint32_t timeout_ms, CanHandler handler)
 {
     uint8_t transfer_id;
-    return can_bridge_request_tagged(node, service, priority, data, size, timeout_ms, handler,
-                                     &transfer_id);
+    return can_bridge_request_tagged(
+        node, service, priority, data, size, timeout_ms, handler, &transfer_id);
 }
 
 ErrorCode can_bridge_cancel_request(uint8_t node, uint16_t service)
@@ -478,6 +579,7 @@ ErrorCode can_bridge_cancel_request(uint8_t node, uint16_t service)
     }
     hal_lock(bridge.lock);
     ErrorCode err = HAL_UNKNOWN_ID;
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (bridge.pending[i].used && bridge.pending[i].node == node &&
@@ -501,6 +603,7 @@ ErrorCode can_bridge_respond_tagged(uint8_t node, uint16_t service, uint8_t tid,
     }
     hal_lock(bridge.lock);
     unsigned slot = 0;
+
     for (; slot < CAN_REQUESTS; slot++)
     {
         CanResponse *r = &bridge.replies[slot];
@@ -513,8 +616,13 @@ ErrorCode can_bridge_respond_tagged(uint8_t node, uint16_t service, uint8_t tid,
     ErrorCode err = HAL_UNKNOWN_ID;
     if (slot < CAN_REQUESTS)
     {
-        err = can_push_locked(CanardTransferKindResponse, node, service,
-                              bridge.replies[slot].priority, tid, data, size,
+        err = can_push_locked(CanardTransferKindResponse,
+                              node,
+                              service,
+                              bridge.replies[slot].priority,
+                              tid,
+                              data,
+                              size,
                               hal_time_us() + 1000000);
         if (err == ERR_OK)
         {
@@ -539,6 +647,7 @@ uint32_t can_bridge_response_token(uint8_t node, uint16_t service, uint8_t tid)
     }
     uint32_t token = 0;
     hal_lock(bridge.lock);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         const CanResponse *r = &bridge.replies[i];
@@ -560,6 +669,7 @@ void can_bridge_abandon_response(uint8_t node, uint16_t service, uint8_t tid, ui
         return;
     }
     hal_lock(bridge.lock);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         CanResponse *r = &bridge.replies[i];
@@ -674,7 +784,8 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
         return ERR_OK;
     }
     CanReplayHandler repeat = NULL;
-    uint8_t replayNode = 0, replayTid = 0;
+    uint8_t replayNode = 0;
+    uint8_t replayTid = 0;
     uint32_t replayPermit = 0;
     CanHandler handler = NULL;
     CanPortHandler portHandler = NULL;
@@ -701,19 +812,38 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
     {
         bridge.instance.node_id = bridge.probeNode;
     }
-    int8_t accepted = canardRxAccept(&bridge.instance, frame->timestamp_us, &incoming, 0, &transfer,
-                                     &subscription);
+    int8_t accepted = canardRxAccept(
+        &bridge.instance, frame->timestamp_us, &incoming, 0, &transfer, &subscription);
     bridge.instance.node_id = original;
     if (accepted == 1)
     {
-        if (transfer.metadata.transfer_kind != CanardTransferKindMessage &&
-            (transfer.metadata.port_id == CAN_DEVICE_COMMAND_SERVICE ||
-             transfer.metadata.port_id == 200) &&
-            transfer.timestamp_usec <= receivedNow &&
-            receivedNow - transfer.timestamp_usec >=
-                (transfer.metadata.port_id == 200
-                     ? 1000000u
-                     : (uint64_t)D36_REMOTE_COMMAND_TIMEOUT_MS * 1000u))
+        int conditionMatches3;
+        conditionMatches3 = (transfer.metadata.transfer_kind != CanardTransferKindMessage) != 0;
+        if (conditionMatches3)
+        {
+            conditionMatches3 = (transfer.metadata.port_id == CAN_DEVICE_COMMAND_SERVICE) != 0;
+            if (!conditionMatches3)
+            {
+                conditionMatches3 = (transfer.metadata.port_id == 200) != 0;
+            }
+        }
+        if (conditionMatches3)
+        {
+            conditionMatches3 = (transfer.timestamp_usec <= receivedNow) != 0;
+        }
+        if (conditionMatches3)
+        {
+            if (transfer.metadata.port_id == 200)
+            {
+                conditionMatches3 = (receivedNow - transfer.timestamp_usec >= (1000000u)) != 0;
+            }
+            else
+            {
+                conditionMatches3 = (receivedNow - transfer.timestamp_usec >=
+                                     ((uint64_t)D36_REMOTE_COMMAND_TIMEOUT_MS * 1000u)) != 0;
+            }
+        }
+        if (conditionMatches3)
         {
             deliver = 0;
             rejected = IO_TIMEOUT;
@@ -748,9 +878,11 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
         if (transfer.metadata.transfer_kind == CanardTransferKindRequest && deliver)
         {
             uint8_t created;
-            unsigned slot = can_response_permit_locked(
-                transfer.metadata.remote_node_id, transfer.metadata.port_id,
-                transfer.metadata.transfer_id, transfer.metadata.priority, &created);
+            unsigned slot = can_response_permit_locked(transfer.metadata.remote_node_id,
+                                                       transfer.metadata.port_id,
+                                                       transfer.metadata.transfer_id,
+                                                       transfer.metadata.priority,
+                                                       &created);
             if (slot == CAN_REQUESTS)
             {
                 deliver = 0;
@@ -774,8 +906,8 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
         {
             replayTid = frame->data[frame->len - 1] & 31;
             uint8_t created;
-            unsigned slot = can_response_permit_locked(replayNode, sub->rx.port_id, replayTid,
-                                                       (uint8_t)(frame->id >> 26), &created);
+            unsigned slot = can_response_permit_locked(
+                replayNode, sub->rx.port_id, replayTid, (uint8_t)(frame->id >> 26), &created);
             if (slot < CAN_REQUESTS)
             {
                 repeat = sub->replayHandler;
@@ -793,6 +925,7 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
         if (replayPermit)
         {
             hal_lock(bridge.lock);
+
             for (unsigned i = 0; i < CAN_REQUESTS; i++)
             {
                 if (bridge.replies[i].used && bridge.replies[i].serial == replayPermit)
@@ -805,7 +938,14 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
     }
     if (accepted < 0)
     {
-        return accepted == -CANARD_ERROR_OUT_OF_MEMORY ? SYS_OUT_OF_MEMORY : SYS_INVALID_VALUE;
+        if (accepted == -CANARD_ERROR_OUT_OF_MEMORY)
+        {
+            return SYS_OUT_OF_MEMORY;
+        }
+        else
+        {
+            return SYS_INVALID_VALUE;
+        }
     }
     if (accepted == 1)
     {
@@ -821,19 +961,27 @@ ErrorCode can_bridge_on_frame(const CanFrame *frame)
         }
         else
         {
-            diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, rejected, transfer.metadata.port_id,
+            diagnostics_log(LOG_WARNING,
+                            LOG_SOURCE_CAN_BRIDGE,
+                            rejected,
+                            transfer.metadata.port_id,
                             transfer.metadata.remote_node_id);
         }
         if (deliver && portHandler)
         {
-            portHandler(transfer.metadata.remote_node_id, transfer.metadata.port_id, lifetime,
-                        transfer.payload.data, (uint16_t)transfer.payload.size,
+            portHandler(transfer.metadata.remote_node_id,
+                        transfer.metadata.port_id,
+                        lifetime,
+                        transfer.payload.data,
+                        (uint16_t)transfer.payload.size,
                         transfer.metadata.transfer_id);
         }
         if (deliver && handler)
         {
-            handler(transfer.metadata.remote_node_id, transfer.payload.data,
-                    (uint16_t)transfer.payload.size, transfer.metadata.transfer_id);
+            handler(transfer.metadata.remote_node_id,
+                    transfer.payload.data,
+                    (uint16_t)transfer.payload.size,
+                    transfer.metadata.transfer_id);
         }
         message_callback.active = 0;
         hal_lock(bridge.lock);
@@ -847,21 +995,42 @@ static int8_t sendFrame(void *reference, CanardMicrosecond deadline,
                         struct CanardMutableFrame *frame)
 {
     (void)reference;
-    ErrorCode err = !(frame->extended_can_id & (1u << 25)) &&
-                            ((frame->extended_can_id >> 8) & 8191) == CAN_TIME_SYNC_SUBJECT
-                        ? can_clock_network_send_locked(deadline, frame)
-                        : hal_can_send_until(frame->extended_can_id, frame->payload.data,
-                                             (uint8_t)frame->payload.size, deadline, 0);
-    return err == ERR_OK                                                       ? 1
-           : err == HAL_QUEUE_FULL || err == HAL_BUSY || err == CAN_QUEUE_FULL ? 0
-                                                                               : -1;
+    ErrorCode err;
+    if (!(frame->extended_can_id & (1u << 25)) &&
+        ((frame->extended_can_id >> 8) & 8191) == CAN_TIME_SYNC_SUBJECT)
+    {
+        err = can_clock_network_send_locked(deadline, frame);
+    }
+    else
+    {
+        err = hal_can_send_until(
+            frame->extended_can_id, frame->payload.data, (uint8_t)frame->payload.size, deadline, 0);
+    }
+    if (err == ERR_OK)
+    {
+        return 1;
+    }
+    else
+    {
+        if (err == HAL_QUEUE_FULL || err == HAL_BUSY || err == CAN_QUEUE_FULL)
+        {
+            return 0;
+        }
+        else
+        {
+            return -1;
+        }
+    }
 }
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 /* Temporary elapsed-time samples, not pure CPU time. CAN owns this state. */
 static struct
 {
     uint64_t last;
-    uint32_t wall[6], rounds, samples, sequence;
+    uint32_t wall[6];
+    uint32_t rounds;
+    uint32_t samples;
+    uint32_t sequence;
     uint8_t enabled;
 } canBridgeTiming;
 
@@ -869,7 +1038,8 @@ _Static_assert(sizeof canBridgeTiming <= 48, "bounded temporary CAN timing state
 
 static void canBridgeTimingMark(unsigned phase, uint64_t *at)
 {
-    uint64_t now = hal_time_us(), delta = now - *at;
+    uint64_t now = hal_time_us();
+    uint64_t delta = now - *at;
     if (delta > UINT32_MAX - canBridgeTiming.wall[phase])
     {
         canBridgeTiming.wall[phase] = UINT32_MAX;
@@ -890,6 +1060,7 @@ static void canBridgeTimingReport(uint64_t now)
     }
     uint8_t valid = span <= INT32_MAX && canBridgeTiming.rounds <= INT32_MAX &&
                     canBridgeTiming.samples <= INT32_MAX;
+
     for (unsigned i = 0; i < 6; i++)
     {
         if (canBridgeTiming.wall[i] > INT32_MAX)
@@ -898,18 +1069,62 @@ static void canBridgeTimingReport(uint64_t now)
         }
     }
     canBridgeTiming.sequence = (canBridgeTiming.sequence + 1u) & 0x07ffffffu;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_CAN_BRIDGE, LOG_MSG_CAN_PHASE_WINDOW,
-                    (int32_t)(canBridgeTiming.sequence * 2u + 1u), valid ? (int32_t)span : 0);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_CAN_BRIDGE, LOG_MSG_CAN_PHASE_RATE,
-                    (int32_t)(canBridgeTiming.sequence * 2u + 1u), 128);
-    diagnostics_log(LOG_INFO, LOG_SOURCE_CAN_BRIDGE, LOG_MSG_CAN_PHASE_COUNTS,
-                    valid ? (int32_t)canBridgeTiming.rounds : -1,
-                    valid ? (int32_t)canBridgeTiming.samples : -1);
+    int32_t selectedArg1;
+    if (valid)
+    {
+        selectedArg1 = (int32_t)span;
+    }
+    else
+    {
+        selectedArg1 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_CAN_BRIDGE,
+                    LOG_MSG_CAN_PHASE_WINDOW,
+                    (int32_t)(canBridgeTiming.sequence * 2u + 1u),
+                    selectedArg1);
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_CAN_BRIDGE,
+                    LOG_MSG_CAN_PHASE_RATE,
+                    (int32_t)(canBridgeTiming.sequence * 2u + 1u),
+                    128);
+    int32_t selectedArg0;
+    if (valid)
+    {
+        selectedArg0 = (int32_t)canBridgeTiming.rounds;
+    }
+    else
+    {
+        selectedArg0 = -1;
+    }
+    int32_t selectedArg12;
+    if (valid)
+    {
+        selectedArg12 = (int32_t)canBridgeTiming.samples;
+    }
+    else
+    {
+        selectedArg12 = -1;
+    }
+    diagnostics_log(
+        LOG_INFO, LOG_SOURCE_CAN_BRIDGE, LOG_MSG_CAN_PHASE_COUNTS, selectedArg0, selectedArg12);
+
     for (unsigned i = 0; i < 6; i++)
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_CAN_BRIDGE, LOG_MSG_CAN_PHASE_WALL,
+        int32_t selectedArg13;
+        if (valid)
+        {
+            selectedArg13 = (int32_t)canBridgeTiming.wall[i];
+        }
+        else
+        {
+            selectedArg13 = -1;
+        }
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_CAN_BRIDGE,
+                        LOG_MSG_CAN_PHASE_WALL,
                         (int32_t)(canBridgeTiming.sequence * 16u + 8u + i),
-                        valid ? (int32_t)canBridgeTiming.wall[i] : -1);
+                        selectedArg13);
         canBridgeTiming.wall[i] = 0;
     }
     canBridgeTiming.last = now;
@@ -935,6 +1150,7 @@ ErrorCode can_bridge_round(void)
             canBridgeTiming.enabled = enabled;
             canBridgeTiming.last = 0;
             canBridgeTiming.samples = 0;
+
             for (unsigned i = 0; i < 6; i++)
             {
                 canBridgeTiming.wall[i] = 0;
@@ -946,7 +1162,15 @@ ErrorCode can_bridge_round(void)
         }
         timingSample = enabled;
     }
-    uint64_t timingAt = timingSample ? hal_time_us() : 0;
+    uint64_t timingAt;
+    if (timingSample)
+    {
+        timingAt = hal_time_us();
+    }
+    else
+    {
+        timingAt = 0;
+    }
     if (timingSample && !canBridgeTiming.last)
     {
         canBridgeTiming.last = timingAt;
@@ -984,6 +1208,7 @@ ErrorCode can_bridge_round(void)
     /* Scan under one acquisition, but never retain the lock across a callback:
      * it may cancel/reuse later slots, which must be checked afresh in order. */
     hal_lock(bridge.lock);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (bridge.pending[i].used && hal_time_us() >= bridge.pending[i].deadline)
@@ -1002,14 +1227,16 @@ ErrorCode can_bridge_round(void)
         canBridgeTimingMark(4, &timingAt);
     }
 #endif
-    uint64_t lost = 0, failed = 0;
+    uint64_t lost = 0;
+    uint64_t failed = 0;
     hal_lock(bridge.lock);
     lost = bridge.txEvicted + bridge.txExpired;
     bridge.txEvicted = bridge.txExpired = 0;
+
     for (unsigned budget = 0; budget < 32; budget++)
     {
-        if (canardTxPoll(&bridge.tx, &bridge.instance, hal_time_us(), NULL, sendFrame, &lost,
-                         &failed) <= 0)
+        if (canardTxPoll(
+                &bridge.tx, &bridge.instance, hal_time_us(), NULL, sendFrame, &lost, &failed) <= 0)
         {
             break;
         }
@@ -1017,8 +1244,8 @@ ErrorCode can_bridge_round(void)
     hal_unlock(bridge.lock);
     if (lost || failed)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, CAN_QUEUE_FULL, (int32_t)lost,
-                        (int32_t)failed);
+        diagnostics_log(
+            LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, CAN_QUEUE_FULL, (int32_t)lost, (int32_t)failed);
     }
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     if (timingSample)
@@ -1046,6 +1273,7 @@ ErrorCode can_bridge_cancel_request_tagged(uint8_t node, uint16_t service, uint8
     }
     ErrorCode err = HAL_UNKNOWN_ID;
     hal_lock(bridge.lock);
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (bridge.pending[i].used && bridge.pending[i].node == node &&

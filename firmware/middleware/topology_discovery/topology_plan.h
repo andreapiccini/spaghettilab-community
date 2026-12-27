@@ -18,14 +18,22 @@ typedef struct
 
 typedef struct
 {
-    uint16_t id, class_id, chapter, address, first_topic;
-    uint8_t board, bus, rows[3], topic_count;
+    uint16_t id;
+    uint16_t class_id;
+    uint16_t chapter;
+    uint16_t address;
+    uint16_t first_topic;
+    uint8_t board;
+    uint8_t bus;
+    uint8_t rows[3];
+    uint8_t topic_count;
 } TopologyDevice;
 
 typedef struct
 {
     uint32_t subscribers;
-    uint16_t network, channel;
+    uint16_t network;
+    uint16_t channel;
     uint8_t owner;
 } TopologyShared;
 
@@ -33,7 +41,8 @@ typedef struct
 {
     uint32_t version;
     uint16_t shared_count;
-    uint8_t board_count, device_count;
+    uint8_t board_count;
+    uint8_t device_count;
     TopologyBoard boards[TOPOLOGY_PLAN_BOARDS];
     TopologyDevice devices[TOPOLOGY_PLAN_DEVICES];
     TopologyShared shared[TOPOLOGY_PLAN_SHARED];

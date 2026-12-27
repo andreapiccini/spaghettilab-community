@@ -29,7 +29,11 @@ static void test_completion_is_at_model_take_not_admission_and_payload_is_copied
     uint64_t at;
     ErrorCode code;
     CanFrame f;
-    uint8_t bytes[8] = {7, 6, 5};
+    uint8_t bytes[8] = {
+        7,
+        6,
+        5,
+    };
     uint64_t start = hal_time_us();
     TEST_ASSERT_EQUAL(ERR_OK, hal_can_send_until(0x1234, bytes, 8, start + 10000, 1));
     bytes[0] = 0;
@@ -71,6 +75,7 @@ static void test_tracked_results_are_bounded_and_backpressure_until_consumed(voi
 {
     CanFrame f;
     uint64_t now = hal_time_us();
+
     for (unsigned i = 1; i <= 16; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_can_send_until(i, NULL, 0, now + 10000, i));

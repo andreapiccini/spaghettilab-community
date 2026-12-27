@@ -71,9 +71,17 @@ ErrorCode radio_socket_start(RadioSocket *s, uint32_t operation, uint16_t port, 
     }
     int yes = 1;
     (void)setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof yes);
-    struct sockaddr_in address = {.sin_family = AF_INET,
-                                  .sin_port = htons(port),
-                                  .sin_addr.s_addr = htonl(loopback ? 0x7f000001u : INADDR_ANY)};
+    uint32_t selectedAddress;
+    if (loopback)
+    {
+        selectedAddress = 0x7f000001u;
+    }
+    else
+    {
+        selectedAddress = INADDR_ANY;
+    }
+    struct sockaddr_in address = {
+        .sin_family = AF_INET, .sin_port = htons(port), .sin_addr.s_addr = htonl(selectedAddress)};
     if (fcntl(fd, F_SETFL, O_NONBLOCK) < 0 ||
         bind(fd, (struct sockaddr *)&address, sizeof address) < 0 || listen(fd, 1) < 0)
     {
@@ -125,7 +133,14 @@ ErrorCode radio_socket_pump(RadioSocket *s)
         int fd = accept(s->listener, NULL, NULL);
         if (fd < 0)
         {
-            return temporary(errno) ? HAL_BUSY : HAL_IO;
+            if (temporary(errno))
+            {
+                return HAL_BUSY;
+            }
+            else
+            {
+                return HAL_IO;
+            }
         }
         if (fcntl(fd, F_SETFL, O_NONBLOCK) < 0)
         {

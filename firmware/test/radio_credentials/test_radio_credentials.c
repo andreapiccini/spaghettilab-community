@@ -5,11 +5,13 @@
 #include "sim_control.h"
 #include "error_codes.h"
 #include "radio_entropy.h"
-static uint8_t key[32], out[64];
+static uint8_t key[32];
+static uint8_t out[64];
 
 void setUp(void)
 {
     simReset();
+
     for (unsigned i = 0; i < 32; i++)
     {
         key[i] = (uint8_t)(i + 11);
@@ -65,6 +67,7 @@ static void test_missing_root_or_old_partition_fail_closed_and_erase_idempotent(
 static void test_factory_reset_revokes_radio_preserves_all_calibration(void)
 {
     uint8_t value = 0xa7;
+
     for (unsigned key = 0x60; key <= 0x6f; key++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_kv_set(key, &value, 1));
@@ -75,6 +78,7 @@ static void test_factory_reset_revokes_radio_preserves_all_calibration(void)
     TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID, hal_radio_secret_get(out));
     zero(32);
     uint16_t len = 0;
+
     for (unsigned key = 0x60; key <= 0x6f; key++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_kv_get(key, out, sizeof out, &len));
@@ -162,8 +166,10 @@ static void test_entropy_requires_active_rf_and_survives_restart_without_reuse(v
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, hal_radio_random(out, 65));
 }
 
-static _Atomic uint32_t rf, wanted;
-static unsigned entropyMode, entropyCalls;
+static _Atomic uint32_t rf;
+static _Atomic uint32_t wanted;
+static unsigned entropyMode;
+static unsigned entropyCalls;
 
 static void readTestEntropy(uint8_t *bytes, uint16_t len, void *unused)
 {
@@ -194,6 +200,7 @@ static void test_actual_entropy_fence_discards_stop_and_restart_races(void)
     TEST_ASSERT_EQUAL(HAL_BUSY, radio_entropy_fill(&rf, &wanted, out, 64, readTestEntropy, NULL));
     zero(64);
     TEST_ASSERT_EQUAL(0, entropyCalls);
+
     for (entropyMode = 1; entropyMode <= 3; entropyMode++)
     {
         atomic_store(&rf, 11);
@@ -206,6 +213,7 @@ static void test_actual_entropy_fence_discards_stop_and_restart_races(void)
     atomic_store(&rf, 12);
     atomic_store(&wanted, 12);
     TEST_ASSERT_EQUAL(ERR_OK, radio_entropy_fill(&rf, &wanted, out, 64, readTestEntropy, NULL));
+
     for (unsigned i = 0; i < 64; i++)
     {
         TEST_ASSERT_EQUAL_UINT8(0xa5, out[i]);

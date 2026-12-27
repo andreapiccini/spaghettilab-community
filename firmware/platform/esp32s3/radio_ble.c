@@ -38,16 +38,32 @@
 #error "Flow BLE forbids legacy fallback, debug keys and static SDK passkeys"
 #endif
 /* Never a hardcoded/default passkey: valid is separate even when derived PIN0. */
-static _Atomic uint32_t credential_sequence, credential_pin;
+static _Atomic uint32_t credential_sequence;
+static _Atomic uint32_t credential_pin;
 static atomic_uchar credential_valid;
 
 typedef struct
 {
-    _Atomic uint32_t wanted, active, entropyOperation;
-    atomic_uchar running, fatal;
-    uint32_t hostOperation, connectionSerial, connectionToken, keySequence, pin, generation;
-    uint16_t connection, tx_handle;
-    uint8_t initialized, timerReady, synced, advertising, subscribed, keyValid, ownAddress;
+    _Atomic uint32_t wanted;
+    _Atomic uint32_t active;
+    _Atomic uint32_t entropyOperation;
+    atomic_uchar running;
+    atomic_uchar fatal;
+    uint32_t hostOperation;
+    uint32_t connectionSerial;
+    uint32_t connectionToken;
+    uint32_t keySequence;
+    uint32_t pin;
+    uint32_t generation;
+    uint16_t connection;
+    uint16_t tx_handle;
+    uint8_t initialized;
+    uint8_t timerReady;
+    uint8_t synced;
+    uint8_t advertising;
+    uint8_t subscribed;
+    uint8_t keyValid;
+    uint8_t ownAddress;
     uint64_t securityDeadline;
     struct ble_npl_callout tick;
     char name[24];
@@ -63,8 +79,15 @@ static void timer_event(struct ble_npl_event *event);
 
 static struct
 {
-    volatile uint32_t step, dmaBefore, dmaLargest, dmaMinimum, attempts;
-    volatile int32_t result, hal_error, reset_reason, syncError;
+    volatile uint32_t step;
+    volatile uint32_t dmaBefore;
+    volatile uint32_t dmaLargest;
+    volatile uint32_t dmaMinimum;
+    volatile uint32_t attempts;
+    volatile int32_t result;
+    volatile int32_t hal_error;
+    volatile int32_t reset_reason;
+    volatile int32_t syncError;
     volatile uint32_t syncStep;
 } sbb_ble_start_diag;
 
@@ -109,11 +132,14 @@ static struct ble_gatt_chr_def characteristics[] = {
      .access_cb = accessValue,
      .flags = BLE_GATT_CHR_F_NOTIFY | BLE_GATT_CHR_F_NOTIFY_INDICATE_ENC |
               BLE_GATT_CHR_F_NOTIFY_INDICATE_AUTHEN},
-    {0}};
-static const struct ble_gatt_svc_def services[] = {{.type = BLE_GATT_SVC_TYPE_PRIMARY,
-                                                    .uuid = &service_uuid.u,
-                                                    .characteristics = characteristics},
-                                                   {0}};
+    {0},
+};
+static const struct ble_gatt_svc_def services[] = {
+    {.type = BLE_GATT_SVC_TYPE_PRIMARY,
+     .uuid = &service_uuid.u,
+     .characteristics = characteristics},
+    {0},
+};
 
 static uint8_t live(BleBackend *b)
 {
@@ -223,7 +249,11 @@ static int advertise(BleBackend *b)
     }
     const struct ble_gap_adv_params parameters = {.conn_mode = BLE_GAP_CONN_MODE_UND,
                                                   .disc_mode = BLE_GAP_DISC_MODE_GEN};
-    rc = ble_gap_adv_start(b->ownAddress, NULL, BLE_HS_FOREVER, &parameters, gapEvent,
+    rc = ble_gap_adv_start(b->ownAddress,
+                           NULL,
+                           BLE_HS_FOREVER,
+                           &parameters,
+                           gapEvent,
                            (void *)(uintptr_t)b->hostOperation);
     if (!rc)
     {
@@ -374,7 +404,8 @@ static int accessValue(uint16_t connection, uint16_t attribute,
     {
         return BLE_ATT_ERR_INSUFFICIENT_AUTHOR;
     }
-    uint16_t length = OS_MBUF_PKTLEN(context->om), mtu = ble_att_mtu(connection);
+    uint16_t length = OS_MBUF_PKTLEN(context->om);
+    uint16_t mtu = ble_att_mtu(connection);
     if (!length || mtu < 23 || length > mtu - 3 || length > RADIO_BLE_FRAGMENT_MAX)
     {
         return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
@@ -387,9 +418,21 @@ static int accessValue(uint16_t connection, uint16_t attribute,
     }
     ErrorCode err = radio_core_feed(RADIO_BLE, b->hostOperation, b->generation, bytes, length);
     crypto_wipe(bytes, sizeof bytes);
-    return err == ERR_OK     ? 0
-           : err == HAL_BUSY ? BLE_ATT_ERR_INSUFFICIENT_RES
-                             : BLE_ATT_ERR_UNLIKELY;
+    if (err == ERR_OK)
+    {
+        return 0;
+    }
+    else
+    {
+        if (err == HAL_BUSY)
+        {
+            return BLE_ATT_ERR_INSUFFICIENT_RES;
+        }
+        else
+        {
+            return BLE_ATT_ERR_UNLIKELY;
+        }
+    }
 }
 
 static void timer_event(struct ble_npl_event *event)
@@ -430,9 +473,18 @@ static void timer_event(struct ble_npl_event *event)
         }
         else
         {
-            uint16_t mtu = ble_att_mtu(b->connection), size = 0;
+            uint16_t mtu = ble_att_mtu(b->connection);
+            uint16_t size = 0;
             uint8_t bytes[RADIO_BLE_FRAGMENT_MAX];
-            uint16_t capacity = mtu > 3 ? mtu - 3 : 0;
+            uint16_t capacity;
+            if (mtu > 3)
+            {
+                capacity = mtu - 3;
+            }
+            else
+            {
+                capacity = 0;
+            }
             if (capacity > sizeof bytes)
             {
                 capacity = sizeof bytes;
@@ -532,6 +584,7 @@ static ErrorCode stopBackend(BleBackend *b)
         {
             return HAL_IO;
         }
+
         while (atomic_load(&b->running))
         {
             vTaskDelay(1);
@@ -590,8 +643,9 @@ static ErrorCode BLE_START_IMPL(BleBackend *b, uint32_t operation)
     {
         return HAL_IO;
     }
-    if (BLE_RESULT(7, ble_npl_callout_init(&b->tick, nimble_port_get_dflt_eventq(), timer_event,
-                                           NULL)) != 0)
+    if (BLE_RESULT(
+            7, ble_npl_callout_init(&b->tick, nimble_port_get_dflt_eventq(), timer_event, NULL)) !=
+        0)
     {
         return SYS_OUT_OF_MEMORY;
     }
@@ -667,6 +721,7 @@ static void worker(void *arg)
 {
     BleBackend *b = arg;
     uint32_t attempted = 0;
+
     for (;;)
     {
         workerRound(b, &attempted);

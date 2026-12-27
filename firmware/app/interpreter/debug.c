@@ -7,9 +7,11 @@
 #include "system_tables.h"
 #include "error_codes.h"
 static Breakpoint points[16];
-static uint16_t enabled, warned;
+static uint16_t enabled;
+static uint16_t warned;
 static DebugHook hook;
-static uint8_t stopped_bp[MAX_PROTOTHREADS], skip_once[MAX_PROTOTHREADS];
+static uint8_t stopped_bp[MAX_PROTOTHREADS];
+static uint8_t skip_once[MAX_PROTOTHREADS];
 static uint32_t skip_pc[MAX_PROTOTHREADS];
 uint8_t vm_debug_active;
 static atomic_uint program_epoch;
@@ -28,6 +30,7 @@ void interpreter_debug_new_program(void)
 static void activity(void)
 {
     vm_debug_active = enabled != 0;
+
     for (unsigned i = 0; i < context_count; i++)
     {
         if (contexts[i].debug_flags || skip_once[i])
@@ -43,6 +46,7 @@ void interpreter_clear_debug(void)
     memset(points, 0, sizeof points);
     memset(stopped_bp, 0, sizeof stopped_bp);
     memset(skip_once, 0, sizeof skip_once);
+
     for (unsigned i = 0; i < context_count; i++)
     {
         contexts[i].debug_flags = 0;
@@ -62,12 +66,13 @@ ErrorCode interpreter_is_instruction_start(uint8_t pt, uint32_t pc)
     {
         return DBG_INVALID_POSITION;
     }
-    uint32_t start = chapterCodeOffset(contexts[pt].chapter),
-             end = start + chapterCodeSize(contexts[pt].chapter);
+    uint32_t start = chapterCodeOffset(contexts[pt].chapter);
+    uint32_t end = start + chapterCodeSize(contexts[pt].chapter);
     if (pc < start || pc >= end)
     {
         return DBG_INVALID_POSITION;
     }
+
     for (uint32_t at = start; at < end;)
     {
         uint8_t n = opcode_table[package.code[at]].operand_bytes;
@@ -154,13 +159,16 @@ uint8_t interpreter_debug_match(uint8_t pt, ProtothreadContext *ctx, uint32_t *w
             Breakpoint *point = &points[i];
             int32_t truth;
             ++*work;
-            if (vm_eval_verified_condition(pt, point->condition, point->condition_len, &truth,
-                                           work) != ERR_OK)
+            if (vm_eval_verified_condition(
+                    pt, point->condition, point->condition_len, &truth, work) != ERR_OK)
             {
                 if (!(warned & (1u << i)))
                 {
-                    diagnostics_log(LOG_WARNING, LOG_SOURCE_DEBUG_CONTROL, DBG_INVALID_CONDITION,
-                                    pt, (int32_t)ctx->pc);
+                    diagnostics_log(LOG_WARNING,
+                                    LOG_SOURCE_DEBUG_CONTROL,
+                                    DBG_INVALID_CONDITION,
+                                    pt,
+                                    (int32_t)ctx->pc);
                 }
                 warned |= (uint16_t)(1u << i);
                 continue;
@@ -180,7 +188,10 @@ uint8_t interpreter_debug_match(uint8_t pt, ProtothreadContext *ctx, uint32_t *w
             }
             if (point->log_only)
             {
-                diagnostics_log(LOG_INFO, LOG_SOURCE_DEBUG_CONTROL, LOG_MSG_BREAKPOINT_HIT, pt,
+                diagnostics_log(LOG_INFO,
+                                LOG_SOURCE_DEBUG_CONTROL,
+                                LOG_MSG_BREAKPOINT_HIT,
+                                pt,
                                 (int32_t)ctx->pc);
                 continue;
             }
@@ -296,10 +307,28 @@ uint8_t interpreter_debug_after(uint8_t pt, ProtothreadContext *ctx, TurnResult 
 #endif
     ctx->debug_flags = 1;
     stopped_bp[pt] = skip_once[pt] = 0;
-    ctx->state = next == TURN_ERROR      ? PT_ERROR
-                 : next == TURN_FINISHED ? PT_DONE
-                 : next == TURN_WAITING  ? PT_WAITING
-                                         : PT_READY;
+    if (next == TURN_ERROR)
+    {
+        ctx->state = PT_ERROR;
+    }
+    else
+    {
+        if (next == TURN_FINISHED)
+        {
+            ctx->state = PT_DONE;
+        }
+        else
+        {
+            if (next == TURN_WAITING)
+            {
+                ctx->state = PT_WAITING;
+            }
+            else
+            {
+                ctx->state = PT_READY;
+            }
+        }
+    }
     if (ctx->state == PT_DONE || ctx->state == PT_ERROR)
     {
         VM_STATUS_DIRTY();

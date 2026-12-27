@@ -120,6 +120,7 @@ static ErrorCode valid(const DeviceDescription *d)
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned r = 0; r < 3; ++r)
     {
         if (d->rows[r] != 0xff && d->rows[r] >= 16)
@@ -146,6 +147,7 @@ ErrorCode device_registry_build(const DeviceDescription *devices, uint8_t count,
     {
         return HAL_BUSY;
     }
+
     for (unsigned i = 0; i < count; ++i)
     {
         ErrorCode err = valid(&devices[i]);
@@ -153,6 +155,7 @@ ErrorCode device_registry_build(const DeviceDescription *devices, uint8_t count,
         {
             return err;
         }
+
         for (unsigned j = 0; j < i; ++j)
         {
             if (devices[j].device_id == devices[i].device_id)
@@ -185,28 +188,57 @@ ErrorCode device_registry_build(const DeviceDescription *devices, uint8_t count,
     memset(registry.remoteReachable, 0, sizeof registry.remoteReachable);
     memset(registry.remoteDirty, 0, sizeof registry.remoteDirty);
     memset(registry.remoteLost, 0, sizeof registry.remoteLost);
+
     for (unsigned i = 0; i < count; ++i)
     {
         const DeviceDescription *d = &devices[i];
-        registry.entries[i] = (DeviceEntry){
-            .device_id = d->device_id,
-            .class_id = d->class_id,
-            .board = d->board ? d->board : this_board,
-            .node = 0xff,
-            .driver_chapter = d->driver_chapter,
-            .instance = DEVICE_NO_INSTANCE,
-            .local = !d->board || d->board == this_board,
-            .binding = {.bus = d->bus,
-                        .address = d->address,
-                        .rows = {d->rows[0], d->rows[1], d->rows[2]}},
-            .first_topic = 0xff,
-            .topic_count = d->topic_count,
-            .first_topic_network = d->first_topic_network,
-            .state = (!d->board || d->board == this_board) ? DEVICE_STARTING : DEVICE_UNREACHABLE,
-            .last_error = (!d->board || d->board == this_board) ? ERR_OK : DEV_UNREACHABLE};
+        uint64_t selectedBoard;
+        if (d->board)
+        {
+            selectedBoard = d->board;
+        }
+        else
+        {
+            selectedBoard = this_board;
+        }
+        DeviceState selectedState;
+        if ((!d->board || d->board == this_board))
+        {
+            selectedState = DEVICE_STARTING;
+        }
+        else
+        {
+            selectedState = DEVICE_UNREACHABLE;
+        }
+        ErrorCode selectedLastError;
+        if ((!d->board || d->board == this_board))
+        {
+            selectedLastError = ERR_OK;
+        }
+        else
+        {
+            selectedLastError = DEV_UNREACHABLE;
+        }
+        registry.entries[i] =
+            (DeviceEntry){.device_id = d->device_id,
+                          .class_id = d->class_id,
+                          .board = selectedBoard,
+                          .node = 0xff,
+                          .driver_chapter = d->driver_chapter,
+                          .instance = DEVICE_NO_INSTANCE,
+                          .local = !d->board || d->board == this_board,
+                          .binding = {.bus = d->bus,
+                                      .address = d->address,
+                                      .rows = {d->rows[0], d->rows[1], d->rows[2]}},
+                          .first_topic = 0xff,
+                          .topic_count = d->topic_count,
+                          .first_topic_network = d->first_topic_network,
+                          .state = selectedState,
+                          .last_error = selectedLastError};
         registry.remoteKnown[i] = registry.remoteLost[i] = !registry.entries[i].local;
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < count; ++i)
     {
         DeviceEntry e;
@@ -233,13 +265,28 @@ ErrorCode device_registry_detach(void)
     registry.commandTable = NULL;
     registry.commandCount = 0;
     uint32_t changed = 0;
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
-        DeviceState next = !e->local && registry.remoteKnown[i] && !registry.remoteReachable[i]
-                               ? DEVICE_UNREACHABLE
-                               : DEVICE_STARTING;
-        ErrorCode error = next == DEVICE_UNREACHABLE ? DEV_UNREACHABLE : ERR_OK;
+        DeviceState next;
+        if (!e->local && registry.remoteKnown[i] && !registry.remoteReachable[i])
+        {
+            next = DEVICE_UNREACHABLE;
+        }
+        else
+        {
+            next = DEVICE_STARTING;
+        }
+        ErrorCode error;
+        if (next == DEVICE_UNREACHABLE)
+        {
+            error = DEV_UNREACHABLE;
+        }
+        else
+        {
+            error = ERR_OK;
+        }
         if (e->state != next || e->last_error != error)
         {
             changed |= 1u << i;
@@ -252,6 +299,7 @@ ErrorCode device_registry_detach(void)
         memset(e->commands, 0, sizeof e->commands);
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         if (changed & (1u << i))
@@ -273,10 +321,12 @@ ErrorCode device_registry_resolve_topics(void)
     uint8_t first[DEVICE_REGISTRY_MAX];
     ErrorCode err = ERR_OK;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count && err == ERR_OK; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
         first[i] = 0xff;
+
         for (unsigned n = 0; n < e->topic_count; ++n)
         {
             uint8_t local;
@@ -323,6 +373,7 @@ ErrorCode device_registry_set_instance(uint16_t id, uint8_t pt)
         {
             err = PRG_STATE_NOT_ALLOWED;
         }
+
         for (unsigned i = 0; i < registry.count; ++i)
         {
             if (registry.entries[i].instance == pt && &registry.entries[i] != e)
@@ -353,7 +404,14 @@ ErrorCode device_registry_locate(uint16_t id, uint64_t *board, uint8_t *instance
         *instance = e->instance;
     }
     hal_unlock(registry.lock);
-    return e ? ERR_OK : DEV_UNKNOWN;
+    if (e)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return DEV_UNKNOWN;
+    }
 }
 
 ErrorCode device_registry_status(uint16_t id, DeviceState *state)
@@ -367,12 +425,24 @@ ErrorCode device_registry_status(uint16_t id, DeviceState *state)
     if (e)
     {
         unsigned i = (unsigned)(e - registry.entries);
-        *state = !e->local && registry.remoteKnown[i] && !registry.remoteReachable[i]
-                     ? DEVICE_UNREACHABLE
-                     : e->state;
+        if (!e->local && registry.remoteKnown[i] && !registry.remoteReachable[i])
+        {
+            *state = DEVICE_UNREACHABLE;
+        }
+        else
+        {
+            *state = e->state;
+        }
     }
     hal_unlock(registry.lock);
-    return e ? ERR_OK : DEV_UNKNOWN;
+    if (e)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return DEV_UNKNOWN;
+    }
 }
 
 ErrorCode device_registry_binding(uint8_t pt, uint8_t field, uint32_t *value)
@@ -383,6 +453,7 @@ ErrorCode device_registry_binding(uint8_t pt, uint8_t field, uint32_t *value)
     }
     ErrorCode err = DEV_UNKNOWN;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -390,10 +461,35 @@ ErrorCode device_registry_binding(uint8_t pt, uint8_t field, uint32_t *value)
         {
             continue;
         }
-        *value = field == 0   ? e->binding.bus
-                 : field == 1 ? (e->binding.bus == 0xff ? 0xff : e->binding.address)
-                 : field == 5 ? e->device_id
-                              : e->binding.rows[field - 2];
+        if (field == 0)
+        {
+            *value = e->binding.bus;
+        }
+        else
+        {
+            if (field == 1)
+            {
+                if (e->binding.bus == 0xff)
+                {
+                    *value = 0xff;
+                }
+                else
+                {
+                    *value = e->binding.address;
+                }
+            }
+            else
+            {
+                if (field == 5)
+                {
+                    *value = e->device_id;
+                }
+                else
+                {
+                    *value = e->binding.rows[field - 2];
+                }
+            }
+        }
         err = ERR_OK;
         break;
     }
@@ -420,7 +516,15 @@ ErrorCode device_registry_entry(uint8_t index, DeviceEntry *entry)
         return SYS_INVALID_VALUE;
     }
     hal_lock(registry.lock);
-    ErrorCode err = index < registry.count ? ERR_OK : DEV_UNKNOWN;
+    ErrorCode err;
+    if (index < registry.count)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = DEV_UNKNOWN;
+    }
     if (err == ERR_OK)
     {
         *entry = registry.entries[index];
@@ -443,6 +547,7 @@ ErrorCode device_registry_topic(uint8_t pt, uint16_t ordinal, uint16_t *network)
     }
     ErrorCode err = DEV_UNKNOWN;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -450,7 +555,14 @@ ErrorCode device_registry_topic(uint8_t pt, uint16_t ordinal, uint16_t *network)
         {
             continue;
         }
-        err = ordinal < e->topic_count ? ERR_OK : IO_NOT_DECLARED;
+        if (ordinal < e->topic_count)
+        {
+            err = ERR_OK;
+        }
+        else
+        {
+            err = IO_NOT_DECLARED;
+        }
         if (err == ERR_OK)
         {
             *network = (uint16_t)(e->first_topic_network + ordinal);
@@ -469,6 +581,7 @@ ErrorCode device_registry_set_board_reachable(uint64_t board, uint8_t reachable)
     }
     uint8_t changed = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; i++)
     {
         if (registry.entries[i].local || registry.entries[i].board != board)
@@ -509,6 +622,7 @@ void registry_reachability_round(void)
 
     uint8_t count = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; i++)
     {
         if (registry.remoteDirty[i])
@@ -522,8 +636,24 @@ void registry_reachability_round(void)
                 continue;
             }
             registry_health_reachability_apply_locked(i);
-            DeviceState state = registry.remoteReachable[i] ? DEVICE_STARTING : DEVICE_UNREACHABLE;
-            ErrorCode error = registry.remoteReachable[i] ? ERR_OK : DEV_UNREACHABLE;
+            DeviceState state;
+            if (registry.remoteReachable[i])
+            {
+                state = DEVICE_STARTING;
+            }
+            else
+            {
+                state = DEVICE_UNREACHABLE;
+            }
+            ErrorCode error;
+            if (registry.remoteReachable[i])
+            {
+                error = ERR_OK;
+            }
+            else
+            {
+                error = DEV_UNREACHABLE;
+            }
             if ((!registry.remoteReachable[i] && (e->state != state || e->last_error != error)) ||
                 (registry.remoteReachable[i] && (lost || e->state == DEVICE_UNREACHABLE)))
             {
@@ -535,6 +665,7 @@ void registry_reachability_round(void)
         }
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < count; i++)
     {
         DeviceEntry event = {

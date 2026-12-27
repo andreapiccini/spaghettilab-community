@@ -71,6 +71,7 @@ static void test_full_ring_overwrites_oldest(void)
 static void test_thousand_records_in_time_order(void)
 {
     static LogRecord r[1000];
+
     for (int i = 0; i < 1000; i++)
     {
         simAdvanceUs(1500);
@@ -81,6 +82,7 @@ static void test_thousand_records_in_time_order(void)
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, diagnostics_read(0, r, 1000, &count, &next));
     TEST_ASSERT_EQUAL_UINT16(1000, count);
     TEST_ASSERT_EQUAL_UINT32(1000, next);
+
     for (int i = 1; i < 1000; i++)
     {
         TEST_ASSERT_TRUE(r[i].time_ms >= r[i - 1].time_ms);
@@ -115,9 +117,13 @@ static void test_atomic_level_table_rejects_invalid_tail_before_applying_prefix(
 
 static void test_reader_loss_is_not_the_same_as_total_overwrites(void)
 {
-    uint32_t oldest, next, overwritten, missed;
+    uint32_t oldest;
+    uint32_t next;
+    uint32_t overwritten;
+    uint32_t missed;
     uint16_t count;
     LogRecord record;
+
     for (unsigned i = 0; i < 4100; ++i)
     {
         diagnostics_log(LOG_INFO, LOG_SOURCE_SYSTEM, 0x8001, (int32_t)i, 0);
@@ -138,7 +144,12 @@ static void test_reader_loss_is_not_the_same_as_total_overwrites(void)
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 static void test_profile_level_snapshot_matches_filter_and_preserves_ring(void)
 {
-    uint32_t oldest, next, overwritten, afterOldest, afterNext, afterOverwritten;
+    uint32_t oldest;
+    uint32_t next;
+    uint32_t overwritten;
+    uint32_t afterOldest;
+    uint32_t afterNext;
+    uint32_t afterOverwritten;
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_window(&oldest, &next, &overwritten));
     LogLevel level = LOG_ERROR;
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_profile_level(LOG_SOURCE_CAN_BRIDGE, &level));
@@ -344,8 +355,8 @@ static void test_resume_trace_wrap_and_counter_saturation_are_not_valid_new_samp
     hal_deadline_trace_resume();
     TEST_ASSERT_EQUAL(1, sbb_deadline_resume_trace.count);
     TEST_ASSERT_EQUAL(0, sbb_deadline_resume_trace.invalid);
-    TEST_ASSERT_EQUAL(1, sbb_deadline_resume_trace.worst.resume_us -
-                             sbb_deadline_resume_trace.worst.deadline_us);
+    TEST_ASSERT_EQUAL(
+        1, sbb_deadline_resume_trace.worst.resume_us - sbb_deadline_resume_trace.worst.deadline_us);
     sbb_deadline_resume_trace.count = UINT32_MAX;
     hal_deadline_trace_wait(hal_time_us() + 1);
     simAdvanceUs(1);

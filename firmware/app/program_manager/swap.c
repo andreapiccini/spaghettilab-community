@@ -25,12 +25,16 @@
 #include "runtime_services.h"
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 /* Runtime-owned admission cache; telemetry output never owns these decisions. */
-static uint8_t status_valid, status_loaded, status_executing;
-static uint32_t status_generation, status_alive;
+static uint8_t status_valid;
+static uint8_t status_loaded;
+static uint8_t status_executing;
+static uint32_t status_generation;
+static uint32_t status_alive;
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
 static RuntimeStatusInput status_input_cache;
 static uint32_t status_input_revision;
-static uint8_t status_input_valid, status_input_posted;
+static uint8_t status_input_valid;
+static uint8_t status_input_posted;
 #endif
 #endif
 static uint8_t trial;
@@ -52,14 +56,19 @@ void program_runtime_attached(const uint8_t **bytes, uint32_t *size)
 
 static uint64_t trial_start;
 static uint16_t trial_token;
-static uint8_t trial_slot, previous_slot, previous_stopped;
-static atomic_uint trial_state, trial_start_low;
+static uint8_t trial_slot;
+static uint8_t previous_slot;
+static uint8_t previous_stopped;
+static atomic_uint trial_state;
+static atomic_uint trial_start_low;
 /* ROW-02: no unload/start/delete acknowledgment before physical isolation. */
 static RuntimeCommand pending_command;
-static uint8_t pending, replay;
+static uint8_t pending;
+static uint8_t replay;
 static uint16_t restore_token;
 static ErrorCode restore_reason;
-static uint8_t restore_old, restore_kind;
+static uint8_t restore_old;
+static uint8_t restore_kind;
 
 /* PRG-03: publisher-context hook only touches atomics; no VM or swap here. */
 static void fault(uint8_t topic, const Event *event)
@@ -173,7 +182,16 @@ ErrorCode program_runtime_detach(void)
 static ErrorCode declareTopicEntry(const uint8_t *t, uint8_t count)
 {
     uint16_t chapter = pkgU16(t + 6);
-    OwnerId owner = chapter == UINT16_MAX && (t[10] & TOPIC_FLAG_WRITABLE) ? OWNER_FLOW : OWNER_CAN;
+    OwnerId owner;
+    if (chapter == UINT16_MAX && (t[10] & TOPIC_FLAG_WRITABLE))
+    {
+        owner = OWNER_FLOW;
+    }
+    else
+    {
+        owner = OWNER_CAN;
+    }
+
     for (uint8_t pt = 0; pt < count; ++pt)
     {
         ProtothreadContext *ctx;
@@ -185,27 +203,38 @@ static ErrorCode declareTopicEntry(const uint8_t *t, uint8_t count)
         }
     }
     uint8_t local;
-    return internal_bus_declare(pkgU16(t), (TopicKind)t[2], (TopicFormat)t[3], pkgU16(t + 4), owner,
-                                pkgU16(t + 8), t[10], &local);
+    return internal_bus_declare(pkgU16(t),
+                                (TopicKind)t[2],
+                                (TopicFormat)t[3],
+                                pkgU16(t + 4),
+                                owner,
+                                pkgU16(t + 8),
+                                t[10],
+                                &local);
 }
 
 static ErrorCode declareTopics(const uint8_t *bytes)
 {
-    const uint8_t *index = bytes + 16 + 4 * 8, *topics = bytes + pkgU32(index);
+    const uint8_t *index = bytes + 16 + 4 * 8;
+    const uint8_t *topics = bytes + pkgU32(index);
     uint16_t n = pkgU16(index + 4);
-    uint8_t count, devices;
+    uint8_t count;
+    uint8_t devices;
     interpreter_count(&count);
     device_registry_count(&devices);
+
     /* DeviceEntry stores first local index + count: allocate each range as
        a block, independently of the package's topic serialization order. */
     for (unsigned d = 0; d < devices; ++d)
     {
         DeviceEntry device;
         device_registry_entry((uint8_t)d, &device);
+
         for (unsigned t = 0; t < device.topic_count; ++t)
         {
             uint16_t network = (uint16_t)(device.first_topic_network + t);
             const uint8_t *entry = NULL;
+
             for (unsigned k = 0; k < n; ++k)
             {
                 if (pkgU16(topics + 12 * k) == network)
@@ -225,11 +254,13 @@ static ErrorCode declareTopics(const uint8_t *bytes)
             }
         }
     }
+
     for (unsigned i = 0; i < n; ++i)
     {
         const uint8_t *t = topics + 12 * i;
         uint16_t network = pkgU16(t);
         uint8_t bound = 0;
+
         for (unsigned d = 0; d < devices; ++d)
         {
             DeviceEntry device;
@@ -257,13 +288,15 @@ static ErrorCode declareTopics(const uint8_t *bytes)
  * and total context count before adding any driver to the fresh interpreter. */
 static ErrorCode preflightDevices(void)
 {
-    uint8_t n, count;
+    uint8_t n;
+    uint8_t count;
     ErrorCode err = device_registry_count(&n);
     if (err != ERR_OK)
     {
         return err;
     }
     interpreter_count(&count);
+
     for (unsigned i = 0; i < n; ++i)
     {
         DeviceEntry e;
@@ -298,7 +331,9 @@ static ErrorCode attachDevices(const uint8_t *bytes)
     {
         return err;
     }
-    const uint8_t *index = bytes + 16 + 4 * 8, *topics = bytes + pkgU32(index);
+    const uint8_t *index = bytes + 16 + 4 * 8;
+    const uint8_t *topics = bytes + pkgU32(index);
+
     for (unsigned i = 0; i < n; ++i)
     {
         DeviceEntry e;
@@ -307,10 +342,12 @@ static ErrorCode attachDevices(const uint8_t *bytes)
         {
             continue;
         }
+
         for (unsigned t = 0; t < e.topic_count; ++t)
         {
             uint16_t network = (uint16_t)(e.first_topic_network + t);
             uint8_t owned = 0;
+
             for (unsigned k = 0; k < pkgU16(index + 4); ++k)
             {
                 if (pkgU16(topics + 12 * k) == network &&
@@ -340,6 +377,7 @@ static ErrorCode attachDevices(const uint8_t *bytes)
     {
         return err;
     }
+
     for (unsigned i = 0; i < n; ++i)
     {
         DeviceEntry e;
@@ -354,10 +392,11 @@ static ErrorCode attachDevices(const uint8_t *bytes)
         {
             err = device_registry_set_instance(e.device_id, pt);
         }
+
         for (unsigned t = 0; t < e.topic_count && err == ERR_OK; ++t)
         {
-            err = internal_bus_bind_owner((uint16_t)(e.first_topic_network + t), OWNER_CAN,
-                                          OWNER_PROTOTHREAD(pt));
+            err = internal_bus_bind_owner(
+                (uint16_t)(e.first_topic_network + t), OWNER_CAN, OWNER_PROTOTHREAD(pt));
         }
         if (err != ERR_OK)
         {
@@ -409,7 +448,14 @@ ErrorCode program_manager_prepare_local(const uint8_t *bytes, uint32_t size)
 {
     uint32_t position;
     ErrorCode err = program_manager_verify(bytes, size, &position);
-    return err == ERR_OK ? program_runtime_prepare(bytes, size) : err;
+    if (err == ERR_OK)
+    {
+        return program_runtime_prepare(bytes, size);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 /* PRG-03/05: verification already ran in comm. CRC recheck guards storage
@@ -428,7 +474,15 @@ static ErrorCode loadSlot(uint8_t slot, uint8_t run)
     {
         return err;
     }
-    uint32_t total = size >= 16 ? pkgU32(bytes + 8) : 0;
+    uint32_t total;
+    if (size >= 16)
+    {
+        total = pkgU32(bytes + 8);
+    }
+    else
+    {
+        total = 0;
+    }
     if (total < 80 || total > size || memcmp(bytes, "SBBP", 4) ||
         crc32_update(0, bytes + 16, total - 16) != pkgU32(bytes + 12))
     {
@@ -508,8 +562,8 @@ ErrorCode program_runtime_init(void)
     atomic_store(&trial_state, 0);
     atomic_store(&trial_start_low, 0);
     uint8_t sub;
-    ErrorCode err = internal_bus_add_subscriber(LOG_SOURCE_PROGRAM_MANAGER,
-                                                SUBSCRIBER_SYSTEM_ACTION, fault, &sub);
+    ErrorCode err = internal_bus_add_subscriber(
+        LOG_SOURCE_PROGRAM_MANAGER, SUBSCRIBER_SYSTEM_ACTION, fault, &sub);
     if (err == ERR_OK)
     {
         err = internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR, sub, NULL);
@@ -537,8 +591,10 @@ void program_runtime_command(const RuntimeCommand *command)
     (void)hal_lock(manager.lock);
     uint8_t valid = manager.busy && manager.token == command->arg;
     uint8_t cancelled = manager.jobSession != manager.session && !manager.boot;
-    uint8_t slot = manager.candidate, old = manager.active, ready = manager.ready,
-            boot = manager.boot;
+    uint8_t slot = manager.candidate;
+    uint8_t old = manager.active;
+    uint8_t ready = manager.ready;
+    uint8_t boot = manager.boot;
     uint8_t wasStopped = manager.baseState == PACKAGE_STOPPED;
     (void)hal_unlock(manager.lock);
     if (!valid)
@@ -579,7 +635,15 @@ void program_runtime_command(const RuntimeCommand *command)
     }
     if (command->kind == CMD_PACKAGE_STOP)
     {
-        ErrorCode err = replay ? ERR_OK : scheduler_stop_all();
+        ErrorCode err;
+        if (replay)
+        {
+            err = ERR_OK;
+        }
+        else
+        {
+            err = scheduler_stop_all();
+        }
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
         (void)runtime_services_registry_open();
 #endif
@@ -597,8 +661,25 @@ void program_runtime_command(const RuntimeCommand *command)
     {
         uint8_t count;
         (void)interpreter_count(&count);
-        ErrorCode err = count ? scheduler_start_all() : ERR_OK;
-        emit(err == ERR_OK ? PM_STARTED : PM_STOPPED, command->arg, err, old, old);
+        ErrorCode err;
+        if (count)
+        {
+            err = scheduler_start_all();
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+        uint8_t selectedKind;
+        if (err == ERR_OK)
+        {
+            selectedKind = PM_STARTED;
+        }
+        else
+        {
+            selectedKind = PM_STOPPED;
+        }
+        emit(selectedKind, command->arg, err, old, old);
         return;
     }
     atomic_store(&trial_state, 0);
@@ -619,8 +700,16 @@ void program_runtime_command(const RuntimeCommand *command)
     }
     if (boot)
     {
-        emit(boot == PROGRAM_BOOT_STOPPED ? PM_STOPPED : PM_STARTED, command->arg, ERR_OK, slot,
-             old);
+        uint8_t selectedKind2;
+        if (boot == PROGRAM_BOOT_STOPPED)
+        {
+            selectedKind2 = PM_STOPPED;
+        }
+        else
+        {
+            selectedKind2 = PM_STARTED;
+        }
+        emit(selectedKind2, command->arg, ERR_OK, slot, old);
         return;
     }
     trial_slot = slot;
@@ -701,6 +790,7 @@ ErrorCode program_manager_runtime_round(void)
         RuntimeStatusInput fresh = {0};
         (void)interpreter_count(&count);
         fresh.count = count;
+
         for (uint8_t pt = 0; pt < count; ++pt)
         {
             ProtothreadContext *ctx;
@@ -723,6 +813,7 @@ ErrorCode program_manager_runtime_round(void)
     uint8_t count;
     (void)interpreter_count(&count);
     input.count = count;
+
     for (uint8_t pt = 0; pt < count; ++pt)
     {
         ProtothreadContext *ctx;
@@ -734,7 +825,8 @@ ErrorCode program_manager_runtime_round(void)
         input.turn_max[pt] = ctx->turn_us_max;
     }
 #endif
-    uint8_t loaded = count != 0, executing = loaded && scheduler_execution_enabled();
+    uint8_t loaded = count != 0;
+    uint8_t executing = loaded && scheduler_execution_enabled();
     uint32_t epoch = runtime_services_generation();
     LIGHT_SPAN(106);
     RuntimeStatusOutput output;
@@ -758,8 +850,10 @@ ErrorCode program_manager_runtime_round(void)
     {
         /* Lifecycle publication is immediate, not held behind worker telemetry.
          * This bounded fallback also keeps standalone fixtures functional. */
-        uint8_t n = 0, running[16];
+        uint8_t n = 0;
+        uint8_t running[16];
         uint32_t slowest = 0;
+
         for (uint8_t pt = 0; pt < count; ++pt)
         {
             if ((input.alive_mask & (UINT32_C(1) << pt)) && n < 16)
@@ -803,9 +897,12 @@ ErrorCode program_manager_runtime_round(void)
 #undef input
 #endif
 #else
-    uint8_t count, n = 0, running[16];
+    uint8_t count;
+    uint8_t n = 0;
+    uint8_t running[16];
     uint32_t slowest = 0;
     (void)interpreter_count(&count);
+
     for (uint8_t pt = 0; pt < count; pt++)
     {
         ProtothreadContext *ctx;

@@ -5,8 +5,12 @@
 
 typedef struct
 {
-    uint32_t maximumUs[5], total_us[5];
-    uint32_t runtimeStart, runtimeUs, operationStartUs, operationEndUs;
+    uint32_t maximumUs[5];
+    uint32_t total_us[5];
+    uint32_t runtimeStart;
+    uint32_t runtimeUs;
+    uint32_t operationStartUs;
+    uint32_t operationEndUs;
     uint32_t reserved[2];
 } SamplerStageProfile;
 

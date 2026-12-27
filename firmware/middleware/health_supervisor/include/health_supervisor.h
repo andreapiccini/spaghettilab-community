@@ -15,7 +15,8 @@ typedef enum
 
 typedef struct
 {
-    ErrorCode cause, cleanup_error;
+    ErrorCode cause;
+    ErrorCode cleanup_error;
     PartId part;
     uint8_t isolated;
     uint64_t time_us;

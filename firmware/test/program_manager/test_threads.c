@@ -12,16 +12,21 @@
 #include "isa.h"
 #include "error_codes.h"
 #include "counter_sbp.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t stream[8192];
 static unsigned used;
-static uint32_t id, startRequest, completed;
+static uint32_t id;
+static uint32_t startRequest;
+static uint32_t completed;
 static ErrorCode completionError;
 
 static int send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, framed;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t framed;
     tx.request_id = ++id;
     if (message_codec_encode(&tx, raw, sizeof raw, &len) != ERR_OK ||
         message_codec_frame(raw, len, wire, sizeof wire, &framed) != ERR_OK)
@@ -35,13 +40,16 @@ static int send(void)
 static int take(uint32_t wanted, unsigned timeout_ms)
 {
     uint64_t deadline = hal_time_us() + (uint64_t)timeout_ms * 1000;
+
     while (hal_time_us() < deadline)
     {
         used += simUsbTake(stream + used, sizeof stream - used);
         unsigned at = 0;
+
         while (at < used)
         {
             unsigned end = at;
+
             while (end < used && stream[end])
             {
                 end++;
@@ -82,29 +90,49 @@ static int take(uint32_t wanted, unsigned timeout_ms)
 static int maximumUpload(void)
 {
     static uint8_t bytes[96 + 65535];
-    const unsigned widths[] = {16, 8, 8, 8, 12, 8, 4, 1};
+    const unsigned widths[] = {
+        16,
+        8,
+        8,
+        8,
+        12,
+        8,
+        4,
+        1,
+    };
     memcpy(bytes, "SBBP", 4);
     bytes[4] = 1;
     bytes[6] = 1;
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[8 + i] = (uint8_t)(sizeof bytes >> (8 * i));
     }
+
     for (unsigned i = 0; i < 8; i++)
     {
-        bytes[16 + 8 * i] = (i ? 96 : 80);
+        if (i)
+        {
+            bytes[16 + 8 * i] = 96;
+        }
+        else
+        {
+            bytes[16 + 8 * i] = 80;
+        }
         bytes[22 + 8 * i] = (uint8_t)widths[i];
     }
     bytes[20] = 1;
     bytes[81] = 1;
     bytes[88] = bytes[89] = 255;
     bytes[76] = bytes[77] = 255;
+
     for (unsigned pc = 0; pc + 3 < 65535; pc += 3)
     {
         bytes[96 + pc] = OP_JMP;
     }
     bytes[sizeof bytes - 1] = OP_HALT;
     uint32_t crc = crc32_update(0, bytes + 16, sizeof bytes - 16);
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[12 + i] = (uint8_t)(crc >> (8 * i));
@@ -122,6 +150,7 @@ static int maximumUpload(void)
     {
         return 0;
     }
+
     for (unsigned offset = 0; offset < sizeof bytes; offset += 512)
     {
         unsigned n = sizeof bytes - offset;
@@ -149,14 +178,20 @@ static int maximumUpload(void)
     }
     if (rx.which_body != sbb_Frame_result_tag || rx.body.result.error)
     {
-        uint32_t used = 0, peak = 0;
+        uint32_t used = 0;
+        uint32_t peak = 0;
         simBigMemoryUsage(&used, &peak);
-        fprintf(stderr, "Maximum upload End: body=%u error=0x%04x position=%u used=%u peak=%u\n",
-                (unsigned)rx.which_body, (unsigned)rx.body.result.error,
-                (unsigned)rx.body.result.position, (unsigned)used, (unsigned)peak);
+        fprintf(stderr,
+                "Maximum upload End: body=%u error=0x%04x position=%u used=%u peak=%u\n",
+                (unsigned)rx.which_body,
+                (unsigned)rx.body.result.error,
+                (unsigned)rx.body.result.position,
+                (unsigned)used,
+                (unsigned)peak);
         return 0;
     }
-    uint32_t used, peak;
+    uint32_t used;
+    uint32_t peak;
     simBigMemoryUsage(&used, &peak);
     if (peak > 2u * 1024u * 1024u || simWatchdogFired() || simRestartRequested())
     {
@@ -225,6 +260,7 @@ int main(void)
     uint32_t startId = id;
     startRequest = id;
     uint64_t started = hal_time_us();
+
     for (unsigned i = 0; i < 4; i++)
     {
         struct timespec delay = {1, 0};

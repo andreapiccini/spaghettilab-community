@@ -24,14 +24,23 @@ ErrorCode row_adc_snapshot(float *gain)
 }
 
 static RowStatus rows[16];
-static uint16_t voltage[16], output, limit;
+static uint16_t voltage[16];
+static uint16_t output;
+static uint16_t limit;
 static uint64_t now;
 static unsigned reads;
-static ErrorCode readError, writeError, offError, reserveError;
-static uint8_t reserved, inhibited, queue_full, pwmOn;
+static ErrorCode readError;
+static ErrorCode writeError;
+static ErrorCode offError;
+static ErrorCode reserveError;
+static uint8_t reserved;
+static uint8_t inhibited;
+static uint8_t queue_full;
+static uint8_t pwmOn;
 static uint32_t pwmHz;
 static uint16_t pwmDuty;
-static ErrorCode pwmStartError, pwmStopError;
+static ErrorCode pwmStartError;
+static ErrorCode pwmStopError;
 static HalCompletion notice;
 static unsigned notices;
 static unsigned restarts;
@@ -69,7 +78,14 @@ ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual
     pwmOn = 1;
     pwmHz = hz;
     pwmDuty = duty;
-    *actual = hz > 1 ? hz - 1 : hz;
+    if (hz > 1)
+    {
+        *actual = hz - 1;
+    }
+    else
+    {
+        *actual = hz;
+    }
     return pwmStartError;
 }
 
@@ -117,7 +133,14 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
         return offError;
     }
     output = mv;
-    return mv ? writeError : ERR_OK;
+    if (mv)
+    {
+        return writeError;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_board_limits(uint16_t *fixed, uint16_t *matrix)

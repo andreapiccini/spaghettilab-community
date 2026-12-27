@@ -7,7 +7,8 @@
 #include "hal_platform_services.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static atomic_uint producing, quiet;
+static atomic_uint producing;
+static atomic_uint quiet;
 
 static void delay_us(unsigned us)
 {
@@ -23,7 +24,16 @@ static void producer(void)
         atomic_store(&quiet, 0);
         level ^= 1;
         simSetRowLevel(2, level);
-        simSetRowMv(2, level ? 1200 : 2400);
+        uint16_t selectedMv;
+        if (level)
+        {
+            selectedMv = 1200;
+        }
+        else
+        {
+            selectedMv = 2400;
+        }
+        simSetRowMv(2, selectedMv);
     }
     else
     {
@@ -50,14 +60,17 @@ int main(void)
     }
     uint64_t end = hal_time_us() + 40000;
     unsigned total = 0;
+
     while (hal_time_us() < end)
     {
-        uint16_t values[32], count;
+        uint16_t values[32];
+        uint16_t count;
         ErrorCode err = hal_sampler_read(values, 32, &count);
         if (err != ERR_OK && err != HAL_BUSY)
         {
             return 3;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
             if (values[i] != 1200 && values[i] != 2400)
@@ -74,6 +87,7 @@ int main(void)
     }
     atomic_store(&producing, 0);
     end = hal_time_us() + 100000;
+
     while (!atomic_load(&quiet) && hal_time_us() < end)
     {
         delay_us(100);
@@ -85,14 +99,17 @@ int main(void)
     simSetRowMv(2, 2200);
     end = hal_time_us() + 20000;
     unsigned updated = 0;
+
     while (hal_time_us() < end)
     {
-        uint16_t values[32], count;
+        uint16_t values[32];
+        uint16_t count;
         ErrorCode err = hal_sampler_read(values, 32, &count);
         if (err != ERR_OK && err != HAL_BUSY)
         {
             return 6;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
             if (values[i] == 2200)

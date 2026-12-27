@@ -18,10 +18,13 @@
 #include "error_codes.h"
 #include "system_tables.h"
 static HalQueue *queue;
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t received[16384];
-static uint16_t receivedLen, receivedAt;
-static unsigned calls, changes;
+static uint16_t receivedLen;
+static uint16_t receivedAt;
+static unsigned calls;
+static unsigned changes;
 static ErrorCode rejectChunk;
 static uint8_t wantLog;
 
@@ -47,6 +50,7 @@ void tearDown(void)
 static void pump(void)
 {
     UsbEvent e;
+
     while (hal_queue_receive(queue, &e, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&e));
@@ -57,8 +61,10 @@ static void pump(void)
 
 static void sendRequest(void)
 {
-    uint8_t raw[CODEC_MAX_PACKET], packet[CODEC_MAX_PACKET];
-    uint16_t len, framed;
+    uint8_t raw[CODEC_MAX_PACKET];
+    uint8_t packet[CODEC_MAX_PACKET];
+    uint16_t len;
+    uint16_t framed;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, packet, sizeof packet, &framed));
     simUsbInject(packet, framed);
@@ -68,6 +74,7 @@ static void sendRequest(void)
 static int nextReply(void)
 {
     unsigned end = receivedAt;
+
     while (end < receivedLen && received[end])
     {
         end++;
@@ -83,8 +90,9 @@ static int nextReply(void)
     }
     uint8_t raw[CODEC_MAX_PACKET];
     uint16_t len;
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_unframe(received + receivedAt, end - receivedAt, raw,
-                                                    sizeof raw, &len));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        message_codec_unframe(received + receivedAt, end - receivedAt, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, len, &rx));
     receivedAt = end + 1;
     if (rx.which_body == sbb_Frame_log_tag && !wantLog)
@@ -125,18 +133,28 @@ static void handler(FlowChannel channel, const sbb_Frame *frame)
 
 static void linkHook(uint8_t linked)
 {
-    changes += linked ? 1 : 10;
+    if (linked)
+    {
+        changes += 1;
+    }
+    else
+    {
+        changes += 10;
+    }
 }
 
 static void test_hello_info_and_split_stream(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t len, framed;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t len;
+    uint16_t framed;
     tx.request_id = 7;
     tx.which_body = sbb_Frame_hello_tag;
     tx.body.hello.protocol_version = 1;
     message_codec_encode(&tx, raw, sizeof raw, &len);
     message_codec_frame(raw, len, packet, sizeof packet, &framed);
+
     for (unsigned i = 0; i < framed; i++)
     {
         simUsbInject(packet + i, 1);
@@ -155,7 +173,12 @@ static void test_hello_info_and_split_stream(void)
 
 static void test_optional_hardware_info_distinguishes_unknown_absent_present(void)
 {
-    const MatrixPresence states[] = {MATRIX_UNKNOWN, MATRIX_ABSENT, MATRIX_PRESENT};
+    const MatrixPresence states[] = {
+        MATRIX_UNKNOWN,
+        MATRIX_ABSENT,
+        MATRIX_PRESENT,
+    };
+
     for (unsigned i = 0; i < 3; ++i)
     {
         setUp();
@@ -174,7 +197,11 @@ static void test_optional_hardware_info_distinguishes_unknown_absent_present(voi
 
 static void test_bad_packet_and_overflow_resynchronize(void)
 {
-    uint8_t malformed[] = {2, 0xab, 0};
+    uint8_t malformed[] = {
+        2,
+        0xab,
+        0,
+    };
     simUsbInject(malformed, sizeof malformed);
     pump();
     TEST_ASSERT_TRUE(nextReply());
@@ -182,6 +209,7 @@ static void test_bad_packet_and_overflow_resynchronize(void)
     TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE, rx.body.error.code);
     uint8_t junk[64];
     memset(junk, 1, sizeof junk);
+
     for (unsigned i = 0; i < 12; i++)
     {
         simUsbInject(junk, sizeof junk);
@@ -224,8 +252,10 @@ static void test_handler_duplicate_and_remote_target(void)
     sendRequest();
     TEST_ASSERT_TRUE(nextReply());
     TEST_ASSERT_EQUAL(sbb_Frame_result_tag, rx.which_body);
-    uint8_t original[CODEC_MAX_MESSAGE], duplicate[CODEC_MAX_MESSAGE];
-    uint16_t originalLen, duplicateLen;
+    uint8_t original[CODEC_MAX_MESSAGE];
+    uint8_t duplicate[CODEC_MAX_MESSAGE];
+    uint16_t originalLen;
+    uint16_t duplicateLen;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&rx, original, sizeof original, &originalLen));
     sendRequest();
     TEST_ASSERT_TRUE(nextReply());
@@ -277,7 +307,8 @@ static void test_ping_and_link_timeout(void)
     flow_channel_linked(&linked);
     TEST_ASSERT_EQUAL(0, linked);
     TEST_ASSERT_EQUAL(11, changes);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     internal_bus_read(TOPIC_FLOW_LINK, bytes, &len, &when, &quality);
@@ -313,6 +344,7 @@ static void test_priority_and_partial_write(void)
     wantLog = 1;
     tx.body.log.records.size = 500;
     memset(tx.body.log.records.bytes, 0xab, 500);
+
     for (unsigned i = 0; i < 7; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_send(CHANNEL_USB, &tx, PRIORITY_LOG));
@@ -325,6 +357,7 @@ static void test_priority_and_partial_write(void)
     pump();
     TEST_ASSERT_EQUAL(0, receivedLen);
     simUsbSetSendLimit(7);
+
     for (unsigned i = 0; i < 700; i++)
     {
         pump();
@@ -332,6 +365,7 @@ static void test_priority_and_partial_write(void)
     TEST_ASSERT_TRUE(nextReply());
     TEST_ASSERT_EQUAL(42, rx.request_id);
     unsigned count = 1;
+
     while (nextReply())
     {
         count++;
@@ -351,6 +385,7 @@ static void test_partial_packet_is_not_preempted(void)
     flow_channel_send(CHANNEL_USB, &tx, PRIORITY_LOG);
     pump();
     flow_channel_reply_result(CHANNEL_USB, 99, ERR_OK, 0);
+
     for (unsigned i = 0; i < 80; i++)
     {
         pump();
@@ -373,6 +408,7 @@ static void test_full_notification_queue_delivers_reply_and_drops_exactly_one(vo
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_log_tag;
     tx.body.log.records.size = 16;
+
     for (unsigned i = 0; i < 64; i++)
     {
         tx.body.log.records.bytes[0] = (uint8_t)i;
@@ -385,6 +421,7 @@ static void test_full_notification_queue_delivers_reply_and_drops_exactly_one(vo
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_dropped(&dropped));
     TEST_ASSERT_EQUAL(1, dropped);
     simUsbSetSendLimit(UINT16_MAX);
+
     for (unsigned i = 0; i < 64; i++)
     {
         pump();
@@ -394,6 +431,7 @@ static void test_full_notification_queue_delivers_reply_and_drops_exactly_one(vo
     TEST_ASSERT_EQUAL(42, rx.request_id);
     TEST_ASSERT_TRUE(rx.body.result.ok);
     TEST_ASSERT_EQUAL(123, rx.body.result.position);
+
     for (unsigned i = 1; i < 64; i++)
     {
         TEST_ASSERT_TRUE(nextReply());
@@ -474,8 +512,9 @@ static void test_chunk_handler_failure_does_not_advance(void)
 static void declare(unsigned network, TopicKind kind, OwnerId owner, uint8_t flags)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(network, kind, TOPIC_FORMAT_INT, 0, owner, 100,
-                                                   flags, &local));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(network, kind, TOPIC_FORMAT_INT, 0, owner, 100, flags, &local));
 }
 
 static void subscribe(unsigned id, unsigned network, int unsubscribe)
@@ -494,6 +533,7 @@ static void subscribe(unsigned id, unsigned network, int unsubscribe)
 static void test_values_batches_events_and_unsubscribe(void)
 {
     hello();
+
     for (unsigned i = 0; i < 3; i++)
     {
         declare(400 + i, TOPIC_KIND_VALUE, OWNER_PROTOTHREAD(0), 0);
@@ -502,15 +542,18 @@ static void test_values_batches_events_and_unsubscribe(void)
     declare(500, TOPIC_KIND_EVENT, OWNER_PROTOTHREAD(0), 0);
     subscribe(33, 500, 0);
     unsigned batches = 0;
+
     for (unsigned tick = 0; tick < 100; tick++)
     {
         int32_t value = tick;
+
         for (unsigned i = 0; i < 3; i++)
         {
             internal_bus_publish(400 + i, OWNER_PROTOTHREAD(0), (uint8_t *)&value, 4);
         }
         simAdvanceUs(10000);
         pump();
+
         while (nextReply())
         {
             TEST_ASSERT_EQUAL(sbb_Frame_values_tag, rx.which_body);
@@ -537,6 +580,7 @@ static void test_values_batches_events_and_unsubscribe(void)
     TEST_ASSERT_FALSE(nextReply());
     /* A fresh Hello must not silently restore the old subscriptions. */
     hello();
+
     for (unsigned i = 0; i < 3; i++)
     {
         TEST_ASSERT_EQUAL(
@@ -552,11 +596,21 @@ static void test_values_batches_events_and_unsubscribe(void)
 static void test_subscription_limit_and_owned_write(void)
 {
     hello();
+
     for (unsigned i = 0; i < 65; i++)
     {
         declare(400 + i, TOPIC_KIND_VALUE, OWNER_PROTOTHREAD(0), 0);
         subscribe(100 + i, 400 + i, 0);
-        TEST_ASSERT_EQUAL(i == 64 ? BUS_TOO_MANY_SUBSCRIPTIONS : ERR_OK, rx.body.result.error);
+        UNITY_INT selectedExpected;
+        if (i == 64)
+        {
+            selectedExpected = BUS_TOO_MANY_SUBSCRIPTIONS;
+        }
+        else
+        {
+            selectedExpected = ERR_OK;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, rx.body.result.error);
     }
     declare(600, TOPIC_KIND_VALUE, OWNER_FLOW, TOPIC_FLAG_WRITABLE);
     memset(&tx, 0, sizeof tx);
@@ -568,7 +622,8 @@ static void test_subscription_limit_and_owned_write(void)
     sendRequest();
     TEST_ASSERT_TRUE(nextReply());
     TEST_ASSERT_EQUAL(ERR_OK, rx.body.result.error);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality q;
     internal_bus_read(600, bytes, &len, &when, &q);
@@ -638,6 +693,7 @@ static void test_cached_reply_survives_queue_rejection(void)
     hello();
     flow_channel_register(sbb_Frame_start_tag, handler);
     simUsbSetSendLimit(0);
+
     /* Exhaust descriptors with non-evictable replies. */
     for (unsigned i = 0; i < 64; i++)
     {
@@ -650,6 +706,7 @@ static void test_cached_reply_survives_queue_rejection(void)
     TEST_ASSERT_EQUAL(1, calls);
     simUsbSetSendLimit(UINT16_MAX);
     pump();
+
     while (nextReply())
     {
     }
@@ -662,6 +719,7 @@ static void test_cached_reply_survives_queue_rejection(void)
 static void test_link_quality_stays_fresh_during_pings(void)
 {
     hello();
+
     for (unsigned i = 0; i < 6; i++)
     {
         simAdvanceUs(1000000);
@@ -671,7 +729,8 @@ static void test_link_quality_stays_fresh_during_pings(void)
         sendRequest();
         TEST_ASSERT_TRUE(nextReply());
         internal_bus_check_quality();
-        uint8_t bytes[8], len;
+        uint8_t bytes[8];
+        uint8_t len;
         uint64_t when;
         Quality quality;
         internal_bus_read(TOPIC_FLOW_LINK, bytes, &len, &when, &quality);
@@ -688,14 +747,16 @@ static void test_safety_fault_is_automatically_forwarded_and_session_scoped(void
     int32_t ma = -123;
     uint32_t raw;
     memcpy(&raw, &ma, 4);
-    uint8_t event[8] = {(uint8_t)SAF_SHORT_CIRCUIT,
-                        (uint8_t)(SAF_SHORT_CIRCUIT >> 8),
-                        4,
-                        0,
-                        (uint8_t)raw,
-                        (uint8_t)(raw >> 8),
-                        (uint8_t)(raw >> 16),
-                        (uint8_t)(raw >> 24)};
+    uint8_t event[8] = {
+        (uint8_t)SAF_SHORT_CIRCUIT,
+        (uint8_t)(SAF_SHORT_CIRCUIT >> 8),
+        4,
+        0,
+        (uint8_t)raw,
+        (uint8_t)(raw >> 8),
+        (uint8_t)(raw >> 16),
+        (uint8_t)(raw >> 24),
+    };
     internal_bus_publish(TOPIC_SAFETY_FAULT, LOG_SOURCE_SAFETY_SUPERVISOR, event, 8);
     pump();
     TEST_ASSERT_TRUE(nextReply());
@@ -717,12 +778,16 @@ static void test_safety_fault_is_automatically_forwarded_and_session_scoped(void
 
 /* CAN-04 uses a transport double here; wire/Cyphal integration is tested in
  * can_bridge. These cases assert Flow session, routing and delivery contracts. */
-static uint8_t forwarded[600], tunnelOutput[32][600];
-static uint16_t forwardedLen, tunnelLengths[32];
-static uint64_t forwardedBoard, lastTicket;
+static uint8_t forwarded[600];
+static uint8_t tunnelOutput[32][600];
+static uint16_t forwardedLen;
+static uint16_t tunnelLengths[32];
+static uint64_t forwardedBoard;
+static uint64_t lastTicket;
 static uint32_t lastTunnelEpoch;
 static uint8_t last_node;
-static unsigned forwards, tunnelCount;
+static unsigned forwards;
+static unsigned tunnelCount;
 static ErrorCode forwardError;
 static uint16_t blockedBody;
 static sbb_Frame wireFrame;
@@ -823,14 +888,17 @@ static void test_foreign_requests_preserve_bytes_and_scope_dedup_by_destination(
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_tunnel_reply(111, raw, len, epoch));
     pump();
     unsigned end = receivedAt;
+
     while (end < receivedLen && received[end])
     {
         end++;
     }
     uint8_t actual[600];
     uint16_t actual_len;
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_unframe(received + receivedAt, end - receivedAt, actual,
-                                                    sizeof actual, &actual_len));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        message_codec_unframe(
+            received + receivedAt, end - receivedAt, actual, sizeof actual, &actual_len));
     TEST_ASSERT_EQUAL(len, actual_len);
     TEST_ASSERT_EQUAL_MEMORY(raw, actual, len);
     receivedAt = end + 1;
@@ -998,7 +1066,8 @@ static void test_tunnel_notification_delivery_is_acknowledged_and_source_labelle
                       flow_channel_send_session(CHANNEL_USB, &tx, PRIORITY_STOPPED, epoch, 0));
     TEST_ASSERT_EQUAL(HAL_BUSY, flow_channel_round());
     uint64_t ticket = lastTicket;
-    uint8_t pending, delivered;
+    uint8_t pending;
+    uint8_t delivered;
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_stop_state(3, epoch, 123, &pending, &delivered));
     TEST_ASSERT_TRUE(pending);
     TEST_ASSERT_FALSE(delivered);
@@ -1036,8 +1105,10 @@ static void test_tunnel_notification_delivery_is_acknowledged_and_source_labelle
     blockedBody = 0;
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     TEST_ASSERT_FALSE(flow_channel_retained_pending(epoch));
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(tunnelOutput[tunnelCount - 1],
-                                                   tunnelLengths[tunnelCount - 1], &wireFrame));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      message_codec_decode(tunnelOutput[tunnelCount - 1],
+                                           tunnelLengths[tunnelCount - 1],
+                                           &wireFrame));
     TEST_ASSERT_EQUAL_UINT64(uid, wireFrame.target_board);
     TEST_ASSERT_EQUAL(512, wireFrame.body.samples.data.size);
     TEST_ASSERT_EQUAL(0, simUsbTake(received, sizeof received));
@@ -1063,8 +1134,10 @@ static void test_virtual_controller_owns_upload_sequence_and_reset_discards_it(v
     TEST_ASSERT_EQUAL(ERR_OK, tunnelRequest(9));
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     TEST_ASSERT_EQUAL(2, calls);
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(tunnelOutput[tunnelCount - 1],
-                                                   tunnelLengths[tunnelCount - 1], &wireFrame));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      message_codec_decode(tunnelOutput[tunnelCount - 1],
+                                           tunnelLengths[tunnelCount - 1],
+                                           &wireFrame));
     TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, wireFrame.which_body);
     TEST_ASSERT_EQUAL(1, wireFrame.body.ack.next_index);
     TEST_ASSERT_EQUAL(ERR_OK, tunnelRequest(9));
@@ -1075,8 +1148,10 @@ static void test_virtual_controller_owns_upload_sequence_and_reset_discards_it(v
     TEST_ASSERT_EQUAL(ERR_OK, tunnelRequest(9));
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     TEST_ASSERT_EQUAL(2, calls);
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(tunnelOutput[tunnelCount - 1],
-                                                   tunnelLengths[tunnelCount - 1], &wireFrame));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      message_codec_decode(tunnelOutput[tunnelCount - 1],
+                                           tunnelLengths[tunnelCount - 1],
+                                           &wireFrame));
     TEST_ASSERT_EQUAL(1, wireFrame.body.ack.next_index);
     tx.request_id = 103;
     tx.body.load_chunk.index = 1;
@@ -1084,8 +1159,10 @@ static void test_virtual_controller_owns_upload_sequence_and_reset_discards_it(v
     TEST_ASSERT_EQUAL(ERR_OK, tunnelRequest(9));
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     TEST_ASSERT_EQUAL(2, calls);
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(tunnelOutput[tunnelCount - 1],
-                                                   tunnelLengths[tunnelCount - 1], &wireFrame));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      message_codec_decode(tunnelOutput[tunnelCount - 1],
+                                           tunnelLengths[tunnelCount - 1],
+                                           &wireFrame));
     TEST_ASSERT_EQUAL(COM_INTEGRITY, wireFrame.body.error.code);
     tx.request_id = 104;
     tx.body.load_chunk.crc32 ^= 1;
@@ -1097,8 +1174,10 @@ static void test_virtual_controller_owns_upload_sequence_and_reset_discards_it(v
     TEST_ASSERT_EQUAL(ERR_OK, tunnelRequest(9));
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     TEST_ASSERT_EQUAL(3, calls);
-    TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(tunnelOutput[tunnelCount - 1],
-                                                   tunnelLengths[tunnelCount - 1], &wireFrame));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      message_codec_decode(tunnelOutput[tunnelCount - 1],
+                                           tunnelLengths[tunnelCount - 1],
+                                           &wireFrame));
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, wireFrame.body.error.code);
 }
 
@@ -1113,6 +1192,7 @@ static void test_foreign_admission_pressure_cannot_release_local_deferred_reques
     sendRequest();
     TEST_ASSERT_EQUAL(1, calls);
     tx.which_body = sbb_Frame_read_rows_tag;
+
     for (unsigned i = 1; i <= 15; i++)
     {
         tx.target_board = 0x100000000ull + i;
@@ -1163,6 +1243,7 @@ static void test_blocked_usb_and_preserved_resync_delimiter_do_not_stall_tunnel(
     tx.body.hello.protocol_version = 1;
     sendRequest();
     unsigned end = 0;
+
     while (end < receivedLen && received[end])
     {
         end++;
@@ -1203,7 +1284,8 @@ test_reverse_notification_receipts_survive_partial_delivery_and_do_not_ack_local
     TEST_ASSERT_EQUAL(sbb_Frame_stopped_at_tag, rx.which_body);
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_delivery_state(epoch, ticket, &state));
     TEST_ASSERT_EQUAL(FLOW_DELIVERY_DELIVERED, state);
-    uint8_t pending, delivered;
+    uint8_t pending;
+    uint8_t delivered;
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_stop_state(3, epoch, 123, &pending, &delivered));
     TEST_ASSERT_FALSE(pending);
     TEST_ASSERT_FALSE(delivered);
@@ -1229,6 +1311,7 @@ static void test_reverse_notification_receipts_are_bounded_and_report_queue_evic
     message_codec_encode(&tx, raw, sizeof raw, &len);
     uint32_t epoch = flow_channel_epoch();
     uint64_t tickets[8] = {0};
+
     for (unsigned i = 0; i < 7; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK,
@@ -1254,6 +1337,7 @@ static void test_reverse_notification_receipts_are_bounded_and_report_queue_evic
                       flow_channel_on_tunnel_notification(111, raw, len, epoch, &extra));
     flow_channel_release_delivery(epoch, tickets[0]);
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_tunnel_notification(111, raw, len, epoch, &extra));
+
     for (unsigned i = 1; i < 8; i++)
     {
         flow_channel_release_delivery(epoch, tickets[i]);
@@ -1439,7 +1523,8 @@ static void test_psram_frames_fail_closed_and_retry_after_startup_failure(void)
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_init(0));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_init());
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(32, sizeof(UsbEvent), &queue));
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     simSetBigMemoryLimit(before + 2u * sizeof(sbb_Frame) - 1u);
     TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY, flow_channel_init(queue));
@@ -1459,11 +1544,13 @@ static void test_psram_frames_fail_closed_and_retry_after_startup_failure(void)
 static void test_psram_reply_cache_keeps_eight_records_and_clear_keeps_reservation(void)
 {
     hello();
+
     for (uint32_t id = 2000; id < 2008; ++id)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_reply_result(CHANNEL_USB, id, SYS_INVALID_VALUE, 0));
     }
     ErrorCode status;
+
     for (uint32_t id = 2000; id < 2008; ++id)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_tx_reply_status(CHANNEL_USB, id, &status));
@@ -1471,11 +1558,13 @@ static void test_psram_reply_cache_keeps_eight_records_and_clear_keeps_reservati
     }
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_reply_result(CHANNEL_USB, 2008, ERR_OK, 0));
     TEST_ASSERT_EQUAL(BUS_EMPTY, flow_tx_reply_status(CHANNEL_USB, 2000, &status));
+
     for (uint32_t id = 2001; id <= 2008; ++id)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_tx_reply_status(CHANNEL_USB, id, &status));
     }
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     flow_tx_clear();
     simBigMemoryUsage(&after, NULL);
@@ -1492,7 +1581,8 @@ static void test_psram_reply_cache_refuses_partial_startup_and_retries_without_l
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_init(0));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_init());
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(32, sizeof(UsbEvent), &queue));
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
 #if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
     simSetBigMemoryLimit(before + 2u * sizeof(sbb_Frame));
@@ -1522,13 +1612,15 @@ static void test_psram_reply_cache_rolls_back_after_tx_lock_failure(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(32, sizeof(UsbEvent), &queue));
     HalLock *extra = NULL;
     unsigned count = 0;
+
     while (hal_lock_create(&extra) == ERR_OK)
     {
         ++count;
         TEST_ASSERT_LESS_THAN(256, count);
     }
     TEST_ASSERT_GREATER_THAN(0, count);
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY, flow_channel_init(queue));
     simBigMemoryUsage(&after, NULL);

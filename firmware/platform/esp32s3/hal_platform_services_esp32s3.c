@@ -45,8 +45,11 @@ static const BaseType_t group_core[] = {
 };
 
 static const char *const context_name[CONTEXT_COUNT] = {
-    [CONTEXT_SAFETY] = "safety",    [CONTEXT_RUNTIME] = "runtime", [CONTEXT_COMM] = "comm",
-    [CONTEXT_CAN] = "can",          [CONTEXT_SYSTEM] = "system",
+    [CONTEXT_SAFETY] = "safety",
+    [CONTEXT_RUNTIME] = "runtime",
+    [CONTEXT_COMM] = "comm",
+    [CONTEXT_CAN] = "can",
+    [CONTEXT_SYSTEM] = "system",
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     [CONTEXT_SERVICE] = "services",
 #endif
@@ -58,7 +61,8 @@ static const char *const context_name[CONTEXT_COUNT] = {
  * use their own worker tasks, not Runtime's notification slot. */
 volatile uint32_t sbb_runtime_service_task_heap_bytes;
 /* Startup-only bench snapshots; no periodic scan or SDK configuration change. */
-volatile uint32_t sbb_runtime_service_internal_free, sbb_runtime_service_internal_largest;
+volatile uint32_t sbb_runtime_service_internal_free;
+volatile uint32_t sbb_runtime_service_internal_largest;
 static HalQueue *runtime_events;
 static atomic_uintptr_t runtime_receiver;
 #if defined(SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING) && SBB_EXPERIMENT_TIMER_NOTIFY_ONLY_WAITING
@@ -73,6 +77,7 @@ uint32_t hal_row_lock_trace_context(void)
 {
     uintptr_t self = (uintptr_t)xTaskGetCurrentTaskHandle();
     uint32_t meta = (uint32_t)xPortGetCoreID() << 8;
+
     for (unsigned i = 0; i < CONTEXT_COUNT; ++i)
     {
         if (atomic_load_explicit(&rowTraceTasks[i], memory_order_acquire) == self)
@@ -80,7 +85,12 @@ uint32_t hal_row_lock_trace_context(void)
             return meta | (i + 1u);
         }
     }
-    return meta | (hal_runtime_trace_owner() ? (CONTEXT_RUNTIME + 1u) : 0u);
+    uint32_t selectedFlags = (meta);
+    if (hal_runtime_trace_owner())
+    {
+        selectedFlags |= CONTEXT_RUNTIME + 1u;
+    }
+    return selectedFlags;
 }
 #endif
 #if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
@@ -124,9 +134,14 @@ uint8_t platform_runtime_timer_signal(void)
 {
     /* pending is already published by the core1 IRQ. The owner rechecks it
      * AFTER publishing waiting, so skipping a running owner cannot lose wake. */
-    return atomic_load_explicit(&timerReceiverWaiting, memory_order_seq_cst)
-               ? hal_runtime_deadline_signal()
-               : 0;
+    if (atomic_load_explicit(&timerReceiverWaiting, memory_order_seq_cst))
+    {
+        return hal_runtime_deadline_signal();
+    }
+    else
+    {
+        return 0;
+    }
 }
 #endif
 static void runtimeNotify(void)
@@ -169,9 +184,15 @@ ErrorCode hal_runtime_receive(HalQueue *queue, void *item, uint32_t timeout_us)
     {
         return HAL_EMPTY;
     }
-    TickType_t ticks =
-        timeout_us ? (TickType_t)(((uint64_t)timeout_us * configTICK_RATE_HZ + 999999u) / 1000000u)
-                   : 0;
+    TickType_t ticks;
+    if (timeout_us)
+    {
+        ticks = (TickType_t)(((uint64_t)timeout_us * configTICK_RATE_HZ + 999999u) / 1000000u);
+    }
+    else
+    {
+        ticks = 0;
+    }
     uint32_t bits = 0;
     /* Clear only on EXIT: a producer between the queue test and wait persists. */
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
@@ -202,7 +223,14 @@ ErrorCode hal_runtime_receive(HalQueue *queue, void *item, uint32_t timeout_us)
     {
         return ERR_OK;
     }
-    return notified == pdTRUE || hal_deadline_pending() ? HAL_EMPTY : HAL_TIMEOUT;
+    if (notified == pdTRUE || hal_deadline_pending())
+    {
+        return HAL_EMPTY;
+    }
+    else
+    {
+        return HAL_TIMEOUT;
+    }
 }
 #endif
 
@@ -210,6 +238,7 @@ ErrorCode hal_runtime_receive(HalQueue *queue, void *item, uint32_t timeout_us)
 static void context_task(void *arg)
 {
     ContextRound round = (ContextRound)arg;
+
     for (;;)
     {
         round();
@@ -235,9 +264,17 @@ ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup grou
     {
         esp_bootloader_desc_t description = {0};
         esp_err_t error = esp_ota_get_bootloader_description(NULL, &description);
+
         for (unsigned i = 0; i < 32; ++i)
         {
-            sbb_flash_bootloader_meta.idf_ver[i] = error == ESP_OK ? description.idf_ver[i] : 0;
+            if (error == ESP_OK)
+            {
+                sbb_flash_bootloader_meta.idf_ver[i] = description.idf_ver[i];
+            }
+            else
+            {
+                sbb_flash_bootloader_meta.idf_ver[i] = 0;
+            }
         }
         sbb_flash_bootloader_meta.error = error;
         sbb_flash_bootloader_meta.done = 1;
@@ -257,13 +294,24 @@ ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup grou
     }
 #endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-    size_t beforeService =
-        id == CONTEXT_SERVICE ? heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) : 0;
+    size_t beforeService;
+    if (id == CONTEXT_SERVICE)
+    {
+        beforeService = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    }
+    else
+    {
+        beforeService = 0;
+    }
 #endif
     TaskHandle_t handle = NULL;
-    BaseType_t ok =
-        xTaskCreatePinnedToCore(context_task, context_name[id], stack_bytes, (void *)round,
-                                tskIDLE_PRIORITY + priority, &handle, core);
+    BaseType_t ok = xTaskCreatePinnedToCore(context_task,
+                                            context_name[id],
+                                            stack_bytes,
+                                            (void *)round,
+                                            tskIDLE_PRIORITY + priority,
+                                            &handle,
+                                            core);
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
     if (ok == pdPASS)
     {
@@ -283,8 +331,14 @@ ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup grou
     {
         extern volatile uint32_t sbb_runtime_service_task_heap_bytes;
         size_t after = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
-        sbb_runtime_service_task_heap_bytes =
-            beforeService > after ? (uint32_t)(beforeService - after) : 0;
+        if (beforeService > after)
+        {
+            sbb_runtime_service_task_heap_bytes = (uint32_t)(beforeService - after);
+        }
+        else
+        {
+            sbb_runtime_service_task_heap_bytes = 0;
+        }
         sbb_runtime_service_internal_free = (uint32_t)after;
         sbb_runtime_service_internal_largest =
             (uint32_t)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
@@ -297,7 +351,14 @@ ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup grou
     {
         SBB_CPU_TASK_REGISTER((unsigned)id, handle);
     }
-    return ok == pdPASS ? ERR_OK : SYS_OUT_OF_MEMORY;
+    if (ok == pdPASS)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return SYS_OUT_OF_MEMORY;
+    }
 }
 
 /* Backlog: HAL-03. HalQueue* is a FreeRTOS QueueHandle_t. */
@@ -349,7 +410,14 @@ ErrorCode hal_queue_send(HalQueue *queue, const void *item)
         }
 #endif
     }
-    return ok == pdTRUE ? ERR_OK : HAL_QUEUE_FULL;
+    if (ok == pdTRUE)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_QUEUE_FULL;
+    }
 }
 
 /* Backlog: HAL-03. timeout_us rounded up to whole ticks. */
@@ -368,7 +436,14 @@ ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us)
             ticks = 1;
         }
     }
-    return xQueueReceive((QueueHandle_t)queue, item, ticks) == pdTRUE ? ERR_OK : HAL_TIMEOUT;
+    if (xQueueReceive((QueueHandle_t)queue, item, ticks) == pdTRUE)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_TIMEOUT;
+    }
 }
 
 /* Backlog: HAL-03. HalLock* is a FreeRTOS mutex. */
@@ -409,8 +484,8 @@ ErrorCode hal_lock(HalLock *lock)
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
     hal_row_lock_trace_take_begin(lock, (uint32_t)(uintptr_t)__builtin_return_address(0));
     BaseType_t taken = xSemaphoreTake((SemaphoreHandle_t)lock, portMAX_DELAY);
-    hal_row_lock_trace_take_end(lock, (uint32_t)(uintptr_t)__builtin_return_address(0),
-                                taken == pdTRUE);
+    hal_row_lock_trace_take_end(
+        lock, (uint32_t)(uintptr_t)__builtin_return_address(0), taken == pdTRUE);
 #else
     xSemaphoreTake((SemaphoreHandle_t)lock, portMAX_DELAY);
 #endif
@@ -418,8 +493,8 @@ ErrorCode hal_lock(HalLock *lock)
     (!defined(SBB_DIAG_R2_LATENCY_LIGHT) || !SBB_DIAG_R2_LATENCY_LIGHT)
     if (sample.active)
     {
-        hal_deadline_trace_lock_end(&sample, (uint32_t)(uintptr_t)lock,
-                                    (uint32_t)(uintptr_t)__builtin_return_address(0));
+        hal_deadline_trace_lock_end(
+            &sample, (uint32_t)(uintptr_t)lock, (uint32_t)(uintptr_t)__builtin_return_address(0));
     }
 #endif
     return ERR_OK;
@@ -436,10 +511,17 @@ ErrorCode hal_try_lock(HalLock *lock)
 #endif
     BaseType_t taken = xSemaphoreTake((SemaphoreHandle_t)lock, 0);
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
-    hal_row_lock_trace_take_end(lock, (uint32_t)(uintptr_t)__builtin_return_address(0),
-                                taken == pdTRUE);
+    hal_row_lock_trace_take_end(
+        lock, (uint32_t)(uintptr_t)__builtin_return_address(0), taken == pdTRUE);
 #endif
-    return taken == pdTRUE ? ERR_OK : HAL_BUSY;
+    if (taken == pdTRUE)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode hal_unlock(HalLock *lock)
@@ -463,7 +545,14 @@ ErrorCode hal_big_alloc(uint32_t size, void **ptr)
         return HAL_INVALID_PARAM;
     }
     *ptr = heap_caps_calloc(1, size, MALLOC_CAP_SPIRAM);
-    return *ptr != NULL ? ERR_OK : SYS_OUT_OF_MEMORY;
+    if (*ptr != NULL)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return SYS_OUT_OF_MEMORY;
+    }
 }
 
 /* Backlog: HAL-03. */

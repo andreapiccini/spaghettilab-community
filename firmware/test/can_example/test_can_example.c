@@ -31,7 +31,10 @@ void tearDown(void)
 static void test_both_demo_packages_pass_typed_and_device_reference_checks(void)
 {
     uint32_t at = 0;
-    uint16_t ids[] = {7, 13};
+    uint16_t ids[] = {
+        7,
+        13,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, program_manager_verify(demo_temp_a_sbp, sizeof demo_temp_a_sbp, &at));
     ErrorCode error = program_manager_verify(demo_led_b_sbp, sizeof demo_led_b_sbp, &at);
     if (error != ERR_OK)
@@ -39,8 +42,9 @@ static void test_both_demo_packages_pass_typed_and_device_reference_checks(void)
         printf("LED package verification: error=0x%04x position=%u\n", error, (unsigned)at);
     }
     TEST_ASSERT_EQUAL(ERR_OK, error);
-    TEST_ASSERT_EQUAL(ERR_OK, program_package_check_devices(demo_temp_a_sbp, sizeof demo_temp_a_sbp,
-                                                            ids, 2, &at));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        program_package_check_devices(demo_temp_a_sbp, sizeof demo_temp_a_sbp, ids, 2, &at));
     TEST_ASSERT_EQUAL(
         ERR_OK, program_package_check_devices(demo_led_b_sbp, sizeof demo_led_b_sbp, ids, 2, &at));
 }

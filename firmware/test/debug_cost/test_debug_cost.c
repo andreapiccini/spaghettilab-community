@@ -45,12 +45,14 @@ static int run(Turn fn, uint64_t *ns, ProtothreadContext *snapshot)
     {
         return 0;
     }
-    uint64_t before, after;
+    uint64_t before;
+    uint64_t after;
     if (!clockNs(&before))
     {
         return 0;
     }
     uint32_t count = 0;
+
     while (count < INSTRUCTIONS)
     {
         TurnResult result;
@@ -75,7 +77,8 @@ static int run(Turn fn, uint64_t *ns, ProtothreadContext *snapshot)
 
 static int cmp(const void *a, const void *b)
 {
-    double x = *(const double *)a, y = *(const double *)b;
+    double x = *(const double *)a;
+    double y = *(const double *)b;
     return (x > y) - (x < y);
 }
 
@@ -93,8 +96,10 @@ int main(int argc, char **argv)
     {
         return 1;
     }
-    ProtothreadContext base, actual;
-    uint64_t b, a;
+    ProtothreadContext base;
+    ProtothreadContext actual;
+    uint64_t b;
+    uint64_t a;
     if (!run(run_fast, &b, &base) || !run(interpreter_run_turn, &a, &actual) ||
         memcmp(&base, &actual, sizeof base))
     {
@@ -109,23 +114,60 @@ int main(int argc, char **argv)
     double deltas[SAMPLES];
     puts(
         "{\"instructions_per_sample_per_path\":1000000,\"clock\":\"process_cpu_ns\",\"baseline\":\"production run_fast\",\"candidate\":\"production interpreter_run_turn with empty debug\",\"pairs\":[");
+
     for (unsigned i = 0; i < SAMPLES; i++)
     {
-        int ok = i & 1 ? (run(interpreter_run_turn, &a, &actual) && run(run_fast, &b, &base))
-                       : (run(run_fast, &b, &base) && run(interpreter_run_turn, &a, &actual));
+        int ok;
+        if (i & 1)
+        {
+            ok = (run(interpreter_run_turn, &a, &actual) && run(run_fast, &b, &base));
+        }
+        else
+        {
+            ok = (run(run_fast, &b, &base) && run(interpreter_run_turn, &a, &actual));
+        }
         if (!ok || memcmp(&base, &actual, sizeof base))
         {
             return 3;
         }
         deltas[i] = 100.0 * ((double)a / (double)b - 1.0);
+        const char *selectedText;
+        if (i)
+        {
+            selectedText = ",\n";
+        }
+        else
+        {
+            selectedText = "";
+        }
         printf("%s{\"baseline_ns\":%llu,\"dispatch_ns\":%llu,\"delta_percent\":%.9f}",
-               i ? ",\n" : "", (unsigned long long)b, (unsigned long long)a, deltas[i]);
+               selectedText,
+               (unsigned long long)b,
+               (unsigned long long)a,
+               deltas[i]);
     }
     qsort(deltas, SAMPLES, sizeof deltas[0], cmp);
     double median = deltas[SAMPLES / 2];
     unsigned passed = median > -1.0 && median < 1.0;
+    const char *selectedText2;
+    if (passed)
+    {
+        selectedText2 = "true";
+    }
+    else
+    {
+        selectedText2 = "false";
+    }
     printf(
         "\n],\"median_paired_delta_percent\":%.9f,\"absolute_delta_below_one_percent\":%s,\"physical_esp_timing_proven\":false}\n",
-        median, passed ? "true" : "false");
-    return passed ? 0 : 4;
+        median,
+        selectedText2);
+    if (passed)
+    {
+        return 0;
+    }
+    else
+    {
+        return 4;
+    }
 }

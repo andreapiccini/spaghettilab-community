@@ -19,17 +19,25 @@
 #include "uavcan/node/GetInfo_1_0.h"
 static sbb_TopologyDiff diffPages[64];
 static unsigned diffCount;
-static uint8_t peerFirmware = 2, peerIsa = 1;
-static HalQueue *usb, *can;
-static sbb_Frame tx, rx, decoded;
-static uint32_t ids, wanted;
-static uint8_t answered, wire[16384], local;
+static uint8_t peerFirmware = 2;
+static uint8_t peerIsa = 1;
+static HalQueue *usb;
+static HalQueue *can;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
+static uint32_t ids;
+static uint32_t wanted;
+static uint8_t answered;
+static uint8_t wire[16384];
+static uint8_t local;
 static unsigned used;
 static RemoteBoard roster[32];
 
 static void pump(void)
 {
     UsbEvent event;
+
     while (hal_queue_receive(usb, &event, 0) == ERR_OK)
     {
         flow_channel_on_usb(&event);
@@ -38,9 +46,11 @@ static void pump(void)
     flow_channel_round();
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             end++;
@@ -73,8 +83,10 @@ static void pump(void)
 
 static void sendOnly(void)
 {
-    uint8_t raw[600], bytes[600];
-    uint16_t n, size;
+    uint8_t raw[600];
+    uint8_t bytes[600];
+    uint16_t n;
+    uint16_t size;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
@@ -85,6 +97,7 @@ static void sendOnly(void)
 static void request(void)
 {
     sendOnly();
+
     for (unsigned i = 0; i < 200 && !answered; i++)
     {
         pump();
@@ -136,12 +149,21 @@ void tearDown(void)
 static uint16_t crc16(const uint8_t *data, unsigned length)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < length; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned b = 0; b < 8; b++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -161,7 +183,9 @@ static void inject(uint32_t id, const uint8_t *data, unsigned length, uint8_t ti
         bytes[total++] = (uint8_t)(crc >> 8);
         bytes[total++] = (uint8_t)crc;
     }
-    unsigned at = 0, frame_index = 0;
+    unsigned at = 0;
+    unsigned frame_index = 0;
+
     do
     {
         CanFrame frame = {.id = id, .timestamp_us = hal_time_us()};
@@ -176,10 +200,23 @@ static void inject(uint32_t id, const uint8_t *data, unsigned length, uint8_t ti
         }
         at += n;
         frame.len = n + 1;
-        frame.data[n] = (uint8_t)(tid | (!frame_index ? 0x80 : 0) | (at == total ? 0x40 : 0) |
-                                  (!(frame_index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!frame_index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == total)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(frame_index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags);
         simCanInject(&frame);
         CanFrame input;
+
         while (hal_queue_receive(can, &input, 0) == ERR_OK)
         {
             TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&input));
@@ -191,6 +228,7 @@ static void inject(uint32_t id, const uint8_t *data, unsigned length, uint8_t ti
 static void heartbeat(uint8_t node, uint32_t uptime, uint8_t tid, uint8_t version)
 {
     uint8_t data[7] = {0};
+
     for (unsigned i = 0; i < 4; i++)
     {
         data[i] = (uint8_t)(uptime >> (8 * i));
@@ -203,6 +241,7 @@ static uint8_t takeQuery(uint8_t destination, uint8_t *tid)
 {
     CanFrame frame;
     uint8_t found = 0;
+
     while (simCanTake(&frame))
     {
         if ((frame.id & (1u << 25)) && (frame.id & (1u << 24)) && ((frame.id >> 14) & 511) == 430 &&
@@ -217,7 +256,9 @@ static uint8_t takeQuery(uint8_t destination, uint8_t *tid)
 
 static void infoReply(uint8_t node, uint64_t uid, const char *name, uint8_t worst)
 {
-    uint8_t tid = 0, found = 0;
+    uint8_t tid = 0;
+    uint8_t found = 0;
+
     for (unsigned rounds = 0; rounds < 64 && !found; rounds++)
     {
         topology_discovery_round();
@@ -226,22 +267,47 @@ static void infoReply(uint8_t node, uint64_t uid, const char *name, uint8_t wors
     }
     TEST_ASSERT_TRUE(found);
     uavcan_node_GetInfo_Response_1_0 info = {0};
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(uid >> (8 * i));
     }
     info.protocol_version.major = 1;
-    info.software_version.major = worst ? 255 : peerFirmware;
-    info.software_version.minor = worst ? 255 : 3;
-    info.software_vcs_revision_id = ((uint64_t)(worst ? 255 : peerIsa) << 32) |
-                                    ((uint64_t)(worst ? 255 : 0) << 16) | (worst ? 65535 : 1);
+    if (worst)
+    {
+        info.software_version.major = 255;
+    }
+    else
+    {
+        info.software_version.major = peerFirmware;
+    }
+    if (worst)
+    {
+        info.software_version.minor = 255;
+    }
+    else
+    {
+        info.software_version.minor = 3;
+    }
+    uint64_t isaRevision = peerIsa;
+    uint64_t apiRevision = 0;
+    uint64_t limitsRevision = 1;
+    if (worst)
+    {
+        isaRevision = 255;
+        apiRevision = 255;
+        limitsRevision = 65535;
+    }
+    info.software_vcs_revision_id = (isaRevision << 32) | (apiRevision << 16) | limitsRevision;
     info.name.count = strlen(name);
     memcpy(info.name.elements, name, info.name.count);
     uint8_t data[448];
     size_t size = sizeof data;
     TEST_ASSERT_EQUAL(0, uavcan_node_GetInfo_Response_1_0_serialize_(&info, data, &size));
-    inject((5u << 26) | (1u << 25) | (430u << 14) | ((uint32_t)local << 7) | node, data,
-           (unsigned)size, tid);
+    inject((5u << 26) | (1u << 25) | (430u << 14) | ((uint32_t)local << 7) | node,
+           data,
+           (unsigned)size,
+           tid);
 }
 
 static unsigned snapshot(void)
@@ -291,6 +357,7 @@ static void test_silent_lost_and_recovery_emit_canonical_presence_events(void)
     heartbeat(1, 1, 0, 0);
     infoReply(1, 0x112233445566, "board.one", 0);
     Event event;
+
     while (internal_bus_next_event(subscriber, &event) == ERR_OK)
     {
     }
@@ -308,7 +375,14 @@ static void test_silent_lost_and_recovery_emit_canonical_presence_events(void)
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_next_event(subscriber, &event));
     TEST_ASSERT_EQUAL(8, event.len);
     TEST_ASSERT_EQUAL(REMOTE_BOARD_LOST, event.data[1]);
-    const uint8_t uid[] = {0x66, 0x55, 0x44, 0x33, 0x22, 0x11};
+    const uint8_t uid[] = {
+        0x66,
+        0x55,
+        0x44,
+        0x33,
+        0x22,
+        0x11,
+    };
     TEST_ASSERT_EQUAL_MEMORY(uid, event.data + 2, 6);
     heartbeat(1, 4, 1, 0);
     infoReply(1, 0x112233445566, "board.one", 0);
@@ -323,6 +397,7 @@ static void proveClockSource(uint8_t source)
     uint64_t common;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &common));
     uint8_t bytes[8] = {0};
+
     for (unsigned i = 0; i < 7; i++)
     {
         bytes[i] = (uint8_t)(common >> (8 * i));
@@ -340,7 +415,15 @@ static void clockReference(void)
         simAdvanceUs(500001 - hal_time_us());
     }
     uint64_t now = hal_time_us();
-    uint8_t source = local == 1 ? 2 : 1;
+    uint8_t source;
+    if (local == 1)
+    {
+        source = 2;
+    }
+    else
+    {
+        source = 1;
+    }
     CanFrame frame = {.id = (3u << 26) | (3u << 21) | (7168u << 8) | source,
                       .len = 8,
                       .timestamp_us = now - 500000};
@@ -348,6 +431,7 @@ static void clockReference(void)
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&frame));
     uint64_t previous = frame.timestamp_us;
     frame.timestamp_us = now;
+
     for (unsigned i = 0; i < 7; i++)
     {
         frame.data[i] = (uint8_t)(previous >> (8 * i));
@@ -362,7 +446,8 @@ static void test_same_uid_new_node_retains_source_index_and_changes_route_owner(
     clockReference();
     heartbeat(1, 1, 0, 0);
     infoReply(1, 0x111111, "board.one", 0);
-    RemoteBoard before, after;
+    RemoteBoard before;
+    RemoteBoard after;
     topology_discovery_find(0x111111, &before);
     internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, NULL);
     internal_bus_set_sharing(0x200, TOPIC_ROLE_RECEIVED, 7);
@@ -377,7 +462,8 @@ static void test_same_uid_new_node_retains_source_index_and_changes_route_owner(
     TEST_ASSERT_EQUAL(2, snapshot());
     uint8_t data[7] = {31};
     inject((3u << 26) | (3u << 21) | (1007u << 8) | 1, data, 7, 0);
-    uint8_t bytes[8], length;
+    uint8_t bytes[8];
+    uint8_t length;
     uint64_t time;
     Quality quality;
     internal_bus_read(0x200, bytes, &length, &time, &quality);
@@ -409,7 +495,8 @@ static void test_node_reuse_with_different_uid_never_rebinds_old_signal(void)
     TEST_ASSERT_EQUAL(DEV_UNKNOWN, topology_discovery_find(0x111111, &replacement));
     uint8_t data[7] = {99};
     inject((3u << 26) | (3u << 21) | (1007u << 8) | 1, data, 7, 0);
-    uint8_t bytes[8], length;
+    uint8_t bytes[8];
+    uint8_t length;
     uint64_t time;
     Quality quality;
     internal_bus_read(0x200, bytes, &length, &time, &quality);
@@ -423,6 +510,7 @@ static void test_worst_roster_pages_fit_and_keep_frozen_generation_during_live_c
     simAdvanceUs(0x7000000000000000ULL);
     const char *name = "abcdefghijklmnopqrstuvwx";
     unsigned populated = 0;
+
     for (uint8_t node = 1; populated < 31; node++)
     {
         if (node == local)
@@ -437,20 +525,23 @@ static void test_worst_roster_pages_fit_and_keep_frozen_generation_during_live_c
     TEST_ASSERT_EQUAL(sbb_Frame_board_list_tag, rx.which_body);
     TEST_ASSERT_EQUAL(32, rx.body.board_list.total);
     TEST_ASSERT_GREATER_THAN(0, rx.body.board_list.boards_count);
-    uint32_t id = rx.body.board_list.snapshot, generation = rx.body.board_list.generation,
-             next = rx.body.board_list.next_offset;
+    uint32_t id = rx.body.board_list.snapshot;
+    uint32_t generation = rx.body.board_list.generation;
+    uint32_t next = rx.body.board_list.next_offset;
     unsigned count = rx.body.board_list.boards_count;
     boards(id, 1, 8);
     TEST_ASSERT_LESS_THAN(
         8, rx.body.board_list.boards_count); /* eight full peer rows exceed one packet */
     simAdvanceUs(1100000);
     topology_discovery_round();
+
     while (next < 32)
     {
         boards(id, next, 8);
         TEST_ASSERT_EQUAL(sbb_Frame_board_list_tag, rx.which_body);
         TEST_ASSERT_EQUAL(id, rx.body.board_list.snapshot);
         TEST_ASSERT_EQUAL(generation, rx.body.board_list.generation);
+
         for (unsigned i = 0; i < rx.body.board_list.boards_count; i++)
         {
             TEST_ASSERT_EQUAL(REMOTE_BOARD_PRESENT, rx.body.board_list.boards[i].state);
@@ -518,6 +609,7 @@ static void test_three_query_attempts_then_cooldown_and_new_presence_retry(void)
     heartbeat(1, 1, 0, 0);
     uint8_t tid;
     unsigned requests = 0;
+
     for (unsigned attempt = 0; attempt < 3; attempt++)
     {
         topology_discovery_round();
@@ -552,12 +644,14 @@ static void test_deferred_page_stays_frozen_and_stale_session_page_is_discarded(
     simUsbSetSendLimit(0);
     sbb_Frame filler = sbb_Frame_init_zero;
     filler.which_body = sbb_Frame_result_tag;
+
     while (flow_channel_send(CHANNEL_USB, &filler, PRIORITY_REPLY) == ERR_OK)
     {
     }
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_boards_tag;
     sendOnly();
+
     for (unsigned i = 0; i < 5; i++)
     {
         pump();
@@ -565,6 +659,7 @@ static void test_deferred_page_stays_frozen_and_stale_session_page_is_discarded(
     TEST_ASSERT_FALSE(answered);
     simAdvanceUs(1100000);
     topology_discovery_round();
+
     simUsbSetSendLimit(UINT16_MAX); /* live SILENT, USB lease still valid */
     for (unsigned i = 0; i < 200 && !answered; i++)
     {
@@ -602,7 +697,8 @@ static void test_reboot_and_return_require_identity_confirmation_then_restore_ex
     can_bridge_round();
     data[0] = 99;
     inject((3u << 26) | (3u << 21) | (1007u << 8) | 1, data, 7, 1);
-    uint8_t value[8], length;
+    uint8_t value[8];
+    uint8_t length;
     uint64_t time;
     Quality quality;
     internal_bus_read(0x200, value, &length, &time, &quality);
@@ -636,7 +732,13 @@ static void test_reboot_and_return_require_identity_confirmation_then_restore_ex
 
 static void test_invalid_standard_node_name_never_claims_identity_or_breaks_roster(void)
 {
-    const char invalid[] = {(char)0xff, 'b', 'a', 'd', 0};
+    const char invalid[] = {
+        (char)0xff,
+        'b',
+        'a',
+        'd',
+        0,
+    };
     heartbeat(1, 1, 0, 0);
     infoReply(1, 0x111111, invalid, 0);
     RemoteBoard board;
@@ -652,6 +754,7 @@ static void test_replacement_topology_can_retire_only_an_unreferenced_lost_ident
     uint64_t uids[31];
     unsigned count = 0;
     uint8_t last_node = 0;
+
     for (uint8_t node = 1; count < 31; node++)
     {
         if (node == local)
@@ -667,13 +770,15 @@ static void test_replacement_topology_can_retire_only_an_unreferenced_lost_ident
     RemoteBoard retired;
     TEST_ASSERT_EQUAL(ERR_OK, topology_discovery_find(uids[30], &retired));
     uint8_t n;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_CAN, 100, 0, &n));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, &n));
     internal_bus_set_received(0x700, retired.source_index);
     internal_bus_set_sharing(0x700, TOPIC_ROLE_RECEIVED, 77);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_listen(77, 0x700));
     Topic old;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     internal_bus_sharing_state(0x700, &old, &epoch, &version);
     ReceivedTopic stale = {.program_epoch = epoch,
                            .sharing_version = version,
@@ -688,6 +793,7 @@ static void test_replacement_topology_can_retire_only_an_unreferenced_lost_ident
     topology_plan_begin(&replacement, 2);
     sbb_BoardEntry board = {.unique_id = roster[0].unique_id};
     TEST_ASSERT_EQUAL(ERR_OK, topology_plan_board(&replacement, &board));
+
     for (unsigned i = 0; i < 30; i++)
     {
         board.unique_id = uids[i];
@@ -703,9 +809,11 @@ static void test_replacement_topology_can_retire_only_an_unreferenced_lost_ident
     TEST_ASSERT_EQUAL(retired.source_index, fresh.source_index);
     TEST_ASSERT_EQUAL(DEV_UNKNOWN, topology_discovery_find(uids[30], &retired));
     TEST_ASSERT_EQUAL(32, snapshot());
+
     for (unsigned i = 0; i < 30; i++)
     {
         uint8_t found = 0;
+
         for (unsigned r = 0; r < 32; r++)
         {
             if (roster[r].unique_id == uids[i])
@@ -715,8 +823,9 @@ static void test_replacement_topology_can_retire_only_an_unreferenced_lost_ident
         }
         TEST_ASSERT_TRUE(found);
     }
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_CAN, 100, 0, &n));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, &n));
     internal_bus_set_received(0x700, 0xff);
     internal_bus_set_sharing(0x700, TOPIC_ROLE_RECEIVED, 77);
     uint32_t value = 123;
@@ -731,6 +840,7 @@ static void saveExpected(const uint64_t *uids, unsigned count, uint32_t version,
     static TopologyPlan plan;
     static uint8_t bytes[TOPOLOGY_PLAN_MAX_ENCODED];
     topology_plan_begin(&plan, version);
+
     for (unsigned i = 0; i < count; i++)
     {
         sbb_BoardEntry b = {.unique_id = uids[i]};
@@ -766,7 +876,10 @@ static void drainDiff(void)
 static void test_missing_expected_board_is_reported_and_its_device_is_unreachable(void)
 {
     snapshot();
-    uint64_t expected[] = {roster[0].unique_id, 0x444444};
+    uint64_t expected[] = {
+        roster[0].unique_id,
+        0x444444,
+    };
     saveExpected(expected, 2, 257, 1);
     DeviceState state;
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_status(12, &state));
@@ -788,11 +901,13 @@ static uint64_t summaryQuery(uint8_t node, uint8_t *tid)
 {
     uint8_t bytes[16] = {0};
     unsigned count = 0;
+
     for (unsigned round = 0; round < 64 && count < 10; round++)
     {
         topology_discovery_round();
         can_bridge_round();
         CanFrame f;
+
         while (simCanTake(&f))
         {
             if ((f.id & (1u << 25)) && (f.id & (1u << 24)) && ((f.id >> 14) & 511) == 202 &&
@@ -812,6 +927,7 @@ static uint64_t summaryQuery(uint8_t node, uint8_t *tid)
     }
     TEST_ASSERT_EQUAL(10, count);
     uint64_t challenge = 0;
+
     for (unsigned i = 0; i < 8; i++)
     {
         challenge |= (uint64_t)bytes[i] << (8 * i);
@@ -823,25 +939,34 @@ static void summaryAnswer(uint8_t node, uint8_t tid, uint64_t challenge, uint64_
                           uint32_t version, uint8_t valid)
 {
     uint8_t bytes[21] = {0};
+
     for (unsigned i = 0; i < 8; i++)
     {
         bytes[i] = (uint8_t)(challenge >> (8 * i));
         bytes[8 + i] = (uint8_t)(uid >> (8 * i));
     }
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[16 + i] = (uint8_t)(version >> (8 * i));
     }
     bytes[20] = valid;
-    inject((5u << 26) | (1u << 25) | (202u << 14) | ((uint32_t)local << 7) | node, bytes,
-           sizeof bytes, tid);
+    inject((5u << 26) | (1u << 25) | (202u << 14) | ((uint32_t)local << 7) | node,
+           bytes,
+           sizeof bytes,
+           tid);
 }
 
 static void test_compatibility_and_extra_inventory_are_classified_then_loss_updates_registry(void)
 {
     snapshot();
     uint8_t matchingMajor = roster[0].firmware_major;
-    uint64_t expected[] = {roster[0].unique_id, 0x111111, 0x222222, 0x333333};
+    uint64_t expected[] = {
+        roster[0].unique_id,
+        0x111111,
+        0x222222,
+        0x333333,
+    };
     saveExpected(expected, 4, 0x12345678, 1);
     /* Compatibility follows the build tag; the contrasting peer stays distinct. */
     peerFirmware = matchingMajor;
@@ -850,7 +975,14 @@ static void test_compatibility_and_extra_inventory_are_classified_then_loss_upda
     uint8_t tid;
     uint64_t challenge = summaryQuery(1, &tid);
     summaryAnswer(1, tid, challenge, 0x111111, 0x12345678, 1);
-    peerFirmware = matchingMajor == 255 ? 254 : (uint8_t)(matchingMajor + 1u);
+    if (matchingMajor == 255)
+    {
+        peerFirmware = 254;
+    }
+    else
+    {
+        peerFirmware = (uint8_t)(matchingMajor + 1u);
+    }
     heartbeat(2, 10, 0, 0x78);
     infoReply(2, 0x222222, "new.major", 0);
     peerFirmware = matchingMajor;
@@ -887,6 +1019,7 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
 {
     snapshot();
     uint64_t expected[32];
+
     for (unsigned i = 0; i < 32; i++)
     {
         expected[i] = UINT64_MAX - i;
@@ -894,6 +1027,7 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
     saveExpected(expected, 32, 100, 0);
     peerFirmware = 0;
     unsigned count = 0;
+
     for (uint8_t node = 1; count < 31; node++)
     {
         if (node == local)
@@ -909,11 +1043,14 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
     TEST_ASSERT_TRUE(diffPages[last].last);
     uint32_t id = diffPages[last].snapshot;
     unsigned first = last;
+
     while (first && diffPages[first - 1].snapshot == id)
     {
         first--;
     }
-    unsigned totalUids = 0, next = 0;
+    unsigned totalUids = 0;
+    unsigned next = 0;
+
     for (unsigned p = first; p <= last; p++)
     {
         const sbb_TopologyDiff *page = &diffPages[p];
@@ -934,10 +1071,12 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
     tx.which_body = sbb_Frame_topology_diff_tag;
     request();
     TEST_ASSERT_EQUAL(sbb_Frame_topology_diff_tag, rx.which_body);
-    uint32_t frozen = rx.body.topology_diff.snapshot, generation = rx.body.topology_diff.generation;
+    uint32_t frozen = rx.body.topology_diff.snapshot;
+    uint32_t generation = rx.body.topology_diff.generation;
     next = rx.body.topology_diff.next_offset;
     simAdvanceUs(3100000);
     topology_discovery_round();
+
     while (next < 64)
     {
         memset(&tx, 0, sizeof tx);
@@ -957,7 +1096,10 @@ static void test_all_missing_and_extra_uids_are_paged_with_frozen_metadata(void)
 static void test_full_version_detects_256_alias_and_challenge_rejects_stale_identity(void)
 {
     snapshot();
-    uint64_t expected[] = {roster[0].unique_id, 0x111111};
+    uint64_t expected[] = {
+        roster[0].unique_id,
+        0x111111,
+    };
     saveExpected(expected, 2, 257, 0);
     peerFirmware = roster[0].firmware_major;
     heartbeat(1, 10, 0, 1);
@@ -989,8 +1131,9 @@ static void test_full_version_detects_256_alias_and_challenge_rejects_stale_iden
     TEST_ASSERT_EQUAL(ERR_OK,
                       topology_discovery_peer(0, 1, &resolvedUid, &resolvedNode, &unchanged));
     TEST_ASSERT_EQUAL(incarnation, unchanged);
-    TEST_ASSERT_EQUAL(DEV_UNREACHABLE, topology_discovery_peer(0x111111, 2, &resolvedUid,
-                                                               &resolvedNode, &unchanged));
+    TEST_ASSERT_EQUAL(
+        DEV_UNREACHABLE,
+        topology_discovery_peer(0x111111, 2, &resolvedUid, &resolvedNode, &unchanged));
     /* Same UID reboot: old proof cannot authorize its new incarnation. */
     heartbeat(1, 0, 3, 1);
     uint32_t full;
@@ -1004,8 +1147,9 @@ static void test_full_version_detects_256_alias_and_challenge_rejects_stale_iden
     TEST_ASSERT_EQUAL(ERR_OK, topology_discovery_compare(&d));
     TEST_ASSERT_EQUAL(1, d.incompatible_count);
     TEST_ASSERT_FALSE(d.versions_verified);
-    TEST_ASSERT_EQUAL(DEV_UNREACHABLE, topology_discovery_peer(0x111111, 255, &resolvedUid,
-                                                               &resolvedNode, &unchanged));
+    TEST_ASSERT_EQUAL(
+        DEV_UNREACHABLE,
+        topology_discovery_peer(0x111111, 255, &resolvedUid, &resolvedNode, &unchanged));
     simAdvanceUs(1000000);
     heartbeat(1, 1, 4, 1);
     fresh = summaryQuery(1, &tid);
@@ -1019,6 +1163,7 @@ static void test_diff_retries_evicted_page_and_partial_output_then_restarts_afte
 {
     snapshot();
     uint64_t expected[32];
+
     for (unsigned i = 0; i < 32; i++)
     {
         expected[i] = 0x100000 + i;
@@ -1030,24 +1175,28 @@ static void test_diff_retries_evicted_page_and_partial_output_then_restarts_afte
     sbb_Frame filler = sbb_Frame_init_zero;
     filler.which_body = sbb_Frame_result_tag;
     filler.request_id = 1234;
+
     while (flow_channel_send(CHANNEL_USB, &filler, PRIORITY_REPLY) == ERR_OK)
     {
     }
     uint32_t dropped;
     flow_channel_dropped(&dropped);
     TEST_ASSERT_GREATER_THAN(0, dropped);
+
     for (unsigned i = 0; i < 8; i++)
     {
         pump();
     }
     TEST_ASSERT_EQUAL(0, diffCount);
     simUsbSetSendLimit(3);
+
     for (unsigned i = 0; i < 1000; i++)
     {
         pump();
     }
     TEST_ASSERT_EQUAL(4, diffCount);
     unsigned offset = 0;
+
     for (unsigned i = 0; i < 4; i++)
     {
         TEST_ASSERT_EQUAL(offset, diffPages[i].offset);
@@ -1063,6 +1212,7 @@ static void test_diff_retries_evicted_page_and_partial_output_then_restarts_afte
     simUsbConnect(1);
     pump();
     hello();
+
     for (unsigned i = 0; i < 1000; i++)
     {
         pump();
@@ -1084,11 +1234,30 @@ static void test_summary_responder_uses_committed_full_version_and_echoes_challe
     snapshot();
     uint64_t own = roster[0].unique_id;
     CanFrame stale;
+
     while (simCanTake(&stale))
     {
     }
-    uint8_t peer = local == 1 ? 2 : 1,
-            request[8] = {0x12, 0x34, 0x56, 0x78, 0x91, 0xab, 0xcd, 0xef};
+    uint8_t peer;
+    if (local == 1)
+    {
+        peer = 2;
+    }
+    else
+    {
+        peer = 1;
+    }
+    uint8_t request[8] = {
+        0x12,
+        0x34,
+        0x56,
+        0x78,
+        0x91,
+        0xab,
+        0xcd,
+        0xef,
+    };
+
     for (unsigned pass = 0; pass < 2; pass++)
     {
         if (pass)
@@ -1096,11 +1265,14 @@ static void test_summary_responder_uses_committed_full_version_and_echoes_challe
             saveExpected(&own, 1, 0x12345678, 0);
         }
         inject((5u << 26) | (1u << 25) | (1u << 24) | (202u << 14) | ((uint32_t)local << 7) | peer,
-               request, 8, (uint8_t)pass);
+               request,
+               8,
+               (uint8_t)pass);
         can_bridge_round();
         uint8_t reply[32] = {0};
         unsigned received = 0;
         CanFrame f;
+
         while (simCanTake(&f))
         {
             if ((f.id & (1u << 25)) && !(f.id & (1u << 24)) && ((f.id >> 14) & 511) == 202)
@@ -1116,16 +1288,27 @@ static void test_summary_responder_uses_committed_full_version_and_echoes_challe
         TEST_ASSERT_EQUAL_MEMORY(request, reply, 8);
         uint64_t uid = 0;
         uint32_t version = 0;
+
         for (unsigned i = 0; i < 8; i++)
         {
             uid |= (uint64_t)reply[8 + i] << (8 * i);
         }
+
         for (unsigned i = 0; i < 4; i++)
         {
             version |= (uint32_t)reply[16 + i] << (8 * i);
         }
         TEST_ASSERT_EQUAL_UINT64(own, uid);
-        TEST_ASSERT_EQUAL(pass ? 0x12345678 : 0, version);
+        UNITY_INT selectedExpected;
+        if (pass)
+        {
+            selectedExpected = 0x12345678;
+        }
+        else
+        {
+            selectedExpected = 0;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, version);
         TEST_ASSERT_EQUAL(pass, reply[20]);
         uint16_t crc = crc16(reply, 21);
         TEST_ASSERT_EQUAL(crc >> 8, reply[21]);
@@ -1135,7 +1318,8 @@ static void test_summary_responder_uses_committed_full_version_and_echoes_challe
 
 static void test_management_identity_survives_topology_mismatch_but_not_reboot_or_loss(void)
 {
-    CanManagementPeer first, peer;
+    CanManagementPeer first;
+    CanManagementPeer peer;
     heartbeat(1, 10, 0, 0);
     TEST_ASSERT_EQUAL(COM_UNKNOWN_BOARD, can_bridge_management_source(1, &peer));
     infoReply(1, 0x112233, "board.one", 0);
@@ -1166,7 +1350,8 @@ static void test_management_identity_survives_topology_mismatch_but_not_reboot_o
 
 static void test_management_route_allocation_retries_on_confirmed_heartbeat(void)
 {
-    uint32_t used, peak;
+    uint32_t used;
+    uint32_t peak;
     simBigMemoryUsage(&used, &peak);
     simSetBigMemoryLimit(used);
     heartbeat(1, 1, 0, 0);
@@ -1187,7 +1372,8 @@ static void test_quota_callback_updates_confirmed_inventory_without_repeating_ge
     TEST_ASSERT_EQUAL(2, snapshot());
     TEST_ASSERT_EQUAL(300, roster[1].quota_ma);
     uint8_t count;
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     TEST_ASSERT_EQUAL(ERR_OK, topology_discovery_snapshot(roster, 32, &count, &before));
     topology_discovery_note_quota(0x111111, 300);
     topology_discovery_note_quota(0x999999, 900);
@@ -1216,9 +1402,15 @@ static void test_psram_tables_failed_startup_is_unpublished_and_released(void)
         settings_init();
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(16, sizeof(UsbEvent), &usb));
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_init(usb));
-        uint32_t before, after;
+        uint32_t before;
+        uint32_t after;
         simBigMemoryUsage(&before, NULL);
-        simSetBigMemoryLimit(before + (stage ? sizeof(DiscoveryTables) : 0));
+        size_t extraTableBytes = 0;
+        if (stage)
+        {
+            extraTableBytes = sizeof(DiscoveryTables);
+        }
+        simSetBigMemoryLimit(before + extraTableBytes);
         TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY, topology_discovery_init());
         TEST_ASSERT_NULL(discovery.lock);
         TEST_ASSERT_NULL(discovery.slots);

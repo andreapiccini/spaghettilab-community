@@ -32,9 +32,10 @@ void setUp(void)
     /* The program manager declares the package topics (PRG-03); by hand here.
      * Owner = protothread 4 (chapter "publisher"). */
     uint8_t local;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK,
-                             internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                  OWNER_PROTOTHREAD(4), 100, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_declare(
+            0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(4), 100, 0, &local));
 }
 
 void tearDown(void)
@@ -136,6 +137,7 @@ static void test_report_error_requires_a_driver_and_driver_code_range(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(health_traps_sbp, sizeof health_traps_sbp));
     uint8_t pt;
+
     for (unsigned chapter = 1; chapter <= 3; ++chapter)
     {
         TEST_ASSERT_EQUAL(

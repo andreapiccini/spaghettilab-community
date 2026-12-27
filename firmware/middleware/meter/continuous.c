@@ -13,7 +13,9 @@
 #endif
 typedef struct
 {
-    uint8_t active, kind, owner;
+    uint8_t active;
+    uint8_t kind;
+    uint8_t owner;
     uint16_t topic;
     uint32_t intervalUs;
     uint64_t nextUs;
@@ -31,7 +33,14 @@ void meter_async_init(HalQueue *queue)
 
 static MeterResource resource(uint8_t kind)
 {
-    return kind ? METER_ADC : METER_DIGITAL;
+    if (kind)
+    {
+        return METER_ADC;
+    }
+    else
+    {
+        return METER_DIGITAL;
+    }
 }
 
 ErrorCode meter_start_continuous(uint8_t pt, RowId row, uint8_t kind, uint32_t interval_ms,
@@ -61,8 +70,20 @@ ErrorCode meter_start_continuous(uint8_t pt, RowId row, uint8_t kind, uint32_t i
     {
         return BUS_NOT_OWNER;
     }
-    if (info.kind != TOPIC_KIND_VALUE ||
-        info.format != (kind ? TOPIC_FORMAT_REAL : TOPIC_FORMAT_INT))
+    int conditionMatches;
+    conditionMatches = (info.kind != TOPIC_KIND_VALUE) != 0;
+    if (!conditionMatches)
+    {
+        if (kind)
+        {
+            conditionMatches = (info.format != (TOPIC_FORMAT_REAL)) != 0;
+        }
+        else
+        {
+            conditionMatches = (info.format != (TOPIC_FORMAT_INT)) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return SYS_INVALID_VALUE;
     }
@@ -113,12 +134,20 @@ ErrorCode meter_stop_for(uint8_t pt, RowId row)
         return IO_NOT_DECLARED;
     }
     ErrorCode err = meter_frequency_stop(pt, row);
-    return err == ERR_OK ? stopStream(row) : err;
+    if (err == ERR_OK)
+    {
+        return stopStream(row);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 void meter_async_cancel_pt(uint8_t pt)
 {
     meter_frequency_cancel_pt(pt);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (streams[row].active && streams[row].owner == pt)
@@ -157,6 +186,7 @@ ErrorCode meter_round(void)
         return ERR_OK;
     }
     uint64_t now = hal_time_us();
+
     for (unsigned row = 0; row < 16; ++row)
     {
         Stream *s = &streams[row];

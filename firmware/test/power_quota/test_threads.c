@@ -10,7 +10,13 @@
 #include "sim_control.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static atomic_uint start, releaseClaims, arrived, granted, denied, failed, finished;
+static atomic_uint start;
+static atomic_uint releaseClaims;
+static atomic_uint arrived;
+static atomic_uint granted;
+static atomic_uint denied;
+static atomic_uint failed;
+static atomic_uint finished;
 
 /* Match the quota module's explicit gateway-status boundary. Do not define
  * unrelated real Flow entry points, which may be linked transitively. */
@@ -59,7 +65,8 @@ static void pauseUs(unsigned us)
 
 static void snapshotLimit(void)
 {
-    uint16_t reserved, available;
+    uint16_t reserved;
+    uint16_t available;
     if (power_quota_snapshot(&reserved, &available) != ERR_OK || available != 1500 ||
         reserved > 1500)
     {
@@ -70,6 +77,7 @@ static void snapshotLimit(void)
 static void *worker(void *argument)
 {
     unsigned row = (unsigned)(uintptr_t)argument;
+
     while (!atomic_load(&start))
     {
         pauseUs(100);
@@ -88,6 +96,7 @@ static void *worker(void *argument)
         atomic_store(&failed, 1);
     }
     atomic_fetch_add(&arrived, 1);
+
     while (!atomic_load(&releaseClaims))
     {
         pauseUs(100);
@@ -96,9 +105,17 @@ static void *worker(void *argument)
     {
         atomic_store(&failed, 1);
     }
+
     for (unsigned i = 0; i < 1000; i++)
     {
-        err = row & 1 ? power_request_quota(300) : power_row_quota_reserve((RowId)row);
+        if (row & 1)
+        {
+            err = power_request_quota(300);
+        }
+        else
+        {
+            err = power_row_quota_reserve((RowId)row);
+        }
         if (err == ERR_OK)
         {
             if (!(row & 1) && power_row_quota_reserve((RowId)row) != ERR_OK)
@@ -131,6 +148,7 @@ static void *worker(void *argument)
 static int waitCount(atomic_uint *counter, unsigned target)
 {
     uint64_t deadline = hal_time_us() + 5000000;
+
     while (atomic_load(counter) < target && hal_time_us() < deadline)
     {
         pauseUs(100);
@@ -146,6 +164,7 @@ int main(void)
         return 1;
     }
     pthread_t workers[8];
+
     for (unsigned i = 0; i < 8; i++)
     {
         if (pthread_create(&workers[i], NULL, worker, (void *)(uintptr_t)i))
@@ -158,7 +177,8 @@ int main(void)
     {
         return 3;
     }
-    uint16_t reserved, available;
+    uint16_t reserved;
+    uint16_t available;
     if (power_quota_snapshot(&reserved, &available) != ERR_OK || reserved != 1500 ||
         atomic_load(&granted) != 5 || atomic_load(&denied) != 3)
     {
@@ -169,6 +189,7 @@ int main(void)
     {
         return 5;
     }
+
     for (unsigned i = 0; i < 8; i++)
     {
         pthread_join(workers[i], NULL);

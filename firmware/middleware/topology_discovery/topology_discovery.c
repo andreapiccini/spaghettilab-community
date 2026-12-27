@@ -34,6 +34,7 @@ static void *discovery_tables_storage;
 static uint32_t remoteSlotsLocked(void)
 {
     uint32_t used = 0;
+
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (discovery.slots[i].used)
@@ -56,7 +57,11 @@ void discoveryChangedLocked(void)
 
 void discovery_presence_event(const RemoteBoard *board)
 {
-    uint8_t data[8] = {board->node, (uint8_t)board->state};
+    uint8_t data[8] = {
+        board->node,
+        (uint8_t)board->state,
+    };
+
     for (unsigned i = 0; i < 6; i++)
     {
         data[2 + i] = (uint8_t)(board->unique_id >> (8 * i));
@@ -98,6 +103,7 @@ static int freeSlot(void)
             return (int)i;
         }
     }
+
     /* Unidentified dead probes have no UID or source bindings to preserve. */
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
@@ -120,6 +126,7 @@ static int freeSlot(void)
                 continue;
             }
             uint8_t expected = 0;
+
             for (unsigned b = 0; b < discovery.expected_count; b++)
             {
                 if (discovery.expected[b].uid == slot->board.unique_id)
@@ -146,7 +153,12 @@ static void queryFailed(uint8_t node, ErrorCode error)
     {
         BoardSlot *slot = &discovery.slots[index];
         slot->pending = 0;
-        slot->nextTry = hal_time_us() + (slot->attempts >= 3 ? 3000000 : 100000);
+        uint32_t retryDelayUs = 100000;
+        if (slot->attempts >= 3)
+        {
+            retryDelayUs = 3000000;
+        }
+        slot->nextTry = hal_time_us() + retryDelayUs;
         report = slot->attempts >= 3;
     }
     hal_unlock(discovery.lock);
@@ -162,6 +174,7 @@ static uint8_t validName(const uavcan_node_GetInfo_Response_1_0 *info)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < info->name.count; i++)
     {
         uint8_t c = info->name.elements[i];
@@ -251,12 +264,21 @@ ErrorCode topology_discovery_peer(uint64_t requested_uid, uint8_t requested_node
         return SYS_INVALID_VALUE;
     }
     hal_lock(discovery.lock);
-    int index = requested_uid ? uidSlot(requested_uid) : nodeSlot(requested_node);
+    int index;
+    if (requested_uid)
+    {
+        index = uidSlot(requested_uid);
+    }
+    else
+    {
+        index = nodeSlot(requested_node);
+    }
     ErrorCode err = DEV_UNREACHABLE;
     if (discovery.hasTopology && index > 0)
     {
         const BoardSlot *slot = &discovery.slots[index];
         uint8_t expected = 0;
+
         for (unsigned i = 0; i < discovery.expected_count; i++)
         {
             if (discovery.expected[i].uid == slot->board.unique_id)
@@ -299,6 +321,7 @@ static void information(uint8_t node, const uint8_t *data, uint16_t size, uint8_
         return;
     }
     uint64_t uid = 0;
+
     for (unsigned i = 0; i < 8; i++)
     {
         uid |= (uint64_t)info.unique_id[i] << (8 * i);
@@ -309,10 +332,13 @@ static void information(uint8_t node, const uint8_t *data, uint16_t size, uint8_
         return;
     }
     RemoteBoard event = {0};
-    uint8_t emit = 0, binding = 0, oldNode = 0;
+    uint8_t emit = 0;
+    uint8_t binding = 0;
+    uint8_t oldNode = 0;
     ErrorCode error = ERR_OK;
     hal_lock(discovery.lock);
-    int candidate = nodeSlot(node), existing = uidSlot(uid);
+    int candidate = nodeSlot(node);
+    int existing = uidSlot(uid);
     if (candidate < 0 || !discovery.slots[candidate].pending)
     {
         hal_unlock(discovery.lock);
@@ -354,8 +380,11 @@ static void information(uint8_t node, const uint8_t *data, uint16_t size, uint8_
         replacement.board.isa_minor = (uint8_t)(info.software_vcs_revision_id >> 16);
         replacement.board.api_level = (uint16_t)info.software_vcs_revision_id;
         replacement.board.firmware_major = info.software_version.major;
-        (void)snprintf(replacement.board.firmware, sizeof replacement.board.firmware, "%u.%u",
-                       info.software_version.major, info.software_version.minor);
+        (void)snprintf(replacement.board.firmware,
+                       sizeof replacement.board.firmware,
+                       "%u.%u",
+                       info.software_version.major,
+                       info.software_version.minor);
         unsigned n = info.name.count;
         if (n >= sizeof replacement.board.name)
         {
@@ -401,8 +430,8 @@ static void information(uint8_t node, const uint8_t *data, uint16_t size, uint8_
     }
     if (emit)
     {
-        ErrorCode route = can_bridge_confirm_management_peer(binding, event.unique_id, event.node,
-                                                             event.last_seen_us);
+        ErrorCode route = can_bridge_confirm_management_peer(
+            binding, event.unique_id, event.node, event.last_seen_us);
         if (route != ERR_OK)
         {
             diagnostics_log(LOG_WARNING, LOG_SOURCE_TOPOLOGY_DISCOVERY, route, event.node, 0);
@@ -430,7 +459,11 @@ static void presence(uint8_t node, const uint8_t *data, uint16_t size, uint8_t t
     {
         return;
     }
-    uint8_t emit = 0, suspend = 0, cancel = 0, identityLost = 0, confirmed = 0;
+    uint8_t emit = 0;
+    uint8_t suspend = 0;
+    uint8_t cancel = 0;
+    uint8_t identityLost = 0;
+    uint8_t confirmed = 0;
     RemoteBoard event = {0};
     hal_lock(discovery.lock);
     int index = nodeSlot(node);
@@ -480,7 +513,14 @@ static void presence(uint8_t node, const uint8_t *data, uint16_t size, uint8_t t
         slot->board.last_seen_us = hal_time_us();
         slot->board.topology_version = heartbeat.vendor_specific_status_code;
         slot->uptime = heartbeat.uptime;
-        slot->board.state = slot->checking ? REMOTE_BOARD_UNKNOWN : REMOTE_BOARD_PRESENT;
+        if (slot->checking)
+        {
+            slot->board.state = REMOTE_BOARD_UNKNOWN;
+        }
+        else
+        {
+            slot->board.state = REMOTE_BOARD_PRESENT;
+        }
         confirmed = slot->ready;
         emit |= before != slot->board.state;
         event = slot->board;
@@ -499,8 +539,8 @@ static void presence(uint8_t node, const uint8_t *data, uint16_t size, uint8_t t
     else if (confirmed)
     {
         /* Retry a transient allocation failure on the next confirmed heartbeat. */
-        ErrorCode route = can_bridge_confirm_management_peer((uint8_t)index, event.unique_id, node,
-                                                             event.last_seen_us);
+        ErrorCode route = can_bridge_confirm_management_peer(
+            (uint8_t)index, event.unique_id, node, event.last_seen_us);
         if (route != ERR_OK)
         {
             diagnostics_log(LOG_WARNING, LOG_SOURCE_TOPOLOGY_DISCOVERY, route, node, 0);
@@ -557,8 +597,16 @@ ErrorCode topology_discovery_init(void)
     local->board.last_seen_us = hal_time_us();
     unsigned major = 0;
     (void)sscanf(FW_VERSION, "%u", &major);
-    local->board.firmware_major = major > 255 ? 255 : (uint8_t)major;
+    if (major > 255)
+    {
+        local->board.firmware_major = 255;
+    }
+    else
+    {
+        local->board.firmware_major = (uint8_t)major;
+    }
     unsigned fw = 0;
+
     while (fw < sizeof local->board.firmware - 1 && FW_VERSION[fw])
     {
         fw++;
@@ -566,8 +614,9 @@ ErrorCode topology_discovery_init(void)
     memcpy(local->board.firmware, FW_VERSION, fw);
     local->board.firmware[fw] = 0;
     uint16_t n = 0;
-    if (settings_read(SETTING_BOARD_NAME, (uint8_t *)local->board.name,
-                      sizeof local->board.name - 1, &n) == ERR_OK)
+    if (settings_read(
+            SETTING_BOARD_NAME, (uint8_t *)local->board.name, sizeof local->board.name - 1, &n) ==
+        ERR_OK)
     {
         local->board.name[n] = 0;
     }
@@ -679,6 +728,7 @@ static void summaryRound(uint64_t now)
      * Poll even an unchanged Heartbeat byte: versions separated by 256 alias. */
     hal_lock(discovery.lock);
     unsigned pending = 0;
+
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         pending += discovery.slots[i].proofPending != 0;
@@ -689,6 +739,7 @@ static void summaryRound(uint64_t now)
     {
         return; /* Reserve RPC slots for discovery and commands. */
     }
+
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (used & (UINT32_C(1) << i))
@@ -698,6 +749,7 @@ static void summaryRound(uint64_t now)
             hal_lock(discovery.lock);
             BoardSlot *slot = &discovery.slots[i];
             uint8_t expected = 0;
+
             for (unsigned b = 0; b < discovery.expected_count; b++)
             {
                 if (discovery.expected[b].uid == slot->board.unique_id)
@@ -728,9 +780,13 @@ static void summaryRound(uint64_t now)
             uint8_t bytes[8];
             size_t n = sizeof bytes;
             (void)spaghetti_TopologySummary_Request_1_0_serialize_(&request, bytes, &n);
-            ErrorCode err = can_bridge_request(node, CAN_TOPOLOGY_SUMMARY_SERVICE,
-                                               CAN_TOPOLOGY_SUMMARY_PRIORITY, bytes, (uint16_t)n,
-                                               SUMMARY_TIMEOUT_MS, summaryReply);
+            ErrorCode err = can_bridge_request(node,
+                                               CAN_TOPOLOGY_SUMMARY_SERVICE,
+                                               CAN_TOPOLOGY_SUMMARY_PRIORITY,
+                                               bytes,
+                                               (uint16_t)n,
+                                               SUMMARY_TIMEOUT_MS,
+                                               summaryReply);
             if (err != ERR_OK)
             {
                 hal_lock(discovery.lock);
@@ -815,21 +871,43 @@ ErrorCode topology_discovery_round(void)
     discovery.slots[0].board.last_seen_us = now;
     uint32_t used = remoteSlotsLocked();
     hal_unlock(discovery.lock);
+
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (used & (UINT32_C(1) << i))
         {
-            uint8_t emit = 0, suspend = 0, cancel = 0;
+            uint8_t emit = 0;
+            uint8_t suspend = 0;
+            uint8_t cancel = 0;
             RemoteBoard event = {0};
             hal_lock(discovery.lock);
             BoardSlot *slot = &discovery.slots[i];
             if (slot->used && !slot->detached)
             {
                 uint64_t age = now - slot->board.last_seen_us;
-                RemoteBoardState state = age >= 3000000   ? REMOTE_BOARD_LOST
-                                         : age > 1000000  ? REMOTE_BOARD_SILENT
-                                         : slot->checking ? REMOTE_BOARD_UNKNOWN
-                                                          : REMOTE_BOARD_PRESENT;
+                RemoteBoardState state;
+                if (age >= 3000000)
+                {
+                    state = REMOTE_BOARD_LOST;
+                }
+                else
+                {
+                    if (age > 1000000)
+                    {
+                        state = REMOTE_BOARD_SILENT;
+                    }
+                    else
+                    {
+                        if (slot->checking)
+                        {
+                            state = REMOTE_BOARD_UNKNOWN;
+                        }
+                        else
+                        {
+                            state = REMOTE_BOARD_PRESENT;
+                        }
+                    }
+                }
                 if (slot->board.state != state)
                 {
                     slot->board.state = state;
@@ -890,6 +968,7 @@ ErrorCode topology_discovery_round(void)
     hal_lock(discovery.lock);
     used = remoteSlotsLocked();
     hal_unlock(discovery.lock);
+
     for (unsigned i = 1; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (used & (UINT32_C(1) << i))
@@ -965,6 +1044,7 @@ ErrorCode topology_discovery_snapshot(RemoteBoard *boards, uint8_t capacity, uin
     refreshLocal();
     hal_lock(discovery.lock);
     uint8_t total = 0;
+
     for (unsigned i = 0; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (discovery.slots[i].used)
@@ -978,18 +1058,20 @@ ErrorCode topology_discovery_snapshot(RemoteBoard *boards, uint8_t capacity, uin
         return SYS_OUT_OF_MEMORY;
     }
     total = 0;
+
     for (unsigned i = 0; i < TOPOLOGY_MAX_BOARDS; i++)
     {
         if (discovery.slots[i].used)
         {
             boards[total] = discovery.slots[i].board;
+
             for (unsigned b = 0; b < discovery.expected_count; b++)
             {
                 if (discovery.expected[b].uid == boards[total].unique_id &&
                     discovery.expected[b].name[0])
                 {
-                    memcpy(boards[total].name, discovery.expected[b].name,
-                           sizeof boards[total].name);
+                    memcpy(
+                        boards[total].name, discovery.expected[b].name, sizeof boards[total].name);
                 }
             }
             total++;
@@ -1040,13 +1122,34 @@ void discovery_publish_topology(const TopologyPlan *plan)
 {
     hal_lock(discovery.lock);
     discovery.hasTopology = plan != NULL;
-    discovery.expected_count = plan ? plan->board_count : 0;
+    if (plan)
+    {
+        discovery.expected_count = plan->board_count;
+    }
+    else
+    {
+        discovery.expected_count = 0;
+    }
     if (plan)
     {
         memcpy(discovery.expected, plan->boards, plan->board_count * sizeof *plan->boards);
     }
-    discovery.fullVersion = plan ? plan->version : 0;
-    discovery.slots[0].board.topology_version = plan ? (uint8_t)plan->version : 0;
+    if (plan)
+    {
+        discovery.fullVersion = plan->version;
+    }
+    else
+    {
+        discovery.fullVersion = 0;
+    }
+    if (plan)
+    {
+        discovery.slots[0].board.topology_version = (uint8_t)plan->version;
+    }
+    else
+    {
+        discovery.slots[0].board.topology_version = 0;
+    }
     discoveryChangedLocked();
     hal_unlock(discovery.lock);
 }

@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "original_round_frame_bytes": 224,
+  "new_round_frame_bytes": 192,
+  "helper_frames_bytes": {
+    "completeTrial": 48,
+    "publishRuntimeLifecycle": 64
+  },
+  "max_additional_peak_bytes": 32,
+  "context_frames_before_after_bytes": [
+    48,
+    48
+  ],
+  "static_delta_bytes": 0,
+  "body_integrity": "Original two bodies identical modulo whitespace in shared includes; lifecycle helper aliases same Runtime-owned cache; contextRuntime C source unchanged"
+}

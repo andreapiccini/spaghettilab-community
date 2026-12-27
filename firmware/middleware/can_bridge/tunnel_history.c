@@ -22,8 +22,10 @@ uint64_t can_tunnel_guard_us(void)
 
 static History *history(uint8_t node)
 {
-    History *peers = bridge.tunnelHistory, *free = NULL;
+    History *peers = bridge.tunnelHistory;
+    History *free = NULL;
     uint16_t now = (uint16_t)(hal_time_us() / 1000u);
+
     for (unsigned i = 0; i < HISTORY_PEERS; i++)
     {
         if (peers[i].node == node)
@@ -31,6 +33,7 @@ static History *history(uint8_t node)
             return &peers[i];
         }
         uint8_t recent = 0;
+
         for (unsigned t = 0; t < 32; t++)
         {
             if ((peers[i].used & (1u << t)) && (uint16_t)(now - peers[i].at[t]) < TUNNEL_GUARD_MS)
@@ -73,9 +76,14 @@ ErrorCode can_tunnel_tid_ready_locked(uint8_t node, uint8_t tid)
         return CAN_QUEUE_FULL;
     }
     uint16_t now = (uint16_t)(hal_time_us() / 1000u);
-    return (peer->used & (1u << tid)) && (uint16_t)(now - peer->at[tid]) < TUNNEL_GUARD_MS
-               ? HAL_BUSY
-               : ERR_OK;
+    if ((peer->used & (1u << tid)) && (uint16_t)(now - peer->at[tid]) < TUNNEL_GUARD_MS)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 void can_tunnel_tid_used_locked(uint8_t node, uint8_t tid)

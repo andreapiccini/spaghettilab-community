@@ -32,10 +32,12 @@
 #include "health_supervisor.h"
 #include "hal_system.h"
 #include "runtime_services.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t input[8192];
 static unsigned input_len;
-static uint32_t request_id, lastResultId;
+static uint32_t request_id;
+static uint32_t lastResultId;
 static ErrorCode lastResult;
 
 /* PRG-01: no direct loader calls; use the real comm queue and codec. */
@@ -47,9 +49,11 @@ static void pump(void)
     }
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             end++;
@@ -79,8 +83,10 @@ static void pump(void)
 
 static void send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, framed;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t framed;
     tx.request_id = ++request_id;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, wire, sizeof wire, &framed));
@@ -164,6 +170,7 @@ static void begin(const uint8_t *bytes, unsigned size, int badSha)
 static void load(const uint8_t *bytes, unsigned size, int badSha)
 {
     begin(bytes, size, badSha);
+
     for (unsigned off = 0; off < size; off += 512)
     {
         unsigned len = size - off;
@@ -198,6 +205,7 @@ static void drive(unsigned us)
     for (unsigned elapsed = 0; elapsed < us; elapsed += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 4; ++n)
         {
             simStep(CONTEXT_SAFETY);
@@ -252,7 +260,8 @@ static void installGood(void)
  * package is real flash-backed code; the barrier must stop and reload it. */
 typedef struct
 {
-    unsigned installed, restored;
+    unsigned installed;
+    unsigned restored;
     ErrorCode installError;
     uint8_t selected;
 } Configuration;
@@ -266,6 +275,7 @@ static ErrorCode configure(void *opaque)
     uint8_t count;
     interpreter_count(&count);
     TEST_ASSERT_EQUAL(0, count);
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -440,7 +450,8 @@ static void test_configuration_reservation_can_be_released_before_stopping(void)
 static void test_complete_upload_trial_commit_and_boot(void)
 {
     installGood();
-    uint8_t digest[32], expected[32];
+    uint8_t digest[32];
+    uint8_t expected[32];
     uint16_t len;
     Sha256 sha;
     sha256_init(&sha);
@@ -474,7 +485,8 @@ static void test_bad_new_program_rolls_back_old(void)
     TEST_ASSERT_EQUAL(PRG_TRIAL_FAILED, lastResult);
     TEST_ASSERT_EQUAL(PACKAGE_ACTIVE, state());
     TEST_ASSERT_EQUAL(0, active_slot());
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t time;
     Quality q;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(256, bytes, &len, &time, &q));
@@ -555,6 +567,7 @@ static ErrorCode observeSwapBeforeStart(void)
     TEST_ASSERT_EQUAL(0, scheduler_execution_enabled());
     uint8_t count;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&count));
+
     TEST_ASSERT_EQUAL(2, count); /* replacement only, never old1 + new2 */
     for (uint8_t pt = 0; pt < count; pt++)
     {
@@ -564,11 +577,13 @@ static ErrorCode observeSwapBeforeStart(void)
         TEST_ASSERT_EQUAL(pt, ctx->chapter);
         TEST_ASSERT_EQUAL(0, ctx->instr_count);
         TEST_ASSERT_EQUAL(0, ctx->sp);
+
         for (unsigned local = 0; local < 16; local++)
         {
             TEST_ASSERT_EQUAL(0, ctx->locals[local]);
         }
     }
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -603,7 +618,8 @@ static void test_swap_stops_old_before_binding_and_starting_only_new_contexts(vo
     TEST_ASSERT_EQUAL(1, scheduler_execution_enabled());
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&count));
     TEST_ASSERT_EQUAL(2, count);
-    ProtothreadContext *first, *second;
+    ProtothreadContext *first;
+    ProtothreadContext *second;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(0, &first));
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(1, &second));
     TEST_ASSERT_EQUAL(10, first->locals[0]);
@@ -665,10 +681,12 @@ static void test_stop_resume_delete_and_reboot(void)
     TEST_ASSERT_EQUAL(PACKAGE_EMPTY, state());
     TEST_ASSERT_EQUAL(255, active_slot());
     board_mode(BOARD_MODE_IDLE);
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
     }
+
     for (unsigned slot = 0; slot < 2; slot++)
     {
         const uint8_t *mapped;
@@ -676,15 +694,18 @@ static void test_stop_resume_delete_and_reboot(void)
         TEST_ASSERT_EQUAL(ERR_OK,
                           hal_storage_map((PartitionId)(PARTITION_PKG_0 + slot), &mapped, &size));
         TEST_ASSERT_EQUAL(131072, size);
+
         for (uint32_t offset = 0; offset < size; offset++)
         {
             TEST_ASSERT_EQUAL_HEX8(255, mapped[offset]);
         }
     }
     uint8_t bytes[16];
+
     for (unsigned slot = 0; slot < 2; slot++)
     {
         hal_storage_read((PartitionId)(PARTITION_PKG_0 + slot), 0, bytes, sizeof bytes);
+
         for (unsigned i = 0; i < sizeof bytes; i++)
         {
             TEST_ASSERT_EQUAL(255, bytes[i]);
@@ -713,13 +734,16 @@ static void test_corrupt_saved_slot_does_not_boot(void)
     interpreter_count(&count);
     TEST_ASSERT_EQUAL(0, count);
     board_mode(BOARD_MODE_IDLE);
-    uint32_t cursor = 0, next = 0;
+    uint32_t cursor = 0;
+    uint32_t next = 0;
     uint16_t found;
     uint8_t integrityLogged = 0;
     LogRecord records[16];
+
     do
     {
         TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(cursor, records, 16, &found, &next));
+
         for (unsigned i = 0; i < found; i++)
         {
             if (records[i].source == LOG_SOURCE_PROGRAM_MANAGER &&
@@ -860,6 +884,7 @@ static void test_unverified_program_cannot_start(void)
                       (uint32_t)invalid[74] << 16 | (uint32_t)invalid[75] << 24;
     invalid[offset] = 0xff;
     uint32_t crc = crc32_update(0, invalid + 16, sizeof invalid - 16);
+
     for (unsigned i = 0; i < 4; i++)
     {
         invalid[12 + i] = (uint8_t)(crc >> (8 * i));
@@ -890,9 +915,9 @@ static void test_explicit_demo_is_not_overridden_by_saved_program(void)
     pump();
     ProtothreadContext *ctx;
     interpreter_context(0, &ctx);
-    TEST_ASSERT_UINT64_WITHIN(100000, 1000000,
-                              ctx->wake_us - bootReady); /* demo, not saved 100 ms counter */
-    TEST_ASSERT_EQUAL(0, active_slot()); /* demo did not change persisted selection */
+    TEST_ASSERT_UINT64_WITHIN(
+        100000, 1000000, ctx->wake_us - bootReady); /* demo, not saved 100 ms counter */
+    TEST_ASSERT_EQUAL(0, active_slot());            /* demo did not change persisted selection */
 }
 
 /* ROW-02: Delete must neither acknowledge nor erase before readback. */
@@ -943,31 +968,33 @@ static void test_bad_isolation_prevents_delete_and_preserves_flash(void)
 
 static void test_two_local_devices_start_separate_driver_instances(void)
 {
-    DeviceDescription devices[3] = {{.device_id = 11,
-                                     .class_id = 5,
-                                     .board = 0,
-                                     .driver_chapter = 1,
-                                     .bus = BUS_I2C_USER,
-                                     .address = 0x48,
-                                     .rows = {2, 0xff, 0xff},
-                                     .first_topic_network = 0x300,
-                                     .topic_count = 1},
-                                    {.device_id = 12,
-                                     .class_id = 5,
-                                     .board = 42,
-                                     .driver_chapter = 1,
-                                     .bus = BUS_I2C_USER,
-                                     .address = 0x49,
-                                     .rows = {3, 0xff, 0xff},
-                                     .first_topic_network = 0x301,
-                                     .topic_count = 1},
-                                    {.device_id = 13,
-                                     .class_id = 0xfedc,
-                                     .board = 99,
-                                     .driver_chapter = 0xffff,
-                                     .bus = 0xff,
-                                     .address = 0xffff,
-                                     .rows = {0xff, 0xff, 0xff}}};
+    DeviceDescription devices[3] = {
+        {.device_id = 11,
+         .class_id = 5,
+         .board = 0,
+         .driver_chapter = 1,
+         .bus = BUS_I2C_USER,
+         .address = 0x48,
+         .rows = {2, 0xff, 0xff},
+         .first_topic_network = 0x300,
+         .topic_count = 1},
+        {.device_id = 12,
+         .class_id = 5,
+         .board = 42,
+         .driver_chapter = 1,
+         .bus = BUS_I2C_USER,
+         .address = 0x49,
+         .rows = {3, 0xff, 0xff},
+         .first_topic_network = 0x301,
+         .topic_count = 1},
+        {.device_id = 13,
+         .class_id = 0xfedc,
+         .board = 99,
+         .driver_chapter = 0xffff,
+         .bus = 0xff,
+         .address = 0xffff,
+         .rows = {0xff, 0xff, 0xff}},
+    };
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_build(devices, 3, 42));
     load(device_bindings_sbp, sizeof device_bindings_sbp, 0);
     TEST_ASSERT_EQUAL(ERR_OK, lastResult);
@@ -978,6 +1005,7 @@ static void test_two_local_devices_start_separate_driver_instances(void)
     uint8_t count;
     interpreter_count(&count);
     TEST_ASSERT_EQUAL(3, count);
+
     for (unsigned pt = 1; pt <= 2; ++pt)
     {
         ProtothreadContext *ctx;
@@ -989,7 +1017,8 @@ static void test_two_local_devices_start_separate_driver_instances(void)
         TEST_ASSERT_EQUAL(0x47 + pt, ctx->locals[1]);
         TEST_ASSERT_EQUAL(pt + 10, ctx->locals[5]);
         TEST_ASSERT_EQUAL(pt + 10, ctx->locals[7]); /* read of own mapped template topic */
-        uint8_t bytes[8], length;
+        uint8_t bytes[8];
+        uint8_t length;
         uint64_t when;
         Quality quality;
         TEST_ASSERT_EQUAL(
@@ -1044,6 +1073,7 @@ static void test_driver_class_mismatch_does_not_create_instances(void)
 static void test_driver_capacity_is_checked_before_creating_any_instance(void)
 {
     DeviceDescription devices[32];
+
     for (unsigned i = 0; i < 32; ++i)
     {
         devices[i] = (DeviceDescription){.device_id = (uint16_t)(100 + i),
@@ -1061,6 +1091,7 @@ static void test_driver_capacity_is_checked_before_creating_any_instance(void)
     TEST_ASSERT_EQUAL(id, lastResultId);
     TEST_ASSERT_EQUAL(PRG_LIMITS, lastResult);
     TEST_ASSERT_EQUAL(PACKAGE_EMPTY, state());
+
     for (unsigned i = 0; i < 32; ++i)
     {
         DeviceEntry e;
@@ -1088,7 +1119,9 @@ static void test_device_topic_range_is_contiguous_despite_interleaved_package(vo
     TEST_ASSERT_EQUAL(ERR_OK, lastResult);
     DeviceEntry e;
     device_registry_entry(0, &e);
-    uint8_t first, second, other;
+    uint8_t first;
+    uint8_t second;
+    uint8_t other;
     internal_bus_find(0x300, &first);
     internal_bus_find(0x301, &second);
     internal_bus_find(0x400, &other);
@@ -1160,6 +1193,7 @@ static void test_led_on_command_executes_bytecode_and_sets_only_declared_output(
     TEST_ASSERT_EQUAL(ERR_OK, hal_pin_read(2, &level));
     TEST_ASSERT_EQUAL(1, level);
     TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(2));
+
     for (unsigned row = 0; row < 16; row++)
     {
         if (row != 2)
@@ -1251,6 +1285,7 @@ static void test_next_safe_boot_keeps_program_dormant_until_explicit_flow_action
 static void test_three_crashes_exit_safe_to_standby_without_executing_saved_program(void)
 {
     installGood();
+
     for (unsigned crash = 1; crash <= 3; crash++)
     {
         simSetResetReason(RESET_CRASH);
@@ -1262,7 +1297,16 @@ static void test_three_crashes_exit_safe_to_standby_without_executing_saved_prog
         uint16_t size;
         TEST_ASSERT_EQUAL(ERR_OK, settings_read(SETTING_CRASH_COUNT, &persisted, 1, &size));
         TEST_ASSERT_EQUAL(crash, persisted);
-        board_mode(crash == 3 ? BOARD_MODE_SAFE : BOARD_MODE_NORMAL);
+        BoardMode selectedExpected;
+        if (crash == 3)
+        {
+            selectedExpected = BOARD_MODE_SAFE;
+        }
+        else
+        {
+            selectedExpected = BOARD_MODE_NORMAL;
+        }
+        board_mode(selectedExpected);
     }
     uint8_t count;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&count));
@@ -1291,6 +1335,7 @@ static void test_three_crashes_exit_safe_to_standby_without_executing_saved_prog
     drive(200000);
     board_mode(BOARD_MODE_STANDBY);
     TEST_ASSERT_EQUAL(0, ctx->locals[0]);
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -1419,8 +1464,10 @@ static void test_status_reads_system_cpu_sample_without_resampling_hal(void)
 {
     float sampled = 43.25f;
     simSetCpuLoad(99);
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_publish(TOPIC_CPU_LOAD, LOG_SOURCE_HEALTH_SUPERVISOR,
-                                                   (const uint8_t *)&sampled, 4));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_publish(
+            TOPIC_CPU_LOAD, LOG_SOURCE_HEALTH_SUPERVISOR, (const uint8_t *)&sampled, 4));
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_status_tag;
     send();
@@ -1499,6 +1546,7 @@ static void test_firmware_stop_preserves_package_and_never_resumes_automatically
     TEST_ASSERT_FALSE(scheduler_execution_enabled());
     TEST_ASSERT_EQUAL(epoch, internal_bus_program_epoch());
     TEST_ASSERT_EQUAL(slot, active_slot());
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -1620,7 +1668,8 @@ static void test_detach_waits_for_complete_worker_round_before_unload(void)
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_stop_all());
     drive(100000);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_status());
-    uint8_t before = 0, after = 0;
+    uint8_t before = 0;
+    uint8_t after = 0;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&before));
     TEST_ASSERT_GREATER_THAN(0, before);
     uint32_t epoch = interpreter_program_epoch();
@@ -1629,6 +1678,7 @@ static void test_detach_waits_for_complete_worker_round_before_unload(void)
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&after));
     TEST_ASSERT_EQUAL(before, after);
     TEST_ASSERT_EQUAL(epoch, interpreter_program_epoch());
+
     for (unsigned job = 0; job < 4 && !runtime_services_registry_idle(); ++job)
     {
         simStep(CONTEXT_SERVICE);

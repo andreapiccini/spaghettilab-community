@@ -11,11 +11,24 @@
 
 static struct
 {
-    TopologyDifference live, frozen, requested;
-    uint32_t serial, snapshot, epoch, offset, next, reported;
-    uint8_t active, valid, pageReady, requestPending;
+    TopologyDifference live;
+    TopologyDifference frozen;
+    TopologyDifference requested;
+    uint32_t serial;
+    uint32_t snapshot;
+    uint32_t epoch;
+    uint32_t offset;
+    uint32_t next;
+    uint32_t reported;
+    uint8_t active;
+    uint8_t valid;
+    uint8_t pageReady;
+    uint8_t requestPending;
     FlowChannel requestChannel;
-    uint32_t request_id, requestSnapshot, requestOffset, requestEpoch;
+    uint32_t request_id;
+    uint32_t requestSnapshot;
+    uint32_t requestOffset;
+    uint32_t requestEpoch;
 } comparison;
 
 static void sort(uint64_t *uids, unsigned count)
@@ -24,6 +37,7 @@ static void sort(uint64_t *uids, unsigned count)
     {
         uint64_t id = uids[i];
         unsigned j = i;
+
         while (j && uids[j - 1] > id)
         {
             uids[j] = uids[j - 1];
@@ -63,10 +77,13 @@ ErrorCode topology_discovery_compare(TopologyDifference *out)
     {
         return ERR_OK;
     }
-    uint8_t localIsa = boards[0].isa_major, localFirmware = boards[0].firmware_major;
+    uint8_t localIsa = boards[0].isa_major;
+    uint8_t localFirmware = boards[0].firmware_major;
+
     for (unsigned i = 0; i < expected.count; i++)
     {
         const RemoteBoard *found = NULL;
+
         for (unsigned b = 0; b < count; b++)
         {
             if (boards[b].unique_id == expected.boards[i] &&
@@ -98,6 +115,7 @@ ErrorCode topology_discovery_compare(TopologyDifference *out)
             }
         }
     }
+
     for (unsigned b = 0; b < count; b++)
     {
         if (!boards[b].unique_id ||
@@ -106,6 +124,7 @@ ErrorCode topology_discovery_compare(TopologyDifference *out)
             continue;
         }
         uint8_t found = 0;
+
         for (unsigned i = 0; i < expected.count; i++)
         {
             if (expected.boards[i] == boards[b].unique_id)
@@ -132,8 +151,8 @@ static uint8_t same(const TopologyDifference *a, const TopologyDifference *b)
            a->missing_count == b->missing_count && a->incompatible_count == b->incompatible_count &&
            a->extra_count == b->extra_count && a->versions_verified == b->versions_verified &&
            !memcmp(a->missing, b->missing, a->missing_count * sizeof *a->missing) &&
-           !memcmp(a->incompatible, b->incompatible,
-                   a->incompatible_count * sizeof *a->incompatible) &&
+           !memcmp(
+               a->incompatible, b->incompatible, a->incompatible_count * sizeof *a->incompatible) &&
            !memcmp(a->extra, b->extra, a->extra_count * sizeof *a->extra);
 }
 
@@ -158,6 +177,7 @@ static void fillPage(sbb_Frame *frame, const TopologyDifference *d, uint32_t sna
     out->incompatible_total = d->incompatible_count;
     out->extra_total = d->extra_count;
     out->versions_verified = d->versions_verified;
+
     for (unsigned i = offset; i < out->total; i++)
     {
         if (i < d->missing_count)
@@ -274,6 +294,7 @@ ErrorCode topology_diff_comm_round(void)
             for (unsigned i = 0; i < expected.count; i++)
             {
                 uint8_t reachable = 1;
+
                 for (unsigned m = 0; m < current.missing_count; m++)
                 {
                     if (current.missing[m] == expected.boards[i])
@@ -281,6 +302,7 @@ ErrorCode topology_diff_comm_round(void)
                         reachable = 0;
                     }
                 }
+
                 for (unsigned m = 0; m < current.incompatible_count; m++)
                 {
                     if (current.incompatible[m] == expected.boards[i])
@@ -307,11 +329,15 @@ ErrorCode topology_diff_comm_round(void)
         if (borrowed == ERR_OK)
         {
             uint32_t next;
-            fillPage(reply, &comparison.requested, comparison.requestSnapshot,
-                     comparison.requestOffset, &next);
+            fillPage(reply,
+                     &comparison.requested,
+                     comparison.requestSnapshot,
+                     comparison.requestOffset,
+                     &next);
             reply->request_id = comparison.request_id;
-            if (flow_channel_send_acquired(comparison.requestChannel, PRIORITY_REPLY,
-                                           comparison.requestEpoch, 0) == ERR_OK)
+            if (flow_channel_send_acquired(
+                    comparison.requestChannel, PRIORITY_REPLY, comparison.requestEpoch, 0) ==
+                ERR_OK)
             {
                 comparison.requestPending = 0;
             }
@@ -341,9 +367,10 @@ ErrorCode topology_diff_comm_round(void)
     }
     if (comparison.pageReady)
     {
-        uint8_t pending, delivered;
-        err = flow_channel_diff_state(epoch, comparison.snapshot, (uint8_t)comparison.offset,
-                                      &pending, &delivered);
+        uint8_t pending;
+        uint8_t delivered;
+        err = flow_channel_diff_state(
+            epoch, comparison.snapshot, (uint8_t)comparison.offset, &pending, &delivered);
         if (err != ERR_OK)
         {
             return err;

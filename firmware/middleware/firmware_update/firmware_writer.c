@@ -31,7 +31,9 @@ ErrorCode firmware_writer_prepare(FirmwareWriter *w, uint32_t size, const uint8_
     {
         return FW_INVALID_IMAGE;
     }
-    uint8_t slot, trial, previousFailed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t previousFailed;
     ErrorCode err = hal_boot_info(&slot, &trial, &previousFailed);
     if (err != ERR_OK)
     {
@@ -43,7 +45,14 @@ ErrorCode firmware_writer_prepare(FirmwareWriter *w, uint32_t size, const uint8_
         return PRG_STATE_NOT_ALLOWED;
     }
     w->slot = slot ^ 1u;
-    w->partition = w->slot ? PARTITION_FW_1 : PARTITION_FW_0;
+    if (w->slot)
+    {
+        w->partition = PARTITION_FW_1;
+    }
+    else
+    {
+        w->partition = PARTITION_FW_0;
+    }
     w->size = size;
     w->received = w->next_index = w->erase_offset = w->verifyOffset = 0;
     memcpy(w->expected, digest, 32);
@@ -151,6 +160,7 @@ ErrorCode firmware_writer_end(FirmwareWriter *w)
     }
     uint8_t block[256];
     uint32_t budget = 4096;
+
     while (w->verifyOffset < w->size && budget)
     {
         uint32_t n = w->size - w->verifyOffset;

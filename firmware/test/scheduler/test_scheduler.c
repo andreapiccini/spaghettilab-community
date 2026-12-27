@@ -48,7 +48,8 @@ static ProtothreadContext *context(uint8_t pt)
     (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) &&                                       \
      SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) ||                                               \
     (defined(SBB_EXPERIMENT_R2_POST_SERVICE_POLL) && SBB_EXPERIMENT_R2_POST_SERVICE_POLL)
-static unsigned ordinaryIrqPublications, ordinaryIrqExpected;
+static unsigned ordinaryIrqPublications;
+static unsigned ordinaryIrqExpected;
 static uint8_t ordinaryIrqRequireArm;
 
 static void ordinaryIrqPublication(uint8_t topic, const Event *event)
@@ -76,11 +77,15 @@ static void ordinaryIrqFixture(void)
     TurnResult result;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(0, &result));
     TEST_ASSERT_EQUAL(TURN_WAITING, result);
-    uint8_t local, sub;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(1), 100, 0, &local));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION,
-                                                          ordinaryIrqPublication, &sub));
+    uint8_t local;
+    uint8_t sub;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(1), 100, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_add_subscriber(
+                          OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, ordinaryIrqPublication, &sub));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
     HalQueue *queue;
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(1, sizeof(HalCompletion), &queue));
@@ -135,6 +140,7 @@ static void command(SchedulerCommand c)
 static void test_fairness_and_infinite_loop(void)
 {
     cases();
+
     for (unsigned i = 0; i < 100; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
@@ -149,6 +155,7 @@ static void test_fairness_and_infinite_loop(void)
 static void test_time_boundary_and_wrap(void)
 {
     cases();
+
     for (uint8_t i = 0; i < 3; i++)
     {
         context(i)->state = PT_WAITING;
@@ -177,6 +184,7 @@ static void test_time_boundary_and_wrap(void)
 static void services(TopicKind kind)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(services_sbp, sizeof services_sbp));
+
     for (uint8_t i = 0; i < 7; i++)
     {
         if (i != 5)
@@ -185,8 +193,9 @@ static void services(TopicKind kind)
         }
     }
     uint8_t local;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0200, kind, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(4), 100, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x0200, kind, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(4), 100, 0, &local));
     scheduler_round();
     TEST_ASSERT_EQUAL(PT_WAITING, context(5)->state);
 }
@@ -220,7 +229,8 @@ static void test_topic_timeout(void)
 static void test_operations_and_late_completion(void)
 {
     cases();
-    uint16_t old, next;
+    uint16_t old;
+    uint16_t next;
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_wait_operation(1, 100000, &old));
     simAdvanceUs(5000);
     HalCompletion done = {old, ERR_OK, 7};
@@ -290,7 +300,9 @@ static void test_idle_publish_notifies_runtime(void)
 
 static void test_selected_event_preserves_other_topics(void)
 {
-    uint8_t a, b, sub;
+    uint8_t a;
+    uint8_t b;
+    uint8_t sub;
     internal_bus_declare(400, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 0, 0, &a);
     internal_bus_declare(401, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 0, 0, &b);
     internal_bus_add_subscriber(OWNER_PROTOTHREAD(0), SUBSCRIBER_PROTOTHREAD, NULL, &sub);
@@ -321,6 +333,7 @@ static void slowStop(uint8_t topic, const Event *event)
 static void test_stop_at_turn_boundary_and_slow_round_log(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(services_sbp, sizeof services_sbp));
+
     for (uint8_t i = 0; i < 7; i++)
     {
         if (i != 4 && i != 5)
@@ -328,9 +341,10 @@ static void test_stop_at_turn_boundary_and_slow_round_log(void)
             context(i)->state = PT_DONE;
         }
     }
-    uint8_t local, sub;
-    internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(4), 100,
-                         0, &local);
+    uint8_t local;
+    uint8_t sub;
+    internal_bus_declare(
+        0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(4), 100, 0, &local);
     internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, slowStop, &sub);
     internal_bus_subscribe(0x0200, sub, NULL);
     scheduler_round();
@@ -349,7 +363,8 @@ static void test_stop_at_turn_boundary_and_slow_round_log(void)
 
 static void test_filtered_delivery_keeps_accepted_sample(void)
 {
-    uint8_t local, sub;
+    uint8_t local;
+    uint8_t sub;
     internal_bus_declare(400, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 0, 0, &local);
     internal_bus_add_subscriber(OWNER_PROTOTHREAD(0), SUBSCRIBER_PROTOTHREAD, NULL, &sub);
     SubscribeFilter filter = {.deadband = 10};
@@ -371,6 +386,7 @@ static void test_operation_ids_recycle_after_completion(void)
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_wait_operation(1, 1000, &timed_out));
     simAdvanceUs(1000);
     scheduler_round();
+
     for (unsigned i = 0; i < 40000; i++)
     {
         uint16_t id;
@@ -386,6 +402,7 @@ static void test_operation_ids_recycle_after_completion(void)
 static void waitExactTopic40050ms(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(vm_acceptance_sbp, sizeof vm_acceptance_sbp));
+
     for (unsigned i = 0; i < 5; ++i)
     {
         if (i != 1)
@@ -394,8 +411,15 @@ static void waitExactTopic40050ms(void)
         }
     }
     uint8_t local;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(400, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT,
-                                                   UNIT_NONE, OWNER_PROTOTHREAD(4), 0, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(400,
+                                           TOPIC_KIND_EVENT,
+                                           TOPIC_FORMAT_INT,
+                                           UNIT_NONE,
+                                           OWNER_PROTOTHREAD(4),
+                                           0,
+                                           0,
+                                           &local));
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
     TEST_ASSERT_EQUAL(PT_WAITING, context(1)->state);
     TEST_ASSERT_EQUAL(WAIT_TOPIC, context(1)->wait_reason);
@@ -434,6 +458,7 @@ static HalQueue *deadlineFixture(uint32_t delay)
     cases();
     uint8_t count;
     interpreter_count(&count);
+
     for (uint8_t pt = 0; pt < count; ++pt)
     {
         context(pt)->state = PT_DONE;
@@ -556,6 +581,7 @@ static void test_diagnostic_wait_cannot_survive_stop_program_change_or_unload(vo
 static unsigned burstSum(void)
 {
     unsigned sum = 0;
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         sum += context(pt)->locals[0];
@@ -569,6 +595,7 @@ static void burstFixture(void)
     uint8_t count;
     interpreter_count(&count);
     TEST_ASSERT_EQUAL(32, count);
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TurnResult turn;
@@ -603,6 +630,7 @@ static void test_burst_never_waits_early_or_runs_without_credit(void)
 static void test_burst_shares_credit_and_prioritizes_oldest_absolute_deadline(void)
 {
     burstFixture();
+
     for (uint8_t pt = 2; pt < 32; ++pt)
     {
         context(pt)->wake_us = hal_time_us() + 2000;
@@ -631,16 +659,19 @@ static void test_burst_visits_each_context_once_and_does_not_starve_32_waiters(v
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_deadline_checkpoint_budget(&credits));
     TEST_ASSERT_EQUAL(0, credits);
     TEST_ASSERT_EQUAL(7, burstSum());
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_LESS_OR_EQUAL(1, context(pt)->locals[0]);
         TEST_ASSERT_LESS_OR_EQUAL(SBB_DEADLINE_URGENT_INSTRUCTIONS, context(pt)->instr_count);
     }
+
     for (unsigned pass = 0; pass < 4; ++pass)
     {
         credits = 7;
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_deadline_checkpoint_budget(&credits));
     }
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_GREATER_OR_EQUAL(1, context(pt)->locals[0]);
@@ -658,6 +689,7 @@ static void test_burst_zero_credit_still_processes_stop_and_retires_waiters(void
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_deadline_checkpoint_budget(&credits));
     TEST_ASSERT_EQUAL(0, burstSum());
     TEST_ASSERT_FALSE(hal_deadline_active());
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_EQUAL(PT_DONE, context(pt)->state);
@@ -722,6 +754,7 @@ static void test_fragments_preserve_full_turn_state_and_do_not_restart_instructi
     *context(0) = before;
     uint8_t open = 0;
     unsigned calls = 0;
+
     do
     {
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_fragment(0, &result, 16, 0, &open));
@@ -782,6 +815,7 @@ static void test_explicit_yield_closes_logical_turn_instead_of_carrying_credit(v
 static void test_executor_visits_all_32_due_contexts_and_does_not_run_early(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(deadline_burst_sbp, sizeof deadline_burst_sbp));
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TurnResult result;
@@ -793,12 +827,14 @@ static void test_executor_visits_all_32_due_contexts_and_does_not_run_early(void
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_deadline_start(q));
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_deadline_refresh());
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_EQUAL(0, context(pt)->locals[0]);
     }
     simAdvanceUs(100);
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_GREATER_OR_EQUAL(1, context(pt)->locals[0]);
@@ -807,6 +843,7 @@ static void test_executor_visits_all_32_due_contexts_and_does_not_run_early(void
     RuntimeCommand stop = {.kind = CMD_STOP};
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_post_command(&stop));
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
+
     for (uint8_t pt = 0; pt < 32; ++pt)
     {
         TEST_ASSERT_EQUAL(PT_DONE, context(pt)->state);
@@ -831,7 +868,8 @@ static void test_executor_cannot_run_until_service_context_really_started(void)
 }
 #endif
 #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
-static unsigned postWakeGuards, postWakePublications;
+static unsigned postWakeGuards;
+static unsigned postWakePublications;
 
 static uint8_t postWakeCrossDeadline(void)
 {
@@ -855,16 +893,21 @@ static void test_newly_discovered_expiry_uses_fragment_before_ordinary_callback(
 {
     TEST_ASSERT_EQUAL(ERR_OK,
                       interpreter_load(deadline_post_wake_sbp, sizeof deadline_post_wake_sbp));
+
     for (uint8_t pt = 0; pt < 2; ++pt)
     {
         TurnResult result;
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(pt, &result));
     }
-    uint8_t local, sub;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(1), 100, 0, &local));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION,
-                                                          postWakePublication, &sub));
+    uint8_t local;
+    uint8_t sub;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(1), 100, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_add_subscriber(
+                          OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, postWakePublication, &sub));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
     HalQueue *q;
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(1, sizeof(HalCompletion), &q));
@@ -889,17 +932,22 @@ static void reentryDelay(uint8_t topic, const Event *event)
 static void test_new_wait_of_served_context_is_admitted_without_extra_turns(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(deadline_reentry_sbp, sizeof deadline_reentry_sbp));
+
     for (uint8_t pt = 0; pt < 2; ++pt)
     {
         TurnResult result;
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(pt, &result));
         TEST_ASSERT_EQUAL(TURN_WAITING, result);
     }
-    uint8_t local, sub;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(1), 100, 0, &local));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION,
-                                                          reentryDelay, &sub));
+    uint8_t local;
+    uint8_t sub;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(1), 100, 0, &local));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, reentryDelay, &sub));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
     HalQueue *q;
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(1, sizeof(HalCompletion), &q));
@@ -917,6 +965,7 @@ static void test_new_wait_of_served_context_is_admitted_without_extra_turns(void
     RuntimeCommand stop = {.kind = CMD_STOP};
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_post_command(&stop));
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
+
     for (uint8_t pt = 0; pt < 3; ++pt)
     {
         TEST_ASSERT_EQUAL(PT_DONE, context(pt)->state);
@@ -947,6 +996,7 @@ static void firstStepFixture(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK,
                       interpreter_load(deadline_first_step_sbp, sizeof deadline_first_step_sbp));
+
     for (uint8_t pt = 0; pt < 2; ++pt)
     {
         TurnResult result;
@@ -956,15 +1006,23 @@ static void firstStepFixture(void)
     }
     firstStepPublications = firstStepAction = 0;
     uint8_t local;
+
     for (uint8_t pt = 0; pt < 2; ++pt)
     {
-        TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare((uint16_t)(0x0200 + pt), TOPIC_KIND_VALUE,
-                                                       TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(pt),
-                                                       100, 0, &local));
+        TEST_ASSERT_EQUAL(ERR_OK,
+                          internal_bus_declare((uint16_t)(0x0200 + pt),
+                                               TOPIC_KIND_VALUE,
+                                               TOPIC_FORMAT_INT,
+                                               0,
+                                               OWNER_PROTOTHREAD(pt),
+                                               100,
+                                               0,
+                                               &local));
     }
     uint8_t sub;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION,
-                                                          firstStepPublication, &sub));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_add_subscriber(
+                          OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, firstStepPublication, &sub));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0200, sub, NULL));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x0201, sub, NULL));
     HalQueue *q;
@@ -979,14 +1037,17 @@ static void test_first_step_precedes_peer_publication_and_keeps_ordinary_progres
     firstStepFixture();
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
     TEST_ASSERT_EQUAL(2, firstStepPublications);
+
     for (uint8_t pt = 0; pt < 3; ++pt)
     {
         TEST_ASSERT_EQUAL(SBB_RUNTIME_FRAGMENT_INSTRUCTIONS, context(pt)->instr_count);
     }
+
     for (unsigned n = 0; n < 80; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
     }
+
     for (uint8_t pt = 0; pt < 3; ++pt)
     {
         TEST_ASSERT_LESS_OR_EQUAL(1000, context(pt)->instr_count);
@@ -1002,6 +1063,7 @@ static void test_first_step_stop_prevents_second_peer_remainder(void)
     TEST_ASSERT_EQUAL(ERR_OK, replyStatus);
     TEST_ASSERT_EQUAL(1, context(1)->instr_count);
     TEST_ASSERT_EQUAL(0, context(2)->instr_count);
+
     for (uint8_t pt = 0; pt < 3; ++pt)
     {
         TEST_ASSERT_EQUAL(PT_DONE, context(pt)->state);
@@ -1032,6 +1094,7 @@ static void test_first_step_pause_between_passes_never_rewinds_or_publishes(void
     scheduler_set_run_guard(firstStepGate);
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
     TEST_ASSERT_EQUAL(0, firstStepPublications);
+
     for (uint8_t pt = 0; pt < 2; ++pt)
     {
         TEST_ASSERT_EQUAL(1, context(pt)->instr_count);
@@ -1081,6 +1144,7 @@ static void test_continuation_survives_round_without_full_busy_turn_and_wait_rel
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_round());
     TEST_ASSERT_EQUAL(2 * SBB_RUNTIME_FRAGMENT_INSTRUCTIONS, context(0)->instr_count);
     TEST_ASSERT_EQUAL(before + SBB_RUNTIME_FRAGMENT_INSTRUCTIONS, context(1)->instr_count);
+
     for (unsigned n = 0; n < 8 && context(0)->state == PT_READY; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
@@ -1091,6 +1155,7 @@ static void test_continuation_survives_round_without_full_busy_turn_and_wait_rel
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
     TEST_ASSERT_EQUAL(pc, context(0)->pc);
     simAdvanceUs(100);
+
     for (unsigned n = 0; n < 130; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
@@ -1106,7 +1171,8 @@ static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
     uint32_t pc = context(0)->pc;
     uint16_t instructions = context(0)->instr_count;
-    RuntimeCommand pause = {.kind = CMD_PAUSE_ALL}, resume = {.kind = CMD_RESUME_ALL};
+    RuntimeCommand pause = {.kind = CMD_PAUSE_ALL};
+    RuntimeCommand resume = {.kind = CMD_RESUME_ALL};
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_post_command(&pause));
     TEST_ASSERT_EQUAL(ERR_OK, scheduler_executor_checkpoint());
     TEST_ASSERT_FALSE(hal_deadline_active());
@@ -1122,7 +1188,8 @@ static void test_pause_withdraws_urgency_without_rewinding_continuation(void)
 #endif
 #if defined(SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT) &&                                        \
     SBB_EXPERIMENT_SCHEDULER_COMMAND_EMPTY_HINT
-static unsigned commandSeen, commandAppendUntil;
+static unsigned commandSeen;
+static unsigned commandAppendUntil;
 
 static void countHintCommand(const RuntimeCommand *command)
 {
@@ -1160,6 +1227,7 @@ static void test_command_hint_preserves_full_queue_refusal_and_no_duplicates(voi
 {
     commandSeen = commandAppendUntil = 0;
     scheduler_set_command_handler(countHintCommand);
+
     for (unsigned i = 1; i <= 16; ++i)
     {
         RuntimeCommand command = {.kind = CMD_SET_ROWS, .value = i};

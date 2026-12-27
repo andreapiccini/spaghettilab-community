@@ -19,18 +19,23 @@ int main(void)
     powerRegs[8] = 6;
     powerRegs[9] = 0x40;
     simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, powerRegs, sizeof powerRegs);
-    uint32_t wave[2] = {0x800003e8u, 2000};
+    uint32_t wave[2] = {
+        0x800003e8u,
+        2000,
+    };
     simSetPulseInput(2, wave, 2);
     simAddBackboneExpanders();
     firmware_start_package(pulse_threads_sbp, sizeof pulse_threads_sbp);
     uint64_t deadline = hal_time_us() + 3000000;
     unsigned mask = 0;
     int failed = 0;
+
     while (hal_time_us() < deadline && mask != 7 && !failed)
     {
         for (unsigned i = 0; i < 3; ++i)
         {
-            uint8_t bytes[8], length;
+            uint8_t bytes[8];
+            uint8_t length;
             uint64_t when;
             Quality quality;
             if (internal_bus_read((uint16_t)(0x300 + i), bytes, &length, &when, &quality) ==
@@ -39,7 +44,20 @@ int main(void)
             {
                 uint32_t value = 0;
                 memcpy(&value, bytes, 4);
-                if (length != 4 || value != (i < 2 ? 2u : 0u))
+                int conditionMatches;
+                conditionMatches = (length != 4) != 0;
+                if (!conditionMatches)
+                {
+                    if (i < 2)
+                    {
+                        conditionMatches = (value != (2u)) != 0;
+                    }
+                    else
+                    {
+                        conditionMatches = (value != (0u)) != 0;
+                    }
+                }
+                if (conditionMatches)
                 {
                     failed = 1;
                 }

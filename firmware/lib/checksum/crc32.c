@@ -43,6 +43,7 @@ static const uint32_t table[256] = {
 uint32_t crc32_update(uint32_t crc, const uint8_t *data, uint32_t len)
 {
     crc = ~crc;
+
     for (uint32_t i = 0; i < len; i++)
     {
         crc = table[(crc ^ data[i]) & 255u] ^ (crc >> 8);

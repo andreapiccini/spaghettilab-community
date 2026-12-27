@@ -12,16 +12,23 @@
 #include "sim_control.h"
 #include "error_codes.h"
 static HalQueue *queue;
-static sbb_Frame tx, rx, decoded;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
 static uint8_t wire[16384];
-static unsigned used, received, notices;
-static uint32_t ids, wanted, lastLost;
+static unsigned used;
+static unsigned received;
+static unsigned notices;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t lastLost;
 static uint8_t answered;
 static int32_t values[6000];
 
 static void pump(void)
 {
     UsbEvent event;
+
     while (hal_queue_receive(queue, &event, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&event));
@@ -31,9 +38,11 @@ static void pump(void)
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             ++end;
@@ -65,10 +74,12 @@ static void pump(void)
                 {
                     ++notices;
                 }
+
                 for (unsigned i = 0; i < log->records.size / 16; ++i)
                 {
                     const uint8_t *p = log->records.bytes + i * 16 + 8;
                     uint32_t value = 0;
+
                     for (unsigned b = 0; b < 4; ++b)
                     {
                         value |= (uint32_t)p[b] << (8 * b);
@@ -86,13 +97,16 @@ static void pump(void)
 
 static void send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &n));
     simUsbInject(packet, n);
+
     for (unsigned i = 0; i < 200 && !answered; ++i)
     {
         pump();
@@ -165,6 +179,7 @@ static void test_partial_batch_waits_one_hundred_ms_full_batch_is_immediate(void
     logValues(31, 32);
     pump();
     TEST_ASSERT_EQUAL(63, received);
+
     for (unsigned i = 0; i < 63; ++i)
     {
         TEST_ASSERT_EQUAL(i, values[i]);
@@ -228,6 +243,7 @@ static void test_fast_reader_has_no_false_loss_when_ring_wraps(void)
     pump();
     TEST_ASSERT_EQUAL(5000, received);
     TEST_ASSERT_EQUAL(0, lastLost);
+
     for (unsigned i = 0; i < 5000; ++i)
     {
         TEST_ASSERT_EQUAL(i, values[i]);
@@ -241,6 +257,7 @@ static void test_slow_reader_counts_refused_records_and_reports_final_loss_only(
 {
     simUsbSetSendLimit(0);
     logValues(0, 5000);
+
     for (unsigned i = 0; i < 200; ++i)
     {
         pump();
@@ -259,6 +276,7 @@ static void test_evicted_loss_notice_is_retried_without_inflating_record_loss(vo
 {
     simUsbSetSendLimit(0);
     logValues(0, 224);
+
     for (unsigned i = 0; i < 7; ++i)
     {
         pump();
@@ -266,6 +284,7 @@ static void test_evicted_loss_notice_is_retried_without_inflating_record_loss(vo
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_samples_tag;
     tx.body.samples.data.size = 512;
+
     for (unsigned i = 0; i < 7; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_send(CHANNEL_USB, &tx, PRIORITY_REPLY));
@@ -276,6 +295,7 @@ static void test_evicted_loss_notice_is_retried_without_inflating_record_loss(vo
     tx.which_body = sbb_Frame_pong_tag;
     tx.body.pong.time_us = 42;
     unsigned n = 0;
+
     while (flow_channel_send(CHANNEL_USB, &tx, PRIORITY_REPLY) == ERR_OK)
     {
         ++n;
@@ -310,6 +330,7 @@ static void test_reconnect_replays_available_records_in_a_new_epoch(void)
     tx.which_body = sbb_Frame_hello_tag;
     tx.body.hello.protocol_version = 1;
     send();
+
     for (unsigned i = 0; i < 8; ++i)
     {
         pump();

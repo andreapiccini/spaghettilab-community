@@ -8,7 +8,9 @@
 
 typedef struct
 {
-    uint64_t uid, last_seen, confirmedAt;
+    uint64_t uid;
+    uint64_t last_seen;
+    uint64_t confirmedAt;
     uint32_t lifetime;
     uint8_t node;
 } ManagementRoute;
@@ -51,7 +53,9 @@ ErrorCode can_bridge_confirm_management_peer(uint8_t index, uint64_t uid, uint8_
         memset(memory, 0, sizeof(ManagementRoute) * MANAGEMENT_PEERS);
         bridge.managementRoutes = memory;
     }
-    ManagementRoute *routes = bridge.managementRoutes, *route = &routes[index - 1];
+    ManagementRoute *routes = bridge.managementRoutes;
+    ManagementRoute *route = &routes[index - 1];
+
     /* One UID and one node have exactly one authoritative inventory slot. */
     for (unsigned i = 0; i < MANAGEMENT_PEERS; i++)
     {
@@ -105,7 +109,20 @@ static ErrorCode lookup(uint64_t uid, uint8_t node, CanManagementPeer *peer)
     {
         for (unsigned i = 0; i < MANAGEMENT_PEERS; i++)
         {
-            if ((uid ? routes[i].uid == uid : routes[i].node == node) && fresh(&routes[i], now))
+            int conditionMatches;
+            if (uid)
+            {
+                conditionMatches = (routes[i].uid == uid) != 0;
+            }
+            else
+            {
+                conditionMatches = (routes[i].node == node) != 0;
+            }
+            if (conditionMatches)
+            {
+                conditionMatches = (fresh(&routes[i], now)) != 0;
+            }
+            if (conditionMatches)
             {
                 *peer = (CanManagementPeer){.unique_id = routes[i].uid,
                                             .confirmed_at_us = routes[i].confirmedAt,

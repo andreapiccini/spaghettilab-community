@@ -17,8 +17,8 @@ void setUp(void)
     diagnostics_init(0);
     internal_bus_init();
     TEST_ASSERT_EQUAL(ERR_OK,
-                      internal_bus_add_subscriber(LOG_SOURCE_HEALTH_SUPERVISOR,
-                                                  SUBSCRIBER_PROTOTHREAD, NULL, &subscriber));
+                      internal_bus_add_subscriber(
+                          LOG_SOURCE_HEALTH_SUPERVISOR, SUBSCRIBER_PROTOTHREAD, NULL, &subscriber));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(TOPIC_HEALTH_WARNING, subscriber, NULL));
 }
 
@@ -34,7 +34,8 @@ static ErrorCode tick(void)
 
 static float value(uint16_t topic)
 {
-    uint8_t bytes[8], size;
+    uint8_t bytes[8];
+    uint8_t size;
     uint64_t when;
     Quality quality;
     float result;
@@ -52,6 +53,7 @@ static void event(uint16_t code, int32_t percent)
     TEST_ASSERT_EQUAL(6, item.len);
     TEST_ASSERT_EQUAL(code, item.data[0] | (uint16_t)item.data[1] << 8);
     uint32_t n = 0;
+
     for (unsigned i = 0; i < 4; ++i)
     {
         n |= (uint32_t)item.data[2 + i] << (8 * i);

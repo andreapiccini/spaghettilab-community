@@ -4,6 +4,7 @@
 void crypto_wipe(void *data, uint32_t len)
 {
     volatile uint8_t *p = data;
+
     while (len--)
     {
         *p++ = 0;
@@ -25,6 +26,7 @@ void hmac_sha256_init(HmacSha256 *s, const uint8_t *key, uint32_t len)
     {
         memcpy(block, key, len);
     }
+
     for (unsigned i = 0; i < 64; i++)
     {
         s->outer[i] = block[i] ^ 0x5c;

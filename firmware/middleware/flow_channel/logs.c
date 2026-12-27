@@ -7,7 +7,9 @@
 
 static struct
 {
-    uint32_t epoch, cursor, lost;
+    uint32_t epoch;
+    uint32_t cursor;
+    uint32_t lost;
     uint64_t sentAt;
     uint8_t active;
 } stream;
@@ -16,7 +18,14 @@ static LogRecord records[32];
 
 static uint32_t add(uint32_t a, uint32_t b)
 {
-    return UINT32_MAX - a < b ? UINT32_MAX : a + b;
+    if (UINT32_MAX - a < b)
+    {
+        return UINT32_MAX;
+    }
+    else
+    {
+        return a + b;
+    }
 }
 
 static void put(uint8_t *p, uint32_t n, unsigned width)
@@ -54,7 +63,8 @@ void flow_logs_round(uint8_t linked)
         stream.active = 1;
     }
     uint16_t count;
-    uint32_t next, missed;
+    uint32_t next;
+    uint32_t missed;
     if (diagnostics_read_detailed(stream.cursor, records, 32, &count, &next, &missed) != ERR_OK)
     {
         return;
@@ -69,7 +79,8 @@ void flow_logs_round(uint8_t linked)
     {
         return;
     }
-    uint32_t local = add(stream.lost, missed), lost = add(local, tx.evicted);
+    uint32_t local = add(stream.lost, missed);
+    uint32_t lost = add(local, tx.evicted);
     if (!count && (lost <= tx.deliveredLoss || (tx.pending && tx.pendingLoss >= lost)))
     {
         return;
@@ -79,6 +90,7 @@ void flow_logs_round(uint8_t linked)
     sbb_Log *log = &frame->body.log;
     log->records.size = count * 16;
     log->lost = lost;
+
     for (unsigned i = 0; i < count; ++i)
     {
         const LogRecord *r = &records[i];
@@ -94,6 +106,13 @@ void flow_logs_round(uint8_t linked)
     stream.sentAt = now;
     /* A refused low-priority batch is deliberately skipped; the next delivered
      * Log reports all its records. Later TX evictions are counted separately. */
-    stream.lost = err == ERR_OK ? local : add(local, count);
+    if (err == ERR_OK)
+    {
+        stream.lost = local;
+    }
+    else
+    {
+        stream.lost = add(local, count);
+    }
     stream.cursor = next;
 }

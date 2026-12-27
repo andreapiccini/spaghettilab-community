@@ -46,9 +46,14 @@ typedef struct
 typedef struct
 {
     State state;
-    uint8_t rx, cancel, irqDone, gpioOwned;
-    uint16_t count, length;
-    uint32_t idle_us, timeout_us;
+    uint8_t rx;
+    uint8_t cancel;
+    uint8_t irqDone;
+    uint8_t gpioOwned;
+    uint16_t count;
+    uint16_t length;
+    uint32_t idle_us;
+    uint32_t timeout_us;
     uint64_t deadline;
     ErrorCode status;
     Completion done;
@@ -73,8 +78,10 @@ typedef struct
 _Static_assert(WORDS >= ITEMS, "RX storage must also hold the full TX sequence");
 static PulseJob jobs[BOARD_ROW_COUNT];
 #if defined(SBB_EXPERIMENT_RMT_CHANNEL_POOL) && SBB_EXPERIMENT_RMT_CHANNEL_POOL
-static uint32_t rx_pool[RX_SLOTS][WORDS], tx_pool[TX_SLOTS][ITEMS];
-static uint8_t rx_used, tx_used; /* Sole platform worker owns both masks. */
+static uint32_t rx_pool[RX_SLOTS][WORDS];
+static uint32_t tx_pool[TX_SLOTS][ITEMS];
+static uint8_t rx_used;
+static uint8_t tx_used; /* Sole platform worker owns both masks. */
 static void *pulse_tx_staging_storage;
 
 ErrorCode hal_pulse_storage_init(void)
@@ -100,8 +107,25 @@ static uint32_t *activeWords(PulseJob *job)
 
 static uint8_t acquireSlot(PulseJob *job)
 {
-    uint8_t *used = job->rx ? &rx_used : &tx_used;
-    unsigned limit = job->rx ? RX_SLOTS : TX_SLOTS;
+    uint8_t *used;
+    if (job->rx)
+    {
+        used = &rx_used;
+    }
+    else
+    {
+        used = &tx_used;
+    }
+    unsigned limit;
+    if (job->rx)
+    {
+        limit = RX_SLOTS;
+    }
+    else
+    {
+        limit = TX_SLOTS;
+    }
+
     for (unsigned i = 0; i < limit; ++i)
     {
         if (!(*used & (1u << i)))
@@ -120,7 +144,15 @@ static void releaseSlot(PulseJob *job)
     {
         return;
     }
-    uint8_t *used = job->rx ? &rx_used : &tx_used;
+    uint8_t *used;
+    if (job->rx)
+    {
+        used = &rx_used;
+    }
+    else
+    {
+        used = &tx_used;
+    }
     *used &= (uint8_t)~(1u << job->slot);
     job->slot = 255;
 }
@@ -154,8 +186,16 @@ static uint8_t copy_word(void *arg, const uint32_t *word)
     CopySink *sink = arg;
     rmt_encode_state_t state = RMT_ENCODING_RESET;
     (void)sink->copy->encode(sink->copy, sink->channel, word, 4, &state);
-    return ((state & RMT_ENCODING_COMPLETE) ? PULSE_SINK_CONSUMED : 0) |
-           ((state & RMT_ENCODING_MEM_FULL) ? PULSE_SINK_FULL : 0);
+    uint32_t selectedFlags = 0;
+    if ((state & RMT_ENCODING_COMPLETE))
+    {
+        selectedFlags |= PULSE_SINK_CONSUMED;
+    }
+    if ((state & RMT_ENCODING_MEM_FULL))
+    {
+        selectedFlags |= PULSE_SINK_FULL;
+    }
+    return selectedFlags;
 }
 
 /* The tested portable encoder retains one symbol across hardware refills. */
@@ -164,10 +204,20 @@ static size_t encode(rmt_encoder_t *base, rmt_channel_handle_t channel, const vo
 {
     PulseEncoder *e = (PulseEncoder *)base;
     CopySink sink = {e->copy, channel};
-    uint8_t complete, full;
-    uint32_t written = pulse_stream_encode(&e->stream, data, (uint16_t)(size / 4), copy_word, &sink,
-                                           &complete, &full);
-    *state = (complete ? RMT_ENCODING_COMPLETE : 0) | (full ? RMT_ENCODING_MEM_FULL : 0);
+    uint8_t complete;
+    uint8_t full;
+    uint32_t written = pulse_stream_encode(
+        &e->stream, data, (uint16_t)(size / 4), copy_word, &sink, &complete, &full);
+    uint32_t selectedFlags2 = 0;
+    if (complete)
+    {
+        selectedFlags2 |= RMT_ENCODING_COMPLETE;
+    }
+    if (full)
+    {
+        selectedFlags2 |= RMT_ENCODING_MEM_FULL;
+    }
+    *state = selectedFlags2;
     return written;
 }
 
@@ -277,12 +327,25 @@ static ErrorCode start_channel(RowId row, PulseJob *job)
             return HAL_IO;
         }
         uint64_t ns = (uint64_t)job->idle_us * 1000u;
+        uint32_t selectedSignalRangeMaxNs;
+        if (ns > RX_MAX_IDLE_NS)
+        {
+            selectedSignalRangeMaxNs = RX_MAX_IDLE_NS;
+        }
+        else
+        {
+            selectedSignalRangeMaxNs = (uint32_t)ns;
+        }
         rmt_receive_config_t rx = {.signal_range_min_ns = 100,
-                                   .signal_range_max_ns =
-                                       ns > RX_MAX_IDLE_NS ? RX_MAX_IDLE_NS : (uint32_t)ns};
-        return rmt_receive(job->channel, activeWords(job), WORDS * sizeof(uint32_t), &rx) == ESP_OK
-                   ? ERR_OK
-                   : HAL_IO;
+                                   .signal_range_max_ns = selectedSignalRangeMaxNs};
+        if (rmt_receive(job->channel, activeWords(job), WORDS * sizeof(uint32_t), &rx) == ESP_OK)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return HAL_IO;
+        }
     }
     uint8_t inhibited = 1;
     (void)hal_safety_output_state(&inhibited);
@@ -291,6 +354,7 @@ static ErrorCode start_channel(RowId row, PulseJob *job)
         return SAF_OVERCURRENT;
     }
     uint8_t nonzero = 0;
+
     for (unsigned i = 0; i < job->count; ++i)
     {
         if (queuedItems(job)[i] & 0x7fffffffu)
@@ -345,10 +409,15 @@ static ErrorCode start_channel(RowId row, PulseJob *job)
         return HAL_TIMEOUT;
     }
     rmt_transmit_config_t tx = {.loop_count = 0};
-    return rmt_transmit(job->channel, job->encoder, activeItems(job), (size_t)job->count * 4,
-                        &tx) == ESP_OK
-               ? ERR_OK
-               : HAL_IO;
+    if (rmt_transmit(job->channel, job->encoder, activeItems(job), (size_t)job->count * 4, &tx) ==
+        ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 static void finish(RowId row, PulseJob *job, ErrorCode status)
@@ -397,6 +466,7 @@ static void finish(RowId row, PulseJob *job, ErrorCode status)
 static void task(void *unused)
 {
     (void)unused;
+
     for (;;)
     {
 #if defined(SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT) && SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT
@@ -411,14 +481,29 @@ static void task(void *unused)
             if (state == QUEUED)
             {
                 job->state = RUNNING;
-                job->deadline = job->timeout_us ? hal_time_us() + job->timeout_us : 0;
+                if (job->timeout_us)
+                {
+                    job->deadline = hal_time_us() + job->timeout_us;
+                }
+                else
+                {
+                    job->deadline = 0;
+                }
             }
             uint8_t done = job->irqDone;
             uint64_t deadline = job->deadline;
             portEXIT_CRITICAL(&guard);
             if (state == QUEUED)
             {
-                ErrorCode err = cancel ? HAL_TIMEOUT : start_channel((RowId)row, job);
+                ErrorCode err;
+                if (cancel)
+                {
+                    err = HAL_TIMEOUT;
+                }
+                else
+                {
+                    err = start_channel((RowId)row, job);
+                }
                 if (err != ERR_OK)
                 {
                     finish((RowId)row, job, err);
@@ -437,7 +522,16 @@ static void task(void *unused)
                 }
                 if (cancel || inhibited || (deadline && (int64_t)(hal_time_us() - deadline) >= 0))
                 {
-                    finish((RowId)row, job, inhibited ? SAF_OVERCURRENT : HAL_TIMEOUT);
+                    ErrorCode selectedStatus;
+                    if (inhibited)
+                    {
+                        selectedStatus = SAF_OVERCURRENT;
+                    }
+                    else
+                    {
+                        selectedStatus = HAL_TIMEOUT;
+                    }
+                    finish((RowId)row, job, selectedStatus);
                 }
                 else if (done)
                 {
@@ -449,8 +543,25 @@ static void task(void *unused)
             portENTER_CRITICAL(&guard);
             if (job->state == NOTICE)
             {
-                HalCompletion c = {job->done.operation_id, job->cancel ? HAL_TIMEOUT : job->status,
-                                   job->cancel ? 0 : job->length};
+                ErrorCode selectedStatus2;
+                if (job->cancel)
+                {
+                    selectedStatus2 = HAL_TIMEOUT;
+                }
+                else
+                {
+                    selectedStatus2 = job->status;
+                }
+                uint16_t selectedLength;
+                if (job->cancel)
+                {
+                    selectedLength = 0;
+                }
+                else
+                {
+                    selectedLength = job->length;
+                }
+                HalCompletion c = {job->done.operation_id, selectedStatus2, selectedLength};
                 if (!job->done.queue || hal_queue_send(job->done.queue, &c) == ERR_OK)
                 {
                     job->state = IDLE;
@@ -467,7 +578,16 @@ static void task(void *unused)
             portEXIT_CRITICAL(&guard);
         }
 #if defined(SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT) && SBB_EXPERIMENT_PULSE_IDLE_NOTIFY_WAIT
-        (void)ulTaskNotifyTake(pdTRUE, active ? 1 : portMAX_DELAY);
+        uint32_t selectedWaitTicks;
+        if (active)
+        {
+            selectedWaitTicks = 1;
+        }
+        else
+        {
+            selectedWaitTicks = portMAX_DELAY;
+        }
+        (void)ulTaskNotifyTake(pdTRUE, selectedWaitTicks);
 #else
         (void)ulTaskNotifyTake(pdTRUE, 1);
 #endif
@@ -481,8 +601,8 @@ static ErrorCode prepare(RowId row, uint8_t rx, uint16_t count, uint32_t idle, u
     {
         return HAL_UNKNOWN_ID;
     }
-    if (!worker && xTaskCreatePinnedToCore(task, "pulse", 4096, NULL, tskIDLE_PRIORITY + 4, &worker,
-                                           0) != pdPASS)
+    if (!worker && xTaskCreatePinnedToCore(
+                       task, "pulse", 4096, NULL, tskIDLE_PRIORITY + 4, &worker, 0) != pdPASS)
     {
         return SYS_OUT_OF_MEMORY;
     }
@@ -599,5 +719,12 @@ ErrorCode hal_pulse_quiescent(RowId row)
     portENTER_CRITICAL(&guard);
     uint8_t busy = jobs[row].state != IDLE;
     portEXIT_CRITICAL(&guard);
-    return busy ? HAL_BUSY : ERR_OK;
+    if (busy)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }

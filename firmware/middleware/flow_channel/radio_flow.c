@@ -10,11 +10,21 @@
 
 typedef struct
 {
-    uint8_t input[CODEC_MAX_PACKET], output[CODEC_MAX_PACKET];
-    uint16_t input_len, length, sent, rawLength;
-    uint32_t generation, epoch;
-    uint64_t ticket, deadline;
-    uint8_t discard, kind, delimiter, retiring, retired;
+    uint8_t input[CODEC_MAX_PACKET];
+    uint8_t output[CODEC_MAX_PACKET];
+    uint16_t input_len;
+    uint16_t length;
+    uint16_t sent;
+    uint16_t rawLength;
+    uint32_t generation;
+    uint32_t epoch;
+    uint64_t ticket;
+    uint64_t deadline;
+    uint8_t discard;
+    uint8_t kind;
+    uint8_t delimiter;
+    uint8_t retiring;
+    uint8_t retired;
     uint32_t retireId;
     uint64_t drainedAt;
 } RadioLink;
@@ -52,7 +62,14 @@ ErrorCode flow_radio_init(void)
 
 static FlowChannel channelFor(unsigned transport)
 {
-    return transport == RADIO_WIFI ? CHANNEL_WIFI : CHANNEL_BLE;
+    if (transport == RADIO_WIFI)
+    {
+        return CHANNEL_WIFI;
+    }
+    else
+    {
+        return CHANNEL_BLE;
+    }
 }
 
 static void forget(unsigned transport)
@@ -88,6 +105,7 @@ void flow_radio_close_all(void)
     {
         return;
     }
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         flow_radio_close(channelFor(i));
@@ -100,6 +118,7 @@ void flow_radio_clear_tx(void)
     {
         return;
     }
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         RadioLink *link = &radio->links[i];
@@ -158,7 +177,14 @@ ErrorCode flow_radio_send(FlowChannel channel, uint64_t ticket, uint32_t epoch, 
             hal_radio_send((RadioTransport)transport, link->generation, &zero, 1, &sent);
         if (sent != 1)
         {
-            return err == ERR_OK ? HAL_BUSY : err;
+            if (err == ERR_OK)
+            {
+                return HAL_BUSY;
+            }
+            else
+            {
+                return err;
+            }
         }
         link->delimiter = 0;
     }
@@ -183,9 +209,11 @@ ErrorCode flow_radio_send(FlowChannel channel, uint64_t ticket, uint32_t epoch, 
         link->kind = 2;
     }
     uint16_t sent = 0;
-    ErrorCode err =
-        hal_radio_send((RadioTransport)transport, link->generation, link->output + link->sent,
-                       (uint16_t)(link->length - link->sent), &sent);
+    ErrorCode err = hal_radio_send((RadioTransport)transport,
+                                   link->generation,
+                                   link->output + link->sent,
+                                   (uint16_t)(link->length - link->sent),
+                                   &sent);
     if (sent > link->length - link->sent)
     {
         return HAL_IO;
@@ -207,7 +235,14 @@ ErrorCode flow_radio_send(FlowChannel channel, uint64_t ticket, uint32_t epoch, 
         link->length = link->kind = 0;
         crypto_wipe(link->output, sizeof link->output);
     }
-    return err == ERR_OK ? HAL_BUSY : err;
+    if (err == ERR_OK)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return err;
+    }
 }
 
 static uint8_t availableOwner(FlowChannel channel)
@@ -232,14 +267,20 @@ static void handshake(unsigned transport, const uint8_t *raw, uint16_t length, s
     uint8_t begin = frame->body.radio_handshake.stage == sbb_RadioHandshake_Stage_BEGIN;
     if (begin)
     {
-        err = radio_pairing_begin(&radio->pair, (RadioTransport)transport, link->generation,
-                                  frame->body.radio_handshake.client_nonce.bytes, &challenge);
+        err = radio_pairing_begin(&radio->pair,
+                                  (RadioTransport)transport,
+                                  link->generation,
+                                  frame->body.radio_handshake.client_nonce.bytes,
+                                  &challenge);
     }
     else
     {
-        err = radio_pairing_accept(&radio->pair, (RadioTransport)transport, link->generation,
+        err = radio_pairing_accept(&radio->pair,
+                                   (RadioTransport)transport,
+                                   link->generation,
                                    frame->body.radio_handshake.session,
-                                   frame->body.radio_handshake.proof.bytes, proof);
+                                   frame->body.radio_handshake.proof.bytes,
+                                   proof);
         if (err == ERR_OK)
         {
             challenge = radio->pair.links[transport].challenge;
@@ -255,8 +296,14 @@ static void handshake(unsigned transport, const uint8_t *raw, uint16_t length, s
     sbb_Frame *out = flow_reply_acquire();
     out->request_id = frame->request_id;
     out->which_body = sbb_Frame_radio_handshake_tag;
-    err = begin ? radio_protocol_challenge(&out->body.radio_handshake, &challenge)
-                : radio_protocol_accept(&out->body.radio_handshake, &challenge, proof);
+    if (begin)
+    {
+        err = radio_protocol_challenge(&out->body.radio_handshake, &challenge);
+    }
+    else
+    {
+        err = radio_protocol_accept(&out->body.radio_handshake, &challenge, proof);
+    }
     uint8_t bytes[CODEC_MAX_PACKET];
     uint16_t n = 0;
     if (err == ERR_OK)
@@ -337,6 +384,7 @@ void flow_radio_round(void)
         return;
     }
     RadioEvent event;
+
     for (unsigned work = 0; work < 16 && hal_radio_receive(&event) == ERR_OK; work++)
     {
         if (event.transport >= RADIO_TRANSPORT_COUNT)
@@ -373,6 +421,7 @@ void flow_radio_round(void)
             {
                 continue;
             }
+
             for (unsigned i = 0; i < event.length && link->generation == event.generation; i++)
             {
                 uint8_t byte = event.data[i];
@@ -400,6 +449,7 @@ void flow_radio_round(void)
             }
         }
     }
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         RadioLink *link = &radio->links[i];
@@ -434,9 +484,11 @@ void flow_radio_round(void)
         if (link->kind == 1 && link->length)
         {
             uint16_t sent = 0;
-            ErrorCode err =
-                hal_radio_send((RadioTransport)i, link->generation, link->output + link->sent,
-                               (uint16_t)(link->length - link->sent), &sent);
+            ErrorCode err = hal_radio_send((RadioTransport)i,
+                                           link->generation,
+                                           link->output + link->sent,
+                                           (uint16_t)(link->length - link->sent),
+                                           &sent);
             if (sent > link->length - link->sent)
             {
                 flow_radio_close(channelFor(i));
@@ -485,9 +537,25 @@ void flow_radio_control(FlowChannel channel, const sbb_Frame *frame)
                 }
                 if (err == ERR_OK)
                 {
-                    err = hal_radio_connect(
-                        w->action == sbb_RadioControl_Action_WIFI_START ? RADIO_WIFI : RADIO_BLE,
-                        w->action == sbb_RadioControl_Action_WIFI_START ? &config : NULL);
+                    const RadioConfig *selectedConfig;
+                    if (w->action == sbb_RadioControl_Action_WIFI_START)
+                    {
+                        selectedConfig = &config;
+                    }
+                    else
+                    {
+                        selectedConfig = NULL;
+                    }
+                    RadioTransport selectedTransport;
+                    if (w->action == sbb_RadioControl_Action_WIFI_START)
+                    {
+                        selectedTransport = RADIO_WIFI;
+                    }
+                    else
+                    {
+                        selectedTransport = RADIO_BLE;
+                    }
+                    err = hal_radio_connect(selectedTransport, selectedConfig);
                 }
                 if (err != ERR_OK && !wasOn)
                 {
@@ -546,7 +614,8 @@ void flow_radio_control(FlowChannel channel, const sbb_Frame *frame)
     (void)hal_unique_id(&board);
     uint8_t on = 0;
     (void)hal_radio_status(&on);
-    RadioStatus wifi = {0}, ble = {0};
+    RadioStatus wifi = {0};
+    RadioStatus ble = {0};
     (void)hal_radio_link_status(RADIO_WIFI, &wifi);
     (void)hal_radio_link_status(RADIO_BLE, &ble);
     uint8_t psk[32] = {0};
@@ -602,6 +671,7 @@ void flow_channel_retire_radio(uint32_t epoch, uint32_t request_id)
     {
         flow_tx_retire(owner, request_id);
     }
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         if (channelFor(i) != owner)
@@ -626,6 +696,7 @@ void flow_channel_retire_radio_finish(uint32_t epoch, uint32_t request_id)
     {
         return;
     }
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         RadioLink *link = &radio->links[i];

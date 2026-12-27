@@ -26,6 +26,7 @@ static void le64(uint8_t *p, uint64_t n)
 static uint64_t rd64(const uint8_t *p)
 {
     uint64_t n = 0;
+
     for (unsigned i = 0; i < 8; i++)
     {
         n |= (uint64_t)p[i] << (8 * i);
@@ -90,7 +91,9 @@ ErrorCode radio_pairing_generate(RadioPairing *pair, uint8_t code[16])
     {
         return err;
     }
-    uint8_t candidate[16] = {0}, psk[32] = {0}, verified[32] = {0};
+    uint8_t candidate[16] = {0};
+    uint8_t psk[32] = {0};
+    uint8_t verified[32] = {0};
     uint64_t uid = 0;
     err = hal_unique_id(&uid);
     if (err == ERR_OK && !uid)
@@ -171,6 +174,7 @@ static void reject(RadioHandshake *link)
 static int equal32(const uint8_t *a, const uint8_t *b)
 {
     unsigned different = 0;
+
     for (unsigned i = 0; i < 32; i++)
     {
         different |= a[i] ^ b[i];
@@ -211,7 +215,8 @@ ErrorCode radio_pairing_begin(RadioPairing *pair, RadioTransport transport, uint
     {
         return HAL_BUSY;
     }
-    uint8_t psk[32] = {0}, random[40] = {0};
+    uint8_t psk[32] = {0};
+    uint8_t random[40] = {0};
     uint64_t uid = 0;
     err = hal_radio_secret_get(psk);
     if (err == ERR_OK)
@@ -287,7 +292,8 @@ ErrorCode radio_pairing_accept(RadioPairing *pair, RadioTransport transport, uin
         reject(link);
         return COM_INTEGRITY;
     }
-    uint8_t psk[32] = {0}, expected[32] = {0};
+    uint8_t psk[32] = {0};
+    uint8_t expected[32] = {0};
     err = hal_radio_secret_get(psk);
     if (err == ERR_OK)
     {

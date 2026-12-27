@@ -32,7 +32,9 @@ int main(void)
         return failed(1);
     }
     simRestart();
-    uint8_t slot, trial, priorFailed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t priorFailed;
     if (hal_boot_info(&slot, &trial, &priorFailed) != ERR_OK || slot != 1 || !trial || priorFailed)
     {
         return failed(13);
@@ -52,6 +54,7 @@ int main(void)
         return failed(4);
     }
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (!simRestartRequested() && hal_time_us() < deadline)
     {
         delay_us(1000);
@@ -83,6 +86,7 @@ int main(void)
     simAddBackboneExpanders();
     firmware_start();
     deadline = hal_time_us() + 2000000;
+
     do
     {
         if (hal_boot_info(&slot, &trial, &priorFailed) != ERR_OK)
@@ -101,6 +105,7 @@ int main(void)
     {
         return failed(10);
     }
+
     for (unsigned id = 0; id < CONTEXT_COUNT; id++)
     {
         if (!simContextCreated((ContextId)id))

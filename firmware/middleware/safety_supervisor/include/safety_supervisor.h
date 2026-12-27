@@ -27,7 +27,8 @@ enum
 typedef struct
 {
     RowId row;
-    uint8_t kind, value;
+    uint8_t kind;
+    uint8_t value;
     Completion done;
 } GateRequest;
 
@@ -50,7 +51,8 @@ ErrorCode safety_supervisor_locked_rows(uint16_t *mask);
 typedef struct
 {
     uint64_t timestamp_us;
-    uint16_t code, rows;
+    uint16_t code;
+    uint16_t rows;
     int32_t current_ma;
 } Intervention;
 

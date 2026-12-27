@@ -9,10 +9,16 @@
 static struct
 {
     RemoteBoard *boards;
-    uint32_t request_id, offset, count;
+    uint32_t request_id;
+    uint32_t offset;
+    uint32_t count;
     ErrorCode error;
-    uint32_t epoch, snapshot, serial, generation;
-    uint8_t total, pending;
+    uint32_t epoch;
+    uint32_t snapshot;
+    uint32_t serial;
+    uint32_t generation;
+    uint8_t total;
+    uint8_t pending;
     FlowChannel channel;
 } listing;
 
@@ -29,12 +35,25 @@ static void session(void)
 
 static uint8_t fits(const sbb_Frame *frame)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t size, framed;
-    return message_codec_encode(frame, raw,
-                                listing.channel == CHANNEL_USB ? sizeof raw : FLOW_RADIO_RAW_MAX,
-                                &size) == ERR_OK &&
-           message_codec_frame(raw, size, wire, sizeof wire, &framed) == ERR_OK;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t framed;
+    int resultMatches;
+    if (listing.channel == CHANNEL_USB)
+    {
+        resultMatches = (message_codec_encode(frame, raw, sizeof raw, &size) == ERR_OK) != 0;
+    }
+    else
+    {
+        resultMatches =
+            (message_codec_encode(frame, raw, FLOW_RADIO_RAW_MAX, &size) == ERR_OK) != 0;
+    }
+    if (resultMatches)
+    {
+        resultMatches = (message_codec_frame(raw, size, wire, sizeof wire, &framed) == ERR_OK) != 0;
+    }
+    return resultMatches;
 }
 
 static ErrorCode freeze(const sbb_Boards *request)
@@ -45,8 +64,8 @@ static ErrorCode freeze(const sbb_Boards *request)
     }
     if (!request->snapshot)
     {
-        ErrorCode err = topology_discovery_snapshot(listing.boards, TOPOLOGY_MAX_BOARDS,
-                                                    &listing.total, &listing.generation);
+        ErrorCode err = topology_discovery_snapshot(
+            listing.boards, TOPOLOGY_MAX_BOARDS, &listing.total, &listing.generation);
         if (err != ERR_OK)
         {
             return err;
@@ -61,7 +80,14 @@ static ErrorCode freeze(const sbb_Boards *request)
     {
         return PRG_STATE_NOT_ALLOWED;
     }
-    return request->offset > listing.total ? SYS_INVALID_VALUE : ERR_OK;
+    if (request->offset > listing.total)
+    {
+        return SYS_INVALID_VALUE;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 /* Retry reconstruction uses only the frozen roster and compact request. The
@@ -76,7 +102,16 @@ static ErrorCode page(sbb_Frame *frame)
     out->next_offset = listing.offset;
     out->last = listing.offset == listing.total;
     out->generation = listing.generation;
-    unsigned count = listing.count ? listing.count : 4;
+    unsigned count;
+    if (listing.count)
+    {
+        count = listing.count;
+    }
+    else
+    {
+        count = 4;
+    }
+
     for (unsigned index = listing.offset; index < listing.total && out->boards_count < count;
          index++)
     {
@@ -191,5 +226,12 @@ ErrorCode discovery_flow_scratch(sbb_Frame **frame)
         return HAL_BUSY;
     }
     *frame = flow_channel_frame_acquire();
-    return *frame ? ERR_OK : HAL_INVALID_PARAM;
+    if (*frame)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }

@@ -26,6 +26,7 @@ static void canCountTask(void *arg)
     if (err == ERR_OK)
     {
         atomic_store(&receiver_state, 2);
+
         for (;;)
         {
             CanFrame frame;
@@ -76,7 +77,14 @@ ErrorCode benchCanInit(void)
         atomic_store(&receiver_state, 0);
         return SYS_OUT_OF_MEMORY;
     }
-    return atomic_load(&receiver_state) == 2 ? ERR_OK : HAL_BUSY;
+    if (atomic_load(&receiver_state) == 2)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode benchCanSend(int argc, char **argv)
@@ -113,14 +121,21 @@ ErrorCode benchCanSend(int argc, char **argv)
         txPending = 0;
     }
     uint64_t commandEnd = hal_time_us() + CAN_COMMAND_WAIT_US;
+
     for (uint32_t i = 0; i < count; ++i)
     {
-        uint8_t data[4] = {i & 0xff, (i >> 8) & 0xff, (i >> 16) & 0xff, i >> 24};
+        uint8_t data[4] = {
+            i & 0xff,
+            (i >> 8) & 0xff,
+            (i >> 16) & 0xff,
+            i >> 24,
+        };
         uint64_t end = hal_time_us() + CAN_FRAME_WAIT_US;
         if (end > commandEnd)
         {
             end = commandEnd;
         }
+
         do
         {
             if (hal_time_us() >= end)
@@ -138,6 +153,7 @@ ErrorCode benchCanSend(int argc, char **argv)
             return err;
         }
         txPending = 1;
+
         for (;;)
         {
             err = hal_can_tx_result(CAN_BENCH_TOKEN, &stamp, &result);
@@ -181,7 +197,11 @@ ErrorCode benchCanState(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
-    static const char *const names[] = {"ACTIVE", "PASSIVE", "BUS_OFF"};
+    static const char *const names[] = {
+        "ACTIVE",
+        "PASSIVE",
+        "BUS_OFF",
+    };
     ErrorCode err = benchCanInit();
     if (err != ERR_OK)
     {

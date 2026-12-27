@@ -42,9 +42,11 @@ typedef enum
 static atomic_int led_state = ATOMIC_VAR_INIT(LED_IDLE);
 static TaskHandle_t led_worker;
 static rmt_channel_handle_t led_channel;
-static rmt_encoder_handle_t bytes_encoder, copy_encoder;
+static rmt_encoder_handle_t bytes_encoder;
+static rmt_encoder_handle_t copy_encoder;
 static uint8_t grb[LED_COUNT * 3];
-static uint8_t enabled, ready;
+static uint8_t enabled;
+static uint8_t ready;
 static Completion led_done;
 static ErrorCode led_result;
 static uint64_t drain_deadline;
@@ -165,8 +167,8 @@ static void ledRound(void)
                 break;
             }
             drain_deadline = hal_time_us() + LED_DRAIN_GUARD_US;
-            if (rmt_transmit(led_channel, copy_encoder, &reset_symbol, sizeof reset_symbol,
-                             &once) != ESP_OK)
+            if (rmt_transmit(
+                    led_channel, copy_encoder, &reset_symbol, sizeof reset_symbol, &once) != ESP_OK)
             {
                 led_result = HAL_IO;
             }
@@ -180,13 +182,29 @@ static void ledRound(void)
             esp_err_t err = rmt_tx_wait_all_done(led_channel, 10);
             if (err == ESP_OK)
             {
-                atomic_store(&led_state, led_result == ERR_OK ? LED_NOTICE : LED_CLEANUP);
+                uint32_t selectedState;
+                if (led_result == ERR_OK)
+                {
+                    selectedState = LED_NOTICE;
+                }
+                else
+                {
+                    selectedState = LED_CLEANUP;
+                }
+                atomic_store(&led_state, selectedState);
             }
             else if (err != ESP_ERR_TIMEOUT || hal_time_us() >= drain_deadline)
             {
                 if (led_result == ERR_OK)
                 {
-                    led_result = err == ESP_ERR_TIMEOUT ? HAL_TIMEOUT : HAL_IO;
+                    if (err == ESP_ERR_TIMEOUT)
+                    {
+                        led_result = HAL_TIMEOUT;
+                    }
+                    else
+                    {
+                        led_result = HAL_IO;
+                    }
                 }
                 atomic_store(&led_state, LED_CLEANUP);
             }
@@ -216,9 +234,11 @@ static void ledTask(void *arg)
 {
     (void)arg;
     SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_LED, xTaskGetCurrentTaskHandle());
+
     for (;;)
     {
         (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+
         for (;;)
         {
             int state = atomic_load_explicit(&led_state, memory_order_acquire);
@@ -242,8 +262,8 @@ ErrorCode hal_led_strip_write(const uint8_t colors[16][3], Completion done)
         return HAL_INVALID_PARAM;
     }
     int expected = LED_IDLE;
-    if (!atomic_compare_exchange_strong_explicit(&led_state, &expected, LED_PREPARING,
-                                                 memory_order_acquire, memory_order_relaxed))
+    if (!atomic_compare_exchange_strong_explicit(
+            &led_state, &expected, LED_PREPARING, memory_order_acquire, memory_order_relaxed))
     {
         return HAL_BUSY;
     }
@@ -257,6 +277,7 @@ ErrorCode hal_led_strip_write(const uint8_t colors[16][3], Completion done)
         }
         led_worker = created;
     }
+
     for (unsigned i = 0; i < LED_COUNT; ++i)
     {
         grb[i * 3] = colors[i][1];

@@ -29,14 +29,36 @@
 #define FIXTURE_CLOCK_DIVISOR 16u
 #define PREVIOUS_CLOCK_DIVISOR 4u
 #define PEER_UID UINT64_C(0x9988776655443322)
-static sbb_Frame tx, decoded, usbFrame;
-static uint8_t node, peer, mode, failed, hbTid, requestTid, captureTid, session, rowsSeen, receipt,
-    samplesDone;
+static sbb_Frame tx;
+static sbb_Frame decoded;
+static sbb_Frame usbFrame;
+static uint8_t node;
+static uint8_t peer;
+static uint8_t mode;
+static uint8_t failed;
+static uint8_t hbTid;
+static uint8_t requestTid;
+static uint8_t captureTid;
+static uint8_t session;
+static uint8_t rowsSeen;
+static uint8_t receipt;
+static uint8_t samplesDone;
 static uint8_t bytes[8192];
 static unsigned used;
-static uint64_t heartbeatAt, pingAt, resultAt, samplesAt;
-static uint32_t ids, wanted, resultSeen, sample_count, sampleIndex, capture_id, peerResets, acks;
-static uint8_t faultCapture, faultInjected;
+static uint64_t heartbeatAt;
+static uint64_t pingAt;
+static uint64_t resultAt;
+static uint64_t samplesAt;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t resultSeen;
+static uint32_t sample_count;
+static uint32_t sampleIndex;
+static uint32_t capture_id;
+static uint32_t peerResets;
+static uint32_t acks;
+static uint8_t faultCapture;
+static uint8_t faultInjected;
 static ErrorCode captureError;
 
 enum
@@ -48,13 +70,24 @@ enum
 
 static uint8_t faultKind;
 static HalQueue *faultProbeQueue;
-static uint8_t sensorRegister = 4, sensorReadback[2];
-static atomic_uint monitorFaultAge, monitorFaultStatus, monitorFaultSeen;
+static uint8_t sensorRegister = 4;
+static uint8_t sensorReadback[2];
+static atomic_uint monitorFaultAge;
+static atomic_uint monitorFaultStatus;
+static atomic_uint monitorFaultSeen;
 
 static void observeMonitorFault(uint8_t local, const Event *event)
 {
     (void)local;
-    ErrorCode expected = faultKind == FAULT_SAFETY_GAP ? SYS_WATCHDOG : PWR_READING_FAILED;
+    ErrorCode expected;
+    if (faultKind == FAULT_SAFETY_GAP)
+    {
+        expected = SYS_WATCHDOG;
+    }
+    else
+    {
+        expected = PWR_READING_FAILED;
+    }
     if (event->len < 2 || (uint16_t)(event->data[0] | ((uint16_t)event->data[1] << 8)) != expected)
     {
         return;
@@ -62,15 +95,34 @@ static void observeMonitorFault(uint8_t local, const Event *event)
     PowerReading reading = {0};
     ErrorCode status = power_last_reading(&reading);
     uint64_t now = hal_time_us();
-    uint64_t age = now >= reading.timestamp_us ? now - reading.timestamp_us : UINT64_MAX;
-    atomic_store(&monitorFaultAge, age > UINT32_MAX ? UINT32_MAX : (uint32_t)age);
+    uint64_t age;
+    if (now >= reading.timestamp_us)
+    {
+        age = now - reading.timestamp_us;
+    }
+    else
+    {
+        age = UINT64_MAX;
+    }
+    uint32_t selectedState;
+    if (age > UINT32_MAX)
+    {
+        selectedState = UINT32_MAX;
+    }
+    else
+    {
+        selectedState = (uint32_t)age;
+    }
+    atomic_store(&monitorFaultAge, selectedState);
     atomic_store(&monitorFaultStatus, status);
     atomic_store(&monitorFaultSeen, 1);
 }
 
 static struct
 {
-    uint8_t bytes[604], tid, toggle;
+    uint8_t bytes[604];
+    uint8_t tid;
+    uint8_t toggle;
     unsigned len;
 } transfers[2];
 
@@ -86,12 +138,20 @@ static void fail_at(unsigned line)
     fprintf(
         stderr,
         "CAN tunnel native failure at %u: role=%u id=%u result=%u samples=%u chunks=%u receipt=%u\n",
-        line, mode, wanted, resultSeen, sample_count, sampleIndex, receipt);
+        line,
+        mode,
+        wanted,
+        resultSeen,
+        sample_count,
+        sampleIndex,
+        receipt);
     fprintf(
         stderr,
         "Maximum HAL engine host sleep: %llu firmware us; monitor fault seen=%u age=%u status=0x%04x\n",
-        (unsigned long long)simMaxEngineSleepUs(), atomic_load(&monitorFaultSeen),
-        atomic_load(&monitorFaultAge), atomic_load(&monitorFaultStatus));
+        (unsigned long long)simMaxEngineSleepUs(),
+        atomic_load(&monitorFaultSeen),
+        atomic_load(&monitorFaultAge),
+        atomic_load(&monitorFaultStatus));
     Intervention history[16];
     uint8_t count = 0;
     if (simContextCreated(CONTEXT_SAFETY) &&
@@ -99,8 +159,11 @@ static void fail_at(unsigned line)
     {
         for (unsigned i = 0; i < count; i++)
         {
-            fprintf(stderr, "Safety intervention: code=0x%04x rows=0x%04x current=%d at=%llu\n",
-                    history[i].code, history[i].rows, history[i].current_ma,
+            fprintf(stderr,
+                    "Safety intervention: code=0x%04x rows=0x%04x current=%d at=%llu\n",
+                    history[i].code,
+                    history[i].rows,
+                    history[i].current_ma,
                     (unsigned long long)history[i].timestamp_us);
         }
     }
@@ -120,12 +183,21 @@ static void fail_at(unsigned line)
 static uint16_t crc16(const uint8_t *p, unsigned n)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < n; i++)
     {
         crc ^= (uint16_t)p[i] << 8;
+
         for (unsigned b = 0; b < 8; b++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -147,7 +219,9 @@ static void emit(unsigned service, uint8_t request, const uint8_t *payload, unsi
         raw[length++] = (uint8_t)(crc >> 8);
         raw[length++] = (uint8_t)crc;
     }
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     do
     {
         CanFrame f = {.id = (5u << 26) | (1u << 25) | ((uint32_t)request << 24) | (service << 14) |
@@ -163,8 +237,20 @@ static void emit(unsigned service, uint8_t request, const uint8_t *payload, unsi
             memcpy(f.data, raw + at, n);
         }
         at += n;
-        f.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == length ? 0x40 : 0) |
-                              (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == length)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        f.data[n] = (uint8_t)(selectedFlags);
         f.len = (uint8_t)(n + 1);
         simCanInject(&f);
         index++;
@@ -200,6 +286,7 @@ static void frameEmit(uint8_t request, uint8_t tid)
 static void information(uint8_t tid)
 {
     uavcan_node_GetInfo_Response_1_0 info = {0};
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(PEER_UID >> (8 * i));
@@ -219,9 +306,11 @@ static void usbCollect(void)
 {
     used += simUsbTake(bytes + used, sizeof bytes - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && bytes[end])
         {
             end++;
@@ -275,8 +364,10 @@ static void usbCollect(void)
 
 static void usbSend(uint8_t wait)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, size;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t size;
     tx.request_id = ++ids;
     CHECK(message_codec_encode(&tx, raw, sizeof raw, &len) == ERR_OK);
     CHECK(message_codec_frame(raw, len, wire, sizeof wire, &size) == ERR_OK);
@@ -320,9 +411,13 @@ static void onTunnel(uint8_t request, const uint8_t *raw, unsigned len, uint8_t 
             const sbb_RowInfo *row = &decoded.body.rows_state.rows[2];
             if (row->mode != ROW_MODE_INPUT || row->state != ROW_STATE_CONNECTED)
             {
-                fprintf(stderr, "Remote row 2: mode=%u state=%u error=0x%04x net=%u at=%llu\n",
-                        (unsigned)row->mode, (unsigned)row->state, (unsigned)row->last_error,
-                        (unsigned)row->net, (unsigned long long)hal_time_us());
+                fprintf(stderr,
+                        "Remote row 2: mode=%u state=%u error=0x%04x net=%u at=%llu\n",
+                        (unsigned)row->mode,
+                        (unsigned)row->state,
+                        (unsigned)row->last_error,
+                        (unsigned)row->net,
+                        (unsigned long long)hal_time_us());
             }
             CHECK(row->mode == ROW_MODE_INPUT);
             CHECK(row->state == ROW_STATE_CONNECTED);
@@ -355,6 +450,7 @@ static void onTunnel(uint8_t request, const uint8_t *raw, unsigned len, uint8_t 
             tx.request_id = decoded.request_id;
             tx.which_body = sbb_Frame_rows_state_tag;
             tx.body.rows_state.rows_count = 16;
+
             for (unsigned i = 0; i < 16; i++)
             {
                 tx.body.rows_state.rows[i].row = i;
@@ -379,9 +475,12 @@ static void onTunnel(uint8_t request, const uint8_t *raw, unsigned len, uint8_t 
         {
             if (!decoded.body.result.ok || decoded.body.result.error)
             {
-                fprintf(stderr, "Remote capture result: ok=%u error=0x%04x position=%u at=%llu\n",
-                        (unsigned)decoded.body.result.ok, (unsigned)decoded.body.result.error,
-                        (unsigned)decoded.body.result.position, (unsigned long long)hal_time_us());
+                fprintf(stderr,
+                        "Remote capture result: ok=%u error=0x%04x position=%u at=%llu\n",
+                        (unsigned)decoded.body.result.ok,
+                        (unsigned)decoded.body.result.error,
+                        (unsigned)decoded.body.result.position,
+                        (unsigned long long)hal_time_us());
             }
             if (faultCapture && faultInjected && !decoded.body.result.ok &&
                 decoded.body.result.error)
@@ -405,6 +504,7 @@ static void onTunnel(uint8_t request, const uint8_t *raw, unsigned len, uint8_t 
                 capture_id = decoded.body.samples.capture_id;
             }
             CHECK(capture_id && decoded.body.samples.capture_id == capture_id);
+
             for (unsigned i = 0; i < decoded.body.samples.data.size; i += 2)
             {
                 CHECK(((unsigned)decoded.body.samples.data.bytes[i] |
@@ -426,6 +526,7 @@ static void tick(void)
         CanFrame f = {
             .id = (4u << 26) | (3u << 21) | (7509u << 8) | peer, .len = 8, .timestamp_us = now};
         uint32_t up = 10 + (uint32_t)(now / 1000000);
+
         for (unsigned i = 0; i < 4; i++)
         {
             f.data[i] = (uint8_t)(up >> (8 * i));
@@ -474,6 +575,7 @@ static void tick(void)
         usbCollect();
     }
     CanFrame f;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)) || ((f.id >> 7) & 127) != peer)
@@ -481,7 +583,8 @@ static void tick(void)
             continue;
         }
         unsigned service = (f.id >> 14) & 511;
-        uint8_t tail = f.data[f.len - 1], kind = (f.id >> 24) & 1;
+        uint8_t tail = f.data[f.len - 1];
+        uint8_t kind = (f.id >> 24) & 1;
         if (service == 430 && kind)
         {
             information(tail & 31);
@@ -536,6 +639,7 @@ static void tick(void)
 static int waitFlag(uint8_t *flag, uint32_t timeout)
 {
     uint64_t until = hal_time_us() + timeout;
+
     while (!*flag && !failed && hal_time_us() < until)
     {
         tick();
@@ -587,8 +691,9 @@ static int prepare(uint8_t role)
         firmware_start_package(capture_fixture_sbp, sizeof capture_fixture_sbp);
     }
     uint8_t observer;
-    if (internal_bus_add_subscriber(LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION,
-                                    observeMonitorFault, &observer) != ERR_OK ||
+    if (internal_bus_add_subscriber(
+            LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION, observeMonitorFault, &observer) !=
+            ERR_OK ||
         internal_bus_subscribe(TOPIC_SAFETY_FAULT, observer, NULL) != ERR_OK)
     {
         return 0;
@@ -597,9 +702,17 @@ static int prepare(uint8_t role)
     {
         return 0;
     }
-    peer = node == 1 ? 2 : 1;
+    if (node == 1)
+    {
+        peer = 2;
+    }
+    else
+    {
+        peer = 1;
+    }
     uint64_t until = hal_time_us() + 4500000;
     CanManagementPeer identity;
+
     while (hal_time_us() < until && !failed)
     {
         tick();
@@ -649,6 +762,7 @@ static int proxy(void)
         return 0;
     }
     uint64_t until = hal_time_us() + 500000;
+
     while (acks < 2 && !failed && hal_time_us() < until)
     {
         tick();
@@ -662,6 +776,7 @@ static int proxy(void)
     simUsbConnect(0);
     session = 0;
     until = hal_time_us() + 100000;
+
     while (hal_time_us() < until && !failed)
     {
         tick();
@@ -673,6 +788,7 @@ static int proxy(void)
     tx.body.result.ok = 1;
     frameEmit(1, requestTid++ & 31);
     until = hal_time_us() + 100000;
+
     while (hal_time_us() < until && !failed)
     {
         tick();
@@ -758,6 +874,7 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
     captureTid = requestTid++;
     frameEmit(1, captureTid);
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (hal_time_us() < deadline && !failed)
     {
         tick();
@@ -773,6 +890,7 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
         return 0;
     }
     deadline = hal_time_us() + 20000;
+
     while (hal_time_us() < deadline && !failed)
     {
         tick();
@@ -788,7 +906,9 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
         fail_at(__LINE__);
         return 0;
     }
-    printf("CAPTURE_I2C_FAULT_BEGIN analog=%u kind=%u at=%llu\n", analog, kind,
+    printf("CAPTURE_I2C_FAULT_BEGIN analog=%u kind=%u at=%llu\n",
+           analog,
+           kind,
            (unsigned long long)hal_time_us());
     fflush(stdout);
     faultInjected = 1;
@@ -810,6 +930,7 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
          * Missing/delayed-device scenarios still require PWR_READING_FAILED. */
         simContextPause(CONTEXT_SAFETY, 1);
         deadline = hal_time_us() + POWER_READING_MAX_AGE_US + 20000u;
+
         while (hal_time_us() < deadline)
         {
             (void)power_last_reading(&reading);
@@ -823,8 +944,13 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
         /* Read the real HAL device while only its policy consumer is paused. This
          * proves the bus/engine/device remain responsive; no reading is injected. */
         HalCompletion probe;
-        ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, &sensorRegister, 1, sensorReadback,
-                                         2, (Completion){faultProbeQueue, 0x7ffd});
+        ErrorCode err = hal_bus_transfer(BUS_I2C_INTERNAL,
+                                         0x40,
+                                         &sensorRegister,
+                                         1,
+                                         sensorReadback,
+                                         2,
+                                         (Completion){faultProbeQueue, 0x7ffd});
         if (err == ERR_OK)
         {
             err = hal_queue_receive(faultProbeQueue, &probe, 10000);
@@ -834,11 +960,14 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
                         probe.length == 2 && sensorReadback[0] == 6 && sensorReadback[1] == 0x40 &&
                         age > POWER_READING_MAX_AGE_US &&
                         power_last_reading(&reading) == PWR_READING_FAILED;
-        printf("SAFETY_GAP_SENSOR_PROBE valid=%u cache_age=%llu engine_sleep=%llu\n", valid,
-               (unsigned long long)age, (unsigned long long)simMaxEngineSleepUs());
+        printf("SAFETY_GAP_SENSOR_PROBE valid=%u cache_age=%llu engine_sleep=%llu\n",
+               valid,
+               (unsigned long long)age,
+               (unsigned long long)simMaxEngineSleepUs());
         fflush(stdout);
         HealthResetCause cause = {0};
         deadline = hal_time_us() + 200000;
+
         while (health_supervisor_peek_reset(&cause) != ERR_OK && hal_time_us() < deadline &&
                !failed)
         {
@@ -856,8 +985,15 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
     }
     else
     {
-        ErrorCode err = kind == FAULT_DELAYED ? simSetBusLatency(BUS_I2C_INTERNAL, 100000)
-                                              : simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40);
+        ErrorCode err;
+        if (kind == FAULT_DELAYED)
+        {
+            err = simSetBusLatency(BUS_I2C_INTERNAL, 100000);
+        }
+        else
+        {
+            err = simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40);
+        }
         if (err != ERR_OK)
         {
             fail_at(__LINE__);
@@ -866,10 +1002,12 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
     }
     uint8_t observed = 0;
     deadline = hal_time_us() + 2000000;
+
     while (hal_time_us() < deadline && !failed)
     {
         tick();
-        uint8_t inhibited = 0, count = 0;
+        uint8_t inhibited = 0;
+        uint8_t count = 0;
         Intervention records[16];
         if (hal_safety_output_state(&inhibited) != ERR_OK ||
             safety_supervisor_history(records, 16, &count) != ERR_OK)
@@ -877,10 +1015,31 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
             fail_at(__LINE__);
             return 0;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
-            if (records[i].code == (kind == FAULT_SAFETY_GAP ? SYS_WATCHDOG : PWR_READING_FAILED) &&
-                (records[i].rows & 4) && inhibited && simGetSignal(SIGNAL_VPORT_EN) == 0)
+            int conditionMatches;
+            if (kind == FAULT_SAFETY_GAP)
+            {
+                conditionMatches = (records[i].code == (SYS_WATCHDOG)) != 0;
+            }
+            else
+            {
+                conditionMatches = (records[i].code == (PWR_READING_FAILED)) != 0;
+            }
+            if (conditionMatches)
+            {
+                conditionMatches = ((records[i].rows & 4)) != 0;
+            }
+            if (conditionMatches)
+            {
+                conditionMatches = (inhibited) != 0;
+            }
+            if (conditionMatches)
+            {
+                conditionMatches = (simGetSignal(SIGNAL_VPORT_EN) == 0) != 0;
+            }
+            if (conditionMatches)
             {
                 observed = 1;
             }
@@ -899,6 +1058,7 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
     if (terminal)
     {
         deadline = hal_time_us() + 1000000;
+
         while (hal_time_us() < deadline && !failed && !captureError)
         {
             tick();
@@ -933,11 +1093,16 @@ static int endpointI2cFault(uint8_t analog, uint8_t kind, uint8_t terminal)
     }
     printf(
         "CAPTURE_I2C_FAULT_OBSERVED analog=%u kind=%u terminal=%u error=0x%04x monitor_age=%u engine_sleep=%llu\n",
-        analog, kind, terminal, captureError, atomic_load(&monitorFaultAge),
+        analog,
+        kind,
+        terminal,
+        captureError,
+        atomic_load(&monitorFaultAge),
         (unsigned long long)simMaxEngineSleepUs());
     puts("CAPTURE_I2C_RESET_BEGIN");
     fflush(stdout);
     simReset();
+
     for (unsigned context = 0; context < CONTEXT_COUNT; ++context)
     {
         if (simContextCreated((ContextId)context))
@@ -965,9 +1130,11 @@ static int clockContract(void)
     {
         return 0;
     }
-    uint64_t host = hostTimeUs(), firmware = hal_time_us();
+    uint64_t host = hostTimeUs();
+    uint64_t firmware = hal_time_us();
     simAdvanceUs(20000);
-    uint64_t elapsed = hal_time_us() - firmware, wall = hostTimeUs() - host;
+    uint64_t elapsed = hal_time_us() - firmware;
+    uint64_t wall = hostTimeUs() - host;
     if (elapsed < 20000 || wall < 20000u * FIXTURE_CLOCK_DIVISOR ||
         wall + 16 < elapsed * FIXTURE_CLOCK_DIVISOR)
     {
@@ -1037,9 +1204,21 @@ int main(int argc, char **argv)
             return 4;
         }
         faultCapture = 1;
-        faultKind = !strcmp(argv[3], "safety-gap") ? FAULT_SAFETY_GAP
-                    : !strcmp(argv[3], "delayed")  ? FAULT_DELAYED
-                                                   : FAULT_MISSING;
+        if (!strcmp(argv[3], "safety-gap"))
+        {
+            faultKind = FAULT_SAFETY_GAP;
+        }
+        else
+        {
+            if (!strcmp(argv[3], "delayed"))
+            {
+                faultKind = FAULT_DELAYED;
+            }
+            else
+            {
+                faultKind = FAULT_MISSING;
+            }
+        }
         if (faultKind == FAULT_SAFETY_GAP && argc != 5)
         {
             return 4;

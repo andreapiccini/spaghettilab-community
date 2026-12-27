@@ -56,6 +56,7 @@ static void test_last_two_hundred_are_archived_chronologically(void)
     TEST_ASSERT_EQUAL(RESET_WATCHDOG, info.reason);
     TEST_ASSERT_EQUAL(SYS_WATCHDOG, info.cause);
     TEST_ASSERT_EQUAL(3, info.detail);
+
     for (int i = 0; i < 200; ++i)
     {
         TEST_ASSERT_EQUAL(i + 37, records[i].arg0);
@@ -234,6 +235,7 @@ static void test_factory_clear_disables_retained_writer_until_restart(void)
     uint8_t *zone;
     uint32_t size;
     hal_retained(&zone, &size);
+
     for (unsigned i = 0; i < size; ++i)
     {
         TEST_ASSERT_EQUAL(0, zone[i]);

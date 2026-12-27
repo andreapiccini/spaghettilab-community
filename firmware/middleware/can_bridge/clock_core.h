@@ -13,12 +13,25 @@
 typedef struct
 {
     int64_t phase;
-    uint64_t previousRx, interval, goodAt;
-    uint64_t previousTx, previousTxCommon, pendingAt;
-    uint32_t serial, pending;
-    uint8_t local, master, last_tid, previousTxTid, pendingTid;
-    uint8_t masterValid : 1, pairValid : 1, mapped : 1, goodValid : 1, publisher : 1,
-        previousTxValid : 1;
+    uint64_t previousRx;
+    uint64_t interval;
+    uint64_t goodAt;
+    uint64_t previousTx;
+    uint64_t previousTxCommon;
+    uint64_t pendingAt;
+    uint32_t serial;
+    uint32_t pending;
+    uint8_t local;
+    uint8_t master;
+    uint8_t last_tid;
+    uint8_t previousTxTid;
+    uint8_t pendingTid;
+    uint8_t masterValid : 1;
+    uint8_t pairValid : 1;
+    uint8_t mapped : 1;
+    uint8_t goodValid : 1;
+    uint8_t publisher : 1;
+    uint8_t previousTxValid : 1;
 } CanClock;
 
 void can_clock_init(CanClock *clock, uint8_t localNode);

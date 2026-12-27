@@ -3,16 +3,24 @@
 #include "unity.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static unsigned created, started, deleted, sent;
-static int createError, startError;
+static unsigned created;
+static unsigned started;
+static unsigned deleted;
+static unsigned sent;
+static int createError;
+static int startError;
 static TickType_t waited;
 static esp_timer_create_args_t args;
 static HalCompletion tick;
 static uint8_t queued;
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static TaskHandle_t current_task;
-static uint32_t notification, enterMask, exitMask;
-static unsigned notificationWaits, isrNotifications, inject;
+static uint32_t notification;
+static uint32_t enterMask;
+static uint32_t exitMask;
+static unsigned notificationWaits;
+static unsigned isrNotifications;
+static unsigned inject;
 static TickType_t notificationTicks;
 static uint8_t deadlinePending;
 #endif

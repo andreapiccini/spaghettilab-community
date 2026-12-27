@@ -23,12 +23,26 @@
 typedef struct
 {
     CanClock core;
-    uint64_t censusAt, nextQuery, challenge, nextPublish, readyAt, domainAt;
+    uint64_t censusAt;
+    uint64_t nextQuery;
+    uint64_t challenge;
+    uint64_t nextPublish;
+    uint64_t readyAt;
+    uint64_t domainAt;
     int64_t domainPhase;
-    uint32_t queuedTicket, hal_ticket;
-    uint8_t verified[16], known[16], queryNode, queryTid;
-    uint8_t queryPending : 1, domainValid : 1, announced : 1;
-    uint8_t lowerOwner, queuedTid, querySequence, scanNode;
+    uint32_t queuedTicket;
+    uint32_t hal_ticket;
+    uint8_t verified[16];
+    uint8_t known[16];
+    uint8_t queryNode;
+    uint8_t queryTid;
+    uint8_t queryPending : 1;
+    uint8_t domainValid : 1;
+    uint8_t announced : 1;
+    uint8_t lowerOwner;
+    uint8_t queuedTid;
+    uint8_t querySequence;
+    uint8_t scanNode;
 } ClockNetwork;
 
 _Static_assert(sizeof(ClockNetwork) <= 224, "clock binding state must remain bounded");
@@ -98,8 +112,8 @@ ErrorCode can_clock_network_init(void)
     }
     if (err == ERR_OK)
     {
-        err = can_subscribe_locked(CanardTransferKindResponse, CAN_CLOCK_WITNESS_SERVICE,
-                                   CAN_PAYLOAD_MAX, NULL);
+        err = can_subscribe_locked(
+            CanardTransferKindResponse, CAN_CLOCK_WITNESS_SERVICE, CAN_PAYLOAD_MAX, NULL);
     }
     if (err == ERR_OK)
     {
@@ -132,7 +146,15 @@ ErrorCode can_bridge_common_time(uint64_t local, uint64_t *common)
     }
     hal_lock(bridge.lock);
     ClockNetwork *s = clockState();
-    ErrorCode err = s ? can_clock_common(&s->core, local, common) : HAL_BUSY;
+    ErrorCode err;
+    if (s)
+    {
+        err = can_clock_common(&s->core, local, common);
+    }
+    else
+    {
+        err = HAL_BUSY;
+    }
     hal_unlock(bridge.lock);
     return err;
 }
@@ -146,8 +168,19 @@ ErrorCode can_clock_network_stamp(uint64_t origin, uint16_t *wire, uint64_t *dea
     }
     hal_lock(bridge.lock);
     ClockNetwork *s = clockState();
-    uint64_t now = hal_time_us(), sample, common, limit;
-    ErrorCode err = s && now >= s->readyAt ? can_clock_common(&s->core, origin, &sample) : HAL_BUSY;
+    uint64_t now = hal_time_us();
+    uint64_t sample;
+    uint64_t common;
+    uint64_t limit;
+    ErrorCode err;
+    if (s && now >= s->readyAt)
+    {
+        err = can_clock_common(&s->core, origin, &sample);
+    }
+    else
+    {
+        err = HAL_BUSY;
+    }
     if (err == ERR_OK)
     {
         err = can_clock_common(&s->core, now, &common);
@@ -175,7 +208,14 @@ ErrorCode can_clock_network_stamp(uint64_t origin, uint16_t *wire, uint64_t *dea
             else
             {
                 *wire = (uint16_t)ms;
-                *deadline = limit - guard - now < 1000000 ? limit - guard : now + 1000000;
+                if (limit - guard - now < 1000000)
+                {
+                    *deadline = limit - guard;
+                }
+                else
+                {
+                    *deadline = now + 1000000;
+                }
                 *fresh = can_clock_fresh(&s->core, now);
             }
         }
@@ -194,10 +234,22 @@ ErrorCode can_clock_network_origin(uint16_t wire, uint64_t receivedAt, uint64_t 
     hal_lock(bridge.lock);
     uint64_t now = hal_time_us();
     ClockNetwork *s = clockState();
-    ErrorCode err = receivedAt > now ? HAL_INVALID_PARAM
-                    : !s || receivedAt < s->readyAt
-                        ? HAL_BUSY
-                        : can_clock_decode_ms(&s->core, wire, receivedAt, local);
+    ErrorCode err;
+    if (receivedAt > now)
+    {
+        err = HAL_INVALID_PARAM;
+    }
+    else
+    {
+        if (!s || receivedAt < s->readyAt)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            err = can_clock_decode_ms(&s->core, wire, receivedAt, local);
+        }
+    }
     if (err == ERR_OK)
     {
         /* Expansion alone can produce a plausible future timestamp. Compare
@@ -242,15 +294,21 @@ static void announceDomainLocked(ClockNetwork *s, uint64_t now, uint8_t force)
         return;
     }
     spaghetti_ClockDomain_1_0 domain = {.common_microsecond = common, .stable = stable};
-    uint8_t bytes[8], tid;
+    uint8_t bytes[8];
+    uint8_t tid;
     size_t n = sizeof bytes;
     if (spaghetti_ClockDomain_1_0_serialize_(&domain, bytes, &n) < 0 ||
         !can_next_tid_locked(CanardTransferKindMessage, 0, CAN_CLOCK_DOMAIN_SUBJECT, &tid))
     {
         return;
     }
-    if (can_push_locked(CanardTransferKindMessage, 0, CAN_CLOCK_DOMAIN_SUBJECT,
-                        CAN_CLOCK_DOMAIN_PRIORITY, tid, bytes, (uint16_t)n,
+    if (can_push_locked(CanardTransferKindMessage,
+                        0,
+                        CAN_CLOCK_DOMAIN_SUBJECT,
+                        CAN_CLOCK_DOMAIN_PRIORITY,
+                        tid,
+                        bytes,
+                        (uint16_t)n,
                         now + CLOCK_QUERY_US) == ERR_OK)
     {
         can_advance_tid_locked(CanardTransferKindMessage, 0, CAN_CLOCK_DOMAIN_SUBJECT);
@@ -291,13 +349,36 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
         if (s)
         {
             uint8_t mapped = s->core.mapped;
-            ErrorCode accepted =
-                can_clock_receive(&s->core, m->remote_node_id, m->transfer_id, t->payload.data,
-                                  t->timestamp_usec, hal_time_us());
-            if (accepted == ERR_OK && mapped && s->domainValid &&
-                (s->core.phase >= s->domainPhase
-                     ? (uint64_t)s->core.phase - (uint64_t)s->domainPhase
-                     : (uint64_t)s->domainPhase - (uint64_t)s->core.phase) > CAN_CLOCK_SNAPSHOT_US)
+            ErrorCode accepted = can_clock_receive(&s->core,
+                                                   m->remote_node_id,
+                                                   m->transfer_id,
+                                                   t->payload.data,
+                                                   t->timestamp_usec,
+                                                   hal_time_us());
+            int conditionMatches;
+            conditionMatches = (accepted == ERR_OK) != 0;
+            if (conditionMatches)
+            {
+                conditionMatches = (mapped) != 0;
+            }
+            if (conditionMatches)
+            {
+                conditionMatches = (s->domainValid) != 0;
+            }
+            if (conditionMatches)
+            {
+                if (s->core.phase >= s->domainPhase)
+                {
+                    conditionMatches = (((uint64_t)s->core.phase - (uint64_t)s->domainPhase) >
+                                        CAN_CLOCK_SNAPSHOT_US) != 0;
+                }
+                else
+                {
+                    conditionMatches = (((uint64_t)s->domainPhase - (uint64_t)s->core.phase) >
+                                        CAN_CLOCK_SNAPSHOT_US) != 0;
+                }
+            }
+            if (conditionMatches)
             {
                 fenceEpochLocked(s, now);
             }
@@ -338,9 +419,15 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
             set(s->known, m->remote_node_id);
             if (can_clock_common(&s->core, t->timestamp_usec, &current) == ERR_OK)
             {
-                uint64_t delta = current >= domain.common_microsecond
-                                     ? current - domain.common_microsecond
-                                     : domain.common_microsecond - current;
+                uint64_t delta;
+                if (current >= domain.common_microsecond)
+                {
+                    delta = current - domain.common_microsecond;
+                }
+                else
+                {
+                    delta = domain.common_microsecond - current;
+                }
                 compatible = domain.stable && t->timestamp_usec >= s->readyAt &&
                              delta <= CAN_CLOCK_SNAPSHOT_US;
                 if (domain.common_microsecond > current && delta > CAN_CLOCK_SNAPSHOT_US)
@@ -382,6 +469,7 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
                                                      .authority = physicalOwner()};
         hal_lock(bridge.lock);
         ClockNetwork *s = clockState();
+
         for (unsigned i = 0; i < 8; i++)
         {
             reply.unique_id |= (uint64_t)bridge.uid[i] << (8 * i);
@@ -398,8 +486,8 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
         n = sizeof bytes;
         if (spaghetti_ClockWitness_Response_1_0_serialize_(&reply, bytes, &n) >= 0)
         {
-            (void)can_bridge_respond(m->remote_node_id, CAN_CLOCK_WITNESS_SERVICE, m->transfer_id,
-                                     bytes, (uint16_t)n);
+            (void)can_bridge_respond(
+                m->remote_node_id, CAN_CLOCK_WITNESS_SERVICE, m->transfer_id, bytes, (uint16_t)n);
         }
         return;
     }
@@ -435,8 +523,8 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
             {
                 /* Snapshot inheritance, not a precision TX observation. Subsequent
                  * standard7168 messages establish the phase of other nodes. */
-                (void)can_clock_inherit_epoch(&s->core, t->timestamp_usec,
-                                              reply.common_microsecond);
+                (void)can_clock_inherit_epoch(
+                    &s->core, t->timestamp_usec, reply.common_microsecond);
                 set(s->verified, m->remote_node_id);
             }
             else if (reply.mapped)
@@ -445,8 +533,8 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
                 if (can_clock_common(&s->core, t->timestamp_usec, &current) == ERR_OK &&
                     reply.common_microsecond > current &&
                     reply.common_microsecond - current > CAN_CLOCK_SNAPSHOT_US &&
-                    can_clock_advance_epoch(&s->core, t->timestamp_usec,
-                                            reply.common_microsecond) == ERR_OK)
+                    can_clock_advance_epoch(
+                        &s->core, t->timestamp_usec, reply.common_microsecond) == ERR_OK)
                 {
                     /* Already admitted old-domain values have <=1s original
                      * lifetimes. Purge Canard and wait beyond that lifetime
@@ -481,8 +569,11 @@ void can_clock_network_receive(const struct CanardRxTransfer *t)
         if (uavcan_time_GetSynchronizationMasterInfo_Response_0_1_serialize_(&reply, bytes, &n) >=
             0)
         {
-            (void)can_bridge_respond(m->remote_node_id, CAN_TIME_MASTER_INFO_SERVICE,
-                                     m->transfer_id, bytes, (uint16_t)n);
+            (void)can_bridge_respond(m->remote_node_id,
+                                     CAN_TIME_MASTER_INFO_SERVICE,
+                                     m->transfer_id,
+                                     bytes,
+                                     (uint16_t)n);
         }
     }
 }
@@ -499,8 +590,8 @@ ErrorCode can_clock_network_send_locked(uint64_t deadline, struct CanardMutableF
     {
         return HAL_FORBIDDEN;
     }
-    ErrorCode err = hal_can_send_until(frame->extended_can_id, frame->payload.data, 8, deadline,
-                                       s->queuedTicket);
+    ErrorCode err = hal_can_send_until(
+        frame->extended_can_id, frame->payload.data, 8, deadline, s->queuedTicket);
     if (err == ERR_OK)
     {
         s->hal_ticket = s->queuedTicket;
@@ -539,6 +630,7 @@ static ErrorCode requestWitness(uint8_t node, const uint8_t bytes[8], uint64_t n
     ClockNetwork *s = clockState();
     unsigned slot = CAN_REQUESTS;
     ErrorCode err = ERR_OK;
+
     for (unsigned i = 0; i < CAN_REQUESTS; i++)
     {
         if (!bridge.pending[i].used && slot == CAN_REQUESTS)
@@ -569,18 +661,27 @@ static ErrorCode requestWitness(uint8_t node, const uint8_t bytes[8], uint64_t n
             if (sub && sub->kind == CanardTransferKindResponse &&
                 sub->rx.port_id == CAN_CLOCK_WITNESS_SERVICE)
             {
-                canardRxUnsubscribe(&bridge.instance, CanardTransferKindResponse,
-                                    CAN_CLOCK_WITNESS_SERVICE);
-                (void)canardRxSubscribe(&bridge.instance, CanardTransferKindResponse,
-                                        CAN_CLOCK_WITNESS_SERVICE, CAN_PAYLOAD_MAX,
-                                        CAN_TRANSFER_ID_TIMEOUT_US, &sub->rx);
+                canardRxUnsubscribe(
+                    &bridge.instance, CanardTransferKindResponse, CAN_CLOCK_WITNESS_SERVICE);
+                (void)canardRxSubscribe(&bridge.instance,
+                                        CanardTransferKindResponse,
+                                        CAN_CLOCK_WITNESS_SERVICE,
+                                        CAN_PAYLOAD_MAX,
+                                        CAN_TRANSFER_ID_TIMEOUT_US,
+                                        &sub->rx);
                 sub->rx.user_reference = sub;
                 break;
             }
         }
         *tid = s->querySequence;
-        err = can_push_locked(CanardTransferKindRequest, node, CAN_CLOCK_WITNESS_SERVICE,
-                              CAN_CLOCK_WITNESS_PRIORITY, *tid, bytes, 8, now + CLOCK_QUERY_US);
+        err = can_push_locked(CanardTransferKindRequest,
+                              node,
+                              CAN_CLOCK_WITNESS_SERVICE,
+                              CAN_CLOCK_WITNESS_PRIORITY,
+                              *tid,
+                              bytes,
+                              8,
+                              now + CLOCK_QUERY_US);
         if (err == ERR_OK)
         {
             bridge.pending[slot] = (CanPending){.deadline = now + CLOCK_QUERY_US,
@@ -591,7 +692,14 @@ static ErrorCode requestWitness(uint8_t node, const uint8_t bytes[8], uint64_t n
                                                 .priority = CAN_CLOCK_WITNESS_PRIORITY,
                                                 .used = 1};
             s->querySequence = (s->querySequence + 1) & 31;
-            s->scanNode = node == 125 ? 1 : node + 1;
+            if (node == 125)
+            {
+                s->scanNode = 1;
+            }
+            else
+            {
+                s->scanNode = node + 1;
+            }
             s->nextQuery = now + CLOCK_QUERY_US;
         }
     }
@@ -601,8 +709,11 @@ static ErrorCode requestWitness(uint8_t node, const uint8_t bytes[8], uint64_t n
 
 void can_clock_network_round(void)
 {
-    uint8_t owner = physicalOwner(), queryNode = 0, cancelNode = 0;
-    uint64_t challenge = 0, now = hal_time_us();
+    uint8_t owner = physicalOwner();
+    uint8_t queryNode = 0;
+    uint8_t cancelNode = 0;
+    uint64_t challenge = 0;
+    uint64_t now = hal_time_us();
     CanState bus;
     hal_can_state(&bus);
     hal_lock(bridge.lock);
@@ -635,9 +746,26 @@ void can_clock_network_round(void)
              * time after consuming the result so a real completion is not
              * mistaken for a future timestamp and left pending forever. */
             now = hal_time_us();
+            uint64_t selectedAt;
+            if (polled == ERR_OK)
+            {
+                selectedAt = at;
+            }
+            else
+            {
+                selectedAt = 0;
+            }
+            ErrorCode selectedStatus;
+            if (polled == ERR_OK)
+            {
+                selectedStatus = status;
+            }
+            else
+            {
+                selectedStatus = HAL_IO;
+            }
             ErrorCode completed =
-                can_clock_complete_tx(&s->core, s->hal_ticket, polled == ERR_OK ? at : 0, now,
-                                      polled == ERR_OK ? status : HAL_IO);
+                can_clock_complete_tx(&s->core, s->hal_ticket, selectedAt, now, selectedStatus);
             if (completed != ERR_OK && s->core.pending == s->hal_ticket)
             {
                 (void)can_clock_reject_tx(&s->core, s->hal_ticket);
@@ -675,6 +803,7 @@ void can_clock_network_round(void)
             s->censusAt = now;
         }
         uint8_t all = 1;
+
         for (unsigned i = 1; i <= 125; i++)
         {
             if (i != bridge.node && bridge.peers[i] &&
@@ -692,7 +821,15 @@ void can_clock_network_round(void)
         }
         /* A silent lower address must not starve a mapped surviving peer at
          * another address. Silence blocks epoch creation, not other queries. */
-        unsigned start = s->scanNode ? s->scanNode : 1;
+        unsigned start;
+        if (s->scanNode)
+        {
+            start = s->scanNode;
+        }
+        else
+        {
+            start = 1;
+        }
         /* Equal maps cannot contain an unverified known peer. Preserve the
          * original circular search for every difference, under the same lock. */
         if (memcmp(s->known, s->verified, sizeof s->known) != 0)
@@ -739,14 +876,20 @@ void can_clock_network_round(void)
     announceDomainLocked(s, now, 0);
     if (s->core.publisher && !s->core.pending && !s->hal_ticket && now >= s->nextPublish)
     {
-        uint8_t bytes[7], tid;
+        uint8_t bytes[7];
+        uint8_t tid;
         uint32_t ticket;
         if (can_next_tid_locked(CanardTransferKindMessage, 0, CAN_TIME_SYNC_SUBJECT, &tid) &&
             can_clock_prepare_tx(&s->core, now, tid, bytes, &ticket) == ERR_OK)
         {
-            ErrorCode err =
-                can_push_locked(CanardTransferKindMessage, 0, CAN_TIME_SYNC_SUBJECT,
-                                CAN_TIME_SYNC_PRIORITY, tid, bytes, 7, now + CLOCK_QUERY_US);
+            ErrorCode err = can_push_locked(CanardTransferKindMessage,
+                                            0,
+                                            CAN_TIME_SYNC_SUBJECT,
+                                            CAN_TIME_SYNC_PRIORITY,
+                                            tid,
+                                            bytes,
+                                            7,
+                                            now + CLOCK_QUERY_US);
             if (err == ERR_OK)
             {
                 can_advance_tid_locked(CanardTransferKindMessage, 0, CAN_TIME_SYNC_SUBJECT);
@@ -769,7 +912,8 @@ void can_clock_network_round(void)
     if (queryNode)
     {
         spaghetti_ClockWitness_Request_1_0 request = {.challenge = challenge};
-        uint8_t bytes[8], tid = 0;
+        uint8_t bytes[8];
+        uint8_t tid = 0;
         size_t n = sizeof bytes;
         (void)spaghetti_ClockWitness_Request_1_0_serialize_(&request, bytes, &n);
         ErrorCode err = requestWitness(queryNode, bytes, now, &tid);

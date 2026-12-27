@@ -15,6 +15,7 @@ void setUp(void)
     strcpy(config.ssid, "SpaghettiLAB-test");
     strcpy(config.password, "temporary-test-code");
     config.port = 3333;
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         bytes[i] = (uint8_t)(i * 17 + 3);
@@ -28,7 +29,16 @@ void tearDown(void)
 static uint32_t attach(RadioTransport kind)
 {
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_enable(1));
-    TEST_ASSERT_EQUAL(ERR_OK, hal_radio_connect(kind, kind == RADIO_WIFI ? &config : NULL));
+    const RadioConfig *selectedConfig;
+    if (kind == RADIO_WIFI)
+    {
+        selectedConfig = &config;
+    }
+    else
+    {
+        selectedConfig = NULL;
+    }
+    TEST_ASSERT_EQUAL(ERR_OK, hal_radio_connect(kind, selectedConfig));
     uint32_t generation = 0;
     TEST_ASSERT_EQUAL(ERR_OK, simRadioPeer(kind, 1, &generation));
     TEST_ASSERT_NOT_EQUAL(0, generation);
@@ -76,6 +86,7 @@ static void test_byte_stream_fragmentation_preserves_transport_and_generation(vo
     TEST_ASSERT_EQUAL(RADIO_CONNECTED_EVENT, e.kind);
     TEST_ASSERT_EQUAL(ERR_OK, simRadioInject(RADIO_WIFI, generation, bytes, 131));
     unsigned at = 0;
+
     while (hal_radio_receive(&e) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(RADIO_DATA, e.kind);
@@ -127,8 +138,10 @@ static void test_reconnect_discards_old_bytes_and_rejects_late_callbacks(void)
 
 static void test_rx_full_is_atomic_and_reserves_disconnects_for_both_transports(void)
 {
-    uint32_t wifi = attach(RADIO_WIFI), ble = attach(RADIO_BLE);
+    uint32_t wifi = attach(RADIO_WIFI);
+    uint32_t ble = attach(RADIO_BLE);
     RadioEvent e;
+
     while (hal_radio_receive(&e) == ERR_OK)
     {
     }
@@ -138,6 +151,7 @@ static void test_rx_full_is_atomic_and_reserves_disconnects_for_both_transports(
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_disconnect(RADIO_WIFI, wifi));
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_disconnect(RADIO_BLE, ble));
     unsigned count = 0;
+
     while (hal_radio_receive(&e) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(RADIO_DISCONNECTED_EVENT, e.kind);
@@ -181,8 +195,10 @@ static void test_enable_allocation_failure_keeps_radio_off(void)
 
 static void test_one_transport_disconnect_preserves_other_transport_stream(void)
 {
-    uint32_t wifi = attach(RADIO_WIFI), ble = attach(RADIO_BLE);
+    uint32_t wifi = attach(RADIO_WIFI);
+    uint32_t ble = attach(RADIO_BLE);
     RadioEvent e;
+
     while (hal_radio_receive(&e) == ERR_OK)
     {
     }

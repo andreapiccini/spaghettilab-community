@@ -1,5 +1,0 @@
-# Placement only: original FIFO dispatch, including nonempty path.
-[mapping:sbb_runtime_prefix_irq_dispatch]
-archive: libinternal_bus.a
-entries:
-    internal_bus:internal_bus_dispatch_irq (noflash_text)

@@ -16,7 +16,9 @@
 static struct
 {
     HalQueue *queue;
-    uint8_t reg, rx[2], abandoned;
+    uint8_t reg;
+    uint8_t rx[2];
+    uint8_t abandoned;
     GateState gates;
     uint16_t operation;
 } probe;
@@ -57,7 +59,14 @@ static ErrorCode wait(Completion done, uint8_t expected_length)
     {
         return event.status;
     }
-    return event.length != expected_length ? HAL_IO : ERR_OK;
+    if (event.length != expected_length)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
@@ -72,6 +81,7 @@ ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
     {
         err = hal_analog_write(SIGNAL_GEN_PWM, 0);
     }
+
     for (RowId row = 0; err == ERR_OK && row < 16; ++row)
     {
         err = hal_pin_mode(row, PIN_INPUT);
@@ -80,7 +90,12 @@ ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
     {
         return err;
     }
-    const uint8_t addresses[] = {0x40, 0x20, 0x22};
+    const uint8_t addresses[] = {
+        0x40,
+        0x20,
+        0x22,
+    };
+
     for (unsigned i = 0; i < sizeof addresses; ++i)
     {
         *failedAddress = addresses[i];
@@ -112,7 +127,16 @@ ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
     {
         return err;
     }
-    err = hal_matrix_presence_set(err == HAL_NO_ACK ? MATRIX_ABSENT : MATRIX_PRESENT);
+    MatrixPresence selectedPresence;
+    if (err == HAL_NO_ACK)
+    {
+        selectedPresence = MATRIX_ABSENT;
+    }
+    else
+    {
+        selectedPresence = MATRIX_PRESENT;
+    }
+    err = hal_matrix_presence_set(selectedPresence);
     if (err != ERR_OK)
     {
         return err;
@@ -147,10 +171,18 @@ ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
     {
         return PWR_READING_FAILED;
     }
+
     /* Clear expander latches/matrix before declaring isolation verified. */
     for (RowId row = 0; row < 16; ++row)
     {
-        *failedAddress = row < 8 ? 0x20 : 0x22;
+        if (row < 8)
+        {
+            *failedAddress = 0x20;
+        }
+        else
+        {
+            *failedAddress = 0x22;
+        }
         Completion done = completion();
         err = hal_row_set_gates(row, GATES_HIZ, done);
         if (err == ERR_OK)
@@ -172,7 +204,14 @@ ErrorCode mode_manager_hardware_check(uint8_t *failedAddress)
         {
             return err;
         }
-        *failedAddress = row < 8 ? 0x20 : 0x22;
+        if (row < 8)
+        {
+            *failedAddress = 0x20;
+        }
+        else
+        {
+            *failedAddress = 0x22;
+        }
         done = completion();
         probe.gates = GATES_VCC;
         err = hal_row_read_gates(row, &probe.gates, done);

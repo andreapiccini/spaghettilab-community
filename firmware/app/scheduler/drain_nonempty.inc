@@ -2,6 +2,7 @@
 SchedulerQueuedCommand item;
 /* Bound work even if producers continuously enqueue new commands. */
 unsigned drained = 0;
+
 for (; drained < 16 && hal_queue_receive(commands, &item, 0) == ERR_OK; drained++)
 {
     ErrorCode err;
@@ -17,7 +18,14 @@ for (; drained < 16 && hal_queue_receive(commands, &item, 0) == ERR_OK; drained+
     }
     else if (item.command.kind > CMD_DEBUG)
     {
-        err = command_handler ? ERR_OK : PRG_STATE_NOT_ALLOWED;
+        if (command_handler)
+        {
+            err = ERR_OK;
+        }
+        else
+        {
+            err = PRG_STATE_NOT_ALLOWED;
+        }
         if (command_handler)
         {
             command_handler(&item.command);

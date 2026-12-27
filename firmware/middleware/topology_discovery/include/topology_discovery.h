@@ -12,11 +12,19 @@
  * An unconfirmed node has unique_id=0; it cannot own received topics. */
 typedef struct
 {
-    uint64_t unique_id, last_seen_us;
+    uint64_t unique_id;
+    uint64_t last_seen_us;
     RemoteBoardState state;
-    uint16_t api_level, quota_ma;
-    uint8_t node, isa_major, isa_minor, topology_version, source_index, firmware_major;
-    char firmware[16], name[25];
+    uint16_t api_level;
+    uint16_t quota_ma;
+    uint8_t node;
+    uint8_t isa_major;
+    uint8_t isa_minor;
+    uint8_t topology_version;
+    uint8_t source_index;
+    uint8_t firmware_major;
+    char firmware[16];
+    char name[25];
 } RemoteBoard;
 
 /** Startup after Flow/settings; works in Recovery without CAN. */
@@ -70,17 +78,28 @@ uint8_t topology_discovery_has_saved(void);
 typedef struct
 {
     uint64_t boards[TOPOLOGY_MAX_BOARDS];
-    uint32_t version, generation;
-    uint8_t count, valid;
+    uint32_t version;
+    uint32_t generation;
+    uint8_t count;
+    uint8_t valid;
 } TopologyExpected;
 
 ErrorCode topology_discovery_expected(TopologyExpected *expected);
 
 typedef struct
 {
-    uint64_t missing[32], incompatible[32], extra[32];
-    uint32_t version, generation, roster_generation, expected_generation;
-    uint8_t missing_count, incompatible_count, extra_count, valid, versions_verified;
+    uint64_t missing[32];
+    uint64_t incompatible[32];
+    uint64_t extra[32];
+    uint32_t version;
+    uint32_t generation;
+    uint32_t roster_generation;
+    uint32_t expected_generation;
+    uint8_t missing_count;
+    uint8_t incompatible_count;
+    uint8_t extra_count;
+    uint8_t valid;
+    uint8_t versions_verified;
 } TopologyDifference;
 
 /** Comm-only classification; returns a complete caller-owned snapshot. */

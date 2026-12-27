@@ -38,7 +38,8 @@ static ErrorCode openSecure(void)
         return HAL_NOT_SUPPORTED;
     }
     nvs_sec_cfg_t cfg = {0};
-    const char enc[] = "SBB-RADIO-NVS-XTS-ENCRYPTION-v1", tweak[] = "SBB-RADIO-NVS-XTS-TWEAK-v1";
+    const char enc[] = "SBB-RADIO-NVS-XTS-ENCRYPTION-v1";
+    const char tweak[] = "SBB-RADIO-NVS-XTS-TWEAK-v1";
     esp_err_t err =
         esp_hmac_calculate((hmac_key_id_t)RADIO_HMAC_KEY_ID, enc, sizeof enc - 1, cfg.eky);
     if (err == ESP_OK)
@@ -82,7 +83,14 @@ ErrorCode hal_radio_secret_get(uint8_t psk[32])
     if (e != ESP_OK || size != 32)
     {
         crypto_wipe(psk, 32);
-        return e == ESP_ERR_NVS_NOT_FOUND ? HAL_UNKNOWN_ID : HAL_IO;
+        if (e == ESP_ERR_NVS_NOT_FOUND)
+        {
+            return HAL_UNKNOWN_ID;
+        }
+        else
+        {
+            return HAL_IO;
+        }
     }
     return ERR_OK;
 }
@@ -105,7 +113,14 @@ ErrorCode hal_radio_secret_set(const uint8_t psk[32])
     }
     /* On any partial write/commit failure callers must not continue a pairing
      * with their candidate key. Revoke explicitly before enabling radio again. */
-    return e == ESP_OK ? ERR_OK : HAL_IO;
+    if (e == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_radio_secret_erase(void)
@@ -122,5 +137,12 @@ ErrorCode hal_radio_secret_erase(void)
     }
     /* Erasure needs no root or successful decryption. Never erase default nvs
      * to recover a missing/corrupt radio partition. */
-    return nvs_flash_erase_partition(label) == ESP_OK ? ERR_OK : HAL_IO;
+    if (nvs_flash_erase_partition(label) == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }

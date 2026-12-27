@@ -48,7 +48,8 @@ static ErrorCode mapping(const uint8_t **bytes)
 static ErrorCode inspect(const uint8_t *bytes, uint8_t bank, uint8_t committed,
                          TopologyStoreTicket *out)
 {
-    const uint8_t *h = bytes + bank * BANK_SIZE, *f = h + FOOTER_OFFSET;
+    const uint8_t *h = bytes + bank * BANK_SIZE;
+    const uint8_t *f = h + FOOTER_OFFSET;
     if (committed && erased(f, 16))
     {
         return HAL_EMPTY;
@@ -94,8 +95,10 @@ static ErrorCode inspect(const uint8_t *bytes, uint8_t bank, uint8_t committed,
 
 static ErrorCode selectBank(const uint8_t *bytes, TopologyStoreTicket *out)
 {
-    TopologyStoreTicket a, b;
-    ErrorCode ea = inspect(bytes, 0, 1, &a), eb = inspect(bytes, 1, 1, &b);
+    TopologyStoreTicket a;
+    TopologyStoreTicket b;
+    ErrorCode ea = inspect(bytes, 0, 1, &a);
+    ErrorCode eb = inspect(bytes, 1, 1, &b);
     if (ea == ERR_OK && eb == ERR_OK)
     {
         uint32_t delta = a.generation - b.generation;
@@ -103,7 +106,14 @@ static ErrorCode selectBank(const uint8_t *bytes, TopologyStoreTicket *out)
         {
             return PRG_INTEGRITY;
         }
-        *out = delta < UINT32_C(0x80000000) ? a : b;
+        if (delta < UINT32_C(0x80000000))
+        {
+            *out = a;
+        }
+        else
+        {
+            *out = b;
+        }
         return ERR_OK;
     }
     if (ea == ERR_OK)
@@ -116,7 +126,14 @@ static ErrorCode selectBank(const uint8_t *bytes, TopologyStoreTicket *out)
         *out = b;
         return ERR_OK;
     }
-    return ea == HAL_EMPTY && eb == HAL_EMPTY ? HAL_EMPTY : PRG_INTEGRITY;
+    if (ea == HAL_EMPTY && eb == HAL_EMPTY)
+    {
+        return HAL_EMPTY;
+    }
+    else
+    {
+        return PRG_INTEGRITY;
+    }
 }
 
 ErrorCode topology_store_load(const uint8_t **payload, TopologyStoreTicket *ticket)
@@ -163,13 +180,32 @@ static ErrorCode prepare(const uint8_t *payload, uint32_t length, uint32_t versi
     uint8_t repairing = err == PRG_INTEGRITY;
     /* Input must be an owned RAM encoding: erasing the inactive bank must not
      * invalidate a flash-backed payload (including a mapping of another bank). */
-    uintptr_t address = (uintptr_t)payload, start = (uintptr_t)bytes;
+    uintptr_t address = (uintptr_t)payload;
+    uintptr_t start = (uintptr_t)bytes;
     if (address >= start && address - start < 2 * BANK_SIZE)
     {
         return SYS_INVALID_VALUE;
     }
-    TopologyStoreTicket next = {.bank = err == ERR_OK ? (uint8_t)(current.bank ^ 1) : 0,
-                                .generation = err == ERR_OK ? current.generation + 1 : 1,
+    uint8_t selectedBank;
+    if (err == ERR_OK)
+    {
+        selectedBank = (uint8_t)(current.bank ^ 1);
+    }
+    else
+    {
+        selectedBank = 0;
+    }
+    uint32_t selectedGeneration;
+    if (err == ERR_OK)
+    {
+        selectedGeneration = current.generation + 1;
+    }
+    else
+    {
+        selectedGeneration = 1;
+    }
+    TopologyStoreTicket next = {.bank = selectedBank,
+                                .generation = selectedGeneration,
                                 .version = version,
                                 .length = length,
                                 .checksum = crc32_update(0, payload, length),
@@ -238,7 +274,8 @@ ErrorCode topology_store_commit(const TopologyStoreTicket *ticket)
     {
         return err;
     }
-    TopologyStoreTicket verified, current;
+    TopologyStoreTicket verified;
+    TopologyStoreTicket current;
     /* Repeated commit is harmless, but a stale ticket can never select an old
      * bank after a newer transaction committed. */
     ErrorCode selected = selectBank(bytes, &current);
@@ -278,8 +315,8 @@ ErrorCode topology_store_commit(const TopologyStoreTicket *ticket)
     write32(footer + 4, ticket->generation);
     write32(footer + 8, read32(bytes + ticket->bank * BANK_SIZE + 28));
     write32(footer + 12, crc32_update(0, footer, 12));
-    err = hal_storage_write(PARTITION_TOPOLOGY, ticket->bank * BANK_SIZE + FOOTER_OFFSET, footer,
-                            sizeof footer);
+    err = hal_storage_write(
+        PARTITION_TOPOLOGY, ticket->bank * BANK_SIZE + FOOTER_OFFSET, footer, sizeof footer);
     if (err == ERR_OK)
     {
         err = mapping(&bytes);

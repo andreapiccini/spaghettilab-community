@@ -29,11 +29,16 @@
 #include "device_bindings_sbp.h"
 #define BOARD_A UINT64_C(0x5350424241434B01)
 #define BOARD_B UINT64_C(0xfedcba9876543210)
-static sbb_Frame tx, rx, incoming;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame incoming;
 static sbb_Topology wire;
-static uint8_t input[16384], registers[16];
+static uint8_t input[16384];
+static uint8_t registers[16];
 static unsigned used;
-static uint32_t ids, resultId, position;
+static uint32_t ids;
+static uint32_t resultId;
+static uint32_t position;
 static ErrorCode result;
 
 static void pump(void)
@@ -44,9 +49,11 @@ static void pump(void)
     }
     used += simUsbTake(input + used, sizeof input - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && input[end])
         {
             end++;
@@ -79,8 +86,10 @@ static void pump(void)
 
 static uint32_t send(void)
 {
-    uint8_t raw[600], bytes[600];
-    uint16_t size, length;
+    uint8_t raw[600];
+    uint8_t bytes[600];
+    uint16_t size;
+    uint16_t length;
     tx.request_id = ++ids;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, bytes, sizeof bytes, &length));
@@ -113,6 +122,7 @@ static void drive(unsigned us, uint8_t comm)
     for (unsigned at = 0; at < us; at += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 3; n++)
         {
             simStep(CONTEXT_SAFETY);
@@ -169,11 +179,21 @@ static void fixture(void)
     wire.boards[1].unique_id = BOARD_B;
     strcpy(wire.boards[1].name, "LED B");
     wire.devices_count = 2;
+
     for (unsigned i = 0; i < 2; i++)
     {
+        uint64_t selectedBoard;
+        if (i)
+        {
+            selectedBoard = BOARD_B;
+        }
+        else
+        {
+            selectedBoard = BOARD_A;
+        }
         wire.devices[i] = (sbb_DeviceEntryMsg){.device_id = 11 + i,
                                                .class_id = 5,
-                                               .board = i ? BOARD_B : BOARD_A,
+                                               .board = selectedBoard,
                                                .driver_chapter = 1,
                                                .bus = 0xff,
                                                .address = 0xffff,
@@ -228,6 +248,7 @@ static void loadAndStart(void)
     uint32_t id = send();
     TEST_ASSERT_EQUAL(id, resultId);
     TEST_ASSERT_EQUAL(ERR_OK, result);
+
     for (unsigned at = 0; at < sizeof device_bindings_sbp; at += 512)
     {
         unsigned count = sizeof device_bindings_sbp - at;
@@ -260,7 +281,8 @@ static void loadAndStart(void)
 static Topic shared(void)
 {
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_sharing_state(0x300, &topic, &epoch, &version));
     return topic;
 }
@@ -320,7 +342,8 @@ static void test_board_b_receives_same_topology_without_granting_unknown_source_
     TEST_ASSERT_EQUAL(0xff, t.source_board);
     TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE, t.quality);
     TEST_ASSERT_EQUAL(44, t.can_channel);
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     internal_bus_sharing_state(0x300, &t, &epoch, &version);
     ReceivedTopic fake = {
         .program_epoch = epoch, .sharing_version = version, .source_board = 0, .can_channel = 44};
@@ -339,7 +362,8 @@ static void test_sensor_moves_between_boards_without_reuploading_code(void)
 {
     apply();
     loadAndStart();
-    uint8_t original[16], after[16];
+    uint8_t original[16];
+    uint8_t after[16];
     hal_storage_read(PARTITION_PKG_0, 0, original, 16);
     wire.version = 258;
     wire.devices[0].board = BOARD_B;
@@ -455,7 +479,8 @@ static void test_corrupt_saved_topology_enters_safe_and_explicit_replacement_pre
 {
     apply();
     loadAndStart();
-    uint8_t package[16], after[16];
+    uint8_t package[16];
+    uint8_t after[16];
     hal_storage_read(PARTITION_PKG_0, 0, package, 16);
     const uint8_t *bytes;
     TopologyStoreTicket ticket;
@@ -493,12 +518,21 @@ static void test_corrupt_saved_topology_enters_safe_and_explicit_replacement_pre
 static uint16_t crc16(const uint8_t *data, unsigned length)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < length; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned j = 0; j < 8; j++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -509,6 +543,7 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     CanFrame hb = {.id = (4u << 26) | (3u << 21) | (7509u << 8) | node,
                    .len = 8,
                    .timestamp_us = hal_time_us()};
+
     for (unsigned i = 0; i < 4; i++)
     {
         hb.data[i] = (uint8_t)(uptime >> (8 * i));
@@ -518,8 +553,11 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     simCanInject(&hb);
     drive(10000, 1);
     CanFrame query;
-    uint8_t transfer = 0, found = 0, local;
+    uint8_t transfer = 0;
+    uint8_t found = 0;
+    uint8_t local;
     can_bridge_node_id(&local);
+
     while (simCanTake(&query))
     {
         if ((query.id & (1u << 25)) && (query.id & (1u << 24)) && ((query.id >> 14) & 511) == 430 &&
@@ -537,6 +575,7 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     TEST_ASSERT_EQUAL(ERR_OK, hal_unique_id(&ownUid));
     TEST_ASSERT_EQUAL(ERR_OK, topology_discovery_find(ownUid, &own));
     info.software_version.major = own.firmware_major;
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(BOARD_A >> (8 * i));
@@ -551,7 +590,9 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     uint16_t crc = crc16(data, size);
     data[size++] = (uint8_t)(crc >> 8);
     data[size++] = (uint8_t)crc;
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     while (at < size)
     {
         CanFrame frame = {.id = (5u << 26) | (1u << 25) | (430u << 14) | ((uint32_t)local << 7) |
@@ -564,8 +605,20 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
         }
         memcpy(frame.data, data + at, n);
         at += n;
-        frame.data[n] = (uint8_t)(transfer | (!index ? 0x80 : 0) | (at == size ? 0x40 : 0) |
-                                  (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (transfer);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == size)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags);
         frame.len = n + 1;
         simCanInject(&frame);
         index++;
@@ -574,6 +627,7 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     uint8_t challenge[10];
     unsigned received = 0;
     found = 0;
+
     while (simCanTake(&query))
     {
         if ((query.id & (1u << 25)) && (query.id & (1u << 24)) && ((query.id >> 14) & 511) == 202 &&
@@ -590,10 +644,12 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     TEST_ASSERT_TRUE(found);
     TEST_ASSERT_EQUAL(10, received);
     memcpy(data, challenge, 8);
+
     for (unsigned i = 0; i < 8; i++)
     {
         data[8 + i] = (uint8_t)(BOARD_A >> (8 * i));
     }
+
     for (unsigned i = 0; i < 4; i++)
     {
         data[16 + i] = (uint8_t)(wire.version >> (8 * i));
@@ -604,6 +660,7 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
     data[size++] = (uint8_t)(crc >> 8);
     data[size++] = (uint8_t)crc;
     at = index = 0;
+
     while (at < size)
     {
         CanFrame frame = {.id = (5u << 26) | (1u << 25) | (202u << 14) | ((uint32_t)local << 7) |
@@ -616,8 +673,20 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
         }
         memcpy(frame.data, data + at, n);
         at += n;
-        frame.data[n] = (uint8_t)(transfer | (!index ? 0x80 : 0) | (at == size ? 0x40 : 0) |
-                                  (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags2 = (transfer);
+        if (!index)
+        {
+            selectedFlags2 |= 0x80;
+        }
+        if (at == size)
+        {
+            selectedFlags2 |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags2 |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags2);
         frame.len = n + 1;
         simCanInject(&frame);
         index++;
@@ -630,6 +699,7 @@ static void proveRemote(uint8_t node, uint32_t uptime, uint8_t tid, const char *
         static uint8_t domainTid;
         uint8_t domain[10] = {0};
         uint64_t common = hal_time_us();
+
         for (unsigned n = 0; n < 7; n++)
         {
             domain[n] = (uint8_t)(common >> (8 * n));
@@ -674,7 +744,15 @@ test_confirmed_identity_resolves_pending_signal_and_cannot_override_new_local_ow
     loadAndStart();
     uint8_t local;
     can_bridge_node_id(&local);
-    uint8_t peer = local == 1 ? 2 : 1;
+    uint8_t peer;
+    if (local == 1)
+    {
+        peer = 2;
+    }
+    else
+    {
+        peer = 1;
+    }
     value(peer, 999, 0);
     TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE, shared().quality);
     proveRemote(peer, 10, 0, "temperature.product");
@@ -682,7 +760,8 @@ test_confirmed_identity_resolves_pending_signal_and_cannot_override_new_local_ow
     TEST_ASSERT_EQUAL(ERR_OK, topology_discovery_find(BOARD_A, &source));
     TEST_ASSERT_EQUAL(source.source_index, shared().source_board);
     value(peer, 777, 1);
-    uint8_t data[8], length;
+    uint8_t data[8];
+    uint8_t length;
     uint64_t when;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(0x300, data, &length, &when, &quality));
@@ -742,7 +821,10 @@ static void transferData(uint32_t id, unsigned index)
     uint8_t bytes[256];
     pb_ostream_t stream = pb_ostream_from_buffer(bytes, sizeof bytes);
     TEST_ASSERT_TRUE(pb_encode(&stream, sbb_TopologyTransfer_fields, &tx.body.topology_transfer));
-    uint8_t length[2] = {(uint8_t)stream.bytes_written, (uint8_t)(stream.bytes_written >> 8)};
+    uint8_t length[2] = {
+        (uint8_t)stream.bytes_written,
+        (uint8_t)(stream.bytes_written >> 8),
+    };
     transferChecksum = crc32_update(transferChecksum, length, 2);
     transferChecksum = crc32_update(transferChecksum, bytes, stream.bytes_written);
     send();
@@ -769,16 +851,27 @@ static uint32_t transferCommit(uint32_t id)
 
 static void test_full_network_transfers_832_bounded_items_and_survives_reboot(void)
 {
-    uint32_t usedBefore, peak, usedAfter;
+    uint32_t usedBefore;
+    uint32_t peak;
+    uint32_t usedAfter;
     simBigMemoryUsage(&usedBefore, &peak);
     TEST_ASSERT_EQUAL(4752, sizeof(sbb_Frame));
     transferOpen(123, 0x12345678, 32, 32, 192, 832);
     unsigned index = 0;
     uint64_t uids[32];
+
     for (unsigned i = 0; i < 32; i++)
     {
-        uids[i] = i ? i : BOARD_A;
+        if (i)
+        {
+            uids[i] = i;
+        }
+        else
+        {
+            uids[i] = BOARD_A;
+        }
     }
+
     for (unsigned i = 0; i < 32; i++)
     {
         transferEmpty();
@@ -788,6 +881,7 @@ static void test_full_network_transfers_832_bounded_items_and_survives_reboot(vo
         strcpy(t->item.board.name, "Maximum board");
         transferData(123, index++);
     }
+
     for (unsigned i = 0; i < 32; i++)
     {
         transferEmpty();
@@ -804,6 +898,7 @@ static void test_full_network_transfers_832_bounded_items_and_survives_reboot(vo
         t->item.device.topic_count = 1;
         transferData(123, index++);
     }
+
     for (unsigned i = 0; i < 192; i++)
     {
         transferEmpty();
@@ -813,11 +908,13 @@ static void test_full_network_transfers_832_bounded_items_and_survives_reboot(vo
                                            .owner_board = uids[i % 32],
                                            .can_channel = i,
                                            .subscribers_count = 8};
+
         for (unsigned j = 0; j < 8; j++)
         {
             t->item.shared.subscribers[j] = uids[j];
         }
         transferData(123, index++);
+
         for (unsigned group = 1; group < 4; group++)
         {
             transferEmpty();
@@ -825,6 +922,7 @@ static void test_full_network_transfers_832_bounded_items_and_survives_reboot(vo
             t->which_item = sbb_TopologyTransfer_subscribers_tag;
             t->item.subscribers.network = 0x400 + i;
             t->item.subscribers.boards_count = 8;
+
             for (unsigned j = 0; j < 8; j++)
             {
                 t->item.subscribers.boards[j] = uids[group * 8 + j];
@@ -854,6 +952,7 @@ static void test_full_network_transfers_832_bounded_items_and_survives_reboot(vo
     TEST_ASSERT_EQUAL(32, full.device_count);
     TEST_ASSERT_EQUAL(192, full.shared_count);
     TEST_ASSERT_EQUAL(3308, ticket.length);
+
     for (unsigned i = 0; i < 192; i++)
     {
         TEST_ASSERT_EQUAL_HEX32(UINT32_MAX, full.shared[i].subscribers);
@@ -966,7 +1065,8 @@ static void test_same_version_is_idempotent_and_cannot_relabel_a_different_mappi
     loadAndStart();
     uint32_t epoch = internal_bus_program_epoch();
     const uint8_t *payload;
-    TopologyStoreTicket before, after;
+    TopologyStoreTicket before;
+    TopologyStoreTicket after;
     topology_store_load(&payload, &before);
     apply();
     TEST_ASSERT_EQUAL(epoch, internal_bus_program_epoch());
@@ -1073,6 +1173,7 @@ static void test_transfer_commit_progresses_under_usb_backpressure_and_retries_f
 {
     transferOpen(500, 500, 0, 0, 0, 0);
     simUsbSetSendLimit(0);
+
     for (unsigned i = 0; i < 32; i++)
     {
         memset(&tx, 0, sizeof tx);

@@ -96,7 +96,8 @@ static void test_lower_master_and_expiry_need_new_pair_and_keep_holdover_mapping
 static void test_master_uses_only_actual_matching_successful_completion(void)
 {
     uint8_t bytes[7];
-    uint32_t ticket, second;
+    uint32_t ticket;
+    uint32_t second;
     root(&clock);
     TEST_ASSERT_EQUAL(ERR_OK, can_clock_prepare_tx(&clock, 1000000, 31, bytes, &ticket));
     uint8_t zero[7] = {0};
@@ -121,7 +122,8 @@ static void
 test_owner_loss_cancels_pending_without_changing_shared_epoch_and_ticket_does_not_wrap(void)
 {
     uint8_t bytes[7];
-    uint32_t ticket, newTicket;
+    uint32_t ticket;
+    uint32_t newTicket;
     rx(2, 0, 0, 10000000);
     rx(2, 1, 1000000, 11000000);
     int64_t phase = clock.phase;
@@ -145,7 +147,8 @@ static void test_ambiguous_half_range_and_stale_previous_transmission_fail_close
     root(&clock);
     TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE,
                       can_clock_decode_ms(&clock, (uint16_t)(50000 + 32768), 50000000, &time));
-    uint8_t bytes[7], zero[7] = {0};
+    uint8_t bytes[7];
+    uint8_t zero[7] = {0};
     uint32_t ticket;
     can_clock_prepare_tx(&clock, 1000000, 0, bytes, &ticket);
     can_clock_complete_tx(&clock, ticket, 1000400, 1000500, ERR_OK);
@@ -262,21 +265,35 @@ static void test_two_clock_transcript_uses_actual_tx_across_many_ms_and_tid_roll
     CanClock master;
     can_clock_init(&master, 2);
     root(&master);
-    const uint64_t bootDelta = UINT64_C(90000000), enqueueDelay = 400, propagation = 37;
+    const uint64_t bootDelta = UINT64_C(90000000);
+    const uint64_t enqueueDelay = 400;
+    const uint64_t propagation = 37;
+
     for (unsigned sequence = 0; sequence < 400; sequence++)
     {
         uint64_t enqueue = UINT64_C(1000000) + (uint64_t)sequence * 900000;
-        uint64_t tx = enqueue + enqueueDelay, at = tx + bootDelta + propagation;
+        uint64_t tx = enqueue + enqueueDelay;
+        uint64_t at = tx + bootDelta + propagation;
         uint8_t bytes[7];
         uint32_t ticket;
         TEST_ASSERT_EQUAL(ERR_OK,
                           can_clock_prepare_tx(&master, enqueue, sequence & 31, bytes, &ticket));
         TEST_ASSERT_EQUAL(ERR_OK, can_clock_complete_tx(&master, ticket, tx, tx + 100, ERR_OK));
         ErrorCode err = can_clock_receive(&clock, 2, sequence & 31, bytes, at, at + 200);
-        TEST_ASSERT_EQUAL(sequence ? ERR_OK : HAL_BUSY, err);
+        UNITY_INT selectedExpected;
         if (sequence)
         {
-            uint64_t common, origin;
+            selectedExpected = ERR_OK;
+        }
+        else
+        {
+            selectedExpected = HAL_BUSY;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, err);
+        if (sequence)
+        {
+            uint64_t common;
+            uint64_t origin;
             TEST_ASSERT_EQUAL(ERR_OK, can_clock_common(&clock, at, &common));
             TEST_ASSERT_EQUAL_UINT64(tx, common);
             /* Value was sampled 100ms before TX. TX completion was NOT enqueue. */

@@ -10,16 +10,37 @@ struct bleHsCfgMock ble_hs_cfg;
 
 static struct
 {
-    unsigned init, stop, deinit, adv, terminated, notifies, allocations, frees, tasks;
-    int initError, stopError, notifyError, nvsError, taskError, timerError;
-    uint8_t controller, connected, mbufBusy, allocFail, entropyCut;
+    unsigned init;
+    unsigned stop;
+    unsigned deinit;
+    unsigned adv;
+    unsigned terminated;
+    unsigned notifies;
+    unsigned allocations;
+    unsigned frees;
+    unsigned tasks;
+    int initError;
+    int stopError;
+    int notifyError;
+    int nvsError;
+    int taskError;
+    int timerError;
+    uint8_t controller;
+    uint8_t connected;
+    uint8_t mbufBusy;
+    uint8_t allocFail;
+    uint8_t entropyCut;
     struct ble_gap_conn_desc peer;
     uint16_t mtu;
     TaskFunction_t host;
     void *hostArg;
-    ble_gap_event_fn adv_cb, connCb;
-    void *advArg, *conn_arg;
-    uint32_t rxFlags, txFlags, passkey;
+    ble_gap_event_fn adv_cb;
+    ble_gap_event_fn connCb;
+    void *advArg;
+    void *conn_arg;
+    uint32_t rxFlags;
+    uint32_t txFlags;
+    uint32_t passkey;
     uint8_t tx[4096];
     unsigned length;
 } sdk;
@@ -333,6 +354,7 @@ void setUp(void)
     memset(&ble_hs_cfg, 0, sizeof ble_hs_cfg);
     sdk.mtu = 247;
     attempted = 0;
+
     for (unsigned i = 0; i < 32; i++)
     {
         psk[i] = (uint8_t)i;
@@ -415,6 +437,7 @@ static void disconnectPeer(void)
 static int write_bytes(unsigned n)
 {
     struct os_mbuf message = {.length = n};
+
     for (unsigned i = 0; i < n && i < sizeof message.bytes; i++)
     {
         message.bytes[i] = (uint8_t)i;
@@ -463,9 +486,11 @@ static void test_encrypted_authenticated_subscription_before_core_attach_and_rx(
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_receive(&event));
     TEST_ASSERT_EQUAL(RADIO_CONNECTED_EVENT, event.kind);
     unsigned bytes = 0;
+
     while (hal_radio_receive(&event) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(RADIO_DATA, event.kind);
+
         for (unsigned i = 0; i < event.length; i++)
         {
             TEST_ASSERT_EQUAL((uint8_t)(bytes + i), event.data[i]);
@@ -504,11 +529,13 @@ static void test_tx_mtu_fragmentation_busy_ownership_and_exact_order(void)
     subscribed();
     sdk.mtu = 23;
     uint8_t bytes[512];
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         bytes[i] = (uint8_t)i;
     }
-    uint16_t sent = 0, pending;
+    uint16_t sent = 0;
+    uint16_t pending;
     TEST_ASSERT_EQUAL(ERR_OK, hal_radio_send(RADIO_BLE, b->generation, bytes, sizeof bytes, &sent));
     TEST_ASSERT_EQUAL(512, sent);
     sdk.notifyError = BLE_HS_ENOMEM;
@@ -521,6 +548,7 @@ static void test_tx_mtu_fragmentation_busy_ownership_and_exact_order(void)
     timer_event(NULL);
     TEST_ASSERT_EQUAL(0, sdk.length);
     sdk.allocFail = 0;
+
     for (unsigned i = 0; i < 30; i++)
     {
         timer_event(NULL);
@@ -544,6 +572,7 @@ static void test_rx_backpressure_refuses_whole_write_and_keeps_stream(void)
     TEST_ASSERT_EQUAL(BLE_ATT_ERR_INSUFFICIENT_RES, write_bytes(244));
     unsigned bytes = 0;
     RadioEvent e;
+
     while (hal_radio_receive(&e) == ERR_OK)
     {
         if (e.kind == RADIO_DATA)
@@ -622,6 +651,7 @@ static void test_disable_race_wipes_true_entropy_and_quiesces_host_before_free(v
     uint8_t bytes[32];
     sdk.entropyCut = 1;
     TEST_ASSERT_EQUAL(HAL_BUSY, radio_ble_random(bytes, sizeof bytes));
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         TEST_ASSERT_EQUAL(0, bytes[i]);

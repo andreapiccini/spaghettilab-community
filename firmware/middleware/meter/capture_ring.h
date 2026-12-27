@@ -6,9 +6,22 @@
 typedef struct
 {
     uint16_t *data;
-    uint32_t capacity, window, pre, write, count, remaining, start;
-    uint16_t previous, triggerMask, thresholdMv;
-    uint8_t analog, kind, havePrevious, triggered, complete, forced;
+    uint32_t capacity;
+    uint32_t window;
+    uint32_t pre;
+    uint32_t write;
+    uint32_t count;
+    uint32_t remaining;
+    uint32_t start;
+    uint16_t previous;
+    uint16_t triggerMask;
+    uint16_t thresholdMv;
+    uint8_t analog;
+    uint8_t kind;
+    uint8_t havePrevious;
+    uint8_t triggered;
+    uint8_t complete;
+    uint8_t forced;
 } CaptureRing;
 
 ErrorCode capture_ring_init(CaptureRing *ring, uint16_t *data, uint32_t capacity, uint32_t samples,

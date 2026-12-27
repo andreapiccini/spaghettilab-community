@@ -17,10 +17,16 @@
 typedef struct
 {
     DeviceRemotePeer peer;
-    uint64_t deadline, nextRetry;
-    uint32_t epoch, generation;
-    uint16_t token, device;
-    uint8_t used, tid, ready, attempts;
+    uint64_t deadline;
+    uint64_t nextRetry;
+    uint32_t epoch;
+    uint32_t generation;
+    uint16_t token;
+    uint16_t device;
+    uint8_t used;
+    uint8_t tid;
+    uint8_t ready;
+    uint8_t attempts;
     int32_t result;
     ErrorCode status;
 } RemoteTransfer;
@@ -31,13 +37,21 @@ static uint64_t node_refresh_at;
 typedef struct
 {
     DeviceRemotePeer peer;
-    uint64_t deadline, receivedAt;
-    uint32_t epoch, generation;
-    uint32_t cacheSerial, responseToken;
-    uint16_t device, command, token;
-    int32_t argument, result;
+    uint64_t deadline;
+    uint64_t receivedAt;
+    uint32_t epoch;
+    uint32_t generation;
+    uint32_t cacheSerial;
+    uint32_t responseToken;
+    uint16_t device;
+    uint16_t command;
+    uint16_t token;
+    int32_t argument;
+    int32_t result;
     ErrorCode status;
-    uint8_t state, tid, cache;
+    uint8_t state;
+    uint8_t tid;
+    uint8_t cache;
 } RemoteIncoming;
 
 enum
@@ -55,11 +69,14 @@ typedef struct
 {
     DeviceRemotePeer peer;
     uint64_t expires;
-    uint32_t epoch, serial;
+    uint32_t epoch;
+    uint32_t serial;
     uint8_t request[8];
     int32_t result;
     ErrorCode status;
-    uint8_t tid, used, ready;
+    uint8_t tid;
+    uint8_t used;
+    uint8_t ready;
 } RemoteResult;
 
 /* Allocate only when the first server request arrives; keep internal RAM for
@@ -109,6 +126,7 @@ static void reply(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t tid
     uint8_t valid = bytes && size == 6 &&
                     spaghetti_DeviceCommand_Response_1_0_deserialize_(&response, bytes, &n) >= 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < REMOTE_TRANSFERS; i++)
     {
         RemoteTransfer *t = &outgoing[i];
@@ -116,8 +134,22 @@ static void reply(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t tid
         {
             continue;
         }
-        t->result = valid ? response.result : 0;
-        t->status = valid ? response.status : DEV_UNREACHABLE;
+        if (valid)
+        {
+            t->result = response.result;
+        }
+        else
+        {
+            t->result = 0;
+        }
+        if (valid)
+        {
+            t->status = response.status;
+        }
+        else
+        {
+            t->status = DEV_UNREACHABLE;
+        }
         t->ready = 1;
         wakeLocked();
         break;
@@ -128,15 +160,19 @@ static void reply(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t tid
 void registry_remote_reset_locked(void)
 {
     node_refresh_at = 0;
+
     for (unsigned i = 0; i < REMOTE_TRANSFERS; i++)
     {
         if (incoming[i].state)
         {
-            can_bridge_abandon_response(incoming[i].peer.node, CAN_DEVICE_COMMAND_SERVICE,
-                                        incoming[i].tid, incoming[i].responseToken);
+            can_bridge_abandon_response(incoming[i].peer.node,
+                                        CAN_DEVICE_COMMAND_SERVICE,
+                                        incoming[i].tid,
+                                        incoming[i].responseToken);
         }
     }
     memset(incoming, 0, sizeof incoming);
+
     for (unsigned i = 0; i < REMOTE_TRANSFERS; i++)
     {
         if (outgoing[i].used)
@@ -164,6 +200,7 @@ static void refreshNodes(void)
     if (!refresh)
     {
         uint8_t needed = 0;
+
         for (unsigned i = 0; i < registry.count; i++)
         {
             if (!registry.entries[i].local &&
@@ -185,6 +222,7 @@ static void refreshNodes(void)
         node_refresh_at = now + REMOTE_NODE_REFRESH_US;
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < DEVICE_REGISTRY_MAX; i++)
     {
         hal_lock(registry.lock);
@@ -204,17 +242,29 @@ static void refreshNodes(void)
             continue;
         }
         DeviceRemotePeer peer = {0};
-        ErrorCode err = reachable && resolver ? resolver(entry.board, 255, &peer) : DEV_UNREACHABLE;
+        ErrorCode err;
+        if (reachable && resolver)
+        {
+            err = resolver(entry.board, 255, &peer);
+        }
+        else
+        {
+            err = DEV_UNREACHABLE;
+        }
         hal_lock(registry.lock);
         if (epoch == registry.epoch && i < registry.count &&
             registry.entries[i].device_id == entry.device_id &&
             registry.entries[i].board == entry.board)
         {
-            registry.entries[i].node = registry.remoteReachable[i] && err == ERR_OK &&
-                                               peer.board == entry.board && peer.node >= 1 &&
-                                               peer.node <= 125
-                                           ? peer.node
-                                           : 255;
+            if (registry.remoteReachable[i] && err == ERR_OK && peer.board == entry.board &&
+                peer.node >= 1 && peer.node <= 125)
+            {
+                registry.entries[i].node = peer.node;
+            }
+            else
+            {
+                registry.entries[i].node = 255;
+            }
         }
         hal_unlock(registry.lock);
     }
@@ -226,8 +276,10 @@ void registry_remote_round(void)
 #if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
     /* Snapshot work, not authorization. New admissions retain their wake and
      * every visited entry still revalidates the authoritative state below. */
-    uint8_t inMask = 0, outMask = 0;
+    uint8_t inMask = 0;
+    uint8_t outMask = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < REMOTE_TRANSFERS; i++)
     {
         if (incoming[i].state)
@@ -262,8 +314,15 @@ void registry_remote_round(void)
         DevicePeerResolver resolver = registry.peer;
         hal_unlock(registry.lock);
         DeviceRemotePeer peer = {0};
-        ErrorCode identity =
-            resolver ? resolver(saved.peer.board, saved.peer.node, &peer) : DEV_UNREACHABLE;
+        ErrorCode identity;
+        if (resolver)
+        {
+            identity = resolver(saved.peer.board, saved.peer.node, &peer);
+        }
+        else
+        {
+            identity = DEV_UNREACHABLE;
+        }
         hal_lock(registry.lock);
         RemoteTransfer *t = &outgoing[i];
         if (!t->used || t->generation != saved.generation || t->epoch != saved.epoch)
@@ -288,9 +347,25 @@ void registry_remote_round(void)
             {
                 registry_health_command_success_locked((unsigned)(entry - registry.entries));
             }
-            registry_remote_complete_locked(t->token, t->generation,
-                                            valid && !expired ? t->result : 0,
-                                            valid && !expired ? t->status : DEV_UNREACHABLE);
+            ErrorCode selectedStatus;
+            if (valid && !expired)
+            {
+                selectedStatus = t->status;
+            }
+            else
+            {
+                selectedStatus = DEV_UNREACHABLE;
+            }
+            int32_t selectedValue;
+            if (valid && !expired)
+            {
+                selectedValue = t->result;
+            }
+            else
+            {
+                selectedValue = 0;
+            }
+            registry_remote_complete_locked(t->token, t->generation, selectedValue, selectedStatus);
             memset(t, 0, sizeof *t);
         }
         else if (t->attempts < D35_CAN_RETRIES && hal_time_us() >= t->nextRetry)
@@ -301,6 +376,7 @@ void registry_remote_round(void)
         }
         hal_unlock(registry.lock);
     }
+
     for (unsigned d = 0; d < DEVICE_REGISTRY_MAX; d++)
     {
         hal_lock(registry.lock);
@@ -313,16 +389,48 @@ void registry_remote_round(void)
         DevicePeerResolver resolver = registry.peer;
         uint32_t epoch = registry.epoch;
         uint8_t queued = !entry.local && registry.queued[d];
-        Command command = queued ? entry.commands[0] : (Command){0};
-        uint32_t generation = queued ? registry_remote_generation_locked(command.token) : 0;
-        uint64_t deadline = queued ? registry_remote_deadline_locked(command.token) : 0;
+        Command command;
+        if (queued)
+        {
+            command = entry.commands[0];
+        }
+        else
+        {
+            command = (Command){0};
+        }
+        uint32_t generation;
+        if (queued)
+        {
+            generation = registry_remote_generation_locked(command.token);
+        }
+        else
+        {
+            generation = 0;
+        }
+        uint64_t deadline;
+        if (queued)
+        {
+            deadline = registry_remote_deadline_locked(command.token);
+        }
+        else
+        {
+            deadline = 0;
+        }
         hal_unlock(registry.lock);
         if (!queued)
         {
             continue;
         }
         DeviceRemotePeer peer = {0};
-        ErrorCode identity = resolver ? resolver(entry.board, 255, &peer) : DEV_UNREACHABLE;
+        ErrorCode identity;
+        if (resolver)
+        {
+            identity = resolver(entry.board, 255, &peer);
+        }
+        else
+        {
+            identity = DEV_UNREACHABLE;
+        }
         hal_lock(registry.lock);
         if (epoch != registry.epoch || d >= registry.count || !registry.queued[d] ||
             registry.entries[d].commands[0].token != command.token)
@@ -340,6 +448,7 @@ void registry_remote_round(void)
         else
         {
             uint8_t busy = 0;
+
             for (unsigned i = 0; i < REMOTE_TRANSFERS; i++)
             {
                 if (outgoing[i].used && outgoing[i].peer.node == peer.node)
@@ -379,9 +488,14 @@ void registry_remote_round(void)
                                   .used = 1,
                                   .attempts = 1,
                                   .nextRetry = hal_time_us() + REMOTE_RETRY_US};
-            err = can_bridge_request_until(peer.node, CAN_DEVICE_COMMAND_SERVICE,
-                                           CAN_DEVICE_COMMAND_PRIORITY, bytes, (uint16_t)n,
-                                           deadline, reply, &t->tid);
+            err = can_bridge_request_until(peer.node,
+                                           CAN_DEVICE_COMMAND_SERVICE,
+                                           CAN_DEVICE_COMMAND_PRIORITY,
+                                           bytes,
+                                           (uint16_t)n,
+                                           deadline,
+                                           reply,
+                                           &t->tid);
             if (err != ERR_OK)
             {
                 memset(t, 0, sizeof *t);
@@ -397,7 +511,8 @@ void registry_remote_round(void)
             registry_remote_complete_locked(command.token, generation, 0, DEV_UNREACHABLE);
         }
         --registry.queued[d];
-        memmove(registry.entries[d].commands, registry.entries[d].commands + 1,
+        memmove(registry.entries[d].commands,
+                registry.entries[d].commands + 1,
                 registry.queued[d] * sizeof(Command));
         memset(registry.entries[d].commands + registry.queued[d], 0, sizeof(Command));
         hal_unlock(registry.lock);
@@ -414,8 +529,8 @@ static ErrorCode sendResponseContext(uint8_t node, uint8_t tid, uint32_t token, 
     {
         return COM_INVALID_MESSAGE;
     }
-    return can_bridge_respond_tagged(node, CAN_DEVICE_COMMAND_SERVICE, tid, token, bytes,
-                                     (uint16_t)n);
+    return can_bridge_respond_tagged(
+        node, CAN_DEVICE_COMMAND_SERVICE, tid, token, bytes, (uint16_t)n);
 }
 
 static ErrorCode sendResponse(uint8_t node, uint8_t tid, int32_t result, ErrorCode status)
@@ -429,6 +544,7 @@ static int cached(uint8_t node, uint8_t tid)
     {
         return -1;
     }
+
     for (unsigned i = 0; i < REMOTE_RESULT_CACHE; i++)
     {
         if (results[i].used && results[i].peer.node == node && results[i].tid == tid &&
@@ -498,7 +614,15 @@ static void request(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t t
     DevicePeerResolver resolver = registry.peer;
     hal_unlock(registry.lock);
     DeviceRemotePeer peer = {0};
-    ErrorCode err = resolver ? resolver(0, node, &peer) : DEV_UNREACHABLE;
+    ErrorCode err;
+    if (resolver)
+    {
+        err = resolver(0, node, &peer);
+    }
+    else
+    {
+        err = DEV_UNREACHABLE;
+    }
     if (err != ERR_OK || !can_bridge_commands_ready())
     {
         (void)sendResponse(node, tid, 0, DEV_UNREACHABLE);
@@ -531,6 +655,7 @@ static void request(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t t
         return;
     }
     unsigned cache = REMOTE_RESULT_CACHE;
+
     for (unsigned i = 0; i < REMOTE_RESULT_CACHE; i++)
     {
         if (!results[i].used || hal_time_us() >= results[i].expires)
@@ -596,7 +721,14 @@ static void request(uint8_t node, const uint8_t *bytes, uint16_t size, uint8_t t
     else
     {
         results[cache].ready = 1;
-        results[cache].status = accepting ? DEV_COMMAND_REJECTED : DEV_UNREACHABLE;
+        if (accepting)
+        {
+            results[cache].status = DEV_COMMAND_REJECTED;
+        }
+        else
+        {
+            results[cache].status = DEV_UNREACHABLE;
+        }
         (void)sendResponse(node, tid, 0, results[cache].status);
     }
     hal_unlock(registry.lock);
@@ -621,8 +753,22 @@ uint8_t registry_remote_driver_reply_locked(uint16_t token, int32_t value, Error
         {
             RemoteIncoming *r = &incoming[i];
             uint8_t late = (int64_t)(hal_time_us() - r->deadline) >= 0;
-            r->result = late ? 0 : value;
-            r->status = late ? DEV_UNREACHABLE : status;
+            if (late)
+            {
+                r->result = 0;
+            }
+            else
+            {
+                r->result = value;
+            }
+            if (late)
+            {
+                r->status = DEV_UNREACHABLE;
+            }
+            else
+            {
+                r->status = status;
+            }
             r->state = INCOMING_REPLY;
             r->token = 0;
             wakeLocked();
@@ -655,8 +801,15 @@ static void incomingRound(void)
         DevicePeerResolver resolver = registry.peer;
         hal_unlock(registry.lock);
         DeviceRemotePeer peer = {0};
-        ErrorCode identity =
-            resolver ? resolver(saved.peer.board, saved.peer.node, &peer) : DEV_UNREACHABLE;
+        ErrorCode identity;
+        if (resolver)
+        {
+            identity = resolver(saved.peer.board, saved.peer.node, &peer);
+        }
+        else
+        {
+            identity = DEV_UNREACHABLE;
+        }
         hal_lock(registry.lock);
         RemoteIncoming *r = &incoming[i];
         if (!r->state || r->generation != saved.generation)
@@ -671,8 +824,8 @@ static void incomingRound(void)
             {
                 registry_remote_retire_locked(r->token);
             }
-            can_bridge_abandon_response(r->peer.node, CAN_DEVICE_COMMAND_SERVICE, r->tid,
-                                        r->responseToken);
+            can_bridge_abandon_response(
+                r->peer.node, CAN_DEVICE_COMMAND_SERVICE, r->tid, r->responseToken);
             memset(r, 0, sizeof *r);
             hal_unlock(registry.lock);
             continue;
@@ -691,8 +844,8 @@ static void incomingRound(void)
         }
         if (r->state == INCOMING_QUEUED)
         {
-            ErrorCode err = registry_remote_admit_locked(r->device, r->command, r->argument,
-                                                         r->deadline, &r->token);
+            ErrorCode err = registry_remote_admit_locked(
+                r->device, r->command, r->argument, r->deadline, &r->token);
             if (err == ERR_OK)
             {
                 r->state = INCOMING_DRIVER;
@@ -716,8 +869,8 @@ static void incomingRound(void)
                 saved->ready = 1;
                 if (err != ERR_OK)
                 {
-                    can_bridge_abandon_response(r->peer.node, CAN_DEVICE_COMMAND_SERVICE, r->tid,
-                                                r->responseToken);
+                    can_bridge_abandon_response(
+                        r->peer.node, CAN_DEVICE_COMMAND_SERVICE, r->tid, r->responseToken);
                 }
                 memset(r, 0, sizeof *r);
             }

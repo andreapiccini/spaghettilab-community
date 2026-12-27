@@ -22,8 +22,16 @@ enum
     FAIL_GUARD
 };
 
-static unsigned failure, stage, pins, armed, inhibited, starts, rounds, delays;
-static unsigned restarts, allocations;
+static unsigned failure;
+static unsigned stage;
+static unsigned pins;
+static unsigned armed;
+static unsigned inhibited;
+static unsigned starts;
+static unsigned rounds;
+static unsigned delays;
+static unsigned restarts;
+static unsigned allocations;
 static int alertToken;
 
 void setUp(void)
@@ -42,7 +50,14 @@ ErrorCode hal_boot_guard_start(uint32_t ms)
     TEST_ASSERT_EQUAL(0, stage);
     TEST_ASSERT_EQUAL(30000, ms);
     stage = 1;
-    return failure == FAIL_GUARD ? HAL_IO : ERR_OK;
+    if (failure == FAIL_GUARD)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_restart(void)
@@ -57,7 +72,14 @@ ErrorCode hal_signal_write(SignalId signal, uint8_t level)
     TEST_ASSERT_EQUAL(SIGNAL_VPORT_EN, signal);
     TEST_ASSERT_EQUAL(0, level);
     stage = 2;
-    return failure == FAIL_VPORT ? HAL_IO : ERR_OK;
+    if (failure == FAIL_VPORT)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
@@ -66,7 +88,14 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
     TEST_ASSERT_EQUAL(SIGNAL_GEN_PWM, signal);
     TEST_ASSERT_EQUAL(0, mv);
     stage = 3;
-    return failure == FAIL_GENERATOR ? HAL_IO : ERR_OK;
+    if (failure == FAIL_GENERATOR)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_pin_mode(RowId row, PinMode mode)
@@ -75,7 +104,14 @@ ErrorCode hal_pin_mode(RowId row, PinMode mode)
     TEST_ASSERT_EQUAL(pins, row);
     TEST_ASSERT_EQUAL(PIN_INPUT, mode);
     ++pins;
-    return failure == FAIL_ROW && row == 5 ? HAL_IO : ERR_OK;
+    if (failure == FAIL_ROW && row == 5)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode hal_queue_create(uint16_t slots, uint16_t size, HalQueue **queue)
@@ -132,14 +168,28 @@ ErrorCode usbEchoStart(void)
     TEST_ASSERT_TRUE(armed);
     TEST_ASSERT_TRUE(inhibited);
     TEST_ASSERT_EQUAL(5, stage);
-    return failure == FAIL_START ? HAL_IO : ERR_OK;
+    if (failure == FAIL_START)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode usbEchoRound(void)
 {
     ++rounds;
     TEST_ASSERT_TRUE(inhibited);
-    return rounds == 1 ? ERR_OK : HAL_IO;
+    if (rounds == 1)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 void vTaskDelay(TickType_t ticks)

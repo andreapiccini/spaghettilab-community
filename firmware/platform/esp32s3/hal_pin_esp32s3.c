@@ -43,7 +43,9 @@ static atomic_uint row_state[BOARD_ROW_COUNT];
 
 static void requestMode(RowId row, PinMode mode)
 {
-    unsigned old = atomic_load(&row_state[row]), next;
+    unsigned old = atomic_load(&row_state[row]);
+    unsigned next;
+
     do
     {
         next = (old & ~MODE) | (unsigned)mode;
@@ -57,6 +59,7 @@ static void requestMode(RowId row, PinMode mode)
 static ErrorCode configureOwned(RowId row)
 {
     ErrorCode result = HAL_BUSY;
+
     for (unsigned attempt = 0; attempt < 2; attempt++)
     {
         unsigned wanted = atomic_load(&row_state[row]) & MODE;
@@ -68,12 +71,27 @@ static ErrorCode configureOwned(RowId row)
             result = SAF_OVERCURRENT;
             continue;
         }
+        gpio_mode_t selectedMode;
+        if (wanted == PIN_OUTPUT)
+        {
+            selectedMode = GPIO_MODE_INPUT_OUTPUT;
+        }
+        else
+        {
+            selectedMode = GPIO_MODE_INPUT;
+        }
+        int pullUpMode = GPIO_PULLUP_DISABLE;
+        if (wanted == PIN_INPUT_PULLUP)
+        {
+            pullUpMode = GPIO_PULLUP_ENABLE;
+        }
         gpio_config_t config = {
             .pin_bit_mask = 1ULL << board_rows[row].mcu_pin,
-            .mode = wanted == PIN_OUTPUT ? GPIO_MODE_INPUT_OUTPUT : GPIO_MODE_INPUT,
-            .pull_up_en = wanted == PIN_INPUT_PULLUP ? GPIO_PULLUP_ENABLE : GPIO_PULLUP_DISABLE,
+            .mode = selectedMode,
+            .pull_up_en = pullUpMode,
             .pull_down_en = GPIO_PULLDOWN_DISABLE,
-            .intr_type = GPIO_INTR_DISABLE};
+            .intr_type = GPIO_INTR_DISABLE,
+        };
         if (gpio_config(&config) != ESP_OK)
         {
             result = HAL_IO;
@@ -87,12 +105,20 @@ static ErrorCode configureOwned(RowId row)
             continue;
         }
         unsigned old = atomic_load(&row_state[row]);
+
         while ((old & MODE) == wanted)
         {
             unsigned next = old & ~(CONFIG | FAULT);
             if (atomic_compare_exchange_weak(&row_state[row], &old, next))
             {
-                return result == SAF_OVERCURRENT ? result : ERR_OK;
+                if (result == SAF_OVERCURRENT)
+                {
+                    return result;
+                }
+                else
+                {
+                    return ERR_OK;
+                }
             }
         }
     }
@@ -121,11 +147,19 @@ ErrorCode hal_pin_mode(RowId row, PinMode mode)
         return SAF_OVERCURRENT;
     }
     unsigned old = atomic_load(&row_state[row]);
+
     for (;;)
     {
         if (mode == PIN_OUTPUT && (old & (ADC | DIGITAL | CONFIG | FAULT)))
         {
-            return old & FAULT ? HAL_IO : HAL_BUSY;
+            if (old & FAULT)
+            {
+                return HAL_IO;
+            }
+            else
+            {
+                return HAL_BUSY;
+            }
         }
         unsigned next = (old & ~MODE) | (unsigned)mode;
         if (old & ADC)
@@ -154,6 +188,7 @@ ErrorCode hal_pin_mode(RowId row, PinMode mode)
 static ErrorCode accessClaim(RowId row, unsigned *mode)
 {
     unsigned old = atomic_load(&row_state[row]);
+
     for (;;)
     {
         if (old & FAULT)
@@ -175,6 +210,7 @@ static ErrorCode accessClaim(RowId row, unsigned *mode)
 static ErrorCode accessRelease(RowId row, unsigned mode)
 {
     unsigned old = atomic_load(&row_state[row]);
+
     while ((old & MODE) == mode)
     {
         if (atomic_compare_exchange_weak(&row_state[row], &old, old & ~CONFIG))
@@ -183,7 +219,14 @@ static ErrorCode accessRelease(RowId row, unsigned mode)
         }
     }
     ErrorCode configured = configureOwned(row);
-    return configured == ERR_OK ? HAL_BUSY : configured;
+    if (configured == ERR_OK)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return configured;
+    }
 }
 
 ErrorCode hal_pin_write(RowId row, uint8_t level)
@@ -198,9 +241,23 @@ ErrorCode hal_pin_write(RowId row, uint8_t level)
     {
         return err;
     }
-    err = gpio_set_level(board_rows[row].mcu_pin, level ? 1 : 0) == ESP_OK ? ERR_OK : HAL_IO;
+    if (gpio_set_level(board_rows[row].mcu_pin, (level != 0)) == ESP_OK)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = HAL_IO;
+    }
     ErrorCode released = accessRelease(row, mode);
-    return err == ERR_OK ? released : err;
+    if (err == ERR_OK)
+    {
+        return released;
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode hal_pin_read(RowId row, uint8_t *level)
@@ -231,17 +288,26 @@ ErrorCode platform_row_digital_claim(uint16_t rows)
         return HAL_INVALID_PARAM;
     }
     uint16_t claimed = 0;
+
     for (unsigned row = 0; row < BOARD_ROW_COUNT; row++)
     {
         if (rows & (1u << row))
         {
             unsigned old = atomic_load(&row_state[row]);
+
             for (;;)
             {
                 if (old & (ADC | DIGITAL | CONFIG | FAULT))
                 {
                     platform_row_digital_release(claimed);
-                    return old & FAULT ? HAL_IO : HAL_BUSY;
+                    if (old & FAULT)
+                    {
+                        return HAL_IO;
+                    }
+                    else
+                    {
+                        return HAL_BUSY;
+                    }
                 }
                 if (atomic_compare_exchange_weak(&row_state[row], &old, old | DIGITAL))
                 {
@@ -272,11 +338,19 @@ ErrorCode platform_row_adc_claim(RowId row)
         return HAL_UNKNOWN_ID;
     }
     unsigned old = atomic_load(&row_state[row]);
+
     for (;;)
     {
         if ((old & (ADC | DIGITAL | CONFIG | FAULT)) || (old & MODE) == PIN_OUTPUT)
         {
-            return old & FAULT ? HAL_IO : HAL_BUSY;
+            if (old & FAULT)
+            {
+                return HAL_IO;
+            }
+            else
+            {
+                return HAL_BUSY;
+            }
         }
         unsigned next = (old & ~CANCELED) | ADC | CONFIG;
         if (atomic_compare_exchange_weak(&row_state[row], &old, next))
@@ -290,7 +364,14 @@ ErrorCode platform_row_adc_claim(RowId row)
         config.fun_sel != PIN_FUNC_GPIO)
     {
         atomic_fetch_and(&row_state[row], ~(ADC | CONFIG | CANCELED));
-        return read == ESP_OK ? HAL_BUSY : HAL_IO;
+        if (read == ESP_OK)
+        {
+            return HAL_BUSY;
+        }
+        else
+        {
+            return HAL_IO;
+        }
     }
     return ERR_OK;
 }
@@ -302,7 +383,14 @@ ErrorCode platform_row_adc_ready(RowId row)
         return HAL_UNKNOWN_ID;
     }
     unsigned old = atomic_fetch_and(&row_state[row], ~CONFIG);
-    return old & CANCELED ? HAL_BUSY : ERR_OK;
+    if (old & CANCELED)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 uint8_t platform_row_adc_valid(RowId row)
@@ -318,6 +406,7 @@ ErrorCode platform_row_adc_release(RowId row)
         return HAL_UNKNOWN_ID;
     }
     unsigned old = atomic_load(&row_state[row]);
+
     for (;;)
     {
         if (!(old & ADC))
@@ -345,7 +434,21 @@ ErrorCode platform_row_adc_release(RowId row)
     }
     ErrorCode err = configureOwned(row);
     old = atomic_fetch_and(&row_state[row], ~(ADC | CANCELED));
-    return err != ERR_OK ? err : old & CANCELED ? HAL_BUSY : ERR_OK;
+    if (err != ERR_OK)
+    {
+        return err;
+    }
+    else
+    {
+        if (old & CANCELED)
+        {
+            return HAL_BUSY;
+        }
+        else
+        {
+            return ERR_OK;
+        }
+    }
 }
 
 /* Backlog: HAL-04. Signals are outputs except CURRENT_ALERT (input); the
@@ -362,7 +465,14 @@ ErrorCode hal_signal_write(SignalId signal, uint8_t level)
     {
         return platform_safety_vport_write(s->mcu_pin, level);
     }
-    return gpio_set_level(s->mcu_pin, level ? 1 : 0) == ESP_OK ? ERR_OK : HAL_IO;
+    if (gpio_set_level(s->mcu_pin, (level != 0)) == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_signal_read(SignalId signal, uint8_t *level)

@@ -10,13 +10,19 @@
 
 ErrorCode benchKvSet(int argc, char **argv)
 {
-    uint32_t key, value;
+    uint32_t key;
+    uint32_t value;
     if (argc != 3 || bench_number(argv[1], UINT16_MAX, &key) ||
         bench_number(argv[2], UINT32_MAX, &value))
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t data[4] = {value & 255, (value >> 8) & 255, (value >> 16) & 255, value >> 24};
+    uint8_t data[4] = {
+        value & 255,
+        (value >> 8) & 255,
+        (value >> 16) & 255,
+        value >> 24,
+    };
     return hal_kv_set((uint16_t)key, data, sizeof data);
 }
 
@@ -39,6 +45,7 @@ ErrorCode benchKvGet(int argc, char **argv)
         return HAL_IO;
     }
     uint32_t value = 0;
+
     for (unsigned i = 0; i < 4 && i < len; ++i)
     {
         value |= (uint32_t)data[i] << (8 * i);
@@ -52,7 +59,8 @@ ErrorCode benchKvGet(int argc, char **argv)
  * or changing live mapping ownership. Erase/write failures are not atomic. */
 ErrorCode benchPartWrite(int argc, char **argv)
 {
-    uint32_t part, offset;
+    uint32_t part;
+    uint32_t offset;
     if (argc != 4 || bench_number(argv[1], PARTITION_FW_1, &part) ||
         bench_number(argv[2], UINT32_MAX, &offset))
     {
@@ -86,7 +94,9 @@ ErrorCode benchPartWrite(int argc, char **argv)
 
 ErrorCode benchPartRead(int argc, char **argv)
 {
-    uint32_t part, offset, n;
+    uint32_t part;
+    uint32_t offset;
+    uint32_t n;
     if (argc != 4 || bench_number(argv[1], PARTITION_FW_1, &part) ||
         bench_number(argv[2], UINT32_MAX, &offset) || bench_number(argv[3], 64, &n))
     {
@@ -108,7 +118,9 @@ ErrorCode benchBootInfo(int argc, char **argv)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err == ERR_OK)
     {

@@ -14,8 +14,10 @@
 
 typedef struct
 {
-    uint64_t publication, time;
-    uint32_t epoch, version;
+    uint64_t publication;
+    uint64_t time;
+    uint32_t epoch;
+    uint32_t version;
 } Rate;
 
 _Static_assert(sizeof(Rate) == 24, "rate timestamps and versions remain full width");
@@ -24,8 +26,10 @@ _Static_assert(sizeof(Rate) == 24, "rate timestamps and versions remain full wid
 
 typedef struct
 {
-    uint64_t publication, time;
-    uint32_t epoch, version;
+    uint64_t publication;
+    uint64_t time;
+    uint32_t epoch;
+    uint32_t version;
     uint8_t sent;
 } Rate;
 #endif
@@ -33,8 +37,10 @@ typedef struct
 {
     Topic topic;
     uint64_t publication;
-    uint32_t epoch, version;
-    uint8_t used, priority;
+    uint32_t epoch;
+    uint32_t version;
+    uint8_t used;
+    uint8_t priority;
 } Pending;
 
 typedef struct
@@ -45,7 +51,9 @@ typedef struct
 #if COMPACT_RATES
     uint8_t sent[(INTERNAL_BUS_TOPICS + 7u) / 8u];
 #endif
-    uint32_t dropped, seenEpoch, seenMapping;
+    uint32_t dropped;
+    uint32_t seenEpoch;
+    uint32_t seenMapping;
     uint64_t last_report;
     uint8_t reported;
 } SignalState;
@@ -78,9 +86,21 @@ static void rateSetSent(Rate *rate, unsigned local)
 
 static uint8_t priority(const Topic *topic)
 {
-    return topic->kind == TOPIC_KIND_EVENT || topic->format == TOPIC_FORMAT_BYTES ? 2
-           : topic->period_ms <= 100                                              ? 3
-                                                                                  : 4;
+    if (topic->kind == TOPIC_KIND_EVENT || topic->format == TOPIC_FORMAT_BYTES)
+    {
+        return 2;
+    }
+    else
+    {
+        if (topic->period_ms <= 100)
+        {
+            return 3;
+        }
+        else
+        {
+            return 4;
+        }
+    }
 }
 
 static void forward(uint8_t local, const Topic *topic, const PublishObservation *observation)
@@ -115,6 +135,7 @@ static void forward(uint8_t local, const Topic *topic, const PublishObservation 
     }
     uint8_t level = priority(topic);
     unsigned slot = 0;
+
     while (slot < SIGNAL_QUEUE && signals.queue[slot].used)
     {
         slot++;
@@ -123,6 +144,7 @@ static void forward(uint8_t local, const Topic *topic, const PublishObservation 
     {
         unsigned victim = SIGNAL_QUEUE;
         uint8_t worst = level;
+
         for (unsigned i = 0; i < SIGNAL_QUEUE; i++)
         {
             if (signals.queue[i].priority > worst)
@@ -178,6 +200,7 @@ static uint8_t take(Pending *out)
 {
     hal_lock(signals.lock);
     unsigned slot = SIGNAL_QUEUE;
+
     for (unsigned i = 0; i < SIGNAL_QUEUE; i++)
     {
         if (signals.queue[i].used &&
@@ -203,7 +226,8 @@ void can_signals_round(void)
     {
         return;
     }
-    uint32_t epoch, mapping;
+    uint32_t epoch;
+    uint32_t mapping;
     if (internal_bus_sharing_generation(&epoch, &mapping) == ERR_OK &&
         (epoch != signals.seenEpoch || mapping != signals.seenMapping))
     {
@@ -217,6 +241,7 @@ void can_signals_round(void)
      * reports. A later enqueue is picked up by the unchanged next CAN round. */
     hal_lock(signals.lock);
     uint8_t work = signals.dropped != 0;
+
     for (unsigned i = 0; i < SIGNAL_QUEUE && !work; i++)
     {
         work = signals.queue[i].used;
@@ -232,6 +257,7 @@ void can_signals_round(void)
     {
         return;
     }
+
     for (unsigned budget = 0; budget < 8; budget++)
     {
         Pending item;
@@ -240,7 +266,8 @@ void can_signals_round(void)
             break;
         }
         Topic current;
-        uint32_t current_epoch, version;
+        uint32_t current_epoch;
+        uint32_t version;
         if (internal_bus_sharing_state(item.topic.network, &current, &current_epoch, &version) !=
                 ERR_OK ||
             current_epoch != item.epoch || version != item.version ||
@@ -276,17 +303,32 @@ void can_signals_round(void)
         {
             uint32_t bits;
             memcpy(&bits, item.topic.value, 4);
+            uint8_t selectedQuality;
+            if (item.topic.quality == QUALITY_GOOD && !clockFresh)
+            {
+                selectedQuality = QUALITY_STALE;
+            }
+            else
+            {
+                selectedQuality = item.topic.quality;
+            }
             spaghetti_Value_1_0 value = {
-                .value = bits,
-                .quality = item.topic.quality == QUALITY_GOOD && !clockFresh ? QUALITY_STALE
-                                                                             : item.topic.quality,
-                .time_ms = wireTime};
+                .value = bits, .quality = selectedQuality, .time_ms = wireTime};
             serialized = spaghetti_Value_1_0_serialize_(&value, data, &size);
         }
-        ErrorCode err = serialized < 0
-                            ? SYS_INVALID_VALUE
-                            : can_publish_until((uint16_t)(1000 + item.topic.can_channel),
-                                                item.priority, data, (uint16_t)size, deadline);
+        ErrorCode err;
+        if (serialized < 0)
+        {
+            err = SYS_INVALID_VALUE;
+        }
+        else
+        {
+            err = can_publish_until((uint16_t)(1000 + item.topic.can_channel),
+                                    item.priority,
+                                    data,
+                                    (uint16_t)size,
+                                    deadline);
+        }
         if (err != ERR_OK)
         {
             hal_lock(signals.lock);
@@ -310,7 +352,15 @@ void can_signals_round(void)
     hal_unlock(signals.lock);
     if (dropped)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, CAN_QUEUE_FULL,
-                        dropped > INT32_MAX ? INT32_MAX : (int32_t)dropped, 0);
+        int32_t selectedArg0;
+        if (dropped > INT32_MAX)
+        {
+            selectedArg0 = INT32_MAX;
+        }
+        else
+        {
+            selectedArg0 = (int32_t)dropped;
+        }
+        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, CAN_QUEUE_FULL, selectedArg0, 0);
     }
 }

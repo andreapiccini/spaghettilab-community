@@ -52,7 +52,8 @@ static void build(void)
 static void test_local_remote_and_unknown_ids(void)
 {
     build();
-    uint8_t count, pt;
+    uint8_t count;
+    uint8_t pt;
     uint64_t board;
     DeviceEntry entry;
     DeviceState state;
@@ -81,7 +82,15 @@ static void test_binding_and_one_instance_per_device(void)
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, device_registry_set_instance(12, 2));
     TEST_ASSERT_EQUAL(DEV_UNKNOWN, device_registry_set_instance(13, 4));
     uint32_t v;
-    uint32_t expected[] = {BUS_I2C_USER, 0x48, 2, 0xff, 0xff, 11};
+    uint32_t expected[] = {
+        BUS_I2C_USER,
+        0x48,
+        2,
+        0xff,
+        0xff,
+        11,
+    };
+
     for (unsigned f = 0; f < 6; ++f)
     {
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_binding(2, f, &v));
@@ -123,10 +132,11 @@ static void test_topic_resolution_requires_all_consecutive_local_slots(void)
     build();
     TEST_ASSERT_EQUAL(BUS_UNKNOWN_TOPIC, device_registry_resolve_topics());
     uint8_t local;
+
     for (unsigned i = 0; i < 3; ++i)
     {
-        internal_bus_declare((uint16_t)(0x300 + i), TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                             OWNER_CAN, 0, 0, &local);
+        internal_bus_declare(
+            (uint16_t)(0x300 + i), TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 0, 0, &local);
     }
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_resolve_topics());
     DeviceEntry e;
@@ -150,7 +160,16 @@ static HalQueue *commandQueue;
 
 static void commands(void)
 {
-    static const uint8_t table[] = {1, 0, 1, 0, 1, 0, 2, 0};
+    static const uint8_t table[] = {
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+    };
     build();
     device_registry_set_instance(11, 2);
     device_registry_set_instance(12, 3);
@@ -163,6 +182,7 @@ static void completion(uint16_t expected, uint32_t values[2])
 {
     HalCompletion c;
     int found = 0;
+
     for (unsigned n = 0; n < 10; ++n)
     {
         device_registry_round();
@@ -185,11 +205,13 @@ static void test_command_fifo_bounds_and_descriptor_authority(void)
     TEST_ASSERT_EQUAL(DEV_COMMAND_REJECTED, device_registry_command(11, 99, 0, 34));
     TEST_ASSERT_EQUAL(DEV_UNKNOWN, device_registry_command(99, 1, 0, 34));
     TEST_ASSERT_EQUAL(DEV_UNREACHABLE, device_registry_command(13, 1, 0, 34));
+
     for (unsigned i = 1; i <= 4; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_command(11, 1, (int32_t)i, (uint16_t)i));
     }
     TEST_ASSERT_EQUAL(DEV_COMMAND_REJECTED, device_registry_command(11, 1, 5, 5));
+
     for (unsigned i = 1; i <= 4; ++i)
     {
         Command c;
@@ -228,7 +250,8 @@ static void test_full_width_reply_backpressure_and_wrong_driver(void)
 static void test_timed_out_inflight_reply_cannot_complete_next_request(void)
 {
     commands();
-    Command old, next;
+    Command old;
+    Command next;
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_submit(0, 100, 100000, 11, 1, 10));
     device_registry_next_command(2, &old);
     TEST_ASSERT_EQUAL(1, device_registry_cancel_operation(100));
@@ -276,6 +299,7 @@ static void test_queued_expiry_and_token_exhaustion_are_safe(void)
     TEST_ASSERT_EQUAL(0, values[0]);
     TEST_ASSERT_EQUAL(IO_TIMEOUT, values[1]);
     uint16_t first = 0;
+
     for (unsigned n = 1; n <= 2047; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK,
@@ -311,10 +335,26 @@ static void healthSetup(uint16_t period)
 {
     commands();
     uint8_t local;
+
     for (unsigned i = 0; i < 3; ++i)
     {
-        internal_bus_declare((uint16_t)(0x300 + i), TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                             i < 2 ? OWNER_PROTOTHREAD(i + 2) : OWNER_CAN, period, 0, &local);
+        OwnerId selectedOwner;
+        if (i < 2)
+        {
+            selectedOwner = OWNER_PROTOTHREAD(i + 2);
+        }
+        else
+        {
+            selectedOwner = OWNER_CAN;
+        }
+        internal_bus_declare((uint16_t)(0x300 + i),
+                             TOPIC_KIND_VALUE,
+                             TOPIC_FORMAT_INT,
+                             0,
+                             selectedOwner,
+                             period,
+                             0,
+                             &local);
     }
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_resolve_topics());
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_watch_topics());
@@ -334,7 +374,12 @@ static DeviceEntry healthEntry(void)
 
 static void sample(void)
 {
-    const uint8_t value[4] = {42, 0, 0, 0};
+    const uint8_t value[4] = {
+        42,
+        0,
+        0,
+        0,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_publish(0x300, OWNER_PROTOTHREAD(2), value, 4));
 }
 
@@ -401,13 +446,32 @@ static void test_stale_periodic_data_retries_at_cadence_then_recovers(void)
     healthSetup(100);
     sample();
     device_registry_round();
+
     for (unsigned n = 1; n <= 3; ++n)
     {
-        simAdvanceUs(n == 1 ? 1000001 : 1000000);
+        uint64_t selectedUs;
+        if (n == 1)
+        {
+            selectedUs = 1000001;
+        }
+        else
+        {
+            selectedUs = 1000000;
+        }
+        simAdvanceUs(selectedUs);
         internal_bus_check_quality();
         device_registry_round();
         TEST_ASSERT_EQUAL(n, healthEntry().retries);
-        TEST_ASSERT_EQUAL(n < 3 ? DEVICE_RETRYING : DEVICE_ERROR, healthEntry().state);
+        UNITY_INT selectedExpected;
+        if (n < 3)
+        {
+            selectedExpected = DEVICE_RETRYING;
+        }
+        else
+        {
+            selectedExpected = DEVICE_ERROR;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, healthEntry().state);
         if (n < 3)
         {
             Command c;
@@ -466,6 +530,7 @@ static void test_pause_stop_and_restart_rearm_periodic_health(void)
 static void test_retry_waits_for_queue_space_and_good_read_cancels_pending_resets(void)
 {
     healthSetup(100);
+
     for (unsigned n = 1; n <= 4; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_command(11, 1, n, (uint16_t)n));
@@ -481,6 +546,7 @@ static void test_retry_waits_for_queue_space_and_good_read_cancels_pending_reset
     TEST_ASSERT_EQUAL_HEX16(0xffff, c.command);
     sample();
     device_registry_round();
+
     for (unsigned n = 0; n < 3; ++n)
     {
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_next_command(2, &c));
@@ -546,15 +612,22 @@ static void remoteBinding(void)
 static void remoteSample(void)
 {
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_sharing_state(0x302, &topic, &epoch, &version));
     ReceivedTopic binding = {.program_epoch = epoch,
                              .sharing_version = version,
                              .can_channel = topic.can_channel,
                              .source_board = topic.source_board};
-    const uint8_t bytes[] = {55, 0, 0, 0};
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_publish_received(0x302, &binding, bytes, 4,
-                                                            hal_time_us(), QUALITY_GOOD));
+    const uint8_t bytes[] = {
+        55,
+        0,
+        0,
+        0,
+    };
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_publish_received(0x302, &binding, bytes, 4, hal_time_us(), QUALITY_GOOD));
 }
 
 static DeviceEntry remoteEntry(void)
@@ -608,14 +681,34 @@ static void test_remote_periodic_stale_faults_do_not_queue_local_reinitializatio
     device_registry_round();
     remoteSample();
     device_registry_round();
+
     for (unsigned n = 1; n <= 3; n++)
     {
-        simAdvanceUs(n == 1 ? 1000001 : 1000000);
+        uint64_t selectedUs2;
+        if (n == 1)
+        {
+            selectedUs2 = 1000001;
+        }
+        else
+        {
+            selectedUs2 = 1000000;
+        }
+        simAdvanceUs(selectedUs2);
         internal_bus_check_quality();
         device_registry_round();
         DeviceEntry e = remoteEntry();
         TEST_ASSERT_EQUAL(n, e.retries);
-        TEST_ASSERT_EQUAL(n < 3 ? DEVICE_RETRYING : DEVICE_ERROR, e.state);
+        UNITY_INT selectedExpected2;
+        if (n < 3)
+        {
+            selectedExpected2 = DEVICE_RETRYING;
+        }
+        else
+        {
+            selectedExpected2 = DEVICE_ERROR;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected2, e.state);
+
         for (unsigned q = 0; q < 4; q++)
         {
             TEST_ASSERT_EQUAL(0, e.commands[q].command);
@@ -640,7 +733,12 @@ static void test_remote_local_role_and_cached_samples_do_not_prove_a_received_de
     healthSetup(0);
     device_registry_set_board_reachable(99, 1);
     device_registry_round();
-    const uint8_t bytes[] = {55, 0, 0, 0};
+    const uint8_t bytes[] = {
+        55,
+        0,
+        0,
+        0,
+    };
     internal_bus_publish(0x302, OWNER_CAN, bytes, 4);
     device_registry_round();
     TEST_ASSERT_EQUAL(DEVICE_STARTING, remoteEntry().state);
@@ -719,13 +817,15 @@ static void test_health_observer_registration_failure_releases_its_big_memory(vo
     internal_bus_init();
     uint8_t subscriber;
     unsigned count = 0;
+
     while (internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_PROTOTHREAD, NULL, &subscriber) ==
            ERR_OK)
     {
         count++;
     }
     TEST_ASSERT_GREATER_THAN(0, count);
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     TEST_ASSERT_EQUAL(BUS_TABLE_FULL, device_registry_init());
     simBigMemoryUsage(&after, NULL);
@@ -765,7 +865,8 @@ static void test_psram_allocation_failure_keeps_registry_unusable(void)
 {
     test_reset_all();
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_init());
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     simSetBigMemoryLimit(before + 8191);
     TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY, device_registry_init());
@@ -778,7 +879,8 @@ static void test_psram_allocation_failure_keeps_registry_unusable(void)
 static void test_psram_init_reuses_same_boot_storage(void)
 {
     void *saved = registry.token_storage;
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_init());
     TEST_ASSERT_EQUAL_PTR(saved, registry.token_storage);

@@ -25,7 +25,9 @@ static ErrorCode bleError;
 #endif
 #include "sim_control.h"
 #include "error_codes.h"
-static uint8_t sensor[4], powerRegs[16], isA;
+static uint8_t sensor[4];
+static uint8_t powerRegs[16];
+static uint8_t isA;
 #ifdef SBB_FIRMWARE_TEST
 static uint8_t firmwareRunning;
 #endif
@@ -77,13 +79,15 @@ static int nibble(char value)
 static int unhex(const char *text, uint8_t *bytes, unsigned capacity)
 {
     unsigned count = 0;
+
     while (*text && *text != '\n' && *text != '\r')
     {
         if (count == capacity || !text[1])
         {
             return -1;
         }
-        int high = nibble(text[0]), low = nibble(text[1]);
+        int high = nibble(text[0]);
+        int low = nibble(text[1]);
         if (high < 0 || low < 0)
         {
             return -1;
@@ -104,7 +108,8 @@ static void hex(const uint8_t *bytes, unsigned count)
 
 static void value(uint16_t network, uint32_t *bits, uint8_t *quality, uint64_t *at)
 {
-    uint8_t data[8] = {0}, len = 0;
+    uint8_t data[8] = {0};
+    uint8_t len = 0;
     Quality q = QUALITY_UNREACHABLE;
     *at = 0;
     *bits = 0;
@@ -125,9 +130,19 @@ static void value(uint16_t network, uint32_t *bits, uint8_t *quality, uint64_t *
 static void respond(void)
 {
 #ifdef SBB_RADIO_TEST
-    printf("@RADIO %u\n", radioListening ? radio_socket.port : 0);
+    int selectedValue;
+    if (radioListening)
+    {
+        selectedValue = radio_socket.port;
+    }
+    else
+    {
+        selectedValue = 0;
+    }
+    printf("@RADIO %u\n", selectedValue);
     uint8_t notification[244];
     uint16_t amount;
+
     while (bleGeneration &&
            (amount = simRadioTake(RADIO_BLE, bleGeneration, notification, sizeof notification)))
     {
@@ -141,6 +156,7 @@ static void respond(void)
     bleError = ERR_OK;
 #endif
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
         printf("@CAN %u ", frame.id);
@@ -149,15 +165,22 @@ static void respond(void)
     }
     uint8_t bytes[600];
     uint16_t count;
+
     while ((count = simUsbTake(bytes, sizeof bytes)))
     {
         printf("@USB ");
         hex(bytes, count);
         putchar('\n');
     }
-    uint32_t temperature, led, observed;
-    uint8_t tq, lq, oq;
-    uint64_t tt, lt, ot;
+    uint32_t temperature;
+    uint32_t led;
+    uint32_t observed;
+    uint8_t tq;
+    uint8_t lq;
+    uint8_t oq;
+    uint64_t tt;
+    uint64_t lt;
+    uint64_t ot;
     value(0x200, &temperature, &tq, &tt);
     value(0x201, &led, &lq, &lt);
     value(0x202, &observed, &oq, &ot);
@@ -170,11 +193,25 @@ static void respond(void)
 #ifdef SBB_FIRMWARE_TEST
     }
 #endif
-    uint32_t used = 0, peak = 0;
+    uint32_t used = 0;
+    uint32_t peak = 0;
     simBigMemoryUsage(&used, &peak);
     printf("@STATE %" PRIu64 " %u %u %u %u %u %u %u %u %u %u %" PRIu64 " %" PRIu64 " %u %u\n",
-           hal_time_us(), node, simGetRowPinMode(2), simGetRowLevel(2), (unsigned)simGetGates(2),
-           temperature, tq, led, lq, observed, oq, tt, lt, used, peak);
+           hal_time_us(),
+           node,
+           simGetRowPinMode(2),
+           simGetRowLevel(2),
+           (unsigned)simGetGates(2),
+           temperature,
+           tq,
+           led,
+           lq,
+           observed,
+           oq,
+           tt,
+           lt,
+           used,
+           peak);
     uint8_t devices = 0;
 #ifdef SBB_FIRMWARE_TEST
     if (firmwareRunning)
@@ -187,7 +224,10 @@ static void respond(void)
                 DeviceEntry entry;
                 if (device_registry_entry((uint8_t)i, &entry) == ERR_OK)
                 {
-                    printf("@DEV %u %u %u %u\n", entry.device_id, entry.state, entry.last_error,
+                    printf("@DEV %u %u %u %u\n",
+                           entry.device_id,
+                           entry.state,
+                           entry.last_error,
                            entry.local);
                 }
             }
@@ -196,7 +236,9 @@ static void respond(void)
     }
 #endif
 #ifdef SBB_FIRMWARE_TEST
-    uint8_t slot = 255, trial = 255, failed = 255;
+    uint8_t slot = 255;
+    uint8_t trial = 255;
+    uint8_t failed = 255;
     (void)hal_boot_info(&slot, &trial, &failed);
     printf("@BOOT %u %u %u\n", slot, trial, failed);
 #endif
@@ -243,9 +285,18 @@ int main(int argc, char **argv)
             {
                 return 6;
             }
+
             while (remaining)
             {
-                unsigned step = remaining > 100 ? 100 : remaining;
+                unsigned step;
+                if (remaining > 100)
+                {
+                    step = 100;
+                }
+                else
+                {
+                    step = remaining;
+                }
                 simAdvanceUs(step);
                 remaining -= step;
 #ifdef SBB_RADIO_TEST
@@ -309,7 +360,8 @@ int main(int argc, char **argv)
         }
         else if (!strncmp(command, "CLOCK", 5))
         {
-            uint64_t common = 0, origin = 0;
+            uint64_t common = 0;
+            uint64_t origin = 0;
             uint8_t fresh = 0;
             ErrorCode mapped = can_bridge_common_time(hal_time_us(), &common);
             if (mapped == ERR_OK)
@@ -364,8 +416,14 @@ int main(int argc, char **argv)
         {
             uint8_t data[244];
             int count = unhex(command + 10, data, sizeof data);
-            bleError = count <= 0 ? HAL_INVALID_PARAM
-                                  : simRadioInject(RADIO_BLE, bleGeneration, data, (uint16_t)count);
+            if (count <= 0)
+            {
+                bleError = HAL_INVALID_PARAM;
+            }
+            else
+            {
+                bleError = simRadioInject(RADIO_BLE, bleGeneration, data, (uint16_t)count);
+            }
         }
         else if (!strncmp(command, "BLE_POLL", 8))
         {
@@ -391,11 +449,29 @@ int main(int argc, char **argv)
         }
         else if (!strncmp(command, "CORRUPT_FW ", 11))
         {
-            unsigned part, offset;
+            unsigned part;
+            unsigned offset;
             uint8_t zero = 0;
-            if (sscanf(command + 11, "%u %u", &part, &offset) != 2 || part > 1 ||
-                hal_storage_write(part ? PARTITION_FW_1 : PARTITION_FW_0, offset, &zero, 1) !=
-                    ERR_OK)
+            int conditionMatches;
+            conditionMatches = (sscanf(command + 11, "%u %u", &part, &offset) != 2) != 0;
+            if (!conditionMatches)
+            {
+                conditionMatches = (part > 1) != 0;
+            }
+            if (!conditionMatches)
+            {
+                if (part)
+                {
+                    conditionMatches =
+                        (hal_storage_write(PARTITION_FW_1, offset, &zero, 1) != ERR_OK) != 0;
+                }
+                else
+                {
+                    conditionMatches =
+                        (hal_storage_write(PARTITION_FW_0, offset, &zero, 1) != ERR_OK) != 0;
+                }
+            }
+            if (conditionMatches)
             {
                 return 11;
             }

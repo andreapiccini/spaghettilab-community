@@ -4,9 +4,14 @@
 #include "hal_platform_services.h"
 #include "hal_system.h"
 #include "error_codes.h"
-static unsigned created, starts, stale, fresh;
+static unsigned created;
+static unsigned starts;
+static unsigned stale;
+static unsigned fresh;
 static uint64_t now;
-static ErrorCode createError, startError, receiveError;
+static ErrorCode createError;
+static ErrorCode startError;
+static ErrorCode receiveError;
 static int token;
 
 void setUp(void)
@@ -94,7 +99,10 @@ ErrorCode hal_reset_reason(ResetReason *reason)
 
 static ErrorCode run(char *value)
 {
-    char *args[] = {"timer", value};
+    char *args[] = {
+        "timer",
+        value,
+    };
     return benchTimer(2, args);
 }
 

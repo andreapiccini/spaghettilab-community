@@ -8,13 +8,15 @@
 static FirmwareWriter writer;
 static FirmwareManifest image;
 static FirmwareProof proof;
-static uint8_t bytes[10240], output[36];
+static uint8_t bytes[10240];
+static uint8_t output[36];
 
 void setUp(void)
 {
     simReset();
     memset(&writer, 0, sizeof writer);
     memset(&image, 0, sizeof image);
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         bytes[i] = (uint8_t)(i * 13u + 9u);
@@ -36,15 +38,18 @@ static void candidate(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_prepare(&writer, image.size, image.sha256));
     ErrorCode err;
+
     do
     {
         err = firmware_writer_erase(&writer);
     } while (err == HAL_BUSY);
     TEST_ASSERT_EQUAL(ERR_OK, err);
+
     for (unsigned at = 0; at < sizeof bytes; at += 256)
     {
         TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_chunk(&writer, at / 256, bytes + at, 256));
     }
+
     do
     {
         err = firmware_writer_end(&writer);
@@ -134,6 +139,7 @@ static void test_running_flash_corruption_fails_full_readback(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_FW_1, 17, &zero, 1));
     TEST_ASSERT_EQUAL(ERR_OK, firmware_proof_init(&proof));
     ErrorCode err;
+
     do
     {
         err = firmware_proof_round(&proof, 1);
@@ -155,6 +161,7 @@ static void test_invalid_torn_and_reserved_records_cannot_prove(void)
     stored[12] ^= 1;
     stored[6] = 1;
     uint32_t crc = crc32_update(0, stored, 44);
+
     for (unsigned i = 0; i < 4; i++)
     {
         stored[44 + i] = (uint8_t)(crc >> (8 * i));
@@ -193,6 +200,7 @@ static void test_terminal_work_signal_cannot_bypass_fresh_boot_query(void)
     TEST_ASSERT_EQUAL(ERR_OK, firmware_proof_init(&proof));
     TEST_ASSERT_TRUE(firmware_proof_needs_round(&proof));
     ErrorCode err;
+
     do
     {
         err = firmware_proof_round(&proof, 1);
@@ -205,6 +213,7 @@ static void test_terminal_work_signal_cannot_bypass_fresh_boot_query(void)
     memset(output, 0xcc, sizeof output);
     TEST_ASSERT_FALSE(firmware_proof_needs_round(&proof));
     TEST_ASSERT_EQUAL(HAL_BUSY, firmware_proof_query(&proof, &image, output));
+
     for (unsigned i = 0; i < sizeof output; i++)
     {
         TEST_ASSERT_EQUAL_HEX8(0xcc, output[i]);

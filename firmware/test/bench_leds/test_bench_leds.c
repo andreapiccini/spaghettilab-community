@@ -8,9 +8,19 @@
 #include "error_codes.h"
 static int token;
 static uint64_t now;
-static unsigned created, writes, loads;
-static uint8_t owned, deliver, wrong, oversized, holdAfterOne;
-static ErrorCode createError, admission, terminal, receiveError, loadError;
+static unsigned created;
+static unsigned writes;
+static unsigned loads;
+static uint8_t owned;
+static uint8_t deliver;
+static uint8_t wrong;
+static uint8_t oversized;
+static uint8_t holdAfterOne;
+static ErrorCode createError;
+static ErrorCode admission;
+static ErrorCode terminal;
+static ErrorCode receiveError;
+static ErrorCode loadError;
 static Completion completion;
 static uint8_t copied[16][3];
 
@@ -57,7 +67,7 @@ ErrorCode hal_queue_receive(HalQueue *q, void *out, uint32_t wait)
     if (owned && deliver)
     {
         *(HalCompletion *)out = (HalCompletion){
-            (uint16_t)(completion.operation_id + (wrong ? 1 : 0)), terminal, oversized ? 1 : 0};
+            (uint16_t)(completion.operation_id + ((wrong != 0))), terminal, (oversized != 0)};
         if (!wrong)
         {
             owned = 0;
@@ -135,13 +145,21 @@ void esp32s3IrqStats(uint32_t *n, uint32_t *m)
 
 static ErrorCode rgb(char *r, char *g, char *b)
 {
-    char *a[] = {"leds", r, g, b};
+    char *a[] = {
+        "leds",
+        r,
+        g,
+        b,
+    };
     return benchLeds(4, a);
 }
 
 static ErrorCode rainbow(char *s)
 {
-    char *a[] = {"leds_rainbow", s};
+    char *a[] = {
+        "leds_rainbow",
+        s,
+    };
     return benchLedsRainbow(2, a);
 }
 
@@ -167,6 +185,7 @@ static void test_creation_admission_and_exact_all16_rgb(void)
     TEST_ASSERT_EQUAL(HAL_BUSY, rgb("255", "0", "17"));
     admission = ERR_OK;
     TEST_ASSERT_EQUAL(ERR_OK, rgb("255", "0", "17"));
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(255, copied[i][0]);

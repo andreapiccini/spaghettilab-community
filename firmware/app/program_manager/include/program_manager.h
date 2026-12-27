@@ -29,7 +29,9 @@ void program_manager_factory_finish(ErrorCode status);
 typedef struct
 {
     PackageState state;
-    uint8_t loaded, executing, busy;
+    uint8_t loaded;
+    uint8_t executing;
+    uint8_t busy;
     uint32_t delete_epoch;
 } ProgramExecution;
 

@@ -95,7 +95,9 @@ struct ble_gatt_svc_def
 
 struct ble_gap_sec_state
 {
-    uint8_t encrypted, authenticated, key_size;
+    uint8_t encrypted;
+    uint8_t authenticated;
+    uint8_t key_size;
 };
 
 struct ble_gap_conn_desc
@@ -139,7 +141,8 @@ struct ble_gap_event
 
         struct
         {
-            uint16_t conn_handle, attr_handle;
+            uint16_t conn_handle;
+            uint16_t attr_handle;
             uint8_t cur_notify;
         } subscribe;
     };
@@ -149,16 +152,19 @@ typedef int (*ble_gap_event_fn)(struct ble_gap_event *, void *);
 
 struct ble_gap_adv_params
 {
-    uint8_t conn_mode, disc_mode;
+    uint8_t conn_mode;
+    uint8_t disc_mode;
 };
 
 struct ble_hs_adv_fields
 {
     uint8_t flags;
     ble_uuid128_t *uuids128;
-    uint8_t num_uuids128, uuids128_is_complete;
+    uint8_t num_uuids128;
+    uint8_t uuids128_is_complete;
     const uint8_t *name;
-    uint8_t name_len, name_is_complete;
+    uint8_t name_len;
+    uint8_t name_is_complete;
 };
 
 struct ble_sm_io
@@ -171,7 +177,13 @@ struct bleHsCfgMock
 {
     void (*reset_cb)(int);
     void (*sync_cb)(void);
-    uint8_t sm_io_cap, sm_mitm, sm_sc, sm_sc_only, sm_bonding, sm_our_key_dist, sm_their_key_dist;
+    uint8_t sm_io_cap;
+    uint8_t sm_mitm;
+    uint8_t sm_sc;
+    uint8_t sm_sc_only;
+    uint8_t sm_bonding;
+    uint8_t sm_our_key_dist;
+    uint8_t sm_their_key_dist;
 };
 extern struct bleHsCfgMock ble_hs_cfg;
 
@@ -191,7 +203,8 @@ struct ble_npl_callout
 {
     ble_npl_event_fn *callback;
     void *arg;
-    uint8_t initialized, scheduled;
+    uint8_t initialized;
+    uint8_t scheduled;
 };
 
 typedef void (*TaskFunction_t)(void *);

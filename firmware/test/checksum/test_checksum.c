@@ -17,6 +17,7 @@ void tearDown(void)
 static void expect(const uint8_t digest[32], const char *hex)
 {
     static const char digits[] = "0123456789abcdef";
+
     for (unsigned i = 0; i < 32; i++)
     {
         TEST_ASSERT_EQUAL(hex[2 * i], digits[digest[i] >> 4]);
@@ -44,6 +45,7 @@ static void test_standard_vectors(void)
     uint8_t block[1000];
     memset(block, 'a', sizeof block);
     sha256_init(&s);
+
     for (unsigned i = 0; i < 1000; i++)
     {
         sha256_update(&s, block, sizeof block);
@@ -55,13 +57,15 @@ static void test_standard_vectors(void)
 static void test_hmac_vectors(void)
 {
     HmacSha256 h;
-    uint8_t key[131], out[32];
+    uint8_t key[131];
+    uint8_t out[32];
     memset(key, 0x0b, 20);
     hmac_sha256_init(&h, key, 20);
     hmac_sha256_update(&h, (const uint8_t *)"Hi ", 3);
     hmac_sha256_update(&h, (const uint8_t *)"There", 5);
     hmac_sha256_final(&h, out);
     expect(out, "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7");
+
     for (unsigned i = 0; i < sizeof h; i++)
     {
         TEST_ASSERT_EQUAL_UINT8(0, ((uint8_t *)&h)[i]);

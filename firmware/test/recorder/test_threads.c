@@ -16,13 +16,26 @@
 #include "system_tables.h"
 #include "error_codes.h"
 #include "crc32.h"
-static HalQueue *comm, *runtime;
-static sbb_Frame tx, rx, decoded;
-static uint8_t wire[8192], data[524288];
-static unsigned used, data_size;
-static uint32_t ids, wanted, downloadId, nextBlock;
-static uint8_t answered, last;
-static atomic_uint armed, entered, released, publishedCount, failed;
+static HalQueue *comm;
+static HalQueue *runtime;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
+static uint8_t wire[8192];
+static uint8_t data[524288];
+static unsigned used;
+static unsigned data_size;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t downloadId;
+static uint32_t nextBlock;
+static uint8_t answered;
+static uint8_t last;
+static atomic_uint armed;
+static atomic_uint entered;
+static atomic_uint released;
+static atomic_uint publishedCount;
+static atomic_uint failed;
 static unsigned iterations;
 
 static void delay(void)
@@ -34,6 +47,7 @@ static void delay(void)
 static uint32_t get(const uint8_t *p, unsigned width)
 {
     uint32_t n = 0;
+
     for (unsigned i = 0; i < width; ++i)
     {
         n |= (uint32_t)p[i] << (8 * i);
@@ -44,6 +58,7 @@ static uint32_t get(const uint8_t *p, unsigned width)
 static int pump(void)
 {
     UsbEvent event;
+
     while (hal_queue_receive(comm, &event, 0) == ERR_OK)
     {
         if (flow_channel_on_usb(&event) != ERR_OK)
@@ -57,9 +72,11 @@ static int pump(void)
     }
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             ++end;
@@ -104,8 +121,10 @@ static int pump(void)
 
 static int send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = 0;
     if (message_codec_encode(&tx, raw, sizeof raw, &size) != ERR_OK ||
@@ -115,6 +134,7 @@ static int send(void)
     }
     simUsbInject(packet, n);
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (!answered && hal_time_us() < deadline)
     {
         if (!pump())
@@ -132,6 +152,7 @@ static int configure(unsigned count)
     tx.which_body = sbb_Frame_recorder_tag;
     tx.body.recorder.start = count != 0;
     tx.body.recorder.networks_count = count;
+
     for (unsigned i = 0; i < count; ++i)
     {
         tx.body.recorder.networks[i] = 0x200 + i;
@@ -151,6 +172,7 @@ static int read_all(void)
         return 0;
     }
     uint64_t deadline = hal_time_us() + 3000000;
+
     while (!last && hal_time_us() < deadline)
     {
         if (!pump())
@@ -165,6 +187,7 @@ static int read_all(void)
 static ErrorCode publish(unsigned topic, uint32_t value)
 {
     uint8_t bytes[4];
+
     for (unsigned i = 0; i < 4; ++i)
     {
         bytes[i] = (uint8_t)(value >> (8 * i));
@@ -179,6 +202,7 @@ static void blocker(uint8_t local, const Event *event)
     if (atomic_load(&armed))
     {
         atomic_store(&entered, 1);
+
         while (!atomic_load(&released))
         {
             delay();
@@ -210,6 +234,7 @@ static int delayedRestart(uint32_t old_value, uint32_t new_value, uint8_t replac
         return 0;
     }
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (!atomic_load(&entered) && hal_time_us() < deadline)
     {
         delay();
@@ -222,8 +247,9 @@ static int delayedRestart(uint32_t old_value, uint32_t new_value, uint8_t replac
     {
         uint8_t local;
         if (internal_bus_remove_user_topics() != ERR_OK ||
-            internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0),
-                                 0, 0, &local) != ERR_OK)
+            internal_bus_declare(
+                0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local) !=
+                ERR_OK)
         {
             return 0;
         }
@@ -242,6 +268,7 @@ static int delayedRestart(uint32_t old_value, uint32_t new_value, uint8_t replac
 static void *producer(void *arg)
 {
     unsigned topic = (unsigned)(uintptr_t)arg;
+
     for (unsigned i = 0; i < iterations; ++i)
     {
         if (publish(topic, (i << 2) | topic) != ERR_OK)
@@ -257,10 +284,12 @@ static int checkRecords(void)
 {
     unsigned next[3] = {0};
     uint32_t time[3] = {0};
+
     for (unsigned at = 0; at < data_size; at += 12)
     {
-        uint32_t topic = get(data + at + 4, 2) - 0x200, value = get(data + at + 8, 4),
-                 timestamp = get(data + at, 4);
+        uint32_t topic = get(data + at + 4, 2) - 0x200;
+        uint32_t value = get(data + at + 8, 4);
+        uint32_t timestamp = get(data + at, 4);
         if (topic >= 3 || (value & 3) != topic || value >> 2 != next[topic]++ ||
             timestamp < time[topic] || get(data + at + 6, 2))
         {
@@ -284,11 +313,13 @@ int main(void)
     {
         return 2;
     }
-    uint8_t local, subscriber;
-    if (internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0,
-                             0, &local) != ERR_OK ||
-        internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_SYSTEM_ACTION, blocker,
-                                    &subscriber) != ERR_OK ||
+    uint8_t local;
+    uint8_t subscriber;
+    if (internal_bus_declare(
+            0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local) !=
+            ERR_OK ||
+        internal_bus_add_subscriber(
+            LOG_SOURCE_SYSTEM, SUBSCRIBER_SYSTEM_ACTION, blocker, &subscriber) != ERR_OK ||
         internal_bus_subscribe(0x200, subscriber, NULL) != ERR_OK)
     {
         return 3;
@@ -309,10 +340,17 @@ int main(void)
     {
         return 6;
     }
+
     for (unsigned topic = 1; topic < 3; ++topic)
     {
-        if (internal_bus_declare(0x200 + topic, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                 OWNER_PROTOTHREAD(0), 0, 0, &local) != ERR_OK)
+        if (internal_bus_declare(0x200 + topic,
+                                 TOPIC_KIND_VALUE,
+                                 TOPIC_FORMAT_INT,
+                                 0,
+                                 OWNER_PROTOTHREAD(0),
+                                 0,
+                                 0,
+                                 &local) != ERR_OK)
         {
             return 7;
         }
@@ -324,6 +362,7 @@ int main(void)
     iterations = 1000;
     atomic_store(&publishedCount, 0);
     pthread_t workers[3];
+
     for (unsigned i = 0; i < 3; ++i)
     {
         if (pthread_create(&workers[i], NULL, producer, (void *)(uintptr_t)i))
@@ -331,6 +370,7 @@ int main(void)
             return 9;
         }
     }
+
     for (unsigned i = 0; i < 3; ++i)
     {
         pthread_join(workers[i], NULL);
@@ -346,6 +386,7 @@ int main(void)
     }
     iterations = 5000;
     atomic_store(&publishedCount, 0);
+
     for (unsigned i = 0; i < 3; ++i)
     {
         if (pthread_create(&workers[i], NULL, producer, (void *)(uintptr_t)i))
@@ -353,6 +394,7 @@ int main(void)
             return 12;
         }
     }
+
     while (atomic_load(&publishedCount) < 300)
     {
         delay();
@@ -363,6 +405,7 @@ int main(void)
     }
     uint32_t checksum = crc32_update(0, data, data_size);
     unsigned bytes = data_size;
+
     for (unsigned i = 0; i < 3; ++i)
     {
         pthread_join(workers[i], NULL);

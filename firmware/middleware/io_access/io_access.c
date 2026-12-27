@@ -23,8 +23,13 @@ typedef struct
 
 typedef struct
 {
-    uint8_t kind, a, holder, n, pending;
-    uint16_t b, grant;
+    uint8_t kind;
+    uint8_t a;
+    uint8_t holder;
+    uint8_t n;
+    uint8_t pending;
+    uint16_t b;
+    uint16_t grant;
     Waiter wait[WAITERS];
 } Shared;
 
@@ -36,7 +41,8 @@ static uint8_t pendingWords;
 
 static void pending_remove(Shared *s)
 {
-    unsigned i = (unsigned)(s - slots), w = i / 32u;
+    unsigned i = (unsigned)(s - slots);
+    unsigned w = i / 32u;
     pendingBits[w] &= ~(UINT32_C(1) << (i % 32u));
     if (!pendingBits[w])
     {
@@ -46,7 +52,8 @@ static void pending_remove(Shared *s)
 
 static void pending_add(Shared *s)
 {
-    unsigned i = (unsigned)(s - slots), w = i / 32u;
+    unsigned i = (unsigned)(s - slots);
+    unsigned w = i / 32u;
     pendingBits[w] |= UINT32_C(1) << (i % 32u);
     pendingWords |= (uint8_t)(1u << w);
 }
@@ -168,6 +175,7 @@ static Shared *find(ResourceKind kind, uint8_t a, uint16_t b, int create)
         b = 0;
     }
     Shared *empty = NULL;
+
     for (unsigned i = 0; i < SHARED_SLOTS; ++i)
     {
         Shared *s = &slots[i];
@@ -254,11 +262,19 @@ ErrorCode io_access_acquire(uint8_t pt, uint16_t chapter, ResourceKind kind, uin
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < s->n; ++i)
     {
         if (s->wait[i].pt == pt)
         {
-            return s->wait[i].id == id ? IO_BUSY : SYS_INVALID_VALUE;
+            if (s->wait[i].id == id)
+            {
+                return IO_BUSY;
+            }
+            else
+            {
+                return SYS_INVALID_VALUE;
+            }
         }
     }
     if (s->n == WAITERS)
@@ -285,11 +301,13 @@ ErrorCode io_access_round(void)
     io_pulse_round();
 #if defined(SBB_EXPERIMENT_R2_EVENT_SERVICES_A) && SBB_EXPERIMENT_R2_EVENT_SERVICES_A
     uint8_t words = pendingWords;
+
     for (unsigned w = 0; w < PENDING_WORDS; ++w)
     {
         if (words & (1u << w))
         {
             uint32_t bits = pendingBits[w];
+
             while (bits)
             {
                 unsigned bit = (unsigned)__builtin_ctz(bits);
@@ -324,15 +342,25 @@ uint8_t io_access_cancel_wait(uint16_t id)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < SHARED_SLOTS; ++i)
     {
         Shared *s = &slots[i];
         if (s->grant == id)
         {
-            uint8_t result = s->pending ? 1 : 2;
+            uint8_t result;
+            if (s->pending)
+            {
+                result = 1;
+            }
+            else
+            {
+                result = 2;
+            }
             next(s);
             return result;
         }
+
         for (unsigned j = 0; j < s->n; ++j)
         {
             if (s->wait[j].id == id)
@@ -401,7 +429,14 @@ ErrorCode io_access_pin_read(uint8_t pt, uint16_t chapter, RowId row, uint8_t *l
         return IO_ROW_MODE;
     }
     err = io_access_check_row(pt, chapter, row, status.mode);
-    return err == ERR_OK ? hal_pin_read(row, level) : err;
+    if (err == ERR_OK)
+    {
+        return hal_pin_read(row, level);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode io_access_pin_voltage(uint8_t pt, uint16_t chapter, RowId row, float *volts)
@@ -412,7 +447,8 @@ ErrorCode io_access_pin_voltage(uint8_t pt, uint16_t chapter, RowId row, float *
     }
     ErrorCode err = io_access_check_row(pt, chapter, row, ROW_MODE_INPUT);
     uint16_t mv;
-    float gain, corrected;
+    float gain;
+    float corrected;
     if (err == ERR_OK)
     {
         err = row_adc_snapshot(&gain);
@@ -439,6 +475,7 @@ void io_access_cancel_pt(uint8_t pt)
     for (unsigned i = 0; i < SHARED_SLOTS; ++i)
     {
         Shared *s = &slots[i];
+
         for (unsigned j = 0; j < s->n;)
         {
             if (s->wait[j].pt == pt)
@@ -463,24 +500,52 @@ void io_access_cancel_pt(uint8_t pt)
 uint8_t io_access_on_completion(HalCompletion *c)
 {
     uint8_t kind = io_bus_on_completion(c);
-    return kind ? kind : io_pulse_on_completion(c);
+    if (kind)
+    {
+        return kind;
+    }
+    else
+    {
+        return io_pulse_on_completion(c);
+    }
 }
 
 uint8_t io_access_cancel_operation(uint16_t id)
 {
     uint8_t kind = io_bus_cancel_operation(id);
-    return kind ? kind : io_pulse_cancel_operation(id);
+    if (kind)
+    {
+        return kind;
+    }
+    else
+    {
+        return io_pulse_cancel_operation(id);
+    }
 }
 
 ErrorCode io_access_set_deadline(uint16_t id, uint64_t deadline)
 {
     ErrorCode err = io_bus_set_deadline(id, deadline);
-    return err == SYS_INVALID_VALUE ? io_pulse_set_deadline(id, deadline) : err;
+    if (err == SYS_INVALID_VALUE)
+    {
+        return io_pulse_set_deadline(id, deadline);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode io_access_quiescent(void)
 {
-    return io_bus_quiescent() == ERR_OK ? io_pulse_quiescent() : HAL_BUSY;
+    if (io_bus_quiescent() == ERR_OK)
+    {
+        return io_pulse_quiescent();
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 uint8_t io_access_runtime_idle(void)
@@ -489,6 +554,7 @@ uint8_t io_access_runtime_idle(void)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < SHARED_SLOTS; ++i)
     {
         const Shared *s = &slots[i];

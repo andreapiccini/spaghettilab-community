@@ -11,7 +11,8 @@
 
 typedef struct
 {
-    uint16_t command, token;
+    uint16_t command;
+    uint16_t token;
     int32_t argument;
     uint32_t deadline_ms;
 } Command;
@@ -25,7 +26,8 @@ typedef struct
 
 typedef struct
 {
-    uint16_t device_id, class_id;
+    uint16_t device_id;
+    uint16_t class_id;
     uint64_t board;
     uint16_t driver_chapter;
     uint8_t bus;
@@ -37,13 +39,16 @@ typedef struct
 
 typedef struct
 {
-    uint16_t device_id, class_id;
+    uint16_t device_id;
+    uint16_t class_id;
     uint64_t board;
     uint8_t node;
     uint16_t driver_chapter;
-    uint8_t instance, local;
+    uint8_t instance;
+    uint8_t local;
     DeviceBinding binding;
-    uint8_t first_topic, topic_count;
+    uint8_t first_topic;
+    uint8_t topic_count;
     uint16_t first_topic_network;
     DeviceState state;
     uint8_t retries;

@@ -15,7 +15,8 @@ typedef enum
 
 typedef struct
 {
-    RowMode mode, requested;
+    RowMode mode;
+    RowMode requested;
     RowState state;
     uint8_t net;
     OwnerId owner;

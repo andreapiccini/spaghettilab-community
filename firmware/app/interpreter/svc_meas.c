@@ -11,6 +11,7 @@ static ErrorCode permissionMode(ProtothreadContext *ctx, uint32_t row, RowMode m
         return IO_NOT_DECLARED;
     }
     uint8_t declared = 0;
+
     for (unsigned i = 0; i < package.nResources; ++i)
     {
         const uint8_t *e = package.resources + 8 * i;
@@ -23,7 +24,14 @@ static ErrorCode permissionMode(ProtothreadContext *ctx, uint32_t row, RowMode m
             }
         }
     }
-    return declared ? IO_ROW_MODE : IO_NOT_DECLARED;
+    if (declared)
+    {
+        return IO_ROW_MODE;
+    }
+    else
+    {
+        return IO_NOT_DECLARED;
+    }
 }
 
 ErrorCode svc_measure_level(ProtothreadContext *ctx, TurnResult *result)
@@ -63,8 +71,10 @@ ErrorCode svc_measure_voltage(ProtothreadContext *ctx, TurnResult *result)
 ErrorCode svc_start_continuous(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
-    uint32_t row = ARG(ctx, 4, 0), kind = ARG(ctx, 4, 1), ms = ARG(ctx, 4, 2),
-             topic = ARG(ctx, 4, 3);
+    uint32_t row = ARG(ctx, 4, 0);
+    uint32_t kind = ARG(ctx, 4, 1);
+    uint32_t ms = ARG(ctx, 4, 2);
+    uint32_t topic = ARG(ctx, 4, 3);
     ErrorCode err = permissionMode(ctx, row, ROW_MODE_INPUT);
     if (err != ERR_OK)
     {
@@ -104,7 +114,8 @@ ErrorCode svc_stop_measure(ProtothreadContext *ctx, TurnResult *result)
 
 ErrorCode svc_measure_frequency(ProtothreadContext *ctx, TurnResult *result)
 {
-    uint32_t row = ARG(ctx, 2, 0), ms = ARG(ctx, 2, 1);
+    uint32_t row = ARG(ctx, 2, 0);
+    uint32_t ms = ARG(ctx, 2, 1);
     ErrorCode err = permissionMode(ctx, row, ROW_MODE_INPUT);
     if (err != ERR_OK)
     {
@@ -138,7 +149,8 @@ ErrorCode svc_measure_frequency(ProtothreadContext *ctx, TurnResult *result)
 
 ErrorCode svc_set_reference(ProtothreadContext *ctx, TurnResult *result)
 {
-    uint32_t row = ARG(ctx, 2, 0), bits = ARG(ctx, 2, 1);
+    uint32_t row = ARG(ctx, 2, 0);
+    uint32_t bits = ARG(ctx, 2, 1);
     float volts;
     memcpy(&volts, &bits, 4);
     ErrorCode err = permissionMode(ctx, row, ROW_MODE_NET);
@@ -192,16 +204,25 @@ ErrorCode svc_generator_stop(ProtothreadContext *ctx, TurnResult *result)
 ErrorCode svc_square_wave(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
-    uint32_t row = ARG(ctx, 3, 0), bits = ARG(ctx, 3, 1), duty = ARG(ctx, 3, 2);
+    uint32_t row = ARG(ctx, 3, 0);
+    uint32_t bits = ARG(ctx, 3, 1);
+    uint32_t duty = ARG(ctx, 3, 2);
     ErrorCode err = permissionMode(ctx, row, ROW_MODE_OUTPUT);
     if (err != ERR_OK)
     {
         return err;
     }
-    float hz, actual = 0;
+    float hz;
+    float actual = 0;
     memcpy(&hz, &bits, 4);
-    err = duty > 100 ? MEAS_OUT_OF_RANGE
-                     : generator_square_wave(ptOf(ctx), (RowId)row, hz, (uint8_t)duty, &actual);
+    if (duty > 100)
+    {
+        err = MEAS_OUT_OF_RANGE;
+    }
+    else
+    {
+        err = generator_square_wave(ptOf(ctx), (RowId)row, hz, (uint8_t)duty, &actual);
+    }
     memcpy(&bits, &actual, 4);
     ctx->sp -= 3;
     (void)push(ctx, bits);

@@ -23,6 +23,7 @@ static ProtothreadContext *ctx(unsigned pt)
 static void drain(void)
 {
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         if (c.operation_id && c.operation_id < 0x8000)

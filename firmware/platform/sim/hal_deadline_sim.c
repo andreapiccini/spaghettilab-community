@@ -14,7 +14,8 @@ void simRowLockTraceReset(void)
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 static _Atomic(HalQueue *) queue;
 static atomic_uint_fast64_t target;
-static atomic_uchar armed, pending;
+static atomic_uchar armed;
+static atomic_uchar pending;
 
 void simDeadlineReset(void)
 {
@@ -46,7 +47,14 @@ void simDeadlineReset(void)
 
 uint64_t simDeadlineNext(void)
 {
-    return armed ? target : UINT64_MAX;
+    if (armed)
+    {
+        return target;
+    }
+    else
+    {
+        return UINT64_MAX;
+    }
 }
 
 void simDeadlineTick(void)
@@ -69,7 +77,8 @@ void simDeadlineTick(void)
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
         atomic_store(&traceIrqPhase, atomic_load(&tracePhase));
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
-        uint32_t before = atomic_load(&syscallPublication.sequence), when = (uint32_t)hal_time_us();
+        uint32_t before = atomic_load(&syscallPublication.sequence);
+        uint32_t when = (uint32_t)hal_time_us();
         atomic_store(&traceIrq, when);
         syscallTraceIrq(when, before);
 #else

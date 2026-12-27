@@ -5,9 +5,18 @@
 static TaskFunction_t task;
 static int handle;
 static jmp_buf scheduler;
-static unsigned created, wakes, kvCalls, bootCalls, order, preempt;
-static ErrorCode kvError, bootError, reentry;
-static uint8_t failCreate, record[48], persisted[48];
+static unsigned created;
+static unsigned wakes;
+static unsigned kvCalls;
+static unsigned bootCalls;
+static unsigned order;
+static unsigned preempt;
+static ErrorCode kvError;
+static ErrorCode bootError;
+static ErrorCode reentry;
+static uint8_t failCreate;
+static uint8_t record[48];
+static uint8_t persisted[48];
 static uint32_t token;
 
 void setUp(void)
@@ -118,6 +127,7 @@ static void test_owned_copy_pending_stale_and_single_consumption(void)
     TEST_ASSERT_EQUAL(1, kvCalls);
     TEST_ASSERT_EQUAL(1, bootCalls);
     TEST_ASSERT_EQUAL(HAL_BUSY, reentry);
+
     for (unsigned i = 0; i < 48; i++)
     {
         TEST_ASSERT_EQUAL(0x53, persisted[i]);

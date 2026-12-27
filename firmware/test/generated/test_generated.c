@@ -63,6 +63,7 @@ static void test_decision_constant(void)
 static void test_service_table(void)
 {
     TEST_ASSERT_EQUAL_HEX16(0x0200, SERVICE_BUS_TRANSFER);
+
     for (unsigned i = 0; i < service_count; i++)
     {
         if (i > 0)
@@ -85,6 +86,7 @@ static void test_system_tables(void)
     TEST_ASSERT_EQUAL_HEX16(0x001F, TOPIC_ROW_EDGE_15);
     TEST_ASSERT_EQUAL_HEX16(0x0011, SETTING_USER_CURRENT_LIMIT_MA);
     int found = 0;
+
     for (unsigned i = 0; i < setting_count; i++)
     {
         if (setting_table[i].id == SETTING_USER_CURRENT_LIMIT_MA)

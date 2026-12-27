@@ -24,13 +24,23 @@ int pulseItemsToWords(const uint32_t *items, uint16_t count, uint32_t *words, in
                       int *halves)
 {
     int n = 0;
+
     for (uint16_t i = 0; i < count; i++)
     {
         uint32_t level = items[i] >> 31;
         uint32_t ticks = items[i] & 0x7FFFFFFFu;
+
         while (ticks > 0)
         {
-            uint32_t part = ticks > PULSE_HALF_MAX_TICKS ? PULSE_HALF_MAX_TICKS : ticks;
+            uint32_t part;
+            if (ticks > PULSE_HALF_MAX_TICKS)
+            {
+                part = PULSE_HALF_MAX_TICKS;
+            }
+            else
+            {
+                part = ticks;
+            }
             if ((n / 2) >= max_words)
             {
                 return -1;
@@ -55,11 +65,20 @@ int pulseItemsToWords(const uint32_t *items, uint16_t count, uint32_t *words, in
 uint16_t pulse_words_to_items(const uint32_t *words, int count, uint32_t *items, uint16_t maxItems)
 {
     uint16_t n = 0;
+
     for (int w = 0; w < count; w++)
     {
         for (int h = 0; h < 2; h++)
         {
-            uint32_t half = h == 0 ? (words[w] & 0xFFFFu) : (words[w] >> 16);
+            uint32_t half;
+            if (h == 0)
+            {
+                half = (words[w] & 0xFFFFu);
+            }
+            else
+            {
+                half = (words[w] >> 16);
+            }
             uint32_t ticks = half & 0x7FFFu;
             uint32_t level = (half >> 15) & 1u;
             if (ticks == 0)
@@ -100,7 +119,15 @@ static uint8_t stream_half(PulseWordStream *s, uint32_t *half)
     {
         return 0;
     }
-    uint32_t ticks = s->remaining > PULSE_HALF_MAX_TICKS ? PULSE_HALF_MAX_TICKS : s->remaining;
+    uint32_t ticks;
+    if (s->remaining > PULSE_HALF_MAX_TICKS)
+    {
+        ticks = PULSE_HALF_MAX_TICKS;
+    }
+    else
+    {
+        ticks = s->remaining;
+    }
     s->remaining -= ticks;
     *half = ticks | (s->level << 15);
     return 1;
@@ -108,7 +135,8 @@ static uint8_t stream_half(PulseWordStream *s, uint32_t *half)
 
 uint8_t pulse_stream_next(PulseWordStream *s, uint32_t *word)
 {
-    uint32_t first, second = 0;
+    uint32_t first;
+    uint32_t second = 0;
     if (!stream_half(s, &first))
     {
         return 0;
@@ -128,6 +156,7 @@ uint32_t pulse_stream_encode(PulseStreamEncoder *e, const uint32_t *items, uint1
         pulse_stream_init(&e->stream, items, count);
         e->initialized = 1;
     }
+
     for (;;)
     {
         if (!e->pending)

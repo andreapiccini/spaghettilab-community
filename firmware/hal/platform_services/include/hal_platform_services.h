@@ -111,14 +111,28 @@ uint8_t hal_deadline_active(void);
  * samples are advisory: they do not prove alarm-generation correlation. */
 typedef struct
 {
-    uint32_t count, invalid, max_us, begin_us, end_us, lock, caller_pc;
-    uint32_t irq_before, irq_after, deadline_us, first_us, last_us;
-    uint32_t applied_request, enabled;
+    uint32_t count;
+    uint32_t invalid;
+    uint32_t max_us;
+    uint32_t begin_us;
+    uint32_t end_us;
+    uint32_t lock;
+    uint32_t caller_pc;
+    uint32_t irq_before;
+    uint32_t irq_after;
+    uint32_t deadline_us;
+    uint32_t first_us;
+    uint32_t last_us;
+    uint32_t applied_request;
+    uint32_t enabled;
 } HalDeadlineLockTrace;
 
 typedef struct
 {
-    uint32_t active, begin_us, irq_before, deadline_us;
+    uint32_t active;
+    uint32_t begin_us;
+    uint32_t irq_before;
+    uint32_t deadline_us;
 } HalDeadlineLockSample;
 
 extern volatile HalDeadlineLockTrace sbb_deadline_lock_trace;
@@ -134,20 +148,34 @@ void hal_deadline_trace_lock_end(const HalDeadlineLockSample *sample, uint32_t l
  * Separate counters mark cancellation/incomplete/ambiguous samples. */
 typedef struct
 {
-    uint32_t deadline_us, entered_us, armed_us, ready_us, irq_entry, flags;
+    uint32_t deadline_us;
+    uint32_t entered_us;
+    uint32_t armed_us;
+    uint32_t ready_us;
+    uint32_t irq_entry;
+    uint32_t flags;
 } HalDeadlineWaitSample;
 
 typedef struct
 {
-    uint32_t deadline_us, entered_us, armed_us, irq_us, ready_us, resume_us, phase, irq_phase,
-        flags;
+    uint32_t deadline_us;
+    uint32_t entered_us;
+    uint32_t armed_us;
+    uint32_t irq_us;
+    uint32_t ready_us;
+    uint32_t resume_us;
+    uint32_t phase;
+    uint32_t irq_phase;
+    uint32_t flags;
 } HalDeadlineResumeRecord;
 
 typedef struct
 {
     HalDeadlineWaitSample current;
     HalDeadlineResumeRecord worst;
-    uint32_t count, invalid, canceled;
+    uint32_t count;
+    uint32_t invalid;
+    uint32_t canceled;
 } HalDeadlineResumeTrace;
 
 extern volatile HalDeadlineResumeTrace sbb_deadline_resume_trace;
@@ -167,7 +195,13 @@ void hal_deadline_trace_phase(uint32_t phase);
  * Record belongs to the SAME worst PT0 resume and is joined by IRQ/deadline. */
 typedef struct
 {
-    uint32_t version, irq_us, deadline_us, context_meta, vm_pc, flags, invalid_irq_samples;
+    uint32_t version;
+    uint32_t irq_us;
+    uint32_t deadline_us;
+    uint32_t context_meta;
+    uint32_t vm_pc;
+    uint32_t flags;
+    uint32_t invalid_irq_samples;
 } HalDeadlineSyscallTrace;
 
 extern volatile HalDeadlineSyscallTrace sbb_deadline_syscall_trace;
@@ -186,16 +220,34 @@ void hal_deadline_syscall_exit(void);
  * readable after Delete but cannot become the next program's worst sample. */
 typedef struct
 {
-    uint32_t id, program_epoch, deadline_us, ready_us, resume_us, armed_us, flags;
+    uint32_t id;
+    uint32_t program_epoch;
+    uint32_t deadline_us;
+    uint32_t ready_us;
+    uint32_t resume_us;
+    uint32_t armed_us;
+    uint32_t flags;
     uint16_t phase_us[14];
-    uint32_t other_vm_us, fragment_max_us, fragment_pt, fragment_begin_us;
-    uint32_t syscall_pre_us, syscall_post_us, syscall_max_us, syscall_meta, syscall_pc;
-    uint32_t syscall_begin_us, syscall_end_us, counts;
+    uint32_t other_vm_us;
+    uint32_t fragment_max_us;
+    uint32_t fragment_pt;
+    uint32_t fragment_begin_us;
+    uint32_t syscall_pre_us;
+    uint32_t syscall_post_us;
+    uint32_t syscall_max_us;
+    uint32_t syscall_meta;
+    uint32_t syscall_pc;
+    uint32_t syscall_begin_us;
+    uint32_t syscall_end_us;
+    uint32_t counts;
 } HalCriticalWindowSample;
 
 typedef struct
 {
-    uint32_t version, current_epoch, invalid, canceled;
+    uint32_t version;
+    uint32_t current_epoch;
+    uint32_t invalid;
+    uint32_t canceled;
     HalCriticalWindowSample worst;
 } HalCriticalWindowTrace;
 
@@ -216,13 +268,22 @@ void hal_critical_window_fragment_end(uint64_t end_us);
  * Only the registered Runtime task writes; read with Runtime stopped. */
 typedef struct
 {
-    uint32_t wait_id, program_epoch, context_meta, vm_pc, begin_us, end_us, flags;
+    uint32_t wait_id;
+    uint32_t program_epoch;
+    uint32_t context_meta;
+    uint32_t vm_pc;
+    uint32_t begin_us;
+    uint32_t end_us;
+    uint32_t flags;
     uint16_t phase_us[8];
 } HalPublishCostSample;
 
 typedef struct
 {
-    uint32_t version, current_epoch, invalid, canceled;
+    uint32_t version;
+    uint32_t current_epoch;
+    uint32_t invalid;
+    uint32_t canceled;
     HalPublishCostSample worst;
 } HalPublishCostTrace;
 
@@ -247,14 +308,27 @@ uint8_t hal_runtime_trace_owner(void);
  * Acquisition/hold/release intervals are wall time, not exclusive CPU. */
 typedef struct
 {
-    uint32_t wait_id, program_epoch, deadline_us, ready_us, resume_us;
-    uint32_t wait_begin_us, wait_end_us, holder_begin_us, holder_release_us;
-    uint32_t holder_pc, holder_meta, waiter_pc, flags;
+    uint32_t wait_id;
+    uint32_t program_epoch;
+    uint32_t deadline_us;
+    uint32_t ready_us;
+    uint32_t resume_us;
+    uint32_t wait_begin_us;
+    uint32_t wait_end_us;
+    uint32_t holder_begin_us;
+    uint32_t holder_release_us;
+    uint32_t holder_pc;
+    uint32_t holder_meta;
+    uint32_t waiter_pc;
+    uint32_t flags;
 } HalRowLockWaitSample;
 
 typedef struct
 {
-    uint32_t version, current_epoch, invalid, canceled;
+    uint32_t version;
+    uint32_t current_epoch;
+    uint32_t invalid;
+    uint32_t canceled;
     HalRowLockWaitSample worst;
 } HalRowLockTrace;
 
@@ -271,11 +345,30 @@ void hal_row_lock_trace_unlock(HalLock *lock);
  * interval spanning IRQ is NOT proof of kernel-blocked task state. */
 typedef struct
 {
-    uint32_t version, applied_request, enabled, count, invalid, canceled, matched, no_irq;
-    uint32_t receive_span, without_receive_span, total_us, min_us, max_us;
-    uint32_t stage_us[4], stage_max_us[4], receive_us[2], phase_us[14];
-    uint32_t phase_mismatch, irq_rejected, mode;
-    uint32_t ready_parts_count, ready_parts_us[4], poll_parts_count, poll_parts_us[2];
+    uint32_t version;
+    uint32_t applied_request;
+    uint32_t enabled;
+    uint32_t count;
+    uint32_t invalid;
+    uint32_t canceled;
+    uint32_t matched;
+    uint32_t no_irq;
+    uint32_t receive_span;
+    uint32_t without_receive_span;
+    uint32_t total_us;
+    uint32_t min_us;
+    uint32_t max_us;
+    uint32_t stage_us[4];
+    uint32_t stage_max_us[4];
+    uint32_t receive_us[2];
+    uint32_t phase_us[14];
+    uint32_t phase_mismatch;
+    uint32_t irq_rejected;
+    uint32_t mode;
+    uint32_t ready_parts_count;
+    uint32_t ready_parts_us[4];
+    uint32_t poll_parts_count;
+    uint32_t poll_parts_us[2];
 } HalCausalTiming;
 
 extern volatile HalCausalTiming sbb_causal_timing;
@@ -301,7 +394,9 @@ void hal_latency_light_span(uint32_t span);
 #endif
 
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
-extern volatile uint32_t sbb_perf_ready_due, sbb_perf_ready, sbb_perf_switches;
+extern volatile uint32_t sbb_perf_ready_due;
+extern volatile uint32_t sbb_perf_ready;
+extern volatile uint32_t sbb_perf_switches;
 void hal_timer_perf_reset(void);
 void hal_timer_perf_stop(void);
 void hal_timer_perf_value(uint32_t value, uint32_t cache, uint32_t normal, uint32_t cycles,
@@ -324,8 +419,10 @@ static inline __attribute__((always_inline)) uint32_t hal_timer_perf_cycles(void
 static inline __attribute__((always_inline)) void hal_timer_perf_sample(uint32_t value)
 {
     /* ESP32-S3 ERI: ERI_DEBUG_OFFSET+PERFMON_OFFSET+PM0/PM1. HAL only. */
-    uint32_t cache = hal_timer_perf_reg(0x101080u), normal = hal_timer_perf_reg(0x101084u);
-    uint32_t cycles = hal_timer_perf_cycles(), switches = sbb_perf_switches;
+    uint32_t cache = hal_timer_perf_reg(0x101080u);
+    uint32_t normal = hal_timer_perf_reg(0x101084u);
+    uint32_t cycles = hal_timer_perf_cycles();
+    uint32_t switches = sbb_perf_switches;
     hal_timer_perf_value(value, cache, normal, cycles, switches);
 }
 #endif

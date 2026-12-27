@@ -29,8 +29,10 @@ uint16_t pulse_words_to_items(const uint32_t *words, int count, uint32_t *items,
 typedef struct
 {
     const uint32_t *items;
-    uint16_t count, index;
-    uint32_t remaining, level;
+    uint16_t count;
+    uint16_t index;
+    uint32_t remaining;
+    uint32_t level;
 } PulseWordStream;
 
 void pulse_stream_init(PulseWordStream *stream, const uint32_t *items, uint16_t count);
@@ -46,7 +48,8 @@ typedef struct
 {
     PulseWordStream stream;
     uint32_t word;
-    uint8_t pending, initialized;
+    uint8_t pending;
+    uint8_t initialized;
 } PulseStreamEncoder;
 
 uint32_t pulse_stream_encode(PulseStreamEncoder *encoder, const uint32_t *items, uint16_t count,

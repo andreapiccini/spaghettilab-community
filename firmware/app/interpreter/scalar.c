@@ -38,7 +38,8 @@ static int32_t floatToInt(float f)
 
 ErrorCode vm_scalar(uint8_t code, uint32_t ua, uint32_t ub, uint32_t *value)
 {
-    int32_t a = (int32_t)ua, b = (int32_t)ub;
+    int32_t a = (int32_t)ua;
+    int32_t b = (int32_t)ub;
     uint32_t r;
     switch (code)
     {
@@ -59,11 +60,25 @@ ErrorCode vm_scalar(uint8_t code, uint32_t ua, uint32_t ub, uint32_t *value)
             }
             if (a == INT32_MIN && b == -1)
             {
-                r = code == OP_DIV_I ? (uint32_t)INT32_MIN : 0;
+                if (code == OP_DIV_I)
+                {
+                    r = (uint32_t)INT32_MIN;
+                }
+                else
+                {
+                    r = 0;
+                }
             }
             else
             {
-                r = (uint32_t)(code == OP_DIV_I ? a / b : a % b);
+                if (code == OP_DIV_I)
+                {
+                    r = (uint32_t)(a / b);
+                }
+                else
+                {
+                    r = (uint32_t)(a % b);
+                }
             }
             break;
         case OP_NEG_I:

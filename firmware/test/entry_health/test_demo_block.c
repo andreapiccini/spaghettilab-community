@@ -18,6 +18,7 @@ int main(void)
     simAddBackboneExpanders();
     firmware_start();
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (hal_time_us() < deadline && !simRestartRequested())
     {
         struct timespec delay = {0, 1000000};

@@ -19,12 +19,16 @@
 #include "system_tables.h"
 #include "counter_sbp.h"
 #include "can_bridge.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint64_t selectedDestination;
 static uint8_t powerRegs[16];
-static uint8_t input[8192], image[10240];
-static unsigned input_len, request_id;
-static uint16_t replies[2048], errors[2048];
+static uint8_t input[8192];
+static uint8_t image[10240];
+static unsigned input_len;
+static unsigned request_id;
+static uint16_t replies[2048];
+static uint16_t errors[2048];
 static uint32_t ackNext[2048];
 
 static void pump(void)
@@ -35,9 +39,11 @@ static void pump(void)
     }
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             end++;
@@ -75,8 +81,10 @@ static void pump(void)
 
 static void transmit(void)
 {
-    uint8_t raw[600], wire[620];
-    uint16_t size, framed;
+    uint8_t raw[600];
+    uint8_t wire[620];
+    uint16_t size;
+    uint16_t framed;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, wire, sizeof wire, &framed));
     simUsbInject(wire, framed);
@@ -108,6 +116,7 @@ static void drive(unsigned us)
     for (unsigned elapsed = 0; elapsed < us; elapsed += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 4; n++)
         {
             simStep(CONTEXT_SAFETY);
@@ -128,7 +137,9 @@ static BoardMode mode(void)
 
 static void bootUnchanged(void)
 {
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);
@@ -164,6 +175,7 @@ void setUp(void)
     memset(ackNext, 0, sizeof ackNext);
     startFirmware();
     hello();
+
     for (unsigned i = 0; i < sizeof image; i++)
     {
         image[i] = (uint8_t)(i * 19 + 37);
@@ -200,6 +212,7 @@ static void receiving(uint8_t badSha)
     result(id, ERR_OK);
     TEST_ASSERT_EQUAL(BOARD_MODE_UPDATING, mode());
     TEST_ASSERT_TRUE(firmware_update_active());
+
     for (unsigned row = 0; row < 16; row++)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -242,7 +255,9 @@ static void test_valid_image_commits_trial_and_restarts_after_reply_delay(void)
     uint32_t id = endImage();
     drive(10000);
     result(id, ERR_OK);
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);
@@ -365,6 +380,7 @@ static void installCounter(void)
     strcpy(tx.body.load_begin.name, "preserve");
     uint32_t id = send();
     result(id, ERR_OK);
+
     for (unsigned offset = 0; offset < sizeof counter_sbp; offset += 512)
     {
         unsigned n = sizeof counter_sbp - offset;
@@ -388,6 +404,7 @@ static void installCounter(void)
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_start_tag;
     id = send();
+
     /* Keep this same real Flow session alive during the package trial. */
     for (unsigned i = 0; i < 6; i++)
     {
@@ -479,7 +496,9 @@ static void test_disconnect_after_commit_still_restarts_into_trial(void)
     pump();
     drive(110000);
     TEST_ASSERT_TRUE(simRestartRequested());
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);
@@ -534,8 +553,17 @@ static void warmupAndConfirmRemote(void)
     }
     uint8_t node;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_node_id(&node));
+    uint8_t selectedNode;
+    if (node == 2)
+    {
+        selectedNode = 3;
+    }
+    else
+    {
+        selectedNode = 2;
+    }
     TEST_ASSERT_EQUAL(ERR_OK,
-                      can_bridge_confirm_management_peer(1, 200, node == 2 ? 3 : 2, hal_time_us()));
+                      can_bridge_confirm_management_peer(1, 200, selectedNode, hal_time_us()));
 }
 
 static void test_remote_upload_is_staged_on_gateway_and_cannot_reboot_it_without_proof(void)
@@ -616,6 +644,7 @@ static void test_slow_finalization_keeps_comm_alive_and_defers_reply(void)
     drive(10000);
     TEST_ASSERT_EQUAL(0, replies[id]);
     TEST_ASSERT_TRUE(firmware_update_active());
+
     for (unsigned i = 0; i < 24; i++)
     {
         drive(100000);
@@ -646,7 +675,9 @@ static void test_new_epoch_during_finalization_does_not_cancel_or_reply_to_old_e
     drive(110000);
     TEST_ASSERT_TRUE(simRestartRequested());
     simRestart();
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(1, slot);
     TEST_ASSERT_TRUE(trial);
@@ -691,6 +722,7 @@ static void test_finalization_deadline_triggers_safety_reset_without_success(voi
     simBootFinalizeDelay(31000000);
     uint32_t id = endImage();
     drive(10000);
+
     for (unsigned i = 0; i < 301 && !simRestartRequested(); i++)
     {
         drive(100000);

@@ -9,8 +9,12 @@
 typedef struct
 {
     uint8_t keys[2][32];
-    uint64_t uid, session, tx, rx;
-    uint8_t active, txDirection;
+    uint64_t uid;
+    uint64_t session;
+    uint64_t tx;
+    uint64_t rx;
+    uint8_t active;
+    uint8_t txDirection;
 } RadioSecurity;
 
 ErrorCode radio_security_start(RadioSecurity *s, const uint8_t psk[32], uint64_t uid,

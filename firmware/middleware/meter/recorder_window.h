@@ -6,7 +6,9 @@
 
 typedef struct
 {
-    uint32_t first, slot, records;
+    uint32_t first;
+    uint32_t slot;
+    uint32_t records;
 } RecorderWindow;
 
 /* from=0 means the whole retained trace, including after ordinal wrap.
@@ -16,7 +18,15 @@ typedef struct
 static inline ErrorCode recorder_window(uint64_t written, uint32_t count, uint32_t head,
                                         uint32_t capacity, uint32_t from, RecorderWindow *out)
 {
-    uint32_t back = from ? (uint32_t)written - from : count;
+    uint32_t back;
+    if (from)
+    {
+        back = (uint32_t)written - from;
+    }
+    else
+    {
+        back = count;
+    }
     if ((from && written <= UINT32_MAX && from > written) || back >= UINT32_C(0x80000000))
     {
         return SYS_INVALID_VALUE;

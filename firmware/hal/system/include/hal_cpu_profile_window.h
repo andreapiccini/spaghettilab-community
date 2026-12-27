@@ -7,7 +7,8 @@
 
 typedef struct
 {
-    uint64_t time_us, idle[2];
+    uint64_t time_us;
+    uint64_t idle[2];
     uint8_t sampled;
 } HalCpuProfileAnchor;
 
@@ -38,8 +39,17 @@ static inline ErrorCode hal_cpu_profile_window(HalCpuProfileAnchor *anchor, uint
     {
         return HAL_IO;
     }
-    uint64_t mask = bits == 32 ? UINT32_MAX : UINT64_MAX;
-    uint64_t a = (idle0 - prior.idle[0]) & mask, b = (idle1 - prior.idle[1]) & mask;
+    uint64_t mask;
+    if (bits == 32)
+    {
+        mask = UINT32_MAX;
+    }
+    else
+    {
+        mask = UINT64_MAX;
+    }
+    uint64_t a = (idle0 - prior.idle[0]) & mask;
+    uint64_t b = (idle1 - prior.idle[1]) & mask;
     if (a > span || b > span)
     {
         return HAL_IO;

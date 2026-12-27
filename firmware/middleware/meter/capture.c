@@ -17,7 +17,10 @@
 typedef struct
 {
     sbb_Capture request;
-    uint32_t id, epoch, cancel, watch_generation;
+    uint32_t id;
+    uint32_t epoch;
+    uint32_t cancel;
+    uint32_t watch_generation;
     FlowChannel channel;
     uint8_t watchpoint;
 } Request;
@@ -38,15 +41,24 @@ static struct
     Request command;
     CaptureRing ring;
     float adcGain;
-    uint32_t capture_id, index;
-    uint16_t operation, acquisitionRows;
-    uint8_t reserved, terminal, replied, failedReplied;
+    uint32_t capture_id;
+    uint32_t index;
+    uint16_t operation;
+    uint16_t acquisitionRows;
+    uint8_t reserved;
+    uint8_t terminal;
+    uint8_t replied;
+    uint8_t failedReplied;
     ErrorCode error;
 } job;
 
-static HalQueue *commands, *runtime;
+static HalQueue *commands;
+static HalQueue *runtime;
 static uint16_t *storage;
-static atomic_uint claimed, cancel_version, forced, watch_generation;
+static atomic_uint claimed;
+static atomic_uint cancel_version;
+static atomic_uint forced;
+static atomic_uint watch_generation;
 static atomic_uchar watch_owner;
 static uint32_t next_capture;
 static uint8_t next_operation;
@@ -84,9 +96,18 @@ static ErrorCode submit(FlowChannel channel, const sbb_Capture *request, uint32_
     atomic_store(&forced, 0);
     atomic_store(&watch_generation, generation);
     atomic_store(&watch_owner, watchpoint);
+    uint32_t selectedEpoch;
+    if (session_epoch)
+    {
+        selectedEpoch = session_epoch;
+    }
+    else
+    {
+        selectedEpoch = flow_channel_epoch();
+    }
     Request item = {.request = *request,
                     .id = id,
-                    .epoch = session_epoch ? session_epoch : flow_channel_epoch(),
+                    .epoch = selectedEpoch,
                     .cancel = atomic_load(&cancel_version),
                     .channel = channel,
                     .watchpoint = watchpoint,
@@ -160,7 +181,14 @@ ErrorCode meter_capture_init(HalQueue *queue)
 
 ErrorCode meter_capture_quiescent(void)
 {
-    return job.reserved ? HAL_BUSY : ERR_OK;
+    if (job.reserved)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 void meter_capture_cancel(void)
@@ -192,7 +220,14 @@ void meter_capture_on_completion(const HalCompletion *event)
 
 static MeterResource resource(void)
 {
-    return job.command.request.analog ? METER_ADC : METER_DIGITAL;
+    if (job.command.request.analog)
+    {
+        return METER_ADC;
+    }
+    else
+    {
+        return METER_DIGITAL;
+    }
 }
 
 static ErrorCode ready(uint16_t rows)
@@ -219,7 +254,16 @@ ErrorCode meter_capture_validate(const sbb_Capture *request)
     {
         return SYS_INVALID_VALUE;
     }
-    if (request->rate_hz > (request->analog ? D9_ANALOG_RATE_HZ : D9_DIGITAL_RATE_HZ))
+    int conditionMatches;
+    if (request->analog)
+    {
+        conditionMatches = (request->rate_hz > (D9_ANALOG_RATE_HZ)) != 0;
+    }
+    else
+    {
+        conditionMatches = (request->rate_hz > (D9_DIGITAL_RATE_HZ)) != 0;
+    }
+    if (conditionMatches)
     {
         return MEAS_OUT_OF_RANGE;
     }
@@ -276,7 +320,8 @@ static ErrorCode begin(void)
         return validation;
     }
     uint64_t count = (uint64_t)request->rate_hz * request->duration_ms / 1000u;
-    uint16_t mask = 0, threshold = 0;
+    uint16_t mask = 0;
+    uint16_t threshold = 0;
     job.acquisitionRows = (uint16_t)request->rows;
     if (request->trigger_kind)
     {
@@ -308,7 +353,8 @@ static ErrorCode begin(void)
     HalSamplerWorkspace workspace = {0};
     if (!request->analog)
     {
-        uint32_t bytes, alignment;
+        uint32_t bytes;
+        uint32_t alignment;
         err = hal_sampler_workspace_requirements(&bytes, &alignment);
         if (err != ERR_OK)
         {
@@ -330,9 +376,15 @@ static ErrorCode begin(void)
         }
     }
 #endif
-    err = capture_ring_init(&job.ring, storage, ringCapacity, (uint32_t)count,
-                            (uint8_t)request->pre_percent, request->analog,
-                            (uint8_t)request->trigger_kind, mask, threshold);
+    err = capture_ring_init(&job.ring,
+                            storage,
+                            ringCapacity,
+                            (uint32_t)count,
+                            (uint8_t)request->pre_percent,
+                            request->analog,
+                            (uint8_t)request->trigger_kind,
+                            mask,
+                            threshold);
     if (err != ERR_OK)
     {
         return err;
@@ -428,7 +480,14 @@ void meter_capture_round(void)
         else
         {
             job.error = begin();
-            job.state = job.error == ERR_OK ? ACQUIRE : FAILED;
+            if (job.error == ERR_OK)
+            {
+                job.state = ACQUIRE;
+            }
+            else
+            {
+                job.state = FAILED;
+            }
         }
     }
     if (job.state == DRAIN && !meter_samples_pending(METER_SAMPLES_CAPTURE, job.command.epoch))
@@ -459,7 +518,16 @@ void meter_capture_round(void)
         ErrorCode err = ready(job.acquisitionRows);
         if (err != ERR_OK || job.error != ERR_OK)
         {
-            stop(err != ERR_OK ? err : job.error);
+            ErrorCode selectedError;
+            if (err != ERR_OK)
+            {
+                selectedError = err;
+            }
+            else
+            {
+                selectedError = job.error;
+            }
+            stop(selectedError);
         }
         else
         {
@@ -471,9 +539,11 @@ void meter_capture_round(void)
             {
                 capture_ring_trigger(&job.ring);
             }
+
             for (unsigned budget = 0; budget < 32 && !job.ring.complete; ++budget)
             {
-                uint16_t samples[512], count = 0;
+                uint16_t samples[512];
+                uint16_t count = 0;
                 err = hal_sampler_read(samples, 512, &count);
                 if (err == HAL_BUSY)
                 {
@@ -529,7 +599,14 @@ void meter_capture_round(void)
             finish();
             return;
         }
-        job.state = job.error == ERR_OK ? SEND : FAILED;
+        if (job.error == ERR_OK)
+        {
+            job.state = SEND;
+        }
+        else
+        {
+            job.state = FAILED;
+        }
     }
     if (job.state == FAILED)
     {
@@ -570,11 +647,13 @@ void meter_capture_round(void)
         out->trigger_sample = job.ring.pre;
         out->watchpoint = job.command.watchpoint;
         out->watch_generation = job.command.watch_generation;
-        uint32_t start = job.index * 256u, n = job.ring.window - start;
+        uint32_t start = job.index * 256u;
+        uint32_t n = job.ring.window - start;
         if (n > 256)
         {
             n = 256;
         }
+
         for (unsigned i = 0; i < n; ++i)
         {
             uint16_t sample;
@@ -589,8 +668,8 @@ void meter_capture_round(void)
         out->data.size = (pb_size_t)(n * 2);
         out->last = start + n == job.ring.window;
         uint8_t last = out->last;
-        if (meter_samples_send_acquired(METER_SAMPLES_CAPTURE, job.command.channel,
-                                        job.command.epoch) == ERR_OK)
+        if (meter_samples_send_acquired(
+                METER_SAMPLES_CAPTURE, job.command.channel, job.command.epoch) == ERR_OK)
         {
             ++job.index;
             if (last)

@@ -8,7 +8,9 @@
 #define EDGE_COUNT 512u
 static Edge edges[EDGE_COUNT];
 static HalQueue *runtime;
-static uint8_t active, canceled, owner;
+static uint8_t active;
+static uint8_t canceled;
+static uint8_t owner;
 static RowId capture_row;
 static ErrorCode cancel_reason;
 static uint16_t operation;
@@ -63,7 +65,14 @@ uint8_t meter_take_result(uint16_t id, ErrorCode status, uint16_t length, uint32
         return 0;
     }
     values[0] = 0;
-    values[1] = canceled ? cancel_reason : status;
+    if (canceled)
+    {
+        values[1] = cancel_reason;
+    }
+    else
+    {
+        values[1] = status;
+    }
     RowStatus current;
     if (values[1] == ERR_OK &&
         (row_manager_row_state(capture_row, &current) != ERR_OK || current.mode != ROW_MODE_INPUT ||
@@ -73,7 +82,8 @@ uint8_t meter_take_result(uint16_t id, ErrorCode status, uint16_t length, uint32
     }
     if (values[1] == ERR_OK)
     {
-        uint32_t first = 0, last = 0;
+        uint32_t first = 0;
+        uint32_t last = 0;
         unsigned rising = 0;
         if (length > EDGE_COUNT)
         {
@@ -135,7 +145,14 @@ void meter_frequency_cancel_pt(uint8_t pt)
 
 ErrorCode meter_quiescent(void)
 {
-    return active ? HAL_BUSY : meter_capture_quiescent();
+    if (active)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return meter_capture_quiescent();
+    }
 }
 
 void meter_frequency_round(void)

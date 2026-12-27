@@ -23,6 +23,7 @@ static void test_rows_and_names(void)
 {
     TEST_ASSERT_EQUAL_STRING("PORT_A0", board_rows[0].name);
     TEST_ASSERT_EQUAL_STRING("UP8", board_rows[15].name);
+
     for (int i = 0; i < BOARD_ROW_COUNT; i++)
     {
         for (int j = i + 1; j < BOARD_ROW_COUNT; j++)
@@ -39,14 +40,22 @@ static void test_gate_bits_unique(void)
     {
         TEST_ASSERT_TRUE(board_rows[i].p_bit < 16 && board_rows[i].n_bit < 16);
         TEST_ASSERT_NOT_EQUAL(board_rows[i].p_bit, board_rows[i].n_bit);
+
         for (int j = i + 1; j < BOARD_ROW_COUNT; j++)
         {
             if (board_rows[i].expander_addr != board_rows[j].expander_addr)
             {
                 continue;
             }
-            uint8_t a[2] = {board_rows[i].p_bit, board_rows[i].n_bit};
-            uint8_t b[2] = {board_rows[j].p_bit, board_rows[j].n_bit};
+            uint8_t a[2] = {
+                board_rows[i].p_bit,
+                board_rows[i].n_bit,
+            };
+            uint8_t b[2] = {
+                board_rows[j].p_bit,
+                board_rows[j].n_bit,
+            };
+
             for (int x = 0; x < 2; x++)
             {
                 for (int y = 0; y < 2; y++)
@@ -63,14 +72,17 @@ static void test_mcu_pins_unique(void)
 {
     uint8_t pins[BOARD_ROW_COUNT + BOARD_SIGNAL_COUNT];
     int n = 0;
+
     for (int i = 0; i < BOARD_ROW_COUNT; i++)
     {
         pins[n++] = board_rows[i].mcu_pin;
     }
+
     for (int i = 0; i < BOARD_SIGNAL_COUNT; i++)
     {
         pins[n++] = board_signals[i].mcu_pin;
     }
+
     for (int i = 0; i < n; i++)
     {
         for (int j = i + 1; j < n; j++)
@@ -95,15 +107,24 @@ static void test_limits(void)
 static void test_all_row_fields_match_authoritative_hardware_map(void)
 {
     const RowPin expected[16] = {
-        {"PORT_A0", 32, 0, 1, 7, 1, 6},   {"PORT_A1", 32, 2, 3, 8, 1, 7},
-        {"PORT_A2", 32, 4, 5, 10, 1, 9},  {"PORT_A3", 32, 6, 7, 9, 1, 8},
-        {"PORT_A4", 32, 8, 9, 1, 1, 0},   {"PORT_A5", 32, 10, 11, 2, 1, 1},
-        {"PORT_A6", 32, 12, 13, 3, 1, 2}, {"PORT_A7", 32, 14, 15, 4, 1, 3},
-        {"UP1", 34, 0, 1, 5, 1, 4},       {"UP2", 34, 2, 3, 6, 1, 5},
-        {"UP3", 34, 4, 5, 17, 2, 6},      {"UP4", 34, 6, 7, 18, 2, 7},
-        {"UP5", 34, 8, 9, 15, 2, 4},      {"UP6", 34, 10, 11, 16, 2, 5},
-        {"UP7", 34, 12, 13, 14, 2, 3},    {"UP8", 34, 14, 15, 13, 2, 2},
+        {"PORT_A0", 32, 0, 1, 7, 1, 6},
+        {"PORT_A1", 32, 2, 3, 8, 1, 7},
+        {"PORT_A2", 32, 4, 5, 10, 1, 9},
+        {"PORT_A3", 32, 6, 7, 9, 1, 8},
+        {"PORT_A4", 32, 8, 9, 1, 1, 0},
+        {"PORT_A5", 32, 10, 11, 2, 1, 1},
+        {"PORT_A6", 32, 12, 13, 3, 1, 2},
+        {"PORT_A7", 32, 14, 15, 4, 1, 3},
+        {"UP1", 34, 0, 1, 5, 1, 4},
+        {"UP2", 34, 2, 3, 6, 1, 5},
+        {"UP3", 34, 4, 5, 17, 2, 6},
+        {"UP4", 34, 6, 7, 18, 2, 7},
+        {"UP5", 34, 8, 9, 15, 2, 4},
+        {"UP6", 34, 10, 11, 16, 2, 5},
+        {"UP7", 34, 12, 13, 14, 2, 3},
+        {"UP8", 34, 14, 15, 13, 2, 2},
     };
+
     for (unsigned i = 0; i < 16; i++)
     {
         TEST_ASSERT_EQUAL_STRING(expected[i].name, board_rows[i].name);

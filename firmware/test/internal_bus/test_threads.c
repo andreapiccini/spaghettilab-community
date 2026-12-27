@@ -16,7 +16,9 @@
 #define OWNER LOG_SOURCE_SYSTEM
 #define EVENT_NET 0x3000
 #define VALUE_NET 0x3001
-static atomic_uint ready, start, errors;
+static atomic_uint ready;
+static atomic_uint start;
+static atomic_uint errors;
 static unsigned producerMode;
 static unsigned action_count;
 static ErrorCode nested;
@@ -32,11 +34,21 @@ static void *producer(void *arg)
 {
     unsigned who = *(unsigned *)arg;
     atomic_fetch_add(&ready, 1);
+
     while (!atomic_load_explicit(&start, memory_order_acquire))
     {
         sched_yield();
     }
-    unsigned count = producerMode ? 100 : 250;
+    unsigned count;
+    if (producerMode)
+    {
+        count = 100;
+    }
+    else
+    {
+        count = 250;
+    }
+
     for (unsigned n = 0; n < count; ++n)
     {
         if (!producerMode)
@@ -63,12 +75,14 @@ static int producers(unsigned count, unsigned mode)
     atomic_store(&ready, 0);
     atomic_store(&start, 0);
     atomic_store(&errors, 0);
+
     for (unsigned i = 0; i < count; ++i)
     {
         ids[i] = i;
         if (pthread_create(&threads[i], NULL, producer, &ids[i]))
         {
             atomic_store(&start, 1);
+
             for (unsigned n = 0; n < i; ++n)
             {
                 if (pthread_join(threads[n], NULL))
@@ -80,6 +94,7 @@ static int producers(unsigned count, unsigned mode)
         }
     }
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (atomic_load(&ready) != count && hal_time_us() < deadline)
     {
         struct timespec t = {0, 1000000};
@@ -87,6 +102,7 @@ static int producers(unsigned count, unsigned mode)
     }
     int allReady = atomic_load(&ready) == count;
     atomic_store_explicit(&start, 1, memory_order_release);
+
     for (unsigned i = 0; i < count; ++i)
     {
         if (pthread_join(threads[i], NULL))
@@ -112,17 +128,22 @@ static int failure(int stage)
 
 int main(void)
 {
-    uint8_t local, subscriber, data[8], length;
+    uint8_t local;
+    uint8_t subscriber;
+    uint8_t data[8];
+    uint8_t length;
     uint64_t time;
     Quality quality;
     if (!modules())
     {
         return failure(1);
     }
-    if (internal_bus_declare(EVENT_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0,
-                             &local) != ERR_OK ||
-        internal_bus_declare(VALUE_NET, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0,
-                             &local) != ERR_OK ||
+    if (internal_bus_declare(
+            EVENT_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0, &local) !=
+            ERR_OK ||
+        internal_bus_declare(
+            VALUE_NET, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0, &local) !=
+            ERR_OK ||
         internal_bus_add_subscriber(OWNER, SUBSCRIBER_SYSTEM_ACTION, action, &subscriber) !=
             ERR_OK ||
         internal_bus_subscribe(EVENT_NET, subscriber, NULL) != ERR_OK)
@@ -146,12 +167,14 @@ int main(void)
     static LogRecord records[1000];
     static uint8_t seen[4][250];
     uint16_t count;
-    uint32_t next, lost;
+    uint32_t next;
+    uint32_t lost;
     if (diagnostics_read(0, records, 1000, &count, &next) != ERR_OK || count != 1000 ||
         next != 1000 || diagnostics_lost(&lost) != ERR_OK || lost)
     {
         return failure(5);
     }
+
     for (unsigned i = 0; i < 1000; ++i)
     {
         LogRecord *r = &records[i];
@@ -166,10 +189,11 @@ int main(void)
     {
         return failure(7);
     }
-    if (internal_bus_declare(EVENT_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0,
-                             &local) != ERR_OK ||
-        internal_bus_add_subscriber(OWNER_PROTOTHREAD(0), SUBSCRIBER_PROTOTHREAD, NULL,
-                                    &subscriber) != ERR_OK ||
+    if (internal_bus_declare(
+            EVENT_NET, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, UNIT_NONE, OWNER, 0, 0, &local) !=
+            ERR_OK ||
+        internal_bus_add_subscriber(
+            OWNER_PROTOTHREAD(0), SUBSCRIBER_PROTOTHREAD, NULL, &subscriber) != ERR_OK ||
         internal_bus_subscribe(EVENT_NET, subscriber, NULL) != ERR_OK || !producers(2, 1))
     {
         return failure(8);
@@ -180,6 +204,7 @@ int main(void)
         return failure(9);
     }
     Event event;
+
     for (unsigned i = 0; i < 8; ++i)
     {
         uint32_t word;

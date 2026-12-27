@@ -32,7 +32,8 @@
 #include "pulse_services_sbp.h"
 #include "io_access.h"
 #include "hal_pulse.h"
-static HalQueue *safetyQ, *runtimeQ;
+static HalQueue *safetyQ;
+static HalQueue *runtimeQ;
 static uint8_t regs[16];
 static HalCompletion result;
 static unsigned results;
@@ -53,6 +54,7 @@ static void pump(unsigned us)
     {
         simAdvanceUs(100);
         HalCompletion c;
+
         while (hal_queue_receive(safetyQ, &c, 0) == ERR_OK)
         {
             power_on_completion(&c);
@@ -60,6 +62,7 @@ static void pump(unsigned us)
         }
         power_round();
         safety_supervisor_round();
+
         while (hal_queue_receive(runtimeQ, &c, 0) == ERR_OK)
         {
             if (c.operation_id == HAL_OPERATION_WAKE)
@@ -174,8 +177,10 @@ static void test_power_confirmation_event_and_settling(void)
 static void test_power_readback_uses_corrected_voltage_without_changing_existing_limits(void)
 {
     float gain = 1.1f;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     simSetRowMv(2, 2800);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_configure_row(2, ROW_MODE_POWER, OWNER_FLOW, 77));
     pump(12000);
@@ -220,6 +225,7 @@ static void test_detach_cancels_active_request_and_blocks_new_configuration(void
     TEST_ASSERT_EQUAL(HAL_BUSY, row_manager_configure_row(3, ROW_MODE_INPUT, OWNER_FLOW, 0));
     pump(150000);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_status());
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(i));
@@ -233,7 +239,12 @@ static void test_fault_callback_is_runtime_deferred_and_locks(void)
     row_manager_configure_row(2, ROW_MODE_OUTPUT, OWNER_FLOW, 0);
     pump(10000);
     TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED, status(2).state);
-    uint8_t fault[8] = {1, 2, 4, 0};
+    uint8_t fault[8] = {
+        1,
+        2,
+        4,
+        0,
+    };
     internal_bus_publish(TOPIC_SAFETY_FAULT, LOG_SOURCE_SAFETY_SUPERVISOR, fault, 8);
     TEST_ASSERT_EQUAL(ROW_STATE_CONNECTED, status(2).state); /* publisher only latches */
     pump(10000);
@@ -335,6 +346,7 @@ static void test_net_connection_excludes_other_drivers_and_detaches(void)
     row_manager_detach_all();
     pump(150000);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_detach_status());
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(0, simGetMatrix(row, 7));
@@ -359,7 +371,8 @@ static void test_net_change_cancelled_in_flight_cannot_leave_matrix_connected(vo
 static void test_vport_sequence_and_comm_only_persistence(void)
 {
     VportSource source;
-    uint8_t enabled, stored;
+    uint8_t enabled;
+    uint8_t stored;
     uint16_t length;
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_set_vport(VPORT_5V, 1));
     TEST_ASSERT_EQUAL(HAL_BUSY, row_manager_vport_state(&source, &enabled));
@@ -556,6 +569,7 @@ static void test_limit_change_during_row_transition_waits_for_commit(void)
 {
     simSetRowMv(2, 3300);
     row_manager_configure_row(2, ROW_MODE_POWER, OWNER_FLOW, 0);
+
     for (unsigned i = 0; i < 150 && simGetGates(2) != GATES_VCC; ++i)
     {
         pump(100);
@@ -594,12 +608,22 @@ static void test_pin_syscalls_use_actual_rows_and_trap_bad_access(void)
     interpreter_context(1, &ctx);
     TEST_ASSERT_EQUAL(1, ctx->sp);
     TEST_ASSERT_EQUAL(1, ctx->stack[0]);
+
     for (unsigned pt = 2; pt <= 4; ++pt)
     {
         interpreter_run_turn(pt, &turn);
         TEST_ASSERT_EQUAL(TURN_ERROR, turn);
         interpreter_context(pt, &ctx);
-        TEST_ASSERT_EQUAL(pt == 3 ? IO_ROW_MODE : IO_NOT_DECLARED, ctx->error_code);
+        UNITY_INT selectedExpected;
+        if (pt == 3)
+        {
+            selectedExpected = IO_ROW_MODE;
+        }
+        else
+        {
+            selectedExpected = IO_NOT_DECLARED;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, ctx->error_code);
     }
 }
 
@@ -622,7 +646,10 @@ static void pulsePackage(void)
 static void test_pulse_syscalls_fifo_receive_shape_and_unaligned_buffers(void)
 {
     pulsePackage();
-    uint32_t wave[2] = {0x800003e8u, 2000};
+    uint32_t wave[2] = {
+        0x800003e8u,
+        2000,
+    };
     simSetPulseInput(2, wave, 2);
     scheduler_round();
     TEST_ASSERT_EQUAL(1, pulseCtx(1)->retry_pending);
@@ -665,7 +692,10 @@ static void test_pulse_timeout_while_queued_and_capture_waits_for_cleanup(void)
 static void test_row_change_cancels_pulse_before_power_target_and_isolation(void)
 {
     pulsePackage();
-    uint32_t wave[2] = {0x800f4240u, 1000000};
+    uint32_t wave[2] = {
+        0x800f4240u,
+        1000000,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_send(0, 0, 3, wave, 2, 5000));
     simSetRowMv(3, 3300);
     TEST_ASSERT_EQUAL(ERR_OK, row_manager_configure_row(3, ROW_MODE_POWER, OWNER_FLOW, 0));
@@ -680,7 +710,10 @@ static void test_row_change_cancels_pulse_before_power_target_and_isolation(void
 static void test_safety_fault_cancels_pulse(void)
 {
     pulsePackage();
-    uint32_t wave[2] = {0x800f4240u, 1000000};
+    uint32_t wave[2] = {
+        0x800f4240u,
+        1000000,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_send(0, 0, 3, wave, 2, 5000));
     simTriggerAlert();
     pump(150000);
@@ -708,15 +741,17 @@ static void test_stop_cancels_capture_and_waiter_without_late_resume(void)
 
 static void checkMeasurementSyscallsPublishAndPreserveOperationalErrors(float gain)
 {
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     row_manager_configure_row(2, ROW_MODE_INPUT, OWNER_FLOW, 0);
     pump(20000);
     simSetRowMv(2, 1200);
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(measure_services_sbp, sizeof measure_services_sbp));
     uint8_t local;
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     TurnResult turn;
     ProtothreadContext *ctx;
     interpreter_run_turn(0, &turn);
@@ -727,7 +762,8 @@ static void checkMeasurementSyscallsPublishAndPreserveOperationalErrors(float ga
     float volts;
     memcpy(&volts, &ctx->locals[1], 4);
     TEST_ASSERT_FLOAT_WITHIN(.0001f, (1.2f * gain), volts);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &when, &quality);
@@ -776,21 +812,24 @@ static void test_continuous_and_frequency_services_from_real_edges(void)
     pump(20000);
     simSetRowMv(2, 1200);
     uint32_t position = 0;
-    TEST_ASSERT_EQUAL(ERR_OK, program_manager_verify(continuous_services_sbp,
-                                                     sizeof continuous_services_sbp, &position));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        program_manager_verify(continuous_services_sbp, sizeof continuous_services_sbp, &position));
     TEST_ASSERT_EQUAL(ERR_OK,
                       interpreter_load(continuous_services_sbp, sizeof continuous_services_sbp));
-    uint8_t local, subscriber;
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0,
-                         &local);
-    internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, countMeasurement,
-                                &subscriber);
+    uint8_t local;
+    uint8_t subscriber;
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0, &local);
+    internal_bus_add_subscriber(
+        OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, countMeasurement, &subscriber);
     internal_bus_subscribe(0x200, subscriber, NULL);
     measuredCount = 0;
     TurnResult turn;
     ProtothreadContext *ctx;
     interpreter_run_turn(0, &turn);
     TEST_ASSERT_EQUAL(TURN_WAITING, turn);
+
     for (unsigned half = 1; half <= 200; ++half)
     {
         pump(500);
@@ -805,6 +844,7 @@ static void test_continuous_and_frequency_services_from_real_edges(void)
     float hz;
     memcpy(&hz, &ctx->locals[2], 4);
     TEST_ASSERT_FLOAT_WITHIN(1.0f, 1000, hz);
+
     for (unsigned n = 0; n < 900; ++n)
     {
         pump(1000);
@@ -827,6 +867,7 @@ static void test_capture_overflow_and_queue_pressure_are_not_lost(void)
     hal_queue_send(tiny, &dummy);
     Edge edges[2];
     TEST_ASSERT_EQUAL(ERR_OK, hal_capture_edges(2, 2000, edges, 2, (Completion){tiny, 91}));
+
     for (unsigned i = 0; i < 3; ++i)
     {
         simAdvanceUs(200);
@@ -860,8 +901,8 @@ static void test_frequency_timeout_stop_and_restart_wait_for_terminal_notice(voi
     TEST_ASSERT_EQUAL(ERR_OK,
                       interpreter_load(continuous_services_sbp, sizeof continuous_services_sbp));
     uint8_t local;
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0,
-                         &local);
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0, &local);
     TurnResult turn;
     ProtothreadContext *ctx;
     interpreter_run_turn(0, &turn);
@@ -888,19 +929,22 @@ static void test_frequency_timeout_stop_and_restart_wait_for_terminal_notice(voi
 
 static void checkReferenceServiceSettlesPublishesAndStops(float gain)
 {
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     row_manager_configure_row(4, ROW_MODE_NET, OWNER_FLOW, 0);
     pump(20000);
     simSetRowMv(4, 970);
     uint32_t position = 0;
-    TEST_ASSERT_EQUAL(ERR_OK, program_manager_verify(reference_services_sbp,
-                                                     sizeof reference_services_sbp, &position));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        program_manager_verify(reference_services_sbp, sizeof reference_services_sbp, &position));
     TEST_ASSERT_EQUAL(ERR_OK,
                       interpreter_load(reference_services_sbp, sizeof reference_services_sbp));
     uint8_t local;
-    internal_bus_declare(0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     TurnResult turn;
     ProtothreadContext *ctx;
     interpreter_run_turn(0, &turn);
@@ -917,7 +961,8 @@ static void checkReferenceServiceSettlesPublishesAndStops(float gain)
     float volts;
     memcpy(&volts, &ctx->locals[1], 4);
     TEST_ASSERT_FLOAT_WITHIN(.0001f, (.970f * gain), volts);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     internal_bus_read(0x201, bytes, &len, &when, &quality);
@@ -988,8 +1033,8 @@ static void test_square_service_uses_direct_pin_and_returns_actual(void)
         ERR_OK, program_manager_verify(square_services_sbp, sizeof square_services_sbp, &position));
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(square_services_sbp, sizeof square_services_sbp));
     uint8_t local;
-    internal_bus_declare(0x203, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x203, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     TurnResult turn;
     interpreter_run_turn(0, &turn);
     TEST_ASSERT_EQUAL(TURN_WAITING, turn);
@@ -1025,10 +1070,16 @@ static void test_idle_requires_free_verified_rows_and_fault_callback_posts_wake(
     pump(20000);
     TEST_ASSERT_TRUE(row_manager_runtime_idle());
     HalCompletion event;
+
     while (hal_queue_receive(runtimeQ, &event, 0) == ERR_OK)
     {
     }
-    uint8_t fault[8] = {0, 0, 4, 0};
+    uint8_t fault[8] = {
+        0,
+        0,
+        4,
+        0,
+    };
     TEST_ASSERT_EQUAL(
         ERR_OK, internal_bus_publish(TOPIC_SAFETY_FAULT, LOG_SOURCE_SAFETY_SUPERVISOR, fault, 8));
     TEST_ASSERT_FALSE(row_manager_runtime_idle());

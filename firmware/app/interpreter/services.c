@@ -28,6 +28,7 @@ ErrorCode demoBlockServiceInit(void)
 static void demoBlock(void)
 {
     HalCompletion ignored;
+
     for (;;)
     {
         (void)hal_queue_receive(blockQueue, &ignored, 1000000);
@@ -36,7 +37,9 @@ static void demoBlock(void)
 #endif
 static const ServiceInfo *findService(uint16_t id)
 {
-    unsigned low = 0, high = service_count;
+    unsigned low = 0;
+    unsigned high = service_count;
+
     while (low < high)
     {
         const unsigned mid = (low + high) / 2u;
@@ -49,7 +52,14 @@ static const ServiceInfo *findService(uint16_t id)
             high = mid;
         }
     }
-    return low < service_count && service_table[low].id == id ? &service_table[low] : NULL;
+    if (low < service_count && service_table[low].id == id)
+    {
+        return &service_table[low];
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 /* Backlog: VM-05. */
@@ -210,6 +220,18 @@ ErrorCode interpreter_expire_retry(uint8_t pt, ErrorCode status)
     ctx->retry_pending = 0;
     ctx->pc += 3;
     ctx->sp -= info->arg_count;
-    const uint32_t values[2] = {info->result_count == 1 ? status : 0, status};
+    uint32_t selectedElement;
+    if (info->result_count == 1)
+    {
+        selectedElement = status;
+    }
+    else
+    {
+        selectedElement = 0;
+    }
+    const uint32_t values[2] = {
+        selectedElement,
+        status,
+    };
     return interpreter_resume(pt, values, info->result_count);
 }

@@ -94,6 +94,15 @@ ErrorCode svc_wait_until(ProtothreadContext *ctx, TurnResult *result)
     const uint64_t now = hal_time_us();
     const int32_t delta = (int32_t)(ARG(ctx, 1, 0) - (uint32_t)now);
     ctx->sp -= 1;
-    sleep_until(ctx, delta > 0 ? now + (uint64_t)delta : now, result);
+    uint64_t selectedWake;
+    if (delta > 0)
+    {
+        selectedWake = now + (uint64_t)delta;
+    }
+    else
+    {
+        selectedWake = now;
+    }
+    sleep_until(ctx, selectedWake, result);
     return ERR_OK;
 }

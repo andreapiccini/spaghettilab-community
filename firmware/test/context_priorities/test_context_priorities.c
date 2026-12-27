@@ -36,9 +36,43 @@ static ErrorCode capture_create(ContextRound round, ContextId id, ContextGroup g
     TEST_ASSERT_FALSE(seen[id]);
     seen[id] = 1;
     ++calls;
-    TEST_ASSERT_EQUAL(id == CONTEXT_RUNTIME ? GROUP_USER : GROUP_SYSTEM, group);
-    TEST_ASSERT_EQUAL(id == CONTEXT_SAFETY ? 5 : id == CONTEXT_RUNTIME ? 1 : 3, priority);
-    TEST_ASSERT_EQUAL(id == CONTEXT_RUNTIME ? 16384 : 8192, stack);
+    UNITY_INT selectedExpected;
+    if (id == CONTEXT_RUNTIME)
+    {
+        selectedExpected = GROUP_USER;
+    }
+    else
+    {
+        selectedExpected = GROUP_SYSTEM;
+    }
+    TEST_ASSERT_EQUAL(selectedExpected, group);
+    UNITY_INT selectedExpected2;
+    if (id == CONTEXT_SAFETY)
+    {
+        selectedExpected2 = 5;
+    }
+    else
+    {
+        if (id == CONTEXT_RUNTIME)
+        {
+            selectedExpected2 = 1;
+        }
+        else
+        {
+            selectedExpected2 = 3;
+        }
+    }
+    TEST_ASSERT_EQUAL(selectedExpected2, priority);
+    UNITY_INT selectedExpected3;
+    if (id == CONTEXT_RUNTIME)
+    {
+        selectedExpected3 = 16384;
+    }
+    else
+    {
+        selectedExpected3 = 8192;
+    }
+    TEST_ASSERT_EQUAL(selectedExpected3, stack);
     if (id == failedContext)
     {
         return SYS_OUT_OF_MEMORY;
@@ -81,6 +115,7 @@ static void test_healthy_start_keeps_five_contexts_and_approved_priorities(void)
     board(1);
     TEST_ASSERT_EQUAL(ERR_OK, observed_contexts_start(1, NULL, NULL));
     TEST_ASSERT_EQUAL(5, calls);
+
     for (unsigned i = 0; i < CONTEXT_COUNT; i++)
     {
         TEST_ASSERT_TRUE(seen[i]);

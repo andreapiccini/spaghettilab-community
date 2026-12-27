@@ -34,33 +34,52 @@ enum
 
 typedef struct
 {
-    uint8_t types[12], sp;
+    uint8_t types[12];
+    uint8_t sp;
 } Types;
 
 typedef struct
 {
-    uint16_t first, last, id;
+    uint16_t first;
+    uint16_t last;
+    uint16_t id;
 } StateRun;
 
 typedef struct
 {
     const uint8_t *s[8];
     uint16_t n[8];
-    uint8_t *anchors, *targets, *leaders, *reach, *search, *pending;
+    uint8_t *anchors;
+    uint8_t *targets;
+    uint8_t *leaders;
+    uint8_t *reach;
+    uint8_t *search;
+    uint8_t *pending;
     Types *types;
-    uint16_t *ids, *rank, *hash;
+    uint16_t *ids;
+    uint16_t *rank;
+    uint16_t *hash;
     uint8_t *smallIds;
     StateRun *runs;
-    uint32_t runCount, runCapacity;
-    uint8_t compact, hasCalls;
-    uint32_t typeCount, typeCapacity, hash_size, cursor;
-    uint32_t begin, end, position, budget;
+    uint32_t runCount;
+    uint32_t runCapacity;
+    uint8_t compact;
+    uint8_t hasCalls;
+    uint32_t typeCount;
+    uint32_t typeCapacity;
+    uint32_t hash_size;
+    uint32_t cursor;
+    uint32_t begin;
+    uint32_t end;
+    uint32_t position;
+    uint32_t budget;
     uint8_t globals[256];
     uint16_t chapter;
     ErrorCode error;
     uint16_t api;
     const uint16_t *deviceIds;
-    uint8_t device_count, explicitDevices;
+    uint8_t device_count;
+    uint8_t explicitDevices;
 } Verify;
 
 /* PRG-02. */
@@ -140,6 +159,7 @@ static int instructionStart(Verify *v, uint32_t target)
         return 0;
     }
     uint32_t pc = (target & ~255u) + offset;
+
     while (pc < target)
     {
         if (!spend(v))
@@ -193,7 +213,9 @@ static int pop(Verify *v, uint8_t *set, uint32_t *cursor, uint32_t *pc)
 
 static uint32_t blockIndex(Verify *v, uint32_t pc)
 {
-    uint32_t index = v->rank[pc >> 8], byte = pc >> 3;
+    uint32_t index = v->rank[pc >> 8];
+    uint32_t byte = pc >> 3;
+
     for (uint32_t i = (pc >> 8) * 32; i < byte; i++)
     {
         index += population(v->leaders[i]);
@@ -206,7 +228,9 @@ static uint32_t blockIndex(Verify *v, uint32_t pc)
  * rather than one bit per byte of code. All search steps share CHECK_BUDGET. */
 static uint32_t blockPc(Verify *v, uint32_t index)
 {
-    uint32_t first = 0, last = (v->n[7] + 255u) / 256u;
+    uint32_t first = 0;
+    uint32_t last = (v->n[7] + 255u) / 256u;
+
     while (first < last)
     {
         if (!spend(v))
@@ -228,7 +252,10 @@ static uint32_t blockPc(Verify *v, uint32_t index)
         fail(v, v->position, PRG_VERIFY_FAILED);
         return UINT32_MAX;
     }
-    uint32_t segment = first - 1, skip = index - v->rank[segment], bytes = (v->n[7] + 7u) / 8u;
+    uint32_t segment = first - 1;
+    uint32_t skip = index - v->rank[segment];
+    uint32_t bytes = (v->n[7] + 7u) / 8u;
+
     for (uint32_t byte = segment * 32; byte < (segment + 1) * 32 && byte < bytes; byte++)
     {
         if (!spend(v))
@@ -242,6 +269,7 @@ static uint32_t blockPc(Verify *v, uint32_t index)
             skip -= count;
             continue;
         }
+
         for (unsigned bit = 0; bit < 8; bit++)
         {
             if (mask & (1u << bit))
@@ -272,7 +300,9 @@ static uint16_t blockState(Verify *v, uint32_t index)
     {
         return id;
     }
-    uint32_t low = 0, high = v->runCount;
+    uint32_t low = 0;
+    uint32_t high = v->runCount;
+
     while (low < high)
     {
         if (!spend(v))
@@ -317,8 +347,17 @@ static int reserveRun(Verify *v)
     {
         return 1;
     }
-    uint32_t capacity = v->runCapacity ? v->runCapacity * 2u : 16u;
-    uint32_t internal, available;
+    uint32_t capacity;
+    if (v->runCapacity)
+    {
+        capacity = v->runCapacity * 2u;
+    }
+    else
+    {
+        capacity = 16u;
+    }
+    uint32_t internal;
+    uint32_t available;
     ErrorCode err = hal_memory_free(&internal, &available);
     uint32_t bytes = capacity * sizeof *v->runs;
     if (err != ERR_OK)
@@ -361,6 +400,7 @@ static int assignState(Verify *v, uint32_t index, uint16_t id)
         return 1;
     }
     uint32_t at = 0;
+
     while (at < v->runCount && v->runs[at].first < index)
     {
         if (!spend(v))
@@ -406,7 +446,14 @@ static const Types *stateAt(Verify *v, uint32_t pc)
         return NULL;
     }
     uint16_t id = blockState(v, blockIndex(v, pc));
-    return id ? &v->types[id - 1u] : NULL;
+    if (id)
+    {
+        return &v->types[id - 1u];
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 /* Immutable full states are shared; collisions always compare all 13 bytes. */
@@ -414,10 +461,12 @@ static uint16_t intern(Verify *v, const Types *state)
 {
     const uint8_t *bytes = (const uint8_t *)state;
     uint32_t hash = 2166136261u;
+
     for (unsigned i = 0; i < sizeof *state; i++)
     {
         hash = (hash ^ bytes[i]) * 16777619u;
     }
+
     for (uint32_t slot = hash & (v->hash_size - 1);; slot = (slot + 1) & (v->hash_size - 1))
     {
         if (!spend(v))
@@ -450,7 +499,16 @@ static uint16_t intern(Verify *v, const Types *state)
 /* PRG-02 V1: exact size, independent sections, versions and CRC. */
 static int header(Verify *v, const uint8_t *p, uint32_t size)
 {
-    static const uint16_t widths[8] = {16, 8, 8, 8, 12, 8, 4, 1};
+    static const uint16_t widths[8] = {
+        16,
+        8,
+        8,
+        8,
+        12,
+        8,
+        4,
+        1,
+    };
     if (!p || size < 80 || size > 131072 || memcmp(p, "SBBP", 4) || pkgU32(p + 8) != size)
     {
         return fail(v, 0, PRG_VERIFY_FAILED);
@@ -464,7 +522,9 @@ static int header(Verify *v, const uint8_t *p, uint32_t size)
     {
         return fail(v, 12, PRG_INTEGRITY);
     }
-    uint32_t offsets[8], ends[8];
+    uint32_t offsets[8];
+    uint32_t ends[8];
+
     for (unsigned i = 0; i < 8; i++)
     {
         const uint8_t *e = p + 16 + 8 * i;
@@ -480,6 +540,7 @@ static int header(Verify *v, const uint8_t *p, uint32_t size)
         v->s[i] = p + off;
         v->n[i] = n;
     }
+
     for (unsigned i = 0; i < 8; i++)
     {
         for (unsigned j = i + 1; j < 8; j++)
@@ -502,7 +563,9 @@ static int limits(Verify *v)
     {
         return fail(v, 0, PRG_LIMITS);
     }
-    uint64_t small = 0, big = 0;
+    uint64_t small = 0;
+    uint64_t big = 0;
+
     for (unsigned i = 0; i < v->n[3]; i++)
     {
         const uint8_t *b = v->s[3] + 8 * i;
@@ -524,20 +587,24 @@ static int limits(Verify *v)
         return fail(v, 0, PRG_LIMITS);
     }
     uint32_t next = 0;
+
     for (unsigned c = 0; c < v->n[0]; c++)
     {
         const uint8_t *e = v->s[0] + 16 * c;
-        uint32_t start = pkgU32(e + 4), len = pkgU32(e + 8);
+        uint32_t start = pkgU32(e + 4);
+        uint32_t len = pkgU32(e + 8);
         if (e[0] > 1 || (e[1] & ~1u) || start != next || !len || (uint64_t)start + len > v->n[7])
         {
             return fail(v, start, PRG_VERIFY_FAILED);
         }
         next = start + len;
-        unsigned first = pkgU16(e + 12), count = pkgU16(e + 14);
+        unsigned first = pkgU16(e + 12);
+        unsigned count = pkgU16(e + 14);
         if (first + count > v->n[1])
         {
             return fail(v, start, PRG_VERIFY_FAILED);
         }
+
         for (unsigned f = first; f < first + count; f++)
         {
             if (pkgU16(v->s[1] + 8 * f) != c)
@@ -563,6 +630,7 @@ static int topicFormat(Verify *v, uint16_t network)
             return v->s[4][12 * i + 3];
         }
     }
+
     for (unsigned i = 0; i < system_topic_count; i++)
     {
         if (system_topic_table[i].network == network)
@@ -583,6 +651,7 @@ static int resources(Verify *v)
             return fail(v, 0, PRG_VERIFY_FAILED);
         }
     }
+
     for (unsigned i = 0; i < v->n[4]; i++)
     {
         const uint8_t *t = v->s[4] + 12 * i;
@@ -592,6 +661,7 @@ static int resources(Verify *v)
         {
             return fail(v, 0, PRG_VERIFY_FAILED);
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             if (pkgU16(v->s[4] + 12 * j) == pkgU16(t))
@@ -600,6 +670,7 @@ static int resources(Verify *v)
             }
         }
     }
+
     for (unsigned i = 0; i < v->n[5]; i++)
     {
         if (!spend(v))
@@ -607,7 +678,8 @@ static int resources(Verify *v)
             return 0;
         }
         const uint8_t *e = v->s[5] + 8 * i;
-        uint16_t b = pkgU16(e + 2), c = pkgU16(e + 4);
+        uint16_t b = pkgU16(e + 2);
+        uint16_t c = pkgU16(e + 4);
         if (c != UINT16_MAX && c >= v->n[0])
         {
             return fail(v, 0, PRG_VERIFY_FAILED);
@@ -643,6 +715,7 @@ static int resources(Verify *v)
                 return fail(v, 0, PRG_VERIFY_FAILED);
         }
     }
+
     for (unsigned i = 0; i < v->n[6]; i++)
     {
         uint16_t c = pkgU16(v->s[6] + 4 * i);
@@ -650,6 +723,7 @@ static int resources(Verify *v)
         {
             return fail(v, 0, PRG_VERIFY_FAILED);
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             if (!spend(v))
@@ -688,11 +762,14 @@ static const ServiceInfo *service(uint16_t id)
 static int instructions(Verify *v)
 {
     memset(v->anchors, 255, (v->n[7] + 255u) / 256u);
+
     for (unsigned c = 0; c < v->n[0]; c++)
     {
         const uint8_t *e = v->s[0] + 16 * c;
-        uint32_t start = pkgU32(e + 4), end = start + pkgU32(e + 8);
+        uint32_t start = pkgU32(e + 4);
+        uint32_t end = start + pkgU32(e + 8);
         mark(v->targets, start);
+
         for (uint32_t pc = start; pc < end;)
         {
             v->position = pc;
@@ -716,6 +793,7 @@ static int instructions(Verify *v)
             pc += 1u + n;
         }
     }
+
     for (unsigned f = 0; f < v->n[1]; f++)
     {
         if (!spend(v))
@@ -729,12 +807,14 @@ static int instructions(Verify *v)
             return fail(v, 0, PRG_VERIFY_FAILED);
         }
         const uint8_t *chapter = v->s[0] + 16 * c;
-        uint32_t off = pkgU32(e + 4), start = pkgU32(chapter + 4);
+        uint32_t off = pkgU32(e + 4);
+        uint32_t start = pkgU32(chapter + 4);
         if (off >= pkgU32(chapter + 8) || !instructionStart(v, start + off))
         {
             return fail(v, start, PRG_VERIFY_FAILED);
         }
-        unsigned first = pkgU16(chapter + 12), n = pkgU16(chapter + 14);
+        unsigned first = pkgU16(chapter + 12);
+        unsigned n = pkgU16(chapter + 14);
         if (f < first || f >= first + n)
         {
             return fail(v, start, PRG_VERIFY_FAILED);
@@ -750,7 +830,9 @@ static int indexes(Verify *v)
     for (unsigned c = 0; c < v->n[0]; c++)
     {
         const uint8_t *e = v->s[0] + 16 * c;
-        uint32_t start = pkgU32(e + 4), end = start + pkgU32(e + 8);
+        uint32_t start = pkgU32(e + 4);
+        uint32_t end = start + pkgU32(e + 8);
+
         for (uint32_t pc = start; pc < end;)
         {
             v->position = pc;
@@ -758,7 +840,13 @@ static int indexes(Verify *v)
             {
                 return 0;
             }
-            uint8_t op = v->s[7][pc], a = v->s[7][pc + 1 < end ? pc + 1 : pc];
+            uint8_t op = v->s[7][pc];
+            uint32_t operandPc = pc;
+            if (pc + 1 < end)
+            {
+                operandPc = pc + 1;
+            }
+            uint8_t a = v->s[7][operandPc];
             uint32_t next = pc + 1 + opcode_table[op].operand_bytes;
             const uint8_t *arg = v->s[7] + pc + 1;
             if (op == OP_JMP || op == OP_JZ || op == OP_JNZ)
@@ -806,18 +894,23 @@ static int indexes(Verify *v)
  * for allocation; typed flow below still requires an actual matching RET. */
 static int prepareBlocks(Verify *v)
 {
-    uint32_t cursor = v->n[7], pc;
+    uint32_t cursor = v->n[7];
+    uint32_t pc;
+
     for (unsigned c = 0; c < v->n[0]; c++)
     {
         uint32_t start = pkgU32(v->s[0] + 16 * c + 4);
         mark(v->reach, start);
         enqueue(v->search, start, &cursor);
     }
+
     while (pop(v, v->search, &cursor, &pc))
     {
         uint8_t op = v->s[7][pc];
         uint32_t next = pc + 1 + opcode_table[op].operand_bytes;
-        uint32_t end = 0, begin = 0;
+        uint32_t end = 0;
+        uint32_t begin = 0;
+
         for (unsigned c = 0; c < v->n[0]; c++)
         {
             begin = pkgU32(v->s[0] + 16 * c + 4);
@@ -827,7 +920,10 @@ static int prepareBlocks(Verify *v)
                 break;
             }
         }
-        uint32_t edges[2] = {next, 0};
+        uint32_t edges[2] = {
+            next,
+            0,
+        };
         unsigned count = 1;
         if (op == OP_RET || op == OP_HALT)
         {
@@ -849,6 +945,7 @@ static int prepareBlocks(Verify *v)
         {
             edges[count++] = begin + pkgU32(v->s[1] + 8 * pkgU16(v->s[7] + pc + 1) + 4);
         }
+
         for (unsigned i = 0; i < count; i++)
         {
             if (edges[i] < end && edges[i] >= begin && !bit(v->reach, edges[i]))
@@ -862,6 +959,7 @@ static int prepareBlocks(Verify *v)
     {
         return 0;
     }
+
     for (uint32_t pc = 0; pc < v->n[7]; pc += 1 + opcode_table[v->s[7][pc]].operand_bytes)
     {
         if (!spend(v))
@@ -924,11 +1022,14 @@ static int merge(Verify *v, uint32_t pc, const Types *state)
  * its callee; this is the same conservative procedure summary as before. */
 static int reaches(Verify *v, uint32_t from, uint32_t target)
 {
-    uint32_t bits = (v->n[7] + 7u) / 8u, cursor = from, pc;
+    uint32_t bits = (v->n[7] + 7u) / 8u;
+    uint32_t cursor = from;
+    uint32_t pc;
     memset(v->reach, 0, bits);
     memset(v->search, 0, bits);
     enqueue(v->search, from, &cursor);
     mark(v->reach, from);
+
     while (pop(v, v->search, &cursor, &pc))
     {
         if (pc == target)
@@ -941,7 +1042,10 @@ static int reaches(Verify *v, uint32_t from, uint32_t target)
         {
             continue;
         }
-        uint32_t edges[2] = {next, 0};
+        uint32_t edges[2] = {
+            next,
+            0,
+        };
         unsigned count = 1;
         if (op == OP_JMP || op == OP_JZ || op == OP_JNZ)
         {
@@ -955,6 +1059,7 @@ static int reaches(Verify *v, uint32_t from, uint32_t target)
                 edges[count++] = jump;
             }
         }
+
         for (unsigned i = 0; i < count; i++)
         {
             if (edges[i] < v->end && edges[i] >= v->begin && !bit(v->reach, edges[i]))
@@ -994,6 +1099,7 @@ static int literalArgument(Verify *v, uint32_t pc, unsigned argc, uint16_t *topi
 {
     uint32_t at = pc;
     int64_t value = 0;
+
     for (unsigned arg = 0; arg < argc; arg++)
     {
         if (bit(v->targets, at))
@@ -1001,6 +1107,7 @@ static int literalArgument(Verify *v, uint32_t pc, unsigned argc, uint16_t *topi
             return 0;
         }
         uint32_t prev = UINT32_MAX;
+
         for (unsigned d = 1; d <= 5 && d <= at - v->begin; d++)
         {
             if (instructionStart(v, at - d) &&
@@ -1067,6 +1174,7 @@ static int deviceReferences(Verify *v)
         const uint8_t *chapter = v->s[0] + 16 * c;
         v->begin = pkgU32(chapter + 4);
         v->end = v->begin + pkgU32(chapter + 8);
+
         for (uint32_t pc = v->begin; pc < v->end;)
         {
             v->position = pc;
@@ -1135,7 +1243,8 @@ ErrorCode program_package_check_devices(const uint8_t *package, uint32_t size, c
         *position = v.position;
         return v.error;
     }
-    uint32_t bits = (v.n[7] + 7u) / 8u, anchors = (v.n[7] + 255u) / 256u;
+    uint32_t bits = (v.n[7] + 7u) / 8u;
+    uint32_t anchors = (v.n[7] + 255u) / 256u;
     uint8_t *scratch = NULL;
     ErrorCode err = hal_big_alloc(bits + anchors, (void **)&scratch);
     if (err != ERR_OK)
@@ -1151,7 +1260,14 @@ ErrorCode program_package_check_devices(const uint8_t *package, uint32_t size, c
         err = v.error;
     }
     hal_big_free(scratch);
-    *position = err == ERR_OK ? 0 : v.position;
+    if (err == ERR_OK)
+    {
+        *position = 0;
+    }
+    else
+    {
+        *position = v.position;
+    }
     return err;
 }
 
@@ -1160,8 +1276,18 @@ static int apply(Verify *v, uint32_t pc, Types *s)
 {
     uint8_t op = v->s[7][pc];
     const uint8_t *arg = v->s[7] + pc + 1;
-    unsigned pops = opcode_table[op].pops, pushes = opcode_table[op].pushes;
-    const ServiceInfo *svc = op == OP_SYSCALL ? service(pkgU16(arg)) : NULL;
+    unsigned pops = opcode_table[op].pops;
+    unsigned pushes = opcode_table[op].pushes;
+    const ServiceInfo *selectedSvc;
+    if (op == OP_SYSCALL)
+    {
+        selectedSvc = service(pkgU16(arg));
+    }
+    else
+    {
+        selectedSvc = NULL;
+    }
+    const ServiceInfo *svc = selectedSvc;
     if (svc)
     {
         pops = svc->arg_count;
@@ -1171,8 +1297,25 @@ static int apply(Verify *v, uint32_t pc, Types *s)
     {
         return fail(v, pc, PRG_VERIFY_FAILED);
     }
-    uint8_t a = pops ? typeAt(s, s->sp - pops) : T_INT,
-            b = pops > 1 ? typeAt(s, s->sp - pops + 1) : T_INT, out = T_INT;
+    uint8_t a;
+    if (pops)
+    {
+        a = typeAt(s, s->sp - pops);
+    }
+    else
+    {
+        a = T_INT;
+    }
+    uint8_t b;
+    if (pops > 1)
+    {
+        b = typeAt(s, s->sp - pops + 1);
+    }
+    else
+    {
+        b = T_INT;
+    }
+    uint8_t out = T_INT;
     unsigned base = s->sp - pops;
     if (svc)
     {
@@ -1189,6 +1332,7 @@ static int apply(Verify *v, uint32_t pc, Types *s)
             {
                 const uint8_t *topic = NULL;
                 int subscribed = 0;
+
                 for (unsigned i = 0; i < v->n[4]; i++)
                 {
                     if (pkgU16(v->s[4] + 12 * i) == network)
@@ -1196,6 +1340,7 @@ static int apply(Verify *v, uint32_t pc, Types *s)
                         topic = v->s[4] + 12 * i;
                     }
                 }
+
                 for (unsigned i = 0; i < v->n[5]; i++)
                 {
                     if (!spend(v))
@@ -1218,9 +1363,28 @@ static int apply(Verify *v, uint32_t pc, Types *s)
                 {
                     return fail(v, pc, PRG_VERIFY_FAILED);
                 }
-                if (svc->id == SERVICE_PUBLISH && topic &&
-                    (topic[3] == TOPIC_FORMAT_BYTES ||
-                     b != (topic[3] == TOPIC_FORMAT_REAL ? T_REAL : T_INT)))
+                int conditionMatches;
+                conditionMatches = (svc->id == SERVICE_PUBLISH) != 0;
+                if (conditionMatches)
+                {
+                    conditionMatches = (topic) != 0;
+                }
+                if (conditionMatches)
+                {
+                    conditionMatches = (topic[3] == TOPIC_FORMAT_BYTES) != 0;
+                    if (!conditionMatches)
+                    {
+                        if (topic[3] == TOPIC_FORMAT_REAL)
+                        {
+                            conditionMatches = (b != (T_REAL)) != 0;
+                        }
+                        else
+                        {
+                            conditionMatches = (b != (T_INT)) != 0;
+                        }
+                    }
+                }
+                if (conditionMatches)
                 {
                     return fail(v, pc, PRG_VERIFY_FAILED);
                 }
@@ -1230,6 +1394,7 @@ static int apply(Verify *v, uint32_t pc, Types *s)
                 }
             }
         }
+
         for (unsigned i = 0; i < pops; i++)
         {
             uint8_t t = typeAt(s, base + i);
@@ -1294,12 +1459,20 @@ static int apply(Verify *v, uint32_t pc, Types *s)
     }
     if (op == OP_LOAD_G)
     {
-        out = v->globals[arg[0]] == 255 ? T_INT : v->globals[arg[0]];
+        if (v->globals[arg[0]] == 255)
+        {
+            out = T_INT;
+        }
+        else
+        {
+            out = v->globals[arg[0]];
+        }
     }
     if (op == OP_DUP || op == OP_SWAP)
     {
         out = a;
     }
+
     for (unsigned i = base; i < s->sp; i++)
     {
         putType(s, i, T_INT);
@@ -1310,7 +1483,29 @@ static int apply(Verify *v, uint32_t pc, Types *s)
         for (unsigned i = 0; i < pushes; i++)
         {
             char t = svc->results[i];
-            uint8_t result = t == 'f' ? T_REAL : t == 'b' ? T_BUF : t == 'v' ? T_NUMBER : T_INT;
+            uint8_t result;
+            if (t == 'f')
+            {
+                result = T_REAL;
+            }
+            else
+            {
+                if (t == 'b')
+                {
+                    result = T_BUF;
+                }
+                else
+                {
+                    if (t == 'v')
+                    {
+                        result = T_NUMBER;
+                    }
+                    else
+                    {
+                        result = T_INT;
+                    }
+                }
+            }
             if (t == 'v')
             {
                 uint16_t network;
@@ -1326,7 +1521,14 @@ static int apply(Verify *v, uint32_t pc, Types *s)
                     {
                         return fail(v, pc, PRG_VERIFY_FAILED);
                     }
-                    result = format == TOPIC_FORMAT_REAL ? T_REAL : T_INT;
+                    if (format == TOPIC_FORMAT_REAL)
+                    {
+                        result = T_REAL;
+                    }
+                    else
+                    {
+                        result = T_INT;
+                    }
                 }
             }
             putType(s, base + i, result);
@@ -1353,6 +1555,7 @@ static int apply(Verify *v, uint32_t pc, Types *s)
 static int flow(Verify *v, uint32_t blocks)
 {
     uint32_t bits = (blocks + 7u) / 8u;
+
     for (unsigned pass = 0; pass < 2; pass++)
     {
         if (v->compact)
@@ -1367,6 +1570,7 @@ static int flow(Verify *v, uint32_t blocks)
         memset(v->hash, 0, v->hash_size * sizeof *v->hash);
         v->typeCount = 0;
         memset(v->pending, 0, bits);
+
         for (unsigned c = 0; c < v->n[0]; c++)
         {
             const uint8_t *e = v->s[0] + 16 * c;
@@ -1380,6 +1584,7 @@ static int flow(Verify *v, uint32_t blocks)
                 return 0;
             }
             uint32_t index;
+
             while (popTo(v, v->pending, &v->cursor, &index, blocks))
             {
                 uint32_t pc = blockPc(v, index);
@@ -1393,6 +1598,7 @@ static int flow(Verify *v, uint32_t blocks)
                     return fail(v, pc, PRG_VERIFY_FAILED);
                 }
                 Types state = *entry;
+
                 for (;;)
                 {
                     v->position = pc;
@@ -1414,6 +1620,7 @@ static int flow(Verify *v, uint32_t blocks)
                         {
                             return 0;
                         }
+
                         for (uint32_t at = v->begin; at < v->end;
                              at += 1 + opcode_table[v->s[7][at]].operand_bytes)
                         {
@@ -1499,10 +1706,16 @@ static ErrorCode verifyMode(const uint8_t *package, uint32_t size, uint32_t *pos
         *budget = v.budget;
         return v.error;
     }
-    uint32_t n = v.n[7], bits = (n + 7u) / 8u, anchors = (n + 255u) / 256u;
+    uint32_t n = v.n[7];
+    uint32_t bits = (n + 7u) / 8u;
+    uint32_t anchors = (n + 255u) / 256u;
     uint32_t scratchBytes = 4u * bits + anchors;
-    uint8_t *scratch = NULL, *traversal = NULL, *table = NULL, *pool = NULL;
-    uint32_t internal, available;
+    uint8_t *scratch = NULL;
+    uint8_t *traversal = NULL;
+    uint8_t *table = NULL;
+    uint8_t *pool = NULL;
+    uint32_t internal;
+    uint32_t available;
     ErrorCode err = hal_memory_free(&internal, &available);
     if (err == ERR_OK && (available < 8192u || scratchBytes > available - 8192u))
     {
@@ -1548,6 +1761,7 @@ static ErrorCode verifyMode(const uint8_t *package, uint32_t size, uint32_t *pos
         v.reach = v.search = NULL;
     }
     uint32_t blocks = 0;
+
     for (uint32_t i = 0; i < bits; i++)
     {
         blocks += population(v.leaders[i]);
@@ -1562,7 +1776,15 @@ static ErrorCode verifyMode(const uint8_t *package, uint32_t size, uint32_t *pos
     uint32_t wide = 2u * blocks + 2u * ranks + pendingBytes;
     v.compact = forceCompact || available < wide + 8192u + sizeof(Types) + 4u;
     *usedCompact = v.compact;
-    uint32_t idBytes = v.compact ? ((blocks + 1u) & ~1u) : 2u * blocks;
+    uint32_t idBytes;
+    if (v.compact)
+    {
+        idBytes = ((blocks + 1u) & ~1u);
+    }
+    else
+    {
+        idBytes = 2u * blocks;
+    }
     uint32_t tableBytes = idBytes + 2u * ranks + pendingBytes;
     if (available < 8192u || tableBytes > available - 8192u)
     {
@@ -1580,9 +1802,11 @@ static ErrorCode verifyMode(const uint8_t *package, uint32_t size, uint32_t *pos
     v.rank = (uint16_t *)(table + idBytes);
     v.pending = (uint8_t *)(v.rank + ranks);
     uint32_t total = 0;
+
     for (uint32_t i = 0; i < ranks; i++)
     {
         v.rank[i] = (uint16_t)total;
+
         for (uint32_t j = i * 32; j < (i + 1) * 32 && j < bits; j++)
         {
             total += population(v.leaders[j]);
@@ -1593,16 +1817,33 @@ static ErrorCode verifyMode(const uint8_t *package, uint32_t size, uint32_t *pos
     {
         goto done;
     }
-    available = available > 8192 ? available - 8192 : 0;
+    if (available > 8192)
+    {
+        available = available - 8192;
+    }
+    else
+    {
+        available = 0;
+    }
     v.typeCapacity = blocks;
+
     while (v.typeCapacity)
     {
         v.hash_size = 2;
+
         while (v.hash_size < 2u * v.typeCapacity)
         {
             v.hash_size *= 2;
         }
-        uint32_t escapes = v.compact && v.typeCapacity >= 255 ? 4096u : 0;
+        uint32_t escapes;
+        if (v.compact && v.typeCapacity >= 255)
+        {
+            escapes = 4096u;
+        }
+        else
+        {
+            escapes = 0;
+        }
         if (v.typeCapacity * sizeof(Types) + 2u * v.hash_size + escapes <= available)
         {
             break;
@@ -1643,7 +1884,14 @@ done:
         (void)hal_big_free(table);
     }
     (void)hal_big_free(scratch);
-    *position = err == ERR_OK ? 0 : v.position;
+    if (err == ERR_OK)
+    {
+        *position = 0;
+    }
+    else
+    {
+        *position = v.position;
+    }
     *budget = v.budget;
     return err;
 }

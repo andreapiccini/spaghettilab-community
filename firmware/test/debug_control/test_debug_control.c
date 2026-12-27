@@ -18,17 +18,26 @@
 #include "system_tables.h"
 #include "debug_points_sbp.h"
 #include "debug_third_sbp.h"
-static uint32_t expectedPt, expectedPc, expectedReason, lastSequence;
+static uint32_t expectedPt;
+static uint32_t expectedPc;
+static uint32_t expectedReason;
+static uint32_t lastSequence;
 static HalQueue *queue;
-static sbb_Frame tx, rx, decoded;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
 static unsigned notices;
-static uint8_t bytes[16384], answered, run_debug;
+static uint8_t bytes[16384];
+static uint8_t answered;
+static uint8_t run_debug;
 static unsigned used;
-static uint32_t ids, wanted;
+static uint32_t ids;
+static uint32_t wanted;
 
 static void pump(void)
 {
     UsbEvent event;
+
     while (hal_queue_receive(queue, &event, 0) == ERR_OK)
     {
         flow_channel_on_usb(&event);
@@ -40,9 +49,11 @@ static void pump(void)
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     used += simUsbTake(bytes + used, sizeof bytes - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && bytes[end])
         {
             end++;
@@ -79,8 +90,10 @@ static void pump(void)
 
 static void sendOnly(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t n, size;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t size;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
@@ -91,6 +104,7 @@ static void sendOnly(void)
 static void request(void)
 {
     sendOnly();
+
     for (unsigned i = 0; i < 100 && !answered; i++)
     {
         pump();
@@ -265,6 +279,7 @@ static void test_timeout_cleans_debug_at_runtime_boundary_and_reuses_all_ids(voi
     TEST_ASSERT_EQUAL(TURN_FINISHED, result);
     run_debug = 1;
     hello();
+
     for (unsigned id = 0; id < 16; id++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, point(0, 6 + id));
@@ -340,6 +355,7 @@ static void test_stopped_notice_retries_full_reply_queue(void)
     sbb_Frame reply = sbb_Frame_init_zero;
     reply.which_body = sbb_Frame_result_tag;
     unsigned n = 0;
+
     while (flow_channel_send(CHANNEL_USB, &reply, PRIORITY_REPLY) == ERR_OK)
     {
         n++;
@@ -350,6 +366,7 @@ static void test_stopped_notice_retries_full_reply_queue(void)
     pump();
     TEST_ASSERT_EQUAL(0, notices);
     simUsbSetSendLimit(UINT16_MAX);
+
     for (unsigned i = 0; i < 200 && !notices; i++)
     {
         pump();
@@ -381,6 +398,7 @@ static unsigned countLog(uint16_t message)
     uint32_t next;
     unsigned found = 0;
     TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(0, records, 32, &count, &next));
+
     for (unsigned i = 0; i < count; i++)
     {
         if (records[i].source == LOG_SOURCE_DEBUG_CONTROL && records[i].message_id == message)
@@ -395,9 +413,23 @@ static unsigned countLog(uint16_t message)
 
 static void test_only_true_conditions_count_and_third_true_visit_stops(void)
 {
-    uint8_t greater[] = {OP_PUSH_I8, 10, OP_LOAD_L, 0, OP_LT_I, OP_HALT};
+    uint8_t greater[] = {
+        OP_PUSH_I8,
+        10,
+        OP_LOAD_L,
+        0,
+        OP_LT_I,
+        OP_HALT,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, conditional(greater, sizeof greater, 3, 0));
-    const unsigned values[] = {11, 5, 11, 5, 11};
+    const unsigned values[] = {
+        11,
+        5,
+        11,
+        5,
+        11,
+    };
+
     for (unsigned i = 0; i < 5; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_reset_context(0));
@@ -406,7 +438,16 @@ static void test_only_true_conditions_count_and_third_true_visit_stops(void)
         ctx->locals[0] = values[i];
         TurnResult result;
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(0, &result));
-        TEST_ASSERT_EQUAL(i == 4 ? TURN_WAITING : TURN_FINISHED, result);
+        UNITY_INT selectedExpected;
+        if (i == 4)
+        {
+            selectedExpected = TURN_WAITING;
+        }
+        else
+        {
+            selectedExpected = TURN_FINISHED;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected, result);
     }
     pump();
     TEST_ASSERT_EQUAL(1, notices);
@@ -415,6 +456,7 @@ static void test_only_true_conditions_count_and_third_true_visit_stops(void)
 static void test_log_only_continues_after_count_threshold_and_counter_saturates(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, conditional(NULL, 0, 3, 1));
+
     for (unsigned i = 0; i < 4; i++)
     {
         interpreter_reset_context(0);
@@ -432,6 +474,7 @@ static void test_log_only_continues_after_count_threshold_and_counter_saturates(
     request();
     TEST_ASSERT_EQUAL(ERR_OK, rx.body.result.error);
     TEST_ASSERT_EQUAL(ERR_OK, conditional(NULL, 0, UINT16_MAX, 1));
+
     for (unsigned i = 0; i < 65540; i++)
     {
         interpreter_reset_context(0);
@@ -444,7 +487,13 @@ static void test_log_only_continues_after_count_threshold_and_counter_saturates(
 
 static void test_bad_condition_or_wide_count_never_allocates_a_slot(void)
 {
-    uint8_t store[] = {OP_PUSH_I8, 1, OP_STORE_G, 0, OP_HALT};
+    uint8_t store[] = {
+        OP_PUSH_I8,
+        1,
+        OP_STORE_G,
+        0,
+        OP_HALT,
+    };
     TEST_ASSERT_EQUAL(DBG_INVALID_CONDITION, conditional(store, sizeof store, 0, 0));
     TEST_ASSERT_EQUAL(DBG_INVALID_CONDITION, conditional(NULL, 0, 65536, 0));
     TEST_ASSERT_EQUAL(ERR_OK, point(0, 0));
@@ -453,8 +502,16 @@ static void test_bad_condition_or_wide_count_never_allocates_a_slot(void)
 
 static void test_condition_math_failure_is_false_warns_once_and_can_recover(void)
 {
-    uint8_t divide[] = {OP_PUSH_I8, 1, OP_LOAD_L, 0, OP_DIV_I, OP_HALT};
+    uint8_t divide[] = {
+        OP_PUSH_I8,
+        1,
+        OP_LOAD_L,
+        0,
+        OP_DIV_I,
+        OP_HALT,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, conditional(divide, sizeof divide, 0, 0));
+
     for (unsigned i = 0; i < 3; i++)
     {
         interpreter_reset_context(0);
@@ -558,6 +615,7 @@ static void test_third_pt_step_moves_one_byte_and_other_two_keep_running(void)
     TurnResult result;
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(2, &result));
     TEST_ASSERT_EQUAL(TURN_WAITING, result);
+
     for (unsigned pt = 0; pt < 2; pt++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(pt, &result));
@@ -573,6 +631,7 @@ static void test_third_pt_step_moves_one_byte_and_other_two_keep_running(void)
     TEST_ASSERT_EQUAL(start + 1, contexts[2].pc);
     TEST_ASSERT_EQUAL(1, contexts[2].instr_count);
     TEST_ASSERT_TRUE(contexts[2].debug_flags & 1);
+
     for (unsigned pt = 0; pt < 2; pt++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_run_turn(pt, &result));
@@ -647,12 +706,22 @@ static void test_resume_does_not_make_an_operation_ready_and_step_trap_stays_err
     TEST_ASSERT_EQUAL(ERR_OK, control(sbb_Frame_pause_tag, 0));
     expectedReason = 1;
     TurnResult result;
-    for (unsigned pc = 2; pc <= 5; pc += pc == 2 ? 2 : 1)
+
+    for (unsigned pc = 2; pc <= 5;)
     {
         expectedPc = pc;
         TEST_ASSERT_EQUAL(ERR_OK, control(sbb_Frame_step_tag, 0));
         interpreter_run_turn(0, &result);
         pump();
+
+        if (pc == 2)
+        {
+            pc += 2;
+        }
+        else
+        {
+            pc += 1;
+        }
     }
     TEST_ASSERT_EQUAL(TURN_ERROR, result);
     TEST_ASSERT_EQUAL(PT_ERROR, contexts[0].state);
@@ -671,10 +740,12 @@ static void test_variable_pages_are_one_frozen_snapshot_and_fit_worst_cell_value
         contexts[0].stack[i] = UINT32_MAX;
     }
     contexts[0].sp = VM_STACK_CELLS;
+
     for (unsigned i = 0; i < VM_LOCALS; i++)
     {
         contexts[0].locals[i] = UINT32_MAX;
     }
+
     for (unsigned i = 0; i < VM_GLOBALS; i++)
     {
         globals[i] = UINT32_MAX;
@@ -693,6 +764,7 @@ static void test_variable_pages_are_one_frozen_snapshot_and_fit_worst_cell_value
     TEST_ASSERT_EQUAL(ERR_OK, control(sbb_Frame_resume_tag, 0));
     memset(globals, 0, sizeof globals);
     memset(contexts[0].stack, 0, sizeof contexts[0].stack);
+
     for (unsigned offset = 32; offset < 256; offset += 32)
     {
         readVars(0, snapshot, offset, 32);
@@ -704,6 +776,7 @@ static void test_variable_pages_are_one_frozen_snapshot_and_fit_worst_cell_value
         TEST_ASSERT_EQUAL(offset == 224, v->last);
         TEST_ASSERT_EQUAL(UINT32_MAX, v->stack[0]);
         TEST_ASSERT_EQUAL(UINT32_MAX, v->locals[15]);
+
         for (unsigned i = 0; i < v->globals_count; i++)
         {
             TEST_ASSERT_EQUAL(UINT32_MAX, v->globals[i]);
@@ -733,6 +806,7 @@ static void fillReplyQueue(void)
     sbb_Frame reply = sbb_Frame_init_zero;
     reply.which_body = sbb_Frame_result_tag;
     unsigned n = 0;
+
     while (flow_channel_send(CHANNEL_USB, &reply, PRIORITY_REPLY) == ERR_OK)
     {
         n++;
@@ -752,6 +826,7 @@ static void beginDeferredVariables(void)
 static void drainReply(void)
 {
     simUsbSetSendLimit(UINT16_MAX);
+
     for (unsigned i = 0; i < 200 && !answered; i++)
     {
         pump();
@@ -799,6 +874,7 @@ static void test_reset_context_clears_a_pending_resume_skip_and_empty_debug_path
 static void test_scheduler_debug_boundary_and_full_queue_have_no_late_side_effect(void)
 {
     const RuntimeCommand trigger = {.kind = CMD_DEBUG};
+
     for (unsigned i = 0; i < 16; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, scheduler_post_command(&trigger));
@@ -815,6 +891,7 @@ static void test_scheduler_debug_boundary_and_full_queue_have_no_late_side_effec
     tx.which_body = sbb_Frame_pause_tag;
     sendOnly();
     UsbEvent event;
+
     while (hal_queue_receive(queue, &event, 0) == ERR_OK)
     {
         flow_channel_on_usb(&event);
@@ -840,25 +917,30 @@ static void test_evicted_stopped_notification_is_retried_without_duplicate_or_sa
     /* Stop was accepted, then replies evict it while the link is blocked. */
     sbb_Frame reply = sbb_Frame_init_zero;
     reply.which_body = sbb_Frame_result_tag;
+
     while (flow_channel_send(CHANNEL_USB, &reply, PRIORITY_REPLY) == ERR_OK)
     {
     }
     pump();
     TEST_ASSERT_EQUAL(0, notices);
     simUsbSetSendLimit(UINT16_MAX);
+
     for (unsigned i = 0; i < 200 && !notices; i++)
     {
         pump();
     }
     TEST_ASSERT_EQUAL(1, notices);
+
     for (unsigned i = 0; i < 10; i++)
     {
         pump();
     }
     TEST_ASSERT_EQUAL(1, notices);
-    uint8_t pending_stop, delivered;
-    TEST_ASSERT_EQUAL(ERR_OK, flow_channel_stop_state(0, flow_channel_epoch(), lastSequence,
-                                                      &pending_stop, &delivered));
+    uint8_t pending_stop;
+    uint8_t delivered;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        flow_channel_stop_state(0, flow_channel_epoch(), lastSequence, &pending_stop, &delivered));
     TEST_ASSERT_FALSE(pending_stop);
     TEST_ASSERT_TRUE(delivered);
     TEST_ASSERT_FALSE(flow_channel_retained_pending(flow_channel_epoch()));

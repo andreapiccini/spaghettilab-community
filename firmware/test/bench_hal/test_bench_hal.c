@@ -7,12 +7,24 @@
 #include "hal_pulse.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static unsigned allocations, frees, live, queueCreates, receives, rxCalls;
-static ErrorCode admission, terminal, rxAdmission, rxTerminal;
-static uint8_t allocationFail, queueFail, receiving;
+static unsigned allocations;
+static unsigned frees;
+static unsigned live;
+static unsigned queueCreates;
+static unsigned receives;
+static unsigned rxCalls;
+static ErrorCode admission;
+static ErrorCode terminal;
+static ErrorCode rxAdmission;
+static ErrorCode rxTerminal;
+static uint8_t allocationFail;
+static uint8_t queueFail;
+static uint8_t receiving;
 static uint16_t *stream_buffer;
-static uint32_t streamCount, reported;
-static uint8_t pending, oversized;
+static uint32_t streamCount;
+static uint32_t reported;
+static uint8_t pending;
+static uint8_t oversized;
 static uint16_t pulseLength;
 static int queueToken;
 
@@ -87,13 +99,38 @@ ErrorCode hal_queue_receive(HalQueue *q, void *out, uint32_t wait)
                 stream_buffer[i] = 1650;
             }
         }
-        *(HalCompletion *)out =
-            (HalCompletion){1, terminal, oversized ? streamCount + 1 : streamCount};
+        uint16_t selectedLength;
+        if (oversized)
+        {
+            selectedLength = streamCount + 1;
+        }
+        else
+        {
+            selectedLength = streamCount;
+        }
+        *(HalCompletion *)out = (HalCompletion){1, terminal, selectedLength};
     }
     else
     {
-        *(HalCompletion *)out =
-            (HalCompletion){receiving ? 2 : 1, receiving ? rxTerminal : terminal, pulseLength};
+        uint16_t selectedOperationId;
+        if (receiving)
+        {
+            selectedOperationId = 2;
+        }
+        else
+        {
+            selectedOperationId = 1;
+        }
+        ErrorCode selectedStatus;
+        if (receiving)
+        {
+            selectedStatus = rxTerminal;
+        }
+        else
+        {
+            selectedStatus = terminal;
+        }
+        *(HalCompletion *)out = (HalCompletion){selectedOperationId, selectedStatus, pulseLength};
     }
     return ERR_OK;
 }
@@ -181,7 +218,12 @@ ErrorCode hal_pulse_receive(RowId row, uint32_t *items, uint16_t n, uint32_t idl
 
 static ErrorCode stream(void)
 {
-    char *args[] = {"stream", "1", "10000", "10000"};
+    char *args[] = {
+        "stream",
+        "1",
+        "10000",
+        "10000",
+    };
     return benchStream(4, args);
 }
 
@@ -200,6 +242,7 @@ static void test_stream_setup_failure_does_not_acquire_buffer(void)
 static void test_repeated_stream_releases_only_after_completion(void)
 {
     unsigned queuesBefore = queueCreates;
+
     for (unsigned i = 0; i < 3; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, stream());
@@ -232,7 +275,10 @@ static void test_stream_rejects_impossible_completion_length(void)
 
 static void test_onewire_does_not_read_failed_or_oversized_completion(void)
 {
-    char *args[] = {"onewire_reset", "0"};
+    char *args[] = {
+        "onewire_reset",
+        "0",
+    };
     admission = HAL_BUSY;
     TEST_ASSERT_EQUAL(HAL_BUSY, benchOnewireReset(2, args));
     TEST_ASSERT_EQUAL(0, receives);
@@ -249,7 +295,10 @@ static void test_onewire_does_not_read_failed_or_oversized_completion(void)
 
 static void test_onewire_receive_failures_and_exact_capacity(void)
 {
-    char *args[] = {"onewire_reset", "0"};
+    char *args[] = {
+        "onewire_reset",
+        "0",
+    };
     rxAdmission = HAL_BUSY;
     TEST_ASSERT_EQUAL(HAL_BUSY, benchOnewireReset(2, args));
     TEST_ASSERT_EQUAL(1, rxCalls);

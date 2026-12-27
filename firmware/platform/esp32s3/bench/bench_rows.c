@@ -10,12 +10,20 @@ static HalQueue *queue;
 
 static ErrorCode prepare(void)
 {
-    return queue ? ERR_OK : hal_queue_create(4, sizeof(HalCompletion), &queue);
+    if (queue)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return hal_queue_create(4, sizeof(HalCompletion), &queue);
+    }
 }
 
 static ErrorCode waitDone(void)
 {
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 1000000) != ERR_OK)
     {
     }
@@ -56,7 +64,14 @@ ErrorCode benchGates(int argc, char **argv)
     {
         err = hal_row_set_gates((RowId)row, state, (Completion){queue, 1});
     }
-    return err == ERR_OK ? waitDone() : err;
+    if (err == ERR_OK)
+    {
+        return waitDone();
+    }
+    else
+    {
+        return err;
+    }
 }
 
 ErrorCode benchGatesRead(int argc, char **argv)
@@ -83,7 +98,23 @@ ErrorCode benchGatesRead(int argc, char **argv)
     }
     if (err == ERR_OK)
     {
-        printf("%s\n", state == GATES_VCC ? "vcc" : state == GATES_GND ? "gnd" : "hiz");
+        const char *selectedText;
+        if (state == GATES_VCC)
+        {
+            selectedText = "vcc";
+        }
+        else
+        {
+            if (state == GATES_GND)
+            {
+                selectedText = "gnd";
+            }
+            else
+            {
+                selectedText = "hiz";
+            }
+        }
+        printf("%s\n", selectedText);
     }
     return err;
 }

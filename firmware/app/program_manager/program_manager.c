@@ -18,9 +18,22 @@ ProgramManager manager;
 /* PRG-03/04: serialized transitions; Status remains available during trial. */
 static void control(FlowChannel channel, const sbb_Frame *frame)
 {
-    uint8_t kind = frame->which_body == sbb_Frame_start_tag  ? CMD_SWAP
-                   : frame->which_body == sbb_Frame_stop_tag ? CMD_PACKAGE_STOP
-                                                             : CMD_DELETE;
+    uint8_t kind;
+    if (frame->which_body == sbb_Frame_start_tag)
+    {
+        kind = CMD_SWAP;
+    }
+    else
+    {
+        if (frame->which_body == sbb_Frame_stop_tag)
+        {
+            kind = CMD_PACKAGE_STOP;
+        }
+        else
+        {
+            kind = CMD_DELETE;
+        }
+    }
     (void)hal_lock(manager.lock);
     ErrorCode err = ERR_OK;
     if (kind == CMD_SWAP && manager.startGuard)
@@ -94,13 +107,15 @@ static void status(FlowChannel channel, const sbb_Frame *frame)
     hal_lock(manager.lock);
     snapshot.program_state = manager.state;
     snapshot.running_count = manager.running_count;
+
     for (unsigned i = 0; i < manager.running_count; i++)
     {
         snapshot.running[i] = manager.running[i];
     }
     snapshot.slowest_turn_us = manager.slowest;
     hal_unlock(manager.lock);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     if (internal_bus_read(TOPIC_BOARD_MODE, bytes, &len, &when, &quality) == ERR_OK && len == 4)
@@ -168,9 +183,19 @@ ErrorCode program_manager_init(void)
     {
         err = program_loader_register();
     }
-    const uint16_t tags[] = {sbb_Frame_start_tag, sbb_Frame_stop_tag, sbb_Frame_delete_tag,
-                             sbb_Frame_status_tag};
-    FlowHandler handlers[] = {control, control, control, status};
+    const uint16_t tags[] = {
+        sbb_Frame_start_tag,
+        sbb_Frame_stop_tag,
+        sbb_Frame_delete_tag,
+        sbb_Frame_status_tag,
+    };
+    FlowHandler handlers[] = {
+        control,
+        control,
+        control,
+        status,
+    };
+
     for (unsigned i = 0; err == ERR_OK && i < 4; i++)
     {
         err = flow_channel_register(tags[i], handlers[i]);
@@ -213,8 +238,15 @@ static ErrorCode bootSaved(uint8_t stopped)
     if (stopped)
     {
         hal_lock(manager.lock);
-        ErrorCode admission =
-            manager.busy || manager.ready || manager.executing ? PRG_STATE_NOT_ALLOWED : ERR_OK;
+        ErrorCode admission;
+        if (manager.busy || manager.ready || manager.executing)
+        {
+            admission = PRG_STATE_NOT_ALLOWED;
+        }
+        else
+        {
+            admission = ERR_OK;
+        }
         if (admission == ERR_OK)
         {
             manager.stoppedBootError = ERR_OK;
@@ -231,17 +263,33 @@ static ErrorCode bootSaved(uint8_t stopped)
         return ERR_OK;
     }
     const uint8_t *bytes;
-    uint32_t size, at = 0;
+    uint32_t size;
+    uint32_t at = 0;
     ErrorCode err = hal_storage_map((PartitionId)(PARTITION_PKG_0 + manager.active), &bytes, &size);
-    uint32_t total = err == ERR_OK && size >= 16 ? pkgU32(bytes + 8) : 0;
+    uint32_t total;
+    if (err == ERR_OK && size >= 16)
+    {
+        total = pkgU32(bytes + 8);
+    }
+    else
+    {
+        total = 0;
+    }
     if (err == ERR_OK)
     {
-        err = total <= size ? program_manager_verify(bytes, total, &at) : PRG_INTEGRITY;
+        if (total <= size)
+        {
+            err = program_manager_verify(bytes, total, &at);
+        }
+        else
+        {
+            err = PRG_INTEGRITY;
+        }
     }
     if (err != ERR_OK)
     {
-        diagnostics_log(LOG_ERROR, LOG_SOURCE_PROGRAM_MANAGER, PRG_INTEGRITY, manager.active,
-                        (int32_t)at);
+        diagnostics_log(
+            LOG_ERROR, LOG_SOURCE_PROGRAM_MANAGER, PRG_INTEGRITY, manager.active, (int32_t)at);
         if (stopped)
         {
             manager.stoppedBootError = err;
@@ -253,7 +301,14 @@ static ErrorCode bootSaved(uint8_t stopped)
     }
     manager.candidate = manager.active;
     manager.ready = manager.busy = 1;
-    manager.boot = stopped ? PROGRAM_BOOT_STOPPED : PROGRAM_BOOT_RUNNING;
+    if (stopped)
+    {
+        manager.boot = PROGRAM_BOOT_STOPPED;
+    }
+    else
+    {
+        manager.boot = PROGRAM_BOOT_RUNNING;
+    }
     manager.jobKind = CMD_SWAP;
     manager.jobSession = manager.session;
     manager.token++;
@@ -285,7 +340,15 @@ ErrorCode program_manager_boot_stopped(void)
 ErrorCode program_manager_boot_stopped_poll(void)
 {
     hal_lock(manager.lock);
-    ErrorCode err = manager.busy ? HAL_BUSY : manager.stoppedBootError;
+    ErrorCode err;
+    if (manager.busy)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = manager.stoppedBootError;
+    }
     hal_unlock(manager.lock);
     return err;
 }
@@ -294,6 +357,7 @@ ErrorCode program_manager_boot_stopped_poll(void)
 ErrorCode program_manager_round(void)
 {
     ProgramEvent event;
+
     while (hal_queue_receive(manager.events, &event, 0) == ERR_OK)
     {
         (void)hal_lock(manager.lock);
@@ -309,17 +373,19 @@ ErrorCode program_manager_round(void)
         ErrorCode err = event.error;
         if (event.kind == PM_TRIAL_OK)
         {
-            err = settings_write(SETTING_PACKAGE_SHA256, manager.digest, 32,
-                                 LOG_SOURCE_PROGRAM_MANAGER);
+            err = settings_write(
+                SETTING_PACKAGE_SHA256, manager.digest, 32, LOG_SOURCE_PROGRAM_MANAGER);
             if (err == ERR_OK)
             {
-                err = settings_write(SETTING_PACKAGE_NAME, (uint8_t *)manager.name,
-                                     (uint16_t)strlen(manager.name), LOG_SOURCE_PROGRAM_MANAGER);
+                err = settings_write(SETTING_PACKAGE_NAME,
+                                     (uint8_t *)manager.name,
+                                     (uint16_t)strlen(manager.name),
+                                     LOG_SOURCE_PROGRAM_MANAGER);
             }
             if (err == ERR_OK)
             {
-                err = settings_write(SETTING_PACKAGE_ACTIVE_SLOT, &event.slot, 1,
-                                     LOG_SOURCE_PROGRAM_MANAGER);
+                err = settings_write(
+                    SETTING_PACKAGE_ACTIVE_SLOT, &event.slot, 1, LOG_SOURCE_PROGRAM_MANAGER);
             }
             if (err != ERR_OK)
             {
@@ -392,9 +458,21 @@ ErrorCode program_manager_round(void)
         else if (event.kind == PM_FAILED || event.kind == PM_RESTORED)
         {
             manager.active = event.oldSlot;
-            manager.state = manager.baseState = event.oldSlot == 255 ? PACKAGE_EMPTY
-                                                : event.boot         ? PACKAGE_STOPPED
-                                                                     : PACKAGE_ACTIVE;
+            if (event.oldSlot == 255)
+            {
+                manager.state = manager.baseState = PACKAGE_EMPTY;
+            }
+            else
+            {
+                if (event.boot)
+                {
+                    manager.state = manager.baseState = PACKAGE_STOPPED;
+                }
+                else
+                {
+                    manager.state = manager.baseState = PACKAGE_ACTIVE;
+                }
+            }
         }
         else if (event.kind == PM_DETACHED)
         {
@@ -402,8 +480,14 @@ ErrorCode program_manager_round(void)
         }
         else
         {
-            manager.state = manager.baseState =
-                manager.active == 255 ? PACKAGE_EMPTY : PACKAGE_ACTIVE;
+            if (manager.active == 255)
+            {
+                manager.state = manager.baseState = PACKAGE_EMPTY;
+            }
+            else
+            {
+                manager.state = manager.baseState = PACKAGE_ACTIVE;
+            }
         }
         (void)hal_unlock(manager.lock);
         if (reply)
@@ -453,9 +537,22 @@ ErrorCode program_manager_factory_poll(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(manager.lock);
-    ErrorCode err = !manager.factoryActive ? PRG_STATE_NOT_ALLOWED
-                    : !manager.factoryDone ? HAL_BUSY
-                                           : manager.factoryError;
+    ErrorCode err;
+    if (!manager.factoryActive)
+    {
+        err = PRG_STATE_NOT_ALLOWED;
+    }
+    else
+    {
+        if (!manager.factoryDone)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            err = manager.factoryError;
+        }
+    }
     hal_unlock(manager.lock);
     return err;
 }
@@ -478,8 +575,8 @@ ErrorCode program_manager_execution(ProgramExecution *snapshot)
         return HAL_INVALID_PARAM;
     }
     hal_lock(manager.lock);
-    *snapshot = (ProgramExecution){manager.state, manager.loaded, manager.executing, manager.busy,
-                                   manager.delete_epoch};
+    *snapshot = (ProgramExecution){
+        manager.state, manager.loaded, manager.executing, manager.busy, manager.delete_epoch};
     hal_unlock(manager.lock);
     return ERR_OK;
 }

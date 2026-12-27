@@ -70,9 +70,10 @@ int main(void)
     hal_queue_create(16, sizeof(UsbEvent), &comm);
     flow_channel_init(comm);
     meter_init(queue);
-    uint8_t local, subscriber;
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0,
-                         &local);
+    uint8_t local;
+    uint8_t subscriber;
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, 0, OWNER_PROTOTHREAD(0), 10, 0, &local);
     internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, count, &subscriber);
     internal_bus_subscribe(0x200, subscriber, NULL);
     atomic_store(&producing, 1);
@@ -88,6 +89,7 @@ int main(void)
     HalCompletion filler = {.operation_id = 777};
     hal_queue_send(queue, &filler);
     uint64_t deadline = hal_time_us() + 60000;
+
     while (hal_time_us() < deadline)
     {
         meter_round();

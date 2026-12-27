@@ -46,7 +46,16 @@ if (isolated != HAL_BUSY)
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
         (void)runtime_services_publish_open();
 #endif
-        emit(PM_FAILED, action == 1 ? pending_command.arg : restore_token, isolated, 255, old);
+        uint16_t selectedToken;
+        if (action == 1)
+        {
+            selectedToken = pending_command.arg;
+        }
+        else
+        {
+            selectedToken = restore_token;
+        }
+        emit(PM_FAILED, selectedToken, isolated, 255, old);
     }
     else if (action == 2)
     {

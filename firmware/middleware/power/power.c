@@ -42,14 +42,23 @@ static struct
     HalLock *lock;
     PowerReading reading;
     Phase phase;
-    uint8_t pending, sequence, failures, configured;
+    uint8_t pending;
+    uint8_t sequence;
+    uint8_t failures;
+    uint8_t configured;
     uint16_t operation;
-    uint8_t tx[3], rx[2];
+    uint8_t tx[3];
+    uint8_t rx[2];
     uint16_t voltage;
-    float currentGain, offsetMa, voltageGain;
-    uint64_t nextCycle, nextPublish, cycleStarted;
+    float currentGain;
+    float offsetMa;
+    float voltageGain;
+    uint64_t nextCycle;
+    uint64_t nextPublish;
+    uint64_t cycleStarted;
     /* Both refresh request fields and reading_started are protected by p.lock. */
-    uint64_t refreshNotBefore, readingStarted;
+    uint64_t refreshNotBefore;
+    uint64_t readingStarted;
     uint8_t refreshPending;
 #if PAIR_JOB
     HalBusRegisterPair pair;
@@ -61,15 +70,31 @@ static struct
  * firmware context. Observation must not replace any admission/time check. */
 static struct
 {
-    uint64_t lastRoundUs, maxRoundAtUs, lastSampleUs, submittedUs, maxSampleAtUs;
-    uint32_t maxRoundGapUs, maxQueueWaitUs, maxCallbackDelayUs, maxSampleGapUs, maxDueLatenessUs;
+    uint64_t lastRoundUs;
+    uint64_t maxRoundAtUs;
+    uint64_t lastSampleUs;
+    uint64_t submittedUs;
+    uint64_t maxSampleAtUs;
+    uint32_t maxRoundGapUs;
+    uint32_t maxQueueWaitUs;
+    uint32_t maxCallbackDelayUs;
+    uint32_t maxSampleGapUs;
+    uint32_t maxDueLatenessUs;
 } sbb_power_freshness_diag;
 
 _Static_assert(sizeof sbb_power_freshness_diag <= 64, "Power freshness bench metadata");
 
 static void freshnessMax(uint32_t *maximum, uint64_t value)
 {
-    uint32_t bounded = value > UINT32_MAX ? UINT32_MAX : (uint32_t)value;
+    uint32_t bounded;
+    if (value > UINT32_MAX)
+    {
+        bounded = UINT32_MAX;
+    }
+    else
+    {
+        bounded = (uint32_t)value;
+    }
     if (bounded > *maximum)
     {
         *maximum = bounded;
@@ -82,7 +107,11 @@ static void freshnessMax(uint32_t *maximum, uint64_t value)
 static struct
 {
     uint64_t last;
-    uint32_t sequence, pairs, errors, total_us, max_us;
+    uint32_t sequence;
+    uint32_t pairs;
+    uint32_t errors;
+    uint32_t total_us;
+    uint32_t max_us;
     uint8_t overflow;
 } powerProfile;
 
@@ -94,9 +123,20 @@ static void powerProfileReport(uint64_t now)
         return;
     }
     powerProfile.sequence = (powerProfile.sequence + 1u) & 0x0fffffffu;
-    diagnostics_log(LOG_INFO, LOG_SOURCE_POWER, LOG_MSG_CPU_PROFILE_WINDOW,
+    int32_t selectedArg1;
+    if (span <= INT32_MAX)
+    {
+        selectedArg1 = (int32_t)span;
+    }
+    else
+    {
+        selectedArg1 = 0;
+    }
+    diagnostics_log(LOG_INFO,
+                    LOG_SOURCE_POWER,
+                    LOG_MSG_CPU_PROFILE_WINDOW,
                     (int32_t)(powerProfile.sequence * 4u + 1u),
-                    span <= INT32_MAX ? (int32_t)span : 0);
+                    selectedArg1);
     if (powerProfile.overflow || span > INT32_MAX || powerProfile.pairs > INT32_MAX ||
         powerProfile.errors > INT32_MAX || powerProfile.total_us > INT32_MAX)
     {
@@ -104,10 +144,16 @@ static void powerProfileReport(uint64_t now)
     }
     else
     {
-        diagnostics_log(LOG_INFO, LOG_SOURCE_POWER, LOG_MSG_CPU_PROFILE_POWER_COUNTS,
-                        (int32_t)powerProfile.pairs, (int32_t)powerProfile.errors);
-        diagnostics_log(LOG_INFO, LOG_SOURCE_POWER, LOG_MSG_CPU_PROFILE_POWER_WALL,
-                        (int32_t)powerProfile.total_us, (int32_t)powerProfile.max_us);
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_POWER,
+                        LOG_MSG_CPU_PROFILE_POWER_COUNTS,
+                        (int32_t)powerProfile.pairs,
+                        (int32_t)powerProfile.errors);
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_POWER,
+                        LOG_MSG_CPU_PROFILE_POWER_WALL,
+                        (int32_t)powerProfile.total_us,
+                        (int32_t)powerProfile.max_us);
     }
     powerProfile.last = now;
     powerProfile.pairs = powerProfile.errors = powerProfile.total_us = powerProfile.max_us = 0;
@@ -170,8 +216,8 @@ ErrorCode power_init(HalQueue *queue)
     uint8_t sub;
     if (err == ERR_OK)
     {
-        err = internal_bus_add_subscriber(LOG_SOURCE_POWER, SUBSCRIBER_SYSTEM_ACTION,
-                                          settingsChanged, &sub);
+        err = internal_bus_add_subscriber(
+            LOG_SOURCE_POWER, SUBSCRIBER_SYSTEM_ACTION, settingsChanged, &sub);
     }
     if (err == ERR_OK)
     {
@@ -241,9 +287,13 @@ ErrorCode power_request_refresh(uint64_t not_before)
  * outside performance windows; no hot-path message, API or extra timer. */
 static struct
 {
-    uint32_t failures, fastRetries;
+    uint32_t failures;
+    uint32_t fastRetries;
     uint64_t lastFailureUs;
-    uint32_t phaseStatus, pairSpanUs, readingAgeUs, previousFailures;
+    uint32_t phaseStatus;
+    uint32_t pairSpanUs;
+    uint32_t readingAgeUs;
+    uint32_t previousFailures;
 } sbb_power_retry_stats;
 
 _Static_assert(sizeof sbb_power_retry_stats <= 32, "Bounded recovery experiment metadata");
@@ -256,15 +306,35 @@ static void failure(ErrorCode cause)
      * reason and actual span, without logging or changing retry/admission. */
     sbb_power_retry_stats.phaseStatus = ((uint32_t)p.phase << 16) | (uint32_t)cause;
 #if PAIR_JOB
-    uint64_t span = p.pair.completed_us >= p.pair.started_us
-                        ? p.pair.completed_us - p.pair.started_us
-                        : UINT64_MAX;
+    uint64_t span;
+    if (p.pair.completed_us >= p.pair.started_us)
+    {
+        span = p.pair.completed_us - p.pair.started_us;
+    }
+    else
+    {
+        span = UINT64_MAX;
+    }
 #else
     uint64_t span = hal_time_us() - p.cycleStarted;
 #endif
     uint64_t age = hal_time_us() - p.reading.timestamp_us;
-    sbb_power_retry_stats.pairSpanUs = span <= UINT32_MAX ? (uint32_t)span : UINT32_MAX;
-    sbb_power_retry_stats.readingAgeUs = age <= UINT32_MAX ? (uint32_t)age : UINT32_MAX;
+    if (span <= UINT32_MAX)
+    {
+        sbb_power_retry_stats.pairSpanUs = (uint32_t)span;
+    }
+    else
+    {
+        sbb_power_retry_stats.pairSpanUs = UINT32_MAX;
+    }
+    if (age <= UINT32_MAX)
+    {
+        sbb_power_retry_stats.readingAgeUs = (uint32_t)age;
+    }
+    else
+    {
+        sbb_power_retry_stats.readingAgeUs = UINT32_MAX;
+    }
     sbb_power_retry_stats.previousFailures = p.failures;
 #endif
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
@@ -281,11 +351,23 @@ static void failure(ErrorCode cause)
         hal_unlock(p.lock);
     }
     /* Retry configuration if startup did not complete, otherwise a new pair. */
-    p.phase = p.configured ? VOLTAGE : CONFIG;
+    if (p.configured)
+    {
+        p.phase = VOLTAGE;
+    }
+    else
+    {
+        p.phase = CONFIG;
+    }
 #if defined(SBB_EXPERIMENT_POWER_BOUNDED_RETRY) && SBB_EXPERIMENT_POWER_BOUNDED_RETRY
     uint64_t now = hal_time_us();
     uint8_t retry = p.configured && p.failures == 1;
-    p.nextCycle = now + (retry ? 20000u : PERIOD_US);
+    uint32_t cyclePeriodUs = PERIOD_US;
+    if (retry)
+    {
+        cyclePeriodUs = 20000u;
+    }
+    p.nextCycle = now + cyclePeriodUs;
     if (sbb_power_retry_stats.failures < UINT32_MAX)
     {
         ++sbb_power_retry_stats.failures;
@@ -314,7 +396,8 @@ ErrorCode power_round(void)
         return HAL_INVALID_PARAM;
     }
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
-    uint64_t observed = hal_time_us(), previous = sbb_power_freshness_diag.lastRoundUs;
+    uint64_t observed = hal_time_us();
+    uint64_t previous = sbb_power_freshness_diag.lastRoundUs;
     if (previous && observed >= previous &&
         observed - previous > sbb_power_freshness_diag.maxRoundGapUs)
     {
@@ -357,11 +440,27 @@ ErrorCode power_round(void)
     {
         p.nextCycle = now; /* Both registers belong to this immediate pair. */
     }
-    uint16_t tx_len = 1, rx_len = 2;
+    uint16_t tx_len = 1;
+    uint16_t rx_len = 2;
     if (p.phase == CONFIG || p.phase == CALIBRATION)
     {
-        uint16_t value = p.phase == CONFIG ? 0x4097u : 2048u;
-        p.tx[0] = p.phase == CONFIG ? 0 : 5;
+        uint16_t value;
+        if (p.phase == CONFIG)
+        {
+            value = 0x4097u;
+        }
+        else
+        {
+            value = 2048u;
+        }
+        if (p.phase == CONFIG)
+        {
+            p.tx[0] = 0;
+        }
+        else
+        {
+            p.tx[0] = 5;
+        }
         p.tx[1] = (uint8_t)(value >> 8);
         p.tx[2] = (uint8_t)value;
         tx_len = 3;
@@ -369,7 +468,14 @@ ErrorCode power_round(void)
     }
     else
     {
-        p.tx[0] = p.phase == VOLTAGE ? 2 : 4;
+        if (p.phase == VOLTAGE)
+        {
+            p.tx[0] = 2;
+        }
+        else
+        {
+            p.tx[0] = 4;
+        }
         if (p.phase == VOLTAGE)
         {
             p.cycleStarted = hal_time_us();
@@ -394,8 +500,17 @@ ErrorCode power_round(void)
         return err;
     }
 #endif
+    uint8_t *selectedRx;
+    if (rx_len)
+    {
+        selectedRx = p.rx;
+    }
+    else
+    {
+        selectedRx = NULL;
+    }
     ErrorCode err =
-        hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, p.tx, tx_len, rx_len ? p.rx : NULL, rx_len, done);
+        hal_bus_transfer(BUS_I2C_INTERNAL, 0x40, p.tx, tx_len, selectedRx, rx_len, done);
     if (err != ERR_OK)
     {
         p.pending = 0;
@@ -415,7 +530,15 @@ ErrorCode power_on_completion(const HalCompletion *item)
         return ERR_OK;
     }
     p.pending = 0;
-    uint16_t expected = p.phase <= CALIBRATION ? 0 : 2;
+    uint16_t expected;
+    if (p.phase <= CALIBRATION)
+    {
+        expected = 0;
+    }
+    else
+    {
+        expected = 2;
+    }
 #if PAIR_JOB
     if (p.phase == VOLTAGE)
     {
@@ -424,8 +547,24 @@ ErrorCode power_on_completion(const HalCompletion *item)
 #endif
     if (item->status != ERR_OK || item->length != expected)
     {
-        failure(item->status != ERR_OK ? item->status : PWR_READING_FAILED);
-        return item->status != ERR_OK ? item->status : PWR_READING_FAILED;
+        ErrorCode selectedCause;
+        if (item->status != ERR_OK)
+        {
+            selectedCause = item->status;
+        }
+        else
+        {
+            selectedCause = PWR_READING_FAILED;
+        }
+        failure(selectedCause);
+        if (item->status != ERR_OK)
+        {
+            return item->status;
+        }
+        else
+        {
+            return PWR_READING_FAILED;
+        }
     }
     if (p.phase == CONFIG)
     {
@@ -471,10 +610,19 @@ ErrorCode power_on_completion(const HalCompletion *item)
         uint16_t raw = (uint16_t)((p.pair.data[2] << 8) | p.pair.data[3]);
 #endif
         /* Explicit sign extension, independent of unsigned-to-signed casts. */
-        int32_t signedRaw = raw < 0x8000 ? raw : (int32_t)raw - 65536;
+        int32_t signedRaw;
+        if (raw < 0x8000)
+        {
+            signedRaw = raw;
+        }
+        else
+        {
+            signedRaw = (int32_t)raw - 65536;
+        }
         PowerReading reading = {p.voltage * 0.00125f * p.voltageGain,
                                 signedRaw * 0.0000625f * p.currentGain + p.offsetMa * 0.001f,
-                                completed, ERR_OK};
+                                completed,
+                                ERR_OK};
 #if defined(SBB_DIAG_POWER_FRESHNESS) && SBB_DIAG_POWER_FRESHNESS
         uint64_t consumed = hal_time_us();
         if (consumed >= completed)
@@ -525,7 +673,14 @@ ErrorCode power_on_completion(const HalCompletion *item)
         }
         if (pairUs > powerProfile.max_us)
         {
-            powerProfile.max_us = pairUs <= INT32_MAX ? (uint32_t)pairUs : INT32_MAX;
+            if (pairUs <= INT32_MAX)
+            {
+                powerProfile.max_us = (uint32_t)pairUs;
+            }
+            else
+            {
+                powerProfile.max_us = INT32_MAX;
+            }
         }
         powerProfileReport(reading.timestamp_us);
 #endif

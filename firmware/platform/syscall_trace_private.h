@@ -13,7 +13,9 @@ _Static_assert(ATOMIC_INT_LOCK_FREE == 2, "trace host requires lock-free32bit at
 #endif
 typedef struct
 {
-    atomic_uint sequence, meta, pc;
+    atomic_uint sequence;
+    atomic_uint meta;
+    atomic_uint pc;
 } SyscallPublication;
 
 /* Single Runtime writer. All payload is atomic, including on pthread hosts. */
@@ -34,7 +36,8 @@ static inline uint8_t syscallSnapshot(const SyscallPublication *p, uint32_t befo
     {
         return 0;
     }
-    uint32_t m = atomic_load(&p->meta), at = atomic_load(&p->pc);
+    uint32_t m = atomic_load(&p->meta);
+    uint32_t at = atomic_load(&p->pc);
     if (before != atomic_load(&p->sequence))
     {
         return 0;

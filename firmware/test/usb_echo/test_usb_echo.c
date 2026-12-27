@@ -6,12 +6,18 @@
 #include "hal_platform_services.h"
 #include "error_codes.h"
 static UsbEvent events[16];
-static unsigned count, taken, unregistered, sentCalls;
+static unsigned count;
+static unsigned taken;
+static unsigned unregistered;
+static unsigned sentCalls;
 static uint8_t output[10240];
 static unsigned output_len;
 static uint16_t limit;
 static uint64_t now;
-static ErrorCode sendError, receiveError, registerError, createError;
+static ErrorCode sendError;
+static ErrorCode receiveError;
+static ErrorCode registerError;
+static ErrorCode createError;
 static uint8_t invalidAccept;
 static int token;
 
@@ -81,7 +87,14 @@ ErrorCode hal_usb_send(const uint8_t *bytes, uint16_t len, uint16_t *accepted)
         *accepted = len + 1;
         return ERR_OK;
     }
-    *accepted = len < limit ? len : limit;
+    if (len < limit)
+    {
+        *accepted = len;
+    }
+    else
+    {
+        *accepted = limit;
+    }
     TEST_ASSERT_LESS_OR_EQUAL(sizeof output, output_len + *accepted);
     memcpy(output + output_len, bytes, *accepted);
     output_len += *accepted;
@@ -99,7 +112,16 @@ static void event(uint8_t kind, const uint8_t *data, unsigned len)
     events[count] = (UsbEvent){.kind = kind, .len = (uint8_t)len};
     if (data)
     {
-        memcpy(events[count].data, data, len <= 64 ? len : 64);
+        size_t selectedLength;
+        if (len <= 64)
+        {
+            selectedLength = len;
+        }
+        else
+        {
+            selectedLength = 64;
+        }
+        memcpy(events[count].data, data, selectedLength);
     }
     ++count;
 }
@@ -127,6 +149,7 @@ static void test_setup_errors_can_be_retried(void)
 static void test_ten_kib_exact_with_partial_and_zero_writes(void)
 {
     uint8_t input[10240];
+
     for (unsigned i = 0; i < sizeof input; ++i)
     {
         input[i] = (uint8_t)(i * 31);
@@ -134,9 +157,11 @@ static void test_ten_kib_exact_with_partial_and_zero_writes(void)
     TEST_ASSERT_EQUAL(ERR_OK, usbEchoStart());
     event(USB_CONNECTED, NULL, 0);
     TEST_ASSERT_EQUAL(ERR_OK, usbEchoRound());
+
     for (unsigned at = 0; at < sizeof input; at += 256)
     {
         count = taken = 0;
+
         for (unsigned n = 0; n < 4; ++n)
         {
             event(USB_DATA, input + at + n * 64, 64);
@@ -145,6 +170,7 @@ static void test_ten_kib_exact_with_partial_and_zero_writes(void)
         TEST_ASSERT_EQUAL(ERR_OK, usbEchoRound());
         TEST_ASSERT_EQUAL(at, output_len);
         limit = 17;
+
         for (unsigned n = 0; n < 16; ++n)
         {
             TEST_ASSERT_EQUAL(ERR_OK, usbEchoRound());
@@ -176,6 +202,7 @@ static void test_overflow_and_bad_lengths_retire_before_send(void)
 {
     uint8_t data[64] = {0};
     TEST_ASSERT_EQUAL(ERR_OK, usbEchoStart());
+
     for (unsigned n = 0; n < 5; ++n)
     {
         event(USB_DATA, data, 64);

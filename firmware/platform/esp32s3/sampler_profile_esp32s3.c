@@ -13,8 +13,14 @@ void samplerStageNote(unsigned stage, uint64_t begin)
     samplerStageProfile.total_us[stage] += (uint32_t)elapsed;
     if (elapsed > samplerStageProfile.maximumUs[stage])
     {
-        samplerStageProfile.maximumUs[stage] =
-            elapsed > UINT32_MAX ? UINT32_MAX : (uint32_t)elapsed;
+        if (elapsed > UINT32_MAX)
+        {
+            samplerStageProfile.maximumUs[stage] = UINT32_MAX;
+        }
+        else
+        {
+            samplerStageProfile.maximumUs[stage] = (uint32_t)elapsed;
+        }
     }
 }
 #endif

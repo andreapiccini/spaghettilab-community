@@ -59,6 +59,7 @@ static ErrorCode allowed(uint16_t chapter, uint16_t command)
     {
         return DEV_COMMAND_REJECTED; /* reserved for DEV-03 reinit */
     }
+
     for (unsigned i = 0; i < registry.commandCount; ++i)
     {
         const uint8_t *e = registry.commandTable + 4 * i;
@@ -90,9 +91,22 @@ ErrorCode registry_target_locked(uint16_t id, uint16_t command, DeviceEntry **ou
     }
     /* DEV-04: only the owning board knows the driver template/command table.
      * A proxy needs neither a local DriverDef nor a matching chapter number. */
-    ErrorCode err = e->local            ? allowed(e->driver_chapter, command)
-                    : command == 0xffff ? DEV_COMMAND_REJECTED
-                                        : ERR_OK;
+    ErrorCode err;
+    if (e->local)
+    {
+        err = allowed(e->driver_chapter, command);
+    }
+    else
+    {
+        if (command == 0xffff)
+        {
+            err = DEV_COMMAND_REJECTED;
+        }
+        else
+        {
+            err = ERR_OK;
+        }
+    }
     if (err != ERR_OK)
     {
         return err;
@@ -192,6 +206,7 @@ ErrorCode device_registry_command(uint16_t id, uint16_t command, int32_t argumen
     {
         err = DEV_COMMAND_REJECTED;
     }
+
     for (unsigned i = 0; i < 128; ++i)
     {
         if (!registry.raw[i].token && !slot)
@@ -205,7 +220,15 @@ ErrorCode device_registry_command(uint16_t id, uint16_t command, int32_t argumen
     }
     if (err == ERR_OK)
     {
-        uint8_t endpoint = e->local ? e->instance : (uint8_t)(e - registry.entries);
+        uint8_t endpoint;
+        if (e->local)
+        {
+            endpoint = e->instance;
+        }
+        else
+        {
+            endpoint = (uint8_t)(e - registry.entries);
+        }
         uint32_t generation = 0;
         if (!e->local)
         {
@@ -243,6 +266,7 @@ ErrorCode device_registry_submit(uint8_t caller, uint16_t operation, uint64_t de
     {
         err = IO_TIMEOUT;
     }
+
     for (unsigned i = 0; i < 32 && err == ERR_OK; ++i)
     {
         DeviceRequest *r = &registry.requests[i];
@@ -262,7 +286,16 @@ ErrorCode device_registry_submit(uint8_t caller, uint16_t operation, uint64_t de
     uint16_t token = 0;
     if (err == ERR_OK)
     {
-        uint8_t endpoint = e->local ? e->instance : (uint8_t)(e - registry.entries);
+        uint8_t endpoint;
+        if (e->local)
+        {
+            endpoint = e->instance;
+        }
+        else
+        {
+            endpoint = (uint8_t)(e - registry.entries);
+        }
+
         for (unsigned n = 0; n < 2047; ++n)
         {
             uint16_t gen = (uint16_t)(registry.generation[endpoint] + 1);
@@ -286,7 +319,15 @@ ErrorCode device_registry_submit(uint8_t caller, uint16_t operation, uint64_t de
     }
     if (err == ERR_OK)
     {
-        uint8_t endpoint = e->local ? e->instance : (uint8_t)(e - registry.entries);
+        uint8_t endpoint;
+        if (e->local)
+        {
+            endpoint = e->instance;
+        }
+        else
+        {
+            endpoint = (uint8_t)(e - registry.entries);
+        }
         uint32_t generation = 0;
         if (!e->local)
         {
@@ -318,6 +359,7 @@ ErrorCode device_registry_next_command(uint8_t pt, Command *command)
     }
     ErrorCode err = DEV_UNKNOWN;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -326,6 +368,7 @@ ErrorCode device_registry_next_command(uint8_t pt, Command *command)
             continue;
         }
         err = DEV_NO_COMMAND;
+
         while (registry.queued[i])
         {
             Command c = e->commands[0];
@@ -333,10 +376,22 @@ ErrorCode device_registry_next_command(uint8_t pt, Command *command)
             memmove(e->commands, e->commands + 1, registry.queued[i] * sizeof c);
             memset(e->commands + registry.queued[i], 0, sizeof c);
             DeviceRequest *r = byToken(c.token);
-            uint8_t expired =
-                !c.token && c.command == 0xffff ? 0
-                : r                             ? (int64_t)(hal_time_us() - r->deadline) >= 0
-                    : (int32_t)((uint32_t)(hal_time_us() / 1000u) - c.deadline_ms) >= 0;
+            uint8_t expired;
+            if (!c.token && c.command == 0xffff)
+            {
+                expired = 0;
+            }
+            else
+            {
+                if (r)
+                {
+                    expired = (int64_t)(hal_time_us() - r->deadline) >= 0;
+                }
+                else
+                {
+                    expired = (int32_t)((uint32_t)(hal_time_us() / 1000u) - c.deadline_ms) >= 0;
+                }
+            }
             if (expired)
             {
                 if (r && r->state == REQUEST_WAITING)
@@ -346,6 +401,7 @@ ErrorCode device_registry_next_command(uint8_t pt, Command *command)
                 else
                 {
                     retire(c.token);
+
                     for (unsigned k = 0; k < 128; ++k)
                     {
                         if (registry.raw[k].token == c.token)
@@ -399,9 +455,28 @@ static ErrorCode replyLocked(uint8_t pt, uint16_t token, int32_t result, ErrorCo
         }
         uint8_t late = (int64_t)(hal_time_us() - r->deadline) >= 0;
         registry_health_driver_reply_locked(r->driver, status, r->deadline);
-        registryCompleteLocked(r, late ? 0 : result, late ? IO_TIMEOUT : status);
+        int32_t selectedValue;
+        if (late)
+        {
+            selectedValue = 0;
+        }
+        else
+        {
+            selectedValue = result;
+        }
+        ErrorCode selectedStatus;
+        if (late)
+        {
+            selectedStatus = IO_TIMEOUT;
+        }
+        else
+        {
+            selectedStatus = status;
+        }
+        registryCompleteLocked(r, selectedValue, selectedStatus);
         return ERR_OK;
     }
+
     for (unsigned i = 0; i < 128; ++i)
     {
         if (registry.raw[i].token == token)
@@ -418,12 +493,19 @@ static ErrorCode replyLocked(uint8_t pt, uint16_t token, int32_t result, ErrorCo
             {
                 return DEV_UNKNOWN;
             }
-            registry_health_driver_reply_locked(registry.raw[i].driver, status,
-                                                registry.raw[i].deadline);
+            registry_health_driver_reply_locked(
+                registry.raw[i].driver, status, registry.raw[i].deadline);
             uint8_t routed = registry_remote_driver_reply_locked(token, result, status);
             registry.raw[i].token = 0;
             retire(token);
-            return routed ? ERR_OK : DEV_UNKNOWN;
+            if (routed)
+            {
+                return ERR_OK;
+            }
+            else
+            {
+                return DEV_UNKNOWN;
+            }
         }
     }
     if (used(token))
@@ -469,6 +551,7 @@ uint8_t device_registry_cancel_operation(uint16_t operation)
     }
     uint8_t cancelled = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < 32; ++i)
     {
         DeviceRequest *r = &registry.requests[i];
@@ -482,6 +565,7 @@ uint8_t device_registry_cancel_operation(uint16_t operation)
             cancelled = 2;
             break;
         }
+
         for (unsigned d = 0; d < registry.count; ++d)
         {
             for (unsigned q = 0; q < registry.queued[d];)
@@ -489,7 +573,8 @@ uint8_t device_registry_cancel_operation(uint16_t operation)
                 if (registry.entries[d].commands[q].token == r->token)
                 {
                     --registry.queued[d];
-                    memmove(registry.entries[d].commands + q, registry.entries[d].commands + q + 1,
+                    memmove(registry.entries[d].commands + q,
+                            registry.entries[d].commands + q + 1,
                             (registry.queued[d] - q) * sizeof(Command));
                     memset(registry.entries[d].commands + registry.queued[d], 0, sizeof(Command));
                 }
@@ -519,6 +604,7 @@ uint8_t device_registry_take_result(uint16_t operation, uint32_t values[2])
     }
     uint8_t found = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < 32; ++i)
     {
         DeviceRequest *r = &registry.requests[i];
@@ -527,8 +613,29 @@ uint8_t device_registry_take_result(uint16_t operation, uint32_t values[2])
             continue;
         }
         uint8_t late = r->cancelled || (int64_t)(hal_time_us() - r->deadline) >= 0;
-        values[0] = late ? 0 : (uint32_t)r->result;
-        values[1] = late ? (r->remote ? DEV_UNREACHABLE : IO_TIMEOUT) : r->status;
+        if (late)
+        {
+            values[0] = 0;
+        }
+        else
+        {
+            values[0] = (uint32_t)r->result;
+        }
+        if (late)
+        {
+            if (r->remote)
+            {
+                values[1] = DEV_UNREACHABLE;
+            }
+            else
+            {
+                values[1] = IO_TIMEOUT;
+            }
+        }
+        else
+        {
+            values[1] = r->status;
+        }
         retire(r->token);
         memset(r, 0, sizeof *r);
         found = 1;
@@ -546,6 +653,7 @@ void registry_cancel_all_locked(void)
         ++registry.epoch;
     }
     registry_health_stop_locked();
+
     for (unsigned i = 0; i < 32; ++i)
     {
         DeviceRequest *r = &registry.requests[i];
@@ -558,6 +666,7 @@ void registry_cancel_all_locked(void)
             memset(r, 0, sizeof *r);
         }
     }
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         memset(registry.entries[i].commands, 0, sizeof registry.entries[i].commands);
@@ -622,7 +731,14 @@ ErrorCode device_registry_quiescent(void)
     hal_lock(registry.lock);
     uint8_t quiet = registry_quiet_locked();
     hal_unlock(registry.lock);
-    return quiet ? ERR_OK : HAL_BUSY;
+    if (quiet)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode device_registry_round(void)
@@ -657,6 +773,7 @@ ErrorCode device_registry_round(void)
     registry_remote_round();
     hal_lock(registry.lock);
     uint8_t first = registry.postCursor;
+
     for (unsigned n = 0; n < 32; ++n)
     {
         unsigned i = (first + n) % 32;
@@ -710,12 +827,14 @@ ErrorCode registry_enqueue_retry_locked(unsigned index)
 void registry_remove_retries_locked(unsigned index)
 {
     DeviceEntry *e = &registry.entries[index];
+
     for (unsigned n = 0; n < registry.queued[index];)
     {
         if (e->commands[n].command == 0xffff && !e->commands[n].token)
         {
             --registry.queued[index];
-            memmove(e->commands + n, e->commands + n + 1,
+            memmove(e->commands + n,
+                    e->commands + n + 1,
                     (registry.queued[index] - n) * sizeof(Command));
             memset(e->commands + registry.queued[index], 0, sizeof(Command));
         }
@@ -733,6 +852,7 @@ uint32_t registry_remote_generation_locked(uint16_t token)
     {
         return r->remoteGeneration;
     }
+
     for (unsigned i = 0; i < 128; i++)
     {
         if (registry.raw[i].token == token && registry.raw[i].remote)
@@ -756,6 +876,7 @@ void registry_remote_complete_locked(uint16_t token, uint32_t generation, int32_
         registryCompleteLocked(r, value, status);
         return;
     }
+
     for (unsigned i = 0; i < 128; i++)
     {
         if (registry.raw[i].token == token)
@@ -775,6 +896,7 @@ ErrorCode device_registry_timeout_status(uint16_t operation)
     }
     hal_lock(registry.lock);
     ErrorCode status = IO_TIMEOUT;
+
     for (unsigned i = 0; i < 32; i++)
     {
         if (registry.requests[i].state && registry.requests[i].operation == operation &&
@@ -802,6 +924,7 @@ ErrorCode registry_remote_admit_locked(uint16_t id, uint16_t command, int32_t ar
         return DEV_UNREACHABLE; /* Never forward an incoming RPC again. */
     }
     RawCommandToken *slot = NULL;
+
     for (unsigned i = 0; i < 128; i++)
     {
         if (!registry.raw[i].token)
@@ -815,6 +938,7 @@ ErrorCode registry_remote_admit_locked(uint16_t id, uint16_t command, int32_t ar
         return DEV_COMMAND_REJECTED;
     }
     uint16_t token = 0;
+
     for (unsigned i = 0; i < 2047; i++)
     {
         uint16_t generation = (uint16_t)(registry.generation[entry->instance] + 1);
@@ -850,7 +974,8 @@ void registry_remote_retire_locked(uint16_t token)
             if (registry.entries[i].commands[q].token == token)
             {
                 --registry.queued[i];
-                memmove(registry.entries[i].commands + q, registry.entries[i].commands + q + 1,
+                memmove(registry.entries[i].commands + q,
+                        registry.entries[i].commands + q + 1,
                         (registry.queued[i] - q) * sizeof(Command));
                 memset(registry.entries[i].commands + registry.queued[i], 0, sizeof(Command));
             }
@@ -860,6 +985,7 @@ void registry_remote_retire_locked(uint16_t token)
             }
         }
     }
+
     for (unsigned i = 0; i < 128; i++)
     {
         if (registry.raw[i].token == token)
@@ -882,6 +1008,7 @@ uint64_t registry_remote_deadline_locked(uint16_t token)
     {
         return r->deadline;
     }
+
     for (unsigned i = 0; i < 128; i++)
     {
         if (registry.raw[i].token == token && registry.raw[i].remote)
@@ -900,6 +1027,7 @@ uint8_t device_registry_runtime_idle(void)
     }
     hal_lock(registry.lock);
     uint8_t idle = !registry.count && !registry.wakePending;
+
     for (unsigned i = 0; idle && i < 32; ++i)
     {
         if (registry.requests[i].state || registry.queued[i])
@@ -907,6 +1035,7 @@ uint8_t device_registry_runtime_idle(void)
             idle = 0;
         }
     }
+
     for (unsigned i = 0; idle && i < 128; ++i)
     {
         if (registry.raw[i].token)

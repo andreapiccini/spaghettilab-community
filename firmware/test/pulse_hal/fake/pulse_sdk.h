@@ -44,9 +44,11 @@ struct rmt_encoder_t
 
 typedef struct
 {
-    int gpio_num, clk_src;
+    int gpio_num;
+    int clk_src;
     uint32_t resolution_hz;
-    size_t mem_block_symbols, trans_queue_depth;
+    size_t mem_block_symbols;
+    size_t trans_queue_depth;
 } rmt_tx_channel_config_t;
 
 typedef rmt_tx_channel_config_t rmt_rx_channel_config_t;
@@ -63,7 +65,8 @@ typedef struct
 
 typedef struct
 {
-    uint32_t signal_range_min_ns, signal_range_max_ns;
+    uint32_t signal_range_min_ns;
+    uint32_t signal_range_max_ns;
 } rmt_receive_config_t;
 
 typedef struct

@@ -20,12 +20,15 @@ enum
 
 static struct
 {
-    atomic_uint sequence, value[RO_FIELDS];
+    atomic_uint sequence;
+    atomic_uint value[RO_FIELDS];
 } rowOwner;
 
 static atomic_uintptr_t rowWatched;
-static HalRowLockWaitSample rowPending, rowCandidate;
-static uint32_t rowPendingGeneration, rowPendingActive;
+static HalRowLockWaitSample rowPending;
+static HalRowLockWaitSample rowCandidate;
+static uint32_t rowPendingGeneration;
+static uint32_t rowPendingActive;
 volatile HalRowLockTrace sbb_row_lock_trace;
 #ifdef ESP_PLATFORM
 #define ROW_TRACE_PLATFORM_BYTES (CONTEXT_COUNT * sizeof(uintptr_t))
@@ -53,6 +56,7 @@ static uint8_t rowSnapshot(RowOwnerSnapshot *out)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < RO_FIELDS; ++i)
     {
         out->value[i] = atomic_load(&rowOwner.value[i]);
@@ -96,8 +100,15 @@ static uint32_t rowOverlap(const HalRowLockWaitSample *p)
     {
         return 0;
     }
-    uint32_t start =
-        (int32_t)(p->wait_begin_us - p->deadline_us) < 0 ? p->deadline_us : p->wait_begin_us;
+    uint32_t start;
+    if ((int32_t)(p->wait_begin_us - p->deadline_us) < 0)
+    {
+        start = p->deadline_us;
+    }
+    else
+    {
+        start = p->wait_begin_us;
+    }
     return p->wait_end_us - start;
 }
 
@@ -214,7 +225,8 @@ void hal_row_lock_trace_unlock(HalLock *lock)
     {
         return;
     }
-    uint32_t now = (uint32_t)hal_time_us(), seq = atomic_load(&rowOwner.sequence) & ~1u;
+    uint32_t now = (uint32_t)hal_time_us();
+    uint32_t seq = atomic_load(&rowOwner.sequence) & ~1u;
     atomic_store(&rowOwner.sequence, seq + 1u);
     if (atomic_load(&rowOwner.value[RO_ACTIVE]))
     {
@@ -235,6 +247,7 @@ static void rowTraceReset(uint32_t epoch)
     memset(&rowCandidate, 0, sizeof rowCandidate);
     rowPendingGeneration = rowPendingActive = 0;
     volatile unsigned char *p = (volatile unsigned char *)&sbb_row_lock_trace;
+
     for (unsigned i = 0; i < sizeof sbb_row_lock_trace; ++i)
     {
         p[i] = 0;
@@ -248,6 +261,7 @@ static void rowTracePlatformReset(void)
 {
     atomic_store(&rowWatched, 0);
     atomic_store(&rowOwner.sequence, 0);
+
     for (unsigned i = 0; i < RO_FIELDS; ++i)
     {
         atomic_store(&rowOwner.value[i], 0);
@@ -299,8 +313,8 @@ static void rowTraceFinish(uint32_t now)
     uint32_t previousSpan = 0;
     if (sbb_row_lock_trace.worst.wait_id)
     {
-        uint32_t begin = sbb_row_lock_trace.worst.wait_begin_us,
-                 deadline = sbb_row_lock_trace.worst.deadline_us;
+        uint32_t begin = sbb_row_lock_trace.worst.wait_begin_us;
+        uint32_t deadline = sbb_row_lock_trace.worst.deadline_us;
         if ((int32_t)(begin - deadline) < 0)
         {
             begin = deadline;
@@ -313,6 +327,7 @@ static void rowTraceFinish(uint32_t now)
     {
         const unsigned char *a = (const unsigned char *)&rowCandidate;
         volatile unsigned char *b = (volatile unsigned char *)&sbb_row_lock_trace.worst;
+
         for (unsigned i = 0; i < sizeof rowCandidate; ++i)
         {
             b[i] = a[i];

@@ -1,11 +1,15 @@
-> **Aggiornamento corrente:** [conteggio oltre10 e provaIRQ](TIMER_OVER10_DISPATCH_2026-12-27.md).
-> Medesimo riferimento b6e081da:39048attese,media7,508067µs,max110,
->1673oltre10(4,2845%),2oltre80,1oltre100,zero anticipi/crash.
-> Il89 precedente non è un limite garantito. Nuova collocazioneIRQ87d95f26
-> compila/auditPASS ma NON installata: firmware_begin timeout,zerochunk.
-> Owner153 esclusivo dopo27,prossimo28: prima nuovo controllo di stato,
-> nessun replay. Ultima lettura boot671/Standby/programma vuoto/16FREE.
-> Riprendere soltanto timer,conservando media e funzioni.
+> Aggiornamento: [riordino completato e verifiche](READABILITY_FOLLOWUP_2026-12-27.md). Nuovo BIN compilato, misura fisica ancora da eseguire; owner153 ha completato38 comandi, prossimo39. Scheda al riferimento b6, boot675/crash0, radio spente e programma vuoto. Le risposte inattive USB hanno richiesto recuperi logici: nuova barriera di identità prima del caricamento.
+
+> **Stato corrente verificato:** [due prove scartate e ritorno](TIMER_OVER10_DISPATCH_2026-12-27.md).
+> BINb6e081da SDKconfermato,ultimo60s39107attese/media7,527604µs/max78,
+>1739oltre10(4,4468%),zero oltre80/100/anticipi/crash. Boot675/crash0,
+>Standby/programma vuoto/16FREE/radioOFF. Precedente max110 resta storico.
+> Due collocazioniIRAM peggiorative rimosse e archiviate come patch.
+> Owner153 esclusivo dopo38,prossimo39,inattivo. Prima completare/pushare
+> ulteriore leggibilità richiesta dall'utente,poi tornare soltanto al timer.
+> Delega architetturale confermata,funzioni invariate,target media/picchi<10µs
+> ancora aperto per i picchi. Collaborazione Claude tramite file condiviso.
+
 
 
 

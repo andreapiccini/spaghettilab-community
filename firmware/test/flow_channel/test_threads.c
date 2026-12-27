@@ -14,17 +14,20 @@
 #include "internal_bus.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static atomic_uint finished, failed;
+static atomic_uint finished;
+static atomic_uint failed;
 static uint8_t seen[400];
 static sbb_Frame frame;
 
 static void *producer(void *arg)
 {
     unsigned worker = (unsigned)(uintptr_t)arg;
+
     for (unsigned i = 0; i < 100; i++)
     {
         unsigned id = worker * 100 + i + 1;
         ErrorCode err;
+
         do
         {
             err = flow_channel_reply_result(CHANNEL_USB, id, ERR_OK, id);
@@ -55,6 +58,7 @@ int main(void)
     }
     simUsbSetSendLimit(5);
     pthread_t workers[4];
+
     for (unsigned i = 0; i < 4; i++)
     {
         if (pthread_create(&workers[i], NULL, producer, (void *)(uintptr_t)i))
@@ -62,9 +66,13 @@ int main(void)
             return 1;
         }
     }
-    uint8_t packet[600], raw[600], bytes[8192];
-    unsigned used = 0, count = 0;
+    uint8_t packet[600];
+    uint8_t raw[600];
+    uint8_t bytes[8192];
+    unsigned used = 0;
+    unsigned count = 0;
     uint64_t deadline = hal_time_us() + 10000000;
+
     while (count < 400 && hal_time_us() < deadline)
     {
         if (flow_channel_round() != ERR_OK)
@@ -72,6 +80,7 @@ int main(void)
             return 1;
         }
         uint16_t n = simUsbTake(bytes, sizeof bytes);
+
         for (unsigned i = 0; i < n; i++)
         {
             if (bytes[i])
@@ -107,6 +116,7 @@ int main(void)
         fprintf(stderr, "Only %u replies delivered\n", count);
         return 1;
     }
+
     for (unsigned i = 0; i < 4; i++)
     {
         pthread_join(workers[i], NULL);

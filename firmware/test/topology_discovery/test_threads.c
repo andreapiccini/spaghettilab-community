@@ -15,14 +15,26 @@
 #include "hal_system.h"
 #include "error_codes.h"
 #include "uavcan/node/GetInfo_1_0.h"
-static sbb_Frame tx, rx, decoded;
-static uint8_t bytes[8192], local, answer, alive[2] = {1, 1}, sequence[2];
-static uint8_t summaryBytes[2][10], summaryUsed[2];
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
+static uint8_t bytes[8192];
+static uint8_t local;
+static uint8_t answer;
+static uint8_t alive[2] = {
+    1,
+    1,
+};
+static uint8_t sequence[2];
+static uint8_t summaryBytes[2][10];
+static uint8_t summaryUsed[2];
 static uint32_t peer_version;
 static uint8_t matchingMajor;
 static unsigned used;
-static uint32_t ids, wanted;
-static uint64_t next[2], pingAt;
+static uint32_t ids;
+static uint32_t wanted;
+static uint64_t next[2];
+static uint64_t pingAt;
 
 static void delay(void)
 {
@@ -33,12 +45,21 @@ static void delay(void)
 static uint16_t crc16(const uint8_t *data, unsigned length)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < length; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned j = 0; j < 8; j++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -47,7 +68,16 @@ static uint16_t crc16(const uint8_t *data, unsigned length)
 static void information(uint8_t node, uint8_t tid)
 {
     uavcan_node_GetInfo_Response_1_0 info = {0};
-    uint64_t uid = node == 1 ? 0x111111 : 0x222222;
+    uint64_t uid;
+    if (node == 1)
+    {
+        uid = 0x111111;
+    }
+    else
+    {
+        uid = 0x222222;
+    }
+
     for (unsigned i = 0; i < 8; i++)
     {
         info.unique_id[i] = (uint8_t)(uid >> (8 * i));
@@ -56,7 +86,16 @@ static void information(uint8_t node, uint8_t tid)
     info.software_version.major = matchingMajor;
     info.software_version.minor = 3;
     info.software_vcs_revision_id = ((uint64_t)1 << 32) | 1;
-    const char *name = node == 1 ? "remote.one" : "remote.two";
+    const char *selectedName;
+    if (node == 1)
+    {
+        selectedName = "remote.one";
+    }
+    else
+    {
+        selectedName = "remote.two";
+    }
+    const char *name = selectedName;
     info.name.count = strlen(name);
     memcpy(info.name.elements, name, info.name.count);
     uint8_t data[450];
@@ -65,7 +104,9 @@ static void information(uint8_t node, uint8_t tid)
     uint16_t crc = crc16(data, size);
     data[size++] = (uint8_t)(crc >> 8);
     data[size++] = (uint8_t)crc;
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     while (at < size)
     {
         CanFrame frame = {.id = (5u << 26) | (1u << 25) | (430u << 14) | ((uint32_t)local << 7) |
@@ -78,8 +119,20 @@ static void information(uint8_t node, uint8_t tid)
         }
         memcpy(frame.data, data + at, n);
         at += n;
-        frame.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == size ? 0x40 : 0) |
-                                  (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == size)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        frame.data[n] = (uint8_t)(selectedFlags);
         frame.len = n + 1;
         simCanInject(&frame);
         index++;
@@ -88,7 +141,8 @@ static void information(uint8_t node, uint8_t tid)
 
 static void summary(const CanFrame *request, uint8_t node)
 {
-    unsigned slot = node - 1, n = request->len - 1;
+    unsigned slot = node - 1;
+    unsigned n = request->len - 1;
     uint8_t tail = request->data[n];
     if (tail & 0x80)
     {
@@ -106,11 +160,21 @@ static void summary(const CanFrame *request, uint8_t node)
     }
     uint8_t data[23] = {0};
     memcpy(data, summaryBytes[slot], 8);
-    uint64_t uid = node == 1 ? 0x111111 : 0x222222;
+    uint64_t uid;
+    if (node == 1)
+    {
+        uid = 0x111111;
+    }
+    else
+    {
+        uid = 0x222222;
+    }
+
     for (unsigned i = 0; i < 8; i++)
     {
         data[8 + i] = (uint8_t)(uid >> (8 * i));
     }
+
     for (unsigned i = 0; i < 4; i++)
     {
         data[16 + i] = (uint8_t)(peer_version >> (8 * i));
@@ -119,7 +183,9 @@ static void summary(const CanFrame *request, uint8_t node)
     uint16_t crc = crc16(data, 21);
     data[21] = (uint8_t)(crc >> 8);
     data[22] = (uint8_t)crc;
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     while (at < 23)
     {
         CanFrame f = {.id = (5u << 26) | (1u << 25) | (202u << 14) | ((uint32_t)local << 7) | node,
@@ -131,8 +197,20 @@ static void summary(const CanFrame *request, uint8_t node)
         }
         memcpy(f.data, data + at, n);
         at += n;
-        f.data[n] = (uint8_t)((tail & 31) | (!index ? 0x80 : 0) | (at == 23 ? 0x40 : 0) |
-                              (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags2 = (tail & 31);
+        if (!index)
+        {
+            selectedFlags2 |= 0x80;
+        }
+        if (at == 23)
+        {
+            selectedFlags2 |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags2 |= 0x20;
+        }
+        f.data[n] = (uint8_t)(selectedFlags2);
         f.len = n + 1;
         simCanInject(&f);
         index++;
@@ -141,8 +219,10 @@ static void summary(const CanFrame *request, uint8_t node)
 
 static int send(uint8_t wait)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = ++ids;
     if (message_codec_encode(&tx, raw, sizeof raw, &size) ||
         message_codec_frame(raw, size, wire, sizeof wire, &n))
@@ -161,6 +241,7 @@ static int send(uint8_t wait)
 static int tick(void)
 {
     uint64_t now = hal_time_us();
+
     for (unsigned i = 0; i < 2; i++)
     {
         if (alive[i] && now >= next[i])
@@ -169,6 +250,7 @@ static int tick(void)
                               .len = 8,
                               .timestamp_us = now};
             uint32_t uptime = 10 + (uint32_t)(now / 1000000);
+
             for (unsigned n = 0; n < 4; n++)
             {
                 frame.data[n] = (uint8_t)(uptime >> (8 * n));
@@ -180,6 +262,7 @@ static int tick(void)
         }
     }
     CanFrame frame;
+
     while (simCanTake(&frame))
     {
         if ((frame.id & (1u << 25)) && (frame.id & (1u << 24)))
@@ -211,9 +294,11 @@ static int tick(void)
     }
     used += simUsbTake(bytes + used, sizeof bytes - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && bytes[end])
         {
             end++;
@@ -249,6 +334,7 @@ static int request(void)
         return 0;
     }
     uint64_t deadline = hal_time_us() + 1500000;
+
     while (!answer && hal_time_us() < deadline)
     {
         if (!tick())
@@ -304,8 +390,10 @@ int main(void)
     {
         return 3;
     }
-    RemoteBoard first, second;
+    RemoteBoard first;
+    RemoteBoard second;
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (
         (topology_discovery_find(0x111111, &first) || topology_discovery_find(0x222222, &second)) &&
         hal_time_us() < deadline)
@@ -324,9 +412,11 @@ int main(void)
     {
         return 6;
     }
-    uint32_t snapshot = rx.body.board_list.snapshot, generation = rx.body.board_list.generation;
+    uint32_t snapshot = rx.body.board_list.snapshot;
+    uint32_t generation = rx.body.board_list.generation;
     alive[1] = 0;
     deadline = hal_time_us() + 3250000;
+
     while (hal_time_us() < deadline)
     {
         if (!tick())
@@ -341,6 +431,7 @@ int main(void)
     }
     uint8_t sawLost = 0;
     Event event;
+
     while (internal_bus_next_event(events, &event) == ERR_OK)
     {
         if (event.data[0] == 2 && event.data[1] == REMOTE_BOARD_LOST)
@@ -352,6 +443,7 @@ int main(void)
     {
         return 9;
     }
+
     for (unsigned offset = 1; offset < 3; offset++)
     {
         if (!page(snapshot, offset, 1) || rx.body.board_list.snapshot != snapshot ||
@@ -370,6 +462,7 @@ int main(void)
     alive[1] = 1;
     next[1] = 0;
     deadline = hal_time_us() + 2000000;
+
     while (topology_discovery_find(0x222222, &second) && hal_time_us() < deadline)
     {
         if (!tick())
@@ -389,6 +482,7 @@ int main(void)
     hal_unique_id(&uid);
     peer_version = 260;
     next[0] = next[1] = 0;
+
     for (unsigned attempt = 0; attempt < 4; attempt++)
     {
         memset(&tx, 0, sizeof tx);
@@ -433,6 +527,7 @@ int main(void)
     deadline = hal_time_us() + 1200000;
     DeviceState state = DEVICE_UNREACHABLE;
     uint8_t compatible = 0;
+
     while (hal_time_us() < deadline)
     {
         memset(&tx, 0, sizeof tx);
@@ -458,6 +553,7 @@ int main(void)
         return 21;
     }
     deadline = hal_time_us() + 300000;
+
     do
     {
         if (!tick())
@@ -473,6 +569,7 @@ int main(void)
     }
     alive[1] = 0;
     deadline = hal_time_us() + 3250000;
+
     while (hal_time_us() < deadline)
     {
         if (!tick())

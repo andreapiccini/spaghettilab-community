@@ -5,6 +5,7 @@
 static unsigned bounded(const char *text, unsigned max)
 {
     unsigned n = 0;
+
     while (n < max && text[n])
     {
         n++;
@@ -25,10 +26,17 @@ ErrorCode radio_protocol_control(const sbb_RadioControl *w, RadioConfig *config)
     }
     if (w->action != sbb_RadioControl_Action_WIFI_START)
     {
-        return w->station || w->ssid[0] || w->password[0] || w->port ? COM_INVALID_MESSAGE : ERR_OK;
+        if (w->station || w->ssid[0] || w->password[0] || w->port)
+        {
+            return COM_INVALID_MESSAGE;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
-    unsigned ssid = bounded(w->ssid, sizeof w->ssid),
-             pass = bounded(w->password, sizeof w->password);
+    unsigned ssid = bounded(w->ssid, sizeof w->ssid);
+    unsigned pass = bounded(w->password, sizeof w->password);
     if (!ssid || ssid >= sizeof w->ssid || pass < 8 || pass >= 64 || !w->port || w->port > 65535)
     {
         return COM_INVALID_MESSAGE;
@@ -48,13 +56,25 @@ ErrorCode radio_protocol_handshake(const sbb_RadioHandshake *w)
     }
     if (w->stage == sbb_RadioHandshake_Stage_BEGIN)
     {
-        return w->client_nonce.size == 32 && !w->proof.size && !w->session ? ERR_OK
-                                                                           : COM_INVALID_MESSAGE;
+        if (w->client_nonce.size == 32 && !w->proof.size && !w->session)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return COM_INVALID_MESSAGE;
+        }
     }
     if (w->stage == sbb_RadioHandshake_Stage_AUTH)
     {
-        return !w->client_nonce.size && w->proof.size == 32 && w->session ? ERR_OK
-                                                                          : COM_INVALID_MESSAGE;
+        if (!w->client_nonce.size && w->proof.size == 32 && w->session)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return COM_INVALID_MESSAGE;
+        }
     }
     return COM_INVALID_MESSAGE;
 }

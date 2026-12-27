@@ -10,11 +10,22 @@
 static struct
 {
     uint64_t time;
-    int present, n, full;
+    int present;
+    int n;
+    int full;
 } steps[16];
 
-static unsigned count, stepIndex, current, events, attempts, installs, uninstalls;
-static int installError, taskError, writeResult, queueToken;
+static unsigned count;
+static unsigned stepIndex;
+static unsigned current;
+static unsigned events;
+static unsigned attempts;
+static unsigned installs;
+static unsigned uninstalls;
+static int installError;
+static int taskError;
+static int writeResult;
+static int queueToken;
 static TaskFunction_t driver;
 static UsbEvent recorded[32];
 static uint64_t eventTimes[32];
@@ -163,6 +174,7 @@ static void test_short_absence_and_positive_cancellation(void)
 static void test_elapsed_time_not_poll_count(void)
 {
     add(0, 1, 0, 0);
+
     for (unsigned i = 0; i < 10; ++i)
     {
         add(1, 0, 0, 0);

@@ -9,7 +9,8 @@ typedef struct
     RadioStatus status;
     RadioConfig config;
     uint32_t operation;
-    uint16_t txHead, txCount;
+    uint16_t txHead;
+    uint16_t txCount;
     uint8_t tx[RADIO_TX_BYTES];
 } Link;
 
@@ -18,7 +19,8 @@ typedef struct
     Link links[RADIO_TRANSPORT_COUNT];
     RadioEvent rx[RADIO_RX_EVENTS];
     uint32_t serial;
-    uint8_t count, enabled;
+    uint8_t count;
+    uint8_t enabled;
 } Core;
 
 static _Atomic(Core *) core;
@@ -38,6 +40,7 @@ void radioCoreReset(void)
 static void discard(RadioTransport kind)
 {
     unsigned n = 0;
+
     for (unsigned i = 0; i < core->count; i++)
     {
         if (core->rx[i].transport != kind)
@@ -142,6 +145,7 @@ ErrorCode radio_core_status(uint8_t *enabled)
 static uint16_t length(const char *text, unsigned bound)
 {
     uint16_t n = 0;
+
     while (n < bound && text[n])
     {
         n++;
@@ -161,8 +165,8 @@ ErrorCode radio_core_start(RadioTransport kind, const RadioConfig *config, uint3
         {
             return HAL_INVALID_PARAM;
         }
-        unsigned ssid = length(config->ssid, sizeof config->ssid),
-                 password = length(config->password, sizeof config->password);
+        unsigned ssid = length(config->ssid, sizeof config->ssid);
+        unsigned password = length(config->password, sizeof config->password);
         if (!ssid || ssid >= sizeof config->ssid || password < 8 || password >= 64)
         {
             return HAL_INVALID_PARAM;
@@ -358,7 +362,9 @@ ErrorCode radio_core_feed(RadioTransport kind, uint32_t operation, uint32_t gene
     if (core->enabled && link->operation == operation && link->status.connected &&
         link->status.generation == generation)
     {
-        unsigned needed = (size + 63u) / 64u, data = 0;
+        unsigned needed = (size + 63u) / 64u;
+        unsigned data = 0;
+
         for (unsigned i = 0; i < core->count; i++)
         {
             data += core->rx[i].kind == RADIO_DATA;
@@ -414,13 +420,21 @@ ErrorCode radio_core_send(RadioTransport kind, uint32_t generation, const uint8_
         {
             n = size;
         }
+
         for (unsigned i = 0; i < n; i++)
         {
             link->tx[(link->txHead + link->txCount + i) % RADIO_TX_BYTES] = bytes[i];
         }
         link->txCount += n;
         *sent = n;
-        err = n ? ERR_OK : HAL_BUSY;
+        if (n)
+        {
+            err = ERR_OK;
+        }
+        else
+        {
+            err = HAL_BUSY;
+        }
     }
     hal_unlock(lock);
     return err;
@@ -509,12 +523,20 @@ ErrorCode radio_core_tx_peek(RadioTransport kind, uint32_t generation, uint8_t *
         {
             n = capacity;
         }
+
         for (unsigned i = 0; i < n; i++)
         {
             bytes[i] = link->tx[(link->txHead + i) % RADIO_TX_BYTES];
         }
         *size = n;
-        err = n ? ERR_OK : HAL_BUSY;
+        if (n)
+        {
+            err = ERR_OK;
+        }
+        else
+        {
+            err = HAL_BUSY;
+        }
     }
     hal_unlock(lock);
     return err;

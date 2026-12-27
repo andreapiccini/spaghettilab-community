@@ -17,7 +17,8 @@
 #include "sim_control.h"
 static HalQueue *runtime;
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
-static atomic_uint resolverEntered, resolverRelease;
+static atomic_uint resolverEntered;
+static atomic_uint resolverRelease;
 #endif
 void setUp(void)
 {
@@ -48,6 +49,7 @@ static void test_real_worker_cancellation_and_buffer_reuse_are_correlated(void)
     unsigned submitted = 0;
     uint32_t last = 0;
     uint64_t end = hal_time_us() + 6000000;
+
     while ((submitted < 2000 || !runtime_services_worker_idle()) && hal_time_us() < end)
     {
         if (submitted < 2000)
@@ -73,6 +75,7 @@ static void test_real_worker_cancellation_and_buffer_reuse_are_correlated(void)
             last = out.sequence;
         }
         HalCompletion c;
+
         while (hal_runtime_receive(runtime, &c, 0) == ERR_OK)
         {
         }
@@ -106,6 +109,7 @@ static ErrorCode heldResolver(uint64_t uid, uint8_t node, DeviceRemotePeer *peer
 {
     (void)node;
     atomic_store_explicit(&resolverEntered, 1, memory_order_release);
+
     while (!atomic_load_explicit(&resolverRelease, memory_order_acquire))
     {
         struct timespec n = {0, 100000};
@@ -139,6 +143,7 @@ static void test_registry_lease_includes_resolver_outside_its_mutex(void)
         ERR_OK, hal_context_create(runtime_services_round, CONTEXT_SERVICE, GROUP_SYSTEM, 2, 8192));
     TEST_ASSERT_EQUAL(ERR_OK, runtime_services_registry_request());
     uint64_t end = hal_time_us() + 1000000;
+
     while (!atomic_load_explicit(&resolverEntered, memory_order_acquire) && hal_time_us() < end)
     {
         struct timespec n = {0, 100000};
@@ -152,6 +157,7 @@ static void test_registry_lease_includes_resolver_outside_its_mutex(void)
     TEST_ASSERT_EQUAL(HAL_BUSY, runtime_services_registry_request());
     atomic_store_explicit(&resolverRelease, 1, memory_order_release);
     end = hal_time_us() + 1000000;
+
     while (!runtime_services_registry_idle() && hal_time_us() < end)
     {
         struct timespec n = {0, 100000};
@@ -176,11 +182,15 @@ static void publicationAction(uint8_t local, const Event *event)
 static void test_publication_copy_full_delivery_retirement_and_lease(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_init());
-    uint8_t local, sub;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x5d00, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(0), 0, 0, &local));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION,
-                                                          publicationAction, &sub));
+    uint8_t local;
+    uint8_t sub;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x5d00, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, publicationAction, &sub));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x5d00, sub, NULL));
     publicationCallbacks = 0;
     runtime_services_round();
@@ -202,7 +212,8 @@ static void test_publication_copy_full_delivery_retirement_and_lease(void)
     TEST_ASSERT_EQUAL(10, output.continuation_pc);
     TEST_ASSERT_FALSE(output.retired);
     TEST_ASSERT_FALSE(runtime_services_publish_pending());
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t at;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(0x5d00, bytes, &len, &at, &quality));

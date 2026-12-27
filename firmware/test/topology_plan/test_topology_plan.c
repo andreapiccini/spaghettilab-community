@@ -8,8 +8,10 @@
 #include "hal_system.h"
 #include "internal_bus.h"
 #include "error_codes.h"
-static TopologyPlan plan, decoded;
-static uint8_t bytes[TOPOLOGY_PLAN_MAX_ENCODED], again[TOPOLOGY_PLAN_MAX_ENCODED];
+static TopologyPlan plan;
+static TopologyPlan decoded;
+static uint8_t bytes[TOPOLOGY_PLAN_MAX_ENCODED];
+static uint8_t again[TOPOLOGY_PLAN_MAX_ENCODED];
 static sbb_Topology wire;
 
 void setUp(void)
@@ -35,6 +37,7 @@ static void fullPlan(void)
     {
         board(i);
     }
+
     for (unsigned i = 0; i < 32; i++)
     {
         sbb_DeviceEntryMsg d = {.device_id = i,
@@ -47,20 +50,24 @@ static void fullPlan(void)
                                 .topics = {256 + i}};
         TEST_ASSERT_EQUAL(ERR_OK, topology_plan_device(&plan, &d));
     }
+
     for (unsigned i = 0; i < 192; i++)
     {
         sbb_SharedTopic s = {.network = 256 + i,
                              .owner_board = (i % 32) + 1,
                              .can_channel = i,
                              .subscribers_count = 8};
+
         for (unsigned j = 0; j < 8; j++)
         {
             s.subscribers[j] = j + 1;
         }
         TEST_ASSERT_EQUAL(ERR_OK, topology_plan_shared(&plan, &s));
+
         for (unsigned j = 8; j < 32; j += 8)
         {
             uint64_t subscribers[8];
+
             for (unsigned k = 0; k < 8; k++)
             {
                 subscribers[k] = j + k + 1;
@@ -74,7 +81,8 @@ static void fullPlan(void)
 static void test_full_network_roundtrips_with_all_32_subscribers(void)
 {
     fullPlan();
-    uint32_t length, second;
+    uint32_t length;
+    uint32_t second;
     TEST_ASSERT_LESS_OR_EQUAL(4200, sizeof plan);
     TEST_ASSERT_EQUAL(ERR_OK, topology_plan_encode(&plan, bytes, sizeof bytes, &length));
     TEST_ASSERT_EQUAL(sizeof bytes, length);
@@ -91,6 +99,7 @@ static void test_full_network_roundtrips_with_all_32_subscribers(void)
     TEST_ASSERT_EQUAL(32, decoded.board_count);
     TEST_ASSERT_EQUAL(32, decoded.device_count);
     TEST_ASSERT_EQUAL(192, decoded.shared_count);
+
     for (unsigned i = 0; i < 192; i++)
     {
         TEST_ASSERT_EQUAL_HEX32(UINT32_MAX, decoded.shared[i].subscribers);
@@ -110,6 +119,7 @@ static void test_same_wire_topology_builds_local_and_remote_registry_by_uid(void
     wire.boards[1].unique_id = UINT64_C(0x123456789abcdef0);
     strcpy(wire.boards[1].name, "LED B");
     wire.devices_count = 2;
+
     for (unsigned i = 0; i < 2; i++)
     {
         wire.devices[i] = (sbb_DeviceEntryMsg){.device_id = 10 + i,
@@ -129,10 +139,12 @@ static void test_same_wire_topology_builds_local_and_remote_registry_by_uid(void
                                        .can_channel = 999};
     TEST_ASSERT_EQUAL(ERR_OK, topology_plan_from_flow(&plan, &wire));
     DeviceDescription devices[2];
+
     for (unsigned i = 0; i < 2; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, topology_plan_description(&plan, i, &devices[i]));
     }
+
     for (unsigned boardId = 0; boardId < 2; boardId++)
     {
         /* Separate virtual boards use the actual boot dependency order. Registry
@@ -144,6 +156,7 @@ static void test_same_wire_topology_builds_local_and_remote_registry_by_uid(void
         hal_unique_id(&uid);
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_init());
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_build(devices, 2, uid));
+
         for (unsigned i = 0; i < 2; i++)
         {
             DeviceEntry e;
@@ -221,7 +234,10 @@ static void test_duplicate_unknown_and_reserved_channels_do_not_mutate_candidate
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, topology_plan_shared(&plan, &s));
     s.network = 513;
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, topology_plan_shared(&plan, &s));
-    const uint64_t bad[] = {1, 3};
+    const uint64_t bad[] = {
+        1,
+        3,
+    };
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, topology_plan_subscribers(&plan, 512, bad, 2));
     TEST_ASSERT_EQUAL_HEX32(2, plan.shared[0].subscribers);
     TEST_ASSERT_EQUAL(1, plan.shared_count);
@@ -249,6 +265,7 @@ static void test_decode_rejects_truncation_trailing_bytes_and_invalid_references
     fullPlan();
     uint32_t size;
     TEST_ASSERT_EQUAL(ERR_OK, topology_plan_encode(&plan, bytes, sizeof bytes, &size));
+
     for (unsigned n = 0; n < size; n++)
     {
         TEST_ASSERT_EQUAL(PRG_INTEGRITY, topology_plan_decode(&decoded, bytes, n));

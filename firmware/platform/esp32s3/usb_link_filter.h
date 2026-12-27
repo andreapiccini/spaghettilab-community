@@ -6,7 +6,8 @@
 typedef struct
 {
     uint64_t absentSince;
-    uint8_t connected, pending;
+    uint8_t connected;
+    uint8_t pending;
 } UsbLinkFilter;
 
 /* -1: no transition, 0: confirmed disconnect, 1: connect.

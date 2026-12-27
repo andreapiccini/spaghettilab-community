@@ -76,8 +76,8 @@ static void test_new_program_replaces_retired_worst_and_ids_do_not_repeat(void)
     hal_deadline_trace_resume();
     TEST_ASSERT_EQUAL(8, sbb_critical_window_trace.worst.program_epoch);
     TEST_ASSERT_NOT_EQUAL(first, sbb_critical_window_trace.worst.id);
-    TEST_ASSERT_EQUAL(1, sbb_critical_window_trace.worst.resume_us -
-                             sbb_critical_window_trace.worst.deadline_us);
+    TEST_ASSERT_EQUAL(
+        1, sbb_critical_window_trace.worst.resume_us - sbb_critical_window_trace.worst.deadline_us);
 }
 
 static void test_cancel_never_completes_retired_wait_and_missing_ready_is_invalid(void)
@@ -109,8 +109,9 @@ static void test_wrap_saturation_unknown_phase_and_armed_marker_are_explicit(voi
     hal_deadline_trace_ready();
     simAdvanceUs(8);
     hal_deadline_trace_resume();
-    TEST_ASSERT_EQUAL(16, sbb_critical_window_trace.worst.resume_us -
-                              sbb_critical_window_trace.worst.deadline_us);
+    TEST_ASSERT_EQUAL(16,
+                      sbb_critical_window_trace.worst.resume_us -
+                          sbb_critical_window_trace.worst.deadline_us);
     TEST_ASSERT_TRUE(sbb_critical_window_trace.worst.flags & 4u);
     enable();
     hal_deadline_trace_phase(4);

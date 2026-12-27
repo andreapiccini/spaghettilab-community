@@ -59,7 +59,8 @@ ErrorCode message_codec_decode(const uint8_t *data, uint16_t len, sbb_Frame *fra
 typedef struct
 {
     const uint8_t *raw;
-    size_t len, pos;
+    size_t len;
+    size_t pos;
 } CanonicalSink;
 
 static bool canonicalWrite(pb_ostream_t *stream, const pb_byte_t *bytes, size_t count)
@@ -84,5 +85,12 @@ ErrorCode message_codec_canonical(const sbb_Frame *frame, const uint8_t *raw, ui
     stream.callback = canonicalWrite;
     stream.state = &sink;
     stream.max_size = len;
-    return pb_encode(&stream, sbb_Frame_fields, frame) && sink.pos == len ? ERR_OK : COM_INTEGRITY;
+    if (pb_encode(&stream, sbb_Frame_fields, frame) && sink.pos == len)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return COM_INTEGRITY;
+    }
 }

@@ -27,6 +27,7 @@ static int benchSplit(char *line, char **argv)
 {
     int argc = 0;
     char *save = NULL;
+
     for (char *word = strtok_r(line, " \t\r\n", &save); word != NULL;
          word = strtok_r(NULL, " \t\r\n", &save))
     {
@@ -42,6 +43,7 @@ static int benchSplit(char *line, char **argv)
 static void benchHelp(void)
 {
     printf("help - list the commands\n");
+
     for (int i = 0; i < benchCommandCount; i++)
     {
         printf("%s - %s\n", benchCommands[i].name, benchCommands[i].help);
@@ -74,6 +76,7 @@ static void benchDispatch(char *line)
         return;
     }
     const BenchEntry *entry = NULL;
+
     for (int i = 0; i < benchCommandCount; ++i)
     {
         if (strcmp(argv[0], benchCommands[i].name) == 0)
@@ -131,6 +134,7 @@ void bench_main(void)
 #endif
     (void)benchCanInit();
     printf("bench ready\n");
+
     for (;;)
     {
         int c = fgetc(stdin);

@@ -9,11 +9,15 @@
 #include "sim_control.h"
 #include "system_tables.h"
 #include "error_codes.h"
-static sbb_Frame tx, rx;
-static uint8_t power[16], wire[8192], packet[600];
+static sbb_Frame tx;
+static sbb_Frame rx;
+static uint8_t power[16];
+static uint8_t wire[8192];
+static uint8_t packet[600];
 static unsigned used;
 static uint16_t packet_size;
-static uint32_t ids, wanted;
+static uint32_t ids;
+static uint32_t wanted;
 static uint8_t answered;
 
 static void pump(void)
@@ -21,9 +25,11 @@ static void pump(void)
     simStep(CONTEXT_COMM);
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             ++end;
@@ -59,6 +65,7 @@ static void send(void)
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &packet_size));
     simUsbInject(packet, packet_size);
+
     for (unsigned n = 0; n < 200 && !answered; ++n)
     {
         pump();
@@ -70,6 +77,7 @@ void setUp(void)
 {
     test_reset_all();
     diagnostics_init(5);
+
     for (int i = 0; i < 237; ++i)
     {
         diagnostics_log(LOG_INFO, LOG_SOURCE_SYSTEM, 0x8001, i, 0);
@@ -108,6 +116,7 @@ static int32_t arg(unsigned index)
 {
     const uint8_t *p = rx.body.black_box.records.bytes + index * 16 + 8;
     uint32_t n = 0;
+
     for (unsigned i = 0; i < 4; ++i)
     {
         n |= (uint32_t)p[i] << (8 * i);
@@ -119,6 +128,7 @@ static void test_all_two_hundred_fit_pages_and_legacy_returns_latest(void)
 {
     uint32_t generation = 0;
     unsigned offset = 0;
+
     while (offset < 200)
     {
         request(offset, 32);
@@ -137,6 +147,7 @@ static void test_all_two_hundred_fit_pages_and_legacy_returns_latest(void)
         generation = b->generation;
         unsigned n = b->records.size / 16;
         TEST_ASSERT_EQUAL(offset + n, b->next_offset);
+
         for (unsigned i = 0; i < n; ++i)
         {
             TEST_ASSERT_EQUAL(37 + offset + i, arg(i));
@@ -174,6 +185,7 @@ static void test_duplicate_and_partial_usb_preserve_the_snapshot(void)
     answered = 0;
     simUsbSetSendLimit(7);
     simUsbInject(packet, packet_size);
+
     for (unsigned i = 0; i < 200 && !answered; ++i)
     {
         pump();
@@ -183,8 +195,8 @@ static void test_duplicate_and_partial_usb_preserve_the_snapshot(void)
     TEST_ASSERT_EQUAL(expected.records.size, rx.body.black_box.records.size);
     TEST_ASSERT_EQUAL(expected.generation, rx.body.black_box.generation);
     TEST_ASSERT_EQUAL(expected.offset, rx.body.black_box.offset);
-    TEST_ASSERT_EQUAL_MEMORY(expected.records.bytes, rx.body.black_box.records.bytes,
-                             expected.records.size);
+    TEST_ASSERT_EQUAL_MEMORY(
+        expected.records.bytes, rx.body.black_box.records.bytes, expected.records.size);
 }
 
 int main(void)

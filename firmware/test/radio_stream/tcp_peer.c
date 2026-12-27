@@ -15,14 +15,17 @@
 #include "sim_control.h"
 #include "radio_socket.h"
 #include "error_codes.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t input[8192];
-static unsigned size, at;
+static unsigned size;
+static unsigned at;
 static RadioSocket network;
 
 static void tick(void)
 {
     simAdvanceUs(1000);
+
     for (unsigned n = 0; n < 4; n++)
     {
         simStep(CONTEXT_SAFETY);
@@ -35,21 +38,26 @@ static void tick(void)
 
 static int usb(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
     if (message_codec_encode(&tx, raw, sizeof raw, &n) != ERR_OK ||
         message_codec_frame(raw, n, wire, sizeof wire, &m) != ERR_OK)
     {
         return 0;
     }
     simUsbInject(wire, m);
+
     for (unsigned i = 0; i < 32; i++)
     {
         simStep(CONTEXT_COMM);
         size += simUsbTake(input + size, (uint16_t)(sizeof input - size));
+
         while (at < size)
         {
             unsigned end = at;
+
             while (end < size && input[end])
             {
                 end++;
@@ -93,6 +101,7 @@ int main(int argc, char **argv)
     }
     simAddBackboneExpanders();
     firmware_start();
+
     for (unsigned i = 0; i < 100; i++)
     {
         tick();
@@ -146,12 +155,14 @@ int main(int argc, char **argv)
         simRadioSecretFailNext(0, 0, 1);
     }
     printf("READY %u %016llx ", network.port, (unsigned long long)uid);
+
     for (unsigned i = 0; i < sizeof code; i++)
     {
         printf("%02x", code[i]);
     }
     putchar('\n');
     fflush(stdout);
+
     for (unsigned turns = 0; turns < 30000 && !simRestartRequested(); turns++)
     {
         struct pollfd control = {.fd = STDIN_FILENO, .events = POLLIN};
@@ -183,7 +194,9 @@ int main(int argc, char **argv)
     {
         simRestart();
     }
-    uint8_t slot = 0, trial = 0, failed = 0;
+    uint8_t slot = 0;
+    uint8_t trial = 0;
+    uint8_t failed = 0;
     (void)hal_boot_info(&slot, &trial, &failed);
     printf("DONE %u BOOT %u %u\n", restarted, slot, trial);
     fflush(stdout);

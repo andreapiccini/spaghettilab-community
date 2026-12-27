@@ -71,12 +71,16 @@ static uint16_t next_operation;
 static uint8_t *big_zone;
 static uint32_t big_zone_size;
 #if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
-volatile uint32_t sbb_vm_code_tail_bytes, sbb_vm_code_tail_offset, sbb_vm_code_tail_available;
+volatile uint32_t sbb_vm_code_tail_bytes;
+volatile uint32_t sbb_vm_code_tail_offset;
+volatile uint32_t sbb_vm_code_tail_available;
 #endif
 
 #if defined(SBB_EXPERIMENT_VM_CODE_PSRAM) && SBB_EXPERIMENT_VM_CODE_PSRAM
 static uint8_t *codeMirror;
-volatile uint32_t sbb_vm_code_copy_bytes, sbb_vm_code_copy_error, sbb_vm_code_copy_address;
+volatile uint32_t sbb_vm_code_copy_bytes;
+volatile uint32_t sbb_vm_code_copy_error;
+volatile uint32_t sbb_vm_code_copy_address;
 
 static ErrorCode retireCodeMirror(void)
 {
@@ -98,7 +102,16 @@ static ErrorCode retireCodeMirror(void)
 static uint8_t operandLengths[256];
 #endif
 
-static const uint16_t entry_size[SECTION_COUNT] = {16, 8, 8, 8, 12, 8, 4, 1};
+static const uint16_t entry_size[SECTION_COUNT] = {
+    16,
+    8,
+    8,
+    8,
+    12,
+    8,
+    4,
+    1,
+};
 
 /* Backlog: FND-01, VM-01. */
 ErrorCode interpreter_init(void)
@@ -133,7 +146,14 @@ ErrorCode interpreter_init(void)
 ErrorCode interpreter_set_big_zone(uint8_t *memory, uint32_t size)
 {
     big_zone = memory;
-    big_zone_size = memory != NULL ? size : 0;
+    if (memory != NULL)
+    {
+        big_zone_size = size;
+    }
+    else
+    {
+        big_zone_size = 0;
+    }
     return ERR_OK;
 }
 
@@ -146,6 +166,7 @@ static ErrorCode readSections(const uint8_t *base, uint32_t size)
     }
     const uint8_t *section[SECTION_COUNT];
     uint16_t count[SECTION_COUNT];
+
     for (unsigned i = 0; i < SECTION_COUNT; i++)
     {
         const uint8_t *entry = base + HEADER_BYTES + 8u * i;
@@ -185,12 +206,14 @@ static ErrorCode readSections(const uint8_t *base, uint32_t size)
  * ones in the big zone. */
 static ErrorCode assignBuffers(void)
 {
-    uint32_t fastUsed = 0, bigUsed = 0;
+    uint32_t fastUsed = 0;
+    uint32_t bigUsed = 0;
     if (package.nBuffers > VM_MAX_BUFFERS)
     {
         return PRG_LIMITS;
     }
     memset(buffers, 0, sizeof buffers);
+
     for (uint16_t i = 0; i < package.nBuffers; i++)
     {
         const uint8_t *entry = package.buffers + i * BUFFER_ENTRY;
@@ -252,6 +275,7 @@ ErrorCode interpreter_load(const uint8_t *packageBytes, uint32_t size)
         return PRG_LIMITS;
     }
     unsigned protothreads = 0;
+
     for (uint16_t c = 0; c < package.nChapters; c++)
     {
         const uint8_t *entry = package.chapters + c * CHAPTER_ENTRY;
@@ -287,6 +311,7 @@ ErrorCode interpreter_load(const uint8_t *packageBytes, uint32_t size)
     memset(globals, 0, sizeof globals);
     memset(contexts, 0, sizeof contexts);
     memset(pt_subscriber, NO_SUBSCRIBER, sizeof pt_subscriber);
+
     for (uint16_t c = 0; c < package.nChapters; c++)
     {
         const uint8_t *entry = package.chapters + c * CHAPTER_ENTRY;
@@ -298,11 +323,19 @@ ErrorCode interpreter_load(const uint8_t *packageBytes, uint32_t size)
         ctx->chapter = c;
         ctx->device = VM_NO_DEVICE;
         (void)interpreter_reset_context(context_count);
-        ctx->state = (entry[1] & CHAPTER_FLAG_AUTOSTART) ? PT_READY : PT_DONE;
+        if ((entry[1] & CHAPTER_FLAG_AUTOSTART))
+        {
+            ctx->state = PT_READY;
+        }
+        else
+        {
+            ctx->state = PT_DONE;
+        }
         context_count++;
     }
 #if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
     uint32_t assigned = 0;
+
     for (uint16_t i = 0; i < package.nBuffers; ++i)
     {
         if (!(package.buffers[i * BUFFER_ENTRY + 4] & BUFFER_FLAG_BIG))
@@ -312,8 +345,14 @@ ErrorCode interpreter_load(const uint8_t *packageBytes, uint32_t size)
     }
     sbb_vm_code_tail_bytes = 0;
     sbb_vm_code_tail_offset = assigned;
-    sbb_vm_code_tail_available =
-        assigned <= sizeof fast_buffers ? sizeof fast_buffers - assigned : 0;
+    if (assigned <= sizeof fast_buffers)
+    {
+        sbb_vm_code_tail_available = sizeof fast_buffers - assigned;
+    }
+    else
+    {
+        sbb_vm_code_tail_available = 0;
+    }
     if (assigned <= sizeof fast_buffers && package.code_size <= sizeof fast_buffers - assigned)
     {
         memcpy(fast_buffers + assigned, package.code, package.code_size);
@@ -452,16 +491,18 @@ static TurnResult trap(uint8_t pt, ProtothreadContext *ctx, ErrorCode err, uint3
     ctx->error_pc = at;
     ctx->state = PT_ERROR;
     VM_STATUS_DIRTY();
-    const uint8_t event[8] = {pt,
-                              0,
-                              (uint8_t)err,
-                              (uint8_t)(err >> 8),
-                              (uint8_t)at,
-                              (uint8_t)(at >> 8),
-                              (uint8_t)(at >> 16),
-                              (uint8_t)(at >> 24)};
-    (void)internal_bus_publish(TOPIC_PROTOTHREAD_ERROR, LOG_SOURCE_INTERPRETER, event,
-                               sizeof event);
+    const uint8_t event[8] = {
+        pt,
+        0,
+        (uint8_t)err,
+        (uint8_t)(err >> 8),
+        (uint8_t)at,
+        (uint8_t)(at >> 8),
+        (uint8_t)(at >> 16),
+        (uint8_t)(at >> 24),
+    };
+    (void)internal_bus_publish(
+        TOPIC_PROTOTHREAD_ERROR, LOG_SOURCE_INTERPRETER, event, sizeof event);
     diagnostics_log(LOG_ERROR, LOG_SOURCE_INTERPRETER, err, pt, (int32_t)at);
     return TURN_ERROR;
 }
@@ -544,7 +585,14 @@ ErrorCode interpreter_publication_done(uint8_t pt, uint32_t epoch, uint32_t pc, 
 #define VM_DEBUG_AFTER                                                                             \
     if (interpreter_debug_after(pt, ctx, next))                                                    \
     {                                                                                              \
-        *result = next == TURN_FINISHED ? TURN_FINISHED : TURN_WAITING;                            \
+        if (next == TURN_FINISHED)                                                                 \
+        {                                                                                          \
+            *result = TURN_FINISHED;                                                               \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            *result = TURN_WAITING;                                                                \
+        }                                                                                          \
         return ERR_OK;                                                                             \
     }                                                                                              \
     if (next == TURN_CONTINUE && debug_work >= D10_INSTRUCTIONS_PER_TURN)                          \
@@ -593,7 +641,14 @@ ErrorCode interpreter_publication_done(uint8_t pt, uint32_t epoch, uint32_t pc, 
 #define VM_DEBUG_AFTER                                                                             \
     if (interpreter_debug_after(pt, ctx, next))                                                    \
     {                                                                                              \
-        *result = next == TURN_FINISHED ? TURN_FINISHED : TURN_WAITING;                            \
+        if (next == TURN_FINISHED)                                                                 \
+        {                                                                                          \
+            *result = TURN_FINISHED;                                                               \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            *result = TURN_WAITING;                                                                \
+        }                                                                                          \
         return ERR_OK;                                                                             \
     }                                                                                              \
     if (next == TURN_CONTINUE && debug_work >= D10_INSTRUCTIONS_PER_TURN)                          \
@@ -766,7 +821,14 @@ static uint32_t fragment_debug_work[MAX_PROTOTHREADS];
     if (interpreter_debug_after(pt, ctx, next))                                                    \
     {                                                                                              \
         *continuation = 0;                                                                         \
-        *result = next == TURN_FINISHED ? TURN_FINISHED : TURN_WAITING;                            \
+        if (next == TURN_FINISHED)                                                                 \
+        {                                                                                          \
+            *result = TURN_FINISHED;                                                               \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            *result = TURN_WAITING;                                                                \
+        }                                                                                          \
         return ERR_OK;                                                                             \
     }                                                                                              \
     if (next == TURN_CONTINUE && debug_work >= D10_INSTRUCTIONS_PER_TURN)                          \
@@ -806,13 +868,26 @@ ErrorCode interpreter_run_fragment(uint8_t pt, TurnResult *result, uint16_t limi
     {
         return SYS_INVALID_VALUE;
     }
-    return vm_debug_active ? run_debug_fragment(pt, result, limit, preempt, continuation)
-                           : run_fast_fragment(pt, result, limit, preempt, continuation);
+    if (vm_debug_active)
+    {
+        return run_debug_fragment(pt, result, limit, preempt, continuation);
+    }
+    else
+    {
+        return run_fast_fragment(pt, result, limit, preempt, continuation);
+    }
 }
 #endif
 ErrorCode interpreter_run_turn(uint8_t pt, TurnResult *result)
 {
-    return vm_debug_active ? run_debug(pt, result) : run_fast(pt, result);
+    if (vm_debug_active)
+    {
+        return run_debug(pt, result);
+    }
+    else
+    {
+        return run_fast(pt, result);
+    }
 }
 
 /* Backlog: SCH-02. Scheduler never writes a stack beyond its limit. */
@@ -894,10 +969,18 @@ ErrorCode interpreter_begin_operation(uint8_t pt, uint32_t timeout_us, uint16_t 
     {
         return PRG_STATE_NOT_ALLOWED;
     }
+
     for (unsigned attempt = 0; attempt < 0x7fffu; attempt++)
     {
         uint16_t candidate = next_operation;
-        next_operation = candidate == 0x7fff ? 1 : candidate + 1;
+        if (candidate == 0x7fff)
+        {
+            next_operation = 1;
+        }
+        else
+        {
+            next_operation = candidate + 1;
+        }
         uint8_t mask = (uint8_t)(1u << (candidate & 7u));
         if (pending_operations[candidate >> 3] & mask)
         {

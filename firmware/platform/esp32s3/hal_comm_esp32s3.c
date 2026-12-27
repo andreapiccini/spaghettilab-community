@@ -34,6 +34,7 @@ static void usbTask(void *arg)
     (void)arg;
     SBB_CPU_TASK_REGISTER(HAL_CPU_TASK_USB, xTaskGetCurrentTaskHandle());
     UsbLinkFilter link_state = {0};
+
     for (;;)
     {
         UsbEvent ev = {USB_DATA, 0, {0}};
@@ -44,11 +45,28 @@ static void usbTask(void *arg)
             ev.len = (uint8_t)n;
             (void)hal_queue_send(queue, &ev); /* queue full: data lost */
         }
-        int now = usb_serial_jtag_is_connected() ? 1 : 0;
+        int now;
+        if (usb_serial_jtag_is_connected())
+        {
+            now = 1;
+        }
+        else
+        {
+            now = 0;
+        }
         int change = usbLinkFilterUpdate(&link_state, now, hal_time_us());
         if (change >= 0)
         {
-            UsbEvent link = {change ? USB_CONNECTED : USB_DISCONNECTED, 0, {0}};
+            uint8_t selectedKind;
+            if (change)
+            {
+                selectedKind = USB_CONNECTED;
+            }
+            else
+            {
+                selectedKind = USB_DISCONNECTED;
+            }
+            UsbEvent link = {selectedKind, 0, {0}};
             queue = atomic_load(&usb_queue);
             if (queue != NULL)
             {
@@ -74,8 +92,9 @@ static ErrorCode usbStart(void)
         return HAL_IO;
     }
     /* System group = core 0 (D83). */
-    if (xTaskCreatePinnedToCore(usbTask, "usb", USB_TASK_STACK, NULL,
-                                tskIDLE_PRIORITY + USB_TASK_PRIORITY, NULL, 0) != pdPASS)
+    if (xTaskCreatePinnedToCore(
+            usbTask, "usb", USB_TASK_STACK, NULL, tskIDLE_PRIORITY + USB_TASK_PRIORITY, NULL, 0) !=
+        pdPASS)
     {
         (void)usb_serial_jtag_driver_uninstall();
         return SYS_OUT_OF_MEMORY;
@@ -99,7 +118,14 @@ ErrorCode hal_usb_send(const uint8_t *data, uint16_t len, uint16_t *accepted)
     int n = usb_serial_jtag_write_bytes(data, len, 0);
     if (accepted != NULL)
     {
-        *accepted = (uint16_t)(n > 0 ? n : 0);
+        if (n > 0)
+        {
+            *accepted = (uint16_t)(n);
+        }
+        else
+        {
+            *accepted = (uint16_t)(0);
+        }
     }
     return ERR_OK;
 }

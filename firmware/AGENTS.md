@@ -18,9 +18,13 @@ l'architettura per comodità di implementazione.
 ## Stile del codice
 
 Leggere `CODING_STYLE.md` prima di modificare C/header/frammenti o tool Python.
-Usare lo standard Allman con4spazi e una istruzione per riga. Ogni condizionale
+Usare lo standard Allman con 4 spazi e una istruzione per riga. Ogni condizionale
 e ciclo ha sempre graffe e corpo a capo, anche per una sola istruzione; spazi
-intorno agli operatori e alle assegnazioni. Nomi interni nuovi
+intorno agli operatori e alle assegnazioni. Dichiarare ogni variabile e campo
+separatamente con il proprio tipo; niente gruppi `uint8_t a, b`. Evitare `?:`:
+usare controlli espliciti preservando tipi e valutazione delle sole alternative
+selezionate. Elenchi con una voce per riga (matrici numeriche escluse), spazio
+prima dei cicli e fra funzioni. Nomi interni nuovi
 camelCase, tipi PascalCase, macro UPPER_SNAKE_CASE. Conservare API C esistenti,
 nomi SDK/POSIX, wire/persistenza, linker/ISR e simboli osservati. Python segue
 PEP8/Black. Eseguire il controllo riproducibile `tools/format_firmware.py --check`.
@@ -142,3 +146,20 @@ Testo e contesto della nuova direttiva in CODEX-015 del registro condiviso.
 ### Checklist definitiva: singola scheda, USB e rete
 
 Istruzione esplicita dell’utente: creare e completare una checklist definitiva senza aggiungere altri obiettivi; il picco sporadico del timer va affrontato per ultimo. Per questa campagna usare esclusivamente `tools/SINGLE_BOARD_USB_NETWORK_CHECKLIST.md` e il relativo JSON: 20 righe fisse, SB-20 timer ultima. Le altre liste sono cronologia e copertura generale, non nuove condizioni automatiche di chiusura del banco. Non ripetere PASS validi sulla stessa immagine; dopo modifiche motivare e rieseguire solo le righe impattate. Conservare fallimenti e limiti; nessuna soglia allargata né chiusura di tutti i106ticket/256criteri dal solo sottoinsieme. Nuove funzionalità o ulteriori ottimizzazioni restano fuori; guasti reali durante le prove riaprono la riga pertinente. Restano le regole sulle modifiche architetturali e la distinzione tra prova funzionale, diagnosi e prestazioni normali.
+
+
+### Delega aggiornata timer/bootloader — 27 dicembre2026
+
+Andrea richiede prima il completamento/push delle regole generali di leggibilità,
+poi collaborazione Claude via registro e prove fisiche60s. Autorizza in anticipo
+le modifiche temporali anche architetturali documentate,preservando tutte le
+funzioni. Target extra medio e picchi osservati sotto10µs,senza soglie allargate.
+Ogni modifica ha checkpoint,sorgenti/config/BIN/hash/esito e percorso di ritorno.
+CLAUDE-081/082/083 sono riferimenti tecnici da verificare,non esiti fisici.
+Sulla sola scheda di banco UID1c2904c21524 è ora autorizzata anche una provaQIO
+con bootloader ebitQE,dopo prove softwareA/B/C,backup verificato e registri
+iniziali. Ripristinare bootloader normale se soltanto diagnostico; mantenerlo
+solo con beneficio e compatibilità documentata di funzioni/OTA/rollback/PSRAM.
+NessunaeFuse,chiave,erase generale,altra scheda o main/tag/release è autorizzata.
+Se mancano recupero fisico o risposteUSB,un solo recupero documentato,poi fermare
+le prove dipendenti senza inventare esiti. Resta il tetto8192B IRAM selezionata.

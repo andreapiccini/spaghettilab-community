@@ -13,16 +13,27 @@
 void recorderTestObservation(uint8_t local, const Event *event,
                              const PublishObservation *observation);
 #define CAPACITY (524288u / 12u)
-static HalQueue *comm, *runtime;
-static sbb_Frame tx, rx, decoded;
-static uint8_t wire[8192], data[524288];
-static unsigned used, data_size;
-static uint32_t ids, wanted, downloadId, nextBlock, first_index;
-static uint8_t answered, last;
+static HalQueue *comm;
+static HalQueue *runtime;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
+static uint8_t wire[8192];
+static uint8_t data[524288];
+static unsigned used;
+static unsigned data_size;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t downloadId;
+static uint32_t nextBlock;
+static uint32_t first_index;
+static uint8_t answered;
+static uint8_t last;
 
 static uint32_t get(const uint8_t *p, unsigned width)
 {
     uint32_t n = 0;
+
     for (unsigned i = 0; i < width; ++i)
     {
         n |= (uint32_t)p[i] << (8 * i);
@@ -33,6 +44,7 @@ static uint32_t get(const uint8_t *p, unsigned width)
 static void pump(void)
 {
     UsbEvent event;
+
     while (hal_queue_receive(comm, &event, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&event));
@@ -41,9 +53,11 @@ static void pump(void)
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_round());
     used += simUsbTake(wire + used, sizeof wire - used);
     unsigned at = 0;
+
     while (at < used)
     {
         unsigned end = at;
+
         while (end < used && wire[end])
         {
             ++end;
@@ -97,13 +111,16 @@ static void pump(void)
 
 static void send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = 0;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &n));
     simUsbInject(packet, n);
+
     for (unsigned i = 0; i < 100 && !answered; ++i)
     {
         pump();
@@ -137,13 +154,28 @@ void setUp(void)
     hal_queue_create(64, sizeof(HalCompletion), &runtime);
     TEST_ASSERT_EQUAL(ERR_OK, flow_channel_init(comm));
     TEST_ASSERT_EQUAL(ERR_OK, meter_init(runtime));
+
     for (unsigned i = 0; i < 3; ++i)
     {
         uint8_t local;
+        TopicFormat selectedFormat;
+        if (i == 1)
+        {
+            selectedFormat = TOPIC_FORMAT_REAL;
+        }
+        else
+        {
+            selectedFormat = TOPIC_FORMAT_INT;
+        }
         TEST_ASSERT_EQUAL(ERR_OK,
-                          internal_bus_declare(0x200 + i, TOPIC_KIND_VALUE,
-                                               i == 1 ? TOPIC_FORMAT_REAL : TOPIC_FORMAT_INT, 0,
-                                               OWNER_PROTOTHREAD(0), 0, 0, &local));
+                          internal_bus_declare(0x200 + i,
+                                               TOPIC_KIND_VALUE,
+                                               selectedFormat,
+                                               0,
+                                               OWNER_PROTOTHREAD(0),
+                                               0,
+                                               0,
+                                               &local));
     }
     used = data_size = ids = downloadId = 0;
     last = 0;
@@ -161,6 +193,7 @@ static void start(unsigned count, unsigned duration)
     tx.body.recorder.start = 1;
     tx.body.recorder.duration_s = duration;
     tx.body.recorder.networks_count = count;
+
     for (unsigned i = 0; i < count; ++i)
     {
         tx.body.recorder.networks[i] = 0x200 + i;
@@ -181,6 +214,7 @@ static void stop(void)
 static void publish(unsigned topic, uint32_t value)
 {
     uint8_t bytes[4];
+
     for (unsigned i = 0; i < 4; ++i)
     {
         bytes[i] = (uint8_t)(value >> (8 * i));
@@ -205,6 +239,7 @@ static ErrorCode readBegin(uint32_t from)
 static void read_all(uint32_t from)
 {
     TEST_ASSERT_EQUAL(ERR_OK, readBegin(from));
+
     for (unsigned i = 0; i < 2000 && !last; ++i)
     {
         pump();
@@ -217,6 +252,7 @@ static void read_all(uint32_t from)
 static void test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values(void)
 {
     start(3, 60);
+
     for (unsigned tick = 0; tick < 6000; ++tick)
     {
         for (unsigned topic = 0; topic < 3; ++topic)
@@ -233,6 +269,7 @@ static void test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values(v
     read_all(0);
     TEST_ASSERT_EQUAL(18000 * 12, data_size);
     TEST_ASSERT_EQUAL(0, first_index);
+
     for (unsigned i = 0; i < 18000; ++i)
     {
         const uint8_t *record = data + i * 12;
@@ -249,6 +286,7 @@ static void test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values(v
 static void test_ring_wrap_and_absolute_cursor_clamping(void)
 {
     start(1, 0);
+
     for (unsigned i = 0; i < 50000; ++i)
     {
         publish(0, i);
@@ -257,6 +295,7 @@ static void test_ring_wrap_and_absolute_cursor_clamping(void)
     read_all(0);
     TEST_ASSERT_EQUAL(CAPACITY * 12, data_size);
     TEST_ASSERT_EQUAL(50000 - CAPACITY, first_index);
+
     for (unsigned i = 0; i < CAPACITY; ++i)
     {
         TEST_ASSERT_EQUAL(first_index + i, get(data + i * 12 + 8, 4));
@@ -285,8 +324,10 @@ static void test_active_trace_and_transfer_lease_are_not_overwritten(void)
     tx.which_body = sbb_Frame_read_recorder_tag;
     tx.request_id = wanted = ++ids;
     tx.body.read_recorder.from_index = 0;
-    uint8_t raw[600], packet[600];
-    uint16_t len, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t len;
+    uint16_t n;
     message_codec_encode(&tx, raw, sizeof raw, &len);
     message_codec_frame(raw, len, packet, sizeof packet, &n);
     simUsbInject(packet, n);
@@ -294,6 +335,7 @@ static void test_active_trace_and_transfer_lease_are_not_overwritten(void)
     /* Neither capture nor a second download can take the retained transfer. */
     TEST_ASSERT_EQUAL(MEAS_BUSY, meter_samples_claim(METER_SAMPLES_CAPTURE));
     simUsbSetSendLimit(UINT16_MAX);
+
     for (unsigned i = 0; i < 4; ++i)
     {
         pump();
@@ -323,8 +365,10 @@ static void test_recording_survives_link_loss_but_stale_download_is_cancelled(vo
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_read_recorder_tag;
     tx.request_id = wanted = ++ids;
-    uint8_t raw[600], packet[600];
-    uint16_t len, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t len;
+    uint16_t n;
     message_codec_encode(&tx, raw, sizeof raw, &len);
     message_codec_frame(raw, len, packet, sizeof packet, &n);
     simUsbInject(packet, n);
@@ -337,6 +381,7 @@ static void test_recording_survives_link_loss_but_stale_download_is_cancelled(vo
     hello();
     read_all(0);
     TEST_ASSERT_EQUAL(36, data_size);
+
     for (unsigned i = 0; i < 3; ++i)
     {
         TEST_ASSERT_EQUAL(i + 1, get(data + i * 12 + 8, 4));
@@ -365,8 +410,8 @@ static void test_invalid_configuration_preserves_the_previous_frozen_trace(void)
     send();
     TEST_ASSERT_EQUAL(BUS_UNKNOWN_TOPIC, rx.body.result.error);
     uint8_t local;
-    internal_bus_declare(0x300, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x300, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     tx.body.recorder.networks[0] = 0x300;
     send();
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, rx.body.result.error);
@@ -396,8 +441,8 @@ static void test_user_topic_reuse_stops_trace_but_system_only_trace_survives(voi
     publish(0, 1);
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_remove_user_topics());
     uint8_t local;
-    internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
     publish(0, 999);
     pump();
     read_all(0);
@@ -410,7 +455,8 @@ static void test_user_topic_reuse_stops_trace_but_system_only_trace_survives(voi
     tx.body.recorder.networks[0] = TOPIC_CPU_LOAD;
     send();
     TEST_ASSERT_EQUAL(ERR_OK, rx.body.result.error);
-    float a = 12, b = 13;
+    float a = 12;
+    float b = 13;
     internal_bus_publish(TOPIC_CPU_LOAD, LOG_SOURCE_HEALTH_SUPERVISOR, (uint8_t *)&a, 4);
     internal_bus_remove_user_topics();
     pump();
@@ -429,6 +475,7 @@ static void test_user_topic_reuse_stops_trace_but_system_only_trace_survives(voi
 static void test_partial_usb_download_keeps_every_record(void)
 {
     start(1, 0);
+
     for (unsigned i = 0; i < 100; ++i)
     {
         publish(0, i);
@@ -437,6 +484,7 @@ static void test_partial_usb_download_keeps_every_record(void)
     simUsbSetSendLimit(7);
     read_all(0);
     TEST_ASSERT_EQUAL(1200, data_size);
+
     for (unsigned i = 0; i < 100; ++i)
     {
         TEST_ASSERT_EQUAL(i, get(data + i * 12 + 8, 4));
@@ -560,8 +608,8 @@ static void test_download_cursor_initial_and_half_range_boundaries(void)
     expectWindow(10, 10, 10, 11, SYS_INVALID_VALUE, 0, 0, 0);
     expectWindow(10, 10, 10, 10, ERR_OK, 10, 10, 0);
     expectWindow(10, 10, 10, 1, ERR_OK, 1, 1, 9);
-    expectWindow(UINT32_MAX, 20, 7, UINT32_C(0x80000000), ERR_OK, UINT32_MAX - 20, CAPACITY - 13,
-                 20);
+    expectWindow(
+        UINT32_MAX, 20, 7, UINT32_C(0x80000000), ERR_OK, UINT32_MAX - 20, CAPACITY - 13, 20);
     expectWindow(UINT32_MAX, 20, 7, UINT32_C(0x7fffffff), SYS_INVALID_VALUE, 0, 0, 0);
     expectWindow(UINT32_MAX, 20, 7, UINT32_C(0x7ffffffe), SYS_INVALID_VALUE, 0, 0, 0);
 }
@@ -585,12 +633,15 @@ static void test_idle_rejects_recorder_mailbox_before_runtime_starts_job(void)
     tx.request_id = ++ids;
     tx.which_body = sbb_Frame_recorder_tag;
     tx.body.recorder.start = 0;
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &n));
     simUsbInject(packet, n);
     UsbEvent event;
+
     while (hal_queue_receive(comm, &event, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&event));
@@ -608,18 +659,26 @@ static void test_idle_rejects_recorder_mailbox_before_runtime_starts_job(void)
 static void test_all_sixteen_high_network_ids_survive_private_index_storage(void)
 {
     uint16_t networks[16];
+
     for (unsigned i = 0; i < 16; ++i)
     {
         uint8_t local;
         networks[i] = (uint16_t)(0xfe00u + (i * 7u) % 16u);
         TEST_ASSERT_EQUAL(ERR_OK,
-                          internal_bus_declare(networks[i], TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                               OWNER_PROTOTHREAD(0), 0, 0, &local));
+                          internal_bus_declare(networks[i],
+                                               TOPIC_KIND_VALUE,
+                                               TOPIC_FORMAT_INT,
+                                               0,
+                                               OWNER_PROTOTHREAD(0),
+                                               0,
+                                               0,
+                                               &local));
     }
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_recorder_tag;
     tx.body.recorder.start = 1;
     tx.body.recorder.networks_count = 16;
+
     for (unsigned i = 0; i < 16; ++i)
     {
         tx.body.recorder.networks[i] = networks[i];
@@ -627,11 +686,13 @@ static void test_all_sixteen_high_network_ids_survive_private_index_storage(void
     send();
     TEST_ASSERT_EQUAL(ERR_OK, rx.body.result.error);
     const unsigned records = CAPACITY + 7u;
+
     for (unsigned n = 0; n < records; ++n)
     {
         uint16_t network = networks[n % 16u];
         uint32_t value = (n << 16) | network;
         uint8_t bytes[4];
+
         for (unsigned j = 0; j < 4; ++j)
         {
             bytes[j] = (uint8_t)(value >> (j * 8));
@@ -642,6 +703,7 @@ static void test_all_sixteen_high_network_ids_survive_private_index_storage(void
     read_all(0);
     TEST_ASSERT_EQUAL(CAPACITY * 12u, data_size);
     TEST_ASSERT_EQUAL(7, first_index);
+
     for (unsigned n = 0; n < CAPACITY; ++n)
     {
         unsigned ordinal = first_index + n;

@@ -10,7 +10,8 @@
 #include "sim_control.h"
 #include "hal_system.h"
 #include "error_codes.h"
-static atomic_uint heard, received_samples;
+static atomic_uint heard;
+static atomic_uint received_samples;
 
 static void recordSample(uint8_t local, const Event *event)
 {
@@ -39,18 +40,31 @@ static void delay(unsigned ms)
 /* A wire peer with a10s older network clock. No firmware clock/state setter.
  * Standard7168 carries PREVIOUS TX;2000 is only a bounded lease snapshot. */
 #define PEER_EPOCH_US UINT64_C(10000000)
-static uint8_t peerSyncTid, peerDomainTid, peerHbTid;
-static uint64_t peerPreviousTx, peerNextSync, peerNextDomain;
+static uint8_t peerSyncTid;
+static uint8_t peerDomainTid;
+static uint8_t peerHbTid;
+static uint64_t peerPreviousTx;
+static uint64_t peerNextSync;
+static uint64_t peerNextDomain;
 
 static uint16_t peerCrc(const uint8_t *bytes, unsigned size)
 {
     uint16_t crc = 65535;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)bytes[i] << 8;
+
         for (unsigned n = 0; n < 8; n++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -61,6 +75,7 @@ static void peerHeartbeat(uint8_t source, uint64_t now)
     CanFrame f = {
         .id = (4u << 26) | (3u << 21) | (7509u << 8) | source, .len = 8, .timestamp_us = now};
     uint32_t uptime = (uint32_t)((now + PEER_EPOCH_US) / 1000000);
+
     for (unsigned n = 0; n < 4; n++)
     {
         f.data[n] = (uint8_t)(uptime >> (8 * n));
@@ -75,6 +90,7 @@ static void peerClock(uint8_t source, uint64_t now)
     {
         CanFrame f = {
             .id = (3u << 26) | (3u << 21) | (7168u << 8) | source, .len = 8, .timestamp_us = now};
+
         for (unsigned n = 0; n < 7; n++)
         {
             f.data[n] = (uint8_t)(peerPreviousTx >> (8 * n));
@@ -88,6 +104,7 @@ static void peerClock(uint8_t source, uint64_t now)
     {
         uint8_t bytes[10] = {0};
         uint64_t common = now + PEER_EPOCH_US;
+
         for (unsigned n = 0; n < 7; n++)
         {
             bytes[n] = (uint8_t)(common >> (8 * n));
@@ -126,16 +143,25 @@ int main(void)
     {
         return 1;
     }
-    if (internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 10, 0,
-                             NULL) ||
+    if (internal_bus_declare(
+            0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_FLOW, 10, 0, NULL) ||
         internal_bus_set_sharing(0x200, TOPIC_ROLE_PUBLISHED, 7))
     {
         return 5;
     }
-    uint8_t remote = node == 1 ? 2 : 1, subscriber;
+    uint8_t remote;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
+    uint8_t subscriber;
     if (can_bridge_bind_source(3, remote) ||
-        internal_bus_declare(0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0,
-                             NULL) ||
+        internal_bus_declare(
+            0x201, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, NULL) ||
         internal_bus_set_sharing(0x201, TOPIC_ROLE_RECEIVED, 8) ||
         internal_bus_set_received(0x201, 3) || can_bridge_listen(8, 0x201) ||
         internal_bus_add_subscriber(12, SUBSCRIBER_SYSTEM_ACTION, recordSample, &subscriber) ||
@@ -145,7 +171,9 @@ int main(void)
     }
     /* Let the actual protocol and3.2s boot TX guard settle before measuring ten
      * seconds. Keep the original steady-state counters/rate assertions below. */
-    uint64_t warm = hal_time_us(), warmHb = warm;
+    uint64_t warm = hal_time_us();
+    uint64_t warmHb = warm;
+
     while (hal_time_us() - warm < 3400000)
     {
         uint64_t now = hal_time_us();
@@ -163,16 +191,21 @@ int main(void)
     }
     delay(25);
     CanFrame discard;
+
     while (simCanTake(&discard))
     {
     }
     atomic_store(&heard, 0);
     atomic_store(&received_samples, 0);
-    uint32_t sample = 0, previous = 0;
+    uint32_t sample = 0;
+    uint32_t previous = 0;
     unsigned shared = 0;
     uint16_t previousMs = 0;
-    unsigned sent = 0, heartbeats = 0;
-    uint64_t start = hal_time_us(), next = start;
+    unsigned sent = 0;
+    unsigned heartbeats = 0;
+    uint64_t start = hal_time_us();
+    uint64_t next = start;
+
     while (hal_time_us() - start < 10100000)
     {
         uint64_t now = hal_time_us();
@@ -194,6 +227,7 @@ int main(void)
         simCanInject(&incoming);
         sample++;
         CanFrame frame;
+
         while (simCanTake(&frame))
         {
             if (((frame.id >> 8) & 8191) == 7509 && (frame.id & 127) == node)
@@ -236,9 +270,11 @@ int main(void)
     {
         return 9;
     }
+
     while (hal_time_us() - start < 12200000)
     {
         CanFrame discard;
+
         while (simCanTake(&discard))
         {
         }
@@ -248,7 +284,8 @@ int main(void)
         }
         delay(1);
     }
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t time;
     Quality quality;
     if (internal_bus_read(0x201, bytes, &len, &time, &quality) || quality != QUALITY_UNREACHABLE ||
@@ -257,7 +294,15 @@ int main(void)
         return 11;
     }
     uint64_t now = hal_time_us();
-    uint8_t wrong = remote == 1 ? 3 : 1;
+    uint8_t wrong;
+    if (remote == 1)
+    {
+        wrong = 3;
+    }
+    else
+    {
+        wrong = 1;
+    }
     CanFrame incoming = {
         .id = (3u << 26) | (3u << 21) | (1008u << 8) | wrong, .len = 8, .timestamp_us = now};
     incoming.data[0] = 99;
@@ -270,6 +315,7 @@ int main(void)
     }
     peerHeartbeat(remote, now);
     uint64_t resume = hal_time_us();
+
     while (hal_time_us() - resume < 600000)
     {
         peerClock(remote, hal_time_us());
@@ -287,6 +333,7 @@ int main(void)
     incoming.data[6] = (uint8_t)((now + PEER_EPOCH_US) / 1000 >> 8);
     simCanInject(&incoming);
     uint64_t deadline = hal_time_us() + 1000000;
+
     do
     {
         delay(1);
@@ -296,8 +343,11 @@ int main(void)
     {
         return 13;
     }
-    printf("CAN native teardown begin: peer=%u, own=%u, shared=%u, inputs=%u\n", received,
-           heartbeats, shared, inputs);
+    printf("CAN native teardown begin: peer=%u, own=%u, shared=%u, inputs=%u\n",
+           received,
+           heartbeats,
+           shared,
+           inputs);
     fflush(stdout);
     simReset();
     if (received != 10 || heartbeats < 10 || heartbeats > 12 || shared < 750 || shared > 1010)
@@ -306,9 +356,11 @@ int main(void)
     }
     printf(
         "CAN context observed %u peer heartbeats and sent %u over ten seconds with live watchdog\n",
-        received, heartbeats);
+        received,
+        heartbeats);
     printf(
         "Forwarded %u shared values and received %u samples; silence changed quality without inventing samples and heartbeat recovery restored delivery\n",
-        shared, inputs);
+        shared,
+        inputs);
     return 0;
 }

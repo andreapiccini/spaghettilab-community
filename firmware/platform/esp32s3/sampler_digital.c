@@ -47,7 +47,11 @@ static uint8_t borrowed_ring;
 /* Private bench metadata only; no ISR work or sample payload. */
 static struct
 {
-    volatile uint32_t loanStarts, ownedStarts, lastBegin, lastBytes, snapshot[15];
+    volatile uint32_t loanStarts;
+    volatile uint32_t ownedStarts;
+    volatile uint32_t lastBegin;
+    volatile uint32_t lastBytes;
+    volatile uint32_t snapshot[15];
 } digitalWorkspaceDiag;
 
 static uint64_t digitalSnapshotAt;
@@ -111,12 +115,14 @@ static ErrorCode allocateBorrowed(const HalSamplerWorkspace *workspace)
     {
         return SYS_OUT_OF_MEMORY;
     }
-    if (esp_cache_msync((void *)aligned, BLOCKS * BLOCK_BYTES,
+    if (esp_cache_msync((void *)aligned,
+                        BLOCKS * BLOCK_BYTES,
                         ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE) != ESP_OK)
     {
         heap_caps_free(next);
         return HAL_IO;
     }
+
     for (unsigned i = 0; i < BLOCKS; i++)
     {
         buffers[i] = (uint16_t *)(aligned + i * BLOCK_BYTES);
@@ -144,14 +150,20 @@ static void releaseRing(void)
     borrowed_ring = 0;
 }
 #endif
-static uint8_t peripheral_on, connected, running, source_on;
+static uint8_t peripheral_on;
+static uint8_t connected;
+static uint8_t running;
+static uint8_t source_on;
 #if CONFIG_PM_ENABLE
 static esp_pm_lock_handle_t sleepLock;
 static uint8_t sleepLocked;
 #endif
-static uint16_t rows, offset, leased_rows;
+static uint16_t rows;
+static uint16_t offset;
+static uint16_t leased_rows;
 static unsigned reading;
-static uint32_t rate, phase;
+static uint32_t rate;
+static uint32_t phase;
 static DRAM_ATTR _Atomic unsigned sampler_dma_failure;
 
 static bool IRAM_ATTR sampler_descriptor_error(gdma_channel_handle_t channel,
@@ -179,6 +191,7 @@ static ErrorCode allocateRing(void)
         return SYS_OUT_OF_MEMORY;
     }
     uint16_t *nextBuffers[BLOCKS] = {0};
+
     for (unsigned i = 0; i < BLOCKS; ++i)
     {
         nextBuffers[i] =
@@ -193,6 +206,7 @@ static ErrorCode allocateRing(void)
             return SYS_OUT_OF_MEMORY;
         }
     }
+
     for (unsigned i = 0; i < BLOCKS; ++i)
     {
         buffers[i] = nextBuffers[i];
@@ -217,11 +231,17 @@ static ErrorCode startDigital(uint16_t requestedRows, uint32_t requestedRate
         return HAL_BUSY;
     }
 #if defined(SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION) && SBB_EXPERIMENT_SAMPLER_ALLOC_TRANSACTION
-    ErrorCode allocationStatus =
+    ErrorCode allocationStatus;
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
-        workspace && workspace->data ? allocateBorrowed(workspace) :
+    if (workspace && workspace->data)
+    {
+        allocationStatus = allocateBorrowed(workspace);
+    }
+    else
 #endif
-                                     allocateRing();
+    {
+        allocationStatus = allocateRing();
+    }
     if (allocationStatus != ERR_OK)
     {
         return allocationStatus;
@@ -229,13 +249,14 @@ static ErrorCode startDigital(uint16_t requestedRows, uint32_t requestedRate
 #else
     if (!descriptors)
     {
-        descriptors = heap_caps_aligned_alloc(64, BLOCKS * sizeof *descriptors,
-                                              MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
+        descriptors = heap_caps_aligned_alloc(
+            64, BLOCKS * sizeof *descriptors, MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
     }
     if (!descriptors)
     {
         return SYS_OUT_OF_MEMORY;
     }
+
     for (unsigned i = 0; i < BLOCKS; ++i)
     {
         if (!buffers[i])
@@ -250,6 +271,7 @@ static ErrorCode startDigital(uint16_t requestedRows, uint32_t requestedRate
     }
 #endif
     memset(descriptors, 0, BLOCKS * sizeof *descriptors);
+
     for (unsigned i = 0; i < BLOCKS; ++i)
     {
         descriptors[i].dw0.size = BLOCK_BYTES;
@@ -277,7 +299,8 @@ static ErrorCode startDigital(uint16_t requestedRows, uint32_t requestedRate
     if (borrowed_ring)
     {
         gdma_transfer_config_t transfer = {.max_data_burst_size = 64, .access_ext_mem = true};
-        size_t internalAlignment, externalAlignment;
+        size_t internalAlignment;
+        size_t externalAlignment;
         if (gdma_config_transfer(dma, &transfer) != ESP_OK ||
             gdma_get_alignment_constraints(dma, &internalAlignment, &externalAlignment) != ESP_OK)
         {
@@ -318,6 +341,7 @@ static ErrorCode startDigital(uint16_t requestedRows, uint32_t requestedRate
     periph_module_reset(PERIPH_LCD_CAM_MODULE);
     cam_ll_select_clk_src(0, CAM_CLK_SRC_PLL160M);
     cam_ll_set_group_clock_coeff(0, 160, 0, 0);
+
     for (unsigned row = 0; row < BOARD_ROW_COUNT; ++row)
     {
         int pin = GPIO_MATRIX_CONST_ZERO_INPUT;
@@ -410,7 +434,8 @@ ErrorCode samplerDigitalStart(uint16_t requestedRows, uint32_t requestedRate)
         return err;
     }
     leased_rows = requestedRows;
-    err = startDigital(requestedRows, requestedRate
+    err = startDigital(requestedRows,
+                       requestedRate
 #if defined(SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE) && SBB_EXPERIMENT_DIGITAL_PSRAM_WORKSPACE
                        ,
                        workspace
@@ -492,6 +517,7 @@ ErrorCode sampler_digital_read(uint16_t *samples, uint16_t max, uint16_t *count)
         }
         const uint16_t *source = buffers[reading] + offset;
         uint16_t mask = rows;
+
         for (unsigned i = 0; i < n; ++i)
         {
             samples[i] = source[i] & mask;
@@ -534,7 +560,14 @@ ErrorCode sampler_digital_read(uint16_t *samples, uint16_t max, uint16_t *count)
         *count = 0;
         return err;
     }
-    return *count ? ERR_OK : HAL_BUSY;
+    if (*count)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode sampler_digital_stop(void)

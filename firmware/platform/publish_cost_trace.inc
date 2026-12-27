@@ -1,10 +1,14 @@
 /* Runtime-owned supplement to critical_window_trace.inc. No ISR hooks. */
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
-static HalPublishCostSample publishCurrent, publishMax;
+static HalPublishCostSample publishCurrent;
+static HalPublishCostSample publishMax;
 
 static struct
 {
-    uint32_t at, phase, depth, active;
+    uint32_t at;
+    uint32_t phase;
+    uint32_t depth;
+    uint32_t active;
 } publishLive;
 
 volatile HalPublishCostTrace sbb_publish_cost_trace;
@@ -41,7 +45,8 @@ static uint32_t publishClip(uint32_t begin, uint32_t end, uint32_t *clipped)
 
 static void publishFlush(uint32_t now)
 {
-    uint32_t begin = 0, span = publishClip(publishLive.at, now, &begin);
+    uint32_t begin = 0;
+    uint32_t span = publishClip(publishLive.at, now, &begin);
     if (span)
     {
         if (publishLive.phase >= 7)
@@ -142,6 +147,7 @@ static void publishCostReset(uint32_t epoch)
     memset(&publishMax, 0, sizeof publishMax);
     memset(&publishLive, 0, sizeof publishLive);
     volatile unsigned char *p = (volatile unsigned char *)&sbb_publish_cost_trace;
+
     for (unsigned i = 0; i < sizeof sbb_publish_cost_trace; ++i)
     {
         p[i] = 0;
@@ -198,7 +204,8 @@ static void publishCostEnd(uint32_t now)
     {
         publishBad();
     }
-    uint32_t begin = 0, span = publishClip(publishCurrent.begin_us, now, &begin);
+    uint32_t begin = 0;
+    uint32_t span = publishClip(publishCurrent.begin_us, now, &begin);
     publishLive.active = 0;
     publishLive.depth = 0;
     if (!span)
@@ -229,6 +236,7 @@ static void publishCostRecord(void)
     }
     const unsigned char *a = (const unsigned char *)&publishMax;
     volatile unsigned char *b = (volatile unsigned char *)&sbb_publish_cost_trace.worst;
+
     for (unsigned i = 0; i < sizeof publishMax; ++i)
     {
         b[i] = a[i];

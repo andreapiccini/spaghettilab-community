@@ -6,7 +6,8 @@
 
 typedef struct
 {
-    float volts, amps;
+    float volts;
+    float amps;
     uint64_t timestamp_us;
     ErrorCode status;
 } PowerReading;

@@ -15,7 +15,10 @@ typedef struct
     uint32_t generation;
     uint16_t proofMs;
     uint8_t node;
-    uint8_t bound : 1, lost : 1, clockProven : 1, clockExpired : 1;
+    uint8_t bound : 1;
+    uint8_t lost : 1;
+    uint8_t clockProven : 1;
+    uint8_t clockExpired : 1;
 } CanSource;
 
 _Static_assert(sizeof(CanSource) == 16, "clock proof must preserve the bounded source table");
@@ -23,9 +26,12 @@ _Static_assert(sizeof(CanSource) == 16, "clock proof must preserve the bounded s
 typedef struct
 {
     ReceivedTopic scope;
-    uint32_t token, sourceGeneration;
+    uint32_t token;
+    uint32_t sourceGeneration;
     uint16_t network;
-    uint8_t enabled, kind, format;
+    uint8_t enabled;
+    uint8_t kind;
+    uint8_t format;
 } Listener;
 
 typedef struct
@@ -34,8 +40,12 @@ typedef struct
     CanSource sources[32];
     Listener listeners[INTERNAL_BUS_TOPICS];
     uint16_t channels[1000];
-    uint32_t serial, epoch, mapping, dropped;
-    uint64_t last_report, clockChecked;
+    uint32_t serial;
+    uint32_t epoch;
+    uint32_t mapping;
+    uint32_t dropped;
+    uint64_t last_report;
+    uint64_t clockChecked;
     uint8_t reported;
     /* Mirrors sources[].node!=0, including the unbound invalidation interval.
      * Update only with the node replacement under receiver.lock. */
@@ -53,6 +63,7 @@ static void clockSweepLocked(uint64_t now)
 {
     uint8_t gap =
         now < receiver.clockChecked || now - receiver.clockChecked >= CAN_CLOCK_DOMAIN_LEASE_US;
+
     for (unsigned i = 0; i < 32; i++)
     {
         if (receiver.sources[i].clockProven &&
@@ -96,11 +107,19 @@ static uint8_t configured(const Topic *topic, const Listener *listener)
 static ErrorCode refreshLocked(Listener *listener)
 {
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     ErrorCode err = internal_bus_sharing_state(listener->network, &topic, &epoch, &version);
     if (err != ERR_OK || !configured(&topic, listener))
     {
-        return err != ERR_OK ? err : PRG_STATE_NOT_ALLOWED;
+        if (err != ERR_OK)
+        {
+            return err;
+        }
+        else
+        {
+            return PRG_STATE_NOT_ALLOWED;
+        }
     }
     CanSource *source = &receiver.sources[topic.source_board];
     if (!source->bound)
@@ -165,7 +184,15 @@ static ErrorCode bindSource(uint8_t board, uint8_t node, uint8_t force, uint8_t 
             }
         }
     }
-    uint64_t since = at + 1 > source->since ? at + 1 : source->since;
+    uint64_t since;
+    if (at + 1 > source->since)
+    {
+        since = at + 1;
+    }
+    else
+    {
+        since = source->since;
+    }
     uint32_t generation = nextToken();
     *source = (CanSource){.since = since,
                           .generation = generation,
@@ -191,6 +218,7 @@ static ErrorCode bindSource(uint8_t board, uint8_t node, uint8_t force, uint8_t 
     {
         source->bound = node != 0;
     }
+
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++)
     {
         Listener *listener = &receiver.listeners[i];
@@ -214,7 +242,14 @@ static ErrorCode bindSource(uint8_t board, uint8_t node, uint8_t force, uint8_t 
         }
     }
     hal_unlock(receiver.lock);
-    return superseded ? HAL_BUSY : ERR_OK;
+    if (superseded)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode can_bridge_bind_source(uint8_t board, uint8_t node)
@@ -240,6 +275,7 @@ ErrorCode can_receive_clock_domain(uint8_t node, uint8_t compatible, uint64_t re
     {
         return HAL_BUSY;
     }
+
     for (unsigned board = 0; board < 32; board++)
     {
         hal_lock(receiver.lock);
@@ -283,7 +319,8 @@ ErrorCode can_bridge_listen(uint16_t channel, uint16_t network)
         return SYS_INVALID_VALUE;
     }
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     uint8_t local;
     ErrorCode err = internal_bus_sharing_state(network, &topic, &epoch, &version);
     if (err != ERR_OK)
@@ -335,7 +372,8 @@ ErrorCode can_bridge_listen(uint16_t channel, uint16_t network)
         {
             Listener *previous = &receiver.listeners[occupied - 1];
             Topic oldTopic;
-            uint32_t oldEpoch, oldVersion;
+            uint32_t oldEpoch;
+            uint32_t oldVersion;
             ErrorCode live =
                 internal_bus_sharing_state(previous->network, &oldTopic, &oldEpoch, &oldVersion);
             if (live == ERR_OK && configured(&oldTopic, previous) &&
@@ -382,6 +420,7 @@ ErrorCode can_bridge_forget_all(void)
     {
         return HAL_INVALID_PARAM;
     }
+
     for (unsigned i = 0; i < INTERNAL_BUS_TOPICS; i++)
     {
         Listener old;
@@ -430,7 +469,8 @@ static void arrived(uint8_t node, uint16_t port, uint32_t token, const uint8_t *
         countDrop();
         return;
     }
-    uint8_t value[8], length;
+    uint8_t value[8];
+    uint8_t length;
     uint16_t time_ms;
     Quality quality = QUALITY_GOOD;
     if (listener.kind == TOPIC_KIND_EVENT || listener.format == TOPIC_FORMAT_BYTES)
@@ -479,7 +519,8 @@ static void arrived(uint8_t node, uint16_t port, uint32_t token, const uint8_t *
     {
         quality = QUALITY_UNREACHABLE;
     }
-    uint64_t origin, receivedAt;
+    uint64_t origin;
+    uint64_t receivedAt;
     uint8_t clockFresh;
     if (can_bridge_message_received_at(node, port, &receivedAt) != ERR_OK ||
         receivedAt + 1 < source.since ||
@@ -492,8 +533,8 @@ static void arrived(uint8_t node, uint16_t port, uint32_t token, const uint8_t *
     {
         quality = QUALITY_STALE;
     }
-    ErrorCode err = internal_bus_publish_received(listener.network, &listener.scope, value, length,
-                                                  origin, quality);
+    ErrorCode err = internal_bus_publish_received(
+        listener.network, &listener.scope, value, length, origin, quality);
     if (err != ERR_OK)
     {
         countDrop();
@@ -509,6 +550,7 @@ static __attribute__((noinline)) void receiveRoundReference(void)
     uint32_t expired = 0;
     hal_lock(receiver.lock);
     clockSweepLocked(hal_time_us());
+
     for (unsigned board = 0; board < 32; board++)
     {
         if (receiver.sources[board].clockExpired)
@@ -517,6 +559,7 @@ static __attribute__((noinline)) void receiveRoundReference(void)
         }
     }
     hal_unlock(receiver.lock);
+
     /* Expiry must also retire cached GOOD values and previously captured Bus
      * scopes. Reuse the normal lifetime transition, outside the receiver lock:
      * quality wake callbacks may reenter binding. A newer proof/rebind wins via
@@ -530,12 +573,13 @@ static __attribute__((noinline)) void receiveRoundReference(void)
             hal_unlock(receiver.lock);
             if (source.bound && source.clockExpired)
             {
-                (void)bindSource((uint8_t)board, source.node, 1, 0, hal_time_us(),
-                                 source.generation);
+                (void)bindSource(
+                    (uint8_t)board, source.node, 1, 0, hal_time_us(), source.generation);
             }
         }
     }
-    uint32_t epoch, mapping;
+    uint32_t epoch;
+    uint32_t mapping;
     (void)internal_bus_sharing_generation(&epoch, &mapping);
     uint8_t epochChanged = epoch != receiver.epoch;
     if (epochChanged)
@@ -566,18 +610,28 @@ static __attribute__((noinline)) void receiveRoundReference(void)
     receiver.mapping = mapping;
     CanSource sources[32];
     uint64_t last_seen[32];
-    uint8_t newLoss[32] = {0}, anyLoss = 0;
+    uint8_t newLoss[32] = {0};
+    uint8_t anyLoss = 0;
     hal_lock(receiver.lock);
     memcpy(sources, receiver.sources, sizeof sources);
     hal_unlock(receiver.lock);
     hal_lock(bridge.lock);
+
     for (unsigned board = 0; board < 32; board++)
     {
-        last_seen[board] = sources[board].bound ? bridge.peers[sources[board].node] : 0;
+        if (sources[board].bound)
+        {
+            last_seen[board] = bridge.peers[sources[board].node];
+        }
+        else
+        {
+            last_seen[board] = 0;
+        }
     }
     hal_unlock(bridge.lock);
     uint64_t now = hal_time_us() + 1;
     hal_lock(receiver.lock);
+
     for (unsigned board = 0; board < 32; board++)
     {
         CanSource *source = &sources[board];
@@ -585,7 +639,15 @@ static __attribute__((noinline)) void receiveRoundReference(void)
         {
             continue;
         }
-        uint64_t last = last_seen[board] ? last_seen[board] : source->since;
+        uint64_t last;
+        if (last_seen[board])
+        {
+            last = last_seen[board];
+        }
+        else
+        {
+            last = source->since;
+        }
         uint8_t lost = now - last >= 3000000;
         newLoss[board] = lost && !receiver.sources[board].lost;
         anyLoss |= newLoss[board];
@@ -616,7 +678,8 @@ static __attribute__((noinline)) void receiveRoundReference(void)
                 continue;
             }
             Topic topic;
-            uint32_t current_epoch, version;
+            uint32_t current_epoch;
+            uint32_t version;
             ErrorCode err =
                 internal_bus_sharing_state(listener.network, &topic, &current_epoch, &version);
             if (err == ERR_OK && configured(&topic, &listener) &&
@@ -653,8 +716,16 @@ static __attribute__((noinline)) void receiveRoundReference(void)
     hal_unlock(receiver.lock);
     if (dropped)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, BUS_NOT_OWNER,
-                        dropped > INT32_MAX ? INT32_MAX : (int32_t)dropped, 0);
+        int32_t selectedArg0;
+        if (dropped > INT32_MAX)
+        {
+            selectedArg0 = INT32_MAX;
+        }
+        else
+        {
+            selectedArg0 = (int32_t)dropped;
+        }
+        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, BUS_NOT_OWNER, selectedArg0, 0);
     }
 }
 
@@ -676,6 +747,7 @@ RX_OPTIMIZED_NAME(void)
     if (receiver.sourceMask)
     {
         clockSweepLocked(checked);
+
         for (unsigned board = 0; board < 32; board++)
         {
             if (receiver.sources[board].clockExpired)
@@ -704,13 +776,14 @@ RX_OPTIMIZED_NAME(void)
                 hal_unlock(receiver.lock);
                 if (source.bound && source.clockExpired)
                 {
-                    (void)bindSource((uint8_t)board, source.node, 1, 0, hal_time_us(),
-                                     source.generation);
+                    (void)bindSource(
+                        (uint8_t)board, source.node, 1, 0, hal_time_us(), source.generation);
                 }
             }
         }
     }
-    uint32_t epoch, mapping;
+    uint32_t epoch;
+    uint32_t mapping;
     (void)internal_bus_sharing_generation(&epoch, &mapping);
     uint8_t epochChanged = epoch != receiver.epoch;
     if (epochChanged)
@@ -749,15 +822,25 @@ RX_OPTIMIZED_NAME(void)
     memcpy(sources, receiver.sources, sizeof sources);
     hal_unlock(receiver.lock);
     uint64_t last_seen[32];
-    uint8_t newLoss[32] = {0}, anyLoss = 0;
+    uint8_t newLoss[32] = {0};
+    uint8_t anyLoss = 0;
     hal_lock(bridge.lock);
+
     for (unsigned board = 0; board < 32; board++)
     {
-        last_seen[board] = sources[board].bound ? bridge.peers[sources[board].node] : 0;
+        if (sources[board].bound)
+        {
+            last_seen[board] = bridge.peers[sources[board].node];
+        }
+        else
+        {
+            last_seen[board] = 0;
+        }
     }
     hal_unlock(bridge.lock);
     uint64_t now = hal_time_us() + 1;
     hal_lock(receiver.lock);
+
     for (unsigned board = 0; board < 32; board++)
     {
         CanSource *source = &sources[board];
@@ -765,7 +848,15 @@ RX_OPTIMIZED_NAME(void)
         {
             continue;
         }
-        uint64_t last = last_seen[board] ? last_seen[board] : source->since;
+        uint64_t last;
+        if (last_seen[board])
+        {
+            last = last_seen[board];
+        }
+        else
+        {
+            last = source->since;
+        }
         uint8_t lost = now - last >= 3000000;
         newLoss[board] = lost && !receiver.sources[board].lost;
         anyLoss |= newLoss[board];
@@ -796,7 +887,8 @@ RX_OPTIMIZED_NAME(void)
                 continue;
             }
             Topic topic;
-            uint32_t current_epoch, version;
+            uint32_t current_epoch;
+            uint32_t version;
             ErrorCode err =
                 internal_bus_sharing_state(listener.network, &topic, &current_epoch, &version);
             if (err == ERR_OK && configured(&topic, &listener) &&
@@ -833,8 +925,16 @@ RX_OPTIMIZED_NAME(void)
     hal_unlock(receiver.lock);
     if (dropped)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, BUS_NOT_OWNER,
-                        dropped > INT32_MAX ? INT32_MAX : (int32_t)dropped, 0);
+        int32_t selectedArg02;
+        if (dropped > INT32_MAX)
+        {
+            selectedArg02 = INT32_MAX;
+        }
+        else
+        {
+            selectedArg02 = (int32_t)dropped;
+        }
+        diagnostics_log(LOG_WARNING, LOG_SOURCE_CAN_BRIDGE, BUS_NOT_OWNER, selectedArg02, 0);
     }
 }
 
@@ -845,7 +945,8 @@ RX_OPTIMIZED_NAME(void)
 static struct
 {
     uint32_t rounds;
-    uint8_t fast, seen;
+    uint8_t fast;
+    uint8_t seen;
 } receiveCompare;
 
 void can_receive_round(void)

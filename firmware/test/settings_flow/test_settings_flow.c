@@ -16,20 +16,29 @@
 #include "sim_control.h"
 #include "system_tables.h"
 #include "error_codes.h"
-static sbb_Frame tx, rx;
-static uint8_t powerRegs[16], wire[8192], setting[32];
-static unsigned length, settingLen;
-static uint32_t ids, wanted, result;
-static uint8_t answered, readReply;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static uint8_t powerRegs[16];
+static uint8_t wire[8192];
+static uint8_t setting[32];
+static unsigned length;
+static unsigned settingLen;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t result;
+static uint8_t answered;
+static uint8_t readReply;
 
 static void pump(void)
 {
     simStep(CONTEXT_COMM);
     length += simUsbTake(wire + length, sizeof wire - length);
     unsigned at = 0;
+
     while (at < length)
     {
         unsigned end = at;
+
         while (end < length && wire[end])
         {
             ++end;
@@ -42,8 +51,9 @@ static void pump(void)
         {
             uint8_t raw[600];
             uint16_t size;
-            TEST_ASSERT_EQUAL(ERR_OK, message_codec_unframe(wire + at, (uint16_t)(end - at), raw,
-                                                            sizeof raw, &size));
+            TEST_ASSERT_EQUAL(
+                ERR_OK,
+                message_codec_unframe(wire + at, (uint16_t)(end - at), raw, sizeof raw, &size));
             TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, size, &rx));
             if (rx.request_id == wanted)
             {
@@ -85,14 +95,17 @@ static void drive(unsigned us)
 
 static void send(void)
 {
-    uint8_t raw[600], packet[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t packet[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     answered = readReply = 0;
     result = 0xffffffff;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &n));
     simUsbInject(packet, n);
+
     for (unsigned i = 0; i < 8; ++i)
     {
         pump();
@@ -168,21 +181,28 @@ static void test_read_default_write_live_led_and_reject_calibration(void)
 
 static void test_current_limit_only_replies_after_hardware_and_nvs(void)
 {
-    uint8_t limit[2] = {200, 0};
+    uint8_t limit[2] = {
+        200,
+        0,
+    };
     write(SETTING_USER_CURRENT_LIMIT_MA, limit, 2);
     TEST_ASSERT_FALSE(answered);
     drive(10000);
     TEST_ASSERT_TRUE(answered);
     TEST_ASSERT_EQUAL(ERR_OK, result);
     TEST_ASSERT_EQUAL(4160, ((unsigned)powerRegs[14] << 8) | powerRegs[15]);
-    uint16_t stored, n;
+    uint16_t stored;
+    uint16_t n;
     TEST_ASSERT_EQUAL(ERR_OK, hal_kv_get(SETTING_USER_CURRENT_LIMIT_MA, (uint8_t *)&stored, 2, &n));
     TEST_ASSERT_EQUAL(200, stored);
 }
 
 static void test_current_limit_persist_failure_rolls_back(void)
 {
-    uint8_t limit[2] = {200, 0};
+    uint8_t limit[2] = {
+        200,
+        0,
+    };
     simStorageFailNext(0, 0, 1);
     write(SETTING_USER_CURRENT_LIMIT_MA, limit, 2);
     drive(15000);
@@ -237,11 +257,17 @@ static void test_factory_preserves_all_calibration_stops_vm_and_erases_packages(
     interpreter_count(&contexts);
     TEST_ASSERT_EQUAL(1, contexts);
     float gain = .95f;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_CURRENT_GAIN, (uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
-    uint8_t extra[3] = {12, 34, 56};
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(SETTING_CAL_CURRENT_GAIN, (uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
+    uint8_t extra[3] = {
+        12,
+        34,
+        56,
+    };
     hal_kv_set(0x6f, extra, 3);
     uint8_t marker[64] = {0};
+
     for (PartitionId p = PARTITION_PKG_0; p <= PARTITION_BLACKBOX; ++p)
     {
         hal_storage_write(p, 0, marker, sizeof marker);
@@ -274,9 +300,11 @@ static void test_factory_preserves_all_calibration_stops_vm_and_erases_packages(
     float got;
     hal_kv_get(SETTING_CAL_CURRENT_GAIN, (uint8_t *)&got, 4, &n);
     TEST_ASSERT_FLOAT_WITHIN(.0001f, gain, got);
+
     for (PartitionId p = PARTITION_PKG_0; p <= PARTITION_BLACKBOX; ++p)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_storage_read(p, 0, bytes, sizeof bytes));
+
         for (unsigned i = 0; i < sizeof bytes; ++i)
         {
             TEST_ASSERT_EQUAL(255, bytes[i]);
@@ -324,7 +352,11 @@ static void test_factory_erase_failure_reports_error_and_allows_retry(void)
     uint8_t brightness = 70;
     write(SETTING_LED_BRIGHTNESS_PCT, &brightness, 1);
     TEST_ASSERT_EQUAL(ERR_OK, result);
-    uint8_t extra[3] = {12, 34, 56};
+    uint8_t extra[3] = {
+        12,
+        34,
+        56,
+    };
     hal_kv_set(0x6f, extra, 3);
     simStorageFailNext(0, 1, 0);
     memset(&tx, 0, sizeof tx);

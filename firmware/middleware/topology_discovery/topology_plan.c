@@ -11,6 +11,7 @@ static int board_index(const TopologyPlan *p, uint64_t uid)
     {
         return -1;
     }
+
     for (unsigned i = 0; i < p->board_count; i++)
     {
         if (p->boards[i].uid == uid)
@@ -26,10 +27,13 @@ static int board_index(const TopologyPlan *p, uint64_t uid)
 static int validName(const char name[25])
 {
     unsigned i = 0;
+
     while (i < 25 && name[i])
     {
-        unsigned a = (uint8_t)name[i++], n;
-        uint32_t value, min;
+        unsigned a = (uint8_t)name[i++];
+        unsigned n;
+        uint32_t value;
+        uint32_t min;
         if (a < 0x80)
         {
             continue;
@@ -56,6 +60,7 @@ static int validName(const char name[25])
         {
             return 0;
         }
+
         while (n--)
         {
             if (i >= 25)
@@ -108,6 +113,7 @@ static ErrorCode validDevice(const TopologyPlan *p, const TopologyDevice *d)
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned r = 0; r < 3; r++)
     {
         if (d->rows[r] != 0xff && d->rows[r] >= 16)
@@ -115,9 +121,20 @@ static ErrorCode validDevice(const TopologyPlan *p, const TopologyDevice *d)
             return SYS_INVALID_VALUE;
         }
     }
-    if (d->topic_count
-            ? (d->first_topic < 256 || (uint32_t)d->first_topic + d->topic_count > 65536u)
-            : d->first_topic != 0)
+    int conditionMatches;
+    if (d->topic_count)
+    {
+        conditionMatches = (d->first_topic < 256) != 0;
+        if (!conditionMatches)
+        {
+            conditionMatches = ((uint32_t)d->first_topic + d->topic_count > 65536u) != 0;
+        }
+    }
+    else
+    {
+        conditionMatches = (d->first_topic != 0) != 0;
+    }
+    if (conditionMatches)
     {
         return SYS_INVALID_VALUE;
     }
@@ -148,6 +165,7 @@ static ErrorCode appendDevice(TopologyPlan *p, const sbb_DeviceEntryMsg *d, uint
                            .bus = (uint8_t)d->bus,
                            .rows = {0xff, 0xff, 0xff},
                            .topic_count = (uint8_t)count};
+
     for (unsigned r = 0; r < d->rows_count; r++)
     {
         if (d->rows[r] > 255)
@@ -161,6 +179,7 @@ static ErrorCode appendDevice(TopologyPlan *p, const sbb_DeviceEntryMsg *d, uint
     {
         return err;
     }
+
     for (unsigned i = 0; i < p->device_count; i++)
     {
         const TopologyDevice *other = &p->devices[i];
@@ -191,7 +210,16 @@ ErrorCode topology_plan_device(TopologyPlan *p, const sbb_DeviceEntryMsg *d)
     {
         return SYS_INVALID_VALUE;
     }
-    uint32_t first = d->topics_count ? d->topics[0] : 0;
+    uint32_t first;
+    if (d->topics_count)
+    {
+        first = d->topics[0];
+    }
+    else
+    {
+        first = 0;
+    }
+
     for (unsigned i = 0; i < d->topics_count; i++)
     {
         if (d->topics[i] != (uint64_t)first + i)
@@ -210,6 +238,7 @@ static ErrorCode subscriberMask(const TopologyPlan *p, uint32_t previous, const 
         return SYS_INVALID_VALUE;
     }
     uint32_t result = previous;
+
     for (unsigned i = 0; i < count; i++)
     {
         int board = board_index(p, uids[i]);
@@ -236,6 +265,7 @@ ErrorCode topology_plan_shared(TopologyPlan *p, const sbb_SharedTopic *s)
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < p->shared_count; i++)
     {
         if (p->shared[i].network == s->network || p->shared[i].channel == s->can_channel)
@@ -263,6 +293,7 @@ ErrorCode topology_plan_subscribers(TopologyPlan *p, uint32_t network, const uin
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < p->shared_count; i++)
     {
         if (p->shared[i].network == network)
@@ -286,12 +317,14 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < p->board_count; i++)
     {
         if (!p->boards[i].uid || !validName(p->boards[i].name))
         {
             return SYS_INVALID_VALUE;
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             if (p->boards[i].uid == p->boards[j].uid)
@@ -300,6 +333,7 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
             }
         }
     }
+
     for (unsigned i = 0; i < p->device_count; i++)
     {
         const TopologyDevice *d = &p->devices[i];
@@ -308,6 +342,7 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
         {
             return err;
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             const TopologyDevice *other = &p->devices[j];
@@ -320,7 +355,16 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
             }
         }
     }
-    uint32_t boardMask = p->board_count == 32 ? UINT32_MAX : (UINT32_C(1) << p->board_count) - 1;
+    uint32_t boardMask;
+    if (p->board_count == 32)
+    {
+        boardMask = UINT32_MAX;
+    }
+    else
+    {
+        boardMask = (UINT32_C(1) << p->board_count) - 1;
+    }
+
     for (unsigned i = 0; i < p->shared_count; i++)
     {
         const TopologyShared *s = &p->shared[i];
@@ -329,6 +373,7 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
         {
             return SYS_INVALID_VALUE;
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             if (s->network == p->shared[j].network || s->channel == p->shared[j].channel)
@@ -336,6 +381,7 @@ ErrorCode topology_plan_validate(const TopologyPlan *p)
                 return SYS_INVALID_VALUE;
             }
         }
+
         for (unsigned j = 0; j < p->device_count; j++)
         {
             const TopologyDevice *d = &p->devices[j];
@@ -357,19 +403,29 @@ ErrorCode topology_plan_from_flow(TopologyPlan *p, const sbb_Topology *t)
     }
     topology_plan_begin(p, t->version);
     ErrorCode err = ERR_OK;
+
     for (unsigned i = 0; err == ERR_OK && i < t->boards_count; i++)
     {
         err = topology_plan_board(p, &t->boards[i]);
     }
+
     for (unsigned i = 0; err == ERR_OK && i < t->devices_count; i++)
     {
         err = topology_plan_device(p, &t->devices[i]);
     }
+
     for (unsigned i = 0; err == ERR_OK && i < t->shared_count; i++)
     {
         err = topology_plan_shared(p, &t->shared[i]);
     }
-    return err == ERR_OK ? topology_plan_validate(p) : err;
+    if (err == ERR_OK)
+    {
+        return topology_plan_validate(p);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 static void put(uint8_t **at, uint64_t value, unsigned n)
@@ -384,6 +440,7 @@ static void put(uint8_t **at, uint64_t value, unsigned n)
 static uint64_t get(const uint8_t **at, unsigned n)
 {
     uint64_t value = 0;
+
     for (unsigned i = 0; i < n; i++)
     {
         value |= (uint64_t)*(*at)++ << (8 * i);
@@ -416,6 +473,7 @@ ErrorCode topology_plan_encode(const TopologyPlan *p, uint8_t *bytes, uint32_t c
     put(&at, p->board_count, 1);
     put(&at, p->device_count, 1);
     put(&at, p->shared_count, 2);
+
     for (unsigned i = 0; i < p->board_count; i++)
     {
         put(&at, p->boards[i].uid, 8);
@@ -423,6 +481,7 @@ ErrorCode topology_plan_encode(const TopologyPlan *p, uint8_t *bytes, uint32_t c
         memcpy(at, p->boards[i].name, strlen(p->boards[i].name));
         at += 25;
     }
+
     for (unsigned i = 0; i < p->device_count; i++)
     {
         const TopologyDevice *d = &p->devices[i];
@@ -433,12 +492,14 @@ ErrorCode topology_plan_encode(const TopologyPlan *p, uint8_t *bytes, uint32_t c
         put(&at, d->first_topic, 2);
         put(&at, d->board, 1);
         put(&at, d->bus, 1);
+
         for (unsigned r = 0; r < 3; r++)
         {
             put(&at, d->rows[r], 1);
         }
         put(&at, d->topic_count, 1);
     }
+
     for (unsigned i = 0; i < p->shared_count; i++)
     {
         const TopologyShared *s = &p->shared[i];
@@ -459,7 +520,8 @@ ErrorCode topology_plan_decode(TopologyPlan *p, const uint8_t *bytes, uint32_t l
     }
     const uint8_t *at = bytes + 4;
     uint32_t version = (uint32_t)get(&at, 4);
-    uint8_t nb = (uint8_t)get(&at, 1), nd = (uint8_t)get(&at, 1);
+    uint8_t nb = (uint8_t)get(&at, 1);
+    uint8_t nd = (uint8_t)get(&at, 1);
     uint16_t ns = (uint16_t)get(&at, 2);
     if (nb > TOPOLOGY_PLAN_BOARDS || nd > TOPOLOGY_PLAN_DEVICES || ns > TOPOLOGY_PLAN_SHARED ||
         length != 12u + 33u * nb + 16u * nd + 9u * ns)
@@ -470,12 +532,14 @@ ErrorCode topology_plan_decode(TopologyPlan *p, const uint8_t *bytes, uint32_t l
     p->board_count = nb;
     p->device_count = nd;
     p->shared_count = ns;
+
     for (unsigned i = 0; i < nb; i++)
     {
         p->boards[i].uid = get(&at, 8);
         memcpy(p->boards[i].name, at, 25);
         at += 25;
     }
+
     for (unsigned i = 0; i < nd; i++)
     {
         TopologyDevice *d = &p->devices[i];
@@ -486,12 +550,14 @@ ErrorCode topology_plan_decode(TopologyPlan *p, const uint8_t *bytes, uint32_t l
         d->first_topic = (uint16_t)get(&at, 2);
         d->board = (uint8_t)get(&at, 1);
         d->bus = (uint8_t)get(&at, 1);
+
         for (unsigned r = 0; r < 3; r++)
         {
             d->rows[r] = (uint8_t)get(&at, 1);
         }
         d->topic_count = (uint8_t)get(&at, 1);
     }
+
     for (unsigned i = 0; i < ns; i++)
     {
         TopologyShared *s = &p->shared[i];
@@ -500,7 +566,14 @@ ErrorCode topology_plan_decode(TopologyPlan *p, const uint8_t *bytes, uint32_t l
         s->channel = (uint16_t)get(&at, 2);
         s->owner = (uint8_t)get(&at, 1);
     }
-    return topology_plan_validate(p) == ERR_OK ? ERR_OK : PRG_INTEGRITY;
+    if (topology_plan_validate(p) == ERR_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return PRG_INTEGRITY;
+    }
 }
 
 ErrorCode topology_plan_description(const TopologyPlan *p, uint8_t index, DeviceDescription *out)
@@ -531,16 +604,20 @@ ErrorCode topology_plan_canonicalize(TopologyPlan *p)
     {
         return err;
     }
-    uint8_t order[32], map[32];
+    uint8_t order[32];
+    uint8_t map[32];
     TopologyBoard boards[32];
+
     for (unsigned i = 0; i < p->board_count; i++)
     {
         order[i] = (uint8_t)i;
     }
+
     for (unsigned i = 1; i < p->board_count; i++)
     {
         uint8_t index = order[i];
         unsigned j = i;
+
         while (j && p->boards[order[j - 1]].uid > p->boards[index].uid)
         {
             order[j] = order[j - 1];
@@ -548,20 +625,24 @@ ErrorCode topology_plan_canonicalize(TopologyPlan *p)
         }
         order[j] = index;
     }
+
     for (unsigned i = 0; i < p->board_count; i++)
     {
         boards[i] = p->boards[order[i]];
         map[order[i]] = (uint8_t)i;
     }
     memcpy(p->boards, boards, p->board_count * sizeof *boards);
+
     for (unsigned i = 0; i < p->device_count; i++)
     {
         p->devices[i].board = map[p->devices[i].board];
     }
+
     for (unsigned i = 0; i < p->shared_count; i++)
     {
         TopologyShared *s = &p->shared[i];
         uint32_t subscribers = 0;
+
         for (unsigned old = 0; old < p->board_count; old++)
         {
             if (s->subscribers & (UINT32_C(1) << old))
@@ -572,10 +653,12 @@ ErrorCode topology_plan_canonicalize(TopologyPlan *p)
         s->subscribers = subscribers;
         s->owner = map[s->owner];
     }
+
     for (unsigned i = 1; i < p->device_count; i++)
     {
         TopologyDevice d = p->devices[i];
         unsigned j = i;
+
         while (j && p->devices[j - 1].id > d.id)
         {
             p->devices[j] = p->devices[j - 1];
@@ -583,10 +666,12 @@ ErrorCode topology_plan_canonicalize(TopologyPlan *p)
         }
         p->devices[j] = d;
     }
+
     for (unsigned i = 1; i < p->shared_count; i++)
     {
         TopologyShared s = p->shared[i];
         unsigned j = i;
+
         while (j && p->shared[j - 1].network > s.network)
         {
             p->shared[j] = p->shared[j - 1];
@@ -604,6 +689,7 @@ uint8_t topology_plan_equal(const TopologyPlan *a, const TopologyPlan *b)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < a->board_count; i++)
     {
         if (a->boards[i].uid != b->boards[i].uid || strcmp(a->boards[i].name, b->boards[i].name))
@@ -616,9 +702,11 @@ uint8_t topology_plan_equal(const TopologyPlan *a, const TopologyPlan *b)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < a->shared_count; i++)
     {
-        const TopologyShared *x = &a->shared[i], *y = &b->shared[i];
+        const TopologyShared *x = &a->shared[i];
+        const TopologyShared *y = &b->shared[i];
         if (x->network != y->network || x->channel != y->channel || x->owner != y->owner ||
             x->subscribers != y->subscribers)
         {

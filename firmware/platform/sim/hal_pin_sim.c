@@ -21,7 +21,9 @@ static _Atomic uint8_t inLevel[ROW_COUNT];
 static _Atomic uint16_t rowMv[ROW_COUNT];
 static _Atomic uint8_t signals[SIGNAL_COUNT];
 static atomic_flag alertGuard = ATOMIC_FLAG_INIT;
-static uint8_t alertArmed, alertLatched, outputInhibited;
+static uint8_t alertArmed;
+static uint8_t alertLatched;
+static uint8_t outputInhibited;
 static HalQueue *alertQueue;
 
 static void alertEnter(void)
@@ -56,16 +58,19 @@ void simPinReset(void)
 {
     atomic_store(&analog_busy, 0);
     simAnalogFiniteReset();
+
     for (unsigned row = 0; row < ROW_COUNT; ++row)
     {
         atomic_store(&modes[row], PIN_INPUT);
     }
+
     for (unsigned row = 0; row < ROW_COUNT; ++row)
     {
         atomic_store(&out_level[row], 0);
         atomic_store(&inLevel[row], 0);
         atomic_store(&rowMv[row], 0);
     }
+
     for (unsigned i = 0; i < SIGNAL_COUNT; ++i)
     {
         atomic_store(&signals[i], 0);
@@ -79,13 +84,28 @@ void simPinReset(void)
 
 uint8_t simPinLevel(RowId row)
 {
-    return modes[row] == PIN_OUTPUT ? out_level[row] : inLevel[row];
+    if (modes[row] == PIN_OUTPUT)
+    {
+        return out_level[row];
+    }
+    else
+    {
+        return inLevel[row];
+    }
 }
 
 void simPinSetInput(RowId row, uint8_t level)
 {
     simSamplerInput(row, level);
-    uint8_t next = level ? 1 : 0;
+    uint8_t next;
+    if (level)
+    {
+        next = 1;
+    }
+    else
+    {
+        next = 0;
+    }
     if (inLevel[row] != next)
     {
         simCaptureEdge(row, next);
@@ -103,7 +123,14 @@ void simSetRowLevel(RowId row, uint8_t level)
 
 uint8_t simGetRowLevel(RowId row)
 {
-    return row < ROW_COUNT ? simPinLevel(row) : 0;
+    if (row < ROW_COUNT)
+    {
+        return simPinLevel(row);
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 void simSetRowMv(RowId row, uint16_t mv)
@@ -118,7 +145,14 @@ void simSetRowMv(RowId row, uint16_t mv)
 
 uint8_t simGetSignal(SignalId signal)
 {
-    return (unsigned)signal < SIGNAL_COUNT ? signals[signal] : 0;
+    if ((unsigned)signal < SIGNAL_COUNT)
+    {
+        return signals[signal];
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode hal_pin_mode(RowId row, PinMode mode)
@@ -144,7 +178,14 @@ ErrorCode hal_pin_write(RowId row, uint8_t level)
     {
         return HAL_UNKNOWN_ID;
     }
-    out_level[row] = level ? 1 : 0;
+    if (level)
+    {
+        out_level[row] = 1;
+    }
+    else
+    {
+        out_level[row] = 0;
+    }
     return ERR_OK;
 }
 
@@ -165,11 +206,25 @@ ErrorCode hal_signal_write(SignalId signal, uint8_t level)
         return HAL_UNKNOWN_ID;
     }
     alertEnter();
-    ErrorCode err =
-        signal == SIGNAL_VPORT_EN && level && outputInhibited ? SAF_OVERCURRENT : ERR_OK;
+    ErrorCode err;
+    if (signal == SIGNAL_VPORT_EN && level && outputInhibited)
+    {
+        err = SAF_OVERCURRENT;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
-        signals[signal] = level ? 1 : 0;
+        if (level)
+        {
+            signals[signal] = 1;
+        }
+        else
+        {
+            signals[signal] = 0;
+        }
     }
     alertLeave();
     return err;
@@ -220,7 +275,14 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
 /* ROW-02: inspect MCU direction separately from expander gates. */
 uint8_t simGetRowPinMode(RowId row)
 {
-    return row < ROW_COUNT ? (uint8_t)modes[row] : 0xff;
+    if (row < ROW_COUNT)
+    {
+        return (uint8_t)modes[row];
+    }
+    else
+    {
+        return 0xff;
+    }
 }
 
 /* SAF-02: no context step/time advance is needed to cut EN. */
@@ -277,7 +339,14 @@ ErrorCode hal_safety_alert_state(uint8_t *active, uint8_t *latched)
     *latched = alertLatched;
     uint8_t armed = alertArmed;
     alertLeave();
-    return armed ? ERR_OK : HAL_INVALID_PARAM;
+    if (armed)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 
 ErrorCode hal_safety_output_inhibit(void)
@@ -287,13 +356,28 @@ ErrorCode hal_safety_output_inhibit(void)
     signals[SIGNAL_VPORT_EN] = 0;
     uint8_t armed = alertArmed;
     alertLeave();
-    return armed ? ERR_OK : HAL_INVALID_PARAM;
+    if (armed)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 
 ErrorCode hal_safety_alert_clear(void)
 {
     alertEnter();
-    ErrorCode err = !alertArmed || !signals[SIGNAL_CURRENT_ALERT] ? SAF_RECOVER_REFUSED : ERR_OK;
+    ErrorCode err;
+    if (!alertArmed || !signals[SIGNAL_CURRENT_ALERT])
+    {
+        err = SAF_RECOVER_REFUSED;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         alertLatched = outputInhibited = 0;

@@ -21,12 +21,25 @@
 typedef struct
 {
     sbb_Capture capture;
-    uint64_t cut, last_report, lastDropReport;
-    uint32_t token, epoch, program, vm, dropped;
+    uint64_t cut;
+    uint64_t last_report;
+    uint64_t lastDropReport;
+    uint32_t token;
+    uint32_t epoch;
+    uint32_t program;
+    uint32_t vm;
+    uint32_t dropped;
     uint16_t network;
     float value;
     ErrorCode last_error;
-    uint8_t enabled, local, format, compare, action, pausePending, pauseQueued, dropReported;
+    uint8_t enabled;
+    uint8_t local;
+    uint8_t format;
+    uint8_t compare;
+    uint8_t action;
+    uint8_t pausePending;
+    uint8_t pauseQueued;
+    uint8_t dropReported;
 } Watch;
 
 typedef struct
@@ -78,9 +91,21 @@ static int match(const Watch *w, const Event *event, const PublishObservation *p
         memcpy(&n, event->data, 4);
         value = n;
     }
-    return w->compare == 1   ? value > (double)w->value
-           : w->compare == 2 ? value < (double)w->value
-                             : value == (double)w->value;
+    if (w->compare == 1)
+    {
+        return value > (double)w->value;
+    }
+    else
+    {
+        if (w->compare == 2)
+        {
+            return value < (double)w->value;
+        }
+        else
+        {
+            return value == (double)w->value;
+        }
+    }
 }
 
 static void published(uint8_t local, const Event *event, const PublishObservation *observation)
@@ -98,6 +123,7 @@ static void published(uint8_t local, const Event *event, const PublishObservatio
     }
 #endif
     hal_lock(watches.lock);
+
     for (unsigned i = 0; i < WATCHES; i++)
     {
         Watch *w = &watches.points[i];
@@ -168,8 +194,11 @@ static void report_error(unsigned slot, uint32_t token, ErrorCode error)
     hal_unlock(watches.lock);
     if (report)
     {
-        diagnostics_log(LOG_WARNING, LOG_SOURCE_DEBUG_CONTROL, LOG_MSG_WATCHPOINT_ACTION_ERROR,
-                        FIRST_ID + slot, error);
+        diagnostics_log(LOG_WARNING,
+                        LOG_SOURCE_DEBUG_CONTROL,
+                        LOG_MSG_WATCHPOINT_ACTION_ERROR,
+                        FIRST_ID + slot,
+                        error);
     }
 }
 
@@ -191,6 +220,7 @@ static void pauseAll(uint16_t id, uint32_t token)
     diagnostics_log(LOG_INFO, LOG_SOURCE_DEBUG_CONTROL, LOG_MSG_WATCHPOINT_HIT, id, w.network);
     uint8_t count;
     interpreter_count(&count);
+
     for (uint8_t pt = 0; pt < count; pt++)
     {
         (void)interpreter_debug_watch_pause(pt);
@@ -256,6 +286,7 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request, uint32_t epoch, uint32_
     unsigned slot = 0;
     uint8_t already = 0;
     hal_lock(watches.lock);
+
     for (unsigned i = 0; i < WATCHES; i++)
     {
         if (watches.points[i].enabled && watches.points[i].network == request->network)
@@ -263,6 +294,7 @@ ErrorCode debug_watch_add(const sbb_Watchpoint *request, uint32_t epoch, uint32_
             already = 1;
         }
     }
+
     while (slot < WATCHES && watches.points[slot].enabled)
     {
         slot++;
@@ -372,6 +404,7 @@ ErrorCode debug_watch_remove(uint32_t id)
     if (!remaining)
     {
         Hit old;
+
         while (hal_queue_receive(watches.events, &old, 0) == ERR_OK)
         {
         }
@@ -386,11 +419,13 @@ void debug_watch_clear(void)
     {
         return;
     }
+
     for (unsigned i = 0; i < WATCHES; i++)
     {
         (void)debug_watch_remove(FIRST_ID + i);
     }
     Hit hit;
+
     while (hal_queue_receive(watches.events, &hit, 0) == ERR_OK)
     {
     }
@@ -468,10 +503,23 @@ void debug_watch_round(void)
         hal_unlock(watches.lock);
         if (dropped)
         {
-            diagnostics_log(LOG_WARNING, LOG_SOURCE_DEBUG_CONTROL, LOG_MSG_WATCHPOINT_LOST,
-                            FIRST_ID + i, (int32_t)(dropped > INT32_MAX ? INT32_MAX : dropped));
+            int32_t selectedArg1;
+            if (dropped > INT32_MAX)
+            {
+                selectedArg1 = (int32_t)(INT32_MAX);
+            }
+            else
+            {
+                selectedArg1 = (int32_t)(dropped);
+            }
+            diagnostics_log(LOG_WARNING,
+                            LOG_SOURCE_DEBUG_CONTROL,
+                            LOG_MSG_WATCHPOINT_LOST,
+                            FIRST_ID + i,
+                            selectedArg1);
         }
     }
+
     for (unsigned budget = 0; budget < 8; budget++)
     {
         Hit hit;
@@ -484,13 +532,17 @@ void debug_watch_round(void)
         {
             continue;
         }
-        diagnostics_log(LOG_INFO, LOG_SOURCE_DEBUG_CONTROL, LOG_MSG_WATCHPOINT_HIT,
-                        FIRST_ID + hit.slot, w.network);
+        diagnostics_log(LOG_INFO,
+                        LOG_SOURCE_DEBUG_CONTROL,
+                        LOG_MSG_WATCHPOINT_HIT,
+                        FIRST_ID + hit.slot,
+                        w.network);
         if (w.action == 2)
         {
-            report_error(hit.slot, hit.token,
-                         meter_capture_watch(&w.capture, (uint8_t)(FIRST_ID + hit.slot), hit.token,
-                                             w.epoch));
+            report_error(hit.slot,
+                         hit.token,
+                         meter_capture_watch(
+                             &w.capture, (uint8_t)(FIRST_ID + hit.slot), hit.token, w.epoch));
         }
     }
 }
@@ -507,6 +559,7 @@ uint8_t debug_watch_runtime_idle(void)
 #else
     hal_lock(watches.lock);
     uint8_t idle = 1;
+
     for (unsigned i = 0; i < WATCHES; ++i)
     {
         if (watches.points[i].enabled)

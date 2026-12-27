@@ -40,7 +40,9 @@ ErrorCode hal_boot_guard_start(uint32_t timeout_ms)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK || !trial)
     {
@@ -61,7 +63,17 @@ ErrorCode hal_boot_guard_start(uint32_t timeout_ms)
     }
     int64_t remaining = (int64_t)((uint64_t)timeout_ms * 1000u) - esp_timer_get_time();
     atomic_store(&boot_guard_armed, 1);
-    if (esp_timer_start_once(boot_guard_timer, remaining > 0 ? (uint64_t)remaining : 1) != ESP_OK)
+    int conditionMatches;
+    if (remaining > 0)
+    {
+        conditionMatches =
+            (esp_timer_start_once(boot_guard_timer, (uint64_t)remaining) != ESP_OK) != 0;
+    }
+    else
+    {
+        conditionMatches = (esp_timer_start_once(boot_guard_timer, 1) != ESP_OK) != 0;
+    }
+    if (conditionMatches)
     {
         atomic_store(&boot_guard_armed, 0);
         return HAL_IO;
@@ -100,12 +112,26 @@ ErrorCode hal_watchdog_start(uint32_t timeout_ms)
         return HAL_IO;
     }
     esp_err_t err = esp_task_wdt_add(NULL);
-    return (err == ESP_OK || esp_task_wdt_status(NULL) == ESP_OK) ? ERR_OK : HAL_IO;
+    if ((err == ESP_OK || esp_task_wdt_status(NULL) == ESP_OK))
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_watchdog_feed(void)
 {
-    return esp_task_wdt_reset() == ESP_OK ? ERR_OK : HAL_IO;
+    if (esp_task_wdt_reset() == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 /* Backlog: HAL-03. */
@@ -156,13 +182,23 @@ ErrorCode hal_cpu_load(uint8_t *percent)
     {
         return HAL_INVALID_PARAM;
     }
-    configRUN_TIME_COUNTER_TYPE idle[2] = {ulTaskGetIdleRunTimeCounterForCore(0),
-                                           ulTaskGetIdleRunTimeCounterForCore(1)};
-    uint64_t now = (uint64_t)esp_timer_get_time(), span = (now - last_time) * 2u;
+    configRUN_TIME_COUNTER_TYPE idle[2] = {
+        ulTaskGetIdleRunTimeCounterForCore(0),
+        ulTaskGetIdleRunTimeCounterForCore(1),
+    };
+    uint64_t now = (uint64_t)esp_timer_get_time();
+    uint64_t span = (now - last_time) * 2u;
     /* Modular subtraction in the SDK counter type survives 32-bit wrap. */
     uint64_t idleSpan = (uint64_t)(configRUN_TIME_COUNTER_TYPE)(idle[0] - previous[0]) +
                         (uint64_t)(configRUN_TIME_COUNTER_TYPE)(idle[1] - previous[1]);
-    *percent = !sampled || !span || idleSpan >= span ? 0 : (uint8_t)(100u - idleSpan * 100u / span);
+    if (!sampled || !span || idleSpan >= span)
+    {
+        *percent = 0;
+    }
+    else
+    {
+        *percent = (uint8_t)(100u - idleSpan * 100u / span);
+    }
     previous[0] = idle[0];
     previous[1] = idle[1];
     last_time = now;
@@ -280,6 +316,7 @@ ErrorCode hal_interrupt_register(PinRef pin, EdgeKind edge, uint16_t network)
     else
     {
         slot = -1;
+
         for (int i = 0; i < BOARD_SIGNAL_COUNT; i++)
         {
             if (board_signals[i].id == pin.id)
@@ -383,6 +420,7 @@ ErrorCode hal_unique_id(uint64_t *id)
         return HAL_IO;
     }
     *id = 0;
+
     for (unsigned i = 0; i < sizeof mac; i++)
     {
         *id = (*id << 8) | mac[i];
@@ -407,7 +445,11 @@ ErrorCode hal_board_limits(uint16_t *fixed, uint16_t *matrix)
  * writes on the other core; a late enable cannot undo an interrupt's inhibit.
  */
 static portMUX_TYPE safety_mux = portMUX_INITIALIZER_UNLOCKED;
-static uint8_t safety_gpio, safety_en_gpio, safety_armed, safety_latched, safety_inhibited;
+static uint8_t safety_gpio;
+static uint8_t safety_en_gpio;
+static uint8_t safety_armed;
+static uint8_t safety_latched;
+static uint8_t safety_inhibited;
 static HalQueue *safety_notify;
 
 static void IRAM_ATTR safety_alert_isr(void *arg)
@@ -433,10 +475,18 @@ static void IRAM_ATTR safety_alert_isr(void *arg)
 ErrorCode platform_safety_vport_write(uint8_t gpio, uint8_t level)
 {
     portENTER_CRITICAL(&safety_mux);
-    ErrorCode err = level && safety_inhibited ? SAF_OVERCURRENT : ERR_OK;
+    ErrorCode err;
+    if (level && safety_inhibited)
+    {
+        err = SAF_OVERCURRENT;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
-        gpio_ll_set_level(&GPIO, gpio, level ? 1 : 0);
+        gpio_ll_set_level(&GPIO, gpio, (level != 0));
     }
     portEXIT_CRITICAL(&safety_mux);
     return err;
@@ -448,7 +498,9 @@ ErrorCode hal_safety_alert_arm(HalQueue *queue)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t alert = 255, en = 255;
+    uint8_t alert = 255;
+    uint8_t en = 255;
+
     for (unsigned i = 0; i < BOARD_SIGNAL_COUNT; ++i)
     {
         if (board_signals[i].id == SIGNAL_CURRENT_ALERT)
@@ -497,7 +549,8 @@ ErrorCode hal_safety_alert_arm(HalQueue *queue)
     {
         return HAL_IO;
     }
-    uint8_t active, latched;
+    uint8_t active;
+    uint8_t latched;
     (void)hal_safety_alert_state(&active, &latched);
     if (active)
     {
@@ -522,7 +575,14 @@ ErrorCode hal_safety_alert_state(uint8_t *active, uint8_t *latched)
     *active = armed && !gpio_ll_get_level(&GPIO, safety_gpio);
     *latched = safety_latched;
     portEXIT_CRITICAL(&safety_mux);
-    return armed ? ERR_OK : HAL_INVALID_PARAM;
+    if (armed)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 
 ErrorCode hal_safety_output_inhibit(void)
@@ -535,14 +595,28 @@ ErrorCode hal_safety_output_inhibit(void)
         gpio_ll_set_level(&GPIO, safety_en_gpio, 0);
     }
     portEXIT_CRITICAL(&safety_mux);
-    return armed ? ERR_OK : HAL_INVALID_PARAM;
+    if (armed)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }
 
 ErrorCode hal_safety_alert_clear(void)
 {
     portENTER_CRITICAL(&safety_mux);
-    ErrorCode err =
-        !safety_armed || !gpio_ll_get_level(&GPIO, safety_gpio) ? SAF_RECOVER_REFUSED : ERR_OK;
+    ErrorCode err;
+    if (!safety_armed || !gpio_ll_get_level(&GPIO, safety_gpio))
+    {
+        err = SAF_RECOVER_REFUSED;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK)
     {
         safety_latched = safety_inhibited = 0;
@@ -588,8 +662,12 @@ ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
     configRUN_TIME_COUNTER_TYPE a = ulTaskGetIdleRunTimeCounterForCore(0);
     configRUN_TIME_COUNTER_TYPE b = ulTaskGetIdleRunTimeCounterForCore(1);
-    return hal_cpu_profile_window(&cpuProfileAnchor, (uint64_t)esp_timer_get_time(), a, b,
-                                  sizeof(configRUN_TIME_COUNTER_TYPE) * 8u, snapshot);
+    return hal_cpu_profile_window(&cpuProfileAnchor,
+                                  (uint64_t)esp_timer_get_time(),
+                                  a,
+                                  b,
+                                  sizeof(configRUN_TIME_COUNTER_TYPE) * 8u,
+                                  snapshot);
 #else
     return HAL_NOT_SUPPORTED;
 #endif

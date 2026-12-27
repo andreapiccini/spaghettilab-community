@@ -21,9 +21,16 @@ static HalQueue *runtime;
 
 static struct
 {
-    uint8_t active, stopping, ready, sent, owner, square, stopFaulted;
+    uint8_t active;
+    uint8_t stopping;
+    uint8_t ready;
+    uint8_t sent;
+    uint8_t owner;
+    uint8_t square;
+    uint8_t stopFaulted;
     RowId row;
-    uint16_t mv, operation;
+    uint16_t mv;
+    uint16_t operation;
     uint64_t due;
     float measured;
     ErrorCode result;
@@ -84,8 +91,15 @@ static ErrorCode shutdown(ErrorCode reason)
     {
         g.result = reason;
     }
-    ErrorCode err =
-        g.square ? hal_pwm_stop((PinRef){0, g.row}) : hal_analog_write(SIGNAL_GEN_PWM, 0);
+    ErrorCode err;
+    if (g.square)
+    {
+        err = hal_pwm_stop((PinRef){0, g.row});
+    }
+    else
+    {
+        err = hal_analog_write(SIGNAL_GEN_PWM, 0);
+    }
     if (err == ERR_OK)
     {
         g.active = 0;
@@ -131,11 +145,19 @@ ErrorCode generator_reference_begin(uint8_t pt, RowId row, float volts, uint16_t
     {
         return err;
     }
-    uint16_t fixed, limit;
+    uint16_t fixed;
+    uint16_t limit;
     err = hal_board_limits(&fixed, &limit);
     if (err != ERR_OK || !limit)
     {
-        return err == ERR_OK ? SYS_INVALID_VALUE : err;
+        if (err == ERR_OK)
+        {
+            return SYS_INVALID_VALUE;
+        }
+        else
+        {
+            return err;
+        }
     }
     memset(&g, 0, sizeof g);
     g.owner = pt;
@@ -156,7 +178,16 @@ ErrorCode generator_reference_begin(uint8_t pt, RowId row, float volts, uint16_t
 
 static ErrorCode checkLoad(void)
 {
-    ErrorCode err = readyMode(g.row, g.square ? ROW_MODE_OUTPUT : ROW_MODE_NET);
+    RowMode selectedMode;
+    if (g.square)
+    {
+        selectedMode = ROW_MODE_OUTPUT;
+    }
+    else
+    {
+        selectedMode = ROW_MODE_NET;
+    }
+    ErrorCode err = readyMode(g.row, selectedMode);
     if (err != ERR_OK)
     {
         return err;
@@ -178,7 +209,8 @@ static ErrorCode checkLoad(void)
     }
     float gain;
     err = row_adc_snapshot(&gain);
-    uint16_t fixed, limit;
+    uint16_t fixed;
+    uint16_t limit;
     if (err == ERR_OK)
     {
         err = hal_board_limits(&fixed, &limit);
@@ -187,6 +219,7 @@ static ErrorCode checkLoad(void)
     {
         err = SYS_INVALID_VALUE;
     }
+
     /* All NET rows share Y7; validate every connected switch, not just target.
      * Magnitude also detects an externally driven row backfeeding the buffer. */
     for (RowId row = 0; row < 16 && err == ERR_OK; ++row)
@@ -207,6 +240,7 @@ static ErrorCode checkLoad(void)
             break;
         }
         uint32_t sum = 0;
+
         for (unsigned n = 0; n < 8 && err == ERR_OK; ++n)
         {
             uint16_t mv;
@@ -256,7 +290,16 @@ ErrorCode generator_round(void)
     }
     if (g.active && !g.stopping)
     {
-        ErrorCode err = readyMode(g.row, g.square ? ROW_MODE_OUTPUT : ROW_MODE_NET);
+        RowMode selectedMode2;
+        if (g.square)
+        {
+            selectedMode2 = ROW_MODE_OUTPUT;
+        }
+        else
+        {
+            selectedMode2 = ROW_MODE_NET;
+        }
+        ErrorCode err = readyMode(g.row, selectedMode2);
         uint64_t now = hal_time_us();
         if (err == ERR_OK && g.square)
         {
@@ -352,7 +395,14 @@ void generator_cancel_pt(uint8_t pt)
 
 ErrorCode generator_quiescent(void)
 {
-    return g.active || g.stopping || g.operation ? HAL_BUSY : ERR_OK;
+    if (g.active || g.stopping || g.operation)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode generator_square_wave(uint8_t pt, RowId row, float hz, uint8_t duty_percent,
@@ -383,15 +433,22 @@ ErrorCode generator_square_wave(uint8_t pt, RowId row, float hz, uint8_t duty_pe
     err = hal_safety_output_state(&inhibited);
     if (err != ERR_OK || inhibited)
     {
-        return err == ERR_OK ? SAF_OVERCURRENT : err;
+        if (err == ERR_OK)
+        {
+            return SAF_OVERCURRENT;
+        }
+        else
+        {
+            return err;
+        }
     }
     memset(&g, 0, sizeof g);
     g.owner = pt;
     g.row = row;
     g.square = g.active = 1;
     uint32_t actual = 0;
-    err = hal_pwm_start((PinRef){0, row}, (uint32_t)lroundf(hz), (uint16_t)duty_percent * 10,
-                        &actual);
+    err = hal_pwm_start(
+        (PinRef){0, row}, (uint32_t)lroundf(hz), (uint16_t)duty_percent * 10, &actual);
     if (err == ERR_OK && (!actual || actual > 1000000))
     {
         err = MEAS_OUT_OF_RANGE;

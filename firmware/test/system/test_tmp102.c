@@ -16,12 +16,14 @@
 #include "device_registry.h"
 #include "tmp102_app_sbp.h"
 extern const DeviceDescription sbb_demo_topology[];
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static unsigned valueCount;
 static float flowValue;
 static uint8_t input[8192];
 static unsigned input_len;
-static uint32_t request_id, lastResultId;
+static uint32_t request_id;
+static uint32_t lastResultId;
 static ErrorCode lastResult;
 
 /* PRG-01: no direct loader calls; use the real comm queue and codec. */
@@ -33,9 +35,11 @@ static void pump(void)
     }
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             end++;
@@ -77,8 +81,10 @@ static void pump(void)
 
 static void send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, framed;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t framed;
     tx.request_id = ++request_id;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, len, wire, sizeof wire, &framed));
@@ -152,6 +158,7 @@ static void begin(const uint8_t *bytes, unsigned size, int badSha)
 static void load(const uint8_t *bytes, unsigned size, int badSha)
 {
     begin(bytes, size, badSha);
+
     for (unsigned off = 0; off < size; off += 512)
     {
         unsigned len = size - off;
@@ -186,6 +193,7 @@ static void drive(unsigned us)
     for (unsigned elapsed = 0; elapsed < us; elapsed += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 4; ++n)
         {
             simStep(CONTEXT_SAFETY);
@@ -211,7 +219,8 @@ static void temperature(uint16_t raw)
 
 static void assertValue(uint16_t network, float expected)
 {
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t when;
     Quality quality;
     float value;
@@ -256,8 +265,21 @@ void test_temperature_conversion_application_and_unplug(void)
     TEST_ASSERT_EQUAL_HEX8(0xc0, sensor[3]);
     assertValue(0x200, 25);
     assertValue(0x201, 25);
-    const uint16_t raw[] = {0xf5e0, 0x0010, 0xfff0, 0x7ff0, 0x8000};
-    const float expected[] = {-10.125f, 0.0625f, -0.0625f, 127.9375f, -128};
+    const uint16_t raw[] = {
+        0xf5e0,
+        0x0010,
+        0xfff0,
+        0x7ff0,
+        0x8000,
+    };
+    const float expected[] = {
+        -10.125f,
+        0.0625f,
+        -0.0625f,
+        127.9375f,
+        -128,
+    };
+
     for (unsigned i = 0; i < 5; ++i)
     {
         temperature(raw[i]);
@@ -265,8 +287,10 @@ void test_temperature_conversion_application_and_unplug(void)
         assertValue(0x200, expected[i]);
         assertValue(0x201, expected[i]);
     }
-    uint8_t bytes[8], len;
-    uint64_t before, after;
+    uint8_t bytes[8];
+    uint8_t len;
+    uint64_t before;
+    uint64_t after;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &before, &quality);
     TEST_ASSERT_EQUAL(ERR_OK, simRemoveI2cDevice(BUS_I2C_USER, 0x48));

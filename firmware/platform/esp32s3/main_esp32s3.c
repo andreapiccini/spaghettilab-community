@@ -36,6 +36,7 @@ static ErrorCode usbEchoPrepareOutputs(void)
     {
         err = next;
     }
+
     for (RowId row = 0; row < 16; ++row)
     {
         next = hal_pin_mode(row, PIN_INPUT);
@@ -84,6 +85,7 @@ void app_main(void)
     {
         err = usbEchoStart();
     }
+
     while (err == ERR_OK)
     {
         err = usbEchoRound();

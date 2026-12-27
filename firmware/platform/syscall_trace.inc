@@ -5,7 +5,11 @@
 #define SBB_SYSCALL_TRACE_IRAM
 #endif
 static SyscallPublication syscallPublication;
-static atomic_uint syscallIrqSeq, syscallIrqTime, syscallIrqMeta, syscallIrqPc, syscallIrqFlags;
+static atomic_uint syscallIrqSeq;
+static atomic_uint syscallIrqTime;
+static atomic_uint syscallIrqMeta;
+static atomic_uint syscallIrqPc;
+static atomic_uint syscallIrqFlags;
 static atomic_uint syscallIrqInvalid;
 volatile HalDeadlineSyscallTrace sbb_deadline_syscall_trace;
 _Static_assert(sizeof(syscallPublication) + sizeof(syscallIrqSeq) + sizeof(syscallIrqTime) +
@@ -50,10 +54,17 @@ static void SBB_SYSCALL_TRACE_IRAM syscallTraceIrq(uint32_t when, uint32_t befor
     {
         return;
     }
-    uint32_t meta = 0, pc = 0, flags = 0;
+    uint32_t meta = 0;
+    uint32_t pc = 0;
+    uint32_t flags = 0;
     if (syscallSnapshot(&syscallPublication, before, &meta, &pc))
     {
-        flags = 1u | (meta ? 2u : 0u);
+        uint32_t selectedFlags = (1u);
+        if (meta)
+        {
+            selectedFlags |= 2u;
+        }
+        flags = selectedFlags;
     }
     else
     {
@@ -106,8 +117,10 @@ static void syscallTraceRecord(uint32_t irq, uint32_t deadline, uint8_t coherent
     {
         return;
     }
-    uint32_t time = atomic_load(&syscallIrqTime), meta = atomic_load(&syscallIrqMeta);
-    uint32_t pc = atomic_load(&syscallIrqPc), flags = atomic_load(&syscallIrqFlags);
+    uint32_t time = atomic_load(&syscallIrqTime);
+    uint32_t meta = atomic_load(&syscallIrqMeta);
+    uint32_t pc = atomic_load(&syscallIrqPc);
+    uint32_t flags = atomic_load(&syscallIrqFlags);
     if (first != atomic_load(&syscallIrqSeq) || time != irq)
     {
         return;

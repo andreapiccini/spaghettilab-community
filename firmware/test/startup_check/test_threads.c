@@ -8,10 +8,12 @@
 #include "message_codec.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t bytes[8192];
 static unsigned size;
-static uint32_t ids, wanted;
+static uint32_t ids;
+static uint32_t wanted;
 
 static void delay_us(unsigned us)
 {
@@ -21,8 +23,10 @@ static void delay_us(unsigned us)
 
 static int exchange(unsigned tag)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, n;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     if (message_codec_encode(&tx, raw, sizeof raw, &len) ||
         message_codec_frame(raw, len, wire, sizeof wire, &n))
@@ -31,13 +35,16 @@ static int exchange(unsigned tag)
     }
     simUsbInject(wire, n);
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (hal_time_us() < deadline)
     {
         size += simUsbTake(bytes + size, sizeof bytes - size);
         unsigned at = 0;
+
         while (at < size)
         {
             unsigned end = at;
+
             while (end < size && bytes[end])
             {
                 ++end;
@@ -68,9 +75,21 @@ static int exchange(unsigned tag)
 
 static int fail(int stage)
 {
-    fprintf(stderr, "startup recovery stage %d: wanted=%u tag=%u error=0x%04x\n", stage, wanted,
+    unsigned int selectedValue;
+    if (rx.which_body == sbb_Frame_result_tag)
+    {
+        selectedValue = (unsigned)rx.body.result.error;
+    }
+    else
+    {
+        selectedValue = 0u;
+    }
+    fprintf(stderr,
+            "startup recovery stage %d: wanted=%u tag=%u error=0x%04x\n",
+            stage,
+            wanted,
             rx.which_body,
-            rx.which_body == sbb_Frame_result_tag ? (unsigned)rx.body.result.error : 0u);
+            selectedValue);
     simReset();
     return stage;
 }
@@ -79,7 +98,8 @@ int main(int argc, char **argv)
 {
     uint8_t noMatrix = argc == 2 && !strcmp(argv[1], "no-matrix");
     simReset();
-    uint8_t power[16] = {0}, expanders[2][8] = {{0}};
+    uint8_t power[16] = {0};
+    uint8_t expanders[2][8] = {{0}};
     if (noMatrix && simSetClockDivisor(4) != ERR_OK)
     {
         return fail(20);
@@ -90,7 +110,16 @@ int main(int argc, char **argv)
     power[9] = 0x40;
     simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, power, sizeof power);
     simAddI2cDevice(BUS_I2C_INTERNAL, 0x20, expanders[0], 8);
-    simAddI2cDevice(BUS_I2C_INTERNAL, noMatrix ? 0x22 : 0x21, expanders[1], 8);
+    uint16_t selectedAddress;
+    if (noMatrix)
+    {
+        selectedAddress = 0x22;
+    }
+    else
+    {
+        selectedAddress = 0x21;
+    }
+    simAddI2cDevice(BUS_I2C_INTERNAL, selectedAddress, expanders[1], 8);
     /* 0x22 is intentionally absent. */
     firmware_start();
     BoardMode mode;
@@ -100,6 +129,7 @@ int main(int argc, char **argv)
         {
             return fail(21);
         }
+
         for (unsigned id = 0; id < CONTEXT_COUNT; ++id)
         {
             if (!simContextCreated((ContextId)id))
@@ -163,6 +193,7 @@ int main(int argc, char **argv)
     delay_us(100000);
     uint8_t colors[16][3];
     simGetLeds(colors);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (!colors[row][0] || colors[row][1] || colors[row][2])

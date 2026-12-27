@@ -13,15 +13,20 @@
 
 static struct
 {
-    uint8_t state, analogClaimed;
+    uint8_t state;
+    uint8_t analogClaimed;
     HalSamplerConfig config;
     Completion done;
     ErrorCode status;
-    uint64_t start, produced;
-    uint16_t head, count, fifo[FIFO_SAMPLES];
+    uint64_t start;
+    uint64_t produced;
+    uint16_t head;
+    uint16_t count;
+    uint16_t fifo[FIFO_SAMPLES];
 } sampler;
 
-static uint16_t sourceLevels, sourceMv[16];
+static uint16_t sourceLevels;
+static uint16_t sourceMv[16];
 static atomic_flag guard = ATOMIC_FLAG_INIT;
 
 static void enter(void)
@@ -51,7 +56,15 @@ static void tickLocked(uint64_t now)
         uint64_t elapsed = now - sampler.start;
         uint64_t due = (elapsed / 1000000u) * sampler.config.rate_hz +
                        (elapsed % 1000000u) * sampler.config.rate_hz / 1000000u;
-        uint64_t added = due > sampler.produced ? due - sampler.produced : 0;
+        uint64_t added;
+        if (due > sampler.produced)
+        {
+            added = due - sampler.produced;
+        }
+        else
+        {
+            added = 0;
+        }
         if (added > FIFO_SAMPLES - sampler.count)
         {
             sampler.status = HAL_IO;
@@ -74,6 +87,7 @@ static void tickLocked(uint64_t now)
             {
                 value = sourceLevels & sampler.config.rows;
             }
+
             while (added--)
             {
                 sampler.fifo[(sampler.head + sampler.count) % FIFO_SAMPLES] = value;
@@ -154,9 +168,40 @@ ErrorCode hal_sampler_start_with_workspace(const HalSamplerConfig *config, Compl
 ErrorCode hal_sampler_start(const HalSamplerConfig *config, Completion done)
 #endif
 {
-    if (!config || !config->rows || config->analog > 1 || !config->rate_hz ||
-        config->rate_hz > (config->analog ? D9_ANALOG_RATE_HZ : D9_DIGITAL_RATE_HZ) ||
-        (config->analog && (config->rows & (config->rows - 1u))))
+    int conditionMatches;
+    conditionMatches = (!config) != 0;
+    if (!conditionMatches)
+    {
+        conditionMatches = (!config->rows) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (config->analog > 1) != 0;
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (!config->rate_hz) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (config->analog)
+        {
+            conditionMatches = (config->rate_hz > (D9_ANALOG_RATE_HZ)) != 0;
+        }
+        else
+        {
+            conditionMatches = (config->rate_hz > (D9_DIGITAL_RATE_HZ)) != 0;
+        }
+    }
+    if (!conditionMatches)
+    {
+        conditionMatches = (config->analog) != 0;
+        if (conditionMatches)
+        {
+            conditionMatches = ((config->rows & (config->rows - 1u))) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return HAL_INVALID_PARAM;
     }
@@ -223,7 +268,8 @@ ErrorCode hal_sampler_read(uint16_t *samples, uint16_t max, uint16_t *count)
     {
         return HAL_INVALID_PARAM;
     }
-    uint16_t temporary[512], n = 0;
+    uint16_t temporary[512];
+    uint16_t n = 0;
     *count = 0;
     simSamplerTick(hal_time_us());
     enter();
@@ -238,11 +284,19 @@ ErrorCode hal_sampler_read(uint16_t *samples, uint16_t max, uint16_t *count)
     }
     if (err == ERR_OK)
     {
-        n = sampler.count < max ? sampler.count : max;
+        if (sampler.count < max)
+        {
+            n = sampler.count;
+        }
+        else
+        {
+            n = max;
+        }
         if (n > 512)
         {
             n = 512;
         }
+
         for (unsigned i = 0; i < n; ++i)
         {
             temporary[i] = sampler.fifo[(sampler.head + i) % FIFO_SAMPLES];
@@ -276,7 +330,15 @@ ErrorCode hal_sampler_quiescent(void)
 {
     simSamplerTick(hal_time_us());
     enter();
-    ErrorCode err = sampler.state ? HAL_BUSY : ERR_OK;
+    ErrorCode err;
+    if (sampler.state)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     leave();
     return err;
 }

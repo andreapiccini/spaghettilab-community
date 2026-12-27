@@ -46,8 +46,16 @@ static int pinGpio(PinRef pin)
     }
     if (!pin.is_signal)
     {
-        return pin.id < BOARD_ROW_COUNT ? board_rows[pin.id].mcu_pin : -1;
+        if (pin.id < BOARD_ROW_COUNT)
+        {
+            return board_rows[pin.id].mcu_pin;
+        }
+        else
+        {
+            return -1;
+        }
     }
+
     for (int i = 0; i < BOARD_SIGNAL_COUNT; i++)
     {
         if (board_signals[i].id == (SignalId)pin.id)
@@ -71,6 +79,7 @@ static ErrorCode pwmStart(PinRef pin, uint32_t hz, uint16_t duty_permille, uint3
         return HAL_INVALID_PARAM;
     }
     int bits = 0;
+
     while (bits < MAX_BITS && (APB_HZ / hz) >= (2u << bits))
     {
         bits++;
@@ -80,6 +89,7 @@ static ErrorCode pwmStart(PinRef pin, uint32_t hz, uint16_t duty_permille, uint3
         return HAL_INVALID_PARAM;
     }
     int slot = -1;
+
     for (int i = 0; i < PWM_SLOTS; i++)
     {
         if (slots[i].used && slots[i].gpio == gpio)
@@ -87,6 +97,7 @@ static ErrorCode pwmStart(PinRef pin, uint32_t hz, uint16_t duty_permille, uint3
             slot = i;
         }
     }
+
     for (int i = 0; i < PWM_SLOTS && slot < 0; i++)
     {
         if (!slots[i].used)
@@ -124,12 +135,21 @@ static ErrorCode pwmStart(PinRef pin, uint32_t hz, uint16_t duty_permille, uint3
     }
     slots[slot] = (PwmSlot){1, (uint8_t)gpio};
     uint32_t max_duty = (1u << bits);
+    uint32_t selectedDuty;
+    if (duty_permille == 1000)
+    {
+        selectedDuty = 0;
+    }
+    else
+    {
+        selectedDuty = (max_duty * duty_permille + 500u) / 1000u;
+    }
     ledc_channel_config_t channel = {
         .gpio_num = gpio,
         .speed_mode = LEDC_LOW_SPEED_MODE,
         .channel = (ledc_channel_t)slot,
         .timer_sel = (ledc_timer_t)slot,
-        .duty = duty_permille == 1000 ? 0 : (max_duty * duty_permille + 500u) / 1000u,
+        .duty = selectedDuty,
         .hpoint = 0,
     };
     if (ledc_channel_config(&channel) != ESP_OK)
@@ -155,6 +175,7 @@ static ErrorCode pwm_stop(PinRef pin)
     {
         return HAL_UNKNOWN_ID;
     }
+
     for (int i = 0; i < PWM_SLOTS; i++)
     {
         if (slots[i].used && slots[i].gpio == gpio)
@@ -189,13 +210,27 @@ ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual
     ErrorCode err = hal_safety_output_state(&inhibited);
     if (err == ERR_OK)
     {
-        err = inhibited ? SAF_OVERCURRENT : pwmStart(pin, hz, duty, actual);
+        if (inhibited)
+        {
+            err = SAF_OVERCURRENT;
+        }
+        else
+        {
+            err = pwmStart(pin, hz, duty, actual);
+        }
     }
     uint8_t after = 0;
     ErrorCode safety = hal_safety_output_state(&after);
     if (err == ERR_OK && (safety != ERR_OK || after))
     {
-        err = safety != ERR_OK ? safety : SAF_OVERCURRENT;
+        if (safety != ERR_OK)
+        {
+            err = safety;
+        }
+        else
+        {
+            err = SAF_OVERCURRENT;
+        }
         (void)pwm_stop(pin);
     }
     atomic_flag_clear_explicit(&pwm_guard, memory_order_release);
@@ -231,12 +266,19 @@ typedef struct
 {
     CaptureState state;
     RowId row;
-    uint8_t canceled, overflow, first;
-    uint8_t channelOn, timerOn, timerStarted, gpioOwned;
-    uint32_t resolution_hz, startTicks;
+    uint8_t canceled;
+    uint8_t overflow;
+    uint8_t first;
+    uint8_t channelOn;
+    uint8_t timerOn;
+    uint8_t timerStarted;
+    uint8_t gpioOwned;
+    uint32_t resolution_hz;
+    uint32_t startTicks;
     uint64_t deadline;
     Edge *buffer;
-    uint16_t max, count;
+    uint16_t max;
+    uint16_t count;
     Completion done;
     ErrorCode status;
     mcpwm_cap_timer_handle_t timer;
@@ -365,9 +407,19 @@ static ErrorCode captureClose(void)
 static void captureRun(void *argument)
 {
     (void)argument;
+
     for (;;)
     {
-        (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1) ? pdMS_TO_TICKS(1) : 1);
+        uint32_t selectedWaitTicks;
+        if (pdMS_TO_TICKS(1))
+        {
+            selectedWaitTicks = pdMS_TO_TICKS(1);
+        }
+        else
+        {
+            selectedWaitTicks = 1;
+        }
+        (void)ulTaskNotifyTake(pdTRUE, selectedWaitTicks);
         portENTER_CRITICAL(&capture_guard);
         CaptureState state = cap.state;
         portEXIT_CRITICAL(&capture_guard);
@@ -403,12 +455,30 @@ static void captureRun(void *argument)
         if (state == CAP_NOTICE)
         {
             portENTER_CRITICAL(&capture_guard);
-            HalCompletion notice = {cap.done.operation_id,
-                                    cap.canceled   ? HAL_TIMEOUT
-                                    : cap.status   ? cap.status
-                                    : cap.overflow ? HAL_IO
-                                                   : ERR_OK,
-                                    cap.count};
+            ErrorCode selectedStatus;
+            if (cap.canceled)
+            {
+                selectedStatus = HAL_TIMEOUT;
+            }
+            else
+            {
+                if (cap.status)
+                {
+                    selectedStatus = cap.status;
+                }
+                else
+                {
+                    if (cap.overflow)
+                    {
+                        selectedStatus = HAL_IO;
+                    }
+                    else
+                    {
+                        selectedStatus = ERR_OK;
+                    }
+                }
+            }
+            HalCompletion notice = {cap.done.operation_id, selectedStatus, cap.count};
             Completion done = cap.done;
             portEXIT_CRITICAL(&capture_guard);
             if (!done.queue || hal_queue_send(done.queue, &notice) == ERR_OK)
@@ -453,8 +523,9 @@ ErrorCode hal_capture_edges(RowId row, uint32_t window_us, Edge *buffer, uint16_
                     .done = done,
                     .deadline = (uint64_t)esp_timer_get_time() + window_us};
     portEXIT_CRITICAL(&capture_guard);
-    if (!capture_worker && xTaskCreatePinnedToCore(captureRun, "edge_capture", 4096, NULL, 4,
-                                                   &capture_worker, 0) != pdPASS)
+    if (!capture_worker &&
+        xTaskCreatePinnedToCore(captureRun, "edge_capture", 4096, NULL, 4, &capture_worker, 0) !=
+            pdPASS)
     {
         portENTER_CRITICAL(&capture_guard);
         cap.state = CAP_IDLE;
@@ -485,7 +556,15 @@ ErrorCode hal_capture_cancel(void)
 ErrorCode hal_capture_quiescent(void)
 {
     portENTER_CRITICAL(&capture_guard);
-    ErrorCode err = cap.state == CAP_IDLE ? ERR_OK : HAL_BUSY;
+    ErrorCode err;
+    if (cap.state == CAP_IDLE)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = HAL_BUSY;
+    }
     portEXIT_CRITICAL(&capture_guard);
     return err;
 }

@@ -100,7 +100,8 @@ uint64_t can_bridge_response_received_at(uint8_t node, uint16_t service, uint8_t
  * A route expires at three seconds even before discovery runs its loss round. */
 typedef struct
 {
-    uint64_t unique_id, confirmed_at_us;
+    uint64_t unique_id;
+    uint64_t confirmed_at_us;
     uint32_t lifetime;
     uint8_t node;
 } CanManagementPeer;

@@ -32,9 +32,11 @@ ErrorCode hal_bus_probe(BusId bus, uint16_t address, Completion done);
  */
 typedef struct
 {
-    uint8_t registers[2], data[4];
+    uint8_t registers[2];
+    uint8_t data[4];
     uint32_t max_span_us;
-    uint64_t started_us, completed_us;
+    uint64_t started_us;
+    uint64_t completed_us;
 } HalBusRegisterPair;
 
 ErrorCode hal_bus_read_register_pair(BusId bus, uint16_t address, HalBusRegisterPair *pair,

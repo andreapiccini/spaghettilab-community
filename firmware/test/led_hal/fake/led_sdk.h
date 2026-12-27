@@ -28,14 +28,17 @@ typedef struct
 
 typedef struct
 {
-    int gpio_num, clk_src;
+    int gpio_num;
+    int clk_src;
     uint32_t resolution_hz;
-    size_t mem_block_symbols, trans_queue_depth;
+    size_t mem_block_symbols;
+    size_t trans_queue_depth;
 } rmt_tx_channel_config_t;
 
 typedef struct
 {
-    rmt_symbol_word_t bit0, bit1;
+    rmt_symbol_word_t bit0;
+    rmt_symbol_word_t bit1;
 
     struct
     {

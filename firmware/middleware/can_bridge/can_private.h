@@ -34,7 +34,9 @@ typedef struct
 {
     uint16_t port;
     uint8_t node;
-    uint8_t kind : 2, tid : 5, used : 1;
+    uint8_t kind : 2;
+    uint8_t tid : 5;
+    uint8_t used : 1;
 } CanSession;
 
 _Static_assert(sizeof(CanSession) == 4, "CAN session metadata layout must remain bounded");
@@ -44,16 +46,24 @@ typedef struct
     uint64_t deadline;
     CanHandler handler;
     uint16_t service;
-    uint8_t node, tid, used, priority, attempts;
+    uint8_t node;
+    uint8_t tid;
+    uint8_t used;
+    uint8_t priority;
+    uint8_t attempts;
     uint8_t command[8];
 } CanPending;
 
 typedef struct
 {
-    uint64_t deadline, receivedAt;
+    uint64_t deadline;
+    uint64_t receivedAt;
     uint32_t serial;
     uint16_t service;
-    uint8_t node, tid, priority, used;
+    uint8_t node;
+    uint8_t tid;
+    uint8_t priority;
+    uint8_t used;
 } CanResponse;
 
 extern struct CanBridge
@@ -67,19 +77,29 @@ extern struct CanBridge
     CanPending pending[CAN_REQUESTS];
     CanResponse replies[CAN_REQUESTS];
     void *clockState;
-    void *managementRoutes, *tunnelHistory;
+    void *managementRoutes;
+    void *tunnelHistory;
     uint32_t managementSerial;
     uint64_t tunnelReadyAfter;
     void *commandHistory;
     uint64_t commandReadyAfter;
     uint32_t replySerial;
-    uint8_t uid[16], node, persistNode, persistPending;
+    uint8_t uid[16];
+    uint8_t node;
+    uint8_t persistNode;
+    uint8_t persistPending;
     uint32_t persistVersion;
-    uint64_t boot, heartbeatDue, peers[126];
-    uint64_t txEvicted, txExpired;
+    uint64_t boot;
+    uint64_t heartbeatDue;
+    uint64_t peers[126];
+    uint64_t txEvicted;
+    uint64_t txExpired;
     uint8_t heartbeatSent;
     uint16_t topology_version;
-    uint8_t probeNode, probeTid, probeActive, probeAttempts;
+    uint8_t probeNode;
+    uint8_t probeTid;
+    uint8_t probeActive;
+    uint8_t probeAttempts;
     uint64_t probeDeadline;
 } bridge;
 

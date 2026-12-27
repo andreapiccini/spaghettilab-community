@@ -18,7 +18,8 @@ typedef unsigned nvs_handle_t;
 
 typedef struct
 {
-    uint8_t eky[32], tky[32];
+    uint8_t eky[32];
+    uint8_t tky[32];
 } nvs_sec_cfg_t;
 
 typedef struct

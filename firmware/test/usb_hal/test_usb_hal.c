@@ -5,8 +5,12 @@
 #include "hal_comm.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static unsigned installs, uninstalls, step, events;
-static uint8_t taskFail, detachOnRead;
+static unsigned installs;
+static unsigned uninstalls;
+static unsigned step;
+static unsigned events;
+static uint8_t taskFail;
+static uint8_t detachOnRead;
 static int accepted;
 static esp_err_t installResult;
 static TaskFunction_t reader;
@@ -102,7 +106,28 @@ ErrorCode hal_queue_send(HalQueue *q, const void *event)
 /* Approved30ms absence: steps2/3 are false at10ms/40ms. */
 uint64_t hal_time_us(void)
 {
-    return step == 1 ? 0 : step == 2 ? 10000 : step == 3 ? 40000 : 50000;
+    if (step == 1)
+    {
+        return 0;
+    }
+    else
+    {
+        if (step == 2)
+        {
+            return 10000;
+        }
+        else
+        {
+            if (step == 3)
+            {
+                return 40000;
+            }
+            else
+            {
+                return 50000;
+            }
+        }
+    }
 }
 
 static void runReader(void)

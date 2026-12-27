@@ -20,8 +20,12 @@ ErrorCode hal_pulse_storage_init(void)
 
 typedef struct
 {
-    uint8_t active, cancel, rx, finished;
-    uint16_t count, length;
+    uint8_t active;
+    uint8_t cancel;
+    uint8_t rx;
+    uint8_t finished;
+    uint16_t count;
+    uint16_t length;
     uint64_t due;
     Completion done;
     uint32_t *target;
@@ -89,7 +93,14 @@ static void tick(void *arg)
     {
         if (job->cancel || inhibited)
         {
-            job->status = inhibited ? SAF_OVERCURRENT : HAL_TIMEOUT;
+            if (inhibited)
+            {
+                job->status = SAF_OVERCURRENT;
+            }
+            else
+            {
+                job->status = HAL_TIMEOUT;
+            }
             job->length = 0;
         }
         else if (job->rx && job->status == ERR_OK)
@@ -101,8 +112,25 @@ static void tick(void *arg)
     }
     if (job->finished)
     {
-        HalCompletion c = {job->done.operation_id, job->cancel ? HAL_TIMEOUT : job->status,
-                           job->cancel ? 0 : job->length};
+        ErrorCode selectedStatus;
+        if (job->cancel)
+        {
+            selectedStatus = HAL_TIMEOUT;
+        }
+        else
+        {
+            selectedStatus = job->status;
+        }
+        uint16_t selectedLength2;
+        if (job->cancel)
+        {
+            selectedLength2 = 0;
+        }
+        else
+        {
+            selectedLength2 = job->length;
+        }
+        HalCompletion c = {job->done.operation_id, selectedStatus, selectedLength2};
         if (!job->done.queue || hal_queue_send(job->done.queue, &c) == ERR_OK)
         {
             job->active = 0;
@@ -110,8 +138,25 @@ static void tick(void *arg)
             return;
         }
     }
-    uint64_t remaining = job->due > hal_time_us() ? job->due - hal_time_us() : 1;
-    (void)simOpSchedule((Completion){0}, remaining > 1000 ? 1000 : remaining, ERR_OK, 0, tick, job);
+    uint64_t remaining;
+    if (job->due > hal_time_us())
+    {
+        remaining = job->due - hal_time_us();
+    }
+    else
+    {
+        remaining = 1;
+    }
+    uint64_t selectedDurationUs;
+    if (remaining > 1000)
+    {
+        selectedDurationUs = 1000;
+    }
+    else
+    {
+        selectedDurationUs = remaining;
+    }
+    (void)simOpSchedule((Completion){0}, selectedDurationUs, ERR_OK, 0, tick, job);
     leave();
 }
 
@@ -135,17 +180,40 @@ static ErrorCode start(RowId row, const uint32_t *items, uint32_t *out, uint16_t
     }
     uint8_t rx = out != NULL;
     uint64_t ticks = 0;
-    uint16_t n = rx ? inputCount[row] : count;
+    uint16_t n;
+    if (rx)
+    {
+        n = inputCount[row];
+    }
+    else
+    {
+        n = count;
+    }
     if (n > count)
     {
         n = count;
     }
-    const uint32_t *src = rx ? inputs[row] : items;
+    const uint32_t *selectedSrc;
+    if (rx)
+    {
+        selectedSrc = inputs[row];
+    }
+    else
+    {
+        selectedSrc = items;
+    }
+    const uint32_t *src = selectedSrc;
+
     for (unsigned i = 0; i < n; ++i)
     {
         ticks += src[i] & 0x7fffffffu;
     }
-    uint64_t duration = (ticks + 9) / 10 + (rx ? idle : 0);
+    uint32_t idleDurationUs = 0;
+    if (rx)
+    {
+        idleDurationUs = idle;
+    }
+    uint64_t duration = (ticks + 9) / 10 + idleDurationUs;
     ErrorCode status = ERR_OK;
     if (rx && (!n || duration >= timeout))
     {
@@ -158,10 +226,19 @@ static ErrorCode start(RowId row, const uint32_t *items, uint32_t *out, uint16_t
         leave();
         return HAL_INVALID_PARAM;
     }
+    uint16_t selectedLength;
+    if (rx)
+    {
+        selectedLength = n;
+    }
+    else
+    {
+        selectedLength = 0;
+    }
     *job = (PulseJob){.active = 1,
                       .rx = rx,
                       .count = count,
-                      .length = rx ? n : 0,
+                      .length = selectedLength,
                       .done = done,
                       .target = out,
                       .due = hal_time_us() + duration,
@@ -170,8 +247,16 @@ static ErrorCode start(RowId row, const uint32_t *items, uint32_t *out, uint16_t
     {
         memcpy(job->data, src, (size_t)n * 4);
     }
-    ErrorCode err =
-        simOpSchedule((Completion){0}, duration > 1000 ? 1000 : duration, ERR_OK, 0, tick, job);
+    uint64_t selectedDurationUs2;
+    if (duration > 1000)
+    {
+        selectedDurationUs2 = 1000;
+    }
+    else
+    {
+        selectedDurationUs2 = duration;
+    }
+    ErrorCode err = simOpSchedule((Completion){0}, selectedDurationUs2, ERR_OK, 0, tick, job);
     if (err != ERR_OK)
     {
         job->active = 0;
@@ -223,5 +308,12 @@ ErrorCode hal_pulse_quiescent(RowId row)
     enter();
     uint8_t busy = jobs[row].active;
     leave();
-    return busy ? HAL_BUSY : ERR_OK;
+    if (busy)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }

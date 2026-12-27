@@ -51,34 +51,57 @@ typedef struct
 
 typedef struct
 {
-    uint64_t uid, deadline, received, ticket, order;
-    uint32_t epoch, lifetime, id, token;
+    uint64_t uid;
+    uint64_t deadline;
+    uint64_t received;
+    uint64_t ticket;
+    uint64_t order;
+    uint32_t epoch;
+    uint32_t lifetime;
+    uint32_t id;
+    uint32_t token;
     uint16_t len;
-    uint8_t node, tid, state, failed;
+    uint8_t node;
+    uint8_t tid;
+    uint8_t state;
+    uint8_t failed;
     ErrorCode error;
     uint8_t bytes[600];
 } Slot;
 
 typedef struct
 {
-    uint64_t uid, nextPing, openedAt;
-    uint32_t epoch, lifetime;
-    uint8_t node, control, tid, opened;
+    uint64_t uid;
+    uint64_t nextPing;
+    uint64_t openedAt;
+    uint32_t epoch;
+    uint32_t lifetime;
+    uint8_t node;
+    uint8_t control;
+    uint8_t tid;
+    uint8_t opened;
     ErrorCode error;
 } Peer;
 
 typedef struct
 {
     uint64_t uid;
-    uint32_t epoch, lifetime, id;
+    uint32_t epoch;
+    uint32_t lifetime;
+    uint32_t id;
     uint8_t node;
 } Async;
 
 typedef struct
 {
-    uint64_t uid, ticket;
-    uint32_t epoch, lifetime;
-    uint8_t node, tid, waiting, done;
+    uint64_t uid;
+    uint64_t ticket;
+    uint32_t epoch;
+    uint32_t lifetime;
+    uint8_t node;
+    uint8_t tid;
+    uint8_t waiting;
+    uint8_t done;
 } Notification;
 
 static struct Tunnel
@@ -89,9 +112,11 @@ static struct Tunnel
     Peer peers[PEERS];
     Notification notification;
     CanManagementPeer owner;
-    uint64_t cutoff, order;
+    uint64_t cutoff;
+    uint64_t order;
     uint32_t ownerEpoch;
-    uint8_t localNode, pingCursor;
+    uint8_t localNode;
+    uint8_t pingCursor;
 } *tunnel;
 
 static uint8_t unpack(const uint8_t *wire, uint16_t size, const uint8_t **raw, uint16_t *len)
@@ -118,6 +143,7 @@ static uint8_t envelope(const uint8_t *raw, uint16_t len, Envelope *out)
         return 0;
     }
     pb_istream_t in = pb_istream_from_buffer(raw, len);
+
     while (in.bytes_left)
     {
         pb_wire_type_t wire;
@@ -181,6 +207,7 @@ static uint8_t samePeer(uint64_t uid, uint8_t node, uint32_t lifetime)
 static Peer *peerLocked(const CanManagementPeer *identity)
 {
     Peer *free = NULL;
+
     for (unsigned i = 0; i < PEERS; i++)
     {
         Peer *p = &tunnel->peers[i];
@@ -217,16 +244,22 @@ static ErrorCode respond(const Slot *slot, const uint8_t *raw, uint16_t len)
     {
         memcpy(wire + 2, raw, len);
     }
-    return can_bridge_respond_tagged(slot->node, TUNNEL_SERVICE, slot->tid, slot->token, wire,
-                                     (uint16_t)(len + 2));
+    return can_bridge_respond_tagged(
+        slot->node, TUNNEL_SERVICE, slot->tid, slot->token, wire, (uint16_t)(len + 2));
 }
 
 static unsigned varint(uint8_t *out, uint64_t value)
 {
     unsigned n = 0;
+
     do
     {
-        out[n++] = (uint8_t)((value & 127) | (value > 127 ? 128 : 0));
+        uint32_t selectedFlags = (value & 127);
+        if (value > 127)
+        {
+            selectedFlags |= 128;
+        }
+        out[n++] = (uint8_t)(selectedFlags);
         value >>= 7;
     } while (value);
     return n;
@@ -259,6 +292,7 @@ static ErrorCode resetError(const uint8_t *raw, uint16_t len)
         return COM_INVALID_MESSAGE;
     }
     pb_istream_t in = pb_istream_from_buffer(raw, len);
+
     while (in.bytes_left)
     {
         pb_wire_type_t wire;
@@ -307,10 +341,18 @@ static void reply(uint8_t node, const uint8_t *wire, uint16_t size, uint8_t tid)
     if (notice->waiting && notice->node == node && notice->tid == tid)
     {
         notice->waiting = 0;
-        notice->done = valid && !len ? 1 : 2;
+        if (valid && !len)
+        {
+            notice->done = 1;
+        }
+        else
+        {
+            notice->done = 2;
+        }
         hal_unlock(tunnel->lock);
         return;
     }
+
     for (unsigned i = 0; i < SLOTS; i++)
     {
         Slot *s = &tunnel->slots[i];
@@ -334,6 +376,7 @@ static void reply(uint8_t node, const uint8_t *wire, uint16_t size, uint8_t tid)
             return;
         }
     }
+
     for (unsigned i = 0; i < PEERS; i++)
     {
         Peer *p = &tunnel->peers[i];
@@ -343,12 +386,40 @@ static void reply(uint8_t node, const uint8_t *wire, uint16_t size, uint8_t tid)
         }
         if (p->control == RESET_WAIT)
         {
-            p->control = !wire ? RESET_TIMEOUT : valid && !len ? RESET_OK : RESET_FAILED;
-            p->error = valid && len ? resetError(raw, len) : COM_INVALID_MESSAGE;
+            if (!wire)
+            {
+                p->control = RESET_TIMEOUT;
+            }
+            else
+            {
+                if (valid && !len)
+                {
+                    p->control = RESET_OK;
+                }
+                else
+                {
+                    p->control = RESET_FAILED;
+                }
+            }
+            if (valid && len)
+            {
+                p->error = resetError(raw, len);
+            }
+            else
+            {
+                p->error = COM_INVALID_MESSAGE;
+            }
         }
         else if (p->control == PING_WAIT)
         {
-            p->control = valid && !len ? PING_OK : PING_FAILED;
+            if (valid && !len)
+            {
+                p->control = PING_OK;
+            }
+            else
+            {
+                p->control = PING_FAILED;
+            }
         }
         else if (p->control == CLOSE_WAIT)
         {
@@ -368,8 +439,8 @@ static ErrorCode requestUntil(uint8_t node, const uint8_t *raw, uint16_t len, ui
     {
         memcpy(wire + 2, raw, len);
     }
-    return can_bridge_request_until(node, TUNNEL_SERVICE, 5, wire, (uint16_t)(len + 2), deadline,
-                                    reply, tid);
+    return can_bridge_request_until(
+        node, TUNNEL_SERVICE, 5, wire, (uint16_t)(len + 2), deadline, reply, tid);
 }
 
 static ErrorCode request(uint8_t node, const uint8_t *raw, uint16_t len, uint32_t timeout,
@@ -398,6 +469,7 @@ static void incoming(uint8_t node, const uint8_t *wire, uint16_t size, uint8_t t
     }
     hal_lock(tunnel->lock);
     unsigned i = 0;
+
     while (i < SLOTS && tunnel->slots[i].state != FREE)
     {
         i++;
@@ -450,11 +522,14 @@ static ErrorCode forward(uint64_t board, const uint8_t *raw, uint16_t len)
     }
     hal_lock(tunnel->lock);
     Peer *p = peerLocked(&identity);
-    unsigned i = 0, waiting = 0;
+    unsigned i = 0;
+    unsigned waiting = 0;
+
     while (i < SLOTS && tunnel->slots[i].state != FREE)
     {
         i++;
     }
+
     for (unsigned n = 0; n < SLOTS; n++)
     {
         if (tunnel->async[n].id)
@@ -624,6 +699,7 @@ static uint8_t openedPeer(const Slot *work, uint32_t epoch)
 {
     uint8_t opened = 0;
     hal_lock(tunnel->lock);
+
     for (unsigned p = 0; p < PEERS; p++)
     {
         if (tunnel->peers[p].uid == work->uid && tunnel->peers[p].epoch == epoch &&
@@ -641,6 +717,7 @@ static uint8_t knownEndpoint(uint64_t uid)
 {
     uint8_t known = 0;
     hal_lock(tunnel->lock);
+
     for (unsigned i = 0; i < PEERS; i++)
     {
         if (tunnel->peers[i].uid == uid)
@@ -656,9 +733,12 @@ static uint8_t knownEndpoint(uint64_t uid)
  * late duplicate is ACKed/dropped, never dispatched or injected into a cache. */
 static void reverseReply(Slot *work, const Envelope *header, uint32_t epoch)
 {
-    int asyncAt = -1, outAt = -1;
-    uint8_t tid = 0, waiting = 0;
+    int asyncAt = -1;
+    int outAt = -1;
+    uint8_t tid = 0;
+    uint8_t waiting = 0;
     hal_lock(tunnel->lock);
+
     for (unsigned i = 0; i < SLOTS; i++)
     {
         Async *a = &tunnel->async[i];
@@ -749,6 +829,7 @@ void can_tunnel_comm_round(void)
     if (local != tunnel->localNode)
     {
         hal_lock(tunnel->lock);
+
         for (unsigned i = 0; i < PEERS; i++)
         {
             Peer *p = &tunnel->peers[i];
@@ -760,6 +841,7 @@ void can_tunnel_comm_round(void)
             p->opened = 0;
             p->epoch = 0;
         }
+
         for (unsigned i = 0; i < SLOTS; i++)
         {
             if (tunnel->slots[i].state == OUT_WAIT || tunnel->slots[i].state == OUT_ASYNC ||
@@ -803,6 +885,7 @@ void can_tunnel_comm_round(void)
             hal_unlock(tunnel->lock);
         }
     }
+
     for (unsigned i = 0; i < SLOTS; i++)
     {
         Async work;
@@ -825,6 +908,7 @@ void can_tunnel_comm_round(void)
             hal_unlock(tunnel->lock);
         }
     }
+
     for (unsigned i = 0; i < SLOTS; i++)
     {
         Slot work;
@@ -844,6 +928,7 @@ void can_tunnel_comm_round(void)
             {
                 hal_lock(tunnel->lock);
                 unsigned a = 0;
+
                 while (a < SLOTS && tunnel->async[a].id)
                 {
                     a++;
@@ -878,9 +963,23 @@ void can_tunnel_comm_round(void)
                     }
                     if (err != ERR_OK)
                     {
-                        (void)flow_channel_tunnel_failed(
-                            work.uid, work.id, epoch,
-                            valid ? (work.error ? work.error : IO_TIMEOUT) : COM_UNKNOWN_BOARD);
+                        ErrorCode selectedError;
+                        if (valid)
+                        {
+                            if (work.error)
+                            {
+                                selectedError = work.error;
+                            }
+                            else
+                            {
+                                selectedError = IO_TIMEOUT;
+                            }
+                        }
+                        else
+                        {
+                            selectedError = COM_UNKNOWN_BOARD;
+                        }
+                        (void)flow_channel_tunnel_failed(work.uid, work.id, epoch, selectedError);
                     }
                 }
                 releaseSlot(i);
@@ -908,6 +1007,7 @@ void can_tunnel_comm_round(void)
                     tunnel->cutoff = work.received;
                     memset(&tunnel->owner, 0, sizeof tunnel->owner);
                     tunnel->ownerEpoch = 0;
+
                     /* A new explicit reset may reverse the former controller /
                      * endpoint roles. Late replies cannot claim a controller. */
                     for (unsigned p = 0; p < PEERS; p++)
@@ -918,8 +1018,8 @@ void can_tunnel_comm_round(void)
                             if (old->control == RESET_WAIT || old->control == PING_WAIT ||
                                 old->control == CLOSE_WAIT)
                             {
-                                (void)can_bridge_cancel_request_tagged(old->node, TUNNEL_SERVICE,
-                                                                       old->tid);
+                                (void)can_bridge_cancel_request_tagged(
+                                    old->node, TUNNEL_SERVICE, old->tid);
                             }
                             memset(old, 0, sizeof *old);
                         }
@@ -961,8 +1061,8 @@ void can_tunnel_comm_round(void)
                 else
                 {
                     work.epoch = epoch;
-                    err = flow_channel_on_tunnel_notification(work.uid, work.bytes, work.len, epoch,
-                                                              &work.ticket);
+                    err = flow_channel_on_tunnel_notification(
+                        work.uid, work.bytes, work.len, epoch, &work.ticket);
                     if (err == ERR_OK)
                     {
                         work.epoch = epoch;
@@ -1010,7 +1110,14 @@ void can_tunnel_comm_round(void)
                         if (err == ERR_OK)
                         {
                             work.epoch = flow_channel_epoch();
-                            work.state = deferred ? FREE : IN_WAIT;
+                            if (deferred)
+                            {
+                                work.state = FREE;
+                            }
+                            else
+                            {
+                                work.state = IN_WAIT;
+                            }
                             CanManagementPeer identity = {.unique_id = work.uid,
                                                           .node = work.node,
                                                           .lifetime = work.lifetime};
@@ -1071,9 +1178,15 @@ void can_tunnel_comm_round(void)
     }
     /* Control/session handshakes and queued requests. The same service/node
      * RPC slot serializes close, reset, user calls and keepalive. */
-    static const uint8_t ping[] = {0xaa, 0x03, 0}; /* Frame.Ping, request_id zero. */
-    unsigned keepalives = 0, ordinary = 0;
+    static const uint8_t ping[] = {
+        0xaa,
+        0x03,
+        0,
+    }; /* Frame.Ping, request_id zero. */
+    unsigned keepalives = 0;
+    unsigned ordinary = 0;
     hal_lock(tunnel->lock);
+
     for (unsigned i = 0; i < PEERS; i++)
     {
         if (tunnel->peers[i].control == PING_WAIT)
@@ -1081,6 +1194,7 @@ void can_tunnel_comm_round(void)
             keepalives++;
         }
     }
+
     for (unsigned s = 0; s < SLOTS; s++)
     {
         if (tunnel->slots[s].state == OUT_WAIT)
@@ -1088,6 +1202,7 @@ void can_tunnel_comm_round(void)
             ordinary++;
         }
     }
+
     for (unsigned p = 0; p < PEERS; p++)
     {
         if (tunnel->peers[p].control == RESET_WAIT || tunnel->peers[p].control == CLOSE_WAIT)
@@ -1096,6 +1211,7 @@ void can_tunnel_comm_round(void)
         }
     }
     unsigned firstPeer = tunnel->pingCursor;
+
     for (unsigned visit = 0; visit < PEERS; visit++)
     {
         unsigned i = (firstPeer + visit) % PEERS;
@@ -1153,6 +1269,7 @@ void can_tunnel_comm_round(void)
         {
             p->control = CONTROL_NONE;
             p->opened = 0;
+
             for (unsigned s = 0; s < SLOTS; s++)
             {
                 if (tunnel->slots[s].state == OUT_QUEUED && tunnel->slots[s].uid == p->uid)
@@ -1164,6 +1281,7 @@ void can_tunnel_comm_round(void)
             }
         }
         int first = -1;
+
         for (unsigned s = 0; s < SLOTS; s++)
         {
             if (tunnel->slots[s].state == OUT_QUEUED && tunnel->slots[s].uid == p->uid)

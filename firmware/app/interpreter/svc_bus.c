@@ -67,8 +67,8 @@ static ErrorCode subscriberOf(ProtothreadContext *ctx, uint8_t *subscriber)
     const uint8_t pt = ptOf(ctx);
     if (pt_subscriber[pt] == NO_SUBSCRIBER)
     {
-        ErrorCode err = internal_bus_add_subscriber(OWNER_PROTOTHREAD(pt), SUBSCRIBER_PROTOTHREAD,
-                                                    NULL, &pt_subscriber[pt]);
+        ErrorCode err = internal_bus_add_subscriber(
+            OWNER_PROTOTHREAD(pt), SUBSCRIBER_PROTOTHREAD, NULL, &pt_subscriber[pt]);
         if (err != ERR_OK)
         {
             pt_subscriber[pt] = NO_SUBSCRIBER;
@@ -99,6 +99,7 @@ static ErrorCode instance_topic(ProtothreadContext *ctx, uint16_t topic, uint16_
         return ERR_OK;
     }
     uint16_t ordinal = 0;
+
     for (unsigned i = 0; i < package.nTopics; ++i)
     {
         const uint8_t *e = package.topics + i * TOPIC_ENTRY;
@@ -165,8 +166,8 @@ static ErrorCode publishRequest(ProtothreadContext *ctx, TurnResult *result, uin
     }
 #endif
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
-    ErrorCode accepted = runtime_services_publish_submit(ptOf(ctx), interpreter_program_epoch(),
-                                                         ctx->pc, target, value, len, args);
+    ErrorCode accepted = runtime_services_publish_submit(
+        ptOf(ctx), interpreter_program_epoch(), ctx->pc, target, value, len, args);
     if (accepted != HAL_NOT_SUPPORTED)
     {
         if (accepted == ERR_OK)
@@ -181,13 +182,14 @@ static ErrorCode publishRequest(ProtothreadContext *ctx, TurnResult *result, uin
     }
 #endif
 #if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
-    return publishResult(ctx, result,
-                         internal_bus_try_publish_prepared(target, OWNER_PROTOTHREAD(ptOf(ctx)),
-                                                           value, len, publicationAdmitted),
+    return publishResult(ctx,
+                         result,
+                         internal_bus_try_publish_prepared(
+                             target, OWNER_PROTOTHREAD(ptOf(ctx)), value, len, publicationAdmitted),
                          args);
 #else
-    return publishResult(ctx, result,
-                         VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(ptOf(ctx)), value, len), args);
+    return publishResult(
+        ctx, result, VM_BUS_PUBLISH(target, OWNER_PROTOTHREAD(ptOf(ctx)), value, len), args);
 #endif
 }
 
@@ -220,14 +222,23 @@ ErrorCode svc_publish(ProtothreadContext *ctx, TurnResult *result)
 ErrorCode interpreter_owned_topic(ProtothreadContext *ctx, uint32_t topic, uint16_t *target)
 {
     ErrorCode err = check_owner(ctx, topic);
-    return err == ERR_OK ? instance_topic(ctx, (uint16_t)topic, target) : err;
+    if (err == ERR_OK)
+    {
+        return instance_topic(ctx, (uint16_t)topic, target);
+    }
+    else
+    {
+        return err;
+    }
 }
 
 /* Backlog: VM-05. publish_bytes(topic, buf, i len <= 8). */
 ErrorCode svc_publish_bytes(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
-    const uint32_t topic = ARG(ctx, 3, 0), ref = ARG(ctx, 3, 1), len = ARG(ctx, 3, 2);
+    const uint32_t topic = ARG(ctx, 3, 0);
+    const uint32_t ref = ARG(ctx, 3, 1);
+    const uint32_t len = ARG(ctx, 3, 2);
     ErrorCode err = check_owner(ctx, topic);
     uint16_t target = (uint16_t)topic;
     if (err == ERR_OK)
@@ -256,7 +267,8 @@ ErrorCode svc_read(ProtothreadContext *ctx, TurnResult *result)
     {
         return IO_NOT_DECLARED;
     }
-    uint8_t value[8] = {0}, len;
+    uint8_t value[8] = {0};
+    uint8_t len;
     uint64_t when;
     Quality quality;
     uint16_t target;
@@ -290,7 +302,8 @@ ErrorCode svc_wait_topic(ProtothreadContext *ctx, TurnResult *result)
     {
         return VM_INVALID_ARGUMENT;
     }
-    uint8_t local, subscriber;
+    uint8_t local;
+    uint8_t subscriber;
     uint16_t target;
     ErrorCode err = instance_topic(ctx, (uint16_t)topic, &target);
     if (err == ERR_OK)
@@ -312,7 +325,14 @@ ErrorCode svc_wait_topic(ProtothreadContext *ctx, TurnResult *result)
     ctx->sp -= 2;
     ctx->wait_reason = WAIT_TOPIC;
     ctx->wait_topic = local;
-    ctx->wake_us = timeout_ms == 0 ? UINT64_MAX : hal_time_us() + (uint64_t)timeout_ms * 1000u;
+    if (timeout_ms == 0)
+    {
+        ctx->wake_us = UINT64_MAX;
+    }
+    else
+    {
+        ctx->wake_us = hal_time_us() + (uint64_t)timeout_ms * 1000u;
+    }
     ctx->result_count = 2;
     *result = TURN_WAITING;
     return ERR_OK;
@@ -323,8 +343,10 @@ ErrorCode svc_set_filter(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
     const uint32_t topic = ARG(ctx, 4, 0);
-    float deadband, threshold;
-    const uint32_t d = ARG(ctx, 4, 1), t = ARG(ctx, 4, 3);
+    float deadband;
+    float threshold;
+    const uint32_t d = ARG(ctx, 4, 1);
+    const uint32_t t = ARG(ctx, 4, 3);
     memcpy(&deadband, &d, sizeof deadband);
     memcpy(&threshold, &t, sizeof threshold);
     const int32_t hz = (int32_t)ARG(ctx, 4, 2);
@@ -336,11 +358,29 @@ ErrorCode svc_set_filter(ProtothreadContext *ctx, TurnResult *result)
     {
         return VM_INVALID_ARGUMENT;
     }
+    uint32_t selectedMinIntervalUs;
+    if (hz > 0)
+    {
+        selectedMinIntervalUs = 1000000u / (uint32_t)hz;
+    }
+    else
+    {
+        selectedMinIntervalUs = 0u;
+    }
+    float selectedThreshold;
+    if (isnan(threshold))
+    {
+        selectedThreshold = 0.0f;
+    }
+    else
+    {
+        selectedThreshold = threshold;
+    }
     const SubscribeFilter filter = {
         .deadband = deadband,
-        .min_interval_us = hz > 0 ? 1000000u / (uint32_t)hz : 0u,
-        .threshold = isnan(threshold) ? 0.0f : threshold,
-        .has_threshold = isnan(threshold) ? 0u : 1u,
+        .min_interval_us = selectedMinIntervalUs,
+        .threshold = selectedThreshold,
+        .has_threshold = (unsigned int)(isnan(threshold) == 0),
     };
     uint8_t subscriber;
     uint16_t target;
@@ -376,7 +416,16 @@ ErrorCode interpreter_take_topic(uint8_t pt, uint32_t *value)
     if (err == ERR_OK)
     {
         *value = 0;
-        memcpy(value, event.data, event.len < 4 ? event.len : 4);
+        size_t selectedLength;
+        if (event.len < 4)
+        {
+            selectedLength = event.len;
+        }
+        else
+        {
+            selectedLength = 4;
+        }
+        memcpy(value, event.data, selectedLength);
     }
     return err;
 }

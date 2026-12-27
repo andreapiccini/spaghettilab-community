@@ -32,17 +32,26 @@ enum
     FW_RELEASE
 };
 
-static atomic_uint phase, startup_ready, startup_parts;
+static atomic_uint phase;
+static atomic_uint startup_ready;
+static atomic_uint startup_parts;
 static uint8_t boot_notice;
 static FirmwareWriter writer;
 static FirmwareManifest image;
 static FirmwarePlan upload_plan;
-static uint64_t local_uid, upload_target;
-static uint32_t epoch, begin_id, end_id, pending_id;
+static uint64_t local_uid;
+static uint64_t upload_target;
+static uint32_t epoch;
+static uint32_t begin_id;
+static uint32_t end_id;
+static uint32_t pending_id;
 static ErrorCode pending_error;
 static FlowChannel channel;
-static uint64_t restart_at, radio_drained_since;
-static uint8_t committed, release_done, from_can;
+static uint64_t restart_at;
+static uint64_t radio_drained_since;
+static uint8_t committed;
+static uint8_t release_done;
+static uint8_t from_can;
 static uint32_t finalize_token;
 static uint64_t finalize_deadline;
 #define FINALIZE_TIMEOUT_US UINT64_C(30000000)
@@ -53,8 +62,8 @@ static ErrorCode startFinalization(void)
     ErrorCode err = firmware_proof_encode(&writer, record);
     if (err == ERR_OK)
     {
-        err = hal_boot_finalize_start(writer.slot, 1, FW_PROOF_KEY, record, sizeof record,
-                                      &finalize_token);
+        err = hal_boot_finalize_start(
+            writer.slot, 1, FW_PROOF_KEY, record, sizeof record, &finalize_token);
     }
     if (err == ERR_OK)
     {
@@ -125,7 +134,14 @@ void firmware_update_released(void)
 
 static uint64_t destination(uint64_t board)
 {
-    return !board || board == local_uid ? local_uid : board;
+    if (!board || board == local_uid)
+    {
+        return local_uid;
+    }
+    else
+    {
+        return board;
+    }
 }
 
 static ErrorCode preparePlan(FlowChannel source, const sbb_Frame *request, FirmwarePlan *plan)
@@ -144,12 +160,30 @@ static ErrorCode preparePlan(FlowChannel source, const sbb_Frame *request, Firmw
     {
         return COM_INVALID_MESSAGE;
     }
-    ErrorCode err = firmware_plan_init(plan, local_uid, b->boards_count ? b->boards : &target,
-                                       (uint8_t)(b->boards_count ? b->boards_count : 1));
+    const uint64_t *selectedBoards;
+    if (b->boards_count)
+    {
+        selectedBoards = b->boards;
+    }
+    else
+    {
+        selectedBoards = &target;
+    }
+    uint8_t selectedCount;
+    if (b->boards_count)
+    {
+        selectedCount = (uint8_t)(b->boards_count);
+    }
+    else
+    {
+        selectedCount = (uint8_t)(1);
+    }
+    ErrorCode err = firmware_plan_init(plan, local_uid, selectedBoards, selectedCount);
     if (err != ERR_OK)
     {
         return err;
     }
+
     for (unsigned i = 0; i < plan->count; i++)
     {
         if (plan->boards[i] != local_uid)
@@ -208,8 +242,8 @@ static void begin(FlowChannel source, const sbb_Frame *request)
     restart_at = radio_drained_since = 0;
     atomic_store(&phase, FW_STOP);
     uint32_t value = 1;
-    err = internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST, LOG_SOURCE_FIRMWARE_UPDATE,
-                               (const uint8_t *)&value, 4);
+    err = internal_bus_publish(
+        TOPIC_FIRMWARE_UPDATE_REQUEST, LOG_SOURCE_FIRMWARE_UPDATE, (const uint8_t *)&value, 4);
     if (err != ERR_OK)
     {
         abortUpdate(err, begin_id);
@@ -245,8 +279,8 @@ ErrorCode firmware_update_begin_from_can(const FirmwareManifest *candidate)
     restart_at = radio_drained_since = 0;
     atomic_store(&phase, FW_STOP);
     uint32_t value = 1;
-    err = internal_bus_publish(TOPIC_FIRMWARE_UPDATE_REQUEST, LOG_SOURCE_FIRMWARE_UPDATE,
-                               (const uint8_t *)&value, 4);
+    err = internal_bus_publish(
+        TOPIC_FIRMWARE_UPDATE_REQUEST, LOG_SOURCE_FIRMWARE_UPDATE, (const uint8_t *)&value, 4);
     if (err != ERR_OK)
     {
         abortUpdate(err, 0);
@@ -317,7 +351,9 @@ ErrorCode firmware_update_confirm(void)
     {
         return HAL_BUSY;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK)
     {
@@ -357,7 +393,9 @@ static void bootNoticeRound(void)
         return;
     }
     uint32_t session = flow_channel_epoch();
-    uint8_t pendingNotice = 0, deliveredNotice = 0, linked = 0;
+    uint8_t pendingNotice = 0;
+    uint8_t deliveredNotice = 0;
+    uint8_t linked = 0;
     if (flow_channel_boot_notice_state(session, &pendingNotice, &deliveredNotice) != ERR_OK)
     {
         return;
@@ -371,7 +409,16 @@ static void bootNoticeRound(void)
     {
         return;
     }
-    (void)flow_channel_boot_notice(boot_notice == 2 ? FW_BOOT_FAILED : ERR_OK, session);
+    ErrorCode selectedError;
+    if (boot_notice == 2)
+    {
+        selectedError = FW_BOOT_FAILED;
+    }
+    else
+    {
+        selectedError = ERR_OK;
+    }
+    (void)flow_channel_boot_notice(selectedError, session);
 }
 
 ErrorCode firmware_update_init(void)
@@ -389,7 +436,9 @@ ErrorCode firmware_update_init(void)
     memset(&image, 0, sizeof image);
     memset(&upload_plan, 0, sizeof upload_plan);
     upload_target = 0;
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err == ERR_OK && failed)
     {
@@ -464,9 +513,23 @@ ErrorCode firmware_update_round(void)
     }
     if (!committed && health_supervisor_is_stopping() && current != FW_RELEASE)
     {
-        abortUpdate(SYS_WATCHDOG, (current == FW_VERIFY || current == FW_MASTER) ? end_id
-                                  : current == FW_STOP || current == FW_ERASE    ? begin_id
-                                                                                 : 0);
+        uint32_t selectedRequestId;
+        if ((current == FW_VERIFY || current == FW_MASTER))
+        {
+            selectedRequestId = end_id;
+        }
+        else
+        {
+            if (current == FW_STOP || current == FW_ERASE)
+            {
+                selectedRequestId = begin_id;
+            }
+            else
+            {
+                selectedRequestId = 0;
+            }
+        }
+        abortUpdate(SYS_WATCHDOG, selectedRequestId);
         current = FW_RELEASE;
     }
     if (!from_can && !committed && current != FW_FINALIZE &&
@@ -491,7 +554,16 @@ ErrorCode firmware_update_round(void)
         err = firmware_writer_erase(&writer);
         if (err == ERR_OK)
         {
-            atomic_store(&phase, from_can ? FW_CAN_RECEIVE : FW_RECEIVE);
+            uint32_t selectedState;
+            if (from_can)
+            {
+                selectedState = FW_CAN_RECEIVE;
+            }
+            else
+            {
+                selectedState = FW_RECEIVE;
+            }
+            atomic_store(&phase, selectedState);
             if (!from_can)
             {
                 replyLater(begin_id, ERR_OK);

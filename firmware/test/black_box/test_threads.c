@@ -10,12 +10,14 @@
 #include "sim_control.h"
 #include "system_tables.h"
 #include "error_codes.h"
-static atomic_uchar reading, failed;
+static atomic_uchar reading;
+static atomic_uchar failed;
 static unsigned iterations;
 
 static void *writer(void *arg)
 {
     uint32_t id = (uint32_t)(uintptr_t)arg;
+
     for (unsigned n = 0; n < iterations; ++n)
     {
         int32_t value = (int32_t)((id << 24) | n);
@@ -28,6 +30,7 @@ static void *reader(void *arg)
 {
     (void)arg;
     uint32_t from = 0;
+
     while (atomic_load(&reading))
     {
         LogRecord records[32];
@@ -38,6 +41,7 @@ static void *reader(void *arg)
             atomic_store(&failed, 1);
             break;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
             if (records[i].arg1 != ~records[i].arg0)
@@ -55,9 +59,19 @@ static void *reader(void *arg)
 static void *levels(void *arg)
 {
     (void)arg;
+
     for (unsigned n = 0; n < 20000; ++n)
     {
-        if (diagnostics_set_level(LOG_SOURCE_SYSTEM, n & 1 ? LOG_INFO : LOG_DEBUG) != ERR_OK)
+        int conditionMatches;
+        if (n & 1)
+        {
+            conditionMatches = (diagnostics_set_level(LOG_SOURCE_SYSTEM, LOG_INFO) != ERR_OK) != 0;
+        }
+        else
+        {
+            conditionMatches = (diagnostics_set_level(LOG_SOURCE_SYSTEM, LOG_DEBUG) != ERR_OK) != 0;
+        }
+        if (conditionMatches)
         {
             atomic_store(&failed, 1);
         }
@@ -72,7 +86,9 @@ int main(void)
     {
         return 1;
     }
-    pthread_t workers[4], observer, editor;
+    pthread_t workers[4];
+    pthread_t observer;
+    pthread_t editor;
     iterations = 20000;
     atomic_store(&reading, 1);
     if (pthread_create(&observer, NULL, reader, NULL) ||
@@ -80,6 +96,7 @@ int main(void)
     {
         return 2;
     }
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (pthread_create(&workers[i], NULL, writer, (void *)(uintptr_t)i))
@@ -87,6 +104,7 @@ int main(void)
             return 3;
         }
     }
+
     for (unsigned i = 0; i < 4; ++i)
     {
         pthread_join(workers[i], NULL);
@@ -111,6 +129,7 @@ int main(void)
     {
         return 6;
     }
+
     for (unsigned i = 0; i < count; ++i)
     {
         if (records[i].arg1 != ~records[i].arg0 ||
@@ -120,6 +139,7 @@ int main(void)
         }
     }
     iterations = 10000;
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (pthread_create(&workers[i], NULL, writer, (void *)(uintptr_t)i))
@@ -131,6 +151,7 @@ int main(void)
     {
         return 9;
     }
+
     for (unsigned i = 0; i < 4; ++i)
     {
         pthread_join(workers[i], NULL);
@@ -141,6 +162,7 @@ int main(void)
     {
         return 10;
     }
+
     for (unsigned i = 0; i < size; ++i)
     {
         if (zone[i])

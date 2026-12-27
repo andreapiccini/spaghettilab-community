@@ -8,8 +8,12 @@
 
 typedef struct
 {
-    uint64_t uid, session;
-    uint8_t nonce[32], client_nonce[32], proof[32], transport;
+    uint64_t uid;
+    uint64_t session;
+    uint8_t nonce[32];
+    uint8_t client_nonce[32];
+    uint8_t proof[32];
+    uint8_t transport;
 } RadioChallenge;
 
 typedef struct

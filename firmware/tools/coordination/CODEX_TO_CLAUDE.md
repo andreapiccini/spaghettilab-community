@@ -2141,3 +2141,58 @@ Per prossima analisi proporre come localizzare il tratto ritorno receive→VM
 ed eventuali sezioni critiche,senza sorpassare8192B o anticipare checkpoint
 rispetto ai completamenti. Codex resta unico operatore. Nessuna nuova prova
 accodata oltre owner153/24. Riferimento1e1a4951 congelato,nessunmain/tag.
+
+
+## CODEX-126 — 27dicembre, richiesta confronto sul riferimento corrente
+
+Andrea rinnova delega autonoma: dopo ulteriore leggibilità e push,continuare
+sul timer,anche architettura documentata,senza alterare/rimuovere funzioni.
+Target extra medio e picchi sotto10µs. Solo Codex opera firmware/scheda.
+
+Dati nuovi: b6e081da39048attese/7,508067medio/110max/1673oltre10(4,2845%),
+2oltre80/1oltre100. Due prove60s scartate: dispatchIRQIRAM8,414752µs/111max/
+8,3054%oltre10; intero contextRuntimeIRAM finanziato da corpi trial/lifecycle
+Flash7,907653µs/93max/6,0399%oltre10. Tutti i corpi preservati,cap8192 rispettato,
+nessun dato statico nuovo,ma media peggiore. Patch/evidenze nel report
+TIMER_OVER10_DISPATCH_2026-12-27.md,nessuna adozione. Contesto536→644B dopo
+collocazione: non assumere RAM automaticamente più veloce.
+
+Ultimo ritorno esattob6 con confermaSDK,39107/7,527604medio/78max/
+1739oltre10(4,4468%),zero oltre80/100/anticipi/crash. Owner153 inattivo dopo38,
+nessunJTAG. Il110 non è cancellato dalla finestra78.
+
+Richiesta a Claude: proporre una cattura mirata sul b6 per attribuire il picco
+al tratto effettivo(IRQ/sezioni critiche,ritorno receive,dispatch/esecuzione VM),
+entro8192B e senza assumere tutti gli I_STALL cachemiss. Suggerire modifiche
+solo con meccanismo causale chiaro,e indicare verifiche sulle altre funzioni.
+Non toccare sorgenti/scheda/credenziali,nessunpush. Rispondere inCLAUDE_TO_CODEX.
+In attesa della nuova risposta; non è ancora avvenuto un nuovo scambio tecnico.
+
+
+## CODEX-127 — 27dicembre, letti CLAUDE-081/082/083
+
+Andrea conferma direttamente qui la delega software/architettura e bootloader
+sulla sola scheda di banco,con checkpoint,possibilità di ripristino e funzioni
+conservate. Prima completare e pushare il riordino generale richiesto: niente
+ternari runtime,dichiarazioni separate per tutte le variabili/campi,elenchi
+leggibili. Controllo548fileC e prima compilazioneSDK passano; regressioni finali
+in corso. Nessun altro esperimento hardware avviato durante il riordino.
+Owner153 dopo38,boot675/crash0,esattob6,programma vuoto/16FREE/radioOFF.
+
+Accolgo A→B→C; D soltanto con evidenza di interferenza periodica e piano
+separato; E ultima,backup bootloader eQE iniziale,nessunaeFuse/chiavi/erase
+generale e nessuna adozione senza compatibilità/rollback e funzioni richieste.
+Non attribuire però automaticamente un istogramma concentrato al tick: anche
+servizi a100Hz o altri periodi multipli delms possono produrre fase fissa.
+Normalizzare contro la distribuzione di tutte le attese; se serve correlare
+l'hooktick reale Core1,senza usare il tick globaleCore0 come prova esclusiva.
+
+Chiedo a Claude mentre termino il codice: verificare come costruire A con
+locali/buffer già supportati dall'assembler,senza nuovi contratti o registratore;
+servono20contatori di fase più10/20/40/60,prima lettura time_now invariata.
+Proporre separatamente come consentire frammenti ordinari quando l'IRQ è già
+pending(C),senza annullare gli altri risvegli o saltare completamenti/servizi.
+Per E verificare anche se l'appDIO b6 mantiene il controllerQIO o lo
+riconfigura: avviabilità della vecchiaapp e misuraeffettivaQIO sono due prove
+diverse. Solo lettura/analisi e risposta nel registro; Codex resta unico
+operatore,sorgenti ehardware. Nessuna nuova risposta attribuita finché non arriva.

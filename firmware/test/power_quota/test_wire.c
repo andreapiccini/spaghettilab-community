@@ -11,8 +11,10 @@
 #include "settings.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static HalQueue *can_queue, *usb_queue;
-static uint8_t node, remote;
+static HalQueue *can_queue;
+static HalQueue *usb_queue;
+static uint8_t node;
+static uint8_t remote;
 static sbb_Frame helloFrame;
 
 void setUp(void)
@@ -27,8 +29,16 @@ void setUp(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(32, sizeof(CanFrame), &can_queue));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_init(can_queue));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_node_id(&node));
-    remote = node == 1 ? 2 : 1;
-    uint32_t before, after;
+    if (node == 1)
+    {
+        remote = 2;
+    }
+    else
+    {
+        remote = 1;
+    }
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     TEST_ASSERT_EQUAL(ERR_OK, power_quota_init());
     TEST_ASSERT_EQUAL(ERR_OK, power_can_init(can_queue));
@@ -44,6 +54,7 @@ void tearDown(void)
 static void pumpRx(void)
 {
     CanFrame frame;
+
     while (hal_queue_receive(can_queue, &frame, 0) == ERR_OK)
     {
         if (frame.id != UINT32_MAX)
@@ -70,10 +81,12 @@ static void ownWire(uint16_t reserved, uint16_t available)
 {
     TEST_ASSERT_EQUAL(ERR_OK, power_can_round());
     pumpRx();
+
     for (unsigned attempt = 0; attempt < 10; attempt++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_round());
         CanFrame frame;
+
         while (simCanTake(&frame))
         {
             if (frame.id == ((4u << 26) | (3u << 21) | (1990u << 8) | node))
@@ -95,12 +108,15 @@ static void localHello(void)
     helloFrame.request_id = 123;
     helloFrame.which_body = sbb_Frame_hello_tag;
     helloFrame.body.hello.protocol_version = 1;
-    uint8_t raw[600], wire[600];
-    uint16_t size, length;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t length;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&helloFrame, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, wire, sizeof wire, &length));
     simUsbInject(wire, length);
     UsbEvent event;
+
     while (hal_queue_receive(usb_queue, &event, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&event));
@@ -127,7 +143,8 @@ static void test_real_wire_preconfirmation_frame_cannot_assign_new_identity_budg
     simAdvanceUs(1000);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_confirm_management_peer(1, 300, remote, hal_time_us()));
     announce(0, 65535, 1, 500);
-    uint16_t reserved = 0, available = 0;
+    uint16_t reserved = 0;
+    uint16_t available = 0;
     TEST_ASSERT_EQUAL(ERR_OK, power_quota_snapshot(&reserved, &available));
     TEST_ASSERT_EQUAL(1500, available);
     TEST_ASSERT_EQUAL(COM_UNKNOWN_BOARD, power_peer_quota(remote, &reserved));

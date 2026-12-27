@@ -10,9 +10,14 @@ typedef struct
 {
     Sha256 sha;
     uint8_t expected[32];
-    uint32_t size, received, next_index, erase_offset, verifyOffset;
+    uint32_t size;
+    uint32_t received;
+    uint32_t next_index;
+    uint32_t erase_offset;
+    uint32_t verifyOffset;
     PartitionId partition;
-    uint8_t slot, state;
+    uint8_t slot;
+    uint8_t state;
 } FirmwareWriter;
 
 enum

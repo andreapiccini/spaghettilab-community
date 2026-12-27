@@ -16,7 +16,10 @@
 #endif
 typedef struct
 {
-    uint32_t id, epoch, program, vm;
+    uint32_t id;
+    uint32_t epoch;
+    uint32_t program;
+    uint32_t vm;
     FlowChannel channel;
     uint8_t kind;
     sbb_Breakpoint point;
@@ -31,18 +34,29 @@ static struct
 {
     HalQueue *commands;
     InterpreterVariables *variables;
-    atomic_uchar claimed, triggerPending;
+    atomic_uchar claimed;
+    atomic_uchar triggerPending;
     atomic_uint disconnect;
-    uint32_t epoch, program, vm, observedDisconnect, notices;
+    uint32_t epoch;
+    uint32_t program;
+    uint32_t vm;
+    uint32_t observedDisconnect;
+    uint32_t notices;
     uint16_t allocated;
-    uint32_t stopSerial, sequences[MAX_PROTOTHREADS], positions[MAX_PROTOTHREADS];
+    uint32_t stopSerial;
+    uint32_t sequences[MAX_PROTOTHREADS];
+    uint32_t positions[MAX_PROTOTHREADS];
     uint8_t reasons[MAX_PROTOTHREADS];
     Command reply;
     ErrorCode result;
     uint32_t position;
-    uint8_t replying, replyVariables;
-    uint32_t replyWatch, replyWatchGeneration;
-    uint32_t snapshot, serial, snapshotPt;
+    uint8_t replying;
+    uint8_t replyVariables;
+    uint32_t replyWatch;
+    uint32_t replyWatchGeneration;
+    uint32_t snapshot;
+    uint32_t serial;
+    uint32_t snapshotPt;
 } debug;
 
 static void link_changed(uint8_t linked)
@@ -68,10 +82,28 @@ static void stopped(uint8_t pt, uint32_t pc, uint8_t id)
     debug.sequences[pt] = debug.stopSerial;
     debug.positions[pt] = pc;
     debug.notices |= 1u << pt;
-    debug.reasons[pt] = id == DEBUG_HOOK_STEP    ? 1
-                        : id == DEBUG_HOOK_PAUSE ? 2
-                        : id == DEBUG_HOOK_WATCH ? 3
-                                                 : 0;
+    if (id == DEBUG_HOOK_STEP)
+    {
+        debug.reasons[pt] = 1;
+    }
+    else
+    {
+        if (id == DEBUG_HOOK_PAUSE)
+        {
+            debug.reasons[pt] = 2;
+        }
+        else
+        {
+            if (id == DEBUG_HOOK_WATCH)
+            {
+                debug.reasons[pt] = 3;
+            }
+            else
+            {
+                debug.reasons[pt] = 0;
+            }
+        }
+    }
 }
 
 static void runtimeBoundary(void)
@@ -191,10 +223,16 @@ ErrorCode debug_control_init(void)
     {
         err = debug_watch_init();
     }
-    const uint16_t tags[] = {sbb_Frame_breakpoint_tag,    sbb_Frame_remove_breakpoint_tag,
-                             sbb_Frame_watchpoint_tag,    sbb_Frame_step_tag,
-                             sbb_Frame_resume_tag,        sbb_Frame_pause_tag,
-                             sbb_Frame_read_variables_tag};
+    const uint16_t tags[] = {
+        sbb_Frame_breakpoint_tag,
+        sbb_Frame_remove_breakpoint_tag,
+        sbb_Frame_watchpoint_tag,
+        sbb_Frame_step_tag,
+        sbb_Frame_resume_tag,
+        sbb_Frame_pause_tag,
+        sbb_Frame_read_variables_tag,
+    };
+
     for (unsigned i = 0; err == ERR_OK && i < sizeof tags / sizeof *tags; i++)
     {
         err = flow_channel_register(tags[i], receive);
@@ -257,8 +295,12 @@ static ErrorCode execute(const Command *command, uint32_t *position)
     }
     if (command->kind == sbb_Frame_watchpoint_tag)
     {
-        ErrorCode err = debug_watch_add(&command->watch, command->epoch, command->program,
-                                        command->vm, position, &debug.replyWatchGeneration);
+        ErrorCode err = debug_watch_add(&command->watch,
+                                        command->epoch,
+                                        command->program,
+                                        command->vm,
+                                        position,
+                                        &debug.replyWatchGeneration);
         if (err == ERR_OK)
         {
             debug.replyWatch = *position;
@@ -277,9 +319,22 @@ static ErrorCode execute(const Command *command, uint32_t *position)
             return DBG_INVALID_POSITION;
         }
         *position = debug.stopSerial; /* fence before a possible immediate Pause hook */
-        DebugCommand control = command->kind == sbb_Frame_step_tag     ? DEBUG_STEP
-                               : command->kind == sbb_Frame_resume_tag ? DEBUG_RESUME
-                                                                       : DEBUG_PAUSE;
+        DebugCommand control;
+        if (command->kind == sbb_Frame_step_tag)
+        {
+            control = DEBUG_STEP;
+        }
+        else
+        {
+            if (command->kind == sbb_Frame_resume_tag)
+            {
+                control = DEBUG_RESUME;
+            }
+            else
+            {
+                control = DEBUG_PAUSE;
+            }
+        }
         ErrorCode err = interpreter_debug_control((uint8_t)command->arg, control);
         if (err == ERR_OK && control != DEBUG_PAUSE)
         {
@@ -316,6 +371,7 @@ static ErrorCode execute(const Command *command, uint32_t *position)
         return DBG_INVALID_CONDITION;
     }
     unsigned id = 0;
+
     while (id < 16 && (debug.allocated & (1u << id)))
     {
         ++id;
@@ -369,7 +425,15 @@ static void makeReply(sbb_Frame *tx)
     memcpy(out->locals, in->locals, sizeof in->locals);
     out->total_globals = VM_GLOBALS;
     out->offset = debug.reply.variables.offset;
-    unsigned count = debug.reply.variables.count ? debug.reply.variables.count : 32;
+    unsigned count;
+    if (debug.reply.variables.count)
+    {
+        count = debug.reply.variables.count;
+    }
+    else
+    {
+        count = 32;
+    }
     if (count > VM_GLOBALS - out->offset)
     {
         count = VM_GLOBALS - out->offset;
@@ -414,8 +478,10 @@ ErrorCode debug_control_round(void)
         return ERR_OK;
     }
 #endif
-    uint32_t epoch = flow_channel_epoch(), program = internal_bus_program_epoch(),
-             vm = interpreter_program_epoch(), disconnect = atomic_load(&debug.disconnect);
+    uint32_t epoch = flow_channel_epoch();
+    uint32_t program = internal_bus_program_epoch();
+    uint32_t vm = interpreter_program_epoch();
+    uint32_t disconnect = atomic_load(&debug.disconnect);
     if (epoch != debug.epoch || program != debug.program || vm != debug.vm ||
         disconnect != debug.observedDisconnect)
     {
@@ -459,8 +525,8 @@ ErrorCode debug_control_round(void)
                 return ERR_OK;
             }
             makeReply(tx);
-            sent = flow_channel_send_acquired(debug.reply.channel, PRIORITY_REPLY,
-                                              debug.reply.epoch, 0);
+            sent = flow_channel_send_acquired(
+                debug.reply.channel, PRIORITY_REPLY, debug.reply.epoch, 0);
         }
         if (sent == ERR_OK)
         {
@@ -473,13 +539,15 @@ ErrorCode debug_control_round(void)
         }
     }
     debug_watch_round();
+
     for (unsigned pt = 0; pt < MAX_PROTOTHREADS; pt++)
     {
         if (debug.notices & (1u << pt))
         {
-            uint8_t pending_stop, delivered;
-            if (flow_channel_stop_state((uint8_t)pt, epoch, debug.sequences[pt], &pending_stop,
-                                        &delivered) != ERR_OK)
+            uint8_t pending_stop;
+            uint8_t delivered;
+            if (flow_channel_stop_state(
+                    (uint8_t)pt, epoch, debug.sequences[pt], &pending_stop, &delivered) != ERR_OK)
             {
                 break;
             }

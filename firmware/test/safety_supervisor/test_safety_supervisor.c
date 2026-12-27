@@ -27,6 +27,7 @@ void setUp(void)
 {
     test_reset_all();
     diagnostics_init(0);
+
     for (unsigned i = 0; i < 16; i++)
     {
         regs[i] = 0;
@@ -36,6 +37,7 @@ void setUp(void)
     simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, regs, sizeof regs);
     TEST_ASSERT_EQUAL(ERR_OK, power_init(queue));
     TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_init(queue));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         safety_supervisor_note_row(row, 0);
@@ -53,6 +55,7 @@ static void run(unsigned ms)
         power_round();
         simAdvanceUs(100);
         HalCompletion c;
+
         while (hal_queue_receive(queue, &c, 0) == ERR_OK)
         {
             power_on_completion(&c);
@@ -215,6 +218,7 @@ static void test_repeated_sample_not_continuous_evidence(void)
 {
     current(400);
     run(2);
+
     for (unsigned n = 0; n < 200; n++)
     {
         safety_supervisor_round();
@@ -239,7 +243,8 @@ static void test_topic_state_changes(void)
 {
     current(100);
     run(3);
-    uint8_t data[8], len;
+    uint8_t data[8];
+    uint8_t len;
     uint64_t t;
     Quality q;
     internal_bus_read(3, data, &len, &t, &q);
@@ -265,6 +270,7 @@ static void test_request_wakes_owner_and_full_wake_queue_preserves_admission(voi
     run(3);
     HalQueue *q = replies(4);
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
     }
@@ -276,10 +282,12 @@ static void test_request_wakes_owner_and_full_wake_queue_preserves_admission(voi
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(q, &c, 0));
     TEST_ASSERT_EQUAL(601, c.operation_id);
     TEST_ASSERT_EQUAL(ERR_OK, c.status);
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
     }
     c = (HalCompletion){999, ERR_OK, 0};
+
     for (unsigned n = 0; n < 16; n++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_send(queue, &c));
@@ -316,6 +324,7 @@ static void test_request_queue_full_and_invalid_requests(void)
     current(100);
     run(3);
     GateRequest r = {0, GATE_REQUEST_GATES, GATES_VCC, {0}};
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_request_gates(&r));
@@ -504,6 +513,7 @@ static void test_alert_cuts_immediately_then_locks_and_records(void)
     uint32_t next;
     diagnostics_read(0, records, 8, &n, &next);
     uint8_t found = 0;
+
     for (unsigned i = 0; i < n; ++i)
     {
         if (records[i].message_id == 0xf008 && records[i].arg0 == SAF_SHORT_CIRCUIT)
@@ -519,6 +529,7 @@ static void test_lost_alert_notice_is_recovered_by_latched_poll(void)
     current(100);
     run(3);
     HalCompletion c = {123, ERR_OK, 0};
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_send(queue, &c));
@@ -526,6 +537,7 @@ static void test_lost_alert_notice_is_recovered_by_latched_poll(void)
     hal_signal_write(SIGNAL_VPORT_EN, 1);
     simTriggerAlert();
     TEST_ASSERT_EQUAL(0, simGetSignal(SIGNAL_VPORT_EN));
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
     }
@@ -616,6 +628,7 @@ static void acknowledgeIsolation(void)
 {
     uint16_t mask;
     safety_supervisor_locked_rows(&mask);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         if (mask & (1u << row))
@@ -701,6 +714,7 @@ static void test_recovery_limit_flow_override_and_window_expiry(void)
 static void test_history_wrap_keeps_last_sixteen_in_order(void)
 {
     uint64_t times[20];
+
     for (unsigned i = 0; i < 20; ++i)
     {
         faultAndSettle();
@@ -714,10 +728,12 @@ static void test_history_wrap_keeps_last_sixteen_in_order(void)
     uint8_t n;
     safety_supervisor_history(history, 16, &n);
     TEST_ASSERT_EQUAL(16, n);
+
     for (unsigned i = 1; i < n; ++i)
     {
         TEST_ASSERT_TRUE(history[i].timestamp_us > history[i - 1].timestamp_us);
     }
+
     for (unsigned i = 0; i < n; ++i)
     {
         TEST_ASSERT_EQUAL(SAF_SHORT_CIRCUIT, history[i].code);
@@ -736,7 +752,9 @@ static void test_limit_hardware_then_comm_persistence_and_validation(void)
     TEST_ASSERT_EQUAL(HAL_BUSY, safety_supervisor_set_user_limit(600));
     run(3);
     TEST_ASSERT_EQUAL(10400, (regs[14] << 8) | regs[15]);
-    uint16_t effective, stored, length;
+    uint16_t effective;
+    uint16_t stored;
+    uint16_t length;
     TEST_ASSERT_EQUAL(HAL_BUSY, safety_supervisor_limit_state(&effective));
     TEST_ASSERT_EQUAL(300, effective);
     TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID, hal_kv_get(0x11, (uint8_t *)&stored, 2, &length));
@@ -807,7 +825,9 @@ static void test_failed_limit_i2c_rolls_back_without_persisting_new_value(void)
     safety_supervisor_set_user_limit(500);
     simRemoveI2cDevice(BUS_I2C_INTERNAL, 0x40);
     run(2);
-    uint16_t effective, stored, length;
+    uint16_t effective;
+    uint16_t stored;
+    uint16_t length;
     TEST_ASSERT_EQUAL(HAL_NO_ACK, safety_supervisor_limit_state(&effective));
     TEST_ASSERT_EQUAL(300, effective);
     TEST_ASSERT_EQUAL(HAL_UNKNOWN_ID, hal_kv_get(0x11, (uint8_t *)&stored, 2, &length));
@@ -830,6 +850,7 @@ static void test_shutdown_verifies_every_gate_and_disconnects_matrix(void)
     run(200);
     TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_shutdown_poll());
     TEST_ASSERT_EQUAL(0, simGetSignal(SIGNAL_VPORT_EN));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -872,11 +893,13 @@ static void test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback(
     HalQueue *client;
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(8, sizeof(HalCompletion), &client));
     TEST_ASSERT_EQUAL(ERR_OK, power_request_quota(1200));
+
     for (unsigned n = 0; n < 10; n++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_allow_change(2, ROW_MODE_POWER));
     }
-    uint16_t reserved, available;
+    uint16_t reserved;
+    uint16_t available;
     power_quota_snapshot(&reserved, &available);
     TEST_ASSERT_EQUAL(1200, reserved);
     GateRequest request = {2, GATE_REQUEST_GATES, GATES_VCC, {client, 501}};
@@ -898,6 +921,7 @@ static void test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback(
     TEST_ASSERT_EQUAL(GATES_VCC, simGetGates(2));
     power_quota_snapshot(&reserved, &available);
     TEST_ASSERT_EQUAL(1500, reserved);
+
     for (unsigned n = 0; n < 10; n++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_allow_change(2, ROW_MODE_POWER));

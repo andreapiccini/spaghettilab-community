@@ -14,11 +14,16 @@
 #include "internal_bus.h"
 #include "sim_control.h"
 #include "debug_runtime_sbp.h"
-static uint32_t expectedPt, expectedPc, expectedReason;
-static sbb_Frame tx, rx, decoded;
+static uint32_t expectedPt;
+static uint32_t expectedPc;
+static uint32_t expectedReason;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame decoded;
 static uint32_t ids;
 static unsigned used;
-static uint8_t bytes[8192], stopped;
+static uint8_t bytes[8192];
+static uint8_t stopped;
 
 static void delay(unsigned ms)
 {
@@ -28,8 +33,10 @@ static void delay(unsigned ms)
 
 static int send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = ++ids;
     if (message_codec_encode(&tx, raw, sizeof raw, &size) ||
         message_codec_frame(raw, size, wire, sizeof wire, &n))
@@ -43,13 +50,16 @@ static int send(void)
 static int take(uint32_t wanted, unsigned timeout)
 {
     uint64_t end_time = hal_time_us() + (uint64_t)timeout * 1000;
+
     while (hal_time_us() < end_time)
     {
         used += simUsbTake(bytes + used, sizeof bytes - used);
         unsigned at = 0;
+
         while (at < used)
         {
             unsigned end = at;
+
             while (end < used && bytes[end])
             {
                 end++;
@@ -93,7 +103,8 @@ static int take(uint32_t wanted, unsigned timeout)
 
 static int readCount(uint16_t network, uint32_t *value)
 {
-    uint8_t data[8], len;
+    uint8_t data[8];
+    uint8_t len;
     uint64_t timestamp;
     Quality quality;
     if (internal_bus_read(network, data, &len, &timestamp, &quality) || len != 4)
@@ -160,8 +171,11 @@ int main(void)
     {
         return 13;
     }
-    uint32_t first, second, after;
+    uint32_t first;
+    uint32_t second;
+    uint32_t after;
     uint64_t deadline = hal_time_us() + 1000000;
+
     while ((!readCount(0x100, &first) || !readCount(0x101, &second)) && hal_time_us() < deadline)
     {
         delay(1);
@@ -174,22 +188,37 @@ int main(void)
         mode_manager_current(&mode);
         fprintf(stderr,
                 "No publications: mode=%u loaded=%u executing=%u busy=%u reset=%u watchdog=%u\n",
-                mode, execution.loaded, execution.executing, execution.busy, simRestartRequested(),
+                mode,
+                execution.loaded,
+                execution.executing,
+                execution.busy,
+                simRestartRequested(),
                 simWatchdogFired());
         LogRecord logs[32];
         uint16_t n;
         uint32_t next;
         diagnostics_read(0, logs, 32, &n, &next);
+
         for (unsigned i = 0; i < n; i++)
         {
-            fprintf(stderr, "Log %x %ld %ld\n", logs[i].message_id, (long)logs[i].arg0,
+            fprintf(stderr,
+                    "Log %x %ld %ld\n",
+                    logs[i].message_id,
+                    (long)logs[i].arg0,
                     (long)logs[i].arg1);
         }
         return 14;
     }
     memset(&tx, 0, sizeof tx);
     tx.which_body = sbb_Frame_breakpoint_tag;
-    const uint8_t condition[] = {OP_PUSH_I8, 10, OP_LOAD_L, 0, OP_LT_I, OP_HALT};
+    const uint8_t condition[] = {
+        OP_PUSH_I8,
+        10,
+        OP_LOAD_L,
+        0,
+        OP_LT_I,
+        OP_HALT,
+    };
     tx.body.breakpoint.condition.size = sizeof condition;
     memcpy(tx.body.breakpoint.condition.bytes, condition, sizeof condition);
     tx.body.breakpoint.count = 3;
@@ -206,6 +235,7 @@ int main(void)
     {
         return 4;
     }
+
     for (unsigned i = 0; i < 12; i++)
     {
         delay(100);
@@ -239,6 +269,7 @@ int main(void)
         return 16;
     }
     uint32_t snapshot = 0;
+
     for (unsigned offset = 0; offset < 256; offset += 32)
     {
         memset(&tx, 0, sizeof tx);

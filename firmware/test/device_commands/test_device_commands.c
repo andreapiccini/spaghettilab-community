@@ -46,13 +46,14 @@ static void package(const uint8_t *bytes, uint32_t size)
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_add_instance(1, 7, &pt));
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_set_instance(7, pt));
     uint8_t local;
-    internal_bus_declare(0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0,
-                         &local);
+    internal_bus_declare(
+        0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, &local);
 }
 
 static void drain(void)
 {
     HalCompletion c;
+
     while (hal_queue_receive(queue, &c, 0) == ERR_OK)
     {
         if (c.operation_id)

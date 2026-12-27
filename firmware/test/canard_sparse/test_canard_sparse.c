@@ -36,8 +36,9 @@ void setUp(void)
     instance.node_id = 42;
     memset(&subscription, 0, sizeof subscription);
     failNext = 0;
-    TEST_ASSERT_EQUAL(1, canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 12, 1000000,
-                                           &subscription));
+    TEST_ASSERT_EQUAL(
+        1,
+        canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 12, 1000000, &subscription));
 }
 
 void tearDown(void)
@@ -75,12 +76,14 @@ static int8_t feed(uint8_t node, uint8_t tid, uint8_t tail, uint64_t time, const
 static void test_all_128_source_ids_reverse_insertion_and_replay_survive_growth(void)
 {
     uint8_t byte = 7;
+
     for (int node = 127; node >= 0; node--)
     {
         TEST_ASSERT_EQUAL(1, feed((uint8_t)node, 0, 0xe0, 100, &byte, 1));
     }
     TEST_ASSERT_EQUAL(128, subscription.session_count);
     TEST_ASSERT_EQUAL(8, subscription.session_capacity);
+
     for (unsigned node = 0; node < 128; node++)
     {
         TEST_ASSERT_EQUAL(0, feed(node, 0, 0xe0, 200, &byte, 1));
@@ -123,14 +126,32 @@ static void partialPayloadRelocation(uint8_t chunk)
 {
     /* Independent CRC-16/CCITT for 8-byte payload. First session keeps a pending
      * payload pointer while lower/higher source IDs force insertions/reallocations. */
-    uint8_t bytes[10] = {0, 1, 2, 3, 4, 5, 6, 7};
+    uint8_t bytes[10] = {
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+    };
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < 8; i++)
     {
         crc ^= (uint16_t)bytes[i] << 8;
+
         for (unsigned bit = 0; bit < 8; bit++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     bytes[8] = (uint8_t)(crc >> 8);
@@ -143,7 +164,13 @@ static void partialPayloadRelocation(uint8_t chunk)
         }
     }
     TEST_ASSERT_EQUAL(0, feed(60, 4, 0xa0, 100, bytes, 7));
-    for (unsigned i = chunk ? 8 : 0; i < 100; i++)
+    unsigned firstFrame = 0;
+    if (chunk)
+    {
+        firstFrame = 8;
+    }
+
+    for (unsigned i = firstFrame; i < 100; i++)
     {
         if (i != 60)
         {
@@ -154,12 +181,14 @@ static void partialPayloadRelocation(uint8_t chunk)
     TEST_ASSERT_EQUAL(1, canardRxUnsubscribe(&instance, CanardTransferKindMessage, 1200));
     TEST_ASSERT_EQUAL(0, o1heapGetDiagnostics(heap).allocated);
     TEST_ASSERT_NULL(subscription.sessions);
-    TEST_ASSERT_EQUAL(1, canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 4, 1000000,
-                                           &subscription));
+    TEST_ASSERT_EQUAL(
+        1,
+        canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 4, 1000000, &subscription));
     TEST_ASSERT_EQUAL(1, feed(60, 4, 0xe0, 121, bytes, 1));
     TEST_ASSERT_EQUAL(1, canardRxUnsubscribe(&instance, CanardTransferKindMessage, 1200));
-    TEST_ASSERT_EQUAL(1, canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 12, 1000000,
-                                           &subscription));
+    TEST_ASSERT_EQUAL(
+        1,
+        canardRxSubscribe(&instance, CanardTransferKindMessage, 1200, 12, 1000000, &subscription));
 }
 
 static void test_partial_payload_survives_vector_relocation_and_unsubscribe_frees_all(void)
@@ -171,6 +200,7 @@ static void test_partial_payload_survives_vector_relocation_and_unsubscribe_free
 static void test_failed_chunk_allocation_preserves_full_first_group(void)
 {
     uint8_t byte = 2;
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(1, feed(i, 0, 0xe0, 100, &byte, 1));
@@ -180,6 +210,7 @@ static void test_failed_chunk_allocation_preserves_full_first_group(void)
     TEST_ASSERT_EQUAL(-CANARD_ERROR_OUT_OF_MEMORY, feed(127, 0, 0xe0, 200, &byte, 1));
     TEST_ASSERT_EQUAL(8, subscription.session_count);
     TEST_ASSERT_EQUAL(used, o1heapGetDiagnostics(heap).allocated);
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(0, feed(i, 0, 0xe0, 201, &byte, 1));

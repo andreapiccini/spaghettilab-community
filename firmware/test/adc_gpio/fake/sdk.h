@@ -43,13 +43,24 @@ typedef struct
 {
     uint64_t pin_bit_mask;
     gpio_mode_t mode;
-    int pull_up_en, pull_down_en, intr_type;
+    int pull_up_en;
+    int pull_down_en;
+    int intr_type;
 } gpio_config_t;
 
 typedef struct
 {
-    uint32_t fun_sel, sig_out, drv;
-    bool pu, pd, ie, oe, oe_ctrl_by_periph, oe_inv, od, slp_sel;
+    uint32_t fun_sel;
+    uint32_t sig_out;
+    uint32_t drv;
+    bool pu;
+    bool pd;
+    bool ie;
+    bool oe;
+    bool oe_ctrl_by_periph;
+    bool oe_inv;
+    bool od;
+    bool slp_sel;
 } gpio_io_config_t;
 
 esp_err_t gpio_config(const gpio_config_t *);
@@ -63,27 +74,35 @@ typedef void *adc_continuous_handle_t;
 
 typedef struct
 {
-    int unit_id, ulp_mode;
+    int unit_id;
+    int ulp_mode;
 } adc_oneshot_unit_init_cfg_t;
 
 typedef struct
 {
-    int unit_id, atten, bitwidth;
+    int unit_id;
+    int atten;
+    int bitwidth;
 } adc_cali_curve_fitting_config_t;
 
 typedef struct
 {
-    int atten, bitwidth;
+    int atten;
+    int bitwidth;
 } adc_oneshot_chan_cfg_t;
 
 typedef struct
 {
-    uint32_t max_store_buf_size, conv_frame_size;
+    uint32_t max_store_buf_size;
+    uint32_t conv_frame_size;
 } adc_continuous_handle_cfg_t;
 
 typedef struct
 {
-    uint8_t atten, channel, unit, bit_width;
+    uint8_t atten;
+    uint8_t channel;
+    uint8_t unit;
+    uint8_t bit_width;
 } adc_digi_pattern_config_t;
 
 typedef struct
@@ -91,7 +110,8 @@ typedef struct
     int pattern_num;
     adc_digi_pattern_config_t *adc_pattern;
     uint32_t sample_freq_hz;
-    int conv_mode, format;
+    int conv_mode;
+    int format;
 } adc_continuous_config_t;
 
 typedef struct
@@ -108,7 +128,9 @@ typedef union
 {
     struct
     {
-        uint32_t data : 12, channel : 4, unit : 1;
+        uint32_t data : 12;
+        uint32_t channel : 4;
+        uint32_t unit : 1;
     } type2;
 
     uint32_t val;
@@ -134,7 +156,9 @@ typedef void *sdm_channel_handle_t;
 
 typedef struct
 {
-    int gpio_num, clk_src, sample_rate_hz;
+    int gpio_num;
+    int clk_src;
+    int sample_rate_hz;
 } sdm_config_t;
 
 esp_err_t sdm_new_channel(const sdm_config_t *, sdm_channel_handle_t *);
@@ -167,19 +191,27 @@ void xTaskNotifyGive(TaskHandle_t);
 void vTaskDelay(unsigned);
 #define LEDC_LOW_SPEED_MODE 0
 #define LEDC_USE_APB_CLK 0
-typedef int ledc_timer_bit_t, ledc_timer_t, ledc_channel_t;
+typedef int ledc_timer_bit_t;
+typedef int ledc_timer_t;
+typedef int ledc_channel_t;
 
 typedef struct
 {
-    int speed_mode, duty_resolution, timer_num;
+    int speed_mode;
+    int duty_resolution;
+    int timer_num;
     uint32_t freq_hz;
     int clk_cfg;
 } ledc_timer_config_t;
 
 typedef struct
 {
-    int gpio_num, speed_mode, channel, timer_sel;
-    uint32_t duty, hpoint;
+    int gpio_num;
+    int speed_mode;
+    int channel;
+    int timer_sel;
+    uint32_t duty;
+    uint32_t hpoint;
 } ledc_channel_config_t;
 
 esp_err_t ledc_timer_config(const ledc_timer_config_t *);
@@ -187,7 +219,8 @@ esp_err_t ledc_channel_config(const ledc_channel_config_t *);
 esp_err_t ledc_stop(int, ledc_channel_t, uint32_t);
 esp_err_t ledc_timer_pause(int, ledc_timer_t);
 uint32_t ledc_get_freq(int, ledc_timer_t);
-typedef void *mcpwm_cap_timer_handle_t, *mcpwm_cap_channel_handle_t;
+typedef void *mcpwm_cap_timer_handle_t;
+typedef void *mcpwm_cap_channel_handle_t;
 #define MCPWM_CAPTURE_CLK_SRC_DEFAULT 0
 #define MCPWM_CAP_EDGE_POS 1
 
@@ -199,16 +232,19 @@ typedef struct
 
 typedef struct
 {
-    int group_id, clk_src;
+    int group_id;
+    int clk_src;
 } mcpwm_capture_timer_config_t;
 
 typedef struct
 {
-    int gpio_num, prescale;
+    int gpio_num;
+    int prescale;
 
     struct
     {
-        unsigned pos_edge : 1, neg_edge : 1;
+        unsigned pos_edge : 1;
+        unsigned neg_edge : 1;
     } flags;
 } mcpwm_capture_channel_config_t;
 

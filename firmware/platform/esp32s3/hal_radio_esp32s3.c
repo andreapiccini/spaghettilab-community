@@ -23,14 +23,21 @@
 
 typedef struct
 {
-    _Atomic uint32_t wanted, active, entropyOperation;
-    atomic_uchar ipReady, reconnect;
+    _Atomic uint32_t wanted;
+    _Atomic uint32_t active;
+    _Atomic uint32_t entropyOperation;
+    atomic_uchar ipReady;
+    atomic_uchar reconnect;
     _Atomic(esp_netif_t *) netif;
-    uint8_t initialized, wifiEventRegistered, ipEventRegistered;
-    esp_event_handler_instance_t wifiEvent, ipEvent;
+    uint8_t initialized;
+    uint8_t wifiEventRegistered;
+    uint8_t ipEventRegistered;
+    esp_event_handler_instance_t wifiEvent;
+    esp_event_handler_instance_t ipEvent;
     RadioConfig config;
     RadioSocket socket;
-    uint64_t connectDeadline, retryAt;
+    uint64_t connectDeadline;
+    uint64_t retryAt;
 } WifiBackend;
 
 _Static_assert(sizeof(WifiBackend) <= HAL_RADIO_BACKEND_PSRAM_MAX, "WiFi backend PSRAM bound");
@@ -40,7 +47,8 @@ static _Atomic(WifiBackend *) backend;
  * timestamps are interpreted against the saved64bit fault/clock reference. */
 static struct
 {
-    uint32_t head, count;
+    uint32_t head;
+    uint32_t count;
     uint32_t entries[64][2];
 } sbb_radio_lifecycle_trace;
 
@@ -149,10 +157,19 @@ static void stop(WifiBackend *b)
  * bounded failure slots, uniquely reserved by the atomic fetch-add. */
 static struct
 {
-    atomic_uint capturing, failures;
-    volatile uint32_t step, size[4], caps[4], dmaBefore, dmaLargest, dmaMinimum;
-    volatile int32_t sdkError, hal_error, callbackError;
-    atomic_uint disconnectedReason, disconnectedCount;
+    atomic_uint capturing;
+    atomic_uint failures;
+    volatile uint32_t step;
+    volatile uint32_t size[4];
+    volatile uint32_t caps[4];
+    volatile uint32_t dmaBefore;
+    volatile uint32_t dmaLargest;
+    volatile uint32_t dmaMinimum;
+    volatile int32_t sdkError;
+    volatile int32_t hal_error;
+    volatile int32_t callbackError;
+    atomic_uint disconnectedReason;
+    atomic_uint disconnectedCount;
 } sbb_radio_start_diag;
 
 _Static_assert(sizeof(sbb_radio_start_diag) <= 80, "Radio bench metadata budget");
@@ -227,9 +244,15 @@ static ErrorCode RADIO_START_IMPL(WifiBackend *b, uint32_t operation)
     }
     /* The default helpers assert/abort on allocation or attach failure. Keep
      * radio admission recoverable instead of resetting the whole controller. */
-    esp_netif_config_t netif_config = b->config.wifi_station
-                                          ? (esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_STA()
-                                          : (esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_AP();
+    esp_netif_config_t netif_config;
+    if (b->config.wifi_station)
+    {
+        netif_config = (esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_STA();
+    }
+    else
+    {
+        netif_config = (esp_netif_config_t)ESP_NETIF_DEFAULT_WIFI_AP();
+    }
     RADIO_NOTE(5);
     esp_netif_t *netif = esp_netif_new(&netif_config);
     if (!netif)
@@ -238,15 +261,28 @@ static ErrorCode RADIO_START_IMPL(WifiBackend *b, uint32_t operation)
     }
     atomic_store(&b->netif, netif);
     atomic_store(&b->active, operation);
-    esp_err_t attached = b->config.wifi_station ? RADIO_SDK(6, esp_netif_attach_wifi_station(netif))
-                                                : RADIO_SDK(6, esp_netif_attach_wifi_ap(netif));
+    esp_err_t attached;
+    if (b->config.wifi_station)
+    {
+        attached = RADIO_SDK(6, esp_netif_attach_wifi_station(netif));
+    }
+    else
+    {
+        attached = RADIO_SDK(6, esp_netif_attach_wifi_ap(netif));
+    }
     if (attached != ESP_OK)
     {
         return HAL_IO;
     }
-    esp_err_t handlers = b->config.wifi_station
-                             ? RADIO_SDK(7, esp_wifi_set_default_wifi_sta_handlers())
-                             : RADIO_SDK(7, esp_wifi_set_default_wifi_ap_handlers());
+    esp_err_t handlers;
+    if (b->config.wifi_station)
+    {
+        handlers = RADIO_SDK(7, esp_wifi_set_default_wifi_sta_handlers());
+    }
+    else
+    {
+        handlers = RADIO_SDK(7, esp_wifi_set_default_wifi_ap_handlers());
+    }
     if (handlers != ESP_OK)
     {
         return HAL_IO;
@@ -261,22 +297,29 @@ static ErrorCode RADIO_START_IMPL(WifiBackend *b, uint32_t operation)
     {
         return HAL_IO;
     }
-    if (RADIO_SDK(10, esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, wifiEvent,
-                                                          (void *)(uintptr_t)operation,
-                                                          &b->wifiEvent)) != ESP_OK)
+    if (RADIO_SDK(10,
+                  esp_event_handler_instance_register(WIFI_EVENT,
+                                                      ESP_EVENT_ANY_ID,
+                                                      wifiEvent,
+                                                      (void *)(uintptr_t)operation,
+                                                      &b->wifiEvent)) != ESP_OK)
     {
         return HAL_IO;
     }
     b->wifiEventRegistered = 1;
-    if (RADIO_SDK(10, esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, wifiEvent,
-                                                          (void *)(uintptr_t)operation,
-                                                          &b->ipEvent)) != ESP_OK)
+    if (RADIO_SDK(10,
+                  esp_event_handler_instance_register(IP_EVENT,
+                                                      IP_EVENT_STA_GOT_IP,
+                                                      wifiEvent,
+                                                      (void *)(uintptr_t)operation,
+                                                      &b->ipEvent)) != ESP_OK)
     {
         return HAL_IO;
     }
     b->ipEventRegistered = 1;
     wifi_config_t config = {0};
-    size_t ssid = strlen(b->config.ssid), password = strlen(b->config.password);
+    size_t ssid = strlen(b->config.ssid);
+    size_t password = strlen(b->config.password);
     if (b->config.wifi_station)
     {
         memcpy(config.sta.ssid, b->config.ssid, ssid);
@@ -296,10 +339,29 @@ static ErrorCode RADIO_START_IMPL(WifiBackend *b, uint32_t operation)
     }
     atomic_store(&b->reconnect, b->config.wifi_station);
     atomic_store(&b->ipReady, !b->config.wifi_station);
-    if (RADIO_SDK(11, esp_wifi_set_mode(b->config.wifi_station ? WIFI_MODE_STA : WIFI_MODE_AP)) !=
-            ESP_OK ||
-        RADIO_SDK(12, esp_wifi_set_config(b->config.wifi_station ? WIFI_IF_STA : WIFI_IF_AP,
-                                          &config)) != ESP_OK)
+    int conditionMatches;
+    if (b->config.wifi_station)
+    {
+        conditionMatches = (RADIO_SDK(11, esp_wifi_set_mode(WIFI_MODE_STA)) != ESP_OK) != 0;
+    }
+    else
+    {
+        conditionMatches = (RADIO_SDK(11, esp_wifi_set_mode(WIFI_MODE_AP)) != ESP_OK) != 0;
+    }
+    if (!conditionMatches)
+    {
+        if (b->config.wifi_station)
+        {
+            conditionMatches =
+                (RADIO_SDK(12, esp_wifi_set_config(WIFI_IF_STA, &config)) != ESP_OK) != 0;
+        }
+        else
+        {
+            conditionMatches =
+                (RADIO_SDK(12, esp_wifi_set_config(WIFI_IF_AP, &config)) != ESP_OK) != 0;
+        }
+    }
+    if (conditionMatches)
     {
         return HAL_IO;
     }
@@ -364,6 +426,7 @@ static void worker(void *arg)
 {
     WifiBackend *b = arg;
     uint32_t attempted = 0;
+
     for (;;)
     {
         uint32_t wanted = atomic_load(&b->wanted);

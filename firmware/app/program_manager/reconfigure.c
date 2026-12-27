@@ -27,9 +27,17 @@ enum
 
 static struct
 {
-    uint8_t phase, commit, installed, isolated, wasRunning, wasPaused, update;
-    ErrorCode staged, result;
-    ProgramReconfigureChange install, rollback;
+    uint8_t phase;
+    uint8_t commit;
+    uint8_t installed;
+    uint8_t isolated;
+    uint8_t wasRunning;
+    uint8_t wasPaused;
+    uint8_t update;
+    ErrorCode staged;
+    ErrorCode result;
+    ProgramReconfigureChange install;
+    ProgramReconfigureChange rollback;
     void *context;
     void (*control)(uint8_t);
     const uint8_t *bytes;
@@ -150,10 +158,22 @@ ErrorCode program_manager_reconfigure_poll(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(manager.lock);
-    ErrorCode err = config.phase == CONFIG_PREPARED ? config.staged
-                    : config.phase >= CONFIG_REQUESTED && config.phase < CONFIG_PREPARED
-                        ? HAL_BUSY
-                        : PRG_STATE_NOT_ALLOWED;
+    ErrorCode err;
+    if (config.phase == CONFIG_PREPARED)
+    {
+        err = config.staged;
+    }
+    else
+    {
+        if (config.phase >= CONFIG_REQUESTED && config.phase < CONFIG_PREPARED)
+        {
+            err = HAL_BUSY;
+        }
+        else
+        {
+            err = PRG_STATE_NOT_ALLOWED;
+        }
+    }
     configUnlock();
     return err;
 }
@@ -240,7 +260,14 @@ ErrorCode program_manager_update_poll(void)
     hal_lock(manager.lock);
     uint8_t update = config.update;
     configUnlock();
-    return update ? program_manager_reconfigure_poll() : PRG_STATE_NOT_ALLOWED;
+    if (update)
+    {
+        return program_manager_reconfigure_poll();
+    }
+    else
+    {
+        return PRG_STATE_NOT_ALLOWED;
+    }
 }
 
 ErrorCode program_manager_update_end(void)
@@ -250,7 +277,8 @@ ErrorCode program_manager_update_end(void)
         return HAL_INVALID_PARAM;
     }
     hal_lock(manager.lock);
-    uint8_t update = config.update, phase = config.phase;
+    uint8_t update = config.update;
+    uint8_t phase = config.phase;
     configUnlock();
     if (!update)
     {
@@ -320,6 +348,7 @@ void program_reconfigure_round(void)
         program_runtime_attached(&config.bytes, &config.size);
         scheduler_configuration_hold(1);
         (void)scheduler_stop_all();
+
         for (unsigned pt = 0; pt < 32; pt++)
         {
             io_access_cancel_pt(pt);
@@ -329,6 +358,7 @@ void program_reconfigure_round(void)
         device_registry_cancel_all();
         meter_capture_cancel();
         meter_recorder_cancel();
+
         for (unsigned row = 0; row < 16; row++)
         {
             (void)meter_stop((RowId)row);
@@ -453,13 +483,34 @@ void program_reconfigure_round(void)
     hal_lock(manager.lock);
     if (config.update)
     {
-        manager.state = manager.baseState = config.bytes ? PACKAGE_STOPPED : PACKAGE_EMPTY;
+        if (config.bytes)
+        {
+            manager.state = manager.baseState = PACKAGE_STOPPED;
+        }
+        else
+        {
+            manager.state = manager.baseState = PACKAGE_EMPTY;
+        }
     }
     else if (err != ERR_OK || !config.isolated)
     {
-        manager.state = manager.baseState = manager.active == 255 ? PACKAGE_EMPTY : PACKAGE_STOPPED;
+        if (manager.active == 255)
+        {
+            manager.state = manager.baseState = PACKAGE_EMPTY;
+        }
+        else
+        {
+            manager.state = manager.baseState = PACKAGE_STOPPED;
+        }
     }
-    config.result = err != ERR_OK ? err : config.staged;
+    if (err != ERR_OK)
+    {
+        config.result = err;
+    }
+    else
+    {
+        config.result = config.staged;
+    }
     config.phase = CONFIG_DONE;
     configUnlock();
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER

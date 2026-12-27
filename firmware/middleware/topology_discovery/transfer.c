@@ -24,15 +24,28 @@ _Static_assert(sizeof(sbb_Frame) <= 4752, "do not grow the repeated Frame alloca
 static struct
 {
     TopologyPlan *plan;
-    uint32_t id, epoch, version, boards, devices, shared, items, next, checksum;
+    uint32_t id;
+    uint32_t epoch;
+    uint32_t version;
+    uint32_t boards;
+    uint32_t devices;
+    uint32_t shared;
+    uint32_t items;
+    uint32_t next;
+    uint32_t checksum;
     uint64_t deadline;
     sbb_TopologyTransfer_State state;
     ErrorCode error;
     uint8_t last[256];
     uint16_t lastSize;
-    uint8_t pending, commitWaiting;
-    FlowChannel channel, commitChannel;
-    uint32_t request, replyEpoch, commitRequest, commitEpoch;
+    uint8_t pending;
+    uint8_t commitWaiting;
+    FlowChannel channel;
+    FlowChannel commitChannel;
+    uint32_t request;
+    uint32_t replyEpoch;
+    uint32_t commitRequest;
+    uint32_t commitEpoch;
     sbb_TopologyTransfer reply;
 } transfer;
 
@@ -92,19 +105,28 @@ void topology_transfer_round(void)
         if (err != HAL_BUSY)
         {
             transfer.error = err;
-            transfer.state = err == ERR_OK ? COMMITTED : FAILED;
+            if (err == ERR_OK)
+            {
+                transfer.state = COMMITTED;
+            }
+            else
+            {
+                transfer.state = FAILED;
+            }
         }
     }
-    if (transfer.pending && sendReply(transfer.channel, transfer.request, transfer.replyEpoch,
-                                      &transfer.reply) == ERR_OK)
+    if (transfer.pending &&
+        sendReply(transfer.channel, transfer.request, transfer.replyEpoch, &transfer.reply) ==
+            ERR_OK)
     {
         transfer.pending = 0;
     }
     if (!transfer.pending && transfer.commitWaiting && transfer.state != APPLYING)
     {
         sbb_TopologyTransfer reply = snapshot(transfer.id, transfer.error);
-        if (sendReply(transfer.commitChannel, transfer.commitRequest, transfer.commitEpoch,
-                      &reply) == ERR_OK)
+        if (sendReply(
+                transfer.commitChannel, transfer.commitRequest, transfer.commitEpoch, &reply) ==
+            ERR_OK)
         {
             transfer.commitWaiting = 0;
         }
@@ -132,8 +154,14 @@ static ErrorCode open(const sbb_TopologyTransfer *r)
         {
             return SYS_INVALID_VALUE;
         }
-        return transfer.state == ABORTED || transfer.state == FAILED ? PRG_STATE_NOT_ALLOWED
-                                                                     : ERR_OK;
+        if (transfer.state == ABORTED || transfer.state == FAILED)
+        {
+            return PRG_STATE_NOT_ALLOWED;
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     if (transfer.state == RX || transfer.state == APPLYING || transfer.commitWaiting)
     {
@@ -164,8 +192,8 @@ static ErrorCode open(const sbb_TopologyTransfer *r)
 static ErrorCode append(const sbb_TopologyTransfer *r)
 {
     TopologyPlan *p = transfer.plan;
-    uint8_t boardsDone = p->board_count == transfer.boards,
-            devicesDone = p->device_count == transfer.devices;
+    uint8_t boardsDone = p->board_count == transfer.boards;
+    uint8_t devicesDone = p->device_count == transfer.devices;
     switch (r->which_item)
     {
         case sbb_TopologyTransfer_board_tag:
@@ -179,8 +207,8 @@ static ErrorCode append(const sbb_TopologyTransfer *r)
             {
                 return SYS_INVALID_VALUE;
             }
-            return topology_plan_device_range(p, &r->item.device.device, r->item.device.first_topic,
-                                              r->item.device.topic_count);
+            return topology_plan_device_range(
+                p, &r->item.device.device, r->item.device.first_topic, r->item.device.topic_count);
         case sbb_TopologyTransfer_shared_tag:
             if (!boardsDone || !devicesDone || p->shared_count >= transfer.shared)
             {
@@ -193,7 +221,8 @@ static ErrorCode append(const sbb_TopologyTransfer *r)
             {
                 return SYS_INVALID_VALUE;
             }
-            return topology_plan_subscribers(p, r->item.subscribers.network,
+            return topology_plan_subscribers(p,
+                                             r->item.subscribers.network,
                                              r->item.subscribers.boards,
                                              (uint8_t)r->item.subscribers.boards_count);
         default:
@@ -241,7 +270,10 @@ static ErrorCode data(const sbb_TopologyTransfer *r)
     {
         return err;
     }
-    uint8_t length[2] = {(uint8_t)stream.bytes_written, (uint8_t)(stream.bytes_written >> 8)};
+    uint8_t length[2] = {
+        (uint8_t)stream.bytes_written,
+        (uint8_t)(stream.bytes_written >> 8),
+    };
     transfer.checksum = crc32_update(transfer.checksum, length, 2);
     transfer.checksum = crc32_update(transfer.checksum, bytes, (uint32_t)stream.bytes_written);
     memcpy(transfer.last, bytes, stream.bytes_written);
@@ -272,7 +304,14 @@ static ErrorCode control(const sbb_TopologyTransfer *r, uint8_t *deferred)
     }
     if (r->action == STATUS)
     {
-        return r->checksum ? SYS_INVALID_VALUE : transfer.error;
+        if (r->checksum)
+        {
+            return SYS_INVALID_VALUE;
+        }
+        else
+        {
+            return transfer.error;
+        }
     }
     if (r->action == ABORT)
     {
@@ -302,9 +341,21 @@ static ErrorCode control(const sbb_TopologyTransfer *r, uint8_t *deferred)
         {
             return PRG_INTEGRITY;
         }
-        return transfer.state == COMMITTED  ? ERR_OK
-               : transfer.state == APPLYING ? HAL_BUSY
-                                            : PRG_STATE_NOT_ALLOWED;
+        if (transfer.state == COMMITTED)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            if (transfer.state == APPLYING)
+            {
+                return HAL_BUSY;
+            }
+            else
+            {
+                return PRG_STATE_NOT_ALLOWED;
+            }
+        }
     }
     if (transfer.next != transfer.items || transfer.plan->board_count != transfer.boards ||
         transfer.plan->device_count != transfer.devices ||
@@ -339,10 +390,16 @@ static void receive(FlowChannel channel, const sbb_Frame *frame)
     }
     const sbb_TopologyTransfer *r = &frame->body.topology_transfer;
     uint8_t deferred = 0;
-    ErrorCode err = !r->transaction || r->action < OPEN || r->action > STATUS || r->state ||
-                            r->next_index || r->error
-                        ? SYS_INVALID_VALUE
-                        : control(r, &deferred);
+    ErrorCode err;
+    if (!r->transaction || r->action < OPEN || r->action > STATUS || r->state || r->next_index ||
+        r->error)
+    {
+        err = SYS_INVALID_VALUE;
+    }
+    else
+    {
+        err = control(r, &deferred);
+    }
     if (deferred)
     {
         transfer.commitWaiting = 1;

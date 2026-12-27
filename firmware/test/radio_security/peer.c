@@ -21,8 +21,11 @@ static int nibble(char c)
 int main(void)
 {
     RadioSecurity s;
-    uint8_t key[32], nonce[32], raw[600];
+    uint8_t key[32];
+    uint8_t nonce[32];
+    uint8_t raw[600];
     char line[1204];
+
     for (unsigned i = 0; i < 32; i++)
     {
         key[i] = (uint8_t)i;
@@ -32,13 +35,16 @@ int main(void)
     {
         return 1;
     }
+
     while (fgets(line, sizeof line, stdin))
     {
         size_t n = strcspn(line, "\r\n");
         int valid = n && !(n & 1) && n <= 1200;
+
         for (size_t i = 0; valid && i < n / 2; i++)
         {
-            int a = nibble(line[2 * i]), b = nibble(line[2 * i + 1]);
+            int a = nibble(line[2 * i]);
+            int b = nibble(line[2 * i + 1]);
             if (a < 0 || b < 0)
             {
                 valid = 0;
@@ -62,6 +68,7 @@ int main(void)
             fflush(stdout);
             continue;
         }
+
         for (unsigned i = 0; i < len; i++)
         {
             printf("%02x", raw[i]);

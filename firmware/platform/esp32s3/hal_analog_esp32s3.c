@@ -62,8 +62,13 @@ static ErrorCode unitOpen(uint8_t unit)
     {
         return ERR_OK;
     }
+    int adcUnit = ADC_UNIT_2;
+    if (unit == 1)
+    {
+        adcUnit = ADC_UNIT_1;
+    }
     adc_oneshot_unit_init_cfg_t config = {
-        .unit_id = unit == 1 ? ADC_UNIT_1 : ADC_UNIT_2,
+        .unit_id = adcUnit,
         .ulp_mode = ADC_ULP_MODE_DISABLE,
     };
     if (adc_oneshot_new_unit(&config, &units[unit - 1]) != ESP_OK)
@@ -184,6 +189,7 @@ static void streamTask(void *arg)
 {
     (void)arg;
     StreamRequest req;
+
     for (;;)
     {
         if (xQueueReceive(streamQueue, &req, portMAX_DELAY) != pdTRUE)
@@ -194,14 +200,31 @@ static void streamTask(void *arg)
         uint8_t owned = status == ERR_OK;
         uint32_t got = 0;
         uint64_t deadline = hal_time_us() + (uint64_t)req.count * 1000000u / req.rate_hz + 2000000u;
+
         while (status == ERR_OK && got < req.count)
         {
-            uint16_t values[128], count = 0;
-            status = sampler_analog_read(
-                values, (uint16_t)(req.count - got > 128 ? 128 : req.count - got), &count);
+            uint16_t values[128];
+            uint16_t count = 0;
+            uint16_t selectedMax;
+            if (req.count - got > 128)
+            {
+                selectedMax = (uint16_t)(128);
+            }
+            else
+            {
+                selectedMax = (uint16_t)(req.count - got);
+            }
+            status = sampler_analog_read(values, selectedMax, &count);
             if (status == HAL_BUSY)
             {
-                status = hal_time_us() >= deadline ? HAL_TIMEOUT : ERR_OK;
+                if (hal_time_us() >= deadline)
+                {
+                    status = HAL_TIMEOUT;
+                }
+                else
+                {
+                    status = ERR_OK;
+                }
                 vTaskDelay(1);
                 continue;
             }
@@ -215,6 +238,7 @@ static void streamTask(void *arg)
         if (owned)
         {
             ErrorCode stopped;
+
             do
             {
                 stopped = sampler_analog_stop();
@@ -230,8 +254,17 @@ static void streamTask(void *arg)
         }
         if (req.done.queue)
         {
-            HalCompletion notice = {req.done.operation_id, status,
-                                    (uint16_t)(got > 0xffff ? 0xffff : got)};
+            uint16_t selectedLength;
+            if (got > 0xffff)
+            {
+                selectedLength = (uint16_t)(0xffff);
+            }
+            else
+            {
+                selectedLength = (uint16_t)(got);
+            }
+            HalCompletion notice = {req.done.operation_id, status, selectedLength};
+
             while (hal_queue_send(req.done.queue, &notice) != ERR_OK)
             {
                 vTaskDelay(1);
@@ -256,15 +289,26 @@ ErrorCode hal_analog_stream(RowId row, uint32_t rate_hz, uint16_t *buffer, uint3
     if (streamQueue == NULL)
     {
         streamQueue = xQueueCreate(1, sizeof(StreamRequest));
-        if (streamQueue == NULL ||
-            xTaskCreatePinnedToCore(streamTask, "adc_stream", STREAM_TASK_STACK, NULL,
-                                    tskIDLE_PRIORITY + STREAM_TASK_PRIORITY, NULL, 0) != pdPASS)
+        if (streamQueue == NULL || xTaskCreatePinnedToCore(streamTask,
+                                                           "adc_stream",
+                                                           STREAM_TASK_STACK,
+                                                           NULL,
+                                                           tskIDLE_PRIORITY + STREAM_TASK_PRIORITY,
+                                                           NULL,
+                                                           0) != pdPASS)
         {
             return SYS_OUT_OF_MEMORY;
         }
     }
     StreamRequest req = {row, rate_hz, buffer, count, done};
-    return xQueueSend(streamQueue, &req, 0) == pdTRUE ? ERR_OK : HAL_BUSY;
+    if (xQueueSend(streamQueue, &req, 0) == pdTRUE)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 /* Backlog: HAL-07. Only SIGNAL_GEN_PWM has an analog output. */
@@ -292,6 +336,7 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
     if (sdm == NULL)
     {
         int gpio = -1;
+
         for (int i = 0; i < BOARD_SIGNAL_COUNT; i++)
         {
             if (board_signals[i].id == SIGNAL_GEN_PWM)
@@ -321,7 +366,15 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
     {
         density = -128;
     }
-    ErrorCode err = sdm_channel_set_pulse_density(sdm, (int8_t)density) == ESP_OK ? ERR_OK : HAL_IO;
+    ErrorCode err;
+    if (sdm_channel_set_pulse_density(sdm, (int8_t)density) == ESP_OK)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = HAL_IO;
+    }
     (void)hal_safety_output_state(&inhibited);
     if (mv && inhibited)
     {
@@ -334,10 +387,14 @@ ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
 /* MEAS-03: persistent ADC1 DMA source with overflow detection and decimation.
  * claim_analog serializes it against oneshot and legacy finite streams. */
 static adc_continuous_handle_t capture_adc;
-static uint8_t capture_started, capture_claimed;
+static uint8_t capture_started;
+static uint8_t capture_claimed;
 static RowId capture_row;
 static DRAM_ATTR _Atomic unsigned sampler_adc_overflow;
-static uint32_t capture_rate, capture_phase, capture_cursor, capture_length;
+static uint32_t capture_rate;
+static uint32_t capture_phase;
+static uint32_t capture_cursor;
+static uint32_t capture_length;
 static uint8_t capture_channel;
 static uint8_t capture_frame[STREAM_FRAME_BYTES] __attribute__((aligned(4)));
 
@@ -422,6 +479,7 @@ failed:
     {
         (void)platform_row_adc_ready(row);
     }
+
     while (sampler_analog_stop() == HAL_BUSY)
     {
         vTaskDelay(1);
@@ -451,8 +509,8 @@ ErrorCode sampler_analog_read(uint16_t *samples, uint16_t max, uint16_t *count)
     if (capture_cursor == capture_length)
     {
         capture_cursor = capture_length = 0;
-        esp_err_t err = adc_continuous_read(capture_adc, capture_frame, sizeof capture_frame,
-                                            &capture_length, 0);
+        esp_err_t err = adc_continuous_read(
+            capture_adc, capture_frame, sizeof capture_frame, &capture_length, 0);
         if (err == ESP_ERR_TIMEOUT)
         {
             return HAL_BUSY;
@@ -462,6 +520,7 @@ ErrorCode sampler_analog_read(uint16_t *samples, uint16_t max, uint16_t *count)
             return HAL_IO;
         }
     }
+
     while (capture_cursor < capture_length && *count < max)
     {
         const adc_digi_output_data_t *data = (const void *)(capture_frame + capture_cursor);
@@ -483,7 +542,14 @@ ErrorCode sampler_analog_read(uint16_t *samples, uint16_t max, uint16_t *count)
         *count = 0;
         return HAL_IO;
     }
-    return *count ? ERR_OK : HAL_BUSY;
+    if (*count)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode sampler_analog_stop(void)
@@ -511,5 +577,12 @@ ErrorCode sampler_analog_stop(void)
     ErrorCode restored = platform_row_adc_release(capture_row);
     capture_claimed = 0;
     releaseAnalog();
-    return restored == ERR_OK ? ERR_OK : HAL_IO;
+    if (restored == ERR_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }

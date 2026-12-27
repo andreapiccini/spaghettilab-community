@@ -76,9 +76,16 @@ ErrorCode hal_can_state(CanState *state);
  */
 typedef struct
 {
-    uint32_t tx_ok, tx_failed, rx_valid, rx_dropped, error_flags, bus_errors;
-    uint16_t tx_errors, rx_errors;
-    uint8_t state, reserved[3];
+    uint32_t tx_ok;
+    uint32_t tx_failed;
+    uint32_t rx_valid;
+    uint32_t rx_dropped;
+    uint32_t error_flags;
+    uint32_t bus_errors;
+    uint16_t tx_errors;
+    uint16_t rx_errors;
+    uint8_t state;
+    uint8_t reserved[3];
 } HalCanDiagnostic;
 
 ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *snapshot);

@@ -15,86 +15,88 @@
 static RowStatus states[16];
 static HalQueue *queue;
 static uint8_t regs[8];
-static const uint8_t resources[] = {RES_ROW,
-                                    2,
-                                    ROW_MODE_INPUT,
-                                    0,
-                                    1,
-                                    0,
-                                    0,
-                                    0,
-                                    RES_ROW,
-                                    3,
-                                    ROW_MODE_OUTPUT,
-                                    0,
-                                    0xff,
-                                    0xff,
-                                    0,
-                                    0,
-                                    RES_ROW,
-                                    4,
-                                    ROW_MODE_POWER,
-                                    0,
-                                    1,
-                                    0,
-                                    0,
-                                    0,
-                                    RES_ROW,
-                                    2,
-                                    ROW_MODE_OUTPUT,
-                                    0,
-                                    2,
-                                    0,
-                                    0,
-                                    0,
-                                    RES_BUS,
-                                    BUS_I2C_USER,
-                                    0x48,
-                                    0,
-                                    1,
-                                    0,
-                                    0,
-                                    0,
-                                    RES_BUS,
-                                    BUS_I2C_USER,
-                                    0x49,
-                                    0,
-                                    2,
-                                    0,
-                                    0,
-                                    0,
-                                    RES_BUS,
-                                    BUS_SPI_EXP,
-                                    0,
-                                    0,
-                                    0xff,
-                                    0xff,
-                                    0,
-                                    0,
-                                    RES_BUS,
-                                    BUS_UART_EXP,
-                                    0,
-                                    0,
-                                    0xff,
-                                    0xff,
-                                    0,
-                                    0,
-                                    RES_PULSE,
-                                    3,
-                                    0,
-                                    0,
-                                    0xff,
-                                    0xff,
-                                    0,
-                                    0,
-                                    RES_PULSE,
-                                    2,
-                                    0,
-                                    0,
-                                    1,
-                                    0,
-                                    0,
-                                    0};
+static const uint8_t resources[] = {
+    RES_ROW,
+    2,
+    ROW_MODE_INPUT,
+    0,
+    1,
+    0,
+    0,
+    0,
+    RES_ROW,
+    3,
+    ROW_MODE_OUTPUT,
+    0,
+    0xff,
+    0xff,
+    0,
+    0,
+    RES_ROW,
+    4,
+    ROW_MODE_POWER,
+    0,
+    1,
+    0,
+    0,
+    0,
+    RES_ROW,
+    2,
+    ROW_MODE_OUTPUT,
+    0,
+    2,
+    0,
+    0,
+    0,
+    RES_BUS,
+    BUS_I2C_USER,
+    0x48,
+    0,
+    1,
+    0,
+    0,
+    0,
+    RES_BUS,
+    BUS_I2C_USER,
+    0x49,
+    0,
+    2,
+    0,
+    0,
+    0,
+    RES_BUS,
+    BUS_SPI_EXP,
+    0,
+    0,
+    0xff,
+    0xff,
+    0,
+    0,
+    RES_BUS,
+    BUS_UART_EXP,
+    0,
+    0,
+    0xff,
+    0xff,
+    0,
+    0,
+    RES_PULSE,
+    3,
+    0,
+    0,
+    0xff,
+    0xff,
+    0,
+    0,
+    RES_PULSE,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+};
 
 void row_manager_note_voltage(RowId row, float value)
 {
@@ -119,6 +121,7 @@ void setUp(void)
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(1, sizeof(HalCompletion), &queue));
     TEST_ASSERT_EQUAL(ERR_OK, io_access_init(queue));
     TEST_ASSERT_EQUAL(ERR_OK, io_access_load(resources, sizeof resources / 8));
+
     for (unsigned i = 0; i < sizeof regs; ++i)
     {
         regs[i] = (uint8_t)(0x40 + i);
@@ -143,6 +146,7 @@ static void test_row_permissions_and_current_state(void)
     TEST_ASSERT_EQUAL(ERR_OK, io_access_check_row(0, 1, 2, ROW_MODE_INPUT));
     TEST_ASSERT_EQUAL(IO_ROW_MODE, io_access_check_row(0, 1, 2, ROW_MODE_OUTPUT));
     TEST_ASSERT_EQUAL(IO_ROW_MODE, io_access_check_row(0, 2, 2, ROW_MODE_OUTPUT));
+
     for (unsigned s = ROW_STATE_CHANGING; s <= ROW_STATE_FAULT; ++s)
     {
         if (s == ROW_STATE_CONNECTED)
@@ -159,14 +163,19 @@ static void test_row_permissions_and_current_state(void)
 static void test_voltage_uses_current_factory_adc_gain(void)
 {
     simSetRowMv(2, 2000);
-    float gain = 1.1f, value;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    float gain = 1.1f;
+    float value;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pin_voltage(0, 1, 2, &value));
     TEST_ASSERT_FLOAT_WITHIN(.0001f, 2.2f, value);
     gain = .9f;
-    TEST_ASSERT_EQUAL(ERR_OK, settings_write(SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4,
-                                             SETTINGS_FACTORY_OWNER));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        settings_write(
+            SETTING_CAL_ROW_ADC_GAIN, (const uint8_t *)&gain, 4, SETTINGS_FACTORY_OWNER));
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pin_voltage(0, 1, 2, &value));
     TEST_ASSERT_FLOAT_WITHIN(.0001f, 1.8f, value);
 }
@@ -234,7 +243,12 @@ static void test_backpressure_and_wait_cancellation(void)
 static void test_all_resource_slots_retry_in_order_and_reload_discards_pending(void)
 {
     uint8_t declarations[227 * 8] = {0};
-    const uint8_t buses[3] = {BUS_I2C_USER, BUS_SPI_EXP, BUS_UART_EXP};
+    const uint8_t buses[3] = {
+        BUS_I2C_USER,
+        BUS_SPI_EXP,
+        BUS_UART_EXP,
+    };
+
     for (unsigned i = 0; i < 227; ++i)
     {
         uint8_t *d = &declarations[i * 8];
@@ -264,6 +278,7 @@ static void test_all_resource_slots_retry_in_order_and_reload_discards_pending(v
     TEST_ASSERT_EQUAL(ERR_OK, io_access_load(declarations, 227));
     HalCompletion c = {99, ERR_OK, 0};
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_send(queue, &c));
+
     for (unsigned i = 0; i < 227; ++i)
     {
         const uint8_t *d = &declarations[i * 8];
@@ -276,6 +291,7 @@ static void test_all_resource_slots_retry_in_order_and_reload_discards_pending(v
     }
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(queue, &c, 0));
     TEST_ASSERT_EQUAL(99, c.operation_id);
+
     for (unsigned i = 0; i < 227; ++i)
     {
         TEST_ASSERT_EQUAL(ERR_OK, io_access_round());
@@ -298,6 +314,7 @@ static void test_all_resource_slots_retry_in_order_and_reload_discards_pending(v
 static void test_waiter_bounds_duplicates_and_reload(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, io_access_acquire(0, 0, RES_PULSE, 3, 0, 1));
+
     for (unsigned pt = 1; pt <= 8; ++pt)
     {
         TEST_ASSERT_EQUAL(IO_BUSY, io_access_acquire(pt, 0, RES_PULSE, 3, 0, pt + 1));
@@ -314,7 +331,11 @@ static void test_waiter_bounds_duplicates_and_reload(void)
 
 static void test_transfer_stages_bytes_and_copies_only_on_completion(void)
 {
-    uint8_t tx = 2, rx[2] = {0xaa, 0xbb};
+    uint8_t tx = 2;
+    uint8_t rx[2] = {
+        0xaa,
+        0xbb,
+    };
     TEST_ASSERT_EQUAL(ERR_OK, io_access_bus_transfer(0, 1, BUS_I2C_USER, 0x48, &tx, 1, rx, 2, 100));
     tx = 6;
     simAdvanceUs(100);
@@ -331,7 +352,8 @@ static void test_transfer_stages_bytes_and_copies_only_on_completion(void)
 
 static void test_timeout_detaches_rx_and_does_not_release_next_owner(void)
 {
-    uint8_t tx = 0, rx = 0xaa;
+    uint8_t tx = 0;
+    uint8_t rx = 0xaa;
     TEST_ASSERT_EQUAL(ERR_OK,
                       io_access_bus_transfer(0, 1, BUS_I2C_USER, 0x48, &tx, 1, &rx, 1, 100));
     TEST_ASSERT_EQUAL(1, io_access_cancel_operation(100));
@@ -348,7 +370,8 @@ static void test_timeout_detaches_rx_and_does_not_release_next_owner(void)
 
 static void test_unload_and_late_completion_leave_new_data_untouched(void)
 {
-    uint8_t tx = 0, rx = 0xaa;
+    uint8_t tx = 0;
+    uint8_t rx = 0xaa;
     TEST_ASSERT_EQUAL(ERR_OK,
                       io_access_bus_transfer(0, 1, BUS_I2C_USER, 0x48, &tx, 1, &rx, 1, 100));
     TEST_ASSERT_EQUAL(ERR_OK, io_access_load(resources, sizeof resources / 8));
@@ -363,7 +386,8 @@ static void test_unload_and_late_completion_leave_new_data_untouched(void)
 
 static void test_no_ack_deadline_and_completion_backpressure(void)
 {
-    uint8_t tx = 0, rx = 0xaa;
+    uint8_t tx = 0;
+    uint8_t rx = 0xaa;
     HalCompletion c;
     TEST_ASSERT_EQUAL(ERR_OK,
                       io_access_bus_transfer(1, 2, BUS_I2C_USER, 0x49, &tx, 1, &rx, 1, 100));
@@ -394,7 +418,8 @@ static void test_no_ack_deadline_and_completion_backpressure(void)
 
 static void test_completion_backpressure_never_repeats_receive(void)
 {
-    uint8_t tx = 0, rx = 0xaa;
+    uint8_t tx = 0;
+    uint8_t rx = 0xaa;
     HalCompletion c = {99, ERR_OK, 0};
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_send(queue, &c));
     TEST_ASSERT_EQUAL(ERR_OK,
@@ -411,13 +436,16 @@ static void test_completion_backpressure_never_repeats_receive(void)
 
 static void test_spi_uart_and_allocation_failure_release_bus(void)
 {
-    uint8_t tx = 1, rx = 0;
+    uint8_t tx = 1;
+    uint8_t rx = 0;
     HalCompletion c;
+
     for (unsigned bus = BUS_SPI_EXP; bus <= BUS_UART_EXP; ++bus)
     {
         TEST_ASSERT_EQUAL(ERR_OK, simAddI2cDevice((BusId)bus, 0, regs, sizeof regs));
-        TEST_ASSERT_EQUAL(ERR_OK, io_access_bus_transfer(0, 1, (BusId)bus, 0, &tx, 1, &rx, 1,
-                                                         (uint16_t)(100 + bus)));
+        TEST_ASSERT_EQUAL(
+            ERR_OK,
+            io_access_bus_transfer(0, 1, (BusId)bus, 0, &tx, 1, &rx, 1, (uint16_t)(100 + bus)));
         simAdvanceUs(100);
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(queue, &c, 0));
         TEST_ASSERT_EQUAL(1, io_access_on_completion(&c));
@@ -440,7 +468,11 @@ static void test_spi_uart_and_allocation_failure_release_bus(void)
 
 static void test_pulse_limit_permissions_and_receive_fixture(void)
 {
-    uint32_t items[2] = {0x800003e8u, 2000}, out[4] = {0};
+    uint32_t items[2] = {
+        0x800003e8u,
+        2000,
+    };
+    uint32_t out[4] = {0};
     TEST_ASSERT_EQUAL(IO_SEQUENCE_TOO_LONG, io_access_pulse_send(0, 1, 3, items, 257, 100));
     TEST_ASSERT_EQUAL(IO_ROW_MODE, io_access_pulse_send(0, 1, 2, items, 2, 100));
     TEST_ASSERT_EQUAL(IO_NOT_DECLARED, io_access_pulse_receive(0, 0, 2, out, 4, 50, 10000, 100));
@@ -458,7 +490,10 @@ static void test_pulse_limit_permissions_and_receive_fixture(void)
 
 static void test_pulse_send_cancellation_and_notice_backpressure(void)
 {
-    uint32_t items[2] = {0x800f4240u, 1000000};
+    uint32_t items[2] = {
+        0x800f4240u,
+        1000000,
+    };
     HalCompletion c;
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_send(0, 1, 3, items, 2, 100));
     TEST_ASSERT_EQUAL(HAL_BUSY, io_access_pin_write(0, 1, 3, 1));
@@ -479,7 +514,10 @@ static void test_pulse_send_cancellation_and_notice_backpressure(void)
 
 static void test_pulse_timeout_and_unload_cannot_write_program_buffer(void)
 {
-    uint32_t out[2] = {0xaaaaaaaau, 0xbbbbbbbbu};
+    uint32_t out[2] = {
+        0xaaaaaaaau,
+        0xbbbbbbbbu,
+    };
     HalCompletion c;
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_receive(0, 1, 2, out, 2, 50, 1000, 100));
     simAdvanceUs(1000);
@@ -487,7 +525,10 @@ static void test_pulse_timeout_and_unload_cannot_write_program_buffer(void)
     TEST_ASSERT_EQUAL(3, io_access_on_completion(&c));
     TEST_ASSERT_EQUAL(IO_TIMEOUT, c.status);
     TEST_ASSERT_EQUAL_HEX32(0xaaaaaaaa, out[0]);
-    uint32_t wave[2] = {0x80000064u, 100};
+    uint32_t wave[2] = {
+        0x80000064u,
+        100,
+    };
     simSetPulseInput(2, wave, 2);
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_receive(0, 1, 2, out, 2, 50, 1000, 101));
     io_access_load(NULL, 0);
@@ -515,7 +556,13 @@ static void test_pulse_staging_allocation_failure_releases_reservation(void)
 
 static void test_pulse_staging_lifetime_matches_physical_completion(void)
 {
-    uint32_t base = 0, used = 0, items[2] = {0x800f4240u, 1000000}, out[2] = {0};
+    uint32_t base = 0;
+    uint32_t used = 0;
+    uint32_t items[2] = {
+        0x800f4240u,
+        1000000,
+    };
+    uint32_t out[2] = {0};
     simBigMemoryUsage(&base, NULL);
     TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_send(0, 1, 3, items, 2, 100));
     simBigMemoryUsage(&used, NULL);
@@ -540,8 +587,13 @@ static void test_pulse_staging_lifetime_matches_physical_completion(void)
 
 static void test_pulse_byte_buffers_at_every_unaligned_offset(void)
 {
-    const uint32_t wave[2] = {0x800003e8u, 2000};
-    _Alignas(uint32_t) uint8_t tx[16], rx[16];
+    const uint32_t wave[2] = {
+        0x800003e8u,
+        2000,
+    };
+    _Alignas(uint32_t) uint8_t tx[16];
+    _Alignas(uint32_t) uint8_t rx[16];
+
     for (unsigned offset = 1; offset < 4; ++offset)
     {
         memset(tx, 0xa5, sizeof tx);
@@ -556,9 +608,11 @@ static void test_pulse_byte_buffers_at_every_unaligned_offset(void)
         TEST_ASSERT_EQUAL(ERR_OK, completion.status);
         memset(rx, 0xa5, sizeof rx);
         TEST_ASSERT_EQUAL(ERR_OK, simSetPulseInput(2, wave, 2));
-        TEST_ASSERT_EQUAL(ERR_OK, io_access_pulse_receive(0, 1, 2, rx + offset, 2, 50, 10000,
-                                                          (uint16_t)(101 + 2 * offset)));
+        TEST_ASSERT_EQUAL(ERR_OK,
+                          io_access_pulse_receive(
+                              0, 1, 2, rx + offset, 2, 50, 10000, (uint16_t)(101 + 2 * offset)));
         simAdvanceUs(350);
+
         for (unsigned n = 0; n < sizeof rx; ++n)
         {
             TEST_ASSERT_EQUAL_HEX8(0xa5, rx[n]);
@@ -568,6 +622,7 @@ static void test_pulse_byte_buffers_at_every_unaligned_offset(void)
         TEST_ASSERT_EQUAL(ERR_OK, completion.status);
         TEST_ASSERT_EQUAL(2, completion.length);
         TEST_ASSERT_EQUAL_MEMORY(wave, rx + offset, sizeof wave);
+
         for (unsigned n = 0; n < sizeof rx; ++n)
         {
             if (n < offset || n >= offset + sizeof wave)

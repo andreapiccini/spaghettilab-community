@@ -16,6 +16,7 @@ void setUp(void)
     m.size = 10240;
     strcpy(m.hardware, "backbone");
     strcpy(m.version, "1.2.3");
+
     for (unsigned i = 0; i < 32; i++)
     {
         m.sha256[i] = (uint8_t)i;
@@ -107,13 +108,16 @@ static void test_small_output_capacity_and_every_truncation_are_rejected(void)
     uint16_t size = 77;
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, firmware_manifest_path(&m, small, path_length, &size));
     TEST_ASSERT_EQUAL(77, size);
+
     for (unsigned i = 0; i < sizeof small; i++)
     {
         TEST_ASSERT_EQUAL(0x55, (uint8_t)small[i]);
     }
-    FirmwareManifest result, before;
+    FirmwareManifest result;
+    FirmwareManifest before;
     memset(&before, 0xa5, sizeof before);
     result = before;
+
     for (uint16_t n = 0; n < path_length; n++)
     {
         TEST_ASSERT_EQUAL(FW_INVALID_IMAGE, firmware_manifest_parse((uint8_t *)path, n, &result));
@@ -160,6 +164,7 @@ static void test_noncanonical_names_and_embedded_nul_version_rejected(void)
 static void test_file_reads_exact_image_with_bounded_blocks_and_eof(void)
 {
     uint8_t image[10240];
+
     for (unsigned i = 0; i < sizeof image; i++)
     {
         image[i] = (uint8_t)(i * 13 + 31);
@@ -169,22 +174,31 @@ static void test_file_reads_exact_image_with_bounded_blocks_and_eof(void)
     uint8_t guard[FW_IMAGE_READ_BYTES + 2];
     uint16_t length;
     memset(guard, 0xa5, sizeof guard);
+
     for (uint32_t offset = 0; offset < sizeof image; offset += FW_IMAGE_READ_BYTES)
     {
-        TEST_ASSERT_EQUAL(ERR_OK, firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path,
-                                                         path_length, offset, guard + 1, &length));
+        TEST_ASSERT_EQUAL(
+            ERR_OK,
+            firmware_manifest_read(
+                &m, PARTITION_FW_1, (uint8_t *)path, path_length, offset, guard + 1, &length));
         TEST_ASSERT_EQUAL(FW_IMAGE_READ_BYTES, length);
         TEST_ASSERT_EQUAL_MEMORY(image + offset, guard + 1, length);
         TEST_ASSERT_EQUAL(0xa5, guard[0]);
         TEST_ASSERT_EQUAL(0xa5, guard[sizeof guard - 1]);
     }
-    TEST_ASSERT_EQUAL(ERR_OK,
-                      firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path, path_length,
-                                             sizeof image, guard + 1, &length));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        firmware_manifest_read(
+            &m, PARTITION_FW_1, (uint8_t *)path, path_length, sizeof image, guard + 1, &length));
     TEST_ASSERT_EQUAL(0, length);
     TEST_ASSERT_EQUAL(ERR_OK,
-                      firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path, path_length,
-                                             sizeof image - 1, guard + 1, &length));
+                      firmware_manifest_read(&m,
+                                             PARTITION_FW_1,
+                                             (uint8_t *)path,
+                                             path_length,
+                                             sizeof image - 1,
+                                             guard + 1,
+                                             &length));
     TEST_ASSERT_EQUAL(1, length);
     TEST_ASSERT_EQUAL(image[sizeof image - 1], guard[1]);
 }
@@ -194,21 +208,25 @@ static void test_file_name_partition_and_offset_fences(void)
     build();
     uint8_t bytes[FW_IMAGE_READ_BYTES];
     uint16_t length = 88;
-    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE,
-                      firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path, path_length,
-                                             m.size + 1, bytes, &length));
+    TEST_ASSERT_EQUAL(
+        FW_INVALID_IMAGE,
+        firmware_manifest_read(
+            &m, PARTITION_FW_1, (uint8_t *)path, path_length, m.size + 1, bytes, &length));
     TEST_ASSERT_EQUAL(0, length);
-    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE,
-                      firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path, path_length,
-                                             UINT64_MAX, bytes, &length));
+    TEST_ASSERT_EQUAL(
+        FW_INVALID_IMAGE,
+        firmware_manifest_read(
+            &m, PARTITION_FW_1, (uint8_t *)path, path_length, UINT64_MAX, bytes, &length));
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,
-                      firmware_manifest_read(&m, PARTITION_TOPOLOGY, (uint8_t *)path, path_length,
-                                             0, bytes, &length));
-    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE, firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path,
-                                                               path_length - 1, 0, bytes, &length));
+                      firmware_manifest_read(
+                          &m, PARTITION_TOPOLOGY, (uint8_t *)path, path_length, 0, bytes, &length));
+    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE,
+                      firmware_manifest_read(
+                          &m, PARTITION_FW_1, (uint8_t *)path, path_length - 1, 0, bytes, &length));
     path[path_length - 5] ^= 1;
-    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE, firmware_manifest_read(&m, PARTITION_FW_1, (uint8_t *)path,
-                                                               path_length, 0, bytes, &length));
+    TEST_ASSERT_EQUAL(FW_INVALID_IMAGE,
+                      firmware_manifest_read(
+                          &m, PARTITION_FW_1, (uint8_t *)path, path_length, 0, bytes, &length));
     TEST_ASSERT_EQUAL(0, length);
 }
 

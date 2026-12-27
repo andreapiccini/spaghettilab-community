@@ -7,10 +7,12 @@
 #include "message_codec.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t bytes[8192];
 static unsigned size;
-static uint32_t ids, wanted;
+static uint32_t ids;
+static uint32_t wanted;
 
 static void delay_us(unsigned us)
 {
@@ -20,8 +22,10 @@ static void delay_us(unsigned us)
 
 static int exchange(unsigned tag)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t len, n;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t len;
+    uint16_t n;
     tx.request_id = wanted = ++ids;
     if (message_codec_encode(&tx, raw, sizeof raw, &len) ||
         message_codec_frame(raw, len, wire, sizeof wire, &n))
@@ -30,13 +34,16 @@ static int exchange(unsigned tag)
     }
     simUsbInject(wire, n);
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (hal_time_us() < deadline)
     {
         size += simUsbTake(bytes + size, sizeof bytes - size);
         unsigned at = 0;
+
         while (at < size)
         {
             unsigned end = at;
+
             while (end < size && bytes[end])
             {
                 ++end;
@@ -78,8 +85,21 @@ static int write(unsigned key, const uint8_t *value, unsigned n)
 
 static int fail(int stage)
 {
-    fprintf(stderr, "settings stage %d: wanted=%u tag=%u code=%u\n", stage, wanted, rx.which_body,
-            rx.which_body == sbb_Frame_result_tag ? rx.body.result.error : 0);
+    int selectedValue;
+    if (rx.which_body == sbb_Frame_result_tag)
+    {
+        selectedValue = rx.body.result.error;
+    }
+    else
+    {
+        selectedValue = 0;
+    }
+    fprintf(stderr,
+            "settings stage %d: wanted=%u tag=%u code=%u\n",
+            stage,
+            wanted,
+            rx.which_body,
+            selectedValue);
     simReset();
     return stage;
 }
@@ -102,9 +122,23 @@ int main(void)
         return fail(1);
     }
     delay_us(100000);
+
     for (unsigned i = 0; i < 8; ++i)
     {
-        uint8_t brightness = (uint8_t)(i + 1), limit[2] = {(uint8_t)(i & 1 ? 200 : 250), 0};
+        uint8_t brightness = (uint8_t)(i + 1);
+        uint8_t selectedElement;
+        if (i & 1)
+        {
+            selectedElement = (uint8_t)(200);
+        }
+        else
+        {
+            selectedElement = (uint8_t)(250);
+        }
+        uint8_t limit[2] = {
+            selectedElement,
+            0,
+        };
         if (!write(0x20, &brightness, 1))
         {
             return fail(2);

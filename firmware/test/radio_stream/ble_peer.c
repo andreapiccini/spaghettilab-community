@@ -15,14 +15,17 @@
 #include "sim_control.h"
 
 #include "error_codes.h"
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t input[8192];
-static unsigned size, at;
+static unsigned size;
+static unsigned at;
 static uint32_t generation;
 
 static void tick(void)
 {
     simAdvanceUs(1000);
+
     for (unsigned n = 0; n < 4; n++)
     {
         simStep(CONTEXT_SAFETY);
@@ -35,21 +38,26 @@ static void tick(void)
 
 static int usb(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
     if (message_codec_encode(&tx, raw, sizeof raw, &n) != ERR_OK ||
         message_codec_frame(raw, n, wire, sizeof wire, &m) != ERR_OK)
     {
         return 0;
     }
     simUsbInject(wire, m);
+
     for (unsigned i = 0; i < 32; i++)
     {
         simStep(CONTEXT_COMM);
         size += simUsbTake(input + size, (uint16_t)(sizeof input - size));
+
         while (at < size)
         {
             unsigned end = at;
+
             while (end < size && input[end])
             {
                 end++;
@@ -93,6 +101,7 @@ int main(void)
     }
     simAddBackboneExpanders();
     firmware_start();
+
     for (unsigned i = 0; i < 100; i++)
     {
         tick();
@@ -137,6 +146,7 @@ int main(void)
         return 6;
     }
     printf("USB_STATUS ");
+
     for (unsigned i = 0; i < statusSize; i++)
     {
         printf("%02x", statusBytes[i]);
@@ -145,6 +155,7 @@ int main(void)
     simUsbConnect(0);
     simStep(CONTEXT_COMM);
     printf("READY %016llx ", (unsigned long long)uid);
+
     for (unsigned i = 0; i < sizeof code; i++)
     {
         printf("%02x", code[i]);
@@ -152,6 +163,7 @@ int main(void)
     putchar('\n');
     fflush(stdout);
     char line[1024];
+
     while (fgets(line, sizeof line, stdin))
     {
         ErrorCode err = ERR_OK;
@@ -200,9 +212,11 @@ int main(void)
         tick();
         uint8_t bytes[244];
         uint16_t n;
+
         while ((n = simRadioTake(RADIO_BLE, generation, bytes, sizeof bytes)))
         {
             printf("DATA ");
+
             for (unsigned i = 0; i < n; i++)
             {
                 printf("%02x", bytes[i]);

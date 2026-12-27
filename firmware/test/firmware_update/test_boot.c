@@ -15,12 +15,19 @@
 #include "message_codec.h"
 #include "error_codes.h"
 #include "diagnostics.h"
-static uint8_t powerRegs[16], input[8192];
-static unsigned input_len, request_id, successes, failures, infos;
+static uint8_t powerRegs[16];
+static uint8_t input[8192];
+static unsigned input_len;
+static unsigned request_id;
+static unsigned successes;
+static unsigned failures;
+static unsigned infos;
 
 static void info(uint8_t wantedSlot, uint8_t wantedTrial, uint8_t wantedFailed)
 {
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(wantedSlot, slot);
     TEST_ASSERT_EQUAL(wantedTrial, trial);
@@ -44,9 +51,11 @@ static void readOutput(void)
 {
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             end++;
@@ -102,8 +111,10 @@ static void send(uint16_t kind)
     {
         request.body.hello.protocol_version = 1;
     }
-    uint8_t raw[600], wire[620];
-    uint16_t size, framed;
+    uint8_t raw[600];
+    uint8_t wire[620];
+    uint16_t size;
+    uint16_t framed;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&request, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, wire, sizeof wire, &framed));
     /* A fresh logical client has no partial decoder prefix from its old
@@ -121,6 +132,7 @@ static void drive(unsigned us)
     for (unsigned t = 0; t < us; t += 1000)
     {
         simAdvanceUs(1000);
+
         for (unsigned n = 0; n < 4; n++)
         {
             simStep(CONTEXT_SAFETY);
@@ -257,6 +269,7 @@ static void test_confirmation_before_deadline_cancels_independent_guard(void)
     firmware_update_startup_ready();
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_guard_start(30000));
     simAdvanceUs(29999999);
+
     for (unsigned part = 0; part < PART_COUNT; part++)
     {
         firmware_update_part_ready((PartId)part);
@@ -306,14 +319,17 @@ static void test_notice_survives_blocked_usb_eviction_and_session_loss(void)
     info(1, 0, 0);
     simUsbSetSendLimit(0);
     send(sbb_Frame_hello_tag);
+
     for (unsigned n = 0; n < 96; n++)
     {
         send(sbb_Frame_ping_tag);
     }
     TEST_ASSERT_EQUAL(0, successes);
-    uint8_t pendingNotice, deliveredNotice;
-    TEST_ASSERT_EQUAL(ERR_OK, flow_channel_boot_notice_state(flow_channel_epoch(), &pendingNotice,
-                                                             &deliveredNotice));
+    uint8_t pendingNotice;
+    uint8_t deliveredNotice;
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        flow_channel_boot_notice_state(flow_channel_epoch(), &pendingNotice, &deliveredNotice));
     TEST_ASSERT_FALSE(pendingNotice);
     TEST_ASSERT_FALSE(deliveredNotice); /* higher-priority replies evicted it */
     simUsbConnect(0);

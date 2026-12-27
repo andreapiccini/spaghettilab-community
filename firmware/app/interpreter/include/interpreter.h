@@ -143,10 +143,13 @@ ErrorCode interpreter_take_command(uint8_t pt);
  * absolute section-7 offset, restricted to this instance's chapter. */
 typedef struct
 {
-    uint8_t id, protothread;
+    uint8_t id;
+    uint8_t protothread;
     uint32_t pc;
-    uint8_t condition[64], condition_len;
-    uint16_t count_target, count;
+    uint8_t condition[64];
+    uint8_t condition_len;
+    uint16_t count_target;
+    uint16_t count;
     uint8_t log_only;
 } Breakpoint;
 
@@ -183,10 +186,15 @@ ErrorCode interpreter_debug_control(uint8_t pt, DebugCommand command);
 
 typedef struct
 {
-    uint32_t stack[VM_STACK_CELLS], locals[VM_LOCALS], globals[VM_GLOBALS];
-    uint32_t pc, error_pc;
+    uint32_t stack[VM_STACK_CELLS];
+    uint32_t locals[VM_LOCALS];
+    uint32_t globals[VM_GLOBALS];
+    uint32_t pc;
+    uint32_t error_pc;
     uint16_t error;
-    uint8_t sp, state, debug_flags;
+    uint8_t sp;
+    uint8_t state;
+    uint8_t debug_flags;
 } InterpreterVariables;
 
 /** Paused or terminal PT only; the copy is stable independently of later IO. */

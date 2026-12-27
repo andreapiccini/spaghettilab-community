@@ -17,7 +17,8 @@
 #define MATRIX_COLUMNS 8
 #define ROW_OP_US 100
 
-static GateState gates[ROW_COUNT], readOverride[ROW_COUNT];
+static GateState gates[ROW_COUNT];
+static GateState readOverride[ROW_COUNT];
 static uint8_t overrideEnabled[ROW_COUNT];
 static uint8_t matrix[ROW_COUNT][MATRIX_COLUMNS];
 static uint8_t matrix_ready;
@@ -63,7 +64,15 @@ void simRowsReset(void)
 GateState simGetGates(RowId row)
 {
     enter();
-    GateState result = row < ROW_COUNT ? gates[row] : GATES_HIZ;
+    GateState result;
+    if (row < ROW_COUNT)
+    {
+        result = gates[row];
+    }
+    else
+    {
+        result = GATES_HIZ;
+    }
     leave();
     return result;
 }
@@ -71,7 +80,15 @@ GateState simGetGates(RowId row)
 uint8_t simGetMatrix(RowId row, uint8_t column)
 {
     enter();
-    uint8_t value = (row < ROW_COUNT && column < MATRIX_COLUMNS) ? matrix[row][column] : 0;
+    uint8_t value;
+    if ((row < ROW_COUNT && column < MATRIX_COLUMNS))
+    {
+        value = matrix[row][column];
+    }
+    else
+    {
+        value = 0;
+    }
     leave();
     return value;
 }
@@ -79,12 +96,19 @@ uint8_t simGetMatrix(RowId row, uint8_t column)
 /* ROW-01: one active gate operation, two ordered writes. */
 typedef struct
 {
-    uint8_t busy, reading, second;
+    uint8_t busy;
+    uint8_t reading;
+    uint8_t second;
     RowId row;
     GateState target;
     GateState *out;
     Completion done;
-    uint8_t matrix, connect, step, reset, finishing, levels[CH446_STEPS];
+    uint8_t matrix;
+    uint8_t connect;
+    uint8_t step;
+    uint8_t reset;
+    uint8_t finishing;
+    uint8_t levels[CH446_STEPS];
     ErrorCode result;
 } GateJob;
 
@@ -108,8 +132,10 @@ static void leave(void)
 
 static void record(RowId row, GateState state)
 {
-    unsigned bank = row / 8, bit = (row % 8) * 2;
-    uint16_t p = (uint16_t)(1u << bit), n = (uint16_t)(2u << bit);
+    unsigned bank = row / 8;
+    unsigned bit = (row % 8) * 2;
+    uint16_t p = (uint16_t)(1u << bit);
+    uint16_t n = (uint16_t)(2u << bit);
     latch[bank] = (uint16_t)((latch[bank] | p) & ~n);
     if (state == GATES_VCC)
     {
@@ -129,7 +155,15 @@ static void record(RowId row, GateState state)
 uint16_t simGateWrites(SimGateWrite *out, uint16_t capacity)
 {
     enter();
-    uint16_t count = traceCount < capacity ? traceCount : capacity;
+    uint16_t count;
+    if (traceCount < capacity)
+    {
+        count = traceCount;
+    }
+    else
+    {
+        count = capacity;
+    }
     if (out)
     {
         memcpy(out, trace, count * sizeof *out);
@@ -152,7 +186,15 @@ static void gateFinish(void *arg)
     {
         if (job.reset)
         {
-            uint8_t level = job.reset == 2 ? 1 : 0;
+            uint8_t level;
+            if (job.reset == 2)
+            {
+                level = 1;
+            }
+            else
+            {
+                level = 0;
+            }
             if (matrixTraceCount < 4096)
             {
                 matrix_trace[matrixTraceCount++] = (SimMatrixWrite){hal_time_us(), level};
@@ -195,7 +237,14 @@ static void gateFinish(void *arg)
     }
     else if (job.reading)
     {
-        *job.out = overrideEnabled[job.row] ? readOverride[job.row] : gates[job.row];
+        if (overrideEnabled[job.row])
+        {
+            *job.out = readOverride[job.row];
+        }
+        else
+        {
+            *job.out = gates[job.row];
+        }
     }
     else if (!job.second)
     {
@@ -301,7 +350,14 @@ ErrorCode hal_matrix_connect(RowId row, uint8_t column, uint8_t connect, Complet
     if (presence == MATRIX_ABSENT)
     {
         HalCompletion complete = {done.operation_id, ERR_OK, 0};
-        return done.queue ? hal_queue_send(done.queue, &complete) : ERR_OK;
+        if (done.queue)
+        {
+            return hal_queue_send(done.queue, &complete);
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     enter();
     if (job.busy)
@@ -314,12 +370,21 @@ ErrorCode hal_matrix_connect(RowId row, uint8_t column, uint8_t connect, Complet
         leave();
         return HAL_FORBIDDEN;
     }
+    uint8_t selectedReset;
+    if (matrix_ready)
+    {
+        selectedReset = 0;
+    }
+    else
+    {
+        selectedReset = 2;
+    }
     job = (GateJob){.busy = 1,
                     .row = row,
                     .done = done,
                     .matrix = 1,
                     .connect = connect,
-                    .reset = matrix_ready ? 0 : 2};
+                    .reset = selectedReset};
     ch446Levels(row, column, connect, job.levels);
     ErrorCode err = simOpSchedule((Completion){0}, ROW_OP_US, ERR_OK, 0, gateFinish, NULL);
     if (err != ERR_OK)
@@ -333,7 +398,15 @@ ErrorCode hal_matrix_connect(RowId row, uint8_t column, uint8_t connect, Complet
 uint16_t simMatrixWrites(SimMatrixWrite *out, uint16_t capacity)
 {
     enter();
-    uint16_t n = capacity < matrixTraceCount ? capacity : matrixTraceCount;
+    uint16_t n;
+    if (capacity < matrixTraceCount)
+    {
+        n = capacity;
+    }
+    else
+    {
+        n = matrixTraceCount;
+    }
     if (out)
     {
         memcpy(out, matrix_trace, n * sizeof *out);

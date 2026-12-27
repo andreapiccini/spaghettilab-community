@@ -10,9 +10,15 @@
 
 typedef struct
 {
-    uint16_t id, address, tx_len, rx_len;
-    uint8_t pt, bus, cancelled;
-    uint8_t *storage, *target;
+    uint16_t id;
+    uint16_t address;
+    uint16_t tx_len;
+    uint16_t rx_len;
+    uint8_t pt;
+    uint8_t bus;
+    uint8_t cancelled;
+    uint8_t *storage;
+    uint8_t *target;
     uint64_t deadline;
 } BusJob;
 
@@ -62,6 +68,7 @@ uint8_t io_bus_cancel_operation(uint16_t id)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < JOBS; ++i)
     {
         if (jobs[i].id == id)
@@ -103,6 +110,7 @@ ErrorCode io_access_bus_transfer(uint8_t pt, uint16_t chapter, BusId bus, uint16
         return SYS_INVALID_VALUE;
     }
     BusJob *job = NULL;
+
     for (unsigned i = 0; i < JOBS; ++i)
     {
         if (jobs[i].id == id || (jobs[i].id && !jobs[i].cancelled && jobs[i].pt == pt))
@@ -147,7 +155,12 @@ ErrorCode io_access_bus_transfer(uint8_t pt, uint16_t chapter, BusId bus, uint16
     {
         memset(job->storage + tx_len, 0, rx_len);
     }
-    err = hal_bus_transfer(bus, address, job->storage, tx_len, job->storage + tx_len, rx_len,
+    err = hal_bus_transfer(bus,
+                           address,
+                           job->storage,
+                           tx_len,
+                           job->storage + tx_len,
+                           rx_len,
                            (Completion){io_runtime_queue(), id});
     if (err == ERR_OK)
     {
@@ -166,6 +179,7 @@ uint8_t io_bus_on_completion(HalCompletion *c)
     {
         return 0;
     }
+
     for (unsigned i = 0; i < JOBS; ++i)
     {
         BusJob *job = &jobs[i];

@@ -13,8 +13,10 @@ typedef struct
 {
     Sha256 sha;
     uint8_t expected[32];
-    uint32_t size, offset;
-    uint8_t slot, state;
+    uint32_t size;
+    uint32_t offset;
+    uint8_t slot;
+    uint8_t state;
     ErrorCode error;
 } FirmwareProof;
 

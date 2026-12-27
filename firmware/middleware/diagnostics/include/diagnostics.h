@@ -84,9 +84,11 @@ ErrorCode diagnostics_read_black_box(LogRecord *records, uint16_t max, uint16_t 
 
 typedef struct
 {
-    uint32_t boot_count, generation;
+    uint32_t boot_count;
+    uint32_t generation;
     ResetReason reason;
-    ErrorCode cause, cleanup_error;
+    ErrorCode cause;
+    ErrorCode cleanup_error;
     int32_t detail; /**< -1 when the hardware reset supplies no failing part. */
     uint16_t total;
     uint8_t isolation_confirmed;

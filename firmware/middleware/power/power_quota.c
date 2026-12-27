@@ -22,7 +22,8 @@ typedef struct
 {
     uint64_t seen;
     uint32_t lifetime;
-    uint16_t reserved, available;
+    uint16_t reserved;
+    uint16_t available;
     uint8_t node;
 } QuotaPeer;
 
@@ -34,10 +35,16 @@ typedef struct
     /* node!=0 membership, protected by quota.lock, including stale quotas. */
     uint32_t peersMask;
     QuotaPeer peers[QUOTA_PEERS];
-    uint64_t uid, nextPublish, lastDenied;
+    uint64_t uid;
+    uint64_t nextPublish;
+    uint64_t lastDenied;
     uint32_t changed;
-    uint16_t manual, rows, available;
-    uint8_t subscribed, wasMaster, deniedSeen;
+    uint16_t manual;
+    uint16_t rows;
+    uint16_t available;
+    uint8_t subscribed;
+    uint8_t wasMaster;
+    uint8_t deniedSeen;
 } QuotaState;
 
 _Static_assert(sizeof(QuotaState) <= 1024, "quota bookkeeping must stay bounded");
@@ -46,6 +53,7 @@ static QuotaState *quota;
 static unsigned rowCount(uint16_t rows)
 {
     unsigned count = 0;
+
     for (; rows; rows &= (uint16_t)(rows - 1))
     {
         count++;
@@ -86,7 +94,14 @@ static uint32_t remoteReserved(uint16_t *available, uint8_t *uncertain)
 {
     uint8_t hasMaster = localMaster();
     uint64_t winner = quota->uid;
-    *available = hasMaster ? quota->available : DEFAULT_AVAILABLE_MA;
+    if (hasMaster)
+    {
+        *available = quota->available;
+    }
+    else
+    {
+        *available = DEFAULT_AVAILABLE_MA;
+    }
     uint32_t total = 0;
     *uncertain = 0;
     if (!quota->peersMask)
@@ -94,6 +109,7 @@ static uint32_t remoteReserved(uint16_t *available, uint8_t *uncertain)
         return 0;
     }
     uint64_t now = hal_time_us();
+
     for (unsigned i = 0; i < QUOTA_PEERS; i++)
     {
         QuotaPeer *peer = &quota->peers[i];
@@ -135,9 +151,14 @@ static ErrorCode fits(uint16_t increase)
     uint8_t uncertain;
     uint32_t remote = remoteReserved(&available, &uncertain);
     uint32_t own = ownReserved();
-    return uncertain || own + increase > UINT16_MAX || remote + own + increase > available
-               ? PWR_QUOTA_DENIED
-               : ERR_OK;
+    if (uncertain || own + increase > UINT16_MAX || remote + own + increase > available)
+    {
+        return PWR_QUOTA_DENIED;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 /* Surface a denial through the existing Flow log path without flooding it
@@ -145,7 +166,8 @@ static ErrorCode fits(uint16_t increase)
 static void reportDenied(uint16_t ma)
 {
     uint16_t available = 0;
-    uint8_t uncertain = 0, notify = 0;
+    uint8_t uncertain = 0;
+    uint8_t notify = 0;
     hal_lock(quota->lock);
     uint64_t now = hal_time_us();
     if (!quota->deniedSeen || now - quota->lastDenied >= 1000000u)
@@ -158,8 +180,16 @@ static void reportDenied(uint16_t ma)
     hal_unlock(quota->lock);
     if (notify)
     {
-        diagnostics_log(LOG_ERROR, LOG_SOURCE_POWER, PWR_QUOTA_DENIED, ma,
-                        uncertain ? -1 : available);
+        int32_t selectedArg1;
+        if (uncertain)
+        {
+            selectedArg1 = -1;
+        }
+        else
+        {
+            selectedArg1 = available;
+        }
+        diagnostics_log(LOG_ERROR, LOG_SOURCE_POWER, PWR_QUOTA_DENIED, ma, selectedArg1);
     }
 }
 
@@ -224,7 +254,15 @@ ErrorCode power_release_quota(uint16_t ma)
         return HAL_INVALID_PARAM;
     }
     hal_lock(quota->lock);
-    ErrorCode err = ma > quota->manual ? HAL_INVALID_PARAM : ERR_OK;
+    ErrorCode err;
+    if (ma > quota->manual)
+    {
+        err = HAL_INVALID_PARAM;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     if (err == ERR_OK && ma)
     {
         quota->manual -= ma;
@@ -250,7 +288,16 @@ static ErrorCode rowClaim(RowId row, uint8_t commit)
     }
     hal_lock(quota->lock);
     uint16_t bit = (uint16_t)(1u << row);
-    ErrorCode err = fits(quota->rows & bit ? 0 : D2_USER_CURRENT_LIMIT_MA);
+    uint16_t selectedIncrease;
+    if (quota->rows & bit)
+    {
+        selectedIncrease = 0;
+    }
+    else
+    {
+        selectedIncrease = D2_USER_CURRENT_LIMIT_MA;
+    }
+    ErrorCode err = fits(selectedIncrease);
     uint8_t notify = err == ERR_OK && commit && !(quota->rows & bit);
     if (notify)
     {
@@ -350,6 +397,7 @@ ErrorCode power_peer_quota(uint8_t node, uint16_t *reserved)
     uint16_t available;
     uint8_t uncertain;
     (void)remoteReserved(&available, &uncertain);
+
     for (unsigned i = 0; i < QUOTA_PEERS; i++)
     {
         if (quota->peers[i].node == node)
@@ -379,7 +427,8 @@ static void receiveQuota(uint8_t node, const uint8_t *data, uint16_t len, uint8_
     {
         return;
     }
-    uint64_t received, now = hal_time_us();
+    uint64_t received;
+    uint64_t now = hal_time_us();
     CanManagementPeer identity;
     if (can_bridge_message_received_at(node, QUOTA_SUBJECT, &received) != ERR_OK ||
         received > now || now - received >= QUOTA_LEASE_US ||
@@ -399,6 +448,7 @@ static void receiveQuota(uint8_t node, const uint8_t *data, uint16_t len, uint8_
     uint8_t uncertain;
     (void)remoteReserved(&available, &uncertain);
     int slot = -1;
+
     for (unsigned i = 0; i < QUOTA_PEERS; i++)
     {
         if (quota->peers[i].node == node)
@@ -480,8 +530,17 @@ ErrorCode power_can_round(void)
         hal_unlock(quota->lock);
         return ERR_OK;
     }
+    uint16_t selectedAvailableMa;
+    if (master)
+    {
+        selectedAvailableMa = quota->available;
+    }
+    else
+    {
+        selectedAvailableMa = 0;
+    }
     spaghetti_PowerQuota_1_0 value = {.reserved_ma = (uint16_t)ownReserved(),
-                                      .available_ma = master ? quota->available : 0};
+                                      .available_ma = selectedAvailableMa};
     uint32_t version = quota->changed;
     PowerQuotaObserver observer = quota->observer;
     uint64_t uid = quota->uid;

@@ -13,12 +13,20 @@
 #include "sim_control.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static HalQueue *runtime, *can;
-static uint8_t peer, local, available;
+static HalQueue *runtime;
+static HalQueue *can;
+static uint8_t peer;
+static uint8_t local;
+static uint8_t available;
 static uint32_t lifetime;
 static uint8_t alternate[2];
 static uint64_t frameTime;
-static const uint8_t commands[] = {1, 0, 1, 0};
+static const uint8_t commands[] = {
+    1,
+    0,
+    1,
+    0,
+};
 
 static ErrorCode resolve(uint64_t uid, uint8_t node, DeviceRemotePeer *out)
 {
@@ -26,7 +34,12 @@ static ErrorCode resolve(uint64_t uid, uint8_t node, DeviceRemotePeer *out)
     {
         return DEV_UNREACHABLE;
     }
-    uint8_t nodes[] = {peer, alternate[0], alternate[1]};
+    uint8_t nodes[] = {
+        peer,
+        alternate[0],
+        alternate[1],
+    };
+
     for (unsigned i = 0; i < 3; i++)
     {
         if (nodes[i] && (!uid || uid == 99u + i) && (node == 255 || node == nodes[i]))
@@ -50,7 +63,14 @@ void setUp(void)
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_init(can));
     simAdvanceUs(2101000);
     can_bridge_node_id(&local);
-    peer = local == 1 ? 2 : 1;
+    if (local == 1)
+    {
+        peer = 2;
+    }
+    else
+    {
+        peer = 1;
+    }
     available = 1;
     lifetime = 1;
     alternate[0] = alternate[1] = 0;
@@ -65,7 +85,10 @@ void setUp(void)
                                 .bus = 0xff,
                                 .address = 0xffff,
                                 .rows = {0xff, 0xff, 0xff}};
-    DeviceDescription devices[2] = {device, device};
+    DeviceDescription devices[2] = {
+        device,
+        device,
+    };
     devices[1].device_id = 11;
     devices[1].board = 42;
     devices[1].driver_chapter = 1;
@@ -76,6 +99,7 @@ void setUp(void)
     device_registry_round();
     device_registry_start();
     CanFrame stale;
+
     while (simCanTake(&stale))
     {
     }
@@ -98,6 +122,7 @@ static uint8_t query(uint8_t *tid, uint8_t payload[10])
     can_bridge_round();
     CanFrame frame;
     unsigned size = 0;
+
     while (simCanTake(&frame))
     {
         if ((frame.id & (1u << 25)) && (frame.id & (1u << 24)) && ((frame.id >> 14) & 511) == 201 &&
@@ -118,6 +143,7 @@ static void response(uint8_t source, uint8_t tid, int32_t result, uint16_t statu
     CanFrame f = {.id = (2u << 26) | (1u << 25) | (201u << 14) | ((uint32_t)local << 7) | source,
                   .len = 7,
                   .timestamp_us = hal_time_us()};
+
     for (unsigned i = 0; i < 4; i++)
     {
         f.data[i] = (uint8_t)((uint32_t)result >> (8 * i));
@@ -126,6 +152,7 @@ static void response(uint8_t source, uint8_t tid, int32_t result, uint16_t statu
     f.data[5] = (uint8_t)(status >> 8);
     f.data[6] = (uint8_t)(0xe0 | tid);
     simCanInject(&f);
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -137,6 +164,7 @@ static void result(uint16_t operation, int32_t value, ErrorCode status)
     device_registry_round();
     HalCompletion c;
     uint8_t found = 0;
+
     while (hal_queue_receive(runtime, &c, 0) == ERR_OK)
     {
         if (c.operation_id)
@@ -155,12 +183,23 @@ static void result(uint16_t operation, int32_t value, ErrorCode status)
 static void test_remote_wire_command_and_signed_result_only_complete_in_runtime(void)
 {
     submit(51);
-    uint8_t tid, data[10];
+    uint8_t tid;
+    uint8_t data[10];
     TEST_ASSERT_EQUAL(10, query(&tid, data));
-    const uint8_t expected[] = {13, 0, 1, 0, 0xeb, 0x32, 0xa4, 0xf8};
+    const uint8_t expected[] = {
+        13,
+        0,
+        1,
+        0,
+        0xeb,
+        0x32,
+        0xa4,
+        0xf8,
+    };
     TEST_ASSERT_EQUAL_MEMORY(expected, data, 8);
     response(peer, tid, -777, 0x8123);
     HalCompletion c;
+
     while (hal_queue_receive(runtime, &c, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(0, c.operation_id);
@@ -172,7 +211,8 @@ static void test_remote_wire_command_and_signed_result_only_complete_in_runtime(
 static void test_timeout_and_peer_lifetime_change_are_unreachable(void)
 {
     submit(52);
-    uint8_t tid, data[10];
+    uint8_t tid;
+    uint8_t data[10];
     TEST_ASSERT_EQUAL(10, query(&tid, data));
     TEST_ASSERT_EQUAL(DEV_UNREACHABLE, device_registry_timeout_status(52));
     simAdvanceUs(100000);
@@ -190,7 +230,8 @@ static void test_cancellation_purges_unsent_request_and_old_reply_cannot_resume(
     submit(54);
     TEST_ASSERT_EQUAL(1, device_registry_cancel_operation(54));
     device_registry_round();
-    uint8_t tid = 0, data[10];
+    uint8_t tid = 0;
+    uint8_t data[10];
     TEST_ASSERT_EQUAL(0, query(&tid, data));
     submit(55);
     TEST_ASSERT_EQUAL(10, query(&tid, data));
@@ -207,7 +248,8 @@ static void test_cancellation_purges_unsent_request_and_old_reply_cannot_resume(
 static void test_loss_mailbox_blocks_pending_and_new_commands(void)
 {
     submit(56);
-    uint8_t tid, data[10];
+    uint8_t tid;
+    uint8_t data[10];
     TEST_ASSERT_EQUAL(10, query(&tid, data));
     device_registry_set_board_reachable(99, 0);
     result(56, 0, DEV_UNREACHABLE);
@@ -218,12 +260,21 @@ static void test_loss_mailbox_blocks_pending_and_new_commands(void)
 static uint16_t crc16(const uint8_t *bytes, unsigned size)
 {
     uint16_t crc = 0xffff;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)bytes[i] << 8;
+
         for (unsigned b = 0; b < 8; b++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -232,8 +283,13 @@ static uint16_t crc16(const uint8_t *bytes, unsigned size)
 static void incomingRequestSource(uint8_t source, uint16_t device, uint16_t command,
                                   int32_t argument, uint8_t tid, uint8_t extra)
 {
-    uint8_t bytes[11] = {(uint8_t)device, (uint8_t)(device >> 8), (uint8_t)command,
-                         (uint8_t)(command >> 8)};
+    uint8_t bytes[11] = {
+        (uint8_t)device,
+        (uint8_t)(device >> 8),
+        (uint8_t)command,
+        (uint8_t)(command >> 8),
+    };
+
     for (unsigned i = 0; i < 4; i++)
     {
         bytes[4 + i] = (uint8_t)((uint32_t)argument >> (8 * i));
@@ -246,12 +302,23 @@ static void incomingRequestSource(uint8_t source, uint16_t device, uint16_t comm
     uint16_t crc = crc16(bytes, total);
     bytes[total++] = (uint8_t)(crc >> 8);
     bytes[total++] = (uint8_t)crc;
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     while (at < total)
     {
+        uint64_t selectedTimestampUs;
+        if (frameTime == UINT64_MAX)
+        {
+            selectedTimestampUs = hal_time_us();
+        }
+        else
+        {
+            selectedTimestampUs = frameTime;
+        }
         CanFrame f = {.id = (2u << 26) | (1u << 25) | (1u << 24) | (201u << 14) |
                             ((uint32_t)local << 7) | source,
-                      .timestamp_us = frameTime == UINT64_MAX ? hal_time_us() : frameTime};
+                      .timestamp_us = selectedTimestampUs};
         unsigned n = total - at;
         if (n > 7)
         {
@@ -259,13 +326,26 @@ static void incomingRequestSource(uint8_t source, uint16_t device, uint16_t comm
         }
         memcpy(f.data, bytes + at, n);
         at += n;
-        f.data[n] = (uint8_t)(tid | (!index ? 0x80 : 0) | (at == total ? 0x40 : 0) |
-                              (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == total)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        f.data[n] = (uint8_t)(selectedFlags);
         f.len = n + 1;
         simCanInject(&f);
         index++;
     }
     CanFrame f;
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -289,6 +369,7 @@ static uint8_t incomingResultTo(uint8_t destination, uint8_t wanted, int32_t val
     can_bridge_round();
     CanFrame f;
     uint8_t found = 0;
+
     while (simCanTake(&f))
     {
         if ((f.id & (1u << 25)) && !(f.id & (1u << 24)) && ((f.id >> 14) & 511) == 201)
@@ -415,8 +496,10 @@ static void vmPackage(void)
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_build(&device, 1, 42));
     device_registry_set_board_reachable(99, 1);
     device_registry_round();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_PROTOTHREAD(0), 0, 0, NULL));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x500, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_PROTOTHREAD(0), 0, 0, NULL));
 }
 
 static void vmRound(unsigned us)
@@ -425,6 +508,7 @@ static void vmRound(unsigned us)
     {
         simAdvanceUs(1000);
         HalCompletion c;
+
         while (hal_queue_receive(runtime, &c, 0) == ERR_OK)
         {
             if (c.operation_id)
@@ -445,7 +529,8 @@ static void test_vm_remote_success_keeps_the_same_device_command_service(void)
     vmPackage();
     vmRound(5000);
     TEST_ASSERT_EQUAL(PT_WAITING, context(0)->state);
-    uint8_t tid, bytes[10];
+    uint8_t tid;
+    uint8_t bytes[10];
     TEST_ASSERT_EQUAL(10, query(&tid, bytes));
     TEST_ASSERT_EQUAL(7, bytes[0]);
     response(peer, tid, -777, ERR_OK);
@@ -467,7 +552,10 @@ static void test_vm_remote_timeout_reports_unreachable_instead_of_local_driver_t
 static void test_three_attempts_keep_same_wire_request_and_original_deadline(void)
 {
     submit(71);
-    uint8_t tid, first[10], next[10], again;
+    uint8_t tid;
+    uint8_t first[10];
+    uint8_t next[10];
+    uint8_t again;
     TEST_ASSERT_EQUAL(10, query(&tid, first));
     simAdvanceUs(33334);
     device_registry_round();
@@ -533,7 +621,9 @@ static void test_replay_survives_stop_as_tombstone_and_cannot_run_after_restart(
 
 static void test_transfer_id_wrap_waits_instead_of_accepting_an_old_response(void)
 {
-    uint8_t tid, bytes[10];
+    uint8_t tid;
+    uint8_t bytes[10];
+
     for (unsigned i = 0; i < 32; i++)
     {
         submit((uint16_t)(100 + i));
@@ -562,12 +652,36 @@ static void test_transfer_id_wrap_waits_instead_of_accepting_an_old_response(voi
 static void test_result_cache_saturation_preserves_old_results_and_refuses_new_execution(void)
 {
     device_registry_remote_can_init();
-    alternate[0] = local == 3 ? 4 : 3;
-    alternate[1] = local == 5 ? 6 : 5;
+    if (local == 3)
+    {
+        alternate[0] = 4;
+    }
+    else
+    {
+        alternate[0] = 3;
+    }
+    if (local == 5)
+    {
+        alternate[1] = 6;
+    }
+    else
+    {
+        alternate[1] = 5;
+    }
     Command command;
+
     for (unsigned i = 0; i < 64; i++)
     {
-        uint8_t node = i < 32 ? peer : alternate[0], tid = (uint8_t)(i & 31);
+        uint8_t node;
+        if (i < 32)
+        {
+            node = peer;
+        }
+        else
+        {
+            node = alternate[0];
+        }
+        uint8_t tid = (uint8_t)(i & 31);
         incomingRequestSource(node, 11, 1, (int32_t)i, tid, 0);
         device_registry_round();
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_next_command(3, &command));
@@ -596,7 +710,16 @@ static void test_result_cache_saturation_preserves_old_results_and_refuses_new_e
 static void test_lost_start_frame_does_not_fake_a_rejection_and_retry_executes_once(void)
 {
     device_registry_remote_can_init();
-    uint8_t data[8] = {11, 0, 1, 0, 55, 0, 0, 0};
+    uint8_t data[8] = {
+        11,
+        0,
+        1,
+        0,
+        55,
+        0,
+        0,
+        0,
+    };
     uint16_t crc = crc16(data, 8);
     CanFrame f = {.id = (2u << 26) | (1u << 25) | (1u << 24) | (201u << 14) |
                         ((uint32_t)local << 7) | peer,
@@ -607,6 +730,7 @@ static void test_lost_start_frame_does_not_fake_a_rejection_and_retry_executes_o
     f.data[2] = (uint8_t)crc;
     f.data[3] = 0x40;
     simCanInject(&f);
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -626,14 +750,32 @@ static void test_lost_start_frame_does_not_fake_a_rejection_and_retry_executes_o
 static void test_expired_inbox_cannot_overwrite_reused_cache_or_new_reply_permit(void)
 {
     device_registry_remote_can_init();
-    alternate[0] = local == 3 ? 4 : 3;
+    if (local == 3)
+    {
+        alternate[0] = 4;
+    }
+    else
+    {
+        alternate[0] = 3;
+    }
     incomingRequest(11, 1, 0, 0);
     device_registry_round();
-    Command old, current;
+    Command old;
+    Command current;
     TEST_ASSERT_EQUAL(ERR_OK, device_registry_next_command(3, &old));
+
     for (unsigned i = 1; i < 64; i++)
     {
-        uint8_t node = i < 32 ? peer : alternate[0], tid = (uint8_t)(i & 31);
+        uint8_t node;
+        if (i < 32)
+        {
+            node = peer;
+        }
+        else
+        {
+            node = alternate[0];
+        }
+        uint8_t tid = (uint8_t)(i & 31);
         incomingRequestSource(node, 11, 1, (int32_t)i, tid, 0);
         device_registry_round();
         TEST_ASSERT_EQUAL(ERR_OK, device_registry_next_command(3, &current));
@@ -657,10 +799,12 @@ static void test_expired_inbox_cannot_overwrite_reused_cache_or_new_reply_permit
 static void test_both_command_roles_fit_the_extra_nine_kib_startup_budget(void)
 {
     device_registry_remote_can_init();
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     submit(171);
-    uint8_t tid, bytes[10];
+    uint8_t tid;
+    uint8_t bytes[10];
     TEST_ASSERT_EQUAL(10, query(&tid, bytes));
     response(peer, tid, 123, ERR_OK);
     result(171, 123, ERR_OK);
@@ -727,7 +871,16 @@ static void test_resume_cutoff_rejects_an_inbox_that_arrived_before_pause(void)
 static void test_reassembly_does_not_refresh_an_old_first_frame_deadline(void)
 {
     device_registry_remote_can_init();
-    uint8_t data[8] = {11, 0, 1, 0, 55, 0, 0, 0};
+    uint8_t data[8] = {
+        11,
+        0,
+        1,
+        0,
+        55,
+        0,
+        0,
+        0,
+    };
     uint16_t crc = crc16(data, 8);
     CanFrame f = {.id = (2u << 26) | (1u << 25) | (1u << 24) | (201u << 14) |
                         ((uint32_t)local << 7) | peer,
@@ -736,6 +889,7 @@ static void test_reassembly_does_not_refresh_an_old_first_frame_deadline(void)
     memcpy(f.data, data, 7);
     f.data[7] = 0xa0;
     simCanInject(&f);
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -748,6 +902,7 @@ static void test_reassembly_does_not_refresh_an_old_first_frame_deadline(void)
     f.data[2] = (uint8_t)crc;
     f.data[3] = 0x40;
     simCanInject(&f);
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
@@ -767,7 +922,8 @@ static void test_reassembly_does_not_refresh_an_old_first_frame_deadline(void)
 static void test_command_only_devices_become_ready_from_a_timely_success_on_either_board(void)
 {
     submit(172);
-    uint8_t tid, bytes[10];
+    uint8_t tid;
+    uint8_t bytes[10];
     TEST_ASSERT_EQUAL(10, query(&tid, bytes));
     response(peer, tid, 123, ERR_OK);
     result(172, 123, ERR_OK);
@@ -796,7 +952,14 @@ static void test_remote_entry_node_cache_tracks_mapping_and_hides_lost_nodes(voi
     device_registry_round();
     device_registry_entry(0, &entry);
     TEST_ASSERT_EQUAL(peer, entry.node);
-    peer = local == 3 ? 4 : 3;
+    if (local == 3)
+    {
+        peer = 4;
+    }
+    else
+    {
+        peer = 3;
+    }
     lifetime++;
     simAdvanceUs(100001);
     device_registry_round();
@@ -815,7 +978,8 @@ static void test_remote_entry_node_cache_tracks_mapping_and_hides_lost_nodes(voi
 static void test_old_queued_response_cannot_consume_the_live_request_or_poison_its_session(void)
 {
     submit(173);
-    uint8_t tid, bytes[10];
+    uint8_t tid;
+    uint8_t bytes[10];
     TEST_ASSERT_EQUAL(10, query(&tid, bytes));
     CanFrame f = {.id = (2u << 26) | (1u << 25) | (201u << 14) | ((uint32_t)local << 7) | peer,
                   .len = 7,
@@ -824,6 +988,7 @@ static void test_old_queued_response_cannot_consume_the_live_request_or_poison_i
     f.data[1] = 3;
     f.data[6] = (uint8_t)(0xe0 | tid);
     simCanInject(&f);
+
     while (hal_queue_receive(can, &f, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));

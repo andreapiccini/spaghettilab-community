@@ -6,7 +6,11 @@
 #ifndef SBB_LIGHT_TRACE_ATTR
 #define SBB_LIGHT_TRACE_ATTR
 #endif
-static atomic_uint traceRequest, traceIrq, tracePhase, traceIrqPhase, traceIrqTask;
+static atomic_uint traceRequest;
+static atomic_uint traceIrq;
+static atomic_uint tracePhase;
+static atomic_uint traceIrqPhase;
+static atomic_uint traceIrqTask;
 #include "critical_window_trace.inc"
 #include "syscall_trace.inc"
 #include "latency_census.inc"
@@ -24,18 +28,34 @@ _Static_assert(sizeof(HalDeadlineLockTrace) + sizeof(traceRequest) + sizeof(trac
 
 void hal_deadline_trace_request(uint8_t on)
 {
-    unsigned old = atomic_load_explicit(&traceRequest, memory_order_relaxed), next;
+    unsigned old = atomic_load_explicit(&traceRequest, memory_order_relaxed);
+    unsigned next;
+
     do
     {
         /* Zero cannot enable: explicit OFF must precede ON. Each OFF changes
          * generation even if Runtime has not observed the previous request. */
-        next = on ? (old ? old | 1u : 0u) : ((old & ~1u) + 2u);
+        if (on)
+        {
+            if (old)
+            {
+                next = old | 1u;
+            }
+            else
+            {
+                next = 0u;
+            }
+        }
+        else
+        {
+            next = ((old & ~1u) + 2u);
+        }
         if (!on && !next)
         {
             next = 2u;
         }
-    } while (!atomic_compare_exchange_weak_explicit(&traceRequest, &old, next, memory_order_release,
-                                                    memory_order_relaxed));
+    } while (!atomic_compare_exchange_weak_explicit(
+        &traceRequest, &old, next, memory_order_release, memory_order_relaxed));
 }
 
 void hal_deadline_trace_poll(void)
@@ -104,7 +124,8 @@ void hal_deadline_trace_lock_end(const HalDeadlineLockSample *sample, uint32_t l
     {
         return;
     }
-    uint32_t end = (uint32_t)hal_time_us(), elapsed = end - sample->begin_us;
+    uint32_t end = (uint32_t)hal_time_us();
+    uint32_t elapsed = end - sample->begin_us;
     uint32_t irq = atomic_load_explicit(&traceIrq, memory_order_acquire);
     if (elapsed >= 0x80000000u || sbb_deadline_lock_trace.count == UINT32_MAX)
     {
@@ -244,7 +265,8 @@ void SBB_LIGHT_TRACE_ATTR hal_deadline_trace_resume(void)
     {
         return;
     }
-    uint32_t now = (uint32_t)hal_time_us(), elapsed = now - c.deadline_us;
+    uint32_t now = (uint32_t)hal_time_us();
+    uint32_t elapsed = now - c.deadline_us;
     sbb_deadline_resume_trace.current.flags = 0;
     if (!(c.flags & 4u) || elapsed >= 0x80000000u || now - c.entered_us >= 0x80000000u ||
         c.ready_us - c.entered_us >= 0x80000000u || c.ready_us - c.deadline_us >= 0x80000000u)

@@ -1,0 +1,45 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index e60095c..347b6d6 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -590,6 +590,14 @@ if(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT)
+   add_compile_definitions(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT=1)
+ endif()
+ 
++option(SBB_EXPERIMENT_PREFIX_IRQ_DISPATCH_IRAM "Place unchanged IRQ event dispatch before VM checkpoint in IRAM" OFF)
++if(SBB_EXPERIMENT_PREFIX_IRQ_DISPATCH_IRAM)
++  if(NOT SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT)
++    message(FATAL_ERROR "IRQ dispatch placement requires established heartbeat prefix profile")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_PREFIX_IRQ_DISPATCH_IRAM=1)
++endif()
++
+ option(SBB_DIAG_TIMER_PERF "Temporary paired cache/normal-level cycle attribution after original VM clock" OFF)
+ if(SBB_DIAG_TIMER_PERF)
+   if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_R2_WAKE_CLUSTER_EXTENDED_IRAM OR NOT SBB_EXPERIMENT_RUNTIME_PREFIX_IRAM OR SBB_DIAG_TIMER_RESIDUAL_MINI OR SBB_DIAG_DEADLINE_TRACE OR SBB_DIAG_R2_LATENCY_LIGHT OR SBB_DIAG_R2_SWITCH_CENSUS OR SBB_DIAG_I2C_STAGES)
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 0fc3da3..673bd17 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -44,6 +44,10 @@ endif()
+ if(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT)
+   list(APPEND _timing_ldfragments runtime_prefix_heartbeat.lf)
+ endif()
++if(SBB_EXPERIMENT_PREFIX_IRQ_DISPATCH_IRAM)
++  list(APPEND _timing_ldfragments runtime_prefix_irq_dispatch.lf)
++endif()
++
+ 
+ if(SBB_EXPERIMENT_PM_RUNTIME_IRAM)
+   list(APPEND _timing_ldfragments program_manager_runtime.lf)
+diff --git a/firmware/platform/esp32s3/runtime_prefix_irq_dispatch.lf b/firmware/platform/esp32s3/runtime_prefix_irq_dispatch.lf
+new file mode 100644
+index 0000000..f7870cc
+--- /dev/null
++++ b/firmware/platform/esp32s3/runtime_prefix_irq_dispatch.lf
+@@ -0,0 +1,5 @@
++# Placement only: original FIFO dispatch, including nonempty path.
++[mapping:sbb_runtime_prefix_irq_dispatch]
++archive: libinternal_bus.a
++entries:
++    internal_bus:internal_bus_dispatch_irq (noflash_text)

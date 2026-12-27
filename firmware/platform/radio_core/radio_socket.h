@@ -4,10 +4,13 @@
 
 typedef struct
 {
-    int listener, client;
-    uint32_t operation, generation;
+    int listener;
+    int client;
+    uint32_t operation;
+    uint32_t generation;
     uint16_t port;
-    uint8_t pendingSize, pending[64];
+    uint8_t pendingSize;
+    uint8_t pending[64];
 } RadioSocket;
 
 void radio_socket_init(RadioSocket *socket);

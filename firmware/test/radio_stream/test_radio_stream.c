@@ -13,9 +13,15 @@
 #include "sim_control.h"
 #include "error_codes.h"
 static HalQueue *queue;
-static sbb_Frame tx, rx, forwarded;
-static uint8_t bytes[8192], psk[32];
-static unsigned size, at, calls, forwards;
+static sbb_Frame tx;
+static sbb_Frame rx;
+static sbb_Frame forwarded;
+static uint8_t bytes[8192];
+static uint8_t psk[32];
+static unsigned size;
+static unsigned at;
+static unsigned calls;
+static unsigned forwards;
 static RadioSecurity client;
 static RadioTransport kind;
 static uint32_t peer;
@@ -24,6 +30,7 @@ static uint64_t uid;
 static ErrorCode roundFlow(void)
 {
     UsbEvent e;
+
     while (hal_queue_receive(queue, &e, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&e));
@@ -33,8 +40,10 @@ static ErrorCode roundFlow(void)
 
 static void usbSend(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &n));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, n, wire, sizeof wire, &m));
     simUsbInject(wire, m);
@@ -46,6 +55,7 @@ static void usbReply(void)
     unsigned n = simUsbTake(bytes, sizeof bytes);
     TEST_ASSERT_GREATER_THAN(0, n);
     unsigned end = 0;
+
     while (end < n && bytes[end])
     {
         end++;
@@ -121,6 +131,7 @@ static void radioReply(uint8_t secure)
 {
     take();
     unsigned end = at;
+
     while (end < size && bytes[end])
     {
         end++;
@@ -130,17 +141,35 @@ static void radioReply(uint8_t secure)
     uint16_t n;
     TEST_ASSERT_EQUAL(ERR_OK,
                       message_codec_unframe(bytes + at, (uint16_t)(end - at), raw, sizeof raw, &n));
-    TEST_ASSERT_EQUAL(ERR_OK, secure ? radio_security_open(&client, raw, n, &rx)
-                                     : message_codec_decode(raw, n, &rx));
+    UNITY_INT selectedActual;
+    if (secure)
+    {
+        selectedActual = radio_security_open(&client, raw, n, &rx);
+    }
+    else
+    {
+        selectedActual = message_codec_decode(raw, n, &rx);
+    }
+    TEST_ASSERT_EQUAL(ERR_OK, selectedActual);
     at = end + 1;
 }
 
 static void radioSend(uint8_t secure)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
-    TEST_ASSERT_EQUAL(ERR_OK, secure ? radioSecuritySeal(&client, &tx, raw, sizeof raw, &n)
-                                     : message_codec_encode(&tx, raw, sizeof raw, &n));
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
+    UNITY_INT selectedActual2;
+    if (secure)
+    {
+        selectedActual2 = radioSecuritySeal(&client, &tx, raw, sizeof raw, &n);
+    }
+    else
+    {
+        selectedActual2 = message_codec_encode(&tx, raw, sizeof raw, &n);
+    }
+    TEST_ASSERT_EQUAL(ERR_OK, selectedActual2);
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, n, wire, sizeof wire, &m));
     TEST_ASSERT_EQUAL(ERR_OK, simRadioInject(kind, peer, wire, m));
     (void)roundFlow();
@@ -160,6 +189,7 @@ static void authenticate(void)
     tx.request_id = 10;
     tx.which_body = sbb_Frame_radio_handshake_tag;
     tx.body.radio_handshake.client_nonce.size = 32;
+
     for (unsigned i = 0; i < 32; i++)
     {
         tx.body.radio_handshake.client_nonce.bytes[i] = (uint8_t)(i + peer);
@@ -172,7 +202,8 @@ static void authenticate(void)
         .uid = uid, .session = rx.body.radio_handshake.session, .transport = (uint8_t)kind};
     memcpy(c.client_nonce, rx.body.radio_handshake.client_nonce.bytes, 32);
     memcpy(c.nonce, rx.body.radio_handshake.nonce.bytes, 32);
-    uint8_t proof[32], nonce[32];
+    uint8_t proof[32];
+    uint8_t nonce[32];
     radio_pairing_proof(psk, &c, 0, proof);
     TEST_ASSERT_EQUAL_MEMORY(proof, rx.body.radio_handshake.proof.bytes, 32);
     memset(&tx, 0, sizeof tx);
@@ -207,8 +238,16 @@ static void login(void)
     TEST_ASSERT_EQUAL(sbb_Frame_info_tag, rx.which_body);
     flow_channel_linked(&linked);
     TEST_ASSERT_TRUE(linked);
-    TEST_ASSERT_EQUAL(kind == RADIO_WIFI ? CHANNEL_WIFI : CHANNEL_BLE,
-                      flow_channel_active_channel());
+    UNITY_INT selectedExpected;
+    if (kind == RADIO_WIFI)
+    {
+        selectedExpected = CHANNEL_WIFI;
+    }
+    else
+    {
+        selectedExpected = CHANNEL_BLE;
+    }
+    TEST_ASSERT_EQUAL(selectedExpected, flow_channel_active_channel());
     size = at = 0;
 }
 
@@ -384,8 +423,10 @@ static void test_bad_mac_and_replay_cannot_refresh_keepalive(void)
     memset(&tx, 0, sizeof tx);
     tx.request_id = 24;
     tx.which_body = sbb_Frame_ping_tag;
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
     TEST_ASSERT_EQUAL(ERR_OK, radioSecuritySeal(&client, &tx, raw, sizeof raw, &n));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, n, wire, sizeof wire, &m));
     TEST_ASSERT_EQUAL(ERR_OK, simRadioInject(kind, peer, wire, m));
@@ -506,8 +547,9 @@ static void test_maximum_contract_samples_fit_authenticated_budget(void)
     uint8_t raw[600];
     uint16_t n;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, FLOW_RADIO_RAW_MAX, &n));
-    TEST_ASSERT_EQUAL(ERR_OK, flow_channel_send_session(CHANNEL_WIFI, &tx, PRIORITY_VALUES,
-                                                        flow_channel_epoch(), 1));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        flow_channel_send_session(CHANNEL_WIFI, &tx, PRIORITY_VALUES, flow_channel_epoch(), 1));
     (void)roundFlow();
     radioReply(1);
     TEST_ASSERT_EQUAL(512, rx.body.samples.data.size);
@@ -581,8 +623,10 @@ static void test_reconnect_cannot_reuse_old_keys_or_partial_input(void)
     memset(&tx, 0, sizeof tx);
     tx.request_id = 29;
     tx.which_body = sbb_Frame_ping_tag;
-    uint8_t raw[600], wire[600];
-    uint16_t n, m;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t m;
     TEST_ASSERT_EQUAL(ERR_OK, radioSecuritySeal(&client, &tx, raw, sizeof raw, &n));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, n, wire, sizeof wire, &m));
     TEST_ASSERT_EQUAL(ERR_OK, simRadioInject(kind, peer, wire, m / 2));
@@ -609,6 +653,7 @@ static void test_oversized_input_discards_through_delimiter_and_recovers(void)
     login();
     uint8_t noise[500];
     memset(noise, 1, sizeof noise);
+
     for (unsigned i = 0; i < 3; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, simRadioInject(kind, peer, noise, sizeof noise));

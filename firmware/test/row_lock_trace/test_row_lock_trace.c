@@ -7,7 +7,8 @@
 #if defined(SBB_SIM_THREADS) && SBB_SIM_THREADS
 #include <stdatomic.h>
 #endif
-static HalLock *watched, *other;
+static HalLock *watched;
+static HalLock *other;
 
 static void enable(void)
 {
@@ -38,7 +39,10 @@ void tearDown(void)
     simReset();
 }
 #if defined(SBB_SIM_THREADS) && SBB_SIM_THREADS
-static atomic_uint request, held, finished, error;
+static atomic_uint request;
+static atomic_uint held;
+static atomic_uint finished;
+static atomic_uint error;
 
 static void holder(void)
 {
@@ -70,6 +74,7 @@ static void test_real_holder_release_and_wait_are_correlated_across_threads(void
     atomic_store(&error, 0);
     TEST_ASSERT_EQUAL(ERR_OK, hal_context_create(holder, CONTEXT_COMM, GROUP_SYSTEM, 3, 4096));
     unsigned matched = 0;
+
     for (unsigned trial = 0; trial < 16; ++trial)
     {
         enable();
@@ -78,6 +83,7 @@ static void test_real_holder_release_and_wait_are_correlated_across_threads(void
         hal_deadline_trace_wait(hal_time_us() + 100);
         atomic_store(&request, 1);
         uint64_t limit = hal_time_us() + 1000000;
+
         while (!atomic_load(&held) && hal_time_us() < limit)
         {
             simAdvanceUs(20);
@@ -112,6 +118,7 @@ static void test_real_holder_release_and_wait_are_correlated_across_threads(void
         TEST_ASSERT_EQUAL(sbb_critical_window_trace.worst.id, p->wait_id);
         TEST_ASSERT_EQUAL(p->program_epoch, sbb_critical_window_trace.worst.program_epoch);
         limit = hal_time_us() + 1000000;
+
         while (!atomic_load(&finished) && hal_time_us() < limit)
         {
             simAdvanceUs(20);
@@ -263,8 +270,8 @@ static void test_cancel_drops_pending_and_wrap_keeps_nonnegative_intervals(void)
     hal_row_lock_trace_take_end(watched, 0x444, 1);
     hal_deadline_trace_ready();
     hal_deadline_trace_resume();
-    TEST_ASSERT_EQUAL(40, sbb_row_lock_trace.worst.wait_end_us -
-                              sbb_row_lock_trace.worst.wait_begin_us);
+    TEST_ASSERT_EQUAL(
+        40, sbb_row_lock_trace.worst.wait_end_us - sbb_row_lock_trace.worst.wait_begin_us);
     TEST_ASSERT_EQUAL(7, sbb_row_lock_trace.worst.flags);
     TEST_ASSERT_EQUAL(ERR_OK, hal_unlock(watched));
 }

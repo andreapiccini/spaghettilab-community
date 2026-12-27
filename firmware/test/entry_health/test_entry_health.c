@@ -15,6 +15,7 @@ static uint8_t power[16];
 void setUp(void)
 {
     test_reset_all();
+
     for (unsigned i = 0; i < sizeof power; ++i)
     {
         power[i] = 0;
@@ -43,8 +44,9 @@ static void drive(unsigned ms, ContextId missing)
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
             ,
             CONTEXT_SERVICE /* Exercise the real R2 worker, not a fake heartbeat. */
-#endif
+#endif,
         };
+
         for (unsigned i = 0; i < sizeof ids / sizeof ids[0]; ++i)
         {
             if (ids[i] != missing)
@@ -70,10 +72,12 @@ static void test_runtime_stall_cuts_outputs_and_confirms_gate_readback(void)
     TEST_ASSERT_TRUE(cause.isolated);
     TEST_ASSERT_EQUAL(ERR_OK, cause.cleanup_error);
     TEST_ASSERT_EQUAL(0, simGetSignal(SIGNAL_VPORT_EN));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(PIN_INPUT, simGetRowPinMode(row));
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
+
         for (unsigned col = 0; col < 8; ++col)
         {
             TEST_ASSERT_FALSE(simGetMatrix(row, col));
@@ -134,6 +138,7 @@ static void test_busy_generator_stop_trips_health_while_all_contexts_are_alive(v
     TEST_ASSERT_EQUAL(ERR_OK, hal_safety_output_state(&inhibited));
     TEST_ASSERT_TRUE(inhibited);
     TEST_ASSERT_EQUAL(0, simGetSignal(SIGNAL_VPORT_EN));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(PIN_INPUT, simGetRowPinMode(row));

@@ -14,12 +14,16 @@
 typedef struct
 {
     uint16_t network;
-    uint8_t used, local;
+    uint8_t used;
+    uint8_t local;
     TopicKind kind;
 } Observed;
 
 static Observed observed[D32_FLOW_SUBSCRIPTIONS];
-static uint8_t subscriber, event_pending, fault_subscriber, fault_pending;
+static uint8_t subscriber;
+static uint8_t event_pending;
+static uint8_t fault_subscriber;
+static uint8_t fault_pending;
 static Event fault_event;
 static Event pending_event;
 
@@ -46,9 +50,11 @@ void flow_bridge_clear(void)
         }
     }
     Event e;
+
     while (internal_bus_next_event(subscriber, &e) == ERR_OK)
     {
     }
+
     while (internal_bus_next_event(fault_subscriber, &e) == ERR_OK)
     {
     }
@@ -99,7 +105,9 @@ void flow_handle_subscribe(FlowChannel channel, const sbb_Frame *request)
     {
         err = BUS_UNKNOWN_TOPIC;
     }
-    int found = -1, freeSlot = -1;
+    int found = -1;
+    int freeSlot = -1;
+
     for (unsigned i = 0; i < D32_FLOW_SUBSCRIPTIONS; i++)
     {
         if (observed[i].used && observed[i].network == s->network)
@@ -132,12 +140,14 @@ void flow_handle_subscribe(FlowChannel channel, const sbb_Frame *request)
                 }
                 observed[found].used = 0;
             }
+
             /* Remove already batched values for the unsubscribed network. */
             for (unsigned i = 0; i < batch.items_count;)
             {
                 if (batch.items[i].network == s->network)
                 {
-                    memmove(&batch.items[i], &batch.items[i + 1],
+                    memmove(&batch.items[i],
+                            &batch.items[i + 1],
                             (batch.items_count - i - 1u) * sizeof batch.items[0]);
                     batch.items_count--;
                 }
@@ -159,9 +169,27 @@ void flow_handle_subscribe(FlowChannel channel, const sbb_Frame *request)
         {
             err = BUS_TOO_MANY_SUBSCRIPTIONS;
         }
+        uint32_t selectedMinIntervalUs;
+        if (s->max_rate_hz)
+        {
+            selectedMinIntervalUs = 1000000u / s->max_rate_hz;
+        }
+        else
+        {
+            selectedMinIntervalUs = 0;
+        }
+        float selectedThreshold;
+        if (isnan(s->threshold))
+        {
+            selectedThreshold = 0;
+        }
+        else
+        {
+            selectedThreshold = s->threshold;
+        }
         SubscribeFilter filter = {.deadband = s->deadband,
-                                  .min_interval_us = s->max_rate_hz ? 1000000u / s->max_rate_hz : 0,
-                                  .threshold = isnan(s->threshold) ? 0 : s->threshold,
+                                  .min_interval_us = selectedMinIntervalUs,
+                                  .threshold = selectedThreshold,
                                   .has_threshold = !isnan(s->threshold)};
         if (!isfinite(s->deadband) || s->deadband < 0 ||
             (!isnan(s->threshold) && !isfinite(s->threshold)))
@@ -174,8 +202,16 @@ void flow_handle_subscribe(FlowChannel channel, const sbb_Frame *request)
         }
         if (err == ERR_OK)
         {
-            observed[found >= 0 ? found : freeSlot] =
-                (Observed){(uint16_t)s->network, 1, info.local, info.kind};
+            int observedSlot;
+            if (found >= 0)
+            {
+                observedSlot = found;
+            }
+            else
+            {
+                observedSlot = freeSlot;
+            }
+            observed[observedSlot] = (Observed){(uint16_t)s->network, 1, info.local, info.kind};
         }
     }
     (void)flow_channel_reply_result(channel, request->request_id, err, 0);
@@ -184,12 +220,28 @@ void flow_handle_subscribe(FlowChannel channel, const sbb_Frame *request)
 /* COM-06: Flow must both own a topic and have permission to write it. */
 void flow_handle_write(FlowChannel channel, const sbb_Frame *request)
 {
-    const sbb_Write *w =
-        request->which_body == sbb_Frame_write_tag ? &request->body.write : &request->body.emit;
+    const sbb_Write *selectedW;
+    if (request->which_body == sbb_Frame_write_tag)
+    {
+        selectedW = &request->body.write;
+    }
+    else
+    {
+        selectedW = &request->body.emit;
+    }
+    const sbb_Write *w = selectedW;
     TopicInfo info;
-    ErrorCode err = w->network > UINT16_MAX ? BUS_UNKNOWN_TOPIC
-                                            : internal_bus_info((uint16_t)w->network, &info);
-    uint8_t bytes[8], len = 0;
+    ErrorCode err;
+    if (w->network > UINT16_MAX)
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
+    else
+    {
+        err = internal_bus_info((uint16_t)w->network, &info);
+    }
+    uint8_t bytes[8];
+    uint8_t len = 0;
     if (err == ERR_OK && (info.owner != OWNER_FLOW || !(info.flags & TOPIC_FLAG_WRITABLE)))
     {
         err = BUS_NOT_OWNER;
@@ -282,6 +334,7 @@ void flow_bridge_round(uint8_t linked)
     if (program_epoch != epoch)
     {
         program_epoch = epoch;
+
         for (unsigned i = 0; i < D32_FLOW_SUBSCRIPTIONS; i++)
         {
             if (observed[i].used && observed[i].network >= 256)
@@ -294,12 +347,14 @@ void flow_bridge_round(uint8_t linked)
     if (!linked)
     {
         Event discarded;
+
         while (internal_bus_next_event(fault_subscriber, &discarded) == ERR_OK)
         {
         }
         fault_pending = 0;
         return;
     }
+
     /* SAF-02: dedicated automatic Fault delivery, independent of user topic
      * subscriptions; build the large frame only in comm, never in safety. */
     for (unsigned n = 0; n < INTERNAL_BUS_QUEUE_EVENTS; ++n)
@@ -324,14 +379,21 @@ void flow_bridge_round(uint8_t linked)
         outgoing->which_body = sbb_Frame_fault_tag;
         outgoing->body.fault.code = (uint16_t)(d[0] | (d[1] << 8));
         outgoing->body.fault.rows = (uint16_t)(d[2] | (d[3] << 8));
-        outgoing->body.fault.current_ma =
-            raw <= INT32_MAX ? (int32_t)raw : (int32_t)((int64_t)raw - 4294967296LL);
+        if (raw <= INT32_MAX)
+        {
+            outgoing->body.fault.current_ma = (int32_t)raw;
+        }
+        else
+        {
+            outgoing->body.fault.current_ma = (int32_t)((int64_t)raw - 4294967296LL);
+        }
         if (flow_reply_send(CHANNEL_USB, PRIORITY_FAULT, 0) != ERR_OK)
         {
             break;
         }
         fault_pending = 0;
     }
+
     for (unsigned n = 0; n < INTERNAL_BUS_QUEUE_EVENTS; n++)
     {
         if (!event_pending)
@@ -343,6 +405,7 @@ void flow_bridge_round(uint8_t linked)
             event_pending = 1;
         }
         const Observed *o = NULL;
+
         for (unsigned i = 0; i < D32_FLOW_SUBSCRIPTIONS; i++)
         {
             if (observed[i].used && observed[i].local == pending_event.topic)
@@ -374,6 +437,7 @@ void flow_bridge_round(uint8_t linked)
     {
         return;
     }
+
     for (unsigned i = 0; i < D32_FLOW_SUBSCRIPTIONS; i++)
     {
         Observed *o = &observed[i];

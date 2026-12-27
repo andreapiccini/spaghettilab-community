@@ -27,7 +27,8 @@ typedef enum
 typedef struct
 {
     uint8_t wifi_station;
-    char ssid[33], password[65];
+    char ssid[33];
+    char password[65];
     uint16_t port;
 } RadioConfig;
 
@@ -41,13 +42,17 @@ typedef enum
 typedef struct
 {
     uint32_t generation;
-    uint8_t kind, transport, length, data[64];
+    uint8_t kind;
+    uint8_t transport;
+    uint8_t length;
+    uint8_t data[64];
 } RadioEvent;
 
 typedef struct
 {
     uint32_t generation;
-    uint8_t state, connected;
+    uint8_t state;
+    uint8_t connected;
     ErrorCode error;
 } RadioStatus;
 

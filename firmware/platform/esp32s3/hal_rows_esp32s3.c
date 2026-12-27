@@ -23,10 +23,12 @@ typedef struct
     uint8_t matrix;
 } Request;
 
-static HalQueue *requests, *bus_done;
+static HalQueue *requests;
+static HalQueue *bus_done;
 static atomic_uchar initialized;
 static atomic_uchar matrix_presence;
-static uint8_t ready, matrix_ready;
+static uint8_t ready;
+static uint8_t matrix_ready;
 static uint16_t shadow[2];
 
 ErrorCode hal_matrix_presence_set(MatrixPresence presence)
@@ -58,16 +60,35 @@ static ErrorCode transfer(uint8_t addr, uint8_t *tx, uint16_t n, uint8_t *rx, ui
         return err;
     }
     HalCompletion c;
+
     /* Do not abandon a buffer that the bus driver may still be using. */
     while (hal_queue_receive(bus_done, &c, 1000000) != ERR_OK)
     {
     }
-    return c.status != ERR_OK ? c.status : c.length == len ? ERR_OK : HAL_IO;
+    if (c.status != ERR_OK)
+    {
+        return c.status;
+    }
+    else
+    {
+        if (c.length == len)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return HAL_IO;
+        }
+    }
 }
 
 static ErrorCode writeWord(uint8_t addr, uint8_t reg, uint16_t value)
 {
-    uint8_t tx[3] = {reg, (uint8_t)value, (uint8_t)(value >> 8)};
+    uint8_t tx[3] = {
+        reg,
+        (uint8_t)value,
+        (uint8_t)(value >> 8),
+    };
     return transfer(addr, tx, 3, NULL, 0);
 }
 
@@ -77,19 +98,39 @@ static ErrorCode safeStart(void)
     {
         return ERR_OK;
     }
+
     /* Latch safe values on BOTH expanders before enabling ANY output. */
     for (unsigned i = 0; i < 2; ++i)
     {
-        ErrorCode err = writeWord(i ? 0x22 : 0x20, 2, 0x5555);
+        uint8_t selectedAddr;
+        if (i)
+        {
+            selectedAddr = 0x22;
+        }
+        else
+        {
+            selectedAddr = 0x20;
+        }
+        ErrorCode err = writeWord(selectedAddr, 2, 0x5555);
         if (err != ERR_OK)
         {
             return err;
         }
         shadow[i] = 0x5555;
     }
+
     for (unsigned i = 0; i < 2; ++i)
     {
-        ErrorCode err = writeWord(i ? 0x22 : 0x20, 6, 0);
+        uint8_t selectedAddr2;
+        if (i)
+        {
+            selectedAddr2 = 0x22;
+        }
+        else
+        {
+            selectedAddr2 = 0x20;
+        }
+        ErrorCode err = writeWord(selectedAddr2, 6, 0);
         if (err != ERR_OK)
         {
             return err;
@@ -102,7 +143,10 @@ static ErrorCode safeStart(void)
 /* ROW-03: the protocol table is CH446_PROTOCOL.md; P/S is tied low. */
 static ErrorCode matrixWrite(uint8_t level)
 {
-    uint8_t tx[2] = {2, level};
+    uint8_t tx[2] = {
+        2,
+        level,
+    };
     return transfer(board_matrix.expander_addr, tx, 2, NULL, 0);
 }
 
@@ -128,6 +172,7 @@ static ErrorCode matrixExecute(RowId row, uint8_t connect)
     }
     uint8_t levels[CH446_STEPS];
     ch446Levels(row, 7, connect, levels);
+
     for (unsigned i = 0; i < CH446_STEPS; ++i)
     {
         err = matrixWrite(levels[i]);
@@ -164,10 +209,12 @@ static ErrorCode execute(const Request *r)
     }
     const RowPin *pin = &board_rows[r->row];
     unsigned bank = pin->expander_addr == 0x22;
-    uint16_t p = (uint16_t)(1u << pin->p_bit), n = (uint16_t)(1u << pin->n_bit);
+    uint16_t p = (uint16_t)(1u << pin->p_bit);
+    uint16_t n = (uint16_t)(1u << pin->n_bit);
     if (r->out)
     {
-        uint8_t reg = 2, rx[2];
+        uint8_t reg = 2;
+        uint8_t rx[2];
         err = transfer(pin->expander_addr, &reg, 1, rx, 2);
         if (err != ERR_OK)
         {
@@ -180,7 +227,21 @@ static ErrorCode execute(const Request *r)
             return HAL_FORBIDDEN;
         }
         shadow[bank] = actual;
-        *r->out = !(actual & p) ? GATES_VCC : (actual & n) ? GATES_GND : GATES_HIZ;
+        if (!(actual & p))
+        {
+            *r->out = GATES_VCC;
+        }
+        else
+        {
+            if ((actual & n))
+            {
+                *r->out = GATES_GND;
+            }
+            else
+            {
+                *r->out = GATES_HIZ;
+            }
+        }
         return ERR_OK;
     }
     uint16_t off = (uint16_t)((shadow[bank] | p) & ~n);
@@ -190,9 +251,22 @@ static ErrorCode execute(const Request *r)
         return err;
     }
     shadow[bank] = off;
-    uint16_t target = r->state == GATES_VCC   ? (uint16_t)(off & ~p)
-                      : r->state == GATES_GND ? (uint16_t)(off | n)
-                                              : off;
+    uint16_t target;
+    if (r->state == GATES_VCC)
+    {
+        target = (uint16_t)(off & ~p);
+    }
+    else
+    {
+        if (r->state == GATES_GND)
+        {
+            target = (uint16_t)(off | n);
+        }
+        else
+        {
+            target = off;
+        }
+    }
     err = writeWord(pin->expander_addr, 2, target);
     if (err == ERR_OK)
     {
@@ -204,6 +278,7 @@ static ErrorCode execute(const Request *r)
 static void rowsTask(void *arg)
 {
     (void)arg;
+
     for (;;)
     {
         Request r;
@@ -238,7 +313,14 @@ static ErrorCode startWorker(void)
     unsigned char expected = 0;
     if (!atomic_compare_exchange_strong(&initialized, &expected, 1))
     {
-        return expected == 2 ? ERR_OK : HAL_BUSY;
+        if (expected == 2)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return HAL_BUSY;
+        }
     }
     ErrorCode err = hal_queue_create(16, sizeof(Request), &requests);
     if (err == ERR_OK)
@@ -251,7 +333,16 @@ static ErrorCode startWorker(void)
         err = SYS_OUT_OF_MEMORY;
     }
     /* A failed initialization is latched; do not leak queues on each retry. */
-    atomic_store(&initialized, err == ERR_OK ? 2 : 3);
+    uint32_t selectedState;
+    if (err == ERR_OK)
+    {
+        selectedState = 2;
+    }
+    else
+    {
+        selectedState = 3;
+    }
+    atomic_store(&initialized, selectedState);
     return err;
 }
 
@@ -317,7 +408,14 @@ ErrorCode hal_matrix_connect(RowId row, uint8_t column, uint8_t connect, Complet
     if (presence == MATRIX_ABSENT)
     {
         HalCompletion complete = {done.operation_id, ERR_OK, 0};
-        return done.queue ? hal_queue_send(done.queue, &complete) : ERR_OK;
+        if (done.queue)
+        {
+            return hal_queue_send(done.queue, &complete);
+        }
+        else
+        {
+            return ERR_OK;
+        }
     }
     ErrorCode err = startWorker();
     if (err != ERR_OK)

@@ -5,7 +5,13 @@
 #include "sim_control.h"
 #include "hmac_sha256.h"
 #include "error_codes.h"
-static uint8_t present = 1, root = 1, stored, key[32], failRead, failWrite, failErase;
+static uint8_t present = 1;
+static uint8_t root = 1;
+static uint8_t stored;
+static uint8_t key[32];
+static uint8_t failRead;
+static uint8_t failWrite;
+static uint8_t failErase;
 static uint64_t randomSerial;
 
 void simRadioSecretReset(int power_on)
@@ -84,7 +90,14 @@ ErrorCode hal_radio_secret_set(const uint8_t psk[32])
         key[0] ^= 1;
         return ERR_OK;
     } /* acknowledged corrupt write */
-    return failure ? HAL_IO : ERR_OK; /* mode2 models an unknown commit outcome */
+    if (failure)
+    {
+        return HAL_IO;
+    }
+    else
+    {
+        return ERR_OK;
+    } /* mode2 models an unknown commit outcome */
 }
 
 ErrorCode hal_radio_secret_erase(void)
@@ -117,6 +130,7 @@ ErrorCode hal_radio_random(uint8_t *bytes, uint16_t len)
         return HAL_BUSY;
     }
     uint8_t running = 0;
+
     for (unsigned i = 0; i < RADIO_TRANSPORT_COUNT; i++)
     {
         RadioStatus status;
@@ -130,6 +144,7 @@ ErrorCode hal_radio_random(uint8_t *bytes, uint16_t len)
     {
         return HAL_BUSY;
     }
+
     for (unsigned offset = 0; offset < len;)
     {
         if (randomSerial == UINT64_MAX)
@@ -137,8 +152,10 @@ ErrorCode hal_radio_random(uint8_t *bytes, uint16_t len)
             crypto_wipe(bytes, len);
             return HAL_IO;
         }
-        uint8_t serial[8], digest[32];
+        uint8_t serial[8];
+        uint8_t digest[32];
         uint64_t n = ++randomSerial;
+
         for (unsigned i = 0; i < 8; i++)
         {
             serial[i] = (uint8_t)n;

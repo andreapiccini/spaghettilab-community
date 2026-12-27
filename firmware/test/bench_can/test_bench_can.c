@@ -10,12 +10,25 @@
 #include "hal_comm.h"
 #include "hal_platform_services.h"
 #include "error_codes.h"
-static unsigned created, tasks, admitted, results, queuedFrames, received;
-static uint8_t createFail, taskFail, queue_full, txStuck, verifySequence;
-static uint64_t latency, admitTime;
-static uint64_t now, deadline;
+static unsigned created;
+static unsigned tasks;
+static unsigned admitted;
+static unsigned results;
+static unsigned queuedFrames;
+static unsigned received;
+static uint8_t createFail;
+static uint8_t taskFail;
+static uint8_t queue_full;
+static uint8_t txStuck;
+static uint8_t verifySequence;
+static uint64_t latency;
+static uint64_t admitTime;
+static uint64_t now;
+static uint64_t deadline;
 static uint32_t currentToken;
-static ErrorCode completion, receiverResult, admissionError;
+static ErrorCode completion;
+static ErrorCode receiverResult;
+static ErrorCode admissionError;
 static TaskFunction_t reader;
 static CanState controllerState;
 static jmp_buf escaped;
@@ -154,7 +167,14 @@ ErrorCode hal_can_tx_result(uint32_t token, uint64_t *at, ErrorCode *result)
     {
         return HAL_BUSY;
     }
-    *at = completion == ERR_OK ? now + 1 : 0;
+    if (completion == ERR_OK)
+    {
+        *at = now + 1;
+    }
+    else
+    {
+        *at = 0;
+    }
     *result = completion;
     currentToken = 0;
     return ERR_OK;
@@ -177,7 +197,10 @@ static void runReader(void)
 
 static ErrorCode send(char *n)
 {
-    char *args[] = {"can_send", n};
+    char *args[] = {
+        "can_send",
+        n,
+    };
     return benchCanSend(2, args);
 }
 

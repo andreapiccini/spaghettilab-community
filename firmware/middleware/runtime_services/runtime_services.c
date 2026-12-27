@@ -14,7 +14,8 @@ enum
     REGISTRY_JOB = 2u
 };
 
-static atomic_uint registryControl, registryTicket;
+static atomic_uint registryControl;
+static atomic_uint registryTicket;
 #if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
 static atomic_uint registryHandoff;
 
@@ -38,7 +39,10 @@ volatile uint32_t sbb_runtime_registry_round_count;
  * because telemetry is coalescible, not an IO capacity limit. No VM pointers. */
 typedef struct
 {
-    uint32_t epoch, sequence, kind, slot;
+    uint32_t epoch;
+    uint32_t sequence;
+    uint32_t kind;
+    uint32_t slot;
 } Descriptor;
 
 typedef struct
@@ -50,10 +54,16 @@ typedef struct
 volatile uint32_t sbb_runtime_service_queue_heap_bytes;
 static StatusSlot status_slot[2];
 static RuntimeStatusInput last_status;
-static HalQueue *requests, *completions, *runtime_queue;
-static atomic_uint generation, worker_started;
-static uint32_t sequence, last_epoch;
-static uint8_t used, last_valid, ready;
+static HalQueue *requests;
+static HalQueue *completions;
+static HalQueue *runtime_queue;
+static atomic_uint generation;
+static atomic_uint worker_started;
+static uint32_t sequence;
+static uint32_t last_epoch;
+static uint8_t used;
+static uint8_t last_valid;
+static uint8_t ready;
 /* Only the worker accesses this pending reply; a full queue never frees it. */
 static Descriptor pending;
 static uint8_t pending_valid;
@@ -78,7 +88,8 @@ typedef struct
     RuntimePublishOutput output;
     uint32_t sequence;
     uint16_t network;
-    uint8_t len, value[8];
+    uint8_t len;
+    uint8_t value[8];
 } PublicationJob;
 
 static PublicationJob publicationJob;
@@ -191,7 +202,14 @@ ErrorCode runtime_services_publish_close(void)
         return ERR_OK;
     }
     atomic_fetch_or_explicit(&publicationControl, PUB_CLOSED, memory_order_acq_rel);
-    return runtime_services_publish_pending() ? HAL_BUSY : ERR_OK;
+    if (runtime_services_publish_pending())
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode runtime_services_publish_open(void)
@@ -237,7 +255,9 @@ ErrorCode runtime_services_init(HalQueue *runtime)
     runtime_queue = runtime;
     memset(status_slot, 0, sizeof status_slot);
     memset(&last_status, 0, sizeof last_status);
-    uint32_t before = 0, after = 0, psram = 0;
+    uint32_t before = 0;
+    uint32_t after = 0;
+    uint32_t psram = 0;
     (void)hal_memory_free(&before, &psram);
     ErrorCode err = hal_queue_create(32, sizeof(Descriptor), &requests);
     if (err == ERR_OK)
@@ -245,14 +265,28 @@ ErrorCode runtime_services_init(HalQueue *runtime)
         err = hal_queue_create(32, sizeof(Descriptor), &completions);
     }
     (void)hal_memory_free(&after, &psram);
-    sbb_runtime_service_queue_heap_bytes = before > after ? before - after : 0;
+    if (before > after)
+    {
+        sbb_runtime_service_queue_heap_bytes = before - after;
+    }
+    else
+    {
+        sbb_runtime_service_queue_heap_bytes = 0;
+    }
     ready = err == ERR_OK;
     return err;
 }
 
 uint32_t runtime_services_generation(void)
 {
-    return ready ? atomic_load_explicit(&generation, memory_order_acquire) : 0;
+    if (ready)
+    {
+        return atomic_load_explicit(&generation, memory_order_acquire);
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 void runtime_services_invalidate(void)
@@ -288,6 +322,7 @@ ErrorCode runtime_services_status_submit(const RuntimeStatusInput *in)
         return ERR_OK;
     }
     unsigned slot;
+
     for (slot = 0; slot < 2; ++slot)
     {
         if (!(used & (1u << slot)))
@@ -330,6 +365,7 @@ uint8_t runtime_services_status_take(RuntimeStatusOutput *out)
 #endif
     Descriptor reply;
     uint8_t have = 0;
+
     for (unsigned n = 0; n < 32 && hal_queue_receive(completions, &reply, 0) == ERR_OK; ++n)
     {
         if (reply.kind != 1 || reply.slot >= 2 || !(used & (1u << reply.slot)))
@@ -362,7 +398,21 @@ uint8_t runtime_services_worker_ready(void)
 
 ErrorCode runtime_services_admission(void)
 {
-    return !ready ? HAL_NOT_SUPPORTED : runtime_services_worker_ready() ? ERR_OK : HAL_BUSY;
+    if (!ready)
+    {
+        return HAL_NOT_SUPPORTED;
+    }
+    else
+    {
+        if (runtime_services_worker_ready())
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return HAL_BUSY;
+        }
+    }
 }
 
 uint8_t runtime_services_telemetry_idle(void)
@@ -396,7 +446,14 @@ ErrorCode runtime_services_registry_close(void)
     }
     unsigned before =
         atomic_fetch_or_explicit(&registryControl, REGISTRY_CLOSED, memory_order_acq_rel);
-    return before & REGISTRY_JOB ? HAL_BUSY : ERR_OK;
+    if (before & REGISTRY_JOB)
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 ErrorCode runtime_services_registry_open(void)
@@ -432,8 +489,8 @@ ErrorCode runtime_services_registry_request(void)
     }
 #endif
     unsigned expected = 0;
-    if (!atomic_compare_exchange_strong_explicit(&registryControl, &expected, REGISTRY_JOB,
-                                                 memory_order_acq_rel, memory_order_acquire))
+    if (!atomic_compare_exchange_strong_explicit(
+            &registryControl, &expected, REGISTRY_JOB, memory_order_acq_rel, memory_order_acquire))
     {
         return HAL_BUSY;
     }
@@ -487,8 +544,8 @@ void runtime_services_round(void)
                  * Registry.lock as well. Never acknowledge retirement early. */
                 (void)device_registry_round();
                 ++sbb_runtime_registry_round_count;
-                state = atomic_fetch_and_explicit(&registryControl, ~(unsigned)REGISTRY_JOB,
-                                                  memory_order_acq_rel);
+                state = atomic_fetch_and_explicit(
+                    &registryControl, ~(unsigned)REGISTRY_JOB, memory_order_acq_rel);
                 if ((state & REGISTRY_CLOSED)
 #if defined(SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT) && SBB_EXPERIMENT_R2_CORE1_SERVICE_PREEMPT
                     || atomic_exchange_explicit(&registryHandoff, 0, memory_order_acq_rel)
@@ -510,22 +567,35 @@ void runtime_services_round(void)
             if ((control & PUB_STATE) == PUB_QUEUED &&
                 publicationJob.sequence == pending.sequence && pending.epoch == pending.sequence)
             {
-                while (!atomic_compare_exchange_weak_explicit(
-                    &publicationControl, &control, (control & ~(unsigned)PUB_STATE) | PUB_RUNNING,
-                    memory_order_acq_rel, memory_order_acquire))
+                while (!atomic_compare_exchange_weak_explicit(&publicationControl,
+                                                              &control,
+                                                              (control & ~(unsigned)PUB_STATE) |
+                                                                  PUB_RUNNING,
+                                                              memory_order_acq_rel,
+                                                              memory_order_acquire))
                 {
                 }
-                ErrorCode result =
-                    (control & PUB_RETIRED)
-                        ? PRG_STATE_NOT_ALLOWED
-                        : internal_bus_try_publish(publicationJob.network,
-                                                   OWNER_PROTOTHREAD(publicationJob.output.pt),
-                                                   publicationJob.value, publicationJob.len);
+                ErrorCode result;
+                if ((control & PUB_RETIRED))
+                {
+                    result = PRG_STATE_NOT_ALLOWED;
+                }
+                else
+                {
+                    result = internal_bus_try_publish(publicationJob.network,
+                                                      OWNER_PROTOTHREAD(publicationJob.output.pt),
+                                                      publicationJob.value,
+                                                      publicationJob.len);
+                }
                 publicationJob.output.result = result;
                 control = atomic_load_explicit(&publicationControl, memory_order_acquire);
-                while (!atomic_compare_exchange_weak_explicit(
-                    &publicationControl, &control, (control & ~(unsigned)PUB_STATE) | PUB_DONE,
-                    memory_order_acq_rel, memory_order_acquire))
+
+                while (!atomic_compare_exchange_weak_explicit(&publicationControl,
+                                                              &control,
+                                                              (control & ~(unsigned)PUB_STATE) |
+                                                                  PUB_DONE,
+                                                              memory_order_acq_rel,
+                                                              memory_order_acquire))
                 {
                 }
                 const HalCompletion wake = {HAL_OPERATION_WAKE, ERR_OK, 0};

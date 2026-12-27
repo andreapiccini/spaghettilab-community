@@ -12,10 +12,12 @@
 #include "system_tables.h"
 static CanHandler receiveHook;
 static CanManagementPeer identities[126];
-static uint8_t known[126], linked;
+static uint8_t known[126];
+static uint8_t linked;
 static FlowChannel channel;
 static uint64_t stamp;
-static uint8_t active, currentNode;
+static uint8_t active;
+static uint8_t currentNode;
 static ErrorCode publishError;
 static uint8_t published[4];
 static unsigned publishes;
@@ -115,8 +117,12 @@ static void peer(uint8_t node, uint64_t uid, uint32_t lifetime)
 
 static void announceAt(uint8_t node, uint16_t reserved, uint16_t available, uint64_t at)
 {
-    uint8_t bytes[4] = {(uint8_t)reserved, (uint8_t)(reserved >> 8), (uint8_t)available,
-                        (uint8_t)(available >> 8)};
+    uint8_t bytes[4] = {
+        (uint8_t)reserved,
+        (uint8_t)(reserved >> 8),
+        (uint8_t)available,
+        (uint8_t)(available >> 8),
+    };
     stamp = at;
     currentNode = node;
     active = 1;
@@ -131,7 +137,8 @@ static void announce(uint8_t node, uint16_t reserved, uint16_t available)
 
 static void snapshot(uint16_t own, uint16_t total)
 {
-    uint16_t reserved = 65535, available = 0;
+    uint16_t reserved = 65535;
+    uint16_t available = 0;
     TEST_ASSERT_EQUAL(ERR_OK, power_quota_snapshot(&reserved, &available));
     TEST_ASSERT_EQUAL(own, reserved);
     TEST_ASSERT_EQUAL(total, available);
@@ -164,11 +171,13 @@ static void test_row_preview_is_pure_and_dispatch_reservation_is_idempotent(void
         TEST_ASSERT_EQUAL(ERR_OK, power_row_quota_check(2));
     }
     snapshot(0, 1500);
+
     for (unsigned i = 0; i < 20; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, power_row_quota_reserve(2));
     }
     snapshot(300, 1500);
+
     for (unsigned row = 3; row < 7; row++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, power_row_quota_reserve(row));
@@ -248,7 +257,13 @@ static void test_empty_inventory_repopulates_and_expiry_remains_uncertain(void)
 
 static void test_bad_or_unconfirmed_announcements_do_not_change_budget(void)
 {
-    uint8_t bytes[5] = {255, 255, 1, 0, 0};
+    uint8_t bytes[5] = {
+        255,
+        255,
+        1,
+        0,
+        0,
+    };
     peer(10, 1000, 1);
     receiveHook(10, bytes, 4, 0); /* no matching callback metadata */
     currentNode = 10;
@@ -374,7 +389,8 @@ static void quotaObserver(uint64_t uid, uint16_t ma)
     observedUid = uid;
     observedMa = ma;
     observedCount++;
-    uint16_t reserved, available;
+    uint16_t reserved;
+    uint16_t available;
     TEST_ASSERT_EQUAL(ERR_OK, power_quota_snapshot(&reserved, &available));
 }
 
@@ -411,6 +427,7 @@ static void test_denial_is_reported_to_flow_log_without_repeated_preview_flood(v
 {
     peer(10, 1000, 1);
     announce(10, 800, 1000);
+
     for (unsigned i = 0; i < 100; i++)
     {
         TEST_ASSERT_EQUAL(PWR_QUOTA_DENIED, power_request_quota(500));

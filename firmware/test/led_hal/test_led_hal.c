@@ -9,18 +9,44 @@
 #define LED_HAL_SOURCE "../../platform/esp32s3/hal_led_strip_esp32s3.c"
 #endif
 #include LED_HAL_SOURCE
-static int channelToken, bytesToken, copyToken, taskToken, queueToken;
+static int channelToken;
+static int bytesToken;
+static int copyToken;
+static int taskToken;
+static int queueToken;
 static TaskFunction_t task;
 static jmp_buf scheduler;
-static unsigned budget, wakes, resumeTask, taskCalls, channelCalls, bytesCalls, copyCalls,
-    enableCalls, disableCalls, deleteCalls, encoderDeletes, txCalls, waitCalls, noticeAttempts,
-    notices, inflight;
-static uint8_t taskFail, preempt, reenter, queue_full, disableFail, deleteFail, encoderDeleteFail,
-    sdkReenter;
-static unsigned failSetup, failTx, partialWait;
+static unsigned budget;
+static unsigned wakes;
+static unsigned resumeTask;
+static unsigned taskCalls;
+static unsigned channelCalls;
+static unsigned bytesCalls;
+static unsigned copyCalls;
+static unsigned enableCalls;
+static unsigned disableCalls;
+static unsigned deleteCalls;
+static unsigned encoderDeletes;
+static unsigned txCalls;
+static unsigned waitCalls;
+static unsigned noticeAttempts;
+static unsigned notices;
+static unsigned inflight;
+static uint8_t taskFail;
+static uint8_t preempt;
+static uint8_t reenter;
+static uint8_t queue_full;
+static uint8_t disableFail;
+static uint8_t deleteFail;
+static uint8_t encoderDeleteFail;
+static uint8_t sdkReenter;
+static unsigned failSetup;
+static unsigned failTx;
+static unsigned partialWait;
 static esp_err_t waitError;
 static uint64_t now;
-static uint8_t colors[16][3], snapshot[48];
+static uint8_t colors[16][3];
+static uint8_t snapshot[48];
 static const uint8_t *payload;
 static HalCompletion observed;
 static ErrorCode reentrantResult;
@@ -52,6 +78,7 @@ void setUp(void)
     now = 0;
     payload = NULL;
     memset(&callbacks, 0, sizeof callbacks);
+
     for (unsigned i = 0; i < 16; ++i)
     {
         colors[i][0] = (uint8_t)(i + 1);
@@ -133,6 +160,7 @@ static void runDriver(unsigned rounds)
 {
 #if LED_HAL_LEGACY
     (void)rounds;
+
     while (inflight)
     {
         --inflight;
@@ -198,7 +226,14 @@ esp_err_t rmt_enable(rmt_channel_handle_t c)
 {
     TEST_ASSERT_EQUAL_PTR(&channelToken, c);
     ++enableCalls;
-    return failSetup == 4 ? ESP_FAIL : ESP_OK;
+    if (failSetup == 4)
+    {
+        return ESP_FAIL;
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t rmt_disable(rmt_channel_handle_t c)
@@ -229,7 +264,14 @@ esp_err_t rmt_del_encoder(rmt_encoder_handle_t e)
 {
     TEST_ASSERT_TRUE(e == &bytesToken || e == &copyToken);
     ++encoderDeletes;
-    return encoderDeleteFail ? ESP_FAIL : ESP_OK;
+    if (encoderDeleteFail)
+    {
+        return ESP_FAIL;
+    }
+    else
+    {
+        return ESP_OK;
+    }
 }
 
 esp_err_t rmt_tx_register_event_callbacks(rmt_channel_handle_t c,
@@ -368,6 +410,7 @@ static void test_private_grb_snapshot_reuse_and_null_notice(void)
     memset(colors, 0, sizeof colors);
     runDriver(8);
     TEST_ASSERT_EQUAL(HAL_BUSY, reentrantResult);
+
     for (unsigned i = 0; i < 16; ++i)
     {
         TEST_ASSERT_EQUAL(i + 33, snapshot[3 * i]);

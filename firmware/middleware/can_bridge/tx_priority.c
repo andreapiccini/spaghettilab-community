@@ -32,6 +32,7 @@ unsigned can_evict_lower_locked(uint8_t priority)
     collect(bridge.tx.priority_root, items, &count);
     unsigned victim = count;
     uint8_t lowest = priority;
+
     for (unsigned i = 0; i < count; i++)
     {
         uint8_t level = (uint8_t)(items[i]->frame.extended_can_id >> 26);
@@ -49,6 +50,7 @@ unsigned can_evict_lower_locked(uint8_t priority)
     uint32_t id = frame->extended_can_id;
     uint8_t tid = ((uint8_t *)frame->payload.data)[frame->payload.size - 1] & 31;
     unsigned dropped = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         struct CanardTxQueueItem *item = items[i];
@@ -68,6 +70,7 @@ void can_purge_signals_locked(void)
     struct CanardTxQueueItem *items[128];
     unsigned count = 0;
     collect(bridge.tx.priority_root, items, &count);
+
     for (unsigned i = 0; i < count; i++)
     {
         struct CanardTxQueueItem *item = items[i];
@@ -87,6 +90,7 @@ void can_purge_request_locked(uint8_t node, uint16_t service)
     struct CanardTxQueueItem *items[128];
     unsigned count = 0;
     collect(bridge.tx.priority_root, items, &count);
+
     for (unsigned i = 0; i < count; i++)
     {
         struct CanardTxQueueItem *item = items[i];
@@ -104,6 +108,7 @@ void can_purge_subject_locked(uint16_t subject)
     struct CanardTxQueueItem *items[128];
     unsigned count = 0;
     collect(bridge.tx.priority_root, items, &count);
+
     for (unsigned i = 0; i < count; i++)
     {
         struct CanardTxQueueItem *item = items[i];

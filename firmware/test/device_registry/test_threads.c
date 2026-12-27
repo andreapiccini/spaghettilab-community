@@ -8,7 +8,8 @@
 #include "internal_bus.h"
 #include "sim_control.h"
 #include "error_codes.h"
-static atomic_uint reads, failed;
+static atomic_uint reads;
+static atomic_uint failed;
 
 static void reader(void)
 {
@@ -24,6 +25,7 @@ static void reader(void)
 static int build(unsigned generation)
 {
     DeviceDescription devices[32];
+
     for (unsigned i = 0; i < 32; ++i)
     {
         uint16_t id = (uint16_t)(generation * 32 + i);
@@ -48,6 +50,7 @@ int main(void)
     {
         return 1;
     }
+
     for (unsigned n = 1; n < 100; ++n)
     {
         if (!build(n))
@@ -58,13 +61,15 @@ int main(void)
         nanosleep(&delay, NULL);
     }
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (atomic_load(&reads) < 1000 && hal_time_us() < deadline)
     {
         struct timespec delay = {0, 100000};
         nanosleep(&delay, NULL);
     }
     simReset();
-    unsigned bad = atomic_load(&failed), count = atomic_load(&reads);
+    unsigned bad = atomic_load(&failed);
+    unsigned count = atomic_load(&reads);
     if (bad || count < 1000)
     {
         return 1;

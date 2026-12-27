@@ -21,11 +21,13 @@ ErrorCode row_adc_snapshot(float *gain)
 }
 
 static RowStatus row;
-static unsigned reads, fail_at;
+static unsigned reads;
+static unsigned fail_at;
 static uint16_t samples[8];
 static uint8_t digital;
 static uint64_t now;
-static unsigned published, stale;
+static unsigned published;
+static unsigned stale;
 static TopicInfo topicInfo;
 
 uint64_t hal_time_us(void)
@@ -181,6 +183,7 @@ void setUp(void)
     notedVoltage = -1;
     reads = fail_at = 0;
     digital = 1;
+
     for (unsigned i = 0; i < 8; ++i)
     {
         samples[i] = (uint16_t)(1193 + 2 * i);
@@ -242,6 +245,7 @@ static void test_busy_ownership_and_cancel(void)
 static void test_not_ready_and_invalid(void)
 {
     float volts = -1;
+
     for (unsigned state = ROW_STATE_FREE; state <= ROW_STATE_FAULT; ++state)
     {
         if (state == ROW_STATE_CONNECTED)
@@ -274,6 +278,7 @@ static void test_range_and_hal_failure_release_resource(void)
     TEST_ASSERT_EQUAL(4, reads);
     TEST_ASSERT_EQUAL_FLOAT(-1, volts);
     reads = 0;
+
     for (unsigned i = 0; i < 8; ++i)
     {
         samples[i] = HAL_ANALOG_MAX_MV;
@@ -289,6 +294,7 @@ static void test_continuous_cadence_pause_stop_and_invalid_owner(void)
     float volts;
     TEST_ASSERT_EQUAL(MEAS_BUSY, meter_measure_voltage(1, 2, &volts));
     TEST_ASSERT_EQUAL(IO_NOT_DECLARED, meter_stop_for(1, 2));
+
     for (unsigned i = 0; i < 100; ++i)
     {
         now += 10000;
@@ -334,6 +340,7 @@ static void test_frequency_rising_edges_and_cancel_lifetime(void)
     uint32_t values[2];
     TEST_ASSERT_EQUAL(ERR_OK, meter_measure_frequency(0, 2, 100, 12));
     TEST_ASSERT_EQUAL(MEAS_BUSY, meter_measure_frequency(1, 2, 100, 13));
+
     for (unsigned i = 0; i < 6; ++i)
     {
         captureBuffer[i] = (Edge){i * 500, (uint8_t)(i % 2 == 0)};

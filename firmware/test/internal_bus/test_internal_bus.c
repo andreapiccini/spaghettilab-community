@@ -53,7 +53,8 @@ static void publishReal(uint16_t network, OwnerId who, float v, ErrorCode expect
 
 static float readReal(uint16_t network, uint64_t *t, Quality *q)
 {
-    uint8_t value[8], len;
+    uint8_t value[8];
+    uint8_t len;
     float v;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_read(network, value, &len, t, q));
     TEST_ASSERT_EQUAL_UINT8(4, len);
@@ -64,15 +65,17 @@ static float readReal(uint16_t network, uint64_t *t, Quality *q)
 static void declare300(void)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK,
-                             internal_bus_declare(0x012C, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL,
-                                                  UNIT_DEGC, OWNER_A, 1000, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_declare(
+            0x012C, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_A, 1000, 0, &local));
 }
 
 /* Step 2: system topics answer after init. */
 static void test_system_topics_declared(void)
 {
-    uint8_t value[8], len = 9;
+    uint8_t value[8];
+    uint8_t len = 9;
     uint64_t t;
     Quality q;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_read(TOPIC_VPORT_VOLTAGE, value, &len, &t, &q));
@@ -123,9 +126,11 @@ static void test_unknown_topic(void)
 static void test_changed_once(void)
 {
     declare300();
-    uint8_t x, changed = 9;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_add_subscriber(OWNER_PROTOTHREAD(5),
-                                                                 SUBSCRIBER_PROTOTHREAD, NULL, &x));
+    uint8_t x;
+    uint8_t changed = 9;
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_PROTOTHREAD(5), SUBSCRIBER_PROTOTHREAD, NULL, &x));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(0x012C, x, NULL));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_changed(x, 0x012C, &changed));
     TEST_ASSERT_EQUAL_UINT8(0, changed);
@@ -145,17 +150,26 @@ static void test_table_full(void)
 {
     uint8_t local;
     unsigned declared = system_topic_count;
+
     for (uint16_t n = 0x0100; declared < INTERNAL_BUS_TOPICS; n++, declared++)
     {
-        TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_declare((uint16_t)(0xFFFF - n),
-                                                              TOPIC_KIND_VALUE, TOPIC_FORMAT_INT,
-                                                              UNIT_NONE, OWNER_A, 0, 0, &local));
+        TEST_ASSERT_EQUAL_UINT16(ERR_OK,
+                                 internal_bus_declare((uint16_t)(0xFFFF - n),
+                                                      TOPIC_KIND_VALUE,
+                                                      TOPIC_FORMAT_INT,
+                                                      UNIT_NONE,
+                                                      OWNER_A,
+                                                      0,
+                                                      0,
+                                                      &local));
     }
-    TEST_ASSERT_EQUAL_UINT16(BUS_TABLE_FULL,
-                             internal_bus_declare(0x0100, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT,
-                                                  UNIT_NONE, OWNER_A, 0, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        BUS_TABLE_FULL,
+        internal_bus_declare(
+            0x0100, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_A, 0, 0, &local));
     /* the sorted index still finds every topic */
-    uint8_t value[8], len;
+    uint8_t value[8];
+    uint8_t len;
     uint64_t t;
     Quality q;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_read(0xFFFF - 0x0100, value, &len, &t, &q));
@@ -166,9 +180,10 @@ static void test_already_declared(void)
 {
     uint8_t local;
     declare300();
-    TEST_ASSERT_EQUAL_UINT16(BUS_ALREADY_DECLARED,
-                             internal_bus_declare(0x012C, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL,
-                                                  UNIT_DEGC, OWNER_B, 0, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        BUS_ALREADY_DECLARED,
+        internal_bus_declare(
+            0x012C, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_B, 0, 0, &local));
 }
 
 /* ---- BUS-02 ---- */
@@ -192,16 +207,19 @@ static void recordAction(uint8_t topic, const Event *event)
 static uint8_t addPt(uint8_t n)
 {
     uint8_t s;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_add_subscriber(OWNER_PROTOTHREAD(n),
-                                                                 SUBSCRIBER_PROTOTHREAD, NULL, &s));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_PROTOTHREAD(n), SUBSCRIBER_PROTOTHREAD, NULL, &s));
     return s;
 }
 
 static void declareEvent400(void)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_declare(400, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT,
-                                                          UNIT_NONE, OWNER_A, 0, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_declare(
+            400, TOPIC_KIND_EVENT, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_A, 0, 0, &local));
 }
 
 static void publishInt(uint16_t network, int32_t v)
@@ -216,11 +234,13 @@ static void test_event_reaches_every_queue(void)
     memset(woken, 0, sizeof woken);
     actionCalls = 0;
     declareEvent400();
-    const uint8_t x = addPt(1), y = addPt(2);
+    const uint8_t x = addPt(1);
+    const uint8_t y = addPt(2);
     uint8_t act;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SAFETY_SUPERVISOR,
-                                                                 SUBSCRIBER_SYSTEM_ACTION,
-                                                                 recordAction, &act));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_add_subscriber(
+            LOG_SOURCE_SAFETY_SUPERVISOR, SUBSCRIBER_SYSTEM_ACTION, recordAction, &act));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(400, x, NULL));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(400, y, NULL));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(400, act, NULL));
@@ -246,6 +266,7 @@ static void test_full_queue_drops_oldest(void)
     declareEvent400();
     const uint8_t x = addPt(1);
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(400, x, NULL));
+
     for (int i = 1; i <= 9; i++)
     {
         publishInt(400, i);
@@ -276,6 +297,7 @@ static void test_events_in_order(void)
     publishInt(400, 11);
     publishInt(400, 12);
     Event e;
+
     for (int i = 10; i <= 12; i++)
     {
         TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_next_event(x, &e));
@@ -324,6 +346,7 @@ static void test_max_rate(void)
 {
     const SubscribeFilter f = {.min_interval_us = 100000};
     const uint8_t x = subscribeWith(&f);
+
     for (int i = 0; i < 100; i++)
     {
         simAdvanceUs(10000);
@@ -373,7 +396,12 @@ static void test_dispatch_irq_keeps_order_and_time(void)
     simAdvanceUs(5000); /* the dispatcher runs later */
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_dispatch_irq());
     Event e;
-    const uint8_t levels[3] = {1, 0, 1};
+    const uint8_t levels[3] = {
+        1,
+        0,
+        1,
+    };
+
     for (int i = 0; i < 3; i++)
     {
         TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_next_event(x, &e));
@@ -396,7 +424,8 @@ static void test_dispatch_irq_empty(void)
 /* ---- BUS-05 ---- */
 static Quality qualityOf(uint16_t network)
 {
-    uint8_t value[8], len;
+    uint8_t value[8];
+    uint8_t len;
     uint64_t t;
     Quality q;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_read(network, value, &len, &t, &q));
@@ -407,9 +436,10 @@ static Quality qualityOf(uint16_t network)
 static void test_quality_stale_then_good(void)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK,
-                             internal_bus_declare(0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL,
-                                                  UNIT_V, OWNER_A, 100, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_declare(
+            0x0200, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_V, OWNER_A, 100, 0, &local));
     publishReal(0x0200, OWNER_A, 1.0f, ERR_OK);
     simAdvanceUs(900000);
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_check_quality());
@@ -424,9 +454,10 @@ static void test_quality_stale_then_good(void)
 static void test_source_lost_unreachable(void)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK,
-                             internal_bus_declare(0x0201, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT,
-                                                  UNIT_NONE, OWNER_CAN, 100, 0, &local));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK,
+        internal_bus_declare(
+            0x0201, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_CAN, 100, 0, &local));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_set_received(0x0201, 3));
     int32_t v = 5;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, TEST_PUBLISH(0x0201, OWNER_CAN, (uint8_t *)&v, 4));
@@ -454,12 +485,13 @@ static void test_publication_boundary_distinguishes_equal_time_and_topic_reuse(v
     uint8_t subscriber;
     token_count = 0;
     TEST_ASSERT_EQUAL(ERR_OK,
-                      internal_bus_add_subscriber(LOG_SOURCE_METER, SUBSCRIBER_SYSTEM_ACTION,
-                                                  saveToken, &subscriber));
+                      internal_bus_add_subscriber(
+                          LOG_SOURCE_METER, SUBSCRIBER_SYSTEM_ACTION, saveToken, &subscriber));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(300, subscriber, NULL));
     publishReal(300, OWNER_A, 1, ERR_OK);
     publishReal(300, OWNER_A, 2, ERR_OK);
-    uint32_t sequence, epoch;
+    uint32_t sequence;
+    uint32_t epoch;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_publication_cursor(&sequence, &epoch));
     TEST_ASSERT_EQUAL(2, sequence);
     TEST_ASSERT_EQUAL(0, epoch);
@@ -482,10 +514,11 @@ static void test_quality_loss_wakes_byte_value_without_system_action_or_empty_sa
     uint8_t local;
     internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_BYTES, 0, OWNER_CAN, 100, 0, &local);
     internal_bus_set_received(0x200, 3);
-    uint8_t reader = addPt(1), action;
+    uint8_t reader = addPt(1);
+    uint8_t action;
     internal_bus_subscribe(0x200, reader, NULL);
-    internal_bus_add_subscriber(LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION, recordAction,
-                                &action);
+    internal_bus_add_subscriber(
+        LOG_SOURCE_DEBUG_CONTROL, SUBSCRIBER_SYSTEM_ACTION, recordAction, &action);
     internal_bus_subscribe(0x200, action, NULL);
     internal_bus_set_wake_hook(countWake);
     actionCalls = 0;
@@ -546,12 +579,14 @@ static void test_filtered_value_quality_recovers_without_replacing_filtered_data
 static void test_unresolved_received_owner_is_fenced_across_program_replacement(void)
 {
     uint8_t local;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_CAN, 100, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, &local));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_received(0x700, 0xff));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x700, TOPIC_ROLE_RECEIVED, 55));
     Topic topic;
-    uint32_t epoch, version;
+    uint32_t epoch;
+    uint32_t version;
     internal_bus_sharing_state(0x700, &topic, &epoch, &version);
     TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE, topic.quality);
     ReceivedTopic pending = {.program_epoch = epoch,
@@ -565,8 +600,9 @@ static void test_unresolved_received_owner_is_fenced_across_program_replacement(
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_resolve_received(0x700, &pending, 31));
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, internal_bus_resolve_received(0x700, &pending, 30));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_remove_user_topics());
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_CAN, 100, 0, &local));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x700, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, &local));
     internal_bus_set_received(0x700, 0xff);
     internal_bus_set_sharing(0x700, TOPIC_ROLE_RECEIVED, 55);
     TEST_ASSERT_EQUAL(PRG_STATE_NOT_ALLOWED, internal_bus_resolve_received(0x700, &pending, 31));
@@ -593,10 +629,20 @@ static void test_psram_table_failure_does_not_publish_partial_bus(void)
  * alter a successful one, including replacement at the full-table boundary. */
 static void test_subscriber_and_subscription_limits_preserve_existing_pairs(void)
 {
-    uint8_t ids[INTERNAL_BUS_SUBSCRIBERS], local;
+    uint8_t ids[INTERNAL_BUS_SUBSCRIBERS];
+    uint8_t local;
+
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; ++i)
     {
-        SubscriberKind kind = i < 32 ? SUBSCRIBER_PROTOTHREAD : SUBSCRIBER_FLOW;
+        SubscriberKind kind;
+        if (i < 32)
+        {
+            kind = SUBSCRIBER_PROTOTHREAD;
+        }
+        else
+        {
+            kind = SUBSCRIBER_FLOW;
+        }
         TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_A, kind, NULL, &ids[i]));
         TEST_ASSERT_EQUAL(i, ids[i]);
     }
@@ -605,11 +651,19 @@ static void test_subscriber_and_subscription_limits_preserve_existing_pairs(void
                       internal_bus_add_subscriber(OWNER_B, SUBSCRIBER_FLOW, NULL, &extra));
     TEST_ASSERT_EQUAL(0xcc, extra);
     unsigned pairs = 0;
+
     for (unsigned topic = 0; topic < 6; ++topic)
     {
         TEST_ASSERT_EQUAL(ERR_OK,
-                          internal_bus_declare((uint16_t)(0x3000 + topic), TOPIC_KIND_VALUE,
-                                               TOPIC_FORMAT_INT, UNIT_NONE, OWNER_A, 0, 0, &local));
+                          internal_bus_declare((uint16_t)(0x3000 + topic),
+                                               TOPIC_KIND_VALUE,
+                                               TOPIC_FORMAT_INT,
+                                               UNIT_NONE,
+                                               OWNER_A,
+                                               0,
+                                               0,
+                                               &local));
+
         for (unsigned sub = 0; sub < INTERNAL_BUS_SUBSCRIBERS && pairs < INTERNAL_BUS_SUBSCRIPTIONS;
              ++sub, ++pairs)
         {
@@ -649,7 +703,8 @@ static void test_invalid_filter_does_not_replace_an_existing_subscription(void)
     TEST_ASSERT_EQUAL(2, woken[x]);
 }
 
-static uint8_t indexOrder[8], indexOrderCount;
+static uint8_t indexOrder[8];
+static uint8_t indexOrderCount;
 
 static void indexActionA(uint8_t topic, const Event *event)
 {
@@ -677,10 +732,15 @@ static void indexActionC(uint8_t topic, const Event *event)
 
 static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic_replacement(void)
 {
-    uint8_t a, b, c, local;
+    uint8_t a;
+    uint8_t b;
+    uint8_t c;
+    uint8_t local;
     declare300();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x012d, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL,
-                                                   UNIT_DEGC, OWNER_A, 0, 0, &local));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x012d, TOPIC_KIND_VALUE, TOPIC_FORMAT_REAL, UNIT_DEGC, OWNER_A, 0, 0, &local));
     TEST_ASSERT_EQUAL(ERR_OK,
                       internal_bus_add_subscriber(10, SUBSCRIBER_SYSTEM_ACTION, indexActionA, &a));
     TEST_ASSERT_EQUAL(ERR_OK,
@@ -692,7 +752,10 @@ static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x012c, c, NULL));
     indexOrderCount = 0;
     publishReal(0x012c, OWNER_A, 1, ERR_OK);
-    const uint8_t ac[] = {1, 3};
+    const uint8_t ac[] = {
+        1,
+        3,
+    };
     TEST_ASSERT_EQUAL(2, indexOrderCount);
     TEST_ASSERT_EQUAL_MEMORY(ac, indexOrder, 2);
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_unsubscribe(0x012d, b));
@@ -702,13 +765,20 @@ static void test_sparse_publication_preserves_order_through_hole_reuse_and_topic
                       internal_bus_subscribe(0x012c, c, NULL)); /* Filter update, no duplicate. */
     indexOrderCount = 0;
     publishReal(0x012c, OWNER_A, 2, ERR_OK);
-    const uint8_t abc[] = {1, 2, 3};
+    const uint8_t abc[] = {
+        1,
+        2,
+        3,
+    };
     TEST_ASSERT_EQUAL(3, indexOrderCount);
     TEST_ASSERT_EQUAL_MEMORY(abc, indexOrder, 3);
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_unsubscribe(0x012c, a));
     indexOrderCount = 0;
     publishReal(0x012c, OWNER_A, 3, ERR_OK);
-    const uint8_t bc[] = {2, 3};
+    const uint8_t bc[] = {
+        2,
+        3,
+    };
     TEST_ASSERT_EQUAL(2, indexOrderCount);
     TEST_ASSERT_EQUAL_MEMORY(bc, indexOrder, 2);
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(TOPIC_VPORT_VOLTAGE, c, NULL));
@@ -743,33 +813,68 @@ static void recordSparseOrder(uint8_t subscriber)
 
 static void test_active_slots_preserve_capacity_and_wakes_across_word_boundaries(void)
 {
-    uint8_t ids[INTERNAL_BUS_SUBSCRIBERS], local;
+    uint8_t ids[INTERNAL_BUS_SUBSCRIBERS];
+    uint8_t local;
+
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++)
     {
-        TEST_ASSERT_EQUAL(
-            ERR_OK, internal_bus_add_subscriber(
-                        OWNER_A, i < 32 ? SUBSCRIBER_PROTOTHREAD : SUBSCRIBER_FLOW, NULL, &ids[i]));
+        SubscriberKind selectedKind;
+        if (i < 32)
+        {
+            selectedKind = SUBSCRIBER_PROTOTHREAD;
+        }
+        else
+        {
+            selectedKind = SUBSCRIBER_FLOW;
+        }
+        TEST_ASSERT_EQUAL(ERR_OK,
+                          internal_bus_add_subscriber(OWNER_A, selectedKind, NULL, &ids[i]));
     }
+
     for (unsigned topic = 0; topic < 7; topic++)
     {
         TEST_ASSERT_EQUAL(ERR_OK,
-                          internal_bus_declare((uint16_t)(0x3100 + topic), TOPIC_KIND_VALUE,
-                                               TOPIC_FORMAT_INT, UNIT_NONE, OWNER_A, 0, 0, &local));
+                          internal_bus_declare((uint16_t)(0x3100 + topic),
+                                               TOPIC_KIND_VALUE,
+                                               TOPIC_FORMAT_INT,
+                                               UNIT_NONE,
+                                               OWNER_A,
+                                               0,
+                                               0,
+                                               &local));
     }
+
     for (unsigned slot = 0; slot < 256; slot++)
     {
         TEST_ASSERT_EQUAL(
-            ERR_OK, internal_bus_subscribe((uint16_t)(0x3100 + slot / INTERNAL_BUS_SUBSCRIBERS),
-                                           ids[slot % INTERNAL_BUS_SUBSCRIBERS], NULL));
+            ERR_OK,
+            internal_bus_subscribe((uint16_t)(0x3100 + slot / INTERNAL_BUS_SUBSCRIBERS),
+                                   ids[slot % INTERNAL_BUS_SUBSCRIBERS],
+                                   NULL));
     }
-    const unsigned holes[] = {1, 31, 32, 63, 255};
-    const uint8_t expected[] = {47, 32, 31, 0, 46};
+    const unsigned holes[] = {
+        1,
+        31,
+        32,
+        63,
+        255,
+    };
+    const uint8_t expected[] = {
+        47,
+        32,
+        31,
+        0,
+        46,
+    };
+
     for (unsigned n = 0; n < 5; n++)
     {
-        TEST_ASSERT_EQUAL(ERR_OK, internal_bus_unsubscribe(
-                                      (uint16_t)(0x3100 + holes[n] / INTERNAL_BUS_SUBSCRIBERS),
-                                      ids[holes[n] % INTERNAL_BUS_SUBSCRIBERS]));
+        TEST_ASSERT_EQUAL(
+            ERR_OK,
+            internal_bus_unsubscribe((uint16_t)(0x3100 + holes[n] / INTERNAL_BUS_SUBSCRIBERS),
+                                     ids[holes[n] % INTERNAL_BUS_SUBSCRIBERS]));
     }
+
     for (unsigned n = 0; n < 5; n++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x3106, ids[expected[n]], NULL));
@@ -777,13 +882,21 @@ static void test_active_slots_preserve_capacity_and_wakes_across_word_boundaries
     sparseCalls = 0;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_wake_hook(recordSparseOrder));
     publishInt(0x3106, 42);
-    const uint8_t expectedWake[] = {0, 31, 32, 46, 47};
+    const uint8_t expectedWake[] = {
+        0,
+        31,
+        32,
+        46,
+        47,
+    };
     TEST_ASSERT_EQUAL(5, sparseCalls);
     TEST_ASSERT_EQUAL_UINT8_ARRAY(expectedWake, sparseOrder, 5);
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_remove_user_topics());
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_A, SUBSCRIBER_FLOW, NULL, &ids[0]));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x3106, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT,
-                                                   UNIT_NONE, OWNER_A, 0, 0, &local));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_declare(
+            0x3106, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, UNIT_NONE, OWNER_A, 0, 0, &local));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x3106, ids[0], NULL));
     sparseCalls = 0;
     publishInt(0x3106, 77);
@@ -792,7 +905,8 @@ static void test_active_slots_preserve_capacity_and_wakes_across_word_boundaries
 }
 #endif
 #if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
-static unsigned admissionQueries, admissionRejectAt;
+static unsigned admissionQueries;
+static unsigned admissionRejectAt;
 
 static uint8_t controlledAdmission(void)
 {
@@ -802,8 +916,10 @@ static uint8_t controlledAdmission(void)
 static void test_preparation_abort_preserves_value_time_filter_and_changed(void)
 {
     declare300();
-    uint8_t subscriber, changed;
-    uint64_t before, after;
+    uint8_t subscriber;
+    uint8_t changed;
+    uint64_t before;
+    uint64_t after;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK,
                       internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_FLOW, NULL, &subscriber));
@@ -819,8 +935,8 @@ static void test_preparation_abort_preserves_value_time_filter_and_changed(void)
     admissionRejectAt = 5;
     simAdvanceUs(10);
     TEST_ASSERT_EQUAL(HAL_BUSY,
-                      internal_bus_try_publish_prepared(0x012c, OWNER_A, (const uint8_t *)&aborted,
-                                                        4, controlledAdmission));
+                      internal_bus_try_publish_prepared(
+                          0x012c, OWNER_A, (const uint8_t *)&aborted, 4, controlledAdmission));
     TEST_ASSERT_EQUAL(5, admissionQueries);
     TEST_ASSERT_EQUAL_FLOAT(10.0f, readReal(0x012c, &after, &quality));
     TEST_ASSERT_EQUAL_UINT64(before, after);
@@ -830,8 +946,8 @@ static void test_preparation_abort_preserves_value_time_filter_and_changed(void)
     admissionQueries = 0;
     admissionRejectAt = 0;
     TEST_ASSERT_EQUAL(ERR_OK,
-                      internal_bus_try_publish_prepared(0x012c, OWNER_A, (const uint8_t *)&accepted,
-                                                        4, controlledAdmission));
+                      internal_bus_try_publish_prepared(
+                          0x012c, OWNER_A, (const uint8_t *)&accepted, 4, controlledAdmission));
     TEST_ASSERT_EQUAL(2 + INTERNAL_BUS_SUBSCRIPTIONS / SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS,
                       admissionQueries); /* initial +blocks +final commit */
     TEST_ASSERT_EQUAL_FLOAT(21.0f, readReal(0x012c, &after, &quality));

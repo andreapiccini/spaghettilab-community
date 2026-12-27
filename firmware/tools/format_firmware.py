@@ -49,7 +49,10 @@ def main():
     python_files = [name for name in names if Path(name).suffix == ".py"]
     clang_format = executable("CLANG_FORMAT", "clang-format", "19.1.7")
     black = executable("BLACK", "black", "25.1.0")
-    commands = [
+    commands = [[sys.executable, "firmware/tools/readable_layout.py", "--self-test"]]
+    if args.apply:
+        commands.append([sys.executable, "firmware/tools/readable_layout.py", "--apply"] + c_files)
+    commands += [
         [clang_format, "--style=file"]
         + (["--dry-run", "--Werror"] if args.check else ["-i"])
         + c_files,
@@ -57,6 +60,7 @@ def main():
         + (["--check"] if args.check else [])
         + python_files,
     ]
+    commands.append([sys.executable, "firmware/tools/readable_layout.py", "--check"] + c_files)
     commands.append([sys.executable, "firmware/tools/code_style_audit.py"] + c_files)
     failed = False
     for command in commands:

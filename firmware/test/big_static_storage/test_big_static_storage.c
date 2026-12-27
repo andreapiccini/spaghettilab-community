@@ -16,7 +16,8 @@ void tearDown(void)
 
 static void test_reinit_reservation_is_idempotent_and_rejects_normal_free(void)
 {
-    uint32_t before, after;
+    uint32_t before;
+    uint32_t after;
     simBigMemoryUsage(&before, NULL);
     TEST_ASSERT_EQUAL(ERR_OK, hal_big_static_alloc(64, &owner[0]));
     void *first = owner[0];
@@ -66,12 +67,14 @@ static void test_failure_and_capacity_do_not_leak_or_publish_stale_pointer(void)
     simBigMemoryUsage(&used, NULL);
     TEST_ASSERT_EQUAL(0, used);
     simSetBigMemoryLimit(0);
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_big_static_alloc(64, &owner[i]));
     }
     TEST_ASSERT_EQUAL(SYS_OUT_OF_MEMORY, hal_big_static_alloc(64, &owner[8]));
     TEST_ASSERT_NULL(owner[8]);
+
     for (unsigned i = 0; i < 8; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_big_static_release(&owner[i]));

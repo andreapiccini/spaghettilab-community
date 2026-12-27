@@ -30,7 +30,10 @@ struct HalQueue
 {
     pthread_mutex_t mutex;
     pthread_cond_t available;
-    uint16_t slots, item_size, head, count;
+    uint16_t slots;
+    uint16_t item_size;
+    uint16_t head;
+    uint16_t count;
     uint8_t *items;
 };
 
@@ -62,24 +65,41 @@ typedef struct
 {
     ContextRound round;
     pthread_t thread;
-    uint8_t used, priority;
+    uint8_t used;
+    uint8_t priority;
     atomic_uchar paused;
 } Context;
 
 static HalQueue *queues[MAX_QUEUES];
 static HalLock *locks[MAX_QUEUES];
 static void *bigBlocks[512];
-static uint32_t bigSizes[512], bigUsed, bigPeak, bigLimit;
-static unsigned queueCount, lockCount, bigCount, timerCount;
+static uint32_t bigSizes[512];
+static uint32_t bigUsed;
+static uint32_t bigPeak;
+static uint32_t bigLimit;
+static unsigned queueCount;
+static unsigned lockCount;
+static unsigned bigCount;
+static unsigned timerCount;
 static Context contexts[CONTEXT_COUNT];
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
 static _Thread_local uint8_t rowTraceContext = 255;
 
 uint32_t hal_row_lock_trace_context(void)
 {
-    return 0xff00u | (rowTraceContext < CONTEXT_COUNT ? (rowTraceContext + 1u)
-                      : hal_runtime_trace_owner()     ? (CONTEXT_RUNTIME + 1u)
-                                                      : 0u);
+    uint32_t selectedFlags = (0xff00u);
+    if (rowTraceContext < CONTEXT_COUNT)
+    {
+        selectedFlags |= rowTraceContext + 1u;
+    }
+    else
+    {
+        if (hal_runtime_trace_owner())
+        {
+            selectedFlags |= CONTEXT_RUNTIME + 1u;
+        }
+    }
+    return selectedFlags;
 }
 #endif
 static Timer timers[MAX_TIMERS];
@@ -102,6 +122,7 @@ static uint8_t clockDivisor = 1; /* Immutable once any simulated resource exists
 static void sleepUs(uint64_t us)
 {
     struct timespec delay = {(time_t)(us / 1000000u), (long)(us % 1000000u) * 1000};
+
     while (nanosleep(&delay, &delay) != 0 && errno == EINTR)
     {
     }
@@ -112,7 +133,14 @@ uint64_t hal_time_us(void)
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     int64_t ns = (int64_t)(t.tv_sec - origin.tv_sec) * 1000000000LL + t.tv_nsec - origin.tv_nsec;
-    return ns > 0 ? (uint64_t)ns / 1000u / clockDivisor : 0;
+    if (ns > 0)
+    {
+        return (uint64_t)ns / 1000u / clockDivisor;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 static void *contextMain(void *arg)
@@ -125,8 +153,16 @@ static void *contextMain(void *arg)
     /* Preserve the intended Safety/worker ordering on macOS too. Background
      * QoS can coalesce a 1 ms wait past the actual 3 ms power freshness limit.
      * This is a scheduling hint, never a relaxation of firmware deadlines. */
-    (void)pthread_set_qos_class_self_np(
-        ctx->priority >= 5 ? QOS_CLASS_USER_INTERACTIVE : QOS_CLASS_USER_INITIATED, 0);
+    qos_class_t selectedQosClass;
+    if (ctx->priority >= 5)
+    {
+        selectedQosClass = QOS_CLASS_USER_INTERACTIVE;
+    }
+    else
+    {
+        selectedQosClass = QOS_CLASS_USER_INITIATED;
+    }
+    (void)pthread_set_qos_class_self_np(selectedQosClass, 0);
 #endif
     while (atomic_load(&running))
     {
@@ -152,6 +188,7 @@ static void *engineMain(void *unused)
     {
         uint64_t now = hal_time_us();
         pthread_mutex_lock(&engineMutex);
+
         for (unsigned i = 0; i < timerCount; i++)
         {
             Timer *t = &timers[i];
@@ -162,9 +199,11 @@ static void *engineMain(void *unused)
                 t->next += ((now - t->next) / t->period + 1u) * t->period;
             }
         }
+
         for (;;)
         {
             int best = -1;
+
             for (unsigned i = 0; i < MAX_OPS; i++)
             {
                 if (!ops[i].used || ops[i].due > now)
@@ -189,7 +228,15 @@ static void *engineMain(void *unused)
                 op.finish(op.arg);
             }
             const HalCompletion notice = {op.done.operation_id, op.status, op.length};
-            ErrorCode delivered = op.done.queue ? hal_queue_send(op.done.queue, &notice) : ERR_OK;
+            ErrorCode delivered;
+            if (op.done.queue)
+            {
+                delivered = hal_queue_send(op.done.queue, &notice);
+            }
+            else
+            {
+                delivered = ERR_OK;
+            }
             pthread_mutex_lock(&engineMutex);
             if (delivered == ERR_OK)
             {
@@ -211,7 +258,9 @@ static void *engineMain(void *unused)
         simAnalogFiniteTick(hal_time_us());
         uint64_t beforeSleep = hal_time_us();
         sleepUs(100);
-        uint64_t elapsed = hal_time_us() - beforeSleep, previous = atomic_load(&engineMaxSleepUs);
+        uint64_t elapsed = hal_time_us() - beforeSleep;
+        uint64_t previous = atomic_load(&engineMaxSleepUs);
+
         while (previous < elapsed &&
                !atomic_compare_exchange_weak(&engineMaxSleepUs, &previous, elapsed))
         {
@@ -248,6 +297,7 @@ ErrorCode simSetClockDivisor(uint8_t divisor)
     {
         return HAL_BUSY;
     }
+
     for (unsigned i = 0; i < CONTEXT_COUNT; i++)
     {
         if (contexts[i].used)
@@ -270,6 +320,7 @@ void simServicesReset(int power_on)
 #endif
     (void)power_on;
     atomic_store(&running, 0);
+
     for (unsigned i = 0; i < queueCount; i++)
     {
         pthread_mutex_lock(&queues[i]->mutex);
@@ -277,6 +328,7 @@ void simServicesReset(int power_on)
         pthread_mutex_unlock(&queues[i]->mutex);
     }
     const char *trace = getenv("SBB_SIM_TRACE_RESET");
+
     for (unsigned i = 0; i < CONTEXT_COUNT; i++)
     {
         if (contexts[i].used)
@@ -318,12 +370,14 @@ void simServicesReset(int power_on)
         free(queues[i]->items);
         free(queues[i]);
     }
+
     for (unsigned i = 0; i < lockCount; i++)
     {
         pthread_mutex_destroy(&locks[i]->mutex);
         free(locks[i]);
     }
     bigStaticReset();
+
     for (unsigned i = 0; i < bigCount; i++)
     {
         free(bigBlocks[i]);
@@ -445,6 +499,7 @@ ErrorCode hal_runtime_receive(HalQueue *q, void *item, uint32_t timeout_us)
     deadline.tv_sec += (time_t)(ns / 1000000000u);
     deadline.tv_nsec = (long)(ns % 1000000000u);
     pthread_mutex_lock(&q->mutex);
+
     while (!q->count && !runtimeSignaled && timeout_us && atomic_load(&running))
     {
         if (pthread_cond_timedwait(&q->available, &q->mutex, &deadline) != 0)
@@ -547,6 +602,7 @@ ErrorCode hal_queue_receive(HalQueue *q, void *item, uint32_t timeout_us)
         deadline.tv_nsec -= 1000000000L;
     }
     pthread_mutex_lock(&q->mutex);
+
     while (q->count == 0 && timeout_us && atomic_load(&running))
     {
         if (pthread_cond_timedwait(&q->available, &q->mutex, &deadline) != 0)
@@ -601,9 +657,23 @@ ErrorCode hal_lock(HalLock *lock)
     hal_row_lock_trace_take_begin(lock, (uint32_t)(uintptr_t)__builtin_return_address(0));
     int taken = pthread_mutex_lock(&lock->mutex);
     hal_row_lock_trace_take_end(lock, (uint32_t)(uintptr_t)__builtin_return_address(0), taken == 0);
-    return taken == 0 ? ERR_OK : HAL_IO;
+    if (taken == 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 #else
-    return pthread_mutex_lock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
+    if (pthread_mutex_lock(&lock->mutex) == 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 #endif
 }
 
@@ -620,7 +690,21 @@ ErrorCode hal_try_lock(HalLock *lock)
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
     hal_row_lock_trace_take_end(lock, (uint32_t)(uintptr_t)__builtin_return_address(0), taken == 0);
 #endif
-    return taken == 0 ? ERR_OK : taken == EBUSY ? HAL_BUSY : HAL_IO;
+    if (taken == 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        if (taken == EBUSY)
+        {
+            return HAL_BUSY;
+        }
+        else
+        {
+            return HAL_IO;
+        }
+    }
 }
 
 ErrorCode hal_unlock(HalLock *lock)
@@ -632,7 +716,14 @@ ErrorCode hal_unlock(HalLock *lock)
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
     hal_row_lock_trace_unlock(lock);
 #endif
-    return pthread_mutex_unlock(&lock->mutex) == 0 ? ERR_OK : HAL_IO;
+    if (pthread_mutex_unlock(&lock->mutex) == 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_big_alloc(uint32_t size, void **ptr)
@@ -700,6 +791,7 @@ ErrorCode simOpSchedule(Completion done, uint64_t duration, ErrorCode status, ui
     }
     err = HAL_BUSY;
     pthread_mutex_lock(&engineMutex);
+
     for (unsigned i = 0; i < MAX_OPS; i++)
     {
         if (!ops[i].used)
@@ -722,6 +814,7 @@ ErrorCode hal_big_free(void *ptr)
         return HAL_INVALID_PARAM;
     }
     pthread_mutex_lock(&engineMutex);
+
     for (unsigned i = 0; i < bigCount; i++)
     {
         if (bigBlocks[i] == ptr)
@@ -783,7 +876,22 @@ void simBigMemoryUsage(uint32_t *used, uint32_t *peak)
 uint32_t simBigMemoryAvailable(void)
 {
     pthread_mutex_lock(&engineMutex);
-    uint32_t free = bigLimit ? (bigUsed < bigLimit ? bigLimit - bigUsed : 0) : UINT32_MAX;
+    uint32_t free;
+    if (bigLimit)
+    {
+        if (bigUsed < bigLimit)
+        {
+            free = bigLimit - bigUsed;
+        }
+        else
+        {
+            free = 0;
+        }
+    }
+    else
+    {
+        free = UINT32_MAX;
+    }
     pthread_mutex_unlock(&engineMutex);
     return free;
 }

@@ -15,12 +15,14 @@ ErrorCode firmware_plan_init(FirmwarePlan *plan, uint64_t local, const uint64_t 
     }
     FirmwarePlan next = {.local_uid = local};
     uint8_t hasLocal = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (!boards[i])
         {
             return SYS_INVALID_VALUE;
         }
+
         for (unsigned j = 0; j < i; j++)
         {
             if (boards[j] == boards[i])

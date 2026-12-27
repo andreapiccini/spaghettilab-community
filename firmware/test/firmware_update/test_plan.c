@@ -15,7 +15,12 @@ void tearDown(void)
 
 static void test_three_board_plan_moves_master_last_and_requires_each_completion(void)
 {
-    uint64_t boards[] = {100, 200, 300}, board = 0;
+    uint64_t boards[] = {
+        100,
+        200,
+        300,
+    };
+    uint64_t board = 0;
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, 100, boards, 3));
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_next(&plan, &board));
     TEST_ASSERT_EQUAL_UINT64(200, board);
@@ -35,7 +40,12 @@ static void test_three_board_plan_moves_master_last_and_requires_each_completion
 
 static void test_disconnect_allows_only_current_target_to_finish(void)
 {
-    uint64_t boards[] = {200, 300, 100}, board;
+    uint64_t boards[] = {
+        200,
+        300,
+        100,
+    };
+    uint64_t board;
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, 100, boards, 3));
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_next(&plan, &board));
     firmware_plan_disconnect(&plan);
@@ -48,7 +58,11 @@ static void test_disconnect_allows_only_current_target_to_finish(void)
 
 static void test_failed_destination_prevents_master_reboot(void)
 {
-    uint64_t boards[] = {100, 200}, board;
+    uint64_t boards[] = {
+        100,
+        200,
+    };
+    uint64_t board;
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, 100, boards, 2));
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_next(&plan, &board));
     TEST_ASSERT_EQUAL(FW_BOOT_FAILED, firmware_plan_complete(&plan, 200, FW_BOOT_FAILED));
@@ -60,11 +74,13 @@ static void test_maximum_plan_and_full_width_uids(void)
 {
     uint64_t boards[32];
     boards[0] = UINT64_MAX;
+
     for (unsigned i = 1; i < 32; i++)
     {
         boards[i] = i;
     }
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, UINT64_MAX, boards, 32));
+
     for (unsigned i = 1; i < 32; i++)
     {
         uint64_t board;
@@ -79,15 +95,22 @@ static void test_maximum_plan_and_full_width_uids(void)
 
 static void test_bad_plan_does_not_replace_active_reservation(void)
 {
-    uint64_t initial[] = {200}, board;
+    uint64_t initial[] = {200};
+    uint64_t board;
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, 100, initial, 1));
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_next(&plan, &board));
     FirmwarePlan before = plan;
-    uint64_t duplicate[] = {200, 200}, zero[] = {0}, tooManyRemote[32];
+    uint64_t duplicate[] = {
+        200,
+        200,
+    };
+    uint64_t zero[] = {0};
+    uint64_t tooManyRemote[32];
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, firmware_plan_init(&plan, 100, duplicate, 2));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, firmware_plan_init(&plan, 100, zero, 1));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, firmware_plan_init(&plan, 0, initial, 1));
     TEST_ASSERT_EQUAL(SYS_INVALID_VALUE, firmware_plan_init(&plan, 100, initial, 0));
+
     for (unsigned i = 0; i < 32; i++)
     {
         tooManyRemote[i] = i + 200;
@@ -98,7 +121,9 @@ static void test_bad_plan_does_not_replace_active_reservation(void)
 
 static void test_single_local_or_remote_target_and_disconnect_before_start(void)
 {
-    uint64_t local[] = {100}, remote[] = {200}, board = 999;
+    uint64_t local[] = {100};
+    uint64_t remote[] = {200};
+    uint64_t board = 999;
     TEST_ASSERT_EQUAL(ERR_OK, firmware_plan_init(&plan, 100, local, 1));
     firmware_plan_disconnect(&plan);
     TEST_ASSERT_EQUAL(HAL_BUSY, firmware_plan_next(&plan, &board));

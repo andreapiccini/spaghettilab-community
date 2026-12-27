@@ -33,8 +33,14 @@ static HalLock *lock;
 /* Backlog: LOG-01. Sources 0-30 have their own level; the rest share 31. */
 static uint8_t levelSlot(uint8_t source)
 {
-    return source < DIAGNOSTICS_LEVEL_SOURCES - 1u ? source
-                                                   : (uint8_t)(DIAGNOSTICS_LEVEL_SOURCES - 1u);
+    if (source < DIAGNOSTICS_LEVEL_SOURCES - 1u)
+    {
+        return source;
+    }
+    else
+    {
+        return (uint8_t)(DIAGNOSTICS_LEVEL_SOURCES - 1u);
+    }
 }
 
 /* Backlog: LOG-01. */
@@ -187,6 +193,7 @@ ErrorCode diagnostics_read_detailed(uint32_t from_index, LogRecord *records, uin
             distance = valid_count;
         }
         uint32_t index = write_index - distance;
+
         while (index != write_index && *count < max)
         {
             records[(*count)++] = ring[index % DIAGNOSTICS_RING_RECORDS];
@@ -225,6 +232,7 @@ ErrorCode diagnostics_set_levels(const uint8_t bytes[DIAGNOSTICS_LEVEL_SOURCES])
     {
         return SYS_INVALID_VALUE;
     }
+
     for (unsigned i = 0; i < DIAGNOSTICS_LEVEL_SOURCES; ++i)
     {
         if (bytes[i] > LOG_DEBUG)
@@ -276,6 +284,7 @@ ErrorCode diagnostics_reload_levels(void)
     uint16_t size = 0;
     ErrorCode err = hal_kv_get(SETTING_LOG_LEVELS, bytes, sizeof bytes, &size);
     uint8_t valid = err == ERR_OK && size == sizeof bytes;
+
     for (unsigned i = 0; valid && i < sizeof bytes; ++i)
     {
         if (bytes[i] > LOG_DEBUG)

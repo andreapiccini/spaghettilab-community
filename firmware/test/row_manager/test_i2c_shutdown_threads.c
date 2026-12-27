@@ -36,6 +36,7 @@ int main(void)
     firmware_start_package(row_services_sbp, sizeof row_services_sbp);
     uint64_t deadline = hal_time_us() + 2000000;
     uint8_t ready = 0;
+
     while (hal_time_us() < deadline)
     {
         RowStatus row;
@@ -64,9 +65,11 @@ int main(void)
     }
     deadline = hal_time_us() + 2000000;
     uint8_t observed = 0;
+
     while (hal_time_us() < deadline)
     {
-        uint8_t inhibited = 0, count = 0;
+        uint8_t inhibited = 0;
+        uint8_t count = 0;
         Intervention records[16];
         if (hal_safety_output_state(&inhibited) != ERR_OK ||
             safety_supervisor_history(records, 16, &count) != ERR_OK)
@@ -74,6 +77,7 @@ int main(void)
             simReset();
             return 5;
         }
+
         for (unsigned i = 0; i < count; ++i)
         {
             if (records[i].code == PWR_READING_FAILED && (records[i].rows & (1u << 2)) &&
@@ -97,6 +101,7 @@ int main(void)
         "INA226 loss observed: PWR_READING_FAILED, row2 affected, output inhibited and VPORT cut; resetting without a cleanup-complete wait");
     fflush(stdout);
     simReset();
+
     for (unsigned i = 0; i < CONTEXT_COUNT; ++i)
     {
         if (simContextCreated((ContextId)i))

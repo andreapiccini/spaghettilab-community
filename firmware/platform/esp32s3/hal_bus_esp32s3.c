@@ -78,8 +78,8 @@ static void i2cUrgentBegin(void)
     }
 #endif
     i2c_urgent_until = (uint64_t)esp_timer_get_time() + 1000u;
-    atomic_store_explicit(&i2c_urgent_owner, (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle(),
-                          memory_order_release);
+    atomic_store_explicit(
+        &i2c_urgent_owner, (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle(), memory_order_release);
     vTaskPrioritySet(NULL, configMAX_PRIORITIES - 1);
 }
 
@@ -96,20 +96,38 @@ static void i2cUrgentEnd(void)
 
 typedef struct
 {
-    uint32_t begin, waitEnter, notified, resumed, end;
-    uint16_t status, flags;
-    uint32_t interrupted_task, scheduler_state, original_woken;
-    uint32_t off_cpu_us, offCpuCount, max_off_cpu_us, maxOffCpuTask;
+    uint32_t begin;
+    uint32_t waitEnter;
+    uint32_t notified;
+    uint32_t resumed;
+    uint32_t end;
+    uint16_t status;
+    uint16_t flags;
+    uint32_t interrupted_task;
+    uint32_t scheduler_state;
+    uint32_t original_woken;
+    uint32_t off_cpu_us;
+    uint32_t offCpuCount;
+    uint32_t max_off_cpu_us;
+    uint32_t maxOffCpuTask;
 } I2cCallTiming;
 
 static struct
 {
-    I2cCallTiming live[2], fault[2];
-    uint32_t pairs, faults, statusBeforeSpan, faultSpan;
+    I2cCallTiming live[2];
+    I2cCallTiming fault[2];
+    uint32_t pairs;
+    uint32_t faults;
+    uint32_t statusBeforeSpan;
+    uint32_t faultSpan;
 } sbb_i2c_stage_diag;
 
-static atomic_uint i2cDiagOwner, i2cDiagQueue, i2cDiagSlot, i2cDiagSeen;
-static uint32_t i2cDiagOffStart, i2cDiagOffTask;
+static atomic_uint i2cDiagOwner;
+static atomic_uint i2cDiagQueue;
+static atomic_uint i2cDiagSlot;
+static atomic_uint i2cDiagSeen;
+static uint32_t i2cDiagOffStart;
+static uint32_t i2cDiagOffTask;
 _Static_assert(sizeof sbb_i2c_stage_diag + sizeof(i2cDiagOwner) * 4 + sizeof(i2cDiagOffStart) +
                        sizeof(i2cDiagOffTask) <=
                    256,
@@ -128,7 +146,15 @@ void IRAM_ATTR __wrap_vTaskSwitchContext(void)
     unsigned slot = atomic_load_explicit(&i2cDiagSlot, memory_order_acquire);
     uint32_t owner = atomic_load_explicit(&i2cDiagOwner, memory_order_relaxed);
     uint32_t before = (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
-    uint32_t stamp = slot ? (uint32_t)esp_timer_get_time() : 0;
+    uint32_t stamp;
+    if (slot)
+    {
+        stamp = (uint32_t)esp_timer_get_time();
+    }
+    else
+    {
+        stamp = 0;
+    }
     __real_vTaskSwitchContext();
     if (!slot)
     {
@@ -186,8 +212,8 @@ BaseType_t IRAM_ATTR __wrap_xQueueGenericSendFromISR(QueueHandle_t queue, const 
     if (result == pdTRUE && slot &&
         (uint32_t)(uintptr_t)queue == atomic_load_explicit(&i2cDiagQueue, memory_order_acquire))
     {
-        unsigned bit = 1u << (slot - 1),
-                 seen = atomic_load_explicit(&i2cDiagSeen, memory_order_relaxed);
+        unsigned bit = 1u << (slot - 1);
+        unsigned seen = atomic_load_explicit(&i2cDiagSeen, memory_order_relaxed);
         /* Only the core0 I2C ISR writes seen/notified while a call is active.
          * Task clears seen only before publishing slot1, with no pending call. */
         if (!(seen & bit))
@@ -201,7 +227,14 @@ BaseType_t IRAM_ATTR __wrap_xQueueGenericSendFromISR(QueueHandle_t queue, const 
         sbb_i2c_stage_diag.live[slot - 1].interrupted_task =
             (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
         sbb_i2c_stage_diag.live[slot - 1].scheduler_state = (uint32_t)xTaskGetSchedulerState();
-        sbb_i2c_stage_diag.live[slot - 1].original_woken = woken ? (uint32_t)*woken : UINT32_MAX;
+        if (woken)
+        {
+            sbb_i2c_stage_diag.live[slot - 1].original_woken = (uint32_t)*woken;
+        }
+        else
+        {
+            sbb_i2c_stage_diag.live[slot - 1].original_woken = UINT32_MAX;
+        }
         atomic_store_explicit(&i2cDiagSeen, seen | bit, memory_order_release);
 #if defined(SBB_EXPERIMENT_I2C_EVENT_YIELD) && SBB_EXPERIMENT_I2C_EVENT_YIELD
         /* SDK ISR already yields on this flag. Request only a normal kernel
@@ -230,7 +263,8 @@ static void i2cDiagEnd(unsigned i, ErrorCode status)
 {
     sbb_i2c_stage_diag.live[i].end = (uint32_t)esp_timer_get_time();
     atomic_store_explicit(&i2cDiagSlot, 0, memory_order_release);
-    unsigned seen = atomic_load_explicit(&i2cDiagSeen, memory_order_acquire), bit = 1u << i;
+    unsigned seen = atomic_load_explicit(&i2cDiagSeen, memory_order_acquire);
+    unsigned bit = 1u << i;
     sbb_i2c_stage_diag.live[i].status = status;
     if (seen & bit)
     {
@@ -305,7 +339,15 @@ static ErrorCode mapError(esp_err_t e)
 /* I2C: open the bus and the device handle the first time they are used. */
 static ErrorCode i2cRun(BusId bus, const BusRequest *r)
 {
-    int n = bus == BUS_I2C_INTERNAL ? 0 : 1;
+    int n;
+    if (bus == BUS_I2C_INTERNAL)
+    {
+        n = 0;
+    }
+    else
+    {
+        n = 1;
+    }
     const BusPins *pins = busPins(bus);
     if (i2c_bus[n] == NULL)
     {
@@ -330,12 +372,31 @@ static ErrorCode i2cRun(BusId bus, const BusRequest *r)
     if (!r->tx_len && !r->rx_len)
     {
         esp_err_t found = i2c_master_probe(i2c_bus[n], r->address, BUS_TIMEOUT_MS);
-        return found == ESP_OK              ? ERR_OK
-               : found == ESP_ERR_NOT_FOUND ? HAL_NO_ACK
-               : found == ESP_ERR_TIMEOUT   ? HAL_TIMEOUT
-                                            : HAL_IO;
+        if (found == ESP_OK)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            if (found == ESP_ERR_NOT_FOUND)
+            {
+                return HAL_NO_ACK;
+            }
+            else
+            {
+                if (found == ESP_ERR_TIMEOUT)
+                {
+                    return HAL_TIMEOUT;
+                }
+                else
+                {
+                    return HAL_IO;
+                }
+            }
+        }
     }
     i2c_master_dev_handle_t dev = NULL;
+
     for (int i = 0; i < I2C_CACHE_SLOTS && dev == NULL; i++)
     {
         if (i2c_devices[n][i].handle != NULL && i2c_devices[n][i].address == r->address)
@@ -346,6 +407,7 @@ static ErrorCode i2cRun(BusId bus, const BusRequest *r)
     if (dev == NULL)
     {
         unsigned slot = 0;
+
         while (slot < I2C_CACHE_SLOTS && i2c_devices[n][slot].handle)
         {
             ++slot;
@@ -426,7 +488,15 @@ static ErrorCode spiRun(const BusRequest *r)
             return HAL_IO;
         }
     }
-    uint16_t len = r->tx_len > r->rx_len ? r->tx_len : r->rx_len;
+    uint16_t len;
+    if (r->tx_len > r->rx_len)
+    {
+        len = r->tx_len;
+    }
+    else
+    {
+        len = r->rx_len;
+    }
     /* SPI clocks max(TX,RX). Pad the TX tail instead of allowing the SDK
        to read beyond a shorter caller buffer. DMA storage is internal. */
     uint8_t *padded = heap_caps_calloc(len, 1, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
@@ -438,13 +508,30 @@ static ErrorCode spiRun(const BusRequest *r)
     {
         memcpy(padded, r->tx, r->tx_len);
     }
+    void *selectedRxBuffer;
+    if (r->rx_len > 0)
+    {
+        selectedRxBuffer = r->rx;
+    }
+    else
+    {
+        selectedRxBuffer = NULL;
+    }
     spi_transaction_t t = {
         .length = (size_t)len * 8u,
         .rxlength = (size_t)r->rx_len * 8u,
         .tx_buffer = padded,
-        .rx_buffer = r->rx_len > 0 ? r->rx : NULL,
+        .rx_buffer = selectedRxBuffer,
     };
-    ErrorCode err = spi_device_transmit(spi_devices[r->address], &t) == ESP_OK ? ERR_OK : HAL_IO;
+    ErrorCode err;
+    if (spi_device_transmit(spi_devices[r->address], &t) == ESP_OK)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = HAL_IO;
+    }
     heap_caps_free(padded);
     return err;
 }
@@ -469,8 +556,9 @@ static ErrorCode uartRun(const BusRequest *r, uint16_t *received)
             return HAL_IO;
         }
         if (uart_param_config(UART_PORT, &config) != ESP_OK ||
-            uart_set_pin(UART_PORT, pins->pin[0], pins->pin[1], UART_PIN_NO_CHANGE,
-                         UART_PIN_NO_CHANGE) != ESP_OK)
+            uart_set_pin(
+                UART_PORT, pins->pin[0], pins->pin[1], UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE) !=
+                ESP_OK)
         {
             (void)uart_driver_delete(UART_PORT); /* only the driver we just installed */
             return HAL_IO;
@@ -516,22 +604,28 @@ static void busTask(void *arg)
     {
         i2cUrgentBegin();
         uint64_t until = (uint64_t)esp_timer_get_time() + 1500u;
+
         while ((uint64_t)esp_timer_get_time() < until)
         {
             (void)__wrap_xTaskGetTickCount();
         }
-        i2cUrgentSelftest =
-            uxTaskPriorityGet(NULL) == i2c_urgent_previous &&
-                    !atomic_load_explicit(&i2c_urgent_owner, memory_order_acquire) &&
-                    i2c_urgent_expiries == 1u
-                ? 1u
-                : 2u;
+        if (uxTaskPriorityGet(NULL) == i2c_urgent_previous &&
+            !atomic_load_explicit(&i2c_urgent_owner, memory_order_acquire) &&
+            i2c_urgent_expiries == 1u)
+        {
+            i2cUrgentSelftest = 1u;
+        }
+        else
+        {
+            i2cUrgentSelftest = 2u;
+        }
         i2cUrgentEnd();
         i2c_urgent_expiries = 0;
     }
 #endif
     QueueHandle_t queue = worker->queue;
     BusRequest r;
+
     for (;;)
     {
         if (xQueueReceive(queue, &r, portMAX_DELAY) != pdTRUE)
@@ -555,6 +649,7 @@ static void busTask(void *arg)
 #endif
                     pair->started_us = hal_time_us();
                     status = ERR_OK;
+
                     for (unsigned i = 0; i < 2 && status == ERR_OK; ++i)
                     {
                         BusRequest part = {.address = r.address,
@@ -592,9 +687,16 @@ static void busTask(void *arg)
                         {
                             ++sbb_i2c_stage_diag.faults;
                             sbb_i2c_stage_diag.statusBeforeSpan = status;
-                            sbb_i2c_stage_diag.faultSpan =
-                                span <= UINT32_MAX ? (uint32_t)span : UINT32_MAX;
-                            memcpy(sbb_i2c_stage_diag.fault, sbb_i2c_stage_diag.live,
+                            if (span <= UINT32_MAX)
+                            {
+                                sbb_i2c_stage_diag.faultSpan = (uint32_t)span;
+                            }
+                            else
+                            {
+                                sbb_i2c_stage_diag.faultSpan = UINT32_MAX;
+                            }
+                            memcpy(sbb_i2c_stage_diag.fault,
+                                   sbb_i2c_stage_diag.live,
                                    sizeof sbb_i2c_stage_diag.fault);
                         }
                     }
@@ -625,6 +727,7 @@ static void busTask(void *arg)
         if (r.done.queue != NULL)
         {
             HalCompletion c = {r.done.operation_id, status, length};
+
             /* The descriptor/buffers remain owned until delivery. Losing
                this notice would leak ownership and strand a waiter. */
             while (hal_queue_send(r.done.queue, &c) != ERR_OK)
@@ -659,7 +762,12 @@ static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx, uint16_t
         {
             return HAL_BUSY;
         }
-        static const char *const names[BUS_COUNT] = {"bus_i2c0", "bus_i2c1", "bus_spi", "bus_uart"};
+        static const char *const names[BUS_COUNT] = {
+            "bus_i2c0",
+            "bus_i2c1",
+            "bus_spi",
+            "bus_uart",
+        };
         queue = xQueueCreate(BUS_QUEUE_SLOTS, sizeof(BusRequest));
         if (!queue)
         {
@@ -669,11 +777,29 @@ static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx, uint16_t
         workers[bus] = (BusWorker){bus, queue};
         /* The child can preempt this call. Its private immutable context is
          * already valid, but no other caller can enqueue until publication. */
-        if (xTaskCreatePinnedToCore(busTask, names[bus], BUS_TASK_STACK, &workers[bus],
-                                    tskIDLE_PRIORITY + (bus == BUS_I2C_INTERNAL
-                                                            ? INTERNAL_I2C_TASK_PRIORITY
-                                                            : BUS_TASK_PRIORITY),
-                                    NULL, 0) != pdPASS)
+        int conditionMatches;
+        if (bus == BUS_I2C_INTERNAL)
+        {
+            conditionMatches =
+                (xTaskCreatePinnedToCore(busTask,
+                                         names[bus],
+                                         BUS_TASK_STACK,
+                                         &workers[bus],
+                                         tskIDLE_PRIORITY + (INTERNAL_I2C_TASK_PRIORITY),
+                                         NULL,
+                                         0) != pdPASS) != 0;
+        }
+        else
+        {
+            conditionMatches = (xTaskCreatePinnedToCore(busTask,
+                                                        names[bus],
+                                                        BUS_TASK_STACK,
+                                                        &workers[bus],
+                                                        tskIDLE_PRIORITY + (BUS_TASK_PRIORITY),
+                                                        NULL,
+                                                        0) != pdPASS) != 0;
+        }
+        if (conditionMatches)
         {
             vQueueDelete(queue);
             workers[bus].queue = NULL;
@@ -683,7 +809,14 @@ static ErrorCode submit(BusId bus, uint16_t address, const uint8_t *tx, uint16_t
         atomic_store(&requests[bus], queue);
     }
     BusRequest r = {address, tx, tx_len, rx, rx_len, done, pair};
-    return xQueueSend(queue, &r, 0) == pdTRUE ? ERR_OK : HAL_BUSY;
+    if (xQueueSend(queue, &r, 0) == pdTRUE)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_BUSY;
+    }
 }
 
 ErrorCode hal_bus_transfer(BusId bus, uint16_t address, const uint8_t *tx, uint16_t tx_len,

@@ -14,11 +14,17 @@
 /* Only this PC fixture is dilated. Fixed GPIO stimulus delays use firmware
  * time; keep sample counts, pre-trigger and all production deadlines intact. */
 #define FIXTURE_CLOCK_DIVISOR 16u
-static sbb_Frame tx, rx;
+static sbb_Frame tx;
+static sbb_Frame rx;
 static uint8_t bytes[8192];
 static unsigned length;
-static uint32_t ids, wanted, gotResult, error;
-static uint8_t info, complete, prepared;
+static uint32_t ids;
+static uint32_t wanted;
+static uint32_t gotResult;
+static uint32_t error;
+static uint8_t info;
+static uint8_t complete;
+static uint8_t prepared;
 static uint16_t values[64];
 static unsigned total;
 
@@ -31,9 +37,11 @@ static int receive(void)
 {
     length += simUsbTake(bytes + length, sizeof bytes - length);
     unsigned at = 0;
+
     while (at < length)
     {
         unsigned end = at;
+
         while (end < length && bytes[end])
         {
             ++end;
@@ -87,6 +95,7 @@ static int receive(void)
                 {
                     return 0;
                 }
+
                 for (unsigned i = 0; i < 60; i += 2)
                 {
                     values[total++] =
@@ -105,8 +114,10 @@ static int receive(void)
 
 static int send(void)
 {
-    uint8_t raw[600], wire[600];
-    uint16_t size, n;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t size;
+    uint16_t n;
     tx.request_id = ++ids;
     wanted = ids;
     gotResult = 0;
@@ -122,6 +133,7 @@ static int send(void)
 static int waitReply(void)
 {
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (hal_time_us() < deadline)
     {
         if (!receive())
@@ -148,6 +160,7 @@ static int hello(void)
         return 0;
     }
     uint64_t deadline = hal_time_us() + 1000000;
+
     while (!info && hal_time_us() < deadline)
     {
         if (!receive())
@@ -162,8 +175,13 @@ static int hello(void)
 static int fail(int stage)
 {
     fprintf(stderr,
-            "capture thread stage %d: wanted=%u result=%u error=%u samples=%u complete=%u\n", stage,
-            wanted, gotResult, error, total, complete);
+            "capture thread stage %d: wanted=%u result=%u error=%u samples=%u complete=%u\n",
+            stage,
+            wanted,
+            gotResult,
+            error,
+            total,
+            complete);
     LogRecord records[32];
     uint16_t count;
     uint32_t next;
@@ -171,8 +189,13 @@ static int fail(int stage)
     {
         for (unsigned i = 0; i < count; ++i)
         {
-            fprintf(stderr, "log %u source=%u code=%04x args=%d,%d\n", records[i].time_ms,
-                    records[i].source, records[i].message_id, records[i].arg0, records[i].arg1);
+            fprintf(stderr,
+                    "log %u source=%u code=%04x args=%d,%d\n",
+                    records[i].time_ms,
+                    records[i].source,
+                    records[i].message_id,
+                    records[i].arg0,
+                    records[i].arg1);
         }
     }
     simReset();
@@ -207,6 +230,7 @@ int main(void)
         return fail(2);
     }
     uint64_t deadline = hal_time_us() + 2000000;
+
     while (!prepared && hal_time_us() < deadline)
     {
         if (!receive())
@@ -234,6 +258,7 @@ int main(void)
     delay_us(20000);
     simSetRowLevel(2, 1);
     deadline = hal_time_us() + 2000000;
+
     while (!complete && hal_time_us() < deadline)
     {
         if (!receive())
@@ -246,9 +271,19 @@ int main(void)
     {
         return fail(5);
     }
+
     for (unsigned i = 0; i < 30; ++i)
     {
-        if (values[i] != (i < 6 ? 0 : 4))
+        int conditionMatches;
+        if (i < 6)
+        {
+            conditionMatches = (values[i] != (0)) != 0;
+        }
+        else
+        {
+            conditionMatches = (values[i] != (4)) != 0;
+        }
+        if (conditionMatches)
         {
             return fail(6);
         }
@@ -263,6 +298,7 @@ int main(void)
     }
     simUsbConnect(0);
     deadline = hal_time_us() + 1000000;
+
     while (hal_sampler_quiescent() != ERR_OK && hal_time_us() < deadline)
     {
         delay_us(100);

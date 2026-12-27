@@ -9,6 +9,17 @@ comportamento, risorse, priorità, capacità o soglie.
 - Quattro spazi, nessun tab; massimo indicativo di 100 colonne.
 - Graffe Allman, sulla riga successiva, per funzioni e blocchi di controllo.
 - Una istruzione per riga. Anche i rami di una sola istruzione devono avere graffe e corpo a capo.
+- Una dichiarazione completa per ciascuna variabile, compresi membri di strutture,
+  globali, locali e puntatori. Scrivere `uint8_t kind;` e `uint8_t transport;`,
+  mai `uint8_t kind, transport;`. Anche i prototipi di funzione sono separati;
+  ciascun parametro dichiara esplicitamente il proprio tipo.
+- Non usare l'operatore condizionale `?:`: preferire `if`/`else` con passaggi
+  espliciti. Conservare valutazione pigra, tipi, qualificatori e ordine dei
+  controlli. Non valutare entrambe le alternative per accorciare il codice.
+- Negli elenchi di oggetti e negli array usare una voce per riga. Le matrici
+  numeriche possono mantenere una riga per ciascuna riga della matrice.
+- Separare con una riga vuota i cicli dal lavoro precedente e le definizioni di
+  funzione tra loro. Non aggiungere righe vuote inutili all'inizio dei blocchi.
 - Spazi intorno agli operatori e dopo le virgole; `if (condition)` e `call(value)`.
 - Puntatore vicino al nome: `const uint8_t *data`.
 - Una responsabilità riconoscibile per funzione; nomi espliciti e commenti brevi
@@ -74,7 +85,8 @@ PATH="$PWD/.venv-format/bin:$PATH" python3 tools/format_firmware.py --apply
 PATH="$PWD/.venv-format/bin:$PATH" python3 tools/format_firmware.py --check
 ```
 
-Il controllo rifiuta condizionali senza graffe e più istruzioni sulla stessa riga.
+Il controllo rifiuta condizionali senza graffe, operatori `?:`, dichiarazioni multiple
+e più istruzioni sulla stessa riga. Verifica anche elenchi e spazi prima dei cicli.
 I separatori delle clausole nel normale header `for` non sono istruzioni distinte.
 
 Il controllo usa clang-format 19.1.7 e Black 25.1.0, con configurazione versionata.

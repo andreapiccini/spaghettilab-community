@@ -24,8 +24,9 @@
 #if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
 #include "vm_fast_tail_full_sbp.h"
 #include "vm_fast_tail_partial_sbp.h"
-extern volatile uint32_t sbb_vm_code_tail_bytes, sbb_vm_code_tail_offset,
-    sbb_vm_code_tail_available;
+extern volatile uint32_t sbb_vm_code_tail_bytes;
+extern volatile uint32_t sbb_vm_code_tail_offset;
+extern volatile uint32_t sbb_vm_code_tail_available;
 #endif
 
 static uint8_t big_zone[4096];
@@ -53,9 +54,22 @@ static void test_three_protothreads(void)
     TEST_ASSERT_EQUAL_UINT8(3, count);
     /* code: first = NOP HALT (0..1), second = YIELD YIELD HALT (2..4),
      * sensor = HALT (5), third = HALT (6) */
-    const uint32_t entry[3] = {0, 2, 6};
-    const uint16_t chapter[3] = {0, 1, 3};
-    const uint8_t state[3] = {PT_READY, PT_READY, PT_DONE};
+    const uint32_t entry[3] = {
+        0,
+        2,
+        6,
+    };
+    const uint16_t chapter[3] = {
+        0,
+        1,
+        3,
+    };
+    const uint8_t state[3] = {
+        PT_READY,
+        PT_READY,
+        PT_DONE,
+    };
+
     for (uint8_t pt = 0; pt < 3; pt++)
     {
         ProtothreadContext *ctx;
@@ -172,6 +186,7 @@ static void test_all_truncated_or_invalid_opcodes_preserve_trap(void)
     const uint32_t code_offset = (uint32_t)bytes[idx] | ((uint32_t)bytes[idx + 1] << 8) |
                                  ((uint32_t)bytes[idx + 2] << 16) |
                                  ((uint32_t)bytes[idx + 3] << 24);
+
     for (unsigned op = 0; op < 256; ++op)
     {
         if (opcode_table[op].operand_bytes == 0)
@@ -279,8 +294,9 @@ static void test_exact_pt2_division_trap_reports_full_position_and_isolates_heal
 {
     TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(vm_acceptance_sbp, sizeof vm_acceptance_sbp));
     uint8_t subscriber;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_DRIVER,
-                                                          NULL, &subscriber));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_DRIVER, NULL, &subscriber));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR, subscriber, NULL));
     TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
     ProtothreadContext *ctx;
@@ -305,6 +321,7 @@ static void test_exact_pt2_division_trap_reports_full_position_and_isolates_heal
     TEST_ASSERT_EQUAL(LOG_SOURCE_INTERPRETER, record.source);
     TEST_ASSERT_EQUAL(2, record.arg0);
     TEST_ASSERT_EQUAL(39, record.arg1);
+
     for (unsigned n = 0; n < 3; ++n)
     {
         TEST_ASSERT_EQUAL(TURN_READY, turn(3));

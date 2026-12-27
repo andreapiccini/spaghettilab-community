@@ -18,7 +18,14 @@ ErrorCode referenceCaptureRingInit(CaptureRing *r, uint16_t *data, uint32_t capa
     r->data = data;
     r->capacity = capacity;
     r->window = samples;
-    r->pre = kind ? (uint32_t)((uint64_t)samples * pre_percent / 100) : 0;
+    if (kind)
+    {
+        r->pre = (uint32_t)((uint64_t)samples * pre_percent / 100);
+    }
+    else
+    {
+        r->pre = 0;
+    }
     r->analog = analog;
     r->kind = kind;
     r->triggerMask = mask;
@@ -36,18 +43,34 @@ void referenceCaptureRingTrigger(CaptureRing *r)
 
 static uint8_t high(const CaptureRing *r, uint16_t sample)
 {
-    return r->analog ? sample >= r->thresholdMv : (sample & r->triggerMask) != 0;
+    if (r->analog)
+    {
+        return sample >= r->thresholdMv;
+    }
+    else
+    {
+        return (sample & r->triggerMask) != 0;
+    }
 }
 
 uint8_t referenceCaptureRingPush(CaptureRing *r, uint16_t sample)
 {
     if (!r || !r->data || r->complete)
     {
-        return r ? r->complete : 0;
+        if (r)
+        {
+            return r->complete;
+        }
+        else
+        {
+            return 0;
+        }
     }
     if (!r->triggered && r->count >= r->pre)
     {
-        uint8_t current = high(r, sample), previous = high(r, r->previous), trigger = r->forced;
+        uint8_t current = high(r, sample);
+        uint8_t previous = high(r, r->previous);
+        uint8_t trigger = r->forced;
         switch (r->kind)
         {
             case 0:

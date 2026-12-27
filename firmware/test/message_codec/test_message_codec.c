@@ -6,8 +6,11 @@
 #include "crc32.h"
 #include "error_codes.h"
 #include "codec_cases.h"
-static sbb_Frame input, output;
-static uint8_t raw[CODEC_MAX_MESSAGE], copy[CODEC_MAX_MESSAGE], packet[CODEC_MAX_PACKET];
+static sbb_Frame input;
+static sbb_Frame output;
+static uint8_t raw[CODEC_MAX_MESSAGE];
+static uint8_t copy[CODEC_MAX_MESSAGE];
+static uint8_t packet[CODEC_MAX_PACKET];
 
 void setUp(void)
 {
@@ -37,7 +40,8 @@ static void test_every_message_and_oneof_variant(void)
             input.target_board = 0xFEDCBA9876543210ULL;
             input.security.size = 4;
             memcpy(input.security.bytes, "\0ABC", 4);
-            uint16_t len, len2;
+            uint16_t len;
+            uint16_t len2;
             TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&input, raw, sizeof raw, &len));
             TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, len, &output));
             TEST_ASSERT_EQUAL(tag, output.which_body);
@@ -62,7 +66,8 @@ static void extensionRoundtrip(void)
     input.target_board = 0xfedcba9876543210ULL;
     input.security.size = 4;
     memcpy(input.security.bytes, "A\0BC", 4);
-    uint16_t len, len2;
+    uint16_t len;
+    uint16_t len2;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&input, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, len, &output));
     TEST_ASSERT_EQUAL(input.which_body, output.which_body);
@@ -142,6 +147,7 @@ static void test_current_topology_and_radio_message_variants_roundtrip(void)
             TEST_ASSERT_EQUAL(action, output.body.topology_transfer.action);
         }
     }
+
     for (unsigned action = 0; action <= 5; action++)
     {
         memset(&input, 0, sizeof input);
@@ -157,6 +163,7 @@ static void test_current_topology_and_radio_message_variants_roundtrip(void)
         r->ble_state = sbb_RadioControl_LinkState_ERROR;
         r->paired = true;
         r->pairing_code.size = 16;
+
         for (unsigned i = 0; i < 16; i++)
         {
             r->pairing_code.bytes[i] = (uint8_t)(i * 17);
@@ -166,9 +173,10 @@ static void test_current_topology_and_radio_message_variants_roundtrip(void)
         extensionRoundtrip();
         TEST_ASSERT_EQUAL(action, output.body.radio_control.action);
         TEST_ASSERT_EQUAL(16, output.body.radio_control.pairing_code.size);
-        TEST_ASSERT_EQUAL_MEMORY(r->pairing_code.bytes,
-                                 output.body.radio_control.pairing_code.bytes, 16);
+        TEST_ASSERT_EQUAL_MEMORY(
+            r->pairing_code.bytes, output.body.radio_control.pairing_code.bytes, 16);
     }
+
     for (unsigned stage = 0; stage <= 3; stage++)
     {
         memset(&input, 0, sizeof input);
@@ -176,6 +184,7 @@ static void test_current_topology_and_radio_message_variants_roundtrip(void)
         sbb_RadioHandshake *h = &input.body.radio_handshake;
         h->stage = (sbb_RadioHandshake_Stage)stage;
         h->client_nonce.size = h->nonce.size = h->proof.size = 32;
+
         for (unsigned i = 0; i < 32; i++)
         {
             h->client_nonce.bytes[i] = (uint8_t)i;
@@ -193,9 +202,11 @@ static void test_current_topology_and_radio_message_variants_roundtrip(void)
 
 static void roundtrip(uint16_t size)
 {
-    uint16_t framed, decoded;
+    uint16_t framed;
+    uint16_t decoded;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, packet, sizeof packet, &framed));
     TEST_ASSERT_EQUAL(0, packet[framed - 1]);
+
     for (unsigned i = 0; i + 1 < framed; i++)
     {
         TEST_ASSERT_NOT_EQUAL(0, packet[i]);
@@ -211,13 +222,23 @@ static void roundtrip(uint16_t size)
 
 static void test_cobs_boundaries(void)
 {
-    const unsigned sizes[] = {0, 1, 253, 254, 255, 508, 512};
+    const unsigned sizes[] = {
+        0,
+        1,
+        253,
+        254,
+        255,
+        508,
+        512,
+    };
+
     for (unsigned i = 0; i < sizeof sizes / sizeof sizes[0]; i++)
     {
         memset(raw, 0, sizeof raw);
         roundtrip(sizes[i]);
         memset(raw, 0xff, sizeof raw);
         roundtrip(sizes[i]);
+
         for (unsigned j = 0; j < sizeof raw; j++)
         {
             raw[j] = (uint8_t)j;
@@ -229,8 +250,10 @@ static void test_cobs_boundaries(void)
 static void test_bitflips_and_truncations_are_rejected(void)
 {
     memset(raw, 0xab, 512);
-    uint16_t framed, decoded;
+    uint16_t framed;
+    uint16_t decoded;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, 512, packet, sizeof packet, &framed));
+
     for (unsigned i = 0; i + 1 < framed; i++)
     {
         packet[i] ^= 0x01;
@@ -239,6 +262,7 @@ static void test_bitflips_and_truncations_are_rejected(void)
         TEST_ASSERT_EQUAL(0, decoded);
         packet[i] ^= 0x01;
     }
+
     for (unsigned i = 0; i + 1 < framed; i++)
     {
         TEST_ASSERT_EQUAL(COM_INTEGRITY,
@@ -258,10 +282,14 @@ static void test_limits_and_malformed_messages(void)
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&input, raw, sizeof raw, &len));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_decode(raw, len, &output));
     TEST_ASSERT_EQUAL(512, output.body.load_chunk.data.size);
-    TEST_ASSERT_EQUAL_UINT8_ARRAY(input.body.load_chunk.data.bytes,
-                                  output.body.load_chunk.data.bytes, 512);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(
+        input.body.load_chunk.data.bytes, output.body.load_chunk.data.bytes, 512);
     TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE, message_codec_encode(&input, raw, 1, &len));
-    const uint8_t invalid[] = {0x52, 0xff, 0xff};
+    const uint8_t invalid[] = {
+        0x52,
+        0xff,
+        0xff,
+    };
     TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE, message_codec_decode(invalid, sizeof invalid, &output));
     TEST_ASSERT_EQUAL(0, output.which_body);
     memset(raw, 0xaa, 512);
@@ -294,6 +322,7 @@ static void test_radio_messages_canonical_and_ambiguous_envelopes(void)
     w->client_nonce.size = w->nonce.size = w->proof.size = 32;
     w->session = w->board = UINT64_MAX;
     w->transport = 1;
+
     for (unsigned i = 0; i < 32; i++)
     {
         w->client_nonce.bytes[i] = (uint8_t)i;

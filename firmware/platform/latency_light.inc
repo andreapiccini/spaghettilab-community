@@ -2,12 +2,24 @@
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
 typedef struct
 {
-    uint32_t count, total, max, irqReady, readyResume, resumeValue;
+    uint32_t count;
+    uint32_t total;
+    uint32_t max;
+    uint32_t irqReady;
+    uint32_t readyResume;
+    uint32_t resumeValue;
 } LightRow;
 
 typedef struct
 {
-    uint32_t version, seen, late, unmatched, canceled, early, saturated, reserved;
+    uint32_t version;
+    uint32_t seen;
+    uint32_t late;
+    uint32_t unmatched;
+    uint32_t canceled;
+    uint32_t early;
+    uint32_t saturated;
+    uint32_t reserved;
     LightRow row[28];
 } LightCensus;
 
@@ -16,7 +28,13 @@ volatile LightCensus sbb_light_latency;
 /* All aggregates are recorded after the original bytecode clock value. */
 typedef struct
 {
-    uint32_t version, count, unmatched, total, irqReady, readyResume, resumeValue;
+    uint32_t version;
+    uint32_t count;
+    uint32_t unmatched;
+    uint32_t total;
+    uint32_t irqReady;
+    uint32_t readyResume;
+    uint32_t resumeValue;
     int32_t irqLag;
 } LightAverage;
 
@@ -25,33 +43,52 @@ _Static_assert(sizeof(LightAverage) == 32, "bounded post-clock stage aggregates"
 
 static struct
 {
-    uint32_t due, entered, ready, resume, irq, phase, flags;
+    uint32_t due;
+    uint32_t entered;
+    uint32_t ready;
+    uint32_t resume;
+    uint32_t irq;
+    uint32_t phase;
+    uint32_t flags;
     uint8_t valid;
 } lightPending;
 
-static atomic_uint lightAlarmDue, lightIrqDue;
+static atomic_uint lightAlarmDue;
+static atomic_uint lightIrqDue;
 
 typedef struct
 {
-    uint32_t extra, due, irq, ready, resume, value, phase, span, flags;
+    uint32_t extra;
+    uint32_t due;
+    uint32_t irq;
+    uint32_t ready;
+    uint32_t resume;
+    uint32_t value;
+    uint32_t phase;
+    uint32_t span;
+    uint32_t flags;
 } LightPeak;
 
 volatile LightPeak sbb_light_peaks[8];
 
 typedef struct
 {
-    uint32_t span, at;
+    uint32_t span;
+    uint32_t at;
 } LightMark;
 
 typedef struct
 {
-    uint32_t irq, count;
+    uint32_t irq;
+    uint32_t count;
     LightMark item[16];
 } LightMarks;
 
 volatile LightMarks sbb_light_peak_marks;
 static LightMarks lightLiveMarks;
-static atomic_uint lightSpan, lightIrqSpan, lightMarksActive;
+static atomic_uint lightSpan;
+static atomic_uint lightIrqSpan;
+static atomic_uint lightMarksActive;
 
 void SBB_LIGHT_TRACE_ATTR hal_latency_light_span(uint32_t span)
 {
@@ -64,8 +101,8 @@ void SBB_LIGHT_TRACE_ATTR hal_latency_light_span(uint32_t span)
     {
         return;
     }
-    uint32_t irq = atomic_load_explicit(&traceIrq, memory_order_acquire),
-             at = (uint32_t)hal_time_us();
+    uint32_t irq = atomic_load_explicit(&traceIrq, memory_order_acquire);
+    uint32_t at = (uint32_t)hal_time_us();
     if (irq != atomic_load_explicit(&traceIrq, memory_order_acquire))
     {
         return;
@@ -89,7 +126,10 @@ _Static_assert(sizeof(LightCensus) + sizeof lightPending + sizeof(lightAlarmDue)
 /* IRQ writer belongs only to core1. Snapshot is after the sampled clock. */
 typedef struct
 {
-    atomic_uint begin, end, from, to;
+    atomic_uint begin;
+    atomic_uint end;
+    atomic_uint from;
+    atomic_uint to;
 } SwitchRecord;
 
 static SwitchRecord lightSwitchLive[32];
@@ -97,7 +137,14 @@ static atomic_uint lightSwitchSequence;
 
 typedef struct
 {
-    uint32_t version, irq, value, owner, first, last, coherent, count;
+    uint32_t version;
+    uint32_t irq;
+    uint32_t value;
+    uint32_t owner;
+    uint32_t first;
+    uint32_t last;
+    uint32_t coherent;
+    uint32_t count;
     uint32_t row[32][4];
 } SwitchPeak;
 
@@ -111,10 +158,11 @@ void SBB_LIGHT_TRACE_ATTR __wrap_vTaskSwitchContext(void)
         __real_vTaskSwitchContext();
         return;
     }
-    uint32_t begin = (uint32_t)hal_time_us(),
-             from = (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+    uint32_t begin = (uint32_t)hal_time_us();
+    uint32_t from = (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
     __real_vTaskSwitchContext();
-    uint32_t end = (uint32_t)hal_time_us(), to = (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
+    uint32_t end = (uint32_t)hal_time_us();
+    uint32_t to = (uint32_t)(uintptr_t)xTaskGetCurrentTaskHandle();
     unsigned seq = atomic_load_explicit(&lightSwitchSequence, memory_order_relaxed);
     SwitchRecord *r = &lightSwitchLive[seq & 31u];
     atomic_store_explicit(&r->begin, begin, memory_order_relaxed);
@@ -126,8 +174,16 @@ void SBB_LIGHT_TRACE_ATTR __wrap_vTaskSwitchContext(void)
 
 static void lightSwitchSnapshot(uint32_t irq, uint32_t value)
 {
-    unsigned seq = atomic_load_explicit(&lightSwitchSequence, memory_order_acquire),
-             n = seq < 32 ? seq : 32;
+    unsigned seq = atomic_load_explicit(&lightSwitchSequence, memory_order_acquire);
+    unsigned n;
+    if (seq < 32)
+    {
+        n = seq;
+    }
+    else
+    {
+        n = 32;
+    }
     sbb_light_switch_peak.version = 1;
     sbb_light_switch_peak.irq = irq;
     sbb_light_switch_peak.value = value;
@@ -136,6 +192,7 @@ static void lightSwitchSnapshot(uint32_t irq, uint32_t value)
     sbb_light_switch_peak.last = seq;
     sbb_light_switch_peak.coherent = 0;
     sbb_light_switch_peak.count = n;
+
     for (unsigned i = 0; i < n; ++i)
     {
         SwitchRecord *r = &lightSwitchLive[(seq - n + i) & 31u];
@@ -151,6 +208,7 @@ static void lightSwitchSnapshot(uint32_t irq, uint32_t value)
 static void lightReset(void)
 {
     volatile unsigned char *p = (volatile unsigned char *)&sbb_light_latency;
+
     for (unsigned i = 0; i < sizeof sbb_light_latency; i++)
     {
         p[i] = 0;
@@ -158,12 +216,14 @@ static void lightReset(void)
     lightPending.valid = 0;
     sbb_light_latency.version = 3;
     p = (volatile unsigned char *)&sbb_light_average;
+
     for (unsigned i = 0; i < sizeof sbb_light_average; i++)
     {
         p[i] = 0;
     }
     sbb_light_average.version = 1;
     p = (volatile unsigned char *)sbb_light_peaks;
+
     for (unsigned i = 0; i < sizeof sbb_light_peaks; i++)
     {
         p[i] = 0;
@@ -174,6 +234,7 @@ static void lightReset(void)
 #if defined(SBB_DIAG_R2_SWITCH_CENSUS) && SBB_DIAG_R2_SWITCH_CENSUS
     atomic_store(&lightSwitchSequence, 0);
     p = (volatile unsigned char *)&sbb_light_switch_peak;
+
     for (unsigned i = 0; i < sizeof sbb_light_switch_peak; i++)
     {
         p[i] = 0;
@@ -240,7 +301,8 @@ void hal_latency_light_value(uint32_t value)
     uint32_t irq = atomic_load_explicit(&traceIrq, memory_order_acquire);
     lightPending.phase = atomic_load_explicit(&traceIrqPhase, memory_order_acquire);
     uint32_t task = atomic_load_explicit(&traceIrqTask, memory_order_acquire);
-    uint32_t due = atomic_load_explicit(&lightIrqDue, memory_order_acquire), flags = 0;
+    uint32_t due = atomic_load_explicit(&lightIrqDue, memory_order_acquire);
+    uint32_t flags = 0;
     uint32_t span = atomic_load_explicit(&lightIrqSpan, memory_order_acquire);
     if ((lightPending.flags & 4u) && irq - lightPending.entered < 0x80000000u &&
         lightPending.resume - irq < 0x80000000u && due == lightPending.due &&
@@ -288,7 +350,7 @@ void hal_latency_light_value(uint32_t value)
     {
         return;
     }
-    unsigned slot = 2u * lightPending.phase + ((lightPending.flags & 16u) ? 0u : 1u);
+    unsigned slot = 2u * lightPending.phase + ((unsigned int)((lightPending.flags & 16u) == 0));
     volatile LightRow *r = &sbb_light_latency.row[slot];
     lightAdd(&r->count, 1);
     lightAdd(&r->total, extra);
@@ -318,6 +380,7 @@ void hal_latency_light_value(uint32_t value)
                       lightPending.phase,
                       span,
                       flags};
+
     for (unsigned i = 0; i < 8; i++)
     {
         if (extra > sbb_light_peaks[i].extra)

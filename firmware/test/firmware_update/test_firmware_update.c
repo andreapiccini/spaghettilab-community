@@ -7,12 +7,14 @@
 #include "error_codes.h"
 #include "sim_control.h"
 static FirmwareWriter writer;
-static uint8_t image[10240], digest[32];
+static uint8_t image[10240];
+static uint8_t digest[32];
 
 void setUp(void)
 {
     test_reset_all();
     firmware_writer_cancel(&writer);
+
     for (unsigned i = 0; i < sizeof image; i++)
     {
         image[i] = (uint8_t)(i * 37u + 19u);
@@ -29,7 +31,9 @@ void tearDown(void)
 
 static void bootUnchanged(void)
 {
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);
@@ -46,6 +50,7 @@ static ErrorCode erase_all(void)
 {
     ErrorCode error;
     unsigned calls = 0;
+
     do
     {
         error = firmware_writer_erase(&writer);
@@ -58,6 +63,7 @@ static ErrorCode verifyAll(void)
 {
     ErrorCode error;
     unsigned calls = 0;
+
     do
     {
         error = firmware_writer_end(&writer);
@@ -69,9 +75,14 @@ static ErrorCode verifyAll(void)
 static void upload(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, erase_all());
-    for (uint32_t offset = 0, index = 0; offset < sizeof image; offset += 512, index++)
     {
-        TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_chunk(&writer, index, image + offset, 512));
+        uint32_t offset = 0;
+        uint32_t index = 0;
+
+        for (; offset < sizeof image; offset += 512, index++)
+        {
+            TEST_ASSERT_EQUAL(ERR_OK, firmware_writer_chunk(&writer, index, image + offset, 512));
+        }
     }
 }
 

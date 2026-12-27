@@ -11,13 +11,25 @@
 static FirmwareWriter writer;
 static FirmwareManifest image;
 static CanManagementPeer peer;
-static CanHandler command_handler, fileHandler;
+static CanHandler command_handler;
+static CanHandler fileHandler;
 static CanReplayHandler repeatHandler;
-static unsigned begins, requests, responses;
-static uint8_t active, pending, tid, nextTid, permitNode, permitTid;
-static uint32_t permit, serial;
-static uint16_t responseSize, request_size;
-static uint8_t responseWire[48], requestWire[261], bytes[512];
+static unsigned begins;
+static unsigned requests;
+static unsigned responses;
+static uint8_t active;
+static uint8_t pending;
+static uint8_t tid;
+static uint8_t nextTid;
+static uint8_t permitNode;
+static uint8_t permitTid;
+static uint32_t permit;
+static uint32_t serial;
+static uint16_t responseSize;
+static uint16_t request_size;
+static uint8_t responseWire[48];
+static uint8_t requestWire[261];
+static uint8_t bytes[512];
 
 ErrorCode firmware_update_begin_from_can(const FirmwareManifest *m)
 {
@@ -66,7 +78,14 @@ ErrorCode can_bridge_serve_replay(uint16_t service, uint16_t extent, CanHandler 
 
 uint32_t can_bridge_response_token(uint8_t node, uint16_t service, uint8_t id)
 {
-    return node == permitNode && id == permitTid && service == 435 ? permit : 0;
+    if (node == permitNode && id == permitTid && service == 435)
+    {
+        return permit;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode can_bridge_respond_tagged(uint8_t node, uint16_t service, uint8_t id, uint32_t token,
@@ -165,6 +184,7 @@ static void accept(void)
     TEST_ASSERT_EQUAL(0, response().status);
     TEST_ASSERT_EQUAL(1, begins);
     ErrorCode err;
+
     do
     {
         err = firmware_writer_erase(&writer);
@@ -208,6 +228,7 @@ void setUp(void)
     memset(&image, 0, sizeof image);
     image.size = sizeof bytes;
     strcpy(image.hardware, "backbone");
+
     for (unsigned i = 0; i < sizeof bytes; i++)
     {
         bytes[i] = (uint8_t)(i * 11 + 23);
@@ -284,6 +305,7 @@ static void test_three_timeouts_stop_at_same_offset_without_boot_selection(void)
 {
     accept();
     TEST_ASSERT_EQUAL(HAL_BUSY, firmware_target_file_round(&writer));
+
     for (unsigned i = 0; i < 2; i++)
     {
         simAdvanceUs(500000);
@@ -299,7 +321,9 @@ static void test_three_timeouts_stop_at_same_offset_without_boot_selection(void)
     TEST_ASSERT_EQUAL(1, response().status);
     TEST_ASSERT_EQUAL(2, response().output.count);
     TEST_ASSERT_EQUAL_HEX8(3, response().output.elements[0]);
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(0, slot);
     TEST_ASSERT_EQUAL(0, trial);

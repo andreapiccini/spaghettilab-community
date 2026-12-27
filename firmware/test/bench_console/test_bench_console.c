@@ -9,11 +9,22 @@
 #include "error_codes.h"
 #include "freertos/task.h"
 static int input[4096];
-static unsigned length, cursor, eofLatched, drained, lastTerminated;
-static unsigned callbacks, earlyCalls, startups, idleTicks, wrongStream;
+static unsigned length;
+static unsigned cursor;
+static unsigned eofLatched;
+static unsigned drained;
+static unsigned lastTerminated;
+static unsigned callbacks;
+static unsigned earlyCalls;
+static unsigned startups;
+static unsigned idleTicks;
+static unsigned wrongStream;
 static int seenArgc;
-static char seenName[64], seenArgs[8][128], output[16384];
-static ErrorCode commandError, startError;
+static char seenName[64];
+static char seenArgs[8][128];
+static char output[16384];
+static ErrorCode commandError;
+static ErrorCode startError;
 static jmp_buf finished;
 
 void setUp(void)
@@ -74,7 +85,9 @@ char *fixture_fgets(char *line, int size, FILE *stream)
     {
         wrongStream = 1;
     }
-    int n = 0, c;
+    int n = 0;
+    int c;
+
     while (n < size - 1 && (c = pull()) != EOF)
     {
         line[n++] = (char)c;
@@ -124,6 +137,7 @@ ErrorCode fixture_command(const char *name, int argc, char **argv)
     }
     seenArgc = argc;
     snprintf(seenName, sizeof seenName, "%s", name);
+
     for (int i = 0; i < argc && i < 8; ++i)
     {
         snprintf(seenArgs[i], sizeof seenArgs[i], "%s", argv[i]);
@@ -199,6 +213,7 @@ static void test_unterminated_input_is_not_a_command(void)
 static void test_overlong_line_discards_its_command_suffix_then_recovers(void)
 {
     add("i2c");
+
     for (unsigned i = 3; i < 127; ++i)
     {
         input[length++] = ' ';
@@ -212,6 +227,7 @@ static void test_overlong_line_discards_its_command_suffix_then_recovers(void)
 static void test_maximum_complete_line_and_eight_words_are_preserved(void)
 {
     add("i2c");
+
     for (unsigned i = 3; i < 127; ++i)
     {
         input[length++] = ' ';
@@ -248,6 +264,7 @@ static void test_help_lists_actual_table_without_calling_commands(void)
     add("help\n");
     run();
     TEST_ASSERT_NOT_NULL(strstr(output, "help - list the commands\n"));
+
     for (int i = 0; i < benchCommandCount; ++i)
     {
         char row[256];

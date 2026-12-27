@@ -9,7 +9,10 @@
 
 typedef struct
 {
-    unsigned size, count, head, live;
+    unsigned size;
+    unsigned count;
+    unsigned head;
+    unsigned live;
     uint8_t data[4][128];
 } Queue;
 
@@ -22,28 +25,60 @@ static struct
     const char *name;
 } tasks[8];
 
-static unsigned created, deleted, taskCalls, task_count, transfers, completed, delays, backpressure;
-static uint8_t queueFail, taskFail, preempt, reenter, dmaFail;
-static unsigned dmaLive, uartReads;
-static esp_err_t spiResult, uartInstallResult;
-static esp_err_t i2cResult, uartConfigResult, uartPinResult, i2cAddError, i2cRemoveError;
+static unsigned created;
+static unsigned deleted;
+static unsigned taskCalls;
+static unsigned task_count;
+static unsigned transfers;
+static unsigned completed;
+static unsigned delays;
+static unsigned backpressure;
+static uint8_t queueFail;
+static uint8_t taskFail;
+static uint8_t preempt;
+static uint8_t reenter;
+static uint8_t dmaFail;
+static unsigned dmaLive;
+static unsigned uartReads;
+static esp_err_t spiResult;
+static esp_err_t uartInstallResult;
+static esp_err_t i2cResult;
+static esp_err_t uartConfigResult;
+static esp_err_t uartPinResult;
+static esp_err_t i2cAddError;
+static esp_err_t i2cRemoveError;
 
 typedef struct
 {
-    uint8_t live, bus;
+    uint8_t live;
+    uint8_t bus;
     uint16_t address;
 } Device;
 
 static Device devices[2][16];
-static unsigned deviceLive[2], device_peak[2], deviceAdds[2], deviceRemoves[2], addAttempts;
-static uint16_t lastAddress, lastRemoveAddress;
-static uint8_t inI2c, pendingNotice;
-static int uartWriteResult, uartReadResult;
-static unsigned uartInstalls, uartDeletes;
+static unsigned deviceLive[2];
+static unsigned device_peak[2];
+static unsigned deviceAdds[2];
+static unsigned deviceRemoves[2];
+static unsigned addAttempts;
+static uint16_t lastAddress;
+static uint16_t lastRemoveAddress;
+static uint8_t inI2c;
+static uint8_t pendingNotice;
+static int uartWriteResult;
+static int uartReadResult;
+static unsigned uartInstalls;
+static unsigned uartDeletes;
 static HalCompletion notices[8];
 static int noticeQueue;
 static jmp_buf escaped;
-static uint8_t tx[4] = {0x12, 2, 3, 4}, rx[8];
+static uint8_t tx[4] = {
+    0x12,
+    2,
+    3,
+    4,
+};
+static uint8_t rx[8];
 static HalBusRegisterPair *expectedPair;
 static uint64_t fakeUs;
 static uint32_t pairStepUs;
@@ -57,8 +92,17 @@ uint64_t hal_time_us(void)
 
 static ErrorCode request(BusId bus, uint16_t op)
 {
-    return hal_bus_transfer(bus, bus == BUS_SPI_EXP ? 0 : 0x40, tx, 2, rx, 2,
-                            (Completion){(HalQueue *)&noticeQueue, op});
+    uint16_t selectedAddress;
+    if (bus == BUS_SPI_EXP)
+    {
+        selectedAddress = 0;
+    }
+    else
+    {
+        selectedAddress = 0x40;
+    }
+    return hal_bus_transfer(
+        bus, selectedAddress, tx, 2, rx, 2, (Completion){(HalQueue *)&noticeQueue, op});
 }
 
 void setUp(void)
@@ -91,6 +135,7 @@ QueueHandle_t xQueueCreate(unsigned slots, unsigned size)
     {
         return NULL;
     }
+
     for (unsigned n = 0; n < 8; ++n)
     {
         if (!queues[n].live)
@@ -250,6 +295,7 @@ esp_err_t i2c_master_bus_add_device(i2c_master_bus_handle_t bus, const i2c_devic
     {
         return i2cAddError;
     }
+
     for (unsigned slot = 0; slot < 16; ++slot)
     {
         if (!devices[n][slot].live)
@@ -489,6 +535,7 @@ static void test_four_slots_and_completion_backpressure_keep_order(void)
     TEST_ASSERT_EQUAL(4, completed);
     TEST_ASSERT_EQUAL(4, transfers);
     TEST_ASSERT_EQUAL(2, delays);
+
     for (unsigned n = 0; n < 4; ++n)
     {
         TEST_ASSERT_EQUAL(50 + n, notices[n].operation_id);
@@ -517,8 +564,9 @@ static void test_spi_worker_is_independent(void)
     TEST_ASSERT_EQUAL(ERR_OK, notices[0].status);
     TEST_ASSERT_EQUAL_MEMORY(tx, rx, 2);
     completed = 0;
-    TEST_ASSERT_EQUAL(ERR_OK, hal_bus_transfer(BUS_SPI_EXP, 0, tx, 1, rx, 4,
-                                               (Completion){(HalQueue *)&noticeQueue, 81}));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        hal_bus_transfer(BUS_SPI_EXP, 0, tx, 1, rx, 4, (Completion){(HalQueue *)&noticeQueue, 81}));
     runWorker(2);
     TEST_ASSERT_EQUAL(ERR_OK, notices[0].status);
     TEST_ASSERT_EQUAL(4, notices[0].length);
@@ -620,8 +668,18 @@ static void test_parameters_are_rejected_without_allocating_or_enqueuing(void)
 
 static void runBus(BusId bus)
 {
-    const char *name = bus == BUS_I2C_INTERNAL ? "bus_i2c0" : "bus_i2c1";
+    const char *selectedName;
+    if (bus == BUS_I2C_INTERNAL)
+    {
+        selectedName = "bus_i2c0";
+    }
+    else
+    {
+        selectedName = "bus_i2c1";
+    }
+    const char *name = selectedName;
     unsigned task = 0;
+
     for (; task < task_count; ++task)
     {
         if (!strcmp(tasks[task].name, name))
@@ -636,8 +694,9 @@ static void runBus(BusId bus)
 static void exchange(BusId bus, uint16_t address, uint16_t op, ErrorCode expected)
 {
     completed = 0;
-    TEST_ASSERT_EQUAL(ERR_OK, hal_bus_transfer(bus, address, tx, 2, rx, 2,
-                                               (Completion){(HalQueue *)&noticeQueue, op}));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        hal_bus_transfer(bus, address, tx, 2, rx, 2, (Completion){(HalQueue *)&noticeQueue, op}));
     runBus(bus);
     TEST_ASSERT_EQUAL(1, completed);
     TEST_ASSERT_EQUAL(op, notices[0].operation_id);
@@ -646,19 +705,30 @@ static void exchange(BusId bus, uint16_t address, uint16_t op, ErrorCode expecte
     {
         TEST_ASSERT_EQUAL(address, lastAddress);
     }
-    TEST_ASSERT_EQUAL(expected == ERR_OK ? 2 : 0, notices[0].length);
+    UNITY_INT selectedExpected;
+    if (expected == ERR_OK)
+    {
+        selectedExpected = 2;
+    }
+    else
+    {
+        selectedExpected = 0;
+    }
+    TEST_ASSERT_EQUAL(selectedExpected, notices[0].length);
 }
 
 static void test_i2c_cache_services_32_addresses_and_reopens_evicted_entries(void)
 {
     exchange(BUS_I2C_INTERNAL, 0x40, 100, ERR_OK);
-    unsigned internalAdds = deviceAdds[0], internalRemoves = deviceRemoves[0];
+    unsigned internalAdds = deviceAdds[0];
+    unsigned internalRemoves = deviceRemoves[0];
+
     for (unsigned pass = 0; pass < 2; ++pass)
     {
         for (unsigned address = 8; address < 40; ++address)
         {
-            exchange(BUS_I2C_USER, (uint16_t)address, (uint16_t)(200 + pass * 32 + address),
-                     ERR_OK);
+            exchange(
+                BUS_I2C_USER, (uint16_t)address, (uint16_t)(200 + pass * 32 + address), ERR_OK);
         }
     }
     TEST_ASSERT_EQUAL(16, deviceLive[1]);
@@ -693,6 +763,7 @@ static void test_failed_eviction_preserves_old_handle_and_failed_add_leaves_reus
 static void test_nack_scan_does_not_exhaust_address_domain(void)
 {
     i2cResult = ESP_FAIL;
+
     for (unsigned address = 0x30; address < 0x50; ++address)
     {
         exchange(BUS_I2C_USER, (uint16_t)address, (uint16_t)(400 + address), HAL_NO_ACK);
@@ -708,16 +779,30 @@ static void test_nack_scan_does_not_exhaust_address_domain(void)
 static void test_address_probe_uses_strict_nack_and_no_device_cache_slot(void)
 {
     unsigned adds = addAttempts;
-    const esp_err_t sdk[] = {ESP_OK, ESP_ERR_NOT_FOUND, ESP_ERR_TIMEOUT, ESP_ERR_INVALID_STATE,
-                             ESP_FAIL};
-    const ErrorCode expected[] = {ERR_OK, HAL_NO_ACK, HAL_TIMEOUT, HAL_IO, HAL_IO};
+    const esp_err_t sdk[] = {
+        ESP_OK,
+        ESP_ERR_NOT_FOUND,
+        ESP_ERR_TIMEOUT,
+        ESP_ERR_INVALID_STATE,
+        ESP_FAIL,
+    };
+    const ErrorCode expected[] = {
+        ERR_OK,
+        HAL_NO_ACK,
+        HAL_TIMEOUT,
+        HAL_IO,
+        HAL_IO,
+    };
+
     for (unsigned i = 0; i < 5; ++i)
     {
         completed = 0;
         i2cResult = sdk[i];
         TEST_ASSERT_EQUAL(
-            ERR_OK, hal_bus_probe(BUS_I2C_INTERNAL, 0x21,
-                                  (Completion){(HalQueue *)&noticeQueue, (uint16_t)(600 + i)}));
+            ERR_OK,
+            hal_bus_probe(BUS_I2C_INTERNAL,
+                          0x21,
+                          (Completion){(HalQueue *)&noticeQueue, (uint16_t)(600 + i)}));
         runBus(BUS_I2C_INTERNAL);
         TEST_ASSERT_EQUAL(1, completed);
         TEST_ASSERT_EQUAL(600 + i, notices[0].operation_id);
@@ -735,9 +820,10 @@ static void test_pair_is_one_job_and_retains_completion_under_backpressure(void)
     HalBusRegisterPair pair = {.registers = {2, 4}, .max_span_us = 3000};
     expectedPair = &pair;
     fakeUs = 1000;
-    TEST_ASSERT_EQUAL(ERR_OK,
-                      hal_bus_read_register_pair(BUS_I2C_INTERNAL, 0x40, &pair,
-                                                 (Completion){(HalQueue *)&noticeQueue, 200}));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        hal_bus_read_register_pair(
+            BUS_I2C_INTERNAL, 0x40, &pair, (Completion){(HalQueue *)&noticeQueue, 200}));
     TEST_ASSERT_EQUAL(ERR_OK, request(BUS_I2C_INTERNAL, 201));
     backpressure = 2;
     runWorker(0);
@@ -749,7 +835,12 @@ static void test_pair_is_one_job_and_retains_completion_under_backpressure(void)
     TEST_ASSERT_EQUAL(4, notices[0].length);
     TEST_ASSERT_EQUAL(201, notices[1].operation_id);
     TEST_ASSERT_EQUAL(2, delays);
-    const uint8_t wanted[] = {0x20, 0x60, 0x21, 0x61};
+    const uint8_t wanted[] = {
+        0x20,
+        0x60,
+        0x21,
+        0x61,
+    };
     TEST_ASSERT_EQUAL_MEMORY(wanted, pair.data, 4);
     TEST_ASSERT_EQUAL_UINT64(1000, pair.started_us);
     TEST_ASSERT_EQUAL_UINT64(1200, pair.completed_us);
@@ -762,22 +853,62 @@ static void test_pair_failure_never_reports_partial_success_and_span_is_bounded(
         HalBusRegisterPair pair = {.registers = {2, 4}, .max_span_us = 3000};
         expectedPair = &pair;
         pairReads = completed = transfers = 0;
-        pairStepUs = failed == 2 ? 1600 : 100;
-        pairResult[0] = failed == 0 ? ESP_FAIL : ESP_OK;
-        pairResult[1] = failed == 1 ? ESP_ERR_TIMEOUT : ESP_OK;
-        TEST_ASSERT_EQUAL(ERR_OK,
-                          hal_bus_read_register_pair(BUS_I2C_INTERNAL, 0x40, &pair,
-                                                     (Completion){(HalQueue *)&noticeQueue, 202}));
+        if (failed == 2)
+        {
+            pairStepUs = 1600;
+        }
+        else
+        {
+            pairStepUs = 100;
+        }
+        if (failed == 0)
+        {
+            pairResult[0] = ESP_FAIL;
+        }
+        else
+        {
+            pairResult[0] = ESP_OK;
+        }
+        if (failed == 1)
+        {
+            pairResult[1] = ESP_ERR_TIMEOUT;
+        }
+        else
+        {
+            pairResult[1] = ESP_OK;
+        }
+        TEST_ASSERT_EQUAL(
+            ERR_OK,
+            hal_bus_read_register_pair(
+                BUS_I2C_INTERNAL, 0x40, &pair, (Completion){(HalQueue *)&noticeQueue, 202}));
         runWorker(0);
-        TEST_ASSERT_EQUAL(failed == 0 ? 1 : 2, pairReads);
+        UNITY_INT selectedExpected2;
+        if (failed == 0)
+        {
+            selectedExpected2 = 1;
+        }
+        else
+        {
+            selectedExpected2 = 2;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected2, pairReads);
         TEST_ASSERT_EQUAL(1, completed);
         TEST_ASSERT_EQUAL(0, notices[0].length);
-        TEST_ASSERT_EQUAL(failed == 0 ? HAL_NO_ACK : HAL_TIMEOUT, notices[0].status);
+        UNITY_INT selectedExpected3;
+        if (failed == 0)
+        {
+            selectedExpected3 = HAL_NO_ACK;
+        }
+        else
+        {
+            selectedExpected3 = HAL_TIMEOUT;
+        }
+        TEST_ASSERT_EQUAL(selectedExpected3, notices[0].status);
     }
     HalBusRegisterPair pair = {.max_span_us = 3000};
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,
-                      hal_bus_read_register_pair(BUS_SPI_EXP, 0, &pair,
-                                                 (Completion){(HalQueue *)&noticeQueue, 203}));
+                      hal_bus_read_register_pair(
+                          BUS_SPI_EXP, 0, &pair, (Completion){(HalQueue *)&noticeQueue, 203}));
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,
                       hal_bus_read_register_pair(BUS_I2C_INTERNAL, 0x40, &pair, (Completion){0}));
 }

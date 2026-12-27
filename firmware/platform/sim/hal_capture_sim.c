@@ -9,9 +9,15 @@
 
 static struct
 {
-    uint8_t active, row, ended, canceled, overflow;
-    uint16_t count, max;
-    uint64_t start, deadline;
+    uint8_t active;
+    uint8_t row;
+    uint8_t ended;
+    uint8_t canceled;
+    uint8_t overflow;
+    uint16_t count;
+    uint16_t max;
+    uint64_t start;
+    uint64_t deadline;
     uintptr_t generation;
     Edge *buffer;
     Completion done;
@@ -44,11 +50,23 @@ void simCaptureTick(uint64_t now)
     if (cap.active && (cap.canceled || now >= cap.deadline))
     {
         cap.ended = 1;
-        HalCompletion notice = {cap.done.operation_id,
-                                cap.canceled   ? HAL_TIMEOUT
-                                : cap.overflow ? HAL_IO
-                                               : ERR_OK,
-                                cap.count};
+        ErrorCode selectedStatus;
+        if (cap.canceled)
+        {
+            selectedStatus = HAL_TIMEOUT;
+        }
+        else
+        {
+            if (cap.overflow)
+            {
+                selectedStatus = HAL_IO;
+            }
+            else
+            {
+                selectedStatus = ERR_OK;
+            }
+        }
+        HalCompletion notice = {cap.done.operation_id, selectedStatus, cap.count};
         if (!cap.done.queue || hal_queue_send(cap.done.queue, &notice) == ERR_OK)
         {
             cap.active = 0;
@@ -130,7 +148,15 @@ ErrorCode hal_capture_quiescent(void)
 {
     simCaptureTick(hal_time_us());
     enter();
-    ErrorCode err = cap.active ? HAL_BUSY : ERR_OK;
+    ErrorCode err;
+    if (cap.active)
+    {
+        err = HAL_BUSY;
+    }
+    else
+    {
+        err = ERR_OK;
+    }
     leave();
     return err;
 }

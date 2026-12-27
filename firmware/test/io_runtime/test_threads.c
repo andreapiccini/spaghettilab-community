@@ -22,7 +22,12 @@ int main(void)
     HalQueue *queue;
     hal_queue_create(1, sizeof(HalCompletion), &queue);
     io_access_init(queue);
-    uint8_t regs[] = {0x12, 0x34, 0x56, 0x78};
+    uint8_t regs[] = {
+        0x12,
+        0x34,
+        0x56,
+        0x78,
+    };
     simAddI2cDevice(BUS_I2C_USER, 0x48, regs, sizeof regs);
     if (interpreter_load(bus_threads_sbp, sizeof bus_threads_sbp) != ERR_OK)
     {
@@ -35,9 +40,11 @@ int main(void)
     nanosleep(&delay, NULL); /* force backpressure */
     uint64_t deadline = hal_time_us() + 2000000;
     int done = 0;
+
     while (hal_time_us() < deadline)
     {
         HalCompletion c;
+
         while (hal_queue_receive(queue, &c, 0) == ERR_OK)
         {
             if (c.operation_id)
@@ -47,7 +54,9 @@ int main(void)
         }
         io_access_round();
         scheduler_round();
-        ProtothreadContext *a, *b, *intruder;
+        ProtothreadContext *a;
+        ProtothreadContext *b;
+        ProtothreadContext *intruder;
         interpreter_context(0, &a);
         interpreter_context(1, &b);
         interpreter_context(2, &intruder);

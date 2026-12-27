@@ -31,7 +31,16 @@ void flow_handle_black_box(FlowChannel channel, const sbb_Frame *request)
     BlackBoxInfo info;
     uint16_t count = 0;
     ErrorCode err = diagnostics_read_black_box_page(0, NULL, 0, &count, &info);
-    uint16_t offset = (uint16_t)r->offset, limit = r->count ? (uint16_t)r->count : 32;
+    uint16_t offset = (uint16_t)r->offset;
+    uint16_t limit;
+    if (r->count)
+    {
+        limit = (uint16_t)r->count;
+    }
+    else
+    {
+        limit = 32;
+    }
     /* CAN endpoints reserve return-path room for a possible radio gateway. */
     if (channel != CHANNEL_USB && limit > 30)
     {
@@ -55,6 +64,7 @@ void flow_handle_black_box(FlowChannel channel, const sbb_Frame *request)
     response->which_body = sbb_Frame_black_box_tag;
     sbb_BlackBox *b = &response->body.black_box;
     b->records.size = count * 16;
+
     for (unsigned i = 0; i < count; ++i)
     {
         LogRecord *record = &records[i];

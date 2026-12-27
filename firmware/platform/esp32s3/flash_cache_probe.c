@@ -8,8 +8,18 @@
 
 typedef struct
 {
-    uint32_t version, calls, flushed, sumUs, max_us, maxAddr, max_size;
-    uint32_t maxStart, maxEnd, trueMax, falseMax, resetUs;
+    uint32_t version;
+    uint32_t calls;
+    uint32_t flushed;
+    uint32_t sumUs;
+    uint32_t max_us;
+    uint32_t maxAddr;
+    uint32_t max_size;
+    uint32_t maxStart;
+    uint32_t maxEnd;
+    uint32_t trueMax;
+    uint32_t falseMax;
+    uint32_t resetUs;
 } FlashCacheProbe;
 
 volatile FlashCacheProbe sbb_flash_cache_probe[2];
@@ -39,7 +49,8 @@ bool __wrap_spi_flash_check_and_flush_cache(size_t address, size_t length)
     uint32_t epoch = atomic_load_explicit(&sbb_flash_cache_epoch, memory_order_acquire);
     uint32_t before = (uint32_t)esp_timer_get_time();
     bool result = __real_spi_flash_check_and_flush_cache(address, length);
-    uint32_t after = (uint32_t)esp_timer_get_time(), span = after - before;
+    uint32_t after = (uint32_t)esp_timer_get_time();
+    uint32_t span = after - before;
     if (!(epoch & 1u) &&
         epoch == atomic_load_explicit(&sbb_flash_cache_epoch, memory_order_acquire))
     {

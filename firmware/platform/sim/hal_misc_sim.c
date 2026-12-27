@@ -20,7 +20,8 @@
 #define PULSE_MAX_ITEMS 256
 
 static uint8_t leds[16][3];
-static uint8_t ledsPending[16][3], ledActive;
+static uint8_t ledsPending[16][3];
+static uint8_t ledActive;
 static uint32_t ledWrites;
 static uint8_t ledFail;
 static atomic_flag ledGuard = ATOMIC_FLAG_INIT;
@@ -82,7 +83,20 @@ void simMiscReset(void)
 
 static uint8_t pwmValid(PinRef pin)
 {
-    return pin.is_signal <= 1 && (pin.is_signal ? pin.id == SIGNAL_GEN_PWM : pin.id < 16);
+    int resultMatches;
+    resultMatches = (pin.is_signal <= 1) != 0;
+    if (resultMatches)
+    {
+        if (pin.is_signal)
+        {
+            resultMatches = (pin.id == SIGNAL_GEN_PWM) != 0;
+        }
+        else
+        {
+            resultMatches = (pin.id < 16) != 0;
+        }
+    }
+    return resultMatches;
 }
 
 ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual)
@@ -99,10 +113,18 @@ ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual
     ErrorCode err = hal_safety_output_state(&inhibited);
     if (err != ERR_OK || inhibited)
     {
-        return err == ERR_OK ? SAF_OVERCURRENT : err;
+        if (err == ERR_OK)
+        {
+            return SAF_OVERCURRENT;
+        }
+        else
+        {
+            return err;
+        }
     }
     pwmEnter();
     int slot = -1;
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (pwm[i].used && pwm[i].pin.is_signal == pin.is_signal && pwm[i].pin.id == pin.id)
@@ -110,6 +132,7 @@ ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual
             slot = (int)i;
         }
     }
+
     for (unsigned i = 0; i < 4 && slot < 0; ++i)
     {
         if (!pwm[i].used)
@@ -135,7 +158,14 @@ ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty, uint32_t *actual
     if (err != ERR_OK || inhibited)
     {
         (void)hal_pwm_stop(pin);
-        return err == ERR_OK ? SAF_OVERCURRENT : err;
+        if (err == ERR_OK)
+        {
+            return SAF_OVERCURRENT;
+        }
+        else
+        {
+            return err;
+        }
     }
     return ERR_OK;
 }
@@ -153,6 +183,7 @@ ErrorCode hal_pwm_stop(PinRef pin)
         pwmLeave();
         return err;
     }
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (pwm[i].pin.is_signal == pin.is_signal && pwm[i].pin.id == pin.id)
@@ -180,6 +211,7 @@ ErrorCode simGetPwm(PinRef pin, uint32_t *hz, uint16_t *duty)
     }
     ErrorCode err = HAL_EMPTY;
     pwmEnter();
+
     for (unsigned i = 0; i < 4; ++i)
     {
         if (pwm[i].used && pwm[i].pin.is_signal == pin.is_signal && pwm[i].pin.id == pin.id)

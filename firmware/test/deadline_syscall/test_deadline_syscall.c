@@ -56,10 +56,36 @@ static void capture(uint8_t inside)
                              sbb_deadline_syscall_trace.irq_us);
     TEST_ASSERT_EQUAL_UINT32(sbb_deadline_resume_trace.worst.deadline_us,
                              sbb_deadline_syscall_trace.deadline_us);
-    TEST_ASSERT_EQUAL(inside ? 3 : 1, sbb_deadline_syscall_trace.flags);
-    TEST_ASSERT_EQUAL_UINT32(inside ? ((4u << 16) | 17u) : 0,
-                             sbb_deadline_syscall_trace.context_meta);
-    TEST_ASSERT_EQUAL_UINT32(inside ? 1234 : 0, sbb_deadline_syscall_trace.vm_pc);
+    UNITY_INT selectedExpected;
+    if (inside)
+    {
+        selectedExpected = 3;
+    }
+    else
+    {
+        selectedExpected = 1;
+    }
+    TEST_ASSERT_EQUAL(selectedExpected, sbb_deadline_syscall_trace.flags);
+    uint32_t selectedExpected2;
+    if (inside)
+    {
+        selectedExpected2 = (4u << 16) | 17u;
+    }
+    else
+    {
+        selectedExpected2 = 0;
+    }
+    TEST_ASSERT_EQUAL_UINT32(selectedExpected2, sbb_deadline_syscall_trace.context_meta);
+    uint32_t selectedExpected3;
+    if (inside)
+    {
+        selectedExpected3 = 1234;
+    }
+    else
+    {
+        selectedExpected3 = 0;
+    }
+    TEST_ASSERT_EQUAL_UINT32(selectedExpected3, sbb_deadline_syscall_trace.vm_pc);
 }
 
 static void test_latched_syscall_is_correlated_to_irq_not_resume_context(void)
@@ -90,7 +116,8 @@ static void test_disable_during_call_still_clears_publication(void)
 static void test_partial_and_changed_publications_are_rejected_without_retry(void)
 {
     SyscallPublication p = {0};
-    uint32_t meta = 88, pc = 99;
+    uint32_t meta = 88;
+    uint32_t pc = 99;
     atomic_store(&p.sequence, 1);
     atomic_store(&p.meta, 7);
     TEST_ASSERT_FALSE(syscallSnapshot(&p, 1, &meta, &pc));

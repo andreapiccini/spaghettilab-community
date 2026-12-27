@@ -17,13 +17,20 @@
 #include "error_codes.h"
 #include "decisions.h"
 static FILE *artifact;
-static uint32_t artifactSize, artifactChunks;
+static uint32_t artifactSize;
+static uint32_t artifactChunks;
 static uint8_t artifactDigest[32];
-static sbb_Frame tx, rx;
-static uint8_t power[16], input[2048];
+static sbb_Frame tx;
+static sbb_Frame rx;
+static uint8_t power[16];
+static uint8_t input[2048];
 static unsigned input_len;
-static uint32_t serial, wanted, seen, next_index;
-static uint16_t body, error;
+static uint32_t serial;
+static uint32_t wanted;
+static uint32_t seen;
+static uint32_t next_index;
+static uint16_t body;
+static uint16_t error;
 
 static void pump(void)
 {
@@ -33,9 +40,11 @@ static void pump(void)
     }
     input_len += simUsbTake(input + input_len, sizeof input - input_len);
     unsigned at = 0;
+
     while (at < input_len)
     {
         unsigned end = at;
+
         while (end < input_len && input[end])
         {
             ++end;
@@ -75,6 +84,7 @@ static void pump(void)
 static void step(void)
 {
     simAdvanceUs(1000);
+
     for (unsigned n = 0; n < 4; ++n)
     {
         simStep(CONTEXT_SAFETY);
@@ -100,8 +110,10 @@ static void send(void)
     error = 0xffff;
     next_index = 0;
     tx.request_id = wanted;
-    uint8_t raw[600], wire[620];
-    uint16_t size, length;
+    uint8_t raw[600];
+    uint8_t wire[620];
+    uint16_t size;
+    uint16_t length;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &size));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, size, wire, sizeof wire, &length));
     simUsbInject(wire, length);
@@ -111,6 +123,7 @@ static void send(void)
 static void await(uint16_t expected, uint32_t timeout)
 {
     uint64_t deadline = hal_time_us() + timeout;
+
     while (seen != wanted && hal_time_us() < deadline)
     {
         step();
@@ -125,8 +138,8 @@ static void begin(const char *hardware)
     tx.which_body = sbb_Frame_firmware_begin_tag;
     tx.body.firmware_begin.total_size = artifactSize;
     memcpy(tx.body.firmware_begin.sha256, artifactDigest, 32);
-    snprintf(tx.body.firmware_begin.hardware, sizeof tx.body.firmware_begin.hardware, "%s",
-             hardware);
+    snprintf(
+        tx.body.firmware_begin.hardware, sizeof tx.body.firmware_begin.hardware, "%s", hardware);
     /* Leave the optional client version label empty; no execution is claimed. */
     send();
     await(sbb_Frame_result_tag, 2000000);
@@ -139,6 +152,7 @@ static void ready(void)
     BoardMode mode;
     TEST_ASSERT_EQUAL(ERR_OK, mode_manager_current(&mode));
     TEST_ASSERT_EQUAL(BOARD_MODE_UPDATING, mode);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(GATES_HIZ, simGetGates(row));
@@ -147,30 +161,37 @@ static void ready(void)
 
 static void chunks(uint32_t count)
 {
-    for (uint32_t index = 0, offset = 0; index < count; ++index)
     {
-        uint32_t n = artifactSize - offset;
-        if (n > 512)
+        uint32_t index = 0;
+        uint32_t offset = 0;
+
+        for (; index < count; ++index)
         {
-            n = 512;
+            uint32_t n = artifactSize - offset;
+            if (n > 512)
+            {
+                n = 512;
+            }
+            memset(&tx, 0, sizeof tx);
+            tx.which_body = sbb_Frame_firmware_chunk_tag;
+            tx.body.firmware_chunk.index = index;
+            tx.body.firmware_chunk.data.size = n;
+            TEST_ASSERT_EQUAL(n, fread(tx.body.firmware_chunk.data.bytes, 1, n, artifact));
+            tx.body.firmware_chunk.crc32 = crc32_update(0, tx.body.firmware_chunk.data.bytes, n);
+            send();
+            await(sbb_Frame_ack_tag, 1000000);
+            TEST_ASSERT_EQUAL(index + 1, next_index);
+            offset += n;
+            step(); /* Device time progresses during the transfer. */
         }
-        memset(&tx, 0, sizeof tx);
-        tx.which_body = sbb_Frame_firmware_chunk_tag;
-        tx.body.firmware_chunk.index = index;
-        tx.body.firmware_chunk.data.size = n;
-        TEST_ASSERT_EQUAL(n, fread(tx.body.firmware_chunk.data.bytes, 1, n, artifact));
-        tx.body.firmware_chunk.crc32 = crc32_update(0, tx.body.firmware_chunk.data.bytes, n);
-        send();
-        await(sbb_Frame_ack_tag, 1000000);
-        TEST_ASSERT_EQUAL(index + 1, next_index);
-        offset += n;
-        step(); /* Device time progresses during the transfer. */
     }
 }
 
 static void boot(uint8_t wantedSlot, uint8_t wantedTrial)
 {
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     TEST_ASSERT_EQUAL(ERR_OK, hal_boot_info(&slot, &trial, &failed));
     TEST_ASSERT_EQUAL(wantedSlot, slot);
     TEST_ASSERT_EQUAL(wantedTrial, trial);
@@ -215,7 +236,9 @@ static void test_sdk_binary_upload_full_readback_and_selected_trial(void)
     TEST_ASSERT_FALSE(simRestartRequested());
     Sha256 sha;
     sha256_init(&sha);
-    uint8_t bytes[512], stored_digest[32];
+    uint8_t bytes[512];
+    uint8_t stored_digest[32];
+
     for (uint32_t at = 0; at < artifactSize;)
     {
         uint32_t n = artifactSize - at;
@@ -230,13 +253,17 @@ static void test_sdk_binary_upload_full_readback_and_selected_trial(void)
     sha256_final(&sha, stored_digest);
     TEST_ASSERT_EQUAL_MEMORY(artifactDigest, stored_digest, 32);
     printf("ARTIFACT_TRANSFER_OK bytes=%lu chunks=%lu requests=%lu readback_sha256=",
-           (unsigned long)artifactSize, (unsigned long)artifactChunks, (unsigned long)serial);
+           (unsigned long)artifactSize,
+           (unsigned long)artifactChunks,
+           (unsigned long)serial);
+
     for (unsigned i = 0; i < 32; ++i)
     {
         printf("%02x", stored_digest[i]);
     }
     puts(" physical_boot=not_tested");
     uint64_t deadline = hal_time_us() + 200000;
+
     while (!simRestartRequested() && hal_time_us() < deadline)
     {
         step();
@@ -248,7 +275,8 @@ static void test_sdk_binary_upload_full_readback_and_selected_trial(void)
 
 static void test_sdk_binary_wrong_hardware_does_not_erase_or_select(void)
 {
-    uint8_t marker[8] = {0}, stored[8];
+    uint8_t marker[8] = {0};
+    uint8_t stored[8];
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_FW_1, 0, marker, sizeof marker));
     begin("different");
     TEST_ASSERT_EQUAL(FW_HARDWARE_MISMATCH, error);
@@ -279,7 +307,8 @@ int main(int argc, char **argv)
 {
     if (argc != 2)
     {
-        fprintf(stderr, "Usage: %s <compiled ESP32-S3 .bin>; simulation only, no physical boot\n",
+        fprintf(stderr,
+                "Usage: %s <compiled ESP32-S3 .bin>; simulation only, no physical boot\n",
                 argv[0]);
         return 2;
     }
@@ -306,6 +335,7 @@ int main(int argc, char **argv)
     Sha256 sha;
     sha256_init(&sha);
     uint8_t bytes[512];
+
     for (uint32_t at = 0; at < artifactSize;)
     {
         uint32_t n = artifactSize - at;

@@ -15,9 +15,17 @@
 #define SBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET 1
 #endif
 #include "../../platform/esp32s3/hal_deadline_esp32s3.c"
-static uint64_t fakeUs, rawOffset, physicalAlarm;
-static unsigned beforeCapture, afterCapture, programCost, reads, programs;
-static int rawError, programError, alarmEnabled;
+static uint64_t fakeUs;
+static uint64_t rawOffset;
+static uint64_t physicalAlarm;
+static unsigned beforeCapture;
+static unsigned afterCapture;
+static unsigned programCost;
+static unsigned reads;
+static unsigned programs;
+static int rawError;
+static int programError;
+static int alarmEnabled;
 
 uint64_t hal_time_us(void)
 {

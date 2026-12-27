@@ -15,8 +15,11 @@
  * No cancellation API exists: timed-out descriptors remain alive until notice. */
 typedef struct
 {
-    uint8_t reg, rx[BENCH_BUS_BYTES], pending;
-    uint16_t count, operation;
+    uint8_t reg;
+    uint8_t rx[BENCH_BUS_BYTES];
+    uint8_t pending;
+    uint16_t count;
+    uint16_t operation;
     ErrorCode result;
 } BenchBusJob;
 
@@ -37,6 +40,7 @@ static ErrorCode collect(uint32_t wait)
     {
         return err;
     }
+
     for (unsigned n = 0; n < 2; ++n)
     {
         if (jobs[n].pending && jobs[n].operation == c.operation_id)
@@ -63,6 +67,7 @@ static ErrorCode prepare(void)
             return err;
         }
     }
+
     for (unsigned n = 0; n < BENCH_BUS_QUEUE; ++n)
     {
         ErrorCode err = collect(0);
@@ -75,7 +80,14 @@ static ErrorCode prepare(void)
             return err;
         }
     }
-    return pending() ? HAL_BUSY : ERR_OK;
+    if (pending())
+    {
+        return HAL_BUSY;
+    }
+    else
+    {
+        return ERR_OK;
+    }
 }
 
 static ErrorCode submit(unsigned slot, BusId bus, uint16_t address, uint8_t reg, uint16_t count)
@@ -108,13 +120,22 @@ static ErrorCode waitAll(uint64_t deadline)
         {
             return IO_TIMEOUT;
         }
-        uint32_t wait = (uint32_t)(deadline - now > 10000 ? 10000 : deadline - now);
+        uint32_t wait;
+        if (deadline - now > 10000)
+        {
+            wait = (uint32_t)(10000);
+        }
+        else
+        {
+            wait = (uint32_t)(deadline - now);
+        }
         ErrorCode err = collect(wait);
         if (err != ERR_OK && err != HAL_TIMEOUT)
         {
             return err;
         }
     }
+
     for (unsigned n = 0; n < 2; ++n)
     {
         if (jobs[n].result != ERR_OK)
@@ -140,7 +161,10 @@ static ErrorCode number(const char *text, uint32_t maximum, uint32_t *value)
 
 ErrorCode bench_i2c(int argc, char **argv)
 {
-    uint32_t bus, address, reg, count;
+    uint32_t bus;
+    uint32_t address;
+    uint32_t reg;
+    uint32_t count;
     if (argc != 5 || number(argv[1], 1, &bus) || number(argv[2], 0x7f, &address) ||
         number(argv[3], 0xff, &reg) || number(argv[4], BENCH_BUS_BYTES, &count) || !count)
     {
@@ -153,8 +177,16 @@ ErrorCode bench_i2c(int argc, char **argv)
     }
     jobs[0].result = jobs[1].result = ERR_OK;
     uint64_t end = hal_time_us() + BENCH_BUS_WAIT_US;
-    err = submit(0, bus ? BUS_I2C_USER : BUS_I2C_INTERNAL, (uint16_t)address, (uint8_t)reg,
-                 (uint16_t)count);
+    BusId selectedBus;
+    if (bus)
+    {
+        selectedBus = BUS_I2C_USER;
+    }
+    else
+    {
+        selectedBus = BUS_I2C_INTERNAL;
+    }
+    err = submit(0, selectedBus, (uint16_t)address, (uint8_t)reg, (uint16_t)count);
     if (err != ERR_OK)
     {
         return err;
@@ -184,7 +216,8 @@ ErrorCode benchBusReturnTime(int argc, char **argv)
         return err;
     }
     jobs[0].result = jobs[1].result = ERR_OK;
-    uint64_t t0 = hal_time_us(), end = t0 + BENCH_BUS_WAIT_US;
+    uint64_t t0 = hal_time_us();
+    uint64_t end = t0 + BENCH_BUS_WAIT_US;
     err = submit(0, BUS_I2C_INTERNAL, 0x40, 0, BENCH_BUS_BYTES);
     uint64_t t1 = hal_time_us();
     if (err != ERR_OK)
@@ -197,10 +230,18 @@ ErrorCode benchBusReturnTime(int argc, char **argv)
     err = waitAll(end);
     if (queued != ERR_OK)
     {
-        return err != ERR_OK ? err : queued;
+        if (err != ERR_OK)
+        {
+            return err;
+        }
+        else
+        {
+            return queued;
+        }
     }
     printf("returned in %llu us (cold return %llu us), transaction %llu us\n",
-           (unsigned long long)(t2 - t1), (unsigned long long)(t1 - t0),
+           (unsigned long long)(t2 - t1),
+           (unsigned long long)(t1 - t0),
            (unsigned long long)(hal_time_us() - t0));
     return err;
 }

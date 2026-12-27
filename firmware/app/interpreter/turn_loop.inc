@@ -31,6 +31,7 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
     ctx->state = PT_RUNNING;
     VM_TURN_INIT
     VM_DEBUG_BEGIN
+
     for (;;)
     {
         if (ctx->instr_count >= VM_TURN_LIMIT)
@@ -113,9 +114,21 @@ static ErrorCode VM_TURN_FUNCTION(uint8_t pt, TurnResult *result VM_TURN_PARAMET
         VM_DEBUG_AFTER
         if (next != TURN_CONTINUE)
         {
-            ctx->state = next == TURN_READY     ? PT_READY
-                         : next == TURN_WAITING ? PT_WAITING
-                                                : PT_DONE;
+            if (next == TURN_READY)
+            {
+                ctx->state = PT_READY;
+            }
+            else
+            {
+                if (next == TURN_WAITING)
+                {
+                    ctx->state = PT_WAITING;
+                }
+                else
+                {
+                    ctx->state = PT_DONE;
+                }
+            }
             if (ctx->state == PT_DONE)
             {
                 VM_STATUS_DIRTY();

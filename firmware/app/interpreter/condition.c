@@ -32,10 +32,12 @@ ErrorCode interpreter_validate_condition(const uint8_t *code, uint8_t len)
     uint8_t starts[65] = {0};
     uint16_t depths[65] = {1};
     starts[len] = 1;
+
     /* Decode all bytes, including dead branches, before considering flow. */
     for (unsigned pc = 0; pc < len;)
     {
-        uint8_t op = code[pc], n = opcode_table[op].operand_bytes;
+        uint8_t op = code[pc];
+        uint8_t n = opcode_table[op].operand_bytes;
         if (n == OPCODE_INVALID || !allowed(op) || pc + 1u + n > len)
         {
             return DBG_INVALID_CONDITION;
@@ -50,10 +52,12 @@ ErrorCode interpreter_validate_condition(const uint8_t *code, uint8_t len)
         starts[pc] = 1;
         pc += 1u + n;
     }
+
     for (unsigned pc = 0; pc < len; pc += 1u + opcode_table[code[pc]].operand_bytes)
     {
         uint8_t op = code[pc];
-        unsigned next = pc + 1u + opcode_table[op].operand_bytes, jump = 0;
+        unsigned next = pc + 1u + opcode_table[op].operand_bytes;
+        unsigned jump = 0;
         if (op == OP_JMP || op == OP_JZ || op == OP_JNZ)
         {
             int32_t offset = (int16_t)rd16(code + pc + 1);
@@ -62,7 +66,9 @@ ErrorCode interpreter_validate_condition(const uint8_t *code, uint8_t len)
                 return DBG_INVALID_CONDITION;
             }
         }
-        unsigned pops = opcode_table[op].pops, pushes = opcode_table[op].pushes;
+        unsigned pops = opcode_table[op].pops;
+        unsigned pushes = opcode_table[op].pushes;
+
         for (unsigned depth = 0; depth <= CELLS; depth++)
         {
             if (depths[pc] & (1u << depth))
@@ -104,13 +110,16 @@ ErrorCode vm_eval_verified_condition(uint8_t pt, const uint8_t *code, uint8_t le
                                      uint32_t *work)
 {
     uint32_t stack[CELLS];
-    unsigned sp = 0, pc = 0, steps = 0;
+    unsigned sp = 0;
+    unsigned pc = 0;
+    unsigned steps = 0;
     *result = 0;
     if (!len)
     {
         *result = 1;
         return ERR_OK;
     }
+
     while (pc < len && steps++ < 64)
     {
         ++*work;
@@ -121,7 +130,8 @@ ErrorCode vm_eval_verified_condition(uint8_t pt, const uint8_t *code, uint8_t le
         {
             break;
         }
-        unsigned pops = opcode_table[op].pops, pushes = opcode_table[op].pushes;
+        unsigned pops = opcode_table[op].pops;
+        unsigned pushes = opcode_table[op].pushes;
         if (sp < pops || sp - pops + pushes > CELLS)
         {
             return DBG_INVALID_CONDITION;
@@ -137,7 +147,17 @@ ErrorCode vm_eval_verified_condition(uint8_t pt, const uint8_t *code, uint8_t le
         }
         else if (scalar(op))
         {
-            if (vm_scalar(op, stack[base], pops == 2 ? stack[base + 1] : 0, &value) != ERR_OK)
+            int conditionMatches;
+            if (pops == 2)
+            {
+                conditionMatches =
+                    (vm_scalar(op, stack[base], stack[base + 1], &value) != ERR_OK) != 0;
+            }
+            else
+            {
+                conditionMatches = (vm_scalar(op, stack[base], 0, &value) != ERR_OK) != 0;
+            }
+            if (conditionMatches)
             {
                 return DBG_INVALID_CONDITION;
             }

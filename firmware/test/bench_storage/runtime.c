@@ -23,16 +23,28 @@ void tearDown(void)
 static void test_real_storage_cross_sector_text_and_restart_console_results(void)
 {
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_PKG_1, 0, zeros, sizeof zeros));
-    char *write[] = {"part_write", "1", "4094", "ciao"};
+    char *write[] = {
+        "part_write",
+        "1",
+        "4094",
+        "ciao",
+    };
     TEST_ASSERT_EQUAL(ERR_OK, benchPartWrite(4, write));
     uint8_t data[4];
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_read(PARTITION_PKG_1, 4094, data, 4));
     TEST_ASSERT_EQUAL_MEMORY("ciao", data, 4);
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_read(PARTITION_PKG_1, 8192, data, 1));
     TEST_ASSERT_EQUAL(0, data[0]);
-    char *kv[] = {"kv_set", "0x11", "42"};
+    char *kv[] = {
+        "kv_set",
+        "0x11",
+        "42",
+    };
     TEST_ASSERT_EQUAL(ERR_OK, benchKvSet(3, kv));
-    char *ret[] = {"retained_write", "abc"};
+    char *ret[] = {
+        "retained_write",
+        "abc",
+    };
     TEST_ASSERT_EQUAL(ERR_OK, benchRetainedWrite(2, ret));
     simRestart();
     FILE *capture = tmpfile();
@@ -41,10 +53,20 @@ static void test_real_storage_cross_sector_text_and_restart_console_results(void
     TEST_ASSERT_GREATER_OR_EQUAL(0, saved);
     fflush(stdout);
     dup2(fileno(capture), STDOUT_FILENO);
-    char *get[] = {"kv_get", "0x11"}, *readRet[] = {"retained_read"},
-         *readPart[] = {"part_read", "1", "4094", "4"};
-    ErrorCode a = benchKvGet(2, get), b = benchRetainedRead(1, readRet),
-              c = benchPartRead(4, readPart);
+    char *get[] = {
+        "kv_get",
+        "0x11",
+    };
+    char *readRet[] = {"retained_read"};
+    char *readPart[] = {
+        "part_read",
+        "1",
+        "4094",
+        "4",
+    };
+    ErrorCode a = benchKvGet(2, get);
+    ErrorCode b = benchRetainedRead(1, readRet);
+    ErrorCode c = benchPartRead(4, readPart);
     fflush(stdout);
     dup2(saved, STDOUT_FILENO);
     close(saved);
@@ -67,12 +89,21 @@ static void test_real_invalid_tail_write_keeps_previous_flash_and_secret_is_not_
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_write(PARTITION_PKG_1, size - 4096, zeros, 4096));
     char offset[16];
     snprintf(offset, sizeof offset, "%lu", (unsigned long)(size - 1));
-    char *write[] = {"part_write", "1", offset, "ciao"};
+    char *write[] = {
+        "part_write",
+        "1",
+        offset,
+        "ciao",
+    };
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchPartWrite(4, write));
     uint8_t byte;
     TEST_ASSERT_EQUAL(ERR_OK, hal_storage_read(PARTITION_PKG_1, size - 4096, &byte, 1));
     TEST_ASSERT_EQUAL(0, byte);
-    char *kv[] = {"kv_set", "0x70", "42"};
+    char *kv[] = {
+        "kv_set",
+        "0x70",
+        "42",
+    };
     TEST_ASSERT_EQUAL(HAL_NOT_SUPPORTED, benchKvSet(3, kv));
 }
 

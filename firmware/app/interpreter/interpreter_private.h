@@ -16,9 +16,21 @@ typedef struct
 {
     const uint8_t *base;
     uint32_t size;
-    const uint8_t *chapters, *functions, *constants, *buffers, *topics, *resources, *commands,
-        *code;
-    uint16_t nChapters, n_functions, nConstants, nBuffers, nTopics, nResources, nCommands;
+    const uint8_t *chapters;
+    const uint8_t *functions;
+    const uint8_t *constants;
+    const uint8_t *buffers;
+    const uint8_t *topics;
+    const uint8_t *resources;
+    const uint8_t *commands;
+    const uint8_t *code;
+    uint16_t nChapters;
+    uint16_t n_functions;
+    uint16_t nConstants;
+    uint16_t nBuffers;
+    uint16_t nTopics;
+    uint16_t nResources;
+    uint16_t nCommands;
     uint32_t code_size;
 } Package;
 

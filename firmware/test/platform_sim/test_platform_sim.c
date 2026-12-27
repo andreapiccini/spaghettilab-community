@@ -36,7 +36,12 @@ static void test_time_advances(void)
 /* HAL-02: fake I2C device answers register 0 with 0x12. */
 static void test_i2c_device_read(void)
 {
-    static uint8_t regs[4] = {0x12, 0, 0, 0};
+    static uint8_t regs[4] = {
+        0x12,
+        0,
+        0,
+        0,
+    };
     HalQueue *q;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, hal_queue_create(4, sizeof(HalCompletion), &q));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, simAddI2cDevice(BUS_I2C_USER, 0x48, regs, sizeof regs));
@@ -70,7 +75,8 @@ static void test_i2c_no_ack(void)
 /* HAL-02: key-value survives sim_restart. */
 static void test_scheduled_kv_failure_is_one_shot_preserves_data_and_resets(void)
 {
-    uint8_t value = 1, actual = 0;
+    uint8_t value = 1;
+    uint8_t actual = 0;
     uint16_t size;
     TEST_ASSERT_EQUAL(ERR_OK, hal_kv_set(0x11, &value, 1));
     TEST_ASSERT_EQUAL(ERR_OK, simStorageFailKvAfter(2));
@@ -99,7 +105,10 @@ static void test_scheduled_kv_failure_is_one_shot_preserves_data_and_resets(void
 
 static void test_kv_survives_restart(void)
 {
-    const uint8_t value[2] = {0x2C, 0x01};
+    const uint8_t value[2] = {
+        0x2C,
+        0x01,
+    };
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, hal_kv_set(0x11, value, 2));
     simRestart();
     uint8_t out[8];
@@ -114,7 +123,8 @@ static void test_kv_survives_restart(void)
 /* TOP-02: topology tests distinguish board identity from volatile boot state. */
 static void test_board_identity_survives_restart_and_rejects_zero(void)
 {
-    uint64_t original, id;
+    uint64_t original;
+    uint64_t id;
     TEST_ASSERT_EQUAL(ERR_OK, hal_unique_id(&original));
     const uint64_t boardB = UINT64_C(0xfedcba9876543210);
     TEST_ASSERT_EQUAL(ERR_OK, simSetUniqueId(boardB));
@@ -141,6 +151,7 @@ static void test_timer_ticks(void)
     simAdvanceUs(10000);
     HalCompletion c;
     int ticks = 0;
+
     while (hal_queue_receive(q, &c, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL_HEX16(HAL_OPERATION_TIMER, c.operation_id);
@@ -161,7 +172,10 @@ static void test_gates_storage_irq(void)
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, hal_storage_map(PARTITION_PKG_0, &map, &size));
     TEST_ASSERT_EQUAL_UINT32(128u * 1024u, size);
     TEST_ASSERT_EQUAL_HEX8(0xFF, map[0]);
-    const uint8_t data[2] = {0xAB, 0xCD};
+    const uint8_t data[2] = {
+        0xAB,
+        0xCD,
+    };
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, hal_storage_write(PARTITION_PKG_0, 0, data, 2));
     TEST_ASSERT_EQUAL_HEX8(0xAB, map[0]);
     TEST_ASSERT_EQUAL_UINT16(HAL_INVALID_PARAM, hal_storage_erase(PARTITION_PKG_0, 1, 4096));
@@ -188,6 +202,7 @@ static void test_gates_storage_irq(void)
 static void test_irq_ring_overflow(void)
 {
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, hal_interrupt_register((PinRef){0, 2}, EDGE_BOTH, 0x0012));
+
     for (int i = 0; i < 100; i++)
     {
         simTriggerEdge(2, (uint8_t)((i + 1) & 1));
@@ -197,6 +212,7 @@ static void test_irq_ring_overflow(void)
     TEST_ASSERT_EQUAL_UINT32(36, lost);
     IrqEvent ev;
     int kept = 0;
+
     while (hal_irq_take(&ev) == ERR_OK)
     {
         TEST_ASSERT_EQUAL_HEX16(0x0012, ev.network);
@@ -229,6 +245,7 @@ static void test_gate_break_before_make_and_completion(void)
 {
     HalQueue *q;
     hal_queue_create(8, sizeof(HalCompletion), &q);
+
     for (unsigned row = 0; row < 16; ++row)
     {
         for (unsigned transition = 0; transition < 9; ++transition)
@@ -254,6 +271,7 @@ static void test_gate_break_before_make_and_completion(void)
     SimGateWrite trace[1024];
     unsigned count = simGateWrites(trace, 1024);
     TEST_ASSERT_EQUAL(576, count);
+
     for (unsigned i = 0; i < count; ++i)
     {
         uint16_t v = trace[i].latch;
@@ -288,8 +306,11 @@ static void test_matrix_serial_edges_and_v1_restrictions(void)
     TEST_ASSERT_EQUAL(26, count);
     TEST_ASSERT_EQUAL(1, writes[0].level);
     TEST_ASSERT_TRUE(writes[1].timestamp_us > writes[0].timestamp_us);
-    unsigned address = 0, clocks = 0, strobes = 0;
+    unsigned address = 0;
+    unsigned clocks = 0;
+    unsigned strobes = 0;
     uint8_t previous = 0;
+
     for (unsigned i = 2; i < count; ++i)
     {
         uint8_t level = writes[i].level;
@@ -314,6 +335,7 @@ static void test_matrix_serial_edges_and_v1_restrictions(void)
     simAdvanceUs(2400);
     TEST_ASSERT_EQUAL(0, simGetMatrix(3, 7));
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(q, &c, 0));
+
     for (unsigned row = 0; row < 16; ++row)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_matrix_connect(row, 7, 1, (Completion){q, 46}));
@@ -321,8 +343,10 @@ static void test_matrix_serial_edges_and_v1_restrictions(void)
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(q, &c, 0));
         SimMatrixWrite history[512];
         unsigned n = simMatrixWrites(history, 512);
-        unsigned decoded = 0, edges = 0;
+        unsigned decoded = 0;
+        unsigned edges = 0;
         uint8_t prior = 0;
+
         for (unsigned j = n - 24; j < n; ++j)
         {
             uint8_t level = history[j].level;
@@ -362,6 +386,7 @@ static void test_pwm_slots_duty_snapshot_stop_and_safety(void)
 {
     uint32_t hz;
     uint16_t duty;
+
     for (unsigned row = 0; row < 4; ++row)
     {
         TEST_ASSERT_EQUAL(ERR_OK, hal_pwm_start((PinRef){0, (uint8_t)row}, 10000, 300, &hz));
@@ -388,7 +413,12 @@ static void test_pwm_slots_duty_snapshot_stop_and_safety(void)
 
 static void test_startup_wait_advances_only_to_completion_and_does_not_cancel(void)
 {
-    uint8_t regs[2] = {17, 99}, reg = 1, rx = 0;
+    uint8_t regs[2] = {
+        17,
+        99,
+    };
+    uint8_t reg = 1;
+    uint8_t rx = 0;
     HalQueue *queue;
     HalCompletion notice;
     hal_queue_create(1, sizeof notice, &queue);
@@ -416,6 +446,7 @@ static void test_i2c_models_cover_full_7_bit_domain_and_route_each_device(void)
     static uint8_t regs[128][2];
     HalQueue *queue;
     TEST_ASSERT_EQUAL(ERR_OK, hal_queue_create(2, sizeof(HalCompletion), &queue));
+
     for (unsigned address = 0; address < 128; ++address)
     {
         regs[address][0] = (uint8_t)address;
@@ -423,12 +454,20 @@ static void test_i2c_models_cover_full_7_bit_domain_and_route_each_device(void)
         TEST_ASSERT_EQUAL(ERR_OK,
                           simAddI2cDevice(BUS_I2C_USER, (uint16_t)address, regs[address], 2));
     }
-    uint8_t reg = 0, rx[2];
+    uint8_t reg = 0;
+    uint8_t rx[2];
     HalCompletion notice;
+
     for (unsigned address = 0; address < 128; ++address)
     {
-        TEST_ASSERT_EQUAL(ERR_OK, hal_bus_transfer(BUS_I2C_USER, (uint16_t)address, &reg, 1, rx, 2,
-                                                   (Completion){queue, (uint16_t)(address + 1)}));
+        TEST_ASSERT_EQUAL(ERR_OK,
+                          hal_bus_transfer(BUS_I2C_USER,
+                                           (uint16_t)address,
+                                           &reg,
+                                           1,
+                                           rx,
+                                           2,
+                                           (Completion){queue, (uint16_t)(address + 1)}));
         simAdvanceUs(100);
         TEST_ASSERT_EQUAL(ERR_OK, hal_queue_receive(queue, &notice, 0));
         TEST_ASSERT_EQUAL(ERR_OK, notice.status);
@@ -437,15 +476,25 @@ static void test_i2c_models_cover_full_7_bit_domain_and_route_each_device(void)
         TEST_ASSERT_EQUAL_MEMORY(regs[address], rx, 2);
     }
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, simAddI2cDevice(BUS_I2C_USER, 128, regs[0], 2));
-    TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, hal_bus_transfer(BUS_I2C_USER, 128, &reg, 1, rx, 2,
-                                                          (Completion){queue, 200}));
+    TEST_ASSERT_EQUAL(
+        HAL_INVALID_PARAM,
+        hal_bus_transfer(BUS_I2C_USER, 128, &reg, 1, rx, 2, (Completion){queue, 200}));
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM,
                       hal_bus_transfer(BUS_I2C_USER, 0, &reg, 0, rx, 0, (Completion){queue, 201}));
 }
 
 static void test_spi_chip_select_is_async_invalid_and_idle_line_is_not_i2c_nack(void)
 {
-    uint8_t regs[2] = {1, 2}, tx = 0, rx[3] = {0xaa, 0xaa, 0xaa};
+    uint8_t regs[2] = {
+        1,
+        2,
+    };
+    uint8_t tx = 0;
+    uint8_t rx[3] = {
+        0xaa,
+        0xaa,
+        0xaa,
+    };
     HalQueue *queue;
     HalCompletion c;
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, simAddI2cDevice(BUS_SPI_EXP, 1, regs, 2));
@@ -471,7 +520,15 @@ static void test_spi_chip_select_is_async_invalid_and_idle_line_is_not_i2c_nack(
 
 static void test_uart_ignores_address_and_absent_receive_times_out_with_zero_bytes(void)
 {
-    uint8_t regs[2] = {0x31, 0x32}, reg = 0, rx[2] = {0xaa, 0xaa};
+    uint8_t regs[2] = {
+        0x31,
+        0x32,
+    };
+    uint8_t reg = 0;
+    uint8_t rx[2] = {
+        0xaa,
+        0xaa,
+    };
     HalQueue *queue;
     HalCompletion c;
     TEST_ASSERT_EQUAL(ERR_OK, simAddI2cDevice(BUS_UART_EXP, 0x40, regs, 2));

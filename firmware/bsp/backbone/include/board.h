@@ -54,7 +54,8 @@ extern const BusPins board_buses[BOARD_BUS_COUNT];
 
 typedef struct
 {
-    uint8_t tx, rx;
+    uint8_t tx;
+    uint8_t rx;
 } CanPins;
 
 extern const CanPins board_can;

@@ -22,10 +22,17 @@ static HealthPublications *observations;
 
 static struct
 {
-    uint8_t subscriber, watching, running, paused, retry[32], active[32];
-    uint16_t networks[256], count;
+    uint8_t subscriber;
+    uint8_t watching;
+    uint8_t running;
+    uint8_t paused;
+    uint8_t retry[32];
+    uint8_t active[32];
+    uint16_t networks[256];
+    uint16_t count;
     uint32_t commandConfirmed;
-    uint64_t ttl[32], due[32];
+    uint64_t ttl[32];
+    uint64_t due[32];
 } health;
 
 static void published(uint8_t local, const Event *event, const PublishObservation *observation)
@@ -33,9 +40,12 @@ static void published(uint8_t local, const Event *event, const PublishObservatio
     (void)event;
     uint_fast64_t previous =
         atomic_load_explicit(&observations->published[local], memory_order_acquire);
+
     while (previous < observation->publication &&
-           !atomic_compare_exchange_weak_explicit(&observations->published[local], &previous,
-                                                  observation->publication, memory_order_release,
+           !atomic_compare_exchange_weak_explicit(&observations->published[local],
+                                                  &previous,
+                                                  observation->publication,
+                                                  memory_order_release,
                                                   memory_order_acquire))
     {
     }
@@ -57,6 +67,7 @@ ErrorCode registry_health_init(void)
         return err;
     }
     memset(observations, 0, sizeof *observations);
+
     for (unsigned i = 0; i < 256; i++)
     {
         atomic_init(&observations->published[i], 0);
@@ -76,7 +87,8 @@ ErrorCode registry_health_init(void)
 
 typedef struct
 {
-    uint16_t id, error;
+    uint16_t id;
+    uint16_t error;
     uint8_t state;
 } StateNotice;
 
@@ -87,8 +99,14 @@ static StateNotice notice(const DeviceEntry *e)
 
 static void publishNotice(const StateNotice *e)
 {
-    const uint8_t event[6] = {(uint8_t)e->id,    (uint8_t)(e->id >> 8),   e->state, 0,
-                              (uint8_t)e->error, (uint8_t)(e->error >> 8)};
+    const uint8_t event[6] = {
+        (uint8_t)e->id,
+        (uint8_t)(e->id >> 8),
+        e->state,
+        0,
+        (uint8_t)e->error,
+        (uint8_t)(e->error >> 8),
+    };
     (void)internal_bus_publish(TOPIC_DEVICE_STATE, LOG_SOURCE_DEVICE_REGISTRY, event, 6);
 }
 
@@ -107,6 +125,7 @@ void registry_health_stop_locked(void)
     health.running = 0;
     health.paused = 0;
     memset(health.retry, 0, sizeof health.retry);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         if (health.active[i])
@@ -134,6 +153,7 @@ static void invalidate(DeviceEntry *e)
     uint64_t cutoff = 0;
     uint32_t epoch;
     (void)internal_bus_observation_cursor(&cutoff, &epoch);
+
     for (unsigned n = 0; n < e->topic_count; ++n)
     {
         unsigned local = (unsigned)e->first_topic + n;
@@ -160,6 +180,7 @@ ErrorCode device_registry_watch_topics(void)
     }
     uint64_t ttl[32] = {0};
     ErrorCode err = ERR_OK;
+
     for (unsigned i = 0; i < registry.count && err == ERR_OK; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -168,6 +189,7 @@ ErrorCode device_registry_watch_topics(void)
             err = DEV_UNKNOWN;
             break;
         }
+
         for (unsigned n = 0; n < e->topic_count; ++n)
         {
             TopicInfo info;
@@ -176,8 +198,20 @@ ErrorCode device_registry_watch_topics(void)
             {
                 break;
             }
-            if (info.owner != (e->local ? OWNER_PROTOTHREAD(e->instance) : OWNER_CAN) ||
-                (unsigned)e->first_topic + n != info.local)
+            int conditionMatches;
+            if (e->local)
+            {
+                conditionMatches = (info.owner != (OWNER_PROTOTHREAD(e->instance))) != 0;
+            }
+            else
+            {
+                conditionMatches = (info.owner != (OWNER_CAN)) != 0;
+            }
+            if (!conditionMatches)
+            {
+                conditionMatches = ((unsigned)e->first_topic + n != info.local) != 0;
+            }
+            if (conditionMatches)
             {
                 err = BUS_NOT_OWNER;
                 break;
@@ -196,12 +230,21 @@ ErrorCode device_registry_watch_topics(void)
             }
         }
     }
+
     for (unsigned i = 0; i < registry.count && err == ERR_OK; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
         health.active[i] = 1;
         health.ttl[i] = ttl[i];
-        health.due[i] = ttl[i] ? hal_time_us() + ttl[i] : UINT64_MAX;
+        if (ttl[i])
+        {
+            health.due[i] = hal_time_us() + ttl[i];
+        }
+        else
+        {
+            health.due[i] = UINT64_MAX;
+        }
+
         for (unsigned n = 0; n < e->topic_count; ++n)
         {
             if (health.count >= 256)
@@ -249,13 +292,29 @@ ErrorCode device_registry_start(void)
     health.running = 1;
     health.paused = 0;
     memset(health.retry, 0, sizeof health.retry);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
         registry_remove_retries_locked(i);
-        DeviceState next =
-            !e->local && !registry.remoteReachable[i] ? DEVICE_UNREACHABLE : DEVICE_STARTING;
-        ErrorCode error = next == DEVICE_UNREACHABLE ? DEV_UNREACHABLE : ERR_OK;
+        DeviceState next;
+        if (!e->local && !registry.remoteReachable[i])
+        {
+            next = DEVICE_UNREACHABLE;
+        }
+        else
+        {
+            next = DEVICE_STARTING;
+        }
+        ErrorCode error;
+        if (next == DEVICE_UNREACHABLE)
+        {
+            error = DEV_UNREACHABLE;
+        }
+        else
+        {
+            error = ERR_OK;
+        }
         if (e->state != next || e->last_error != error)
         {
             e->state = next;
@@ -270,10 +329,18 @@ ErrorCode device_registry_start(void)
         if (health.active[i])
         {
             invalidate(e);
-            health.due[i] = health.ttl[i] ? hal_time_us() + health.ttl[i] : UINT64_MAX;
+            if (health.ttl[i])
+            {
+                health.due[i] = hal_time_us() + health.ttl[i];
+            }
+            else
+            {
+                health.due[i] = UINT64_MAX;
+            }
         }
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < count; ++i)
     {
         publishNotice(&events[i]);
@@ -301,7 +368,14 @@ void device_registry_pause(uint8_t paused)
             if (health.active[i])
             {
                 invalidate(&registry.entries[i]);
-                health.due[i] = health.ttl[i] ? hal_time_us() + health.ttl[i] : UINT64_MAX;
+                if (health.ttl[i])
+                {
+                    health.due[i] = hal_time_us() + health.ttl[i];
+                }
+                else
+                {
+                    health.due[i] = UINT64_MAX;
+                }
             }
         }
     }
@@ -333,7 +407,14 @@ static uint8_t errorLocked(unsigned i, ErrorCode code)
             ++health.retry[i];
         }
     }
-    health.due[i] = health.ttl[i] ? hal_time_us() + health.ttl[i] : UINT64_MAX;
+    if (health.ttl[i])
+    {
+        health.due[i] = hal_time_us() + health.ttl[i];
+    }
+    else
+    {
+        health.due[i] = UINT64_MAX;
+    }
     return old != e->state || previous != code;
 }
 
@@ -344,6 +425,7 @@ static void retryLocked(unsigned i)
         health.retry[i] = 0;
         return;
     }
+
     while (health.retry[i] && registry_enqueue_retry_locked(i) == ERR_OK)
     {
         --health.retry[i];
@@ -360,6 +442,7 @@ ErrorCode device_registry_report_error(uint8_t pt, ErrorCode code)
     DeviceEntry event;
     uint8_t emit = 0;
     hal_lock(registry.lock);
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -395,6 +478,7 @@ void registry_health_round(void)
         return;
     }
     uint64_t now = hal_time_us();
+
     for (unsigned i = 0; i < registry.count; ++i)
     {
         DeviceEntry *e = &registry.entries[i];
@@ -402,7 +486,8 @@ void registry_health_round(void)
         {
             continue;
         }
-        uint8_t fresh = !e->topic_count && ((health.commandConfirmed >> i) & 1u), stale = 0;
+        uint8_t fresh = !e->topic_count && ((health.commandConfirmed >> i) & 1u);
+        uint8_t stale = 0;
         health.commandConfirmed &= ~(1u << i);
         if (health.active[i])
         {
@@ -420,8 +505,21 @@ void registry_health_round(void)
                 if (serial > observations->seen[local])
                 {
                     observations->seen[local] = serial;
-                    if (info.quality == QUALITY_GOOD &&
-                        info.owner == (e->local ? OWNER_PROTOTHREAD(e->instance) : OWNER_CAN))
+                    int conditionMatches2;
+                    conditionMatches2 = (info.quality == QUALITY_GOOD) != 0;
+                    if (conditionMatches2)
+                    {
+                        if (e->local)
+                        {
+                            conditionMatches2 =
+                                (info.owner == (OWNER_PROTOTHREAD(e->instance))) != 0;
+                        }
+                        else
+                        {
+                            conditionMatches2 = (info.owner == (OWNER_CAN)) != 0;
+                        }
+                    }
+                    if (conditionMatches2)
                     {
                         if (e->local)
                         {
@@ -430,9 +528,10 @@ void registry_health_round(void)
                         else
                         {
                             Topic topic;
-                            uint32_t epoch, version;
-                            if (internal_bus_sharing_state(info.network, &topic, &epoch,
-                                                           &version) == ERR_OK &&
+                            uint32_t epoch;
+                            uint32_t version;
+                            if (internal_bus_sharing_state(
+                                    info.network, &topic, &epoch, &version) == ERR_OK &&
                                 topic.role == TOPIC_ROLE_RECEIVED && topic.source_board < 32)
                             {
                                 fresh = 1;
@@ -454,7 +553,14 @@ void registry_health_round(void)
             e->last_error = ERR_OK;
             health.retry[i] = 0;
             registry_remove_retries_locked(i);
-            health.due[i] = health.ttl[i] ? now + health.ttl[i] : UINT64_MAX;
+            if (health.ttl[i])
+            {
+                health.due[i] = now + health.ttl[i];
+            }
+            else
+            {
+                health.due[i] = UINT64_MAX;
+            }
             if (emit)
             {
                 events[count++] = notice(e);
@@ -470,6 +576,7 @@ void registry_health_round(void)
         retryLocked(i);
     }
     hal_unlock(registry.lock);
+
     for (unsigned i = 0; i < count; ++i)
     {
         publishNotice(&events[i]);
@@ -487,6 +594,7 @@ void registry_health_reachability_capture_locked(unsigned index)
     (void)internal_bus_observation_cursor(&cutoff, &epoch);
     health.commandConfirmed &= ~(1u << index);
     DeviceEntry *e = &registry.entries[index];
+
     for (unsigned n = 0; n < e->topic_count; n++)
     {
         unsigned local = (unsigned)e->first_topic + n;
@@ -508,7 +616,14 @@ void registry_health_reachability_apply_locked(unsigned index)
     }
     DeviceEntry *e = &registry.entries[index];
     health.retry[index] = 0;
-    health.due[index] = health.ttl[index] ? hal_time_us() + health.ttl[index] : UINT64_MAX;
+    if (health.ttl[index])
+    {
+        health.due[index] = hal_time_us() + health.ttl[index];
+    }
+    else
+    {
+        health.due[index] = UINT64_MAX;
+    }
     /* On recovery a new commit may already exist while its observer is still
      * pending. Never turn that valid sample stale merely because delivery lags.
      * The exact admission watermark decides freshness in health_round instead. */
@@ -516,6 +631,7 @@ void registry_health_reachability_apply_locked(unsigned index)
     {
         return;
     }
+
     for (unsigned n = 0; n < e->topic_count; n++)
     {
         unsigned local = (unsigned)e->first_topic + n;
@@ -541,6 +657,7 @@ void registry_health_driver_reply_locked(uint8_t driver, ErrorCode status, uint6
     {
         return;
     }
+
     for (unsigned i = 0; i < registry.count; i++)
     {
         if (registry.entries[i].local && registry.entries[i].instance == driver)

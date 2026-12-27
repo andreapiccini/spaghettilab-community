@@ -13,14 +13,27 @@
 #include "sim_control.h"
 #include "system_tables.h"
 #include "error_codes.h"
-static HalQueue *can_queue, *usb_queue;
+static HalQueue *can_queue;
+static HalQueue *usb_queue;
 static uint8_t node;
 static uint32_t request_id;
 static sbb_Frame request;
-static uint8_t syncWire[7], syncTid, question[64], answer[64], questionTid, questionNode;
-static unsigned syncCount, questionCount, questionLen, questionAt, answerLen, answerAt;
+static uint8_t syncWire[7];
+static uint8_t syncTid;
+static uint8_t question[64];
+static uint8_t answer[64];
+static uint8_t questionTid;
+static uint8_t questionNode;
+static unsigned syncCount;
+static unsigned questionCount;
+static unsigned questionLen;
+static unsigned questionAt;
+static unsigned answerLen;
+static unsigned answerAt;
 static uint64_t syncAt;
-static uint8_t probeSource, probeTarget, probeTid;
+static uint8_t probeSource;
+static uint8_t probeTarget;
+static uint8_t probeTid;
 static unsigned probeSeen;
 static unsigned app_count;
 static uint16_t appWire;
@@ -29,12 +42,21 @@ static uint8_t appValue;
 static uint16_t crc16(const uint8_t *data, unsigned size)
 {
     uint16_t crc = 65535;
+
     for (unsigned i = 0; i < size; i++)
     {
         crc ^= (uint16_t)data[i] << 8;
+
         for (unsigned b = 0; b < 8; b++)
         {
-            crc = crc & 0x8000 ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
+            if (crc & 0x8000)
+            {
+                crc = (uint16_t)((crc << 1) ^ 0x1021);
+            }
+            else
+            {
+                crc = (uint16_t)(crc << 1);
+            }
         }
     }
     return crc;
@@ -53,6 +75,7 @@ static uint32_t svc(unsigned source, unsigned dest, unsigned service, unsigned r
 static uint64_t u64(const uint8_t *p, unsigned n)
 {
     uint64_t x = 0;
+
     for (unsigned i = 0; i < n; i++)
     {
         x |= (uint64_t)p[i] << (8 * i);
@@ -79,7 +102,9 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, uint8_t tid)
         bytes[length++] = (uint8_t)(crc >> 8);
         bytes[length++] = (uint8_t)crc;
     }
-    unsigned at = 0, index = 0;
+    unsigned at = 0;
+    unsigned index = 0;
+
     do
     {
         CanFrame f = {.id = id, .timestamp_us = hal_time_us()};
@@ -90,8 +115,20 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, uint8_t tid)
         }
         memcpy(f.data, bytes + at, n);
         at += n;
-        f.data[n] = (uint8_t)((tid & 31) | (!index ? 0x80 : 0) | (at == length ? 0x40 : 0) |
-                              (!(index & 1) ? 0x20 : 0));
+        uint32_t selectedFlags = (tid & 31);
+        if (!index)
+        {
+            selectedFlags |= 0x80;
+        }
+        if (at == length)
+        {
+            selectedFlags |= 0x40;
+        }
+        if (!(index & 1))
+        {
+            selectedFlags |= 0x20;
+        }
+        f.data[n] = (uint8_t)(selectedFlags);
         f.len = (uint8_t)(n + 1);
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
         index++;
@@ -101,6 +138,7 @@ static void inject(uint32_t id, const uint8_t *data, unsigned size, uint8_t tid)
 static void collect(void)
 {
     CanFrame f;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)) && ((f.id >> 8) & 8191) == 7168)
@@ -127,10 +165,35 @@ static void collect(void)
         else if ((f.id & (1u << 25)) &&
                  (((f.id >> 14) & 511) == 203 || ((f.id >> 14) & 511) == 510))
         {
-            uint8_t request = (f.id >> 24) & 1, tail = f.data[f.len - 1];
-            uint8_t *bytes = request ? question : answer;
-            unsigned *at = request ? &questionAt : &answerAt,
-                     *length = request ? &questionLen : &answerLen;
+            uint8_t request = (f.id >> 24) & 1;
+            uint8_t tail = f.data[f.len - 1];
+            uint8_t *bytes;
+            if (request)
+            {
+                bytes = question;
+            }
+            else
+            {
+                bytes = answer;
+            }
+            unsigned *at;
+            if (request)
+            {
+                at = &questionAt;
+            }
+            else
+            {
+                at = &answerAt;
+            }
+            unsigned *length;
+            if (request)
+            {
+                length = &questionLen;
+            }
+            else
+            {
+                length = &answerLen;
+            }
             if (tail & 0x80)
             {
                 *at = 0;
@@ -169,12 +232,15 @@ static void usb(unsigned tag)
     {
         request.body.hello.protocol_version = 1;
     }
-    uint8_t raw[600], wire[600];
-    uint16_t n, length;
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t n;
+    uint16_t length;
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&request, raw, sizeof raw, &n));
     TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, n, wire, sizeof wire, &length));
     simUsbInject(wire, length);
     UsbEvent event;
+
     while (hal_queue_receive(usb_queue, &event, 0) == ERR_OK)
     {
         TEST_ASSERT_EQUAL(ERR_OK, flow_channel_on_usb(&event));
@@ -197,7 +263,15 @@ static void advance(uint64_t us, uint8_t connected)
 {
     while (us)
     {
-        uint64_t part = us > 100000 ? 100000 : us;
+        uint64_t part;
+        if (us > 100000)
+        {
+            part = 100000;
+        }
+        else
+        {
+            part = us;
+        }
         step(part, connected);
         us -= part;
     }
@@ -314,7 +388,8 @@ static void test_cold_gateway_inherits_surviving_peer_epoch_instead_of_local_boo
     usb(sbb_Frame_hello_tag);
     heartbeat(20, 0);
     advance(3000000, 1);
-    uint64_t local = hal_time_us(), oldEpoch = UINT64_C(90000000);
+    uint64_t local = hal_time_us();
+    uint64_t oldEpoch = UINT64_C(90000000);
     witness(oldEpoch, 1);
     step(1, 1);
     uint64_t common;
@@ -418,6 +493,7 @@ static void test_virtual_can_flow_endpoint_never_becomes_a_clock_master(void)
     flow_channel_linked(&linked);
     TEST_ASSERT_TRUE(linked);
     TEST_ASSERT_FALSE(flow_channel_gateway_linked());
+
     for (unsigned i = 0; i < 40; i++)
     {
         simAdvanceUs(100000);
@@ -445,15 +521,25 @@ static void test_unequal_boots_translate_received_origin_and_published_wire_time
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &common));
     TEST_ASSERT_EQUAL_UINT64(1500000, common);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_bind_source(3, 20));
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0,
-                                                   OWNER_CAN, 100, 0, NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x200, TOPIC_KIND_VALUE, TOPIC_FORMAT_INT, 0, OWNER_CAN, 100, 0, NULL));
     internal_bus_set_sharing(0x200, TOPIC_ROLE_RECEIVED, 7);
     internal_bus_set_received(0x200, 3);
     can_bridge_listen(7, 0x200);
     proveSource(20);
-    uint8_t value[7] = {31, 0, 0, 0, QUALITY_GOOD, 0x78, 0x05};
+    uint8_t value[7] = {
+        31,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0x78,
+        0x05,
+    };
     inject(msg(20, 1007), value, 7, 0);
-    uint8_t read[8], len;
+    uint8_t read[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, read, &len, &origin, &quality);
@@ -467,6 +553,7 @@ static void test_unequal_boots_translate_received_origin_and_published_wire_time
     can_bridge_round();
     CanFrame f;
     unsigned seen = 0;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)) && ((f.id >> 8) & 8191) == 1008)
@@ -501,6 +588,7 @@ static void test_standard_master_info_reports_monotonic_system_with_unknown_accu
 static void test_all_can_node_witnesses_do_not_consume_application_tx_sessions(void)
 {
     usb(sbb_Frame_hello_tag);
+
     for (unsigned peer = 1; peer <= 125; peer++)
     {
         if (peer != node)
@@ -510,6 +598,7 @@ static void test_all_can_node_witnesses_do_not_consume_application_tx_sessions(v
     }
     advance(3000000, 1);
     unsigned count = 0;
+
     for (unsigned peer = 1; peer <= 125; peer++)
     {
         if (peer != node)
@@ -527,6 +616,7 @@ static void test_all_can_node_witnesses_do_not_consume_application_tx_sessions(v
     step(1, 1);
     TEST_ASSERT_EQUAL(1, syncCount);
     uint8_t payload = 7;
+
     for (unsigned i = 0; i < 192; i++)
     {
         TEST_ASSERT_EQUAL(ERR_OK, can_bridge_publish((uint16_t)(3000 + i), 4, &payload, 1));
@@ -587,6 +677,7 @@ static void test_old_pending_sample_is_not_retimed_or_wrapped_into_a_future_samp
     inject(msg(2, 7168), stamp, 7, 1);
     can_bridge_round();
     CanFrame f;
+
     while (simCanTake(&f))
     {
         TEST_ASSERT_NOT_EQUAL(1007, (f.id >> 8) & 8191);
@@ -595,6 +686,7 @@ static void test_old_pending_sample_is_not_retimed_or_wrapped_into_a_future_samp
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     can_bridge_round();
     unsigned count = 0;
+
     while (simCanTake(&f))
     {
         if (!(f.id & (1u << 25)) && ((f.id >> 8) & 8191) == 1007)
@@ -621,7 +713,15 @@ static void test_received_timestamp_expands_at_original_rx_not_late_queue_proces
     internal_bus_set_received(0x200, 3);
     can_bridge_listen(7, 0x200);
     proveSource(20);
-    uint8_t sample[7] = {31, 0, 0, 0, QUALITY_GOOD, 0x84, 0x03};
+    uint8_t sample[7] = {
+        31,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0x84,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
     CanFrame f = {.id = (3u << 26) | (3u << 21) | (1007u << 8) | 20,
                   .len = 8,
@@ -630,7 +730,8 @@ static void test_received_timestamp_expands_at_original_rx_not_late_queue_proces
     simAdvanceUs(39000000);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&f));
     can_bridge_round();
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -658,7 +759,15 @@ static void test_old_queued_frame_cannot_enter_a_rebound_source_lifetime(void)
     internal_bus_set_received(0x200, 3);
     can_bridge_listen(7, 0x200);
     proveSource(20);
-    uint8_t sample[7] = {31, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        31,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
     CanFrame old = {.id = (3u << 26) | (3u << 21) | (1007u << 8) | 20,
                     .len = 8,
@@ -669,7 +778,8 @@ static void test_old_queued_frame_cannot_enter_a_rebound_source_lifetime(void)
     can_bridge_bind_source(3, 20);
     proveSource(20);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&old));
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -700,7 +810,8 @@ test_isolated_owner_reconciles_a_later_observed_witness_without_retiming_pending
     internal_bus_publish(0x200, OWNER_FLOW, (uint8_t *)&value, 4);
     witness(90000000, 1);
     step(1, 1);
-    uint64_t common, origin;
+    uint64_t common;
+    uint64_t origin;
     uint8_t fresh;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &common));
     TEST_ASSERT_GREATER_THAN_UINT64(before, common);
@@ -722,7 +833,8 @@ static void test_mapped_owner_does_not_adopt_an_older_witness_epoch(void)
     advance(3000000, 1);
     heartbeat(20, 0);
     step(1, 1);
-    uint64_t before, after;
+    uint64_t before;
+    uint64_t after;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &before));
     witness(1000000, 1);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &after));
@@ -743,7 +855,15 @@ static void test_forward_clock_discontinuity_cannot_reinterpret_an_old_queued_rx
     internal_bus_set_received(0x200, 3);
     can_bridge_listen(7, 0x200);
     proveSource(20);
-    uint8_t sample[7] = {31, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        31,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
     CanFrame old = {.id = (3u << 26) | (3u << 21) | (1007u << 8) | 20,
                     .len = 8,
@@ -758,7 +878,8 @@ static void test_forward_clock_discontinuity_cannot_reinterpret_an_old_queued_rx
     simAdvanceUs(3200000);
     proveSource(20);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&old));
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
     TEST_ASSERT_EQUAL(31, bytes[0]);
@@ -786,7 +907,15 @@ static void receiveFixture(void)
     internal_bus_set_received(0x200, 3);
     can_bridge_listen(7, 0x200);
     proveSource(20);
-    uint8_t sample[7] = {31, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        31,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
 }
 
@@ -796,9 +925,18 @@ static void test_future_rx_timestamp_is_rejected_without_overwriting_the_last_va
     uint64_t origin;
     uint8_t fresh;
     TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE, can_bridge_origin_time(2000, &origin, &fresh));
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xd0, 0x07};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xd0,
+        0x07,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
     TEST_ASSERT_EQUAL(31, bytes[0]);
@@ -829,7 +967,8 @@ static void test_future_rx_check_uses_original_reception_even_if_processing_is_l
                        .data = {99, 0, 0, 0, QUALITY_GOOD, 0xd0, 0x07, 0xe1}};
     simAdvanceUs(2000000);
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&queued));
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -867,13 +1006,22 @@ static void test_future_event_is_not_delivered_and_bounded_uncertainty_is_stale(
     internal_bus_set_sharing(0x201, TOPIC_ROLE_RECEIVED, 8);
     internal_bus_set_received(0x201, 3);
     can_bridge_listen(8, 0x201);
-    uint8_t event[7] = {4, 33, 0, 0, 0, 0xe8, 0x03};
+    uint8_t event[7] = {
+        4,
+        33,
+        0,
+        0,
+        0,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1008), event, 7, 0);
     event[1] = 99;
     event[5] = 0xd0;
     event[6] = 0x07;
     inject(msg(20, 1008), event, 7, 1);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x201, bytes, &len, &origin, &quality);
@@ -907,9 +1055,18 @@ static void test_unproved_sender_cannot_alias_another_time_domain_as_a_fresh_val
     can_bridge_listen(7, 0x200);
     /* The sender's boot-relative1s aliases the receiver's66.536s exactly.
      * A bound node number and plausible16-bit stamp are not clock proof. */
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -934,9 +1091,18 @@ static void test_full_snapshot_rejects_mismatched_domain_and_fences_old_rx_after
     put(wrong, 1000000, 7);
     wrong[7] = 1;
     inject(msg(20, 2000), wrong, 8, domainTid++ & 31);
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 0);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -962,9 +1128,18 @@ static void test_source_lease_expires_at_three_seconds_and_fresh_proof_restores_
 {
     receiveFixture();
     simAdvanceUs(2999000);
-    uint8_t sample[7] = {32, 0, 0, 0, QUALITY_GOOD, 0x9f, 0x0f};
+    uint8_t sample[7] = {
+        32,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0x9f,
+        0x0f,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -993,12 +1168,21 @@ static void test_expired_proof_retires_cached_quality_and_previously_captured_bu
     old.can_channel = 7;
     simAdvanceUs(3000000);
     can_receive_round();
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
     TEST_ASSERT_EQUAL(QUALITY_UNREACHABLE, quality);
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xa0, 0x0f};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xa0,
+        0x0f,
+    };
     TEST_ASSERT_EQUAL(
         PRG_STATE_NOT_ALLOWED,
         internal_bus_publish_received(0x200, &old, sample, 4, hal_time_us(), QUALITY_GOOD));
@@ -1013,13 +1197,22 @@ static void test_new_proof_before_expiry_maintenance_cannot_be_invalidated_later
 {
     receiveFixture();
     simAdvanceUs(3000000);
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xa0, 0x0f};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xa0,
+        0x0f,
+    };
     inject(msg(20, 1007), sample, 7, 1); /* sweep expires the old proof */
     proveSource(20);
     sample[0] = 33;
     inject(msg(20, 1007), sample, 7, 2);
     can_receive_round();
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -1031,9 +1224,18 @@ static void test_compact_lease_timestamp_cannot_become_fresh_again_after_65536ms
 {
     receiveFixture();
     simAdvanceUs(65536000);
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -1052,9 +1254,18 @@ static void test_unstable_domain_revokes_bus_scope_until_a_stable_matching_snaps
     uint8_t domain[8] = {0};
     put(domain, hal_time_us(), 7);
     inject(msg(20, 2000), domain, 8, domainTid++ & 31);
-    uint8_t sample[7] = {99, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        99,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t bytes[8], len;
+    uint8_t bytes[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, bytes, &len, &origin, &quality);
@@ -1106,9 +1317,18 @@ static void test_domain_builtin_cannot_be_replaced_or_published_by_public_caller
     put(bad, hal_time_us(), 7);
     bad[7] = 0x80;
     inject(msg(20, 2000), bad, 8, domainTid++ & 31);
-    uint8_t sample[7] = {32, 0, 0, 0, QUALITY_GOOD, 0xe8, 0x03};
+    uint8_t sample[7] = {
+        32,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xe8,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t out[8], len;
+    uint8_t out[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, out, &len, &origin, &quality);
@@ -1122,9 +1342,18 @@ static void test_late_old_proof_callback_cannot_revoke_a_newer_source_lifetime(v
     proveSource(20);
     TEST_ASSERT_EQUAL(ERR_OK, can_receive_clock_domain(20, 0, 999999));
     TEST_ASSERT_EQUAL(ERR_OK, can_receive_clock_domain(20, 0, 1000000));
-    uint8_t sample[7] = {32, 0, 0, 0, QUALITY_GOOD, 0xea, 0x03};
+    uint8_t sample[7] = {
+        32,
+        0,
+        0,
+        0,
+        QUALITY_GOOD,
+        0xea,
+        0x03,
+    };
     inject(msg(20, 1007), sample, 7, 1);
-    uint8_t out[8], len;
+    uint8_t out[8];
+    uint8_t len;
     uint64_t origin;
     Quality quality;
     internal_bus_read(0x200, out, &len, &origin, &quality);
@@ -1138,7 +1367,8 @@ static void test_node_conflict_and_reassignment_quarantine_data_without_resettin
     advance(3500000, 1);
     TEST_ASSERT_TRUE(can_clock_network_ready());
     uint8_t old = node;
-    uint64_t before, after;
+    uint64_t before;
+    uint64_t after;
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_common_time(hal_time_us(), &before));
     heartbeat(node, 0);
     TEST_ASSERT_FALSE(can_clock_network_ready());
@@ -1178,14 +1408,16 @@ static void test_node_conflict_and_reassignment_quarantine_data_without_resettin
 static void partialEventLifetime(unsigned transition)
 {
     receiveFixture();
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_declare(0x203, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES, 0,
-                                                   OWNER_CAN, 100, 0, NULL));
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      internal_bus_declare(
+                          0x203, TOPIC_KIND_EVENT, TOPIC_FORMAT_BYTES, 0, OWNER_CAN, 100, 0, NULL));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_sharing(0x203, TOPIC_ROLE_RECEIVED, 8));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_set_received(0x203, 3));
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_listen(8, 0x203));
     uint8_t reader;
-    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(OWNER_PROTOTHREAD(1),
-                                                          SUBSCRIBER_PROTOTHREAD, NULL, &reader));
+    TEST_ASSERT_EQUAL(
+        ERR_OK,
+        internal_bus_add_subscriber(OWNER_PROTOTHREAD(1), SUBSCRIBER_PROTOTHREAD, NULL, &reader));
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(0x203, reader, NULL));
     if (transition == 0)
     {
@@ -1196,7 +1428,17 @@ static void partialEventLifetime(unsigned transition)
         simAdvanceUs(2000);
     }
     uint64_t original = hal_time_us();
-    uint8_t bytes[13] = {8, 11, 12, 13, 14, 15, 16, 17, 18};
+    uint8_t bytes[13] = {
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+    };
     put(bytes + 9, (uint16_t)(original / 1000), 2);
     uint16_t crc = crc16(bytes, 11);
     bytes[11] = (uint8_t)(crc >> 8);
@@ -1228,7 +1470,12 @@ static void partialEventLifetime(unsigned transition)
     else
     {
         uint8_t domain[8] = {0};
-        put(domain, hal_time_us() + (transition == 2 ? UINT64_C(65536000) : 0), 7);
+        uint64_t transitionOffsetUs = 0;
+        if (transition == 2)
+        {
+            transitionOffsetUs = UINT64_C(65536000);
+        }
+        put(domain, hal_time_us() + transitionOffsetUs, 7);
         domain[7] = transition == 2;
         inject(msg(20, 2000), domain, 8, domainTid++ & 31);
     }
@@ -1247,7 +1494,8 @@ static void partialEventLifetime(unsigned transition)
     TEST_ASSERT_EQUAL(ERR_OK, can_bridge_on_frame(&last));
     Event event;
     TEST_ASSERT_EQUAL(BUS_EMPTY, internal_bus_next_event(reader, &event));
-    uint8_t value[8], len;
+    uint8_t value[8];
+    uint8_t len;
     uint64_t at;
     Quality quality;
     TEST_ASSERT_EQUAL(ERR_OK, internal_bus_read(0x203, value, &len, &at, &quality));

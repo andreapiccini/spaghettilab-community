@@ -23,9 +23,12 @@
 #define PARTITION_COUNT 6
 
 static const char *const partition_label[PARTITION_COUNT] = {
-    [PARTITION_PKG_0] = "pkg_0",       [PARTITION_PKG_1] = "pkg_1",
-    [PARTITION_TOPOLOGY] = "topology", [PARTITION_BLACKBOX] = "blackbox",
-    [PARTITION_FW_0] = "fw_0",         [PARTITION_FW_1] = "fw_1",
+    [PARTITION_PKG_0] = "pkg_0",
+    [PARTITION_PKG_1] = "pkg_1",
+    [PARTITION_TOPOLOGY] = "topology",
+    [PARTITION_BLACKBOX] = "blackbox",
+    [PARTITION_FW_0] = "fw_0",
+    [PARTITION_FW_1] = "fw_1",
 };
 
 #if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
@@ -60,8 +63,8 @@ static const esp_partition_t *find(PartitionId part)
     {
         return NULL;
     }
-    return esp_partition_find_first(ESP_PARTITION_TYPE_ANY, ESP_PARTITION_SUBTYPE_ANY,
-                                    partition_label[part]);
+    return esp_partition_find_first(
+        ESP_PARTITION_TYPE_ANY, ESP_PARTITION_SUBTYPE_ANY, partition_label[part]);
 }
 
 static ErrorCode check(const esp_partition_t *p, uint32_t offset, uint32_t len)
@@ -90,7 +93,14 @@ ErrorCode hal_storage_read(PartitionId part, uint32_t offset, uint8_t *data, uin
     {
         return HAL_INVALID_PARAM;
     }
-    return esp_partition_read(p, offset, data, len) == ESP_OK ? ERR_OK : HAL_IO;
+    if (esp_partition_read(p, offset, data, len) == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 /* Backlog: HAL-10. The range must have been erased before. */
@@ -106,7 +116,14 @@ ErrorCode hal_storage_write(PartitionId part, uint32_t offset, const uint8_t *da
     {
         return HAL_INVALID_PARAM;
     }
-    return esp_partition_write(p, offset, data, len) == ESP_OK ? ERR_OK : HAL_IO;
+    if (esp_partition_write(p, offset, data, len) == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 /* Backlog: HAL-10. offset and len multiples of 4096. */
@@ -122,7 +139,14 @@ ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len)
     {
         return HAL_INVALID_PARAM;
     }
-    return esp_partition_erase_range(p, offset, len) == ESP_OK ? ERR_OK : HAL_IO;
+    if (esp_partition_erase_range(p, offset, len) == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 /* Backlog: HAL-10. Read-only mapping through the cache; map again after a
@@ -252,8 +276,14 @@ ErrorCode hal_kv_erase_all(void)
     {
         return err;
     }
-    return (nvs_erase_all(kv_handle) == ESP_OK && nvs_commit(kv_handle) == ESP_OK) ? ERR_OK
-                                                                                   : HAL_IO;
+    if ((nvs_erase_all(kv_handle) == ESP_OK && nvs_commit(kv_handle) == ESP_OK))
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 static uint8_t calibrationName(const char *name)
@@ -263,6 +293,7 @@ static uint8_t calibrationName(const char *name)
         return 0;
     }
     unsigned key = 0;
+
     for (unsigned i = 1; i < 5; ++i)
     {
         char c = name[i];
@@ -300,6 +331,7 @@ ErrorCode hal_kv_reset_settings(void)
     {
         return err;
     }
+
     /* Release the iterator before erasing. Reacquire on each deletion instead
      * of keeping an invalidated iterator or a finite-sized list of keys. */
     for (;;)
@@ -308,6 +340,7 @@ ErrorCode hal_kv_reset_settings(void)
         nvs_entry_info_t info;
         uint8_t found = 0;
         esp_err_t e = nvs_entry_find("nvs", "sbb", NVS_TYPE_ANY, &it);
+
         while (e == ESP_OK)
         {
             e = nvs_entry_info(it, &info);
@@ -348,7 +381,16 @@ ErrorCode storage_boot_select_private(uint8_t slot, uint8_t trial)
     }
     (void)trial; /* with CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE every new
                     image starts as "pending verify" */
-    const esp_partition_t *p = find(slot == 0 ? PARTITION_FW_0 : PARTITION_FW_1);
+    PartitionId selectedPart;
+    if (slot == 0)
+    {
+        selectedPart = PARTITION_FW_0;
+    }
+    else
+    {
+        selectedPart = PARTITION_FW_1;
+    }
+    const esp_partition_t *p = find(selectedPart);
     if (p == NULL)
     {
         return HAL_UNKNOWN_ID;
@@ -360,13 +402,27 @@ ErrorCode storage_boot_select_private(uint8_t slot, uint8_t trial)
     {
         return FW_INVALID_IMAGE;
     }
-    return selected == ESP_OK ? ERR_OK : HAL_IO;
+    if (selected == ESP_OK)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_boot_confirm(void)
 {
     esp_err_t e = esp_ota_mark_app_valid_cancel_rollback();
-    return (e == ESP_OK) ? ERR_OK : HAL_IO;
+    if ((e == ESP_OK))
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return HAL_IO;
+    }
 }
 
 ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial, uint8_t *last_trial_failed)
@@ -377,17 +433,43 @@ ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial, uint8_t *last_trial_faile
     }
     const esp_partition_t *running = esp_ota_get_running_partition();
     const esp_partition_t *fw1 = find(PARTITION_FW_1);
-    *slot = (fw1 != NULL && running != NULL && running->address == fw1->address) ? 1 : 0;
+    if ((fw1 != NULL && running != NULL && running->address == fw1->address))
+    {
+        *slot = 1;
+    }
+    else
+    {
+        *slot = 0;
+    }
     esp_ota_img_states_t state;
-    *trial = (esp_ota_get_state_partition(running, &state) == ESP_OK &&
-              state == ESP_OTA_IMG_PENDING_VERIFY)
-                 ? 1
-                 : 0;
-    const esp_partition_t *other = find(*slot ? PARTITION_FW_0 : PARTITION_FW_1);
-    *last_trial_failed = (other != NULL && esp_ota_get_state_partition(other, &state) == ESP_OK &&
-                          (state == ESP_OTA_IMG_INVALID || state == ESP_OTA_IMG_ABORTED))
-                             ? 1
-                             : 0;
+    if ((esp_ota_get_state_partition(running, &state) == ESP_OK &&
+         state == ESP_OTA_IMG_PENDING_VERIFY))
+    {
+        *trial = 1;
+    }
+    else
+    {
+        *trial = 0;
+    }
+    PartitionId selectedPart2;
+    if (*slot)
+    {
+        selectedPart2 = PARTITION_FW_0;
+    }
+    else
+    {
+        selectedPart2 = PARTITION_FW_1;
+    }
+    const esp_partition_t *other = find(selectedPart2);
+    if ((other != NULL && esp_ota_get_state_partition(other, &state) == ESP_OK &&
+         (state == ESP_OTA_IMG_INVALID || state == ESP_OTA_IMG_ABORTED)))
+    {
+        *last_trial_failed = 1;
+    }
+    else
+    {
+        *last_trial_failed = 0;
+    }
     return ERR_OK;
 }
 

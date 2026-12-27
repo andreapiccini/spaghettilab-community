@@ -47,7 +47,8 @@
 #endif
 static gptimer_handle_t deadline_timer;
 static HalQueue *deadline_queue;
-static atomic_uint pending, active;
+static atomic_uint pending;
+static atomic_uint active;
 static uint64_t target;
 /* Read-only bench evidence; no API or allocation in the steady-state. */
 volatile uint32_t sbb_deadline_heap_bytes;
@@ -94,9 +95,11 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
     atomic_store_explicit(&traceIrqTask, SBB_DEADLINE_TRACE_TASK(), memory_order_release);
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
-    atomic_store_explicit(&lightIrqSpan, atomic_load_explicit(&lightSpan, memory_order_acquire),
+    atomic_store_explicit(&lightIrqSpan,
+                          atomic_load_explicit(&lightSpan, memory_order_acquire),
                           memory_order_release);
-    atomic_store_explicit(&lightIrqDue, atomic_load_explicit(&lightAlarmDue, memory_order_acquire),
+    atomic_store_explicit(&lightIrqDue,
+                          atomic_load_explicit(&lightAlarmDue, memory_order_acquire),
                           memory_order_release);
 #endif
 #if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
@@ -112,7 +115,8 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,
     causalIrq(event->alarm_value, (uint32_t)esp_timer_get_time());
 #endif
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-    atomic_store_explicit(&traceIrqPhase, atomic_load_explicit(&tracePhase, memory_order_acquire),
+    atomic_store_explicit(&traceIrqPhase,
+                          atomic_load_explicit(&tracePhase, memory_order_acquire),
                           memory_order_release);
 #if defined(SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE) && SBB_DIAG_R2_SYSCALL_CONTEXT_TRACE
     uint32_t syscallBefore = atomic_load(&syscallPublication.sequence);
@@ -133,8 +137,8 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,
 #if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
     uint32_t notifyBegin = (uint32_t)esp_timer_get_time();
     uint8_t notifyWoken = SBB_TIMER_DEADLINE_SIGNAL();
-    atomic_store_explicit(&censusNotifyUs, (uint32_t)esp_timer_get_time() - notifyBegin,
-                          memory_order_release);
+    atomic_store_explicit(
+        &censusNotifyUs, (uint32_t)esp_timer_get_time() - notifyBegin, memory_order_release);
     return notifyWoken != 0;
 #else
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
@@ -205,13 +209,27 @@ ErrorCode hal_deadline_init(HalQueue *queue)
     }
     if (deadline_timer)
     {
-        return deadline_queue == queue && initialized == ESP_OK ? ERR_OK : HAL_BUSY;
+        if (deadline_queue == queue && initialized == ESP_OK)
+        {
+            return ERR_OK;
+        }
+        else
+        {
+            return HAL_BUSY;
+        }
     }
     deadline_queue = queue;
     size_t before = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     esp_err_t result = esp_ipc_call_blocking(1, initializeCore1, NULL);
     size_t after = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
-    sbb_deadline_heap_bytes = before > after ? (uint32_t)(before - after) : 0;
+    if (before > after)
+    {
+        sbb_deadline_heap_bytes = (uint32_t)(before - after);
+    }
+    else
+    {
+        sbb_deadline_heap_bytes = 0;
+    }
     if (result != ESP_OK || initialized != ESP_OK || sbb_deadline_irq_core != 1)
     {
         return HAL_IO;

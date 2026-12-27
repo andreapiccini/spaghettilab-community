@@ -9,7 +9,10 @@
 typedef struct
 {
     uint16_t token;
-    uint8_t kind, slot, oldSlot, boot;
+    uint8_t kind;
+    uint8_t slot;
+    uint8_t oldSlot;
+    uint8_t boot;
     ErrorCode error;
 } ProgramEvent;
 
@@ -34,26 +37,39 @@ typedef struct
 {
     HalLock *lock;
     HalQueue *events;
-    PackageState state, baseState;
-    uint8_t active, candidate, ready, busy, boot, jobKind;
-    uint8_t loaded, executing;
+    PackageState state;
+    PackageState baseState;
+    uint8_t active;
+    uint8_t candidate;
+    uint8_t ready;
+    uint8_t busy;
+    uint8_t boot;
+    uint8_t jobKind;
+    uint8_t loaded;
+    uint8_t executing;
     uint32_t delete_epoch;
     ErrorCode stoppedBootError;
     const uint8_t *attached;
     uint32_t attached_size;
     ProgramStartGuard startGuard;
-    uint8_t factoryActive, factoryDone;
+    uint8_t factoryActive;
+    uint8_t factoryDone;
     ErrorCode factoryError;
     uint16_t token;
-    uint32_t session, jobSession, request_id;
+    uint32_t session;
+    uint32_t jobSession;
+    uint32_t request_id;
     FlowChannel channel;
-    uint32_t total, received, next;
+    uint32_t total;
+    uint32_t received;
+    uint32_t next;
     uint8_t minor;
     uint16_t api;
     Sha256 sha;
     uint8_t digest[32];
     char name[33];
-    uint8_t running_count, running[16];
+    uint8_t running_count;
+    uint8_t running[16];
     uint32_t slowest;
 } ProgramManager;
 

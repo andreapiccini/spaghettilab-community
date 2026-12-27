@@ -27,15 +27,21 @@ typedef struct
 
 static IrqSource rowIrq[ROW_COUNT];
 static IrqEvent ring[IRQ_RING];
-static uint16_t ringHead, ringCount;
+static uint16_t ringHead;
+static uint16_t ringCount;
 static uint32_t ringLost;
 static HalQueue *irq_queue;
-static _Atomic ResetReason reset_reason, nextResetReason;
+static _Atomic ResetReason reset_reason;
+static _Atomic ResetReason nextResetReason;
 static _Atomic uint64_t bootGuardUntil;
 static _Atomic uint32_t watchdogMs;
 static _Atomic uint64_t watchdogFedUs;
-static _Atomic uint8_t watchdogFired, restartRequested;
-static _Atomic uint32_t freeInternal, freePsram, totalInternal, totalPsram;
+static _Atomic uint8_t watchdogFired;
+static _Atomic uint8_t restartRequested;
+static _Atomic uint32_t freeInternal;
+static _Atomic uint32_t freePsram;
+static _Atomic uint32_t totalInternal;
+static _Atomic uint32_t totalPsram;
 static _Atomic uint8_t cpu_load;
 #if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
 #include "hal_cpu_profile_window.h"
@@ -128,7 +134,9 @@ ErrorCode hal_boot_guard_start(uint32_t timeout_ms)
     {
         return HAL_INVALID_PARAM;
     }
-    uint8_t slot, trial, failed;
+    uint8_t slot;
+    uint8_t trial;
+    uint8_t failed;
     ErrorCode err = hal_boot_info(&slot, &trial, &failed);
     if (err != ERR_OK || !trial)
     {
@@ -236,7 +244,14 @@ void simTriggerEdge(RowId row, uint8_t level)
     }
     uint8_t old = simPinLevel(row);
     simPinSetInput(row, level);
-    level = level ? 1 : 0;
+    if (level)
+    {
+        level = 1;
+    }
+    else
+    {
+        level = 0;
+    }
     const IrqSource *src = &rowIrq[row];
     if (!src->used || old == level)
     {
@@ -362,8 +377,12 @@ ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
             cpuProfileModelIdle += (span / 100) * (100 - load) + (span % 100) * (100 - load) / 100;
         }
     }
-    return hal_cpu_profile_window(&cpuProfileAnchor, now, (uint32_t)cpuProfileModelIdle,
-                                  (uint32_t)cpuProfileModelIdle, 32, snapshot);
+    return hal_cpu_profile_window(&cpuProfileAnchor,
+                                  now,
+                                  (uint32_t)cpuProfileModelIdle,
+                                  (uint32_t)cpuProfileModelIdle,
+                                  32,
+                                  snapshot);
 #else
     return HAL_NOT_SUPPORTED;
 #endif
@@ -372,5 +391,12 @@ ErrorCode hal_cpu_profile_read(HalCpuProfileSnapshot *snapshot)
 /* Physical task counters are not modeled by the host CPU. */
 ErrorCode hal_cpu_tasks_profile_read(HalCpuTasksSnapshot *snapshot)
 {
-    return snapshot ? HAL_NOT_SUPPORTED : HAL_INVALID_PARAM;
+    if (snapshot)
+    {
+        return HAL_NOT_SUPPORTED;
+    }
+    else
+    {
+        return HAL_INVALID_PARAM;
+    }
 }

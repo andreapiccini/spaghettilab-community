@@ -15,10 +15,20 @@
 
 typedef struct
 {
-    uint16_t start, len, sent, logRecords;
-    uint8_t priority, retain, isLog, stopPt, channel, node, receipt;
+    uint16_t start;
+    uint16_t len;
+    uint16_t sent;
+    uint16_t logRecords;
+    uint8_t priority;
+    uint8_t retain;
+    uint8_t isLog;
+    uint8_t stopPt;
+    uint8_t channel;
+    uint8_t node;
+    uint8_t receipt;
     uint64_t seq;
-    uint32_t logLost, stopSequence;
+    uint32_t logLost;
+    uint32_t stopSequence;
 } Tx;
 
 typedef struct
@@ -33,9 +43,15 @@ typedef struct
 
 static uint8_t storage[D49_FLOW_TX_QUEUE_BYTES];
 static Tx entries[TX_ENTRIES];
-static uint16_t used, count;
-static uint64_t sequence, pinned[CHANNEL_COUNT], inflight;
-static uint32_t dropped, generation, log_evicted, log_loss_delivered;
+static uint16_t used;
+static uint16_t count;
+static uint64_t sequence;
+static uint64_t pinned[CHANNEL_COUNT];
+static uint64_t inflight;
+static uint32_t dropped;
+static uint32_t generation;
+static uint32_t log_evicted;
+static uint32_t log_loss_delivered;
 /* Invalidation token only. Queue/cache access still requires lock. Publish the
  * new token at retirement start so stale work cannot outlive queue cleanup. */
 static atomic_uint generation_snapshot;
@@ -49,7 +65,14 @@ static uint64_t stop_ordinal[32];
 
 static uint32_t addLoss(uint32_t a, uint32_t b)
 {
-    return UINT32_MAX - a < b ? UINT32_MAX : a + b;
+    if (UINT32_MAX - a < b)
+    {
+        return UINT32_MAX;
+    }
+    else
+    {
+        return a + b;
+    }
 }
 
 static HalLock *lock;
@@ -113,9 +136,11 @@ static void removeAt(unsigned at)
             r->state = FLOW_DELIVERY_EVICTED;
         }
     }
-    uint16_t start = t->start, len = t->len;
+    uint16_t start = t->start;
+    uint16_t len = t->len;
     memmove(storage + start, storage + start + len, used - start - len);
     used -= len;
+
     for (unsigned i = at + 1; i < count; i++)
     {
         entries[i - 1] = entries[i];
@@ -128,6 +153,7 @@ static void removeAt(unsigned at)
 static int victim(FlowPriority priority)
 {
     int best = -1;
+
     for (unsigned i = 0; i < count; i++)
     {
         Tx *t = &entries[i];
@@ -148,7 +174,9 @@ static int victim(FlowPriority priority)
 static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priority, uint8_t retain,
                          uint8_t isLog, uint16_t logRecords, uint32_t logLost, FlowChannel channel)
 {
-    unsigned available = sizeof storage - used, slots = TX_ENTRIES - count;
+    unsigned available = sizeof storage - used;
+    unsigned slots = TX_ENTRIES - count;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (entries[i].seq != pinned[entries[i].channel] && entries[i].seq != inflight &&
@@ -166,6 +194,7 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
         }
         return COM_QUEUE_FULL;
     }
+
     while (used + len > sizeof storage || count >= TX_ENTRIES)
     {
         int at = victim(priority);
@@ -186,6 +215,15 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
     {
         sequence++;
     }
+    uint8_t selectedNode;
+    if (channel == CHANNEL_CAN_TUNNEL)
+    {
+        selectedNode = flow_channel_tunnel_node();
+    }
+    else
+    {
+        selectedNode = 0;
+    }
     entries[count++] = (Tx){.start = used,
                             .len = len,
                             .priority = (uint8_t)priority,
@@ -195,7 +233,7 @@ static ErrorCode enqueue(const uint8_t *bytes, uint16_t len, FlowPriority priori
                             .logRecords = logRecords,
                             .logLost = logLost,
                             .channel = (uint8_t)channel,
-                            .node = channel == CHANNEL_CAN_TUNNEL ? flow_channel_tunnel_node() : 0};
+                            .node = selectedNode};
     used += len;
     return ERR_OK;
 }
@@ -304,6 +342,7 @@ static ErrorCode sendEncoded(FlowChannel channel, const sbb_Frame *frame, const 
         }
     }
     uint8_t reserved = 0;
+
     for (unsigned i = 0; i < 16; i++)
     {
         if (pending[i].id == frame->request_id && pending[i].channel == channel &&
@@ -344,6 +383,7 @@ static ErrorCode sendEncoded(FlowChannel channel, const sbb_Frame *frame, const 
         if (remember)
         {
             Remembered *r = NULL;
+
             for (unsigned i = 0; i < D48_REMEMBERED_REPLIES; i++)
             {
                 if (replies[i].id == frame->request_id && replies[i].channel == channel &&
@@ -361,17 +401,45 @@ static ErrorCode sendEncoded(FlowChannel channel, const sbb_Frame *frame, const 
             r->channel = channel;
             r->board = board;
             r->len = size;
-            r->status = frame->which_body == sbb_Frame_error_tag ? (ErrorCode)frame->body.error.code
-                        : frame->which_body == sbb_Frame_result_tag
-                            ? (ErrorCode)frame->body.result.error
-                            : ERR_OK;
+            if (frame->which_body == sbb_Frame_error_tag)
+            {
+                r->status = (ErrorCode)frame->body.error.code;
+            }
+            else
+            {
+                if (frame->which_body == sbb_Frame_result_tag)
+                {
+                    r->status = (ErrorCode)frame->body.result.error;
+                }
+                else
+                {
+                    r->status = ERR_OK;
+                }
+            }
             memcpy(r->bytes, bytes, size);
         }
     }
     uint8_t isLog = frame->which_body == sbb_Frame_log_tag;
-    err = enqueue(bytes, size, priority, retain, isLog,
-                  isLog ? (uint16_t)(frame->body.log.records.size / 16) : 0,
-                  isLog ? frame->body.log.lost : 0, channel);
+    uint16_t selectedLogRecords;
+    if (isLog)
+    {
+        selectedLogRecords = (uint16_t)(frame->body.log.records.size / 16);
+    }
+    else
+    {
+        selectedLogRecords = 0;
+    }
+    uint32_t selectedLogLost;
+    if (isLog)
+    {
+        selectedLogLost = frame->body.log.lost;
+    }
+    else
+    {
+        selectedLogLost = 0;
+    }
+    err =
+        enqueue(bytes, size, priority, retain, isLog, selectedLogRecords, selectedLogLost, channel);
     if (err == ERR_OK && !frame->request_id && frame->which_body == sbb_Frame_stopped_at_tag &&
         frame->body.stopped_at.protothread < 32 && frame->body.stopped_at.sequence)
     {
@@ -427,9 +495,15 @@ static ErrorCode sendFrame(FlowChannel channel, const sbb_Frame *frame, FlowPrio
             uint8_t field[11];
             unsigned n = 0;
             field[n++] = 0x10;
+
             do
             {
-                field[n++] = (uint8_t)((board & 127) | (board > 127 ? 128 : 0));
+                uint32_t selectedFlags = (board & 127);
+                if (board > 127)
+                {
+                    selectedFlags |= 128;
+                }
+                field[n++] = (uint8_t)(selectedFlags);
                 board >>= 7;
             } while (board);
             if (len + n > sizeof raw)
@@ -526,6 +600,7 @@ ErrorCode flow_tx_reply_status(FlowChannel channel, uint32_t id, ErrorCode *stat
     }
     ErrorCode err = BUS_EMPTY;
     (void)hal_lock(lock);
+
     for (unsigned i = 0; i < D48_REMEMBERED_REPLIES; i++)
     {
         if (id && replies[i].id == id && replies[i].channel == channel && !replies[i].board)
@@ -578,14 +653,18 @@ ErrorCode flow_tx_flush(void)
 {
     uint8_t blocked = 0;
     ErrorCode result = ERR_OK;
+
     for (unsigned round = 0; round < TX_ENTRIES; round++)
     {
-        uint8_t bytes[CODEC_MAX_PACKET], channel, node;
+        uint8_t bytes[CODEC_MAX_PACKET];
+        uint8_t channel;
+        uint8_t node;
         uint16_t len;
         uint64_t seq;
         uint32_t epoch;
         hal_lock(lock);
         int selected = -1;
+
         /* A blocked physical USB endpoint must not block virtual CAN output.
          * Preserve the USB packet pin while servicing the other transport. */
         for (unsigned i = 0; i < count; i++)
@@ -641,6 +720,7 @@ ErrorCode flow_tx_flush(void)
         }
         hal_lock(lock);
         unsigned at = 0;
+
         while (at < count && entries[at].seq != seq)
         {
             at++;
@@ -692,6 +772,7 @@ void flow_tx_retire(FlowChannel channel, uint32_t request_id)
     hal_lock(lock);
     retiring_channel = channel;
     retiring_id = request_id;
+
     for (unsigned i = 0; i < count;)
     {
         if (entries[i].channel == channel)
@@ -723,6 +804,7 @@ void flow_tx_clear(void)
     }
     atomic_store_explicit(&generation_snapshot, generation, memory_order_release);
     uint8_t partial = 0;
+
     for (unsigned i = 0; i < count; i++)
     {
         if (entries[i].channel == CHANNEL_USB &&
@@ -780,6 +862,7 @@ ErrorCode flow_tx_begin_target(FlowChannel channel, uint32_t id, uint64_t board)
         return HAL_BUSY;
     }
     hal_lock(lock);
+
     for (unsigned i = 0; i < D48_REMEMBERED_REPLIES; i++)
     {
         if (replies[i].id == id && replies[i].channel == channel && replies[i].board == board)
@@ -790,6 +873,7 @@ ErrorCode flow_tx_begin_target(FlowChannel channel, uint32_t id, uint64_t board)
         }
     }
     int freeSlot = -1;
+
     for (unsigned i = 0; i < 16; i++)
     {
         if (pending[i].id == id && pending[i].channel == channel && pending[i].board == board)
@@ -807,7 +891,14 @@ ErrorCode flow_tx_begin_target(FlowChannel channel, uint32_t id, uint64_t board)
         pending[freeSlot] = (Pending){.id = id, .channel = channel, .board = board};
     }
     hal_unlock(lock);
-    return freeSlot >= 0 ? ERR_OK : COM_QUEUE_FULL;
+    if (freeSlot >= 0)
+    {
+        return ERR_OK;
+    }
+    else
+    {
+        return COM_QUEUE_FULL;
+    }
 }
 
 ErrorCode flow_tx_begin(FlowChannel channel, uint32_t id)
@@ -822,7 +913,8 @@ uint8_t flow_channel_tx_pending(uint32_t epoch)
         return 0;
     }
     hal_lock(lock);
-    uint8_t same = epoch == generation, pendingBytes = same && count != 0;
+    uint8_t same = epoch == generation;
+    uint8_t pendingBytes = same && count != 0;
     hal_unlock(lock);
     FlowChannel channel = flow_channel_active_channel();
     if (same && !pendingBytes && flow_channel_is_radio(channel))
@@ -836,7 +928,14 @@ uint8_t flow_channel_tx_pending(uint32_t epoch)
             pendingBytes = bytes != 0;
         }
     }
-    return flow_channel_epoch() == epoch ? pendingBytes : 0;
+    if (flow_channel_epoch() == epoch)
+    {
+        return pendingBytes;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 ErrorCode flow_tx_log_state(FlowLogTxState *state)
@@ -847,6 +946,7 @@ ErrorCode flow_tx_log_state(FlowLogTxState *state)
     }
     hal_lock(lock);
     *state = (FlowLogTxState){.evicted = log_evicted, .deliveredLoss = log_loss_delivered};
+
     for (unsigned i = 0; i < count; ++i)
     {
         if (entries[i].isLog)
@@ -874,10 +974,19 @@ ErrorCode flow_channel_stop_state(uint8_t pt, uint32_t epoch, uint32_t sequence,
     }
     hal_lock(lock);
     *pending_stop = *delivered = 0;
-    ErrorCode err = epoch == generation ? ERR_OK : COM_INVALID_MESSAGE;
+    ErrorCode err;
+    if (epoch == generation)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = COM_INVALID_MESSAGE;
+    }
     if (err == ERR_OK)
     {
         *delivered = stop_delivered[pt] == sequence;
+
         for (unsigned i = 0; i < count; i++)
         {
             if (entries[i].stopSequence == sequence && entries[i].stopPt == pt)
@@ -899,10 +1008,19 @@ ErrorCode flow_channel_diff_state(uint32_t epoch, uint32_t snapshot, uint8_t off
     }
     hal_lock(lock);
     *pendingPage = *delivered = 0;
-    ErrorCode err = epoch == generation ? ERR_OK : COM_INVALID_MESSAGE;
+    ErrorCode err;
+    if (epoch == generation)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = COM_INVALID_MESSAGE;
+    }
     if (err == ERR_OK)
     {
         *delivered = diff_delivered == snapshot && diff_offset == offset;
+
         for (unsigned i = 0; i < count; i++)
         {
             if (entries[i].stopPt == (unsigned)32 + offset && entries[i].stopSequence == snapshot)
@@ -925,22 +1043,66 @@ ErrorCode flow_tx_notification(const sbb_Frame *frame, const uint8_t *raw, uint1
     }
     uint8_t packet[CODEC_MAX_PACKET];
     uint16_t size;
-    ErrorCode err = flow_channel_is_radio(channel)
-                        ? message_codec_encode(frame, packet, FLOW_RADIO_RAW_MAX, &size)
-                        : message_codec_frame(raw, len, packet, sizeof packet, &size);
+    ErrorCode err;
+    if (flow_channel_is_radio(channel))
+    {
+        err = message_codec_encode(frame, packet, FLOW_RADIO_RAW_MAX, &size);
+    }
+    else
+    {
+        err = message_codec_frame(raw, len, packet, sizeof packet, &size);
+    }
     if (err != ERR_OK)
     {
         return err;
     }
-    FlowPriority priority = frame->which_body == sbb_Frame_result_tag          ? PRIORITY_REPLY
-                            : frame->which_body == sbb_Frame_fault_tag         ? PRIORITY_FAULT
-                            : frame->which_body == sbb_Frame_stopped_at_tag    ? PRIORITY_STOPPED
-                            : frame->which_body == sbb_Frame_topology_diff_tag ? PRIORITY_STATUS
-                            : frame->which_body == sbb_Frame_event_tag         ? PRIORITY_EVENT
-                            : frame->which_body == sbb_Frame_log_tag           ? PRIORITY_LOG
-                                                                               : PRIORITY_VALUES;
+    FlowPriority priority;
+    if (frame->which_body == sbb_Frame_result_tag)
+    {
+        priority = PRIORITY_REPLY;
+    }
+    else
+    {
+        if (frame->which_body == sbb_Frame_fault_tag)
+        {
+            priority = PRIORITY_FAULT;
+        }
+        else
+        {
+            if (frame->which_body == sbb_Frame_stopped_at_tag)
+            {
+                priority = PRIORITY_STOPPED;
+            }
+            else
+            {
+                if (frame->which_body == sbb_Frame_topology_diff_tag)
+                {
+                    priority = PRIORITY_STATUS;
+                }
+                else
+                {
+                    if (frame->which_body == sbb_Frame_event_tag)
+                    {
+                        priority = PRIORITY_EVENT;
+                    }
+                    else
+                    {
+                        if (frame->which_body == sbb_Frame_log_tag)
+                        {
+                            priority = PRIORITY_LOG;
+                        }
+                        else
+                        {
+                            priority = PRIORITY_VALUES;
+                        }
+                    }
+                }
+            }
+        }
+    }
     hal_lock(lock);
     unsigned slot = 0;
+
     while (slot < 8 && receipts[slot].ticket)
     {
         slot++;
@@ -1010,6 +1172,7 @@ void flow_channel_release_delivery(uint32_t epoch, uint64_t ticket)
             if (receipts[i].ticket == ticket)
             {
                 memset(&receipts[i], 0, sizeof receipts[i]);
+
                 for (unsigned at = 0; at < count; at++)
                 {
                     if (entries[at].seq == ticket)
@@ -1063,8 +1226,10 @@ ErrorCode flow_tx_boot_notice(FlowChannel channel, const sbb_Frame *frame, uint3
     {
         return COM_INVALID_MESSAGE;
     }
-    uint8_t raw[CODEC_MAX_PACKET], wire[CODEC_MAX_PACKET];
-    uint16_t size, framed;
+    uint8_t raw[CODEC_MAX_PACKET];
+    uint8_t wire[CODEC_MAX_PACKET];
+    uint16_t size;
+    uint16_t framed;
     ErrorCode err = message_codec_encode(frame, raw, sizeof raw, &size);
     if (err != ERR_OK)
     {
@@ -1095,6 +1260,7 @@ ErrorCode flow_tx_boot_notice(FlowChannel channel, const sbb_Frame *frame, uint3
     else
     {
         uint8_t pendingNotice = 0;
+
         for (unsigned i = 0; i < count; i++)
         {
             if (entries[i].stopPt == 97 && entries[i].stopSequence)
@@ -1104,9 +1270,25 @@ ErrorCode flow_tx_boot_notice(FlowChannel channel, const sbb_Frame *frame, uint3
         }
         if (!pendingNotice)
         {
-            err =
-                enqueue(channel == CHANNEL_USB ? wire : raw, channel == CHANNEL_USB ? framed : size,
-                        PRIORITY_FAULT, 0, 0, 0, 0, channel);
+            const uint8_t *selectedBytes;
+            if (channel == CHANNEL_USB)
+            {
+                selectedBytes = wire;
+            }
+            else
+            {
+                selectedBytes = raw;
+            }
+            uint16_t selectedLen;
+            if (channel == CHANNEL_USB)
+            {
+                selectedLen = framed;
+            }
+            else
+            {
+                selectedLen = size;
+            }
+            err = enqueue(selectedBytes, selectedLen, PRIORITY_FAULT, 0, 0, 0, 0, channel);
             if (err == ERR_OK)
             {
                 entries[count - 1].stopPt = 97;
@@ -1128,7 +1310,15 @@ ErrorCode flow_channel_boot_notice_state(uint32_t epoch, uint8_t *pendingNotice,
     hal_lock(lock);
     *pendingNotice = 0;
     *deliveredNotice = boot_notice_delivered;
-    ErrorCode err = epoch == generation ? ERR_OK : COM_INVALID_MESSAGE;
+    ErrorCode err;
+    if (epoch == generation)
+    {
+        err = ERR_OK;
+    }
+    else
+    {
+        err = COM_INVALID_MESSAGE;
+    }
     if (err == ERR_OK)
     {
         for (unsigned i = 0; i < count; i++)

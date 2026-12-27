@@ -24,7 +24,8 @@ static TunnelTransmit tunnel_transmit;
 /* USB0, virtual CAN1..125;126/127 are Flow radio owners, not CAN node caps. */
 static atomic_uint_fast8_t controller;
 static LinkHook hooks[4];
-static uint8_t hook_count, discarding;
+static uint8_t hook_count;
+static uint8_t discarding;
 static atomic_uchar linked;
 /* One published owner/link snapshot prevents a CAN endpoint's linked bit from
  * being paired with a different physical owner during a Comm transition. */
@@ -38,8 +39,12 @@ static void publishOwner(void)
 
 static uint8_t input[CODEC_MAX_PACKET];
 static uint16_t input_len;
-static uint64_t unique_id, last_rx, last_link_publish;
-static uint32_t expected[2], last_usb_hello, last_radio_hello[2];
+static uint64_t unique_id;
+static uint64_t last_rx;
+static uint64_t last_link_publish;
+static uint32_t expected[2];
+static uint32_t last_usb_hello;
+static uint32_t last_radio_hello[2];
 static uint8_t uploading[2];
 #if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
 /* DEC-FLOW-FRAMES-PSRAM-20261223: Comm owns request; reply retains its
@@ -48,7 +53,8 @@ static void *frames_storage;
 #define request (((sbb_Frame *)frames_storage)[0])
 #define reply (((sbb_Frame *)frames_storage)[1])
 #else
-static sbb_Frame request, reply;
+static sbb_Frame request;
+static sbb_Frame reply;
 #endif
 static uint8_t frames_ready;
 static HalLock *reply_lock;
@@ -73,7 +79,17 @@ static void set_link(uint8_t value)
     uint32_t state = value;
     (void)internal_bus_publish(TOPIC_FLOW_LINK, LOG_SOURCE_FLOW_CHANNEL, (uint8_t *)&state, 4);
     last_link_publish = hal_time_us();
-    diagnostics_log(LOG_INFO, LOG_SOURCE_FLOW_CHANNEL, value ? 0xF006 : 0xF007, 0, 0);
+    uint16_t selectedMessageId;
+    if (value)
+    {
+        selectedMessageId = 0xF006;
+    }
+    else
+    {
+        selectedMessageId = 0xF007;
+    }
+    diagnostics_log(LOG_INFO, LOG_SOURCE_FLOW_CHANNEL, selectedMessageId, 0, 0);
+
     for (unsigned i = 0; i < hook_count; i++)
     {
         hooks[i](value);
@@ -108,10 +124,28 @@ static void selectController(uint8_t node)
 FlowChannel flow_channel_active_channel(void)
 {
     uint8_t owner = (uint8_t)atomic_load(&controller);
-    return owner == 126   ? CHANNEL_WIFI
-           : owner == 127 ? CHANNEL_BLE
-           : owner        ? CHANNEL_CAN_TUNNEL
-                          : CHANNEL_USB;
+    if (owner == 126)
+    {
+        return CHANNEL_WIFI;
+    }
+    else
+    {
+        if (owner == 127)
+        {
+            return CHANNEL_BLE;
+        }
+        else
+        {
+            if (owner)
+            {
+                return CHANNEL_CAN_TUNNEL;
+            }
+            else
+            {
+                return CHANNEL_USB;
+            }
+        }
+    }
 }
 
 uint8_t flow_channel_gateway_linked(void)
@@ -124,7 +158,14 @@ uint8_t flow_channel_gateway_linked(void)
 uint8_t flow_channel_tunnel_node(void)
 {
     uint8_t owner = (uint8_t)atomic_load(&controller);
-    return owner <= 125 ? owner : 0;
+    if (owner <= 125)
+    {
+        return owner;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 uint64_t flow_local_id(void)
@@ -150,7 +191,14 @@ void flow_channel_set_tunnel_transmit(TunnelTransmit transmit)
 ErrorCode flow_tunnel_transmit(uint8_t node, const uint8_t *raw, uint16_t len, uint64_t ticket,
                                uint32_t epoch)
 {
-    return tunnel_transmit ? tunnel_transmit(node, raw, len, ticket, epoch) : COM_UNKNOWN_BOARD;
+    if (tunnel_transmit)
+    {
+        return tunnel_transmit(node, raw, len, ticket, epoch);
+    }
+    else
+    {
+        return COM_UNKNOWN_BOARD;
+    }
 }
 
 /* CAN-04 memory budget: Comm log/black-box producers share the same bounded
@@ -164,15 +212,29 @@ sbb_Frame *flow_reply_acquire(void)
 
 ErrorCode flow_reply_send(FlowChannel channel, FlowPriority priority, uint32_t epoch)
 {
-    ErrorCode err = epoch ? flow_channel_send_session(channel, &reply, priority, epoch, 0)
-                          : flow_channel_send(channel, &reply, priority);
+    ErrorCode err;
+    if (epoch)
+    {
+        err = flow_channel_send_session(channel, &reply, priority, epoch, 0);
+    }
+    else
+    {
+        err = flow_channel_send(channel, &reply, priority);
+    }
     hal_unlock(reply_lock);
     return err;
 }
 
 sbb_Frame *flow_channel_frame_acquire(void)
 {
-    return frames_ready && reply_lock ? flow_reply_acquire() : NULL;
+    if (frames_ready && reply_lock)
+    {
+        return flow_reply_acquire();
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 void flow_channel_frame_release(void)
@@ -186,9 +248,22 @@ void flow_channel_frame_release(void)
 ErrorCode flow_channel_send_acquired(FlowChannel channel, FlowPriority priority, uint32_t epoch,
                                      uint8_t retain)
 {
-    ErrorCode err = epoch    ? flow_channel_send_session(channel, &reply, priority, epoch, retain)
-                    : retain ? COM_INVALID_MESSAGE
-                             : flow_channel_send(channel, &reply, priority);
+    ErrorCode err;
+    if (epoch)
+    {
+        err = flow_channel_send_session(channel, &reply, priority, epoch, retain);
+    }
+    else
+    {
+        if (retain)
+        {
+            err = COM_INVALID_MESSAGE;
+        }
+        else
+        {
+            err = flow_channel_send(channel, &reply, priority);
+        }
+    }
     hal_unlock(reply_lock);
     return err;
 }
@@ -382,7 +457,15 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
             }
             return;
         }
-        ErrorCode err = tunnel_send ? tunnel_send(board, raw, len) : COM_UNKNOWN_BOARD;
+        ErrorCode err;
+        if (tunnel_send)
+        {
+            err = tunnel_send(board, raw, len);
+        }
+        else
+        {
+            err = COM_UNKNOWN_BOARD;
+        }
         if (err != ERR_OK)
         {
             (void)flow_channel_tunnel_failed(board, id, flow_channel_epoch(), err);
@@ -404,8 +487,15 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
         (void)flow_reply_error(channel, id, reservation);
         return;
     }
-    FlowHandler handler =
-        request.which_body < CODEC_BODY_COUNT ? handlers[request.which_body] : NULL;
+    FlowHandler handler;
+    if (request.which_body < CODEC_BODY_COUNT)
+    {
+        handler = handlers[request.which_body];
+    }
+    else
+    {
+        handler = NULL;
+    }
     if (!handler)
     {
         (void)flow_reply_error(channel, id, COM_UNKNOWN_MESSAGE);
@@ -420,12 +510,26 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
             return;
         }
     }
-    int stream = request.which_body == sbb_Frame_load_chunk_tag       ? 0
-                 : request.which_body == sbb_Frame_firmware_chunk_tag ? 1
-                                                                      : -1;
+    int stream;
+    if (request.which_body == sbb_Frame_load_chunk_tag)
+    {
+        stream = 0;
+    }
+    else
+    {
+        if (request.which_body == sbb_Frame_firmware_chunk_tag)
+        {
+            stream = 1;
+        }
+        else
+        {
+            stream = -1;
+        }
+    }
     if (stream >= 0)
     {
-        uint32_t index, crc;
+        uint32_t index;
+        uint32_t crc;
         const uint8_t *bytes;
         uint16_t len;
         if (stream == 0)
@@ -468,9 +572,22 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
         return;
     }
     handler(channel, &request);
-    int begin = request.which_body == sbb_Frame_load_begin_tag       ? 0
-                : request.which_body == sbb_Frame_firmware_begin_tag ? 1
-                                                                     : -1;
+    int begin;
+    if (request.which_body == sbb_Frame_load_begin_tag)
+    {
+        begin = 0;
+    }
+    else
+    {
+        if (request.which_body == sbb_Frame_firmware_begin_tag)
+        {
+            begin = 1;
+        }
+        else
+        {
+            begin = -1;
+        }
+    }
     if (begin >= 0)
     {
         ErrorCode status = ERR_OK;
@@ -666,7 +783,14 @@ ErrorCode flow_channel_on_tunnel(uint8_t node, const uint8_t *raw, uint16_t len)
 
 sbb_Frame *flow_receive_scratch(void)
 {
-    return frames_ready ? &request : NULL;
+    if (frames_ready)
+    {
+        return &request;
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 ErrorCode flow_channel_on_radio(FlowChannel channel, const uint8_t *raw, uint16_t len)
@@ -699,7 +823,16 @@ ErrorCode flow_channel_on_radio(FlowChannel channel, const uint8_t *raw, uint16_
     {
         resetSession();
     }
-    selectController(channel == CHANNEL_WIFI ? 126 : 127);
+    uint8_t selectedNode;
+    if (channel == CHANNEL_WIFI)
+    {
+        selectedNode = 126;
+    }
+    else
+    {
+        selectedNode = 127;
+    }
+    selectController(selectedNode);
     dispatch(channel, raw, len);
     return ERR_OK;
 }
@@ -845,6 +978,7 @@ ErrorCode flow_channel_on_usb(const UsbEvent *event)
     {
         return COM_INVALID_MESSAGE;
     }
+
     for (unsigned i = 0; i < event->len; i++)
     {
         uint8_t byte = event->data[i];
@@ -888,10 +1022,16 @@ ErrorCode flow_channel_on_usb(const UsbEvent *event)
                         }
                         else
                         {
-                            (void)flowReplyUsbError(request.request_id,
-                                                    request.which_body == sbb_Frame_hello_tag
-                                                        ? COM_INVALID_MESSAGE
-                                                        : HAL_BUSY);
+                            ErrorCode selectedCode;
+                            if (request.which_body == sbb_Frame_hello_tag)
+                            {
+                                selectedCode = COM_INVALID_MESSAGE;
+                            }
+                            else
+                            {
+                                selectedCode = HAL_BUSY;
+                            }
+                            (void)flowReplyUsbError(request.request_id, selectedCode);
                             continue;
                         }
                     }
