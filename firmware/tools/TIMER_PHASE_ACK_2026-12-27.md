@@ -53,3 +53,24 @@ con base555225b. Le gare fra completamenti/timeout non sono dichiarate qualifica
 [piano fase tick](../docs/architecture/PROPOSED_CORE1_TICK_PHASE_2026-12-27.md).
 Bootloader e flashQE ancora invariati; QIO resta prova successiva autorizzata,
 con backup e ripristino previsti. Picchi durante scritture flash restano separati.
+
+
+## Sonda fase tick completata e riferimento ripristinato
+
+BIN944b2a40, riserva8027/8192B, RAM statica+56B solo con sonda attiva;
+SDK/config invariati. Nuova finestra B192 con callback tick Core1:34861 campioni,
+6,896704µs medi,max15,221oltre10,zero oltre20/anticipi/crash. Il callback non
+è una correzione: non trasferire il massimo15 alla versione senza sonda.
+Peer1899108 giri: il costo dell’anticipo lungo resta, variante NON adottata.
+
+77905 tick osservati,77902 nel bin assoluto300..399µs,3 nel400..499;
+fase minima351,max468. Dei221 ritardi>10,211 sono nel bin relativo7;
+inizio fixture%1000=603,quindi scadenze303..402µs assoluti,che includono il tick.
+La corrispondenza sostiene l’ipotesi tick per la componente periodica,ma non è
+una correlazione per singolo evento né esclude altre interruzioni/cache.
+
+Dopo Stop e lettura è stato reinstallato il BIN63a ordinario,confermaSDK e
+10s di guardia PASS:Standby,programma vuoto,radioOFF,16righe isolate,crash0,
+archivio invariato. Nessun debugger dopo quest’ultima OTA. Tutti gli esperimenti
+nuovi sono OFF nelle preset normali. Next: preview di lavoro utile per evitare
+il costo compute di B; non rendere permanente il busy-wait192.

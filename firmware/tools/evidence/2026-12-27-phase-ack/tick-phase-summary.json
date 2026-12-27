@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "tick_bins_absolute_100us": [
+    0,
+    0,
+    0,
+    77902,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ticks": 77905,
+  "first_us": 128352,
+  "last_us": 78032352,
+  "minimum_phase_us": 351,
+  "maximum_phase_us": 468,
+  "fixture_start_phase_us": 603,
+  "late_relative_bins": [
+    1,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    211,
+    1,
+    2
+  ],
+  "peak_late_relative_bin": 7,
+  "peak_late_target_absolute_start_us": 303,
+  "scope": "Core1 SDK tick-hook entry phases; correlation only, not event-paired causal attribution; post-window debugger requires protected OTA next"
+}
