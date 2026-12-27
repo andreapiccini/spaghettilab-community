@@ -1,0 +1,5 @@
+# Placement only: unchanged heartbeat including the generic fallback.
+[mapping:sbb_runtime_prefix_heartbeat]
+archive: libhealth_supervisor.a
+entries:
+    health_supervisor:health_supervisor_heartbeat (noflash_text)

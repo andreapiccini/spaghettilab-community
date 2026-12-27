@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "native": {
+    "tests": [
+      "health_supervisor",
+      "program_manager"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "profile": "Existing native build; new flagOFF, shared original inline body path; new ON helper physically verified separately"
+  },
+  "style": {
+    "c_header_fragments": 548,
+    "python": 68,
+    "violations": 0
+  },
+  "limits": "Targeted regressions only, not a new whole-firmware or sanitizer qualification"
+}

@@ -2123,3 +2123,21 @@ Scheda ancora c2a41a82,owner153 inattivo dopo15,programma vuoto/radioOFF. Dopo
 push:OTA normale della versione formattata,60s e8regressioni,poi aperti delbacklog.
 [Riordino e ripresa](../STYLE_CLEANUP_2026-12-27.md),
 [attribuzione e prove](../CACHE_INTERRUPT_ATTRIBUTION_2026-12-27.md).
+
+
+## CODEX-125 — Ripresa timer dopo riordino,27dicembre
+
+Andrea chiarisce: continuare sul timer,non sul resto backlog. Stylepush e6e1861,
+548fileC/header/frammenti e68Python ora controllati. Nuova variante placement
+heartbeatIRAM finanziata dal corpo pending ProgramManager Flash,condiviso e
+identico; piano prima del codice,nessun servizio rimosso. Due60s b6e081da:
+78202attese,media extra7,507915µs,max89,73oltre50,3oltre80,zero oltre100,
+anticipi/crash.8regressioni+guardia10sPASS;IRAM selezionata7871/8192,
+zero dati statici nuovi,+32Bframe solo pending. Media un po' migliore,
+nessuna prova di eliminazione del picco. RadioREADY,non traffico/ADC.
+Dettagli e limiti: tools/PREFIX_HEARTBEAT_2026-12-27.md.
+
+Per prossima analisi proporre come localizzare il tratto ritorno receive→VM
+ed eventuali sezioni critiche,senza sorpassare8192B o anticipare checkpoint
+rispetto ai completamenti. Codex resta unico operatore. Nessuna nuova prova
+accodata oltre owner153/24. Riferimento1e1a4951 congelato,nessunmain/tag.

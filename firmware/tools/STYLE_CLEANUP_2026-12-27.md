@@ -1,3 +1,10 @@
+> **Confronto fisico concluso:** BIN1e1a4951 installato e confermatoSDK;
+> 38308attese in60s,extra medio7,679310µs,max84µs,39oltre50,2oltre80,
+> zero oltre100/anticipi/crash. Otto regressioni programma/sessione/rollback
+> e guardia10s passate. Stesso codice/dati runtime delc2a41a82,nessun
+> beneficio prestazionale attribuito al formato. Ripresa richiesta: timer,
+> non altri obiettivi del backlog.
+
 # Riordino del codice — 27 dicembre 2026
 
 Lo standard è applicato a **547 file C, header e frammenti** e **68 file Python**

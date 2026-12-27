@@ -1,3 +1,13 @@
+> **Stato corrente verificato:** [timer heartbeat/coldsplit](PREFIX_HEARTBEAT_2026-12-27.md).
+> BINb6e081da installato/confermatoSDK,due60s:78202attese,
+> extra medio7.507915µs,max89,73oltre50,3oltre80,zero oltre100/anticipi/crash.
+>8regressioni e guardia10sPASS. Boot671/crash0,Standby,programma vuoto,
+>16FREE,radioOFF. Nuova flagdefaultOFF,preset definitiva invariata.
+> Picchi residui non eliminati. Riprendere soltanto timer,non altri obiettivi.
+> Owner153 esclusivo dopo24,prossimo25,nessun test ulteriore accodato.
+
+
+
 > **Riordino27dicembre:** [stato e ripresa corrente](STYLE_CLEANUP_2026-12-27.md). Codice formattato/nomi interni aggiornati,compilazioni e regressioni passate;BIN1e1a4951 pronto,stesso codice/dati runtime delc2a41a82. Dopo push riprendere timer/backlog. Owner153 esclusivo inattivo dopo15;nessun comando successivo accodato.
 
 > **Checkpoint27dicembre:** [cache/interruzioni e primo minuto della correzione](CACHE_INTERRUPT_ATTRIBUTION_2026-12-27.md). Candidato wait/coldsplitc2a41a82 installato,primo60s max77/45oltre50/0oltre80;consolidamento sospeso per richiesta di riordino codice,push e poi ripresa. Owner153 inattivo dopo15,USBesclusiva. Prevale sullo stato sotto.
