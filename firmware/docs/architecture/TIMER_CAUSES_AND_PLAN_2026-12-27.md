@@ -1,65 +1,113 @@
-# Picchi timer: fatti, verifiche e piano
+# Timer: cause accertate, TODO e piano delle modifiche
 
-## Metodo richiesto da Andrea
+## Stato attuale
 
-Prima accertare, poi pianificare, applicare una modifica mirata e confrontarla sulla scheda. Nessuna ipotesi diventa un fatto per il solo fatto che il codice sembra inefficiente. La delega timing include questo esperimento; soglie e funzioni restano invariate. Base sorgente9373d23, riferimento fisicoC20fe2cc4.
+Due correzioni sono state provate e ripetute sulla scheda. L'ultima candidata normale è `3dab8419`, preset `timer-post-scheduler-candidate`, senza sonda diagnostica. Nei due minuti: **77.407 attese, extra medio 7,096632 µs, massimo 55 µs**. Restano 1.326 eventi oltre 10 µs: l'obiettivo di tutti i picchi sotto 10 µs è aperto.
 
-## Registro delle affermazioni
+La scheda è stata lasciata in Standby, programma vuoto, 16 righe FREE, radio spente e log INFO. Conferma SDK e controllo finale di 10 s passati, boot 723, crash 0. Nessun debug JTAG dopo l'ultimo ripristino normale e caricamento della candidata. Owner USB esclusivo 156, dopo comando 7, prossimo 8.
 
-| Affermazione | Stato | Evidenza e limite |
-|---|---|---|
-| Il riferimento normale ha media7,490191µs e massimo59µs su75591attese | Misurata | Due finestre60s, report TIMER_ROW_READERS. Non garanzia su ogni carico |
-| Gli otto eventi maggiori della nuova sonda attraversano Meter | Misurata | Traccia appaiata742ccff3:35686attese, massimo62. Sono gli otto maggiori, non tutti i2593oltre10 |
-| Runtime controlla la scadenza prima e dopo meter_round, non fra i suoi quattro passaggi | Accertata nel codice e coerente con traccia | contexts.c e continuous.c. I passaggi sono capture,recorder,frequenza,stream |
-| Negli otto eventi il callback anticipato arriva durante Meter e il programma diventa pronto dopo il giro | Misurata | Callback circa63–67µs prima della scadenza; pronto→clock5,35–5,58µs. Spiega l'attesa di fine giro osservata |
-| Il recorder inattivo esamina comunque la coda tramite HAL | Accertata nel codice | recorder_round arriva a queue_receive quando non ha registrazione, risposta o download. Non dimostra da sola quantiµs costi |
-| Quei16µs appartengono esclusivamente al controllo frequenza | NON dimostrata | La funzione inattiva ritorna subito; intervalli includono marcatoriFlash, cache, interrupt e chiamate. Non attribuire durata esclusiva |
-| Il massimo normale59µs è lo stesso evento della sonda59µs | NON dimostrata | Immagini e finestre differenti. La sonda localizza una classe riprodotta, non ricostruisce il passato |
-| Evitare il giro recorder inattivo riduce i picchi normali | Da verificare | EsperimentoR1 descritto sotto. Un risultato negativo resta tale |
-| Tutti i picchi sono sotto10µs | Falsa nei dati attuali |2781oltre10 nel riferimento normale. Target aperto |
+## 1. Motivi dei picchi: cosa sappiamo e cosa no
 
-## Cause certe e causa ancora da isolare
+### C1 — lavoro del recorder anche quando è inattivo
 
-Il percorso attuale è cooperativo all'interno di Meter: una scadenza non interrompe automaticamente il lavoro del giro per riprendere la VM. Nelle catture peggiori si supera la scadenza prima del controllo successivo. Questo è accertato. Il tempo dei singoli pezzi non è ancora attribuito esclusivamente a lock, cache o interrupt; la sonda stessa ha un costo. Non è provato che recorder da solo spieghi tutto il massimo.
+**Accertato nel codice:** `meter_round()` chiama capture, recorder, frequenza e stream; il controllo della scadenza avviene prima e dopo il giro completo. Il recorder inattivo arrivava comunque al controllo della coda comandi.
 
-## TODO ordinati
+**Accertato nella prima traccia:** gli otto eventi maggiori attraversavano Meter, senza acquisizioni attive. Il callback era già arrivato, ma la VM diventava pronta dopo il giro. Nell'evento diagnostico da 59 µs, circa 50 µs dopo scadenza ricadevano negli intervalli recorder/frequenza/stream. Queste durate includono cache, interrupt e marcatori: non sono tempi CPU esclusivi.
 
-- [x] Conservare traccia originale, configurazione, sorgente e limiti della sonda.
-- [x] Verificare che i checkpoint circondano Meter e non i suoi sottopassi.
-- [x] Tracciare proprietà e ingresso dei comandi recorder: claim atomico prima della coda, wake dopo accodamento, claim mantenuto fino alla risposta; campi reply/download/subscribed di Runtime.
-- [x] Ripristinare normaleC dopo sonda, confermare SDK e stato sicuro (boot717,guard10sPASS).
-- [x] R1: prova causale del percorso recorder completamente inattivo, senza nuove cache o risorse.
-- [x] Misurare60s senza sonda: media, massimo, quoteoltre10/40/80/100, anticipi, CPU aggregata e progressi compute con stessa fixture e radioREADY.
-- [x] Beneficio ripetuto:17casi recorderUBSan e prova fisica16segnali/start/durata/download/suffisso/cursore/riuso passati. Due60s normali completati.
-- [ ] Se restano picchi: nuova localizzazione sul candidato, evitando di assegnare i residui automaticamente alla causa precedente.
-- [ ] Valutare capture inattivo, scansione stream e checkpoint fra sottopassi solo se le nuove evidenze li indicano; ciascuno è una variante distinta con piano aggiornato.
+**Verifica causale:** evitando soltanto il percorso del recorder completamente inattivo, la media normale passa da 7,490191 a 7,149779 µs, gli eventi oltre 40 µs da 154 a 12 e il lavoro utile aumenta circa del 3%. Il beneficio è ripetuto in due finestre. Questo conferma il contributo di lavoro inutile, **non** che il recorder spiegasse ogni picco. Il massimo di questa variante era ancora 64 µs.
 
-## Piano R1 — recorder senza lavoro
+### C2 — manca un controllo della scadenza dopo il turno ordinario VM
 
-Moduli: middleware/meter/recorder.c, opzioneCMake e preset sperimentale. Nessuna nuova API, stato, task, lock, coda, frequenza, memoria allocata o formato. FlagSBB_EXPERIMENT_RECORDER_IDLE_GUARD defaultOFF, preset derivata da timer-row-readers-candidate.
+**Accertato nella nuova traccia:** tutti gli otto eventi maggiori della candidata C1 attraversano questa sequenza:
 
-Prima del lavoro esistente usare il predicato già disponibile meter_recorder_runtime_idle(). Esso è vero soltanto con lock inizializzato, active=0, commandClaimed=0, subscribed=0, reply.active=0 e downloadNONE. In tale stato i rami di servizio originari non hanno lavoro e la coda non ha richieste già ammesse. Se arriva un comando dopo il controllo, il produttore pubblica claim e sveglia Runtime: resta da servire nel giro successivo, come nel caso originario di arrivo dopo queue_receive vuoto. Un claim visibile prima dell'accodamento fa seguire il percorso originario; nessuna richiesta persa. Non introdurre letture non atomiche di campi condivisi.
+`interrupt anticipato → fine turno VM → servizio dispositivi → controllo scadenza → ripresa VM`
 
-Il predicato conserva pulizia di iscrizioni residue, risposte in backpressure e downloadDRAIN/SEND: in questi casi è falso. Il percorso attivo resta identico, preceduto dal solo controllo. Memoria statica aggiuntiva0B prevista, stack e immagine da verificare suELF; limiteIRAM8192B e protezioniSDK invariati. Nessun beneficio attestato prima della misura. Non promuovere a default né chiamare completa la qualifica generale.
+Il callback arriva circa 63–67 µs prima della scadenza. Il turno VM termina prima della scadenza; il firmware entra poi nel servizio dei dispositivi, che negli eventi osservati dura 73–101 µs e occupa 46–63 µs oltre la scadenza. Dal momento «programma pronto» alla lettura della VM restano circa 5,4 µs.
 
-## Criterio di decisione e ripristino
+**Accertato nel codice:** fra `scheduler_round()` e il secondo `device_registry_round()` manca il checkpoint che è già presente dopo Registry. Le opzioni RegistryWorker e VMPublishWorker sono OFF nel profilo misurato: è il percorso diretto. Non attribuiamo l'intera durata al mutex, alla cache o a un particolare controllo interno: questa suddivisione non è dimostrata.
 
-Confronto con C su medesimo carico. Un minuto è screening: un massimo più basso non prova da solo il limite worst-case. Conservare distribuzione, media, lavoro compute, CPU e integrità; se emerge perdita di lavoro, peggioramento sistematico o errore funzionale, non adottare. Ripristino esatto20fe2cc4 con confermaSDK e guard; mantenere patch del tentativo per riproducibilità. Eventuali ambiguità richiedono un'altra prova, non una conclusione certa.
+**Correzione mirata:** aggiungere il checkpoint esistente fra i due passaggi:
 
-## R1: primo esito, conclusione provvisoria
+`interrupt anticipato → fine turno VM → controllo scadenza/ripresa VM → servizio dispositivi`
 
-BINa6c54747, solo nuova opzione rispettoC, SDK identica, staticdelta0B, IRAM8007B invariata, frame recorder256B invariato e helperidle32B già esistente. Screening60s:38695attese/media7,146453/max64;794oltre10,140oltre20,8oltre40,1oltre60,zerooltre80/100/anticipi/crash. Compute38425,55/s,CPUaggregata89,849%.
+Il servizio resta eseguito. Nei due minuti senza sonda il massimo osservato scende da 64 a 55 µs, la media migliora leggermente e CPU/lavoro utile non peggiorano. Non è una garanzia worst-case.
 
-ControC aggregata:media−0,344µs,eventioltre10 dal3,68%al2,05%,oltre40 circa10volte meno,compute+3,03%. Il massimo64 non dimostra un miglioramento del caso peggiore e non è localizzato. Non chiamare risolto il picco né attribuire64aMeter. Ripetizione necessaria prima della scelta e prove recorder attivo se il beneficio si conferma.
+### C3 — residui attuali fino a 55 µs
 
-## R1: conferma e stato della decisione
+**Da accertare:** la posizione esatta dei sette eventi oltre 40 µs nella candidata finale e la causa degli altri eventi oltre 10 µs. Non sono stati tracciati individualmente sull'immagine finale, quindi non vengono assegnati automaticamente a Registry, Meter, cache o interrupt.
 
-Seconda60s:38719attese/media7,153103/max56/851oltre10. Insieme77414attese/media7,149779/max64;1645oltre10(2,12494%),12oltre40,1oltre60. C aveva154oltre40 in75591attese e nessunoltre60. CPU89,8868%aggregata contro90,0283% (differenza piccola, nessuna riduzione certa percore);compute38413,95/s contro37296,72/s(+2,9955%). Nessunanticipo/crash/oltre80 o100.
+Il precedente evento normale da 64 µs non è ricostruito retroattivamente dalla sonda: sono finestre e immagini diverse. Le sonde localizzano classi di eventi riprodotte, non tutti gli eventi storici.
 
-Il beneficio medio e di lavoro utile è ripetuto nel banco; il massimo resta non migliorato. R1 è conservata come candidata sperimentale, flagOFF nei default: NON promuovere come soluzione del massimo, né dichiarare tutte le funzioni qualificate.17casi recorderUBSan passati. Prova fisica61,1s su16reti:5241record contigui, valori/cursori coerenti, download completo e suffisso, cursore futuro rifiutato, riuso positivo. La frequenza nominale della fixture non è una frequenza misurata qualificata.
+## 2. TODO ordinato
 
-## Piano R2 — localizzare il residuo senza assegnargli una causa
+- [x] Conservare tracce appaiate e distinguere misura, codice e ipotesi.
+- [x] Verificare ingresso comandi, proprietà degli stati, cancellazione e risposte del recorder.
+- [x] Provare C1 per 60 s e ripeterla; controllare registrazione attiva e scaricamento.
+- [x] Tracciare nuovamente prima di scegliere una seconda modifica: causa C2 individuata.
+- [x] Documentare piano C2 prima del codice e conservare checkpoint di ritorno.
+- [x] Applicare C2, due prove fisiche da 60 s, confronto di media/picchi/CPU/lavoro utile.
+- [x] Verifiche mirate di scheduler, dispositivi, debug e Entry; registrare anche il limite del test con memoria compatta, senza nasconderlo.
+- [x] Ripristinare protezioni normali dopo la diagnostica e verificare lo stato finale.
+- [ ] Localizzare i residui C3 sulla candidata finale, prima di altre modifiche.
+- [ ] Separare, dove necessario, lavoro del servizio da interruzioni/cache con prove controllate; non dedurre tempi esclusivi da intervalli di fase.
+- [ ] Proporre la prossima correzione solo sulla causa così dimostrata, poi confronto fisico e regressioni pertinenti.
 
-Prima di un'altra correzione usare solo marcatori delle fasi Runtime,callback/pronto/clock già esistenti della sonda nativa, senza marcatori dentro Meter o I/O. Questo riduce l'intrusione rispetto alla prima traccia, non la annulla. RiferimentoR1a6c54747; diagnosticaOFF perdefault, collocazioni native invariate, dati≤4096B e IRAMselezionata≤8192B. Nessuna funzione tolta o frequenza modificata. Un minuto stessafixturefd32/radioREADY. Non confrontare la media diagnostica con quella normale come beneficio.
+Questi punti appartengono all'ottimizzazione del timer già richiesta: non aggiungono condizioni alla checklist fissa dei 20 collaudi USB/rete.
 
-Congelare dopoStop/Delete,radioOFF; lettura debug limitata al report/identitàELF dopo la finestra, poi ripristino obbligatorioa6c54747 con confermaSDK e guard prima di altre prove. SeUSB non recupera, fermare le prove dipendenti documentando l'ultima immagine effettiva. Archivio patch e ritorno al checkpointR1. Classificare gli otto eventi maggiori, dichiarare timeline invalide e costo della sonda; decidere la prossima modifica solo dalla nuova localizzazione. Nessuna nuova API di produzione, noheap/task/chiavi/eFuse/bootloader/tag/main.
+## 3. Piano applicato e invarianti
+
+### C1 — guardia del recorder inattivo
+
+Riutilizzato `meter_recorder_runtime_idle()`: ritorno rapido soltanto con active=0, commandClaimed=0, subscribed=0, reply inattiva e download NONE. Il produttore pubblica il claim atomico prima di accodare e sveglia Runtime dopo l'accodamento; mantiene il claim fino alla risposta. Se una richiesta arriva dopo il controllo, il giro successivo la serve, come nel precedente caso di arrivo dopo un controllo coda vuoto. Risposte in backpressure, pulizia iscrizioni e download DRAIN/SEND mantengono il percorso originale.
+
+Nessun nuovo stato, API, heap, task, lock o frequenza. Flag `SBB_EXPERIMENT_RECORDER_IDLE_GUARD`, default OFF; preset derivata dal riferimento Rows. Ritorno esatto `20fe2cc4` conservato. Commit checkpoint `1b082c8`.
+
+### C2 — checkpoint prima del servizio dispositivi
+
+Una chiamata a `runtime_deadline_checkpoint()` dopo il ritorno di `scheduler_round()`, nel ramo non in arresto. Mantiene controlli di stop, ammissione, generazione, comandi e limiti del dispatcher. Nessun servizio rimosso, frequenza ridotta o capacità modificata. Introduce un confine di scheduling autorizzato dalla delega temporale dell'utente; il piano precedente alla prova è conservato nelle evidenze.
+
+Flag `SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT`, default OFF, richiede Runtime R2 e timer hardware. Rischi valutati: costo per giro e precedenza concessa alla VM prima di Registry. Misurati esplicitamente CPU e lavoro utile; rollback esatto `a6c54747` conservato.
+
+RAM statica aggiunta: **0 B** per entrambe le correzioni. Blocco IRAM selezionato: **8.007/8.192 B**, invariato. Frame Runtime 48 B invariato nell'ELF; non è una misura del massimo stack di ogni cammino. Nessun clock, soglia di sicurezza, stack assegnato, buffer, formato, ISA, protocollo, protezione SDK, bootloader o eFuse modificato. Default v1 invariati; nessun tag o promozione generale.
+
+### Prossimo piano C3
+
+Congelare una nuova traccia appaiata sulla candidata finale, con marcatori minimi e budget esplicito, poi classificare i maggiori eventi e contare timeline invalide. Un intervallo lungo non basta per accusare un lock o la cache: confrontare percorsi controllati prima di intervenire. Durante le prove non togliere funzioni. Dopo la diagnostica ripristinare il normale protetto e misurare senza sonda. Una variante per volta, 60 s, stesso pacchetto/carico/radio; conservare anche tentativi peggiorativi. Nessuna correzione C3 è ancora applicata.
+
+## 4. Risultati normali confrontabili
+
+Due finestre da 60 s per colonna, stessa scheda, pacchetto `fd32c056`, VM temporizzata più peer di calcolo/pubblicazione, Wi-Fi e BLE READY senza traffico dati radio né acquisizioni ADC attive. Tempi misurati dal clock VM: non precisione di un'uscita GPIO. CPU aggregata media sui due core, non per-core.
+
+| Misura | Riferimento C | Dopo C1 | Dopo C2 |
+|---|---:|---:|---:|
+| Attese | 75.591 | 77.414 | 77.407 |
+| Extra medio µs | 7,490191 | 7,149779 | 7,096632 |
+| Massimo osservato µs | 59 | 64 | 55 |
+| Eventi oltre 10 µs | 2.781 (3,679%) | 1.645 (2,125%) | 1.326 (1,713%) |
+| Eventi oltre 40 µs | 154 | 12 | 7 |
+| Eventi oltre 60 µs | 0 | 1 | 0 |
+| Lavoro utile, giri/s | 37.296,72 | 38.413,95 | 38.447,64 |
+| CPU aggregata % | 90,028 | 89,887 | 89,648 |
+
+Nessun anticipo o crash nelle quattro nuove finestre. La differenza CPU è piccola: non dimostra un preciso risparmio per core. La media finale è circa 0,394 µs inferiore al riferimento iniziale, il lavoro utile circa +3,09%. La massima latenza osservata migliora, ma il target di tutti gli eventi sotto 10 µs non è raggiunto. Il PASS generico del runner non equivale al raggiungimento di quel target.
+
+## 5. Funzioni verificate e limite del test host
+
+C1: 17 casi recorder UBSan passati sia con storage originale sia con storage compatto selezionato. Prova fisica su 16 reti per 61,1 s: 5.241 record contigui, valori/cursori coerenti, download completo e suffisso, rifiuto cursore futuro e riuso. Non è una qualifica della frequenza nominale della fixture.
+
+C2: 75 casi UBSan di scheduler, device_registry e debug_control passati. Entry: 9/10 nel profilo compatto; il caso fallito pretende almeno 1.843.200 B allocati, mentre il profilo ne usa 1.834.668. Lo stesso fallimento, con identici numeri, è riprodotto con il nuovo checkpoint OFF. Nel profilo di allocazione originale atteso dal test, con checkpoint ON, Entry passa 10/10. Nessun test o soglia è stato modificato per ottenere PASS. Questo limite di compatibilità del test resta documentato; non dichiarare tutti i gruppi verdi nel profilo compatto.
+
+Otto casi fisici di debug passati: breakpoint condizionale e conteggio, snapshot in pausa, progresso indipendente del peer, step, log-only, rifiuti previsti e watchpoint con cattura digitale correlata da 10.000 campioni. Nessuna precisione elettrica attestata. Stile 548 file C/header/frammenti e 70 Python verificato.
+
+Sono regressioni mirate, non una nuova qualifica completa di tutte le funzioni del firmware.
+
+## 6. Evidenze e ripresa
+
+- [C1: confronto e regressioni](../../tools/TIMER_RECORDER_IDLE_2026-12-27.md).
+- [Sonda C2, sorgente e dati](../../tools/evidence/2026-12-27-recorder-residual).
+- [C2: risultati finali, piano preventivo e patch](../../tools/evidence/2026-12-27-post-scheduler).
+- [Ripresa operativa](../../tools/RESUME_FLASH_TIMING_2026-12-26.md).
+
+La USB si è bloccata dopo la diagnostica e dopo un tentativo di ritorno normale. I fallimenti sono conservati: trasferimento completo ma Hello dopo riavvio assente, singolo reset debug fallito con LIBUSB_ERROR_IO. Dopo il ricollegamento fisico confermato dall'utente, il riferimento normale è stato ricaricato, confermato SDK e verificato (boot 722); poi caricata C2 e verificata fino al guard finale (boot 723). Non resta una sonda installata.
+
+La sonda C2 ha 123 timeline non coerenti contate, nessun unmatched e flag validi per gli otto massimi. I suoi tempi non sostituiscono le misure normali. Un'etichetta observerOFF ereditata nel provenance grezzo del wrapper è errata per quell'immagine diagnostica: chiarimento conservato separatamente, valori grezzi immutati. Nessun nuovo messaggio Claude oltre CLAUDE-086; analisi e risultati comunicati tramite registro condiviso.

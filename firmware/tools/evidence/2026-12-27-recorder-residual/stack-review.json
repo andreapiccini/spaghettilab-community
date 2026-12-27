@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "scope": "Diagnostic ENTRY frames read from ELF; no maximum task-stack claim; root-only marks retain normal service placements",
+  "before": {
+    "contextRuntime": {
+      "frame_bytes": 48,
+      "symbol_bytes": 536
+    },
+    "svc_time_now": {
+      "frame_bytes": 32,
+      "symbol_bytes": 36
+    }
+  },
+  "after": {
+    "contextRuntime": {
+      "frame_bytes": 48,
+      "symbol_bytes": 636
+    },
+    "hal_native_timer_mark": {
+      "frame_bytes": 32,
+      "symbol_bytes": 48
+    },
+    "hal_native_timer_value": {
+      "frame_bytes": 64,
+      "symbol_bytes": 590
+    },
+    "svc_time_now": {
+      "frame_bytes": 48,
+      "symbol_bytes": 54
+    }
+  },
+  "additional_chain_cap_bytes": 512
+}

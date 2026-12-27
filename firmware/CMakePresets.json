@@ -359,6 +359,14 @@
       "cacheVariables": {
         "SBB_EXPERIMENT_RECORDER_IDLE_GUARD": "ON"
       }
+    },
+    {
+      "name": "timer-post-scheduler-candidate",
+      "inherits": "timer-recorder-idle-candidate",
+      "displayName": "Experimental post-scheduler deadline checkpoint screen",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT": "ON"
+      }
     }
   ],
   "buildPresets": [

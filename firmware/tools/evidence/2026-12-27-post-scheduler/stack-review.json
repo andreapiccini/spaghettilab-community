@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "scope": "Runtime ENTRY frames read from ELF bytes; source order reviewed separately, no successful Flash disassembly or physical timing claim",
+  "images": {
+    "reference": {
+      "contextRuntime_frame_bytes": 48,
+      "symbol_bytes": 536
+    },
+    "candidate": {
+      "contextRuntime_frame_bytes": 48,
+      "symbol_bytes": 536
+    }
+  }
+}

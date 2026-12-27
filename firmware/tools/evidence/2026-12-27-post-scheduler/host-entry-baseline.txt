@@ -1,0 +1,45 @@
+Start testing: Dec 27 23:21 CET
+----------------------------------------------------------
+56/161 Testing: entry
+56/161 Test: entry
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-post-scheduler-r3-2026-12-27/host-entry-baseline/test/test_entry"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-post-scheduler-r3-2026-12-27/host-entry-baseline/test
+"entry" start time: Dec 27 23:21 CET
+Output:
+----------------------------------------------------------
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1269:test_full_runtime_wake_queue_cannot_hide_a_new_capture_mailbox:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1270:test_instruction_anchors_preserve_cross_segment_and_chapter_boundaries:PASS
+backbone firmware 1.0.0
+301 type states: combined=0 used=1834668 peak=1998240
+Actual command/tunnel/reply/management histories: 11792 bytes added
+192 ACTIVE CAN + paired WiFi/BLE: used=1875436 peak=1998240
+301 type states: combined=1 used=1875436 peak=2039008
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1271:test_maximum_graph_preserves_more_than_255_full_type_states:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:741:test_maximum_programs_fit_with_all_fixed_buffers_in_2mib:FAIL: Expected 1834668 to be greater than 1843200
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1273:test_safe_boot_also_prevents_embedded_fixture_autostart:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1274:test_comm_context_handles_hello_and_idle_timeout:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1275:test_runtime_routes_operation_completion:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1276:test_safety_receives_timer:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1277:test_all_contexts_step:PASS
+backbone firmware 1.0.0
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/entry/test_entry.c:1278:test_active_alert_at_startup_locks_unknown_rows:PASS
+
+-----------------------
+10 Tests 1 Failures 0 Ignored 
+FAIL
+<end of output>
+Test time =   0.42 sec
+----------------------------------------------------------
+Test Failed.
+"entry" end time: Dec 27 23:21 CET
+"entry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 27 23:21 CET

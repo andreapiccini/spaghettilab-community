@@ -1,0 +1,52 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index f4c9675..9de1a29 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -218,6 +218,13 @@ if(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT)
+     endif()
+     add_compile_definitions(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=1)
+ endif()
++option(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT "Check pending deadlines after ordinary VM work before Registry" OFF)
++if(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT)
++    if(NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_RUNTIME_R2)
++        message(FATAL_ERROR "Post-scheduler checkpoint requires deadline timer and Runtime R2")
++    endif()
++    add_compile_definitions(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT=1)
++endif()
+ option(SBB_EXPERIMENT_RECORDER_IDLE_GUARD "Skip recorder polling only when all existing idle conditions hold" OFF)
+ if(SBB_EXPERIMENT_RECORDER_IDLE_GUARD)
+     add_compile_definitions(SBB_EXPERIMENT_RECORDER_IDLE_GUARD=1)
+diff --git a/firmware/CMakePresets.json b/firmware/CMakePresets.json
+index 7c388a0..5c08e58 100644
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -359,6 +359,14 @@
+       "cacheVariables": {
+         "SBB_EXPERIMENT_RECORDER_IDLE_GUARD": "ON"
+       }
++    },
++    {
++      "name": "timer-post-scheduler-candidate",
++      "inherits": "timer-recorder-idle-candidate",
++      "displayName": "Experimental post-scheduler deadline checkpoint screen",
++      "cacheVariables": {
++        "SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT": "ON"
++      }
+     }
+   ],
+   "buildPresets": [
+diff --git a/firmware/app/entry/contexts.c b/firmware/app/entry/contexts.c
+index 04928df..a75743a 100644
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -1053,6 +1053,10 @@ static void roundRuntime(void)
+     if (!stopping)
+     {
+         (void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
++#if defined(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT) && SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT
++        /* Serve an alarm raised during the turn before entering Registry. */
++        runtime_deadline_checkpoint();
++#endif
+     }
+ #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
+     if (runtimeSample)

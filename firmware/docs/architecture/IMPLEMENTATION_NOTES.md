@@ -921,3 +921,8 @@ sarebbe una seconda variabile. Nessun aggiornamentoSDK senza riesame della mappa
 ## 27 dicembre — residuo Meter, ripristino bloccato
 
 La traccia nativa localizza tutti gli otto picchi maggiori nel giro Meter senza acquisizioni attive. Nessuna correzione funzionale adottata: USB persa prima del ripristino normale. Sonda archiviata e rimossa dal sorgente, ma ancora ultima immagine confermata sulla scheda. Dettagli, limiti e procedura obbligatoria in [TIMER_RESIDUAL_PHASE_2026-12-27](../../tools/TIMER_RESIDUAL_PHASE_2026-12-27.md). Target tutti sotto10µs aperto.
+
+
+## 27 dicembre — cause accertate e due interventi misurati
+
+[Registro chiaro di cause, TODO, piani e limiti](TIMER_CAUSES_AND_PLAN_2026-12-27.md): recorder inattivo ottimizzato, poi nuovo checkpoint fra turno VM e servizio dispositivi. Due60s finali77.407attese/media7,096632µs/max55/1.326oltre10;CPUaggregata89,648%,lavoro utile38.447,64/s. RAMstatica+0B,IRAMselezionata8.007B invariata,defaultOFF. R3 confermataSDK eguard10sPASS,boot723/crash0/Standby/vuoto/16FREE/radioOFF.75casiUBSan e8casi fisicidebugPASS;Entryprofilocompatto9/10confallimentomemoria minima preesistente riprodottoOFF,profilooriginale10/10:nonqualifica totale. Targettutti<10aperto;residui55da localizzare prima dialtra correzione. Nessun nuovo obiettivo della checklist fissa e nessun tag/main/release.

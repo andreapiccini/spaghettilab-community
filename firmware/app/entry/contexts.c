@@ -1053,6 +1053,10 @@ static void roundRuntime(void)
     if (!stopping)
     {
         (void)scheduler_round(); /* SCH-01..04: dispatch, wake, run, commands. */
+#if defined(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT) && SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT
+        /* Serve an alarm raised during the turn before entering Registry. */
+        runtime_deadline_checkpoint();
+#endif
     }
 #if defined(SBB_DIAG_RUNTIME_PROFILE) && SBB_DIAG_RUNTIME_PROFILE
     if (runtimeSample)
