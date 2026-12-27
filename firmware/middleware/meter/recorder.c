@@ -480,6 +480,13 @@ void meter_recorder_round(void)
     {
         return;
     }
+#if defined(SBB_EXPERIMENT_RECORDER_IDLE_GUARD) && SBB_EXPERIMENT_RECORDER_IDLE_GUARD
+    /* Pending commands, replies and cleanup keep the original service path. */
+    if (meter_recorder_runtime_idle())
+    {
+        return;
+    }
+#endif
     Download *download = &recorder.download;
     if (download->state != DOWNLOAD_NONE && (download->epoch != flow_channel_epoch() ||
                                              download->cancel != atomic_load(&recorder.cancel)))

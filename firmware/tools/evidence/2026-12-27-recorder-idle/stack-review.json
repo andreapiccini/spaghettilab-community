@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "scope": "Xtensa ENTRY frame sizes read from actual ELF bytes, not a whole-stack high-water test",
+  "before": {
+    "meter_recorder_round": {
+      "frame_bytes": 256,
+      "symbol_bytes": 1472
+    },
+    "meter_recorder_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 80
+    }
+  },
+  "after": {
+    "meter_recorder_round": {
+      "frame_bytes": 256,
+      "symbol_bytes": 1434
+    },
+    "meter_recorder_runtime_idle": {
+      "frame_bytes": 32,
+      "symbol_bytes": 80
+    }
+  },
+  "additional_nested_frame_cap_bytes": 64
+}

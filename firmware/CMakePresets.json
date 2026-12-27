@@ -351,6 +351,14 @@
       "cacheVariables": {
         "SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC": "ON"
       }
+    },
+    {
+      "name": "timer-recorder-idle-candidate",
+      "inherits": "timer-row-readers-candidate",
+      "displayName": "Experimental recorder no-work guard screen",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_RECORDER_IDLE_GUARD": "ON"
+      }
     }
   ],
   "buildPresets": [

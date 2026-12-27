@@ -2422,3 +2422,12 @@ PresetC verificata con configSDKfresca: macro identiche alBIN. Fontecodicereader
 Nuova traccia fisica60s, collocazioni native:35686 attese/media8,154150/max62; otto maggiori tutti inMeter. Evento59:recorder16,57µs/frequenza15,67/stream17,39 dopo scadenza; pronto→clock5,45. Nessuna acquisizione attiva. Intervalli inclusivi di cache/IRQ/sonda, non CPU esclusiva. Valutare percorsi inattivi usando stati esistenti, preservando richieste/cancellazione/risposte e percorso attivo; non ottimizzare IO senza evidenza. Nessuna correzione scelta o adottata.
 
 USB persa nel preflight del ritorno normale prima di upload; Hello fresco fallito, owner154 chiuso, singolo reset debug fallitoLIBUSB_ERROR_IO. Scheda ultima742ccff3 diagnostica dopo Stop/Delete/radioOFF; SDK watchdog postJTAG non qualificati. Serve ricollegamento fisico, nuovo owner, OTA20fe esatta e confermaSDK prima di prove. Sorgente locale normale ripristinato; patch/evidenze congelate su9e76912. Solo Codex opera hardware. Report TIMER_RESIDUAL_PHASE_2026-12-27.md. Nessun nuovo messaggio Claude ricevuto in questo giro.
+
+
+## CODEX-157 — metodo esplicito, R1 recorder e piano R2
+
+Andrea richiede cause accertate,registro ipotesi/TODO,piano prima delcodice e confronto fisico. Nuovo documento TIMER_CAUSES_AND_PLAN_2026-12-27.md. Il tempo dei marcatori non è CPUesclusiva; il controllo frequenza inattivo già ritorna subito,non attribuirgli16µs. Causa di finegiroMeter accertata nelcodice/traccia, contributi esclusivi cache/IRQ non dimostrati.
+
+R1 riusa predicatoidle esistente nelrecorder: claim primaenqueue+wake, include reply/subscribed/download. Nessuna cache/risorsa nuova,solo flagOFFdefault e presetderivata. BINa6c54747,staticdelta0,IRAM8007immutata. Due60s77414/media7,149779/max64/1645oltre10/12oltre40/1oltre60;C75591/media7,490191/max59/2781oltre10/154oltre40/0oltre60. Compute+2,9955%,CPU89,887contro90,028aggregata: beneficioCPU percore non dimostrato. Media/lavoro utile ripetuti, massimo non migliorato, target<10aperto.17casiUBSan e16segnali fisici61sPASS;defaultv1invariato. USB recuperata,OTA normaleCprotetta prima diR1,guardR1PASS.
+
+PianoR2: nuova sonda nativa solo fasiRuntime,senza marcatori interniMeter/IO,stessecollocazioni+cap8192,60s,reportfrozen dopoStop/Delete/radioOFF,poiOTA obbligatoriaa6protetta. Localizzare prima altra correzione,non assegnare64aMeter senzatraccia. SoloCodexopera scheda. Nessun nuovo messaggioClaudeoltre086.

@@ -1,0 +1,39 @@
+Start testing: Dec 27 22:59 CET
+----------------------------------------------------------
+130/161 Testing: recorder
+130/161 Test: recorder
+Command: "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-recorder-idle-r1-2026-12-27/host/test/test_recorder"
+Directory: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-recorder-idle-r1-2026-12-27/host/test
+"recorder" start time: Dec 27 22:59 CET
+Output:
+----------------------------------------------------------
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:721:test_all_sixteen_high_network_ids_survive_private_index_storage:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:722:test_idle_rejects_recorder_mailbox_before_runtime_starts_job:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:723:test_download_cursor_initial_and_half_range_boundaries:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:724:test_download_cursor_wrap_and_zero_sentinel:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:725:test_partial_usb_download_keeps_every_record:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:726:test_user_topic_reuse_stops_trace_but_system_only_trace_survives:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:727:test_three_topics_for_sixty_seconds_keep_time_topic_and_raw_values:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:728:test_ring_wrap_and_absolute_cursor_clamping:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:729:test_active_trace_and_transfer_lease_are_not_overwritten:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:730:test_recording_survives_link_loss_but_stale_download_is_cancelled:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:731:test_invalid_configuration_preserves_the_previous_frozen_trace:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:732:test_timestamp_wrap_uses_real_event_time_and_duration_uses_full_clock:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:733:test_new_publication_after_half_range_gap_is_still_recorded:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:734:test_full_program_generation_rejects_a_low16_alias_before_runtime_cleanup:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:735:test_wrapped_publication_callbacks_may_arrive_out_of_order:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:736:test_duration_auto_stop_is_exact_across_low32_timestamp_wrap:PASS
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/test/recorder/test_recorder.c:737:test_pre_start_and_exact_cut_callbacks_are_not_admitted:PASS
+
+-----------------------
+17 Tests 0 Failures 0 Ignored 
+OK
+<end of output>
+Test time =   0.42 sec
+----------------------------------------------------------
+Test Passed.
+"recorder" end time: Dec 27 22:59 CET
+"recorder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 27 22:59 CET

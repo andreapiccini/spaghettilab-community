@@ -1,0 +1,35 @@
+{
+  "completed": true,
+  "scope": "Two 60s windows per normal no-observer image, same fixture and READY radios; CPU aggregate not per-core; finite screening not worst-case guarantee",
+  "reference": {
+    "samples": 75591,
+    "mean_extra_us": 7.490190631159794,
+    "max_extra_us": 59,
+    "over10": 2781,
+    "over10_percent": 3.6790094058816525,
+    "over40": 154,
+    "over60": 0,
+    "early": 0,
+    "compute_loops_per_second": 37296.72449670773,
+    "aggregate_cpu_percent": 90.02830188679245
+  },
+  "candidate": {
+    "samples": 77414,
+    "mean_extra_us": 7.149779109721756,
+    "max_extra_us": 64,
+    "over10": 1645,
+    "over10_percent": 2.1249386415893765,
+    "over40": 12,
+    "over60": 1,
+    "early": 0,
+    "compute_loops_per_second": 38413.947458766284,
+    "aggregate_cpu_percent": 89.88679245283019
+  },
+  "deltas": {
+    "mean_us": -0.3404115214380381,
+    "compute_percent": 2.99549887325139,
+    "cpu_percentage_points": -0.14150943396225557
+  },
+  "maximum_improved": false,
+  "target_all_under10": false
+}
