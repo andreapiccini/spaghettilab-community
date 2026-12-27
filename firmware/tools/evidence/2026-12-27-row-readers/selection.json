@@ -1,0 +1,17 @@
+{
+  "base": "ae4faf9c2527ecd46570a46a5b5bad0287598389",
+  "selected": "C combined readers",
+  "A": "Not adopted alone; mean improved, throughput -0.91% and CPU +0.20 points vs reference",
+  "B": "Beneficial isolated recovery change, retained as rollback",
+  "C": "Lower mean/CPU, useful work +2.64% vs initial reference; ~-0.15% vs B reported, not exact equality",
+  "combined": {
+    "samples": 75591,
+    "mean_extra_us": 7.490190631159794,
+    "max_extra_us": 59,
+    "over10": 2781,
+    "aggregate_cpu": 90.02830188679245,
+    "compute_per_second": 37296.72449670773
+  },
+  "rollback_b_sha256": "47a8c3aceb5bd59707d1c2065a000adac493210375c707385b872f263080cd43",
+  "rollback_original_sha256": "951c8b3669d65e03cc81624c1b80b69beae3167d8cb9ffa6a69e8659551fd0a0"
+}

@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "stage": "macOS AddressSanitizer runtime before main",
+  "functional_cases_entered": false,
+  "action": "Own stuck host test processes stopped; rerun identical assertions with UBSan; no board firmware protection/config change",
+  "sample_sha256": "b3b660f06793ed3b55a14c01e853ae7771d2d04a6a252cfec9a26411826bd14b",
+  "sample_stack": [
+    "dyld initializers",
+    "libSystem_initializer",
+    "__malloc_init",
+    "AsanInitInternal",
+    "InitializeShadowMemory",
+    "get_dyld_hdr",
+    "StaticSpinMutex::LockSlow"
+  ]
+}

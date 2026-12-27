@@ -1,0 +1,25 @@
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -318,6 +318,22 @@
+         "SBB_EXPERIMENT_EARLY_WAKE_HANDOFF": "OFF",
+         "SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK": "OFF"
+       }
++    },
++    {
++      "name": "timer-row-recheck-candidate",
++      "inherits": "timer-precision-candidate",
++      "displayName": "Experimental row recheck atomic screen",
++      "cacheVariables": {
++        "SBB_EXPERIMENT_VM_CODE_FAST_TAIL": "ON",
++        "SBB_EXPERIMENT_RUNTIME_PREFIX_IRAM": "ON",
++        "SBB_EXPERIMENT_COMMAND_DRAIN_COLD_SPLIT": "ON",
++        "SBB_EXPERIMENT_RUNTIME_PREFIX_WAIT_IRAM": "ON",
++        "SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT": "ON",
++        "SBB_EXPERIMENT_EARLY_WAKE_HANDOFF": "ON",
++        "SBB_EXPERIMENT_WATCH_ROUND_ACTIVE_MASK": "ON",
++        "SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC": "ON",
++        "SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT": "OFF"
++      }
+     }
+   ],
+   "buildPresets": [

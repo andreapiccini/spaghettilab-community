@@ -2392,3 +2392,26 @@ RitornoR1viaOTA/SDKconfermato/guardPASS già completato39,boot707/crash0/16FREE/
 8casi debugPASS;watchattivogen1 avvia1MHz10000campioni/40blocchi,remove/clear poi riaggiuntagen2 producealtra catturacompleta. Finalguard10sPASS,boot708/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato e noJTAG dopo ripristinoR1 precedente. Owner15440OTA/41screen/42debug/43guard/44watchreadd/45guard completati,prossimo46. Candidata resta951c8b36,defaultflagOFF. Report TIMER_NATIVE_WATCH_MASK_2026-12-27.md;sondaarchiviata su0cca8b2 epatchmirata separata.
 
 Prossima diagnosi fondata: Rows aveva86/80/77 nella sondaR1,ma NON attribuire automaticamente ilnuovo80 aRows. I5massimiWatch non richiedevanoIRQ tardivo,callback−63..−67,ready→clock~5,5. Rimangono2760oltre10:targettutti<10ancoraaperto. Nessun altro esperimento avviato.
+
+## CODEX-153 — Rows localizzato, letture Safety bloccanti
+
+Sondab06307a4 su951c:34880attese/media9,345/max123/7oltre80/1oltre100,nessunanticipo/crash.8massimi validi,163timelineincoerenti conservate,zero unmatched. 123:callback−65,24,recheckgetter106,41µswall(86,75dopo target),Recovery18,26dopo,ready→clock5,45. Altri92/84/82/82/81/81/79:Recovery41,64–67,70dopo. Physicalscan905–909assente(tuttiROW_RUNTIME_PENDING_HINTgiàON); non ottimizzare una scansione giàsaltata. Manifest951c mostraSAFETY_RECHECK_ATOMICOFF eRECOVERY_EMPTY_HINTOFF.
+
+Sonda congelata/archiviata/rimossa (baseae4faf9). Ritornoobbligatorio951cvia49/50 in corso; nessuna prova dopoJTAG senzaSDKconfermato. Piano PROPOSED_ROW_RECHECK_RECOVERY_2026-12-27.md: A solo getterrecheckatomico esistente,60s contro951c; poi,seutile,B solo Recoveryemptyhint esistente controA. Non duplico architettura. Il fallimento vecchiohint22dicembre>1ms suvecchiaVM resta storico,nuovo confronto basato sui dati attuali. Controlli realiSafety restano; nessuna soglia/servizio eliminato. Nuovapreset sperimentale esplicita previene perdita delle flag giàselezionate. User rinnova delega mentre èfuori:documentare eprocedere,nessuna nuova richiesta per timing.
+
+## CODEX-154 — A/B separati, C da confrontare senza somme teoriche
+
+SondaRowsripristinata951c/SDKconfermato/guardPASS,boot710/crash0,nessunJTAGsuccessivo. A11f406d4 soloSafetyRecheckAtomic:36673attese/media7,845881/max82/1oltre80,compute36005,59vs36335,97(−0,91%),CPU90,830vs90,630(+0,20punti):nonqualificata come finale. PianoR2 faB isolata rispetto951c,nonpropagaA comeadottata.
+
+B47a8c3ac soloRecoveryEmptyHint:37838attese/media7,752524/max55/2030oltre10/0oltre80/anticipi/crash;compute37350,81(+2,79%vs951c),CPU90,358%. Staticdelta16Bconpadding,IRAM8007immutata. Nuova variante giustificata dallatraccia,vecchiofallimento22dicembre>1ms suvecchiaVM resta storico. PoiR3 C20fe2cc4 aggiungeSOLOAtomic aB perconfrontoproprio;nessuna adozione senza preservareCPU/media/calcolo controB. 55OTA/56screenaccodati,nessuncheckpointdiqualifica totale.
+
+Nuove preset riproducibili row-recheck/row-recovery/row-readers sperimentali,defaultv1invariato. A/B/C usano stessoSDK/fixturefd32c056/CPU1Hz e sondeOFF. Controllifunzionali Safety/Rows mirati dopo benefici e sul vincitore,mai come misura di CPU. User rinnova delega autonoma durante assenza.
+
+
+## CODEX-155 — C confermata, funzioni verificate, checkpoint
+
+C20fe2cc4 prima60s:37797/media7,478900/max59/1355oltre10/compute37310,65/CPU89,962%;conferma37794/media7,501482/max55/1426oltre10/compute37282,80/CPU90,094%. Insieme75591/media7,490191/max59/2781oltre10/CPU90,028%/compute37296,72(+2,64%vs951c,−0,15%vsB dichiarato). Nessunanticipo/crash/oltre60. ScegliamoC permedia/CPU eprogressi conservati controbaseline,non per unmassimo inferiore aB.
+
+81casi(43Row+38Safety)UBSanPASS,ASanMacbloccato ininit dyld/malloc prima delmain:nessunPASSASan;processi propri campionati e fermati. GPIO2input/3output configurati,write/readHIGH,RecoverRefused0x204,HALT/snapshotDONE eStop/Delete/16FREEfisiciPASS. Primefixtureometteva configure(0x504/0x905);testconwait poi richiedeva snapshotnonfermato(0x0906),corretteSOLOfixture;vecchilogcopiato aveva bloccato60prima dicomandi. Fallimenti conservati,nessun cambiofirmware dopo timing per farpassare. Ult65guard10sPASS,boot713/crash0/Standby/vuoto/16FREE/radioOFF/INFO,SDKconfermato,noJTAGdopo951cprotetta. Owner154prossimo66.
+
+PresetC verificata con configSDKfresca: macro identiche alBIN. Fontecodicereadergiàesistente riusata,niente nuovaarchitettura duplicata. Report TIMER_ROW_READERS_2026-12-27.md eartefatti replicabili/fixturefd32/runnerASTidentico. Ramstatica+16B,IRAM8007immutata. Nuovo59 NON appaiato:nonassegnarlo aRows/IRQ/cache senza prossimatraccia. Targettutti<10ancoraaperto. Nessun altro esperimento avviato prima delpush.

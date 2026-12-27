@@ -1,0 +1,44 @@
+{
+  "completed": false,
+  "scope": "ASan/UBSan functional regressions of selected R2/no-observer profile, not MCU performance or full hardware coverage",
+  "steps": [
+    {
+      "step": "configure",
+      "args": [
+        "cmake",
+        "-S",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware",
+        "-B",
+        "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-row-readers-r1-2026-12-27/host",
+        "-DSBB_TARGET=sim",
+        "-DSBB_BUILD_TESTS=ON",
+        "-DCMAKE_C_FLAGS=-O2 -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DSBB_EXPERIMENT_RUNTIME_R2=ON",
+        "-DSBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT=OFF",
+        "-DSBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY=OFF",
+        "-DSBB_EXPERIMENT_R2_OPERAND_CACHE=OFF",
+        "-DSBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=ON",
+        "-DSBB_EXPERIMENT_R2_HOT_CODE_IRAM=OFF",
+        "-DSBB_EXPERIMENT_R2_VPORT_COMM_HINT=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_TIMER=ON",
+        "-DSBB_EXPERIMENT_HEALTH_STOP_ATOMIC=ON",
+        "-DSBB_EXPERIMENT_ROW_ADMISSION_SNAPSHOT=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_BURST_BUDGET=OFF",
+        "-DSBB_RUNTIME_SERVICE_CORE=0",
+        "-DSBB_RUNTIME_FRAGMENT_INSTRUCTIONS=16",
+        "-DSBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_REENTRY=ON",
+        "-DSBB_EXPERIMENT_R2_POST_WAKE_DISPATCH=ON",
+        "-DSBB_EXPERIMENT_DEADLINE_CLOCK_BRACKET=ON",
+        "-DSBB_EXPERIMENT_R2_FINALIZE_BACKGROUND=ON",
+        "-DSBB_EXPERIMENT_BUS_SUBSCRIPTION_INDEX=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_FIRST_STEP=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_CONTINUATION=OFF",
+        "-DSBB_EXPERIMENT_R2_DEADLINE_SAFEPOINTS=OFF",
+        "-DSBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC=ON",
+        "-DSBB_EXPERIMENT_ROW_RUNTIME_PENDING_HINT=ON"
+      ],
+      "exit": 1
+    }
+  ]
+}

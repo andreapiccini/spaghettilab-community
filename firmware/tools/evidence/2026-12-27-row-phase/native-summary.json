@@ -1,0 +1,865 @@
+{
+  "header": {
+    "version": 1,
+    "frozen": 1,
+    "seen": 34880,
+    "unmatched": 0,
+    "invalid": 163,
+    "early": 0,
+    "over10": 4074,
+    "over40": 630,
+    "over80": 7,
+    "over100": 1
+  },
+  "scope": "Same-event callback/phase/ready/clock; wall time includes interruptions, cache stalls and probe cost. Original placements retained. Does not reconstruct historical84us event.",
+  "peaks": [
+    {
+      "extra": 123,
+      "due": 67560301,
+      "value": 67560424,
+      "value_cycles": 3398373587,
+      "irq_cycles": 3398328409,
+      "irq_phase": 9,
+      "ready_cycles": 3398372279,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -65.24166666666667,
+      "ready_relative_us": 117.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -65.24166666666667,
+          "end_us": -56.64583333333334,
+          "wall_us": 8.595833333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -56.64583333333334,
+          "end_us": -35.741666666666674,
+          "wall_us": 20.90416666666667,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -35.741666666666674,
+          "end_us": -23.962500000000006,
+          "wall_us": 11.779166666666669,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -23.962500000000006,
+          "end_us": -19.65833333333333,
+          "wall_us": 4.304166666666674,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -19.65833333333333,
+          "end_us": 86.75416666666666,
+          "wall_us": 106.4125,
+          "after_due_us": 86.75416666666666
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 86.75416666666666,
+          "end_us": 105.0125,
+          "wall_us": 18.25833333333334,
+          "after_due_us": 18.25833333333334
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 105.0125,
+          "end_us": 113.7375,
+          "wall_us": 8.724999999999994,
+          "after_due_us": 8.724999999999994
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 113.7375,
+          "end_us": 123.0,
+          "wall_us": 9.262500000000003,
+          "after_due_us": 9.262500000000003
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -19.65833333333333,
+          "end_us": 86.75416666666666,
+          "wall_us": 106.4125,
+          "after_due_us": 86.75416666666666
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 86.75416666666666,
+          "end_us": 105.0125,
+          "wall_us": 18.25833333333334,
+          "after_due_us": 18.25833333333334
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 113.7375,
+          "end_us": 123.0,
+          "wall_us": 9.262500000000003,
+          "after_due_us": 9.262500000000003
+        }
+      ]
+    },
+    {
+      "extra": 92,
+      "due": 58086330,
+      "value": 58086422,
+      "value_cycles": 1124613026,
+      "irq_cycles": 1124574913,
+      "irq_phase": 9,
+      "ready_cycles": 1124611752,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -66.80416666666667,
+      "ready_relative_us": 86.69166666666666,
+      "ready_to_value_us": 5.308333333333334,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -66.80416666666667,
+          "end_us": -64.77916666666667,
+          "wall_us": 2.0250000000000057,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -64.77916666666667,
+          "end_us": -46.82499999999999,
+          "wall_us": 17.95416666666668,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -46.82499999999999,
+          "end_us": -30.85416666666667,
+          "wall_us": 15.970833333333317,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -30.85416666666667,
+          "end_us": -19.09583333333333,
+          "wall_us": 11.75833333333334,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -19.09583333333333,
+          "end_us": 9.987499999999997,
+          "wall_us": 29.08333333333333,
+          "after_due_us": 9.987499999999997
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 9.987499999999997,
+          "end_us": 77.69166666666666,
+          "wall_us": 67.70416666666667,
+          "after_due_us": 67.70416666666667
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 77.69166666666666,
+          "end_us": 82.97916666666667,
+          "wall_us": 5.2875000000000085,
+          "after_due_us": 5.2875000000000085
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 82.97916666666667,
+          "end_us": 92.0,
+          "wall_us": 9.020833333333329,
+          "after_due_us": 9.020833333333329
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 9.987499999999997,
+          "end_us": 77.69166666666666,
+          "wall_us": 67.70416666666667,
+          "after_due_us": 67.70416666666667
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -19.09583333333333,
+          "end_us": 9.987499999999997,
+          "wall_us": 29.08333333333333,
+          "after_due_us": 9.987499999999997
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 82.97916666666667,
+          "end_us": 92.0,
+          "wall_us": 9.020833333333329,
+          "after_due_us": 9.020833333333329
+        }
+      ]
+    },
+    {
+      "extra": 84,
+      "due": 9864748,
+      "value": 9864832,
+      "value_cycles": 2436333473,
+      "irq_cycles": 2436296376,
+      "irq_phase": 9,
+      "ready_cycles": 2436332165,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -70.57083333333333,
+      "ready_relative_us": 78.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -70.57083333333333,
+          "end_us": -63.525000000000006,
+          "wall_us": 7.04583333333332,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -63.525000000000006,
+          "end_us": -41.38333333333334,
+          "wall_us": 22.141666666666666,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -41.38333333333334,
+          "end_us": -28.71666666666667,
+          "wall_us": 12.666666666666671,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -28.71666666666667,
+          "end_us": -20.650000000000006,
+          "wall_us": 8.066666666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -20.650000000000006,
+          "end_us": 3.825000000000003,
+          "wall_us": 24.47500000000001,
+          "after_due_us": 3.825000000000003
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 3.825000000000003,
+          "end_us": 70.19583333333333,
+          "wall_us": 66.37083333333332,
+          "after_due_us": 66.37083333333332
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 70.19583333333333,
+          "end_us": 74.74166666666667,
+          "wall_us": 4.5458333333333485,
+          "after_due_us": 4.5458333333333485
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 74.74166666666667,
+          "end_us": 84.0,
+          "wall_us": 9.258333333333326,
+          "after_due_us": 9.258333333333326
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 3.825000000000003,
+          "end_us": 70.19583333333333,
+          "wall_us": 66.37083333333332,
+          "after_due_us": 66.37083333333332
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 74.74166666666667,
+          "end_us": 84.0,
+          "wall_us": 9.258333333333326,
+          "after_due_us": 9.258333333333326
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 70.19583333333333,
+          "end_us": 74.74166666666667,
+          "wall_us": 4.5458333333333485,
+          "after_due_us": 4.5458333333333485
+        }
+      ]
+    },
+    {
+      "extra": 82,
+      "due": 24154384,
+      "value": 24154466,
+      "value_cycles": 1570878259,
+      "irq_cycles": 1570842441,
+      "irq_phase": 9,
+      "ready_cycles": 1570876951,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -67.24166666666667,
+      "ready_relative_us": 76.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -67.24166666666667,
+          "end_us": -63.94999999999999,
+          "wall_us": 3.2916666666666856,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -63.94999999999999,
+          "end_us": -38.920833333333334,
+          "wall_us": 25.029166666666654,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -38.920833333333334,
+          "end_us": -24.950000000000003,
+          "wall_us": 13.970833333333331,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -24.950000000000003,
+          "end_us": -13.833333333333329,
+          "wall_us": 11.116666666666674,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -13.833333333333329,
+          "end_us": 10.075000000000003,
+          "wall_us": 23.90833333333333,
+          "after_due_us": 10.075000000000003
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 10.075000000000003,
+          "end_us": 67.375,
+          "wall_us": 57.3,
+          "after_due_us": 57.3
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 67.375,
+          "end_us": 72.7,
+          "wall_us": 5.325000000000003,
+          "after_due_us": 5.325000000000003
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 72.7,
+          "end_us": 82.0,
+          "wall_us": 9.299999999999997,
+          "after_due_us": 9.299999999999997
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 10.075000000000003,
+          "end_us": 67.375,
+          "wall_us": 57.3,
+          "after_due_us": 57.3
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -13.833333333333329,
+          "end_us": 10.075000000000003,
+          "wall_us": 23.90833333333333,
+          "after_due_us": 10.075000000000003
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 72.7,
+          "end_us": 82.0,
+          "wall_us": 9.299999999999997,
+          "after_due_us": 9.299999999999997
+        }
+      ]
+    },
+    {
+      "extra": 82,
+      "due": 51234586,
+      "value": 51234668,
+      "value_cycles": 3775159479,
+      "irq_cycles": 3775124117,
+      "irq_phase": 9,
+      "ready_cycles": 3775158162,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -65.34166666666667,
+      "ready_relative_us": 76.5125,
+      "ready_to_value_us": 5.4875,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -65.34166666666667,
+          "end_us": -63.4375,
+          "wall_us": 1.9041666666666686,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -63.4375,
+          "end_us": -40.64583333333333,
+          "wall_us": 22.79166666666667,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -40.64583333333333,
+          "end_us": -26.733333333333334,
+          "wall_us": 13.912499999999994,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -26.733333333333334,
+          "end_us": -18.662499999999994,
+          "wall_us": 8.07083333333334,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -18.662499999999994,
+          "end_us": 7.891666666666666,
+          "wall_us": 26.55416666666666,
+          "after_due_us": 7.891666666666666
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 7.891666666666666,
+          "end_us": 67.29166666666667,
+          "wall_us": 59.400000000000006,
+          "after_due_us": 59.400000000000006
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 67.29166666666667,
+          "end_us": 72.56666666666666,
+          "wall_us": 5.2749999999999915,
+          "after_due_us": 5.2749999999999915
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 72.56666666666666,
+          "end_us": 82.0,
+          "wall_us": 9.433333333333337,
+          "after_due_us": 9.433333333333337
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 7.891666666666666,
+          "end_us": 67.29166666666667,
+          "wall_us": 59.400000000000006,
+          "after_due_us": 59.400000000000006
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 72.56666666666666,
+          "end_us": 82.0,
+          "wall_us": 9.433333333333337,
+          "after_due_us": 9.433333333333337
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -18.662499999999994,
+          "end_us": 7.891666666666666,
+          "wall_us": 26.55416666666666,
+          "after_due_us": 7.891666666666666
+        }
+      ]
+    },
+    {
+      "extra": 81,
+      "due": 22123741,
+      "value": 22123822,
+      "value_cycles": 1083523729,
+      "irq_cycles": 1083488841,
+      "irq_phase": 9,
+      "ready_cycles": 1083522421,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -64.36666666666667,
+      "ready_relative_us": 75.55,
+      "ready_to_value_us": 5.45,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -64.36666666666667,
+          "end_us": -60.25,
+          "wall_us": 4.116666666666674,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -60.25,
+          "end_us": -42.78333333333333,
+          "wall_us": 17.46666666666667,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -42.78333333333333,
+          "end_us": -30.120833333333337,
+          "wall_us": 12.662499999999994,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -30.120833333333337,
+          "end_us": -18.358333333333334,
+          "wall_us": 11.762500000000003,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -18.358333333333334,
+          "end_us": 21.075000000000003,
+          "wall_us": 39.43333333333334,
+          "after_due_us": 21.075000000000003
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 21.075000000000003,
+          "end_us": 62.7125,
+          "wall_us": 41.637499999999996,
+          "after_due_us": 41.637499999999996
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 62.7125,
+          "end_us": 68.04166666666667,
+          "wall_us": 5.329166666666673,
+          "after_due_us": 5.329166666666673
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 68.04166666666667,
+          "end_us": 81.0,
+          "wall_us": 12.958333333333329,
+          "after_due_us": 12.958333333333329
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 21.075000000000003,
+          "end_us": 62.7125,
+          "wall_us": 41.637499999999996,
+          "after_due_us": 41.637499999999996
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -18.358333333333334,
+          "end_us": 21.075000000000003,
+          "wall_us": 39.43333333333334,
+          "after_due_us": 21.075000000000003
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 68.04166666666667,
+          "end_us": 81.0,
+          "wall_us": 12.958333333333329,
+          "after_due_us": 12.958333333333329
+        }
+      ]
+    },
+    {
+      "extra": 81,
+      "due": 33804165,
+      "value": 33804246,
+      "value_cycles": 3886825400,
+      "irq_cycles": 3886790601,
+      "irq_phase": 9,
+      "ready_cycles": 3886824091,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -63.99583333333334,
+      "ready_relative_us": 75.54583333333333,
+      "ready_to_value_us": 5.454166666666667,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -63.99583333333334,
+          "end_us": -57.38749999999999,
+          "wall_us": 6.6083333333333485,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -57.38749999999999,
+          "end_us": -38.54166666666667,
+          "wall_us": 18.845833333333317,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -38.54166666666667,
+          "end_us": -24.64583333333333,
+          "wall_us": 13.895833333333343,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -24.64583333333333,
+          "end_us": -16.579166666666666,
+          "wall_us": 8.066666666666663,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -16.579166666666666,
+          "end_us": 2.5833333333333286,
+          "wall_us": 19.162499999999994,
+          "after_due_us": 2.5833333333333286
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 2.5833333333333286,
+          "end_us": 61.10416666666667,
+          "wall_us": 58.52083333333334,
+          "after_due_us": 58.52083333333334
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 61.10416666666667,
+          "end_us": 69.0125,
+          "wall_us": 7.908333333333331,
+          "after_due_us": 7.908333333333331
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 69.0125,
+          "end_us": 81.0,
+          "wall_us": 11.987499999999997,
+          "after_due_us": 11.987499999999997
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 2.5833333333333286,
+          "end_us": 61.10416666666667,
+          "wall_us": 58.52083333333334,
+          "after_due_us": 58.52083333333334
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 69.0125,
+          "end_us": 81.0,
+          "wall_us": 11.987499999999997,
+          "after_due_us": 11.987499999999997
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 61.10416666666667,
+          "end_us": 69.0125,
+          "wall_us": 7.908333333333331,
+          "after_due_us": 7.908333333333331
+        }
+      ]
+    },
+    {
+      "extra": 79,
+      "due": 19247503,
+      "value": 19247582,
+      "value_cycles": 393226126,
+      "irq_cycles": 393191958,
+      "irq_phase": 9,
+      "ready_cycles": 393224842,
+      "count": 7,
+      "flags": 0,
+      "irq_relative_us": -63.366666666666674,
+      "ready_relative_us": 73.65,
+      "ready_to_value_us": 5.35,
+      "segments": [
+        {
+          "phase": 9,
+          "name": "Rows",
+          "start_us": -63.366666666666674,
+          "end_us": -60.212500000000006,
+          "wall_us": 3.1541666666666686,
+          "after_due_us": 0
+        },
+        {
+          "phase": 901,
+          "name": "setting VPORT",
+          "start_us": -60.212500000000006,
+          "end_us": -39.30416666666666,
+          "wall_us": 20.908333333333346,
+          "after_due_us": 0
+        },
+        {
+          "phase": 902,
+          "name": "local completion queue",
+          "start_us": -39.30416666666666,
+          "end_us": -25.40416666666667,
+          "wall_us": 13.899999999999991,
+          "after_due_us": 0
+        },
+        {
+          "phase": 903,
+          "name": "fault delivery",
+          "start_us": -25.40416666666667,
+          "end_us": -17.35416666666667,
+          "wall_us": 8.049999999999997,
+          "after_due_us": 0
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -17.35416666666667,
+          "end_us": 13.36666666666666,
+          "wall_us": 30.72083333333333,
+          "after_due_us": 13.36666666666666
+        },
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 13.36666666666666,
+          "end_us": 64.46666666666667,
+          "wall_us": 51.10000000000001,
+          "after_due_us": 51.10000000000001
+        },
+        {
+          "phase": 911,
+          "name": "row return",
+          "start_us": 64.46666666666667,
+          "end_us": 69.75,
+          "wall_us": 5.283333333333331,
+          "after_due_us": 5.283333333333331
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 69.75,
+          "end_us": 79.0,
+          "wall_us": 9.25,
+          "after_due_us": 9.25
+        }
+      ],
+      "largest_late_segments": [
+        {
+          "phase": 910,
+          "name": "recovery round",
+          "start_us": 13.36666666666666,
+          "end_us": 64.46666666666667,
+          "wall_us": 51.10000000000001,
+          "after_due_us": 51.10000000000001
+        },
+        {
+          "phase": 904,
+          "name": "safety recheck epoch",
+          "start_us": -17.35416666666667,
+          "end_us": 13.36666666666666,
+          "wall_us": 30.72083333333333,
+          "after_due_us": 13.36666666666666
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 69.75,
+          "end_us": 79.0,
+          "wall_us": 9.25,
+          "after_due_us": 9.25
+        }
+      ]
+    }
+  ]
+}
