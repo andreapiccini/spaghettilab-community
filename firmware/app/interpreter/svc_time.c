@@ -28,6 +28,9 @@ ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
     uint64_t now=hal_time_us();
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    if(ctx==contexts&&sbb_perf_ready)hal_timer_perf_sample((uint32_t)now);
+#endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
     if(ctx==contexts)hal_timer_mini_value((uint32_t)now);
 #endif

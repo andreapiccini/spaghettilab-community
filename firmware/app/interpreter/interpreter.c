@@ -269,6 +269,9 @@ ErrorCode interpreter_load(const uint8_t *package_bytes, uint32_t size)
         }
     }
 #endif
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    hal_timer_perf_reset();
+#endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
     hal_timer_mini_reset();
 #endif
@@ -592,6 +595,9 @@ ErrorCode interpreter_resume(uint8_t pt, const uint32_t *values, uint8_t count)
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
     if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_causal_ready();
 #endif
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    if(pt==0&&ctx->wait_reason==WAIT_TIME){sbb_perf_ready_due=(uint32_t)ctx->wake_us;sbb_perf_ready=1;}
+#endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
     if(pt==0&&ctx->wait_reason==WAIT_TIME)hal_timer_mini_ready((uint32_t)ctx->wake_us);
 #endif
@@ -647,6 +653,9 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    hal_timer_perf_stop();
+#endif
 #if defined(SBB_DIAG_FLASH_CACHE_PROBE) && SBB_DIAG_FLASH_CACHE_PROBE
     hal_flash_cache_probe_freeze();
 #endif

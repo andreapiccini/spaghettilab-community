@@ -1,0 +1,5 @@
+# Placement only: original wait calculation, no scheduling change.
+[mapping:sbb_runtime_prefix_wait]
+archive: libscheduler.a
+entries:
+    scheduler:scheduler_wait_us (noflash_text)

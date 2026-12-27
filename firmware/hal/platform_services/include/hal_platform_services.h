@@ -257,6 +257,27 @@ void hal_latency_light_value(uint32_t value);
 void hal_latency_light_span(uint32_t span);
 #endif
 
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+extern volatile uint32_t sbb_perf_ready_due,sbb_perf_ready,sbb_perf_switches;
+void hal_timer_perf_reset(void);
+void hal_timer_perf_stop(void);
+void hal_timer_perf_value(uint32_t value,uint32_t cache,uint32_t normal,uint32_t cycles,uint32_t switches);
+static inline __attribute__((always_inline)) uint32_t hal_timer_perf_reg(uint32_t address)
+{
+    uint32_t value;__asm__ volatile("rer %0,%1":"=r"(value):"r"(address):"memory");return value;
+}
+static inline __attribute__((always_inline)) uint32_t hal_timer_perf_cycles(void)
+{
+    uint32_t value;__asm__ volatile("rsr.ccount %0":"=r"(value)::"memory");return value;
+}
+static inline __attribute__((always_inline)) void hal_timer_perf_sample(uint32_t value)
+{
+    /* ESP32-S3 ERI: ERI_DEBUG_OFFSET+PERFMON_OFFSET+PM0/PM1. HAL only. */
+    uint32_t cache=hal_timer_perf_reg(0x101080u),normal=hal_timer_perf_reg(0x101084u);
+    uint32_t cycles=hal_timer_perf_cycles(),switches=sbb_perf_switches;
+    hal_timer_perf_value(value,cache,normal,cycles,switches);
+}
+#endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
 /* Temporary per-loaded-program observer. Reset before Start; value is recorded
  * only AFTER the original time_now timestamp. Never a scheduling decision. */

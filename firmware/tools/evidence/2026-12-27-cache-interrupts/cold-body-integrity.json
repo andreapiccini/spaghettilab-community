@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "unchanged_nonempty_body_sha256": "f549c509285338bec188d4e1ddb3ce3a968c2f3664c2203a47711c68f37a62eb",
+  "frames_bytes": {
+    "R7:drain_commands": 48,
+    "candidate:drain_commands": 32,
+    "candidate:drain_commands_nonempty": 48
+  },
+  "additional_nonempty_call_path_frame_bytes": 32,
+  "scope": "Exact shared source body vs recorded HEAD, ABI entry frames from read-only ELF disassembly; not runtime high-water measurement"
+}

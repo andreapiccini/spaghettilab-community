@@ -97,7 +97,7 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
     return ERR_OK;
 }
 
-#if defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE
+#if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) || (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
 ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
 {
     if(!level)return SYS_INVALID_VALUE;

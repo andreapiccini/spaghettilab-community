@@ -57,10 +57,22 @@ static esp_err_t initialized;
 #include "timer_mini_trace.inc"
 #define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
 #else
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+#define SBB_DEADLINE_CALLBACK_ATTR
+#else
 #define SBB_DEADLINE_CALLBACK_ATTR IRAM_ATTR
+#endif
+#endif
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+#include "timer_perf_trace.inc"
 #endif
 static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,const gptimer_alarm_event_data_t *event,void *arg)
 {
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    perf_irq.cache=hal_timer_perf_reg(ERI_PERFMON_PM0);perf_irq.normal=hal_timer_perf_reg(ERI_PERFMON_PM1);
+    perf_irq.cycles=hal_timer_perf_cycles();perf_irq.when=(uint32_t)esp_timer_get_time();
+    perf_irq.due=(uint32_t)target;perf_irq.switches=sbb_perf_switches;
+#endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
     sbb_timer_mini.irq_time=(uint32_t)esp_timer_get_time();
     sbb_timer_mini.irq_due=(uint32_t)target;
@@ -112,7 +124,13 @@ static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,con
     atomic_store_explicit(&census_notify_us,(uint32_t)esp_timer_get_time()-notify_begin,memory_order_release);
     return notify_woken!=0;
 #else
-#if defined(SBB_DIAG_MINI_TASK) && SBB_DIAG_MINI_TASK
+#if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+    bool woken=SBB_TIMER_DEADLINE_SIGNAL()!=0;
+    uint32_t delta=hal_timer_perf_reg(ERI_PERFMON_PM1)-perf_irq.normal;
+    if(delta>sbb_perf_irq_normal_max)sbb_perf_irq_normal_max=delta;
+    sbb_perf_irq_last_cycles=hal_timer_perf_cycles()-perf_irq.cycles;
+    return woken;
+#elif defined(SBB_DIAG_MINI_TASK) && SBB_DIAG_MINI_TASK
     bool woken=SBB_TIMER_DEADLINE_SIGNAL()!=0;
     if(woken)sbb_timer_mini.irq_phase|=0x80000000u;
     return woken;
