@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "scope": "One scoped normal debug reset after C7 Start stalled in trial, no instructions running/16 rowsFREE/radioOFF/no active slot; no flash write; mandatory normal OTA follows",
+  "commands": [
+    {
+      "command": "reset run",
+      "reply": ""
+    },
+    {
+      "command": "shutdown",
+      "reply": ""
+    }
+  ],
+  "before": {
+    "program_state": 3,
+    "board_mode": 2,
+    "running": [],
+    "cpu_load": 25.0,
+    "slowest_turn_us": 617
+  },
+  "boot_before": 690,
+  "normal_reset_requested": true,
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 35.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 691,
+  "final": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 26.0,
+    "slowest_turn_us": 0
+  },
+  "stable_seconds": 10,
+  "cores_resumed": true
+}

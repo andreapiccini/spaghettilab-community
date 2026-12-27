@@ -1,0 +1,12 @@
+{
+  "base": "5dafc5286f8e058fff4f08a8e142634f7a5dc0f1",
+  "patches": [
+    "c3-source.patch",
+    "c4-source.patch",
+    "c5-source.patch",
+    "c6-source.patch",
+    "c7-source.patch"
+  ],
+  "git_apply_cached_check_passed": true,
+  "scope": "Frozen per-build source overlays, replay separately from indicated base; not adopted changes"
+}

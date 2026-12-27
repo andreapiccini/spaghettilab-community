@@ -1,0 +1,733 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -468,6 +468,17 @@
+     message(FATAL_ERROR "Diagnostic lead192 requires board R2 lead64 reference")
+   endif()
+   add_compile_definitions(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC=1)
++endif()
++
++option(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW "Bench-only two hardware wake stages with bounded pure VM preview" OFF)
++if(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_DEADLINE_LEAD_64US OR NOT SBB_EXPERIMENT_R2_ORDINARY_IRQ_PREEMPT OR
++     SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC OR SBB_DIAG_DEADLINE_ACK_HISTOGRAM OR
++     SBB_DIAG_CORE1_TICK_PHASE OR SBB_DIAG_TIMER_PERF OR SBB_DIAG_TIMER_RESIDUAL_MINI)
++    message(FATAL_ERROR "Two-stage preview requires isolated board R2 lead64 reference")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW=1)
+ endif()
+ 
+ option(SBB_DIAG_CORE1_TICK_PHASE "Bench-only Core1 tick phase histogram through SDK hook" OFF)
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -90,6 +90,7 @@
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
++        "SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+         "SBB_DIAG_I2C_URGENT_SELFTEST": "OFF",
+@@ -192,6 +193,7 @@
+         "SBB_DIAG_DEADLINE_TRACE": "OFF",
+         "SBB_DIAG_DEADLINE_ACK_HISTOGRAM": "OFF",
+         "SBB_DIAG_CORE1_TICK_PHASE": "OFF",
++        "SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW": "OFF",
+         "SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC": "OFF",
+         "SBB_DIAG_FLASH_BOOT_META": "OFF",
+         "SBB_DIAG_I2C_STAGES": "OFF",
+--- a/firmware/app/interpreter/include/interpreter.h
++++ b/firmware/app/interpreter/include/interpreter.h
+@@ -215,6 +215,10 @@
+  * No new ISA or callback and no concurrent access to the context. */
+ ErrorCode interpreter_run_fragment(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t preempt,
+                                    uint8_t *continuation);
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++/** Runtime-only readiness hint. The normal interpreter still validates execution. */
++uint8_t interpreter_preview_eligible(uint8_t pt);
++#endif
+ #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+ /** Runtime/pre-task only. Invalidation token, never concurrent VM authorization. */
+ uint32_t interpreter_status_revision(void);
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -568,6 +568,75 @@
+ #define VM_TURN_PARAMETERS
+ #define VM_TURN_LIMIT D10_INSTRUCTIONS_PER_TURN
+ #define VM_TURN_POLL
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++/* This predicate uses the opcode already validated by the normal VM loop. */
++static inline __attribute__((always_inline)) uint8_t previewOpcodePure(uint8_t code)
++{
++    switch (code)
++    {
++        case OP_NOP:
++        case OP_PUSH_I8:
++        case OP_PUSH_I32:
++        case OP_DUP:
++        case OP_DROP:
++        case OP_SWAP:
++        case OP_LOAD_L:
++        case OP_STORE_L:
++        case OP_LOAD_G:
++        case OP_STORE_G:
++        case OP_ADD_I:
++        case OP_SUB_I:
++        case OP_MUL_I:
++        case OP_NEG_I:
++        case OP_EQ_I:
++        case OP_NE_I:
++        case OP_LT_I:
++        case OP_LE_I:
++        case OP_AND:
++        case OP_OR:
++        case OP_XOR:
++        case OP_NOT:
++        case OP_SHL:
++        case OP_SHR:
++        case OP_JMP:
++        case OP_JZ:
++        case OP_JNZ:
++            return 1;
++        default:
++            return 0;
++    }
++}
++
++uint8_t interpreter_preview_eligible(uint8_t pt)
++{
++    if (vm_debug_active || pt >= context_count)
++    {
++        return 0;
++    }
++    const ProtothreadContext *ctx = &contexts[pt];
++    if (ctx->state != PT_READY || ctx->debug_flags & 1u)
++    {
++        return 0;
++    }
++    uint32_t start = chapterCodeOffset(ctx->chapter);
++    uint32_t end = start + chapterCodeSize(ctx->chapter);
++    if (ctx->pc < start || ctx->pc >= end)
++    {
++        return 0;
++    }
++    return previewOpcodePure(package.code[ctx->pc]);
++}
++
++static inline uint8_t previewFragmentStop(uint8_t preempt, uint8_t progressed)
++{
++    if (preempt == 2)
++    {
++        return !hal_deadline_preview_open();
++    }
++    return preempt && progressed && hal_deadline_pending();
++}
++#endif
++
+ #define VM_TURN_FUNCTION run_fast
+ #define VM_DEBUG_BEGIN
+ #define VM_DEBUG_ERROR
+@@ -740,8 +809,22 @@
+     (defined(SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY) &&                                       \
+      SBB_EXPERIMENT_R2_INSTRUCTION_IRQ_POLL_ONLY)
+ #define VM_FRAGMENT_START uint32_t fragment_start = ctx->instr_count;
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++#define VM_FRAGMENT_SHOULD_STOP previewFragmentStop(preempt, ctx->instr_count != fragment_start)
++#define VM_TURN_PREVIEW_CODE                                                                       \
++    if (preempt == 2 && !previewOpcodePure(code))                                                  \
++    {                                                                                              \
++        *continuation = 1;                                                                         \
++        ctx->state = PT_READY;                                                                     \
++        *result = TURN_READY;                                                                      \
++        return ERR_OK;                                                                             \
++    }
++#else
++#define VM_FRAGMENT_SHOULD_STOP                                                                    \
++    (preempt && ctx->instr_count != fragment_start && hal_deadline_pending())
++#endif
+ #define VM_TURN_POLL                                                                               \
+-    if (preempt && ctx->instr_count != fragment_start && hal_deadline_pending())                   \
++    if (VM_FRAGMENT_SHOULD_STOP)                                                                   \
+     {                                                                                              \
+         CAUSAL_IRQ_OBSERVED();                                                                     \
+         *continuation = 1;                                                                         \
+@@ -853,6 +936,8 @@
+ #undef VM_TURN_INIT
+ #undef VM_TURN_EXHAUSTED
+ #undef VM_FRAGMENT_START
++#undef VM_FRAGMENT_SHOULD_STOP
++#undef VM_TURN_PREVIEW_CODE
+ #undef VM_TURN_POLL
+ #undef VM_DEBUG_BEGIN
+ #undef VM_DEBUG_ERROR
+--- a/firmware/app/interpreter/services.c
++++ b/firmware/app/interpreter/services.c
+@@ -63,6 +63,15 @@
+ }
+ 
+ /* Backlog: VM-05. */
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++/* The same cases remain available after the shared validation above the call. */
++static __attribute__((noinline)) ErrorCode dispatchRemaining(ProtothreadContext *ctx, uint16_t id,
++                                                             TurnResult *result)
++{
++#include "service_dispatch_switch.inc"
++}
++#endif
++
+ static ErrorCode dispatch(ProtothreadContext *ctx, uint16_t id, TurnResult *result)
+ {
+ #ifdef SBB_DEMO_TEST_SERVICES
+@@ -82,87 +91,15 @@
+     {
+         return VM_STACK;
+     }
+-    switch (id)
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    if (id == SERVICE_TIME_NOW)
+     {
+-        case SERVICE_LOG1:
+-            return svc_log1(ctx, result);
+-        case SERVICE_LOG2:
+-            return svc_log2(ctx, result);
+-        case SERVICE_SQUARE_WAVE:
+-            return svc_square_wave(ctx, result);
+-        case SERVICE_SET_REFERENCE:
+-            return svc_set_reference(ctx, result);
+-        case SERVICE_GENERATOR_STOP:
+-            return svc_generator_stop(ctx, result);
+-        case SERVICE_MEASURE_FREQUENCY:
+-            return svc_measure_frequency(ctx, result);
+-        case SERVICE_START_CONTINUOUS:
+-            return svc_start_continuous(ctx, result);
+-        case SERVICE_STOP_MEASURE:
+-            return svc_stop_measure(ctx, result);
+-        case SERVICE_MEASURE_LEVEL:
+-            return svc_measure_level(ctx, result);
+-        case SERVICE_MEASURE_VOLTAGE:
+-            return svc_measure_voltage(ctx, result);
+-        case SERVICE_PULSE_SEND:
+-            return svc_pulse_send(ctx, result);
+-        case SERVICE_PULSE_RECEIVE:
+-            return svc_pulse_receive(ctx, result);
+-        case SERVICE_DEVICE_COMMAND:
+-            return svc_device_command(ctx, result);
+-        case SERVICE_NEXT_COMMAND:
+-            return svc_next_command(ctx, result);
+-        case SERVICE_COMMAND_REPLY:
+-            return svc_command_reply(ctx, result);
+-        case SERVICE_REPORT_ERROR:
+-            return svc_report_error(ctx, result);
+-        case SERVICE_BINDING:
+-            return svc_binding(ctx, result);
+-        case SERVICE_BUS_TRANSFER:
+-            return svc_bus_transfer(ctx, result);
+-        case SERVICE_PIN_WRITE:
+-            return svc_pin_write(ctx, result);
+-        case SERVICE_PIN_READ:
+-            return svc_pin_read(ctx, result);
+-        case SERVICE_PIN_VOLTAGE:
+-            return svc_pin_voltage(ctx, result);
+-        case SERVICE_CONFIGURE_ROW:
+-            return svc_configure_row(ctx, result);
+-        case SERVICE_ROW_STATE:
+-            return svc_row_state(ctx, result);
+-        case SERVICE_RECOVER:
+-            return svc_recover(ctx, result);
+-        case SERVICE_TIME_NOW:
+-            return svc_time_now(ctx, result);
+-        case SERVICE_WAIT_US:
+-            return svc_wait_us(ctx, result);
+-        case SERVICE_WAIT_MS:
+-            return svc_wait_ms(ctx, result);
+-        case SERVICE_WAIT_UNTIL:
+-            return svc_wait_until(ctx, result);
+-        case SERVICE_PUBLISH:
+-            return svc_publish(ctx, result);
+-        case SERVICE_PUBLISH_BYTES:
+-            return svc_publish_bytes(ctx, result);
+-        case SERVICE_READ:
+-            return svc_read(ctx, result);
+-        case SERVICE_WAIT_TOPIC:
+-            return svc_wait_topic(ctx, result);
+-        case SERVICE_SET_FILTER:
+-            return svc_set_filter(ctx, result);
+-        case SERVICE_BUF_GET16:
+-            return svc_buf_get16(ctx, result);
+-        case SERVICE_BUF_SET16:
+-            return svc_buf_set16(ctx, result);
+-        case SERVICE_BUF_CRC8:
+-            return svc_buf_crc8(ctx, result);
+-        case SERVICE_BUF_COPY:
+-            return svc_buf_copy(ctx, result);
+-        case SERVICE_BUF_FILL:
+-            return svc_buf_fill(ctx, result);
+-        default:
+-            return VM_UNKNOWN_SERVICE; /* in the table, implemented by a later ticket */
++        return svc_time_now(ctx, result);
+     }
++    return dispatchRemaining(ctx, id, result);
++#else
++#include "service_dispatch_switch.inc"
++#endif
+ }
+ 
+ /* IO-01: an arbitration wait consumes no arguments/results. The grant's
+--- a/firmware/app/interpreter/turn_loop.inc
++++ b/firmware/app/interpreter/turn_loop.inc
+@@ -63,6 +63,9 @@
+             return ERR_OK;
+         }
+         const uint8_t *operands = &package.code[at + 1u];
++#ifdef VM_TURN_PREVIEW_CODE
++        VM_TURN_PREVIEW_CODE
++#endif
+         ctx->pc = at + 1u + operand_bytes;
+         ctx->instr_count++;
+         TurnResult next = TURN_CONTINUE;
+--- /dev/null
++++ b/firmware/app/interpreter/service_dispatch_switch.inc
+@@ -0,0 +1,82 @@
++/* Canonical service cases shared by normal and split dispatch. */
++switch (id)
++{
++    case SERVICE_LOG1:
++        return svc_log1(ctx, result);
++    case SERVICE_LOG2:
++        return svc_log2(ctx, result);
++    case SERVICE_SQUARE_WAVE:
++        return svc_square_wave(ctx, result);
++    case SERVICE_SET_REFERENCE:
++        return svc_set_reference(ctx, result);
++    case SERVICE_GENERATOR_STOP:
++        return svc_generator_stop(ctx, result);
++    case SERVICE_MEASURE_FREQUENCY:
++        return svc_measure_frequency(ctx, result);
++    case SERVICE_START_CONTINUOUS:
++        return svc_start_continuous(ctx, result);
++    case SERVICE_STOP_MEASURE:
++        return svc_stop_measure(ctx, result);
++    case SERVICE_MEASURE_LEVEL:
++        return svc_measure_level(ctx, result);
++    case SERVICE_MEASURE_VOLTAGE:
++        return svc_measure_voltage(ctx, result);
++    case SERVICE_PULSE_SEND:
++        return svc_pulse_send(ctx, result);
++    case SERVICE_PULSE_RECEIVE:
++        return svc_pulse_receive(ctx, result);
++    case SERVICE_DEVICE_COMMAND:
++        return svc_device_command(ctx, result);
++    case SERVICE_NEXT_COMMAND:
++        return svc_next_command(ctx, result);
++    case SERVICE_COMMAND_REPLY:
++        return svc_command_reply(ctx, result);
++    case SERVICE_REPORT_ERROR:
++        return svc_report_error(ctx, result);
++    case SERVICE_BINDING:
++        return svc_binding(ctx, result);
++    case SERVICE_BUS_TRANSFER:
++        return svc_bus_transfer(ctx, result);
++    case SERVICE_PIN_WRITE:
++        return svc_pin_write(ctx, result);
++    case SERVICE_PIN_READ:
++        return svc_pin_read(ctx, result);
++    case SERVICE_PIN_VOLTAGE:
++        return svc_pin_voltage(ctx, result);
++    case SERVICE_CONFIGURE_ROW:
++        return svc_configure_row(ctx, result);
++    case SERVICE_ROW_STATE:
++        return svc_row_state(ctx, result);
++    case SERVICE_RECOVER:
++        return svc_recover(ctx, result);
++    case SERVICE_TIME_NOW:
++        return svc_time_now(ctx, result);
++    case SERVICE_WAIT_US:
++        return svc_wait_us(ctx, result);
++    case SERVICE_WAIT_MS:
++        return svc_wait_ms(ctx, result);
++    case SERVICE_WAIT_UNTIL:
++        return svc_wait_until(ctx, result);
++    case SERVICE_PUBLISH:
++        return svc_publish(ctx, result);
++    case SERVICE_PUBLISH_BYTES:
++        return svc_publish_bytes(ctx, result);
++    case SERVICE_READ:
++        return svc_read(ctx, result);
++    case SERVICE_WAIT_TOPIC:
++        return svc_wait_topic(ctx, result);
++    case SERVICE_SET_FILTER:
++        return svc_set_filter(ctx, result);
++    case SERVICE_BUF_GET16:
++        return svc_buf_get16(ctx, result);
++    case SERVICE_BUF_SET16:
++        return svc_buf_set16(ctx, result);
++    case SERVICE_BUF_CRC8:
++        return svc_buf_crc8(ctx, result);
++    case SERVICE_BUF_COPY:
++        return svc_buf_copy(ctx, result);
++    case SERVICE_BUF_FILL:
++        return svc_buf_fill(ctx, result);
++    default:
++        return VM_UNKNOWN_SERVICE; /* in the table, implemented by a later ticket */
++}
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -1053,11 +1053,20 @@
+     uint8_t count;
+     interpreter_count(&count);
+     uint64_t earliest = UINT64_MAX;
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    uint8_t previewAllowed = 0;
++#endif
+ 
+     for (uint8_t pt = 0; pt < count; ++pt)
+     {
+         ProtothreadContext *ctx;
+         interpreter_context(pt, &ctx);
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++        if (!previewAllowed && interpreter_preview_eligible(pt))
++        {
++            previewAllowed = 1;
++        }
++#endif
+         if (ctx->state != PT_READY || ctx->debug_flags & 1u)
+         {
+             urgent_mask &= ~(UINT32_C(1) << pt);
+@@ -1087,6 +1096,9 @@
+         hal_deadline_cancel();
+         return ERR_OK;
+     }
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    hal_deadline_preview_admit(previewAllowed);
++#endif
+     ErrorCode err = hal_deadline_arm(earliest);
+     if (err != ERR_OK)
+     {
+@@ -1095,6 +1107,47 @@
+     return err;
+ }
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++/* No syscall or external I/O is admitted here. Preserve the existing D10 ledger. */
++static __attribute__((noinline)) ErrorCode deadlinePreview(uint32_t epoch)
++{
++    for (unsigned step = 0; step < 256 && hal_deadline_preview_remaining(); ++step)
++    {
++        drain_commands();
++        if (epoch != program_epoch || !deadline_allowed() || urgent_mask)
++        {
++            return ERR_OK;
++        }
++        uint8_t count;
++        interpreter_count(&count);
++        uint8_t chosen = UINT8_MAX;
++
++        for (uint8_t i = 0; i < count; ++i)
++        {
++            uint8_t pt = (uint8_t)((cursor + i) % count);
++            if (interpreter_preview_eligible(pt))
++            {
++                chosen = pt;
++                break;
++            }
++        }
++        if (chosen == UINT8_MAX || !hal_deadline_preview_remaining())
++        {
++            break;
++        }
++        TurnResult result;
++        ErrorCode err = r2_run(chosen, &result, 16, 2);
++        ran = 1;
++        cursor = (uint8_t)((chosen + 1u) % count);
++        if (err != ERR_OK)
++        {
++            return err;
++        }
++    }
++    return ERR_OK;
++}
++#endif
++
+ /* Apply commands at a turn boundary, then serve expired waits with bounded
+  * fragments. Ordinary work still gets a turn, so frequent deadlines cannot
+  * monopolize the VM. No service lock is retained across user execution. */
+@@ -1172,6 +1225,17 @@
+ #endif
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_checkpoint(2);
++#endif
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    ErrorCode previewResult = deadlinePreview(epoch);
++    if (previewResult != ERR_OK)
++    {
++        return previewResult;
++    }
++    if (epoch != program_epoch || !deadline_allowed())
++    {
++        return scheduler_deadline_refresh();
++    }
+ #endif
+     hal_deadline_ack();
+ #if defined(SBB_DIAG_R2_CHECKPOINT_STAGES) && SBB_DIAG_R2_CHECKPOINT_STAGES
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -103,6 +103,14 @@
+ void hal_deadline_ack(void);
+ uint8_t hal_deadline_pending(void);
+ uint8_t hal_deadline_active(void);
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++/** Runtime-only experiment: admission applies to the next arm, never a VM permission. */
++void hal_deadline_preview_admit(uint8_t allowed);
++/** Remaining true-deadline margin above20us, only for an admitted pending preview. */
++uint32_t hal_deadline_preview_remaining(void);
++/** Cheap per-instruction gate; the second hardware alarm closes it. */
++uint8_t hal_deadline_preview_open(void);
++#endif
+ 
+ #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
+ /** Temporary bench observer. Level requests may come from Comm; poll/reset and
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -47,6 +47,10 @@
+ 
+ if(SBB_DIAG_CORE1_TICK_PHASE)
+   list(APPEND _timing_ldfragments timer_tick_phase.lf)
++endif()
++
++if(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW)
++  list(APPEND _timing_ldfragments deadline_two_stage.lf)
+ endif()
+ 
+ if(SBB_EXPERIMENT_PM_RUNTIME_IRAM)
+--- a/firmware/platform/esp32s3/hal_deadline_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_deadline_esp32s3.c
+@@ -28,8 +28,10 @@
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/queue.h"
+ #include "esp_attr.h"
+-#if defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                         \
+-    SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC
++#if (defined(SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) &&                                        \
++     SBB_EXPERIMENT_DEADLINE_LEAD192_DIAGNOSTIC) ||                                                \
++    (defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) &&                                         \
++     SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW)
+ #define DEADLINE_WAKE_LEAD_US 192u
+ #elif defined(SBB_EXPERIMENT_DEADLINE_LEAD_64US) && SBB_EXPERIMENT_DEADLINE_LEAD_64US
+ #define DEADLINE_WAKE_LEAD_US 64u
+@@ -53,6 +55,76 @@
+ static atomic_uint pending;
+ static atomic_uint active;
+ static uint64_t target;
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++static struct
++{
++    uint32_t windowUs;
++    uint16_t reservedUs;
++    uint8_t admitted;
++    atomic_uint phase;
++    atomic_uint fault;
++} deadlinePreviewBudget;
++
++enum
++{
++    PREVIEW_IDLE = 0u,
++    PREVIEW_ARMED = 1u,
++    PREVIEW_OPEN = 2u,
++    PREVIEW_SETTLE = 3u,
++};
++
++_Static_assert(sizeof deadlinePreviewBudget <= 16, "bounded two-stage preview state");
++_Static_assert(sizeof(atomic_uint) == 4 && _Alignof(atomic_uint) == 4, "aligned phase stores");
++
++void hal_deadline_preview_admit(uint8_t allowed)
++{
++    deadlinePreviewBudget.admitted = allowed != 0;
++}
++
++/* The32bit reservation clock may conservatively deny preview after a long idle wrap.
++ * Actual user deadlines and clock pairing remain64bit. No RMW operation runs inISR. */
++static __attribute__((noinline)) uint32_t previewWakeLead(uint64_t absoluteUs, uint64_t now)
++{
++    atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_IDLE, memory_order_release);
++    if (!deadlinePreviewBudget.admitted || (int64_t)(absoluteUs - now) < 200)
++    {
++        return 64;
++    }
++    uint32_t nowWindow = (uint32_t)now;
++    if (!deadlinePreviewBudget.reservedUs ||
++        (uint32_t)(nowWindow - deadlinePreviewBudget.windowUs) >= 1000)
++    {
++        deadlinePreviewBudget.windowUs = nowWindow;
++        deadlinePreviewBudget.reservedUs = 0;
++    }
++    if (deadlinePreviewBudget.reservedUs + 128u > 200u)
++    {
++        return 64;
++    }
++    deadlinePreviewBudget.reservedUs += 128u;
++    atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_ARMED, memory_order_release);
++    return 192;
++}
++
++uint8_t hal_deadline_preview_open(void)
++{
++    return atomic_load_explicit(&deadlinePreviewBudget.phase, memory_order_acquire) == PREVIEW_OPEN;
++}
++
++uint32_t hal_deadline_preview_remaining(void)
++{
++    if (!hal_deadline_preview_open())
++    {
++        return 0;
++    }
++    int64_t remaining = (int64_t)(target - hal_time_us());
++    if (remaining <= 20 || remaining > 192)
++    {
++        return 0;
++    }
++    return (uint32_t)(remaining - 20);
++}
++#endif
+ #if defined(SBB_DIAG_DEADLINE_ACK_HISTOGRAM) && SBB_DIAG_DEADLINE_ACK_HISTOGRAM
+ /* Runtime-only counters, inspected after Stop; no logging on the timed path. */
+ volatile struct
+@@ -101,7 +173,9 @@
+ }
+ #endif
+ 
+-#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++#define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, included in the8KiB reserve. */
++#elif defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+ #include "timer_mini_trace.inc"
+ #define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
+ #else
+@@ -178,7 +252,26 @@
+ #endif
+ #endif
+ #endif
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    unsigned phase = atomic_load_explicit(&deadlinePreviewBudget.phase, memory_order_acquire);
++    if (phase == PREVIEW_ARMED)
++    {
++        /* SDK already re-enabled auto-reload: the next alarm is172us later. */
++        atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_OPEN, memory_order_release);
++        atomic_store_explicit(&active, 1, memory_order_release);
++    }
++    else
++    {
++        if (phase == PREVIEW_OPEN && gptimer_set_alarm_action(timer, NULL) != ESP_OK)
++        {
++            atomic_store_explicit(&deadlinePreviewBudget.fault, 1, memory_order_release);
++        }
++        atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_SETTLE, memory_order_release);
++        atomic_store_explicit(&active, 0, memory_order_release);
++    }
++#else
+     atomic_store_explicit(&active, 0, memory_order_release);
++#endif
+     atomic_store_explicit(&pending, 1, memory_order_release);
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+ #if defined(SBB_DIAG_R2_LATENCY_CENSUS) && SBB_DIAG_R2_LATENCY_CENSUS
+@@ -312,10 +405,19 @@
+     atomic_store_explicit(&active, 0, memory_order_release);
+     atomic_store_explicit(&pending, 0, memory_order_release);
+     target = 0;
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_IDLE, memory_order_release);
++#endif
+ }
+ 
+ ErrorCode hal_deadline_arm(uint64_t absolute_us)
+ {
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    if (atomic_load_explicit(&deadlinePreviewBudget.fault, memory_order_acquire))
++    {
++        return HAL_IO;
++    }
++#endif
+     if (!deadline_timer || initialized != ESP_OK)
+     {
+         return HAL_INVALID_PARAM;
+@@ -325,9 +427,22 @@
+         return ERR_OK;
+     }
+     hal_deadline_cancel();
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_IDLE, memory_order_release);
++    if (atomic_load_explicit(&deadlinePreviewBudget.fault, memory_order_acquire))
++    {
++        return HAL_IO;
++    }
++#endif
+     target = absolute_us;
+     uint64_t wakeAt = absolute_us;
+-#if DEADLINE_WAKE_LEAD_US
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    uint32_t wakeLeadUs = previewWakeLead(absolute_us, hal_time_us());
++    if (wakeAt > wakeLeadUs)
++    {
++        wakeAt -= wakeLeadUs;
++    }
++#elif DEADLINE_WAKE_LEAD_US
+     if (wakeAt > DEADLINE_WAKE_LEAD_US)
+     {
+         wakeAt -= DEADLINE_WAKE_LEAD_US;
+@@ -383,6 +498,20 @@
+     };
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     causalArm(absolute_us, alarm.alarm_count);
++#endif
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    if ((atomic_load_explicit(&deadlinePreviewBudget.phase, memory_order_acquire) == PREVIEW_ARMED))
++    {
++        if (alarm.alarm_count >= 172)
++        {
++            alarm.reload_count = alarm.alarm_count - 172u;
++            alarm.flags.auto_reload_on_alarm = 1;
++        }
++        else
++        {
++            atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_IDLE, memory_order_release);
++        }
++    }
+ #endif
+     atomic_store_explicit(&active, 1, memory_order_release);
+     if (gptimer_set_alarm_action(deadline_timer, &alarm) != ESP_OK)
+@@ -469,6 +598,21 @@
+         }
+     }
+ #endif
++#if defined(SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW) && SBB_EXPERIMENT_DEADLINE_TWO_STAGE_PREVIEW
++    if (atomic_load_explicit(&active, memory_order_acquire) &&
++        ((atomic_load_explicit(&deadlinePreviewBudget.phase, memory_order_acquire) ==
++          PREVIEW_ARMED) ||
++         (atomic_load_explicit(&deadlinePreviewBudget.phase, memory_order_acquire) ==
++          PREVIEW_OPEN)))
++    {
++        if (gptimer_set_alarm_action(deadline_timer, NULL) != ESP_OK)
++        {
++            atomic_store_explicit(&deadlinePreviewBudget.fault, 1, memory_order_release);
++        }
++        atomic_store_explicit(&active, 0, memory_order_release);
++    }
++    atomic_store_explicit(&deadlinePreviewBudget.phase, PREVIEW_SETTLE, memory_order_release);
++#endif
+     atomic_store_explicit(&pending, 0, memory_order_release);
+ }
+ 
+--- /dev/null
++++ b/firmware/platform/esp32s3/deadline_two_stage.lf
+@@ -0,0 +1,12 @@
++# Include complete callback, hot getters and immutable SDK control code in the8KiB reserve.
++[mapping:sbb_two_stage_deadline]
++archive: libesp32s3.a
++entries:
++    hal_deadline_esp32s3:alarm_callback (noflash_text)
++    hal_deadline_esp32s3:hal_deadline_preview_remaining (noflash_text)
++    hal_deadline_esp32s3:hal_deadline_preview_open (noflash_text)
++
++[mapping:sbb_two_stage_gptimer]
++archive: libesp_driver_gptimer.a
++entries:
++    gptimer:gptimer_set_alarm_action (noflash_text)

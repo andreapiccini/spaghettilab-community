@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "elf_sha256": "7ec9b8cfbf424f81c9b26ccab29ec27185ce161a7a14ab1083db78e891d39737",
+  "canonical_switch_identical_modulo_whitespace": true,
+  "common_validation_identical_modulo_whitespace": true,
+  "run_service_retry_body_identical_modulo_whitespace": true,
+  "frames_before": {
+    "alarm_callback": 32,
+    "gptimer_set_alarm_action": 32,
+    "interpreter_run_fragment": 112,
+    "r2_run": 64,
+    "run_service": 32,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "frames_after": {
+    "alarm_callback": 32,
+    "deadlinePreview": 48,
+    "dispatchRemaining": 32,
+    "gptimer_set_alarm_action": 32,
+    "interpreter_run_fragment": 112,
+    "previewWakeLead": 32,
+    "r2_run": 64,
+    "run_service": 32,
+    "scheduler_deadline_refresh": 48,
+    "scheduler_executor_checkpoint": 80
+  },
+  "added_chains_bytes": {
+    "preview": 48,
+    "irq_disable": 32,
+    "generic_service": 32
+  },
+  "maximum_added_bytes": 48,
+  "cap_added_bytes": 128,
+  "scope": "New/split paths compared to unchanged baseline descendants; IRQ and task stacks are separate, allocations/protections unchanged"
+}
