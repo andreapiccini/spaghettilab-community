@@ -15,6 +15,18 @@ l'architettura per comodità di implementazione.
    `IMPLEMENTATION_STATUS.md` è anche una cronologia: i vecchi NEXT e conteggi
    non sostituiscono lo stato corrente.
 
+## Stile del codice
+
+Leggere `CODING_STYLE.md` prima di modificare C/header/frammenti o tool Python.
+Usare lo standard Allman con4spazi e una istruzione per riga. Ogni condizionale
+e ciclo ha sempre graffe e corpo a capo, anche per una sola istruzione; spazi
+intorno agli operatori e alle assegnazioni. Nomi interni nuovi
+camelCase, tipi PascalCase, macro UPPER_SNAKE_CASE. Conservare API C esistenti,
+nomi SDK/POSIX, wire/persistenza, linker/ISR e simboli osservati. Python segue
+PEP8/Black. Eseguire il controllo riproducibile `tools/format_firmware.py --check`.
+Non riformattare file generati, fornitori, SDK, evidenze storiche o file non
+tracciati dell'utente. Il formato non autorizza cambi logici o architetturali.
+
 ## Arresto obbligatorio per impatto architetturale
 
 Prima dell'implementazione classifica l'impatto. Se una modifica tocca o potrebbe

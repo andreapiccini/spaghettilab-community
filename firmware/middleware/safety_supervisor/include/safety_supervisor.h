@@ -2,7 +2,14 @@
 #pragma once
 #include "error_code.h"
 #include "hal_types.h"
-typedef enum { SAFETY_NORMAL, SAFETY_WARNING, SAFETY_TRIPPED } SafetyState;
+
+typedef enum
+{
+    SAFETY_NORMAL,
+    SAFETY_WARNING,
+    SAFETY_TRIPPED
+} SafetyState;
+
 ErrorCode safety_supervisor_init(HalQueue *safety_queue);
 ErrorCode safety_supervisor_round(void);
 ErrorCode safety_supervisor_state(SafetyState *state);
@@ -10,8 +17,20 @@ ErrorCode safety_supervisor_state(SafetyState *state);
 /* SAF-03: cross-context gate requests are copied into a bounded queue. */
 #include "hal_rows.h"
 #include "sbb_types.h"
-enum { GATE_REQUEST_GATES=0, GATE_REQUEST_MATRIX=1 };
-typedef struct { RowId row; uint8_t kind, value; Completion done; } GateRequest;
+
+enum
+{
+    GATE_REQUEST_GATES = 0,
+    GATE_REQUEST_MATRIX = 1
+};
+
+typedef struct
+{
+    RowId row;
+    uint8_t kind, value;
+    Completion done;
+} GateRequest;
+
 ErrorCode safety_supervisor_allow_change(RowId row, RowMode mode);
 ErrorCode safety_supervisor_request_gates(const GateRequest *request);
 ErrorCode safety_supervisor_on_completion(const HalCompletion *completion);
@@ -27,10 +46,17 @@ ErrorCode safety_supervisor_vport(uint8_t enabled);
 /** SAF-02: action is task-side; HAL has already cut EN in the ISR. */
 ErrorCode safety_supervisor_on_alert(void);
 ErrorCode safety_supervisor_locked_rows(uint16_t *mask);
-typedef struct { uint64_t timestamp_us;uint16_t code,rows;int32_t current_ma; } Intervention;
-ErrorCode safety_supervisor_history(Intervention *out,uint8_t capacity,uint8_t *count);
+
+typedef struct
+{
+    uint64_t timestamp_us;
+    uint16_t code, rows;
+    int32_t current_ma;
+} Intervention;
+
+ErrorCode safety_supervisor_history(Intervention *out, uint8_t capacity, uint8_t *count);
 /** Runtime reports row usage; Safety never calls upward into row_manager. */
-ErrorCode safety_supervisor_note_row(RowId row,uint8_t used);
+ErrorCode safety_supervisor_note_row(RowId row, uint8_t used);
 
 /** SAF-04: synchronous cause/isolation authorization; row restore is runtime-owned. */
 ErrorCode safety_supervisor_recover(OwnerId who);
@@ -38,7 +64,7 @@ ErrorCode safety_supervisor_recover(OwnerId who);
 ErrorCode safety_supervisor_set_user_limit(uint16_t ma);
 ErrorCode safety_supervisor_limit_state(uint16_t *effective_ma);
 ErrorCode safety_supervisor_comm_round(void);
-ErrorCode safety_supervisor_recovery_state(uint32_t *epoch,uint8_t *ready);
+ErrorCode safety_supervisor_recovery_state(uint32_t *epoch, uint8_t *ready);
 
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
 /** Derived work hint only. NEVER authorizes recovery, power or execution. */

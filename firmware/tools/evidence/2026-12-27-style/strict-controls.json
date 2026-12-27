@@ -1,0 +1,71 @@
+{
+  "manual_conditional_files": [
+    "firmware/app/entry/contexts.c",
+    "firmware/app/scheduler/scheduler.c",
+    "firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+    "firmware/test/can_example/board.c"
+  ],
+  "formatted_statement_macros": [
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_AFTER"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_CHECK"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_POLL"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_AFTER"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_CHECK"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_POLL"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_POLL"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_POLL"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_INIT"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_SERVICE_POLL"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_TURN_INIT"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_AFTER"
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "name": "VM_DEBUG_CHECK"
+    },
+    {
+      "path": "firmware/middleware/internal_bus/internal_bus.c",
+      "name": "LIGHT_PUBLISH_SPAN"
+    },
+    {
+      "path": "firmware/test/can_tunnel/test_threads.c",
+      "name": "CHECK"
+    }
+  ],
+  "scope": "Same statements, explicit braces including optional preprocessor guards; no do/while wrappers added to change macro scope"
+}

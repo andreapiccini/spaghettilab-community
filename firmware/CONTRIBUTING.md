@@ -10,6 +10,8 @@
 
 > Profilo e ripresa correnti: [campagna 25 dicembre](tools/RESUME_2026-12-25.md). Ricostruire il candidato con la preset esplicita `v1-candidate`; le preset baseline restano confronti storici.
 
+> **Stile obbligatorio:** [CODING_STYLE.md](CODING_STYLE.md). Per C/header/frammenti usare clang-format con graffe Allman e4spazi; per i tool Python usare Black/PEP8. Eseguire `python3 tools/format_firmware.py --check` con le versioni fissate in `tools/requirements-format.txt`. Conservare API, protocolli, simboli diagnostici e copie storiche. Una modifica di stile non autorizza cambi architetturali.
+
 # Modificare ed estendere il firmware
 
 Questa guida vale per sviluppatori e agenti. L'obiettivo è estendere il firmware

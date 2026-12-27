@@ -28,26 +28,42 @@ def main():
                 if fields[1].startswith("." + kind):
                     start, size = int(fields[3], 16), int(fields[2], 16)
                     ranges[kind].append((start, start + size))
+
     def inside(kind, address):
         return any(start <= address < end for start, end in ranges[kind])
-    required_code = ["safety_alert_isr", "xPortEnterCriticalTimeout",
-                     "vPortExitCritical", "xQueueGenericSendFromISR", "_frxt_setup_switch"]
-    required_data = ["safety_mux", "safety_en_gpio", "safety_latched",
-                     "safety_inhibited", "safety_notify"]
+
+    required_code = [
+        "safety_alert_isr",
+        "xPortEnterCriticalTimeout",
+        "vPortExitCritical",
+        "xQueueGenericSendFromISR",
+        "_frxt_setup_switch",
+    ]
+    required_data = [
+        "safety_mux",
+        "safety_en_gpio",
+        "safety_latched",
+        "safety_inhibited",
+        "safety_notify",
+    ]
     for name in required_code:
         if name not in symbols or not inside("iram", symbols[name]):
             raise SystemExit(f"Immediate alert code is not in IRAM: {name}")
     for name in required_data:
         if name not in symbols or not inside("dram", symbols[name]):
             raise SystemExit(f"Immediate alert state is not in internal DRAM: {name}")
-    assembly = subprocess.check_output([args.objdump, "-d", "--disassemble=safety_alert_isr", args.elf], text=True)
+    assembly = subprocess.check_output(
+        [args.objdump, "-d", "--disassemble=safety_alert_isr", args.elf], text=True
+    )
     for address, name in re.findall(r"\b([0-9a-fA-F]{8})\s+<([^>]+)>", assembly):
         if inside("flash", int(address, 16)):
             raise SystemExit(f"Flash reference in immediate alert handler: {name}")
     for name in required_code[1:]:
         if "<" + name + ">" not in assembly:
             raise SystemExit(f"Re-audit the changed handler call graph: {name}")
-    print("Alert ISR, literals, shared state and kernel entry points passed IRAM/DRAM placement checks")
+    print(
+        "Alert ISR, literals, shared state and kernel entry points passed IRAM/DRAM placement checks"
+    )
 
 
 if __name__ == "__main__":

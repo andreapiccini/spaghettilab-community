@@ -1,3 +1,5 @@
+> Riordino completato e verificato: [esiti, standard e ripresa](STYLE_CLEANUP_2026-12-27.md). Il seguito qui sotto resta il checkpoint pre-formattazione.
+
 # Cache, interruzioni e frequenza dei picchi — checkpoint prima del riordino
 
 Ultimo firmware installato: candidato wait/coldsplit BINc2a41a82,SDKconfermato,

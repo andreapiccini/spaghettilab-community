@@ -15,10 +15,17 @@
 #include "error_code.h"
 
 /** Log level, bits 0-1 of LogRecord.level_boot. Backlog: LOG-01. */
-typedef enum { LOG_ERROR, LOG_WARNING, LOG_INFO, LOG_DEBUG } LogLevel;
+typedef enum
+{
+    LOG_ERROR,
+    LOG_WARNING,
+    LOG_INFO,
+    LOG_DEBUG
+} LogLevel;
 
 /** One log record, 16 bytes (manual 7.5). Backlog: LOG-01. */
-typedef struct {
+typedef struct
+{
     uint32_t time_ms;    /**< ms since power-on */
     uint16_t message_id; /**< catalogue error code or 0x8000+ / 0xF0xx */
     uint8_t source;      /**< LogSource (system_tables.h) or 0x80 + protothread */
@@ -39,17 +46,17 @@ ErrorCode diagnostics_init(uint8_t boot_count);
 /** Write one record if the level is enabled for the source. Never fails and
  *  never blocks for long: a full ring overwrites the oldest record and counts
  *  it as lost (rule G1). Backlog: LOG-01. */
-void diagnostics_log(LogLevel level, uint8_t source, uint16_t message_id,
-                     int32_t arg0, int32_t arg1);
+void diagnostics_log(LogLevel level, uint8_t source, uint16_t message_id, int32_t arg0,
+                     int32_t arg1);
 
 /** Highest level written for the source. Backlog: LOG-01. */
 ErrorCode diagnostics_set_level(uint8_t source, LogLevel level);
-#if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) || (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
+#if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
+    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
 /** Temporary read-only profile gate. Same source mapping as set_level;
  * no NVS access. Output is unchanged on failure. */
 ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
 #endif
-
 
 /**
  * Copy up to max records in order, starting at index from_index (indexes
@@ -58,8 +65,8 @@ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
  * *count = 0 when there is nothing new; *next_index = index to pass next
  * time. Backlog: LOG-01.
  */
-ErrorCode diagnostics_read(uint32_t from_index, LogRecord *records, uint16_t max,
-                           uint16_t *count, uint32_t *next_index);
+ErrorCode diagnostics_read(uint32_t from_index, LogRecord *records, uint16_t max, uint16_t *count,
+                           uint32_t *next_index);
 
 /** Total records overwritten in the bounded ring, independently of reader
  * cursors (saturates at UINT32_MAX). Backlog: LOG-01/LOG-03. */
@@ -71,26 +78,29 @@ ErrorCode diagnostics_reload_levels(void);
 #include "hal_system.h"
 /** LOG-02: normal firmware startup with a durable full-width boot counter. */
 ErrorCode diagnostics_boot_init(void);
-ErrorCode diagnostics_black_box_cause(ErrorCode cause,int32_t detail);
-ErrorCode diagnostics_read_black_box(LogRecord *records,uint16_t max,uint16_t *count,
-                                    ResetReason *reason,uint16_t *boot_count);
-typedef struct {
-    uint32_t boot_count,generation;
+ErrorCode diagnostics_black_box_cause(ErrorCode cause, int32_t detail);
+ErrorCode diagnostics_read_black_box(LogRecord *records, uint16_t max, uint16_t *count,
+                                     ResetReason *reason, uint16_t *boot_count);
+
+typedef struct
+{
+    uint32_t boot_count, generation;
     ResetReason reason;
-    ErrorCode cause,cleanup_error;
+    ErrorCode cause, cleanup_error;
     int32_t detail; /**< -1 when the hardware reset supplies no failing part. */
     uint16_t total;
     uint8_t isolation_confirmed;
 } BlackBoxInfo;
+
 /** Immutable last-crash snapshot; offset is chronological, count <= max. */
-ErrorCode diagnostics_read_black_box_page(uint16_t offset,LogRecord *records,uint16_t max,
-                                         uint16_t *count,BlackBoxInfo *info);
+ErrorCode diagnostics_read_black_box_page(uint16_t offset, LogRecord *records, uint16_t max,
+                                          uint16_t *count, BlackBoxInfo *info);
 /** Factory reset only: serialize with logging, disable RTC writes until boot. */
 ErrorCode diagnostics_retained_clear(void);
 
 /** LOG-03: validate all 32 levels before one atomic table replacement. */
 ErrorCode diagnostics_set_levels(const uint8_t levels[DIAGNOSTICS_LEVEL_SOURCES]);
 /** Cursor distance is modulo u32, valid within half its range. */
-ErrorCode diagnostics_read_detailed(uint32_t from_index,LogRecord *records,uint16_t max,
-                                    uint16_t *count,uint32_t *next_index,uint32_t *missed);
-ErrorCode diagnostics_window(uint32_t *oldest,uint32_t *next,uint32_t *overwritten);
+ErrorCode diagnostics_read_detailed(uint32_t from_index, LogRecord *records, uint16_t max,
+                                    uint16_t *count, uint32_t *next_index, uint32_t *missed);
+ErrorCode diagnostics_window(uint32_t *oldest, uint32_t *next, uint32_t *overwritten);

@@ -12,18 +12,19 @@
 #include "interpreter.h"
 
 /** Pointers to the sections of the loaded package (manual 7.7). */
-typedef struct {
+typedef struct
+{
     const uint8_t *base;
     uint32_t size;
-    const uint8_t *chapters, *functions, *constants, *buffers, *topics, *resources,
-        *commands, *code;
-    uint16_t n_chapters, n_functions, n_constants, n_buffers, n_topics, n_resources,
-        n_commands;
+    const uint8_t *chapters, *functions, *constants, *buffers, *topics, *resources, *commands,
+        *code;
+    uint16_t nChapters, n_functions, nConstants, nBuffers, nTopics, nResources, nCommands;
     uint32_t code_size;
 } Package;
 
 /** One buffer of the package, resolved to memory. */
-typedef struct {
+typedef struct
+{
     uint8_t *data;
     uint32_t size;
 } VmBuffer;
@@ -54,17 +55,16 @@ static inline uint16_t rd16(const uint8_t *p)
 
 static inline uint32_t rd32(const uint8_t *p)
 {
-    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) |
-           ((uint32_t)p[3] << 24);
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
 
 /** Chapter entry fields. */
-static inline uint32_t chapter_code_offset(uint16_t chapter)
+static inline uint32_t chapterCodeOffset(uint16_t chapter)
 {
     return rd32(package.chapters + chapter * CHAPTER_ENTRY + 4);
 }
 
-static inline uint32_t chapter_code_size(uint16_t chapter)
+static inline uint32_t chapterCodeSize(uint16_t chapter)
 {
     return rd32(package.chapters + chapter * CHAPTER_ENTRY + 8);
 }
@@ -72,7 +72,8 @@ static inline uint32_t chapter_code_size(uint16_t chapter)
 /** Push one cell; full stack (32) -> VM_STACK. Backlog: VM-02. */
 static inline ErrorCode push(ProtothreadContext *ctx, uint32_t v)
 {
-    if (ctx->sp >= VM_STACK_CELLS) {
+    if (ctx->sp >= VM_STACK_CELLS)
+    {
         return VM_STACK;
     }
     ctx->stack[ctx->sp++] = v;
@@ -82,7 +83,8 @@ static inline ErrorCode push(ProtothreadContext *ctx, uint32_t v)
 /** Pop one cell; empty stack -> VM_STACK. Backlog: VM-02. */
 static inline ErrorCode pop(ProtothreadContext *ctx, uint32_t *v)
 {
-    if (ctx->sp == 0) {
+    if (ctx->sp == 0)
+    {
         return VM_STACK;
     }
     *v = ctx->stack[--ctx->sp];
@@ -110,7 +112,6 @@ ErrorCode run_service(ProtothreadContext *ctx, uint16_t id, TurnResult *result);
 /** "turn continues" marker for run_control / run_service. */
 #define TURN_CONTINUE ((TurnResult)0xFF)
 
-
 /* ---- Services (VM-05) ---------------------------------------------- */
 
 /** Bus subscriber of each protothread (0xFF = none yet). Reset at load. */
@@ -122,7 +123,7 @@ extern uint8_t pt_subscriber[MAX_PROTOTHREADS];
 #define ARG(ctx, n, i) ((ctx)->stack[(ctx)->sp - (n) + (i)])
 
 /** Protothread number of a context. */
-static inline uint8_t pt_of(const ProtothreadContext *ctx)
+static inline uint8_t ptOf(const ProtothreadContext *ctx)
 {
     return (uint8_t)(ctx - contexts);
 }
@@ -148,59 +149,60 @@ ErrorCode svc_buf_copy(ProtothreadContext *ctx, TurnResult *result);
 ErrorCode svc_buf_fill(ProtothreadContext *ctx, TurnResult *result);
 
 /* ROW-02 */
-ErrorCode svc_configure_row(ProtothreadContext *,TurnResult *);
-ErrorCode svc_row_state(ProtothreadContext *,TurnResult *);
-ErrorCode svc_recover(ProtothreadContext *,TurnResult *);
+ErrorCode svc_configure_row(ProtothreadContext *, TurnResult *);
+ErrorCode svc_row_state(ProtothreadContext *, TurnResult *);
+ErrorCode svc_recover(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_pin_write(ProtothreadContext *,TurnResult *);
-ErrorCode svc_pin_read(ProtothreadContext *,TurnResult *);
-ErrorCode svc_pin_voltage(ProtothreadContext *,TurnResult *);
+ErrorCode svc_pin_write(ProtothreadContext *, TurnResult *);
+ErrorCode svc_pin_read(ProtothreadContext *, TurnResult *);
+ErrorCode svc_pin_voltage(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_bus_transfer(ProtothreadContext *,TurnResult *);
+ErrorCode svc_bus_transfer(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_pulse_send(ProtothreadContext *,TurnResult *);
-ErrorCode svc_pulse_receive(ProtothreadContext *,TurnResult *);
+ErrorCode svc_pulse_send(ProtothreadContext *, TurnResult *);
+ErrorCode svc_pulse_receive(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_binding(ProtothreadContext *,TurnResult *);
+ErrorCode svc_binding(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_device_command(ProtothreadContext *,TurnResult *);
-ErrorCode svc_next_command(ProtothreadContext *,TurnResult *);
-ErrorCode svc_command_reply(ProtothreadContext *,TurnResult *);
+ErrorCode svc_device_command(ProtothreadContext *, TurnResult *);
+ErrorCode svc_next_command(ProtothreadContext *, TurnResult *);
+ErrorCode svc_command_reply(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_report_error(ProtothreadContext *,TurnResult *);
+ErrorCode svc_report_error(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_measure_level(ProtothreadContext *ctx,TurnResult *result);
-ErrorCode svc_measure_voltage(ProtothreadContext *ctx,TurnResult *result);
+ErrorCode svc_measure_level(ProtothreadContext *ctx, TurnResult *result);
+ErrorCode svc_measure_voltage(ProtothreadContext *ctx, TurnResult *result);
 
-ErrorCode interpreter_owned_topic(ProtothreadContext *ctx,uint32_t topic,uint16_t *target);
-ErrorCode svc_start_continuous(ProtothreadContext *ctx,TurnResult *result);
-ErrorCode svc_stop_measure(ProtothreadContext *ctx,TurnResult *result);
+ErrorCode interpreter_owned_topic(ProtothreadContext *ctx, uint32_t topic, uint16_t *target);
+ErrorCode svc_start_continuous(ProtothreadContext *ctx, TurnResult *result);
+ErrorCode svc_stop_measure(ProtothreadContext *ctx, TurnResult *result);
 
-ErrorCode svc_measure_frequency(ProtothreadContext *ctx,TurnResult *result);
+ErrorCode svc_measure_frequency(ProtothreadContext *ctx, TurnResult *result);
 
-ErrorCode svc_set_reference(ProtothreadContext *,TurnResult *);
-ErrorCode svc_generator_stop(ProtothreadContext *,TurnResult *);
+ErrorCode svc_set_reference(ProtothreadContext *, TurnResult *);
+ErrorCode svc_generator_stop(ProtothreadContext *, TurnResult *);
 
-ErrorCode svc_square_wave(ProtothreadContext *,TurnResult *);
+ErrorCode svc_square_wave(ProtothreadContext *, TurnResult *);
 
 #ifdef SBB_DEMO_TEST_SERVICES
-ErrorCode demo_block_service_init(void);
+ErrorCode demoBlockServiceInit(void);
 #endif
 
-ErrorCode svc_log1(ProtothreadContext *,TurnResult *);
-ErrorCode svc_log2(ProtothreadContext *,TurnResult *);
+ErrorCode svc_log1(ProtothreadContext *, TurnResult *);
+ErrorCode svc_log2(ProtothreadContext *, TurnResult *);
 
 /* DBG-01: dispatch once per turn; the ordinary instruction loop has no hook. */
 extern uint8_t vm_debug_active;
-uint8_t interpreter_debug_match(uint8_t pt,ProtothreadContext *ctx,uint32_t *work);
+uint8_t interpreter_debug_match(uint8_t pt, ProtothreadContext *ctx, uint32_t *work);
 
 void interpreter_debug_new_program(void);
 
 /* DBG-02: scalar math shared with the VM, no writable VM state. */
-ErrorCode vm_scalar(uint8_t code,uint32_t a,uint32_t b,uint32_t *value);
-ErrorCode vm_eval_verified_condition(uint8_t pt,const uint8_t *code,uint8_t len,int32_t *result,uint32_t *work);
+ErrorCode vm_scalar(uint8_t code, uint32_t a, uint32_t b, uint32_t *value);
+ErrorCode vm_eval_verified_condition(uint8_t pt, const uint8_t *code, uint8_t len, int32_t *result,
+                                     uint32_t *work);
 
-uint8_t interpreter_debug_after(uint8_t pt,ProtothreadContext *ctx,TurnResult next);
+uint8_t interpreter_debug_after(uint8_t pt, ProtothreadContext *ctx, TurnResult next);
 
 void interpreter_debug_reset(uint8_t pt);
 

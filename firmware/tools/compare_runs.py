@@ -10,9 +10,13 @@ import pathlib
 import re
 import subprocess
 
+
 def parse(text):
-    rows = [tuple(map(int, m.groups())) for line in text.splitlines()
-            if (m := re.fullmatch(r"\s*(\d+)\s+(\d+)\s+(\d+)\s*", line))]
+    rows = [
+        tuple(map(int, m.groups()))
+        for line in text.splitlines()
+        if (m := re.fullmatch(r"\s*(\d+)\s+(\d+)\s+(\d+)\s*", line))
+    ]
     if not 99 <= len(rows) <= 101:
         raise ValueError(f"expected 100 ± 1 publications, got {len(rows)}")
     for i, (time, topic, value) in enumerate(rows):
@@ -22,19 +26,28 @@ def parse(text):
             raise ValueError(f"sample {i}: timestamp {time} outside ±1 ms")
     return rows
 
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("trace", type=pathlib.Path)
     p.add_argument("board", nargs="?", type=pathlib.Path)
     p.add_argument("--run")
     args = p.parse_args()
-    text = subprocess.check_output([args.run, str(args.trace)], text=True) if args.run else args.trace.read_text()
+    text = (
+        subprocess.check_output([args.run, str(args.trace)], text=True)
+        if args.run
+        else args.trace.read_text()
+    )
     rows = parse(text)
     if args.board:
         board = parse(args.board.read_text())
-        if len(board) != len(rows): raise ValueError("different sample counts")
+        if len(board) != len(rows):
+            raise ValueError("different sample counts")
         for pc, b in zip(rows, board):
             if pc[1:] != b[1:] or abs(pc[0] - b[0]) > 1000:
                 raise ValueError(f"PC/board mismatch: {pc} / {b}")
     print(f"OK: {len(rows)} publications, counter and timestamps within tolerance")
-if __name__ == "__main__": main()
+
+
+if __name__ == "__main__":
+    main()

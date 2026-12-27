@@ -5,7 +5,7 @@
  *        and the list of long operations. Backlog: HAL-02.
  *
  * Time is a uint64_t counter that only moves with sim_advance_us. Contexts
- * are only stored: sim_step(id) runs one round. Queues are rings in memory;
+ * are only stored: simStep(id) runs one round. Queues are rings in memory;
  * hal_queue_receive never waits on the PC.
  * TODO(VM-07): SBB_SIM_THREADS=ON (one POSIX thread per context, PC clock).
  */
@@ -22,7 +22,8 @@
 #define SIM_MAX_TIMERS 8
 #define SIM_MAX_OPS 64
 
-struct HalQueue {
+struct HalQueue
+{
     uint16_t slots;
     uint16_t item_size;
     uint16_t head;
@@ -30,19 +31,22 @@ struct HalQueue {
     uint8_t *items;
 };
 
-struct HalLock {
+struct HalLock
+{
     uint8_t taken;
 };
 
-typedef struct {
+typedef struct
+{
     uint32_t period_us;
-    uint64_t next_us;
+    uint64_t nextUs;
     HalQueue *queue;
 } SimTimer;
 
-typedef struct {
+typedef struct
+{
     uint8_t used;
-    uint64_t due_us;
+    uint64_t dueUs;
     uint32_t seq; /* keeps operations with the same due time in order */
     Completion done;
     ErrorCode status;
@@ -51,111 +55,163 @@ typedef struct {
     void *arg;
 } SimOp;
 
-static uint64_t now_us;
+static uint64_t nowUs;
 static HalQueue *queues[SIM_MAX_QUEUES];
-static unsigned queue_count;
+static unsigned queueCount;
 static HalLock *locks[SIM_MAX_QUEUES];
-static unsigned lock_count;
-static uint32_t try_busy_remaining;
-void sim_try_lock_busy(uint32_t attempts) {try_busy_remaining=attempts;}
+static unsigned lockCount;
+static uint32_t tryBusyRemaining;
+
+void simTryLockBusy(uint32_t attempts)
+{
+    tryBusyRemaining = attempts;
+}
+
 static SimTimer timers[SIM_MAX_TIMERS];
-static unsigned timer_count;
+static unsigned timerCount;
 static SimOp ops[SIM_MAX_OPS];
-static uint32_t op_seq;
+static uint32_t opSeq;
 static ContextRound rounds[CONTEXT_COUNT];
-static uint8_t paused_contexts[CONTEXT_COUNT];
-#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
-static int publish_trace_context=-1;
-static uint8_t publish_trace_bound;
+static uint8_t pausedContexts[CONTEXT_COUNT];
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
+    (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+static int publishTraceContext = -1;
+static uint8_t publishTraceBound;
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
 uint32_t hal_row_lock_trace_context(void)
 {
- int id=publish_trace_context;
- if(id<0&&publish_trace_bound)id=CONTEXT_RUNTIME;
- return (id==CONTEXT_RUNTIME?0x100u:0u)|(id>=0?(uint32_t)id+1u:0u);
+    int id = publishTraceContext;
+    if (id < 0 && publishTraceBound)
+    {
+        id = CONTEXT_RUNTIME;
+    }
+    return (id == CONTEXT_RUNTIME ? 0x100u : 0u) | (id >= 0 ? (uint32_t)id + 1u : 0u);
 }
 #endif
 uint8_t hal_runtime_trace_owner(void)
-{return publish_trace_bound&&(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME);}
+{
+    return publishTraceBound && (publishTraceContext < 0 || publishTraceContext == CONTEXT_RUNTIME);
+}
 #endif
-static void *big_blocks[512];
-static uint32_t big_sizes[512],big_used,big_peak,big_limit;
-static unsigned big_count;
+static void *bigBlocks[512];
+static uint32_t bigSizes[512], bigUsed, bigPeak, bigLimit;
+static unsigned bigCount;
 
 /* Backlog: HAL-02. power_on is 1 for sim_reset, 0 for sim_restart; both
  * clear volatile state (time restarts at 0 after a restart too). */
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-extern void sim_deadline_reset(void);
-extern uint64_t sim_deadline_next(void);
-extern void sim_deadline_tick(void);
+extern void simDeadlineReset(void);
+extern uint64_t simDeadlineNext(void);
+extern void simDeadlineTick(void);
 #endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-static void runtime_binding_reset(void);
+static void runtimeBindingReset(void);
 #endif
-void sim_services_reset(int power_on)
+void simServicesReset(int power_on)
 {
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-    sim_deadline_reset();
+    simDeadlineReset();
 #endif
     (void)power_on;
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-    runtime_binding_reset();
+    runtimeBindingReset();
 #endif
-    for (unsigned i = 0; i < queue_count; i++) {
+    for (unsigned i = 0; i < queueCount; i++)
+    {
         free(queues[i]->items);
         free(queues[i]);
     }
-    for (unsigned i = 0; i < lock_count; i++) {
+    for (unsigned i = 0; i < lockCount; i++)
+    {
         free(locks[i]);
     }
-    big_static_reset();
-    for (unsigned i = 0; i < big_count; i++) {
-        free(big_blocks[i]);
+    bigStaticReset();
+    for (unsigned i = 0; i < bigCount; i++)
+    {
+        free(bigBlocks[i]);
     }
-    big_used=big_peak=big_limit=0;
-    queue_count = lock_count = big_count = timer_count = 0;try_busy_remaining=0;
+    bigUsed = bigPeak = bigLimit = 0;
+    queueCount = lockCount = bigCount = timerCount = 0;
+    tryBusyRemaining = 0;
     memset(ops, 0, sizeof ops);
     memset(rounds, 0, sizeof rounds);
-    memset(paused_contexts,0,sizeof paused_contexts);
-    op_seq = 0;
-    now_us = 0;
+    memset(pausedContexts, 0, sizeof pausedContexts);
+    opSeq = 0;
+    nowUs = 0;
 }
 
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 static HalQueue *runtime_events;
-static uint8_t runtime_signaled;
-static void runtime_binding_reset(void){runtime_events=NULL;runtime_signaled=0;
+static uint8_t runtimeSignaled;
+
+static void runtimeBindingReset(void)
+{
+    runtime_events = NULL;
+    runtimeSignaled = 0;
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
- extern void sim_row_lock_trace_reset(void);sim_row_lock_trace_reset();
+    extern void simRowLockTraceReset(void);
+    simRowLockTraceReset();
 #endif
-#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
-publish_trace_bound=0;publish_trace_context=-1;
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
+    (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+    publishTraceBound = 0;
+    publishTraceContext = -1;
 #endif
 }
+
 ErrorCode hal_runtime_bind(HalQueue *q)
-{if(!q)return HAL_INVALID_PARAM;if(runtime_events&&runtime_events!=q)return HAL_BUSY;runtime_events=q;runtime_signaled=0;return ERR_OK;}
-uint8_t hal_runtime_deadline_signal(void){runtime_signaled=1;return 0;}
-ErrorCode hal_runtime_receive(HalQueue *q,void *item,uint32_t us)
 {
-    if(!q||q!=runtime_events||!item)return HAL_INVALID_PARAM;
-#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
-    if(publish_trace_context<0||publish_trace_context==CONTEXT_RUNTIME)publish_trace_bound=1;
+    if (!q)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    if (runtime_events && runtime_events != q)
+    {
+        return HAL_BUSY;
+    }
+    runtime_events = q;
+    runtimeSignaled = 0;
+    return ERR_OK;
+}
+
+uint8_t hal_runtime_deadline_signal(void)
+{
+    runtimeSignaled = 1;
+    return 0;
+}
+
+ErrorCode hal_runtime_receive(HalQueue *q, void *item, uint32_t us)
+{
+    if (!q || q != runtime_events || !item)
+    {
+        return HAL_INVALID_PARAM;
+    }
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
+    (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+    if (publishTraceContext < 0 || publishTraceContext == CONTEXT_RUNTIME)
+    {
+        publishTraceBound = 1;
+    }
 #endif
-    ErrorCode err=hal_queue_receive(q,item,us);
-    if(err==HAL_TIMEOUT&&runtime_signaled){runtime_signaled=0;return HAL_EMPTY;}
+    ErrorCode err = hal_queue_receive(q, item, us);
+    if (err == HAL_TIMEOUT && runtimeSignaled)
+    {
+        runtimeSignaled = 0;
+        return HAL_EMPTY;
+    }
     return err;
 }
 #endif
 
 /* Backlog: HAL-02. */
-ErrorCode hal_context_create(ContextRound round, ContextId id,
-                             ContextGroup group, uint8_t priority,
+ErrorCode hal_context_create(ContextRound round, ContextId id, ContextGroup group, uint8_t priority,
                              uint32_t stack_bytes)
 {
     (void)group;
     (void)priority;
     (void)stack_bytes;
-    if ((unsigned)id >= CONTEXT_COUNT || round == NULL) {
+    if ((unsigned)id >= CONTEXT_COUNT || round == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
     rounds[id] = round;
@@ -163,41 +219,48 @@ ErrorCode hal_context_create(ContextRound round, ContextId id,
 }
 
 /* Backlog: HAL-02. */
-void sim_step(ContextId id)
+void simStep(ContextId id)
 {
-    if ((unsigned)id < CONTEXT_COUNT && rounds[id] != NULL && !paused_contexts[id]) {
-#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
-        int previous=publish_trace_context;publish_trace_context=(int)id;
+    if ((unsigned)id < CONTEXT_COUNT && rounds[id] != NULL && !pausedContexts[id])
+    {
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
+    (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+        int previous = publishTraceContext;
+        publishTraceContext = (int)id;
 #endif
         rounds[id]();
-#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) || (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
-        publish_trace_context=previous;
+#if (defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE) ||                 \
+    (defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE)
+        publishTraceContext = previous;
 #endif
     }
 }
 
 /* Backlog: HAL-02. */
-ErrorCode hal_queue_create(uint16_t slots, uint16_t item_size,
-                           HalQueue **queue)
+ErrorCode hal_queue_create(uint16_t slots, uint16_t item_size, HalQueue **queue)
 {
-    if (slots == 0 || item_size == 0 || queue == NULL) {
+    if (slots == 0 || item_size == 0 || queue == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (queue_count >= SIM_MAX_QUEUES) {
+    if (queueCount >= SIM_MAX_QUEUES)
+    {
         return SYS_OUT_OF_MEMORY;
     }
     HalQueue *q = calloc(1, sizeof *q);
-    if (q == NULL) {
+    if (q == NULL)
+    {
         return SYS_OUT_OF_MEMORY;
     }
     q->items = calloc(slots, item_size);
-    if (q->items == NULL) {
+    if (q->items == NULL)
+    {
         free(q);
         return SYS_OUT_OF_MEMORY;
     }
     q->slots = slots;
     q->item_size = item_size;
-    queues[queue_count++] = q;
+    queues[queueCount++] = q;
     *queue = q;
     return ERR_OK;
 }
@@ -205,15 +268,16 @@ ErrorCode hal_queue_create(uint16_t slots, uint16_t item_size,
 /* Backlog: HAL-02. */
 ErrorCode hal_queue_send(HalQueue *queue, const void *item)
 {
-    if (queue == NULL || item == NULL) {
+    if (queue == NULL || item == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (queue->count >= queue->slots) {
+    if (queue->count >= queue->slots)
+    {
         return HAL_QUEUE_FULL;
     }
     uint16_t tail = (uint16_t)((queue->head + queue->count) % queue->slots);
-    memcpy(queue->items + (size_t)tail * queue->item_size, item,
-           queue->item_size);
+    memcpy(queue->items + (size_t)tail * queue->item_size, item, queue->item_size);
     queue->count++;
     return ERR_OK;
 }
@@ -222,14 +286,15 @@ ErrorCode hal_queue_send(HalQueue *queue, const void *item)
 ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us)
 {
     (void)timeout_us;
-    if (queue == NULL || item == NULL) {
+    if (queue == NULL || item == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (queue->count == 0) {
+    if (queue->count == 0)
+    {
         return HAL_TIMEOUT;
     }
-    memcpy(item, queue->items + (size_t)queue->head * queue->item_size,
-           queue->item_size);
+    memcpy(item, queue->items + (size_t)queue->head * queue->item_size, queue->item_size);
     queue->head = (uint16_t)((queue->head + 1) % queue->slots);
     queue->count--;
     return ERR_OK;
@@ -238,46 +303,61 @@ ErrorCode hal_queue_receive(HalQueue *queue, void *item, uint32_t timeout_us)
 /* Backlog: HAL-02. Locks do nothing without threads. */
 ErrorCode hal_lock_create(HalLock **lock)
 {
-    if (lock == NULL) {
+    if (lock == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (lock_count >= SIM_MAX_QUEUES) {
+    if (lockCount >= SIM_MAX_QUEUES)
+    {
         return SYS_OUT_OF_MEMORY;
     }
     *lock = calloc(1, sizeof **lock);
-    if (*lock == NULL) {
+    if (*lock == NULL)
+    {
         return SYS_OUT_OF_MEMORY;
     }
-    locks[lock_count++] = *lock;
+    locks[lockCount++] = *lock;
     return ERR_OK;
 }
 
 ErrorCode hal_lock(HalLock *lock)
 {
-    if (lock == NULL) {
+    if (lock == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
-    hal_row_lock_trace_take_begin(lock,(uint32_t)(uintptr_t)__builtin_return_address(0));
+    hal_row_lock_trace_take_begin(lock, (uint32_t)(uintptr_t)__builtin_return_address(0));
 #endif
     lock->taken = 1;
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
-    hal_row_lock_trace_take_end(lock,(uint32_t)(uintptr_t)__builtin_return_address(0),1);
+    hal_row_lock_trace_take_end(lock, (uint32_t)(uintptr_t)__builtin_return_address(0), 1);
 #endif
     return ERR_OK;
 }
 
 ErrorCode hal_try_lock(HalLock *lock)
 {
-    if(!lock)return HAL_INVALID_PARAM;
-    if(lock->taken)return HAL_BUSY;
-    if(try_busy_remaining){--try_busy_remaining;return HAL_BUSY;}
+    if (!lock)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    if (lock->taken)
+    {
+        return HAL_BUSY;
+    }
+    if (tryBusyRemaining)
+    {
+        --tryBusyRemaining;
+        return HAL_BUSY;
+    }
     return hal_lock(lock);
 }
 
 ErrorCode hal_unlock(HalLock *lock)
 {
-    if (lock == NULL) {
+    if (lock == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
 #if defined(SBB_DIAG_R2_ROW_LOCK_TRACE) && SBB_DIAG_R2_ROW_LOCK_TRACE
@@ -290,53 +370,63 @@ ErrorCode hal_unlock(HalLock *lock)
 /* Backlog: HAL-02. hal_big_alloc = malloc (freed by sim_reset). */
 ErrorCode hal_big_alloc(uint32_t size, void **ptr)
 {
-    if (ptr == NULL || size == 0) {
+    if (ptr == NULL || size == 0)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (big_count >= sizeof big_blocks / sizeof big_blocks[0] ||
-        (big_limit && (size>big_limit || big_used>big_limit-size))) {
+    if (bigCount >= sizeof bigBlocks / sizeof bigBlocks[0] ||
+        (bigLimit && (size > bigLimit || bigUsed > bigLimit - size)))
+    {
         return SYS_OUT_OF_MEMORY;
     }
     *ptr = calloc(1, size);
-    if (*ptr == NULL) {
+    if (*ptr == NULL)
+    {
         return SYS_OUT_OF_MEMORY;
     }
-    big_blocks[big_count]=*ptr;big_sizes[big_count++]=size;big_used+=size;
-    if(big_used>big_peak)big_peak=big_used;
+    bigBlocks[bigCount] = *ptr;
+    bigSizes[bigCount++] = size;
+    bigUsed += size;
+    if (bigUsed > bigPeak)
+    {
+        bigPeak = bigUsed;
+    }
     return ERR_OK;
 }
 
 /* Backlog: HAL-02. */
 uint64_t hal_time_us(void)
 {
-    return now_us;
+    return nowUs;
 }
 
 /* Backlog: HAL-02. */
 ErrorCode hal_timer_start(uint32_t period_us, HalQueue *queue)
 {
-    if (period_us == 0 || queue == NULL) {
+    if (period_us == 0 || queue == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    if (timer_count >= SIM_MAX_TIMERS) {
+    if (timerCount >= SIM_MAX_TIMERS)
+    {
         return HAL_BUSY;
     }
-    timers[timer_count].period_us = period_us;
-    timers[timer_count].next_us = now_us + period_us;
-    timers[timer_count].queue = queue;
-    timer_count++;
+    timers[timerCount].period_us = period_us;
+    timers[timerCount].nextUs = nowUs + period_us;
+    timers[timerCount].queue = queue;
+    timerCount++;
     return ERR_OK;
 }
 
 /* Backlog: HAL-02. */
-ErrorCode sim_op_schedule(Completion done, uint64_t duration_us,
-                          ErrorCode status, uint16_t length, SimFinish finish,
-                          void *arg)
+ErrorCode simOpSchedule(Completion done, uint64_t duration_us, ErrorCode status, uint16_t length,
+                        SimFinish finish, void *arg)
 {
-    for (unsigned i = 0; i < SIM_MAX_OPS; i++) {
-        if (!ops[i].used) {
-            ops[i] = (SimOp){1, now_us + duration_us, op_seq++, done, status,
-                             length, finish, arg};
+    for (unsigned i = 0; i < SIM_MAX_OPS; i++)
+    {
+        if (!ops[i].used)
+        {
+            ops[i] = (SimOp){1, nowUs + duration_us, opSeq++, done, status, length, finish, arg};
             return ERR_OK;
         }
     }
@@ -344,15 +434,18 @@ ErrorCode sim_op_schedule(Completion done, uint64_t duration_us,
 }
 
 /* Earliest due operation index, or -1. */
-static int next_op(void)
+static int nextOp(void)
 {
     int best = -1;
-    for (unsigned i = 0; i < SIM_MAX_OPS; i++) {
-        if (!ops[i].used) {
+    for (unsigned i = 0; i < SIM_MAX_OPS; i++)
+    {
+        if (!ops[i].used)
+        {
             continue;
         }
-        if (best < 0 || ops[i].due_us < ops[best].due_us ||
-            (ops[i].due_us == ops[best].due_us && ops[i].seq < ops[best].seq)) {
+        if (best < 0 || ops[i].dueUs < ops[best].dueUs ||
+            (ops[i].dueUs == ops[best].dueUs && ops[i].seq < ops[best].seq))
+        {
             best = (int)i;
         }
     }
@@ -360,55 +453,72 @@ static int next_op(void)
 }
 
 /* Backlog: HAL-02. Events are delivered in time order up to the target. */
-void sim_advance_us(uint64_t us)
+void simAdvanceUs(uint64_t us)
 {
-    const uint64_t target = now_us + us;
-    for (;;) {
+    const uint64_t target = nowUs + us;
+    for (;;)
+    {
         uint64_t next = target;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-        if(sim_deadline_next()<next)next=sim_deadline_next();
-#endif
-        int op = next_op();
-        if (op >= 0 && ops[op].due_us < next) {
-            next = ops[op].due_us;
+        if (simDeadlineNext() < next)
+        {
+            next = simDeadlineNext();
         }
-        for (unsigned t = 0; t < timer_count; t++) {
-            if (timers[t].next_us < next) {
-                next = timers[t].next_us;
+#endif
+        int op = nextOp();
+        if (op >= 0 && ops[op].dueUs < next)
+        {
+            next = ops[op].dueUs;
+        }
+        for (unsigned t = 0; t < timerCount; t++)
+        {
+            if (timers[t].nextUs < next)
+            {
+                next = timers[t].nextUs;
             }
         }
-        now_us = next;
+        nowUs = next;
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
-        sim_deadline_tick();
+        simDeadlineTick();
 #endif
-        sim_capture_tick(now_us);sim_sampler_tick(now_us);sim_analog_finite_tick(now_us);
-        sim_system_tick(now_us);
+        simCaptureTick(nowUs);
+        simSamplerTick(nowUs);
+        simAnalogFiniteTick(nowUs);
+        simSystemTick(nowUs);
         int fired = 0;
-        for (unsigned t = 0; t < timer_count; t++) {
-            if (timers[t].next_us <= now_us) {
+        for (unsigned t = 0; t < timerCount; t++)
+        {
+            if (timers[t].nextUs <= nowUs)
+            {
                 HalCompletion tick = {HAL_OPERATION_TIMER, ERR_OK, 0};
                 (void)hal_queue_send(timers[t].queue, &tick); /* full: lost */
-                timers[t].next_us += timers[t].period_us;
+                timers[t].nextUs += timers[t].period_us;
                 fired = 1;
             }
         }
-        while ((op = next_op()) >= 0 && ops[op].due_us <= now_us) {
+        while ((op = nextOp()) >= 0 && ops[op].dueUs <= nowUs)
+        {
             SimOp done = ops[op];
             ops[op].finish = NULL; /* Keep descriptor reserved through delivery. */
-            if (done.finish != NULL) {
+            if (done.finish != NULL)
+            {
                 done.finish(done.arg);
             }
-            if (done.done.queue != NULL) {
-                HalCompletion c = {done.done.operation_id, done.status,
-                                   done.length};
-                if(hal_queue_send(done.done.queue,&c)!=ERR_OK) {
-                    ops[op].due_us=now_us+1;fired=1;continue;
+            if (done.done.queue != NULL)
+            {
+                HalCompletion c = {done.done.operation_id, done.status, done.length};
+                if (hal_queue_send(done.done.queue, &c) != ERR_OK)
+                {
+                    ops[op].dueUs = nowUs + 1;
+                    fired = 1;
+                    continue;
                 }
             }
-            ops[op].used=0;
+            ops[op].used = 0;
             fired = 1;
         }
-        if (now_us >= target && !fired) {
+        if (nowUs >= target && !fired)
+        {
             break;
         }
     }
@@ -417,37 +527,99 @@ void sim_advance_us(uint64_t us)
 /* PRG-02: remove scratch from the reset registry, preventing double free. */
 ErrorCode hal_big_free(void *ptr)
 {
-    if(big_static_reserved(ptr))return HAL_INVALID_PARAM;
-    for (unsigned i=0;i<big_count;i++) if (big_blocks[i]==ptr) {
-        free(ptr);big_used-=big_sizes[i];--big_count;big_blocks[i]=big_blocks[big_count];big_sizes[i]=big_sizes[big_count];return ERR_OK;
+    if (bigStaticReserved(ptr))
+    {
+        return HAL_INVALID_PARAM;
+    }
+    for (unsigned i = 0; i < bigCount; i++)
+    {
+        if (bigBlocks[i] == ptr)
+        {
+            free(ptr);
+            bigUsed -= bigSizes[i];
+            --bigCount;
+            bigBlocks[i] = bigBlocks[bigCount];
+            bigSizes[i] = bigSizes[bigCount];
+            return ERR_OK;
+        }
     }
     return HAL_INVALID_PARAM;
 }
-ErrorCode hal_queue_wait_startup(HalQueue *queue,void *item,uint32_t timeout_us)
+
+ErrorCode hal_queue_wait_startup(HalQueue *queue, void *item, uint32_t timeout_us)
 {
-    uint64_t deadline=now_us+timeout_us;
-    for(;;) {
-        ErrorCode err=hal_queue_receive(queue,item,0);
-        if(err!=HAL_TIMEOUT || now_us>=deadline)return err;
-        uint64_t next=deadline;
-        for(unsigned i=0;i<SIM_MAX_OPS;++i)if(ops[i].used && ops[i].due_us<next)next=ops[i].due_us;
-        if(next<=now_us)next=now_us+1;
-        if(next>deadline)next=deadline;
-        sim_advance_us(next-now_us);
+    uint64_t deadline = nowUs + timeout_us;
+    for (;;)
+    {
+        ErrorCode err = hal_queue_receive(queue, item, 0);
+        if (err != HAL_TIMEOUT || nowUs >= deadline)
+        {
+            return err;
+        }
+        uint64_t next = deadline;
+        for (unsigned i = 0; i < SIM_MAX_OPS; ++i)
+        {
+            if (ops[i].used && ops[i].dueUs < next)
+            {
+                next = ops[i].dueUs;
+            }
+        }
+        if (next <= nowUs)
+        {
+            next = nowUs + 1;
+        }
+        if (next > deadline)
+        {
+            next = deadline;
+        }
+        simAdvanceUs(next - nowUs);
     }
 }
 
-uint8_t sim_context_created(ContextId id) {return (unsigned)id<CONTEXT_COUNT && rounds[id]!=NULL;}
+uint8_t simContextCreated(ContextId id)
+{
+    return (unsigned)id < CONTEXT_COUNT && rounds[id] != NULL;
+}
 
-void sim_context_pause(ContextId id,uint8_t paused) {if((unsigned)id<CONTEXT_COUNT)paused_contexts[id]=paused!=0;}
+void simContextPause(ContextId id, uint8_t paused)
+{
+    if ((unsigned)id < CONTEXT_COUNT)
+    {
+        pausedContexts[id] = paused != 0;
+    }
+}
+
 /* PRG-02/HLT-02: opt-in real PSRAM capacity for integration tests. Heap
  * fragmentation/allocator overhead remain hardware measurements. */
-void sim_set_big_memory_limit(uint32_t bytes) {big_limit=bytes;}
-void sim_big_memory_usage(uint32_t *used,uint32_t *peak)
-{if(used)*used=big_used;if(peak)*peak=big_peak;}
-uint32_t sim_big_memory_available(void)
-{uint32_t free=big_limit?(big_used<big_limit?big_limit-big_used:0):UINT32_MAX;return free;}
+void simSetBigMemoryLimit(uint32_t bytes)
+{
+    bigLimit = bytes;
+}
 
-void hal_context_cooperate(void) {}
-ErrorCode sim_system_start_clock(void){return ERR_OK;}
+void simBigMemoryUsage(uint32_t *used, uint32_t *peak)
+{
+    if (used)
+    {
+        *used = bigUsed;
+    }
+    if (peak)
+    {
+        *peak = bigPeak;
+    }
+}
+
+uint32_t simBigMemoryAvailable(void)
+{
+    uint32_t free = bigLimit ? (bigUsed < bigLimit ? bigLimit - bigUsed : 0) : UINT32_MAX;
+    return free;
+}
+
+void hal_context_cooperate(void)
+{
+}
+
+ErrorCode simSystemStartClock(void)
+{
+    return ERR_OK;
+}
 #endif

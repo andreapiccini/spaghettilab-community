@@ -19,7 +19,8 @@
 #define BOARD_NO_ADC 0xFF
 
 /** One row: name, gate bits on the TCA9555 expander, MCU pin, ADC. */
-typedef struct {
+typedef struct
+{
     const char *name;
     uint8_t expander_addr; /**< I2C address of the gate expander */
     uint8_t p_bit;         /**< expander bit 0-15 of the P gate (to VPORT) */
@@ -32,7 +33,8 @@ typedef struct {
 extern const RowPin board_rows[BOARD_ROW_COUNT];
 
 /** A control signal and its MCU pin. */
-typedef struct {
+typedef struct
+{
     SignalId id;
     uint8_t mcu_pin;
     uint8_t active_level;
@@ -41,7 +43,8 @@ typedef struct {
 extern const SignalPin board_signals[BOARD_SIGNAL_COUNT];
 
 /** Bus pins. I2C: SDA, SCL; SPI: SCLK, MOSI, MISO, CS; UART: TX, RX. */
-typedef struct {
+typedef struct
+{
     BusId id;
     uint8_t pin[4];
     uint32_t hz;
@@ -49,7 +52,8 @@ typedef struct {
 
 extern const BusPins board_buses[BOARD_BUS_COUNT];
 
-typedef struct {
+typedef struct
+{
     uint8_t tx, rx;
 } CanPins;
 
@@ -57,16 +61,18 @@ extern const CanPins board_can;
 
 /** CH446Q matrix driven through a TCA9555 (P00 RST, P01 DAT, P02 CS/CK,
  *  P03 STB). */
-typedef struct {
+typedef struct
+{
     uint8_t expander_addr;
 } MatrixPins;
 
 extern const MatrixPins board_matrix;
 
 /** Limits used by safety and the generator. */
-typedef struct {
-    uint16_t fixed_limit_ma;   /**< hardware limiter (to be measured) */
-    uint16_t full_scale_ma;    /**< INA226 full scale with the shunt */
+typedef struct
+{
+    uint16_t fixed_limit_ma; /**< hardware limiter (to be measured) */
+    uint16_t full_scale_ma;  /**< INA226 full scale with the shunt */
     uint16_t shunt_mohm;
     uint16_t matrix_switch_ma; /**< CH446Q switch current */
     uint16_t matrix_ron_ohm;   /**< switch on-resistance (to be measured) */

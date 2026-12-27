@@ -8,4 +8,4 @@
 #include <stdint.h>
 
 /** Backlog: HAL-12. Interrupts seen and longest immediate part (µs). */
-void esp32s3_irq_stats(uint32_t *events, uint32_t *max_us);
+void esp32s3IrqStats(uint32_t *events, uint32_t *max_us);

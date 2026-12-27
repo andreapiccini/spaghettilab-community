@@ -6,4 +6,4 @@ ErrorCode radio_ble_connect(void);
 void radio_ble_disable(void);
 ErrorCode radio_ble_disconnect(uint32_t generation);
 ErrorCode radio_ble_key(const uint8_t psk[32]);
-ErrorCode radio_ble_random(uint8_t *bytes,uint16_t length);
+ErrorCode radio_ble_random(uint8_t *bytes, uint16_t length);

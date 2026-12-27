@@ -16,4 +16,4 @@ extern HalQueue *queue_can;     /**< 32 x CanFrame */
 extern HalQueue *queue_system;  /**< 8 x HalCompletion (10 ms timer) */
 
 /** Create the queues, start the timers and the five contexts. */
-ErrorCode contexts_start(uint8_t boot_saved_program, ErrorCode (*prepare)(void *), void *argument);
+ErrorCode contexts_start(uint8_t bootSavedProgram, ErrorCode (*prepare)(void *), void *argument);

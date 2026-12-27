@@ -1,0 +1,34 @@
+BasedOnStyle: LLVM
+Language: Cpp
+IndentWidth: 4
+ContinuationIndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+BreakBeforeBraces: Allman
+InsertBraces: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+SpaceBeforeParens: ControlStatements
+PointerAlignment: Right
+DerivePointerAlignment: false
+IndentCaseLabels: true
+IndentPPDirectives: None
+SortIncludes: Never
+IncludeBlocks: Preserve
+SortUsingDeclarations: Never
+BreakStringLiterals: false
+SeparateDefinitionBlocks: Always
+SkipMacroDefinitionBody: false
+StatementMacros:
+  - VM_FRAGMENT_START
+  - VM_TURN_ENTER
+  - VM_TURN_POLL
+  - VM_DEBUG_CHECK
+  - VM_DEBUG_AFTER
+  - VM_TURN_SERVICE_POLL
+  - VM_TURN_INIT
+  - VM_TURN_EXHAUSTED

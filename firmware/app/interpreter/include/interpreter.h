@@ -30,18 +30,25 @@
 #define VM_NO_DEVICE 0xFFFFu
 
 /** Result of one turn (VM-03). */
-typedef enum { TURN_READY, TURN_WAITING, TURN_FINISHED, TURN_ERROR } TurnResult;
+typedef enum
+{
+    TURN_READY,
+    TURN_WAITING,
+    TURN_FINISHED,
+    TURN_ERROR
+} TurnResult;
 
 /** One protothread (manual 7.5 "Contesto del protothread"). Read by the
  *  scheduler. Backlog: VM-01. */
-typedef struct {
-    uint16_t chapter;      /**< index in section 0 */
-    uint16_t device;       /**< driver instance; VM_NO_DEVICE for programs */
-    uint8_t state;         /**< ProtothreadState */
-    uint8_t sp;            /**< stack cells in use */
-    uint8_t rsp;           /**< return levels in use */
-    uint8_t wait_reason;   /**< WaitReason */
-    uint32_t pc;           /**< offset in section 7 (code) */
+typedef struct
+{
+    uint16_t chapter;    /**< index in section 0 */
+    uint16_t device;     /**< driver instance; VM_NO_DEVICE for programs */
+    uint8_t state;       /**< ProtothreadState */
+    uint8_t sp;          /**< stack cells in use */
+    uint8_t rsp;         /**< return levels in use */
+    uint8_t wait_reason; /**< WaitReason */
+    uint32_t pc;         /**< offset in section 7 (code) */
     uint32_t stack[VM_STACK_CELLS];
     uint32_t locals[VM_LOCALS];
     uint32_t return_stack[VM_RETURN_LEVELS];
@@ -53,11 +60,11 @@ typedef struct {
     uint8_t retry_pending; /**< IO-01: an arbitration SYSCALL is rewound. */
     uint16_t retry_service;
     uint64_t retry_deadline;
-    uint16_t error_code;   /**< after a trap */
-    uint16_t instr_count;  /**< instructions in the current turn */
+    uint16_t error_code;  /**< after a trap */
+    uint16_t instr_count; /**< instructions in the current turn */
     uint32_t error_pc;
-    uint8_t debug_flags;   /**< bit0 paused, bit1 one step */
-    uint32_t turn_us_max;  /**< longest turn */
+    uint8_t debug_flags;  /**< bit0 paused, bit1 one step */
+    uint32_t turn_us_max; /**< longest turn */
 } ProtothreadContext;
 
 /** Forget the package and every context. Backlog: FND-01, VM-01. */
@@ -124,25 +131,30 @@ ErrorCode interpreter_release_operation(uint16_t id);
 ErrorCode interpreter_unload(void);
 
 /** Finish an expired arbitration wait without retrying its hardware access. */
-ErrorCode interpreter_expire_retry(uint8_t pt,ErrorCode status);
+ErrorCode interpreter_expire_retry(uint8_t pt, ErrorCode status);
 
 /** DEV-01: preflight a driver chapter without creating a partial instance. */
-ErrorCode interpreter_driver_info(uint16_t chapter,uint16_t *class_id);
+ErrorCode interpreter_driver_info(uint16_t chapter, uint16_t *class_id);
 
 /** DEV-02: deliver a pending driver command, or DEV_NO_COMMAND. */
 ErrorCode interpreter_take_command(uint8_t pt);
 
 /** DBG-01: Runtime-owned breakpoint table (D19), ids 0..15. pc is an
  * absolute section-7 offset, restricted to this instance's chapter. */
-typedef struct {
-    uint8_t id,protothread;uint32_t pc;uint8_t condition[64],condition_len;
-    uint16_t count_target,count;uint8_t log_only;
+typedef struct
+{
+    uint8_t id, protothread;
+    uint32_t pc;
+    uint8_t condition[64], condition_len;
+    uint16_t count_target, count;
+    uint8_t log_only;
 } Breakpoint;
-typedef void (*DebugHook)(uint8_t pt,uint32_t pc,uint8_t breakpoint_id);
+
+typedef void (*DebugHook)(uint8_t pt, uint32_t pc, uint8_t breakpoint_id);
 ErrorCode interpreter_set_debug_hook(DebugHook hook);
 ErrorCode interpreter_set_breakpoint(const Breakpoint *bp);
 ErrorCode interpreter_remove_breakpoint(uint8_t id);
-ErrorCode interpreter_is_instruction_start(uint8_t pt,uint32_t pc);
+ErrorCode interpreter_is_instruction_start(uint8_t pt, uint32_t pc);
 /** Clear debug pause flags without restarting completed PTs or cancelling waits. */
 void interpreter_clear_debug(void);
 
@@ -151,36 +163,50 @@ uint32_t interpreter_program_epoch(void);
 
 /** DBG-02: Runtime-only, read-only expression bytecode, <=64 bytes/steps,
  * a separate 8-cell operand stack. Empty condition is true. */
-ErrorCode interpreter_validate_condition(const uint8_t *code,uint8_t len);
-ErrorCode interpreter_eval_condition(uint8_t pt,const uint8_t *code,uint8_t len,int32_t *result);
+ErrorCode interpreter_validate_condition(const uint8_t *code, uint8_t len);
+ErrorCode interpreter_eval_condition(uint8_t pt, const uint8_t *code, uint8_t len, int32_t *result);
 
 /** DBG-03: hook ids 0..15 remain breakpoint ids; reserved stop reasons. */
-#define DEBUG_HOOK_STEP  ((uint8_t)0xfe)
+#define DEBUG_HOOK_STEP ((uint8_t)0xfe)
 #define DEBUG_HOOK_PAUSE ((uint8_t)0xff)
 #define DEBUG_HOOK_WATCH ((uint8_t)0xfd)
-typedef enum { DEBUG_PAUSE, DEBUG_RESUME, DEBUG_STEP } DebugCommand;
+
+typedef enum
+{
+    DEBUG_PAUSE,
+    DEBUG_RESUME,
+    DEBUG_STEP
+} DebugCommand;
+
 /** Runtime boundary only. Resume never resolves/cancels an actual wait. */
-ErrorCode interpreter_debug_control(uint8_t pt,DebugCommand command);
-typedef struct {
-    uint32_t stack[VM_STACK_CELLS],locals[VM_LOCALS],globals[VM_GLOBALS];
-    uint32_t pc,error_pc;uint16_t error;uint8_t sp,state,debug_flags;
+ErrorCode interpreter_debug_control(uint8_t pt, DebugCommand command);
+
+typedef struct
+{
+    uint32_t stack[VM_STACK_CELLS], locals[VM_LOCALS], globals[VM_GLOBALS];
+    uint32_t pc, error_pc;
+    uint16_t error;
+    uint8_t sp, state, debug_flags;
 } InterpreterVariables;
+
 /** Paused or terminal PT only; the copy is stable independently of later IO. */
-ErrorCode interpreter_debug_snapshot(uint8_t pt,InterpreterVariables *snapshot);
+ErrorCode interpreter_debug_snapshot(uint8_t pt, InterpreterVariables *snapshot);
 
 /** DBG-04: pause this live PT with watchpoint reason; never cancels waits. */
 ErrorCode interpreter_debug_watch_pause(uint8_t pt);
 
 #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
 /** Runtime only, unchanged ISA; bounded priority turn or safe flag polling. */
-ErrorCode interpreter_run_deadline_turn(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt);
+ErrorCode interpreter_run_deadline_turn(uint8_t pt, TurnResult *result, uint16_t limit,
+                                        uint8_t preempt);
 #endif
 
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
 /** Runtime-owned continuation byte, cleared on program replacement/reset.
  * Budget/pending preserves logical instr_count; explicit yield/wait/trap closes.
  * No new ISA or callback and no concurrent access to the context. */
-ErrorCode interpreter_run_fragment(uint8_t pt,TurnResult *result,uint16_t limit,uint8_t preempt,uint8_t *continuation);
+ErrorCode interpreter_run_fragment(uint8_t pt, TurnResult *result, uint16_t limit, uint8_t preempt,
+                                   uint8_t *continuation);
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
 /** Runtime/pre-task only. Invalidation token, never concurrent VM authorization. */
 uint32_t interpreter_status_revision(void);
@@ -191,5 +217,6 @@ void interpreter_status_changed(void);
 
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
 /** Runtime only, exact epoch/continuation correlation; never called by worker. */
-ErrorCode interpreter_publication_done(uint8_t pt,uint32_t epoch,uint32_t pc,uint8_t args,ErrorCode result);
+ErrorCode interpreter_publication_done(uint8_t pt, uint32_t epoch, uint32_t pc, uint8_t args,
+                                       ErrorCode result);
 #endif

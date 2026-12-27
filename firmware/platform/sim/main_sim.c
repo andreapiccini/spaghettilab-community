@@ -11,19 +11,24 @@
 
 int main(void)
 {
-    sim_reset(); /* establish modeled reset state before the common entry */
+    simReset(); /* establish modeled reset state before the common entry */
     firmware_start();
     BoardMode mode;
     int failed = mode_manager_current(&mode) != ERR_OK;
-    if (!failed) {
-        for (unsigned id = 0; id < CONTEXT_COUNT; ++id) {
+    if (!failed)
+    {
+        for (unsigned id = 0; id < CONTEXT_COUNT; ++id)
+        {
             /* An empty model has no gate expanders: Recovery deliberately
              * starts only Safety, Comm and System, just like the board. */
-            int expected = mode != BOARD_MODE_RECOVERY ||
-                (id != CONTEXT_CAN && id != CONTEXT_RUNTIME);
-            if (sim_context_created((ContextId)id) != expected) failed = 1;
+            int expected =
+                mode != BOARD_MODE_RECOVERY || (id != CONTEXT_CAN && id != CONTEXT_RUNTIME);
+            if (simContextCreated((ContextId)id) != expected)
+            {
+                failed = 1;
+            }
         }
     }
-    sim_reset(); /* join native contexts before releasing their modeled memory */
+    simReset(); /* join native contexts before releasing their modeled memory */
     return failed;
 }

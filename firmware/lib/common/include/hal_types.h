@@ -16,7 +16,8 @@
 typedef uint8_t RowId;
 
 /** Board signals that are not rows (BSP maps them to pins). */
-typedef enum {
+typedef enum
+{
     SIGNAL_VPORT_SEL,
     SIGNAL_VPORT_EN,
     SIGNAL_GEN_PWM,
@@ -25,13 +26,15 @@ typedef enum {
 } SignalId;
 
 /** A row or a signal. */
-typedef struct {
+typedef struct
+{
     uint8_t is_signal; /**< 0 = id is a RowId, 1 = id is a SignalId */
     uint8_t id;
 } PinRef;
 
 /** Buses known to the HAL. */
-typedef enum {
+typedef enum
+{
     BUS_I2C_INTERNAL, /**< on-board chips, owned by the safety context (D84) */
     BUS_I2C_USER,     /**< Qwiic connector */
     BUS_SPI_EXP,
@@ -39,7 +42,8 @@ typedef enum {
 } BusId;
 
 /** Persistent memory partitions (manual 11 "scelte_implementazione"). */
-typedef enum {
+typedef enum
+{
     PARTITION_PKG_0,
     PARTITION_PKG_1,
     PARTITION_TOPOLOGY,
@@ -59,13 +63,15 @@ typedef struct HalLock HalLock;
 #define HAL_OPERATION_TIMER ((uint16_t)0xFFFF)
 
 /** Where to send the completion notice of a long operation (D66). */
-typedef struct {
+typedef struct
+{
     HalQueue *queue;
     uint16_t operation_id;
 } Completion;
 
 /** Completion notice put in the queue when a long operation ends. */
-typedef struct {
+typedef struct
+{
     uint16_t operation_id;
     ErrorCode status;
     uint16_t length; /**< bytes / items received, when meaningful */

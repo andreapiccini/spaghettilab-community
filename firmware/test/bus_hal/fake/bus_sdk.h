@@ -35,33 +35,71 @@ typedef void (*TaskFunction_t)(void *);
 typedef void *i2c_master_bus_handle_t;
 typedef void *i2c_master_dev_handle_t;
 typedef void *spi_device_handle_t;
-typedef struct {int i2c_port,sda_io_num,scl_io_num,clk_source;unsigned glitch_ignore_cnt;struct {unsigned enable_internal_pullup;} flags;} i2c_master_bus_config_t;
-typedef struct {int dev_addr_length;uint16_t device_address;uint32_t scl_speed_hz;} i2c_device_config_t;
-typedef struct {int sclk_io_num,mosi_io_num,miso_io_num,quadwp_io_num,quadhd_io_num;} spi_bus_config_t;
-typedef struct {int mode,clock_speed_hz,spics_io_num,queue_size;} spi_device_interface_config_t;
-typedef struct {size_t length,rxlength;const void *tx_buffer;void *rx_buffer;} spi_transaction_t;
-typedef struct {int baud_rate,data_bits,parity,stop_bits,flow_ctrl,source_clk;} uart_config_t;
-QueueHandle_t xQueueCreate(unsigned,unsigned);
+
+typedef struct
+{
+    int i2c_port, sda_io_num, scl_io_num, clk_source;
+    unsigned glitch_ignore_cnt;
+
+    struct
+    {
+        unsigned enable_internal_pullup;
+    } flags;
+} i2c_master_bus_config_t;
+
+typedef struct
+{
+    int dev_addr_length;
+    uint16_t device_address;
+    uint32_t scl_speed_hz;
+} i2c_device_config_t;
+
+typedef struct
+{
+    int sclk_io_num, mosi_io_num, miso_io_num, quadwp_io_num, quadhd_io_num;
+} spi_bus_config_t;
+
+typedef struct
+{
+    int mode, clock_speed_hz, spics_io_num, queue_size;
+} spi_device_interface_config_t;
+
+typedef struct
+{
+    size_t length, rxlength;
+    const void *tx_buffer;
+    void *rx_buffer;
+} spi_transaction_t;
+
+typedef struct
+{
+    int baud_rate, data_bits, parity, stop_bits, flow_ctrl, source_clk;
+} uart_config_t;
+
+QueueHandle_t xQueueCreate(unsigned, unsigned);
 void vQueueDelete(QueueHandle_t);
-BaseType_t xQueueSend(QueueHandle_t,const void *,TickType_t);
-BaseType_t xQueueReceive(QueueHandle_t,void *,TickType_t);
-BaseType_t xTaskCreatePinnedToCore(TaskFunction_t,const char *,uint32_t,void *,UBaseType_t,TaskHandle_t *,BaseType_t);
+BaseType_t xQueueSend(QueueHandle_t, const void *, TickType_t);
+BaseType_t xQueueReceive(QueueHandle_t, void *, TickType_t);
+BaseType_t xTaskCreatePinnedToCore(TaskFunction_t, const char *, uint32_t, void *, UBaseType_t,
+                                   TaskHandle_t *, BaseType_t);
 void vTaskDelay(TickType_t);
-void *heap_caps_calloc(size_t,size_t,unsigned);
+void *heap_caps_calloc(size_t, size_t, unsigned);
 void heap_caps_free(void *);
-esp_err_t i2c_new_master_bus(const i2c_master_bus_config_t *,i2c_master_bus_handle_t *);
-esp_err_t i2c_master_probe(i2c_master_bus_handle_t,uint16_t,int);
-esp_err_t i2c_master_bus_add_device(i2c_master_bus_handle_t,const i2c_device_config_t *,i2c_master_dev_handle_t *);
+esp_err_t i2c_new_master_bus(const i2c_master_bus_config_t *, i2c_master_bus_handle_t *);
+esp_err_t i2c_master_probe(i2c_master_bus_handle_t, uint16_t, int);
+esp_err_t i2c_master_bus_add_device(i2c_master_bus_handle_t, const i2c_device_config_t *,
+                                    i2c_master_dev_handle_t *);
 esp_err_t i2c_master_bus_rm_device(i2c_master_dev_handle_t);
-esp_err_t i2c_master_transmit_receive(i2c_master_dev_handle_t,const uint8_t *,size_t,uint8_t *,size_t,int);
-esp_err_t i2c_master_transmit(i2c_master_dev_handle_t,const uint8_t *,size_t,int);
-esp_err_t i2c_master_receive(i2c_master_dev_handle_t,uint8_t *,size_t,int);
-esp_err_t spi_bus_initialize(int,const spi_bus_config_t *,int);
-esp_err_t spi_bus_add_device(int,const spi_device_interface_config_t *,spi_device_handle_t *);
-esp_err_t spi_device_transmit(spi_device_handle_t,spi_transaction_t *);
-esp_err_t uart_driver_install(int,int,int,int,void *,int);
+esp_err_t i2c_master_transmit_receive(i2c_master_dev_handle_t, const uint8_t *, size_t, uint8_t *,
+                                      size_t, int);
+esp_err_t i2c_master_transmit(i2c_master_dev_handle_t, const uint8_t *, size_t, int);
+esp_err_t i2c_master_receive(i2c_master_dev_handle_t, uint8_t *, size_t, int);
+esp_err_t spi_bus_initialize(int, const spi_bus_config_t *, int);
+esp_err_t spi_bus_add_device(int, const spi_device_interface_config_t *, spi_device_handle_t *);
+esp_err_t spi_device_transmit(spi_device_handle_t, spi_transaction_t *);
+esp_err_t uart_driver_install(int, int, int, int, void *, int);
 esp_err_t uart_driver_delete(int);
-esp_err_t uart_param_config(int,const uart_config_t *);
-esp_err_t uart_set_pin(int,int,int,int,int);
-int uart_write_bytes(int,const void *,size_t);
-int uart_read_bytes(int,void *,uint32_t,TickType_t);
+esp_err_t uart_param_config(int, const uart_config_t *);
+esp_err_t uart_set_pin(int, int, int, int, int);
+int uart_write_bytes(int, const void *, size_t);
+int uart_read_bytes(int, void *, uint32_t, TickType_t);

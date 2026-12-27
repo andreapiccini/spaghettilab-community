@@ -10,4 +10,4 @@ ErrorCode led_manager_on_completion(const HalCompletion *completion);
 
 #include "sbb_types.h"
 /** LED-02: thread-safe mode snapshot; System owns the actual LED transfer. */
-ErrorCode led_manager_show_mode(BoardMode mode,uint8_t percent);
+ErrorCode led_manager_show_mode(BoardMode mode, uint8_t percent);

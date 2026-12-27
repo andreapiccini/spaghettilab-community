@@ -24,7 +24,8 @@
 #if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
 #include "vm_fast_tail_full_sbp.h"
 #include "vm_fast_tail_partial_sbp.h"
-extern volatile uint32_t sbb_vm_code_tail_bytes,sbb_vm_code_tail_offset,sbb_vm_code_tail_available;
+extern volatile uint32_t sbb_vm_code_tail_bytes, sbb_vm_code_tail_offset,
+    sbb_vm_code_tail_available;
 #endif
 
 static uint8_t big_zone[4096];
@@ -45,8 +46,8 @@ void tearDown(void)
 /* VM-01 row 1: 3 protothreads -> 3 contexts at their entry points. */
 static void test_three_protothreads(void)
 {
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_load(three_protothreads_sbp,
-                                                      sizeof three_protothreads_sbp));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK, interpreter_load(three_protothreads_sbp, sizeof three_protothreads_sbp));
     uint8_t count = 0;
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_count(&count));
     TEST_ASSERT_EQUAL_UINT8(3, count);
@@ -55,7 +56,8 @@ static void test_three_protothreads(void)
     const uint32_t entry[3] = {0, 2, 6};
     const uint16_t chapter[3] = {0, 1, 3};
     const uint8_t state[3] = {PT_READY, PT_READY, PT_DONE};
-    for (uint8_t pt = 0; pt < 3; pt++) {
+    for (uint8_t pt = 0; pt < 3; pt++)
+    {
         ProtothreadContext *ctx;
         TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_context(pt, &ctx));
         TEST_ASSERT_EQUAL_UINT32(entry[pt], ctx->pc);
@@ -69,14 +71,14 @@ static void test_three_protothreads(void)
 /* VM-01 row 2: 33 protothreads -> PRG_LIMITS. */
 static void test_too_many_protothreads(void)
 {
-    TEST_ASSERT_EQUAL_UINT16(PRG_LIMITS, interpreter_load(too_many_protothreads_sbp,
-                                                          sizeof too_many_protothreads_sbp));
+    TEST_ASSERT_EQUAL_UINT16(
+        PRG_LIMITS, interpreter_load(too_many_protothreads_sbp, sizeof too_many_protothreads_sbp));
 }
 
 static void test_driver_instance_and_reset(void)
 {
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_load(three_protothreads_sbp,
-                                                      sizeof three_protothreads_sbp));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK, interpreter_load(three_protothreads_sbp, sizeof three_protothreads_sbp));
     uint8_t pt;
     TEST_ASSERT_EQUAL_UINT16(SYS_INVALID_VALUE, interpreter_add_instance(0, 1, &pt));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_add_instance(2, 7, &pt));
@@ -96,14 +98,13 @@ static void test_driver_instance_and_reset(void)
 static void test_big_buffer_needs_zone(void)
 {
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_set_big_zone(NULL, 0));
-    TEST_ASSERT_EQUAL_UINT16(PRG_LIMITS, interpreter_load(three_protothreads_sbp,
-                                                          sizeof three_protothreads_sbp));
+    TEST_ASSERT_EQUAL_UINT16(
+        PRG_LIMITS, interpreter_load(three_protothreads_sbp, sizeof three_protothreads_sbp));
 }
 
 static void test_truncated_package_refused(void)
 {
-    TEST_ASSERT_EQUAL_UINT16(PRG_VERIFY_FAILED,
-                             interpreter_load(three_protothreads_sbp, 40));
+    TEST_ASSERT_EQUAL_UINT16(PRG_VERIFY_FAILED, interpreter_load(three_protothreads_sbp, 40));
 }
 
 /* ---- VM-03 ---- */
@@ -168,11 +169,15 @@ static void test_all_truncated_or_invalid_opcodes_preserve_trap(void)
     uint8_t bytes[sizeof turns_sbp];
     memcpy(bytes, turns_sbp, sizeof bytes);
     const unsigned idx = 16u + 7u * 8u;
-    const uint32_t code_offset = (uint32_t)bytes[idx] |
-        ((uint32_t)bytes[idx+1] << 8) | ((uint32_t)bytes[idx+2] << 16) |
-        ((uint32_t)bytes[idx+3] << 24);
-    for (unsigned op = 0; op < 256; ++op) {
-        if (opcode_table[op].operand_bytes == 0) continue;
+    const uint32_t code_offset = (uint32_t)bytes[idx] | ((uint32_t)bytes[idx + 1] << 8) |
+                                 ((uint32_t)bytes[idx + 2] << 16) |
+                                 ((uint32_t)bytes[idx + 3] << 24);
+    for (unsigned op = 0; op < 256; ++op)
+    {
+        if (opcode_table[op].operand_bytes == 0)
+        {
+            continue;
+        }
         bytes[code_offset + 13u] = (uint8_t)op;
         TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(bytes, sizeof bytes));
         TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
@@ -237,8 +242,8 @@ static void test_trap_event_and_log(void)
 {
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, interpreter_load(turns_sbp, sizeof turns_sbp));
     uint8_t x;
-    TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SYSTEM,
-                                                                 SUBSCRIBER_DRIVER, NULL, &x));
+    TEST_ASSERT_EQUAL_UINT16(
+        ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_DRIVER, NULL, &x));
     TEST_ASSERT_EQUAL_UINT16(ERR_OK, internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR, x, NULL));
     TEST_ASSERT_EQUAL_INT(TURN_ERROR, turn(1));
     Event e;
@@ -262,76 +267,108 @@ static void test_trap_event_and_log(void)
 
 static void test_exact_jnz_counter_reaches_ten(void)
 {
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_acceptance_sbp,sizeof vm_acceptance_sbp));
-    TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));ProtothreadContext *ctx;
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
-    TEST_ASSERT_EQUAL(10,ctx->locals[0]);TEST_ASSERT_EQUAL(0,ctx->locals[1]);
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(vm_acceptance_sbp, sizeof vm_acceptance_sbp));
+    TEST_ASSERT_EQUAL(TURN_FINISHED, turn(0));
+    ProtothreadContext *ctx;
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(0, &ctx));
+    TEST_ASSERT_EQUAL(10, ctx->locals[0]);
+    TEST_ASSERT_EQUAL(0, ctx->locals[1]);
 }
+
 static void test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt(void)
 {
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_acceptance_sbp,sizeof vm_acceptance_sbp));uint8_t subscriber;
-    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_add_subscriber(LOG_SOURCE_SYSTEM,SUBSCRIBER_DRIVER,NULL,&subscriber));
-    TEST_ASSERT_EQUAL(ERR_OK,internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR,subscriber,NULL));
-    TEST_ASSERT_EQUAL(TURN_ERROR,turn(2));ProtothreadContext *ctx;
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(2,&ctx));TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO,ctx->error_code);TEST_ASSERT_EQUAL(39,ctx->error_pc);
-    Event event;TEST_ASSERT_EQUAL(ERR_OK,internal_bus_next_event(subscriber,&event));TEST_ASSERT_EQUAL(8,event.len);TEST_ASSERT_EQUAL(2,event.data[0]);
-    uint16_t code=(uint16_t)event.data[2]|((uint16_t)event.data[3]<<8);
-    uint32_t pc=(uint32_t)event.data[4]|((uint32_t)event.data[5]<<8)|((uint32_t)event.data[6]<<16)|((uint32_t)event.data[7]<<24);
-    TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO,code);TEST_ASSERT_EQUAL(39,pc);
-    LogRecord record;uint16_t count;uint32_t next;
-    TEST_ASSERT_EQUAL(ERR_OK,diagnostics_read(0,&record,1,&count,&next));TEST_ASSERT_EQUAL(1,count);
-    TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO,record.message_id);TEST_ASSERT_EQUAL(LOG_SOURCE_INTERPRETER,record.source);TEST_ASSERT_EQUAL(2,record.arg0);TEST_ASSERT_EQUAL(39,record.arg1);
-    for(unsigned n=0;n<3;++n)TEST_ASSERT_EQUAL(TURN_READY,turn(3));
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(2,&ctx));TEST_ASSERT_EQUAL(PT_ERROR,ctx->state);
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(vm_acceptance_sbp, sizeof vm_acceptance_sbp));
+    uint8_t subscriber;
+    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_add_subscriber(LOG_SOURCE_SYSTEM, SUBSCRIBER_DRIVER,
+                                                          NULL, &subscriber));
+    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_subscribe(TOPIC_PROTOTHREAD_ERROR, subscriber, NULL));
+    TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
+    ProtothreadContext *ctx;
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(2, &ctx));
+    TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO, ctx->error_code);
+    TEST_ASSERT_EQUAL(39, ctx->error_pc);
+    Event event;
+    TEST_ASSERT_EQUAL(ERR_OK, internal_bus_next_event(subscriber, &event));
+    TEST_ASSERT_EQUAL(8, event.len);
+    TEST_ASSERT_EQUAL(2, event.data[0]);
+    uint16_t code = (uint16_t)event.data[2] | ((uint16_t)event.data[3] << 8);
+    uint32_t pc = (uint32_t)event.data[4] | ((uint32_t)event.data[5] << 8) |
+                  ((uint32_t)event.data[6] << 16) | ((uint32_t)event.data[7] << 24);
+    TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO, code);
+    TEST_ASSERT_EQUAL(39, pc);
+    LogRecord record;
+    uint16_t count;
+    uint32_t next;
+    TEST_ASSERT_EQUAL(ERR_OK, diagnostics_read(0, &record, 1, &count, &next));
+    TEST_ASSERT_EQUAL(1, count);
+    TEST_ASSERT_EQUAL(VM_DIVISION_BY_ZERO, record.message_id);
+    TEST_ASSERT_EQUAL(LOG_SOURCE_INTERPRETER, record.source);
+    TEST_ASSERT_EQUAL(2, record.arg0);
+    TEST_ASSERT_EQUAL(39, record.arg1);
+    for (unsigned n = 0; n < 3; ++n)
+    {
+        TEST_ASSERT_EQUAL(TURN_READY, turn(3));
+    }
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(2, &ctx));
+    TEST_ASSERT_EQUAL(PT_ERROR, ctx->state);
 }
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
 static void test_status_revision_tracks_alive_changes_and_failed_replacement(void)
 {
-    uint32_t previous=interpreter_status_revision();
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_acceptance_sbp,sizeof vm_acceptance_sbp));
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
-    previous=interpreter_status_revision();
-    TEST_ASSERT_EQUAL(TURN_READY,turn(3)); /* Alive before/after, no telemetry change. */
-    TEST_ASSERT_EQUAL(previous,interpreter_status_revision());
-    TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
-    previous=interpreter_status_revision();
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_reset_context(0));
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
-    previous=interpreter_status_revision();
-    TEST_ASSERT_EQUAL(TURN_ERROR,turn(2));
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
-    previous=interpreter_status_revision();
-    TEST_ASSERT_NOT_EQUAL(ERR_OK,interpreter_load(nops_sbp,1));
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
-    previous=interpreter_status_revision();
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());
-    TEST_ASSERT_NOT_EQUAL(previous,interpreter_status_revision());
+    uint32_t previous = interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_load(vm_acceptance_sbp, sizeof vm_acceptance_sbp));
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
+    previous = interpreter_status_revision();
+    TEST_ASSERT_EQUAL(TURN_READY, turn(3)); /* Alive before/after, no telemetry change. */
+    TEST_ASSERT_EQUAL(previous, interpreter_status_revision());
+    TEST_ASSERT_EQUAL(TURN_FINISHED, turn(0));
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
+    previous = interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_reset_context(0));
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
+    previous = interpreter_status_revision();
+    TEST_ASSERT_EQUAL(TURN_ERROR, turn(2));
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
+    previous = interpreter_status_revision();
+    TEST_ASSERT_NOT_EQUAL(ERR_OK, interpreter_load(nops_sbp, 1));
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
+    previous = interpreter_status_revision();
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_unload());
+    TEST_ASSERT_NOT_EQUAL(previous, interpreter_status_revision());
 }
 #endif
 #if defined(SBB_EXPERIMENT_VM_CODE_FAST_TAIL) && SBB_EXPERIMENT_VM_CODE_FAST_TAIL
 static void test_fast_tail_full_user_capacity_keeps_last_byte_and_falls_back(void)
 {
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_fast_tail_full_sbp,sizeof vm_fast_tail_full_sbp));
-    TEST_ASSERT_EQUAL(0,sbb_vm_code_tail_bytes);
-    TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES,sbb_vm_code_tail_offset);
-    TEST_ASSERT_EQUAL(0,sbb_vm_code_tail_available);
-    TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));ProtothreadContext *ctx;
-    TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));
-    TEST_ASSERT_EQUAL(42,ctx->locals[0]);
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      interpreter_load(vm_fast_tail_full_sbp, sizeof vm_fast_tail_full_sbp));
+    TEST_ASSERT_EQUAL(0, sbb_vm_code_tail_bytes);
+    TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES, sbb_vm_code_tail_offset);
+    TEST_ASSERT_EQUAL(0, sbb_vm_code_tail_available);
+    TEST_ASSERT_EQUAL(TURN_FINISHED, turn(0));
+    ProtothreadContext *ctx;
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(0, &ctx));
+    TEST_ASSERT_EQUAL(42, ctx->locals[0]);
 }
+
 static void test_fast_tail_copy_preserves_declared_buffer_and_repeated_lifecycle(void)
 {
-    for(unsigned n=0;n<16;++n) {
-        TEST_ASSERT_EQUAL(ERR_OK,interpreter_load(vm_fast_tail_partial_sbp,sizeof vm_fast_tail_partial_sbp));
-        TEST_ASSERT_GREATER_THAN(0,sbb_vm_code_tail_bytes);
-        TEST_ASSERT_EQUAL(32,sbb_vm_code_tail_offset);
-        TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES-32,sbb_vm_code_tail_available);
-        TEST_ASSERT_LESS_OR_EQUAL(sbb_vm_code_tail_available,sbb_vm_code_tail_bytes);
-        TEST_ASSERT_EQUAL(TURN_FINISHED,turn(0));ProtothreadContext *ctx;
-        TEST_ASSERT_EQUAL(ERR_OK,interpreter_context(0,&ctx));TEST_ASSERT_EQUAL(42,ctx->locals[0]);
-        TEST_ASSERT_EQUAL(ERR_OK,interpreter_unload());uint8_t count=99;
-        TEST_ASSERT_EQUAL(ERR_OK,interpreter_count(&count));TEST_ASSERT_EQUAL(0,count);
+    for (unsigned n = 0; n < 16; ++n)
+    {
+        TEST_ASSERT_EQUAL(
+            ERR_OK, interpreter_load(vm_fast_tail_partial_sbp, sizeof vm_fast_tail_partial_sbp));
+        TEST_ASSERT_GREATER_THAN(0, sbb_vm_code_tail_bytes);
+        TEST_ASSERT_EQUAL(32, sbb_vm_code_tail_offset);
+        TEST_ASSERT_EQUAL(VM_FAST_BUFFER_BYTES - 32, sbb_vm_code_tail_available);
+        TEST_ASSERT_LESS_OR_EQUAL(sbb_vm_code_tail_available, sbb_vm_code_tail_bytes);
+        TEST_ASSERT_EQUAL(TURN_FINISHED, turn(0));
+        ProtothreadContext *ctx;
+        TEST_ASSERT_EQUAL(ERR_OK, interpreter_context(0, &ctx));
+        TEST_ASSERT_EQUAL(42, ctx->locals[0]);
+        TEST_ASSERT_EQUAL(ERR_OK, interpreter_unload());
+        uint8_t count = 99;
+        TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&count));
+        TEST_ASSERT_EQUAL(0, count);
     }
 }
 #endif
@@ -345,7 +382,8 @@ int main(void)
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
     RUN_TEST(test_status_revision_tracks_alive_changes_and_failed_replacement);
 #endif
-    RUN_TEST(test_exact_jnz_counter_reaches_ten);RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
+    RUN_TEST(test_exact_jnz_counter_reaches_ten);
+    RUN_TEST(test_exact_pt2_division_trap_reports_full_position_and_isolates_healthy_pt);
     RUN_TEST(test_three_protothreads);
     RUN_TEST(test_too_many_protothreads);
     RUN_TEST(test_driver_instance_and_reset);

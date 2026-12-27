@@ -1,4 +1,5 @@
 """Tests of the test package assembler. Backlog: VM-00 (acceptance rows)."""
+
 import pathlib
 import struct
 import sys
@@ -16,14 +17,17 @@ PROGRAMS = HERE.parents[1] / "test" / "programs"
 class AsmTest(unittest.TestCase):
     def test_relative_include_and_cycle(self):
         import tempfile
+
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)
-            (root / "a.sbs").write_text('.chapter a protothread\n.include b.sbs\n')
-            (root / "b.sbs").write_text('HALT\n')
-            self.assertEqual(asm.assemble(asm.read_source(root / "a.sbs"))[0],
-                             asm.assemble('.chapter a protothread\nHALT\n')[0])
-            (root / "b.sbs").write_text('.include a.sbs\n')
-            with self.assertRaisesRegex(asm.AsmError, 'recursive include'):
+            (root / "a.sbs").write_text(".chapter a protothread\n.include b.sbs\n")
+            (root / "b.sbs").write_text("HALT\n")
+            self.assertEqual(
+                asm.assemble(asm.read_source(root / "a.sbs"))[0],
+                asm.assemble(".chapter a protothread\nHALT\n")[0],
+            )
+            (root / "b.sbs").write_text(".include a.sbs\n")
+            with self.assertRaisesRegex(asm.AsmError, "recursive include"):
                 asm.read_source(root / "a.sbs")
 
     def test_halt_package(self):
@@ -36,8 +40,7 @@ class AsmTest(unittest.TestCase):
         self.assertEqual(crc, zlib.crc32(data[16:]) & 0xFFFFFFFF)
         offset, count, size = struct.unpack_from("<IHH", data, 16)  # section 0
         self.assertEqual((count, size), (1, 16))
-        kind, flags, _, code_offset, code_size, _, _ = struct.unpack_from(
-            "<BBHIIHH", data, offset)
+        kind, flags, _, code_offset, code_size, _, _ = struct.unpack_from("<BBHIIHH", data, offset)
         self.assertEqual((kind, flags, code_offset, code_size), (0, 1, 0, 1))
         code_at, code_count, _ = struct.unpack_from("<IHH", data, 16 + 7 * 8)
         self.assertEqual(code_count, 1)
@@ -87,10 +90,12 @@ top:
         self.assertEqual(data, again)
 
     def test_errors(self):
-        for source, line in [("NOP\n", 1),
-                             (".chapter a protothread\n FOO\n", 2),
-                             (".chapter a protothread\n PUSH_I8 300\n", 2),
-                             (".chapter a protothread\n x:\n x:\n", 3)]:
+        for source, line in [
+            ("NOP\n", 1),
+            (".chapter a protothread\n FOO\n", 2),
+            (".chapter a protothread\n PUSH_I8 300\n", 2),
+            (".chapter a protothread\n x:\n x:\n", 3),
+        ]:
             with self.assertRaises(asm.AsmError) as ctx:
                 asm.assemble(source)
             self.assertEqual(ctx.exception.line, line, source)

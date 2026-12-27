@@ -10,15 +10,12 @@
 #include "error_code.h"
 #include "hal_types.h"
 
-ErrorCode hal_storage_read(PartitionId part, uint32_t offset, uint8_t *data,
-                           uint32_t len);
-ErrorCode hal_storage_write(PartitionId part, uint32_t offset,
-                            const uint8_t *data, uint32_t len);
+ErrorCode hal_storage_read(PartitionId part, uint32_t offset, uint8_t *data, uint32_t len);
+ErrorCode hal_storage_write(PartitionId part, uint32_t offset, const uint8_t *data, uint32_t len);
 /** offset and len must be multiples of 4096. */
 ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len);
 /** Read the partition as an array; map again after a write. */
-ErrorCode hal_storage_map(PartitionId part, const uint8_t **data,
-                          uint32_t *size);
+ErrorCode hal_storage_map(PartitionId part, const uint8_t **data, uint32_t *size);
 #if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
 /** Owner must retire ALL readers first. Invalidates prior mapped pointers;
  * does not erase/change bytes. Idempotent; map again before any future read.
@@ -43,11 +40,10 @@ ErrorCode hal_boot_slot(uint8_t slot, uint8_t trial);
  * Poll returns HAL_BUSY while pending, ERR_OK with the operation result once,
  * HAL_UNKNOWN_ID for stale/consumed tokens. No SDK work is performed by poll
  * on target. Synchronous boot selection returns HAL_BUSY until consumption. */
-ErrorCode hal_boot_finalize_start(uint8_t slot,uint8_t trial,uint16_t key,
-    const uint8_t *record,uint16_t length,uint32_t *token);
-ErrorCode hal_boot_finalize_poll(uint32_t token,ErrorCode *result);
+ErrorCode hal_boot_finalize_start(uint8_t slot, uint8_t trial, uint16_t key, const uint8_t *record,
+                                  uint16_t length, uint32_t *token);
+ErrorCode hal_boot_finalize_poll(uint32_t token, ErrorCode *result);
 ErrorCode hal_boot_confirm(void);
-ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial,
-                        uint8_t *last_trial_failed);
+ErrorCode hal_boot_info(uint8_t *slot, uint8_t *trial, uint8_t *last_trial_failed);
 /** Memory zone that survives a restart (not a power cycle). */
 ErrorCode hal_retained(uint8_t **zone, uint32_t *size);

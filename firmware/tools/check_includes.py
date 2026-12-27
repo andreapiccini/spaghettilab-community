@@ -16,8 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FOLDERS = ("app", "middleware", "hal", "lib")
 # '#include' followed by an SDK header prefix, with "..." or <...>.
-FORBIDDEN = re.compile(
-    r'^\s*#\s*include\s*[<"](esp_|freertos/|driver/|soc/|sdkconfig)')
+FORBIDDEN = re.compile(r'^\s*#\s*include\s*[<"](esp_|freertos/|driver/|soc/|sdkconfig)')
 
 
 def main() -> int:
@@ -35,8 +34,7 @@ def main() -> int:
             for number, line in enumerate(text, start=1):
                 if FORBIDDEN.match(line):
                     rel = path.relative_to(root)
-                    print(f"{rel}:{number}: SDK include not allowed above hal: "
-                          f"{line.strip()}")
+                    print(f"{rel}:{number}: SDK include not allowed above hal: " f"{line.strip()}")
                     bad += 1
     return 1 if bad else 0
 

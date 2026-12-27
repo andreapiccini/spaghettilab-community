@@ -9,14 +9,14 @@
 #include "system_tables.h"
 #include "error_codes.h"
 #define RECORD_BYTES 12u
-#define CAPACITY (D58_RECORDER_BYTES/RECORD_BYTES)
-#define RING_BYTES (CAPACITY*RECORD_BYTES)
+#define CAPACITY (D58_RECORDER_BYTES / RECORD_BYTES)
+#define RING_BYTES (CAPACITY * RECORD_BYTES)
 #if defined(SBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE) && SBB_EXPERIMENT_RECORDER_NIBBLE_STORAGE
 #define RECORDER_NIBBLES 1
 #define STORAGE_RECORD_BYTES 8u
 #define INDEXED_VALUE_OFFSET 4u
-#define INDEX_ZONE_OFFSET (CAPACITY*STORAGE_RECORD_BYTES)
-#define STORAGE_BYTES (INDEX_ZONE_OFFSET+(CAPACITY+1u)/2u)
+#define INDEX_ZONE_OFFSET (CAPACITY * STORAGE_RECORD_BYTES)
+#define STORAGE_BYTES (INDEX_ZONE_OFFSET + (CAPACITY + 1u) / 2u)
 #else
 #define RECORDER_NIBBLES 0
 #define INDEXED_VALUE_OFFSET 5u
@@ -28,259 +28,635 @@
 #else
 #define STORAGE_RECORD_BYTES 10u
 #endif
-#define STORAGE_BYTES (CAPACITY*STORAGE_RECORD_BYTES)
+#define STORAGE_BYTES (CAPACITY * STORAGE_RECORD_BYTES)
 #else
 #define STORAGE_RECORD_BYTES RECORD_BYTES
 #define STORAGE_BYTES D58_RECORDER_BYTES
 #endif
 #endif
-_Static_assert(STORAGE_BYTES<=D58_RECORDER_BYTES,"recorder storage budget");
-_Static_assert(CAPACITY>0 && RING_BYTES<=D58_RECORDER_BYTES,"recorder capacity");
-typedef struct {uint16_t network;uint8_t local;} Selection;
-typedef struct {sbb_Recorder recorder;uint32_t from,id,epoch;FlowChannel channel;uint8_t read;} Command;
-typedef struct {uint32_t id,epoch;FlowChannel channel;ErrorCode result;uint8_t active;} Reply;
-typedef enum {DOWNLOAD_NONE,DOWNLOAD_SEND,DOWNLOAD_DRAIN} DownloadState;
-typedef struct {DownloadState state;uint32_t id,epoch,cancel,first,slot,bytes,sent,index;FlowChannel channel;} Download;
-typedef struct {
-    HalLock *lock;HalQueue *commands,*runtime;uint8_t *storage;
-    Selection selected[16];uint8_t selected_count,subscriber,subscribed,uses_user;
-    atomic_uchar active,command_claimed;atomic_uint cancel;
-    uint32_t topic_epoch,head,count;uint64_t cut,written,started,deadline;
-    Reply reply;Download download;
+_Static_assert(STORAGE_BYTES <= D58_RECORDER_BYTES, "recorder storage budget");
+_Static_assert(CAPACITY > 0 && RING_BYTES <= D58_RECORDER_BYTES, "recorder capacity");
+
+typedef struct
+{
+    uint16_t network;
+    uint8_t local;
+} Selection;
+
+typedef struct
+{
+    sbb_Recorder recorder;
+    uint32_t from, id, epoch;
+    FlowChannel channel;
+    uint8_t read;
+} Command;
+
+typedef struct
+{
+    uint32_t id, epoch;
+    FlowChannel channel;
+    ErrorCode result;
+    uint8_t active;
+} Reply;
+
+typedef enum
+{
+    DOWNLOAD_NONE,
+    DOWNLOAD_SEND,
+    DOWNLOAD_DRAIN
+} DownloadState;
+
+typedef struct
+{
+    DownloadState state;
+    uint32_t id, epoch, cancel, first, slot, bytes, sent, index;
+    FlowChannel channel;
+} Download;
+
+typedef struct
+{
+    HalLock *lock;
+    HalQueue *commands, *runtime;
+    uint8_t *storage;
+    Selection selected[16];
+    uint8_t selectedCount, subscriber, subscribed, usesUser;
+    atomic_uchar active, commandClaimed;
+    atomic_uint cancel;
+    uint32_t topicEpoch, head, count;
+    uint64_t cut, written, started, deadline;
+    Reply reply;
+    Download download;
 } RecorderState;
+
 static RecorderState recorder;
-_Static_assert(sizeof recorder.selected/sizeof recorder.selected[0]<=16,"selection index fits four bits");
-static void put(uint8_t *p,uint32_t n,unsigned width) {for(unsigned i=0;i<width;++i)p[i]=(uint8_t)(n>>(8*i));}
+_Static_assert(sizeof recorder.selected / sizeof recorder.selected[0] <= 16,
+               "selection index fits four bits");
+
+static void put(uint8_t *p, uint32_t n, unsigned width)
+{
+    for (unsigned i = 0; i < width; ++i)
+    {
+        p[i] = (uint8_t)(n >> (8 * i));
+    }
+}
+
 static void wake(void)
 {
-    if(recorder.runtime) {HalCompletion event={HAL_OPERATION_WAKE,ERR_OK,0};(void)hal_queue_send(recorder.runtime,&event);}
+    if (recorder.runtime)
+    {
+        HalCompletion event = {HAL_OPERATION_WAKE, ERR_OK, 0};
+        (void)hal_queue_send(recorder.runtime, &event);
+    }
 }
-static void link_changed(uint8_t linked) {if(!linked) {atomic_fetch_add(&recorder.cancel,1);wake();}}
-/* No bus calls, allocation, logging or I/O while the trace lock is held. */
-static void published(uint8_t local,const Event *event,const PublishObservation *observation)
+
+static void link_changed(uint8_t linked)
 {
-    if(!observation || !atomic_load_explicit(&recorder.active,memory_order_acquire) || event->len!=4)return;
+    if (!linked)
+    {
+        atomic_fetch_add(&recorder.cancel, 1);
+        wake();
+    }
+}
+
+/* No bus calls, allocation, logging or I/O while the trace lock is held. */
+static void published(uint8_t local, const Event *event, const PublishObservation *observation)
+{
+    if (!observation || !atomic_load_explicit(&recorder.active, memory_order_acquire) ||
+        event->len != 4)
+    {
+        return;
+    }
     hal_lock(recorder.lock);
-    uint64_t now=hal_time_us();
-    if(recorder.deadline && now>=recorder.deadline)atomic_store_explicit(&recorder.active,0,memory_order_release);
-    if(atomic_load_explicit(&recorder.active,memory_order_relaxed) &&
-       observation->publication>recorder.cut && (!recorder.uses_user || observation->program_epoch==recorder.topic_epoch) &&
-       event->timestamp_us>=recorder.started) {
-        for(unsigned i=0;i<recorder.selected_count;++i)if(recorder.selected[i].local==local) {
-            uint8_t *p=recorder.storage+recorder.head*STORAGE_RECORD_BYTES;
-            put(p,(uint32_t)event->timestamp_us,4);
+    uint64_t now = hal_time_us();
+    if (recorder.deadline && now >= recorder.deadline)
+    {
+        atomic_store_explicit(&recorder.active, 0, memory_order_release);
+    }
+    if (atomic_load_explicit(&recorder.active, memory_order_relaxed) &&
+        observation->publication > recorder.cut &&
+        (!recorder.usesUser || observation->program_epoch == recorder.topicEpoch) &&
+        event->timestamp_us >= recorder.started)
+    {
+        for (unsigned i = 0; i < recorder.selectedCount; ++i)
+        {
+            if (recorder.selected[i].local == local)
+            {
+                uint8_t *p = recorder.storage + recorder.head * STORAGE_RECORD_BYTES;
+                put(p, (uint32_t)event->timestamp_us, 4);
 #if RECORDER_NIBBLES
-            /* Only this slot's nibble changes, under the existing trace lock.
-             * The adjacent live ring record keeps its own selection index. */
-            uint8_t *index=recorder.storage+INDEX_ZONE_OFFSET+recorder.head/2u;
-            unsigned shift=(recorder.head&1u)*4u;
-            *index=(uint8_t)((*index&~(0x0fu<<shift))|(i<<shift));
-            memcpy(p+4,event->data,4);
+                /* Only this slot's nibble changes, under the existing trace lock.
+                 * The adjacent live ring record keeps its own selection index. */
+                uint8_t *index = recorder.storage + INDEX_ZONE_OFFSET + recorder.head / 2u;
+                unsigned shift = (recorder.head & 1u) * 4u;
+                *index = (uint8_t)((*index & ~(0x0fu << shift)) | (i << shift));
+                memcpy(p + 4, event->data, 4);
 #elif defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
-            /* Start freezes this <=16-entry mapping and resets the ring;
-             * failed Start and Stop preserve it, and Start is forbidden during download. */
-            p[4]=(uint8_t)i;memcpy(p+5,event->data,4);
+                /* Start freezes this <=16-entry mapping and resets the ring;
+                 * failed Start and Stop preserve it, and Start is forbidden during download. */
+                p[4] = (uint8_t)i;
+                memcpy(p + 5, event->data, 4);
 #else
-            put(p+4,recorder.selected[i].network,2);
+                put(p + 4, recorder.selected[i].network, 2);
 #if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
-            memcpy(p+6,event->data,4);
+                memcpy(p + 6, event->data, 4);
 #else
-            put(p+6,0,2);memcpy(p+8,event->data,4);
+                put(p + 6, 0, 2);
+                memcpy(p + 8, event->data, 4);
 #endif
 #endif
-            recorder.head=(recorder.head+1)%CAPACITY;if(recorder.count<CAPACITY)++recorder.count;++recorder.written;break;
+                recorder.head = (recorder.head + 1) % CAPACITY;
+                if (recorder.count < CAPACITY)
+                {
+                    ++recorder.count;
+                }
+                ++recorder.written;
+                break;
+            }
         }
     }
     hal_unlock(recorder.lock);
 }
-static ErrorCode submit(FlowChannel channel,const sbb_Frame *frame,uint8_t read)
+
+static ErrorCode submit(FlowChannel channel, const sbb_Frame *frame, uint8_t read)
 {
-    if((unsigned)channel>=CHANNEL_COUNT || !frame->request_id || !recorder.commands)return COM_INVALID_MESSAGE;
-    unsigned char free=0;
-    if(!atomic_compare_exchange_strong(&recorder.command_claimed,&free,1))return MEAS_BUSY;
-    Command command={.id=frame->request_id,.epoch=flow_channel_epoch(),.channel=channel,.read=read};
-    if(read)command.from=frame->body.read_recorder.from_index;else command.recorder=frame->body.recorder;
-    ErrorCode err=hal_queue_send(recorder.commands,&command);
-    if(err!=ERR_OK)atomic_store(&recorder.command_claimed,0);else wake();
+    if ((unsigned)channel >= CHANNEL_COUNT || !frame->request_id || !recorder.commands)
+    {
+        return COM_INVALID_MESSAGE;
+    }
+    unsigned char free = 0;
+    if (!atomic_compare_exchange_strong(&recorder.commandClaimed, &free, 1))
+    {
+        return MEAS_BUSY;
+    }
+    Command command = {
+        .id = frame->request_id, .epoch = flow_channel_epoch(), .channel = channel, .read = read};
+    if (read)
+    {
+        command.from = frame->body.read_recorder.from_index;
+    }
+    else
+    {
+        command.recorder = frame->body.recorder;
+    }
+    ErrorCode err = hal_queue_send(recorder.commands, &command);
+    if (err != ERR_OK)
+    {
+        atomic_store(&recorder.commandClaimed, 0);
+    }
+    else
+    {
+        wake();
+    }
     return err;
 }
-static void control(FlowChannel channel,const sbb_Frame *frame)
+
+static void control(FlowChannel channel, const sbb_Frame *frame)
 {
-    ErrorCode err=submit(channel,frame,0);if(err!=ERR_OK)(void)flow_channel_reply_result(channel,frame->request_id,err,0);
+    ErrorCode err = submit(channel, frame, 0);
+    if (err != ERR_OK)
+    {
+        (void)flow_channel_reply_result(channel, frame->request_id, err, 0);
+    }
 }
-static void read_trace(FlowChannel channel,const sbb_Frame *frame)
+
+static void readTrace(FlowChannel channel, const sbb_Frame *frame)
 {
-    ErrorCode err=submit(channel,frame,1);if(err!=ERR_OK)(void)flow_channel_reply_result(channel,frame->request_id,err,0);
+    ErrorCode err = submit(channel, frame, 1);
+    if (err != ERR_OK)
+    {
+        (void)flow_channel_reply_result(channel, frame->request_id, err, 0);
+    }
 }
+
 ErrorCode meter_recorder_init(HalQueue *queue)
 {
-    if(!queue)return SYS_INVALID_VALUE;
-    memset(&recorder,0,sizeof recorder);recorder.runtime=queue;
-    atomic_init(&recorder.active,0);atomic_init(&recorder.command_claimed,0);atomic_init(&recorder.cancel,0);
-    ErrorCode err=hal_lock_create(&recorder.lock);
-    if(err==ERR_OK)err=hal_big_alloc(STORAGE_BYTES,(void **)&recorder.storage);
-    if(err==ERR_OK)err=hal_queue_create(1,sizeof(Command),&recorder.commands);
-    if(err==ERR_OK)err=internal_bus_add_observer(LOG_SOURCE_METER,published,&recorder.subscriber);
-    if(err==ERR_OK)err=flow_channel_register(sbb_Frame_recorder_tag,control);
-    if(err==ERR_OK)err=flow_channel_register(sbb_Frame_read_recorder_tag,read_trace);
-    if(err==ERR_OK)err=flow_channel_on_link(link_changed);
+    if (!queue)
+    {
+        return SYS_INVALID_VALUE;
+    }
+    memset(&recorder, 0, sizeof recorder);
+    recorder.runtime = queue;
+    atomic_init(&recorder.active, 0);
+    atomic_init(&recorder.commandClaimed, 0);
+    atomic_init(&recorder.cancel, 0);
+    ErrorCode err = hal_lock_create(&recorder.lock);
+    if (err == ERR_OK)
+    {
+        err = hal_big_alloc(STORAGE_BYTES, (void **)&recorder.storage);
+    }
+    if (err == ERR_OK)
+    {
+        err = hal_queue_create(1, sizeof(Command), &recorder.commands);
+    }
+    if (err == ERR_OK)
+    {
+        err = internal_bus_add_observer(LOG_SOURCE_METER, published, &recorder.subscriber);
+    }
+    if (err == ERR_OK)
+    {
+        err = flow_channel_register(sbb_Frame_recorder_tag, control);
+    }
+    if (err == ERR_OK)
+    {
+        err = flow_channel_register(sbb_Frame_read_recorder_tag, readTrace);
+    }
+    if (err == ERR_OK)
+    {
+        err = flow_channel_on_link(link_changed);
+    }
     return err;
 }
-static void unsubscribe(const Selection *selected,unsigned count)
+
+static void unsubscribe(const Selection *selected, unsigned count)
 {
-    for(unsigned i=0;i<count;++i)(void)internal_bus_unsubscribe(selected[i].network,recorder.subscriber);
+    for (unsigned i = 0; i < count; ++i)
+    {
+        (void)internal_bus_unsubscribe(selected[i].network, recorder.subscriber);
+    }
 }
+
 static void stop(void)
 {
-    hal_lock(recorder.lock);atomic_store_explicit(&recorder.active,0,memory_order_release);hal_unlock(recorder.lock);
-    if(recorder.subscribed) {unsubscribe(recorder.selected,recorder.selected_count);recorder.subscribed=0;}
+    hal_lock(recorder.lock);
+    atomic_store_explicit(&recorder.active, 0, memory_order_release);
+    hal_unlock(recorder.lock);
+    if (recorder.subscribed)
+    {
+        unsubscribe(recorder.selected, recorder.selectedCount);
+        recorder.subscribed = 0;
+    }
 }
+
 static ErrorCode start(const sbb_Recorder *request)
 {
-    if(atomic_load(&recorder.active) || recorder.download.state!=DOWNLOAD_NONE)return MEAS_BUSY;
-    if(!request->networks_count || request->networks_count>16)return SYS_INVALID_VALUE;
-    Selection selected[16];uint8_t uses_user=0;uint64_t boundary;uint32_t epoch;
-    ErrorCode err=internal_bus_observation_cursor(&boundary,&epoch);if(err!=ERR_OK)return err;
-    for(unsigned i=0;i<request->networks_count;++i) {
-        if(request->networks[i]>0xffff)return SYS_INVALID_VALUE;
-        for(unsigned j=0;j<i;++j)if(request->networks[j]==request->networks[i])return SYS_INVALID_VALUE;
-        TopicInfo info;err=internal_bus_info((uint16_t)request->networks[i],&info);if(err!=ERR_OK)return err;
-        if(info.kind!=TOPIC_KIND_VALUE || (info.format!=TOPIC_FORMAT_INT && info.format!=TOPIC_FORMAT_REAL))return SYS_INVALID_VALUE;
-        if(request->networks[i]>=256)uses_user=1;
-        selected[i]=(Selection){(uint16_t)request->networks[i],info.local};
+    if (atomic_load(&recorder.active) || recorder.download.state != DOWNLOAD_NONE)
+    {
+        return MEAS_BUSY;
     }
-    unsigned subscribed=0;
-    for(;subscribed<request->networks_count;++subscribed) {
-        err=internal_bus_subscribe(selected[subscribed].network,recorder.subscriber,NULL);if(err!=ERR_OK)break;
+    if (!request->networks_count || request->networks_count > 16)
+    {
+        return SYS_INVALID_VALUE;
+    }
+    Selection selected[16];
+    uint8_t usesUser = 0;
+    uint64_t boundary;
+    uint32_t epoch;
+    ErrorCode err = internal_bus_observation_cursor(&boundary, &epoch);
+    if (err != ERR_OK)
+    {
+        return err;
+    }
+    for (unsigned i = 0; i < request->networks_count; ++i)
+    {
+        if (request->networks[i] > 0xffff)
+        {
+            return SYS_INVALID_VALUE;
+        }
+        for (unsigned j = 0; j < i; ++j)
+        {
+            if (request->networks[j] == request->networks[i])
+            {
+                return SYS_INVALID_VALUE;
+            }
+        }
+        TopicInfo info;
+        err = internal_bus_info((uint16_t)request->networks[i], &info);
+        if (err != ERR_OK)
+        {
+            return err;
+        }
+        if (info.kind != TOPIC_KIND_VALUE ||
+            (info.format != TOPIC_FORMAT_INT && info.format != TOPIC_FORMAT_REAL))
+        {
+            return SYS_INVALID_VALUE;
+        }
+        if (request->networks[i] >= 256)
+        {
+            usesUser = 1;
+        }
+        selected[i] = (Selection){(uint16_t)request->networks[i], info.local};
+    }
+    unsigned subscribed = 0;
+    for (; subscribed < request->networks_count; ++subscribed)
+    {
+        err = internal_bus_subscribe(selected[subscribed].network, recorder.subscriber, NULL);
+        if (err != ERR_OK)
+        {
+            break;
+        }
     }
     uint32_t current_epoch;
-    if(err==ERR_OK)err=internal_bus_observation_cursor(&boundary,&current_epoch);
-    if(err==ERR_OK && current_epoch!=epoch)err=BUS_UNKNOWN_TOPIC;
-    if(err!=ERR_OK) {unsubscribe(selected,subscribed);return err;}
+    if (err == ERR_OK)
+    {
+        err = internal_bus_observation_cursor(&boundary, &current_epoch);
+    }
+    if (err == ERR_OK && current_epoch != epoch)
+    {
+        err = BUS_UNKNOWN_TOPIC;
+    }
+    if (err != ERR_OK)
+    {
+        unsubscribe(selected, subscribed);
+        return err;
+    }
     /* Active is still false: publication callbacks never wait for the control
      * path's bus locks. The short commit below makes the new trace visible. */
     hal_lock(recorder.lock);
-    memcpy(recorder.selected,selected,request->networks_count*sizeof *selected);recorder.selected_count=(uint8_t)request->networks_count;
-    recorder.uses_user=uses_user;recorder.written=recorder.head=recorder.count=0;recorder.cut=boundary;recorder.topic_epoch=epoch;
-    recorder.started=hal_time_us();recorder.deadline=request->duration_s?recorder.started+(uint64_t)request->duration_s*1000000u:0;
-    recorder.subscribed=1;atomic_store_explicit(&recorder.active,1,memory_order_release);hal_unlock(recorder.lock);return ERR_OK;
+    memcpy(recorder.selected, selected, request->networks_count * sizeof *selected);
+    recorder.selectedCount = (uint8_t)request->networks_count;
+    recorder.usesUser = usesUser;
+    recorder.written = recorder.head = recorder.count = 0;
+    recorder.cut = boundary;
+    recorder.topicEpoch = epoch;
+    recorder.started = hal_time_us();
+    recorder.deadline =
+        request->duration_s ? recorder.started + (uint64_t)request->duration_s * 1000000u : 0;
+    recorder.subscribed = 1;
+    atomic_store_explicit(&recorder.active, 1, memory_order_release);
+    hal_unlock(recorder.lock);
+    return ERR_OK;
 }
-static ErrorCode begin_download(const Command *command)
+
+static ErrorCode beginDownload(const Command *command)
 {
-    if(recorder.download.state!=DOWNLOAD_NONE || atomic_load(&recorder.active))return MEAS_BUSY;
-    ErrorCode err=meter_samples_claim(METER_SAMPLES_RECORDER);if(err!=ERR_OK)return err;
+    if (recorder.download.state != DOWNLOAD_NONE || atomic_load(&recorder.active))
+    {
+        return MEAS_BUSY;
+    }
+    ErrorCode err = meter_samples_claim(METER_SAMPLES_RECORDER);
+    if (err != ERR_OK)
+    {
+        return err;
+    }
     hal_lock(recorder.lock);
     RecorderWindow window;
-    err=recorder_window(recorder.written,recorder.count,recorder.head,CAPACITY,command->from,&window);
-    if(err==ERR_OK) {
-        recorder.download=(Download){.state=DOWNLOAD_SEND,.id=command->id,.epoch=command->epoch,.channel=command->channel,
-            .cancel=atomic_load(&recorder.cancel),.first=window.first,.slot=window.slot,.bytes=window.records*RECORD_BYTES};
+    err = recorder_window(recorder.written, recorder.count, recorder.head, CAPACITY, command->from,
+                          &window);
+    if (err == ERR_OK)
+    {
+        recorder.download = (Download){.state = DOWNLOAD_SEND,
+                                       .id = command->id,
+                                       .epoch = command->epoch,
+                                       .channel = command->channel,
+                                       .cancel = atomic_load(&recorder.cancel),
+                                       .first = window.first,
+                                       .slot = window.slot,
+                                       .bytes = window.records * RECORD_BYTES};
     }
     hal_unlock(recorder.lock);
-    if(err!=ERR_OK)meter_samples_release(METER_SAMPLES_RECORDER);
+    if (err != ERR_OK)
+    {
+        meter_samples_release(METER_SAMPLES_RECORDER);
+    }
     return err;
 }
-static void finish_download(void) {meter_samples_release(METER_SAMPLES_RECORDER);recorder.download.state=DOWNLOAD_NONE;}
+
+static void finishDownload(void)
+{
+    meter_samples_release(METER_SAMPLES_RECORDER);
+    recorder.download.state = DOWNLOAD_NONE;
+}
+
 static uint8_t reply(void)
 {
-    Reply *r=&recorder.reply;if(!r->active)return 1;
-    if(r->epoch==flow_channel_epoch()) {
-        sbb_Frame *tx=flow_channel_frame_acquire();if(!tx)return 0;
-        tx->request_id=r->id;tx->which_body=sbb_Frame_result_tag;
-        tx->body.result.ok=r->result==ERR_OK;tx->body.result.error=r->result;
-        if(flow_channel_send_acquired(r->channel,PRIORITY_REPLY,r->epoch,0)!=ERR_OK)return 0;
+    Reply *r = &recorder.reply;
+    if (!r->active)
+    {
+        return 1;
     }
-    r->active=0;atomic_store(&recorder.command_claimed,0);return 1;
-}
-void meter_recorder_round(void)
-{
-    if(!recorder.lock)return;
-    Download *download=&recorder.download;
-    if(download->state!=DOWNLOAD_NONE && (download->epoch!=flow_channel_epoch() || download->cancel!=atomic_load(&recorder.cancel)))finish_download();
-    if(download->state==DOWNLOAD_DRAIN && !meter_samples_pending(METER_SAMPLES_RECORDER,download->epoch))finish_download();
-    if(atomic_load(&recorder.active) && ((recorder.deadline && hal_time_us()>=recorder.deadline) || (recorder.uses_user && internal_bus_program_epoch()!=recorder.topic_epoch)))stop();
-    if(!atomic_load(&recorder.active) && recorder.subscribed)stop();
-    if(!reply())return;
-    Command command;
-    if(hal_queue_receive(recorder.commands,&command,0)==ERR_OK) {
-        if(command.epoch!=flow_channel_epoch())atomic_store(&recorder.command_claimed,0);
-        else {
-            ErrorCode err;
-            if(command.read)err=begin_download(&command);
-            else if(command.recorder.start)err=start(&command.recorder);
-            else {stop();err=ERR_OK;}
-            recorder.reply=(Reply){command.id,command.epoch,command.channel,err,1};if(!reply())return;
+    if (r->epoch == flow_channel_epoch())
+    {
+        sbb_Frame *tx = flow_channel_frame_acquire();
+        if (!tx)
+        {
+            return 0;
+        }
+        tx->request_id = r->id;
+        tx->which_body = sbb_Frame_result_tag;
+        tx->body.result.ok = r->result == ERR_OK;
+        tx->body.result.error = r->result;
+        if (flow_channel_send_acquired(r->channel, PRIORITY_REPLY, r->epoch, 0) != ERR_OK)
+        {
+            return 0;
         }
     }
-    if(download->state==DOWNLOAD_SEND) {
-        if(meter_samples_pending(METER_SAMPLES_RECORDER,download->epoch))return;
-        sbb_Frame *tx=flow_channel_frame_acquire();if(!tx)return;
-        tx->request_id=download->id;tx->which_body=sbb_Frame_samples_tag;
-        sbb_Samples *out=&tx->body.samples;out->capture_id=0xffff;out->index=download->index;out->trigger_sample=download->first;
-        uint32_t n=download->bytes-download->sent;if(n>512)n=512;
+    r->active = 0;
+    atomic_store(&recorder.commandClaimed, 0);
+    return 1;
+}
+
+void meter_recorder_round(void)
+{
+    if (!recorder.lock)
+    {
+        return;
+    }
+    Download *download = &recorder.download;
+    if (download->state != DOWNLOAD_NONE && (download->epoch != flow_channel_epoch() ||
+                                             download->cancel != atomic_load(&recorder.cancel)))
+    {
+        finishDownload();
+    }
+    if (download->state == DOWNLOAD_DRAIN &&
+        !meter_samples_pending(METER_SAMPLES_RECORDER, download->epoch))
+    {
+        finishDownload();
+    }
+    if (atomic_load(&recorder.active) &&
+        ((recorder.deadline && hal_time_us() >= recorder.deadline) ||
+         (recorder.usesUser && internal_bus_program_epoch() != recorder.topicEpoch)))
+    {
+        stop();
+    }
+    if (!atomic_load(&recorder.active) && recorder.subscribed)
+    {
+        stop();
+    }
+    if (!reply())
+    {
+        return;
+    }
+    Command command;
+    if (hal_queue_receive(recorder.commands, &command, 0) == ERR_OK)
+    {
+        if (command.epoch != flow_channel_epoch())
+        {
+            atomic_store(&recorder.commandClaimed, 0);
+        }
+        else
+        {
+            ErrorCode err;
+            if (command.read)
+            {
+                err = beginDownload(&command);
+            }
+            else if (command.recorder.start)
+            {
+                err = start(&command.recorder);
+            }
+            else
+            {
+                stop();
+                err = ERR_OK;
+            }
+            recorder.reply = (Reply){command.id, command.epoch, command.channel, err, 1};
+            if (!reply())
+            {
+                return;
+            }
+        }
+    }
+    if (download->state == DOWNLOAD_SEND)
+    {
+        if (meter_samples_pending(METER_SAMPLES_RECORDER, download->epoch))
+        {
+            return;
+        }
+        sbb_Frame *tx = flow_channel_frame_acquire();
+        if (!tx)
+        {
+            return;
+        }
+        tx->request_id = download->id;
+        tx->which_body = sbb_Frame_samples_tag;
+        sbb_Samples *out = &tx->body.samples;
+        out->capture_id = 0xffff;
+        out->index = download->index;
+        out->trigger_sample = download->first;
+        uint32_t n = download->bytes - download->sent;
+        if (n > 512)
+        {
+            n = 512;
+        }
 #if defined(SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE) && SBB_EXPERIMENT_RECORDER_COMPACT_STORAGE
         /* Work in wire-byte coordinates: 512-byte chunks can split records.
          * Never read beyond compact fields or expose padding/stale bytes. */
-        uint32_t written=0,position=download->sent;
-        while(written<n) {
-            uint32_t field=position%RECORD_BYTES;
-            uint32_t slot=(download->slot+position/RECORD_BYTES)%CAPACITY;
+        uint32_t written = 0, position = download->sent;
+        while (written < n)
+        {
+            uint32_t field = position % RECORD_BYTES;
+            uint32_t slot = (download->slot + position / RECORD_BYTES) % CAPACITY;
 #if defined(SBB_EXPERIMENT_RECORDER_INDEX_STORAGE) && SBB_EXPERIMENT_RECORDER_INDEX_STORAGE
-            const uint8_t *record=recorder.storage+slot*STORAGE_RECORD_BYTES;
-            uint32_t end=field<4u?4u:field<6u?6u:field<8u?8u:RECORD_BYTES;
-            uint32_t count=end-field;if(count>n-written)count=n-written;
-            if(field<4u)memcpy(out->data.bytes+written,record+field,count);
-            else if(field<6u) {
-                #if RECORDER_NIBBLES
-                unsigned index=(recorder.storage[INDEX_ZONE_OFFSET+slot/2u]>>((slot&1u)*4u))&0x0fu;
+            const uint8_t *record = recorder.storage + slot * STORAGE_RECORD_BYTES;
+            uint32_t end = field < 4u ? 4u : field < 6u ? 6u : field < 8u ? 8u : RECORD_BYTES;
+            uint32_t count = end - field;
+            if (count > n - written)
+            {
+                count = n - written;
+            }
+            if (field < 4u)
+            {
+                memcpy(out->data.bytes + written, record + field, count);
+            }
+            else if (field < 6u)
+            {
+#if RECORDER_NIBBLES
+                unsigned index =
+                    (recorder.storage[INDEX_ZONE_OFFSET + slot / 2u] >> ((slot & 1u) * 4u)) & 0x0fu;
 #else
-                unsigned index=record[4];
+                unsigned index = record[4];
 #endif
-                uint16_t network=recorder.selected[index].network;
-                for(unsigned j=0;j<count;++j)out->data.bytes[written+j]=(uint8_t)(network>>(8u*(field-4u+j)));
-            } else if(field<8u)memset(out->data.bytes+written,0,count);
-            else memcpy(out->data.bytes+written,record+INDEXED_VALUE_OFFSET+field-8u,count);
+                uint16_t network = recorder.selected[index].network;
+                for (unsigned j = 0; j < count; ++j)
+                {
+                    out->data.bytes[written + j] = (uint8_t)(network >> (8u * (field - 4u + j)));
+                }
+            }
+            else if (field < 8u)
+            {
+                memset(out->data.bytes + written, 0, count);
+            }
+            else
+            {
+                memcpy(out->data.bytes + written, record + INDEXED_VALUE_OFFSET + field - 8u,
+                       count);
+            }
 #else
-            uint32_t end=field<6u?6u:field<8u?8u:RECORD_BYTES;
-            uint32_t count=end-field;if(count>n-written)count=n-written;
-            if(field>=6u && field<8u)memset(out->data.bytes+written,0,count);
-            else {
-                uint32_t source=field<6u?field:field-2u;
-                memcpy(out->data.bytes+written,recorder.storage+slot*STORAGE_RECORD_BYTES+source,count);
+            uint32_t end = field < 6u ? 6u : field < 8u ? 8u : RECORD_BYTES;
+            uint32_t count = end - field;
+            if (count > n - written)
+            {
+                count = n - written;
+            }
+            if (field >= 6u && field < 8u)
+            {
+                memset(out->data.bytes + written, 0, count);
+            }
+            else
+            {
+                uint32_t source = field < 6u ? field : field - 2u;
+                memcpy(out->data.bytes + written,
+                       recorder.storage + slot * STORAGE_RECORD_BYTES + source, count);
             }
 #endif
-            written+=count;position+=count;
+            written += count;
+            position += count;
         }
 #else
-        uint32_t offset=(download->slot*RECORD_BYTES+download->sent)%RING_BYTES,first=RING_BYTES-offset;if(first>n)first=n;
-        memcpy(out->data.bytes,recorder.storage+offset,first);if(first<n)memcpy(out->data.bytes+first,recorder.storage,n-first);
+        uint32_t offset = (download->slot * RECORD_BYTES + download->sent) % RING_BYTES,
+                 first = RING_BYTES - offset;
+        if (first > n)
+        {
+            first = n;
+        }
+        memcpy(out->data.bytes, recorder.storage + offset, first);
+        if (first < n)
+        {
+            memcpy(out->data.bytes + first, recorder.storage, n - first);
+        }
 #endif
-        out->data.size=(pb_size_t)n;out->last=download->sent+n==download->bytes;
-        uint8_t last=out->last;
-        if(meter_samples_send_acquired(METER_SAMPLES_RECORDER,download->channel,download->epoch)==ERR_OK) {
-            download->sent+=n;++download->index;if(last)download->state=DOWNLOAD_DRAIN;
+        out->data.size = (pb_size_t)n;
+        out->last = download->sent + n == download->bytes;
+        uint8_t last = out->last;
+        if (meter_samples_send_acquired(METER_SAMPLES_RECORDER, download->channel,
+                                        download->epoch) == ERR_OK)
+        {
+            download->sent += n;
+            ++download->index;
+            if (last)
+            {
+                download->state = DOWNLOAD_DRAIN;
+            }
         }
     }
-    if(download->state==DOWNLOAD_DRAIN && !meter_samples_pending(METER_SAMPLES_RECORDER,download->epoch))finish_download();
+    if (download->state == DOWNLOAD_DRAIN &&
+        !meter_samples_pending(METER_SAMPLES_RECORDER, download->epoch))
+    {
+        finishDownload();
+    }
 }
 
 void meter_recorder_cancel(void)
 {
- if(!recorder.lock)return;
- stop();
- /* Keep the whole-transfer lease until an already queued packet drains. */
- if(recorder.download.state!=DOWNLOAD_NONE)recorder.download.state=DOWNLOAD_DRAIN;
- Command command;
- if(hal_queue_receive(recorder.commands,&command,0)==ERR_OK)
-  recorder.reply=(Reply){command.id,command.epoch,command.channel,PRG_STATE_NOT_ALLOWED,1};
+    if (!recorder.lock)
+    {
+        return;
+    }
+    stop();
+    /* Keep the whole-transfer lease until an already queued packet drains. */
+    if (recorder.download.state != DOWNLOAD_NONE)
+    {
+        recorder.download.state = DOWNLOAD_DRAIN;
+    }
+    Command command;
+    if (hal_queue_receive(recorder.commands, &command, 0) == ERR_OK)
+    {
+        recorder.reply =
+            (Reply){command.id, command.epoch, command.channel, PRG_STATE_NOT_ALLOWED, 1};
+    }
 }
+
 ErrorCode meter_recorder_quiescent(void)
 {
- return recorder.lock&&(atomic_load(&recorder.active)||recorder.download.state!=DOWNLOAD_NONE)?HAL_BUSY:ERR_OK;
+    return recorder.lock &&
+                   (atomic_load(&recorder.active) || recorder.download.state != DOWNLOAD_NONE)
+               ? HAL_BUSY
+               : ERR_OK;
 }
 
 uint8_t meter_recorder_runtime_idle(void)
 {
-    return recorder.lock&&!atomic_load(&recorder.active)&&!atomic_load(&recorder.command_claimed)&&
-        !recorder.subscribed&&!recorder.reply.active&&recorder.download.state==DOWNLOAD_NONE;
+    return recorder.lock && !atomic_load(&recorder.active) &&
+           !atomic_load(&recorder.commandClaimed) && !recorder.subscribed &&
+           !recorder.reply.active && recorder.download.state == DOWNLOAD_NONE;
 }

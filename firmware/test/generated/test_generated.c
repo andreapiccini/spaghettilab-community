@@ -46,7 +46,8 @@ static void test_error_catalogue_complete(void)
 /* FND-02: the error table is sorted (binary search relies on it). */
 static void test_error_table_sorted(void)
 {
-    for (unsigned i = 1; i < error_count; i++) {
+    for (unsigned i = 1; i < error_count; i++)
+    {
         TEST_ASSERT_TRUE(error_table[i - 1].code < error_table[i].code);
     }
 }
@@ -62,11 +63,14 @@ static void test_decision_constant(void)
 static void test_service_table(void)
 {
     TEST_ASSERT_EQUAL_HEX16(0x0200, SERVICE_BUS_TRANSFER);
-    for (unsigned i = 0; i < service_count; i++) {
-        if (i > 0) {
+    for (unsigned i = 0; i < service_count; i++)
+    {
+        if (i > 0)
+        {
             TEST_ASSERT_TRUE(service_table[i - 1].id < service_table[i].id);
         }
-        if (service_table[i].id == SERVICE_BUS_TRANSFER) {
+        if (service_table[i].id == SERVICE_BUS_TRANSFER)
+        {
             TEST_ASSERT_EQUAL_UINT8(7, service_table[i].arg_count);
             TEST_ASSERT_EQUAL_UINT8(1, service_table[i].result_count);
             TEST_ASSERT_EQUAL_UINT8(1, service_table[i].waits);
@@ -81,8 +85,10 @@ static void test_system_tables(void)
     TEST_ASSERT_EQUAL_HEX16(0x001F, TOPIC_ROW_EDGE_15);
     TEST_ASSERT_EQUAL_HEX16(0x0011, SETTING_USER_CURRENT_LIMIT_MA);
     int found = 0;
-    for (unsigned i = 0; i < setting_count; i++) {
-        if (setting_table[i].id == SETTING_USER_CURRENT_LIMIT_MA) {
+    for (unsigned i = 0; i < setting_count; i++)
+    {
+        if (setting_table[i].id == SETTING_USER_CURRENT_LIMIT_MA)
+        {
             TEST_ASSERT_EQUAL_INT64(300, setting_table[i].def);
             found = 1;
         }
@@ -98,9 +104,9 @@ static void test_flow_messages(void)
     TEST_ASSERT_EQUAL_INT(63, sbb_Frame_topology_transfer_tag);
     TEST_ASSERT_EQUAL_INT(64, sbb_Frame_radio_control_tag);
     TEST_ASSERT_EQUAL_INT(65, sbb_Frame_radio_handshake_tag);
-    sbb_RadioHandshake handshake=sbb_RadioHandshake_init_zero;
-    TEST_ASSERT_EQUAL(32,sizeof handshake.client_nonce.bytes);
-    TEST_ASSERT_EQUAL(32,sizeof handshake.proof.bytes);
+    sbb_RadioHandshake handshake = sbb_RadioHandshake_init_zero;
+    TEST_ASSERT_EQUAL(32, sizeof handshake.client_nonce.bytes);
+    TEST_ASSERT_EQUAL(32, sizeof handshake.proof.bytes);
     TEST_ASSERT_EQUAL_INT(10, sbb_Frame_hello_tag);
     sbb_LoadChunk chunk = sbb_LoadChunk_init_zero;
     TEST_ASSERT_EQUAL_UINT(512, sizeof chunk.data.bytes);

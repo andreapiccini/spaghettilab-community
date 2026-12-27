@@ -16,14 +16,14 @@ def section_bytes(path, name):
         raise ValueError("Invalid section table")
     sections = [struct.unpack_from("<10I", data, offset + i * stride) for i in range(count)]
     names = sections[strings]
-    table = data[names[4]:names[4] + names[5]]
+    table = data[names[4] : names[4] + names[5]]
     matches = []
     for row in sections:
         end = table.find(b"\0", row[0])
-        if end >= 0 and table[row[0]:end].decode("ascii") == name:
+        if end >= 0 and table[row[0] : end].decode("ascii") == name:
             if row[1] == 8 or row[4] + row[5] > len(data):
                 raise ValueError("Section has no valid file bytes")
-            matches.append(data[row[4]:row[4] + row[5]])
+            matches.append(data[row[4] : row[4] + row[5]])
     if len(matches) != 1:
         raise ValueError("Expected one matching section")
     return matches[0]

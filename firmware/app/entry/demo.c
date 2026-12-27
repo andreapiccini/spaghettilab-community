@@ -11,39 +11,59 @@
 #include "program_manager.h"
 static uint16_t networks[INTERNAL_BUS_TOPICS];
 static uint64_t origin;
-static uint8_t have_origin;
-static uint16_t rd16(const uint8_t *p) { return p[0] | ((uint16_t)p[1] << 8); }
+static uint8_t haveOrigin;
+
+static uint16_t rd16(const uint8_t *p)
+{
+    return p[0] | ((uint16_t)p[1] << 8);
+}
+
 static uint32_t rd32(const uint8_t *p)
 {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
+
 static void record(uint8_t local, const Event *event)
 {
-    if (!have_origin) { origin = event->timestamp_us; have_origin = 1; }
-    if (event->timestamp_us - origin >= 10000000u) return;
+    if (!haveOrigin)
+    {
+        origin = event->timestamp_us;
+        haveOrigin = 1;
+    }
+    if (event->timestamp_us - origin >= 10000000u)
+    {
+        return;
+    }
     uint32_t value = 0;
     memcpy(&value, event->data, event->len < 4 ? event->len : 4);
-    printf("%llu %u %lu\n", (unsigned long long)(event->timestamp_us - origin),
-           networks[local], (unsigned long)value);
+    printf("%llu %u %lu\n", (unsigned long long)(event->timestamp_us - origin), networks[local],
+           (unsigned long)value);
     fflush(stdout);
 }
-ErrorCode demo_prepare(const uint8_t *bytes, uint32_t size)
+
+ErrorCode demoPrepare(const uint8_t *bytes, uint32_t size)
 {
-    have_origin = 0;
+    haveOrigin = 0;
     ErrorCode err = program_manager_prepare_local(bytes, size);
-    if (err != ERR_OK) return err;
+    if (err != ERR_OK)
+    {
+        return err;
+    }
     /* interpreter_load checked every section bound. Section 4 has 12-byte
      * topic records; ownership is a chapter index, translated to a context. */
     const uint8_t *index = bytes + 16 + 4 * 8;
     const uint8_t *topics = bytes + rd32(index);
     uint8_t subscriber;
     err = internal_bus_add_subscriber(OWNER_FLOW, SUBSCRIBER_SYSTEM_ACTION, record, &subscriber);
-    for (uint16_t i = 0; err == ERR_OK && i < rd16(index + 4); i++) {
-        const uint8_t *t = topics + i * 12;uint8_t local;
-        err=internal_bus_find(rd16(t),&local);
-        if(err==ERR_OK) {
-            networks[local]=rd16(t);
-            err=internal_bus_subscribe(rd16(t),subscriber,NULL);
+    for (uint16_t i = 0; err == ERR_OK && i < rd16(index + 4); i++)
+    {
+        const uint8_t *t = topics + i * 12;
+        uint8_t local;
+        err = internal_bus_find(rd16(t), &local);
+        if (err == ERR_OK)
+        {
+            networks[local] = rd16(t);
+            err = internal_bus_subscribe(rd16(t), subscriber, NULL);
         }
     }
     return err;

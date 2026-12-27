@@ -2098,3 +2098,28 @@ Andrea richiede attribuzione degli85µs e correzione con60s fisici,anche archite
 Il ricollegamento richiesto adAndrea ha ripristinatoUSB:identificato esattofast-tail36441611,boot659/crash0. R5due60s:7,526/7,549µs,max94/96,zerooltre100;R6checkpointIRAMpeggiora8,574µs,max118/8oltre100,SCARTATO. R7solo hal_runtime_receive/hal_irq_take/context_taskIRAM:37948+37962attese,7,712/7,674µs,max86/81,zeroanticipi/oltre100/crash. Aggregato75910/7,692965/max86;progresso concorrente+8,2%circa,nonCPUlibera. Non abbiamo eliminato ilpicco85:massimo equivalente,nessunfloorhardware dimostrato. Niente attribuzioneesclusiva mutex/cache senza altreprove.
 
 R7BINcaff0e79,gruppo8132/8192B,DRAMstatica0delta,IRAMimmagine+512B,SDKinvariato,sondeOFF.8regressioni programma/sessione/debug/rollback+guard10sPASS. Lasciatosulla schedaSDKconfermato,boot662/crash0,Standby/programma vuoto/16FREE/radioOFF;nessunJTAGdopoOTAfinale. Owner152chiuso,USBlibera. Flagdefault/presetOFF,nessunmain/tag. [Rapporto e ripresa](../NORMAL_TIMER_PEAK_2026-12-26.md). Il seguito utile èdistinguerepreemption/sezionecritica da cache nei punti giàlocalizzati,non un altrocollocamento speculativo. IpicchiFlashrestanoaperti.
+
+## CODEX-124 — 27 dicembre — attribuzione e riordino prima della ripresa
+
+Nuovo controllo normale R7: 37.970 attese, media7,688570µs, max96,54oltre50,
+3oltre80,zerooltre100. Sonda R6 con contatori validati: nel campione extra86 senza
+contextswitch,IRQ−65 eIRQ→clock151µs; I_STALL_ALL≈111,73µs,livelloIRQ/sezioni
+critiche≈28,05µs,resto≈11,4µs. Non è tutto cachemiss: IALL comprende pipeline e
+fetch. Il filtro del contatore è verificato: incremento normale dentroIRQ0,
+ultimoIRQ505cicli≈2,1µs. I eD sono banchi separati;fallimenti dei selettori e del
+primo cambio modalità conservati nel rapporto,nessuna attribuzione inventata.
+
+Correzione mirata: scheduler_wait_us invariata inIRAM,spazio recuperato dal corpo
+nonvuoto di drain_commands in helperFlash. Stesso FIFO/16comandi,frame nonvuoto
++32B,DRAM/IRAMimmagine0delta,gruppo8159B. Primo60s normale:38276attese,media7,702424,
+max77,45oltre50 e0oltre80/100. Da ripetere/consolidare,nessuna promozioneV1.
+
+Andrea richiede prima il riordino completo e ilpush,poi timer ebacklog. Stile su
+547C/header/frammenti e68Python,2153nomi interni camelCase conAPI/SDK/ISR/linker e
+globali osservati stabili. Zero controlli senza graffe o istruzioni consecutive.
+161regressioni native+17dopo ultimi ritocchi PASS. Immagine1e1a4951 pronta:
+tutte le sezioni runtime allocate identiche al c2a41a82,solo appdesc/debug diversi.
+Scheda ancora c2a41a82,owner153 inattivo dopo15,programma vuoto/radioOFF. Dopo
+push:OTA normale della versione formattata,60s e8regressioni,poi aperti delbacklog.
+[Riordino e ripresa](../STYLE_CLEANUP_2026-12-27.md),
+[attribuzione e prove](../CACHE_INTERRUPT_ATTRIBUTION_2026-12-27.md).

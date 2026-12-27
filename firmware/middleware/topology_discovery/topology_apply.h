@@ -20,4 +20,4 @@ ErrorCode topology_diff_comm_round(void);
 /* Success borrows the shared encoding lock: pair with send_acquired/release. */
 ErrorCode discovery_flow_scratch(sbb_Frame **frame);
 
-uint8_t discovery_source_compatible(uint64_t uid,uint32_t version);
+uint8_t discovery_source_compatible(uint64_t uid, uint32_t version);

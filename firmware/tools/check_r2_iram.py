@@ -59,12 +59,25 @@ def audit(elf, map_file, fragments, nm, cap):
     literal = sum(literals.values())
     padding = 15 * (len(wanted) + sum(size > 0 for size in literals.values()))
     upper = code + literal + padding
-    return dict(passed=upper <= cap, code_bytes=code, literal_bytes=literal,
-                minimum_bytes=code + literal, conservative_padding_bytes=padding,
-                upper_bound_bytes=upper, cap_bytes=cap, symbols=len(wanted),
-                reason="within conservative bound" if upper <= cap else
-                "code+literal exceeds cap" if code + literal > cap else
-                "padding bound needs exact layout review; do not flash yet")
+    return dict(
+        passed=upper <= cap,
+        code_bytes=code,
+        literal_bytes=literal,
+        minimum_bytes=code + literal,
+        conservative_padding_bytes=padding,
+        upper_bound_bytes=upper,
+        cap_bytes=cap,
+        symbols=len(wanted),
+        reason=(
+            "within conservative bound"
+            if upper <= cap
+            else (
+                "code+literal exceeds cap"
+                if code + literal > cap
+                else "padding bound needs exact layout review; do not flash yet"
+            )
+        ),
+    )
 
 
 def main():

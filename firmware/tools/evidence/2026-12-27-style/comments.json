@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "path": "firmware/app/entry/contexts.c",
+      "anchor": "static void roundRuntime(void)",
+      "lines": 3
+    },
+    {
+      "path": "firmware/app/scheduler/scheduler.c",
+      "anchor": "static void wake_waits(void)",
+      "lines": 2
+    },
+    {
+      "path": "firmware/app/scheduler/scheduler.c",
+      "anchor": "ErrorCode scheduler_executor_checkpoint(void)",
+      "lines": 3
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "anchor": "ErrorCode interpreter_load(",
+      "lines": 2
+    },
+    {
+      "path": "firmware/app/interpreter/interpreter.c",
+      "anchor": "ErrorCode interpreter_run_fragment(",
+      "lines": 2
+    },
+    {
+      "path": "firmware/app/program_manager/swap.c",
+      "anchor": "ErrorCode program_manager_runtime_round(void)",
+      "lines": 3
+    },
+    {
+      "path": "firmware/app/interpreter/svc_bus.c",
+      "anchor": "static ErrorCode publishRequest(",
+      "lines": 2
+    },
+    {
+      "path": "firmware/middleware/firmware_update/firmware_update.c",
+      "anchor": "static void chunk(FlowChannel source",
+      "lines": 2
+    },
+    {
+      "path": "firmware/platform/esp32s3/sampler_digital.c",
+      "anchor": "ErrorCode sampler_digital_read(",
+      "lines": 2
+    },
+    {
+      "path": "firmware/middleware/runtime_services/runtime_services.c",
+      "anchor": "void runtime_services_round(void)",
+      "lines": 2
+    }
+  ],
+  "scope": "Ten short invariant/ownership explanations at multi-step entry points; no line-by-line commentary or new behavior claims"
+}

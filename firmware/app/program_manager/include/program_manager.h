@@ -5,7 +5,7 @@
 #include "sbb_types.h"
 ErrorCode program_manager_init(void);
 ErrorCode program_manager_state(PackageState *state);
-ErrorCode program_manager_verify(const uint8_t *package,uint32_t size,uint32_t *error_position);
+ErrorCode program_manager_verify(const uint8_t *package, uint32_t size, uint32_t *error_position);
 ErrorCode program_manager_boot(void);
 /** Comm/Safe exit: verify saved code and attach it in Runtime with scheduler
  * stopped. No instruction/driver init executes until an explicit later Start.
@@ -18,7 +18,7 @@ ErrorCode program_manager_round(void);
 ErrorCode program_manager_runtime_round(void);
 
 /** Startup fixture only, after registry init and before task creation. */
-ErrorCode program_manager_prepare_local(const uint8_t *package,uint32_t size);
+ErrorCode program_manager_prepare_local(const uint8_t *package, uint32_t size);
 
 /** Comm-owned factory reset barrier: stop/detach/erase packages before KV reset. */
 ErrorCode program_manager_factory_begin(void);
@@ -26,7 +26,13 @@ ErrorCode program_manager_factory_poll(void);
 void program_manager_factory_finish(ErrorCode status);
 
 /** Runtime-produced snapshot; Comm must not inspect VM/scheduler fields. */
-typedef struct {PackageState state;uint8_t loaded,executing,busy;uint32_t delete_epoch;} ProgramExecution;
+typedef struct
+{
+    PackageState state;
+    uint8_t loaded, executing, busy;
+    uint32_t delete_epoch;
+} ProgramExecution;
+
 ErrorCode program_manager_execution(ProgramExecution *snapshot);
 typedef ErrorCode (*ProgramStartGuard)(void);
 /** Startup binding only; no dependency from program_manager to mode_manager. */
@@ -41,7 +47,7 @@ void program_manager_set_start_guard(ProgramStartGuard guard);
 typedef ErrorCode (*ProgramReconfigureChange)(void *context);
 ErrorCode program_manager_reconfigure_reserve(void);
 ErrorCode program_manager_reconfigure_begin(ProgramReconfigureChange install,
-    ProgramReconfigureChange rollback,void *context);
+                                            ProgramReconfigureChange rollback, void *context);
 /** HAL_BUSY until Runtime has stopped and attempted installation. */
 ErrorCode program_manager_reconfigure_poll(void);
 ErrorCode program_manager_reconfigure_finish(uint8_t commit);
@@ -65,7 +71,7 @@ void program_manager_set_topics_ready(ErrorCode (*ready)(void));
 
 /** TOP-02 Comm: after reserve, check the immutable attached package against
  * candidate logical IDs; never inspect interpreter state from Comm. */
-ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids,uint8_t count);
+ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids, uint8_t count);
 
 /** Runtime only: conservative scheduling hint, no admission or release.
  * False includes initialization/pending work. Producers must publish then wake. */

@@ -1,39 +1,42 @@
 """Regression cases from the interrupted 18 December PC observer."""
+
 import unittest
 from diagnostic_reset_fence import DiagnosticRestart, ResetFence
 
-RANGES = ((0x403c8700, 0x403c9424), (0x403cb700, 0x403ce648))
+RANGES = ((0x403C8700, 0x403C9424), (0x403CB700, 0x403CE648))
 NORMAL_PCS = (0x42001000, 0x40375000)
-INITIAL = b'Info : [esp32s3.cpu0] Core was reset.\nInfo : accepting tcl connection\n'
+INITIAL = b"Info : [esp32s3.cpu0] Core was reset.\nInfo : accepting tcl connection\n"
 
 
 class ResetFenceTests(unittest.TestCase):
     def test_attachment_reset_is_outside_observation_window(self):
-        ResetFence(INITIAL, RANGES).check(INITIAL + b'Target halted\n', NORMAL_PCS)
+        ResetFence(INITIAL, RANGES).check(INITIAL + b"Target halted\n", NORMAL_PCS)
 
     def test_actual_late_reset_rejects_stale_tcb_window(self):
-        log = INITIAL + b'Info : [esp32s3.cpu1] Core was reset.\n'
+        log = INITIAL + b"Info : [esp32s3.cpu1] Core was reset.\n"
         with self.assertRaises(DiagnosticRestart):
             ResetFence(INITIAL, RANGES).check(log, NORMAL_PCS)
 
     def test_debug_controller_reset_also_invalidates_window(self):
         with self.assertRaises(DiagnosticRestart):
-            ResetFence(INITIAL, RANGES).check(INITIAL + b'Debug controller was reset.\n', NORMAL_PCS)
+            ResetFence(INITIAL, RANGES).check(
+                INITIAL + b"Debug controller was reset.\n", NORMAL_PCS
+            )
 
     def test_reset_cause_only_message_invalidates_window(self):
         with self.assertRaises(DiagnosticRestart):
-            ResetFence(INITIAL, RANGES).check(INITIAL + b'Reset cause (12)\n', NORMAL_PCS)
+            ResetFence(INITIAL, RANGES).check(INITIAL + b"Reset cause (12)\n", NORMAL_PCS)
 
     def test_actual_bootloader_pc_rejected_even_without_reset_log(self):
         with self.assertRaises(DiagnosticRestart):
-            ResetFence(INITIAL, RANGES).check(INITIAL, (0x403cd9b6, NORMAL_PCS[1]))
+            ResetFence(INITIAL, RANGES).check(INITIAL, (0x403CD9B6, NORMAL_PCS[1]))
 
     def test_bootloader_pc_on_other_core_is_also_rejected(self):
         with self.assertRaises(DiagnosticRestart):
-            ResetFence(INITIAL, RANGES).check(INITIAL, (NORMAL_PCS[0], 0x403c8700))
+            ResetFence(INITIAL, RANGES).check(INITIAL, (NORMAL_PCS[0], 0x403C8700))
 
     def test_truncated_or_replaced_log_cannot_hide_reset(self):
-        for log in (INITIAL[:-1], b'new log\n'):
+        for log in (INITIAL[:-1], b"new log\n"):
             with self.subTest(log=log), self.assertRaises(DiagnosticRestart):
                 ResetFence(INITIAL, RANGES).check(log, NORMAL_PCS)
 
@@ -63,5 +66,5 @@ class ResetFenceTests(unittest.TestCase):
             fence.check(INITIAL, (10, 19))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

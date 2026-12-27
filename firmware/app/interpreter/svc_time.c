@@ -14,10 +14,16 @@ static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *resu
     ctx->wait_reason = WAIT_TIME;
     ctx->wake_us = wake;
 #if defined(SBB_DIAG_DEADLINE_TRACE) && SBB_DIAG_DEADLINE_TRACE
-    if(pt_of(ctx)==0)hal_deadline_trace_wait(wake);
+    if (ptOf(ctx) == 0)
+    {
+        hal_deadline_trace_wait(wake);
+    }
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
-    if(pt_of(ctx)==0)hal_causal_wait(wake);
+    if (ptOf(ctx) == 0)
+    {
+        hal_causal_wait(wake);
+    }
 #endif
     ctx->result_count = 0;
     *result = TURN_WAITING;
@@ -27,18 +33,30 @@ static void sleep_until(ProtothreadContext *ctx, uint64_t wake, TurnResult *resu
 ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
-    uint64_t now=hal_time_us();
+    uint64_t now = hal_time_us();
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
-    if(ctx==contexts&&sbb_perf_ready)hal_timer_perf_sample((uint32_t)now);
+    if (ctx == contexts && sbb_perf_ready)
+    {
+        hal_timer_perf_sample((uint32_t)now);
+    }
 #endif
 #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
-    if(ctx==contexts)hal_timer_mini_value((uint32_t)now);
+    if (ctx == contexts)
+    {
+        hal_timer_mini_value((uint32_t)now);
+    }
 #endif
 #if defined(SBB_DIAG_R2_LATENCY_LIGHT) && SBB_DIAG_R2_LATENCY_LIGHT
-    if(pt_of(ctx)==0)hal_latency_light_value((uint32_t)now);
+    if (ptOf(ctx) == 0)
+    {
+        hal_latency_light_value((uint32_t)now);
+    }
 #endif
 #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
-    if(pt_of(ctx)==0)hal_causal_value(now);
+    if (ptOf(ctx) == 0)
+    {
+        hal_causal_value(now);
+    }
 #endif
     return push(ctx, (uint32_t)now);
 }
@@ -47,7 +65,8 @@ ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 ErrorCode svc_wait_us(ProtothreadContext *ctx, TurnResult *result)
 {
     const int32_t us = (int32_t)ARG(ctx, 1, 0);
-    if (us < 0) {
+    if (us < 0)
+    {
         return VM_INVALID_ARGUMENT;
     }
     ctx->sp -= 1;
@@ -59,7 +78,8 @@ ErrorCode svc_wait_us(ProtothreadContext *ctx, TurnResult *result)
 ErrorCode svc_wait_ms(ProtothreadContext *ctx, TurnResult *result)
 {
     const int32_t ms = (int32_t)ARG(ctx, 1, 0);
-    if (ms < 0) {
+    if (ms < 0)
+    {
         return VM_INVALID_ARGUMENT;
     }
     ctx->sp -= 1;

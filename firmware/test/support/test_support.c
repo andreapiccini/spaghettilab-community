@@ -13,7 +13,7 @@
 /* Backlog: FND-03. Modules used by a test are re-initialised by its setUp. */
 void test_reset_all(void)
 {
-    sim_reset();
+    simReset();
     (void)health_supervisor_init();
     (void)settings_init();
 }

@@ -3,9 +3,30 @@
 #include "error_code.h"
 #include "hal_types.h"
 
-typedef enum { CMD_START, CMD_STOP, CMD_PAUSE_ALL, CMD_RESUME_ALL, CMD_DEBUG, CMD_SWAP, CMD_DELETE, CMD_PACKAGE_STOP, CMD_ROLLBACK, CMD_SET_ROWS } RuntimeCommandKind;
+typedef enum
+{
+    CMD_START,
+    CMD_STOP,
+    CMD_PAUSE_ALL,
+    CMD_RESUME_ALL,
+    CMD_DEBUG,
+    CMD_SWAP,
+    CMD_DELETE,
+    CMD_PACKAGE_STOP,
+    CMD_ROLLBACK,
+    CMD_SET_ROWS
+} RuntimeCommandKind;
+
 typedef RuntimeCommandKind SchedulerCommand;
-typedef struct { uint8_t kind; uint8_t pt; uint16_t arg; uint32_t value; } RuntimeCommand;
+
+typedef struct
+{
+    uint8_t kind;
+    uint8_t pt;
+    uint16_t arg;
+    uint32_t value;
+} RuntimeCommand;
+
 typedef void (*SchedulerReply)(uint32_t token, ErrorCode status);
 /** Initialise after the bus/interpreter; optional runtime wake queue is bound
  * by entry after creation. Commands are accepted from any context. */
@@ -50,7 +71,7 @@ void scheduler_set_debug_handler(void (*handler)(void));
 
 /** DBG-04: CMD_PAUSE_ALL with pt=0xff carries watch id/nonce in arg/value.
  * This pauses VM debug flags, independently of an ordinary global pause. */
-void scheduler_set_debug_pause_handler(void (*handler)(uint16_t id,uint32_t token));
+void scheduler_set_debug_pause_handler(void (*handler)(uint16_t id, uint32_t token));
 
 /** TOP-02 Runtime: fence queued Start/Resume and turns until durable decision. */
 void scheduler_configuration_hold(uint8_t held);

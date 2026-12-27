@@ -5,8 +5,8 @@
  *
  * Backlog: FND-01 (empty module), BUS-01 (declare, publish, read, subscribe,
  * changed), BUS-02 (event queues, system actions, wake hook), BUS-03
- * (filters), BUS-04 (interrupt dispatcher), BUS-05 (quality). Manual 9 "segnali_1_modello", "segnali_2_consegna", 8
- * "interno_3_bus_interno", 7.5 "Topic del bus interno".
+ * (filters), BUS-04 (interrupt dispatcher), BUS-05 (quality). Manual 9 "segnali_1_modello",
+ * "segnali_2_consegna", 8 "interno_3_bus_interno", 7.5 "Topic del bus interno".
  *
  * Network numbers 0x0000-0x00FF are system topics (D24), declared by
  * internal_bus_init; 0x0100-0xFFFF are user signals assigned by Flow.
@@ -31,10 +31,11 @@
 #define INTERNAL_BUS_SUBSCRIBERS 48u
 
 /** Topic table entry, 32 bytes (manual 7.5 "Topic del bus interno"). */
-typedef struct {
+typedef struct
+{
     uint16_t network;
-    uint8_t kind;    /* TopicKind */
-    uint8_t format;  /* TopicFormat */
+    uint8_t kind;   /* TopicKind */
+    uint8_t format; /* TopicFormat */
     uint16_t unit;
     OwnerId owner;
     uint8_t role;    /* TopicRole */
@@ -52,7 +53,8 @@ typedef struct {
  *  deadband against the last delivered value (0 = off), minimum interval
  *  between deliveries in µs (0 = off; extra values are dropped), threshold
  *  crossing in either direction (has_threshold = 1). */
-typedef struct {
+typedef struct
+{
     float deadband;
     uint32_t min_interval_us;
     float threshold;
@@ -62,7 +64,8 @@ typedef struct {
 /** One queued delivery, 24 bytes (manual 7.5 "Voce della coda").
  *  publication sits before timestamp_us so that the u64 is aligned without
  *  padding (in the manual's order the struct would be 32 bytes). */
-typedef struct {
+typedef struct
+{
     uint8_t topic; /**< local number */
     uint8_t len;
     uint16_t program_epoch; /**< low 16 bits; reject stale topology callbacks. */
@@ -90,9 +93,8 @@ ErrorCode internal_bus_init(void);
  * Declare a topic. *local = its local number (index in the topic table).
  * Errors: BUS_TABLE_FULL, BUS_ALREADY_DECLARED. Backlog: BUS-01.
  */
-ErrorCode internal_bus_declare(uint16_t network, TopicKind kind, TopicFormat format,
-                               uint16_t unit, OwnerId owner, uint16_t period_ms,
-                               uint8_t flags, uint8_t *local);
+ErrorCode internal_bus_declare(uint16_t network, TopicKind kind, TopicFormat format, uint16_t unit,
+                               OwnerId owner, uint16_t period_ms, uint8_t flags, uint8_t *local);
 
 /**
  * Publish a new value (little-endian, 4 bytes for INT / REAL, 1-8 for BYTES).
@@ -100,11 +102,11 @@ ErrorCode internal_bus_declare(uint16_t network, TopicKind kind, TopicFormat for
  * BUS_NOT_OWNER (also logged), SYS_INVALID_VALUE (bad length).
  * Backlog: BUS-01.
  */
-ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *value,
-                               uint8_t len);
+ErrorCode internal_bus_publish(uint16_t network, OwnerId who, const uint8_t *value, uint8_t len);
 /** Same publication; HAL_BUSY means no ownership and no bus effects. Task-only.
  *  Caller retains arguments and retries; all validations run again at commit. */
-ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *value,uint8_t len);
+ErrorCode internal_bus_try_publish(uint16_t network, OwnerId who, const uint8_t *value,
+                                   uint8_t len);
 #if defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
 #ifndef SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS
 #define SBB_PUBLISH_PREPARED_SCAN_BLOCK_SLOTS 16u
@@ -118,8 +120,8 @@ ErrorCode internal_bus_try_publish(uint16_t network,OwnerId who,const uint8_t *v
  * HAL_BUSY means no value, filter, queue, serial or callback effect occurred.
  * Successful return still includes all original delivery/forward/wake work. */
 typedef uint8_t (*BusPublicationAdmission)(void);
-ErrorCode internal_bus_try_publish_prepared(uint16_t network,OwnerId who,
-    const uint8_t *value,uint8_t len,BusPublicationAdmission admission);
+ErrorCode internal_bus_try_publish_prepared(uint16_t network, OwnerId who, const uint8_t *value,
+                                            uint8_t len, BusPublicationAdmission admission);
 #endif
 
 /** Last value, its time and quality. *len = 0 if never published.
@@ -129,8 +131,8 @@ ErrorCode internal_bus_read(uint16_t network, uint8_t value[8], uint8_t *len,
 
 /** Register a subscriber; *subscriber = its index. action only for
  *  SUBSCRIBER_SYSTEM_ACTION. Errors: BUS_TABLE_FULL. Backlog: BUS-01. */
-ErrorCode internal_bus_add_subscriber(OwnerId owner, SubscriberKind kind,
-                                      SystemAction action, uint8_t *subscriber);
+ErrorCode internal_bus_add_subscriber(OwnerId owner, SubscriberKind kind, SystemAction action,
+                                      uint8_t *subscriber);
 
 /** Subscribe to a topic; filter NULL = no filter. Subscribing again only
  *  replaces the filter. Errors: BUS_UNKNOWN_TOPIC,
@@ -189,7 +191,8 @@ ErrorCode internal_bus_ensure_subscribed(uint16_t network, uint8_t subscriber);
 ErrorCode internal_bus_take_delivery(uint8_t subscriber, uint8_t local, Event *event);
 
 /** COM-06: immutable metadata plus quality, copied under the bus lock. */
-typedef struct {
+typedef struct
+{
     uint16_t network;
     uint8_t local, flags;
     TopicKind kind;
@@ -198,6 +201,7 @@ typedef struct {
     OwnerId owner;
     uint16_t period_ms;
 } TopicInfo;
+
 ErrorCode internal_bus_info(uint16_t network, TopicInfo *info);
 
 /** COM-06: values owned by a disconnected producer become unreachable. */
@@ -212,59 +216,66 @@ uint32_t internal_bus_program_epoch(void);
 
 /** Runtime package-load boundary: bind an unstarted user topic to its driver.
  * Compare the expected owner so topology cannot steal another publisher. */
-ErrorCode internal_bus_bind_owner(uint16_t network,OwnerId expected,OwnerId owner);
+ErrorCode internal_bus_bind_owner(uint16_t network, OwnerId expected, OwnerId owner);
 
 /** DEV-03: invalidate cached user data without inventing a publication. */
 ErrorCode internal_bus_mark_stale(uint16_t network);
 
 /** LOG-04: atomic publication boundary and full user-topic generation. */
-ErrorCode internal_bus_publication_cursor(uint32_t *publication,uint32_t *epoch);
+ErrorCode internal_bus_publication_cursor(uint32_t *publication, uint32_t *epoch);
 
 /** DBG-04: an optional SYSTEM_ACTION observer sees the exact previous value
  * captured under the publication lock. This remains correct when publishers'
  * callbacks arrive out of order. All pointers live only through the callback;
  * it has the same <=100 us / no blocking-work contract as SystemAction. */
-typedef struct {
-    uint8_t previous[8],previous_len;
+typedef struct
+{
+    uint8_t previous[8], previous_len;
     uint64_t publication;
     uint32_t program_epoch;
     uint32_t sharing_version; /**< CAN-02: mapping generation at publication. */
 } PublishObservation;
-typedef void (*SystemObserver)(uint8_t topic,const Event *event,const PublishObservation *observation);
-ErrorCode internal_bus_add_observer(OwnerId owner,SystemObserver observer,uint8_t *subscriber);
-ErrorCode internal_bus_observation_cursor(uint64_t *publication,uint32_t *epoch);
 
+typedef void (*SystemObserver)(uint8_t topic, const Event *event,
+                               const PublishObservation *observation);
+ErrorCode internal_bus_add_observer(OwnerId owner, SystemObserver observer, uint8_t *subscriber);
+ErrorCode internal_bus_observation_cursor(uint64_t *publication, uint32_t *epoch);
 
 /** CAN-02: copies live only through the callback, outside the Bus lock.
  * LOCAL/RECEIVED never invoke these hooks. No allocation/blocking I/O/logging
  * in publisher context; the bridge queues a bounded copy for CAN. */
-typedef void (*RemoteHook)(uint8_t local,const Topic *topic);
-typedef void (*RemoteObserver)(uint8_t local,const Topic *topic,const PublishObservation *observation);
+typedef void (*RemoteHook)(uint8_t local, const Topic *topic);
+typedef void (*RemoteObserver)(uint8_t local, const Topic *topic,
+                               const PublishObservation *observation);
 ErrorCode internal_bus_set_remote_hook(RemoteHook hook);
 ErrorCode internal_bus_set_remote_observer(RemoteObserver observer);
 /** Channel 0..999, except 990 reserved by PowerQuota subject 1990.
  * LOCAL accepts 0xffff (no channel). Shared channels must be unique locally. */
-ErrorCode internal_bus_set_sharing(uint16_t network,TopicRole role,uint16_t can_channel);
-ErrorCode internal_bus_sharing_state(uint16_t network,Topic *topic,uint32_t *epoch,uint32_t *version);
-ErrorCode internal_bus_sharing_generation(uint32_t *epoch,uint32_t *generation);
-
+ErrorCode internal_bus_set_sharing(uint16_t network, TopicRole role, uint16_t can_channel);
+ErrorCode internal_bus_sharing_state(uint16_t network, Topic *topic, uint32_t *epoch,
+                                     uint32_t *version);
+ErrorCode internal_bus_sharing_generation(uint32_t *epoch, uint32_t *generation);
 
 /** CAN-03: received publication commits only against this exact binding.
  * It preserves origin time/quality and never invokes the remote output hook. */
-typedef struct {
-    uint32_t program_epoch,sharing_version;
+typedef struct
+{
+    uint32_t program_epoch, sharing_version;
     uint16_t can_channel;
     uint8_t source_board;
 } ReceivedTopic;
-ErrorCode internal_bus_publish_received(uint16_t network,const ReceivedTopic *binding,
-    const uint8_t *value,uint8_t len,uint64_t origin_us,Quality quality);
+
+ErrorCode internal_bus_publish_received(uint16_t network, const ReceivedTopic *binding,
+                                        const uint8_t *value, uint8_t len, uint64_t origin_us,
+                                        Quality quality);
 /** Invalidate bindings when a board-table slot changes node/identity. Existing
  * samples become unreachable, queued old publications fail their generation. */
 ErrorCode internal_bus_invalidate_source(uint8_t board);
 
 /** CAN-03: stale loss work cannot affect a replacement binding. */
-ErrorCode internal_bus_received_unreachable(uint16_t network,const ReceivedTopic *binding);
+ErrorCode internal_bus_received_unreachable(uint16_t network, const ReceivedTopic *binding);
 
 /** TOP-02: resolve only this exact previously-unresolved received binding.
  * A concurrent package/topology replacement cannot accept an old UID result. */
-ErrorCode internal_bus_resolve_received(uint16_t network,const ReceivedTopic *expected,uint8_t source_board);
+ErrorCode internal_bus_resolve_received(uint16_t network, const ReceivedTopic *expected,
+                                        uint8_t source_board);

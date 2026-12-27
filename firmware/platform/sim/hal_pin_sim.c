@@ -17,85 +17,131 @@
 
 static _Atomic PinMode modes[ROW_COUNT];
 static _Atomic uint8_t out_level[ROW_COUNT];
-static _Atomic uint8_t in_level[ROW_COUNT];
-static _Atomic uint16_t row_mv[ROW_COUNT];
+static _Atomic uint8_t inLevel[ROW_COUNT];
+static _Atomic uint16_t rowMv[ROW_COUNT];
 static _Atomic uint8_t signals[SIGNAL_COUNT];
-static atomic_flag alert_guard=ATOMIC_FLAG_INIT;
-static uint8_t alert_armed,alert_latched,output_inhibited;
-static HalQueue *alert_queue;
-static void alert_enter(void) {while(atomic_flag_test_and_set_explicit(&alert_guard,memory_order_acquire)) {}}
-static void alert_leave(void) {atomic_flag_clear_explicit(&alert_guard,memory_order_release);}
-static uint16_t signal_mv[SIGNAL_COUNT];
+static atomic_flag alertGuard = ATOMIC_FLAG_INIT;
+static uint8_t alertArmed, alertLatched, outputInhibited;
+static HalQueue *alertQueue;
+
+static void alertEnter(void)
+{
+    while (atomic_flag_test_and_set_explicit(&alertGuard, memory_order_acquire))
+    {
+    }
+}
+
+static void alertLeave(void)
+{
+    atomic_flag_clear_explicit(&alertGuard, memory_order_release);
+}
+
+static uint16_t signalMv[SIGNAL_COUNT];
 
 static _Atomic unsigned analog_busy;
-uint8_t sim_analog_claim(void) {unsigned free=0;return atomic_compare_exchange_strong(&analog_busy,&free,1);}
-void sim_analog_release(void) {atomic_store(&analog_busy,0);}
+
+uint8_t simAnalogClaim(void)
+{
+    unsigned free = 0;
+    return atomic_compare_exchange_strong(&analog_busy, &free, 1);
+}
+
+void simAnalogRelease(void)
+{
+    atomic_store(&analog_busy, 0);
+}
 
 /* Backlog: HAL-02. */
-void sim_pin_reset(void)
+void simPinReset(void)
 {
-    atomic_store(&analog_busy,0);sim_analog_finite_reset();
-    for(unsigned row=0;row<ROW_COUNT;++row)atomic_store(&modes[row],PIN_INPUT);
-    for(unsigned row=0;row<ROW_COUNT;++row) {
-        atomic_store(&out_level[row],0);atomic_store(&in_level[row],0);atomic_store(&row_mv[row],0);
+    atomic_store(&analog_busy, 0);
+    simAnalogFiniteReset();
+    for (unsigned row = 0; row < ROW_COUNT; ++row)
+    {
+        atomic_store(&modes[row], PIN_INPUT);
     }
-    for(unsigned i=0;i<SIGNAL_COUNT;++i)atomic_store(&signals[i],0);
-    atomic_store(&signals[SIGNAL_CURRENT_ALERT],1);
-    atomic_flag_clear(&alert_guard);alert_armed=alert_latched=output_inhibited=0;alert_queue=NULL;
-    memset(signal_mv, 0, sizeof signal_mv);
+    for (unsigned row = 0; row < ROW_COUNT; ++row)
+    {
+        atomic_store(&out_level[row], 0);
+        atomic_store(&inLevel[row], 0);
+        atomic_store(&rowMv[row], 0);
+    }
+    for (unsigned i = 0; i < SIGNAL_COUNT; ++i)
+    {
+        atomic_store(&signals[i], 0);
+    }
+    atomic_store(&signals[SIGNAL_CURRENT_ALERT], 1);
+    atomic_flag_clear(&alertGuard);
+    alertArmed = alertLatched = outputInhibited = 0;
+    alertQueue = NULL;
+    memset(signalMv, 0, sizeof signalMv);
 }
 
-uint8_t sim_pin_level(RowId row)
+uint8_t simPinLevel(RowId row)
 {
-    return modes[row] == PIN_OUTPUT ? out_level[row] : in_level[row];
+    return modes[row] == PIN_OUTPUT ? out_level[row] : inLevel[row];
 }
 
-void sim_pin_set_input(RowId row, uint8_t level)
+void simPinSetInput(RowId row, uint8_t level)
 {
-    sim_sampler_input(row,level);
-    uint8_t next=level?1:0;
-    if(in_level[row]!=next)sim_capture_edge(row,next);
-    in_level[row]=next;
+    simSamplerInput(row, level);
+    uint8_t next = level ? 1 : 0;
+    if (inLevel[row] != next)
+    {
+        simCaptureEdge(row, next);
+    }
+    inLevel[row] = next;
 }
 
-void sim_set_row_level(RowId row, uint8_t level)
+void simSetRowLevel(RowId row, uint8_t level)
 {
-    if (row < ROW_COUNT) {
-        sim_pin_set_input(row, level);
+    if (row < ROW_COUNT)
+    {
+        simPinSetInput(row, level);
     }
 }
 
-uint8_t sim_get_row_level(RowId row)
+uint8_t simGetRowLevel(RowId row)
 {
-    return row < ROW_COUNT ? sim_pin_level(row) : 0;
+    return row < ROW_COUNT ? simPinLevel(row) : 0;
 }
 
-void sim_set_row_mv(RowId row, uint16_t mv)
+void simSetRowMv(RowId row, uint16_t mv)
 {
-    sim_sampler_voltage(row,mv);sim_analog_finite_voltage(row,mv);
-    if (row < ROW_COUNT) {
-        row_mv[row] = mv;
+    simSamplerVoltage(row, mv);
+    simAnalogFiniteVoltage(row, mv);
+    if (row < ROW_COUNT)
+    {
+        rowMv[row] = mv;
     }
 }
 
-uint8_t sim_get_signal(SignalId signal)
+uint8_t simGetSignal(SignalId signal)
 {
     return (unsigned)signal < SIGNAL_COUNT ? signals[signal] : 0;
 }
 
 ErrorCode hal_pin_mode(RowId row, PinMode mode)
 {
-    if (row >= ROW_COUNT || (unsigned)mode > PIN_INPUT_PULLUP) {
+    if (row >= ROW_COUNT || (unsigned)mode > PIN_INPUT_PULLUP)
+    {
         return HAL_UNKNOWN_ID;
     }
-    alert_enter();
-    if(mode==PIN_OUTPUT && output_inhibited) {alert_leave();return SAF_OVERCURRENT;}
-    modes[row]=mode;alert_leave();return ERR_OK;
+    alertEnter();
+    if (mode == PIN_OUTPUT && outputInhibited)
+    {
+        alertLeave();
+        return SAF_OVERCURRENT;
+    }
+    modes[row] = mode;
+    alertLeave();
+    return ERR_OK;
 }
 
 ErrorCode hal_pin_write(RowId row, uint8_t level)
 {
-    if (row >= ROW_COUNT) {
+    if (row >= ROW_COUNT)
+    {
         return HAL_UNKNOWN_ID;
     }
     out_level[row] = level ? 1 : 0;
@@ -104,27 +150,35 @@ ErrorCode hal_pin_write(RowId row, uint8_t level)
 
 ErrorCode hal_pin_read(RowId row, uint8_t *level)
 {
-    if (row >= ROW_COUNT || level == NULL) {
+    if (row >= ROW_COUNT || level == NULL)
+    {
         return HAL_UNKNOWN_ID;
     }
-    *level = sim_pin_level(row);
+    *level = simPinLevel(row);
     return ERR_OK;
 }
 
 ErrorCode hal_signal_write(SignalId signal, uint8_t level)
 {
-    if ((unsigned)signal >= SIGNAL_COUNT || signal == SIGNAL_CURRENT_ALERT) {
+    if ((unsigned)signal >= SIGNAL_COUNT || signal == SIGNAL_CURRENT_ALERT)
+    {
         return HAL_UNKNOWN_ID;
     }
-    alert_enter();
-    ErrorCode err=signal==SIGNAL_VPORT_EN && level && output_inhibited ? SAF_OVERCURRENT : ERR_OK;
-    if(err==ERR_OK)signals[signal]=level ? 1 : 0;
-    alert_leave();return err;
+    alertEnter();
+    ErrorCode err =
+        signal == SIGNAL_VPORT_EN && level && outputInhibited ? SAF_OVERCURRENT : ERR_OK;
+    if (err == ERR_OK)
+    {
+        signals[signal] = level ? 1 : 0;
+    }
+    alertLeave();
+    return err;
 }
 
 ErrorCode hal_signal_read(SignalId signal, uint8_t *level)
 {
-    if ((unsigned)signal >= SIGNAL_COUNT || level == NULL) {
+    if ((unsigned)signal >= SIGNAL_COUNT || level == NULL)
+    {
         return HAL_UNKNOWN_ID;
     }
     *level = signals[signal];
@@ -133,70 +187,137 @@ ErrorCode hal_signal_read(SignalId signal, uint8_t *level)
 
 ErrorCode hal_analog_read(RowId row, uint16_t *mv)
 {
-    if (row >= ROW_COUNT || mv == NULL) {
+    if (row >= ROW_COUNT || mv == NULL)
+    {
         return HAL_UNKNOWN_ID;
     }
-    if(!sim_analog_claim())return HAL_BUSY;
-    *mv = row_mv[row];sim_analog_release();
+    if (!simAnalogClaim())
+    {
+        return HAL_BUSY;
+    }
+    *mv = rowMv[row];
+    simAnalogRelease();
     return ERR_OK;
 }
 
 ErrorCode hal_analog_write(SignalId signal, uint16_t mv)
 {
-    if (signal != SIGNAL_GEN_PWM) {
+    if (signal != SIGNAL_GEN_PWM)
+    {
         return HAL_UNKNOWN_ID;
     }
-    alert_enter();
-    if(mv && output_inhibited) {alert_leave();return SAF_OVERCURRENT;}
-    signal_mv[signal] = mv;alert_leave();
+    alertEnter();
+    if (mv && outputInhibited)
+    {
+        alertLeave();
+        return SAF_OVERCURRENT;
+    }
+    signalMv[signal] = mv;
+    alertLeave();
     return ERR_OK;
 }
 
 /* ROW-02: inspect MCU direction separately from expander gates. */
-uint8_t sim_get_row_pin_mode(RowId row) { return row < ROW_COUNT ? (uint8_t)modes[row] : 0xff; }
+uint8_t simGetRowPinMode(RowId row)
+{
+    return row < ROW_COUNT ? (uint8_t)modes[row] : 0xff;
+}
 
 /* SAF-02: no context step/time advance is needed to cut EN. */
-void sim_trigger_alert(void)
+void simTriggerAlert(void)
 {
-    alert_enter();signals[SIGNAL_CURRENT_ALERT]=0;
-    uint8_t notify=alert_armed && !alert_latched;
-    if(alert_armed) {signals[SIGNAL_VPORT_EN]=0;alert_latched=output_inhibited=1;}
-    HalQueue *queue=alert_queue;alert_leave();
-    if(notify && queue) {HalCompletion c={HAL_OPERATION_SAFETY_ALERT,ERR_OK,0};(void)hal_queue_send(queue,&c);}
+    alertEnter();
+    signals[SIGNAL_CURRENT_ALERT] = 0;
+    uint8_t notify = alertArmed && !alertLatched;
+    if (alertArmed)
+    {
+        signals[SIGNAL_VPORT_EN] = 0;
+        alertLatched = outputInhibited = 1;
+    }
+    HalQueue *queue = alertQueue;
+    alertLeave();
+    if (notify && queue)
+    {
+        HalCompletion c = {HAL_OPERATION_SAFETY_ALERT, ERR_OK, 0};
+        (void)hal_queue_send(queue, &c);
+    }
 }
-void sim_clear_alert(void) {atomic_store(&signals[SIGNAL_CURRENT_ALERT],1);}
+
+void simClearAlert(void)
+{
+    atomic_store(&signals[SIGNAL_CURRENT_ALERT], 1);
+}
+
 ErrorCode hal_safety_alert_arm(HalQueue *queue)
 {
-    if(!queue)return HAL_INVALID_PARAM;
-    alert_enter();alert_queue=queue;alert_armed=1;uint8_t active=!signals[SIGNAL_CURRENT_ALERT];alert_leave();
-    if(active)sim_trigger_alert();
+    if (!queue)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    alertEnter();
+    alertQueue = queue;
+    alertArmed = 1;
+    uint8_t active = !signals[SIGNAL_CURRENT_ALERT];
+    alertLeave();
+    if (active)
+    {
+        simTriggerAlert();
+    }
     return ERR_OK;
 }
-ErrorCode hal_safety_alert_state(uint8_t *active,uint8_t *latched)
+
+ErrorCode hal_safety_alert_state(uint8_t *active, uint8_t *latched)
 {
-    if(!active || !latched)return HAL_INVALID_PARAM;
-    alert_enter();*active=!signals[SIGNAL_CURRENT_ALERT];*latched=alert_latched;uint8_t armed=alert_armed;alert_leave();
+    if (!active || !latched)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    alertEnter();
+    *active = !signals[SIGNAL_CURRENT_ALERT];
+    *latched = alertLatched;
+    uint8_t armed = alertArmed;
+    alertLeave();
     return armed ? ERR_OK : HAL_INVALID_PARAM;
 }
+
 ErrorCode hal_safety_output_inhibit(void)
 {
-    alert_enter();output_inhibited=1;signals[SIGNAL_VPORT_EN]=0;uint8_t armed=alert_armed;alert_leave();
+    alertEnter();
+    outputInhibited = 1;
+    signals[SIGNAL_VPORT_EN] = 0;
+    uint8_t armed = alertArmed;
+    alertLeave();
     return armed ? ERR_OK : HAL_INVALID_PARAM;
 }
+
 ErrorCode hal_safety_alert_clear(void)
 {
-    alert_enter();ErrorCode err=!alert_armed || !signals[SIGNAL_CURRENT_ALERT] ? SAF_RECOVER_REFUSED : ERR_OK;
-    if(err==ERR_OK)alert_latched=output_inhibited=0;
-    alert_leave();return err;
+    alertEnter();
+    ErrorCode err = !alertArmed || !signals[SIGNAL_CURRENT_ALERT] ? SAF_RECOVER_REFUSED : ERR_OK;
+    if (err == ERR_OK)
+    {
+        alertLatched = outputInhibited = 0;
+    }
+    alertLeave();
+    return err;
 }
 
 ErrorCode hal_safety_output_state(uint8_t *inhibited)
 {
-    if(!inhibited)return HAL_INVALID_PARAM;
-    alert_enter();*inhibited=output_inhibited;alert_leave();return ERR_OK;
+    if (!inhibited)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    alertEnter();
+    *inhibited = outputInhibited;
+    alertLeave();
+    return ERR_OK;
 }
 
-uint16_t sim_get_reference_mv(void)
+uint16_t simGetReferenceMv(void)
 {
-    alert_enter();uint16_t mv=signal_mv[SIGNAL_GEN_PWM];alert_leave();return mv;
+    alertEnter();
+    uint16_t mv = signalMv[SIGNAL_GEN_PWM];
+    alertLeave();
+    return mv;
 }

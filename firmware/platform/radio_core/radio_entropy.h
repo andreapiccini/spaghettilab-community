@@ -3,7 +3,6 @@
 #pragma once
 #include <stdatomic.h>
 #include "hal_radio.h"
-typedef void (*RadioEntropyRead)(uint8_t *bytes,uint16_t len,void *context);
-ErrorCode radio_entropy_fill(const _Atomic uint32_t *rf_operation,
-    const _Atomic uint32_t *wanted,uint8_t *bytes,uint16_t len,
-    RadioEntropyRead read,void *context);
+typedef void (*RadioEntropyRead)(uint8_t *bytes, uint16_t len, void *context);
+ErrorCode radio_entropy_fill(const _Atomic uint32_t *rfOperation, const _Atomic uint32_t *wanted,
+                             uint8_t *bytes, uint16_t len, RadioEntropyRead read, void *context);

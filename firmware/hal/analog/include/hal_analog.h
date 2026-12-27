@@ -17,6 +17,6 @@
  * contention return HAL_BUSY; GPIO input mode/pulls are restored before success.
  * Mode changes during acquisition cancel the read; output is unchanged on error. */
 ErrorCode hal_analog_read(RowId row, uint16_t *mv);
-ErrorCode hal_analog_stream(RowId row, uint32_t rate_hz, uint16_t *buffer,
-                            uint32_t count, Completion done);
+ErrorCode hal_analog_stream(RowId row, uint32_t rate_hz, uint16_t *buffer, uint32_t count,
+                            Completion done);
 ErrorCode hal_analog_write(SignalId signal, uint16_t mv);

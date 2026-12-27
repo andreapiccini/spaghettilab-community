@@ -28,49 +28,78 @@ static pthread_mutex_t can_mutex = PTHREAD_MUTEX_INITIALIZER;
 #define USB_TX_BYTES 8192
 #define CAN_TX_FRAMES 64
 
-static uint16_t usb_send_limit;
+static uint16_t usbSendLimit;
 static HalQueue *usb_queue;
 static HalQueue *can_queue;
-static uint8_t usb_tx[USB_TX_BYTES];
-static uint16_t usb_tx_head, usb_tx_count;
-static CanFrame can_tx[CAN_TX_FRAMES];
-static struct {uint64_t deadline;uint32_t token;} can_meta[CAN_TX_FRAMES];
-#define CAN_TRACKED 16
-static struct {uint64_t at;uint32_t token;ErrorCode result;uint8_t done;} tracked[CAN_TRACKED];
-static void finish_tx(uint32_t token,ErrorCode result,uint64_t at)
+static uint8_t usbTx[USB_TX_BYTES];
+static uint16_t usbTxHead, usbTxCount;
+static CanFrame canTx[CAN_TX_FRAMES];
+
+static struct
 {
-    if(!token)return;
-    for(unsigned i=0;i<CAN_TRACKED;i++)if(tracked[i].token==token){
-        tracked[i].result=result;tracked[i].at=result==ERR_OK?at:0;tracked[i].done=1;return;
+    uint64_t deadline;
+    uint32_t token;
+} canMeta[CAN_TX_FRAMES];
+
+#define CAN_TRACKED 16
+
+static struct
+{
+    uint64_t at;
+    uint32_t token;
+    ErrorCode result;
+    uint8_t done;
+} tracked[CAN_TRACKED];
+
+static void finishTx(uint32_t token, ErrorCode result, uint64_t at)
+{
+    if (!token)
+    {
+        return;
+    }
+    for (unsigned i = 0; i < CAN_TRACKED; i++)
+    {
+        if (tracked[i].token == token)
+        {
+            tracked[i].result = result;
+            tracked[i].at = result == ERR_OK ? at : 0;
+            tracked[i].done = 1;
+            return;
+        }
     }
 }
-static uint16_t can_tx_head, can_tx_count;
+
+static uint16_t canTxHead, canTxCount;
 static CanState can_state;
 
-void sim_comm_reset(void)
+void simCommReset(void)
 {
-    usb_send_limit = UINT16_MAX;
+    usbSendLimit = UINT16_MAX;
     usb_queue = NULL;
     can_queue = NULL;
-    usb_tx_head = usb_tx_count = 0;
-    can_tx_head = can_tx_count = 0;
-    memset(can_meta,0,sizeof can_meta);memset(tracked,0,sizeof tracked);
+    usbTxHead = usbTxCount = 0;
+    canTxHead = canTxCount = 0;
+    memset(canMeta, 0, sizeof canMeta);
+    memset(tracked, 0, sizeof tracked);
     can_state = CAN_ACTIVE;
 }
 
 /* Backlog: HAL-02. Accepts what fits in the 8 KB transmit buffer. */
 ErrorCode hal_usb_send(const uint8_t *data, uint16_t len, uint16_t *accepted)
 {
-    if (data == NULL && len > 0) {
+    if (data == NULL && len > 0)
+    {
         return HAL_INVALID_PARAM;
     }
     USB_LOCK();
     uint16_t n = 0;
-    while (n < len && n < usb_send_limit && usb_tx_count < USB_TX_BYTES) {
-        usb_tx[(usb_tx_head + usb_tx_count) % USB_TX_BYTES] = data[n++];
-        usb_tx_count++;
+    while (n < len && n < usbSendLimit && usbTxCount < USB_TX_BYTES)
+    {
+        usbTx[(usbTxHead + usbTxCount) % USB_TX_BYTES] = data[n++];
+        usbTxCount++;
     }
-    if (accepted != NULL) {
+    if (accepted != NULL)
+    {
         *accepted = n;
     }
     USB_UNLOCK();
@@ -83,31 +112,34 @@ ErrorCode hal_usb_set_receiver(HalQueue *queue)
     return ERR_OK;
 }
 
-uint16_t sim_usb_take(uint8_t *data, uint16_t max)
+uint16_t simUsbTake(uint8_t *data, uint16_t max)
 {
     USB_LOCK();
     uint16_t n = 0;
-    while (n < max && usb_tx_count > 0) {
-        data[n++] = usb_tx[usb_tx_head];
-        usb_tx_head = (uint16_t)((usb_tx_head + 1) % USB_TX_BYTES);
-        usb_tx_count--;
+    while (n < max && usbTxCount > 0)
+    {
+        data[n++] = usbTx[usbTxHead];
+        usbTxHead = (uint16_t)((usbTxHead + 1) % USB_TX_BYTES);
+        usbTxCount--;
     }
     USB_UNLOCK();
     return n;
 }
 
-void sim_usb_connect(uint8_t connected)
+void simUsbConnect(uint8_t connected)
 {
-    if (usb_queue != NULL) {
+    if (usb_queue != NULL)
+    {
         UsbEvent ev = {connected ? USB_CONNECTED : USB_DISCONNECTED, 0, {0}};
         (void)hal_queue_send(usb_queue, &ev);
     }
 }
 
 /* Backlog: HAL-02. Split into UsbEvent items of at most 64 bytes. */
-void sim_usb_inject(const uint8_t *data, uint16_t len)
+void simUsbInject(const uint8_t *data, uint16_t len)
 {
-    while (usb_queue != NULL && len > 0) {
+    while (usb_queue != NULL && len > 0)
+    {
         UsbEvent ev = {USB_DATA, 0, {0}};
         ev.len = (uint8_t)(len > sizeof ev.data ? sizeof ev.data : len);
         memcpy(ev.data, data, ev.len);
@@ -118,107 +150,190 @@ void sim_usb_inject(const uint8_t *data, uint16_t len)
 }
 
 ErrorCode hal_can_send(uint32_t id, const uint8_t *data, uint8_t len)
-{return hal_can_send_until(id,data,len,UINT64_MAX,0);}
-ErrorCode hal_can_send_until(uint32_t id,const uint8_t *data,uint8_t len,uint64_t deadline,uint32_t token)
 {
-    if (len > 8 || (data == NULL && len > 0) || id>0x1fffffffu) {
+    return hal_can_send_until(id, data, len, UINT64_MAX, 0);
+}
+
+ErrorCode hal_can_send_until(uint32_t id, const uint8_t *data, uint8_t len, uint64_t deadline,
+                             uint32_t token)
+{
+    if (len > 8 || (data == NULL && len > 0) || id > 0x1fffffffu)
+    {
         return HAL_INVALID_PARAM;
     }
-    uint64_t now=hal_time_us();if(deadline<=now)return IO_TIMEOUT;
+    uint64_t now = hal_time_us();
+    if (deadline <= now)
+    {
+        return IO_TIMEOUT;
+    }
     CAN_LOCK();
-    int result_slot=-1;
-    if(token)for(unsigned i=0;i<CAN_TRACKED;i++){
-        if(tracked[i].token==token){CAN_UNLOCK();return HAL_BUSY;}
-        if(!tracked[i].token&&result_slot<0)result_slot=(int)i;
+    int resultSlot = -1;
+    if (token)
+    {
+        for (unsigned i = 0; i < CAN_TRACKED; i++)
+        {
+            if (tracked[i].token == token)
+            {
+                CAN_UNLOCK();
+                return HAL_BUSY;
+            }
+            if (!tracked[i].token && resultSlot < 0)
+            {
+                resultSlot = (int)i;
+            }
+        }
     }
-    if(token&&result_slot<0){CAN_UNLOCK();return HAL_QUEUE_FULL;}
-    if (can_state == CAN_BUS_OFF) {
-        CAN_UNLOCK();return HAL_IO;
+    if (token && resultSlot < 0)
+    {
+        CAN_UNLOCK();
+        return HAL_QUEUE_FULL;
     }
-    if (can_tx_count >= CAN_TX_FRAMES) {
-        CAN_UNLOCK();return HAL_QUEUE_FULL;
+    if (can_state == CAN_BUS_OFF)
+    {
+        CAN_UNLOCK();
+        return HAL_IO;
     }
-    unsigned position=(can_tx_head+can_tx_count)%CAN_TX_FRAMES;
-    can_meta[position].deadline=deadline;can_meta[position].token=token;
-    if(token){memset(&tracked[result_slot],0,sizeof tracked[result_slot]);tracked[result_slot].token=token;}
-    CanFrame *f = &can_tx[position];
+    if (canTxCount >= CAN_TX_FRAMES)
+    {
+        CAN_UNLOCK();
+        return HAL_QUEUE_FULL;
+    }
+    unsigned position = (canTxHead + canTxCount) % CAN_TX_FRAMES;
+    canMeta[position].deadline = deadline;
+    canMeta[position].token = token;
+    if (token)
+    {
+        memset(&tracked[resultSlot], 0, sizeof tracked[resultSlot]);
+        tracked[resultSlot].token = token;
+    }
+    CanFrame *f = &canTx[position];
     memset(f, 0, sizeof *f);
     f->id = id;
     f->len = len;
-    if (len > 0) {
+    if (len > 0)
+    {
         memcpy(f->data, data, len);
     }
     f->timestamp_us = hal_time_us();
-    can_tx_count++;
-    CAN_UNLOCK();return ERR_OK;
+    canTxCount++;
+    CAN_UNLOCK();
+    return ERR_OK;
 }
 
 ErrorCode hal_can_set_receiver(HalQueue *queue)
 {
-    CAN_LOCK();can_queue = queue;CAN_UNLOCK();
+    CAN_LOCK();
+    can_queue = queue;
+    CAN_UNLOCK();
     return ERR_OK;
 }
 
 ErrorCode hal_can_state(CanState *state)
 {
-    if (state == NULL) {
+    if (state == NULL)
+    {
         return HAL_INVALID_PARAM;
     }
-    CAN_LOCK();*state = can_state;CAN_UNLOCK();
+    CAN_LOCK();
+    *state = can_state;
+    CAN_UNLOCK();
     return ERR_OK;
 }
 
-void sim_can_inject(const CanFrame *frame)
+void simCanInject(const CanFrame *frame)
 {
-    CAN_LOCK();HalQueue *target=can_queue;CAN_UNLOCK();
-    if (target != NULL && frame != NULL) (void)hal_queue_send(target, frame);
+    CAN_LOCK();
+    HalQueue *target = can_queue;
+    CAN_UNLOCK();
+    if (target != NULL && frame != NULL)
+    {
+        (void)hal_queue_send(target, frame);
+    }
 }
 
-int sim_can_take(CanFrame *frame)
+int simCanTake(CanFrame *frame)
 {
-    if(!frame)return 0;
+    if (!frame)
+    {
+        return 0;
+    }
     CAN_LOCK();
-    while(can_tx_count){
-        unsigned position=can_tx_head;uint64_t now=hal_time_us();
-        can_tx_head=(uint16_t)((can_tx_head+1)%CAN_TX_FRAMES);can_tx_count--;
-        if(can_state==CAN_BUS_OFF||now>=can_meta[position].deadline){
-            finish_tx(can_meta[position].token,can_state==CAN_BUS_OFF?HAL_IO:IO_TIMEOUT,0);continue;
+    while (canTxCount)
+    {
+        unsigned position = canTxHead;
+        uint64_t now = hal_time_us();
+        canTxHead = (uint16_t)((canTxHead + 1) % CAN_TX_FRAMES);
+        canTxCount--;
+        if (can_state == CAN_BUS_OFF || now >= canMeta[position].deadline)
+        {
+            finishTx(canMeta[position].token, can_state == CAN_BUS_OFF ? HAL_IO : IO_TIMEOUT, 0);
+            continue;
         }
-        *frame=can_tx[position];
+        *frame = canTx[position];
         /* Legacy take is the model's completed-TX boundary, not admission.
          * Bus arbitration/ACK timing remain the test harness's responsibility. */
-        frame->timestamp_us=now;finish_tx(can_meta[position].token,ERR_OK,now);
-        CAN_UNLOCK();return 1;
+        frame->timestamp_us = now;
+        finishTx(canMeta[position].token, ERR_OK, now);
+        CAN_UNLOCK();
+        return 1;
     }
-    CAN_UNLOCK();return 0;
+    CAN_UNLOCK();
+    return 0;
 }
-ErrorCode hal_can_tx_result(uint32_t token,uint64_t *at,ErrorCode *result)
+
+ErrorCode hal_can_tx_result(uint32_t token, uint64_t *at, ErrorCode *result)
 {
-    if(!token||!at||!result)return HAL_INVALID_PARAM;
+    if (!token || !at || !result)
+    {
+        return HAL_INVALID_PARAM;
+    }
     CAN_LOCK();
-    for(unsigned i=0;i<CAN_TRACKED;i++)if(tracked[i].token==token){
-        if(!tracked[i].done){CAN_UNLOCK();return HAL_BUSY;}
-        *at=tracked[i].at;*result=tracked[i].result;memset(&tracked[i],0,sizeof tracked[i]);
-        CAN_UNLOCK();return ERR_OK;
+    for (unsigned i = 0; i < CAN_TRACKED; i++)
+    {
+        if (tracked[i].token == token)
+        {
+            if (!tracked[i].done)
+            {
+                CAN_UNLOCK();
+                return HAL_BUSY;
+            }
+            *at = tracked[i].at;
+            *result = tracked[i].result;
+            memset(&tracked[i], 0, sizeof tracked[i]);
+            CAN_UNLOCK();
+            return ERR_OK;
+        }
     }
-    CAN_UNLOCK();return HAL_UNKNOWN_ID;
+    CAN_UNLOCK();
+    return HAL_UNKNOWN_ID;
 }
-void sim_can_set_state(CanState state)
+
+void simCanSetState(CanState state)
 {
-    CAN_LOCK();can_state=state;
-    if(state==CAN_BUS_OFF){
+    CAN_LOCK();
+    can_state = state;
+    if (state == CAN_BUS_OFF)
+    {
         /* No model frame is in flight between calls to sim_can_take. */
-        while(can_tx_count){finish_tx(can_meta[can_tx_head].token,HAL_IO,0);
-            can_tx_head=(uint16_t)((can_tx_head+1)%CAN_TX_FRAMES);can_tx_count--;}
+        while (canTxCount)
+        {
+            finishTx(canMeta[canTxHead].token, HAL_IO, 0);
+            canTxHead = (uint16_t)((canTxHead + 1) % CAN_TX_FRAMES);
+            canTxCount--;
+        }
     }
     CAN_UNLOCK();
 }
 
 /* COM-03: emulate a blocked/short-writing USB endpoint deterministically. */
-void sim_usb_set_send_limit(uint16_t bytes_per_call)
+void simUsbSetSendLimit(uint16_t bytesPerCall)
 {
-    USB_LOCK(); usb_send_limit = bytes_per_call; USB_UNLOCK();
+    USB_LOCK();
+    usbSendLimit = bytesPerCall;
+    USB_UNLOCK();
 }
 
 ErrorCode hal_can_diagnostic_read(HalCanDiagnostic *snapshot)
-{return snapshot?HAL_NOT_SUPPORTED:HAL_INVALID_PARAM;}
+{
+    return snapshot ? HAL_NOT_SUPPORTED : HAL_INVALID_PARAM;
+}

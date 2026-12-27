@@ -3,15 +3,25 @@
 #include "error_code.h"
 #include "hal_types.h"
 #include "sbb_types.h"
-typedef enum { ROW_STATE_FREE, ROW_STATE_CHANGING, ROW_STATE_CONNECTED,
-               ROW_STATE_LOCKED, ROW_STATE_FAULT } RowState;
-typedef struct {
+
+typedef enum
+{
+    ROW_STATE_FREE,
+    ROW_STATE_CHANGING,
+    ROW_STATE_CONNECTED,
+    ROW_STATE_LOCKED,
+    ROW_STATE_FAULT
+} RowState;
+
+typedef struct
+{
     RowMode mode, requested;
     RowState state;
     uint8_t net;
     OwnerId owner;
     ErrorCode last_error;
 } RowStatus;
+
 ErrorCode row_manager_init(void);
 /** Cached assembly capability only; callable from every context, no I/O/wait.
  * Does not replace row ownership, state, Safety or per-operation validation.
@@ -38,9 +48,14 @@ ErrorCode row_manager_cancel_operation(uint16_t operation_id, uint8_t received);
 void row_manager_complete_operation(uint16_t operation_id);
 
 /** ROW-04: nonblocking VPORT selection; poll vport_state for completion. */
-typedef enum { VPORT_3V3, VPORT_5V } VportSource;
-ErrorCode row_manager_set_vport(VportSource source,uint8_t enabled);
-ErrorCode row_manager_vport_state(VportSource *source,uint8_t *enabled);
+typedef enum
+{
+    VPORT_3V3,
+    VPORT_5V
+} VportSource;
+
+ErrorCode row_manager_set_vport(VportSource source, uint8_t enabled);
+ErrorCode row_manager_vport_state(VportSource *source, uint8_t *enabled);
 /** Only comm persists the validated source; runtime never writes flash. */
 ErrorCode row_manager_comm_round(void);
 
@@ -49,8 +64,8 @@ ErrorCode row_manager_flow_init(void);
 
 /** Runtime records completed ADC measurements; status readers never start I/O.
  * voltage returns HAL_BUSY when no measurement is fresh within 100 ms. */
-void row_manager_note_voltage(RowId row,float volts);
-ErrorCode row_manager_voltage(RowId row,float *volts);
+void row_manager_note_voltage(RowId row, float volts);
+ErrorCode row_manager_voltage(RowId row, float *volts);
 
 /** Runtime only: conservative scheduling hint, no admission or release.
  * False includes initialization/pending work. Producers must publish then wake. */

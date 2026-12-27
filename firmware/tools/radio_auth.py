@@ -3,6 +3,7 @@
 The caller supplies the generated Frame class, verified pairing PSK and fresh
 board challenge. This module never persists secrets or enables hardware.
 """
+
 import hashlib
 import hmac
 import struct
@@ -13,14 +14,24 @@ MAX_PACKET = 600
 
 class RadioAuth:
     def __init__(self, frame_class, psk, uid, session, challenge, direction=0):
-        if (len(psk) != 32 or len(challenge) != 32 or direction not in (0, 1)
-                or not 0 < uid <= MAX_COUNTER or not 0 < session <= MAX_COUNTER):
+        if (
+            len(psk) != 32
+            or len(challenge) != 32
+            or direction not in (0, 1)
+            or not 0 < uid <= MAX_COUNTER
+            or not 0 < session <= MAX_COUNTER
+        ):
             raise ValueError("invalid radio session")
         self.frame_class = frame_class
         self.uid, self.session, self.direction = uid, session, direction
-        self.keys = tuple(hmac.digest(psk, b"SBB-RADIO-KDF-v1" +
-                          struct.pack("<QQB", uid, session, d) + challenge,
-                          hashlib.sha256) for d in (0, 1))
+        self.keys = tuple(
+            hmac.digest(
+                psk,
+                b"SBB-RADIO-KDF-v1" + struct.pack("<QQB", uid, session, d) + challenge,
+                hashlib.sha256,
+            )
+            for d in (0, 1)
+        )
         self.tx = self.rx = 0
 
     def close(self):
@@ -29,10 +40,13 @@ class RadioAuth:
         self.tx = self.rx = 0
 
     def _tag(self, frame, direction):
-        return hmac.digest(self.keys[direction], b"SBB-RADIO-FRAME-v1" +
-                           struct.pack("<BQ", direction, self.uid) +
-                           frame.SerializeToString(deterministic=True),
-                           hashlib.sha256)[:16]
+        return hmac.digest(
+            self.keys[direction],
+            b"SBB-RADIO-FRAME-v1"
+            + struct.pack("<BQ", direction, self.uid)
+            + frame.SerializeToString(deterministic=True),
+            hashlib.sha256,
+        )[:16]
 
     def seal(self, frame):
         if self.keys is None or self.tx == MAX_COUNTER or frame.security:
@@ -61,8 +75,11 @@ class RadioAuth:
             raise ValueError("malformed radio packet") from exc
         # Unknown fields must be discarded BEFORE the canonical comparison.
         frame.DiscardUnknownFields()
-        if (frame.WhichOneof("body") is None or len(frame.security) != 32
-                or frame.SerializeToString(deterministic=True) != raw):
+        if (
+            frame.WhichOneof("body") is None
+            or len(frame.security) != 32
+            or frame.SerializeToString(deterministic=True) != raw
+        ):
             raise ValueError("noncanonical radio packet")
         session, counter = struct.unpack("<QQ", frame.security[:16])
         if session != self.session or not self.rx < counter <= MAX_COUNTER:

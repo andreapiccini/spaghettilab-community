@@ -1,0 +1,249 @@
+{
+  "scope": "Read-only ELF allocated-section comparison, including BSS address/size/flags; only application descriptor metadata may differ",
+  "before": {
+    ".rtc_noinit": {
+      "address": 1342177280,
+      "bytes": 4096,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".rtc.force_slow": {
+      "address": 1342181376,
+      "bytes": 32,
+      "flags": 3,
+      "type": 1,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    ".rtc_reserved": {
+      "address": 1611661288,
+      "bytes": 24,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".iram0.vectors": {
+      "address": 1077362688,
+      "bytes": 1028,
+      "flags": 6,
+      "type": 1,
+      "sha256": "504a9842b3c69d61208fc0cb94253f9c40c0f785f3b23e20409164a46e58d1b0"
+    },
+    ".iram0.text": {
+      "address": 1077363716,
+      "bytes": 125219,
+      "flags": 6,
+      "type": 1,
+      "sha256": "3aed78cf705e4da9c8bd609ff8e6b659f8844f765c671cb0c9cd4ae3720ad6f5"
+    },
+    ".dram0.dummy": {
+      "address": 1070104576,
+      "bytes": 110080,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".dram0.data": {
+      "address": 1070214656,
+      "bytes": 23072,
+      "flags": 3,
+      "type": 1,
+      "sha256": "eba9098ec547c5a94587b380f3ad8712ebf69b83cdad0bc21711e6729856f6bc"
+    },
+    ".noinit": {
+      "address": 1070237728,
+      "bytes": 0,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".dram0.bss": {
+      "address": 1070237728,
+      "bytes": 110440,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".flash.text": {
+      "address": 1107296288,
+      "bytes": 1102546,
+      "flags": 6,
+      "type": 1,
+      "sha256": "8ad778a43d99d68e669a11a2f7d3da8995ea93eb70542f669f6feefe7b7f2407"
+    },
+    ".flash_rodata_dummy": {
+      "address": 1006632992,
+      "bytes": 1114112,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".flash.appdesc": {
+      "address": 1007747104,
+      "bytes": 256,
+      "flags": 2,
+      "type": 1,
+      "sha256": "6da734ea7d3cf8c79c05d77cec62ef3af4dac8708856287bd6a46926f536389b"
+    },
+    ".flash.rodata": {
+      "address": 1007747360,
+      "bytes": 190156,
+      "flags": 3,
+      "type": 1,
+      "sha256": "62f8a597c1883ab5cc85f64f00ea7dd943f3c65bc39324fc07ab07b9919e9acd"
+    },
+    ".flash.rodata_noload": {
+      "address": 1007937516,
+      "bytes": 12111,
+      "flags": 2,
+      "type": 8,
+      "sha256": null
+    },
+    ".ext_ram.dummy": {
+      "address": 1006632992,
+      "bytes": 1310688,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".iram0.text_end": {
+      "address": 1077488935,
+      "bytes": 217,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    }
+  },
+  "after": {
+    ".rtc_noinit": {
+      "address": 1342177280,
+      "bytes": 4096,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".rtc.force_slow": {
+      "address": 1342181376,
+      "bytes": 32,
+      "flags": 3,
+      "type": 1,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    ".rtc_reserved": {
+      "address": 1611661288,
+      "bytes": 24,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".iram0.vectors": {
+      "address": 1077362688,
+      "bytes": 1028,
+      "flags": 6,
+      "type": 1,
+      "sha256": "504a9842b3c69d61208fc0cb94253f9c40c0f785f3b23e20409164a46e58d1b0"
+    },
+    ".iram0.text": {
+      "address": 1077363716,
+      "bytes": 125219,
+      "flags": 6,
+      "type": 1,
+      "sha256": "3aed78cf705e4da9c8bd609ff8e6b659f8844f765c671cb0c9cd4ae3720ad6f5"
+    },
+    ".dram0.dummy": {
+      "address": 1070104576,
+      "bytes": 110080,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".dram0.data": {
+      "address": 1070214656,
+      "bytes": 23072,
+      "flags": 3,
+      "type": 1,
+      "sha256": "eba9098ec547c5a94587b380f3ad8712ebf69b83cdad0bc21711e6729856f6bc"
+    },
+    ".noinit": {
+      "address": 1070237728,
+      "bytes": 0,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".dram0.bss": {
+      "address": 1070237728,
+      "bytes": 110440,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".flash.text": {
+      "address": 1107296288,
+      "bytes": 1102546,
+      "flags": 6,
+      "type": 1,
+      "sha256": "8ad778a43d99d68e669a11a2f7d3da8995ea93eb70542f669f6feefe7b7f2407"
+    },
+    ".flash_rodata_dummy": {
+      "address": 1006632992,
+      "bytes": 1114112,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".flash.appdesc": {
+      "address": 1007747104,
+      "bytes": 256,
+      "flags": 2,
+      "type": 1,
+      "sha256": "c8cdac6f588d22bd898c78b0252ce89c846e8efdb2bfbe44431dae225b8e1616"
+    },
+    ".flash.rodata": {
+      "address": 1007747360,
+      "bytes": 190156,
+      "flags": 3,
+      "type": 1,
+      "sha256": "62f8a597c1883ab5cc85f64f00ea7dd943f3c65bc39324fc07ab07b9919e9acd"
+    },
+    ".flash.rodata_noload": {
+      "address": 1007937516,
+      "bytes": 12111,
+      "flags": 2,
+      "type": 8,
+      "sha256": null
+    },
+    ".ext_ram.dummy": {
+      "address": 1006632992,
+      "bytes": 1310688,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    },
+    ".iram0.text_end": {
+      "address": 1077488935,
+      "bytes": 217,
+      "flags": 3,
+      "type": 8,
+      "sha256": null
+    }
+  },
+  "differences": {
+    ".flash.appdesc": {
+      "before": {
+        "address": 1007747104,
+        "bytes": 256,
+        "flags": 2,
+        "type": 1,
+        "sha256": "6da734ea7d3cf8c79c05d77cec62ef3af4dac8708856287bd6a46926f536389b"
+      },
+      "after": {
+        "address": 1007747104,
+        "bytes": 256,
+        "flags": 2,
+        "type": 1,
+        "sha256": "c8cdac6f588d22bd898c78b0252ce89c846e8efdb2bfbe44431dae225b8e1616"
+      }
+    }
+  }
+}

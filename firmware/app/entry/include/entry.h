@@ -17,5 +17,5 @@ void firmware_start_package(const uint8_t *package, uint32_t size);
 #include "device_registry.h"
 /** Local test/demo defaults and optional package; a committed saved topology
  * takes precedence. Metadata is resolved before tasks. */
-void firmware_start_fixture(const uint8_t *package,uint32_t size,
-                            const DeviceDescription *devices,uint8_t count,uint64_t board);
+void firmware_start_fixture(const uint8_t *package, uint32_t size, const DeviceDescription *devices,
+                            uint8_t count, uint64_t board);

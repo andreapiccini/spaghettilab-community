@@ -5,26 +5,26 @@
 #include "sim_control.h"
 #include "sim_private.h"
 
-static void reset_all(int power_on)
+static void resetAll(int power_on)
 {
-    sim_services_reset(power_on);
-    sim_pin_reset();
-    sim_rows_reset();
-    sim_bus_reset();
-    sim_comm_reset();
-    sim_misc_reset();
-    sim_radio_reset();
-    sim_radio_secret_reset(power_on);
-    sim_storage_reset(power_on);
-    sim_system_reset(power_on);
+    simServicesReset(power_on);
+    simPinReset();
+    simRowsReset();
+    simBusReset();
+    simCommReset();
+    simMiscReset();
+    simRadioReset();
+    simRadioSecretReset(power_on);
+    simStorageReset(power_on);
+    simSystemReset(power_on);
 }
 
-void sim_reset(void)
+void simReset(void)
 {
-    reset_all(1);
+    resetAll(1);
 }
 
-void sim_restart(void)
+void simRestart(void)
 {
-    reset_all(0);
+    resetAll(0);
 }

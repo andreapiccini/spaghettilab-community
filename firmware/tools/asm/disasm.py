@@ -30,15 +30,20 @@ def read_package(data):
     if len(data) < asm.HEADER_SIZE + asm.INDEX_SIZE or data[:4] != b"SBBP":
         raise ValueError("not an SBBP package")
     major, minor, api, total, crc = struct.unpack_from("<BBHII", data, 4)
-    header = {"isa_major": major, "isa_minor": minor, "api_level": api,
-              "total_size": total, "crc32": crc}
+    header = {
+        "isa_major": major,
+        "isa_minor": minor,
+        "api_level": api,
+        "total_size": total,
+        "crc32": crc,
+    }
     index = [struct.unpack_from("<IHH", data, 16 + 8 * i) for i in range(8)]
     return header, index
 
 
 def entries(data, index, section):
     offset, count, size = index[section]
-    return [data[offset + i * size: offset + (i + 1) * size] for i in range(count)]
+    return [data[offset + i * size : offset + (i + 1) * size] for i in range(count)]
 
 
 def chapter_name(index):
@@ -47,10 +52,12 @@ def chapter_name(index):
 
 def disassemble(data):
     header, index = read_package(data)
-    crc_ok = (asm.zlib.crc32(data[16:header["total_size"]]) & 0xFFFFFFFF) == header["crc32"]
-    out = [f"; SBBP isa {header['isa_major']}.{header['isa_minor']} api_level "
-           f"{header['api_level']}, {header['total_size']} bytes, crc32 "
-           f"0x{header['crc32']:08X} ({'ok' if crc_ok else 'WRONG'})"]
+    crc_ok = (asm.zlib.crc32(data[16 : header["total_size"]]) & 0xFFFFFFFF) == header["crc32"]
+    out = [
+        f"; SBBP isa {header['isa_major']}.{header['isa_minor']} api_level "
+        f"{header['api_level']}, {header['total_size']} bytes, crc32 "
+        f"0x{header['crc32']:08X} ({'ok' if crc_ok else 'WRONG'})"
+    ]
     if header["isa_major"] != isa_table.ISA_MAJOR:
         out.append(f".header isa_major {header['isa_major']}")
     if header["isa_minor"] != isa_table.ISA_MINOR:
@@ -73,8 +80,10 @@ def disassemble(data):
         owner_text = "other" if owner == asm.ALL_CHAPTERS else f"P{owner}"
         options = (" shared" if flags & 1 else "") + (" writable" if flags & 2 else "")
         options += f" {POLICY_NAMES.get(policy, 'drop_oldest')}" if policy else ""
-        out.append(f".topic T{i} 0x{net:04X} {KIND_NAMES[kind]} {FORMAT_NAMES[fmt]} "
-                   f"{unit} {owner_text} {period}{options}")
+        out.append(
+            f".topic T{i} 0x{net:04X} {KIND_NAMES[kind]} {FORMAT_NAMES[fmt]} "
+            f"{unit} {owner_text} {period}{options}"
+        )
     for e in entries(data, index, 5):
         rtype, a, b, chapter = struct.unpack("<BBHH2x", e)
         name = RESOURCE_NAMES.get(rtype, str(rtype))
@@ -94,7 +103,7 @@ def disassemble(data):
         line = f".chapter P{ci} " + ("protothread" if kind == 0 else f"driver {class_id}")
         out.append("")
         out.append(line + (" autostart" if flags & 1 else ""))
-        code = data[code_offset + offset: code_offset + offset + size]
+        code = data[code_offset + offset : code_offset + offset + size]
         starts = {f[2]: fi for fi, f in enumerate(functions) if f[0] == ci}
         decoded, targets, pos = [], set(), 0
         while pos < len(code):
@@ -126,8 +135,11 @@ def disassemble(data):
                 continue
             if name in asm.JUMPS:
                 target = pos + size_i + values[0]
-                label = (f"F{starts[target]}" if target in starts else
-                         f"L{target}" if 0 <= target < len(code) else str(values[0]))
+                label = (
+                    f"F{starts[target]}"
+                    if target in starts
+                    else f"L{target}" if 0 <= target < len(code) else str(values[0])
+                )
                 out.append(f"    {name} {label}")
             elif name == "SYSCALL":
                 out.append(f"    SYSCALL {SERVICE_NAMES.get(values[0], values[0])}")

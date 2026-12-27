@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "Same preprocessed statement tokens except explicit braces for every combination of manually touched guards, with remaining SBB guards both disabled and enabled; includes removed for isolated preprocessing, not a complete compiler proof",
+  "files": [
+    {
+      "path": "firmware/app/entry/contexts.c",
+      "variants": 32,
+      "inverse_tokens_except_added_braces_equal": true
+    },
+    {
+      "path": "firmware/app/scheduler/scheduler.c",
+      "variants": 16,
+      "inverse_tokens_except_added_braces_equal": true
+    },
+    {
+      "path": "firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+      "variants": 16,
+      "inverse_tokens_except_added_braces_equal": true
+    },
+    {
+      "path": "firmware/platform/esp32s3/sampler_digital.c",
+      "variants": 4,
+      "inverse_tokens_except_added_braces_equal": true
+    },
+    {
+      "path": "firmware/test/can_example/board.c",
+      "variants": 4,
+      "inverse_tokens_except_added_braces_equal": true
+    }
+  ]
+}

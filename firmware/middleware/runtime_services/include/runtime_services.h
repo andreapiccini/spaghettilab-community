@@ -1,16 +1,21 @@
-/** R2: bounded service worker. No VM pointers; the worker may advance explicitly bound middleware only. */
+/** R2: bounded service worker. No VM pointers; the worker may advance explicitly bound middleware
+ * only. */
 #pragma once
 #include <stdint.h>
 #include "hal_platform_services.h"
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
-typedef struct {
-    uint32_t alive_mask,turn_max[32];
+typedef struct
+{
+    uint32_t alive_mask, turn_max[32];
     uint8_t count;
 } RuntimeStatusInput;
-typedef struct {
-    uint32_t epoch,sequence,alive_mask,slowest;
-    uint8_t count,running[16];
+
+typedef struct
+{
+    uint32_t epoch, sequence, alive_mask, slowest;
+    uint8_t count, running[16];
 } RuntimeStatusOutput;
+
 /** Startup only. Two32-entry descriptor channels; status buffers stay private. */
 ErrorCode runtime_services_init(HalQueue *runtime);
 /** Runtime only. No overwrite/release of in-flight buffers; coalesce telemetry. */
@@ -46,12 +51,16 @@ uint8_t runtime_services_worker_ready(void);
 /** ERR_OK=started,HAL_BUSY=initializing,NOT_SUPPORTED=module not initialized. */
 ErrorCode runtime_services_admission(void);
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
-typedef struct {
-    uint32_t epoch,continuation_pc;ErrorCode result;
-    uint8_t pt,arg_count,retired;
+typedef struct
+{
+    uint32_t epoch, continuation_pc;
+    ErrorCode result;
+    uint8_t pt, arg_count, retired;
 } RuntimePublishOutput;
+
 /** Runtime only. OK is admission, never publication completion. Data copied. */
-ErrorCode runtime_services_publish_submit(uint8_t pt,uint32_t epoch,uint32_t pc,uint16_t network,const uint8_t *value,uint8_t len,uint8_t args);
+ErrorCode runtime_services_publish_submit(uint8_t pt, uint32_t epoch, uint32_t pc, uint16_t network,
+                                          const uint8_t *value, uint8_t len, uint8_t args);
 uint8_t runtime_services_publish_take(RuntimePublishOutput *output);
 uint8_t runtime_services_publish_active(void);
 uint8_t runtime_services_publish_pending(void);

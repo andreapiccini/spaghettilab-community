@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "scope": "Owned firmware source readability; no change in architecture, protocol, limits, priorities or runtime instructions/data for the selected board profile",
+  "checkpoint_before": "9f56d2e",
+  "c_header_fragment_files": 547,
+  "python_files": 68,
+  "internal_identifiers_renamed": 2153,
+  "added_brace_pairs": 6470,
+  "control_style_violations": 0,
+  "comments_added": 10,
+  "native_initial": {
+    "passed": true,
+    "tests": 161,
+    "raw_log_sha256": "98e73f7884c890affdebf7eaf4a124a7e636b9dcd7e5c641d639e8d83909d25b"
+  },
+  "native_final_affected": {
+    "passed": true,
+    "tests": 17,
+    "raw_log_sha256": "b79363e27aaa32d38941527271c657733adaeba382578683d30b4c5f0092135a"
+  },
+  "sdk_completed": true,
+  "sdkconfig_delta": {},
+  "macro_delta": [],
+  "image": {
+    "bytes": 1442432,
+    "sha256": "1e1a49510da59ae69258c6f240e3ffe83e281b15f9f960fd20d4d0a32fb37ad9",
+    "flow_version": "1.0.0"
+  },
+  "dram_static_delta": 0,
+  "iram_image_delta": 0,
+  "exact_selected_iram_bytes": 8159,
+  "allocated_runtime_sections_identical": true,
+  "different_metadata_section": ".flash.appdesc",
+  "hardware_state": "Pre-style c2a41a82 remains installed while cleanup is checked and pushed; normal post-push comparison and eight command/session regressions are next",
+  "no_new_ci_claim": true,
+  "no_main_tag_release": true,
+  "private_log_hashes": {
+    "native-configure.log": "c1b87afaed3aa42a95c1b43ed10161c81226f909ce65decb5e6e713be9fc81c8",
+    "native-build.log": "c3520cec2a03a158ec7eca8adf67515ce57122d7dcfd0cf287755b7709042cc8",
+    "native-tests.log": "98e73f7884c890affdebf7eaf4a124a7e636b9dcd7e5c641d639e8d83909d25b",
+    "native-final-build.log": "4124dcf697c410bbdaef67cb620b04ad979cebaa8662073abafbc52844265437",
+    "native-final-tests.log": "b79363e27aaa32d38941527271c657733adaeba382578683d30b4c5f0092135a",
+    "final-strict-format.log": "4f312fc54c50c62d5adcb57f6cf432d3f7b29f11e00914d9890d177d9b586a69"
+  }
+}

@@ -10,16 +10,16 @@
 #include "hal_types.h"
 
 /** One captured edge. */
-typedef struct {
+typedef struct
+{
     uint32_t time_us;
     uint8_t level;
 } Edge;
 
-ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty_permille,
-                        uint32_t *real_hz);
+ErrorCode hal_pwm_start(PinRef pin, uint32_t hz, uint16_t duty_permille, uint32_t *real_hz);
 ErrorCode hal_pwm_stop(PinRef pin);
-ErrorCode hal_capture_edges(RowId row, uint32_t window_us, Edge *buffer,
-                            uint16_t max, Completion done);
+ErrorCode hal_capture_edges(RowId row, uint32_t window_us, Edge *buffer, uint16_t max,
+                            Completion done);
 
 /** Cancel accepted edge capture; its terminal notice still arrives exactly once.
  * Buffer remains borrowed until that notice. Queue pressure retains the job. */

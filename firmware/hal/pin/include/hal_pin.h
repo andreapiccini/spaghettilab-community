@@ -10,7 +10,12 @@
 #include "hal_types.h"
 
 /** Digital direction of a row. */
-typedef enum { PIN_INPUT, PIN_OUTPUT, PIN_INPUT_PULLUP } PinMode;
+typedef enum
+{
+    PIN_INPUT,
+    PIN_OUTPUT,
+    PIN_INPUT_PULLUP
+} PinMode;
 
 ErrorCode hal_pin_mode(RowId row, PinMode mode);
 ErrorCode hal_pin_write(RowId row, uint8_t level);
