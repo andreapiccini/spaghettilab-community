@@ -44,6 +44,10 @@ endif()
 if(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT)
   list(APPEND _timing_ldfragments runtime_prefix_heartbeat.lf)
 endif()
+if(SBB_EXPERIMENT_PREFIX_IRQ_DISPATCH_IRAM)
+  list(APPEND _timing_ldfragments runtime_prefix_irq_dispatch.lf)
+endif()
+
 
 if(SBB_EXPERIMENT_PM_RUNTIME_IRAM)
   list(APPEND _timing_ldfragments program_manager_runtime.lf)

@@ -1,10 +1,12 @@
-> **Stato corrente verificato:** [timer heartbeat/coldsplit](PREFIX_HEARTBEAT_2026-12-27.md).
-> BINb6e081da installato/confermatoSDK,due60s:78202attese,
-> extra medio7.507915µs,max89,73oltre50,3oltre80,zero oltre100/anticipi/crash.
->8regressioni e guardia10sPASS. Boot671/crash0,Standby,programma vuoto,
->16FREE,radioOFF. Nuova flagdefaultOFF,preset definitiva invariata.
-> Picchi residui non eliminati. Riprendere soltanto timer,non altri obiettivi.
-> Owner153 esclusivo dopo24,prossimo25,nessun test ulteriore accodato.
+> **Aggiornamento corrente:** [conteggio oltre10 e provaIRQ](TIMER_OVER10_DISPATCH_2026-12-27.md).
+> Medesimo riferimento b6e081da:39048attese,media7,508067µs,max110,
+>1673oltre10(4,2845%),2oltre80,1oltre100,zero anticipi/crash.
+> Il89 precedente non è un limite garantito. Nuova collocazioneIRQ87d95f26
+> compila/auditPASS ma NON installata: firmware_begin timeout,zerochunk.
+> Owner153 esclusivo dopo27,prossimo28: prima nuovo controllo di stato,
+> nessun replay. Ultima lettura boot671/Standby/programma vuoto/16FREE.
+> Riprendere soltanto timer,conservando media e funzioni.
+
 
 
 

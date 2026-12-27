@@ -1,0 +1,16 @@
+{
+  "completed": false,
+  "image_sha256": "87d95f26bfb5bfbff2c07e93c7d41722953783672814aced7ff4021dbfdc99fd",
+  "image_bytes": 1442544,
+  "error": "TimeoutError('firmware_begin: no reply; board state must be checked before retrying')",
+  "firmware_begin_seconds": 60.000857042032294,
+  "boot_count_before_upload": 671,
+  "firmware_chunks_sent": 0,
+  "candidate_not_installed": true,
+  "readonly_recovery": {
+    "boot": 671,
+    "program_empty": true,
+    "all_rows_free": true,
+    "standby": true
+  }
+}
