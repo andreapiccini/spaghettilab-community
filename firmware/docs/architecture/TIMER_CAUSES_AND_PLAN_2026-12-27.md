@@ -1,3 +1,5 @@
+> **Stato hardware: BLOCCO USB, firmware avviato non confermato dopo il ritorno OTA.** Codice selezionatoR13; R15/R16scartate, R17solo preparata e rimossa dal sorgente. [Ripresa e ordine operativo](../../tools/RESUME_FLASH_TIMING_2026-12-26.md).
+
 > **Riferimento normale corrente R13:** 83.184 attese su due minuti, extra medio6,995925µs, massimo30µs,691oltre10. **Target medio e massimo strettamente<10µs ancora APERTO.** Media circa7µs; il massimo dello screening non è una garanzia worst case. Nessuna funzione rimossa o soglia allargata.
 
 # Timer: cause accertate, TODO e piano delle modifiche
@@ -372,3 +374,70 @@ Due gruppiUBSan Scheduler/ProgramManager e8casi fisici debug/watch/capturePASS.
 Sono regressioni pertinenti, non una nuova attestazione universale delle funzioni.
 Errore di configurazioneR13 iniziale intercettato prima del flash, conservato;
 R13b è la variante realmente provata, BIN4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f.
+
+## R14/R14b — classi distinte sullo stesso evento
+
+R14 conserva37374campioni ma la calibrazione è insufficiente:36747bracket>2µs,
+tutti gli otto massimi flag4. Non usata per attribuzioni certe. R14b sposta
+soltanto il bracket del misuratore inRAM; l'orologio originaleVM resta invariato.
+
+R14b:37644campioni60s,media7,019870,max49,384oltre10,missed0. Tutti gli otto
+massimi flag0,bracket0,77..0,87µs. Nel totale32bracket>2µs,28salti offset>2µs,
+476copie ring interrotte: conservati e marcati, nessun filtro dei tempiVM.
+
+| Eventi validi | Fase e dato accertato | Cosa non dimostra |
+|---|---|---|
+|49/42/39µs|Coda publish; ultimo tick423/570/480µs prima della scadenza,yield0|Non esclude altriIRQ o fetchFlash; marcatori costano|
+|30µs|Tick a-2,47µs,routine1,01µs,yield1;31,45µs dopo fino alclock|Non identifica il task selezionato né costo CPU esclusivo|
+|29/28µs|Dopo frammento ordinario,prima del checkpoint|Non è prova di un altro kernel switch|
+|27/27µs|Controllo meter prima del checkpoint|Non isola da solo quale getter interno costa|
+
+**Conclusione:** nessuna causa unica. R15 prova l'uscita diretta quando tutta
+la snapshot di consegna publish è vuota, senza saltare alcuna consegna reale.
+Classe cambio task da studiare separatamente: il codice SDK reale decide il
+round-robin dal numero di task nella ready-list globale della stessa priorità,
+senza filtro di affinità in quel controllo. Quindi una richiesta di cambio non
+prova che un altro task abbia davvero lavorato suCore1. Non attribuirla senza
+prova aTmrSvc né cambiare affinità assumendo che ciò elimini il costo globale.
+
+Entrambe sonde rimosse e archiviati patch/report/fallimenti/audit. Ripristino
+R13esatta conSDK/guard94,boot751/crash0/Standby/vuoto/16FREE/radioOFF/INFO.
+IRAM massima8159/8192 e dati3832B; nessuna variante diagnostica adottata.
+
+## R15 — uscita dalla consegna vuota non utile, rimossa
+
+41595campioni60s,extra medio7,025267µs,max38µs,479oltre10,zeroanticipi/crash;
+compute42406,95/s,CPUaggregata88,264%. RispettoR13 peggiorano media,max e quota
+oltre10; il lieve datoCPU non basta. Nessuna adozione. Predicato/CMake/flag
+rimossi dal sorgente e patch/evidenze archiviati. Conservati anche i marcatori
+di diagnostica nei rami senza lavoro; nella build normale le sezioniELF allocate
+sono identiche prima/dopo tale precisazione, ma BIN diverso per metadataELF:
+provata soltanto la vera immagineR15b34795988...,nessuna equivalenza di test dahash.
+
+Questo confronto non dimostra che la coda publish sia irrilevante: esclude
+soltanto questa uscita anticipata come miglioramento utile sull'assetto attuale.
+ProssimoR16 riparte dal sorgenteR13,senza conservareR15, con il solo flag esistente
+Runtime1→2. Il25dicembre il medesimo flag su un assetto diverso (lead32 e vecchi
+percorsi,media27,813/max220µs) non aveva chiuso l'obiettivo; non viene ignorata
+quella prova. La diagnosi attuale riguarda un residuo30µs emerso dopo successive
+ottimizzazioni e richiede un confronto sul nuovo checkpoint, non deduzioni dal
+vecchio pacchetto/clock. Rischi e criteri nella sezioneR16 del piano.
+
+## R16 — confronto negativo e blocco fisico della ripresa
+
+Due minuti83289campioni,media6,993252,max43µs,692oltre10; singoli26/43.
+Ritardi sostanzialmente uguali aR13 e massimo peggiore: **non adottata** la
+priorità2. Nessuna nuova politica di scheduling conservata,nessuna soglia
+allargata e nessun servizio disattivato. Non attribuire al soloTick una causa
+non confermata da questo confronto.
+
+Nel ritorno esattoR13 il trasferimentoOTA termina, ma Hello e recupero non
+rispondono;owner156 chiude la porta dopo comando100. **Firmware attivo da
+identificare, ripristino non confermatoSDK.** Ultima immagine confermata:R16,
+boot753; ultimoR13 conguard riuscita:94/boot751. Non usare il vecchio guard per
+attestare la nuova accensione. Sorgente operativo tornato esattamente aR13d7141f4.
+
+R17 pronta solo come diagnosi offline della selezione task, NON caricata o
+misurata; codice temporaneo rimosso e patch archiviata. Prima riprendere serve
+riconnessione fisicaUSB,owner nuovo eR13esatta con nuova confermaSDK/guard.
+Obiettivo resta media e picco<10µs; miglioreR13 media6,995925/max30 su83184attese.

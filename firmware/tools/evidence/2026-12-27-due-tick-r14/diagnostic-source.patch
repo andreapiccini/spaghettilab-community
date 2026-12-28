@@ -1,0 +1,1026 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -1045,6 +1045,15 @@
+ option(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD "Skip wake enumeration only when both delivery masks are empty" OFF)
+ if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
+   add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
++endif()
++
++option(SBB_DIAG_NATIVE_TIMER_PHASE "Bench-only same-event timer phase ring, native placements" OFF)
++if(SBB_DIAG_NATIVE_TIMER_PHASE)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_EARLY_WAKE_HANDOFF)
++    message(FATAL_ERROR "Native phase probe requires board R2 early wake handoff")
++  endif()
++  add_compile_definitions(SBB_DIAG_NATIVE_TIMER_PHASE=1)
+ endif()
+ 
+ option(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM "Keep original ordinary turn accounting in IRAM using cold trial completion space" OFF)
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -96,6 +96,9 @@
+ if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+   list(APPEND _timing_ldfragments round_accounting.lf)
+ endif()
++if(SBB_DIAG_NATIVE_TIMER_PHASE)
++  list(APPEND _timing_ldfragments native_fixture_tick.lf)
++endif()
+ idf_component_register(SRCS ${_sampler_profile_src} ${_usb_echo_src} main_esp32s3.c pulse_symbols.c sampler_digital.c radio_ble.c ${_hal_srcs}
+                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
+                             ${_bench_srcs}
+@@ -184,3 +187,7 @@
+ if(SBB_DIAG_TIMER_PERF AND NOT CMAKE_BUILD_EARLY_EXPANSION)
+   target_link_libraries(${COMPONENT_LIB} INTERFACE "-u __wrap_vTaskSwitchContext" "-Wl,--wrap=vTaskSwitchContext")
+ endif()
++
++if(SBB_DIAG_NATIVE_TIMER_PHASE)
++  target_link_options(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=xTaskIncrementTickOtherCores")
++endif()
+--- a/firmware/app/debug_control/debug_control.c
++++ b/firmware/app/debug_control/debug_control.c
+@@ -478,8 +478,11 @@
+         return ERR_OK;
+     }
+ #endif
++    NATIVE_TIMER_MARK(301);
+     uint32_t epoch = flow_channel_epoch();
++    NATIVE_TIMER_MARK(302);
+     uint32_t program = internal_bus_program_epoch();
++    NATIVE_TIMER_MARK(303);
+     uint32_t vm = interpreter_program_epoch();
+     uint32_t disconnect = atomic_load(&debug.disconnect);
+     if (epoch != debug.epoch || program != debug.program || vm != debug.vm ||
+@@ -496,6 +499,7 @@
+             debug.replyVariables = 0;
+         }
+     }
++    NATIVE_TIMER_MARK(304);
+     if (!debug.replying)
+     {
+         Command command;
+@@ -514,6 +518,7 @@
+             }
+         }
+     }
++    NATIVE_TIMER_MARK(305);
+     if (debug.replying)
+     {
+         ErrorCode sent = ERR_OK;
+@@ -538,7 +543,9 @@
+             return ERR_OK;
+         }
+     }
++    NATIVE_TIMER_MARK(306);
+     debug_watch_round();
++    NATIVE_TIMER_MARK(307);
+ 
+     for (unsigned pt = 0; pt < MAX_PROTOTHREADS; pt++)
+     {
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -756,6 +756,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(13);
+ #endif
++    NATIVE_TIMER_MARK(13);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(13);
+ #endif
+@@ -769,6 +770,9 @@
+     ErrorCode err = scheduler_executor_checkpoint();
+ #else
+     ErrorCode err = scheduler_deadline_checkpoint();
++#endif
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    scheduler_native_timer_poll();
+ #endif
+     if (err != ERR_OK)
+     {
+@@ -809,11 +813,46 @@
+ #undef CLOG
+ }
+ #endif
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++static uint32_t nativeTimerReportIndex;
++
++static void nativeTimerReportRound(void)
++{
++    if (nativeTimerReportIndex >= HAL_NATIVE_TIMER_REPORT_WORDS)
++    {
++        return;
++    }
++    LogLevel level;
++    if (diagnostics_profile_level(LOG_SOURCE_SCHEDULER, &level) != ERR_OK || level < LOG_INFO)
++    {
++        return;
++    }
++    uint32_t word;
++    if (hal_native_timer_report_word(nativeTimerReportIndex, &word))
++    {
++        /* One frozen word per round; no report logging while the VM runs. */
++        diagnostics_log(
++            LOG_INFO, LOG_SOURCE_SCHEDULER, 0xCE71, (int32_t)nativeTimerReportIndex, (int32_t)word);
++        ++nativeTimerReportIndex;
++    }
++}
++#endif
++
+ /* Keep VM mutations in this context. Consume completions before admitting
+  * timed work; checkpoints between service steps bound latency without
+  * dropping the normal service rounds. */
+ static void roundRuntime(void)
+ {
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    if (sbb_native_timer_state.enabled)
++    {
++        nativeTimerReportIndex = 0;
++    }
++    else
++    {
++        nativeTimerReportRound();
++    }
++#endif
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(0);
+ #endif
+@@ -835,6 +874,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(12);
+ #endif
++    NATIVE_TIMER_MARK(12);
+     health_supervisor_heartbeat(PART_RUNTIME);
+ #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
+     hal_timer_mini_prefix(1);
+@@ -895,6 +935,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(0);
+ #endif
++    NATIVE_TIMER_MARK(0);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(0);
+ #endif
+@@ -942,6 +983,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(1);
+ #endif
++    NATIVE_TIMER_MARK(1);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(1);
+ #endif
+@@ -987,6 +1029,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(2);
+ #endif
++    NATIVE_TIMER_MARK(2);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(2);
+ #endif
+@@ -1025,6 +1068,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(3);
+ #endif
++    NATIVE_TIMER_MARK(3);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(3);
+ #endif
+@@ -1047,6 +1091,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(4);
+ #endif
++    NATIVE_TIMER_MARK(4);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(4);
+ #endif
+@@ -1070,6 +1115,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(2);
+ #endif
++    NATIVE_TIMER_MARK(2);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(2);
+ #endif
+@@ -1108,6 +1154,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(6);
+ #endif
++    NATIVE_TIMER_MARK(6);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(6);
+ #endif
+@@ -1127,6 +1174,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(7);
+ #endif
++    NATIVE_TIMER_MARK(7);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(7);
+ #endif
+@@ -1153,6 +1201,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(8);
+ #endif
++    NATIVE_TIMER_MARK(8);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(8);
+ #endif
+@@ -1172,6 +1221,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(9);
+ #endif
++    NATIVE_TIMER_MARK(9);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(9);
+ #endif
+@@ -1191,6 +1241,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(10);
+ #endif
++    NATIVE_TIMER_MARK(10);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(10);
+ #endif
+@@ -1213,6 +1264,7 @@
+ #if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+     hal_timer_mini_phase(11);
+ #endif
++    NATIVE_TIMER_MARK(11);
+ #if defined(SBB_DIAG_R2_CAUSAL_TIMING) && SBB_DIAG_R2_CAUSAL_TIMING
+     hal_causal_phase(11);
+ #endif
+--- a/firmware/app/interpreter/interpreter.c
++++ b/firmware/app/interpreter/interpreter.c
+@@ -375,6 +375,9 @@
+             sbb_vm_code_copy_address = (uint32_t)(uintptr_t)copy;
+         }
+     }
++#endif
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    hal_native_timer_reset();
+ #endif
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+     hal_timer_perf_reset();
+@@ -934,6 +937,7 @@
+         hal_timer_mini_ready((uint32_t)ctx->wake_us);
+     }
+ #endif
++
+     ctx->sp += count;
+     ctx->result_count = count;
+     ctx->wait_reason = WAIT_NONE;
+@@ -1010,6 +1014,10 @@
+ /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
+ ErrorCode interpreter_unload(void)
+ {
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    hal_native_timer_stop();
++#endif
++
+ #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
+     hal_timer_perf_stop();
+ #endif
+--- a/firmware/app/interpreter/svc_bus.c
++++ b/firmware/app/interpreter/svc_bus.c
+@@ -199,9 +199,11 @@
+     (void)result;
+     const uint32_t topic = ARG(ctx, 2, 0);
+     LIGHT_SPAN(501);
++    NATIVE_TIMER_MARK(501);
+     ErrorCode err = check_owner(ctx, topic);
+     uint16_t target = (uint16_t)topic;
+     LIGHT_SPAN(502);
++    NATIVE_TIMER_MARK(502);
+     if (err == ERR_OK)
+     {
+         err = instance_topic(ctx, (uint16_t)topic, &target);
+@@ -214,8 +216,10 @@
+     const uint32_t value = ARG(ctx, 2, 1);
+     memcpy(bytes, &value, sizeof bytes); /* little-endian target */
+     LIGHT_SPAN(503);
++    NATIVE_TIMER_MARK(503);
+     err = publishRequest(ctx, result, target, bytes, 4, 2);
+     LIGHT_SPAN(504);
++    NATIVE_TIMER_MARK(504);
+     return err;
+ }
+ 
+--- a/firmware/app/scheduler/include/scheduler.h
++++ b/firmware/app/scheduler/include/scheduler.h
+@@ -101,3 +101,8 @@
+ /** Runtime-only collection, before lifecycle/debug commands; executes no VM turn. */
+ void scheduler_poll_async_services(void);
+ #endif
++
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++/** Controlled fixture sampling between fragments; never executes VM code. */
++void scheduler_native_timer_poll(void);
++#endif
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -750,12 +750,17 @@
+ 
+ ErrorCode scheduler_round(void)
+ {
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    scheduler_native_timer_poll();
++#endif
+     const uint64_t start = hal_time_us();
+     uint8_t slowestPt = 0;
+     uint64_t slowestUs = 0;
+     LIGHT_SPAN(401);
++    NATIVE_TIMER_MARK(401);
+     drain_commands();
+     LIGHT_SPAN(402);
++    NATIVE_TIMER_MARK(402);
+ #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+     if (deadline_failed)
+     {
+@@ -769,6 +774,9 @@
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2 &&                             \
+     (!defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) || !SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH)
+     deadlineResult = scheduler_executor_checkpoint();
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    scheduler_native_timer_poll();
++#endif
+     if (deadlineResult != ERR_OK)
+     {
+         return deadlineResult;
+@@ -776,6 +784,7 @@
+ #endif
+ #endif
+     LIGHT_SPAN(403);
++    NATIVE_TIMER_MARK(403);
+     if (
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+         r2ServiceAllowed() &&
+@@ -784,12 +793,16 @@
+         (!rows_bound || scheduler_rows_detach_status() == ERR_OK))
+     {
+         LIGHT_SPAN(404);
++        NATIVE_TIMER_MARK(404);
+         wake_waits();
+ #if defined(SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH) && SBB_EXPERIMENT_R2_POST_WAKE_DISPATCH
+         /* Dispatch the expirations we just discovered through the bounded
+          * urgent path, before the ordinary D10 loop. Same checkpoint, moved. */
+         uint32_t dispatchEpoch = program_epoch;
+         deadlineResult = scheduler_executor_checkpoint();
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++        scheduler_native_timer_poll();
++#endif
+         if (deadlineResult != ERR_OK)
+         {
+             return deadlineResult;
+@@ -850,6 +863,7 @@
+             urgent_mask &= ~(UINT32_C(1) << pt);
+ #endif
+             LIGHT_SPAN(405);
++            NATIVE_TIMER_MARK(405);
+             (void)r2_run(
+                 pt, &result, D10_INSTRUCTIONS_PER_TURN, deadline_ready && hal_deadline_active());
+ #elif defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+@@ -866,6 +880,7 @@
+             (void)interpreter_run_turn(pt, &result);
+ #endif
+             LIGHT_SPAN(406);
++            NATIVE_TIMER_MARK(406);
+             ran = 1;
+ #if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
+             recordOrdinaryTurn(pt, ctx, turnStart, &slowestUs, &slowestPt);
+@@ -891,8 +906,10 @@
+ #endif
+             cursor = (uint8_t)((pt + 1u) % count);
+             LIGHT_SPAN(407);
++            NATIVE_TIMER_MARK(407);
+             drain_commands();
+             LIGHT_SPAN(408);
++            NATIVE_TIMER_MARK(408);
+ #if defined(SBB_EXPERIMENT_DEADLINE_TIMER) && SBB_EXPERIMENT_DEADLINE_TIMER
+             deadlineResult = scheduler_deadline_refresh();
+             if (deadlineResult != ERR_OK)
+@@ -901,6 +918,9 @@
+             }
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+             deadlineResult = scheduler_executor_checkpoint();
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++            scheduler_native_timer_poll();
++#endif
+             if (deadlineResult != ERR_OK)
+             {
+                 return deadlineResult;
+@@ -910,6 +930,7 @@
+         }
+     }
+     LIGHT_SPAN(410);
++    NATIVE_TIMER_MARK(410);
+     const uint64_t elapsed = hal_time_us() - start;
+     if (elapsed > D12_SLOW_ROUND_US)
+     {
+@@ -924,6 +945,9 @@
+         }
+         diagnostics_log(LOG_WARNING, LOG_SOURCE_SCHEDULER, 0xF004, slowestPt, selectedArg1);
+     }
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++    scheduler_native_timer_poll();
++#endif
+     return ERR_OK;
+ }
+ 
+@@ -1667,3 +1691,26 @@
+     return HAL_NOT_SUPPORTED;
+ }
+ #endif
++
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++void scheduler_native_timer_poll(void)
++{
++    if (!sbb_native_timer_state.enabled)
++    {
++        return;
++    }
++    uint8_t count;
++    ProtothreadContext *timed;
++    ProtothreadContext *peer;
++    if (interpreter_count(&count) != ERR_OK || count != 2 ||
++        interpreter_context(0, &timed) != ERR_OK || interpreter_context(1, &peer) != ERR_OK)
++    {
++        return;
++    }
++    uint32_t counter = timed->locals[0];
++    if (counter != sbb_native_timer_state.lastCounter)
++    {
++        hal_native_timer_sample(counter, timed->locals[10], (int32_t)timed->locals[3], peer->pc);
++    }
++}
++#endif
+--- a/firmware/hal/platform_services/include/hal_platform_services.h
++++ b/firmware/hal/platform_services/include/hal_platform_services.h
+@@ -466,3 +466,37 @@
+ void hal_flash_cache_probe_reset(void);
+ void hal_flash_cache_probe_freeze(void);
+ #endif
++
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++typedef struct
++{
++    uint32_t enabled;
++    uint32_t cursor;
++    uint32_t phase;
++    uint32_t lastCounter;
++} HalNativeTimerState;
++
++extern volatile HalNativeTimerState sbb_native_timer_state;
++
++static inline __attribute__((always_inline)) uint32_t hal_native_timer_cycles(void)
++{
++    uint32_t cycles;
++    __asm__ volatile("rsr.ccount %0" : "=a"(cycles) : : "memory");
++    return cycles;
++}
++
++void hal_native_timer_mark(uint32_t phase);
++void hal_native_timer_reset(void);
++void hal_native_timer_stop(void);
++void hal_native_timer_sample(uint32_t counter, uint32_t value, int32_t extra, uint32_t peerPc);
++
++enum
++{
++    HAL_NATIVE_TIMER_REPORT_WORDS = 664
++};
++
++uint8_t hal_native_timer_report_word(uint32_t index, uint32_t *value);
++#define NATIVE_TIMER_MARK(phase) hal_native_timer_mark(phase)
++#else
++#define NATIVE_TIMER_MARK(phase) ((void)0)
++#endif
+--- a/firmware/middleware/diagnostics/diagnostics.c
++++ b/firmware/middleware/diagnostics/diagnostics.c
+@@ -154,7 +154,8 @@
+ }
+ 
+ #if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
+-    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
++    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
++    (defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE)
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
+ {
+     if (!level)
+--- a/firmware/middleware/diagnostics/include/diagnostics.h
++++ b/firmware/middleware/diagnostics/include/diagnostics.h
+@@ -52,7 +52,8 @@
+ /** Highest level written for the source. Backlog: LOG-01. */
+ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level);
+ #if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
+-    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
++    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
++    (defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE)
+ /** Temporary read-only profile gate. Same source mapping as set_level;
+  * no NVS access. Output is unchanged on failure. */
+ ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level);
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -572,6 +572,13 @@
+     Subscriber *const publication_subscribers = subscribers;
+ #endif
+     LIGHT_PUBLISH_SPAN(601);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(601);
++    }
++#endif
+     uint8_t local = 0;
+     Topic *topic = find_topic(network, &local);
+     if (topic == NULL)
+@@ -606,6 +613,13 @@
+         }
+ #endif
+         LIGHT_PUBLISH_SPAN(602);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++        if (prepared != NULL)
++        {
++            NATIVE_TIMER_MARK(602);
++        }
++#endif
+         const uint64_t now = timestamp_us;
+         uint8_t oldQuality = topic->quality;
+         observation.previous_len = topic->value_len;
+@@ -630,6 +644,13 @@
+             observeRemote = remote_observer;
+         }
+         LIGHT_PUBLISH_SPAN(603);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++        if (prepared != NULL)
++        {
++            NATIVE_TIMER_MARK(603);
++        }
++#endif
+ #if defined(SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM) && SBB_EXPERIMENT_BUS_SUBSCRIBER_SLICE_IRAM
+         BusPublicationDelivery delivery = {actions, observers, 0, 0, 0, 0};
+         bus_publish_subscribers(topic, local, &event, &delivery);
+@@ -658,6 +679,13 @@
+ #undef BUS_SCAN_SUBSCRIBERS
+ #endif
+         LIGHT_PUBLISH_SPAN(604);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++        if (prepared != NULL)
++        {
++            NATIVE_TIMER_MARK(604);
++        }
++#endif
+         if (oldQuality != quality)
+         {
+             uint8_t changed[INTERNAL_BUS_TOPICS] = {0};
+@@ -667,8 +695,22 @@
+     }
+     const WakeHook hook = wake_hook;
+     LIGHT_PUBLISH_SPAN(605);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(605);
++    }
++#endif
+     (void)hal_unlock(lock);
+     LIGHT_PUBLISH_SPAN(606);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(606);
++    }
++#endif
+ #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
+     hal_publish_trace_phase(3);
+ #endif
+@@ -678,6 +720,13 @@
+         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);
+     }
+     LIGHT_PUBLISH_SPAN(607);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(607);
++    }
++#endif
+ 
+     for (unsigned i = 0; i < action_count; i++)
+     {
+@@ -693,6 +742,13 @@
+     hal_publish_trace_phase(4);
+ #endif
+     LIGHT_PUBLISH_SPAN(608);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(608);
++    }
++#endif
+     if (forward)
+     {
+         forward(local, &remoteTopic);
+@@ -706,6 +762,13 @@
+     hal_publish_trace_phase(5);
+ #endif
+     LIGHT_PUBLISH_SPAN(609);
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE &&                         \
++    defined(SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN) && SBB_EXPERIMENT_PUBLISH_PREPARED_SCAN
++    if (prepared != NULL)
++    {
++        NATIVE_TIMER_MARK(609);
++    }
++#endif
+ #if defined(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD) && SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD
+     if (to_wake || overflow)
+     {
+--- /dev/null
++++ b/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c
+@@ -0,0 +1,375 @@
++/* Temporary Core 1 fixture observer. No IRQ, original VM clock unchanged. */
++#include "hal_platform_services.h"
++
++#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
++#include <string.h>
++#include <limits.h>
++#include "esp_cpu.h"
++#include "esp_attr.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++#include <stdatomic.h>
++
++typedef struct
++{
++    uint32_t cycles;
++    uint32_t phase;
++} NativeMark;
++
++typedef struct
++{
++    uint32_t extra;
++    uint32_t due;
++    uint32_t value;
++    uint32_t valueCycles;
++    uint32_t dueCycles;
++    uint32_t phaseAtDue;
++    uint32_t calBefore;
++    uint32_t calAfter;
++    uint32_t calTime;
++    uint32_t peerPc;
++    uint32_t count;
++    uint32_t flags;
++    uint32_t tickBegin;
++    uint32_t tickEnd;
++    uint32_t tickYield;
++    uint32_t tickSequence;
++    NativeMark marks[32];
++} NativePeak;
++
++typedef struct
++{
++    uint32_t version;
++    uint32_t frozen;
++    uint32_t seen;
++    uint32_t missed;
++    uint32_t invalid;
++    uint32_t early;
++    uint32_t over10;
++    uint32_t over40;
++    uint32_t over80;
++    uint32_t over100;
++    uint32_t firstOffset;
++    int32_t minOffsetDelta;
++    int32_t maxOffsetDelta;
++    uint32_t maxCalSpanCycles;
++    uint32_t maxSampleAgeUs;
++    uint32_t offsetJumps;
++    uint32_t lastCounter;
++    uint32_t calSpanOver2;
++    uint32_t historyShort;
++    uint32_t lastValidOffset;
++    uint32_t maxKernelSpan;
++    uint32_t allTickWithin40;
++    uint32_t lateTickWithin40;
++    uint32_t tickCopyChanged;
++    NativePeak peaks[8];
++} NativeReport;
++
++typedef struct
++{
++    uint32_t begin;
++    uint32_t end;
++    uint32_t yield;
++    uint32_t sequence;
++} NativeTick;
++
++static volatile NativeTick tickRing[8];
++static volatile uint32_t tickCursor;
++BaseType_t __real_xTaskIncrementTickOtherCores(void);
++
++/* Diagnostic only; preserves the original one-call kernel contract. */
++BaseType_t __attribute__((optimize("Os"))) __wrap_xTaskIncrementTickOtherCores(void)
++{
++    if (esp_cpu_get_core_id() != 1 || !sbb_native_timer_state.enabled)
++    {
++        return __real_xTaskIncrementTickOtherCores();
++    }
++    uint32_t before = hal_native_timer_cycles();
++    BaseType_t result = __real_xTaskIncrementTickOtherCores();
++    uint32_t after = hal_native_timer_cycles();
++    uint32_t cursor = tickCursor;
++    volatile NativeTick *tick = &tickRing[cursor & 7u];
++    tick->begin = before;
++    tick->end = after;
++    tick->yield = (uint32_t)result;
++    tick->sequence = cursor + 1u;
++    atomic_signal_fence(memory_order_seq_cst);
++    tickCursor = cursor + 1u;
++    return result;
++}
++
++volatile HalNativeTimerState sbb_native_timer_state;
++static NativeReport nativeReport;
++static NativeMark nativeRing[128];
++static uint32_t offsetReady;
++_Static_assert(sizeof(NativeReport) == HAL_NATIVE_TIMER_REPORT_WORDS * 4u, "Report layout");
++_Static_assert(sizeof nativeReport + sizeof nativeRing + sizeof sbb_native_timer_state +
++                       sizeof offsetReady + sizeof tickRing + sizeof tickCursor <=
++                   4096u,
++               "Temporary data budget");
++
++void hal_native_timer_reset(void)
++{
++    sbb_native_timer_state.enabled = 0;
++    memset(&nativeReport, 0, sizeof nativeReport);
++    memset(nativeRing, 0, sizeof nativeRing);
++    sbb_native_timer_state.cursor = 0;
++    sbb_native_timer_state.phase = 0;
++    sbb_native_timer_state.lastCounter = 0;
++    offsetReady = 0;
++    tickCursor = 0;
++    memset((void *)tickRing, 0, sizeof tickRing);
++    nativeReport.version = 7;
++    sbb_native_timer_state.enabled = 1;
++}
++
++void hal_native_timer_mark(uint32_t phase)
++{
++    if (!sbb_native_timer_state.enabled)
++    {
++        return;
++    }
++    uint32_t cursor = sbb_native_timer_state.cursor;
++    nativeRing[cursor & 127u].cycles = hal_native_timer_cycles();
++    nativeRing[cursor & 127u].phase = phase;
++    sbb_native_timer_state.phase = phase;
++    sbb_native_timer_state.cursor = cursor + 1u;
++}
++
++void hal_native_timer_stop(void)
++{
++    sbb_native_timer_state.enabled = 0;
++    nativeReport.frozen = 1;
++}
++
++void hal_native_timer_sample(uint32_t counter, uint32_t value, int32_t extra, uint32_t peerPc)
++{
++    if (!sbb_native_timer_state.enabled || counter == sbb_native_timer_state.lastCounter)
++    {
++        return;
++    }
++    uint32_t before = hal_native_timer_cycles();
++    uint32_t calTime = (uint32_t)hal_time_us();
++    uint32_t after = hal_native_timer_cycles();
++    uint32_t span = after - before;
++    uint32_t anchor = before + span / 2u;
++    uint32_t offset = anchor - calTime * 240u;
++    uint32_t age = calTime - value;
++    uint32_t flags = 0;
++    uint32_t previous = sbb_native_timer_state.lastCounter;
++    if (counter != previous + 1u)
++    {
++        if (counter > previous)
++        {
++            nativeReport.missed += counter - previous - 1u;
++        }
++        else
++        {
++            nativeReport.missed++;
++        }
++        flags |= 1u;
++    }
++    sbb_native_timer_state.lastCounter = counter;
++    nativeReport.lastCounter = counter;
++    nativeReport.seen++;
++    if (!offsetReady)
++    {
++        offsetReady = 1;
++        nativeReport.firstOffset = offset;
++        nativeReport.lastValidOffset = offset;
++    }
++    int32_t delta = (int32_t)(offset - nativeReport.firstOffset);
++    if (delta < nativeReport.minOffsetDelta)
++    {
++        nativeReport.minOffsetDelta = delta;
++    }
++    if (delta > nativeReport.maxOffsetDelta)
++    {
++        nativeReport.maxOffsetDelta = delta;
++    }
++    int32_t step = (int32_t)(offset - nativeReport.lastValidOffset);
++    if (step < -480 || step > 480)
++    {
++        nativeReport.offsetJumps++;
++        flags |= 2u;
++    }
++    if (span > 480u)
++    {
++        nativeReport.calSpanOver2++;
++        flags |= 4u;
++    }
++    else
++    {
++        nativeReport.lastValidOffset = offset;
++    }
++    if (span > nativeReport.maxCalSpanCycles)
++    {
++        nativeReport.maxCalSpanCycles = span;
++    }
++    if (age > nativeReport.maxSampleAgeUs)
++    {
++        nativeReport.maxSampleAgeUs = age;
++    }
++    if (age > 100000u)
++    {
++        flags |= 8u;
++    }
++    if (extra < 0)
++    {
++        nativeReport.early++;
++        nativeReport.invalid++;
++        return;
++    }
++    if (extra > 10)
++    {
++        nativeReport.over10++;
++    }
++    if (extra > 40)
++    {
++        nativeReport.over40++;
++    }
++    if (extra > 80)
++    {
++        nativeReport.over80++;
++    }
++    if (extra > 100)
++    {
++        nativeReport.over100++;
++    }
++    uint32_t sampleCycles = anchor - age * 240u;
++    uint32_t capturedCursor = tickCursor;
++    NativeTick lastTick = {0};
++    uint32_t availableTicks = capturedCursor;
++    if (availableTicks > 8u)
++    {
++        availableTicks = 8u;
++    }
++    for (uint32_t i = capturedCursor - availableTicks; i != capturedCursor; i++)
++    {
++        NativeTick tick;
++        tick.begin = tickRing[i & 7u].begin;
++        tick.end = tickRing[i & 7u].end;
++        tick.yield = tickRing[i & 7u].yield;
++        tick.sequence = tickRing[i & 7u].sequence;
++        if (tick.sequence != i + 1u)
++        {
++            flags |= 64u;
++            continue;
++        }
++        uint32_t kernelSpan = tick.end - tick.begin;
++        if (kernelSpan > nativeReport.maxKernelSpan)
++        {
++            nativeReport.maxKernelSpan = kernelSpan;
++        }
++        if ((int32_t)(sampleCycles - tick.end) >= 0)
++        {
++            lastTick = tick;
++        }
++    }
++    atomic_signal_fence(memory_order_seq_cst);
++    if (capturedCursor != tickCursor)
++    {
++        nativeReport.tickCopyChanged++;
++        flags |= 64u;
++    }
++    if (!lastTick.sequence)
++    {
++        flags |= 128u;
++    }
++    else if ((uint32_t)(sampleCycles - lastTick.begin) <= 40u * 240u)
++    {
++        nativeReport.allTickWithin40++;
++        if (extra > 10)
++        {
++            nativeReport.lateTickWithin40++;
++        }
++    }
++    unsigned slot = 0;
++    while (slot < 8u && nativeReport.peaks[slot].extra >= (uint32_t)extra)
++    {
++        slot++;
++    }
++    if (slot == 8u)
++    {
++        if (flags)
++        {
++            nativeReport.invalid++;
++        }
++        return;
++    }
++    for (unsigned i = 7u; i > slot; i--)
++    {
++        nativeReport.peaks[i] = nativeReport.peaks[i - 1u];
++    }
++    NativePeak *peak = &nativeReport.peaks[slot];
++    memset(peak, 0, sizeof *peak);
++    peak->extra = (uint32_t)extra;
++    peak->due = value - (uint32_t)extra;
++    peak->value = value;
++    peak->valueCycles = anchor - age * 240u;
++    peak->dueCycles = peak->valueCycles - (uint32_t)extra * 240u;
++    peak->calBefore = before;
++    peak->calAfter = after;
++    peak->calTime = calTime;
++    peak->peerPc = peerPc;
++    peak->tickBegin = lastTick.begin;
++    peak->tickEnd = lastTick.end;
++    peak->tickYield = lastTick.yield;
++    peak->tickSequence = lastTick.sequence;
++    uint32_t cursor = sbb_native_timer_state.cursor;
++    uint32_t available = cursor;
++    if (available > 128u)
++    {
++        available = 128u;
++    }
++    uint32_t start = cursor - available;
++    uint32_t dueIndex = cursor;
++    for (uint32_t i = start; i != cursor; i++)
++    {
++        if ((int32_t)(nativeRing[i & 127u].cycles - peak->dueCycles) <= 0)
++        {
++            dueIndex = i;
++        }
++    }
++    if (dueIndex == cursor)
++    {
++        flags |= 16u;
++        nativeReport.historyShort++;
++    }
++    else
++    {
++        peak->phaseAtDue = nativeRing[dueIndex & 127u].phase;
++        for (uint32_t i = dueIndex; i != cursor; i++)
++        {
++            NativeMark mark = nativeRing[i & 127u];
++            if ((int32_t)(mark.cycles - peak->valueCycles) > 0)
++            {
++                break;
++            }
++            if (peak->count == 32u)
++            {
++                flags |= 32u;
++                break;
++            }
++            peak->marks[peak->count++] = mark;
++        }
++    }
++    peak->flags = flags;
++    if (flags)
++    {
++        nativeReport.invalid++;
++    }
++}
++
++uint8_t hal_native_timer_report_word(uint32_t index, uint32_t *value)
++{
++    if (!nativeReport.frozen || nativeReport.seen == 0 || value == NULL ||
++        index >= HAL_NATIVE_TIMER_REPORT_WORDS)
++    {
++        return 0;
++    }
++    memcpy(value, (const uint8_t *)&nativeReport + index * 4u, sizeof *value);
++    return 1;
++}
++#endif
+--- /dev/null
++++ b/firmware/platform/esp32s3/native_fixture_tick.lf
+@@ -0,0 +1,5 @@
++# Include complete diagnostic wrapper code, literals and alignment in cap.
++[mapping:sbb_native_fixture_tick]
++archive: libesp32s3.a
++entries:
++    hal_native_fixture_esp32s3:__wrap_xTaskIncrementTickOtherCores (noflash_text)

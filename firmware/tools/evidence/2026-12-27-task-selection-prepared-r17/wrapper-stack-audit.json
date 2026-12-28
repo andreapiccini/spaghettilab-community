@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "Unloaded diagnostic only. Actual assembly call4 selects windowed C wrapper; no argument/return ABI altered. Original routines called once; wrapper calls all IRAM. Not physical validation",
+  "dispatch": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-task-selection-r17-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n40386274 <_frxt_dispatch>:\n40386274:\tfa31d5        \tcall4\t40380594 <__wrap_vTaskSwitchContext>\n40386277:\tbb9b21        \tl32r\ta2, 403750e4 <_iram_text_start+0xce0> (3fca8eb0 <pxCurrentTCBs>)\n4038627a:\t03eb30        \trsr.prid\ta3\n4038627d:\t043d30        \textui\ta3, a3, 13, 1\n40386280:\ta02320        \taddx4\ta2, a3, a2\n40386283:\t002232        \tl32i\ta3, a2, 0\n40386286:\t002312        \tl32i\ta1, a3, 0\n40386289:\t006232        \ts32i\ta3, a2, 0\n4038628c:\t0128      \tl32i.n\ta2, a1, 0\n4038628e:\tf2cc      \tbnez.n\ta2, 403862a1 <_frxt_dispatch+0x2d>\n40386290:\t3128      \tl32i.n\ta2, a1, 12\n40386292:\tf3e720        \twur.threadptr\ta2\n40386295:\t2138      \tl32i.n\ta3, a1, 8\n40386297:\t1108      \tl32i.n\ta0, a1, 4\n40386299:\t002010        \trsync\n",
+  "core1_tick_branch": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-task-selection-r17-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n40386659 <xPortSysTickHandler+0x19>:\n40386659:\tf9f725        \tcall8\t403805cc <__wrap_xTaskIncrementTickOtherCores>\n4038665c:\t202aa0        \tor\ta2, a10, a10\n4038665f:\t002216        \tbeqz\ta2, 40386665 <xPortSysTickHandler+0x25>\n40386662:\tffb665        \tcall8\t403861c8 <_frxt_setup_switch>\n40386665:\tf01d      \tretw.n\n",
+  "wrappers": {
+    "__wrap_xTaskIncrementTickOtherCores": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-task-selection-r17-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n403805cc <__wrap_xTaskIncrementTickOtherCores>:\n403805cc:\t004136        \tentry\ta1, 32\n403805cf:\t03ea80        \trsr.ccount\ta8\n403805d2:\td12771        \tl32r\ta7, 40374a70 <_iram_text_start+0x66c> (3fcaa118 <nativeKernel>)\n403805d5:\t0020c0        \tmemw\n403805d8:\t006782        \ts32i\ta8, a7, 0\n403805db:\t08de25        \tcall8\t403893bc <xTaskIncrementTickOtherCores>\n403805de:\t202aa0        \tor\ta2, a10, a10\n403805e1:\t0020c0        \tmemw\n403805e4:\t0267a2        \ts32i\ta10, a7, 8\n403805e7:\t03ea80        \trsr.ccount\ta8\n403805ea:\t0020c0        \tmemw\n403805ed:\t1789      \ts32i.n\ta8, a7, 4\n403805ef:\tf01d      \tretw.n\n",
+    "__wrap_vTaskSwitchContext": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-task-selection-r17-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n40380594 <__wrap_vTaskSwitchContext>:\n40380594:\t004136        \tentry\ta1, 32\n40380597:\t07c6e5        \tcall8\t40388204 <xTaskGetCurrentTaskHandle>\n4038059a:\t206aa0        \tor\ta6, a10, a10\n4038059d:\t03ea40        \trsr.ccount\ta4\n403805a0:\t0754e5        \tcall8\t40387af0 <vTaskSwitchContext>\n403805a3:\t03ea50        \trsr.ccount\ta5\n403805a6:\t03eb80        \trsr.prid\ta8\n403805a9:\t048d80        \textui\ta8, a8, 13, 1\n403805ac:\t1a1866        \tbnei\ta8, 1, 403805ca <__wrap_vTaskSwitchContext+0x36>\n403805af:\td12f71        \tl32r\ta7, 40374a6c <_iram_text_start+0x668> (3fcaa108 <nativeSwitch>)\n403805b2:\t0020c0        \tmemw\n403805b5:\t006742        \ts32i\ta4, a7, 0\n403805b8:\t0020c0        \tmemw\n403805bb:\t1769      \ts32i.n\ta6, a7, 4\n403805bd:\t07c465        \tcall8\t40388204 <xTaskGetCurrentTaskHandle>\n403805c0:\t0020c0        \tmemw\n403805c3:\t27a9      \ts32i.n\ta10, a7, 8\n403805c5:\t0020c0        \tmemw\n403805c8:\t3759      \ts32i.n\ta5, a7, 12\n403805ca:\tf01d      \tretw.n\n"
+  },
+  "frames": {
+    "calibrateNativeTimer": 32,
+    "hal_native_timer_sample": 112,
+    "hal_native_timer_mark": 32,
+    "scheduler_native_timer_poll": 48,
+    "__wrap_vTaskSwitchContext": 32,
+    "__wrap_xTaskIncrementTickOtherCores": 32
+  },
+  "runtime_extra_direct_bytes": 224,
+  "runtime_cap": 256,
+  "irq_extra_direct_bytes": 32,
+  "irq_cap": 64
+}

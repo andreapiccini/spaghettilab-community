@@ -1,0 +1,336 @@
+{
+  "scope": "Version8 original VM clock; calibration helper in IRAM. Phase and tick timing use post-sample calibration, bracket+1us uncertainty. Kernel interval is original routine only, not whole interrupt. Post-kernel is inclusive elapsed time, not exclusive context-switch CPU time. Peer PC at collection. No startup filtering.",
+  "header": {
+    "version": 8,
+    "frozen": 1,
+    "seen": 37644,
+    "missed": 0,
+    "invalid": 508,
+    "early": 0,
+    "over10": 384,
+    "over40": 2,
+    "over80": 0,
+    "over100": 0,
+    "firstOffset": 68822464,
+    "minOffsetDelta": -1039,
+    "maxOffsetDelta": 715,
+    "maxCalSpanCycles": 1990,
+    "maxSampleAgeUs": 679,
+    "offsetJumps": 28,
+    "lastCounter": 37644,
+    "calSpanOver2": 32,
+    "historyShort": 0,
+    "lastValidOffset": 68822278,
+    "maxKernelSpan": 1482,
+    "allTickWithin40": 1378,
+    "lateTickWithin40": 262,
+    "tickCopyChanged": 476
+  },
+  "peaks": [
+    {
+      "extra": 49,
+      "due": 14059775,
+      "value": 14059824,
+      "valueCycles": 3443180083,
+      "dueCycles": 3443168323,
+      "phaseAtDue": 609,
+      "calBefore": 3443213579,
+      "calAfter": 3443213788,
+      "calTime": 14059964,
+      "peerPcAtCollection": 625,
+      "count": 5,
+      "flags": 0,
+      "tickBegin": 3443066646,
+      "tickEnd": 3443066879,
+      "tickYield": 0,
+      "tickSequence": 4780,
+      "calibration_span_us": 0.8708333333333333,
+      "kernel_span_us": 0.9708333333333333,
+      "kernel_begin_vs_due_us_estimate": -423.65416666666664,
+      "after_kernel_to_sample_us_estimate": 471.68333333333334,
+      "marks": [
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": -5.383333333333334
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 10.0125
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 15.354166666666666
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 31.145833333333332
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 36.358333333333334
+        }
+      ]
+    },
+    {
+      "extra": 42,
+      "due": 27586921,
+      "value": 27586963,
+      "valueCycles": 2394726183,
+      "dueCycles": 2394716103,
+      "phaseAtDue": 607,
+      "calBefore": 2394751999,
+      "calAfter": 2394752208,
+      "calTime": 27587071,
+      "peerPcAtCollection": 625,
+      "count": 7,
+      "flags": 0,
+      "tickBegin": 2394579284,
+      "tickEnd": 2394579519,
+      "tickYield": 0,
+      "tickSequence": 18307,
+      "calibration_span_us": 0.8708333333333333,
+      "kernel_span_us": 0.9791666666666666,
+      "kernel_begin_vs_due_us_estimate": -570.0791666666667,
+      "after_kernel_to_sample_us_estimate": 611.1,
+      "marks": [
+        {
+          "phase": 607,
+          "relative_to_due_us_estimate": -5.075
+        },
+        {
+          "phase": 608,
+          "relative_to_due_us_estimate": 8.779166666666667
+        },
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": 17.091666666666665
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 28.3375
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 30.216666666666665
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 31.491666666666667
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 31.941666666666666
+        }
+      ]
+    },
+    {
+      "extra": 39,
+      "due": 34438832,
+      "value": 34438871,
+      "valueCycles": 4039183980,
+      "dueCycles": 4039174620,
+      "phaseAtDue": 609,
+      "calBefore": 4039217727,
+      "calAfter": 4039217913,
+      "calTime": 34439012,
+      "peerPcAtCollection": 625,
+      "count": 5,
+      "flags": 0,
+      "tickBegin": 4039059338,
+      "tickEnd": 4039059571,
+      "tickYield": 0,
+      "tickSequence": 25159,
+      "calibration_span_us": 0.775,
+      "kernel_span_us": 0.9708333333333333,
+      "kernel_begin_vs_due_us_estimate": -480.34166666666664,
+      "after_kernel_to_sample_us_estimate": 518.3708333333333,
+      "marks": [
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": -3.620833333333333
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 7.608333333333333
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 13.366666666666667
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 25.591666666666665
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 29.104166666666668
+        }
+      ]
+    },
+    {
+      "extra": 30,
+      "due": 14011354,
+      "value": 14011384,
+      "valueCycles": 3431554472,
+      "dueCycles": 3431547272,
+      "phaseAtDue": 13,
+      "calBefore": 3431581728,
+      "calAfter": 3431581936,
+      "calTime": 14011498,
+      "peerPcAtCollection": 620,
+      "count": 1,
+      "flags": 0,
+      "tickBegin": 3431546680,
+      "tickEnd": 3431546923,
+      "tickYield": 1,
+      "tickSequence": 4732,
+      "calibration_span_us": 0.8666666666666667,
+      "kernel_span_us": 1.0125,
+      "kernel_begin_vs_due_us_estimate": -2.466666666666667,
+      "after_kernel_to_sample_us_estimate": 31.454166666666666,
+      "marks": [
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": -68.70416666666667
+        }
+      ]
+    },
+    {
+      "extra": 29,
+      "due": 47023242,
+      "value": 47023271,
+      "valueCycles": 2764472792,
+      "dueCycles": 2764465832,
+      "phaseAtDue": 406,
+      "calBefore": 2764512768,
+      "calAfter": 2764512977,
+      "calTime": 47023438,
+      "peerPcAtCollection": 625,
+      "count": 3,
+      "flags": 0,
+      "tickBegin": 2764252072,
+      "tickEnd": 2764252305,
+      "tickYield": 0,
+      "tickSequence": 37743,
+      "calibration_span_us": 0.8708333333333333,
+      "kernel_span_us": 0.9708333333333333,
+      "kernel_begin_vs_due_us_estimate": -890.6666666666666,
+      "after_kernel_to_sample_us_estimate": 918.6958333333333,
+      "marks": [
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": -4.320833333333334
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 11.470833333333333
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 16.683333333333334
+        }
+      ]
+    },
+    {
+      "extra": 28,
+      "due": 35576323,
+      "value": 35576351,
+      "valueCycles": 17212104,
+      "dueCycles": 17205384,
+      "phaseAtDue": 406,
+      "calBefore": 17248480,
+      "calAfter": 17248688,
+      "calTime": 35576503,
+      "peerPcAtCollection": 625,
+      "count": 3,
+      "flags": 0,
+      "tickBegin": 16972648,
+      "tickEnd": 16972881,
+      "tickYield": 0,
+      "tickSequence": 26296,
+      "calibration_span_us": 0.8666666666666667,
+      "kernel_span_us": 0.9708333333333333,
+      "kernel_begin_vs_due_us_estimate": -969.7333333333333,
+      "after_kernel_to_sample_us_estimate": 996.7625,
+      "marks": [
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": -0.575
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 11.041666666666666
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 11.920833333333333
+        }
+      ]
+    },
+    {
+      "extra": 27,
+      "due": 49461123,
+      "value": 49461150,
+      "valueCycles": 3349563669,
+      "dueCycles": 3349557189,
+      "phaseAtDue": 7,
+      "calBefore": 3349591177,
+      "calAfter": 3349591361,
+      "calTime": 49461265,
+      "peerPcAtCollection": 620,
+      "count": 2,
+      "flags": 0,
+      "tickBegin": 3349372060,
+      "tickEnd": 3349372367,
+      "tickYield": 0,
+      "tickSequence": 40181,
+      "calibration_span_us": 0.7666666666666667,
+      "kernel_span_us": 1.2791666666666666,
+      "kernel_begin_vs_due_us_estimate": -771.3708333333333,
+      "after_kernel_to_sample_us_estimate": 797.0916666666667,
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -69.875
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 18.291666666666668
+        }
+      ]
+    },
+    {
+      "extra": 27,
+      "due": 49804121,
+      "value": 49804148,
+      "valueCycles": 3431883203,
+      "dueCycles": 3431876723,
+      "phaseAtDue": 7,
+      "calBefore": 3431923419,
+      "calAfter": 3431923628,
+      "calTime": 49804316,
+      "peerPcAtCollection": 610,
+      "count": 2,
+      "flags": 0,
+      "tickBegin": 3431692036,
+      "tickEnd": 3431692269,
+      "tickYield": 0,
+      "tickSequence": 40524,
+      "calibration_span_us": 0.8708333333333333,
+      "kernel_span_us": 0.9708333333333333,
+      "kernel_begin_vs_due_us_estimate": -769.5291666666667,
+      "after_kernel_to_sample_us_estimate": 795.5583333333333,
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -62.21666666666667
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 18.695833333333333
+        }
+      ]
+    }
+  ],
+  "complete_sample_coverage": true
+}

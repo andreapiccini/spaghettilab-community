@@ -1,0 +1,9 @@
+{
+  "adopted": false,
+  "samples": 83289,
+  "mean_extra_us": 6.99325241028227,
+  "max_extra_us": 43,
+  "over_10us": 692,
+  "reason": "Repeat maximum43 exceeds R13 maximum30 and late-event rate is unchanged; no broad regressions on rejected variant",
+  "target_both_strictly_under10": false
+}

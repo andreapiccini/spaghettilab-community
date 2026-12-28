@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scope": "Direct new probe frames only; original allocated task stacks unchanged",
+  "frames": {
+    "calibrateNativeTimer": 32,
+    "hal_native_timer_sample": 112,
+    "hal_native_timer_mark": 32,
+    "scheduler_native_timer_poll": 48,
+    "__wrap_xTaskIncrementTickOtherCores": 32
+  },
+  "runtime_direct_bytes": 224,
+  "runtime_cap": 256,
+  "irq_direct_bytes": 32,
+  "irq_cap": 64
+}

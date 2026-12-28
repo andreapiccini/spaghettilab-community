@@ -969,3 +969,19 @@ Due minuti83.184campioni,media6,995925/max30µs:target entrambi<10 aperto.
 IRAM8027/8192B,DRAMstatica+0,stack allocati invariati,SDKprotezioni identiche;
 regressioniUBSan Scheduler/ProgramManager e8debug fisiciPASS. Baseline/main/tag
 non modificati. Le sondeR10/R12 e la tabellaDRAMR11 non fanno parte del candidato.
+
+### 27 dicembre 2026 — esperimenti successivi non adottati e ripresa USB
+
+R15 uscita da consegna vuota eR16 prioritàRuntime2 sono confronti negativi,
+entrambi rimossi/scartati. Non sono nuovi contratti del firmware corrente.
+SondeR14/R14b rimosse;R17 solamente preparata per identificare la vera selezione
+RTOS,non caricata. Il codice operativo restaR13d7141f4,senza modifiche a task,
+servizi,capacità o soglie rispetto a quel checkpoint. Il solo cambiamento
+conservato in questo giro riguarda la collocazione privata della contabilità e
+del completamento della prova iniziale,già descritto e regredito sopra.
+
+Attenzione allo stato fisico: ritornoOTA R13 completato come trasferimento ma
+non confermatoSDK/Hello;USB non risponde eowner156 termina a comando100.
+Non attestare l'immagine avviata senza recupero e nuova conferma. Stato/istruzioni
+in [ripresa corrente](../../tools/RESUME_FLASH_TIMING_2026-12-26.md).
+Target media e massimo<10µs ancora aperto: normaleR13 media6,995925/max30.

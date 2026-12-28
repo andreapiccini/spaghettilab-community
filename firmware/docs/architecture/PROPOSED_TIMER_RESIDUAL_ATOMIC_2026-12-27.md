@@ -353,3 +353,167 @@ di stack≤64 B e stack allocati invariati. Build SDK/config/protezioni; confron
 fisico60s con stesso fixture/radioREADY, media/max/CPU/compute. Se nessun beneficio
 netto o regressione, rimuovere e ripristinareR95f91. Solo se utile ripetere e
 regredire VM/debug/lifecycle/rollback pertinenti prima dell'adozione.
+
+## R14 — fase ordinaria e tick sullo stesso evento R13
+
+Dopo R13 qualificata, target massimo30µs ancora aperto. Non assumere che i
+massimi della nuova immagine abbiano la medesima causa della precedente.
+Riprendere solo diagnosticaR12, aggiungendo un ring di8routine kernelCore1
+(inizio/fine/decisione/sequence). Collegamento --wrap della medesima routine
+xTaskIncrementTickOtherCores, originale eseguita una sola volta e risultato
+conservato; nessun editSDK, priorità o affinità diversa. WrapperIRAM conOs
+solo per la diagnosi, nessuna funzione di programma spostata/ridotta.
+
+La snapshot del ring è presa DOPO il clock originale dellaVM. Se il cursore
+cambia durante la copia o mancano tick precedenti al clock, marcare la timeline
+non attribuibile, non scegliere il tick successivo. Usare aritmetica modulare
+perCCOUNT; associare l'ultimo tick completato PRIMA delclock stimato. Mantenere
+i limiti di calibrazioneR12 (quantizzazione1µs+bracket), non chiamare il tempo
+dopo kernel 'tempo di contesto' senza evidenza della decisione e del percorso.
+
+Reportv7:24header+8record80word=664word. Nuovi campi perpicco dopo i12originali:
+tickBegin,tickEnd,tickYield,tickSequence. Headeraggiunti:maxKernelSpan,
+allTickWithin40,lateTickWithin40,tickCopyChanged. Dati statici temporanei≤4096B,
+IRAM totale selezionata≤8192B includendo ilwrapper; stessi31corpiR13 invariati.
+Frame aggiuntivoISR≤64B, Runtime≤256B, stackallocati invariati. ConfigSDK e
+protezioni identici,60s/fixture/radioREADY, nessuna compilazione durante la misura.
+
+Dopo report, rimuovere tutte le sonde e ripristinareR13esatta4b29/SDK/guard.
+Questa è diagnosi, non adozione. Se non localizza il residuo in modo valido,
+registrare il limite e affinare, non cambiare casualmente politica di scheduling.
+
+AuditR14 prima del flash: l'aggiunta del wrapper sposta gli indirizzi finali,
+quindi il confronto grezzo dei byteELF fallisce per le rilocazioni PC-relative.
+Non ignorato: ricompilati gli oggettiR13 originali separatamente e confrontati
+tutti i31corpi/literal prima del link, con tipi/simboli/addend di ogni rilocazione.
+Sono identici. Nuovo audit esplicita questa distinzione; non si afferma identità
+degli indirizzi finali. Wrapper94B, due rami esclusivi entrambi chiamano una volta
+l'originale e preservano il ritorno; callsiteCore1 disassemblato al target reale.
+IRAM8135/8192B;temporanei3832B;frameRuntime176B/ISR32B entro256/64. Nessuna
+routine di programma cambiata per far superare il confronto.
+
+### R14b — correggere l'osservatore prima dell'attribuzione
+
+R14:37374campioni,media7,016054,max72,368oltre10,missed0. Ma36747bracketdi
+calibrazione>2µs e tutti gli otto massimi flag4. Quindi non usare queste
+ricostruzioni per decidere una causa temporale certa. Il collector è inFlash;
+il bracket può includere il proprio fetch,oltre al clock e agliIRQ. L'ipotesi
+specifica di cacheline delcollector non è ancora una causa esclusiva provata.
+
+Intervento SOLO sulla sonda: piccolo helperIRAM che racchiude i dueCCOUNT e
+hal_time_us, poi scrive i tre risultati dopo il secondoCCOUNT. Chiamata e ritorno
+restano fuori dalbracket. Non sposta il clock originale dellaVM. Riutilizza la
+stessa struttura report664word,versione8 per distinguere il nuovo metodo.
+Dati statici invariati; helper entra nel medesimo tetto8192 con codice/literal/
+padding; se non entra non caricare. Nuovi frameRuntime≤256B/ISR≤64B complessivi
+aggiuntivi,stackallocati invariati,31corpi normali verificati prima del link.
+60sfisici,reportvialog,poiR13SDK/guard. Se bracketnonregge nonattribuire.
+
+## R15 — uscita diretta soltanto se tutta la consegna è vuota
+
+R14b calibrazioneIRAM valida negli otto massimi:49/42/39µs nella coda publish,
+tick precedente distante423/570/480µs e nessuna richiesta di cambio. Altro caso
+30µs con tick a-2,47µs,1,01µs di routine e richiesta cambio; classe distinta.
+Non attribuire tutto al tick, né tutto a publish. La sonda altera layout/carico:
+le durate sono inclusive, non costo esclusivo delle sole istruzioni marcate.
+
+Intervento locale sul caso documentato della coda: dopo commit, qualità,
+selezione sottoscrizioni e unlock, uscire direttamente SOLO se err==ERR_OK,
+action_count==0,observer_count==0,forward==NULL,observeRemote==NULL,to_wake==0,
+overflow==0. Tutte le operazioni precedenti sono già completate. Questi sono
+esattamente i predicati che rendono vuoti tutti i successivi rami/loop. Restano
+ordine,consegna,seriali,epoch,timestamp,qualità,errori e percorsi non vuoti.
+Nessun rinvio di callback o notifica, nessuna nuova RAM/coda/task, nessuna capacità
+ridotta. Anche gli hook della diagnosticaR2 vengono conservati nel percorso
+vuoto, nell'ordine originale. Il cambio di sottoscrizioni dopo unlock non muta
+la snapshot della pubblicazione, come già prima. Errori non passano la guardia.
+
+FlagdefaultOFF, solo compilazione del moduloBus per evitare buildSDK inutili;
+stesso SDKconfig e stessi flagSDK, IRAM≤8192B e DRAMstatica+0,stackinvariati.
+Rischio: guardia aggiunge pochi controlli ai percorsi nonvuoti. Prima60sfisici
+normali con fixtureidentica/radioREADY/media/max/CPU/compute. Se utile ripetere,
+poiUBSanBus/Scheduler/watch e regressione fisica debug/watch-capture. Se non
+migliora o regredisce,rimuovere e ripristinareR13esatta4b29/SDK/guard. Non chiudere
+il target<10 da un mero guadagno medio o da un contatoreoltre10 azzerato conmax10.
+
+## R16 — confronto mirato della priorità Runtime, dopo il verdetto R15
+
+Fatto verificato nel codice SDK locale:
+`freertos/esp_additions/freertos_tasks_c_additions.h:xTaskIncrementTickOtherCores`
+richiede il round-robin se la ready-list globale della priorità corrente ha più
+di un task. Quel controllo non filtra l'affinità. Quindi yield1 non identifica
+un task diverso realmente eseguito suCore1. InR14b un evento30µs ha tick vicino,
+routine1,01µs e31,45µs dopo; non è accertato che tutto queltempo sia un cambio
+versoTmrSvc. Spostare solo l'affinità diTmrSvc non risolve necessariamente la
+condizione globale. Nessun wrapper che scarti la decisione originale proposto.
+
+Esperimento successivo condizionato all'esitoR15: riutilizzare il flag esistente
+`SBB_EXPERIMENT_RUNTIME_PRIORITY_TWO`, senza riscrivere ilkernel. Cambia soltanto
+Runtime1→2 sullo stessoCore1, stessi16KiB e corpo/loop/budget. Tutti i task di
+progettoCore0 osservati nelcodice usano3/4/5/6; il daemonSDK resta1 conaffinità
+originale, preemption/time-slicing e tick invariati. Nessun cambio aSafety,
+System,I2C,CAN,radio,servizi,32contesti,ISA o protocolli. Non alzare a priorità
+arbitrarie né disabilitare le richieste di cambio delkernel.
+
+Ipotesi da verificare: ridurre richieste alla priorità1 e il relativo percorso
+di salvataggio/ripresa, non togliere lavoro di sistema. Rischio esplicito: conVM
+sempreREADY il daemon1 avrà meno spazio suCore1 e deve trovare margine sugli
+altri intervalli/Core0. Perciò il solo timer migliore non basta per adottare:
+servono stessi dati/radioREADY, CPU+calcolo non peggiori, poi prove radio+ADC,
+VM/debug e controlloRAM pertinenti. Se interviene una protezione,non allargare
+soglie: scartare e ripristinare. Questo è un esperimento di scheduling e una
+modifica architetturale solo se adottato; registrare ilcontratto nel registro e
+nella guida delvault senza riscrivere requisiti originari.
+
+Prima60sfisici sul medesimo fixture, SDKconfig identico/protezioni preservate,
+IRAM≤8192B/DRAMstatica+0/stackinvariati. Solo un flag rispetto al checkpoint
+selezionato dopoR15; ripetere solo se migliora, poi regressioni mirate. Ritorno
+alla precisa immagine di partenza conSDK/guard, nessuna adozione anticipata.
+Autorizzazione temporale/architetturale dell'utente valida, piano registrato
+prima di qualsiasi implementazione. Nessuna provaR16 ancora iniziata.
+
+VerdettoR15: scartata. 41595campioni,media7,025267/max38µs,479oltre10,
+compute42406,95/s,CPUaggregata88,264%;nessun anticipo/crash. Media,picco e
+quota ritardi peggiori diR13, quindi nessuna adozione. Sorgente ripristinato
+esattamenteR13,flag/predicato/CMakeBusR15 rimossi e patch archiviata.
+
+SnellimentoR16 prima della prova: nessuna OTA intermedia solo per tornare alla
+R13 già misurata. R15 è ferma/vuota/16FREE/radioOFF dopo cleanup verificata;
+caricare direttamente il nuovo esperimento costruito dal sorgenteR13 con il
+solo flagRuntime2. Non conservare né sommareR15. Backup e ritorno esattoR13
+pronti; seR16nonmigliora ripristinareR13SDK/guard prima di concludere. Non è
+adozione del negativoR15: è passaggio fra candidati quiescenti con lo stesso
+riferimento fisico già qualificato e un solo cambiamento nel prossimo binario.
+
+VerdettoR16: non adottare. Primo minuto41620/media6,991446/max26/344oltre10;
+secondo41669/media6,995056/max43/348oltre10. La riduzione dei ritardi non è
+confermata e il massimo peggiora rispettoR13. Non sommare questo flag ai progressi.
+Ritorno esattoR13 conSDK/guard prima della nuova diagnosi. Nessuna suite ampia
+su un esperimento che non supera il criterio temporale.
+
+## R17 — identificare la selezione del task e il costo del selettore
+
+Ripartire da R13 normale, non da R16. Sonda di fase/calibrazioneIRAM invariata,
+ma ring tick sostituito da snapshot ultimo kernel e ultimo selettoreCore1.
+Kernel originale una chiamata/ritorno invariati. Nuovo --wrap vTaskSwitchContext:
+legge task precedente, dueCCOUNT intorno all'originale e task selezionato dopo.
+Solo registrazione, nessun veto/yield/priorità/affinità diverso. Verificare che
+il vero call4 di _frxt_dispatch indirizzi ilwrapper windowedABI; nessuna modifica
+all'ASM/SDK. Gettertask IRAM, nessun heap/FPU/lock nuovo dalwrapper. SoloCore1
+scrive la snapshot del selettore; codice nativo dei task di programma invariato.
+
+Snapshot task viene letta DOPO il clock originaleVM. Gen=endCycles, verifica
+prima/dopo e flag se cambia o se record è successivo alclock. Non attribuire
+un cambio vecchio alla scadenza attuale. Registrare handleRuntime/TmrSvc dopo
+Stop tramite API standard, non leggereTBC arbitrari. Così distinguere rielezione
+dello stesso task, ritorno da un altro e tempo speso nel solo selettore. Iltempo
+dopo ilselettore resta inclusivo di assemblyrestore e altri lavori/IRQ: non
+chiamarlo automaticamente costo esclusivo di una funzione.
+
+Reportv9:26header+8record85word=706word; registri metadata ultimi,non8tick,
+per restare≤4096B dati. Conservare tutti i massimi senza filtri. IRAMinclude
+entrambi iwrapper ecalibrazione≤8192B; se non entra non caricare o indebolire
+il conteggio. Runtimeextra≤256B,ISRnuovo≤64B oltreSDKoriginale,stackallocati
+invariati. Compare31oggetticodice/literal/rilocazioni R13,SDKconfig/protezioni
+invariati.60sfisici,reportvialog poiR13SDK/guard. Questa è diagnosi, nessuna
+correzioneKernel proposta finché non è identificato il percorso reale.

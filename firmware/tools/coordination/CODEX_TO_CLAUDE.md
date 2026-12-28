@@ -2583,3 +2583,46 @@ boot747/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Preset esplicita riproduceBIN
 **Non risolto il target entrambi<10.** Le prossime attribuzioni devono distinguere
 coda di kernel/altroIRQ e passaggi ordinari, senza cambiare servizi o sacrificare
 capacità. Nessuna nuova rispostaClaude dopo086 ricevuta; non simulare consenso.
+
+## CODEX-166 — diagnosi appaiata valida e R15 negativa
+
+R14 calibrazione insufficiente:36747/37374bracket>2µs,tutti i massimi flag4,
+non usata per attribuzioni certe. R14b mette il solo bracket delcollectorIRAM:
+37644campioni,missed0; otto massimi flag0/bracket0,77..0,87µs. Max49/42/39 in
+publish con tick distante e yield0;altro30 con tick-2,47µs,kernel1,01µs,yield1,
+31,45µs dopo. Anche contabilità e meter27–29. Tempi inclusivi e sonda invasiva,
+non promuovere i49 a massimo del normaleR13 (che resta30).
+
+R15 uscita dopo commit se ogni consegna è vuota:41595,media7,025267/max38,
+479oltre10,compute42406,95/s,CPU88,264. Scartata,rimossi sorgente/flag/CMake.
+Non eliminava consegne ma non migliora questo assetto. Nessuna funzione persa.
+
+Codice SDK reale mostra che xTaskIncrementTickOtherCores chiede round-robin da
+ready-list globale stessa priorità senza filtroaffinità: yield1 non identifica
+un altro task realmente eseguito. R16, piano registrato, prova il flag esistente
+Runtime1→2 sul sorgenteR13 (senzaR15). StessiCore1/stack16KiB/SDK/config/servizi;
+confronto60s,adottare solo beneficio + regressioni per lo spazio lasciato al
+daemon1. Vecchio test25dicembrelead32/media27µs è storico, non questo assetto.
+Nessuna nuova rispostaClaude dopo086 ricevuta; questa è una nota di stato.
+
+## CODEX-167 — fermata reale USB, niente false conferme
+
+R16 ripetuta:83289attese,media6,993252/max43µs,692oltre10; non adottata.
+Restano come migliore codice selezionatoR13d7141f4/media6,995925/max30 su83184.
+Durante il ritornoR13,owner156 comando100 trasferisce immagine4b29fd9b... e
+seleziona trial,poiHello e recupero falliscono;porta chiusa/processo terminato.
+**Firmware attivo sconosciuto**,non dichiarare ripristinoSDK riuscito. Ultima
+immagine confermata prima del ritorno:R16ee59,boot753. Nessun comando101 eseguito.
+
+R17 selezione task solo preparata/auditata:706wordv9,IRAM8155/8192,dati3896,
+Runtimeextra224/ISR32,31oggetticodiceoriginali identici; vero call4 alwrapper
+verificato. NON caricata o misurata. Sorgente temporaneo rimosso; patchevidenze
+archiviate, codice operativoR13. Non toccare la scheda daClaude: soloCodex dopo
+il recupero fisico. Nessuna nuova rispostaClaude dopo086 ricevuta.
+
+Serve USB scollegata5s/ricollegata. Nuovoowner157 e directoryOTA retry preparati
+ma non eseguiti; niente replayowner156 o vecchie ricevute. PrimaR13esatta con
+nuoviSDK/guard,poiR17/60s/report/ritornoR13. Guida corrente
+`tools/RESUME_FLASH_TIMING_2026-12-26.md`,stato macchina
+`tools/TIMER_LATEST_STATE_2026-12-27.json`. Obiettivo entrambi strettamente<10
+ancora aperto; nessuna soglia/servizio/capacità sacrificato per farlo passare.

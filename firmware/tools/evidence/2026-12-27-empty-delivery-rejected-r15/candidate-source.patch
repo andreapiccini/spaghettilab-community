@@ -1,0 +1,57 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..7d36586 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -1056,6 +1056,8 @@ if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+ endif()
+ 
+ 
++option(SBB_EXPERIMENT_BUS_EMPTY_DELIVERY_TAIL "Return after full commit only if every captured delivery channel is empty" OFF)
++
+ if(NOT SBB_TARGET)
+   set(SBB_TARGET sim)
+ endif()
+diff --git a/firmware/middleware/internal_bus/CMakeLists.txt b/firmware/middleware/internal_bus/CMakeLists.txt
+index 761c42e..8867c1e 100644
+--- a/firmware/middleware/internal_bus/CMakeLists.txt
++++ b/firmware/middleware/internal_bus/CMakeLists.txt
+@@ -4,4 +4,7 @@ set(_bus_quality_defines)
+ if(SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX)
+   list(APPEND _bus_quality_defines SBB_EXPERIMENT_BUS_QUALITY_SCAN_INDEX=1)
+ endif()
++if(SBB_EXPERIMENT_BUS_EMPTY_DELIVERY_TAIL)
++  list(APPEND _bus_quality_defines SBB_EXPERIMENT_BUS_EMPTY_DELIVERY_TAIL=1)
++endif()
+ sbb_module(DEFINES ${_bus_quality_defines} REQUIRES common generated platform_services system diagnostics)
+diff --git a/firmware/middleware/internal_bus/internal_bus.c b/firmware/middleware/internal_bus/internal_bus.c
+index 39896b6..ba4443b 100644
+--- a/firmware/middleware/internal_bus/internal_bus.c
++++ b/firmware/middleware/internal_bus/internal_bus.c
+@@ -673,6 +673,27 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value,
+     hal_publish_trace_phase(3);
+ #endif
+ 
++#if defined(SBB_EXPERIMENT_BUS_EMPTY_DELIVERY_TAIL) && SBB_EXPERIMENT_BUS_EMPTY_DELIVERY_TAIL
++    /* The committed snapshot has no callbacks, remote delivery or wakeups. */
++    if (err == ERR_OK && action_count == 0 && observer_count == 0 && forward == NULL &&
++        observeRemote == NULL && to_wake == 0 && overflow == 0)
++    {
++        LIGHT_PUBLISH_SPAN(607);
++#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
++        hal_publish_trace_phase(4);
++#endif
++        LIGHT_PUBLISH_SPAN(608);
++#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
++        hal_publish_trace_phase(5);
++#endif
++        LIGHT_PUBLISH_SPAN(609);
++#if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
++        hal_publish_trace_bus_end();
++#endif
++        return err;
++    }
++#endif
++
+     if (err == BUS_NOT_OWNER)
+     {
+         diagnostics_log(LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_NOT_OWNER, network, who);

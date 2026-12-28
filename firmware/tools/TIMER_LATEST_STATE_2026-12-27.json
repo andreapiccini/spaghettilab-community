@@ -1,0 +1,57 @@
+{
+  "scope": "Timer only; preserve all functions and thresholds; 60s physical iterations",
+  "target": {
+    "mean_extra_us_strictly_less_than": 10,
+    "max_extra_us_strictly_less_than": 10,
+    "reached": false
+  },
+  "selected_source_checkpoint": "d7141f4",
+  "preset": "timer-round-accounting-candidate",
+  "selected_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
+  "best_verified_normal_result": {
+    "samples": 83184,
+    "mean_extra_us": 6.995924697057126,
+    "max_extra_us": 30,
+    "over_10us": 691,
+    "early": 0,
+    "physical_windows": 2,
+    "seconds_per_window": 60,
+    "all_functions_universally_requalified": false
+  },
+  "rejected": [
+    "R11 service metadata DRAM",
+    "R15 empty delivery tail",
+    "R16 Runtime priority2"
+  ],
+  "hardware": {
+    "uid": "30962499065124",
+    "usb_serial": "1C:29:04:C2:15:24",
+    "active_firmware_confirmed": false,
+    "reason": "R13 return upload finished but Hello and sole recovery failed; SDK confirmation missing",
+    "last_confirmed_image_sha256": "ee59b10ffe891dad5818e399dd38dc4992812056379dd65ff7c670544d7eaa0e",
+    "last_confirmed_boot": 753,
+    "last_serial_owner": 156,
+    "last_command": 100,
+    "port_closed": true,
+    "new_owner_started": false
+  },
+  "next_probe": {
+    "name": "R17 task selection",
+    "loaded": false,
+    "physical_test_started": false,
+    "source_active": false,
+    "prepared_image_sha256": "747c0cfff5e1798790bf97721a79256f419bc2ef1cea7d109803eccb10000544",
+    "selected_iram_bytes": 8155,
+    "temporary_static_bytes": 3896,
+    "report_version": 9,
+    "report_words": 706
+  },
+  "resume_order": [
+    "User physically reconnects only SBB USB; no other boards or adapters",
+    "Start a fresh exclusive owner; inspect UID/mode/rows/crash/archive; do not identify image from version1.0.0 alone",
+    "Load exact selected R13 image in a fresh receipt directory, confirm SDK and fresh guard",
+    "Only then prepare R17 physical60s, read frozen report, restore R13 with new SDK confirmation and guard"
+  ],
+  "no_new_approval_needed_for_authorized_timing_work": true,
+  "no_auto_replay_of_old_commands": true
+}

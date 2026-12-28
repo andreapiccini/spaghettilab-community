@@ -1,0 +1,7 @@
+{
+  "read_only": true,
+  "target_usb_inventory": [],
+  "original_serial_node_exists": true,
+  "no_new_open_reset_flash_or_recovery": true,
+  "interpretation": "Serial node exists; exact serial property was not found in this ioreg snapshot. This alone is not proof of device presence/absence or active firmware."
+}
