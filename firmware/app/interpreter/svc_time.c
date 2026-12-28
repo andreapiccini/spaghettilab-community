@@ -34,6 +34,17 @@ ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
 {
     (void)result;
     uint64_t now = hal_time_us();
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+    uint32_t endpoint = hal_native_cycles();
+    ErrorCode error = push(ctx, (uint32_t)now);
+    if (error != ERR_OK)
+    {
+        return error;
+    }
+    /* The same push precedes observation; its failure still returns unchanged. */
+    hal_native_timer_value((uint32_t)now, ctx, endpoint);
+    return ERR_OK;
+#else
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
     if (ctx == contexts && sbb_perf_ready)
     {
@@ -59,6 +70,7 @@ ErrorCode svc_time_now(ProtothreadContext *ctx, TurnResult *result)
     }
 #endif
     return push(ctx, (uint32_t)now);
+#endif
 }
 
 /* Backlog: VM-05. wait_us(i µs); negative -> VM_INVALID_ARGUMENT. */

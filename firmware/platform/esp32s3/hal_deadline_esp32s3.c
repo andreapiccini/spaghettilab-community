@@ -101,7 +101,9 @@ static void deadlineTickPhase(void)
 }
 #endif
 
-#if defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+#define SBB_DEADLINE_CALLBACK_ATTR __attribute__((optimize("Os"))) /* Complete budget. */
+#elif defined(SBB_DIAG_TIMER_RESIDUAL_MINI) && SBB_DIAG_TIMER_RESIDUAL_MINI
 #include "timer_mini_trace.inc"
 #define SBB_DEADLINE_CALLBACK_ATTR /* Explicit linker placement, counted with mini helpers. */
 #else
@@ -114,10 +116,36 @@ static void deadlineTickPhase(void)
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
 #include "timer_perf_trace.inc"
 #endif
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+/* PM counters filtered to level0 remain frozen for this entire ISR. */
+static inline __attribute__((always_inline)) void hal_native_irq_snapshot(uint32_t due)
+{
+    uint32_t address = 0x101080u;
+    uint32_t cache;
+    uint32_t normal;
+    uint32_t cycles;
+    /* Equivalent aligned relaxed stores followed by one release publication. */
+    __asm__ volatile("rer %0,%3\n"
+                     "_addi.n %3,%3,4\n"
+                     "rer %1,%3\n"
+                     "rsr.ccount %2\n"
+                     "_s32i.n %0,%4,0\n"
+                     "_s32i.n %1,%4,4\n"
+                     "_s32i.n %5,%4,8\n"
+                     "memw\n"
+                     "_s32i.n %2,%4,12"
+                     : "=&r"(cache), "=&r"(normal), "=&r"(cycles), "+r"(address)
+                     : "r"(&sbb_native_irq), "r"(due)
+                     : "memory");
+}
+#endif
 static bool SBB_DEADLINE_CALLBACK_ATTR alarm_callback(gptimer_handle_t timer,
                                                       const gptimer_alarm_event_data_t *event,
                                                       void *arg)
 {
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+    hal_native_irq_snapshot((uint32_t)target);
+#endif
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
     perf_irq.cache = hal_timer_perf_reg(ERI_PERFMON_PM0);
     perf_irq.normal = hal_timer_perf_reg(ERI_PERFMON_PM1);

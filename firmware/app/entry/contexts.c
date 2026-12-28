@@ -809,11 +809,46 @@ static void causalReport(void)
 #undef CLOG
 }
 #endif
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+static uint32_t nativeTimerReportIndex;
+
+static void nativeTimerReportRound(void)
+{
+    if (nativeTimerReportIndex >= HAL_NATIVE_TIMER_REPORT_WORDS)
+    {
+        return;
+    }
+    LogLevel level;
+    if (diagnostics_profile_level(LOG_SOURCE_SCHEDULER, &level) != ERR_OK || level < LOG_INFO)
+    {
+        return;
+    }
+    uint32_t word;
+    if (hal_native_timer_report_word(nativeTimerReportIndex, &word))
+    {
+        /* One frozen word per round; no report logging while the VM runs. */
+        diagnostics_log(
+            LOG_INFO, LOG_SOURCE_SCHEDULER, 0xCE71, (int32_t)nativeTimerReportIndex, (int32_t)word);
+        ++nativeTimerReportIndex;
+    }
+}
+#endif
+
 /* Keep VM mutations in this context. Consume completions before admitting
  * timed work; checkpoints between service steps bound latency without
  * dropping the normal service rounds. */
 static void roundRuntime(void)
 {
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+    if (sbb_native_timer_state.enabled)
+    {
+        nativeTimerReportIndex = 0;
+    }
+    else
+    {
+        nativeTimerReportRound();
+    }
+#endif
 #if defined(SBB_DIAG_MINI_PREFIX) && SBB_DIAG_MINI_PREFIX
     hal_timer_mini_prefix(0);
 #endif

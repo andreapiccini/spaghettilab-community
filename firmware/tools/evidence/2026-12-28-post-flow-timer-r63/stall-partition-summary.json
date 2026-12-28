@@ -1,0 +1,1333 @@
+{
+  "scope": "Core1 level0 I_STALL_ALL vs above-level0 intervals on Flow+R50 diagnostic. Bounds remove all measured/bounded post-time_now effects. Not cache-miss-only, not exclusive VM CPU, not a proof of an individual interrupt or function.",
+  "header": {
+    "version": 44,
+    "frozen": 1,
+    "seen": 39348,
+    "invalid": 0,
+    "early": 0,
+    "over10": 297,
+    "over20": 1,
+    "maximum": 37,
+    "repeated_clocks": 78698,
+    "sum_extra": 275074,
+    "cpu_mhz": 240,
+    "pm0_control": 33489920,
+    "pm1_control": 65536,
+    "pm_enabled": 1,
+    "owner_context": 1070299064,
+    "other_context_clocks": 0,
+    "initial_irq_stamp": 0,
+    "calibration": [
+      [
+        17831,
+        17831,
+        17560
+      ],
+      [
+        901,
+        947,
+        152
+      ]
+    ],
+    "core": 1,
+    "reader_tail_bound_max_us": 19.0
+  },
+  "timing": {
+    "samples": 39348,
+    "mean_extra_us": 6.990800040662804,
+    "max_extra_us": 37,
+    "sum_extra_us": 275074,
+    "early_count": 0,
+    "over_10us": 297,
+    "over_80us": 0,
+    "over_100us": 0,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001435,
+    "max_at_us_mod32": 52956310,
+    "max_at_from_start_us": 330487
+  },
+  "records": [
+    {
+      "extra": 37,
+      "due": 52956273,
+      "value": 52956310,
+      "irqStamp": 4188537774,
+      "wallCycles": 25476,
+      "normalCycles": 25151,
+      "instructionStalls": 22405,
+      "readerTailCyclesBound": 1440,
+      "flags": 0,
+      "endpointCycles": 4188563250,
+      "irqCycles": 4188537774,
+      "snapshotCycles": 4188564208,
+      "slot": 0,
+      "interval_bounds_us": {
+        "total": [
+          100.15,
+          106.15
+        ],
+        "level0_instruction_stalls": [
+          87.35416666666667,
+          93.35416666666667
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.354166666666671
+        ],
+        "other_level0": [
+          5.441666666666663,
+          17.441666666666663
+        ],
+        "post_timestamp_reader_bound": 6.0,
+        "time_available_before_deadline_upper": 70.15
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 17.204166666666666,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 18,
+      "due": 53112604,
+      "value": 53112622,
+      "irqStamp": 4226057214,
+      "wallCycles": 21021,
+      "normalCycles": 22570,
+      "instructionStalls": 6426,
+      "readerTailCyclesBound": 3360,
+      "flags": 0,
+      "endpointCycles": 4226078235,
+      "irqCycles": 4226057214,
+      "snapshotCycles": 4226081075,
+      "slot": 1,
+      "interval_bounds_us": {
+        "total": [
+          73.5875,
+          87.5875
+        ],
+        "level0_instruction_stalls": [
+          12.775,
+          26.775
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.545833333333334
+        ],
+        "other_level0": [
+          53.26666666666667,
+          74.8125
+        ],
+        "post_timestamp_reader_bound": 14.0,
+        "time_available_before_deadline_upper": 70.5875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 18,
+      "due": 109785297,
+      "value": 109785315,
+      "irqStamp": 647634350,
+      "wallCycles": 20997,
+      "normalCycles": 21369,
+      "instructionStalls": 17301,
+      "readerTailCyclesBound": 1920,
+      "flags": 0,
+      "endpointCycles": 647655347,
+      "irqCycles": 647634350,
+      "snapshotCycles": 647656914,
+      "slot": 2,
+      "interval_bounds_us": {
+        "total": [
+          79.4875,
+          87.4875
+        ],
+        "level0_instruction_stalls": [
+          64.0875,
+          72.0875
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          6.450000000000003
+        ],
+        "other_level0": [
+          8.949999999999989,
+          23.39999999999999
+        ],
+        "post_timestamp_reader_bound": 8.0,
+        "time_available_before_deadline_upper": 70.4875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 16,
+      "due": 54107654,
+      "value": 54107670,
+      "irqStamp": 169901914,
+      "wallCycles": 20437,
+      "normalCycles": 22057,
+      "instructionStalls": 3317,
+      "readerTailCyclesBound": 3360,
+      "flags": 0,
+      "endpointCycles": 169922351,
+      "irqCycles": 169901914,
+      "snapshotCycles": 169925286,
+      "slot": 3,
+      "interval_bounds_us": {
+        "total": [
+          71.15416666666667,
+          85.15416666666667
+        ],
+        "level0_instruction_stalls": [
+          0,
+          13.820833333333333
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.25
+        ],
+        "other_level0": [
+          64.08333333333334,
+          85.15416666666667
+        ],
+        "post_timestamp_reader_bound": 14.0,
+        "time_available_before_deadline_upper": 70.15416666666667
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 15,
+      "due": 98630691,
+      "value": 98630706,
+      "irqStamp": 2265496188,
+      "wallCycles": 20178,
+      "normalCycles": 19740,
+      "instructionStalls": 3878,
+      "readerTailCyclesBound": 480,
+      "flags": 0,
+      "endpointCycles": 2265516366,
+      "irqCycles": 2265496188,
+      "snapshotCycles": 2265516405,
+      "slot": 4,
+      "interval_bounds_us": {
+        "total": [
+          82.075,
+          84.075
+        ],
+        "level0_instruction_stalls": [
+          14.158333333333333,
+          16.158333333333335
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          3.825000000000003
+        ],
+        "other_level0": [
+          64.09166666666667,
+          68.09166666666667
+        ],
+        "post_timestamp_reader_bound": 2.0,
+        "time_available_before_deadline_upper": 70.075
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 15,
+      "due": 100403696,
+      "value": 100403711,
+      "irqStamp": 2691019086,
+      "wallCycles": 18525,
+      "normalCycles": 19012,
+      "instructionStalls": 16607,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 2691037611,
+      "irqCycles": 2691019086,
+      "snapshotCycles": 2691039319,
+      "slot": 5,
+      "interval_bounds_us": {
+        "total": [
+          68.1875,
+          77.1875
+        ],
+        "level0_instruction_stalls": [
+          60.19583333333333,
+          69.19583333333334
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          6.970833333333331
+        ],
+        "other_level0": [
+          1.0208333333333286,
+          16.991666666666667
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 63.1875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 15,
+      "due": 106154699,
+      "value": 106154714,
+      "irqStamp": 4071259821,
+      "wallCycles": 18582,
+      "normalCycles": 18744,
+      "instructionStalls": 16339,
+      "readerTailCyclesBound": 1920,
+      "flags": 0,
+      "endpointCycles": 4071278403,
+      "irqCycles": 4071259821,
+      "snapshotCycles": 4071279802,
+      "slot": 6,
+      "interval_bounds_us": {
+        "total": [
+          69.425,
+          77.425
+        ],
+        "level0_instruction_stalls": [
+          60.079166666666666,
+          68.07916666666667
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.325000000000003
+        ],
+        "other_level0": [
+          2.0208333333333286,
+          17.34583333333333
+        ],
+        "post_timestamp_reader_bound": 8.0,
+        "time_available_before_deadline_upper": 63.425
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 15,
+      "due": 68234093,
+      "value": 68234108,
+      "irqStamp": 3560247293,
+      "wallCycles": 20163,
+      "normalCycles": 20271,
+      "instructionStalls": 813,
+      "readerTailCyclesBound": 1680,
+      "flags": 0,
+      "endpointCycles": 3560267456,
+      "irqCycles": 3560247293,
+      "snapshotCycles": 3560268837,
+      "slot": 7,
+      "interval_bounds_us": {
+        "total": [
+          77.0125,
+          84.0125
+        ],
+        "level0_instruction_stalls": [
+          0,
+          3.3875
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          6.549999999999997
+        ],
+        "other_level0": [
+          74.075,
+          84.0125
+        ],
+        "post_timestamp_reader_bound": 7.0,
+        "time_available_before_deadline_upper": 70.0125
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 4.0625
+      }
+    },
+    {
+      "extra": 14,
+      "due": 57119559,
+      "value": 57119573,
+      "irqStamp": 892760078,
+      "wallCycles": 19098,
+      "normalCycles": 20679,
+      "instructionStalls": 5229,
+      "readerTailCyclesBound": 3360,
+      "flags": 0,
+      "endpointCycles": 892779176,
+      "irqCycles": 892760078,
+      "snapshotCycles": 892782045,
+      "slot": 8,
+      "interval_bounds_us": {
+        "total": [
+          65.575,
+          79.575
+        ],
+        "level0_instruction_stalls": [
+          7.7875,
+          21.7875
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.4125000000000085
+        ],
+        "other_level0": [
+          50.37499999999999,
+          71.78750000000001
+        ],
+        "post_timestamp_reader_bound": 14.0,
+        "time_available_before_deadline_upper": 66.575
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 75106412,
+      "value": 75106426,
+      "irqStamp": 914637502,
+      "wallCycles": 19041,
+      "normalCycles": 17227,
+      "instructionStalls": 14567,
+      "readerTailCyclesBound": 1200,
+      "flags": 0,
+      "endpointCycles": 914656543,
+      "irqCycles": 914637502,
+      "snapshotCycles": 914657272,
+      "slot": 9,
+      "interval_bounds_us": {
+        "total": [
+          74.3375,
+          79.3375
+        ],
+        "level0_instruction_stalls": [
+          55.69583333333333,
+          60.69583333333333
+        ],
+        "above_level0_irq_or_critical": [
+          2.558333333333337,
+          12.558333333333337
+        ],
+        "other_level0": [
+          6.083333333333336,
+          16.083333333333336
+        ],
+        "post_timestamp_reader_bound": 5.0,
+        "time_available_before_deadline_upper": 66.3375
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 76201236,
+      "value": 76201250,
+      "irqStamp": 1177394321,
+      "wallCycles": 20039,
+      "normalCycles": 20882,
+      "instructionStalls": 16563,
+      "readerTailCyclesBound": 2880,
+      "flags": 0,
+      "endpointCycles": 1177414360,
+      "irqCycles": 1177394321,
+      "snapshotCycles": 1177416180,
+      "slot": 10,
+      "interval_bounds_us": {
+        "total": [
+          71.49583333333334,
+          83.49583333333334
+        ],
+        "level0_instruction_stalls": [
+          57.0125,
+          69.0125
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          8.487499999999997
+        ],
+        "other_level0": [
+          5.995833333333337,
+          26.483333333333334
+        ],
+        "post_timestamp_reader_bound": 12.0,
+        "time_available_before_deadline_upper": 70.49583333333334
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 78376555,
+      "value": 78376569,
+      "irqStamp": 1699470856,
+      "wallCycles": 19974,
+      "normalCycles": 21253,
+      "instructionStalls": 4495,
+      "readerTailCyclesBound": 2400,
+      "flags": 0,
+      "endpointCycles": 1699490830,
+      "irqCycles": 1699470856,
+      "snapshotCycles": 1699492878,
+      "slot": 11,
+      "interval_bounds_us": {
+        "total": [
+          73.225,
+          83.225
+        ],
+        "level0_instruction_stalls": [
+          8.729166666666666,
+          18.729166666666668
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          4.670833333333334
+        ],
+        "other_level0": [
+          59.82499999999999,
+          74.49583333333332
+        ],
+        "post_timestamp_reader_bound": 10.0,
+        "time_available_before_deadline_upper": 70.225
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 92207409,
+      "value": 92207423,
+      "irqStamp": 723909006,
+      "wallCycles": 19551,
+      "normalCycles": 19608,
+      "instructionStalls": 15670,
+      "readerTailCyclesBound": 2880,
+      "flags": 0,
+      "endpointCycles": 723928557,
+      "irqCycles": 723909006,
+      "snapshotCycles": 723930925,
+      "slot": 12,
+      "interval_bounds_us": {
+        "total": [
+          69.4625,
+          81.4625
+        ],
+        "level0_instruction_stalls": [
+          53.291666666666664,
+          65.29166666666667
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          11.762500000000003
+        ],
+        "other_level0": [
+          4.408333333333331,
+          28.17083333333334
+        ],
+        "post_timestamp_reader_bound": 12.0,
+        "time_available_before_deadline_upper": 68.4625
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 58893356,
+      "value": 58893370,
+      "irqStamp": 1318470863,
+      "wallCycles": 19584,
+      "normalCycles": 17979,
+      "instructionStalls": 2015,
+      "readerTailCyclesBound": 1200,
+      "flags": 0,
+      "endpointCycles": 1318490447,
+      "irqCycles": 1318470863,
+      "snapshotCycles": 1318491297,
+      "slot": 13,
+      "interval_bounds_us": {
+        "total": [
+          76.6,
+          81.6
+        ],
+        "level0_instruction_stalls": [
+          3.3958333333333335,
+          8.395833333333334
+        ],
+        "above_level0_irq_or_critical": [
+          1.6875,
+          11.6875
+        ],
+        "other_level0": [
+          61.51666666666666,
+          71.51666666666667
+        ],
+        "post_timestamp_reader_bound": 5.0,
+        "time_available_before_deadline_upper": 68.6
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 60177360,
+      "value": 60177374,
+      "irqStamp": 1626631358,
+      "wallCycles": 20076,
+      "normalCycles": 18002,
+      "instructionStalls": 1759,
+      "readerTailCyclesBound": 480,
+      "flags": 0,
+      "endpointCycles": 1626651434,
+      "irqCycles": 1626631358,
+      "snapshotCycles": 1626651462,
+      "slot": 14,
+      "interval_bounds_us": {
+        "total": [
+          81.65,
+          83.65
+        ],
+        "level0_instruction_stalls": [
+          5.329166666666667,
+          7.329166666666667
+        ],
+        "above_level0_irq_or_critical": [
+          6.641666666666666,
+          10.641666666666666
+        ],
+        "other_level0": [
+          65.67916666666667,
+          69.67916666666667
+        ],
+        "post_timestamp_reader_bound": 2.0,
+        "time_available_before_deadline_upper": 70.65
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 62174436,
+      "value": 62174450,
+      "irqStamp": 2105929886,
+      "wallCycles": 19882,
+      "normalCycles": 19865,
+      "instructionStalls": 2965,
+      "readerTailCyclesBound": 1440,
+      "flags": 0,
+      "endpointCycles": 2105949768,
+      "irqCycles": 2105929886,
+      "snapshotCycles": 2105950542,
+      "slot": 15,
+      "interval_bounds_us": {
+        "total": [
+          76.84166666666667,
+          82.84166666666667
+        ],
+        "level0_instruction_stalls": [
+          6.354166666666667,
+          12.354166666666666
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          6.07083333333334
+        ],
+        "other_level0": [
+          64.41666666666666,
+          76.41666666666666
+        ],
+        "post_timestamp_reader_bound": 6.0,
+        "time_available_before_deadline_upper": 69.84166666666667
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 14,
+      "due": 65292266,
+      "value": 65292280,
+      "irqStamp": 2854208816,
+      "wallCycles": 20061,
+      "normalCycles": 20192,
+      "instructionStalls": 1614,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 2854228877,
+      "irqCycles": 2854208816,
+      "snapshotCycles": 2854229929,
+      "slot": 16,
+      "interval_bounds_us": {
+        "total": [
+          74.5875,
+          83.5875
+        ],
+        "level0_instruction_stalls": [
+          0,
+          6.725
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          8.454166666666666
+        ],
+        "other_level0": [
+          68.40833333333335,
+          83.5875
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 70.5875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 63361355,
+      "value": 63361368,
+      "irqStamp": 2390791100,
+      "wallCycles": 19885,
+      "normalCycles": 17791,
+      "instructionStalls": 817,
+      "readerTailCyclesBound": 3120,
+      "flags": 0,
+      "endpointCycles": 2390810985,
+      "irqCycles": 2390791100,
+      "snapshotCycles": 2390812518,
+      "slot": 17,
+      "interval_bounds_us": {
+        "total": [
+          69.85416666666667,
+          82.85416666666667
+        ],
+        "level0_instruction_stalls": [
+          0,
+          3.404166666666667
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          21.725
+        ],
+        "other_level0": [
+          57.725,
+          74.12916666666666
+        ],
+        "post_timestamp_reader_bound": 13.0,
+        "time_available_before_deadline_upper": 70.85416666666667
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 59211886,
+      "value": 59211899,
+      "irqStamp": 1394917598,
+      "wallCycles": 19749,
+      "normalCycles": 21306,
+      "instructionStalls": 5589,
+      "readerTailCyclesBound": 3360,
+      "flags": 0,
+      "endpointCycles": 1394937347,
+      "irqCycles": 1394917598,
+      "snapshotCycles": 1394940193,
+      "slot": 18,
+      "interval_bounds_us": {
+        "total": [
+          68.2875,
+          82.2875
+        ],
+        "level0_instruction_stalls": [
+          9.2875,
+          23.2875
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.512499999999989
+        ],
+        "other_level0": [
+          51.487500000000004,
+          73.0
+        ],
+        "post_timestamp_reader_bound": 14.0,
+        "time_available_before_deadline_upper": 70.2875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 78847979,
+      "value": 78847992,
+      "irqStamp": 1812613597,
+      "wallCycles": 18765,
+      "normalCycles": 19188,
+      "instructionStalls": 16802,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 1812632362,
+      "irqCycles": 1812613597,
+      "snapshotCycles": 1812634019,
+      "slot": 19,
+      "interval_bounds_us": {
+        "total": [
+          69.1875,
+          78.1875
+        ],
+        "level0_instruction_stalls": [
+          61.00833333333333,
+          70.00833333333334
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.237499999999997
+        ],
+        "other_level0": [
+          0.9416666666666629,
+          17.179166666666667
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 66.1875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 81042362,
+      "value": 81042375,
+      "irqStamp": 2339264549,
+      "wallCycles": 19919,
+      "normalCycles": 18719,
+      "instructionStalls": 1793,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 2339284468,
+      "irqCycles": 2339264549,
+      "snapshotCycles": 2339286020,
+      "slot": 20,
+      "interval_bounds_us": {
+        "total": [
+          73.99583333333334,
+          82.99583333333334
+        ],
+        "level0_instruction_stalls": [
+          0,
+          7.470833333333333
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          14.0
+        ],
+        "other_level0": [
+          61.525000000000006,
+          77.99583333333334
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 70.99583333333334
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 85645358,
+      "value": 85645371,
+      "irqStamp": 3443984303,
+      "wallCycles": 19037,
+      "normalCycles": 17317,
+      "instructionStalls": 4074,
+      "readerTailCyclesBound": 720,
+      "flags": 0,
+      "endpointCycles": 3444003340,
+      "irqCycles": 3443984303,
+      "snapshotCycles": 3444003623,
+      "slot": 21,
+      "interval_bounds_us": {
+        "total": [
+          76.32083333333334,
+          79.32083333333334
+        ],
+        "level0_instruction_stalls": [
+          13.975,
+          16.975
+        ],
+        "above_level0_irq_or_critical": [
+          4.166666666666671,
+          10.166666666666671
+        ],
+        "other_level0": [
+          52.17916666666667,
+          58.17916666666667
+        ],
+        "post_timestamp_reader_bound": 3.0,
+        "time_available_before_deadline_upper": 67.32083333333334
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 55825397,
+      "value": 55825410,
+      "irqStamp": 582160275,
+      "wallCycles": 19661,
+      "normalCycles": 17649,
+      "instructionStalls": 12981,
+      "readerTailCyclesBound": 1440,
+      "flags": 0,
+      "endpointCycles": 582179936,
+      "irqCycles": 582160275,
+      "snapshotCycles": 582180923,
+      "slot": 22,
+      "interval_bounds_us": {
+        "total": [
+          75.92083333333333,
+          81.92083333333333
+        ],
+        "level0_instruction_stalls": [
+          48.0875,
+          54.0875
+        ],
+        "above_level0_irq_or_critical": [
+          2.38333333333334,
+          14.38333333333334
+        ],
+        "other_level0": [
+          13.449999999999996,
+          25.449999999999996
+        ],
+        "post_timestamp_reader_bound": 6.0,
+        "time_available_before_deadline_upper": 69.92083333333333
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 95612361,
+      "value": 95612374,
+      "irqStamp": 1541097006,
+      "wallCycles": 19734,
+      "normalCycles": 17689,
+      "instructionStalls": 7083,
+      "readerTailCyclesBound": 1200,
+      "flags": 0,
+      "endpointCycles": 1541116740,
+      "irqCycles": 1541097006,
+      "snapshotCycles": 1541117515,
+      "slot": 23,
+      "interval_bounds_us": {
+        "total": [
+          77.225,
+          82.225
+        ],
+        "level0_instruction_stalls": [
+          24.5125,
+          29.5125
+        ],
+        "above_level0_irq_or_critical": [
+          3.5208333333333286,
+          13.520833333333329
+        ],
+        "other_level0": [
+          39.19166666666666,
+          49.19166666666666
+        ],
+        "post_timestamp_reader_bound": 5.0,
+        "time_available_before_deadline_upper": 70.225
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 96598191,
+      "value": 96598204,
+      "irqStamp": 1777696986,
+      "wallCycles": 18930,
+      "normalCycles": 18002,
+      "instructionStalls": 4875,
+      "readerTailCyclesBound": 1200,
+      "flags": 0,
+      "endpointCycles": 1777715916,
+      "irqCycles": 1777696986,
+      "snapshotCycles": 1777716793,
+      "slot": 24,
+      "interval_bounds_us": {
+        "total": [
+          73.875,
+          78.875
+        ],
+        "level0_instruction_stalls": [
+          15.3125,
+          20.3125
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          8.86666666666666
+        ],
+        "other_level0": [
+          49.69583333333334,
+          59.69583333333334
+        ],
+        "post_timestamp_reader_bound": 5.0,
+        "time_available_before_deadline_upper": 66.875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 72306359,
+      "value": 72306372,
+      "irqStamp": 242624320,
+      "wallCycles": 19189,
+      "normalCycles": 18031,
+      "instructionStalls": 2703,
+      "readerTailCyclesBound": 720,
+      "flags": 0,
+      "endpointCycles": 242643509,
+      "irqCycles": 242624320,
+      "snapshotCycles": 242643984,
+      "slot": 25,
+      "interval_bounds_us": {
+        "total": [
+          76.95416666666667,
+          79.95416666666667
+        ],
+        "level0_instruction_stalls": [
+          8.2625,
+          11.2625
+        ],
+        "above_level0_irq_or_critical": [
+          1.8250000000000028,
+          7.825000000000003
+        ],
+        "other_level0": [
+          60.86666666666666,
+          66.86666666666666
+        ],
+        "post_timestamp_reader_bound": 3.0,
+        "time_available_before_deadline_upper": 67.95416666666667
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 72653359,
+      "value": 72653372,
+      "irqStamp": 325904797,
+      "wallCycles": 18783,
+      "normalCycles": 17032,
+      "instructionStalls": 392,
+      "readerTailCyclesBound": 960,
+      "flags": 0,
+      "endpointCycles": 325923580,
+      "irqCycles": 325904797,
+      "snapshotCycles": 325924176,
+      "slot": 26,
+      "interval_bounds_us": {
+        "total": [
+          74.2625,
+          78.2625
+        ],
+        "level0_instruction_stalls": [
+          0,
+          1.6333333333333333
+        ],
+        "above_level0_irq_or_critical": [
+          3.2958333333333343,
+          11.295833333333334
+        ],
+        "other_level0": [
+          65.33333333333333,
+          70.96666666666667
+        ],
+        "post_timestamp_reader_bound": 4.0,
+        "time_available_before_deadline_upper": 66.2625
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 103710958,
+      "value": 103710971,
+      "irqStamp": 3484760286,
+      "wallCycles": 19848,
+      "normalCycles": 21000,
+      "instructionStalls": 7088,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 3484780134,
+      "irqCycles": 3484760286,
+      "snapshotCycles": 3484781776,
+      "slot": 27,
+      "interval_bounds_us": {
+        "total": [
+          73.7,
+          82.7
+        ],
+        "level0_instruction_stalls": [
+          20.533333333333335,
+          29.533333333333335
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          4.200000000000003
+        ],
+        "other_level0": [
+          48.96666666666667,
+          62.16666666666667
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 70.7
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 56241361,
+      "value": 56241374,
+      "irqStamp": 681991580,
+      "wallCycles": 19719,
+      "normalCycles": 18057,
+      "instructionStalls": 3682,
+      "readerTailCyclesBound": 480,
+      "flags": 0,
+      "endpointCycles": 682011299,
+      "irqCycles": 681991580,
+      "snapshotCycles": 682011327,
+      "slot": 28,
+      "interval_bounds_us": {
+        "total": [
+          80.1625,
+          82.1625
+        ],
+        "level0_instruction_stalls": [
+          13.341666666666667,
+          15.341666666666667
+        ],
+        "above_level0_irq_or_critical": [
+          4.924999999999997,
+          8.924999999999997
+        ],
+        "other_level0": [
+          57.89583333333333,
+          61.89583333333333
+        ],
+        "post_timestamp_reader_bound": 2.0,
+        "time_available_before_deadline_upper": 70.1625
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 107755500,
+      "value": 107755513,
+      "irqStamp": 160484012,
+      "wallCycles": 18858,
+      "normalCycles": 19510,
+      "instructionStalls": 4032,
+      "readerTailCyclesBound": 2400,
+      "flags": 0,
+      "endpointCycles": 160502870,
+      "irqCycles": 160484012,
+      "snapshotCycles": 160504744,
+      "slot": 29,
+      "interval_bounds_us": {
+        "total": [
+          68.575,
+          78.575
+        ],
+        "level0_instruction_stalls": [
+          6.8,
+          16.8
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.283333333333331
+        ],
+        "other_level0": [
+          54.491666666666674,
+          71.775
+        ],
+        "post_timestamp_reader_bound": 10.0,
+        "time_available_before_deadline_upper": 66.575
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 75333404,
+      "value": 75333417,
+      "irqStamp": 969115087,
+      "wallCycles": 19341,
+      "normalCycles": 18559,
+      "instructionStalls": 7323,
+      "readerTailCyclesBound": 2160,
+      "flags": 0,
+      "endpointCycles": 969134428,
+      "irqCycles": 969115087,
+      "snapshotCycles": 969136007,
+      "slot": 30,
+      "interval_bounds_us": {
+        "total": [
+          71.5875,
+          80.5875
+        ],
+        "level0_instruction_stalls": [
+          21.5125,
+          30.5125
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          12.25833333333334
+        ],
+        "other_level0": [
+          37.81666666666666,
+          55.81666666666666
+        ],
+        "post_timestamp_reader_bound": 9.0,
+        "time_available_before_deadline_upper": 68.5875
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    },
+    {
+      "extra": 13,
+      "due": 110792098,
+      "value": 110792111,
+      "irqStamp": 889266587,
+      "wallCycles": 19830,
+      "normalCycles": 20913,
+      "instructionStalls": 4062,
+      "readerTailCyclesBound": 2880,
+      "flags": 0,
+      "endpointCycles": 889286417,
+      "irqCycles": 889266587,
+      "snapshotCycles": 889288794,
+      "slot": 31,
+      "interval_bounds_us": {
+        "total": [
+          70.625,
+          82.625
+        ],
+        "level0_instruction_stalls": [
+          4.925,
+          16.925
+        ],
+        "above_level0_irq_or_critical": [
+          0,
+          7.487499999999997
+        ],
+        "other_level0": [
+          58.212500000000006,
+          77.7
+        ],
+        "post_timestamp_reader_bound": 12.0,
+        "time_available_before_deadline_upper": 70.625
+      },
+      "unavoidable_after_due_lower_us": {
+        "level0_instruction_stalls": 0,
+        "above_level0_irq_or_critical": 0,
+        "other_level0": 0
+      }
+    }
+  ]
+}

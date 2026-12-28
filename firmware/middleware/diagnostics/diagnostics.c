@@ -154,7 +154,8 @@ ErrorCode diagnostics_set_level(uint8_t source, LogLevel level)
 }
 
 #if (defined(SBB_DIAG_CPU_PROFILE) && SBB_DIAG_CPU_PROFILE) ||                                     \
-    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF)
+    (defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF) ||                                       \
+    (defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE)
 ErrorCode diagnostics_profile_level(uint8_t source, LogLevel *level)
 {
     if (!level)

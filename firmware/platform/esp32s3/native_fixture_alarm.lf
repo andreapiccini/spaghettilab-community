@@ -1,0 +1,4 @@
+[mapping:native_fixture_alarm]
+archive: libesp32s3.a
+entries:
+    hal_deadline_esp32s3:alarm_callback (noflash_text)

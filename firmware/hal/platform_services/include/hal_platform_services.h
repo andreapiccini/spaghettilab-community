@@ -466,3 +466,51 @@ static inline void hal_timer_mini_prefix(unsigned stage)
 void hal_flash_cache_probe_reset(void);
 void hal_flash_cache_probe_freeze(void);
 #endif
+
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+#include <stdatomic.h>
+
+typedef struct
+{
+    uint32_t enabled;
+} HalNativeTimerState;
+
+typedef struct
+{
+    _Atomic uint32_t cache;
+    _Atomic uint32_t normal;
+    _Atomic uint32_t due;
+    _Atomic uint32_t stamp;
+} HalNativeIrq;
+
+_Static_assert(sizeof(_Atomic uint32_t) == 4 && _Alignof(HalNativeIrq) >= 4,
+               "Aligned 32-bit probe loads/stores; lock-free code verified in ELF");
+
+extern volatile HalNativeTimerState sbb_native_timer_state;
+_Static_assert(sizeof(HalNativeIrq) == 16, "Snapshot asm offsets");
+extern HalNativeIrq sbb_native_irq;
+void hal_native_timer_reset(void);
+void hal_native_timer_stop(void);
+void hal_native_timer_value(uint32_t value, const void *context, uint32_t endpointCycles);
+uint8_t hal_native_timer_report_word(uint32_t index, uint32_t *value);
+
+enum
+{
+    HAL_NATIVE_TIMER_REPORT_WORDS = 416
+};
+
+static inline __attribute__((always_inline)) uint32_t hal_native_cycles(void)
+{
+    uint32_t value;
+    __asm__ volatile("rsr.ccount %0" : "=r"(value)::"memory");
+    return value;
+}
+
+static inline __attribute__((always_inline)) uint32_t hal_native_register(uint32_t address)
+{
+    uint32_t value;
+    __asm__ volatile("rer %0,%1" : "=r"(value) : "r"(address) : "memory");
+    return value;
+}
+
+#endif

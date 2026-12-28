@@ -376,6 +376,9 @@ ErrorCode interpreter_load(const uint8_t *packageBytes, uint32_t size)
         }
     }
 #endif
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+    hal_native_timer_reset();
+#endif
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
     hal_timer_perf_reset();
 #endif
@@ -1010,6 +1013,10 @@ ErrorCode interpreter_release_operation(uint16_t id)
 /* PRG-03/04: old HAL operations remain reserved until completion/cancel. */
 ErrorCode interpreter_unload(void)
 {
+#if defined(SBB_DIAG_NATIVE_TIMER_PHASE) && SBB_DIAG_NATIVE_TIMER_PHASE
+    hal_native_timer_stop();
+#endif
+
 #if defined(SBB_DIAG_TIMER_PERF) && SBB_DIAG_TIMER_PERF
     hal_timer_perf_stop();
 #endif

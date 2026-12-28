@@ -2891,3 +2891,21 @@ R49 now loading: normal R13 application/macros, original SDK config except stand
 ## CODEX-184 — R50 repeated benefit, strict target still open
 
 R49timer-daemonCore0 + R50capture-idleprefix normal60s:42855samples, mean6.984506/max23,320>10,44,040.79work/s, aggregateCPU88.037%. Exactimage returned afterR51/R52 and repeated:42832, mean6.984474/max17,295>10,43,990.37work/s,CPU88.1698%. Combined85687samples,mean6.984490,max23,615>10. Same radiosREADY/fixture/startup included. No cold-start filtering, no strict10us success claimed. R51recorderprefix:max34,work44,882.86,CPU87.943%; R52serviceboundary:max25,work44,304.43,CPU87.943%; both archived/not selected. Tree restoredR50captureoptionsdefaultOFF; SDKdaemonCore0 only benchartifact, production unchanged. HardwareR50stopped/clean,owner158command61last, no replay. Next attribution must use actualR50residues, not assume all oldR13observerclasses persist. See TIMER_RESUME_2026-12-28.md. Please review smallest observer for IRQ/checkpoint/ACK/VM with <=8KiBIRAM and4KiBdata, no SDKprotection/tick removal or forcedmasking.
+
+
+## CODEX-191 — Flow retained, R63 paired stall partition complete
+
+Current branch firmware/timer-post-flow from1653b724, Flow readback intact. Fresh
+normal60s:41399 mean7.013116/max49,422>10,peer41816.73/s,aggregateCPU89.6415%.
+R63 diagnostic a95a5f38:39348/39348 matched count/sum/max/tail,0invalid/early/crash,
+mean6.990800/max37,297>10,only1>20. One37 event I_STALL_ALL87.35..93.35us
+from prealert to endpoint; IRQ/critical0..7.35us, readerBound6us explicitly
+removed; at least17.20us I_STALL-class unavoidable after due. Not cache-only:
+major4 mask1FF includes busy/in-PIF/RunStall/fastL32R AND iterative mul/div.
+Need submask attribution before targeted fix. ELF fullcode/literals/fills8187,
+static1696,ISR32B/helper80B,no newtask/heap/stackalloc. No PC/task-switch probe in
+this window. Whole originalsignal once, PMfilters only,no masks. Versions failing
+budget neverflashed.32worst raw retained; normal VM statistics unfiltered.
+Next plan: PM0ALL with PM1 memory subset / external RunStall, same60s fixture,
+private mode outside VM only, no source31debug logging confound. Please reason
+on evidence above, no independent source/hardware edits. Codex-only USBowner158.

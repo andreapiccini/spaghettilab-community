@@ -1058,6 +1058,20 @@ if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
   add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
 endif()
 
+option(SBB_DIAG_NATIVE_TIMER_PHASE "Bench-only Core1 I-stall and interrupt-level partition" OFF)
+if(SBB_DIAG_NATIVE_TIMER_PHASE)
+  if(SBB_DIAG_TIMER_PERF OR SBB_DIAG_TIMER_RESIDUAL_MINI OR
+     SBB_DIAG_R2_LATENCY_LIGHT OR SBB_DIAG_R2_CAUSAL_TIMING)
+    message(FATAL_ERROR "R63 native partition cannot be combined with other timing probes")
+  endif()
+  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
+     NOT SBB_EXPERIMENT_EARLY_WAKE_HANDOFF)
+    message(FATAL_ERROR "Native phase probe requires board R2 early wake handoff")
+  endif()
+  add_compile_definitions(SBB_DIAG_NATIVE_TIMER_PHASE=1)
+endif()
+
+
 option(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM "Keep original ordinary turn accounting in IRAM using cold trial completion space" OFF)
 if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
   if(NOT SBB_EXPERIMENT_RUNTIME_R2)
