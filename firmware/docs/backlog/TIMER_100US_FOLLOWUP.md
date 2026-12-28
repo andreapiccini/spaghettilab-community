@@ -1,3 +1,5 @@
+> Richiesta futura separata: [delayMicroseconds, massimo 100 ns su 1 µs](DELAY_MICROSECONDS.md). Non cambia il criterio corrente sotto 10 µs e non ne interrompe l’ottimizzazione.
+
 > Aggiornamento: R13, 3 finestre60s, 124.764 campioni/media6,996818µs/max34µs, 1.021oltre10. **Obiettivo medio e massimo<10µs ancora aperto.** [Diagnosi e ripresa](../../tools/TIMER_DIAGNOSIS_RESUME_2026-12-27.md). Nessuna nuova funzionalità o obiettivo di qualifica aggiunto.
 
 > Ripresa fisica bloccata dalla USB dopo il tentativo di ritornoR13: nessuna nuova confermaSDK. [Stato corrente e recupero necessario](../../tools/RESUME_FLASH_TIMING_2026-12-26.md). R16non adottata,R17mai caricata; non chiudere iltarget da una compilazione.

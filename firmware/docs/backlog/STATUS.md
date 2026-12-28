@@ -1,3 +1,5 @@
+> Nuova esigenza pianificata: [FW-TIM-US-01 — delayMicroseconds](DELAY_MICROSECONDS.md), obiettivo massimo 100 ns di errore su 1 µs, fattibilità da verificare. Separata dal timer corrente e dalla checklist USB/rete fissa; nessuna implementazione o prestazione già dichiarata.
+
 > **Timing100µs ancora aperto.** Correzione locale con0B RAM/IRAM aggiunti: due minuti fisici,70276attese,extra27,526µs medio,max283µs,2,235%oltre100µs. Nessuna soglia/frequenza/capacità cambiata; criterio tutte≤100µs ancora aperto. [Diagnosi e confronti](../../tools/TIMER_CLOCK_CAUSE_2026-12-25.md).
 
 > **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).
