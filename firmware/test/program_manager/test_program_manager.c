@@ -32,6 +32,8 @@
 #include "health_supervisor.h"
 #include "hal_system.h"
 #include "runtime_services.h"
+/* Runtime boundary used to pause a binding transition in the host test. */
+extern ErrorCode program_runtime_detach(void);
 static sbb_Frame tx;
 static sbb_Frame rx;
 static uint8_t input[8192];
@@ -1691,9 +1693,201 @@ static void test_detach_waits_for_complete_worker_round_before_unload(void)
     TEST_ASSERT_EQUAL(ERR_OK, runtime_services_registry_request());
 }
 #endif
+
+/* Exercise the public wire request rather than inspecting manager internals. */
+static sbb_ProgramIdentity readProgramIdentity(uint64_t nonce)
+{
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_read_program_identity_tag;
+    tx.body.read_program_identity.request_nonce = nonce;
+    send();
+    TEST_ASSERT_EQUAL(sbb_Frame_program_identity_tag, rx.which_body);
+    TEST_ASSERT_EQUAL_UINT64(nonce, rx.body.program_identity.request_nonce);
+    TEST_ASSERT_EQUAL(1, rx.body.program_identity.identity_version);
+    return rx.body.program_identity;
+}
+
+static void assertImage(const sbb_ProgramImageIdentity *image, const uint8_t *bytes, unsigned size)
+{
+    Sha256 sha;
+    uint8_t digest[32];
+    sha256_init(&sha);
+    sha256_update(&sha, bytes, size);
+    sha256_final(&sha, digest);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_KNOWN, image->availability);
+    TEST_ASSERT_EQUAL(size, image->size);
+    TEST_ASSERT_EQUAL(32, image->sha256.size);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(digest, image->sha256.bytes, 32);
+}
+
+static void test_identity_separates_active_candidate_trial_and_commit(void)
+{
+    TEST_ASSERT_EQUAL(1, rx.body.info.program_identity_version);
+    sbb_ProgramIdentity empty = readProgramIdentity(1);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_ABSENT, empty.active.availability);
+    installGood();
+    sbb_ProgramIdentity a = readProgramIdentity(2);
+    assertImage(&a.active, counter_sbp, sizeof counter_sbp);
+    load(loader_large_sbp, sizeof loader_large_sbp, 0);
+    sbb_ProgramIdentity candidate = readProgramIdentity(3);
+    assertImage(&candidate.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_EQUAL_UINT64(a.program_generation, candidate.program_generation);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Phase_STAGING_READY, candidate.staging.phase);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Verification_VERIFICATION_VERIFIED,
+                      candidate.staging.verification);
+    start();
+    sbb_ProgramIdentity queued = readProgramIdentity(31);
+    assertImage(&queued.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_STARTING, queued.transition);
+    drive(100000);
+    sbb_ProgramIdentity trial = readProgramIdentity(4);
+    assertImage(&trial.active, loader_large_sbp, sizeof loader_large_sbp);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_TRIAL, trial.transition);
+    TEST_ASSERT_EQUAL(0, active_slot());
+    TEST_ASSERT_TRUE(trial.program_generation > a.program_generation);
+    drive(5200000);
+    sbb_ProgramIdentity committed = readProgramIdentity(5);
+    assertImage(&committed.active, loader_large_sbp, sizeof loader_large_sbp);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_STABLE, committed.transition);
+    TEST_ASSERT_EQUAL_UINT64(trial.program_generation, committed.program_generation);
+    TEST_ASSERT_EQUAL(1, active_slot());
+}
+
+static void test_identity_rollback_and_stopped_vm_preserve_actual_digest(void)
+{
+    installGood();
+    sbb_ProgramIdentity a = readProgramIdentity(10);
+    load(trial_crash_sbp, sizeof trial_crash_sbp, 0);
+    start();
+    drive(1400000);
+    sbb_ProgramIdentity restored = readProgramIdentity(11);
+    assertImage(&restored.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_TRUE(restored.program_generation > a.program_generation);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_STABLE, restored.transition);
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_stop_tag;
+    send();
+    drive(100000);
+    sbb_ProgramIdentity stopped = readProgramIdentity(12);
+    assertImage(&stopped.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_VmState_VM_LOADED_STOPPED, stopped.vm_state);
+}
+
+static void test_identity_disconnect_preserves_same_attempt_and_received_prefix(void)
+{
+    installGood();
+    begin(loader_large_sbp, sizeof loader_large_sbp, 0);
+    sbb_ProgramIdentity initial = readProgramIdentity(20);
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_load_chunk_tag;
+    tx.body.load_chunk.data.size = 512;
+    memcpy(tx.body.load_chunk.data.bytes, loader_large_sbp, 512);
+    tx.body.load_chunk.crc32 = crc32_update(0, loader_large_sbp, 512);
+    send();
+    sbb_ProgramIdentity partial = readProgramIdentity(21);
+    TEST_ASSERT_EQUAL_UINT64(initial.staging.attempt, partial.staging.attempt);
+    TEST_ASSERT_EQUAL(512, partial.staging.received_prefix);
+    simUsbConnect(0);
+    pump();
+    simUsbConnect(1);
+    hello();
+    sbb_ProgramIdentity interrupted = readProgramIdentity(22);
+    assertImage(&interrupted.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_EQUAL_UINT64(partial.staging.attempt, interrupted.staging.attempt);
+    TEST_ASSERT_EQUAL(512, interrupted.staging.received_prefix);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Phase_STAGING_INTERRUPTED,
+                      interrupted.staging.phase);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Verification_VERIFICATION_PENDING,
+                      interrupted.staging.verification);
+}
+
+static void test_identity_rejects_uncorrelated_query_without_starting_vm(void)
+{
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_read_program_identity_tag;
+    send();
+    TEST_ASSERT_EQUAL(COM_INVALID_MESSAGE, lastResult);
+    sbb_ProgramIdentity image = readProgramIdentity(30);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_VmState_VM_ABSENT, image.vm_state);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY, state());
+}
+
+static void test_identity_rebuilds_saved_digest_after_reboot(void)
+{
+    installGood();
+    sbb_ProgramIdentity before = readProgramIdentity(40);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_KNOWN, before.boot_availability);
+    TEST_ASSERT_EQUAL(16, before.boot_id.size);
+    hello();
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(before.boot_id.bytes, rx.body.info.boot_id.bytes, 16);
+    sbb_ProgramIdentity sameBoot = readProgramIdentity(43);
+    TEST_ASSERT_EQUAL_UINT8_ARRAY(before.boot_id.bytes, sameBoot.boot_id.bytes, 16);
+    simRestart();
+    input_len = 0;
+    startFirmware();
+    hello();
+    sbb_ProgramIdentity booting = readProgramIdentity(41);
+    TEST_ASSERT_EQUAL(16, booting.boot_id.size);
+    TEST_ASSERT_NOT_EQUAL(0, memcmp(before.boot_id.bytes, booting.boot_id.bytes, 16));
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_read_program_identity_tag;
+    tx.body.read_program_identity.request_nonce = 44;
+    tx.body.read_program_identity.expected_boot_id.size = 16;
+    memcpy(tx.body.read_program_identity.expected_boot_id.bytes, before.boot_id.bytes, 16);
+    send();
+    TEST_ASSERT_EQUAL(sbb_Frame_program_identity_tag, rx.which_body);
+    TEST_ASSERT_TRUE(rx.body.program_identity.boot_mismatch);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_UNKNOWN, booting.active.availability);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_BOOT_RESTORE, booting.transition);
+    drive(100000);
+    sbb_ProgramIdentity restored = readProgramIdentity(42);
+    assertImage(&restored.active, counter_sbp, sizeof counter_sbp);
+    TEST_ASSERT_EQUAL_UINT64(before.backbone_uid, restored.backbone_uid);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_UNKNOWN, restored.staging.availability);
+}
+
+static void test_identity_during_detach_never_attests_the_previous_binding(void)
+{
+    installGood();
+    TEST_ASSERT_EQUAL(ERR_OK, program_runtime_detach());
+    sbb_ProgramIdentity changing = readProgramIdentity(50);
+    TEST_ASSERT_EQUAL(sbb_IdentityAvailability_IDENTITY_UNKNOWN, changing.active.availability);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_VmState_VM_UNKNOWN, changing.vm_state);
+    TEST_ASSERT_EQUAL(sbb_ProgramIdentity_Transition_TRANSITION_STARTING, changing.transition);
+}
+
+static void test_identity_query_does_not_consume_storage_operations(void)
+{
+    installGood();
+    simStorageFailNext(0, 1, 0);
+    sbb_ProgramIdentity a = readProgramIdentity(60);
+    assertImage(&a.active, counter_sbp, sizeof counter_sbp);
+    uint8_t count;
+    TEST_ASSERT_EQUAL(ERR_OK, interpreter_count(&count));
+    TEST_ASSERT_EQUAL(1, count);
+    TEST_ASSERT_EQUAL(1, scheduler_execution_enabled());
+    /* The query must leave the injected erase failure for the explicit deploy. */
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_load_begin_tag;
+    tx.body.load_begin.total_size = sizeof counter_sbp;
+    tx.body.load_begin.isa_major = 1;
+    tx.body.load_begin.api_level = 1;
+    send();
+    TEST_ASSERT_NOT_EQUAL(ERR_OK, lastResult);
+    sbb_ProgramIdentity stillA = readProgramIdentity(61);
+    assertImage(&stillA.active, counter_sbp, sizeof counter_sbp);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_identity_rebuilds_saved_digest_after_reboot);
+    RUN_TEST(test_identity_during_detach_never_attests_the_previous_binding);
+    RUN_TEST(test_identity_query_does_not_consume_storage_operations);
+    RUN_TEST(test_identity_separates_active_candidate_trial_and_commit);
+    RUN_TEST(test_identity_rollback_and_stopped_vm_preserve_actual_digest);
+    RUN_TEST(test_identity_disconnect_preserves_same_attempt_and_received_prefix);
+    RUN_TEST(test_identity_rejects_uncorrelated_query_without_starting_vm);
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
     RUN_TEST(test_detach_waits_for_complete_worker_round_before_unload);
 #endif

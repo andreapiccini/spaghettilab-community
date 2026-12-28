@@ -1,0 +1,933 @@
+{
+  "protocol": 1,
+  "identity_version": 1,
+  "request_tag": 66,
+  "response_tag": 67,
+  "synthetic": true,
+  "generated_by": "firmware C codec executable; inputs are synthetic state cases",
+  "regenerate": "python test/flow_identity/fixtures.py build/sim/flow-python build/sim/test/flow_cli_codec_peer docs/protocol/fixtures/flow-rec-01-v1",
+  "artifacts": {
+    "A": {
+      "size": 147,
+      "sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712",
+      "file": "package-A.sbbp"
+    },
+    "B": {
+      "size": 797,
+      "sha256": "d1fe2f3e8772283042bc248aee483780acb071d0f71c4933da12868e6015d3df",
+      "file": "package-B.sbbp"
+    }
+  },
+  "fixtures": [
+    {
+      "name": "a-active-b-ready",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "a-active-b-ready.protobuf.bin",
+      "frame_file": "a-active-b-ready.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "6629a436c68f580347e1fb785383eff0d5f5bb14676fdd3d4036e1bc7b27c1ba"
+    },
+    {
+      "name": "b-trial",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "b-trial.protobuf.bin",
+      "frame_file": "b-trial.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "3",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_TRIAL",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "size": 797
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_TRIAL",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "2ce487f68014ef5835139bfac3e26afb57891aed2d43ffbc30ed1bd858edeb0d"
+    },
+    {
+      "name": "b-active",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "b-active.protobuf.bin",
+      "frame_file": "b-active.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "3",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "size": 797
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_PROMOTED",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "23f721428d376c4b0b8548d8a88e536cecb33fc8900ede31f55dcd99b9a46466"
+    },
+    {
+      "name": "rollback-a",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "rollback-a.protobuf.bin",
+      "frame_file": "rollback-a.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "5",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_TRIAL_FAILED",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "54e9ecd21e129fa67946254e5f8f488f9d0bd317ea46e135799ef7f4dec6afa9"
+    },
+    {
+      "name": "vm-stopped",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "vm-stopped.protobuf.bin",
+      "frame_file": "vm-stopped.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_LOADED_STOPPED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "badb9523c82d7bcfcc87e678cc0b98c66b55127ef58ac8dd4b3107fc6d45f709"
+    },
+    {
+      "name": "transfer-interrupted",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "transfer-interrupted.protobuf.bin",
+      "frame_file": "transfer-interrupted.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 512,
+            "phase": "STAGING_INTERRUPTED",
+            "verification": "VERIFICATION_PENDING",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "c11deb398c642dd547b4c2cd9d817b312753c8a02bbf10464c044479319eb514"
+    },
+    {
+      "name": "binding-transient",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "binding-transient.protobuf.bin",
+      "frame_file": "binding-transient.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "transition": "TRANSITION_STARTING",
+          "active": {
+            "availability": "IDENTITY_UNKNOWN",
+            "sha256": "",
+            "size": 0
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false,
+          "vm_state": "VM_UNKNOWN"
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 107,
+      "wire_bytes": 113,
+      "sha256": "3153c513e15195aaf0680c6a76be6bbd437219966a860aff1bd86e7605e1d35b"
+    },
+    {
+      "name": "stale-boot",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "stale-boot.protobuf.bin",
+      "frame_file": "stale-boot.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "ERITFBUWFxgZGhscHR4fIA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "9dd358803d2101eae6976e5927c900ff8c5ed7ab50c63c010775c8ae05aab49e"
+    },
+    {
+      "name": "unknown-boot-staging",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "unknown-boot-staging.protobuf.bin",
+      "frame_file": "unknown-boot-staging.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_UNKNOWN",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_id": "",
+          "boot_availability": "IDENTITY_UNKNOWN",
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 80,
+      "wire_bytes": 86,
+      "sha256": "dbb98e71d97e298dddc519c319e3e5cbfa2d9c421f8e558d13375315fe237413"
+    },
+    {
+      "name": "image-absent",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "image-absent.protobuf.bin",
+      "frame_file": "image-absent.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_ABSENT",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_ABSENT",
+            "sha256": "",
+            "size": 0
+          },
+          "staging": {
+            "availability": "IDENTITY_UNKNOWN",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 63,
+      "wire_bytes": 69,
+      "sha256": "d541d8c4feccf84bf98e25acd767808e7c9ea53e852a3cea14c3ca82aa191a80"
+    },
+    {
+      "name": "image-unknown",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "image-unknown.protobuf.bin",
+      "frame_file": "image-unknown.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_UNKNOWN",
+            "sha256": "",
+            "size": 0
+          },
+          "staging": {
+            "availability": "IDENTITY_UNKNOWN",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 61,
+      "wire_bytes": 67,
+      "sha256": "950dbb653646a65e96a3af2514d5f7bd442ceec0d991c593373ac94277371e05"
+    },
+    {
+      "name": "configuration-transition",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "configuration-transition.protobuf.bin",
+      "frame_file": "configuration-transition.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "transitioning": true,
+            "availability": "IDENTITY_UNKNOWN",
+            "version": 0,
+            "revision": 0
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "41fe55defd9811d7acd058394b7a9d228f624f4d2eecede895c1bf35b20cc877"
+    },
+    {
+      "name": "wrong-nonce",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "wrong-nonce.protobuf.bin",
+      "frame_file": "wrong-nonce.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508553",
+          "program_generation": "1",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 147
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "2",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "boot_mismatch": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 149,
+      "wire_bytes": 155,
+      "sha256": "a9ae64db888bda7878fa7ea84c943848d98b276c3f4b5e5787c8e3f57557c04e"
+    },
+    {
+      "name": "hello",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "hello.protobuf.bin",
+      "frame_file": "hello.cobs-crc.bin",
+      "expected": {
+        "request_id": 1,
+        "hello": {
+          "protocol_version": 1
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 6,
+      "wire_bytes": 12,
+      "sha256": "b7f9e52ae8a21426c773644e5c3bcff2c6ebc44414f022a42f969fbeb3cc43e0"
+    },
+    {
+      "name": "info",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "info.protobuf.bin",
+      "frame_file": "info.cobs-crc.bin",
+      "expected": {
+        "request_id": 1,
+        "info": {
+          "unique_id": "30962499065124",
+          "hardware": "backbone",
+          "firmware_version": "1.0.0",
+          "isa_major": 1,
+          "api_level": 1,
+          "protocol_version": 1,
+          "program_identity_version": 1,
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "isa_minor": 0,
+          "max_package_bytes": 0,
+          "max_protothreads": 0,
+          "max_topics": 0,
+          "optional_hardware_known": false,
+          "matrix_available": false,
+          "buffered_reference_available": false
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 55,
+      "wire_bytes": 61,
+      "sha256": "6cbdad7f414fc658a952e3a0618c667e7dcdc1fecb762b790da3b32342d55f46"
+    },
+    {
+      "name": "info-legacy-no-capability",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "info-legacy-no-capability.protobuf.bin",
+      "frame_file": "info-legacy-no-capability.cobs-crc.bin",
+      "expected": {
+        "request_id": 1,
+        "info": {
+          "unique_id": "30962499065124",
+          "hardware": "backbone",
+          "firmware_version": "1.0.0",
+          "isa_major": 1,
+          "api_level": 1,
+          "protocol_version": 1,
+          "isa_minor": 0,
+          "max_package_bytes": 0,
+          "max_protothreads": 0,
+          "max_topics": 0,
+          "optional_hardware_known": false,
+          "matrix_available": false,
+          "buffered_reference_available": false,
+          "program_identity_version": 0,
+          "boot_id": ""
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 35,
+      "wire_bytes": 41,
+      "sha256": "37a8a77d6e5626c1b300d9be320842c69b508b6dc2055e2063a7a759ac4f853b"
+    },
+    {
+      "name": "request",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "request.protobuf.bin",
+      "frame_file": "request.cobs-crc.bin",
+      "expected": {
+        "request_id": 7,
+        "read_program_identity": {
+          "request_nonce": "1234605616436508552",
+          "expected_boot_id": "AQIDBAUGBwgJCgsMDQ4PEA=="
+        },
+        "target_board": "0",
+        "security": ""
+      },
+      "protobuf_bytes": 33,
+      "wire_bytes": 39,
+      "sha256": "df4a4d0fdc3caa97695cabf4a67c926258be9d777da45612e6b3e8451b507f7e"
+    },
+    {
+      "name": "maximum-valid-fields",
+      "producer": "firmware message_codec (nanopb + COBS + CRC)",
+      "protobuf_file": "maximum-valid-fields.protobuf.bin",
+      "frame_file": "maximum-valid-fields.cobs-crc.bin",
+      "expected": {
+        "request_id": 4294967295,
+        "target_board": "18446744073709551615",
+        "security": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+        "program_identity": {
+          "identity_version": 1,
+          "backbone_uid": "18446744073709551615",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "18446744073709551615",
+          "boot_mismatch": true,
+          "program_generation": "18446744073709551615",
+          "generation_availability": "IDENTITY_KNOWN",
+          "vm_state": "VM_EXECUTION_ENABLED",
+          "transition": "TRANSITION_STABLE",
+          "active": {
+            "availability": "IDENTITY_KNOWN",
+            "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+            "size": 4294967295
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "18446744073709551615",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 4294967295,
+            "received_prefix": 4294967295,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 4294967295
+          },
+          "configuration": {
+            "availability": "IDENTITY_KNOWN",
+            "version": 4294967295,
+            "revision": 4294967295,
+            "transitioning": true
+          }
+        }
+      },
+      "protobuf_bytes": 251,
+      "wire_bytes": 257,
+      "sha256": "b3a1a3a5423d7312e8db1edea30f813567eaa60dc8edf515f777c339f704e204"
+    }
+  ],
+  "negative_frames": [
+    {
+      "name": "frame-truncated",
+      "frame_file": "frame-truncated.cobs-crc.bin",
+      "expected": "reject before protobuf delivery",
+      "firmware_codec_exit": 1,
+      "origin": "deliberate mutation of a-active-b-ready firmware frame"
+    },
+    {
+      "name": "frame-bad-crc",
+      "frame_file": "frame-bad-crc.cobs-crc.bin",
+      "expected": "reject before protobuf delivery",
+      "firmware_codec_exit": 2,
+      "origin": "deliberate mutation of a-active-b-ready firmware frame"
+    }
+  ],
+  "exchanges": [
+    {
+      "case": "a-active-b-ready",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "a-active-b-ready"
+      ],
+      "expectation": "A active, B verified candidate only"
+    },
+    {
+      "case": "b-trial",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "b-trial"
+      ],
+      "expectation": "B bound but not confirmed: no deploy success conclusion"
+    },
+    {
+      "case": "b-active",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "b-active"
+      ],
+      "expectation": "B confirmed stable"
+    },
+    {
+      "case": "rollback-a",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "rollback-a"
+      ],
+      "expectation": "A restored with a newer association generation"
+    },
+    {
+      "case": "vm-stopped",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "vm-stopped"
+      ],
+      "expectation": "A loaded stopped: no automatic Start"
+    },
+    {
+      "case": "transfer-interrupted",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "transfer-interrupted"
+      ],
+      "expectation": "A active, B prefix512 confirmed for same attempt; no automatic resume"
+    },
+    {
+      "case": "binding-transient",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "binding-transient"
+      ],
+      "expectation": "transient_unknown: retry a fresh read, no actions"
+    },
+    {
+      "case": "stale-boot",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "stale-boot"
+      ],
+      "expectation": "reject_boot: repeat Hello, no actions"
+    },
+    {
+      "case": "unknown-boot-staging",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "unknown-boot-staging"
+      ],
+      "expectation": "diagnostic_only: no authoritative reconciliation"
+    },
+    {
+      "case": "image-absent",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "image-absent"
+      ],
+      "expectation": "no_image: no automatic Start/deploy"
+    },
+    {
+      "case": "image-unknown",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "image-unknown"
+      ],
+      "expectation": "image_unknown: no inferred slot/digest"
+    },
+    {
+      "case": "configuration-transition",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "configuration-transition"
+      ],
+      "expectation": "program evidence only; configuration unknown, no observation resume"
+    },
+    {
+      "case": "wrong-nonce",
+      "frame_order": [
+        "hello",
+        "info",
+        "request",
+        "wrong-nonce"
+      ],
+      "expectation": "reject_nonce: discard response, no actions"
+    }
+  ],
+  "legacy_exchange": {
+    "frame_order": [
+      "hello",
+      "info-legacy-no-capability"
+    ],
+    "expectation": "UNSUPPORTED; do not send identity request"
+  }
+}

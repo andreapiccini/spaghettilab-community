@@ -1,0 +1,43 @@
+{
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 128,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0
+  },
+  "static_delta": 128,
+  "new_frames": {
+    "readIdentity": {
+      "bytes": 640,
+      "stack_frame": 288,
+      "section": ".flash.text"
+    },
+    "programIdentityMutating": {
+      "bytes": 71,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programIdentityStatusLocked": {
+      "bytes": 44,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programIdentityFinalizeLocked": {
+      "bytes": 127,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programIdentityBindingLocked": {
+      "bytes": 86,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programIdentityComplete": {
+      "bytes": 122,
+      "stack_frame": 48,
+      "section": ".flash.text"
+    }
+  },
+  "image_sha256": "000ad34f4a57ad501833c18d9afbb1ab40ba93f8152b5b7ff83b59094b4080a5"
+}

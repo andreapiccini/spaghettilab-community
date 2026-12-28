@@ -1,0 +1,25 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-reconnection-identity/firmware/build/sim
+      Start  72: flow_channel
+ 1/10 Test  #72: flow_channel .....................   Passed    0.37 sec
+      Start  89: message_codec
+ 2/10 Test  #89: message_codec ....................   Passed    0.28 sec
+      Start  91: mode_manager
+ 3/10 Test  #91: mode_manager .....................   Passed    0.28 sec
+      Start  98: program_manager
+ 4/10 Test  #98: program_manager ..................   Passed    2.39 sec
+      Start 111: radio_pairing
+ 5/10 Test #111: radio_pairing ....................   Passed    0.29 sec
+      Start 114: radio_security
+ 6/10 Test #114: radio_security ...................   Passed    0.27 sec
+      Start 143: system
+ 7/10 Test #143: system ...........................   Passed    0.39 sec
+      Start 144: topology_apply
+ 8/10 Test #144: topology_apply ...................   Passed    0.81 sec
+      Start 161: flow_cli
+ 9/10 Test #161: flow_cli .........................   Passed    3.24 sec
+      Start 162: flow_identity_fixtures
+10/10 Test #162: flow_identity_fixtures ...........   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   8.39 sec

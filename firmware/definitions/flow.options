@@ -53,3 +53,9 @@ sbb.RadioControl.pairing_code  max_size:16
 sbb.RadioHandshake.client_nonce max_size:32
 sbb.RadioHandshake.nonce        max_size:32
 sbb.RadioHandshake.proof        max_size:32
+
+sbb.Info.boot_id max_size:16
+sbb.ReadProgramIdentity.expected_boot_id max_size:16
+sbb.ProgramImageIdentity.sha256 max_size:32
+sbb.ProgramStagingIdentity.expected_sha256 max_size:32
+sbb.ProgramIdentity.boot_id max_size:16

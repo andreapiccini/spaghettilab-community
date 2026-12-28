@@ -146,6 +146,10 @@ static void link_changed(uint8_t linked)
     manager.session++;
     if (!manager.busy)
     {
+        programIdentityInterruptLocked();
+    }
+    if (!manager.busy)
+    {
         manager.ready = 0;
         manager.state = manager.baseState;
     }
@@ -159,6 +163,10 @@ ErrorCode program_manager_init(void)
     memset(&manager, 0, sizeof manager);
     manager.active = manager.candidate = 255;
     manager.session = 1;
+    manager.identity.bindingSlot = UINT8_MAX;
+    manager.identity.flags =
+        PROGRAM_ID_GENERATION_VALID | PROGRAM_ID_ATTEMPT_VALID | PROGRAM_ID_VM_KNOWN;
+    manager.identity.transition = sbb_ProgramIdentity_Transition_TRANSITION_STABLE;
     ErrorCode err = hal_lock_create(&manager.lock);
     if (err == ERR_OK)
     {
@@ -178,10 +186,19 @@ ErrorCode program_manager_init(void)
             active = 255;
         }
         manager.active = active;
+        if (active != UINT8_MAX)
+        {
+            manager.identity.transition = sbb_ProgramIdentity_Transition_TRANSITION_BOOT_RESTORE;
+            manager.identity.flags |= PROGRAM_ID_MUTATING;
+        }
     }
     if (err == ERR_OK)
     {
         err = program_loader_register();
+        if (err == ERR_OK)
+        {
+            err = programIdentityRegister();
+        }
     }
     const uint16_t tags[] = {
         sbb_Frame_start_tag,
@@ -295,9 +312,18 @@ static ErrorCode bootSaved(uint8_t stopped)
             manager.stoppedBootError = err;
             return err;
         }
+        hal_lock(manager.lock);
         manager.active = 255;
         manager.state = manager.baseState = PACKAGE_EMPTY;
+        hal_unlock(manager.lock);
+        /* Failed saved bytes were never associated with the interpreter. */
+        programIdentityComplete(UINT8_MAX, sbb_ProgramIdentity_Transition_TRANSITION_STABLE);
         return ERR_OK;
+    }
+    err = programIdentityAttest(manager.active, bytes, total, NULL);
+    if (err != ERR_OK)
+    {
+        return err;
     }
     manager.candidate = manager.active;
     manager.ready = manager.busy = 1;
@@ -489,6 +515,7 @@ ErrorCode program_manager_round(void)
                 manager.state = manager.baseState = PACKAGE_ACTIVE;
             }
         }
+        programIdentityFinalizeLocked(event.kind, err);
         (void)hal_unlock(manager.lock);
         if (reply)
         {
@@ -590,6 +617,10 @@ void program_manager_set_start_guard(ProgramStartGuard guard)
  * between SDK flash critical sections; a stuck sector gets no heartbeat. */
 ErrorCode program_erase_slot(PartitionId part)
 {
+    if (part == PARTITION_PKG_0 || part == PARTITION_PKG_1)
+    {
+        programIdentityInvalidate((uint8_t)(part - PARTITION_PKG_0));
+    }
 #if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE
     /* Loader: inactive candidate only; Delete: successful PM_DETACHED first.
      * Never invalidate a live program pointer to make a flash write faster. */

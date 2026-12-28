@@ -299,6 +299,7 @@ static ErrorCode requestAllowed(const sbb_Frame *request)
             case sbb_Frame_hello_tag:
             case sbb_Frame_ping_tag:
             case sbb_Frame_status_tag:
+            case sbb_Frame_read_program_identity_tag:
             case sbb_Frame_boards_tag:
             case sbb_Frame_topology_diff_tag:
             case sbb_Frame_read_rows_tag:
@@ -345,6 +346,7 @@ static ErrorCode requestAllowed(const sbb_Frame *request)
         case sbb_Frame_hello_tag:
         case sbb_Frame_ping_tag:
         case sbb_Frame_status_tag:
+        case sbb_Frame_read_program_identity_tag:
         case sbb_Frame_boards_tag:
         case sbb_Frame_topology_diff_tag:
         case sbb_Frame_subscribe_tag:

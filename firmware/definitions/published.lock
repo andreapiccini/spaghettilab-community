@@ -260,3 +260,5 @@ opcode 0x60 SYSCALL
 message 63 TopologyTransfer
 message 64 RadioControl
 message 65 RadioHandshake
+message 66 ReadProgramIdentity
+message 67 ProgramIdentity

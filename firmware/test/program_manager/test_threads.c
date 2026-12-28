@@ -271,6 +271,25 @@ int main(void)
         {
             return 1;
         }
+        memset(&tx, 0, sizeof tx);
+        tx.which_body = sbb_Frame_read_program_identity_tag;
+        tx.body.read_program_identity.request_nonce = i + 1u;
+        if (!send() || !take(id, 1000) || rx.which_body != sbb_Frame_program_identity_tag ||
+            rx.body.program_identity.request_nonce != i + 1u)
+        {
+            return 1;
+        }
+        Sha256 activeSha;
+        uint8_t expected[32];
+        sha256_init(&activeSha);
+        sha256_update(&activeSha, counter_sbp, sizeof counter_sbp);
+        sha256_final(&activeSha, expected);
+        const sbb_ProgramImageIdentity *active = &rx.body.program_identity.active;
+        if (active->availability != sbb_IdentityAvailability_IDENTITY_KNOWN ||
+            active->sha256.size != 32 || memcmp(active->sha256.bytes, expected, 32))
+        {
+            return 1;
+        }
     }
     if (completed != startId && !take(startId, 3000))
     {

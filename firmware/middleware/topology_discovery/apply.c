@@ -38,6 +38,7 @@ static struct
     uint8_t storageCorrupt;
     uint8_t staged;
     uint8_t publishedValid;
+    uint8_t referenceReady;
     ErrorCode result;
     ErrorCode commitError;
     uint64_t resolveDeadline;
@@ -648,6 +649,7 @@ static void publish(void)
     topology.storageCorrupt = 0;
     hal_lock(topology.lock);
     topology.publishedValid = 1;
+    topology.referenceReady = 1;
     topology.published = topology.candidate;
     topology.publishedVersion = topology.candidate->version;
     hal_unlock(topology.lock);
@@ -804,6 +806,9 @@ ErrorCode topology_discovery_load_saved(void)
     ErrorCode err = topology_store_load(&bytes, &ticket);
     if (err == HAL_EMPTY)
     {
+        hal_lock(topology.lock);
+        topology.referenceReady = 1;
+        hal_unlock(topology.lock);
         return ERR_OK;
     }
     if (err != ERR_OK)
@@ -833,6 +838,7 @@ ErrorCode topology_discovery_load_saved(void)
     {
         hal_lock(topology.lock);
         topology.publishedValid = 1;
+        topology.referenceReady = 1;
         topology.published = plan;
         topology.publishedVersion = plan->version;
         hal_unlock(topology.lock);
@@ -867,6 +873,23 @@ ErrorCode topology_discovery_expected(TopologyExpected *expected)
             expected->boards[i] = plan->boards[i].uid;
         }
     }
+    hal_unlock(topology.lock);
+    return ERR_OK;
+}
+
+ErrorCode topology_discovery_applied_reference(TopologyAppliedReference *reference)
+{
+    if (!reference || !topology.lock)
+    {
+        return SYS_INVALID_VALUE;
+    }
+    hal_lock(topology.lock);
+    reference->version = topology.publishedVersion;
+    reference->revision = topology.revision;
+    reference->valid = topology.publishedValid;
+    reference->transitioning = topology.phase != APPLY_IDLE && topology.phase != APPLY_DONE;
+    reference->known =
+        topology.referenceReady && !topology.storageCorrupt && !reference->transitioning;
     hal_unlock(topology.lock);
     return ERR_OK;
 }

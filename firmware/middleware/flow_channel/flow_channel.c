@@ -40,6 +40,8 @@ static void publishOwner(void)
 static uint8_t input[CODEC_MAX_PACKET];
 static uint16_t input_len;
 static uint64_t unique_id;
+static uint8_t bootIdentity[16];
+static uint8_t bootIdentityKnown;
 static uint64_t last_rx;
 static uint64_t last_link_publish;
 static uint32_t expected[2];
@@ -171,6 +173,20 @@ uint8_t flow_channel_tunnel_node(void)
 uint64_t flow_local_id(void)
 {
     return unique_id;
+}
+
+uint8_t flow_channel_boot_identity(uint8_t out[16])
+{
+    if (!out)
+    {
+        return 0;
+    }
+    memset(out, 0, 16);
+    if (bootIdentityKnown)
+    {
+        memcpy(out, bootIdentity, 16);
+    }
+    return bootIdentityKnown;
 }
 
 ErrorCode flow_channel_set_tunnel(TunnelSend send)
@@ -365,6 +381,12 @@ static void hello(FlowChannel channel, const sbb_Frame *frame)
     info->max_protothreads = 32;
     info->max_topics = 192;
     info->protocol_version = 1;
+    info->program_identity_version = 1;
+    if (bootIdentityKnown)
+    {
+        info->boot_id.size = 16;
+        memcpy(info->boot_id.bytes, bootIdentity, 16);
+    }
     MatrixPresence matrix;
     ErrorCode capability = hal_matrix_presence(&matrix);
     info->optional_hardware_known = capability == ERR_OK && matrix != MATRIX_UNKNOWN;
@@ -621,6 +643,16 @@ ErrorCode flow_channel_init(HalQueue *comm_queue)
         return storageError;
     }
 #endif
+    /* Startup-only generation. Failure stays UNKNOWN, never enables a radio. */
+    memset(bootIdentity, 0, sizeof bootIdentity);
+    bootIdentityKnown = hal_boot_identity(bootIdentity) == ERR_OK;
+    uint8_t identityBits = 0;
+
+    for (unsigned index = 0; index < sizeof bootIdentity; index++)
+    {
+        identityBits |= bootIdentity[index];
+    }
+    bootIdentityKnown = bootIdentityKnown && identityBits != 0;
     request_guard = NULL;
     tunnel_send = NULL;
     tunnel_transmit = NULL;

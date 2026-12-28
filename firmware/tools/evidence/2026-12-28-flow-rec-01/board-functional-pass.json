@@ -1,0 +1,1228 @@
+{
+  "completed": true,
+  "scope": "one Backbone USB, Flow identity functional smoke, radios OFF",
+  "queries": [
+    {
+      "case": "absent-radio-off",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "7063218586929272034",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "repeated-read-only-0",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "13678003873518300278",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "repeated-read-only-1",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "10801802719387704030",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "repeated-read-only-2",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "2292959813752457277",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "a-ready-not-started",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "14918076598933562410",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "total_size": 147,
+          "received_prefix": 147,
+          "phase": "STAGING_READY",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "a-confirmed",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "9924695169370115838",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "total_size": 147,
+          "received_prefix": 147,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "a-active-b-prefix512",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "7336448466970425241",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "rehello-interrupts-b-without-start",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "4942936551277437329",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "a-active-b-verified-ready",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "3966426223783417140",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_READY",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "b-trial",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "15466503326194092374",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_TRIAL",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_TRIAL",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "b-confirmed",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "11971528423720288194",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "b-loaded-stopped",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "2425299003433666040",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_LOADED_STOPPED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "case": "fixtures-deleted-no-vm",
+      "value": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "12470746646068926279",
+        "program_generation": "4",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "body": "hello",
+      "at": 1012191.571970666
+    },
+    {
+      "body": "status",
+      "at": 1012191.579898791
+    },
+    {
+      "body": "read_setting",
+      "at": 1012191.58395525
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012191.587119083
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012191.591601833
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012191.5957355
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012191.6015005
+    },
+    {
+      "body": "read_setting",
+      "at": 1012191.605529375
+    },
+    {
+      "body": "status",
+      "at": 1012191.608746291
+    },
+    {
+      "body": "load_begin",
+      "at": 1012191.612949375
+    },
+    {
+      "body": "load_chunk",
+      "at": 1012191.700744291
+    },
+    {
+      "body": "load_end",
+      "at": 1012191.707778083
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012191.714515416
+    },
+    {
+      "body": "start",
+      "at": 1012191.7185845
+    },
+    {
+      "body": "ping",
+      "at": 1012192.577267208
+    },
+    {
+      "body": "ping",
+      "at": 1012193.59128725
+    },
+    {
+      "body": "ping",
+      "at": 1012194.611125208
+    },
+    {
+      "body": "ping",
+      "at": 1012195.617046916
+    },
+    {
+      "body": "ping",
+      "at": 1012196.62556825
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012196.79456525
+    },
+    {
+      "body": "load_begin",
+      "at": 1012196.801036958
+    },
+    {
+      "body": "load_chunk",
+      "at": 1012196.890130291
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012196.908816583
+    },
+    {
+      "body": "hello",
+      "at": 1012196.915243333
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012196.922294166
+    },
+    {
+      "body": "load_begin",
+      "at": 1012196.927390375
+    },
+    {
+      "body": "load_chunk",
+      "at": 1012197.047598583
+    },
+    {
+      "body": "load_chunk",
+      "at": 1012197.062864416
+    },
+    {
+      "body": "load_end",
+      "at": 1012197.072559833
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012197.083146166
+    },
+    {
+      "body": "start",
+      "at": 1012197.088888125
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012197.163619208
+    },
+    {
+      "body": "ping",
+      "at": 1012197.641933708
+    },
+    {
+      "body": "ping",
+      "at": 1012198.64871475
+    },
+    {
+      "body": "ping",
+      "at": 1012199.664774916
+    },
+    {
+      "body": "ping",
+      "at": 1012200.68978175
+    },
+    {
+      "body": "ping",
+      "at": 1012201.694405041
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012202.676936833
+    },
+    {
+      "body": "stop",
+      "at": 1012202.683318666
+    },
+    {
+      "body": "ping",
+      "at": 1012202.708469416
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012202.742754416
+    },
+    {
+      "body": "delete",
+      "at": 1012202.749845708
+    },
+    {
+      "body": "read_program_identity",
+      "at": 1012203.052999083
+    },
+    {
+      "body": "read_rows",
+      "at": 1012203.058405125
+    },
+    {
+      "body": "status",
+      "at": 1012203.063178166
+    },
+    {
+      "body": "read_setting",
+      "at": 1012203.065780666
+    },
+    {
+      "body": "read_setting",
+      "at": 1012203.069822458
+    }
+  ],
+  "hello": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "QTAVB9xUwXTGeklZPPR93g=="
+  },
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "status_after_queries": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "status_final": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 26.0,
+    "slowest_turn_us": 0
+  },
+  "boot_count": 820,
+  "retained_events": [
+    {
+      "request_id": 3347113974,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true,
+        "program_identity_version": 1,
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g=="
+      }
+    },
+    {
+      "request_id": 3347113975,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 21.0
+      }
+    },
+    {
+      "request_id": 3347113976,
+      "read_setting": {
+        "key": 2,
+        "value": "NAMAAA=="
+      }
+    },
+    {
+      "request_id": 3347113977,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "7063218586929272034",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113978,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "13678003873518300278",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113979,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "10801802719387704030",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113980,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "2292959813752457277",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113981,
+      "read_setting": {
+        "key": 2,
+        "value": "NAMAAA=="
+      }
+    },
+    {
+      "request_id": 3347113982,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 21.0
+      }
+    },
+    {
+      "request_id": 3347113983,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347113984,
+      "ack": {
+        "next_index": 1
+      }
+    },
+    {
+      "request_id": 3347113985,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347113986,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "14918076598933562410",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "total_size": 147,
+          "received_prefix": 147,
+          "phase": "STAGING_READY",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113988,
+      "pong": {
+        "time_us": "92811811"
+      }
+    },
+    {
+      "request_id": 3347113989,
+      "pong": {
+        "time_us": "93824042"
+      }
+    },
+    {
+      "request_id": 3347113990,
+      "pong": {
+        "time_us": "94844281"
+      }
+    },
+    {
+      "request_id": 3347113991,
+      "pong": {
+        "time_us": "95850343"
+      }
+    },
+    {
+      "request_id": 3347113992,
+      "pong": {
+        "time_us": "96858322"
+      }
+    },
+    {
+      "request_id": 3347113987,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347113993,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "9924695169370115838",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "total_size": 147,
+          "received_prefix": 147,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113994,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347113995,
+      "ack": {
+        "next_index": 1
+      }
+    },
+    {
+      "request_id": 3347113996,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "7336448466970425241",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113997,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true,
+        "program_identity_version": 1,
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g=="
+      }
+    },
+    {
+      "request_id": 3347113998,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "4942936551277437329",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347113999,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347114000,
+      "ack": {
+        "next_index": 1
+      }
+    },
+    {
+      "request_id": 3347114001,
+      "ack": {
+        "next_index": 2
+      }
+    },
+    {
+      "request_id": 3347114002,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347114003,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "3966426223783417140",
+        "program_generation": "1",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "MH0QhWczXHZPKu3a2qvTkiczwaeH88RROHbOsG6bRxI=",
+          "size": 147
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_READY",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347114005,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "15466503326194092374",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_TRIAL",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_TRIAL",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347114006,
+      "pong": {
+        "time_us": "97876615"
+      }
+    },
+    {
+      "request_id": 3347114007,
+      "pong": {
+        "time_us": "98882353"
+      }
+    },
+    {
+      "request_id": 3347114008,
+      "pong": {
+        "time_us": "99897736"
+      }
+    },
+    {
+      "request_id": 3347114009,
+      "pong": {
+        "time_us": "100922827"
+      }
+    },
+    {
+      "request_id": 3347114010,
+      "pong": {
+        "time_us": "101927235"
+      }
+    },
+    {
+      "request_id": 3347114004,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347114011,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "11971528423720288194",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_EXECUTION_ENABLED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347114013,
+      "pong": {
+        "time_us": "102969820"
+      }
+    },
+    {
+      "request_id": 3347114012,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347114014,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "2425299003433666040",
+        "program_generation": "3",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_LOADED_STOPPED",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_KNOWN",
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "size": 797
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_PROMOTED",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347114015,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3347114016,
+      "program_identity": {
+        "identity_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "QTAVB9xUwXTGeklZPPR93g==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "12470746646068926279",
+        "program_generation": "4",
+        "generation_availability": "IDENTITY_KNOWN",
+        "vm_state": "VM_ABSENT",
+        "transition": "TRANSITION_STABLE",
+        "active": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        }
+      }
+    },
+    {
+      "request_id": 3347114017,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": 3347114018,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 26.0
+      }
+    },
+    {
+      "request_id": 3347114019,
+      "read_setting": {
+        "key": 2,
+        "value": "NAMAAA=="
+      }
+    },
+    {
+      "request_id": 3347114020,
+      "read_setting": {
+        "key": 2,
+        "value": "NAMAAA=="
+      }
+    }
+  ],
+  "log_events_omitted": 5
+}

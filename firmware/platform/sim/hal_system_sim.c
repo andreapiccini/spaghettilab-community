@@ -15,6 +15,30 @@
 #include "sim_control.h"
 #include "sim_private.h"
 
+/* Process-local synthetic startup identities; intentionally survive simRestart. */
+static uint64_t bootIdentitySerial;
+
+ErrorCode hal_boot_identity(uint8_t out[16])
+{
+    if (!out)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    memset(out, 0, 16);
+    if (bootIdentitySerial == UINT64_MAX)
+    {
+        return HAL_IO;
+    }
+    uint64_t serial = ++bootIdentitySerial;
+
+    for (unsigned index = 0; index < 8; index++)
+    {
+        out[index] = (uint8_t)(serial >> (8u * index));
+        out[index + 8] = (uint8_t)~out[index];
+    }
+    return ERR_OK;
+}
+
 #define ROW_COUNT 16
 #define IRQ_RING D26_IRQ_RING_SIZE
 

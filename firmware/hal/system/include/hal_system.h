@@ -34,6 +34,12 @@ typedef struct
     uint64_t timestamp_us;
 } IrqEvent;
 
+/** Startup-only opaque 16-byte boot identifier; not a key or authentication entropy.
+ * Does not enable RF/ADC or write persistent state. Caller caches it for this boot.
+ * Error/zero output is UNKNOWN; never substitute uptime or the program slot.
+ */
+ErrorCode hal_boot_identity(uint8_t out[16]);
+
 ErrorCode hal_watchdog_start(uint32_t timeout_ms);
 ErrorCode hal_watchdog_feed(void);
 /** FW-02: independent trial-boot deadline measured from reset, not from this

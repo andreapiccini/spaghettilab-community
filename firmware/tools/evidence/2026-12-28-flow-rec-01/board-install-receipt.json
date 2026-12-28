@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "scope": "Approved FLOW-REC-01 readback and boot HAL R1, standard protected OTA, no bootloader or eFuse change",
+  "image_sha256": "000ad34f4a57ad501833c18d9afbb1ab40ba93f8152b5b7ff83b59094b4080a5",
+  "image_bytes": 1446144,
+  "transfer_seconds": 77.55445912503637,
+  "sdk_confirmation_observed": true,
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 30.0,
+    "slowest_turn_us": 0
+  }
+}

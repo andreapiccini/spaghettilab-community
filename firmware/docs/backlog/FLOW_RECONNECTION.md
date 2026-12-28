@@ -12,12 +12,15 @@ ancora indicare A mentre la VM esegue B; il digest dell'ultimo LoadBegin non è
 un'identità per-slot. Serve quindi una pubblicazione esplicita dal proprietario
 Runtime, non una semplice estensione di Status.
 
-**Piano tecnico pronto, in attesa di conferma richiesta da AGENTS.md:**
-[DEC-FLOW-REC-01-IDENTITY](../architecture/PROPOSED_FLOW_REC_01_IDENTITY.md).
-Specifica schema additivo, disponibilità/stati, digest per-slot, avvio, coerenza,
-budget, matrice prove e fixture decoder. Nessuna implementazione, chiusura del
-ticket o attestazione di interoperabilità ancora eseguita. La registrazione
-originaria seguente rimane la cronologia e il perimetro dei ticket successivi.
+**Readback FLOW-REC-01 implementato e verificato nel perimetro approvato:**
+[DEC-FLOW-REC-01-IDENTITY](../architecture/PROPOSED_FLOW_REC_01_IDENTITY.md),
+[contratto/schema/fixture Flow](../protocol/FLOW_PROGRAM_IDENTITY_V1.md),
+[esiti e limiti](../../tools/FLOW_REC_01_IMPLEMENTATION_CHECKPOINT.md).
+Include la revisione HAL R1 esplicitamente approvata. Prove host e Backbone reale
+sono distinte nel rapporto; il decoder dell'app Flow resta da integrare e verificare
+sul commit consegnato. Manifesto progetto/sorgenti e attestazione dell'intero
+cluster restano nei ticket successivi; nessuna chiusura implicita degli altri106.
+La registrazione originaria seguente rimane la cronologia e il perimetro futuro.
 
 
 Richiesta del 21 dicembre 2026. **Backlog futuro: nessuna implementazione,

@@ -162,3 +162,7 @@ ErrorCode flow_channel_boot_notice_state(uint32_t epoch, uint8_t *pending, uint8
  * only this owner's keys long enough to sign/drain its final Result. */
 void flow_channel_retire_radio(uint32_t epoch, uint32_t request_id);
 void flow_channel_retire_radio_finish(uint32_t epoch, uint32_t request_id);
+
+/** Immutable local startup identity; unknown clears out and returns zero. */
+uint8_t flow_channel_boot_identity(uint8_t out[16]);
+uint64_t flow_local_id(void);

@@ -128,3 +128,9 @@ add_dependencies(flow_cli_codec_peer flow_python_proto)
 target_link_libraries(flow_cli_codec_peer PRIVATE message_codec)
 add_test(NAME flow_cli COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/flow_cli/test_client.py
   $<TARGET_FILE:flow_cli_codec_peer> "${_flow_python}")
+
+# FLOW-REC-01: fixtures decoded by both the firmware codec and Python client.
+add_test(NAME flow_identity_fixtures
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/flow_identity/fixtures.py
+    "${_flow_python}" $<TARGET_FILE:flow_cli_codec_peer>
+    "${CMAKE_BINARY_DIR}/flow-identity-fixtures")

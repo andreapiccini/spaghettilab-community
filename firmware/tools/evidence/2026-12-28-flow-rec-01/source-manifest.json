@@ -1,0 +1,32 @@
+{
+  "base": "eef6dda7",
+  "sdk_image_sha256": "000ad34f4a57ad501833c18d9afbb1ab40ba93f8152b5b7ff83b59094b4080a5",
+  "source_files": {
+    "firmware/app/mode_manager/mode_manager.c": "2c78993b0f1927f01476bb307525268deba322a1a4cdea2b11be2ba3052adb01",
+    "firmware/app/program_manager/CMakeLists.txt": "a34925d810a6962eb3b9672c802c491f24b9d45755dc4b98b42fe7440aeedc00",
+    "firmware/app/program_manager/loader.c": "876a6eb5280f6d4eaf2e0a3ffa9dd38914d8636d4dac8039b35f59e3f3e8abe2",
+    "firmware/app/program_manager/manager_private.h": "a4b6edf27b7a61300edb4942977ad8e57d73d8791dfa19137e2defb001054653",
+    "firmware/app/program_manager/program_manager.c": "8cbe0d256daa0967bc08083440e5dad94dd92d64107b96916115484628094cd7",
+    "firmware/app/program_manager/reconfigure.c": "071aeb4d95e332cf5e54cb851514a78d93a3fa91007824f70412975492289665",
+    "firmware/app/program_manager/swap.c": "c6cf83e016fb5744f5c48e4c490b431e69dc94444470762ac57ccb6708af190e",
+    "firmware/definitions/flow.options": "6b3707244ea4dc98aac38a0c2ed2090c48253e468738d79e803fa894e2020f5a",
+    "firmware/definitions/flow.proto": "ae86ab1479f22cc63bdf69033569b68a8ca1bbe6bbe4a5c0c362167064d07b47",
+    "firmware/definitions/published.lock": "f4792492416cc709b251cc15157b6cf758a6011bcadda991f8898e27417d9509",
+    "firmware/hal/system/include/hal_system.h": "7e020c2001e9dfb38e7bfc9fb4ff441a209bc9eff5b96149857f22fc2c569e71",
+    "firmware/middleware/flow_channel/flow_channel.c": "47fce54a010d3c4b2a05847ee79a194fef8eeacdbc5880577b89e10667d909dc",
+    "firmware/middleware/flow_channel/include/flow_channel.h": "7523ac0cb82a35bcadaa9fcd3b2cfbffc24e3312f9d75859fe9358f53baee848",
+    "firmware/middleware/message_codec/include/message_codec.h": "07750db4df9277b09dfda9bb28760494f6bc3e2c2f20d125cc890de36cf6f2dd",
+    "firmware/middleware/topology_discovery/apply.c": "0c3b57926805b6f607dc1b9a7777b5f91dc644c8a969c714d16495b38dd5a97b",
+    "firmware/middleware/topology_discovery/include/topology_discovery.h": "14bd6097aed159a1a2119a0184323cd4c105c59fdb6acb77257340c98278fc24",
+    "firmware/platform/esp32s3/hal_system_esp32s3.c": "2b0ec266d37fa03709a58e0d85cf8c84e888a2de00226d270051e6e3eaaf2926",
+    "firmware/platform/sim/hal_system_sim.c": "ad79a73c7f81f160986a47bd7e68482a697f889ee928b853f8ff73bb2631be5f",
+    "firmware/test/CMakeLists.txt": "4ecbf4bc4768436762df725a6d8de50f5f56ff074b4d4472ac5dbab38dd02c3e",
+    "firmware/test/program_manager/test_program_manager.c": "b89c3f904ae47ee3e5ba7a816c8b7e55d89402e71ea5c5f3a9ae368d4f40c334",
+    "firmware/test/program_manager/test_threads.c": "28e444d97c37a66d09235116effdf977c65994c2075661a581cab230f35076bd",
+    "firmware/tools/flow_cli.py": "d49cd8d46d0fa8cad5f56d96d22f5db67678084aaf7b22468c931a485df12423",
+    "firmware/app/program_manager/identity.c": "fcb39189665e057d9bb88159876f9f414db19b70390f3e579fdae3ea80ae3344",
+    "firmware/test/flow_identity/fixtures.py": "97e27129e5fc98c5effdab2bd155b9ea2ad757f2d4767193c92cdf4d5821897a"
+  },
+  "notes": "Source bytes in this feature checkpoint; final git SHA supplied by delivery, no self-referential commit hash.",
+  "failed_build_log_uncompressed_sha256": "03b13477b23183b7c428e2070301351ce7342200d3557b1b63456896cf6f7799"
+}

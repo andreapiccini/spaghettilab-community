@@ -102,6 +102,7 @@ static void emit(uint8_t kind, uint16_t token, ErrorCode error, uint8_t slot, ui
 /* PRG-03/04: system topics/actions survive; program bindings never do. */
 ErrorCode program_runtime_detach(void)
 {
+    programIdentityMutating(0);
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
     scheduler_poll_async_services();
 #endif
@@ -148,6 +149,7 @@ ErrorCode program_runtime_detach(void)
         hal_lock(manager.lock);
         manager.attached = NULL;
         manager.attached_size = 0;
+        programIdentityBindingLocked(0);
         hal_unlock(manager.lock);
     }
     if (err == ERR_OK)
@@ -410,6 +412,7 @@ static ErrorCode attachDevices(const uint8_t *bytes)
  * Call after registry initialization and before execution contexts start. */
 ErrorCode program_runtime_prepare(const uint8_t *bytes, uint32_t size)
 {
+    programIdentityMutating(0);
     ErrorCode err = interpreter_load(bytes, size);
     if (err == ERR_OK)
     {
@@ -439,6 +442,7 @@ ErrorCode program_runtime_prepare(const uint8_t *bytes, uint32_t size)
         hal_lock(manager.lock);
         manager.attached = bytes;
         manager.attached_size = size;
+        programIdentityBindingLocked(1);
         hal_unlock(manager.lock);
     }
     return err;
@@ -450,7 +454,12 @@ ErrorCode program_manager_prepare_local(const uint8_t *bytes, uint32_t size)
     ErrorCode err = program_manager_verify(bytes, size, &position);
     if (err == ERR_OK)
     {
-        return program_runtime_prepare(bytes, size);
+        err = program_runtime_prepare(bytes, size);
+        if (err == ERR_OK)
+        {
+            programIdentityComplete(UINT8_MAX, sbb_ProgramIdentity_Transition_TRANSITION_STABLE);
+        }
+        return err;
     }
     else
     {
@@ -520,12 +529,14 @@ static void restoreNow(uint16_t token, ErrorCode reason, uint8_t old, uint8_t ki
     {
         (void)scheduler_stop_all();
     }
+    programIdentityComplete(old, sbb_ProgramIdentity_Transition_TRANSITION_ROLLBACK);
     emit(kind, token, reason, 255, old);
 }
 
 /* Stop VM turns now; runtime continues pumping row completions while waiting. */
 static void restore(uint16_t token, ErrorCode reason, uint8_t old, uint8_t kind)
 {
+    programIdentityMutating(sbb_ProgramIdentity_Transition_TRANSITION_ROLLBACK);
     trial = 0;
     atomic_store(&trial_state, 0);
 #if defined(SBB_EXPERIMENT_R2_REGISTRY_WORKER) && SBB_EXPERIMENT_R2_REGISTRY_WORKER
@@ -611,6 +622,18 @@ void program_runtime_command(const RuntimeCommand *command)
         emit(PM_CANCELLED, command->arg, PRG_STATE_NOT_ALLOWED, 255, old);
         return;
     }
+    if (command->kind == CMD_DELETE)
+    {
+        programIdentityMutating(sbb_ProgramIdentity_Transition_TRANSITION_DELETING);
+    }
+    else if (command->kind == CMD_PACKAGE_STOP)
+    {
+        programIdentityMutating(sbb_ProgramIdentity_Transition_TRANSITION_STOPPING);
+    }
+    else if (command->kind == CMD_SWAP)
+    {
+        programIdentityMutating(sbb_ProgramIdentity_Transition_TRANSITION_STARTING);
+    }
     if (!replay && (command->kind == CMD_DELETE || command->kind == CMD_PACKAGE_STOP ||
                     (command->kind == CMD_SWAP && ready)))
     {
@@ -630,7 +653,12 @@ void program_runtime_command(const RuntimeCommand *command)
     {
         trial = 0;
         atomic_store(&trial_state, 0);
-        emit(PM_DETACHED, command->arg, program_runtime_detach(), 255, old);
+        ErrorCode detached = program_runtime_detach();
+        if (detached == ERR_OK)
+        {
+            programIdentityComplete(UINT8_MAX, sbb_ProgramIdentity_Transition_TRANSITION_DELETING);
+        }
+        emit(PM_DETACHED, command->arg, detached, 255, old);
         return;
     }
     if (command->kind == CMD_PACKAGE_STOP)
@@ -650,6 +678,10 @@ void program_runtime_command(const RuntimeCommand *command)
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
         (void)runtime_services_publish_open();
 #endif
+        if (err == ERR_OK)
+        {
+            programIdentityComplete(old, sbb_ProgramIdentity_Transition_TRANSITION_STOPPING);
+        }
         emit(PM_STOPPED, command->arg, err, old, old);
         return;
     }
@@ -678,6 +710,10 @@ void program_runtime_command(const RuntimeCommand *command)
         else
         {
             selectedKind = PM_STOPPED;
+        }
+        if (err == ERR_OK)
+        {
+            programIdentityComplete(old, sbb_ProgramIdentity_Transition_TRANSITION_STARTING);
         }
         emit(selectedKind, command->arg, err, old, old);
         return;
@@ -709,6 +745,7 @@ void program_runtime_command(const RuntimeCommand *command)
         {
             selectedKind2 = PM_STARTED;
         }
+        programIdentityComplete(slot, sbb_ProgramIdentity_Transition_TRANSITION_STABLE);
         emit(selectedKind2, command->arg, ERR_OK, slot, old);
         return;
     }
@@ -719,6 +756,7 @@ void program_runtime_command(const RuntimeCommand *command)
     trial = 1;
     atomic_store(&trial_start_low, (uint32_t)trial_start);
     atomic_store(&trial_state, 1);
+    programIdentityComplete(slot, sbb_ProgramIdentity_Transition_TRANSITION_TRIAL);
 }
 
 #if defined(SBB_EXPERIMENT_PREFIX_HEARTBEAT_COLD_SPLIT) &&                                         \
@@ -902,6 +940,7 @@ ErrorCode program_manager_runtime_round(void)
         LIGHT_SPAN(110);
         manager.loaded = loaded;
         manager.executing = executing;
+        programIdentityStatusLocked();
         manager.running_count = n;
         memcpy(manager.running, running, n);
         manager.slowest = slowest;
@@ -951,6 +990,7 @@ ErrorCode program_manager_runtime_round(void)
     (void)hal_lock(manager.lock);
     manager.loaded = count != 0;
     manager.executing = count != 0 && scheduler_execution_enabled();
+    programIdentityStatusLocked();
     manager.running_count = n;
     memcpy(manager.running, running, n);
     manager.slowest = slowest;

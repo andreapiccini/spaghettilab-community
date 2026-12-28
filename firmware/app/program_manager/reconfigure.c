@@ -343,6 +343,7 @@ void program_reconfigure_round(void)
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
         (void)runtime_services_publish_close();
 #endif
+        programIdentityMutating(sbb_ProgramIdentity_Transition_TRANSITION_STARTING);
         config.wasRunning = scheduler_execution_enabled();
         config.wasPaused = scheduler_globally_paused();
         program_runtime_attached(&config.bytes, &config.size);
@@ -480,6 +481,8 @@ void program_reconfigure_round(void)
     {
         config.control(0);
     }
+    /* The reservation excludes trial/load; persisted active is this same binding. */
+    programIdentityComplete(254u, sbb_ProgramIdentity_Transition_TRANSITION_STABLE);
     hal_lock(manager.lock);
     if (config.update)
     {

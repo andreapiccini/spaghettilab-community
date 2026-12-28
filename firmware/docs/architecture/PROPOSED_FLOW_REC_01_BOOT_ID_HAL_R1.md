@@ -1,0 +1,11 @@
+# FLOW-REC-01: adeguamento limitato della sorgente boot_id
+
+Stato: APPROVATO esplicitamente dall’utente: «Approvo la funzione HAL dedicata». Nuovo contratto HAL nel perimetro confermato. Implementazione e test completati nei provider MCU/SIM. Il piano eef6dda7 è approvato. La lettura del provider esistente ha però verificato che hal_radio_random richiede RF accesa (hal/radio/include/hal_radio.h:77 e provider SIM/ESP32-S3): non può produrre boot_id all'avvio USB con radio spente. Non cambiarne il contratto crittografico.
+
+Proposta: aggiungere a hal/system una funzione startup-only hal_boot_identity(out16), dedicata all'identificatore non segreto, non a chiavi/autenticazione. Il provider ESP32-S3 usa l'API SDK esp_fill_random; non attiva radio o entropia ADC, non modifica impostazioni analogiche, NVS o eFuse. La qualità senza RF non viene presentata come entropia per credenziali: l'identificatore serve alla correlazione insieme a UID/nonce, non all'autorizzazione. Errori o uscita nulla restano UNKNOWN, senza fallback a uptime/slot. SIM fornisce identificatori sintetici distinti fra startup simulati, esplicitamente non crittografici.
+
+La funzione viene chiamata una volta dal normale flow_channel_init, che è startup-only. Info e query riusano i16byte già previsti. Nessuno stato HAL aggiuntivo MCU, nessun task/coda/heap/scrittura, nessuna aggiunta al giro Runtime/IRQ o all'IRAM selezionata. Budget totale256B e wire/stack invariati. Provider radio, pairing, MAC, chiavi e controlli esistenti restano identici.
+
+File aggiuntivi al perimetro: hal/system/include/hal_system.h, provider hal_system ESP32-S3 e SIM (o piccolo file dello stesso componente), test funzionali dell'identità di avvio. Test: USB con radioOFF, identità invariata fra Hello, distinta fra riavvii, errore→UNKNOWN e vecchia risposta respinta dal client; test radio invariati. Nessuna attestazione di proprietà crittografiche della sorgente.
+
+Ripristino: rimuovere la nuova funzione e usare l'esito UNKNOWN già previsto dal piano originale; nessuna migrazione o stato persistente. Le altre parti FLOW-REC-01 proseguono indipendenti durante l'attesa, ma non dichiarare sbloccata la riconciliazione USB senza boot_id noto.

@@ -12,6 +12,7 @@ static void reject(FlowChannel channel, uint32_t id, ErrorCode error, uint32_t a
     (void)hal_lock(manager.lock);
     manager.state = PACKAGE_REJECTED;
     manager.ready = 0;
+    programIdentityRejectLocked(error);
     (void)hal_unlock(manager.lock);
     (void)flow_channel_reply_result(channel, id, error, at);
 }
@@ -77,12 +78,16 @@ static void load_begin(FlowChannel channel, const sbb_Frame *frame)
     memcpy(manager.digest, b->sha256, 32);
     memcpy(manager.name, b->name, 33);
     manager.state = PACKAGE_RECEIVING;
+    programIdentityBeginLocked();
     uint8_t slot = manager.candidate;
     (void)hal_unlock(manager.lock);
     err = program_erase_slot((PartitionId)(PARTITION_PKG_0 + slot));
     if (err == ERR_OK)
     {
         sha256_init(&manager.sha);
+        hal_lock(manager.lock);
+        manager.identity.stagingPhase = sbb_ProgramStagingIdentity_Phase_STAGING_RECEIVING;
+        hal_unlock(manager.lock);
     }
     else
     {
@@ -114,6 +119,9 @@ static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
     if (!want || c->index != manager.next || (uint64_t)c->index * 512 != manager.received ||
         c->data.size != want)
     {
+        hal_lock(manager.lock);
+        manager.identity.stagingError = COM_MISSING_CHUNK;
+        hal_unlock(manager.lock);
         (void)flow_channel_reply_result(
             channel, frame->request_id, COM_MISSING_CHUNK, manager.received);
         return;
@@ -122,12 +130,18 @@ static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
         (PartitionId)(PARTITION_PKG_0 + manager.candidate), manager.received, c->data.bytes, want);
     if (err != ERR_OK)
     {
+        hal_lock(manager.lock);
+        manager.identity.stagingError = err;
+        hal_unlock(manager.lock);
         (void)flow_channel_reply_result(channel, frame->request_id, err, manager.received);
         return;
     }
     sha256_update(&manager.sha, c->data.bytes, want);
+    hal_lock(manager.lock);
     manager.received += want;
     manager.next++;
+    manager.identity.stagingError = ERR_OK;
+    hal_unlock(manager.lock);
     /* Channel supplies Ack only after this synchronous write succeeds. */
 }
 
@@ -139,6 +153,9 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
         (void)flow_channel_reply_result(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
         return;
     }
+    hal_lock(manager.lock);
+    manager.identity.stagingPhase = sbb_ProgramStagingIdentity_Phase_STAGING_VERIFYING;
+    hal_unlock(manager.lock);
     if (manager.received != manager.total)
     {
         reject(channel, frame->request_id, PRG_INTEGRITY, manager.received);
@@ -168,6 +185,10 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
     {
         err = program_manager_verify(bytes, manager.total, &at);
     }
+    if (err == ERR_OK)
+    {
+        err = programIdentityAttest(manager.candidate, bytes, manager.total, manager.digest);
+    }
     if (err != ERR_OK)
     {
         reject(channel, frame->request_id, err, at);
@@ -176,6 +197,9 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
     (void)hal_lock(manager.lock);
     manager.state = PACKAGE_READY;
     manager.ready = 1;
+    manager.identity.stagingPhase = sbb_ProgramStagingIdentity_Phase_STAGING_READY;
+    manager.identity.verification = sbb_ProgramStagingIdentity_Verification_VERIFICATION_VERIFIED;
+    manager.identity.stagingError = ERR_OK;
     (void)hal_unlock(manager.lock);
     (void)flow_channel_reply_result(channel, frame->request_id, ERR_OK, 0);
 }

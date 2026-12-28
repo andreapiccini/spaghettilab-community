@@ -1,10 +1,10 @@
-# DEC-FLOW-REC-01-IDENTITY — piano da confermare
+# DEC-FLOW-REC-01-IDENTITY — piano approvato
 
-Stato: **PROPOSTO, NON IMPLEMENTATO**. Ambito: richiesta corrente dell'utente
+Stato: **APPROVATO e IMPLEMENTATO nella sessione corrente**. Ambito: richiesta corrente dell'utente
 su FLOW-REC-01, con la sola parte di FLOW-REC-03 indispensabile a identificare
 l'immagine associata alla VM. Ticket Flow collegati: 048, 049, 051, 052.
 Base ispezionata: `9eed26d9`, branch di preparazione
-`firmware/flow-reconnection-identity`. Non modifica il firmware sulla scheda.
+`firmware/flow-reconnection-identity`. Prova funzionale sulla Backbone completata; [consegna e limiti](../../tools/FLOW_REC_01_IMPLEMENTATION_CHECKPOINT.md).
 
 La richiesta definisce gli obiettivi funzionali. Questo piano precisa i nuovi
 contratti di protocollo, pubblicazione e risorse richiesti prima del codice da
@@ -46,7 +46,7 @@ Assente/zero significa capacità non supportata: Flow non deduce il supporto
 soltanto dal numero di firmware o dalla presenza di Status.
 
 `Info.boot_id`, nuovo campo **15**, contiene al massimo 16 byte. È generato una
-sola volta per avvio con il generatore HAL esistente e rimane immutabile tra Hello.
+sola volta per avvio con il provider dedicato HAL R1 approvato e rimane immutabile tra Hello.
 Non richiede radio accesa, nuove chiavi, scritture NVS o eFuse. Se non ottenibile,
 la capacità della query resta distinguibile ma l'identità di avvio è UNKNOWN e
 la riconciliazione autorevole non è consentita. Non inventare un fallback basato

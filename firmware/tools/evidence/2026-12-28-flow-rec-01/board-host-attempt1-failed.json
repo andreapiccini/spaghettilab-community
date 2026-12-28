@@ -1,0 +1,15 @@
+{
+  "completed": false,
+  "scope": "one Backbone USB, Flow identity functional smoke, radios OFF",
+  "queries": [],
+  "commands": [
+    {
+      "body": "hello",
+      "at": 1012119.469037375
+    }
+  ],
+  "error": "AttributeError(\"'types.SimpleNamespace' object has no attribute 'Hello'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-rec-01-board-2026-12-28/screen_persistent.py\", line 85, in <module>\n    h = c.hello()\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-reconnection-identity/firmware/tools/flow_cli.py\", line 907, in hello\n    info = self.request(\"hello\", expected=\"info\", protocol_version=1)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-reconnection-identity/firmware/tools/flow_cli.py\", line 796, in request\n    request = self.send(body, **fields)\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-rec-01-board-2026-12-28/screen_persistent.py\", line 56, in send\n    return super().send(body, *args, **fields)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-reconnection-identity/firmware/tools/flow_cli.py\", line 695, in send\n    getattr(\n    ~~~~~~~^\n        self.proto,\n        ^^^^^^^^^^^\n    ...<36 lines>...\n        }[body],\n        ^^^^^^^^\n    )(**fields)\n    ^\nAttributeError: 'types.SimpleNamespace' object has no attribute 'Hello'\n",
+  "retained_events": [],
+  "log_events_omitted": 0
+}

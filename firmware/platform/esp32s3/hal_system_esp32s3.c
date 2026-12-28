@@ -4,6 +4,8 @@
  *        free memory (HAL-03) and the interrupt ring (HAL-12).
  */
 #include "esp_heap_caps.h"
+#include "esp_random.h"
+#include <string.h>
 #include "esp_system.h"
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
@@ -18,6 +20,27 @@
 #include "hal_platform_services.h"
 #include "board.h"
 #include "esp_mac.h"
+
+ErrorCode hal_boot_identity(uint8_t out[16])
+{
+    if (!out)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    /* Correlation only: RF-off random output is not credential entropy. */
+    esp_fill_random(out, 16);
+    uint8_t bits = 0;
+
+    for (unsigned index = 0; index < 16; index++)
+    {
+        bits |= out[index];
+    }
+    if (!bits)
+    {
+        return HAL_IO;
+    }
+    return ERR_OK;
+}
 
 /* FW-02: independent of the five firmware contexts and their watchdog feed.
  * It also covers a yielding initialization stall that keeps idle tasks alive. */

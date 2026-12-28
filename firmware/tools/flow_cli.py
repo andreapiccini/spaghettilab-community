@@ -141,8 +141,18 @@ def normalize_topology(value):
             ("device_id", "class_id", "board", "driver_chapter", "bus", "address"),
         )
         item = {
-            k: uint(d[k], 0xFFFFFFFFFFFFFFFF if k == "board" else 255 if k == "bus" else 65535)
-            for k in ("device_id", "class_id", "board", "driver_chapter", "bus", "address")
+            k: uint(
+                d[k],
+                0xFFFFFFFFFFFFFFFF if k == "board" else 255 if k == "bus" else 65535,
+            )
+            for k in (
+                "device_id",
+                "class_id",
+                "board",
+                "driver_chapter",
+                "bus",
+                "address",
+            )
         }
         if (
             item["device_id"] == 65535
@@ -364,6 +374,48 @@ def _handshake_packet(transport, proto, deadline, clock):
     raise TimeoutError("radio handshake deadline expired")
 
 
+def validate_program_identity(identity, uid, boot_id, nonce):
+    """Reject stale/cross-board replies before exposing any reconciliation evidence."""
+    if identity.identity_version != 1 or identity.backbone_uid != uid:
+        raise ValueError("program identity board/version mismatch")
+    if not nonce or identity.request_nonce != nonce:
+        raise ValueError("program identity nonce mismatch")
+    if identity.boot_availability == 2:
+        if (
+            len(boot_id) != 16
+            or bytes(identity.boot_id) != bytes(boot_id)
+            or identity.boot_mismatch
+        ):
+            raise ValueError(
+                "program identity belongs to another or unconfirmed boot; repeat Hello"
+            )
+    elif identity.boot_id or identity.boot_mismatch or boot_id:
+        raise ValueError("program boot identity became unavailable; repeat Hello")
+    if identity.active.availability == 2 and len(identity.active.sha256) != 32:
+        raise ValueError("invalid active image digest length")
+    if identity.staging.availability == 2 and (
+        not identity.staging.attempt
+        or len(identity.staging.expected_sha256) != 32
+        or identity.staging.received_prefix > identity.staging.total_size
+    ):
+        raise ValueError("invalid staging evidence")
+
+
+def program_identity_matches(identity, expected_digest):
+    """Positive execution evidence only; never authorizes or initiates a deployment."""
+    return (
+        len(expected_digest) == 32
+        and identity.boot_availability == 2
+        and len(identity.boot_id) == 16
+        and not identity.boot_mismatch
+        and identity.generation_availability == 2
+        and identity.vm_state == 3
+        and identity.transition == 1
+        and identity.active.availability == 2
+        and bytes(identity.active.sha256) == bytes(expected_digest)
+    )
+
+
 class Client:
     """One outstanding request; unrelated notifications are delivered immediately."""
 
@@ -394,6 +446,9 @@ class Client:
         self.auth = auth
         self.expected_uid = expected_uid
         self.closed = False
+        self.program_identity_capability = 0
+        self.program_identity_boot = b""
+        self.program_identity_uid = 0
         self.optional_features = dict(
             known=False, matrix_connections=False, buffered_reference=False
         )
@@ -552,7 +607,14 @@ class Client:
             acceptance = _handshake_packet(transport, proto, limit, time.monotonic)
             auth = handshake.accept_frame(acceptance)
             transport.write_timeout = 3
-            return cls(transport, proto, notify=notify, board=board, auth=auth, expected_uid=uid)
+            return cls(
+                transport,
+                proto,
+                notify=notify,
+                board=board,
+                auth=auth,
+                expected_uid=uid,
+            )
         except BaseException:
             if handshake is not None:
                 handshake.close()
@@ -606,6 +668,9 @@ class Client:
             raise ValueError("board must be an unsigned 64-bit UID")
         selected = 0 if value == self.local_uid else value
         if selected != self._board:
+            self.program_identity_capability = 0
+            self.program_identity_boot = b""
+            self.program_identity_uid = 0
             self.stops = {}
             self.optional_features = dict(
                 known=False, matrix_connections=False, buffered_reference=False
@@ -632,6 +697,7 @@ class Client:
                 {
                     "hello": "Hello",
                     "status": "Status",
+                    "read_program_identity": "ReadProgramIdentity",
                     "load_begin": "LoadBegin",
                     "load_chunk": "LoadChunk",
                     "load_end": "LoadEnd",
@@ -832,6 +898,9 @@ class Client:
         return result
 
     def hello(self, gateway_only=False):
+        self.program_identity_capability = 0
+        self.program_identity_boot = b""
+        self.program_identity_uid = 0
         # A failed/new handshake cannot retain another board/session's menu.
         self.optional_features = dict(
             known=False, matrix_connections=False, buffered_reference=False
@@ -853,7 +922,26 @@ class Client:
         # A gateway-only handshake has not confirmed a remote target's hardware.
         if not self.board or not gateway_only:
             self.optional_features = optional_hardware(info)
+            self.program_identity_capability = getattr(info, "program_identity_version", 0)
+            self.program_identity_boot = bytes(getattr(info, "boot_id", b""))
+            self.program_identity_uid = info.unique_id
         return info
+
+    def program_identity(self):
+        """Read only: no deployment, reset, subscription or automatic VM Start."""
+        if self.program_identity_capability != 1:
+            raise NotImplementedError("program identity version 1 was not announced by Hello")
+        nonce = secrets.randbelow(0xFFFFFFFFFFFFFFFF) + 1
+        identity = self.request(
+            "read_program_identity",
+            expected="program_identity",
+            request_nonce=nonce,
+            expected_boot_id=self.program_identity_boot,
+        )
+        validate_program_identity(
+            identity, self.program_identity_uid, self.program_identity_boot, nonce
+        )
+        return identity
 
     def set_rows(self, rows):
         """Change 1..16 distinct rows in Idle/Standby; wait for readback."""
@@ -922,7 +1010,11 @@ class Client:
         for index, offset in enumerate(range(0, size, 512)):
             block = data[offset : offset + 512]
             ack = self.request(
-                "load_chunk", expected="ack", index=index, data=block, crc32=zlib.crc32(block)
+                "load_chunk",
+                expected="ack",
+                index=index,
+                data=block,
+                crc32=zlib.crc32(block),
             )
             if ack.next_index != index + 1:
                 raise RuntimeError("unexpected chunk acknowledgment; upload stopped")
@@ -971,7 +1063,11 @@ class Client:
         for index, offset in enumerate(range(0, len(data), 512)):
             block = data[offset : offset + 512]
             ack = self.request(
-                "firmware_chunk", expected="ack", index=index, data=block, crc32=zlib.crc32(block)
+                "firmware_chunk",
+                expected="ack",
+                index=index,
+                data=block,
+                crc32=zlib.crc32(block),
             )
             if ack.next_index != index + 1:
                 raise RuntimeError("unexpected firmware chunk acknowledgment; upload stopped")
@@ -1047,7 +1143,9 @@ class Client:
             count = device.pop("topic_count")
             part(
                 device=p.TopologyDeviceRange(
-                    device=p.DeviceEntryMsg(**device), first_topic=first, topic_count=count
+                    device=p.DeviceEntryMsg(**device),
+                    first_topic=first,
+                    topic_count=count,
                 )
             )
         for signal in value["shared"]:
@@ -1108,7 +1206,10 @@ class Client:
                         raise RuntimeError("unexpected topology acknowledgment; transfer stopped")
                 commit_sent = True
                 reply = self._topology_request(
-                    transaction, timeout, action=p.TopologyTransfer.COMMIT, checksum=checksums[-1]
+                    transaction,
+                    timeout,
+                    action=p.TopologyTransfer.COMMIT,
+                    checksum=checksums[-1],
                 )
             if (
                 reply.state != p.TopologyTransfer.COMMITTED
@@ -1177,7 +1278,8 @@ class Client:
             raise ValueError("capture must fit 1..262144 samples")
         if timeout is None:
             timeout = max(
-                60, duration_ms / 1000 + 5 + (math.ceil(samples / 256) * 0.3 if self.board else 0)
+                60,
+                duration_ms / 1000 + 5 + (math.ceil(samples / 256) * 0.3 if self.board else 0),
             )
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("invalid capture timeout")
@@ -1916,7 +2018,9 @@ def main(argv=None):
     )
     parser.add_argument("--tcp-port", dest="connect_port", type=int, default=3333)
     parser.add_argument(
-        "--gateway-uid", type=lambda text: int(text, 0), help="expected physical radio gateway UID"
+        "--gateway-uid",
+        type=lambda text: int(text, 0),
+        help="expected physical radio gateway UID",
     )
     parser.add_argument(
         "--pairing-stdin",
@@ -1924,7 +2028,10 @@ def main(argv=None):
         help="read the32-hex pairing code from stdin instead of a hidden prompt",
     )
     parser.add_argument(
-        "--connect-timeout", type=float, default=None, help="connection deadline: TCP8s, BLE30s"
+        "--connect-timeout",
+        type=float,
+        default=None,
+        help="connection deadline: TCP8s, BLE30s",
     )
     parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument(
@@ -1959,6 +2066,9 @@ def main(argv=None):
     delete = sub.add_parser("delete", help="remove programs from the selected board")
     delete.add_argument("--confirm", action="store_true", required=True)
     sub.add_parser("status", help="read program, board and runtime state")
+    sub.add_parser(
+        "program-identity", help="read the actual VM image and separate staging evidence"
+    )
     sub.add_parser("info", help="read identity and detected optional matrix/reference capabilities")
     sub.add_parser("radio-status")
     radio_wifi = sub.add_parser("radio-wifi", help="start Wi-Fi via the physical USB owner")
@@ -1985,7 +2095,9 @@ def main(argv=None):
         help="mode: free, power, ground, input, output, net",
     )
     topology = sub.add_parser(
-        "topology-apply", aliases=["topology"], help="validate and apply a complete JSON topology"
+        "topology-apply",
+        aliases=["topology"],
+        help="validate and apply a complete JSON topology",
     )
     topology.add_argument("path")
     topology.add_argument("--timeout", type=float, default=5)
@@ -1996,7 +2108,8 @@ def main(argv=None):
     status.add_argument("transaction", type=lambda text: int(text, 0))
     status.add_argument("--timeout", type=float, default=5)
     difference = sub.add_parser(
-        "topology-diff", help="read a complete frozen comparison of expected and present boards"
+        "topology-diff",
+        help="read a complete frozen comparison of expected and present boards",
     )
     difference.add_argument("--output")
     difference.add_argument("--timeout", type=float, default=3)
@@ -2011,10 +2124,15 @@ def main(argv=None):
     breakpoint.add_argument("protothread", type=int, choices=range(32))
     breakpoint.add_argument("position", type=lambda text: int(text, 0))
     breakpoint.add_argument(
-        "--condition-hex", default="", help="read-only expression bytecode, at most 64 bytes"
+        "--condition-hex",
+        default="",
+        help="read-only expression bytecode, at most 64 bytes",
     )
     breakpoint.add_argument(
-        "--count", type=int, default=0, help="act on the Nth true visit and later; 0/1 means first"
+        "--count",
+        type=int,
+        default=0,
+        help="act on the Nth true visit and later; 0/1 means first",
     )
     breakpoint.add_argument("--log-only", action="store_true")
     recorder = sub.add_parser("recorder-start")
@@ -2048,13 +2166,17 @@ def main(argv=None):
     capture.add_argument("--rate", type=int, required=True)
     capture.add_argument("--duration-ms", type=int, required=True)
     capture.add_argument(
-        "--trigger", choices=["none", "rising", "falling", "high", "low"], default="none"
+        "--trigger",
+        choices=["none", "rising", "falling", "high", "low"],
+        default="none",
     )
     capture.add_argument("--trigger-row", type=int, default=0)
     capture.add_argument("--level", type=float, default=0, help="analog threshold in volts")
     capture.add_argument("--pre-percent", type=int, default=20)
     capture.add_argument(
-        "--timeout", type=float, help="seconds; default covers acquisition and selected transport"
+        "--timeout",
+        type=float,
+        help="seconds; default covers acquisition and selected transport",
     )
     capture.add_argument("--output", required=True, help="raw little-endian uint16 file")
     # Accept a board selector before or after a subcommand. Alias entries share
@@ -2223,6 +2345,15 @@ def main(argv=None):
             )
         elif args.command == "status":
             print(json.dumps({"status": client.status()}), flush=True)
+        elif args.command == "program-identity":
+            from google.protobuf.json_format import MessageToDict
+
+            print(
+                json.dumps(
+                    MessageToDict(client.program_identity(), preserving_proto_field_name=True)
+                ),
+                flush=True,
+            )
         elif args.command == "load":
             client.load(args.package)
             if args.start:
@@ -2353,7 +2484,10 @@ def main(argv=None):
             if not 0 <= args.topic <= 65535 or not 1 <= args.rate <= 1000:
                 raise ValueError("topic must be 0..65535; rate must be 1..1000")
             client.request(
-                "subscribe", network=args.topic, max_rate_hz=args.rate, threshold=float("nan")
+                "subscribe",
+                network=args.topic,
+                max_rate_hz=args.rate,
+                threshold=float("nan"),
             )
             while True:
                 client.keepalive()

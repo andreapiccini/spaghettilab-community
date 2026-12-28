@@ -116,3 +116,16 @@ ErrorCode topology_discovery_peer(uint64_t requested_uid, uint8_t requested_node
 /** CAN-context callback bound by Entry to the power quota observer. Unknown,
  * unconfirmed and LOST UIDs cannot replace current inventory reservations. */
 void topology_discovery_note_quota(uint64_t uid, uint16_t reserved_ma);
+
+/** Small applied/publication reference; no roster copy or lifecycle effects. */
+typedef struct
+{
+    uint32_t version;
+    uint32_t revision;
+    uint8_t known;
+    uint8_t valid;
+    uint8_t transitioning;
+} TopologyAppliedReference;
+
+/* Comm context only: phase is owned by the existing Comm apply state machine. */
+ErrorCode topology_discovery_applied_reference(TopologyAppliedReference *reference);

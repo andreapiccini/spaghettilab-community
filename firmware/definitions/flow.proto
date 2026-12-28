@@ -24,6 +24,8 @@ message Info {
   bool optional_hardware_known = 11;
   bool matrix_available = 12;
   bool buffered_reference_available = 13;
+  uint32 program_identity_version = 14;
+  bytes boot_id = 15;
 }
 
 message LoadBegin {
@@ -424,6 +426,89 @@ message RadioHandshake {
   uint32 transport = 7; // 0 Wi-Fi, 1 BLE; response only, bound by the MAC
 }
 
+// Read-only reconnect evidence. Availability, never an all-zero sentinel, owns meaning.
+enum IdentityAvailability {
+  IDENTITY_UNKNOWN = 0;
+  IDENTITY_ABSENT = 1;
+  IDENTITY_KNOWN = 2;
+  IDENTITY_UNSUPPORTED = 3;
+}
+message ReadProgramIdentity {
+  uint64 request_nonce = 1;
+  bytes expected_boot_id = 2;
+}
+message ProgramImageIdentity {
+  IdentityAvailability availability = 1;
+  bytes sha256 = 2;
+  uint32 size = 3;
+}
+message ProgramStagingIdentity {
+  enum Phase {
+    STAGING_UNKNOWN = 0;
+    STAGING_ERASING = 1;
+    STAGING_RECEIVING = 2;
+    STAGING_VERIFYING = 3;
+    STAGING_READY = 4;
+    STAGING_TRIAL = 5;
+    STAGING_PROMOTED = 6;
+    STAGING_INTERRUPTED = 7;
+    STAGING_REJECTED = 8;
+    STAGING_TRIAL_FAILED = 9;
+    STAGING_NONE = 10;
+  }
+  enum Verification {
+    VERIFICATION_UNKNOWN = 0;
+    VERIFICATION_PENDING = 1;
+    VERIFICATION_VERIFIED = 2;
+    VERIFICATION_FAILED = 3;
+  }
+  IdentityAvailability availability = 1;
+  uint64 attempt = 2;
+  bytes expected_sha256 = 3;
+  uint32 total_size = 4;
+  uint32 received_prefix = 5;
+  Phase phase = 6;
+  Verification verification = 7;
+  uint32 error = 8;
+}
+message ProgramConfigurationIdentity {
+  IdentityAvailability availability = 1;
+  uint32 version = 2;
+  uint32 revision = 3;
+  bool transitioning = 4;
+}
+message ProgramIdentity {
+  enum VmState {
+    VM_UNKNOWN = 0;
+    VM_ABSENT = 1;
+    VM_LOADED_STOPPED = 2;
+    VM_EXECUTION_ENABLED = 3;
+  }
+  enum Transition {
+    TRANSITION_UNKNOWN = 0;
+    TRANSITION_STABLE = 1;
+    TRANSITION_STARTING = 2;
+    TRANSITION_TRIAL = 3;
+    TRANSITION_ROLLBACK = 4;
+    TRANSITION_STOPPING = 5;
+    TRANSITION_DELETING = 6;
+    TRANSITION_BOOT_RESTORE = 7;
+  }
+  uint32 identity_version = 1;
+  uint64 backbone_uid = 2;
+  bytes boot_id = 3;
+  IdentityAvailability boot_availability = 4;
+  uint64 request_nonce = 5;
+  bool boot_mismatch = 6;
+  uint64 program_generation = 7;
+  IdentityAvailability generation_availability = 8;
+  VmState vm_state = 9;
+  Transition transition = 10;
+  ProgramImageIdentity active = 11;
+  ProgramStagingIdentity staging = 12;
+  ProgramConfigurationIdentity configuration = 13;
+}
+
 // Envelope of every packet.
 message Frame {
   uint32 request_id = 1;     // repeated in the reply; 0 = notification
@@ -486,5 +571,7 @@ message Frame {
     TopologyTransfer topology_transfer = 63;
     RadioControl radio_control = 64;
     RadioHandshake radio_handshake = 65;
+    ReadProgramIdentity read_program_identity = 66;
+    ProgramIdentity program_identity = 67;
   }
 }

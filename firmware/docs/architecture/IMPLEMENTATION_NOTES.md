@@ -985,3 +985,19 @@ non confermatoSDK/Hello;USB non risponde eowner156 termina a comando100.
 Non attestare l'immagine avviata senza recupero e nuova conferma. Stato/istruzioni
 in [ripresa corrente](../../tools/RESUME_FLASH_TIMING_2026-12-26.md).
 Target media e massimo<10µs ancora aperto: normaleR13 media6,995925/max30.
+
+
+## FLOW-REC-01 — identità del binding Runtime e readback dopo Hello
+
+Piano eef6dda7 e HAL R1 confermati esplicitamente dall’utente nella sessione corrente.
+Query additiva66/67, protocollo1, capability Info14 e bootID15. Runtime pubblica
+il binding effettivo distinto dal setting dello slot persistente e dallo staging;
+Comm copia metadati bounded, senza VM/Flash nella query. SHA completo SBBP
+attestato al LoadEnd/boot, cache per-slot, generazione volatile e nonce.
+Identità d’avvio non segreta startup-only in HALsystem; radio RNG, chiavi ed
+eFuse invariati. Nessun task/coda o formato persistente nuovo. +128B statici,
+handler288B di frame, helper Runtime massimo48B nel profilo ESP32-S3 misurato.
+[Contratto finale](../protocol/FLOW_PROGRAM_IDENTITY_V1.md) e
+[prove/limiti](../../tools/FLOW_REC_01_IMPLEMENTATION_CHECKPOINT.md).
+Le letture non autorizzano deploy/Start né ripresa automatica. Perimetro Flow
+riconnessione, non modifica dei requisiti temporali o garanzia su cluster remoto.

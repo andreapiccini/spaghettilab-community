@@ -1,0 +1,329 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/flow-reconnection-identity/firmware/build/sim
+        Start 126: ble_can_firmware_hang
+        Start 120: radio_can_firmware_hang
+        Start  29: can_clock_independent_mixed_data
+        Start  28: can_clock_independent_data
+        Start  33: can_clock_mixed_source_reboot
+        Start 128: ble_can_application
+  1/162 Test  #33: can_clock_mixed_source_reboot ......   Passed   21.74 sec
+        Start  69: firmware_network_hang
+  2/162 Test  #28: can_clock_independent_data .........   Passed   25.56 sec
+        Start  32: can_clock_mixed_partition
+  3/162 Test  #29: can_clock_independent_mixed_data ...   Passed   25.85 sec
+        Start  31: can_clock_mixed_reverse
+  4/162 Test #128: ble_can_application ................   Passed   31.57 sec
+        Start  30: can_clock_mixed_proof
+  5/162 Test #120: radio_can_firmware_hang ............   Passed   38.49 sec
+        Start  22: can_clock_network_processes
+  6/162 Test  #32: can_clock_mixed_partition ..........   Passed   19.17 sec
+        Start  26: can_clock_data_reverse
+  7/162 Test  #31: can_clock_mixed_reverse ............   Passed   19.21 sec
+        Start  27: can_clock_data_partition
+  8/162 Test  #30: can_clock_mixed_proof ..............   Passed   18.09 sec
+        Start 123: ble_can_firmware_normal
+  9/162 Test  #69: firmware_network_hang ..............   Passed   32.41 sec
+        Start  25: can_clock_data_proof
+ 10/162 Test  #22: can_clock_network_processes ........   Passed   20.25 sec
+        Start  23: can_clock_isolated_reboot
+ 11/162 Test  #26: can_clock_data_reverse .............   Passed   20.59 sec
+        Start 122: radio_can_application
+ 12/162 Test  #27: can_clock_data_partition ...........   Passed   20.60 sec
+        Start 124: ble_can_firmware_cut
+ 13/162 Test #123: ble_can_firmware_normal ............   Passed   26.60 sec
+        Start 117: radio_can_firmware_normal
+ 14/162 Test  #25: can_clock_data_proof ...............   Passed   44.77 sec
+        Start  37: can_example_network
+ 15/162 Test #126: ble_can_firmware_hang ..............   Passed  109.55 sec
+        Start  24: can_clock_independent_domains
+ 16/162 Test  #23: can_clock_isolated_reboot ..........   Passed   52.73 sec
+        Start 121: radio_can_firmware_disconnect
+ 17/162 Test #124: ble_can_firmware_cut ...............   Passed   48.18 sec
+        Start 118: radio_can_firmware_cut
+ 18/162 Test #117: radio_can_firmware_normal ..........   Passed   46.99 sec
+        Start 125: ble_can_firmware_corrupt
+ 19/162 Test #122: radio_can_application ..............   Passed   60.82 sec
+        Start  38: remote_led_network
+ 20/162 Test  #37: can_example_network ................   Passed   30.87 sec
+        Start 119: radio_can_firmware_corrupt
+ 21/162 Test  #24: can_clock_independent_domains ......   Passed   37.89 sec
+        Start 127: ble_can_firmware_disconnect
+ 22/162 Test #118: radio_can_firmware_cut .............   Passed   33.69 sec
+        Start   2: compiler_profile_build_guard
+ 23/162 Test #121: radio_can_firmware_disconnect ......   Passed   38.10 sec
+        Start  66: firmware_network
+ 24/162 Test  #38: remote_led_network .................   Passed   27.80 sec
+        Start  67: firmware_network_cut
+ 25/162 Test #125: ble_can_firmware_corrupt ...........   Passed   35.58 sec
+        Start 115: radio_tcp_client
+ 26/162 Test   #2: compiler_profile_build_guard .......   Passed   15.83 sec
+        Start  70: firmware_network_disconnect
+ 27/162 Test #119: radio_can_firmware_corrupt .........   Passed   35.89 sec
+        Start  68: firmware_network_corrupt
+ 28/162 Test #115: radio_tcp_client ...................   Passed    7.00 sec
+        Start  19: can_collision_processes
+ 29/162 Test  #19: can_collision_processes ............   Passed   12.73 sec
+        Start 116: radio_ble_client
+ 30/162 Test #116: radio_ble_client ...................   Passed    0.91 sec
+        Start 107: radio_credentials
+ 31/162 Test #107: radio_credentials ..................   Passed    0.27 sec
+        Start 106: radio_sdk_policy
+ 32/162 Test #106: radio_sdk_policy ...................   Passed    0.00 sec
+        Start 108: radio_flow
+ 33/162 Test #108: radio_flow .........................   Passed    0.26 sec
+        Start 110: radio_pairing_cross_language
+ 34/162 Test  #66: firmware_network ...................   Passed   30.53 sec
+        Start 113: radio_auth_cross_language
+ 35/162 Test #110: radio_pairing_cross_language .......   Passed    0.36 sec
+        Start  59: firmware_usb
+ 36/162 Test #113: radio_auth_cross_language ..........   Passed    0.51 sec
+        Start 102: radio
+ 37/162 Test #102: radio ..............................   Passed    0.51 sec
+        Start 105: radio_ble
+ 38/162 Test #105: radio_ble ..........................   Passed    0.27 sec
+        Start  43: capture_ring_block
+ 39/162 Test  #59: firmware_usb .......................   Passed    1.07 sec
+        Start 101: radio_socket
+ 40/162 Test  #67: firmware_network_cut ...............   Passed   27.56 sec
+        Start 100: pulse_symbols
+ 41/162 Test #101: radio_socket .......................   Passed    0.28 sec
+        Start  96: power_quota
+ 42/162 Test #100: pulse_symbols ......................   Passed    0.45 sec
+        Start  99: pulse_hal
+ 43/162 Test  #68: firmware_network_corrupt ...........   Passed   16.33 sec
+        Start  97: program_verify
+ 44/162 Test  #96: power_quota ........................   Passed    0.50 sec
+        Start  20: can_bridge
+ 45/162 Test  #43: capture_ring_block .................   Passed    0.89 sec
+        Start  14: black_box
+ 46/162 Test  #99: pulse_hal ..........................   Passed    0.50 sec
+        Start  16: bsp_backbone
+ 47/162 Test  #97: program_verify .....................   Passed    0.71 sec
+        Start  15: black_box_flow
+ 48/162 Test  #20: can_bridge .........................   Passed    0.79 sec
+        Start  17: bus_hal_i2c_cache
+ 49/162 Test  #14: black_box ..........................   Passed    0.96 sec
+        Start  21: can_clock_core
+ 50/162 Test  #16: bsp_backbone .......................   Passed    1.05 sec
+        Start  95: power_quota_wire
+ 51/162 Test  #15: black_box_flow .....................   Passed    1.04 sec
+        Start  13: bench_timer
+ 52/162 Test  #17: bus_hal_i2c_cache ..................   Passed    1.03 sec
+        Start  61: firmware_manifest
+ 53/162 Test  #21: can_clock_core .....................   Passed    1.05 sec
+        Start  12: bench_storage
+ 54/162 Test  #95: power_quota_wire ...................   Passed    1.06 sec
+        Start  11: bench_storage_runtime
+ 55/162 Test  #13: bench_timer ........................   Passed    1.08 sec
+        Start  18: bus_hal
+ 56/162 Test  #18: bus_hal ............................   Passed    0.00 sec
+        Start   9: bench_hal
+ 57/162 Test  #61: firmware_manifest ..................   Passed    1.08 sec
+        Start  10: bench_leds
+ 58/162 Test  #70: firmware_network_disconnect ........   Passed   22.02 sec
+        Start  94: power
+ 59/162 Test  #12: bench_storage ......................   Passed    1.08 sec
+        Start 153: watchpoints
+ 60/162 Test  #11: bench_storage_runtime ..............   Passed    1.07 sec
+        Start  65: firmware_target
+ 61/162 Test   #9: bench_hal ..........................   Passed    1.07 sec
+        Start  60: firmware_boot
+ 62/162 Test  #10: bench_leds .........................   Passed    1.04 sec
+        Start 161: flow_cli
+ 63/162 Test  #94: power ..............................   Passed    1.08 sec
+        Start  57: entry_health
+ 64/162 Test #127: ble_can_firmware_disconnect ........   Passed   39.46 sec
+        Start  87: manual_rows
+ 65/162 Test #153: watchpoints ........................   Passed    1.59 sec
+        Start  92: platform_services_hal
+ 66/162 Test  #65: firmware_target ....................   Passed    1.36 sec
+        Start  93: platform_sim
+ 67/162 Test  #60: firmware_boot ......................   Passed    1.38 sec
+        Start 140: settings_flow
+ 68/162 Test  #57: entry_health .......................   Passed    1.18 sec
+        Start 160: twin_loop_and_counter
+ 69/162 Test  #87: manual_rows ........................   Passed    0.97 sec
+        Start  88: matrix_variant
+ 70/162 Test  #92: platform_services_hal ..............   Passed    1.09 sec
+        Start 141: startup_check
+ 71/162 Test  #93: platform_sim .......................   Passed    1.37 sec
+        Start   3: adc_gpio
+ 72/162 Test #140: settings_flow ......................   Passed    1.39 sec
+        Start   7: bench_console
+ 73/162 Test  #88: matrix_variant .....................   Passed    1.29 sec
+        Start   5: bench_can_receiver_error
+ 74/162 Test #160: twin_loop_and_counter ..............   Passed    1.53 sec
+        Start  64: firmware_proof
+ 75/162 Test #141: startup_check ......................   Passed    1.36 sec
+        Start  90: meter
+ 76/162 Test   #3: adc_gpio ...........................   Passed    1.32 sec
+        Start   6: bench_can
+ 77/162 Test   #7: bench_console ......................   Passed    1.27 sec
+        Start 150: usb_echo
+ 78/162 Test   #5: bench_can_receiver_error ...........   Passed    1.05 sec
+        Start 154: gen_definitions
+ 79/162 Test   #6: bench_can ..........................   Passed    0.51 sec
+        Start   4: bench_bus
+ 80/162 Test  #64: firmware_proof .....................   Passed    1.30 sec
+        Start   8: bench_diagnostics
+ 81/162 Test  #90: meter ..............................   Passed    1.29 sec
+        Start 145: topology_discovery
+ 82/162 Test #154: gen_definitions ....................   Passed    0.55 sec
+        Start 139: settings
+ 83/162 Test #150: usb_echo ...........................   Passed    1.03 sec
+        Start  63: firmware_master
+ 84/162 Test   #4: bench_bus ..........................   Passed    1.04 sec
+        Start 151: usb_hal
+ 85/162 Test   #8: bench_diagnostics ..................   Passed    1.03 sec
+        Start  62: firmware_plan
+ 86/162 Test #145: topology_discovery .................   Passed    1.04 sec
+        Start  56: entry
+ 87/162 Test #139: settings ...........................   Passed    1.27 sec
+        Start 152: usb_link_hal
+ 88/162 Test #161: flow_cli ...........................   Passed    5.96 sec
+        Start 147: topology_store
+ 89/162 Test  #63: firmware_master ....................   Passed    1.30 sec
+        Start  86: log_services
+ 90/162 Test #151: usb_hal ............................   Passed    1.29 sec
+        Start 142: storage_finalize
+ 91/162 Test  #62: firmware_plan ......................   Passed    1.29 sec
+        Start 149: usb_echo_entry
+ 92/162 Test  #56: entry ..............................   Passed    1.53 sec
+        Start 138: scheduler
+ 93/162 Test #152: usb_link_hal .......................   Passed    1.31 sec
+        Start 146: topology_plan
+ 94/162 Test #147: topology_store .....................   Passed    1.47 sec
+        Start  40: can_tunnel
+ 95/162 Test  #86: log_services .......................   Passed    1.58 sec
+        Start 159: twin_counter
+ 96/162 Test #159: twin_counter .......................   Passed    0.10 sec
+        Start 130: recorder
+ 97/162 Test #142: storage_finalize ...................   Passed    1.58 sec
+        Start  98: program_manager
+ 98/162 Test #149: usb_echo_entry .....................   Passed    1.58 sec
+        Start  42: capture_flow
+ 99/162 Test #138: scheduler ..........................   Passed    1.35 sec
+        Start  76: health_supervisor
+100/162 Test #146: topology_plan ......................   Passed    1.58 sec
+        Start  71: firmware_update
+101/162 Test  #40: can_tunnel .........................   Passed    1.72 sec
+        Start 134: row_manager
+102/162 Test #130: recorder ...........................   Passed    1.59 sec
+        Start  51: debug_control
+103/162 Test  #42: capture_flow .......................   Passed    1.41 sec
+        Start  78: ops_local
+104/162 Test  #76: health_supervisor ..................   Passed    1.39 sec
+        Start  85: log_flow
+105/162 Test  #71: firmware_update ....................   Passed    1.33 sec
+        Start  52: debug_cost
+106/162 Test  #98: program_manager ....................   Passed    2.39 sec
+        Start  82: io_runtime
+107/162 Test #134: row_manager ........................   Passed    1.26 sec
+        Start  79: services
+108/162 Test  #51: debug_control ......................   Passed    1.25 sec
+        Start  75: hal_headers
+109/162 Test  #78: ops_local ..........................   Passed    1.25 sec
+        Start  77: internal_bus
+110/162 Test  #85: log_flow ...........................   Passed    1.30 sec
+        Start  80: interpreter
+111/162 Test  #52: debug_cost .........................   Passed    1.36 sec
+        Start  34: can_clock_network
+112/162 Test  #82: io_runtime .........................   Passed    1.34 sec
+        Start  58: firmware_readback
+113/162 Test  #79: services ...........................   Passed    1.54 sec
+        Start  44: capture_ring
+114/162 Test  #75: hal_headers ........................   Passed    1.57 sec
+        Start  83: led_hal
+115/162 Test  #77: internal_bus .......................   Passed    1.60 sec
+        Start  39: can_example
+116/162 Test  #80: interpreter ........................   Passed    1.59 sec
+        Start 129: radio_stream
+117/162 Test  #34: can_clock_network ..................   Passed    1.61 sec
+        Start  74: generator
+118/162 Test  #58: firmware_readback ..................   Passed    1.62 sec
+        Start  45: checksum
+119/162 Test  #44: capture_ring .......................   Passed    1.62 sec
+        Start  84: led_manager
+120/162 Test  #83: led_hal ............................   Passed    1.62 sec
+        Start   1: sim_entry
+121/162 Test  #39: can_example ........................   Passed    1.60 sec
+        Start 135: runtime_services
+122/162 Test #129: radio_stream .......................   Passed    1.60 sec
+        Start  73: generated
+123/162 Test  #74: generator ..........................   Passed    1.57 sec
+        Start 131: remote_commands
+124/162 Test  #45: checksum ...........................   Passed    1.59 sec
+        Start  41: canard_sparse
+125/162 Test  #84: led_manager ........................   Passed    1.57 sec
+        Start  46: context_priorities
+126/162 Test   #1: sim_entry ..........................   Passed    1.59 sec
+        Start  48: crash_policy
+127/162 Test #135: runtime_services ...................   Passed    1.58 sec
+        Start  81: io_access
+128/162 Test  #73: generated ..........................   Passed    1.56 sec
+        Start  35: can_completion
+129/162 Test #131: remote_commands ....................   Passed    1.57 sec
+        Start 136: safety_supervisor
+130/162 Test  #41: canard_sparse ......................   Passed    1.56 sec
+        Start  49: deadline_clock_hal
+131/162 Test  #46: context_priorities .................   Passed    1.57 sec
+        Start  50: debug_condition
+132/162 Test  #48: crash_policy .......................   Passed    1.59 sec
+        Start  47: cpu_profile
+133/162 Test  #81: io_access ..........................   Passed    1.58 sec
+        Start  55: diagnostics
+134/162 Test  #35: can_completion .....................   Passed    1.59 sec
+        Start  53: device_commands
+135/162 Test #136: safety_supervisor ..................   Passed    1.59 sec
+        Start 137: sampler
+136/162 Test  #49: deadline_clock_hal .................   Passed    1.58 sec
+        Start 132: resources
+137/162 Test  #50: debug_condition ....................   Passed    1.58 sec
+        Start 133: row_adc
+138/162 Test  #47: cpu_profile ........................   Passed    1.54 sec
+        Start  54: device_registry
+139/162 Test  #55: diagnostics ........................   Passed    1.57 sec
+        Start  36: can_driver
+140/162 Test  #53: device_commands ....................   Passed    1.56 sec
+        Start 104: radio_ble_transport
+141/162 Test #104: radio_ble_transport ................   Passed    0.17 sec
+        Start 144: topology_apply
+142/162 Test #137: sampler ............................   Passed    1.54 sec
+        Start 143: system
+143/162 Test #143: system .............................   Passed    0.12 sec
+        Start 111: radio_pairing
+144/162 Test #111: radio_pairing ......................   Passed    0.00 sec
+        Start 114: radio_security
+145/162 Test #114: radio_security .....................   Passed    0.00 sec
+        Start  72: flow_channel
+146/162 Test  #72: flow_channel .......................   Passed    0.01 sec
+        Start 148: usb_echo_client
+147/162 Test #148: usb_echo_client ....................   Passed    0.08 sec
+        Start 109: radio_pairing_client
+148/162 Test #132: resources ..........................   Passed    1.56 sec
+        Start 112: radio_auth_client
+149/162 Test #109: radio_pairing_client ...............   Passed    0.09 sec
+        Start  91: mode_manager
+150/162 Test  #91: mode_manager .......................   Passed    0.00 sec
+        Start  89: message_codec
+151/162 Test  #89: message_codec ......................   Passed    0.01 sec
+        Start 155: asm_tests
+152/162 Test #112: radio_auth_client ..................   Passed    0.08 sec
+        Start 157: cpu_profile_decode
+153/162 Test #155: asm_tests ..........................   Passed    0.06 sec
+        Start 103: radio_ble_client_profile
+154/162 Test #157: cpu_profile_decode .................   Passed    0.06 sec
+        Start 156: diagnostic_reset_fence
+155/162 Test #103: radio_ble_client_profile ...........   Passed    0.06 sec
+        Start 158: vm_wake_decode
+156/162 Test #156: diagnostic_reset_fence .............   Passed    0.04 sec
+        Start 162: flow_identity_fixtures
+157/162 Test #158: vm_wake_decode .....................   Passed    0.05 sec
+158/162 Test #144: topology_apply .....................   Passed    0.58 sec
+159/162 Test #133: row_adc ............................   Passed    1.56 sec
+160/162 Test #162: flow_identity_fixtures .............   Passed    0.15 sec
+161/162 Test  #54: device_registry ....................   Passed    1.57 sec
+162/162 Test  #36: can_driver .........................   Passed    1.57 sec
+
+100% tests passed, 0 tests failed out of 162
+
+Total Test time (real) = 206.55 sec
