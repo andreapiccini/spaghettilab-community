@@ -1,0 +1,34 @@
+{
+  "reference": {
+    "svc_time_now": {
+      "frame_bytes": 32,
+      "code_bytes": 36
+    }
+  },
+  "candidate": {
+    "hal_native_timer_mark": {
+      "frame_bytes": 32,
+      "code_bytes": 48
+    },
+    "hal_native_timer_value": {
+      "frame_bytes": 64,
+      "code_bytes": 842
+    },
+    "nativeTimerTickHook": {
+      "frame_bytes": 32,
+      "code_bytes": 16
+    },
+    "svc_time_now": {
+      "frame_bytes": 32,
+      "code_bytes": 28
+    },
+    "timeNowObserved": {
+      "frame_bytes": 32,
+      "code_bytes": 46
+    }
+  },
+  "scope": "Direct Xtensa ENTRY frame sum through observer; not a whole task high-water proof. Only diagnostic, no allocated stack changed",
+  "extra_direct_frame_bytes": 96,
+  "temporary_direct_frame_cap_bytes": 128,
+  "passed": true
+}

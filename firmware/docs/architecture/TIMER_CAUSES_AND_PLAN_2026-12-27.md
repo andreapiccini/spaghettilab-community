@@ -225,3 +225,37 @@ watchpoint eScheduler UBSan,concorrenza bus/log,composizione conWakeBitsON sullo
 host e una cattura fisica avviata dalwatchpoint. Guard55nuovoPASS,boot736/crash0.
 Build dopo correzione preset OFF riproduce esattamente lo stessoBIN5f91fa98.
 Evidenze: tools/evidence/2026-12-27-bus-empty-r9. Il target tutti<10 resta aperto.
+
+
+## R10 — cosa è accertato sul tick e cosa resta da separare
+
+La sonda versione3 conserva la lettura originale della VM e la racchiude fra
+due letture di CCOUNT. Il punto del tick è dentro l'ISR Core1, prima del lavoro
+del kernel SDK. Il push successivo è spostato temporaneamente in un helper Flash:
+questa immagine è diagnostica, non un nuovo candidato normale.
+
+- 38.626attese: media7,045254µs, massimo796µs,413oltre10 e2oltre100.
+- Tick nei40µs precedenti ilclock in1.423campioni(3,68%). Fra i413oltre10,
+  260(62,95%) hanno questa associazione;153non la hanno.
+- 781tick sono successivi all'inizio delbracket;53bracket durano oltre2µs.
+  Le785timeline non valide sono contate e conservate. Gli otto massimi restano
+  nel report anche quando l'associazione è invalida.
+- Il massimo796 cade a+5,028646s: il punto deltick è a+783,77µs dalla scadenza,
+  quindi non spiega l'intero ritardo. Ilbracket delclock dura1,029µs.
+
+**Accertato:** esiste un'associazione forte con iltick per una parte dei residui.
+**Non accertato:** durata esclusiva dell'ISR, tempo nel lock delkernel, causa dei
+153eventi senzaassociazione, origine esatta del796. Non chiamare il796risolto o
+attribuirlo automaticamente allaFlash. La vicinanza al5,029234s dellaR5 è un
+indizio riprodotto da seguire.
+
+Ilcodice SDK5.5.4 mostra che iltickCore1 chiama `xTaskIncrementTickOtherCores`,
+che entra nel lockdelkernel condiviso e può richiedere un cambio ditask. Ilcodice
+ProgramManager conferma che dopo la prova inizialedi5s Comm salva SHA256,nome e
+slotattivo con tre `settings_write`. Sono percorsi verificati nelcodice; manca
+ancora l'appaiamento temporale per attribuire ilpicco alla persistenza.
+
+R10rimossa: R9normale5f91esatta ripristinata e confermataSDK,guard60PASS,
+boot738/crash0/Standby/vuoto/16FREE/radioOFF/INFO. NessunJTAG. Evidenze in
+`tools/evidence/2026-12-27-tick-pair-r10`. Ilciclo resta aperto: misurare il lavoro
+interno delkernel e l'intervallo di persistenza prima di scegliere la correzione.

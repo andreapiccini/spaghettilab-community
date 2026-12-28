@@ -112,3 +112,53 @@ conserva i valori nella cache: il solo default OFF dell'opzione non ripristina
 una precedente build R8 dopo R9. Questa correzione di configurazione non cambia
 il profilo R9 già compilato; verificarne immagine e macro con una ricompilazione
 prima del checkpoint. Per il ritorno immediato usare sempre il BIN R8 esatto.
+
+
+## R10 — sonda tick appaiata, prima di correggere il residuo
+
+R9 checkpoint08df496/5f91fa98:media7,000866µs/max36,737oltre10su82.019,
+CPU88,991%aggregata/work41.501,07/s. Inentrambe lefinestre la maggiorpartedegli
+eventioltre10 cade inunabin di100µs delmillisecondo. È correlazioneperiodica,
+nonprovaesclusiva deltick o dell'interaduratadell'ISR.
+
+La sondaNativeprecedente aggiunge174Bselezionati e nonentra conR9IRAM8155B.
+R10nonsposta i simboli normali:riusa solo ilringEntryFlash e iltrasferimento
+logfinale,ma nonstrumenta callbackGPTimer o interpreter_resume. Registra invece
+una singola CCOUNTvolatile inunpiccolohookTickCore1 SDKregistrato all'avvio.
+SDK5.5.4port_systick.c chiama esp_vApplicationTickHook prima delkernel tick;
+è un punto internoall'ISR,noningresso/uscitacompleti. NessunSDKmodificato,
+nessunaIRQmascherata e nessun tick rimosso. Contare l'interohookIRAM+letterali+
+padding entro8192B insiemeaisimbolinormali;se nonentra,noncaricare.
+
+Nelservizio time_now due CCOUNT inquadranolastessa lettura originaledell'orologio.
+La copia sullo stackVM e laraccolta vengono delegate aunhelperFlash dopo la
+lettura;stessi risultato/errori push,nessun dato osservatore prima deltimestamp.
+Questocoldsplit è solodiagnostico,nonèpresentatocomemiglioramentonormale.
+Un'IRQfra lelettureè rilevata dall'intervallodiCCOUNT;le associazioni diventano
+ambigue e sono contate,noneliminate dalle statisticheVM. Ilcollectorricostruisce
+lafasealtick dalringgiàcompletato e conservagli8massimiglobaliancheseassociazione
+nonvalida. Intervalliwall,nonduratacertificataSysTick. Confrontare anche iltasso
+coincidenzeticksottosoglia/oltresoglia,non solo lamaggiore traccia.
+
+Reportversion3 e602word(18header+8record73):conteggiosampleallineatoallafixture,
+invalid/futuretick/spanclock>2µsvisibili,nessunfiltro dei tempi reali. Dati≤4096B,
+stackextra≤64B,nessunaAPIwire/prodnew,stessiflagfunzionali/SDK/radioREADY.
+La sonda è ammessa solo per fixturefd32c056:ilpeer nonusa time_now;perwait si
+registrasoltantoctx0. Gli altriprogrammimantengonorisultatifunzionalima nonsono
+una campagnadiagnosticavalida.60sfisici,reportvialogdopoStop/Delete,nienteJTAG.
+Poi ritorno5f91esattoSDK/guard,archiviare/rimuoveresonda. NessunacorrezioneIRQ
+prima deldato,nessunclaimcausaleesclusivodalsolocoincidere. Autorizzazionetiming
+correntevalida,nessunmain/tag/eFuse.
+
+
+R10 prima del caricamento: build/audit8171BIRAM,2968Bdati. Le frame ENTRY dirette
+sono svc_time_now32B,helper32B,collector64B:rispettoalservizionormale32B,
++96B,quindinonrispettanoilpreventivo64B. Nessuncaricamentoancora. Perlasola
+sondarivedere ilpreventivo afino128Bdi frame diretteaggiuntive;nostatoheap,
+nessunarrayautomaticogrande,nessunostackallocatocambiato(16KiBRuntime).
+La revisioneè unbudgettemporaneodeldiagnostico,nonunasogliatimer/safetyallargata,
+né unnuovocosto delnormalR9. Nonèunaprovadelmassimostackdell'interotask:
+memcpy/memsetsonoicallcondivisigiàpresenti,controllare avvio/protezioni/cleanup.
+Delegaarchitetturaleutentevalida;preferirequestapiccolaumentotemporaneo a
+cambiareilpercorsoosservatoperinseguireunaframearbitraria. Restano8KiBIRAM e
+4KiBdati comeprima. DefaultsondaOFF,ritornonormaleesatto5f91.

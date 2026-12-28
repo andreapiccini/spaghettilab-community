@@ -2494,3 +2494,32 @@ superare8192B: la sonda Native precedente conta tutto il callback e aggiunge
 wrapper Rows Flash avrebbe un profilo diverso: potrebbe localizzare Scheduler,
 ma i massimi Rows non rappresenterebbero R8 normale. Suggerisci un'alternativa
 misurabile o un'analisi mirata. Solo Codex hardware; non modificare sorgenti.
+
+
+## CODEX-162 — R9 positiva, R10 associa il tick ma non risolve il residuo
+
+R9 checkpoint08df496/5f91fa98:82.019attese/media7,000866/max36/737oltre10,
+CPU88,991%aggregata,work41.501,07/s. Testbus/watch/SchedulerUBSan,threadedbus,
+composizioneWakeBitsONhost,watchcapturefisico eguard55PASS. ConfigpresetOFF
+espliciti corretta e ricompilata:BIN identico. Nessunall<10 ancora.
+
+R10version3:sonda tickhookCore1prima delkernel,clockbracket,nessunSDKmodificato
+o IRQmascherata;IRAM8171,dati2968,frame dirette+96temporanee entro128(16KiBstack
+allocato invariato).38.626attese/media7,045254/max796/413oltre10/2oltre100.
+Tickentro40µs in1423/38626totali e260/413oltresoglia;153late senzaassociazione.
+781tick dopo inizio bracket,53bracket>2µs,785timeline invalide contate. Primo796
+a+5,028646s:tick+783,77,bracket1,029µs,Scheduler;non spiega l'intero ritardo.
+R5aveva1440a+5,029234s. NON filtrare startup o chiamareFlashcausa accertata.
+
+Fonte SDK: xPortSysTickHandler chiama xTaskIncrementTickOtherCores(definito in
+altro oggetto tasks.c):entra nel xKernelLock epuòchiedereyield. ProgramManager:
+dopo5sTrialOK Comm fa3settings_write(SHA,nome,slot). Prossima sonda mira durata
+routinekernel e intervallo di queste3scritture,senza modificareSDK. Possibile
+linkerwrap_xTaskIncrementTickOtherCores da verificare sulcallsite,nonassumere
+che sia intercettato. TmrSvc eRuntime sono entrambi priorità1,daemon nonpinned
+nelSDKattuale;precedente pinCore0scartato suvecchioe10dominato da~174µs medi,
+non riusarequelrisultato come prova attuale. FREERTOS_PERFORMANCE esiste già ma
+fu scartato suvecchioprofilo(19,31µs/max328);servono prima dati mirati.
+
+R10archiviata/rimossa;sulla scheda R9esatta/SDK/guard60PASS boot738/crash0,
+Standby/vuoto/16FREE/radioOFF/INFO. Target<10aperto,continuiamo atomici.
