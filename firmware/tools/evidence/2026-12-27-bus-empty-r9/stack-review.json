@@ -1,0 +1,14 @@
+{
+  "scope": "Xtensa ENTRY publishAt frame versus R8, not whole task stack high-water proof",
+  "reference": {
+    "frame_bytes": 816,
+    "code_bytes": 2193
+  },
+  "candidate": {
+    "frame_bytes": 816,
+    "code_bytes": 2144
+  },
+  "extra_bytes": 0,
+  "cap_extra_bytes": 16,
+  "passed": true
+}

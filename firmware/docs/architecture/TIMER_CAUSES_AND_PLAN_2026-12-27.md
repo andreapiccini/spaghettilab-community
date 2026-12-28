@@ -206,3 +206,22 @@ checkpoint utile, non la soluzione del target di tutti i picchi sotto 10 µs.
 Il residuo normale da38 µs non è ancora attribuito a una specifica istruzione;
 la precedente traccia ha anche eventi Scheduler/publish da affrontare.
 Evidenze: tools/evidence/2026-12-27-row-empty-r8. Ritorno esatto alla R6 5c8.
+
+
+## R9 — eliminato il giro dei destinatari vuoti
+
+`publish` conserva il ciclo originale dei48destinatari quando deve notificare
+qualcuno o segnalare overflow. Quando entrambe le maschere sono vuote evita
+soltanto quel lavoro senza effetti. Callback, osservatori, inoltri e commit restano
+invariati. R5 con enumerazione ctz resta separata e non adottata.
+
+Due60s normali: **82.019attese, media7.000866µs, massimo36µs,
+737oltre10µs**, zero anticipi/crash. Lavoro utile41501.07giri/s,
+CPU aggregata88.991%. RispettoR8 si riduce la coda,
+con media e CPU preservate. Il picco residuo normale non è ancora attribuito.
+
+RAMstatica+0,framepublish816B invariato,IRAM8.155B,SDK invariato. Passano bus,
+watchpoint eScheduler UBSan,concorrenza bus/log,composizione conWakeBitsON sullo
+host e una cattura fisica avviata dalwatchpoint. Guard55nuovoPASS,boot736/crash0.
+Build dopo correzione preset OFF riproduce esattamente lo stessoBIN5f91fa98.
+Evidenze: tools/evidence/2026-12-27-bus-empty-r9. Il target tutti<10 resta aperto.

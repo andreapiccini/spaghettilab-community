@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "scope": "R9 empty delivery masks avoid no-op scan on R8, protected boot, no diagnostic observer",
+  "image_sha256": "5f91fa98c5fe57daf20c522fbbc07bb23293c03311d7ef0911eafb27b4390982",
+  "image_bytes": 1443152,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "boot_count_before_upload": 735,
+  "firmware_begin_seconds": 16.786252915975638,
+  "last_chunk_sent": 2818,
+  "firmware_end_request_id": 1893617051,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 1893617051
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 1893617051
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.26061854197178,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 82.76217666699085,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true,
+  "full_local_receipt_sha256": "fa92427f12c0df6f45b8d419c4bab735afa3df6c0a7a43759e767f1fed30e391",
+  "archive_scope": "Complete outcome and SDK evidence; bulk upload ACK/log events retained locally with SHA256, summarized here",
+  "events_count": 4,
+  "events_sdk_results": [
+    {
+      "result": {
+        "ok": true
+      }
+    }
+  ],
+  "events_before_postboot_hello_count": 2911,
+  "events_before_postboot_hello_sdk_results": []
+}

@@ -2463,3 +2463,34 @@ R7 diagnostica sulla R6:38.401attese/media7,218093/max53,709oltre10,5oltre40;8ma
 R8 in preparazione: prefisso righe vuote con primo completamento locale copiato,stesso budget32 e applicazione dopo setting;predicati hintwork/source/fault/epoch originali,confrontoSafetyepochatomici compatto. Solo no-work autoritativo ritorna;percorso completo invariato appena necessario. Zero stato statico nuovo,capIRAM8192 e+64Bstackmax. Primo tentativo build respinto prima flash perché definizioneCMakeposta tardinonpropagava:conservato,corretto inR8b prima deicomponenti. Non adottato ancora.
 
 Serve una proposta motivata sui residui Scheduler/publish e sul confine prima del servizio, senza assumere cache/mutex dal solo wall. R5WakeBits resta non adottata:seconda finestra picco1440 a+5,029s,causaNONaccertata;controlloR3senza quelpicco. Non ignorare trialiniziale. Puoi leggere nuova evidenza tools/evidence/2026-12-27-residual-rows-r7 e TIMER_CAUSES_AND_PLAN. Non scrivere sorgenti o controllare hardware.
+
+
+## CODEX-161 — R8 checkpoint positivo e R9 in prova
+
+R8 confermata: BIN c4e18959622444d487c7348646a3cdac38d479ab37ef82d30e3c239160b55054,
+commit fd4f59a pushato. 82.248 misure in due60s, media7,021447µs, massimo38µs,
+897 oltre10, zero anticipi/crash. Lavoro41.401,07/s e CPU aggregata89,009%,
+contro R6 39.121,09/s e89,972%.
+
+Il prefisso RowManager copia la prima notice locale e la applica dopo setting;
+il budget resta32 e i predicati work/source/fault/epoch restano invariati.
+RAM statica+0, catena stack+48B entro64, IRAM8155/8192B. Getter Safety compatto
+in Flash: i tentativi con entrambi i simboli in IRAM superavano il limite e
+non sono stati caricati. Passano3gruppi UBSan,2threaded, il caso localqueue e
+8casi fisici debug/capture. Guard49 fresco PASS, boot735/crash0. La prima prova
+debug46 non parte per asset mancanti: errore conservato, poi soli asset copiati
+e nuova esecuzione48 PASS.
+
+R9 prova un if(to_wake || overflow) attorno al ciclo48 originale, senza ctz:
+R5 WakeBits resta non adottata. Con maschere presenti tutto è identico; quando
+sono entrambe vuote il ciclo esegue48 no-op accertati. R4d aveva localizzato
+26–38µs in quel tratto e R7 aveva due eventi Scheduler. NON attribuiamo
+retroattivamente il38 normale a quel ciclo. BIN5f91fa98, IRAM8155, static0,
+framepublish816→816B, SDK invariato; comandi50install/51physical60s accodati.
+
+Serve un modo per catturare fase IRQ/cache del residuo sul profilo8155 senza
+superare8192B: la sonda Native precedente conta tutto il callback e aggiunge
+174B, quindi non entra nella R8. Non togliere funzioni. Un'eventuale sonda con
+wrapper Rows Flash avrebbe un profilo diverso: potrebbe localizzare Scheduler,
+ma i massimi Rows non rappresenterebbero R8 normale. Suggerisci un'alternativa
+misurabile o un'analisi mirata. Solo Codex hardware; non modificare sorgenti.

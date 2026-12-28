@@ -104,3 +104,15 @@ Guard49frescoPASS,boot735/crash0/Standby/vuoto/16FREE/radioOFF/INFO.
 Piano/cause/limiti inTIMER_CAUSES_AND_PLAN_2026-12-27.md ed evidenze row-empty-r8.
 Solo checkpoint,nonchiusuratarget<10;continuare diagnosi mirata sulresiduo.
 Nessunmain/tag/release;ritorno5c8R6. Owner156attivo,dopocomando49,prossimo50.
+
+
+### Checkpoint R9, continuare sul residuo
+
+R9BIN5f91fa98,preset timer-bus-empty-wake-candidate:82.019misure/due60s,
+media7,000866/max36/737oltre10/zeroanticipi/crash. CPU/work nelcombined-summary
+bus-empty-r9;static+0,IRAM8155,framepublishinvariato.3gruppiUBSan+threadedbus+
+composizioneWakeBitsONhost+watchcapturefisicoPASS. Guard55frescoPASS,boot736/
+crash0/Standby/vuoto/16FREE/radioOFF/INFO. Targettutti<10ancoraaperto,prossima
+sonda tick appaiata senza spostare i simboli normali. Owner156attivo,prossimo56.
+Nessunmain/tag/release. RitornoR8c4e esatto. PresetbaseOFFespliciti impediscono
+flag residui nella cache;nuovabuild riproducestessaimmagine5f91.

@@ -1,0 +1,61 @@
+{
+  "completed": true,
+  "scope": "R9 VM publish still delivers system watch observer with empty user wake masks, triggered digital capture; no external accuracy claim",
+  "cases": [
+    {
+      "name": "Float threshold29to31 starts correlated10000sample1MHz capture",
+      "passed": true,
+      "handle": {
+        "watchpoint": 16,
+        "generation": 1
+      },
+      "capture_id": 1,
+      "blocks": 40,
+      "bytes": 20000,
+      "sha256": "28b4f41a7f3ee6d8cc87272db6e09c6d3566551fd4d18702b041a21658272a85",
+      "signal_source": "VM-generated float, static row2 input"
+    }
+  ],
+  "stops": [],
+  "faults": [],
+  "capture_blocks": 40,
+  "fixture_hashes": {
+    "conditional.sbp": "02cb3cd538a7ba81e4d606936a87ca5777ce0a66b4b64ee37170d315471479b5",
+    "watch-capture.sbp": "29043a2916873b25b22fb1333a680dd0cef111a4bd970f739c6705f65d1a096c"
+  },
+  "boot_before": 736,
+  "crash_before": 0,
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "watch_capture_completed": true,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 52.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 736,
+  "crash_after": 0,
+  "archive_after": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "cleanup_completed": true
+}

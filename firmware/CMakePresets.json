@@ -13,7 +13,9 @@
       "binaryDir": "${sourceDir}/build/sim",
       "cacheVariables": {
         "SBB_TARGET": "sim",
-        "SBB_BOARD": "backbone"
+        "SBB_BOARD": "backbone",
+        "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
       }
     },
     {
@@ -26,7 +28,9 @@
         "SBB_BOARD": "backbone",
         "SBB_MICRO": "esp32s3",
         "IDF_TARGET": "esp32s3",
-        "SDKCONFIG": "${sourceDir}/build/board/sdkconfig"
+        "SDKCONFIG": "${sourceDir}/build/board/sdkconfig",
+        "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
       }
     },
     {
@@ -390,6 +394,13 @@
       "inherits": "timer-debug-empty-candidate",
       "cacheVariables": {
         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "ON"
+      }
+    },
+    {
+      "name": "timer-bus-empty-wake-candidate",
+      "inherits": "timer-row-empty-prefix-candidate",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "ON"
       }
     }
   ],

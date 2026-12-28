@@ -1042,6 +1042,11 @@ if(SBB_EXPERIMENT_ROW_EMPTY_PREFIX)
 endif()
 
 
+option(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD "Skip wake enumeration only when both delivery masks are empty" OFF)
+if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
+  add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
+endif()
+
 if(NOT SBB_TARGET)
   set(SBB_TARGET sim)
 endif()

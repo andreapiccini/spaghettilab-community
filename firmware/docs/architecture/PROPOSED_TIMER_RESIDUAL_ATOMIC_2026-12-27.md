@@ -95,3 +95,20 @@ R8bcompilamacrocorretta maIRAMesatta8211B,19oltre8192:NONcaricata. R8c mantiene 
 R8c8203B,ancora11oltrecap:NONcaricata. R8daccumula i treindicatoriatomici work/source/fault inuna mascheralocale;ogni valore nonzero richiede ilcorpocompleto. Sempre stessi acquire/seqcst,trelettureancheinpresenzadilavoro,nessun dato persistente o protezione rimossa.
 
 R8d8203B,ancoraoltrecap:NONcaricata. R8e lascia ilnuovogetterepochcompatto inFlash,e sposta soltanto ilwrapper inIRAM:nessun cambiologicoultimo,stessocontrollohelper. Nonaumentareilcap né cambiareprotezioni/compiler. Misurare ilpercorso complessivo,nonpresumerecheilgetterFlashimpedisca ilbeneficio.
+
+
+## R9 — nessuna scansione dei risvegli quando entrambe le maschere sono vuote
+
+CheckpointR8fd4f59a,immaginec4e,82.248misure/media7,021447/max38/CPUaggregata89,009/work41.401,07. R7aveva anchedueeventiScheduler;R4didentifica ilciclodelivery/wake26,88–37,75µs nei massimi diagnostici. Ilcorpodi publishAt è invariato fraR4d eR8 salvoflagprovenientiR6che riguardanodebug. Non attribuire retroattivamente il38normale a quelciclo senza una traccia appaiata:è un costoevitabileaccertato,non ancora ilmassimo normaleaccertato.
+
+Ilcodice visita48destinatari anche con to_wake=overflow=0. Inquestocaso ogniif èfalso,nessunhook/log vieneeseguito. R9aggiunge soltanto uniflocale attorno allostessociclo:entrambevuote→nessunloop;altrimenti identicoordine0..47,warningprima hook,stessemaschere e callback. Nessunreturnanticipato che salti epiloghi/sonde. BUS_WAKE_BITS restaOFF:nonriusaR5ctz,non nascondeil1440fallito. Nessuna variazionepercallbackazione/observer/remoti giàeseguiti prima delciclo o commit/qualità/code/payload. Zero RAMstatica/heap/API/stati nuovi,stackframepublishmassimo+16B ammesso senza ridurre stack. CompatibilitàtotaleISA/Flow/storage,nessunperiodo o soglia cambiati;flagdefaultOFF,presetderivataR8.
+
+Rischio:graffe condizionali e composizione conWakeBitsON nelle buildnondibanco. Dopo beneficio testbus con entrambezero,solowake,solooverflow econfine31/32/47 piùsuiteoriginale,compilareancheflagcombinata. PrimaSDKinvariato/IRAM≤8192B/cachesafe,unminutoscheda stessa fixture/radioREADY,confrontomedia/max/CPU/lavoro. RitornoesattoR8c4eSDK/guardsepeggiora. Se utileconfermare econtinuare sulla causaresidua fino target<10;nessunmain/tag. Piani timing giàautorizzati dall'utente.
+
+
+Riproducibilità delle preset: impostare esplicitamente OFF per i due nuovi flag
+nelle basi board/sim, prima delle sovrascritture ON delle candidate. CMake
+conserva i valori nella cache: il solo default OFF dell'opzione non ripristina
+una precedente build R8 dopo R9. Questa correzione di configurazione non cambia
+il profilo R9 già compilato; verificarne immagine e macro con una ricompilazione
+prima del checkpoint. Per il ritorno immediato usare sempre il BIN R8 esatto.

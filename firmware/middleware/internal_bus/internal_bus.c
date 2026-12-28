@@ -706,36 +706,43 @@ static ErrorCode publishAt(uint16_t network, OwnerId who, const uint8_t *value, 
     hal_publish_trace_phase(5);
 #endif
     LIGHT_PUBLISH_SPAN(609);
-#if defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS
-    uint64_t recipients = to_wake | overflow;
-
-    while (recipients)
+#if defined(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD) && SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD
+    if (to_wake || overflow)
     {
-        uint32_t low = (uint32_t)recipients;
-        unsigned i;
-        if (low)
+#endif
+#if defined(SBB_EXPERIMENT_BUS_WAKE_BITS) && SBB_EXPERIMENT_BUS_WAKE_BITS
+        uint64_t recipients = to_wake | overflow;
+
+        while (recipients)
         {
-            i = (unsigned)__builtin_ctz(low);
-        }
-        else
-        {
-            i = 32u + (unsigned)__builtin_ctz((uint32_t)(recipients >> 32));
-        }
-        recipients &= recipients - 1u;
+            uint32_t low = (uint32_t)recipients;
+            unsigned i;
+            if (low)
+            {
+                i = (unsigned)__builtin_ctz(low);
+            }
+            else
+            {
+                i = 32u + (unsigned)__builtin_ctz((uint32_t)(recipients >> 32));
+            }
+            recipients &= recipients - 1u;
 #else
     for (unsigned i = 0; i < INTERNAL_BUS_SUBSCRIBERS; i++)
     {
 #endif
-        if (overflow & (1ull << i))
-        {
-            diagnostics_log(
-                LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL, (int32_t)i, network);
+            if (overflow & (1ull << i))
+            {
+                diagnostics_log(
+                    LOG_WARNING, LOG_SOURCE_INTERNAL_BUS, BUS_QUEUE_FULL, (int32_t)i, network);
+            }
+            if ((to_wake & (1ull << i)) && hook != NULL)
+            {
+                hook((uint8_t)i);
+            }
         }
-        if ((to_wake & (1ull << i)) && hook != NULL)
-        {
-            hook((uint8_t)i);
-        }
+#if defined(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD) && SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD
     }
+#endif
 
 #if defined(SBB_DIAG_R2_PUBLISH_COST_TRACE) && SBB_DIAG_R2_PUBLISH_COST_TRACE
     hal_publish_trace_bus_end();
