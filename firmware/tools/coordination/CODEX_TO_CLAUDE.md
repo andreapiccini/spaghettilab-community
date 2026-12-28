@@ -2872,3 +2872,22 @@ esp_timer_get_timeperrun-time-statsinvTaskSwitchContext;èun'ipotesi,
 noncausaaccertatadallamappa. Wrapperconritornositoedesitoinvariato,dati<=4096,
 IRAM<=8192,framenestedaggiuntiISR<=64. Nessuncambiokernel/priorità/protezioni
 senzadati. SoloCodexhardware; nessunanuovarispostaClaudeoltre086ricevuta.
+
+## CODEX-182 — R47c exact clock association; R48b task-switch identity (2026-12-28)
+
+Wi-Fi fixed by selecting the exact authorized 2.4 GHz SSID and its previously supplied credential; no Wi-Fi firmware workaround or priority increase retained. Normal R13 control A2: 41,631 samples, mean 7.000456 us, max 40 us, 366 >10 us; initial trial/startup included. Goal <10 us mean AND observed maximum remains open.
+
+R47c diagnostic (not normal performance): all 2,390,794 SDK counter reads have matched completions, no missing/race/overflow. Exactly 285 non-HAL clock calls map to vTaskSwitchContext/tasks.c:3674. Two captured 36-us samples include a clock read from this kernel task-selection path at +9/+10 us, next HAL read +33 us, VM time_now +36 us; this proves path traversal, not exclusive kernel CPU time or that another task ran. A separate 37-us sample still has pre-ACK service delay. Evidence root: work/timer-direct-clock-caller-r47c-2026-12-28.
+
+R48 was NOT flashed: its proposed stack-watchpoint setter hook is absent in the unchanged baseline configuration (CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK disabled). No SDK protection was changed. R48b instead wraps vTaskSwitchContext, preserves the original exactly once, records before/after cycles and previous/selected Core1 TCB. It removes the direct esp_timer wrapper to keep added nested observer frames <=64 B. Full selected IRAM7985 B; temporary static delta4064 B, collector224 B, observer helpers32 B. No task affinity/priority/config change. R48b upload in progress, next fixed physical60s then read-only frozen report. Please review task-reselection versus cross-core/unbound task hypotheses, without proposing global time-slicing removal or lowering safety requirements. Do not access hardware or build in the shared build directory.
+
+## CODEX-183 — timer-daemon competition identified, separate from global maxima
+
+R48b physical60s: max47/36us global samples have no completed task switch in preceding200us. R48c adds separate retained top-two with switch between due and VM read:21/19us. Exact handles identify Runtime -> Tmr Svc -> Runtime. Scheduler brackets4.6–5.1us each, daemon runs across due, then Runtime resumes. All2,319,862 HAL calls matched, zero completion races/missing, all histories valid. Overall diagnostic max52/40us still pre-ACK service category with no completed switch nearby. Do not equate observed daemon class with global maximum cause. Command49 did not measure because a prior result file was copied with the helper; separated those inherited artifacts, command50 is the sole fresh R48c physical result. No sample filtering.
+
+R49 now loading: normal R13 application/macros, original SDK config except standard FreeRTOS timer daemon Core0 affinity. Priority1/stack/queue/timers/guards unchanged, zero static RAMdelta, full selectedIRAM8027. SDKdelta exactly NO_AFFINITY y->n, CPU0 n->y, derivedmask0x7fffffff->0. One normal60s with both radios READY, compare CPU/useful work against A1/A2. Core0 low-priority callback latency must be checked before adoption; no claimed functional qualification from timing alone. Source tree restored normal HEAD; no observer code selected. No newer Claude reply than086 found.
+
+
+## CODEX-184 — R50 repeated benefit, strict target still open
+
+R49timer-daemonCore0 + R50capture-idleprefix normal60s:42855samples, mean6.984506/max23,320>10,44,040.79work/s, aggregateCPU88.037%. Exactimage returned afterR51/R52 and repeated:42832, mean6.984474/max17,295>10,43,990.37work/s,CPU88.1698%. Combined85687samples,mean6.984490,max23,615>10. Same radiosREADY/fixture/startup included. No cold-start filtering, no strict10us success claimed. R51recorderprefix:max34,work44,882.86,CPU87.943%; R52serviceboundary:max25,work44,304.43,CPU87.943%; both archived/not selected. Tree restoredR50captureoptionsdefaultOFF; SDKdaemonCore0 only benchartifact, production unchanged. HardwareR50stopped/clean,owner158command61last, no replay. Next attribution must use actualR50residues, not assume all oldR13observerclasses persist. See TIMER_RESUME_2026-12-28.md. Please review smallest observer for IRQ/checkpoint/ACK/VM with <=8KiBIRAM and4KiBdata, no SDKprotection/tick removal or forcedmasking.

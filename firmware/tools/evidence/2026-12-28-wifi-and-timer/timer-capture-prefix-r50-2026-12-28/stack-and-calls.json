@@ -1,0 +1,13 @@
+{
+  "meter_capture_round_frame": 32,
+  "static_delta_bytes": 0,
+  "scope": "Existing canonical active body retained; prefix guards idle and reservation and atomic claim; new32B outer frame, original active-body frame retained; SDK unchanged except timer daemon affinity",
+  "active_path_entry_bytes": {
+    "timer-daemon-core0-r49-2026-12-28/meter_capture_round": "36c108",
+    "timer-capture-prefix-r50-2026-12-28/meter_capture_round": "364100",
+    "timer-capture-prefix-r50-2026-12-28/runCaptureJob": "36c108"
+  },
+  "canonical_body_frame_bytes": 1120,
+  "added_active_path_stack_bytes": 32,
+  "proof": "Original and cold-body exact first3 instruction bytes identical; cold-body decoded entrya1,0x460; prefix entrya1,32. Some original flash mapping is displayed as rawdata by objdump, not treated as absence of code."
+}

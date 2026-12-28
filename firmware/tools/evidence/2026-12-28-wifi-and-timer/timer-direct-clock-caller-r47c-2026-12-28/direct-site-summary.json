@@ -1,0 +1,17 @@
+{
+  "sites": [
+    {
+      "pc": "0x40387d24",
+      "count": 285,
+      "addr2line": "vTaskSwitchContext\n/Users/andreapiccini/esp/esp-idf/components/freertos/FreeRTOS-Kernel/tasks.c:3674"
+    }
+  ],
+  "overflow": 0,
+  "hal_calls": 2390509,
+  "completed_clock_calls": 2390794,
+  "counter_reads": 2390794,
+  "missing": 0,
+  "metadata_races": 0,
+  "counted_calls": 2390794,
+  "coverage_matches": true
+}

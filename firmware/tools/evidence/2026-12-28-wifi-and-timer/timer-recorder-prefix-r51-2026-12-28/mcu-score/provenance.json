@@ -1,0 +1,10 @@
+{
+  "scope": "R51 capture+recorder idle IRAM prefixes, timer daemonCore0, no diagnostic observer",
+  "image_sha256": "903b3a1d87965adcad99ee141909415acd0b1040754933f52aa736216b44b0ab",
+  "asset": {
+    "package_sha256": "fd32c0568ae6b23912b09994e8d413c932cb1620ecf65b985d2a8412d2e7be4d",
+    "source_sha256": "9dfe03e63f727f526a8acff491593822047bb1e65af14c6f8c98762605a6ae4f",
+    "bytes": 775,
+    "change": "New fixture only: compute counter in existing global30, latched in PT0local15 at MCU end, timestamp global31. Timing firstpostwait syscall, phase counters and rest of compute arithmetic unchanged. Requires fresh baseline; no old/new rawscore mixing."
+  }
+}

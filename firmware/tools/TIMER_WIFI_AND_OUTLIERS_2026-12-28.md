@@ -1,5 +1,7 @@
 # Timer e ripristino Wi-Fi — checkpoint 28 dicembre
 
+Aggiornamento timer/Wi-Fi28 dicembre: [ripresa ed esiti R50](TIMER_RESUME_2026-12-28.md). Target10µs ancora aperto; nessuna promozione produzione.
+
 La rete a 2,4 GHz è operativa con la credenziale precedentemente fornita
 per quella rete. Nessuna correzione Wi-Fi necessaria; priorità 3 originale
 confermata. Credenziali solo nel file privato di banco, mai in Git.

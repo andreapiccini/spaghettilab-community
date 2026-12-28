@@ -875,6 +875,17 @@ endif()
 if(SBB_DIAG_RUNTIME_PROFILE)
   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
 endif()
+option(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD "Avoid capture command queue poll only for unclaimed idle job" OFF)
+if(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD AND NOT SBB_EXPERIMENT_RUNTIME_R2)
+  message(FATAL_ERROR "Capture idle comparison requires Runtime R2 reference")
+endif()
+
+option(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM "Place bounded capture empty-prefix in IRAM with canonical active body" OFF)
+if(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM AND
+   (NOT SBB_EXPERIMENT_CAPTURE_IDLE_GUARD OR NOT SBB_EXPERIMENT_RUNTIME_R2))
+  message(FATAL_ERROR "Capture prefix requires the Runtime R2 capture idle guard")
+endif()
+
 option(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE "Bench-only no-program Runtime wait comparison" OFF)
 if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
   message(FATAL_ERROR "Runtime wait comparison requires CPU and Runtime observers")

@@ -1,0 +1,10 @@
+{
+  "scope": "R52 R51 with complete Meter boundary aftercapture, no diagnostic observer",
+  "image_sha256": "0dee6afd8bd6ac45a6b31d862ed01aaa57e7a9b5a76b3fa957a40172178b0a72",
+  "asset": {
+    "package_sha256": "fd32c0568ae6b23912b09994e8d413c932cb1620ecf65b985d2a8412d2e7be4d",
+    "source_sha256": "9dfe03e63f727f526a8acff491593822047bb1e65af14c6f8c98762605a6ae4f",
+    "bytes": 775,
+    "change": "New fixture only: compute counter in existing global30, latched in PT0local15 at MCU end, timestamp global31. Timing firstpostwait syscall, phase counters and rest of compute arithmetic unchanged. Requires fresh baseline; no old/new rawscore mixing."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "frame_comparison": {
+    "timer-capture-prefix-r50-2026-12-28/meter_recorder_round": {
+      "entry_bytes": "360102",
+      "frame_bytes": 256
+    },
+    "timer-recorder-prefix-r51-2026-12-28/meter_recorder_round": {
+      "entry_bytes": "364100",
+      "frame_bytes": 32
+    },
+    "timer-recorder-prefix-r51-2026-12-28/runRecorderJob": {
+      "entry_bytes": "360102",
+      "frame_bytes": 256
+    }
+  },
+  "added_active_stack_bytes": 32,
+  "static_delta_bytes": 0,
+  "scope": "Raw Xtensa entry a1 immediate fields; unchanged allocated task stack, no data reservation. Prefix condition canonical; active body preserves all paths."
+}

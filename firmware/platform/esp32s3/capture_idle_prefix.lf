@@ -1,0 +1,5 @@
+# Complete idle prefix, literals and padding; normal task, not cache-off safe.
+[mapping:sbb_capture_idle_prefix]
+archive: libmeter.a
+entries:
+    capture:meter_capture_round (noflash_text)

@@ -456,10 +456,36 @@ static void stop(ErrorCode error)
     job.state = STOPPING;
 }
 
+#if defined(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM) && SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM
+static void __attribute__((noinline)) runCaptureJob(void);
+
+/* The active state machine is unchanged; keep only its empty prefix in RAM. */
 void meter_capture_round(void)
+{
+    if (job.state == IDLE && !job.reserved && !atomic_load(&claimed))
+    {
+        return;
+    }
+    runCaptureJob();
+}
+
+static void runCaptureJob(void)
+#else
+void meter_capture_round(void)
+#endif
 {
     if (job.state == IDLE)
     {
+#if defined(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD) && SBB_EXPERIMENT_CAPTURE_IDLE_GUARD &&             \
+    (!defined(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM) ||                                          \
+     !SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM)
+        /* Submit claims ownership before enqueue; an unclaimed idle queue is empty. */
+        if (!job.reserved && !atomic_load(&claimed))
+        {
+            return;
+        }
+#endif
+
         Request command;
         if (!commands || hal_queue_receive(commands, &command, 0) != ERR_OK)
         {

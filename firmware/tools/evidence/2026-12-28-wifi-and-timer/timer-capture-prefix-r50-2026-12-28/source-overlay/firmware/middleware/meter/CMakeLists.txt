@@ -1,0 +1,10 @@
+# Module meter (middleware). Backlog: FND-01, build macro from FND-04.
+include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/sbb_module.cmake)
+set(_sbb_capture_idle_defines)
+if(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD)
+  list(APPEND _sbb_capture_idle_defines SBB_EXPERIMENT_CAPTURE_IDLE_GUARD=1)
+endif()
+if(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM)
+  list(APPEND _sbb_capture_idle_defines SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM=1)
+endif()
+sbb_module(DEFINES ${_sbb_capture_idle_defines} REQUIRES common generated row_manager analog pin pwm_capture internal_bus platform_services flow_channel row_adc)

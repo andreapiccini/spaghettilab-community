@@ -1,0 +1,23 @@
+{
+  "__wrap_systimer_hal_get_counter_value": 32,
+  "__wrap_esp_timer_get_time": 32,
+  "hal_native_timer_clock_read": 32,
+  "nativeCompleteClockRead": 32,
+  "nativeClockSiteRecord": 32,
+  "hal_native_timer_sample": 208,
+  "hal_time_us": 32,
+  "alarm_callback": 32,
+  "sbb_native_clock_cursor": {
+    "address": "0x3fca90f0",
+    "bytes": 4
+  },
+  "nativeReport": {
+    "address": "0x3fca9674",
+    "bytes": 2640
+  },
+  "sbb_native_clock_ring": {
+    "address": "0x3fca90f4",
+    "bytes": 1408
+  },
+  "static_delta_bytes": 4088
+}

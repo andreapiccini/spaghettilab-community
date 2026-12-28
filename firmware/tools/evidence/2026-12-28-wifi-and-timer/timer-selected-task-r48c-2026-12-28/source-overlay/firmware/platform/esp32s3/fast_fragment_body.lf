@@ -1,0 +1,5 @@
+# Include complete canonical fast body, literals and padding in selected cap.
+[mapping:sbb_fast_fragment_body]
+archive: libinterpreter.a
+entries:
+    interpreter:run_fast_fragment (noflash_text)

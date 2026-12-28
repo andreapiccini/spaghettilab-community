@@ -1,0 +1,5 @@
+# Complete idle admission, literals and padding; Runtime task only.
+[mapping:sbb_recorder_idle_prefix]
+archive: libmeter.a
+entries:
+    recorder:meter_recorder_round (noflash_text)

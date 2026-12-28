@@ -39,26 +39,24 @@
     "uid": "30962499065124",
     "usb_serial": "1C:29:04:C2:15:24",
     "active_firmware_confirmed": true,
-    "reason": "Exact normalR13 SDK-restored command40 and physical60s A2 control41 completed/cleaned. No candidate adopted, no running VM, radioOFF, rowsFREE.",
-    "last_confirmed_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
-    "last_confirmed_boot": 797,
+    "reason": "ExactR50 return afterR52 confirmedSDK+60s, cleanupcomplete; experimental bench only, not production promotion.",
+    "last_confirmed_image_sha256": "8e424fba229b526e4d153e9888ba1777cbd89115f29f4c5ce41367df3726104d",
+    "last_confirmed_boot": 805,
     "last_serial_owner": 158,
-    "last_command": 41,
+    "last_command": 61,
     "port_closed": false,
     "new_owner_started": true
   },
   "next_probe": {
-    "name": "R47 exact direct SDK clock caller attribution",
+    "name": "Focused residual attribution onR50, not yet designed/loaded",
     "loaded": false,
-    "work_dir": "work/timer-direct-clock-caller-r47-2026-12-28",
-    "next": "Prepare from private /tmp/sbb_prepare_r47.py after A2 cleanup; no image built/loaded yet. Record actual esp_timer_get_time return site, preserve original result. Require full IRAM<=8192, data<=4096, nested added ISR frames<=64; no kernel/priority/guard change based only on map."
+    "next": "Read new resume guide. Attribute IRQ/tick/checkpoint/ACK/VM intervals with minimal observer on exactR50 before further changes. Goalstillopen. Same4KiBtemporary/8KiBselectedIRAMcaps; no maskingIRQ, droppingfunctions or thresholdwidening."
   },
   "resume_order": [
-    "Inspect owner158 current receipt; never replay consumed command files",
-    "Verify selected normal image is R13 and no programs or radios are active",
-    "Plan one targeted attribution probe; require calibrated and correlated evidence before a correction",
-    "Physical60s, same fixture; no startup filtering or host builds during measurement",
-    "Keep only verified benefit with functional regressions; restore exact R13 after a negative test"
+    "Read TIMER_RESUME_2026-12-28.md and latest owner158 receipt; do not replaycommand1..61.",
+    "Preserve exactR50 normal image and R13rollback; private network credentials unchanged and outsideGit.",
+    "Plan/audit minimal focused observer on actualR50, not oldR13. One-minute physical screen perchange, no hostcompile duringwindow.",
+    "Only adopt a measured benefit with intact functions and targeted regressions. Goalstrict<10mean/max remainsopen."
   ],
   "no_new_approval_needed_for_authorized_timing_work": true,
   "no_auto_replay_of_old_commands": true,
@@ -78,7 +76,11 @@
     "R40": "Complete12-read histories for4 retained maxima;3 intervals cross due beforeACK,1 outer clock invocation33.329us while counterbody0.658us. Does not identify interrupt/cache source.",
     "R41": "ExactELF caller sites:2 long intervals from scheduler_round end into meter_round after capture/recorder/frequency,1 prepared-publish span,1 afterACK. Composite interval includes Registry/I/O; do not blame Meter alone. 38859 samples,mean8.593170,max50; temporary observer only.",
     "R42": "Boundary markers isolate3 retained maxima to batching Capture/Recorder/Frequency with no checkpoint between; VM served after batch.4th maximum occurs afterACK. Instrumented elapsed intervals include observer/IRQ/cache costs, not pure function CPU.",
-    "R45": "4 retained maxima44/43/42/41: GPTimer last-entry bounds about-66..-61us beforedue and pending alreadytrue during retained Meter stages, no snapshot race, completehistories. Thus those cases delay service of an already pending prealert, not late GPTimer entry; other postACK peaks remain distinct."
+    "R45": "4 retained maxima44/43/42/41: GPTimer last-entry bounds about-66..-61us beforedue and pending alreadytrue during retained Meter stages, no snapshot race, completehistories. Thus those cases delay service of an already pending prealert, not late GPTimer entry; other postACK peaks remain distinct.",
+    "r48c_task_identity": {
+      "report": "firmware/tools/evidence/2026-12-28-wifi-and-timer/timer-selected-task-r48c-2026-12-28/selected-task-summary.json",
+      "scope": "Measured Runtime -> Tmr Svc -> Runtime in19/21us category, not global52/40us maxima. Observer durations not normal performance."
+    }
   },
   "future_requirement": {
     "ticket": "FW-TIM-US-01",
@@ -109,5 +111,24 @@
     "compute_loops_per_second": 42559.52007944366,
     "startup_included": true
   },
-  "selected_normal_current_control": "fresh_normal_new_network_control_A2"
+  "selected_normal_current_control": "fresh_normal_new_network_control_A2",
+  "experimental_candidate_R50": {
+    "image_sha256": "8e424fba229b526e4d153e9888ba1777cbd89115f29f4c5ce41367df3726104d",
+    "combined": {
+      "samples": 85687,
+      "mean_extra_us": 6.98449006266995,
+      "max_extra_us": 23,
+      "over_10us": 615,
+      "over_10us_percent": 0.7177284768984793,
+      "early": 0,
+      "scope": "Two separate60s windows, same immutable R50 image and fixed package, startup/trial included; both radios READY, no radio throughput/ADC/Flash-write load. Not a worst-case bound or full qualification."
+    },
+    "work_dirs": [
+      "timer-capture-prefix-r50-2026-12-28",
+      "timer-r50-return-after-r52-2026-12-28"
+    ],
+    "production_promoted": false,
+    "selected_for": "Further targeted residual diagnosis; optional capturecode defaultsOFF. TimerdaemonCore0 only artifact config.",
+    "resume_guide": "firmware/tools/TIMER_RESUME_2026-12-28.md"
+  }
 }

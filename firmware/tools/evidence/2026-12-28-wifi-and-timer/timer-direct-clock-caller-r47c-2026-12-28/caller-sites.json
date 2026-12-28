@@ -1,0 +1,12 @@
+{
+  "0x4038099c": {
+    "normalized_return_pc": "0x4038099c",
+    "call_instruction_candidate": "0x40380999",
+    "addr2line": "hal_time_us\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_platform_services_esp32s3.c:567"
+  },
+  "0x40387d24": {
+    "normalized_return_pc": "0x40387d24",
+    "call_instruction_candidate": "0x40387d21",
+    "addr2line": "vTaskSwitchContext\n/Users/andreapiccini/esp/esp-idf/components/freertos/FreeRTOS-Kernel/tasks.c:3674"
+  }
+}
