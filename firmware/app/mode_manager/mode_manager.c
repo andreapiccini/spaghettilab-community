@@ -164,6 +164,7 @@ static void exitSafeRound(void)
         }
     }
     safe_exit.pending = 0;
+    (void)safety_supervisor_loader_invalidate();
     if (safe_exit.epoch == flow_channel_epoch())
     {
         (void)flow_channel_reply_result(safe_exit.channel, safe_exit.id, err, 0);
@@ -189,6 +190,7 @@ static void exitSafe(FlowChannel channel, const sbb_Frame *request)
         safe_exit.epoch = flow_channel_epoch();
         safe_exit.channel = channel;
         safe_exit.pending = 1;
+        (void)safety_supervisor_loader_invalidate();
         exitSafeRound();
     }
     else
@@ -290,6 +292,24 @@ static uint8_t may_run(void)
 #endif
 }
 
+/* Same mutation context as requestAllowed, without constructing a Frame. */
+static ErrorCode loaderContextAllowed(void)
+{
+    if (program_manager_reconfiguring() || firmware_update_active() || safe_exit.pending ||
+        health_supervisor_is_stopping())
+    {
+        return PRG_STATE_NOT_ALLOWED;
+    }
+    BoardMode mode;
+    ErrorCode error = mode_manager_current(&mode);
+    if (error == ERR_OK &&
+        (mode == BOARD_MODE_RECOVERY || mode == BOARD_MODE_UPDATING || mode == BOARD_MODE_BOOT))
+    {
+        error = PRG_STATE_NOT_ALLOWED;
+    }
+    return error;
+}
+
 static ErrorCode requestAllowed(const sbb_Frame *request)
 {
     if (program_manager_reconfiguring() || firmware_update_active() || safe_exit.pending)
@@ -300,6 +320,7 @@ static ErrorCode requestAllowed(const sbb_Frame *request)
             case sbb_Frame_ping_tag:
             case sbb_Frame_status_tag:
             case sbb_Frame_read_program_identity_tag:
+            case sbb_Frame_read_loader_safety_tag:
             case sbb_Frame_boards_tag:
             case sbb_Frame_topology_diff_tag:
             case sbb_Frame_read_rows_tag:
@@ -347,6 +368,7 @@ static ErrorCode requestAllowed(const sbb_Frame *request)
         case sbb_Frame_ping_tag:
         case sbb_Frame_status_tag:
         case sbb_Frame_read_program_identity_tag:
+        case sbb_Frame_read_loader_safety_tag:
         case sbb_Frame_boards_tag:
         case sbb_Frame_topology_diff_tag:
         case sbb_Frame_subscribe_tag:
@@ -407,6 +429,7 @@ ErrorCode mode_manager_init(void)
     if (err == ERR_OK)
     {
         program_manager_set_start_guard(startAllowed);
+        program_manager_set_loader_context_guard(loaderContextAllowed);
         scheduler_set_run_guard(may_run);
         flow_channel_set_request_guard(requestAllowed);
         err = led_manager_show_mode(BOARD_MODE_BOOT, 0);
@@ -514,6 +537,12 @@ ErrorCode mode_manager_request(BoardMode mode)
     }
     hal_lock(lock);
     current = mode;
+    if (previous == BOARD_MODE_BOOT || previous == BOARD_MODE_RECOVERY ||
+        previous == BOARD_MODE_UPDATING || mode == BOARD_MODE_RECOVERY ||
+        mode == BOARD_MODE_UPDATING)
+    {
+        (void)safety_supervisor_loader_invalidate();
+    }
     if (mode != BOARD_MODE_STANDBY)
     {
         safe_exit_waiting = 0;

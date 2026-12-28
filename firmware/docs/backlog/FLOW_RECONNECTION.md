@@ -266,3 +266,22 @@ prima dell’implementazione; nessuna tolleranza Safety o Runtime ampliata.
 Preparare un piano concreto con Flow e fermare l’implementazione finché
 l’utente non lo conferma, secondo [AGENTS.md](../../AGENTS.md). La presente richiesta
 approva la registrazione nel backlog, non queste decisioni o un nuovo protocollo.
+
+## FLOW-REC-01-SAF — permesso Safety del loader e fencing della revoca
+
+Richiesta utente28dicembre2026, implementazione da1653b724 in
+`firmware/loader-safety-readback`. Contratto e budget nel
+[piano](../architecture/LOADER_SAFETY_READBACK_PLAN.md).
+
+Accettazione: query read-onlyUID/boot/controller/config/attempt; decisione e
+motivo autorevoli; IDstabile per validità e nuovo dopo revoca/riarmo/authority;
+vecchio tentativo mai riammesso automaticamente; fence settoreBegin/Chunk e
+finalizzazioneEnd, prefisso confermato anche con revoca in volo; dedup non
+riattesta vecchio permesso; schema/nanopb/codecfixtures/manifest nello stesso
+commit; casi deterministici SIM e prove Backbone dichiarati separatamente;
+procedura senza sovraccarichi, seriale rilasciata al termine. Non chiuso da
+sola documentazione o build. Stato: implementato e collaudato SIM e Backbone
+singola; [contratto/schema/fixture](../protocol/LOADER_SAFETY.md) e
+[risultati distinti](../../tools/evidence/2026-12-28-loader-safety/README.md).
+Revoca dentro una chiamata flash coperta dal modello, non attestata fisicamente;
+nessuna prova cluster reale aggiunta a questa consegna.

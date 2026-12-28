@@ -1,0 +1,445 @@
+{
+  "completed": true,
+  "scope": "physical Backbone USB; bench loader interlock; no physical fault injection",
+  "queries": [
+    {
+      "case": "initial",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "6466661103829520286",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "repeat-read-only",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "9527644295437752976",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "before-explicit-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "13642450924635099167",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "revoked-after-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "4449868066163027459",
+        "decision": "LOADER_WRITE_DENIED",
+        "reason": "LOADER_REASON_BENCH_INTERLOCK",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBIAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "immediate-rearm-after-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "2969065605200147826",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "before-explicit-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "6828952494534269477",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "old-attempt-still-zero",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "4768452596981038906",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "before-explicit-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "11474458125091915786",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "1",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "phase": "STAGING_RECEIVING",
+          "verification": "VERIFICATION_PENDING"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBAAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "revoked-between-chunks",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "4543544667356941355",
+        "decision": "LOADER_WRITE_DENIED",
+        "reason": "LOADER_REASON_BENCH_INTERLOCK",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBYAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING",
+          "error": 3846
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "rearmed-between-chunks",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "8961711122414456010",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBgAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING",
+          "error": 3846
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "prefix-preserved-after-denial",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "12007546627389166987",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBgAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING",
+          "error": 3846
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "before-explicit-begin",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "5591608195218189996",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBgAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "2",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 512,
+          "phase": "STAGING_INTERRUPTED",
+          "verification": "VERIFICATION_PENDING",
+          "error": 3846
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBQAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_DENIED",
+        "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "verified-not-started",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "7648143640305781453",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlBgAAAAAAAAACAAAAA==",
+        "controller_epoch": 8,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {
+          "availability": "IDENTITY_KNOWN",
+          "attempt": "3",
+          "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "total_size": 797,
+          "received_prefix": 797,
+          "phase": "STAGING_READY",
+          "verification": "VERIFICATION_VERIFIED"
+        },
+        "admitted_permit_id": "rMpSIBQs6dodWBcGBeOUlBgAAAAAAAAACAAAAA==",
+        "attempt_decision": "LOADER_WRITE_ALLOWED",
+        "attempt_reason": "LOADER_REASON_READY",
+        "admitted_controller_epoch": 8,
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    }
+  ],
+  "expected_denials": [
+    {
+      "case": "old-chunk-after-immediate-rearm",
+      "error": "load_chunk: error 0x0f06 at 0: "
+    },
+    {
+      "case": "old-begin-id-after-rearm",
+      "error": "load_begin: error 0x0f06 at 0: "
+    },
+    {
+      "case": "old-end-after-rearm",
+      "error": "load_end: error 0x0f06 at 0: "
+    },
+    {
+      "case": "next-chunk-while-revoked",
+      "error": "load_chunk: error 0x0f06 at 0: "
+    },
+    {
+      "case": "next-chunk-after-rearm",
+      "error": "load_chunk: error 0x0f06 at 0: "
+    }
+  ],
+  "package_bytes": 797,
+  "package_sha256": "d1fe2f3e8772283042bc248aee483780acb071d0f71c4933da12868e6015d3df",
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+    "loader_safety_version": 1,
+    "loader_safety_test_control": true
+  },
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 27.0,
+    "slowest_turn_us": 0
+  }
+}

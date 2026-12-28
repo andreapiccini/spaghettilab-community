@@ -483,3 +483,6 @@ ErrorCode hal_retained(uint8_t **zone, uint32_t *size)
     *size = RETAINED_BYTES;
     return ERR_OK;
 }
+
+/* Both backends share the same bounded admission/finish contract. */
+#include "../storage_fence.inc"

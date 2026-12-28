@@ -180,7 +180,7 @@ static uint8_t envelope(const uint8_t *raw, uint16_t len, Envelope *out)
         }
         else
         {
-            if (tag >= 10 && tag <= 63)
+            if (tag >= CODEC_FIRST_BODY_TAG && tag <= CODEC_LAST_BODY_TAG)
             {
                 if (wire != PB_WT_STRING)
                 {

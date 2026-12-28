@@ -32,6 +32,8 @@
 #include "health_supervisor.h"
 #include "hal_system.h"
 #include "runtime_services.h"
+#include "safety_supervisor.h"
+#include "flow_channel.h"
 /* Runtime boundary used to pause a binding transition in the host test. */
 extern ErrorCode program_runtime_detach(void);
 static sbb_Frame tx;
@@ -131,6 +133,14 @@ static void startFirmware(void)
     boardSensor();
     simAddBackboneExpanders();
     firmware_start();
+
+    /* Let real simulated acquisition establish the loader's Safety evidence. */
+    for (unsigned step = 0; step < 20; ++step)
+    {
+        simAdvanceUs(1000);
+        simStep(CONTEXT_SAFETY);
+        simStep(CONTEXT_COMM);
+    }
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     simStep(CONTEXT_SERVICE);
 #endif
@@ -208,7 +218,7 @@ static void drive(unsigned us)
     {
         simAdvanceUs(1000);
 
-        for (unsigned n = 0; n < 4; ++n)
+        for (unsigned n = 0; n < 8; ++n)
         {
             simStep(CONTEXT_SAFETY);
             simStep(CONTEXT_RUNTIME);
@@ -1878,9 +1888,269 @@ static void test_identity_query_does_not_consume_storage_operations(void)
     assertImage(&stillA.active, counter_sbp, sizeof counter_sbp);
 }
 
+/* Loader Safety uses the same real Flow codec, storage and Safety owner as deployment. */
+static sbb_LoaderSafetyStatus loaderEvidence(void)
+{
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_read_loader_safety_tag;
+    tx.body.read_loader_safety.request_nonce = 123;
+    tx.body.read_loader_safety.expected_boot_id.size = 16;
+    TEST_ASSERT_TRUE(flow_channel_boot_identity(tx.body.read_loader_safety.expected_boot_id.bytes));
+    send();
+    TEST_ASSERT_EQUAL(sbb_Frame_loader_safety_status_tag, rx.which_body);
+    TEST_ASSERT_EQUAL(123, rx.body.loader_safety_status.request_nonce);
+    TEST_ASSERT_FALSE(rx.body.loader_safety_status.boot_mismatch);
+    return rx.body.loader_safety_status;
+}
+
+static sbb_LoaderSafetyStatus strictBegin(void)
+{
+    sbb_LoaderSafetyStatus evidence = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED, evidence.decision);
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_load_begin_tag;
+    tx.body.load_begin.total_size = sizeof loader_large_sbp;
+    tx.body.load_begin.isa_major = 1;
+    tx.body.load_begin.api_level = 1;
+    tx.body.load_begin.safety_permit_id.size = 28;
+    memcpy(tx.body.load_begin.safety_permit_id.bytes, evidence.safety_permit_id.bytes, 28);
+    Sha256 sha;
+    sha256_init(&sha);
+    sha256_update(&sha, loader_large_sbp, sizeof loader_large_sbp);
+    sha256_final(&sha, tx.body.load_begin.sha256);
+    send();
+    TEST_ASSERT_EQUAL(ERR_OK, lastResult);
+    TEST_ASSERT_EQUAL(0, rx.body.result.confirmed_prefix);
+    TEST_ASSERT_EQUAL_MEMORY(
+        evidence.safety_permit_id.bytes, rx.body.result.safety_permit_id.bytes, 28);
+    return loaderEvidence();
+}
+
+static void strictChunk(uint64_t attempt, unsigned index)
+{
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_load_chunk_tag;
+    tx.body.load_chunk.load_attempt = attempt;
+    tx.body.load_chunk.index = index;
+    unsigned offset = index * 512;
+    unsigned length = sizeof loader_large_sbp - offset;
+    if (length > 512)
+    {
+        length = 512;
+    }
+    memcpy(tx.body.load_chunk.data.bytes, loader_large_sbp + offset, length);
+    tx.body.load_chunk.data.size = length;
+    tx.body.load_chunk.crc32 = crc32_update(0, loader_large_sbp + offset, length);
+    send();
+}
+
+static void test_loader_query_is_read_only_and_stable(void)
+{
+    uint8_t enabled = scheduler_execution_enabled();
+    sbb_LoaderSafetyStatus first = loaderEvidence();
+    sbb_LoaderSafetyStatus next = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED, first.decision);
+    TEST_ASSERT_EQUAL_MEMORY(first.safety_permit_id.bytes, next.safety_permit_id.bytes, 28);
+    TEST_ASSERT_EQUAL(PACKAGE_EMPTY, state());
+    TEST_ASSERT_EQUAL(first.staging.availability, next.staging.availability);
+    TEST_ASSERT_EQUAL(enabled, scheduler_execution_enabled());
+}
+
+static void test_loader_revocation_after_begin_and_immediate_rearm(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(1));
+    sbb_LoaderSafetyStatus revoked = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_DENIED, revoked.decision);
+    TEST_ASSERT_EQUAL(0, revoked.staging.received_prefix);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(0));
+    sbb_LoaderSafetyStatus rearmed = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED, rearmed.decision);
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_DENIED, rearmed.attempt_decision);
+    TEST_ASSERT_NOT_EQUAL(
+        0, memcmp(admitted.safety_permit_id.bytes, rearmed.safety_permit_id.bytes, 28));
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(0, loaderEvidence().staging.received_prefix);
+    sbb_LoaderSafetyStatus fresh = strictBegin();
+    TEST_ASSERT_NOT_EQUAL(admitted.staging.attempt, fresh.staging.attempt);
+    strictChunk(fresh.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, rx.which_body);
+}
+
+static void test_loader_revocation_between_chunks_preserves_prefix(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, rx.which_body);
+    TEST_ASSERT_EQUAL(512, rx.body.ack.confirmed_prefix);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(1));
+    strictChunk(admitted.staging.attempt, 1);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(512, rx.body.result.confirmed_prefix);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(0));
+    strictChunk(admitted.staging.attempt, 1);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    sbb_LoaderSafetyStatus stopped = loaderEvidence();
+    TEST_ASSERT_EQUAL(512, stopped.staging.received_prefix);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Phase_STAGING_INTERRUPTED, stopped.staging.phase);
+    sbb_LoaderSafetyStatus fresh = strictBegin();
+    TEST_ASSERT_NOT_EQUAL(admitted.staging.attempt, fresh.staging.attempt);
+    strictChunk(fresh.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, rx.which_body);
+}
+
+static void repeatLoaderRequest(void)
+{
+    uint8_t raw[600];
+    uint8_t wire[600];
+    uint16_t length;
+    uint16_t framed;
+    TEST_ASSERT_EQUAL(ERR_OK, message_codec_encode(&tx, raw, sizeof raw, &length));
+    TEST_ASSERT_EQUAL(ERR_OK, message_codec_frame(raw, length, wire, sizeof wire, &framed));
+    simUsbInject(wire, framed);
+    pump();
+}
+
+static void test_loader_revocation_precedes_cached_ack_and_end(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, rx.which_body);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(1));
+    repeatLoaderRequest();
+    TEST_ASSERT_EQUAL(sbb_Frame_result_tag, rx.which_body);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(512, rx.body.result.confirmed_prefix);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(0));
+    admitted = strictBegin();
+    strictChunk(admitted.staging.attempt, 0);
+    strictChunk(admitted.staging.attempt, 1);
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_load_end_tag;
+    tx.body.load_end.load_attempt = admitted.staging.attempt;
+    tx.body.load_end.safety_permit_id.size = 28;
+    memcpy(tx.body.load_end.safety_permit_id.bytes, admitted.safety_permit_id.bytes, 28);
+    send();
+    TEST_ASSERT_EQUAL(ERR_OK, lastResult);
+    TEST_ASSERT_EQUAL(sizeof loader_large_sbp, rx.body.result.confirmed_prefix);
+    TEST_ASSERT_EQUAL(PACKAGE_READY, state());
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(1));
+    repeatLoaderRequest();
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(PACKAGE_READY, state());
+}
+
+static void test_loader_storage_error_never_advances_confirmed_prefix(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    simStorageFailNext(1, 0, 0);
+    /* Query must not consume the scheduled storage error or alter the attempt. */
+    sbb_LoaderSafetyStatus before = loaderEvidence();
+    TEST_ASSERT_EQUAL(admitted.staging.attempt, before.staging.attempt);
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(HAL_IO, lastResult);
+    TEST_ASSERT_EQUAL(0, rx.body.result.confirmed_prefix);
+    TEST_ASSERT_EQUAL(0, loaderEvidence().staging.received_prefix);
+}
+
+static void revokeAdmittedPackageWrite(void *context)
+{
+    uint8_t *observed = context;
+    SafetyLoaderSnapshot snapshot;
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_snapshot(&snapshot));
+    TEST_ASSERT_TRUE(snapshot.inFlight);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(1));
+    *observed = 1;
+}
+
+static void test_loader_successful_inflight_write_advances_prefix_despite_revocation(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    uint8_t revoked = 0;
+    simStorageAfterNextPackageWrite(revokeAdmittedPackageWrite, &revoked);
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_TRUE(revoked);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(512, rx.body.result.confirmed_prefix);
+    sbb_LoaderSafetyStatus evidence = loaderEvidence();
+    TEST_ASSERT_EQUAL(512, evidence.staging.received_prefix);
+    TEST_ASSERT_EQUAL(sbb_ProgramStagingIdentity_Phase_STAGING_INTERRUPTED, evidence.staging.phase);
+    TEST_ASSERT_FALSE(evidence.operation_in_flight);
+    uint8_t actual[512];
+    TEST_ASSERT_EQUAL(ERR_OK, hal_storage_read(PARTITION_PKG_0, 0, actual, sizeof actual));
+    TEST_ASSERT_EQUAL_MEMORY(loader_large_sbp, actual, sizeof actual);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_interlock(0));
+    strictChunk(admitted.staging.attempt, 1);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    TEST_ASSERT_EQUAL(512, loaderEvidence().staging.received_prefix);
+}
+
+static void test_loader_boot_mismatch_reports_unknown_without_changing_attempt(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    memset(&tx, 0, sizeof tx);
+    tx.which_body = sbb_Frame_read_loader_safety_tag;
+    tx.body.read_loader_safety.request_nonce = 456;
+    tx.body.read_loader_safety.expected_boot_id.size = 16;
+    memcpy(tx.body.read_loader_safety.expected_boot_id.bytes, admitted.boot_id.bytes, 16);
+    tx.body.read_loader_safety.expected_boot_id.bytes[0] ^= 1;
+    send();
+    TEST_ASSERT_EQUAL(sbb_Frame_loader_safety_status_tag, rx.which_body);
+    TEST_ASSERT_TRUE(rx.body.loader_safety_status.boot_mismatch);
+    TEST_ASSERT_EQUAL(456, rx.body.loader_safety_status.request_nonce);
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_UNKNOWN,
+                      rx.body.loader_safety_status.decision);
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_UNKNOWN,
+                      rx.body.loader_safety_status.attempt_decision);
+    sbb_LoaderSafetyStatus after = loaderEvidence();
+    TEST_ASSERT_EQUAL(admitted.staging.attempt, after.staging.attempt);
+    TEST_ASSERT_EQUAL_MEMORY(admitted.safety_permit_id.bytes, after.safety_permit_id.bytes, 28);
+    TEST_ASSERT_EQUAL(PACKAGE_RECEIVING, state());
+}
+
+static void test_loader_wrong_attempt_does_not_retire_current_transfer(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    strictChunk(admitted.staging.attempt + 1, 0);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    sbb_LoaderSafetyStatus still = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED, still.attempt_decision);
+    TEST_ASSERT_EQUAL(0, still.staging.received_prefix);
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(sbb_Frame_ack_tag, rx.which_body);
+    TEST_ASSERT_EQUAL(512, rx.body.ack.confirmed_prefix);
+}
+
+static void test_loader_new_authority_never_resurrects_previous_attempt(void)
+{
+    sbb_LoaderSafetyStatus admitted = strictBegin();
+    hello();
+    sbb_LoaderSafetyStatus after = loaderEvidence();
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED, after.decision);
+    TEST_ASSERT_EQUAL(sbb_LoaderWriteDecision_LOADER_WRITE_DENIED, after.attempt_decision);
+    TEST_ASSERT_NOT_EQUAL(
+        0, memcmp(admitted.safety_permit_id.bytes, after.safety_permit_id.bytes, 28));
+    strictChunk(admitted.staging.attempt, 0);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, lastResult);
+    sbb_LoaderSafetyStatus fresh = strictBegin();
+    TEST_ASSERT_NOT_EQUAL(admitted.staging.attempt, fresh.staging.attempt);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_loader_query_is_read_only_and_stable);
+    RUN_TEST(test_loader_boot_mismatch_reports_unknown_without_changing_attempt);
+    RUN_TEST(test_loader_wrong_attempt_does_not_retire_current_transfer);
+    RUN_TEST(test_loader_new_authority_never_resurrects_previous_attempt);
+#if defined(SBB_LOADER_SAFETY_BENCH) && SBB_LOADER_SAFETY_BENCH
+    RUN_TEST(test_loader_revocation_after_begin_and_immediate_rearm);
+    RUN_TEST(test_loader_revocation_between_chunks_preserves_prefix);
+    RUN_TEST(test_loader_revocation_precedes_cached_ack_and_end);
+    RUN_TEST(test_loader_storage_error_never_advances_confirmed_prefix);
+    RUN_TEST(test_loader_successful_inflight_write_advances_prefix_despite_revocation);
+#endif
     RUN_TEST(test_identity_rebuilds_saved_digest_after_reboot);
     RUN_TEST(test_identity_during_detach_never_attests_the_previous_binding);
     RUN_TEST(test_identity_query_does_not_consume_storage_operations);

@@ -13,6 +13,7 @@
 #include "generator.h"
 #include "interpreter.h"
 #include "runtime_services.h"
+#include "safety_supervisor.h"
 
 enum
 {
@@ -101,6 +102,10 @@ ErrorCode program_manager_reconfigure_reserve(void)
         manager.token++;
     }
     configUnlock();
+    if (err == ERR_OK)
+    {
+        (void)safety_supervisor_loader_invalidate();
+    }
     return err;
 }
 
@@ -119,6 +124,10 @@ ErrorCode program_manager_reconfigure_cancel(void)
         err = ERR_OK;
     }
     configUnlock();
+    if (err == ERR_OK)
+    {
+        (void)safety_supervisor_loader_invalidate();
+    }
     return err;
 }
 
@@ -208,6 +217,7 @@ ErrorCode program_manager_reconfigure_done(void)
     }
     hal_lock(manager.lock);
     ErrorCode err = HAL_BUSY;
+    uint8_t retired = 0;
     if (config.phase == CONFIG_IDLE || config.phase == CONFIG_RESERVED)
     {
         err = PRG_STATE_NOT_ALLOWED;
@@ -216,9 +226,14 @@ ErrorCode program_manager_reconfigure_done(void)
     {
         err = config.result;
         config.phase = CONFIG_IDLE;
+        retired = 1;
         manager.busy = 0;
     }
     configUnlock();
+    if (retired)
+    {
+        (void)safety_supervisor_loader_invalidate();
+    }
     return err;
 }
 

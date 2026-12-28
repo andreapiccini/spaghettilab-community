@@ -1,0 +1,993 @@
+{
+  "evidence": "synthetic states encoded by real firmware codec; not hardware captures",
+  "capability": "Info.loader_safety_version == 1",
+  "protocol_version": 1,
+  "base_commit": "1653b7241eb559b24b0c4efaf954ec3c4e5b1e83",
+  "regenerate": "python firmware/test/loader_safety/fixtures.py BUILD/flow-python BUILD/test/flow_cli_codec_peer OUTPUT",
+  "packages": {
+    "A": {
+      "file": "package-A.sbbp",
+      "length": 147,
+      "sha256": "307d108567335c764f2aeddadaabd3922733c1a787f3c4513876ceb06e9b4712"
+    },
+    "B": {
+      "file": "package-B.sbbp",
+      "length": 797,
+      "sha256": "d1fe2f3e8772283042bc248aee483780acb071d0f71c4933da12868e6015d3df"
+    }
+  },
+  "frame_order": [
+    "hello",
+    "info-normal",
+    "info-bench",
+    "info-no-safety-capability",
+    "query",
+    "allowed-no-attempt",
+    "after-begin",
+    "after-first-chunk",
+    "revoked-between-chunks",
+    "revoked-after-begin",
+    "immediate-rearm-old-attempt-denied",
+    "revoked-operation-already-admitted",
+    "end-verified-candidate",
+    "power-unknown-not-granted",
+    "configuration-transition",
+    "stale-boot-response",
+    "wrong-nonce-response",
+    "strict-begin",
+    "strict-chunk",
+    "strict-end",
+    "bench-revoke",
+    "bench-rearm",
+    "maximum-valid-chunk",
+    "maximum-status-fields"
+  ],
+  "frames": [
+    {
+      "name": "hello",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "hello.protobuf.bin",
+      "frame_file": "hello.cobs-crc.bin",
+      "protobuf_bytes": 6,
+      "frame_bytes": 12,
+      "frame_sha256": "b7f9e52ae8a21426c773644e5c3bcff2c6ebc44414f022a42f969fbeb3cc43e0",
+      "expected": {
+        "request_id": 1,
+        "hello": {
+          "protocol_version": 1
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "info-normal",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "info-normal.protobuf.bin",
+      "frame_file": "info-normal.cobs-crc.bin",
+      "protobuf_bytes": 58,
+      "frame_bytes": 64,
+      "frame_sha256": "62437013a31fa8430d59c678a75ea5a902dba137ab40074954221798b09947f4",
+      "expected": {
+        "request_id": 1,
+        "info": {
+          "unique_id": "30962499065124",
+          "hardware": "backbone",
+          "firmware_version": "1.0.0",
+          "isa_major": 1,
+          "api_level": 1,
+          "protocol_version": 1,
+          "program_identity_version": 1,
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "loader_safety_version": 1,
+          "isa_minor": 0,
+          "max_package_bytes": 0,
+          "max_protothreads": 0,
+          "max_topics": 0,
+          "optional_hardware_known": false,
+          "matrix_available": false,
+          "buffered_reference_available": false,
+          "loader_safety_test_control": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "info-bench",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "info-bench.protobuf.bin",
+      "frame_file": "info-bench.cobs-crc.bin",
+      "protobuf_bytes": 61,
+      "frame_bytes": 67,
+      "frame_sha256": "a0c44e44f38c641060f6065e380539dd152da2ec0708f1f96f39391535b20318",
+      "expected": {
+        "request_id": 1,
+        "info": {
+          "unique_id": "30962499065124",
+          "hardware": "backbone",
+          "firmware_version": "1.0.0",
+          "isa_major": 1,
+          "api_level": 1,
+          "protocol_version": 1,
+          "program_identity_version": 1,
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "loader_safety_version": 1,
+          "loader_safety_test_control": true,
+          "isa_minor": 0,
+          "max_package_bytes": 0,
+          "max_protothreads": 0,
+          "max_topics": 0,
+          "optional_hardware_known": false,
+          "matrix_available": false,
+          "buffered_reference_available": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "info-no-safety-capability",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "info-no-safety-capability.protobuf.bin",
+      "frame_file": "info-no-safety-capability.cobs-crc.bin",
+      "protobuf_bytes": 55,
+      "frame_bytes": 61,
+      "frame_sha256": "6cbdad7f414fc658a952e3a0618c667e7dcdc1fecb762b790da3b32342d55f46",
+      "expected": {
+        "request_id": 1,
+        "info": {
+          "unique_id": "30962499065124",
+          "hardware": "backbone",
+          "firmware_version": "1.0.0",
+          "isa_major": 1,
+          "api_level": 1,
+          "protocol_version": 1,
+          "program_identity_version": 1,
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "isa_minor": 0,
+          "max_package_bytes": 0,
+          "max_protothreads": 0,
+          "max_topics": 0,
+          "optional_hardware_known": false,
+          "matrix_available": false,
+          "buffered_reference_available": false,
+          "loader_safety_version": 0,
+          "loader_safety_test_control": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "query",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "query.protobuf.bin",
+      "frame_file": "query.cobs-crc.bin",
+      "protobuf_bytes": 33,
+      "frame_bytes": 39,
+      "frame_sha256": "51235a8ac8c7993c1ba29d0d95f3763eaf2da9873afb9195e8a01637c6585405",
+      "expected": {
+        "request_id": 2,
+        "read_loader_safety": {
+          "request_nonce": "1234605616436508552",
+          "expected_boot_id": "AQIDBAUGBwgJCgsMDQ4PEA=="
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "allowed-no-attempt",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "allowed-no-attempt.protobuf.bin",
+      "frame_file": "allowed-no-attempt.cobs-crc.bin",
+      "protobuf_bytes": 103,
+      "frame_bytes": 109,
+      "frame_sha256": "45085f86f36260dba13dee031090c3a2a717f39776f9f17225947e41bbbce966",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_ABSENT",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "admitted_permit_id": "",
+          "attempt_decision": "LOADER_WRITE_UNKNOWN",
+          "attempt_reason": "LOADER_REASON_UNKNOWN",
+          "operation_in_flight": false,
+          "admitted_controller_epoch": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "after-begin",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "after-begin.protobuf.bin",
+      "frame_file": "after-begin.cobs-crc.bin",
+      "protobuf_bytes": 187,
+      "frame_bytes": 193,
+      "frame_sha256": "8913ef134f3b2529f16817df18637b0e216f2d0fdef66c8bc5075e8677f62d43",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "phase": "STAGING_RECEIVING",
+            "verification": "VERIFICATION_PENDING",
+            "received_prefix": 0,
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_ALLOWED",
+          "attempt_reason": "LOADER_REASON_READY",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "after-first-chunk",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "after-first-chunk.protobuf.bin",
+      "frame_file": "after-first-chunk.cobs-crc.bin",
+      "protobuf_bytes": 190,
+      "frame_bytes": 196,
+      "frame_sha256": "d3d76d131480e4d450d7b1e6141706f25211d33bcccfadfb14ebcf0f317e5eec",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 512,
+            "phase": "STAGING_RECEIVING",
+            "verification": "VERIFICATION_PENDING",
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_ALLOWED",
+          "attempt_reason": "LOADER_REASON_READY",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "revoked-between-chunks",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "revoked-between-chunks.protobuf.bin",
+      "frame_file": "revoked-between-chunks.cobs-crc.bin",
+      "protobuf_bytes": 190,
+      "frame_bytes": 196,
+      "frame_sha256": "2d75f9b10a1026d6b51db1c57f8bbcffa048c62dabfce01ebb3f77762e15f8c7",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_DENIED",
+          "reason": "LOADER_REASON_BENCH_INTERLOCK",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAgAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 512,
+            "phase": "STAGING_INTERRUPTED",
+            "verification": "VERIFICATION_PENDING",
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_DENIED",
+          "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "revoked-after-begin",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "revoked-after-begin.protobuf.bin",
+      "frame_file": "revoked-after-begin.cobs-crc.bin",
+      "protobuf_bytes": 187,
+      "frame_bytes": 193,
+      "frame_sha256": "17113b0d621e35f6f1da8993e4051bd7bbe83ad5d36093563472d9093571f07c",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_DENIED",
+          "reason": "LOADER_REASON_BENCH_INTERLOCK",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAgAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "phase": "STAGING_INTERRUPTED",
+            "verification": "VERIFICATION_PENDING",
+            "received_prefix": 0,
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_DENIED",
+          "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "immediate-rearm-old-attempt-denied",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "immediate-rearm-old-attempt-denied.protobuf.bin",
+      "frame_file": "immediate-rearm-old-attempt-denied.cobs-crc.bin",
+      "protobuf_bytes": 190,
+      "frame_bytes": 196,
+      "frame_sha256": "8f6c94ccee030636d7077811b64ef75cf0642e2532dcb8c9e39f1f9b601539a2",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAkAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 512,
+            "phase": "STAGING_INTERRUPTED",
+            "verification": "VERIFICATION_PENDING",
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_DENIED",
+          "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "revoked-operation-already-admitted",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "revoked-operation-already-admitted.protobuf.bin",
+      "frame_file": "revoked-operation-already-admitted.cobs-crc.bin",
+      "protobuf_bytes": 193,
+      "frame_bytes": 199,
+      "frame_sha256": "9ebe945d541f4da592cbf92e5d93f1c1c0f5b9ff7b66ee2780f83a1f48d86b45",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_DENIED",
+          "reason": "LOADER_REASON_BENCH_INTERLOCK",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAgAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 512,
+            "phase": "STAGING_INTERRUPTED",
+            "verification": "VERIFICATION_PENDING",
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_DENIED",
+          "attempt_reason": "LOADER_REASON_STALE_PERMIT",
+          "operation_in_flight": true,
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "end-verified-candidate",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "end-verified-candidate.protobuf.bin",
+      "frame_file": "end-verified-candidate.cobs-crc.bin",
+      "protobuf_bytes": 190,
+      "frame_bytes": 196,
+      "frame_sha256": "bb7662f865dedd75e06445882da38f9f3ab2de0625a9a11ec4bbd0173968106b",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "1",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 797,
+            "received_prefix": 797,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 0
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "attempt_decision": "LOADER_WRITE_ALLOWED",
+          "attempt_reason": "LOADER_REASON_READY",
+          "admitted_controller_epoch": 2,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "operation_in_flight": false
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "power-unknown-not-granted",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "power-unknown-not-granted.protobuf.bin",
+      "frame_file": "power-unknown-not-granted.cobs-crc.bin",
+      "protobuf_bytes": 101,
+      "frame_bytes": 107,
+      "frame_sha256": "ad18e08b4a8ec7cca2415b01f1c471f4cc5b24ac5c2c3d82358a3f2d8f5656b3",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "reason": "LOADER_REASON_POWER_UNKNOWN",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_ABSENT",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "decision": "LOADER_WRITE_UNKNOWN",
+          "controller_transport": 0,
+          "controller_node": 0,
+          "admitted_permit_id": "",
+          "attempt_decision": "LOADER_WRITE_UNKNOWN",
+          "attempt_reason": "LOADER_REASON_UNKNOWN",
+          "operation_in_flight": false,
+          "admitted_controller_epoch": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "configuration-transition",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "configuration-transition.protobuf.bin",
+      "frame_file": "configuration-transition.cobs-crc.bin",
+      "protobuf_bytes": 101,
+      "frame_bytes": 107,
+      "frame_sha256": "200a951a99220edb7841787a494253d70fe7e4c7c5c4896bb1e980defe1a60e2",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "reason": "LOADER_REASON_CONFIGURATION",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "transitioning": true,
+            "availability": "IDENTITY_UNKNOWN",
+            "version": 0,
+            "revision": 0
+          },
+          "staging": {
+            "availability": "IDENTITY_ABSENT",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "decision": "LOADER_WRITE_UNKNOWN",
+          "controller_transport": 0,
+          "controller_node": 0,
+          "admitted_permit_id": "",
+          "attempt_decision": "LOADER_WRITE_UNKNOWN",
+          "attempt_reason": "LOADER_REASON_UNKNOWN",
+          "operation_in_flight": false,
+          "admitted_controller_epoch": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "stale-boot-response",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "stale-boot-response.protobuf.bin",
+      "frame_file": "stale-boot-response.cobs-crc.bin",
+      "protobuf_bytes": 103,
+      "frame_bytes": 109,
+      "frame_sha256": "2b9fdfe1985e687b66fd1f3bef4c84b6e0d43823cddef97627aa55d35a7d8f7e",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "ERITFBUWFxgZGhscHR4fIA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508552",
+          "boot_mismatch": true,
+          "reason": "LOADER_REASON_BOOT",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_ABSENT",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "permit_availability": "IDENTITY_KNOWN",
+          "decision": "LOADER_WRITE_UNKNOWN",
+          "controller_transport": 0,
+          "controller_node": 0,
+          "admitted_permit_id": "",
+          "attempt_decision": "LOADER_WRITE_UNKNOWN",
+          "attempt_reason": "LOADER_REASON_UNKNOWN",
+          "operation_in_flight": false,
+          "admitted_controller_epoch": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "wrong-nonce-response",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "wrong-nonce-response.protobuf.bin",
+      "frame_file": "wrong-nonce-response.cobs-crc.bin",
+      "protobuf_bytes": 103,
+      "frame_bytes": 109,
+      "frame_sha256": "5e6893c5b5b5df5ce14df849cad121478b9b67e2e448441a268db69951f54ff8",
+      "expected": {
+        "request_id": 2,
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "30962499065124",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "1234605616436508553",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "controller_epoch": 2,
+          "controller_uid": "30962499065124",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_ABSENT",
+            "version": 0,
+            "revision": 0,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_ABSENT",
+            "attempt": "0",
+            "expected_sha256": "",
+            "total_size": 0,
+            "received_prefix": 0,
+            "phase": "STAGING_UNKNOWN",
+            "verification": "VERIFICATION_UNKNOWN",
+            "error": 0
+          },
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "controller_node": 0,
+          "admitted_permit_id": "",
+          "attempt_decision": "LOADER_WRITE_UNKNOWN",
+          "attempt_reason": "LOADER_REASON_UNKNOWN",
+          "operation_in_flight": false,
+          "admitted_controller_epoch": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "strict-begin",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "strict-begin.protobuf.bin",
+      "frame_file": "strict-begin.cobs-crc.bin",
+      "protobuf_bytes": 75,
+      "frame_bytes": 81,
+      "frame_sha256": "58814bd01c3ec8efa6d67f44374512511080c8eecdac0385bedcb795541646e9",
+      "expected": {
+        "request_id": 3,
+        "load_begin": {
+          "total_size": 797,
+          "sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+          "isa_major": 1,
+          "api_level": 1,
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA==",
+          "isa_minor": 0,
+          "name": ""
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "strict-chunk",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "strict-chunk.protobuf.bin",
+      "frame_file": "strict-chunk.cobs-crc.bin",
+      "protobuf_bytes": 528,
+      "frame_bytes": 534,
+      "frame_sha256": "4eaea15c4511981be84c987f74c9eba1026d52ed8c56a18c6f4fa32e19aef55d",
+      "expected": {
+        "request_id": 4,
+        "load_chunk": {
+          "data": "U0JCUAEAAQAdAwAAC95Ah1AAAAABABAAYAAAAAAACABgAAAAAAAIAGAAAAAAAAgAYAAAAAAADABgAAAAAAAIAGAAAAAAAAQAYAAAAL0CAQAAAQAAAAAAAL0CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "crc32": 3206720010,
+          "load_attempt": "1",
+          "index": 0
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "strict-end",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "strict-end.protobuf.bin",
+      "frame_file": "strict-end.cobs-crc.bin",
+      "protobuf_bytes": 36,
+      "frame_bytes": 42,
+      "frame_sha256": "b7ad07d7aca2933665b8d3bde36020b651e98ca541872fccec2596dcef6d87d2",
+      "expected": {
+        "request_id": 5,
+        "load_end": {
+          "load_attempt": "1",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEAcAAAAAAAAAAgAAAA=="
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "bench-revoke",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "bench-revoke.protobuf.bin",
+      "frame_file": "bench-revoke.cobs-crc.bin",
+      "protobuf_bytes": 27,
+      "frame_bytes": 33,
+      "frame_sha256": "b2b64ffa118ddcd7f857486737b0e4e141985afa1affbde0ac0512c51b19e7ba",
+      "expected": {
+        "request_id": 6,
+        "loader_safety_control": {
+          "action": "ACTION_REVOKE",
+          "confirm": true,
+          "expected_boot_id": "AQIDBAUGBwgJCgsMDQ4PEA=="
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "bench-rearm",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "bench-rearm.protobuf.bin",
+      "frame_file": "bench-rearm.cobs-crc.bin",
+      "protobuf_bytes": 27,
+      "frame_bytes": 33,
+      "frame_sha256": "fb43b55207b3dc8db99d7d040c4c8396020fc48a7d6b053c541bc0c10857416f",
+      "expected": {
+        "request_id": 6,
+        "loader_safety_control": {
+          "action": "ACTION_REARM",
+          "confirm": true,
+          "expected_boot_id": "AQIDBAUGBwgJCgsMDQ4PEA=="
+        },
+        "target_board": "0",
+        "security": ""
+      }
+    },
+    {
+      "name": "maximum-valid-chunk",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "maximum-valid-chunk.protobuf.bin",
+      "frame_file": "maximum-valid-chunk.cobs-crc.bin",
+      "protobuf_bytes": 589,
+      "frame_bytes": 597,
+      "frame_sha256": "b3d30bfa6693f0b188a9549d0d6c458da746a8d3d95f8d110926313883115563",
+      "expected": {
+        "request_id": 4294967295,
+        "target_board": "18446744073709551615",
+        "security": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+        "load_chunk": {
+          "index": 255,
+          "data": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+          "crc32": 3179004831,
+          "load_attempt": "18446744073709551615"
+        }
+      }
+    },
+    {
+      "name": "maximum-status-fields",
+      "producer": "firmware message_codec nanopb + COBS + CRC",
+      "protobuf_file": "maximum-status-fields.protobuf.bin",
+      "frame_file": "maximum-status-fields.cobs-crc.bin",
+      "protobuf_bytes": 285,
+      "frame_bytes": 292,
+      "frame_sha256": "fb04b551c33c193a3975ad75318eae0333ddecad2962f9d50415147e5241b801",
+      "expected": {
+        "request_id": 4294967295,
+        "target_board": "18446744073709551615",
+        "security": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+        "loader_safety_status": {
+          "safety_version": 1,
+          "backbone_uid": "18446744073709551615",
+          "boot_id": "AQIDBAUGBwgJCgsMDQ4PEA==",
+          "boot_availability": "IDENTITY_KNOWN",
+          "request_nonce": "18446744073709551615",
+          "decision": "LOADER_WRITE_ALLOWED",
+          "reason": "LOADER_REASON_READY",
+          "safety_permit_id": "AQIDBAUGBwgJCgsMDQ4PEP///////////////w==",
+          "controller_epoch": 4294967295,
+          "controller_node": 125,
+          "controller_uid": "18446744073709551615",
+          "controller_availability": "IDENTITY_KNOWN",
+          "configuration": {
+            "availability": "IDENTITY_KNOWN",
+            "version": 4294967295,
+            "revision": 4294967295,
+            "transitioning": false
+          },
+          "staging": {
+            "availability": "IDENTITY_KNOWN",
+            "attempt": "18446744073709551615",
+            "expected_sha256": "0f4vPodyKDBCvCSK7kg3gKywcdD3HEkz2hKGjmAV098=",
+            "total_size": 131072,
+            "received_prefix": 131072,
+            "phase": "STAGING_READY",
+            "verification": "VERIFICATION_VERIFIED",
+            "error": 4294967295
+          },
+          "admitted_permit_id": "AQIDBAUGBwgJCgsMDQ4PEP///////////////w==",
+          "attempt_decision": "LOADER_WRITE_ALLOWED",
+          "attempt_reason": "LOADER_REASON_READY",
+          "admitted_controller_epoch": 4294967295,
+          "permit_availability": "IDENTITY_KNOWN",
+          "boot_mismatch": false,
+          "controller_transport": 0,
+          "operation_in_flight": false
+        }
+      }
+    }
+  ],
+  "negative_frames": [
+    {
+      "name": "truncated",
+      "file": "truncated.cobs-crc.bin",
+      "expected": "reject before delivery",
+      "firmware_codec_exit": 1
+    },
+    {
+      "name": "bad-crc",
+      "file": "bad-crc.cobs-crc.bin",
+      "expected": "reject before delivery",
+      "firmware_codec_exit": 2
+    }
+  ],
+  "maximum_unsigned_chunk_bytes": 555,
+  "transport_packet_limit": 600,
+  "integers": "64-bit expected values are JSON strings"
+}

@@ -78,3 +78,6 @@ ErrorCode program_manager_reconfigure_validate_devices(const uint16_t *ids, uint
 /** Runtime only: conservative scheduling hint, no admission or release.
  * False includes initialization/pending work. Producers must publish then wake. */
 uint8_t program_manager_runtime_idle(void);
+
+/** Comm-owned read-only mode/update policy, bound by the existing orchestrator. */
+void program_manager_set_loader_context_guard(ProgramStartGuard guard);

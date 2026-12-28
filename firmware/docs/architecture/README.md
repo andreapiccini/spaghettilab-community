@@ -617,3 +617,13 @@ Approvazione esplicita «si» al piano della sola condizione locale. Fontef7a2ba
 ## DEC-CORE0-SIGNAL-EMPTY-20261219 — screening approvato
 
 Approvazione esplicita «si». Source72c0e9b: solo il predicato di lavoro in signals.c, sotto il lock esistente dopo la revoca/mapping. Ritorno anticipato soltanto a coda vuota e senza drop; altrimenti percorso originale. Preservare questo ordine e il fallback per perdite differite,32slot, budget8, timestamp/epoch/priority e servizioCAN1ms. Nessuna nuova risorsa statica o variazione di stack. A traffico attivo si aggiunge un breve controllo protetto, da qualificare sotto carico. [Screening fisico60s](../../tools/CORE0_SIGNAL_BOARD_2026-12-19.md): Core0 62,19→58,84%, Core1 38,07→37,30%;73casi normali/73sanitizzati e un concorrente sanitizzato passati. Candidato diagnosticoON temporaneo, readback finale/rete/consolidamento ancora aperti.
+
+### Estensione loader Safety del 28 dicembre 2026
+
+[Contratto implementato](../protocol/LOADER_SAFETY.md),
+[piano e dipendenze](LOADER_SAFETY_READBACK_PLAN.md),
+[prove separate SIM/Backbone](../../tools/evidence/2026-12-28-loader-safety/README.md).
+Query read-only e capability1 dopo Hello; lease per settore/Chunk, vecchio
+attempt mai riabilitato dal riarmo; End verifica il consenso prima di READY.
+Nessun cambiamento a Start, timer, soglie o immagine attiva. Le modifiche future
+al loader devono conservare questo confine e il controllo prima della dedup.

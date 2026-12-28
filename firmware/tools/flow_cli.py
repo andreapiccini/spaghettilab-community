@@ -446,6 +446,8 @@ class Client:
         self.auth = auth
         self.expected_uid = expected_uid
         self.closed = False
+        self.loader_safety_capability = 0
+        self.loader_safety_bench = False
         self.program_identity_capability = 0
         self.program_identity_boot = b""
         self.program_identity_uid = 0
@@ -668,6 +670,8 @@ class Client:
             raise ValueError("board must be an unsigned 64-bit UID")
         selected = 0 if value == self.local_uid else value
         if selected != self._board:
+            self.loader_safety_capability = 0
+            self.loader_safety_bench = False
             self.program_identity_capability = 0
             self.program_identity_boot = b""
             self.program_identity_uid = 0
@@ -698,6 +702,8 @@ class Client:
                     "hello": "Hello",
                     "status": "Status",
                     "read_program_identity": "ReadProgramIdentity",
+                    "read_loader_safety": "ReadLoaderSafety",
+                    "loader_safety_control": "LoaderSafetyControl",
                     "load_begin": "LoadBegin",
                     "load_chunk": "LoadChunk",
                     "load_end": "LoadEnd",
@@ -898,6 +904,8 @@ class Client:
         return result
 
     def hello(self, gateway_only=False):
+        self.loader_safety_capability = 0
+        self.loader_safety_bench = False
         self.program_identity_capability = 0
         self.program_identity_boot = b""
         self.program_identity_uid = 0
@@ -922,6 +930,8 @@ class Client:
         # A gateway-only handshake has not confirmed a remote target's hardware.
         if not self.board or not gateway_only:
             self.optional_features = optional_hardware(info)
+            self.loader_safety_capability = getattr(info, "loader_safety_version", 0)
+            self.loader_safety_bench = bool(getattr(info, "loader_safety_test_control", False))
             self.program_identity_capability = getattr(info, "program_identity_version", 0)
             self.program_identity_boot = bytes(getattr(info, "boot_id", b""))
             self.program_identity_uid = info.unique_id
@@ -942,6 +952,70 @@ class Client:
             identity, self.program_identity_uid, self.program_identity_boot, nonce
         )
         return identity
+
+    def loader_safety(self):
+        """Authoritative readback only; never rearms or resumes a transfer."""
+        if self.loader_safety_capability != 1:
+            raise NotImplementedError("loader Safety version 1 was not announced by Hello")
+        nonce = secrets.randbelow(0xFFFFFFFFFFFFFFFF) + 1
+        reply = self.request(
+            "read_loader_safety",
+            expected="loader_safety_status",
+            request_nonce=nonce,
+            expected_boot_id=self.program_identity_boot,
+        )
+        if (
+            reply.safety_version != 1
+            or reply.backbone_uid != self.program_identity_uid
+            or reply.request_nonce != nonce
+            or reply.boot_availability != 2
+            or len(reply.boot_id) != 16
+            or bytes(reply.boot_id) != self.program_identity_boot
+            or reply.boot_mismatch
+        ):
+            raise ValueError("stale or uncorrelated loader Safety readback")
+        permit = bytes(reply.safety_permit_id)
+        if reply.permit_availability == 2:
+            if (
+                len(permit) != 28
+                or permit[:16] != self.program_identity_boot
+                or not int.from_bytes(permit[16:24], "little")
+                or int.from_bytes(permit[24:], "little") != reply.controller_epoch
+            ):
+                raise ValueError("invalid loader Safety permit identity")
+        elif permit:
+            raise ValueError("unattested loader Safety permit")
+        if reply.decision not in (0, 1, 2) or reply.attempt_decision not in (0, 1, 2):
+            raise ValueError("unknown loader Safety decision")
+        if reply.decision == 1 and (
+            reply.reason != 1
+            or reply.permit_availability != 2
+            or reply.controller_availability != 2
+            or reply.configuration.transitioning
+            or reply.configuration.availability == 0
+        ):
+            raise ValueError("incomplete loader Safety grant")
+        staging = reply.staging
+        if (
+            len(reply.admitted_permit_id) not in (0, 28)
+            or staging.received_prefix > staging.total_size
+            or (staging.availability == 2 and not staging.attempt)
+        ):
+            raise ValueError("invalid loader attempt evidence")
+        return reply
+
+    def loader_safety_control(self, revoke):
+        """Explicit, development-build-only negative interlock; no hardware reset."""
+        if self.radio or self.board or not self.loader_safety_bench:
+            raise ValueError("loader Safety bench control requires the local USB bench build")
+        if type(revoke) is not bool:
+            raise ValueError("supply an explicit revoke/rearm choice")
+        return self.request(
+            "loader_safety_control",
+            action=1 if revoke else 2,
+            confirm=True,
+            expected_boot_id=self.program_identity_boot,
+        )
 
     def set_rows(self, rows):
         """Change 1..16 distinct rows in Idle/Standby; wait for readback."""
@@ -998,7 +1072,13 @@ class Client:
         major, minor, api, size, crc = struct.unpack_from("<BBHII", data, 4)
         if size != len(data) or size > 131072 or zlib.crc32(data[16:]) != crc:
             raise ValueError("invalid package length or CRC")
-        self.request(
+        binding = {}
+        if self.loader_safety_capability == 1:
+            safety = self.loader_safety()
+            if safety.decision != 1:
+                raise RuntimeError(f"loader Safety denies upload: reason {safety.reason}")
+            binding["safety_permit_id"] = bytes(safety.safety_permit_id)
+        receipt = self.request(
             "load_begin",
             total_size=size,
             sha256=hashlib.sha256(data).digest(),
@@ -1006,7 +1086,17 @@ class Client:
             isa_minor=minor,
             api_level=api,
             name=path.stem[:31],
+            **binding,
         )
+        attempt = {}
+        if binding:
+            if (
+                not receipt.load_attempt
+                or bytes(receipt.safety_permit_id) != binding["safety_permit_id"]
+                or receipt.confirmed_prefix != 0
+            ):
+                raise RuntimeError("uncorrelated Begin receipt; upload stopped")
+            attempt["load_attempt"] = receipt.load_attempt
         for index, offset in enumerate(range(0, size, 512)):
             block = data[offset : offset + 512]
             ack = self.request(
@@ -1015,10 +1105,23 @@ class Client:
                 index=index,
                 data=block,
                 crc32=zlib.crc32(block),
+                **attempt,
             )
+            if binding and (
+                ack.load_attempt != attempt["load_attempt"]
+                or bytes(ack.safety_permit_id) != binding["safety_permit_id"]
+                or ack.confirmed_prefix != offset + len(block)
+            ):
+                raise RuntimeError("uncorrelated Chunk receipt; upload stopped")
             if ack.next_index != index + 1:
                 raise RuntimeError("unexpected chunk acknowledgment; upload stopped")
-        self.request("load_end", timeout=10)
+        receipt = self.request("load_end", timeout=10, **attempt, **binding)
+        if binding and (
+            receipt.load_attempt != attempt["load_attempt"]
+            or bytes(receipt.safety_permit_id) != binding["safety_permit_id"]
+            or receipt.confirmed_prefix != size
+        ):
+            raise RuntimeError("uncorrelated End receipt; upload stopped")
 
     def firmware(self, path, hardware, version="", boards=None):
         data = pathlib.Path(path).read_bytes()
@@ -2067,8 +2170,13 @@ def main(argv=None):
     delete.add_argument("--confirm", action="store_true", required=True)
     sub.add_parser("status", help="read program, board and runtime state")
     sub.add_parser(
-        "program-identity", help="read the actual VM image and separate staging evidence"
+        "program-identity",
+        help="read the actual VM image and separate staging evidence",
     )
+    sub.add_parser("loader-safety", help="read loader permission and confirmed transfer prefix")
+    bench = sub.add_parser("loader-safety-control", help="explicit USB bench interlock only")
+    bench.add_argument("action", choices=("revoke", "rearm"))
+    bench.add_argument("--confirm", action="store_true", required=True)
     sub.add_parser("info", help="read identity and detected optional matrix/reference capabilities")
     sub.add_parser("radio-status")
     radio_wifi = sub.add_parser("radio-wifi", help="start Wi-Fi via the physical USB owner")
@@ -2345,6 +2453,15 @@ def main(argv=None):
             )
         elif args.command == "status":
             print(json.dumps({"status": client.status()}), flush=True)
+        elif args.command == "loader-safety":
+            from google.protobuf.json_format import MessageToDict
+
+            print(
+                json.dumps(MessageToDict(client.loader_safety(), preserving_proto_field_name=True))
+            )
+        elif args.command == "loader-safety-control":
+            client.loader_safety_control(args.action == "revoke")
+            print("Loader Safety interlock updated; no transfer resumed")
         elif args.command == "program-identity":
             from google.protobuf.json_format import MessageToDict
 

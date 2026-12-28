@@ -388,10 +388,81 @@ static void test_boot_info_errors_and_argument_counts(void)
     TEST_ASSERT_EQUAL(HAL_INVALID_PARAM, benchKvSet(2, a));
 }
 
+/* Use exactly the wrapper included by both production platform backends. */
+#include "../../platform/storage_fence.inc"
+
+typedef struct
+{
+    uint8_t denied;
+    uint8_t revokeAfterAdmission;
+    unsigned admitted;
+    unsigned completed;
+    ErrorCode result;
+} FenceProbe;
+
+static ErrorCode probeBegin(void *context)
+{
+    FenceProbe *probe = context;
+    if (probe->denied)
+    {
+        return HAL_FORBIDDEN;
+    }
+    ++probe->admitted;
+    if (probe->revokeAfterAdmission)
+    {
+        probe->denied = 1;
+    }
+    return ERR_OK;
+}
+
+static void probeEnd(void *context, ErrorCode result)
+{
+    FenceProbe *probe = context;
+    ++probe->completed;
+    probe->result = result;
+}
+
+static void test_fence_revocation_allows_only_already_admitted_operation(void)
+{
+    FenceProbe probe = {0};
+    probe.revokeAfterAdmission = 1;
+    flash[0] = 255;
+    HalStorageFence fence = {probeBegin, probeEnd, &probe};
+    const uint8_t data[] = {42};
+    TEST_ASSERT_EQUAL(ERR_OK,
+                      hal_storage_write_fenced(PARTITION_PKG_0, 0, data, sizeof data, &fence));
+    TEST_ASSERT_EQUAL(1, writes);
+    TEST_ASSERT_EQUAL(1, probe.admitted);
+    TEST_ASSERT_EQUAL(1, probe.completed);
+    TEST_ASSERT_EQUAL(42, flash[0]);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN,
+                      hal_storage_write_fenced(PARTITION_PKG_0, 1, data, sizeof data, &fence));
+    TEST_ASSERT_EQUAL(1, writes);
+    TEST_ASSERT_EQUAL(1, probe.completed);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, hal_storage_erase_fenced(PARTITION_PKG_0, 0, 4096, &fence));
+    TEST_ASSERT_EQUAL(0, erases);
+}
+
+static void test_fence_backend_failure_releases_reservation_once(void)
+{
+    FenceProbe probe = {0};
+    HalStorageFence fence = {probeBegin, probeEnd, &probe};
+    writeError = HAL_IO;
+    const uint8_t data[] = {42};
+    TEST_ASSERT_EQUAL(HAL_IO,
+                      hal_storage_write_fenced(PARTITION_PKG_0, 0, data, sizeof data, &fence));
+    TEST_ASSERT_EQUAL(1, probe.admitted);
+    TEST_ASSERT_EQUAL(1, probe.completed);
+    TEST_ASSERT_EQUAL(HAL_IO, probe.result);
+    TEST_ASSERT_EQUAL(0, flash[0]);
+}
+
 int main(int argc, char **argv)
 {
     (void)argv;
     UNITY_BEGIN();
+    RUN_TEST(test_fence_revocation_allows_only_already_admitted_operation);
+    RUN_TEST(test_fence_backend_failure_releases_reservation_once);
     if (argc > 1)
     {
         RUN_TEST(test_invalid_inputs_never_modify_storage);

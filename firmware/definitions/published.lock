@@ -262,3 +262,6 @@ message 64 RadioControl
 message 65 RadioHandshake
 message 66 ReadProgramIdentity
 message 67 ProgramIdentity
+message 68 ReadLoaderSafety
+message 69 LoaderSafetyStatus
+message 70 LoaderSafetyControl

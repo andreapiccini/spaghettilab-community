@@ -86,6 +86,10 @@ void simUsbSetSendLimit(uint16_t bytesPerCall);
 
 /** PRG-01/03: one-shot failures before mutating storage. */
 void simStorageFailNext(uint8_t write, uint8_t erase, uint8_t kvWrite);
+/** Quiescent setup only: invoke once after a successful package model write,
+ * before returning to the fenced caller. Reset clears it; no MCU counterpart. */
+void simStorageAfterNextPackageWrite(void (*callback)(void *), void *context);
+
 /** Test-only: fail one otherwise-valid KV set after this many successful sets.
  * Invalid/protected writes do not consume it; no data changes on failure.
  * Cleared by sim_reset/sim_restart. UINT32_MAX is invalid and preserves schedule. */

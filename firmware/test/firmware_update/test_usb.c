@@ -117,7 +117,7 @@ static void drive(unsigned us)
     {
         simAdvanceUs(1000);
 
-        for (unsigned n = 0; n < 4; n++)
+        for (unsigned n = 0; n < 8; n++)
         {
             simStep(CONTEXT_SAFETY);
             simStep(CONTEXT_RUNTIME);
@@ -163,6 +163,8 @@ static void startFirmware(void)
                       simAddI2cWordDevice(BUS_I2C_INTERNAL, 0x40, powerRegs, sizeof powerRegs));
     simAddBackboneExpanders();
     firmware_start();
+    /* Real acquisition must precede deployment; UNKNOWN never grants flash IO. */
+    drive(20000);
 }
 
 void setUp(void)

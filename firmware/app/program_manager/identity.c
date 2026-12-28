@@ -217,6 +217,31 @@ void programIdentityFinalizeLocked(uint8_t event, ErrorCode error)
     }
 }
 
+void programIdentityStagingLocked(sbb_ProgramStagingIdentity *out)
+{
+    memset(out, 0, sizeof *out);
+    const ProgramIdentityState *identity = &manager.identity;
+    if (identity->flags & PROGRAM_ID_STAGING_KNOWN)
+    {
+        if (identity->stagingPhase == ID_STAGE(NONE))
+        {
+            out->availability = ID_AVAIL(ABSENT);
+        }
+        else if (identity->flags & PROGRAM_ID_ATTEMPT_VALID)
+        {
+            out->availability = ID_AVAIL(KNOWN);
+            out->attempt = identity->attempt;
+            out->expected_sha256.size = 32;
+            memcpy(out->expected_sha256.bytes, manager.digest, 32);
+            out->total_size = manager.total;
+            out->received_prefix = manager.received;
+            out->phase = identity->stagingPhase;
+            out->verification = identity->verification;
+            out->error = identity->stagingError;
+        }
+    }
+}
+
 static void snapshotIdentity(sbb_ProgramIdentity *out)
 {
     memset(out, 0, sizeof *out);
@@ -283,25 +308,7 @@ static void snapshotIdentity(sbb_ProgramIdentity *out)
             }
         }
     }
-    if (identity->flags & PROGRAM_ID_STAGING_KNOWN)
-    {
-        if (identity->stagingPhase == ID_STAGE(NONE))
-        {
-            out->staging.availability = ID_AVAIL(ABSENT);
-        }
-        else if (identity->flags & PROGRAM_ID_ATTEMPT_VALID)
-        {
-            out->staging.availability = ID_AVAIL(KNOWN);
-            out->staging.attempt = identity->attempt;
-            out->staging.expected_sha256.size = 32;
-            memcpy(out->staging.expected_sha256.bytes, manager.digest, 32);
-            out->staging.total_size = manager.total;
-            out->staging.received_prefix = manager.received;
-            out->staging.phase = identity->stagingPhase;
-            out->staging.verification = identity->verification;
-            out->staging.error = identity->stagingError;
-        }
-    }
+    programIdentityStagingLocked(&out->staging);
     hal_unlock(manager.lock);
 }
 

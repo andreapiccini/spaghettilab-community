@@ -9,18 +9,49 @@
 /* PRG-01: only comm changes reception state, short lock for Status readers. */
 static void reject(FlowChannel channel, uint32_t id, ErrorCode error, uint32_t at)
 {
-    (void)hal_lock(manager.lock);
-    manager.state = PACKAGE_REJECTED;
-    manager.ready = 0;
-    programIdentityRejectLocked(error);
-    (void)hal_unlock(manager.lock);
-    (void)flow_channel_reply_result(channel, id, error, at);
+    if (error == HAL_FORBIDDEN)
+    {
+        programLoaderInterrupt(error);
+    }
+    else
+    {
+        (void)hal_lock(manager.lock);
+        manager.state = PACKAGE_REJECTED;
+        manager.ready = 0;
+        programIdentityRejectLocked(error);
+        (void)hal_unlock(manager.lock);
+    }
+    (void)programLoaderReply(channel, id, error, at);
 }
 
 /* PRG-01: the inactive partition alone is erased. */
 static void load_begin(FlowChannel channel, const sbb_Frame *frame)
 {
     const sbb_LoadBegin *b = &frame->body.load_begin;
+    ProgramLoaderPermit admitted;
+    programLoaderPermit(channel, &admitted, NULL);
+    ErrorCode permission = programLoaderCheck(channel, frame);
+    if (permission != ERR_OK || !admitted.known ||
+        admitted.decision != sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED)
+    {
+        programLoaderReply(channel, frame->request_id, HAL_FORBIDDEN, 0);
+        return;
+    }
+    HalStorageFence fence = {
+        programLoaderFenceBegin,
+        programLoaderFenceEnd,
+        &admitted,
+    };
+    /* Only a new explicit Begin may retire a stale, non-resumable reception. */
+    (void)hal_lock(manager.lock);
+    uint8_t stale = manager.loader.known &&
+                    (manager.loader.blocked ||
+                     memcmp(manager.loader.permit, admitted.id, PROGRAM_LOADER_PERMIT_BYTES));
+    (void)hal_unlock(manager.lock);
+    if (stale)
+    {
+        programLoaderInterrupt(HAL_FORBIDDEN);
+    }
     (void)hal_lock(manager.lock);
     uint8_t busy = manager.busy;
     PackageState state = manager.state;
@@ -44,7 +75,7 @@ static void load_begin(FlowChannel channel, const sbb_Frame *frame)
     }
     if (err != ERR_OK)
     {
-        (void)flow_channel_reply_result(channel, frame->request_id, err, 0);
+        (void)programLoaderReply(channel, frame->request_id, err, 0);
         return;
     }
     (void)hal_lock(manager.lock);
@@ -79,9 +110,26 @@ static void load_begin(FlowChannel channel, const sbb_Frame *frame)
     memcpy(manager.name, b->name, 33);
     manager.state = PACKAGE_RECEIVING;
     programIdentityBeginLocked();
+    memcpy(manager.loader.permit, admitted.id, PROGRAM_LOADER_PERMIT_BYTES);
+    manager.loader.flowEpoch = admitted.flowEpoch;
+    manager.loader.beginRequest = frame->request_id;
+    manager.loader.channel = (uint8_t)channel;
+    manager.loader.strict = b->safety_permit_id.size != 0;
+    manager.loader.known = 1;
+    manager.loader.blocked = 0;
     uint8_t slot = manager.candidate;
     (void)hal_unlock(manager.lock);
-    err = program_erase_slot((PartitionId)(PARTITION_PKG_0 + slot));
+    err = program_erase_slot_fenced((PartitionId)(PARTITION_PKG_0 + slot), &fence);
+    if (err == ERR_OK)
+    {
+        ProgramLoaderPermit current;
+        programLoaderPermit(channel, &current, NULL);
+        if (!current.known || current.decision != sbb_LoaderWriteDecision_LOADER_WRITE_ALLOWED ||
+            memcmp(current.id, admitted.id, PROGRAM_LOADER_PERMIT_BYTES))
+        {
+            err = HAL_FORBIDDEN;
+        }
+    }
     if (err == ERR_OK)
     {
         sha256_init(&manager.sha);
@@ -94,16 +142,22 @@ static void load_begin(FlowChannel channel, const sbb_Frame *frame)
         reject(channel, frame->request_id, err, 0);
         return;
     }
-    (void)flow_channel_reply_result(channel, frame->request_id, ERR_OK, 0);
+    (void)programLoaderReply(channel, frame->request_id, ERR_OK, 0);
 }
 
 /* PRG-01: exact chunk lengths prevent gaps and trailing/overlapping data. */
 static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
 {
     const sbb_LoadChunk *c = &frame->body.load_chunk;
+    ErrorCode permission = programLoaderCheck(channel, frame);
+    if (permission != ERR_OK)
+    {
+        programLoaderReply(channel, frame->request_id, permission, manager.received);
+        return;
+    }
     if (manager.state != PACKAGE_RECEIVING)
     {
-        (void)flow_channel_reply_result(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
+        (void)programLoaderReply(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
         return;
     }
     uint32_t left = manager.total - manager.received;
@@ -122,18 +176,41 @@ static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
         hal_lock(manager.lock);
         manager.identity.stagingError = COM_MISSING_CHUNK;
         hal_unlock(manager.lock);
-        (void)flow_channel_reply_result(
-            channel, frame->request_id, COM_MISSING_CHUNK, manager.received);
+        (void)programLoaderReply(channel, frame->request_id, COM_MISSING_CHUNK, manager.received);
         return;
     }
-    ErrorCode err = hal_storage_write(
-        (PartitionId)(PARTITION_PKG_0 + manager.candidate), manager.received, c->data.bytes, want);
+    ProgramLoaderPermit admitted;
+    programLoaderPermit(channel, &admitted, NULL);
+    /* Preserve the attempt's admitted generation, never silently bind a new one. */
+    hal_lock(manager.lock);
+    memcpy(admitted.id, manager.loader.permit, PROGRAM_LOADER_PERMIT_BYTES);
+    hal_unlock(manager.lock);
+    admitted.epoch = 0;
+
+    for (unsigned index = 0; index < 8; ++index)
+    {
+        admitted.epoch |= (uint64_t)admitted.id[16 + index] << (index * 8);
+    }
+    HalStorageFence fence = {
+        programLoaderFenceBegin,
+        programLoaderFenceEnd,
+        &admitted,
+    };
+    ErrorCode err = hal_storage_write_fenced((PartitionId)(PARTITION_PKG_0 + manager.candidate),
+                                             manager.received,
+                                             c->data.bytes,
+                                             want,
+                                             &fence);
     if (err != ERR_OK)
     {
+        if (err == HAL_FORBIDDEN)
+        {
+            programLoaderInterrupt(err);
+        }
         hal_lock(manager.lock);
         manager.identity.stagingError = err;
         hal_unlock(manager.lock);
-        (void)flow_channel_reply_result(channel, frame->request_id, err, manager.received);
+        (void)programLoaderReply(channel, frame->request_id, err, manager.received);
         return;
     }
     sha256_update(&manager.sha, c->data.bytes, want);
@@ -142,15 +219,29 @@ static void load_chunk(FlowChannel channel, const sbb_Frame *frame)
     manager.next++;
     manager.identity.stagingError = ERR_OK;
     hal_unlock(manager.lock);
+    /* A completed in-flight write remains confirmed even if its lease was revoked. */
+    err = programLoaderCheck(channel, frame);
+    if (err != ERR_OK)
+    {
+        programLoaderInterrupt(err);
+        programLoaderReply(channel, frame->request_id, err, manager.received);
+        return;
+    }
     /* Channel supplies Ack only after this synchronous write succeeds. */
 }
 
 /* PRG-01/02: digest, metadata and bytecode must all match before Start. */
 static void load_end(FlowChannel channel, const sbb_Frame *frame)
 {
+    ErrorCode permission = programLoaderCheck(channel, frame);
+    if (permission != ERR_OK)
+    {
+        programLoaderReply(channel, frame->request_id, permission, manager.received);
+        return;
+    }
     if (manager.state != PACKAGE_RECEIVING)
     {
-        (void)flow_channel_reply_result(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
+        (void)programLoaderReply(channel, frame->request_id, PRG_STATE_NOT_ALLOWED, 0);
         return;
     }
     hal_lock(manager.lock);
@@ -189,6 +280,10 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
     {
         err = programIdentityAttest(manager.candidate, bytes, manager.total, manager.digest);
     }
+    if (err == ERR_OK)
+    {
+        err = programLoaderCheck(channel, frame);
+    }
     if (err != ERR_OK)
     {
         reject(channel, frame->request_id, err, at);
@@ -201,7 +296,7 @@ static void load_end(FlowChannel channel, const sbb_Frame *frame)
     manager.identity.verification = sbb_ProgramStagingIdentity_Verification_VERIFICATION_VERIFIED;
     manager.identity.stagingError = ERR_OK;
     (void)hal_unlock(manager.lock);
-    (void)flow_channel_reply_result(channel, frame->request_id, ERR_OK, 0);
+    (void)programLoaderReply(channel, frame->request_id, ERR_OK, 0);
 }
 
 /* PRG-01: registration after flow_channel_init, before contexts launch. */

@@ -43,6 +43,18 @@ typedef enum
 
 typedef void (*FlowHandler)(FlowChannel channel, const sbb_Frame *request);
 typedef void (*LinkHook)(uint8_t linked);
+
+/** App-owned loader admission is checked before cached replies and chunk ACKs.
+ * Callbacks do not perform IO or renew permissions. Bind once during startup. */
+typedef struct
+{
+    ErrorCode (*check)(FlowChannel channel, const sbb_Frame *request);
+    void (*ack)(sbb_Ack *receipt);
+    void (*result)(sbb_Result *receipt);
+} FlowLoaderPolicy;
+
+void flow_channel_set_loader_policy(const FlowLoaderPolicy *policy);
+
 /** COM-02: startup once per boot, before other modules register handlers. */
 ErrorCode flow_channel_init(HalQueue *comm_queue);
 ErrorCode flow_channel_on_usb(const UsbEvent *event);

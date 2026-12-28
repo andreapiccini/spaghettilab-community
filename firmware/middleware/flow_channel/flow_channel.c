@@ -18,6 +18,7 @@
 #define FW_VERSION "0.0.0"
 #endif
 static FlowHandler handlers[CODEC_BODY_COUNT];
+static const FlowLoaderPolicy *loaderPolicy;
 static FlowRequestGuard request_guard;
 static TunnelSend tunnel_send;
 static TunnelTransmit tunnel_transmit;
@@ -341,6 +342,43 @@ ErrorCode flow_reply_error(FlowChannel channel, uint32_t id, ErrorCode code)
 }
 
 /* COM-04. */
+void flow_channel_set_loader_policy(const FlowLoaderPolicy *policy)
+{
+    loaderPolicy = policy;
+}
+
+static ErrorCode loaderAck(FlowChannel channel, uint32_t id, uint32_t next)
+{
+    sbb_Ack receipt = sbb_Ack_init_zero;
+    receipt.next_index = next;
+    if (loaderPolicy && loaderPolicy->ack)
+    {
+        loaderPolicy->ack(&receipt);
+    }
+    sbb_Frame *frame = flow_reply_acquire();
+    frame->request_id = id;
+    frame->which_body = sbb_Frame_ack_tag;
+    frame->body.ack = receipt;
+    return flow_reply_send(channel, PRIORITY_REPLY, 0);
+}
+
+static void loaderDenied(FlowChannel channel, uint32_t id, ErrorCode error)
+{
+    sbb_Result receipt = sbb_Result_init_zero;
+    receipt.error = error;
+    if (loaderPolicy && loaderPolicy->result)
+    {
+        loaderPolicy->result(&receipt);
+    }
+    sbb_Frame *frame = flow_reply_acquire();
+    frame->request_id = id;
+    frame->which_body = sbb_Frame_result_tag;
+    frame->body.result = receipt;
+    /* Do not replay or overwrite a historical successful receipt. */
+    (void)flow_tx_unremembered(channel, frame);
+    flow_channel_frame_release();
+}
+
 ErrorCode flow_reply_ack(FlowChannel channel, uint32_t id, uint32_t next)
 {
     if (!frames_ready)
@@ -382,6 +420,13 @@ static void hello(FlowChannel channel, const sbb_Frame *frame)
     info->max_topics = 192;
     info->protocol_version = 1;
     info->program_identity_version = 1;
+    if (loaderPolicy)
+    {
+        info->loader_safety_version = 1;
+#if defined(SBB_LOADER_SAFETY_BENCH) && SBB_LOADER_SAFETY_BENCH
+        info->loader_safety_test_control = true;
+#endif
+    }
     if (bootIdentityKnown)
     {
         info->boot_id.size = 16;
@@ -499,6 +544,18 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
     {
         request.target_board = 0;
     }
+    if (loaderPolicy && loaderPolicy->check &&
+        (request.which_body == sbb_Frame_load_begin_tag ||
+         request.which_body == sbb_Frame_load_chunk_tag ||
+         request.which_body == sbb_Frame_load_end_tag))
+    {
+        ErrorCode error = loaderPolicy->check(channel, &request);
+        if (error != ERR_OK)
+        {
+            loaderDenied(channel, id, error);
+            return;
+        }
+    }
     ErrorCode reservation = flow_tx_begin(channel, id);
     if (reservation == BUS_ALREADY_DECLARED)
     {
@@ -575,7 +632,14 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
         }
         if (index != expected[stream])
         {
-            (void)flow_reply_ack(channel, id, expected[stream]);
+            if (stream == 0)
+            {
+                (void)loaderAck(channel, id, expected[stream]);
+            }
+            else
+            {
+                (void)flow_reply_ack(channel, id, expected[stream]);
+            }
             return;
         }
         if (!len || crc32_update(0, bytes, len) != crc)
@@ -590,7 +654,14 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
             return;
         }
         expected[stream]++;
-        (void)flow_reply_ack(channel, id, expected[stream]);
+        if (stream == 0)
+        {
+            (void)loaderAck(channel, id, expected[stream]);
+        }
+        else
+        {
+            (void)flow_reply_ack(channel, id, expected[stream]);
+        }
         return;
     }
     handler(channel, &request);
@@ -634,6 +705,7 @@ static void dispatch(FlowChannel channel, const uint8_t *raw, uint16_t len)
 /* COM-02/05: startup, before app handler registrations and context creation. */
 ErrorCode flow_channel_init(HalQueue *comm_queue)
 {
+    loaderPolicy = NULL;
     frames_ready = 0;
 #if defined(SBB_EXPERIMENT_FLOW_FRAMES_PSRAM) && SBB_EXPERIMENT_FLOW_FRAMES_PSRAM
     ErrorCode storageError = hal_big_static_alloc(2u * sizeof(sbb_Frame), &frames_storage);

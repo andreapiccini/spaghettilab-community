@@ -1,0 +1,15 @@
+Test project /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/loader-safety-host
+    Start  12: bench_storage
+1/5 Test  #12: bench_storage ....................   Passed    0.19 sec
+    Start  98: program_manager
+2/5 Test  #98: program_manager ..................   Passed    3.36 sec
+    Start 136: safety_supervisor
+3/5 Test #136: safety_supervisor ................   Passed    0.30 sec
+    Start 161: flow_cli
+4/5 Test #161: flow_cli .........................   Passed    3.48 sec
+    Start 163: loader_safety_fixtures
+5/5 Test #163: loader_safety_fixtures ...........   Passed    0.10 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   7.44 sec

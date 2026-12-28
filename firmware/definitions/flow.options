@@ -59,3 +59,13 @@ sbb.ReadProgramIdentity.expected_boot_id max_size:16
 sbb.ProgramImageIdentity.sha256 max_size:32
 sbb.ProgramStagingIdentity.expected_sha256 max_size:32
 sbb.ProgramIdentity.boot_id max_size:16
+
+sbb.LoadBegin.safety_permit_id max_size:28
+sbb.LoadEnd.safety_permit_id max_size:28
+sbb.Ack.safety_permit_id max_size:28
+sbb.Result.safety_permit_id max_size:28
+sbb.ReadLoaderSafety.expected_boot_id max_size:16
+sbb.LoaderSafetyStatus.boot_id max_size:16
+sbb.LoaderSafetyStatus.safety_permit_id max_size:28
+sbb.LoaderSafetyStatus.admitted_permit_id max_size:28
+sbb.LoaderSafetyControl.expected_boot_id max_size:16

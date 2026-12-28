@@ -8,6 +8,7 @@
 #include "error_codes.h"
 #include "hal_storage.h"
 #include "health_supervisor.h"
+#include "safety_supervisor.h"
 #include "settings.h"
 #include "internal_bus.h"
 #include "hal_system.h"
@@ -138,6 +139,7 @@ static void status(FlowChannel channel, const sbb_Frame *frame)
  * continues and can commit without the PC. Its old-session reply is suppressed. */
 static void link_changed(uint8_t linked)
 {
+    (void)safety_supervisor_loader_invalidate();
     if (linked)
     {
         return;
@@ -198,6 +200,10 @@ ErrorCode program_manager_init(void)
         if (err == ERR_OK)
         {
             err = programIdentityRegister();
+            if (err == ERR_OK)
+            {
+                err = programLoaderSafetyRegister();
+            }
         }
     }
     const uint16_t tags[] = {
@@ -617,6 +623,11 @@ void program_manager_set_start_guard(ProgramStartGuard guard)
  * between SDK flash critical sections; a stuck sector gets no heartbeat. */
 ErrorCode program_erase_slot(PartitionId part)
 {
+    return program_erase_slot_fenced(part, NULL);
+}
+
+ErrorCode program_erase_slot_fenced(PartitionId part, const HalStorageFence *fence)
+{
     if (part == PARTITION_PKG_0 || part == PARTITION_PKG_1)
     {
         programIdentityInvalidate((uint8_t)(part - PARTITION_PKG_0));
@@ -640,7 +651,15 @@ ErrorCode program_erase_slot(PartitionId part)
         {
             return SYS_WATCHDOG;
         }
-        ErrorCode err = hal_storage_erase(part, offset, 4096);
+        ErrorCode err;
+        if (fence)
+        {
+            err = hal_storage_erase_fenced(part, offset, 4096, fence);
+        }
+        else
+        {
+            err = hal_storage_erase(part, offset, 4096);
+        }
         if (err != ERR_OK)
         {
             return err;
@@ -648,4 +667,9 @@ ErrorCode program_erase_slot(PartitionId part)
         health_supervisor_heartbeat(PART_COMM);
     }
     return ERR_OK;
+}
+
+void program_manager_set_loader_context_guard(ProgramStartGuard guard)
+{
+    manager.loaderContextGuard = guard;
 }

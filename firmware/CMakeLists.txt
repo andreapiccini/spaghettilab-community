@@ -161,6 +161,11 @@ if(SBB_EXPERIMENT_RADIO_SERVICE_FAIRNESS)
 endif()
 
 # DEC-R2-CAUSAL-TIMING-20261222: separate low-volume bench observer, OFF.
+option(SBB_LOADER_SAFETY_BENCH "Explicit USB-only loader Safety interlock for a stopped isolated bench" OFF)
+if(SBB_LOADER_SAFETY_BENCH)
+  add_compile_definitions(SBB_LOADER_SAFETY_BENCH=1)
+endif()
+
 option(SBB_DIAG_R2_CAUSAL_TIMING "Correlate every bench wait with its hardware alarm and VM resume" OFF)
 if(SBB_DIAG_R2_CAUSAL_TIMING)
   if(NOT SBB_EXPERIMENT_RUNTIME_R2 OR NOT SBB_EXPERIMENT_R2_FIRST_RESUME_DISPATCH)

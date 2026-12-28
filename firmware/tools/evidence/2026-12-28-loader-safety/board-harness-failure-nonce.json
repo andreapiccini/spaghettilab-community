@@ -1,0 +1,68 @@
+{
+  "completed": false,
+  "scope": "physical Backbone USB; bench loader interlock; no physical fault injection",
+  "queries": [
+    {
+      "case": "initial",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "15348726353181180369",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlAgAAAAAAAAABAAAAA==",
+        "controller_epoch": 4,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    },
+    {
+      "case": "repeat-read-only",
+      "value": {
+        "safety_version": 1,
+        "backbone_uid": "30962499065124",
+        "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+        "boot_availability": "IDENTITY_KNOWN",
+        "request_nonce": "1512359043172076568",
+        "decision": "LOADER_WRITE_ALLOWED",
+        "reason": "LOADER_REASON_READY",
+        "safety_permit_id": "rMpSIBQs6dodWBcGBeOUlAgAAAAAAAAABAAAAA==",
+        "controller_epoch": 4,
+        "controller_uid": "30962499065124",
+        "controller_availability": "IDENTITY_KNOWN",
+        "configuration": {
+          "availability": "IDENTITY_ABSENT"
+        },
+        "staging": {},
+        "permit_availability": "IDENTITY_KNOWN"
+      }
+    }
+  ],
+  "expected_denials": [],
+  "package_bytes": 797,
+  "package_sha256": "d1fe2f3e8772283042bc248aee483780acb071d0f71c4933da12868e6015d3df",
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+    "loader_safety_version": 1,
+    "loader_safety_test_control": true
+  },
+  "error": "AssertionError('query changed VM/program identity')"
+}

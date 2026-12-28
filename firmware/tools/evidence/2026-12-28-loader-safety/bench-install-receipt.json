@@ -1,0 +1,89 @@
+{
+  "completed": true,
+  "scope": "Loader Safety bench build on Flow1653b724, standard protected OTA, no bootloader or eFuse change",
+  "image_sha256": "14a6c22fa9c296b23cd6afb07117a3210a19f1790df194100e27a11224a4d68b",
+  "image_bytes": 1451504,
+  "readback_deferred": true,
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "TCqIq1eei26SUI4wjBk2DQ=="
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 22.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 29,
+    "boot_count": 808,
+    "reset_reason": 2,
+    "cause": 0,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 9,
+    "data_sha256": "43478433fbd1431dd0553db8b70b3fbfabbc29559f27621785d9fbaa1b62e050"
+  },
+  "boot_count_before_upload": 830,
+  "firmware_begin_seconds": 16.987274250015616,
+  "last_chunk_sent": 2834,
+  "firmware_end_request_id": 545590760,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 545590760
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 545590760
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.474779917043634,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 84.42090962501243,
+  "startup_watchdog_lines": [],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "rMpSIBQs6dodWBcGBeOUlA==",
+    "loader_safety_version": 1,
+    "loader_safety_test_control": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true
+}

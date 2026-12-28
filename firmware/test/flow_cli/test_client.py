@@ -2342,5 +2342,126 @@ class OptionalHardwareTests(unittest.TestCase):
             )
 
 
+class LoaderSafetyTransport(Transport):
+    def __init__(self):
+        super().__init__()
+        self.boot = bytes(range(1, 17))
+        self.uid = 30962499065124
+        self.permit = self.boot + (7).to_bytes(8, "little") + (2).to_bytes(4, "little")
+        self.denied = False
+        self.bad_nonce = False
+        self.prefix = 0
+
+    def write(self, packet):
+        packet = subprocess.check_output([PEER], input=packet)
+        message = pb.Frame.FromString(cli.unframe(packet[:-1]))
+        self.messages.append(message)
+        reply = pb.Frame(request_id=message.request_id)
+        kind = message.WhichOneof("body")
+        if kind == "hello":
+            reply.info.protocol_version = 1
+            reply.info.unique_id = self.uid
+            reply.info.boot_id = self.boot
+            reply.info.program_identity_version = reply.info.loader_safety_version = 1
+        elif kind == "read_loader_safety":
+            evidence = reply.loader_safety_status
+            evidence.safety_version = 1
+            evidence.backbone_uid = self.uid
+            evidence.boot_id = self.boot
+            evidence.boot_availability = evidence.permit_availability = pb.IDENTITY_KNOWN
+            evidence.request_nonce = message.read_loader_safety.request_nonce + self.bad_nonce
+            evidence.decision = pb.LOADER_WRITE_DENIED if self.denied else pb.LOADER_WRITE_ALLOWED
+            evidence.reason = (
+                pb.LOADER_REASON_BENCH_INTERLOCK if self.denied else pb.LOADER_REASON_READY
+            )
+            evidence.safety_permit_id = self.permit
+            evidence.controller_epoch = 2
+            evidence.controller_availability = pb.IDENTITY_KNOWN
+            evidence.configuration.availability = pb.IDENTITY_ABSENT
+        elif kind == "load_begin":
+            assert bytes(message.load_begin.safety_permit_id) == self.permit
+            self.prefix = 0
+            reply.result.ok = True
+            reply.result.load_attempt = 1
+            reply.result.safety_permit_id = self.permit
+        elif kind == "load_chunk":
+            assert message.load_chunk.load_attempt == 1
+            self.prefix += len(message.load_chunk.data)
+            reply.ack.next_index = message.load_chunk.index + 1
+            reply.ack.load_attempt = 1
+            reply.ack.safety_permit_id = self.permit
+            reply.ack.confirmed_prefix = self.prefix
+        elif kind == "load_end":
+            assert message.load_end.load_attempt == 1
+            assert bytes(message.load_end.safety_permit_id) == self.permit
+            reply.result.ok = True
+            reply.result.load_attempt = 1
+            reply.result.safety_permit_id = self.permit
+            reply.result.confirmed_prefix = self.prefix
+        else:
+            raise AssertionError(f"unexpected Safety side effect: {kind}")
+        wire = subprocess.check_output([PEER], input=cli.frame(reply.SerializeToString()))
+        self.incoming.extend(wire)
+        return len(packet)
+
+
+class LoaderSafetyTests(unittest.TestCase):
+    def test_query_is_correlated_and_only_reads(self):
+        transport = LoaderSafetyTransport()
+        client = cli.Client(transport, pb)
+        client.hello()
+        self.assertEqual(pb.LOADER_WRITE_ALLOWED, client.loader_safety().decision)
+        self.assertEqual(
+            ["hello", "read_loader_safety"],
+            [message.WhichOneof("body") for message in transport.messages],
+        )
+
+    def test_nonce_mismatch_is_rejected_without_retry_or_deploy(self):
+        transport = LoaderSafetyTransport()
+        client = cli.Client(transport, pb)
+        client.hello()
+        transport.bad_nonce = True
+        with self.assertRaisesRegex(ValueError, "uncorrelated"):
+            client.loader_safety()
+        self.assertEqual(2, len(transport.messages))
+
+    def test_unknown_capability_never_sends_query(self):
+        transport = Transport()
+        client = cli.Client(transport, pb)
+        client.hello()
+        with self.assertRaises(NotImplementedError):
+            client.loader_safety()
+        self.assertEqual(1, len(transport.messages))
+
+    def test_strict_upload_binds_every_receipt_and_never_starts_vm(self):
+        transport = LoaderSafetyTransport()
+        client = cli.Client(transport, pb)
+        client.hello()
+        package = pathlib.Path(PEER).resolve().parent / "programs" / "loader_large.sbp"
+        if not package.exists():
+            header = package.with_name("loader_large_sbp.h").read_text()
+            import re
+
+            data = bytes(int(value, 16) for value in re.findall(r"0x([0-9a-fA-F]{2})\b", header))
+            with tempfile.TemporaryDirectory() as directory:
+                package = pathlib.Path(directory) / "B.sbbp"
+                package.write_bytes(data)
+                client.load(package)
+        else:
+            client.load(package)
+        kinds = [message.WhichOneof("body") for message in transport.messages]
+        self.assertEqual(
+            [
+                "hello",
+                "read_loader_safety",
+                "load_begin",
+                "load_chunk",
+                "load_chunk",
+                "load_end",
+            ],
+            kinds,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

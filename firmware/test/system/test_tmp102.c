@@ -120,6 +120,14 @@ static void startFirmware(void)
     boardSensor();
     simAddBackboneExpanders();
     firmware_start();
+
+    /* Run actual acquisition before permitting the first loader write. */
+    for (unsigned step = 0; step < 20; ++step)
+    {
+        simAdvanceUs(1000);
+        simStep(CONTEXT_SAFETY);
+        simStep(CONTEXT_COMM);
+    }
 }
 
 void setUp(void)
@@ -194,7 +202,7 @@ static void drive(unsigned us)
     {
         simAdvanceUs(1000);
 
-        for (unsigned n = 0; n < 4; ++n)
+        for (unsigned n = 0; n < 8; ++n)
         {
             simStep(CONTEXT_SAFETY);
             simStep(CONTEXT_RUNTIME);

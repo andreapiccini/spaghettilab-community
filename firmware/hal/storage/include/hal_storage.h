@@ -14,6 +14,22 @@ ErrorCode hal_storage_read(PartitionId part, uint32_t offset, uint8_t *data, uin
 ErrorCode hal_storage_write(PartitionId part, uint32_t offset, const uint8_t *data, uint32_t len);
 /** offset and len must be multiples of 4096. */
 ErrorCode hal_storage_erase(PartitionId part, uint32_t offset, uint32_t len);
+
+/** One bounded storage operation. Admission reserves only this call; completion
+ * always follows successful admission, including SDK failure. Callbacks run
+ * with caches enabled and without a storage-owned application lock. */
+typedef struct
+{
+    ErrorCode (*begin)(void *context);
+    void (*end)(void *context, ErrorCode result);
+    void *context;
+} HalStorageFence;
+
+ErrorCode hal_storage_write_fenced(PartitionId part, uint32_t offset, const uint8_t *data,
+                                   uint32_t len, const HalStorageFence *fence);
+ErrorCode hal_storage_erase_fenced(PartitionId part, uint32_t offset, uint32_t len,
+                                   const HalStorageFence *fence);
+
 /** Read the partition as an array; map again after a write. */
 ErrorCode hal_storage_map(PartitionId part, const uint8_t **data, uint32_t *size);
 #if defined(SBB_EXPERIMENT_INACTIVE_MAP_RELEASE) && SBB_EXPERIMENT_INACTIVE_MAP_RELEASE

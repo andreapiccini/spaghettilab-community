@@ -77,6 +77,11 @@ ErrorCode program_manager_boot_stopped_poll(void)
     return bootResult;
 }
 
+void program_manager_set_loader_context_guard(ProgramStartGuard callback)
+{
+    (void)callback;
+}
+
 void program_manager_set_start_guard(ProgramStartGuard callback)
 {
     guard = callback;

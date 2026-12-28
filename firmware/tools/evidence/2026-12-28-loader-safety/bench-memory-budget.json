@@ -1,0 +1,111 @@
+{
+  "static_section_deltas": {
+    ".dram0.data": 0,
+    ".dram0.bss": 96,
+    ".noinit": 0,
+    ".rtc.data": 0,
+    ".rtc.bss": 0
+  },
+  "static_delta": 96,
+  "static_cap": 128,
+  "functions": {
+    "loaderAck$isra$0": {
+      "bytes": 114,
+      "stack_frame": 96,
+      "section": ".flash.text"
+    },
+    "readLoaderSafety$part$0": {
+      "bytes": 282,
+      "stack_frame": 384,
+      "section": ".flash.text"
+    },
+    "readLoaderSafety": {
+      "bytes": 47,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "controlLoaderSafety": {
+      "bytes": 120,
+      "stack_frame": 64,
+      "section": ".flash.text"
+    },
+    "programLoaderInterrupt": {
+      "bytes": 62,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "hal_storage_write_fenced": {
+      "bytes": 58,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "safety_supervisor_loader_complete": {
+      "bytes": 54,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "safety_supervisor_loader_snapshot": {
+      "bytes": 66,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "hal_storage_erase_fenced": {
+      "bytes": 54,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programLoaderReply": {
+      "bytes": 76,
+      "stack_frame": 160,
+      "section": ".flash.text"
+    },
+    "programLoaderCheck": {
+      "bytes": 366,
+      "stack_frame": 80,
+      "section": ".flash.text"
+    },
+    "programLoaderSafetyRegister": {
+      "bytes": 36,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programLoaderFillResult": {
+      "bytes": 76,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "safety_supervisor_loader_interlock": {
+      "bytes": 170,
+      "stack_frame": 64,
+      "section": ".flash.text"
+    },
+    "safety_supervisor_loader_invalidate": {
+      "bytes": 94,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    },
+    "programLoaderFenceBegin": {
+      "bytes": 56,
+      "stack_frame": 80,
+      "section": ".flash.text"
+    },
+    "safety_supervisor_loader_admit": {
+      "bytes": 122,
+      "stack_frame": 64,
+      "section": ".flash.text"
+    },
+    "programLoaderPermit": {
+      "bytes": 602,
+      "stack_frame": 112,
+      "section": ".flash.text"
+    },
+    "programLoaderFenceEnd": {
+      "bytes": 15,
+      "stack_frame": 32,
+      "section": ".flash.text"
+    }
+  },
+  "image_sha256": "14a6c22fa9c296b23cd6afb07117a3210a19f1790df194100e27a11224a4d68b",
+  "baseline_elf_sha256": "385b657a1ff715862eb9e2327307637130dd20abd1c84e697277233c799d21af",
+  "passed": true
+}

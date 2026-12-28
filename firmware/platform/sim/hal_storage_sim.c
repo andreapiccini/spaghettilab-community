@@ -53,6 +53,8 @@ static uint8_t selectedTrial;
 static uint8_t selectionPending;
 static uint8_t rollbackSlot;
 static uint8_t failWrite;
+static void (*afterPackageWrite)(void *);
+static void *afterPackageWriteContext;
 static uint8_t failErase;
 static uint8_t failKv;
 static _Atomic uint32_t kvFailureCountdown;
@@ -66,6 +68,8 @@ static void finalizeReset(void);
 void simStorageReset(int power_on)
 {
     finalizeReset();
+    afterPackageWrite = NULL;
+    afterPackageWriteContext = NULL;
     failWrite = failErase = failKv = 0;
     topologyAfterWrite = topologyMapFailures = 0;
     atomic_store(&kvFailureCountdown, 0);
@@ -178,6 +182,14 @@ ErrorCode hal_storage_write(PartitionId part, uint32_t offset, const uint8_t *da
                 atomic_store(&topologyMapFailures, failures);
             }
         }
+    }
+    if (err == ERR_OK && (part == PARTITION_PKG_0 || part == PARTITION_PKG_1) && afterPackageWrite)
+    {
+        void (*callback)(void *) = afterPackageWrite;
+        void *context = afterPackageWriteContext;
+        afterPackageWrite = NULL;
+        afterPackageWriteContext = NULL;
+        callback(context);
     }
     return err;
 }
@@ -410,6 +422,12 @@ ErrorCode hal_retained(uint8_t **zone, uint32_t *size)
 }
 
 /* PRG-01/03: failure is returned before changing persistent data. */
+void simStorageAfterNextPackageWrite(void (*callback)(void *), void *context)
+{
+    afterPackageWrite = callback;
+    afterPackageWriteContext = context;
+}
+
 void simStorageFailNext(uint8_t write, uint8_t erase, uint8_t kvWrite)
 {
     failWrite = write;
@@ -478,3 +496,6 @@ void simBootFinalizeFailCreate(ErrorCode error)
 {
     finalizeCreateError = error;
 }
+
+/* Both backends share the same bounded admission/finish contract. */
+#include "../storage_fence.inc"

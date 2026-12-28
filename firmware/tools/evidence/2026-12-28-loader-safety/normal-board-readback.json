@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "normal_bench_control_absent": true,
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 20.0,
+    "slowest_turn_us": 0
+  },
+  "info": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true,
+    "program_identity_version": 1,
+    "boot_id": "2rhGS1UhuX7SVr3FfnJdzw==",
+    "loader_safety_version": 1
+  },
+  "safety": {
+    "safety_version": 1,
+    "backbone_uid": "30962499065124",
+    "boot_id": "2rhGS1UhuX7SVr3FfnJdzw==",
+    "boot_availability": "IDENTITY_KNOWN",
+    "request_nonce": "8622733059433031940",
+    "decision": "LOADER_WRITE_ALLOWED",
+    "reason": "LOADER_REASON_READY",
+    "safety_permit_id": "2rhGS1UhuX7SVr3FfnJdzwgAAAAAAAAABAAAAA==",
+    "controller_epoch": 4,
+    "controller_uid": "30962499065124",
+    "controller_availability": "IDENTITY_KNOWN",
+    "configuration": {
+      "availability": "IDENTITY_ABSENT"
+    },
+    "staging": {},
+    "permit_availability": "IDENTITY_KNOWN"
+  },
+  "boot_count": 832
+}

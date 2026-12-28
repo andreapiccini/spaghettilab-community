@@ -86,3 +86,42 @@ ErrorCode safety_supervisor_shutdown_poll(void);
 /** Runtime only: compares hints; never grants row admission or recovery. */
 uint8_t safety_supervisor_row_epochs_match(uint32_t recheck, uint32_t recovery);
 #endif
+
+/** Program-loader fence. A snapshot never grants, renews or consumes a lease. */
+typedef enum
+{
+    SAFETY_LOADER_UNKNOWN = 0,
+    SAFETY_LOADER_ALLOWED = 1,
+    SAFETY_LOADER_DENIED = 2
+} SafetyLoaderDecision;
+
+typedef enum
+{
+    SAFETY_LOADER_REASON_UNKNOWN = 0,
+    SAFETY_LOADER_REASON_READY = 1,
+    SAFETY_LOADER_REASON_INITIALIZING = 2,
+    SAFETY_LOADER_REASON_POWER_UNKNOWN = 3,
+    SAFETY_LOADER_REASON_ALERT = 4,
+    SAFETY_LOADER_REASON_TRIPPED = 5,
+    SAFETY_LOADER_REASON_SHUTDOWN = 6,
+    SAFETY_LOADER_REASON_CONFIGURING = 7,
+    SAFETY_LOADER_REASON_BENCH_INTERLOCK = 8,
+    SAFETY_LOADER_REASON_EPOCH_EXHAUSTED = 9
+} SafetyLoaderReason;
+
+typedef struct
+{
+    uint64_t epoch;
+    SafetyLoaderDecision decision;
+    SafetyLoaderReason reason;
+    uint8_t inFlight;
+} SafetyLoaderSnapshot;
+
+ErrorCode safety_supervisor_loader_snapshot(SafetyLoaderSnapshot *snapshot);
+/** App-owned authority/configuration changes retire the old generation. */
+ErrorCode safety_supervisor_loader_invalidate(void);
+/** Reserves exactly one bounded HAL call, without holding Safety during IO. */
+ErrorCode safety_supervisor_loader_admit(uint64_t expectedEpoch);
+void safety_supervisor_loader_complete(uint64_t admittedEpoch);
+/** Bench-only inhibit/rearm; never clears hardware faults or changes outputs. */
+ErrorCode safety_supervisor_loader_interlock(uint8_t inhibit);

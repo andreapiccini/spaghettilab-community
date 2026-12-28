@@ -948,9 +948,73 @@ static void test_quota_commits_at_dispatch_and_releases_only_after_hiz_readback(
     TEST_ASSERT_EQUAL(1200, reserved);
 }
 
+static void test_loader_snapshot_does_not_refresh_or_admit(void)
+{
+    SafetyLoaderSnapshot before;
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_snapshot(&before));
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_UNKNOWN, before.decision);
+    current(100);
+    run(3);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_snapshot(&before));
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_ALLOWED, before.decision);
+    SafetyLoaderSnapshot after;
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_snapshot(&after));
+    TEST_ASSERT_EQUAL_UINT64(before.epoch, after.epoch);
+    TEST_ASSERT_FALSE(after.inFlight);
+    simAdvanceUs(POWER_READING_MAX_AGE_US + 1);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_snapshot(&after));
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_UNKNOWN, after.decision);
+    TEST_ASSERT_EQUAL_UINT64(before.epoch, after.epoch);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, safety_supervisor_loader_admit(before.epoch));
+}
+
+static void test_loader_lease_cannot_restart_after_revocation(void)
+{
+    current(100);
+    run(3);
+    SafetyLoaderSnapshot admitted;
+    safety_supervisor_loader_snapshot(&admitted);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_admit(admitted.epoch));
+    SafetyLoaderSnapshot next;
+    safety_supervisor_loader_snapshot(&next);
+    TEST_ASSERT_TRUE(next.inFlight);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_invalidate());
+    safety_supervisor_loader_snapshot(&next);
+    TEST_ASSERT_TRUE(next.inFlight);
+    TEST_ASSERT_NOT_EQUAL(admitted.epoch, next.epoch);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, safety_supervisor_loader_admit(admitted.epoch));
+    TEST_ASSERT_EQUAL(HAL_BUSY, safety_supervisor_loader_admit(next.epoch));
+    safety_supervisor_loader_complete(admitted.epoch);
+    safety_supervisor_loader_snapshot(&next);
+    TEST_ASSERT_FALSE(next.inFlight);
+    TEST_ASSERT_EQUAL(ERR_OK, safety_supervisor_loader_admit(next.epoch));
+    safety_supervisor_loader_complete(admitted.epoch);
+    safety_supervisor_loader_snapshot(&next);
+    TEST_ASSERT_TRUE(next.inFlight);
+    safety_supervisor_loader_complete(next.epoch);
+}
+
+static void test_loader_alert_denies_without_waiting_for_safety_round(void)
+{
+    current(100);
+    run(3);
+    SafetyLoaderSnapshot before;
+    safety_supervisor_loader_snapshot(&before);
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_ALLOWED, before.decision);
+    simTriggerAlert();
+    SafetyLoaderSnapshot after;
+    safety_supervisor_loader_snapshot(&after);
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_DENIED, after.decision);
+    TEST_ASSERT_EQUAL(SAFETY_LOADER_REASON_ALERT, after.reason);
+    TEST_ASSERT_EQUAL(HAL_FORBIDDEN, safety_supervisor_loader_admit(before.epoch));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_loader_snapshot_does_not_refresh_or_admit);
+    RUN_TEST(test_loader_lease_cannot_restart_after_revocation);
+    RUN_TEST(test_loader_alert_denies_without_waiting_for_safety_round);
     RUN_TEST(test_request_wakes_owner_and_full_wake_queue_preserves_admission);
     RUN_TEST(test_pulse_between_samples_is_not_claimed_detected);
     RUN_TEST(test_sample_gap_breaks_overload_sequence);

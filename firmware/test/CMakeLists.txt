@@ -134,3 +134,9 @@ add_test(NAME flow_identity_fixtures
   COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/flow_identity/fixtures.py
     "${_flow_python}" $<TARGET_FILE:flow_cli_codec_peer>
     "${CMAKE_BINARY_DIR}/flow-identity-fixtures")
+
+# FLOW-REC-01-SAF: fixtures are emitted by the actual firmware wire codec.
+add_test(NAME loader_safety_fixtures
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/test/loader_safety/fixtures.py
+    "${_flow_python}" $<TARGET_FILE:flow_cli_codec_peer>
+    "${CMAKE_BINARY_DIR}/loader-safety-fixtures")

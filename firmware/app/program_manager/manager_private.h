@@ -5,6 +5,7 @@
 #include "flow_channel.h"
 #include "scheduler.h"
 #include "sha256.h"
+#include "hal_storage.h"
 
 typedef struct
 {
@@ -64,6 +65,24 @@ enum
     PROGRAM_ID_STAGING_KNOWN = 32u
 };
 
+enum
+{
+    PROGRAM_LOADER_PERMIT_BYTES = 28
+};
+
+typedef struct
+{
+    uint8_t permit[PROGRAM_LOADER_PERMIT_BYTES];
+    uint32_t flowEpoch;
+    uint32_t beginRequest;
+    uint8_t channel;
+    uint8_t strict;
+    uint8_t known;
+    uint8_t blocked;
+} ProgramLoaderState;
+
+_Static_assert(sizeof(ProgramLoaderState) <= 40u, "Loader state share of 128B extension cap");
+
 typedef struct
 {
     HalLock *lock;
@@ -103,6 +122,8 @@ typedef struct
     uint8_t running[16];
     uint32_t slowest;
     ProgramIdentityState identity;
+    ProgramLoaderState loader;
+    ProgramStartGuard loaderContextGuard;
 } ProgramManager;
 
 extern ProgramManager manager;
@@ -142,3 +163,29 @@ void programIdentityComplete(uint8_t slot, uint8_t transition);
 ErrorCode programIdentityAttest(uint8_t slot, const uint8_t *bytes, uint32_t size,
                                 const uint8_t *expected);
 void programIdentityInvalidate(uint8_t slot);
+
+/* Loader-owned leases stay on the Comm stack, never across a queued operation. */
+typedef struct
+{
+    uint8_t id[PROGRAM_LOADER_PERMIT_BYTES];
+    uint32_t flowEpoch;
+    uint64_t epoch;
+    uint8_t known;
+    uint8_t decision;
+    uint8_t reason;
+    uint8_t inFlight;
+    uint8_t channel;
+} ProgramLoaderPermit;
+
+void programLoaderPermit(FlowChannel channel, ProgramLoaderPermit *permit,
+                         sbb_LoaderSafetyStatus *detail);
+ErrorCode programLoaderCheck(FlowChannel channel, const sbb_Frame *request);
+ErrorCode programLoaderSafetyRegister(void);
+void programLoaderFillResult(sbb_Result *receipt);
+void programLoaderReply(FlowChannel channel, uint32_t id, ErrorCode error, uint32_t position);
+ErrorCode programLoaderFenceBegin(void *context);
+void programLoaderFenceEnd(void *context, ErrorCode result);
+ErrorCode program_erase_slot_fenced(PartitionId part, const HalStorageFence *fence);
+
+void programIdentityStagingLocked(sbb_ProgramStagingIdentity *out);
+void programLoaderInterrupt(ErrorCode error);

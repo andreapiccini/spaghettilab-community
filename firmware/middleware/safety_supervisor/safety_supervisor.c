@@ -129,6 +129,31 @@ _Static_assert(sizeof sbb_safety_freshness_diag <= 32, "Safety freshness bench m
 #endif
 static atomic_uint limit_changed;
 
+enum
+{
+    LOADER_POWER_KNOWN = 1u,
+    LOADER_CONFIGURING = 2u,
+    LOADER_SHUTDOWN = 4u,
+    LOADER_BENCH_INHIBITED = 8u,
+    LOADER_EXHAUSTED = 16u,
+    LOADER_IN_FLIGHT = 32u,
+    LOADER_PREVIOUSLY_ALLOWED = 64u
+};
+
+/* Safety lock owns this record; no query mutates it. */
+static struct
+{
+    uint64_t epoch;
+    uint64_t powerSample;
+    uint64_t flightEpoch;
+    uint8_t flags;
+} loaderSafety;
+
+_Static_assert(sizeof loaderSafety <= 32u, "Loader Safety share of 128B extension cap");
+static void loaderAdvanceLocked(void);
+static void loaderSyncLocked(void);
+static void loaderPowerLocked(ErrorCode error, const PowerReading *reading);
+
 static ErrorCode settingLimitBegin(const uint8_t *value, uint16_t len)
 {
     if (len != 2)
@@ -178,6 +203,8 @@ ErrorCode safety_supervisor_init(HalQueue *queue)
         return HAL_INVALID_PARAM;
     }
     memset(&safety, 0, sizeof safety);
+    memset(&loaderSafety, 0, sizeof loaderSafety);
+    loaderSafety.epoch = 1;
 #if defined(SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC) && SBB_EXPERIMENT_SAFETY_RECHECK_ATOMIC
     _Static_assert(sizeof(atomic_uint) == sizeof(uint32_t) &&
                        _Alignof(atomic_uint) == _Alignof(uint32_t),
@@ -317,6 +344,7 @@ static ErrorCode safetyRound(void)
     ErrorCode err = power_last_reading(&reading);
     hal_lock(safety.lock);
 
+    loaderPowerLocked(err, &reading);
     if (err != ERR_OK)
     {
         safety.over = 0;
@@ -359,6 +387,7 @@ static ErrorCode safetyRound(void)
             }
         }
     }
+    loaderSyncLocked();
     SafetyState state = safety.state;
     uint8_t hasRows = (safety.userRows | safety.gateRows | safety.matrixRows) != 0;
     hal_unlock(safety.lock);
@@ -608,6 +637,8 @@ static ErrorCode onCompletion(const HalCompletion *completion)
                         safety.limitStage = LIMIT_IDLE;
                     }
                     safety.configReady = 1;
+                    loaderSafety.flags &= (uint8_t)~LOADER_CONFIGURING;
+                    loaderSyncLocked();
                 }
                 hal_unlock(safety.lock);
             }
@@ -616,6 +647,7 @@ static ErrorCode onCompletion(const HalCompletion *completion)
         {
             hal_lock(safety.lock);
             safety.configReady = 0;
+            loaderSyncLocked();
             if (safety.limitStage == LIMIT_APPLY || safety.limitStage == LIMIT_ROLLBACK)
             {
                 if (completion->status != ERR_OK)
@@ -1141,6 +1173,8 @@ static void intervene(ErrorCode code, const PowerReading *reading)
     }
     safety.intervened = 1;
     safety.state = SAFETY_TRIPPED;
+    loaderAdvanceLocked();
+    loaderSyncLocked();
     ++safety.epoch;
     uint16_t unknown = (uint16_t)~safety.knownRows;
     uint16_t rows =
@@ -1409,6 +1443,9 @@ ErrorCode safety_supervisor_recover(OwnerId who)
         {
             safety.recoveryCount++;
         }
+        loaderPowerLocked(ERR_OK, &reading);
+        loaderAdvanceLocked();
+        loaderSyncLocked();
         ++safety.recoveryEpoch;
 #if defined(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT) && SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT
         atomic_store_explicit(&recoveryEpochHint, safety.recoveryEpoch, memory_order_release);
@@ -1473,6 +1510,9 @@ ErrorCode safety_supervisor_set_user_limit(uint16_t ma)
         safety.limitTarget = ma;
         safety.limitError = ERR_OK;
         safety.limitStage = LIMIT_PENDING;
+        loaderSafety.flags |= LOADER_CONFIGURING;
+        loaderAdvanceLocked();
+        loaderSyncLocked();
     }
     hal_unlock(safety.lock);
     hal_unlock(safety.io);
@@ -1534,6 +1574,8 @@ ErrorCode safety_supervisor_comm_round(void)
         safety.limitMa = target;
         safety.configReady = 1;
         safety.limitStage = LIMIT_IDLE;
+        loaderSafety.flags &= (uint8_t)~LOADER_CONFIGURING;
+        loaderSyncLocked();
     }
     else
     {
@@ -1594,6 +1636,9 @@ ErrorCode safety_supervisor_shutdown_begin(void)
     safety.verifiedRows = 0;
     safety.shutdownError = ERR_OK;
     hal_lock(safety.lock);
+    loaderSafety.flags |= LOADER_SHUTDOWN;
+    loaderAdvanceLocked();
+    loaderSyncLocked();
     safety.lockedRows = 0xffff;
     safety.urgentRows = 0xffff;
     safety.urgentMatrixRows = 0xffff;
@@ -1648,3 +1693,235 @@ uint8_t safety_supervisor_row_epochs_match(uint32_t recheck, uint32_t recovery)
     return changed == 0;
 }
 #endif
+
+static void loaderPolicyLocked(SafetyLoaderSnapshot *snapshot, uint8_t ignoreBench)
+{
+    memset(snapshot, 0, sizeof *snapshot);
+    snapshot->epoch = loaderSafety.epoch;
+    snapshot->reason = SAFETY_LOADER_REASON_INITIALIZING;
+    snapshot->inFlight = (loaderSafety.flags & LOADER_IN_FLIGHT) != 0;
+    if (!loaderSafety.epoch || (loaderSafety.flags & LOADER_EXHAUSTED))
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_EPOCH_EXHAUSTED;
+        return;
+    }
+    uint8_t active = 0;
+    uint8_t latched = 0;
+    if (hal_safety_alert_state(&active, &latched) != ERR_OK)
+    {
+        return;
+    }
+    snapshot->decision = SAFETY_LOADER_DENIED;
+    if (loaderSafety.flags & LOADER_SHUTDOWN)
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_SHUTDOWN;
+    }
+    else if (active || latched)
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_ALERT;
+    }
+    else if (safety.state == SAFETY_TRIPPED || safety.intervened)
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_TRIPPED;
+    }
+    else if (loaderSafety.flags & LOADER_CONFIGURING)
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_CONFIGURING;
+    }
+    else if (!safety.configReady)
+    {
+        snapshot->decision = SAFETY_LOADER_UNKNOWN;
+        snapshot->reason = SAFETY_LOADER_REASON_INITIALIZING;
+    }
+    else if (!ignoreBench && (loaderSafety.flags & LOADER_BENCH_INHIBITED))
+    {
+        snapshot->reason = SAFETY_LOADER_REASON_BENCH_INTERLOCK;
+    }
+    else
+    {
+        uint64_t now = hal_time_us();
+        if (!(loaderSafety.flags & LOADER_POWER_KNOWN) || now < loaderSafety.powerSample ||
+            now - loaderSafety.powerSample > POWER_READING_MAX_AGE_US)
+        {
+            snapshot->decision = SAFETY_LOADER_UNKNOWN;
+            snapshot->reason = SAFETY_LOADER_REASON_POWER_UNKNOWN;
+        }
+        else
+        {
+            snapshot->decision = SAFETY_LOADER_ALLOWED;
+            snapshot->reason = SAFETY_LOADER_REASON_READY;
+        }
+    }
+}
+
+static void loaderAdvanceLocked(void)
+{
+    if (loaderSafety.flags & LOADER_EXHAUSTED)
+    {
+        return;
+    }
+    if (loaderSafety.epoch == UINT64_MAX)
+    {
+        loaderSafety.epoch = 0;
+        loaderSafety.flags |= LOADER_EXHAUSTED;
+    }
+    else
+    {
+        loaderSafety.epoch++;
+    }
+}
+
+static void loaderSyncLocked(void)
+{
+    SafetyLoaderSnapshot snapshot;
+    loaderPolicyLocked(&snapshot, 0);
+    uint8_t allowed = snapshot.decision == SAFETY_LOADER_ALLOWED;
+    uint8_t previous = (loaderSafety.flags & LOADER_PREVIOUSLY_ALLOWED) != 0;
+    if (allowed != previous)
+    {
+        loaderAdvanceLocked();
+        if (allowed)
+        {
+            loaderSafety.flags |= LOADER_PREVIOUSLY_ALLOWED;
+        }
+        else
+        {
+            loaderSafety.flags &= (uint8_t)~LOADER_PREVIOUSLY_ALLOWED;
+        }
+    }
+}
+
+static void loaderPowerLocked(ErrorCode error, const PowerReading *reading)
+{
+    if (error != ERR_OK)
+    {
+        loaderSafety.flags &= (uint8_t)~LOADER_POWER_KNOWN;
+        return;
+    }
+    if ((loaderSafety.flags & LOADER_POWER_KNOWN) &&
+        reading->timestamp_us > loaderSafety.powerSample &&
+        reading->timestamp_us - loaderSafety.powerSample > POWER_READING_MAX_AGE_US)
+    {
+        /* A missed freshness interval cannot silently resurrect the old permit. */
+        loaderAdvanceLocked();
+    }
+    loaderSafety.powerSample = reading->timestamp_us;
+    loaderSafety.flags |= LOADER_POWER_KNOWN;
+}
+
+ErrorCode safety_supervisor_loader_snapshot(SafetyLoaderSnapshot *snapshot)
+{
+    if (!snapshot)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    memset(snapshot, 0, sizeof *snapshot);
+    snapshot->reason = SAFETY_LOADER_REASON_INITIALIZING;
+    if (!safety.lock)
+    {
+        return ERR_OK;
+    }
+    ErrorCode error = hal_lock(safety.lock);
+    if (error == ERR_OK)
+    {
+        loaderPolicyLocked(snapshot, 0);
+        hal_unlock(safety.lock);
+    }
+    return error;
+}
+
+ErrorCode safety_supervisor_loader_invalidate(void)
+{
+    if (!safety.lock)
+    {
+        return HAL_NOT_SUPPORTED;
+    }
+    ErrorCode error = hal_lock(safety.lock);
+    if (error == ERR_OK)
+    {
+        loaderAdvanceLocked();
+        loaderSyncLocked();
+        hal_unlock(safety.lock);
+    }
+    return error;
+}
+
+ErrorCode safety_supervisor_loader_admit(uint64_t expectedEpoch)
+{
+    if (!safety.lock || !expectedEpoch)
+    {
+        return HAL_FORBIDDEN;
+    }
+    ErrorCode error = hal_lock(safety.lock);
+    if (error != ERR_OK)
+    {
+        return error;
+    }
+    loaderSyncLocked();
+    SafetyLoaderSnapshot snapshot;
+    loaderPolicyLocked(&snapshot, 0);
+    if (snapshot.decision != SAFETY_LOADER_ALLOWED || snapshot.epoch != expectedEpoch)
+    {
+        error = HAL_FORBIDDEN;
+    }
+    else if (loaderSafety.flags & LOADER_IN_FLIGHT)
+    {
+        error = HAL_BUSY;
+    }
+    else
+    {
+        loaderSafety.flightEpoch = expectedEpoch;
+        loaderSafety.flags |= LOADER_IN_FLIGHT;
+    }
+    hal_unlock(safety.lock);
+    return error;
+}
+
+void safety_supervisor_loader_complete(uint64_t admittedEpoch)
+{
+    if (safety.lock && hal_lock(safety.lock) == ERR_OK)
+    {
+        if (loaderSafety.flightEpoch == admittedEpoch)
+        {
+            loaderSafety.flags &= (uint8_t)~LOADER_IN_FLIGHT;
+        }
+        hal_unlock(safety.lock);
+    }
+}
+
+ErrorCode safety_supervisor_loader_interlock(uint8_t inhibit)
+{
+#if defined(SBB_LOADER_SAFETY_BENCH) && SBB_LOADER_SAFETY_BENCH
+    if (!safety.lock || inhibit > 1u)
+    {
+        return HAL_INVALID_PARAM;
+    }
+    ErrorCode error = hal_lock(safety.lock);
+    if (error != ERR_OK)
+    {
+        return error;
+    }
+    if (inhibit)
+    {
+        loaderSafety.flags |= LOADER_BENCH_INHIBITED;
+    }
+    else
+    {
+        SafetyLoaderSnapshot snapshot;
+        loaderPolicyLocked(&snapshot, 1);
+        if (snapshot.decision != SAFETY_LOADER_ALLOWED)
+        {
+            hal_unlock(safety.lock);
+            return SAF_RECOVER_REFUSED;
+        }
+        loaderSafety.flags &= (uint8_t)~LOADER_BENCH_INHIBITED;
+    }
+    loaderAdvanceLocked();
+    loaderSyncLocked();
+    hal_unlock(safety.lock);
+    return ERR_OK;
+#else
+    (void)inhibit;
+    return HAL_NOT_SUPPORTED;
+#endif
+}

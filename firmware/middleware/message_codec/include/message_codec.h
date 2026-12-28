@@ -8,7 +8,7 @@
 #include "flow.pb.h"
 #define CODEC_MAX_PACKET 600u
 #define CODEC_FIRST_BODY_TAG sbb_Frame_hello_tag
-#define CODEC_LAST_BODY_TAG sbb_Frame_program_identity_tag
+#define CODEC_LAST_BODY_TAG sbb_Frame_loader_safety_control_tag
 #define CODEC_BODY_COUNT (CODEC_LAST_BODY_TAG + 1u)
 #define CODEC_MAX_MESSAGE sbb_Frame_size
 ErrorCode message_codec_init(void);
