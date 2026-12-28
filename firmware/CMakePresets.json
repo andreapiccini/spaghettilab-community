@@ -15,7 +15,8 @@
         "SBB_TARGET": "sim",
         "SBB_BOARD": "backbone",
         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
+        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
+        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "OFF"
       }
     },
     {
@@ -30,7 +31,8 @@
         "IDF_TARGET": "esp32s3",
         "SDKCONFIG": "${sourceDir}/build/board/sdkconfig",
         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
+        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
+        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "OFF"
       }
     },
     {
@@ -401,6 +403,13 @@
       "inherits": "timer-row-empty-prefix-candidate",
       "cacheVariables": {
         "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "ON"
+      }
+    },
+    {
+      "name": "timer-round-accounting-candidate",
+      "inherits": "timer-bus-empty-wake-candidate",
+      "cacheVariables": {
+        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "ON"
       }
     }
   ],

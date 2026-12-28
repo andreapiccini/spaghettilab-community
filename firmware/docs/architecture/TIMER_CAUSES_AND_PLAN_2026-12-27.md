@@ -1,3 +1,5 @@
+> **Riferimento normale corrente R13:** 83.184 attese su due minuti, extra medio6,995925µs, massimo30µs,691oltre10. **Target medio e massimo strettamente<10µs ancora APERTO.** Media circa7µs; il massimo dello screening non è una garanzia worst case. Nessuna funzione rimossa o soglia allargata.
+
 # Timer: cause accertate, TODO e piano delle modifiche
 
 > **Stato corrente:** candidato normale R9 (5f91fa98), media7,000866µs,
@@ -309,3 +311,64 @@ checkout e alle approvazioni registrate per lo stato corrente. Non riscrivere
 quelle specifiche né annullare modifiche già approvate per un confronto con una
 pagina storica. Le eventuali nuove revisioni di risorse o contratti saranno
 registrate singolarmente,con funzioni preservate e verifiche reali.
+
+
+## R11 — tabella servizi: confronto negativo e ripristino
+
+Spostati solo612B di metadati costanti,con38record/stringhe/codicecritico/flag
+identici verificati nei dueELF.40.962attese60s:media7,002881µs,max60µs,
+373oltre10,zeroanticipi/crash,peer41.481,49/s,CPUaggregata88,925%.
+Nessunbeneficio sulla media rispettoR97,000866µs e massimo peggiore36→60.
+
+**Decisione:scartata**,senza conservare ilcostoRAM. Questo confronto non sostiene
+che lasola tabella dei servizi sia lacausa principale dei residui;non esclude
+altriaccessiFlash o fase di pubblicazione. Tutte lefunzioniC erano identiche.
+Opzione,preset,fragmentrimossi e archiviati come patchripetibile. R9normale5f91
+ripristinataSDK/guard74,boot744/crash0/Standby/vuoto/16FREE/radioOFF/INFO.
+Continuare localizzazione dentroScheduler/publish,prima di un'altra correzione.
+
+## R12 — localizzazione completa, non firmware adottato
+
+37.955 campioni60s, media7,039837µs, max57µs,472oltre10, zero anticipi/crash;
+seen=lastCounter=37.955/missed0. Due massimi57/51 collocano la scadenza nella
+coda publish; segue un tratto di contabilità406→407 di16,31/16,00µs prima del
+checkpoint. Altri massimi in normale frammentoVM, meter e ProgramManager:
+non è una causa unica. Marker costano e alterano il carico: non confrontare
+questa media come ottimizzazione normale. SDK/codicecritico identici aR9.
+
+Sui massimi ricostruiti il bracket di calibrazione è0,80..0,91µs e nessunflag;
+resta quantizzazione1µs. Nel totale3544bracket>2µs,666salti offset>2µs,
+rangeoffset -730..1205cicli. Questo limita l'attribuzione microscopica, non
+annulla i tempiVM originali o le perdite (zero). Nessun hookIRQ/kernel.
+Sonda rimossa dal sorgente, report completo e patch ripetibile archiviati.
+ProssimoR13: layout della contabilità, ordine/capacità/controlli invariati.
+
+## R13 — disposizione della contabilità, beneficio ripetuto
+
+R12 collocava16µs fra ritorno frammento e comandi nei due massimi publish.
+R13 sposta l'identico blocco di contabilità in helper privatoIRAM. Restano
+identiche le operazioni e il loro ordine prima dei comandi e del checkpoint;
+nessuna esecuzione ricorsiva, nuova coda/task o acquisizione dati differente.
+La lettura di fine turno avviene all'ingresso del helper: include il suo piccolo
+costo di chiamata; non viene cambiata la lettura del timer usata dal programma.
+
+Spazio finanziato dalla separazione del solo completamento/fallimento della
+prova iniziale in un helperFlash. Controllo timer e stato atomico restano nel
+percorsoIRAM; CAS,5s,emit/restore e rollback avvengono nello stesso ordine.
+Nessun rinvio della persistenza, nessun servizio saltato. Flag sperimentaleOFF
+nelle basi e preset dedicata `timer-round-accounting-candidate`.
+
+Due minuti fisici senza osservatore:41.598/41.586 attese,medie6,996707/6,995143,
+max30/26µs,353/338oltre10. Insieme83.184,media6,995925,max30,691oltre10,
+zero anticipi/crash/>80/>100/>1000. R9 aveva82.019,media7,000866,max36,
+737oltre10. Il confronto indica un piccolo beneficio, non elimina gli outlier.
+Lavoro concorrente42.466,43giri/s (+2,33% rispetto41.501,07),CPU aggregata
+circa88,57% rispetto88,99; nessuna interpretazione per-core di quella telemetria.
+
+SDK identico; protezioni e radioREADY conservate. Dati staticiDRAM+0;
+IRAM selezionata8027/8192B rispetto8155, codice+literal+padding contati.
+Nuovi frame diretti32B/48B su percorsi separati≤64B; stack allocati invariati.
+Due gruppiUBSan Scheduler/ProgramManager e8casi fisici debug/watch/capturePASS.
+Sono regressioni pertinenti, non una nuova attestazione universale delle funzioni.
+Errore di configurazioneR13 iniziale intercettato prima del flash, conservato;
+R13b è la variante realmente provata, BIN4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f.

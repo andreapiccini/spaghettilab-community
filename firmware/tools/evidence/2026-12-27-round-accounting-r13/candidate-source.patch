@@ -1,0 +1,196 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 879df2b..810662c 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -1047,6 +1047,15 @@ if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
+   add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
+ endif()
+ 
++option(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM "Keep original ordinary turn accounting in IRAM using cold trial completion space" OFF)
++if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
++  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
++    message(FATAL_ERROR "Round accounting placement requires R2")
++  endif()
++  add_compile_definitions(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM=1)
++endif()
++
++
+ if(NOT SBB_TARGET)
+   set(SBB_TARGET sim)
+ endif()
+diff --git a/firmware/CMakePresets.json b/firmware/CMakePresets.json
+index 32116a2..f1d6967 100644
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -15,7 +15,8 @@
+         "SBB_TARGET": "sim",
+         "SBB_BOARD": "backbone",
+         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
++        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
++        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "OFF"
+       }
+     },
+     {
+@@ -30,7 +31,8 @@
+         "IDF_TARGET": "esp32s3",
+         "SDKCONFIG": "${sourceDir}/build/board/sdkconfig",
+         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
++        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
++        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "OFF"
+       }
+     },
+     {
+@@ -402,6 +404,13 @@
+       "cacheVariables": {
+         "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "ON"
+       }
++    },
++    {
++      "name": "timer-round-accounting-candidate",
++      "inherits": "timer-bus-empty-wake-candidate",
++      "cacheVariables": {
++        "SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM": "ON"
++      }
+     }
+   ],
+   "buildPresets": [
+diff --git a/firmware/app/program_manager/swap.c b/firmware/app/program_manager/swap.c
+index fce43f8..cebb34b 100644
+--- a/firmware/app/program_manager/swap.c
++++ b/firmware/app/program_manager/swap.c
+@@ -735,6 +735,27 @@ static void __attribute__((noinline)) completePendingReplacement(void)
+ /* A swap first stops execution and waits for peripheral cleanup. Attach or
+  * restore a package only after isolation is known: an old DMA job may still
+  * own its buffers even though the VM has already stopped. */
++#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
++static void __attribute__((noinline)) completeTrialState(unsigned state)
++{
++    if (state == 2)
++    {
++        restore(trial_token, PRG_TRIAL_FAILED, previous_slot, PM_FAILED);
++        return;
++    }
++    unsigned active = 1;
++    if (atomic_compare_exchange_strong(&trial_state, &active, 0))
++    {
++        trial = 0;
++        emit(PM_TRIAL_OK, trial_token, ERR_OK, trial_slot, previous_slot);
++    }
++    else if (active == 2)
++    {
++        restore(trial_token, PRG_TRIAL_FAILED, previous_slot, PM_FAILED);
++    }
++}
++#endif
++
+ ErrorCode program_manager_runtime_round(void)
+ {
+ #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
+@@ -759,6 +780,16 @@ ErrorCode program_manager_runtime_round(void)
+ #endif
+     }
+     LIGHT_SPAN(104);
++#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
++    if (trial)
++    {
++        unsigned state = atomic_load(&trial_state);
++        if (state == 2 || hal_time_us() - trial_start >= (uint64_t)D16_TRIAL_TIME_MS * 1000u)
++        {
++            completeTrialState(state);
++        }
++    }
++#else
+     if (trial)
+     {
+         unsigned state = atomic_load(&trial_state);
+@@ -780,6 +811,7 @@ ErrorCode program_manager_runtime_round(void)
+             }
+         }
+     }
++#endif
+ #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
+     LIGHT_SPAN(105);
+ #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION
+diff --git a/firmware/app/scheduler/scheduler.c b/firmware/app/scheduler/scheduler.c
+index 5d53b39..7ea55eb 100644
+--- a/firmware/app/scheduler/scheduler.c
++++ b/firmware/app/scheduler/scheduler.c
+@@ -721,6 +721,33 @@ uint32_t scheduler_wait_us(void)
+     return wait;
+ }
+ 
++#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
++/* Same bookkeeping and command order; keep the pre-checkpoint prefix in RAM. */
++static void __attribute__((noinline)) recordOrdinaryTurn(uint8_t pt, ProtothreadContext *ctx,
++                                                         uint64_t turnStart, uint64_t *slowestUs,
++                                                         uint8_t *slowestPt)
++{
++    uint64_t elapsed = hal_time_us() - turnStart;
++    if (elapsed > *slowestUs)
++    {
++        *slowestUs = elapsed;
++        *slowestPt = pt;
++    }
++    if (elapsed > ctx->turn_us_max)
++    {
++        if (elapsed > UINT32_MAX)
++        {
++            ctx->turn_us_max = UINT32_MAX;
++        }
++        else
++        {
++            ctx->turn_us_max = (uint32_t)elapsed;
++        }
++        STATUS_DIRTY();
++    }
++}
++#endif
++
+ ErrorCode scheduler_round(void)
+ {
+     const uint64_t start = hal_time_us();
+@@ -840,6 +867,9 @@ ErrorCode scheduler_round(void)
+ #endif
+             LIGHT_SPAN(406);
+             ran = 1;
++#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
++            recordOrdinaryTurn(pt, ctx, turnStart, &slowestUs, &slowestPt);
++#else
+             uint64_t elapsed = hal_time_us() - turnStart;
+             if (elapsed > slowestUs)
+             {
+@@ -858,6 +888,7 @@ ErrorCode scheduler_round(void)
+                 }
+                 STATUS_DIRTY();
+             }
++#endif
+             cursor = (uint8_t)((pt + 1u) % count);
+             LIGHT_SPAN(407);
+             drain_commands();
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 0f23706..727d93b 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -93,6 +93,9 @@ if(SBB_DIAG_FLASH_CACHE_PROBE)
+   list(APPEND _sampler_profile_src flash_cache_probe.c)
+   list(APPEND _timing_ldfragments flash_cache_probe.lf)
+ endif()
++if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
++  list(APPEND _timing_ldfragments round_accounting.lf)
++endif()
+ idf_component_register(SRCS ${_sampler_profile_src} ${_usb_echo_src} main_esp32s3.c pulse_symbols.c sampler_digital.c radio_ble.c ${_hal_srcs}
+                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
+                             ${_bench_srcs}
+diff --git a/firmware/platform/esp32s3/round_accounting.lf b/firmware/platform/esp32s3/round_accounting.lf
+new file mode 100644
+index 0000000..7526634
+--- /dev/null
++++ b/firmware/platform/esp32s3/round_accounting.lf
+@@ -0,0 +1,5 @@
++# Layout only. Same accounting, no checkpoint or command-order changes.
++[mapping:sbb_round_accounting]
++archive: libscheduler.a
++entries:
++    scheduler:recordOrdinaryTurn (noflash_text)

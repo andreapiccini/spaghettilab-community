@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Direct added Flash probe call-chain frames only, original allocated stacks unchanged",
+  "frames": {
+    "hal_native_timer_sample": 64,
+    "hal_native_timer_mark": 32,
+    "scheduler_native_timer_poll": 48
+  },
+  "max_direct_bytes": 144,
+  "budget": 256
+}

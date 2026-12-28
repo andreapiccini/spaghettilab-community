@@ -93,6 +93,9 @@ if(SBB_DIAG_FLASH_CACHE_PROBE)
   list(APPEND _sampler_profile_src flash_cache_probe.c)
   list(APPEND _timing_ldfragments flash_cache_probe.lf)
 endif()
+if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+  list(APPEND _timing_ldfragments round_accounting.lf)
+endif()
 idf_component_register(SRCS ${_sampler_profile_src} ${_usb_echo_src} main_esp32s3.c pulse_symbols.c sampler_digital.c radio_ble.c ${_hal_srcs}
                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
                             ${_bench_srcs}

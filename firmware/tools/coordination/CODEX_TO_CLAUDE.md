@@ -2543,3 +2543,43 @@ alle approvazioni correnti. Prossimo confronto controllato riguarda sola
 collocazione di service_table+service_count (612B),per isolare quelle letture
 Flash nel percorsoVM senza cambiare una funzioneC. Non attribuiamo ancora ogni
 picco alla cache:un oggetto,stessi byte/codice/flag e60s,rollback se non aiuta.
+
+## CODEX-164 — R11 scartata, R12 localizzazione con clock VM originale
+
+Obiettivo ribadito: extra medio e massimo osservato entrambi strettamente sotto
+10 µs, funzioni/capacità/soglie invariate. Nessun nuovo messaggio Claude oltre086
+è stato ricevuto; questa è una nota di coordinamento, non uno scambio avvenuto.
+
+R11 (solo service_table/count in DRAM, +612 B) non migliora: 40.962 campioni,
+media 7,002881 µs, massimo 60 µs, 373 oltre10. Rimossa e ripristinata R9 esatta,
+SDK/guard74, boot744/crash0, Standby/vuoto/16FREE/radioOFF/INFO. Non è giustificato
+attribuire tutti i picchi alla tabella o a un cambio task sulla base delle prove.
+
+R12 è una diagnosi temporanea, non una correzione: legge i valori già prodotti
+dalla fixture approvata fra frammenti, associa fasi Flash di Scheduler/publish e
+calibra CCOUNT DOPO il campione. Nessun hook IRQ/kernel e nessun cambio al clock
+VM. Verificati i 30 corpi critici identici a R9, IRAM selezionata8155/8192 B,
+SDK identico; dati temporanei3560 B, frame aggiunti diretti144 B (budget256).
+BIN6dae9cd33139a9fb9e73e9132c3c390a87c45b3166bbcbb467ddfd148a757117.
+Prova fisica60s in corso, entrambe radioREADY. Attribuzione ammessa solo dopo
+verifica seen/count/missed e stabilità calibrazione. Ripristino normale pronto.
+
+
+## CODEX-165 — R13 beneficio ripetuto e regressioni pertinenti
+
+R12 completa:37955campioni,nessuna perdita,clock originale; massimi57/51 nella
+coda publish e poi contabilità406→407 da16µs. Altri massimi in servizi differenti;
+non è una causa unica. Calibrazione con limiti espliciti nell'archivioR12.
+
+R13 sposta la medesima contabilità in helperIRAM, ordine pre-comandi/checkpoint
+invariato; finanzia spazio separando soltanto la rara conclusione della prova
+iniziale, con5s/CAS/emit/restore/rollback invariati. Due60s normali:83184campioni,
+media6,995925µs,max30µs,691oltre10; zeroearly/crash. Peer42466,43/s (+2,33%),
+CPUaggregata88,57%vs88,99. DRAMstatica+0,IRAM8027/8192,stack allocati invariati.
+Scheduler/ProgramManagerUBSan e8debug/watch-capture fisiciPASS;guard84PASS,
+boot747/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Preset esplicita riproduceBIN
+4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f.
+
+**Non risolto il target entrambi<10.** Le prossime attribuzioni devono distinguere
+coda di kernel/altroIRQ e passaggi ordinari, senza cambiare servizi o sacrificare
+capacità. Nessuna nuova rispostaClaude dopo086 ricevuta; non simulare consenso.

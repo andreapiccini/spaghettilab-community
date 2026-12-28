@@ -1,0 +1,73 @@
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -1045,6 +1045,13 @@
+ option(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD "Skip wake enumeration only when both delivery masks are empty" OFF)
+ if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
+   add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
++endif()
++
++option(SBB_EXPERIMENT_SERVICE_TABLE_DRAM "Place the same immutable service metadata in internal DRAM" OFF)
++if(SBB_EXPERIMENT_SERVICE_TABLE_DRAM)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_MICRO STREQUAL "esp32s3" OR SBB_EXPERIMENT_VM_TABLES_DRAM)
++    message(FATAL_ERROR "Service metadata placement requires ESP32-S3 board and excludes whole VM-table placement")
++  endif()
+ endif()
+ 
+ if(NOT SBB_TARGET)
+--- a/firmware/CMakePresets.json
++++ b/firmware/CMakePresets.json
+@@ -15,7 +15,8 @@
+         "SBB_TARGET": "sim",
+         "SBB_BOARD": "backbone",
+         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
++        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
++        "SBB_EXPERIMENT_SERVICE_TABLE_DRAM": "OFF"
+       }
+     },
+     {
+@@ -30,7 +31,8 @@
+         "IDF_TARGET": "esp32s3",
+         "SDKCONFIG": "${sourceDir}/build/board/sdkconfig",
+         "SBB_EXPERIMENT_ROW_EMPTY_PREFIX": "OFF",
+-        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF"
++        "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "OFF",
++        "SBB_EXPERIMENT_SERVICE_TABLE_DRAM": "OFF"
+       }
+     },
+     {
+@@ -402,6 +404,13 @@
+       "cacheVariables": {
+         "SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD": "ON"
+       }
++    },
++    {
++      "name": "timer-service-table-dram-candidate",
++      "inherits": "timer-bus-empty-wake-candidate",
++      "cacheVariables": {
++        "SBB_EXPERIMENT_SERVICE_TABLE_DRAM": "ON"
++      }
+     }
+   ],
+   "buildPresets": [
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -15,6 +15,9 @@
+ endif()
+ set(_usb_echo_src)
+ set(_timing_ldfragments)
++if(SBB_EXPERIMENT_SERVICE_TABLE_DRAM)
++  list(APPEND _timing_ldfragments service_table_dram.lf)
++endif()
+ if(SBB_EXPERIMENT_ROW_EMPTY_PREFIX)
+   list(APPEND _timing_ldfragments row_empty_prefix.lf)
+ endif()
+--- /dev/null
++++ b/firmware/platform/esp32s3/service_table_dram.lf
+@@ -0,0 +1,6 @@
++# Same generated immutable metadata, unchanged IDs, arities and resource checks.
++[mapping:sbb_service_table_dram]
++archive: libgenerated.a
++entries:
++    services:service_count (noflash_data)
++    services:service_table (noflash_data)

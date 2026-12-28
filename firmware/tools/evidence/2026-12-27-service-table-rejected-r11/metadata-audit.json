@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "scope": "Same 38 generated service rows and argument/result strings, only const metadata placement; all selected critical function machine bytes identical (literal pointer values may relocate), C/header/fragment source hashes unchanged, SDKconfig and CPP flags unchanged",
+  "service_count": 38,
+  "table_bytes": 608,
+  "count_bytes": 4,
+  "reference_symbols": {
+    "service_count": [
+      "0x3c131c34",
+      4
+    ],
+    "service_table": [
+      "0x3c131c38",
+      608
+    ]
+  },
+  "candidate_symbols": {
+    "service_count": [
+      "0x3fca6514",
+      4
+    ],
+    "service_table": [
+      "0x3fca6518",
+      608
+    ]
+  },
+  "rows": [
+    {
+      "metadata": "000000010000",
+      "args": "",
+      "results": "i"
+    },
+    {
+      "metadata": "010001000100",
+      "args": "i",
+      "results": ""
+    },
+    {
+      "metadata": "020001000100",
+      "args": "i",
+      "results": ""
+    },
+    {
+      "metadata": "030001000100",
+      "args": "i",
+      "results": ""
+    },
+    {
+      "metadata": "000102000001",
+      "args": "ii",
+      "results": ""
+    },
+    {
+      "metadata": "010101010003",
+      "args": "i",
+      "results": "i"
+    },
+    {
+      "metadata": "020101010002",
+      "args": "i",
+      "results": "f"
+    },
+    {
+      "metadata": "000207010105",
+      "args": "iibibii",
+      "results": "i"
+    },
+    {
+      "metadata": "000303010106",
+      "args": "ibi",
+      "results": "i"
+    },
+    {
+      "metadata": "010305020106",
+      "args": "ibiii",
+      "results": "ii"
+    },
+    {
+      "metadata": "000402000007",
+      "args": "iv",
+      "results": ""
+    },
+    {
+      "metadata": "010403000007",
+      "args": "ibi",
+      "results": ""
+    },
+    {
+      "metadata": "020401020008",
+      "args": "i",
+      "results": "vi"
+    },
+    {
+      "metadata": "030402020109",
+      "args": "ii",
+      "results": "vi"
+    },
+    {
+      "metadata": "040404000009",
+      "args": "ifif",
+      "results": ""
+    },
+    {
+      "metadata": "00050201010a",
+      "args": "ii",
+      "results": "i"
+    },
+    {
+      "metadata": "01050101000a",
+      "args": "i",
+      "results": "i"
+    },
+    {
+      "metadata": "020500010000",
+      "args": "",
+      "results": "i"
+    },
+    {
+      "metadata": "00060102010b",
+      "args": "i",
+      "results": "ii"
+    },
+    {
+      "metadata": "01060102010b",
+      "args": "i",
+      "results": "fi"
+    },
+    {
+      "metadata": "02060401000b",
+      "args": "iiii",
+      "results": "i"
+    },
+    {
+      "metadata": "030601000000",
+      "args": "i",
+      "results": ""
+    },
+    {
+      "metadata": "04060202010c",
+      "args": "ii",
+      "results": "fi"
+    },
+    {
+      "metadata": "05060202010d",
+      "args": "if",
+      "results": "fi"
+    },
+    {
+      "metadata": "06060302000e",
+      "args": "ifi",
+      "results": "fi"
+    },
+    {
+      "metadata": "070601000000",
+      "args": "i",
+      "results": ""
+    },
+    {
+      "metadata": "000703010000",
+      "args": "bii",
+      "results": "i"
+    },
+    {
+      "metadata": "010704000000",
+      "args": "biii",
+      "results": ""
+    },
+    {
+      "metadata": "020704010000",
+      "args": "biii",
+      "results": "i"
+    },
+    {
+      "metadata": "030705000000",
+      "args": "bibii",
+      "results": ""
+    },
+    {
+      "metadata": "040702000000",
+      "args": "bi",
+      "results": ""
+    },
+    {
+      "metadata": "000803000000",
+      "args": "iiv",
+      "results": ""
+    },
+    {
+      "metadata": "010804000000",
+      "args": "iivv",
+      "results": ""
+    },
+    {
+      "metadata": "00090302010f",
+      "args": "iii",
+      "results": "ii"
+    },
+    {
+      "metadata": "010901040110",
+      "args": "i",
+      "results": "iiii"
+    },
+    {
+      "metadata": "020903000010",
+      "args": "iii",
+      "results": ""
+    },
+    {
+      "metadata": "030901010010",
+      "args": "i",
+      "results": "i"
+    },
+    {
+      "metadata": "040901000010",
+      "args": "i",
+      "results": ""
+    }
+  ],
+  "changed_C_sources": [],
+  "changed_critical_code": [],
+  "static_delta_bytes": 612,
+  "macro_delta": []
+}

@@ -1,0 +1,288 @@
+{
+  "scope": "Version6 Flash fixture polling, original VM clock. Cycle reconstruction is an estimate with bracket and 1us quantization uncertainty, not IRQ timestamp",
+  "header": {
+    "version": 6,
+    "frozen": 1,
+    "seen": 37955,
+    "missed": 0,
+    "invalid": 3544,
+    "early": 0,
+    "over10": 472,
+    "over40": 2,
+    "over80": 0,
+    "over100": 0,
+    "firstOffset": 68795233,
+    "minOffsetDelta": -730,
+    "maxOffsetDelta": 1205,
+    "maxCalSpanCycles": 2284,
+    "maxSampleAgeUs": 596,
+    "offsetJumps": 666,
+    "lastCounter": 37955,
+    "calSpanOver2": 3544,
+    "historyShort": 0,
+    "lastValidOffset": 68795484
+  },
+  "peaks": [
+    {
+      "extra": 57,
+      "due": 30125335,
+      "value": 30125392,
+      "valueCycles": 3003922331,
+      "dueCycles": 3003908651,
+      "phaseAtDue": 607,
+      "calBefore": 3003962796,
+      "calAfter": 3003962987,
+      "calTime": 30125561,
+      "peerPcAtCollection": 625,
+      "count": 7,
+      "flags": 0,
+      "calibration_span_us": 0.7958333333333333,
+      "marks": [
+        {
+          "phase": 607,
+          "relative_to_due_us_estimate": -4.441666666666666
+        },
+        {
+          "phase": 608,
+          "relative_to_due_us_estimate": 7.620833333333334
+        },
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": 15.695833333333333
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 20.708333333333332
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 24.991666666666667
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 41.30416666666667
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 46.49583333333333
+        }
+      ]
+    },
+    {
+      "extra": 51,
+      "due": 58626062,
+      "value": 58626113,
+      "valueCycles": 1254160776,
+      "dueCycles": 1254148536,
+      "phaseAtDue": 608,
+      "calBefore": 1254196678,
+      "calAfter": 1254196874,
+      "calTime": 58626263,
+      "peerPcAtCollection": 625,
+      "count": 6,
+      "flags": 0,
+      "calibration_span_us": 0.8166666666666667,
+      "marks": [
+        {
+          "phase": 608,
+          "relative_to_due_us_estimate": -0.5458333333333333
+        },
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": 7.5625
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 12.545833333333333
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 21.229166666666668
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 37.225
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 40.75833333333333
+        }
+      ]
+    },
+    {
+      "extra": 37,
+      "due": 47341398,
+      "value": 47341435,
+      "valueCycles": 2840805439,
+      "dueCycles": 2840796559,
+      "phaseAtDue": 405,
+      "calBefore": 2840841330,
+      "calAfter": 2840841548,
+      "calTime": 47341585,
+      "peerPcAtCollection": 625,
+      "count": 4,
+      "flags": 0,
+      "calibration_span_us": 0.9083333333333333,
+      "marks": [
+        {
+          "phase": 405,
+          "relative_to_due_us_estimate": -30.395833333333332
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 18.404166666666665
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 26.520833333333332
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 26.975
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 35492420,
+      "value": 35492453,
+      "valueCycles": 4292016922,
+      "dueCycles": 4292009002,
+      "phaseAtDue": 405,
+      "calBefore": 4292055213,
+      "calAfter": 4292055432,
+      "calTime": 35492613,
+      "peerPcAtCollection": 625,
+      "count": 4,
+      "flags": 0,
+      "calibration_span_us": 0.9125,
+      "marks": [
+        {
+          "phase": 405,
+          "relative_to_due_us_estimate": -40.15416666666667
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 18.504166666666666
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 23.045833333333334
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 23.504166666666666
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 41221547,
+      "value": 41221580,
+      "valueCycles": 1372040064,
+      "dueCycles": 1372032144,
+      "phaseAtDue": 405,
+      "calBefore": 1372075955,
+      "calAfter": 1372076174,
+      "calTime": 41221730,
+      "peerPcAtCollection": 605,
+      "count": 4,
+      "flags": 0,
+      "calibration_span_us": 0.9125,
+      "marks": [
+        {
+          "phase": 405,
+          "relative_to_due_us_estimate": -31.0
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 14.570833333333333
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 22.304166666666667
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 23.1625
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 47877620,
+      "value": 47877653,
+      "valueCycles": 2969497633,
+      "dueCycles": 2969489713,
+      "phaseAtDue": 7,
+      "calBefore": 2969534244,
+      "calAfter": 2969534462,
+      "calTime": 47877806,
+      "peerPcAtCollection": 604,
+      "count": 2,
+      "flags": 0,
+      "calibration_span_us": 0.9083333333333333,
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -71.32916666666667
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 15.6
+        }
+      ]
+    },
+    {
+      "extra": 32,
+      "due": 45081940,
+      "value": 45081972,
+      "valueCycles": 2298534192,
+      "dueCycles": 2298526512,
+      "phaseAtDue": 10,
+      "calBefore": 2298578483,
+      "calAfter": 2298578702,
+      "calTime": 45082157,
+      "peerPcAtCollection": 610,
+      "count": 2,
+      "flags": 0,
+      "calibration_span_us": 0.9125,
+      "marks": [
+        {
+          "phase": 10,
+          "relative_to_due_us_estimate": -56.81666666666667
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 22.933333333333334
+        }
+      ]
+    },
+    {
+      "extra": 31,
+      "due": 34920243,
+      "value": 34920274,
+      "valueCycles": 4154693987,
+      "dueCycles": 4154686547,
+      "phaseAtDue": 7,
+      "calBefore": 4154726278,
+      "calAfter": 4154726496,
+      "calTime": 34920409,
+      "peerPcAtCollection": 610,
+      "count": 2,
+      "flags": 0,
+      "calibration_span_us": 0.9083333333333333,
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -59.475
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 13.170833333333333
+        }
+      ]
+    }
+  ],
+  "complete_sample_coverage": true
+}

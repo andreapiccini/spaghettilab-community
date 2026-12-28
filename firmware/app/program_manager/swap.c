@@ -735,6 +735,27 @@ static void __attribute__((noinline)) completePendingReplacement(void)
 /* A swap first stops execution and waits for peripheral cleanup. Attach or
  * restore a package only after isolation is known: an old DMA job may still
  * own its buffers even though the VM has already stopped. */
+#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
+static void __attribute__((noinline)) completeTrialState(unsigned state)
+{
+    if (state == 2)
+    {
+        restore(trial_token, PRG_TRIAL_FAILED, previous_slot, PM_FAILED);
+        return;
+    }
+    unsigned active = 1;
+    if (atomic_compare_exchange_strong(&trial_state, &active, 0))
+    {
+        trial = 0;
+        emit(PM_TRIAL_OK, trial_token, ERR_OK, trial_slot, previous_slot);
+    }
+    else if (active == 2)
+    {
+        restore(trial_token, PRG_TRIAL_FAILED, previous_slot, PM_FAILED);
+    }
+}
+#endif
+
 ErrorCode program_manager_runtime_round(void)
 {
 #if defined(SBB_EXPERIMENT_VM_PUBLISH_WORKER) && SBB_EXPERIMENT_VM_PUBLISH_WORKER
@@ -759,6 +780,16 @@ ErrorCode program_manager_runtime_round(void)
 #endif
     }
     LIGHT_SPAN(104);
+#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
+    if (trial)
+    {
+        unsigned state = atomic_load(&trial_state);
+        if (state == 2 || hal_time_us() - trial_start >= (uint64_t)D16_TRIAL_TIME_MS * 1000u)
+        {
+            completeTrialState(state);
+        }
+    }
+#else
     if (trial)
     {
         unsigned state = atomic_load(&trial_state);
@@ -780,6 +811,7 @@ ErrorCode program_manager_runtime_round(void)
             }
         }
     }
+#endif
 #if defined(SBB_EXPERIMENT_RUNTIME_R2) && SBB_EXPERIMENT_RUNTIME_R2
     LIGHT_SPAN(105);
 #if defined(SBB_EXPERIMENT_VM_STATUS_REVISION) && SBB_EXPERIMENT_VM_STATUS_REVISION

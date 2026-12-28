@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "New direct private helper frames (separate paths, not added together); allocated task stacks unchanged",
+  "frames": {
+    "completeTrialState": 48,
+    "recordOrdinaryTurn": 32
+  },
+  "max_extra_direct_bytes": 48,
+  "budget": 64
+}

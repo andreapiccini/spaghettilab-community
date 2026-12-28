@@ -1047,6 +1047,15 @@ if(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD)
   add_compile_definitions(SBB_EXPERIMENT_BUS_EMPTY_WAKE_GUARD=1)
 endif()
 
+option(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM "Keep original ordinary turn accounting in IRAM using cold trial completion space" OFF)
+if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+  if(NOT SBB_EXPERIMENT_RUNTIME_R2)
+    message(FATAL_ERROR "Round accounting placement requires R2")
+  endif()
+  add_compile_definitions(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM=1)
+endif()
+
+
 if(NOT SBB_TARGET)
   set(SBB_TARGET sim)
 endif()

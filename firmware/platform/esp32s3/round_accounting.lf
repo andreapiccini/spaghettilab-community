@@ -1,0 +1,5 @@
+# Layout only. Same accounting, no checkpoint or command-order changes.
+[mapping:sbb_round_accounting]
+archive: libscheduler.a
+entries:
+    scheduler:recordOrdinaryTurn (noflash_text)

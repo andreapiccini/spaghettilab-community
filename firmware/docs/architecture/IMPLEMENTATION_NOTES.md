@@ -955,3 +955,17 @@ crash0/Standby/vuoto/16FREE/radioOFF/INFO. Targettutti<10ancoraaperto,prossima
 sonda tick appaiata senza spostare i simboli normali. Owner156attivo,prossimo56.
 Nessunmain/tag/release. RitornoR8c4e esatto. PresetbaseOFFespliciti impediscono
 flag residui nella cache;nuovabuild riproducestessaimmagine5f91.
+
+
+### 27 dicembre 2026 — R13, contabilità del turno e completamento prova
+
+Nel solo profilo sperimentale `timer-round-accounting-candidate`, helper privato
+IRAM per la contabilità ordinaria e helperFlash per il raro completamento della
+prova iniziale. Nessun confine di comando/checkpoint spostato,32contesti eD10,
+servizi,errori,prova5s,persistenza/rollback e controlliSafety invariati. Disposizione
+codice documentata prima del confronto e autorizzata nella delega temporale;
+non è una nuova architettura di scheduling. [Cause e risultati](TIMER_CAUSES_AND_PLAN_2026-12-27.md).
+Due minuti83.184campioni,media6,995925/max30µs:target entrambi<10 aperto.
+IRAM8027/8192B,DRAMstatica+0,stack allocati invariati,SDKprotezioni identiche;
+regressioniUBSan Scheduler/ProgramManager e8debug fisiciPASS. Baseline/main/tag
+non modificati. Le sondeR10/R12 e la tabellaDRAMR11 non fanno parte del candidato.

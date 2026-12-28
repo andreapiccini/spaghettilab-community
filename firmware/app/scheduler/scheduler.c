@@ -721,6 +721,33 @@ uint32_t scheduler_wait_us(void)
     return wait;
 }
 
+#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
+/* Same bookkeeping and command order; keep the pre-checkpoint prefix in RAM. */
+static void __attribute__((noinline)) recordOrdinaryTurn(uint8_t pt, ProtothreadContext *ctx,
+                                                         uint64_t turnStart, uint64_t *slowestUs,
+                                                         uint8_t *slowestPt)
+{
+    uint64_t elapsed = hal_time_us() - turnStart;
+    if (elapsed > *slowestUs)
+    {
+        *slowestUs = elapsed;
+        *slowestPt = pt;
+    }
+    if (elapsed > ctx->turn_us_max)
+    {
+        if (elapsed > UINT32_MAX)
+        {
+            ctx->turn_us_max = UINT32_MAX;
+        }
+        else
+        {
+            ctx->turn_us_max = (uint32_t)elapsed;
+        }
+        STATUS_DIRTY();
+    }
+}
+#endif
+
 ErrorCode scheduler_round(void)
 {
     const uint64_t start = hal_time_us();
@@ -840,6 +867,9 @@ ErrorCode scheduler_round(void)
 #endif
             LIGHT_SPAN(406);
             ran = 1;
+#if defined(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM) && SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM
+            recordOrdinaryTurn(pt, ctx, turnStart, &slowestUs, &slowestPt);
+#else
             uint64_t elapsed = hal_time_us() - turnStart;
             if (elapsed > slowestUs)
             {
@@ -858,6 +888,7 @@ ErrorCode scheduler_round(void)
                 }
                 STATUS_DIRTY();
             }
+#endif
             cursor = (uint8_t)((pt + 1u) % count);
             LIGHT_SPAN(407);
             drain_commands();

@@ -249,3 +249,107 @@ disassemblyverifica unS32I senzaMEMWintermedio,conMEMW prima ditimestampEnd;
 chiamata/returnoriginali intatti. Nonusarequestometodo perstato condivisofunzionale.
 Compilare/verificare cap8192;seancoraoltre fermarequestavia,nienteulteriori
 cambi aifilefunzionaliperfarentrareunasondata. SondaOFFdefault,normaleR9intatta.
+
+
+## R11 — confronto controllato della sola tabella dei servizi
+
+Vincolo ribadito dall'utente:noncambiare lefunzioni e rispettare le specifiche
+Obsidian;target medio emassimo entrambistrettamente<10µs. R10c nonassocia7/8
+massimi a un cambio ditask:non cambiare priorità su quellabase. Restano eventi
+nelgiroordinarioVM;ilpercorso di ogni SYSCALL cerca nella service_tableFlash e
+legge i conteggi argomenti/risultati prima di dispatch. Questo èaccertato nel
+codice,mentre il contributo cache al singolopicco nonèancoraisolato.
+
+Esperimento causale a unavariabile:spostare soltanto i medesimi oggetti const
+service_table(38×16=608B) e service_count(4B) inDRAM interna con lo schema IDF
+noflash_data giàusato nelprogetto. Niente edit alle definizioni/generati o a
+funzioniC,nessuna cache derivata,nessunnuovo algoritmo o ABI. Identici tuttii
+valori,id,controlli di stack,errori,permessi,risorse e switch. Le stringhe
+puntate restanoimmutabili;verificare i loro valori dai due ELF. La tabella
+rimaneconst e nonèesposta allaVM per scrittura. Nonèuna scorciatoia delsolo
+time_now:siapplica a tuttii38servizi,senza bypass deicontrolli.
+
+OpzioneCMake solo link,nessuna macroCPP nuova:verificare SDKconfig e compile
+flagsidentici aR9,sourceC/header identici e bytecodedeisimbolicritici confrontati
+separando i letteralirelocati. Resource revisionemassimo640Bstaticiinterni
+(612piùallineamenti),nessunheap/stack/buffer/capacità ridotti;IRAM≤8192B
+selezionati invariata. Nuova presetderivataR9,defaultOFFespliciti nellebasi.
+La nuova occupazioneRAM è ilcosto da confrontare,nonuna sogliaSafety diversa.
+
+Audit ELF:service_count38/size4,service_table608 inDRAM,38recordprimi6byte
+identici +stringhearg/resultsidentiche,nessuna residua copia della tabellaFlash;
+HMAC/wrapper/assert/WDT/clock e firmwarecompleto invariati. Prima60sfisici
+stessafix/radioREADY,media/max/quotelate/CPU/lavoro. Sesenza beneficioo regressivo,
+rollbackR95f91esattaSDK/guard. Seutile ripetere60s,VM/debug e radio+ADC/digitale
+pertinenti perverificare ilnuovomargineRAM,primadell'adozione. Nessunanuova
+qualificaore o requisitoaggiunto. Nonchiamare lacachecausaesclusivadal soloA/B:
+riportare la differenzamisurata e continuare la localizzazione se picco≥10.
+
+
+## R12 — fase alla scadenza dalla lettura originale della VM
+
+R11negativa,rimossa:nessunaltro spostamentodati prima di localizzare meglio il
+percorso. R10c colloca7/8massimi inSchedulerordinario,senzatickvicino/yield;
+servono i sotto-passaggi dipublish e iltratto ordinario,preservando ilclockVM.
+
+Nuova sonda soloinFlash:nessun hookIRQ/kernel,nessun cambio a time_now,
+interpreter_resume o ai30simboliIRAM normali. Schedulerlegge SOLO ilfixture
+approvatofd32c056:ctx0L0(count),L10(clockoriginale),L3(extra) fra frammenti;
+L0 èincrementatodopoL10/L3,quindileggeungruppocompletato. IlcodiceVM e lafixture
+noncambiano. Se countsalta,registraremissed e rifiutare l'attribuzione completa;
+seen/countdevono coincidere colrisultatofisico. PeerPC è solounasnapshotalla
+raccolta,nonvienechiamataPCall'interrupt.
+
+DueCCOUNTracchiudonounalettura hal_time_us successiva alcampione(percalibrare,
+nonpersostituire ilvaloreVM). A240MHzfissi si ricostruiscono CCOUNTdelclock e
+dellascadenza dalvaloreVM;incertezza bracket+quantizzazione1µs esplicita.
+Monitorareoffsetmin/max/jump fra campioni:bracket>2µs,jump>2µs,storiaringcorta
+rendonolatimelineambigua,senza filtrare i tempiVM. Prima verificare lastabilità
+dellarelazioneCCOUNT/clock;senonregge nonattribuire le fasi. Nessun JTAG/DVFS.
+
+Ring128inDRAM,8massimiglobalie32marcatoriperpicco,reportv6/628word(20header+
+8record76),≤4096Bdati. Marca sottopassiFlash delloScheduler e delpublish solo
+preparedVM(Core1);publisherCore0 non toccanoilring. La stessa sonda raccoglie
+prima delservizio successivo dopoicheckpoint,senzarientrare nellaVM o trattenere
+lock. Ilcampionatore èmoduloScheduler→HALdiagnostica,nonHALcheleggeVM.
+
+Tuttii30corpicriticiscelti e piazzamenti devono risultareidentici alnormalR9;
+nessunanuovaIRAMoltre8155B,SDK/protezioni/capacità/stackallocatiinvariati.
+TemporaneaAPIpoll soloNATIVE sulloScheduler;frameRuntimeextra≤256Bdiretti
+sondafuori dalclock,nessunISR.60sfisici,reportvialogpostDelete,poiritornonormale
+5f91SDK/guard earchiviorimozione. Distinguere le fasi accertate da eventuale
+interferenzadell'osservatore;nessunaverificatempoinventata se conteggiodiverge.
+Autorizzazionetiming/diagnosivalida;noncambiare funzioni perpromuovere iltarget.
+
+## R13 — contabilità ordinaria in IRAM, senza nuovo checkpoint
+
+R12 completa: 37.955 campioni, zero perdite, media7,039837/max57 µs. Nei due
+massimi57/51 si vede la coda publish e poi il tratto406→407, rispettivamente
+16,31/16,00 µs. Il tratto termina prima del checkpoint408. Le fasi non provano
+che tutto questo tempo sia CPU esclusiva (interrupt/cache restano possibili).
+Calibrazione dei massimi <1µs, nessun flag; sull'intera prova il bracket supera
+2µs in3544 casi, offset globale -730..1205cicli: non attribuire eventi al
+singolo microsecondo da questa sonda. Anche fasi meter/program manager compaiono
+fra gli otto massimi: nessuna causa unica dichiarata.
+
+Esperimento successivo: spostare soltanto l'identico blocco di contabilità dopo
+r2_run in un helper privato IRAM, conservando ordine, orologio di fine turno,
+aggiornamenti slowest/turn_us_max/STATUS_DIRTY prima dei comandi e del checkpoint.
+Nessun checkpoint anticipato: evitata così la possibilità di applicare metriche
+vecchie a un contesto sostituito da Start/Stop/nuovo programma. Non eseguire VM
+sotto lock o ricorsivamente. Niente nuova coda/task, soglia o scadenza diversa.
+
+Finanziare lo spazio entro8192 B separando in Flash il solo corpo eccezionale
+che completa/fallisce la prova iniziale del programma: condizioni, atomiche,
+CAS, durata5s, emit e restore invariati e nello stesso ordine. Il controllo
+normale del timer di prova resta nella funzione IRAM; helper chiamato solo
+quando occorre fallimento o completamento. Questo è layout, non rinvio del
+commit o modifica del rollback. Rischio esplicito: percorso raro di conferma
+potrebbe peggiorare; i primi5s restano inclusi nella prova60s.
+
+Nuovo flag sperimentale defaultOFF, nessun cambio dei profili esistenti. Se
+il budget non basta, non caricare. Dati statici invariati; differenze dirette
+di stack≤64 B e stack allocati invariati. Build SDK/config/protezioni; confronto
+fisico60s con stesso fixture/radioREADY, media/max/CPU/compute. Se nessun beneficio
+netto o regressione, rimuovere e ripristinareR95f91. Solo se utile ripetere e
+regredire VM/debug/lifecycle/rollback pertinenti prima dell'adozione.
