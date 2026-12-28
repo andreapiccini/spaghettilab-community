@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "frames_reference_candidate": {
+    "alarm_callback": [
+      32,
+      32
+    ],
+    "hal_deadline_ack": [
+      32,
+      32
+    ],
+    "hal_deadline_arm": [
+      64,
+      64
+    ]
+  },
+  "allocated_stacks_unchanged": true
+}

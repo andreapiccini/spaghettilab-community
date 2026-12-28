@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "frames": {
+    "alarm_callback": 32,
+    "svc_time_now": 32,
+    "interpreter_resume": 48,
+    "hal_native_timer_sample": 64,
+    "scheduler_native_timer_poll": 48
+  },
+  "runtime_collector_chain": 112,
+  "runtime_cap": 256,
+  "irq_frame": 32,
+  "irq_cap": 64,
+  "allocated_stacks_unchanged": true
+}

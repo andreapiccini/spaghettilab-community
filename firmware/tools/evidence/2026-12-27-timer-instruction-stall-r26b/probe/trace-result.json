@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "Read complete frozen Flash phase and kernel and task selection version16 report through existing authenticated Flow log stream after Stop/Delete/radioOFF; no JTAG or core halt",
+  "debugger_connected": false,
+  "core_halt_used": false,
+  "transport": "existing_log_records",
+  "image_identity_method": "Exact OTA image receipt plus SDK confirmation and Hello before physical window",
+  "image_sha256": "dc060bea29478fc01323b1496c04e7e7162dcc7a1bf41b3eee69420511f5e4f7",
+  "error": "AssertionError('Conflicting report word')"
+}

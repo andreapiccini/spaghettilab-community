@@ -1,3 +1,5 @@
+> **Stato corrente:** riferimento normale R13 confermato e misurato su 3 minuti: 124.764 campioni, media 6,996818 µs, massimo 34 µs. Target medio e massimo <10 µs aperto. R18b/R24/R28 non adottate; R29b (lookup servizi) in prova. [Sintesi e ripresa leggibile](../../tools/TIMER_DIAGNOSIS_RESUME_2026-12-27.md). Le sezioni sotto sono cronologia; per azioni USB leggere prima lo stato macchina.
+
 > **Stato hardware: BLOCCO USB, firmware avviato non confermato dopo il ritorno OTA.** Codice selezionatoR13; R15/R16scartate, R17solo preparata e rimossa dal sorgente. [Ripresa e ordine operativo](../../tools/RESUME_FLASH_TIMING_2026-12-26.md).
 
 > **Riferimento normale corrente R13:** 83.184 attese su due minuti, extra medio6,995925µs, massimo30µs,691oltre10. **Target medio e massimo strettamente<10µs ancora APERTO.** Media circa7µs; il massimo dello screening non è una garanzia worst case. Nessuna funzione rimossa o soglia allargata.

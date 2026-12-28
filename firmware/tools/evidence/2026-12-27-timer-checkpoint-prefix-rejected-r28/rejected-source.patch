@@ -1,0 +1,33 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..ac937e8 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -875,6 +875,14 @@ endif()
+ if(SBB_DIAG_RUNTIME_PROFILE)
+   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
+ endif()
++option(SBB_EXPERIMENT_CHECKPOINT_PREFIX_IRAM "Place unchanged Entry deadline checkpoint in bounded IRAM" OFF)
++if(SBB_EXPERIMENT_CHECKPOINT_PREFIX_IRAM)
++  if(NOT SBB_TARGET STREQUAL "board" OR NOT SBB_EXPERIMENT_RUNTIME_R2 OR
++     NOT SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
++    message(FATAL_ERROR "Checkpoint placement requires isolated board R2 accounting reference")
++  endif()
++endif()
++
+ option(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE "Bench-only no-program Runtime wait comparison" OFF)
+ if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
+   message(FATAL_ERROR "Runtime wait comparison requires CPU and Runtime observers")
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 727d93b..eb54ab0 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -96,6 +96,9 @@ endif()
+ if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+   list(APPEND _timing_ldfragments round_accounting.lf)
+ endif()
++if(SBB_EXPERIMENT_CHECKPOINT_PREFIX_IRAM)
++  list(APPEND _timing_ldfragments checkpoint_prefix.lf)
++endif()
+ idf_component_register(SRCS ${_sampler_profile_src} ${_usb_echo_src} main_esp32s3.c pulse_symbols.c sampler_digital.c radio_ble.c ${_hal_srcs}
+                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
+                             ${_bench_srcs}

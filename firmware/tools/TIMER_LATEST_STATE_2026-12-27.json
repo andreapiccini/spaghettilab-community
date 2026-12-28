@@ -9,49 +9,57 @@
   "preset": "timer-round-accounting-candidate",
   "selected_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
   "best_verified_normal_result": {
-    "samples": 83184,
-    "mean_extra_us": 6.995924697057126,
-    "max_extra_us": 30,
-    "over_10us": 691,
+    "samples": 124764,
+    "mean_extra_us": 6.996817992369594,
+    "max_extra_us": 34,
+    "over_10us": 1021,
     "early": 0,
-    "physical_windows": 2,
+    "physical_windows": 3,
     "seconds_per_window": 60,
     "all_functions_universally_requalified": false
   },
   "rejected": [
     "R11 service metadata DRAM",
     "R15 empty delivery tail",
-    "R16 Runtime priority2"
+    "R16 Runtime priority2",
+    "R18b Meter idle IRAM cluster",
+    "R24 lead96 prealert",
+    "R28 unchanged Entry checkpoint wrapper IRAM, negative vs fresh R13 control"
   ],
   "hardware": {
     "uid": "30962499065124",
     "usb_serial": "1C:29:04:C2:15:24",
-    "active_firmware_confirmed": false,
-    "reason": "R13 return upload finished but Hello and sole recovery failed; SDK confirmation missing",
-    "last_confirmed_image_sha256": "ee59b10ffe891dad5818e399dd38dc4992812056379dd65ff7c670544d7eaa0e",
-    "last_confirmed_boot": 753,
-    "last_serial_owner": 156,
-    "last_command": 100,
-    "port_closed": true,
-    "new_owner_started": false
+    "active_firmware_confirmed": true,
+    "reason": "Exact normal R13 SDK-confirmed, guard boot771/crash0, fresh60s control passed; R29b next OTA queued",
+    "last_confirmed_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
+    "last_confirmed_boot": 771,
+    "last_serial_owner": 157,
+    "last_command": 47,
+    "port_closed": false,
+    "new_owner_started": true
   },
   "next_probe": {
-    "name": "R17 task selection",
+    "name": "R29b verified canonical service lookup, normal candidate without probes",
     "loaded": false,
-    "physical_test_started": false,
-    "source_active": false,
-    "prepared_image_sha256": "747c0cfff5e1798790bf97721a79256f419bc2ef1cea7d109803eccb10000544",
-    "selected_iram_bytes": 8155,
-    "temporary_static_bytes": 3896,
-    "report_version": 9,
-    "report_words": 706
+    "image_sha256": "0847929454d7ca83e61407aca44f878fa9a28a2f330a286cff1401f48069ef75",
+    "work_dir": "work/timer-service-index-r29b-2026-12-27",
+    "next": "After OTA SDK confirmation60s; inline lookup and private Interpreter-only define checked, same stack frames"
   },
   "resume_order": [
-    "User physically reconnects only SBB USB; no other boards or adapters",
-    "Start a fresh exclusive owner; inspect UID/mode/rows/crash/archive; do not identify image from version1.0.0 alone",
-    "Load exact selected R13 image in a fresh receipt directory, confirm SDK and fresh guard",
-    "Only then prepare R17 physical60s, read frozen report, restore R13 with new SDK confirmation and guard"
+    "Inspect owner157 live state; never replay completed command files or old owner156",
+    "After current action completes, require positive calibration before physical60s R26b",
+    "Read frozen report, retain all timing samples including first5s anomaly",
+    "Correct only justified cause with a new plan; no new approvals required for timing delegation",
+    "Restore exact R13 normal and fresh guard before stopping; no release/main/tag"
   ],
   "no_new_approval_needed_for_authorized_timing_work": true,
-  "no_auto_replay_of_old_commands": true
+  "no_auto_replay_of_old_commands": true,
+  "diagnostic_findings": {
+    "R17": "No task selection near top8; stale old task snapshots not causes",
+    "R19_R20": "Most top events before READY; active checkpoint itself short, late entry",
+    "R21": "Local body not proven responsible, IRQ outside it on largest events",
+    "R22": "Also one long READY-to-clock interval; multiple sources",
+    "R23b": "IRQ mostly outer checkpoint13 or Meter7; precise interrupted PC not measured",
+    "R25": "ICACHE_MISS-only counter not validated on S3 external cache; zeros cannot exclude cache; one1512us event at5.003741s retained"
+  }
 }

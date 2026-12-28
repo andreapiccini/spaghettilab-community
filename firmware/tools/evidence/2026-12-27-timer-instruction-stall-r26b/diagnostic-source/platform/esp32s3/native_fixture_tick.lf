@@ -1,0 +1,5 @@
+# Full callback body, literals and alignment count against the selected cap.
+[mapping:sbb_native_fixture_tick]
+archive: libesp32s3.a
+entries:
+    hal_deadline_esp32s3:alarm_callback (noflash_text)

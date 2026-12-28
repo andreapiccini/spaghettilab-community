@@ -517,3 +517,383 @@ il conteggio. Runtimeextra≤256B,ISRnuovo≤64B oltreSDKoriginale,stackallocati
 invariati. Compare31oggetticodice/literal/rilocazioni R13,SDKconfig/protezioni
 invariati.60sfisici,reportvialog poiR13SDK/guard. Questa è diagnosi, nessuna
 correzioneKernel proposta finché non è identificato il percorso reale.
+
+## Ripresa autorizzata — R17 eseguita, R18 layout dei getter Meter
+
+Dopo il ricollegamento utente,owner157 identificaUID corretta/boot755/Standby/
+16FREE; OTA esattaR13 e nuova confermaSDK/guard2,boot756/crash0. R17 quindi
+SDK confermata e60s fisici:38056attese,media7,033346,max85,423oltre10,missed0.
+Il reportv9 è completo. Gli otto massimi non hanno selettori task vicini:
+l'ultimo è80..704ms prima. Perfino il33 con snapshotkernel non valida ha
+snapshotselettore valida e lontana111ms. Non attribuire questi eventi al cambio
+task; il vecchio selettore registrato non è il lavoro del picco attuale.
+Quattro massimi29..31 attraversano il controlloMeter,85 la coda publish e64
+ProgramManager. Marcatori costano: non sostituire max30 normale col85 sotto sonda.
+
+R18 esperimento di disposizione, non nuova politica di scheduling. Mettere in
+IRAM le sei funzioni canoniche del predicato meter_runtime_idle, inclusi tutti
+i getter chiamati (quiescent,freq/capture,recorder,samples). Non cambiare i corpi,
+le letture atomiche, l'ordine degli && o la decisione di eseguire meter_round.
+Sono controlli di stato software, non nuove misure fisiche o mutex da togliere.
+L'assenza di selettori vicini e i corpi letti motivano questa prova di fetch/layout,
+non dimostrano ancora che ogni microsecondo residuo sia cache.
+
+Finanziare lo spazio separando il corpo di aggiornamento status_input_cache
+quando cambia interpreter_status_revision in un helperFlash privato. Stesse
+letture32contesti,stesso fresh locale,copia,revision/valid/posted nello stesso
+ordine e prima dell'invio al worker. Nessuna nuova cache o invalidazione diversa,
+nessuno spostamento di checkpoint o comandi. Rischio esplicito: percorso raro di
+aggiornamento potrebbe rallentare, incluso avvio;60s senza filtri deve rilevarlo.
+
+Nuovo flag sperimentaleOFF,definizione privata del solo ProgramManager; Meter
+cambia solo link. Richiede R2/status_revision/ROUND_ACCOUNTING,SDKconfig e flagSDK
+invariati; dati statici+0,stack allocati invariati,frame diretti extra≤64B,
+IRAM completa con literal/padding≤8192B. Se non entra,non caricare. Un confronto
+normale60s con stesso fd32c056/radioREADY/media/max/CPU/compute. Se migliora,
+ripetere e regressioni pertinenti Meter/ProgramManager/VM/debug e radio+capture;
+se regredisce,rimuovere eR13esatta conSDK/guard. Nessun servizio ridotto/soglia
+allargata e nessuna attribuzione certa prima del confronto. Delega timing valida.
+
+R18 primo preflash:IRAM8171/8192,DRAMstatica+0,ma chiamataPM128+helper192
+controPM224 dà+96B diretti, oltre il limite+64B dichiarato. NON caricata.
+RevisioneR18b prima della prova: separare anche il solo ramo di pubblicazione
+lifecycle (changed/workerassente) in helperFlash privato, stesso input immutabile,
+loop32contesti,lock/copie/statusflag e ordine. È un ramo raro,non nuovo lavoro
+rinviato. Permette di togliere il buffer running[16] dal frame caldo; i due
+helper sono chiamati in sequenza,non annidati. Il limite extra64B resta uguale,
+non viene allargato. Se il nuovo audit non passa,non caricare. Conservare il
+preflight negativo. Nessun programma,servizio,checkpoint o frequenza cambia.
+
+
+## R18b esito e piano R19 — separare IRQ, READY e orologio originale
+
+R18b fisico60s:42040campioni,extra medio7,052783µs,massimo41µs,
+528oltre10µs,CPU aggregata89,0566%,compute42949,64/s. Rifiutato:
+media,massimo eCPU peggiorano rispettoR13. Nessun beneficio attestato;
+ripristino esattoR13 SHA4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f.
+Sorgenti e tentativo R18 iniziale respinto per budgetstack rimangono archiviati.
+
+R17 ha misurato selezioni effettive di task:nessuna selezione vicina agli8
+massimi. Il task precedente nella fotografia era stato selezionato80–704ms
+prima; non è una causa del picco. I marcatori dei servizi alterano il carico:
+85µs diagnostici non sostituiscono i30µs massimi normaliR13.
+
+R19 è una sonda temporanea,non una correzione:misura CCOUNT all'ingresso del
+callback GPTimer,alla transizione temporizzata PT_READY e prima/dopo la chiamata
+hal_time_us originale di svc_time_now. Il valore restituito alla VM resta quello
+originale. Nessuna chiamata extra all'orologio,nessun marcatore nei servizi,
+nessun wrapper del kernel. Collettore dopo il campione VM,report congelato dopo
+Stop. Associare per scadenza e valore esatti; segnalare campioni mancanti o
+snapshot incoerenti,mai rimuovere picchi dai risultati. CCOUNT240MHz;la relazione
+con iµs ha incertezza della durata del bracket più quantizzazione dell'orologio.
+Non attribuire una causa sotto tale incertezza.
+
+Moduli:HAL privato,Interpreter,Scheduler e invio diagnostico esistente. Nessun
+nuovo protocollo pubblico,task,coda,lock,allocazione permanente,frequenza o soglia.
+FlagOFF di default. Dati temporanei<=4096B;IRAM selezionata completa inclusi
+callback,literal e padding<=8192B;stack aggiuntivo Runtime<=256B,ISR<=64B,
+allocazioni stack invariate. Controllare budget prima di caricare;se eccede,
+ridurre la sonda senza reinterpretare il tetto. SDK e protezioni invariati.
+Una prova fisica60s,stesso fixture senza filtrare avvio,poi diagnosi dei tratti.
+Una eventuale correzione successiva richiede proprio piano e confronto senza
+sonda;non adottare la sonda come ottimizzazione. Ripristino BIN R13 disponibile,
+patch/sorgenti/hash/esiti archiviati. Delega timing esplicita già valida.
+
+R19 preflash:primo layout8201B supera8192B,non caricato. Riduzione sonda:
+registrare il bracket di ogni time_now,senza condizionale sul contesto;il fixture
+ha time_now soltanto inPT0 e il collettore verifica comunque valore originale
+esatto. Nessuna modifica al risultato o alle istruzioniVM. Ricompilare e
+ricontare tutti i byte prima del caricamento.
+
+R19b preflash8195B,ancora oltre tetto,non caricato. Anche READY viene
+registrato per tutte le resume:fixture esattamente duePT,soltantoPT0 attende
+un timer,PT1 compute/publish senza attese. Sonda valida solo per questo fixture;
+nessuna attribuzione generalizzata a programmi diversi. Conservare codice
+normale senza sonde come riferimento;nessun budget allargato.
+
+
+## R19c risultato e piano R20 — checkpoint rispetto a conferma della scadenza
+
+R19c fisico60s:39826campioni,media7,047130µs,max27,408oltre10,
+nessun anticipo o riavvio. Tutti39826campioni associati aIRQ,READY e orologio
+esatti,nessuno perso.43bracket dell'orologio oltre2µs segnalati,non filtrati.
+Picco27:IRQ−63,54µs,READY+22,22µs,ingresso clock+26,48µs,
+bracket1,04µs e incertezza±1,52µs. IRQ→READY85,75µs include64µs
+intenzionali di anticipo;non chiamarli tutti ritardo aggiuntivo. READY→clock4,27µs.
+Il callback arriva in anticipo sui massimi validi;la causa è primaREADY,
+non ancora attribuita a una specifica funzione. Nessun beneficio normale
+attestato da questa sonda.
+
+R20 aggiunge due timestampCCOUNT inline:inizio del percorso attivo del
+checkpoint dopo il fast-return e subito dopo deadlineAcknowledge. Nessuna
+chiamata,lock,clock extra inµs,nessun cambio d'ordine o controlli rimossi.
+Le fotografie successive al valoreVM sono marcate invalide;associazione
+per scadenza e ordine temporale. Separare IRQ→checkpoint,checkpoint→ACK,
+ACK→READY. Conservare orologio originale e tutti i risultatiVM.
+Stessi limiti:RUNTIMEextra256B,ISR64B,dati4096B,IRAM8192B completa,
+SDK/protezioni/frequenze invariati,stesso fixture e60s. Se supera il tetto,
+non caricare. Ripristino esattoR13 già disponibile e verificato boot760.
+Sonda temporanea autorizzata nella delega timing,nessun contratto pubblico.
+
+
+## R20 risultato; piano R21 localizzazione istruzione locale
+
+39605campioni60s,media7,121475µs,max38,527oltre10,nessun missed/early.
+Tutte associazioniIRQ/READY/clock esatte. Picco38:IRQ−66,00µs,
+checkpoint+29,63µs,ACK+31,64µs,READY+33,26µs;checkpoint→ACK2,01µs,
+ACK→READY1,62µs. Il ritardo precede il checkpoint,non è la sua attesa.
+Bytecode peerPC dei massimi nel ciclo597..628 di operazioni locali;publish
+è638..641,non il percorso dei massimi osservati. Non attribuire a publish
+questi nuovi dati. Il solo PC finale non dimostra quale funzione fosse attiva
+al momentoIRQ;serve fotografia diretta.
+
+R21 sonda temporanea conserva R20 e avvolge run_local originale invariato
+in un wrapper privatoFlash:pubblica codice eCCOUNT ingresso,chiama una sola
+volta il corpo originale,memorizzaCCOUNT uscita e ritorna lo stesso errore.
+CallbackIRQ copia codice locale e ingresso in corso;collettore verifica che
+l'uscita appartenga allo stesso ingresso prima di attribuire una durata.
+NessunaVM inISR,nessun task/lock/allocazione/clockµs aggiuntivo. WrapperFlash
+introduce costo di osservazione esplicito,non una prestazione normale.
+Budget invariati:IRAM8192B completa,dati4096B,Runtime256B,ISR64B;
+stesso fixture,60s,SDK/config/protezioni/frequenze invariati.
+Se budget superato non caricare. Prima di correggere deve risultare
+l'istruzione al momentoIRQ e corrispondenza ingresso/uscita,altrimenti causa
+ancora aperta. Rollback BINR13 verificato;nessun cambioarchitetturale permanente.
+
+
+## R21 negativo per attribuzione locale; piano R22 fase al momentoIRQ
+
+37594campioni60s,media7,082753µs,max33,361oltre10. Associazioni complete,
+nessun missed/early. I massimi maggiori hanno irqLocalCode0:IRQ fuori dal
+corpo locale. Le fotografie dell'ultima istruzione completata sono successive
+al valoreVM e NON corrispondono all'ingressoIRQ;non attribuire ad esse durata
+causale. Nessuna riscrittura run_local giustificata da questa traccia.
+
+R22 rimuove il wrapper locale e i due timestamp checkpoint/ACK. Conserva
+R19 IRQ/READY/bracketclock,aggiunge solo fase esterna corrente di Entry e sua
+fotografia nelcallback. I marcatori già presenti inEntry diventano semplici
+storeinline,senza chiamateFlash né ring;in altri moduli rimangonoNOOP.
+L'indicatore dichiara il servizio esterno,non il PC esatto né il costo CPU
+esclusivo. Fonte timestamp restaCCOUNT,nessuna chiamataextraµs. Temp<=4096B,
+IRAM<=8192B inclusi literal/pad,Runtime<=256B/ISR<=64B,stacksallocati invariati.
+SDK/contratti/soglie/capacità invariati,60s stesso fixture;non confrontare
+prestazioni della sonda con un candidato normale. RipristinoR13 disponibile.
+
+
+## R22 risultato; piano R23 fase precisa senza ringFlash
+
+39415campioni60s,media7,034479µs,max36,346oltre10,nessun missed/early.
+32massimi:faseIRQ4VM7casi,13checkpoint18casi,7Meter7casi.
+Max36 è diverso:READY+2,50µs ma READY→clock33,05µs. Non chiamare
+«sempre primaREADY» una conclusione universale:nei precedenti massimi lo era,
+qui esiste un'altra coda. Fase13 esterna non identifica univocamente quale
+tratto interno fosse attivo;non chiamarla automaticamente settle.
+
+R23 conserva R22,abilita storeinline dei marcatori già esistenti solo nel
+fileScheduler(401..408 del giro ordinario),e aggiunge3store nel checkpoint:
+132primaACK,133dopoACK/primaWake,134dopoWake. Nessunring,nessunclock
+aggiuntivo,nessunchiamante o controllo modificato.132 indica intervalloACK,
+133wake_waits;134 include resto checkpoint e può persistere fino al prossimo
+marcatore:non significa costoCPUesclusivo.405 è r2_run ordinario,406contabilità,
+407comandi,408refresh. Mantiene stessi budget e60s,nessuna adozione della
+sonda comeottimizzazione. Non caricare oltre8192B;rollbackR13 pronto.
+
+R23 iniziale non caricato:warning di ridefinizione macro,rilevato primaOTA. R23b include HAL prima della macro locale;richiesta build senza warning e verifica marcatori nel codice oggetto prima di caricare.
+
+
+## R23b esito e piano R24 — preavviso96,scadenza originale invariata
+
+39148campioni60s,media7,065802µs,max24,362oltre10,nessun missed/early.
+Top32:fase13prima percorsoACK19,Meter7=11,VM405=1,prefisso404=1.
+Nessun topIRQin132ACK/133wake. Insieme aR20(checkpoint iniziato tardi)
+e codice fast-return,è coerente con la finestra fra testpending0 e successivo servizio.
+Il codice permette al callback di arrivare dopo il test che decide il ritorno immediato. Il PC esatto del test non è stato fotografato:non attribuire questa sequenza a ogni singolo picco come causa esclusiva.
+Non attribuire tutti i residui allo stesso punto:il casoR22dopoREADY restaaperto.
+
+R24 confronto normale senza sonde sul codiceR13:solo override del preavviso
+hardware64→96µs. Scelta96 deriva daIRQ→checkpoint osservato fino95,63µs,
+non da una soglia di accettazione diversa. Il timer utente continua a essere
+ammesso solo alla propria scadenza assoluta originale;nessun anticipoVM,
+nessuna funzione rimossa,nessun servizio saltato o rallentato deliberatamente.
+La modifica riduce la probabilità di sovrapporre un servizio non interrompibile
+alla scadenza;non elimina concettualmente la finestra e non promette hardRT.
+
+Rischio esplicito:può aumentare di32µs il settle attivo per attesa,quindi
+peggiorare costoCPU/lavoro utile;questa è una misura da confrontare,non un
+beneficio presunto. Nessuna adozione se peggiora media/CPU/funzioni,nessuna
+soglia allargata. RiferimentoR13:media6,995925,max30,CPUaggregata88,57%,
+compute~42466/s nelle due finestre. Se candidato utile,ripetizione60s e prove
+pertinenti primaadozione;altrimenti ritorno esattoR13 conguard.
+
+FileCMake eHALdeadline soli,flagOFF default,richiedeprofilo64 eearlyhandoff,
+incompatibileoverride192. NessunSDK/clock/IRQpriority/bootloader/coda/task/heap
+modificato. RAMstatica attesa0,stackallocazioni invariati,IRAM8192B completa.
+Stessa fixturefd32c056 e due radioREADY,nessun filtroavvio. Delega timingvalida.
+
+
+## R24 non adottata; piano R25 contatore hardware ICache-miss stall
+
+R24 senza sonde:40995campioni60s,media6,986998µs,max39,310oltre10,
+CPUaggregata88,4717%,zeroearly/crash. Anticipo96 non elimina la coda e il
+massimo non migliora;non adottato. MantenereR13 come riferimento.
+
+R25 torna alla baseR22(lead64),aggiunge solo lettura del contatore hardware
+Core1 PM0 al callbackIRQ e subito dopo il timestamp originaleVM. Configura
+XTPERF_CNT_I_STALL con solo XTPERF_MASK_I_STALL_CACHE_MISS,non ALL:
+misura cicli di stallo ICache,non li chiama tempo CPU utile né include
+indistintamente moltiplicazioni o altre attese. TRACELEVEL0/KRNLCNT0:
+conta esecuzione task,non tempoISR. CCOUNT resta riferimento wall240MHz.
+Salva e ripristina PMCTRL0,PM0 ePGM nella Load/Unload RuntimeCore1;report
+registra configurazione riletta ecore effettivo. Non cambia codiceSDK,
+cache invalidation,IRQ/clock/priorità/task/stack/protezioni o scadenze.
+Due lettureERIinline,nessuna chiamataFlash aggiuntiva nel percorsocritico;
+se IRAM completa supera8192B non caricare. Dati<=4096B,Runtimeextra<=256B,
+ISRextra<=64B,stacksallocati invariati. Stesso fixture60s,nessunfiltro.
+La quota cache va correlata al medesimo campioneIRQ/clock e confrontata con
+CCOUNT;non attribuire per differenza tutti i cicli rimanenti agli interrupt.
+SeICache non spiega il tratto,misurare separatamente dati,senza assumere causa.
+Nessun nuovo protocollo pubblico;sonda temporanea giàdelegata,rollbackR13 pronto.
+
+
+## R25 limite del contatore; piano R26 calibrazione positiva
+
+39431campioni60s,media7,069742µs,max1512,344oltre10,un evento>1000,
+nessunearly/crash. Max a5003741µs dall'inizio:IRQ−60,36,READY+1507,31,
+READY→clock4,18µs. Non filtrare né chiamare automaticamente causaFlash
+senza correlazione col log. Tutti i deltaICacheMissPM0 sono0.
+ControlloSDK core-isa.h ESP32-S3:XCHAL_ICACHE_SIZE=0,DCACHE_SIZE=0:
+cache delSoC esterna al core. Quindi maskICacheMiss non è validata suquesto
+hardware e gli zero NON escludono atteseFlash/cache. R25 non attribuiscecause.
+La scelta iniziale avrebbe richiesto calibrazione positiva prima del minuto.
+
+R26 mantiene stessa sonda e usa I_STALL_ALL(event4,mask0x1ff),dichiarandolo
+stallo globale legato aistruzioni,NONsolo cache. ConfiguraPM1CYCLEScome
+controllo positivo nel solo preflightLoad. Salva/ripristina anchePMCTRL1/PM1.
+PrimaStart misura due esecuzioni dello stesso bloccoFlash256NOP:
+CCOUNT,PM0 ePM1 prima/dopo,senza invalidare cache o mascherare interrupt.
+Reportheader17..22 contiene wall/stall/normalcycles per prima e ripetuta,
+15PMCTRL0,16core,25PGMiniziale. SePM1nonincrementa o la calibrazione
+nonconferma contatori attivi,non attribuire ai picchi nessuna causa.
+SePM0incrementa,misurare i delta per singolo evento con gli stessi limiti
+IRAM8192B/dati4096B/Runtime256B/ISR64B e60s. Anche stalli di moltiplicazione
+sono inclusi:non chiamare automaticamente ogni cicloICacheMiss. Nessuna
+cacheinvalidate,nuovi task,IRQ oSDKmodificato;preflight separato daStart,
+nessun filtro dei campioni nel minuto. RollbackR13 disponibile.
+
+R26b primaOTA:calibrazione resa leggibile dopoLoad/Delete senzaStart e senza
+campioniVM;eseguirla evalidare prima del minuto. TRACELEVEL6 come test di
+sanità SDKperfmon(anziché0),KRNLCNT0:include ancheISR≤6,quindi non separa
+esecuzione task daISR. È contatore stalli istruzione aggregatoCore1,non solo
+cache nétempoesclusivoVM. Tutti i registri salvati/ripristinati;la campagna60s
+ha una nuovaLoad dopo la calibrazione e include tutti i propri campioni.
+
+CalibrazioneR26b cmd33 nonvalida:Load prepara il pacchetto ma InterpreterLoad
+avviene solo aStart;reportversion0 rilevato e rifiutato,nessun dato attribuito.
+Correzione solo fixture:Start/Stop breve100ms,Delete,reportversion16,
+poi nuovaLoad/Start per il60s indipendente. Ignorare reportepoca0 precedente
+nel lettore,non campioni temporali. Questa fase è calibrazione,non screening.
+
+R26b cmd36 lettore respinto per parole conflittuali:il flussoLog può
+ritrasmettere interi reportprecedenti,anche calibrazione/version0. Correzione
+solo lettore:LogRecord.time_ms(Diagnostics.c:99),convertire inµs eaccettare
+report congelato emesso dopo il markerfinecampagna MCU,prima del confronto
+paroleduplicate. Non filtrare alcuna misuraVM. Cmd37 nuova lettura degli
+stessi60s giàcompleti,non ripetizione del test. I vecchi confronti logµs
+senza conversione non provano assenza eventi vicino a un picco.
+
+
+## R26b contatori positivi; piano R27 soli stalli fetchRAM/ROM/PIF
+
+Calibrazione positiva:primaFlashwall11664/stall11651/normal11872cicli,
+ripetutawall271/stall190/normal414. Letture esterne albracketCCOUNT
+includono qualche istruzione aggiuntiva;non sottrarre come tempi esclusivi.
+Campagna39275/media7,060344/max34,454oltre10,zeroearly/crash/missed.
+Nelmax34 IRQ−63,82,READY+29,21,READY→clock4,28;I_STALL_ALL20116cicli
+=83,82µs suIRQ→clock~98µs. Include64µs di preavviso intenzionale e
+altre categorie globalstall:NON83,82µs di erroreextra eNONcachemissesclusivi.
+
+R27 restringePM0 a I_STALL_BUSY|IN_PIF|UNCACHED_FETCH|FAST_L32R(mask0x66),
+escludendoICacheinternanonpresente,ExternalRunStall,mul/div eTIE.
+Conta attese sul percorso istruzioni RAM/ROM/PIF,non esclusivamenteFlash.
+Stessa calibrazione positiva prima del60s,reportv17/506word,PMCTRL0
+0x00660460,Core1,stessiIRQ/READY/clock/phase e budget8178/8192B da ricontare.
+Solo sorgenteobserverHAL cambierà,SDK/config eprotezione invariate;
+nessuna cacheinvalidate ointerruzione soppressa. Se calibrazione0,fermare
+l'attribuzione alcontatore;non reinterpretare gli zero. NuovaLoad per60s
+indipendente,con tuttii campioni. Seilfetch nonspiega iltempo,analizzare
+altre categorie separatamente senza sommaredelta sovrapposti. RollbackR13 pronto.
+
+
+## R27 fetch validato; piano R28 raccordoEntry invariato inIRAM
+
+39174campioni60s,media7,056568µs,max34,434oltre10,zeroearly/crash/missed.
+Calibrazione fetch0x66 positiva. Nelmax34:IRQ−63,41,READY+29,31,
+fetchstall79,37µs suIRQ→clock~98µs;anche attribuendo tuttii63,41µs
+prescadenza agli stalli,intorno16µs restano oltre quella finestra,prima
+dell'incertezza~1,5µs e costo delleletture. Èattesa sul percorsoistruzioni
+RAM/ROM/PIF,NONuna misura esclusiva di missFlash oCPUesclusiva funzione.
+La faseIRQ13 resta frequente e il raccordoEntry deadline_checkpoint è54B
+ancoraFlash. Tuttoil corpo di questo raccordo è immutato nelriferimento.
+
+R28 è placement-only:aggiungere frammentolinker per contexts:deadline_checkpoint
+(libentry.a) e flagOFFdefault CHECKPOINT_PREFIX_IRAM. Spostare l'intero
+corpo,literal e padding entro il tetto8192B esistente,senza modificareC,
+API,ordine,controlli,ritentativi,soglie,scadenze,servizi,IRQ o clock.
+Nessun marcatore,contatore odiagnostica nella candidata normale. Attesi
+~64BIRAM aggiuntivi,zeroDRAMstatica,stackidentico;IRAMusa comunqueRAM
+interna e la sua delta va indicata,non chiamarla memoria gratis.
+
+Motivazione:A/B mirato alla zona osservata,senza attribuire comeprovata la
+causa esclusiva. SDK/config/flagcompilazione invariati:solo collocazione,
+nessun rebuildSDKnecessario per unanuova macro. Un60s stesso fixture,
+confrontaremedia/max/frequenze,CPUaggregata e compute. Tenere solo beneficio
+ripetuto conregressioni pertinenti;sepeggiora ritornoesattoR13 conguard.
+Seutile proseguire su residuo Meter/VMsenza chiudere target finché nonprovato.
+Delega timing valida;nessunmain/tag/release o modifica bootloader.
+
+R28 preflashpassato:grupposelezionato8103/8192B(+76),DRAMstatica0,
+IRAMtotaleimmagine+256B perallineamenti. Nonconfonderecostoheap con+76:
+considerare256B di riserva interna aggiuntiva. Frame32B identico,macrodelta0,
+SDKconfigdelta0. Vecchia captionR16 nelmanifestbuilder èerroredididascalia,
+nonprioritàmodificata:provenance-correction.json registraesattamente ilperimetro,
+senza riscrivere ilreceipt originale. OTA SDKconfermata e60s avviato.
+
+R28 screening40732/media7,021335/max43,454oltre10,CPU89,4444%,
+compute40907,03/s. Non adottato:nessun beneficio attestato. Patch/LFconservati,
+CMakeoperativo ripristinato. NuovoR13esatto+guard e60s controllo per distinguere
+variazioni radio/ambiente dalcandidato,stesso fixture,senza filtriavvio.
+Non attribuire senza controllo tutta la differenzaCPUalplacement.
+
+
+## Piano R29 — lookup diretto verificato dei servizi,senza nuovaRAM
+
+Il percorso READY→time_now richiede normalmente4,2–4,4µs e ha almeno un
+picco33µs osservato. Una parte certa del lavoro è findService:ricerca binaria
+nella tabella canonica per ogniSYSCALL,anchegli ID temporali0..3 che
+occupano le prime4posizioni. Non èdimostrato che spieghi tuttii picchi:
+questa è riduzione mirata del lavoro/accessi ripetuti suun percorso misurato.
+
+R29 aggiunge prima dellaricerca binaria:se id<service_count e la voce
+service_table[id].id coincide conid,restituire quella stessa voce;altrimenti
+eseguire laricerca originale immutata. Nessuna tabella/cache duplicata oRAM
+nuova,nessun metadato codificato a mano. Ancheeventuali future tabelle sparse
+usano ilfallback;restano i controlli di stack,argomenti,risultati,retry/errori,
+permessi e dispatch esistenti. ISA/definition/generati invariati,IDs unici
+ordinati come richiesto già dalgeneratore e dalla ricercabinaria.
+
+FlagOFFdefault SERVICE_DIRECT_INDEX,DEFINES privato al moduloInterpreter:
+nessun flag o codiceSDK modificato. CMakeesistente sbb_module supportaDEFINES.
+RiferimentoR13esatto da ripristinare e misurare nuovamente dopoR28;poi un60s
+candidato senza sonde,stesso fixture. PrimaOTA budgetIRAM8192B completo,
+RAMstatica0 attesa,frame/stackallocazioni invariati oentro64B extra dimostrati.
+Seutile ripetere60s,regressioni VMservizi/unknownID/retry/stack/debug e8PT
+pertinenti primaadozione. Sepeggiora ritornoR13,archiviandoesito epatch.
+Non chiamare la ricercametadata causaesclusiva né ilminutoqualificauniversale.
+Delega timing valida;nessuna soglia/frequenza/capacità o funzionalità ridotta.
+
+R29 primaOTA:ilcompilatore ha estratto findService inFlash(~110B),mentre
+R13 l'aveva inline nelpercorsoIRAM. Nuova dipendenzaFlash nelpercorso caldo
+non desiderata:prima build conservata ma noncaricata. R29b imponealways_inline
+solo conflagON,stessalogicadirettaecontrolli;OFF resta static originale.
+RicontareIRAM/frame e verificareassenza chiamata findServiceFlash primaOTA.
+IlcontrolloR13fisico in corso deve finire prima delbuildR29b.

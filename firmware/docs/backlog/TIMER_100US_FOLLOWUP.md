@@ -1,3 +1,5 @@
+> Aggiornamento: R13, 3 finestre60s, 124.764 campioni/media6,996818µs/max34µs, 1.021oltre10. **Obiettivo medio e massimo<10µs ancora aperto.** [Diagnosi e ripresa](../../tools/TIMER_DIAGNOSIS_RESUME_2026-12-27.md). Nessuna nuova funzionalità o obiettivo di qualifica aggiunto.
+
 > Ripresa fisica bloccata dalla USB dopo il tentativo di ritornoR13: nessuna nuova confermaSDK. [Stato corrente e recupero necessario](../../tools/RESUME_FLASH_TIMING_2026-12-26.md). R16non adottata,R17mai caricata; non chiudere iltarget da una compilazione.
 
 > **Obiettivo corrente ribadito dall’utente:** extra **medio <10 µs e massimo osservato <10 µs**, entrambi stretti. Un massimo pari a10µs non supera il criterio, anche se il contatore `oltre10` è zero. Stato **APERTO**: riferimento normaleR13,83.184campioni,media6,995925µs,max30µs,691oltre10. La vecchia accettazione+100µs e i risultati sottostanti restano cronologia, non sostituiscono questo target. [Cause accertate, limiti e piano corrente](../architecture/TIMER_CAUSES_AND_PLAN_2026-12-27.md). Nessuna funzione/capacità/soglia può essere sacrificata per chiuderlo.

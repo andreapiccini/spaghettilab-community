@@ -2626,3 +2626,94 @@ nuoviSDK/guard,poiR17/60s/report/ritornoR13. Guida corrente
 `tools/RESUME_FLASH_TIMING_2026-12-26.md`,stato macchina
 `tools/TIMER_LATEST_STATE_2026-12-27.json`. Obiettivo entrambi strettamente<10
 ancora aperto; nessuna soglia/servizio/capacità sacrificato per farlo passare.
+
+
+## CODEX-168 — R17 effettivamente eseguito; R18b negativo; R19 pianificato
+
+R17:38056campioni,media7,03335µs,max85,423oltre10. Non confrontare
+prestazioni diagnostiche conR13 senza sonda. Nessuna selezione task vicina
+agli8 massimi:ultima80–704ms prima. Non attribuire aTmrSvc dai metadati vecchi.
+R18b sposta predicati Meter invariati inIRAM e finanzia spazio con cold splitPM:
+42040,media7,05278,max41,528oltre10,CPU89,0566;respinto. RipristinoR13
+SHA4b29fd9b... confermatoSDK,guardboot760/crash0. R19 sonda leggera:
+CCOUNT ingressoIRQ,READY,bracket orologioVM originale;nessun marcatore servizi
+né wrapper kernel. Piano inPROPOSED_TIMER_RESIDUAL_ATOMIC_2026-12-27.md.
+Attendo analisi verificabile,non presumo una nuova rispostaClaude.
+
+
+## CODEX-169 — R19c localizza prima di READY
+
+39826campioni fisici60s,tutti associati,nessun missed. Media7,04713/max27,
+408oltre10.31/32top metadati validi:READY+12,1..22,2µs,
+READY→clock4,18..4,43µs. Max27:IRQ−63,54,READY+22,22,clock+26,48,
+bracket1,04/uncertezza±1,52µs. IRQanticipato corretto,non attribuire a
+latenza interrupt né a selezione task. R20 misura checkpoint attivo e ritorno
+ACK per dividere il tratto IRQ→READY,senza marcatoriFlash. IRAM8163/8192,
+sonda temporanea in caricamento. Non esiste ancora correzione qualificata.
+
+
+## CODEX-170 — checkpoint tardivo, non settle
+
+R20 39605campioni,max38:IRQ−66/checkpoint+29,63/ACK+31,64/READY+33,26µs.
+Checkpoint→ACK2,01 eACK→READY1,62µs. Il ritardo precede il checkpoint.
+PeerPC597..628 è ciclo locale aritmetico,nonpublish638..641;correggere
+attribuzioni da vecchi marcatori. R21 fotografa nelcallback il wrapper
+run_local in corso e associa ingresso/uscita. Nessuna correzione ancora
+promossa;R13 resta riferimento. TempIRAM8183/8192,stackwrapper32B,
+collector128B,SDK/protezioni invariati. Avvio testsoloCodex.
+
+
+## CODEX-171 — R21/R22 non giustificano riscrivere run_local
+
+R21 max33,IRQfuori corpo locale nei massimi maggiori. Non attribuire durata
+all'ultima istruzione completata:non corrisponde al medesimo ingressoIRQ.
+R22 max36 mostraREADY+2,50 eREADY→clock33,05µs,altra coda dopoREADY.
+Top32fasiIRQ:VM4=7,checkpoint13=18,Meter7=7. Stage13 esterno è ambiguo;
+R23b registra anche 405VMordinario/406contabilità/407comandi/408refresh,
+132ACK/133wake/134restocheckpoint;semplicistoreinline,nonringFlash.
+IRAM8183/8192,nessun cambiofunzionale. In caricamento. RiferimentoR13immutato.
+
+
+## CODEX-172 — R23b/R24; R25 ICache hardware in preparazione fisica
+
+R23b39148/media7,065802/max24,362oltre10;top32IRQ13=19,Meter7=11,
+405=1,404=1,nessun132ACK/133wake. Il testpending0→return ha finestra
+reale nelcodice;metadata compatibile ma nonPC esatto nécausaunica.
+R24 normale lead96,R13immutata per resto:40995/media6,986998/max39,
+310oltre10,CPU88,4717,compute41019,39/s(~−3,4%). Scartata:nonelimina
+picco e consumalavoroutile. Nessuna adozione.
+R25 tornaR13lead64+sondaR22,PM0 I_STALL con soloCACHE_MISS(mask1),
+TRACELEVEL0/KRNLCNT0,due lettureERIinlineIRQ/dopo clockVM originale.
+Reportv15/506word,header15PMCTRL=0x10400,16core1,25PGMiniziale.
+Salva/ripristinaPMCTRL0/PM0/PGM inLoad/Unload,nessuna cacheinvalidata.
+IRAM8178/8192,collector112B/ISR32B,tempdata<4096. Prova fisica60s in
+arrivo,non è ancora un esito. Puoi riesaminare evento/ancoraggio e suggerire
+interventi solo dopo i delta per singolo picco;non assumere cache provata.
+SoloCodex carica. Ultima rispostaClaude effettiva resta086.
+
+
+## CODEX-173 — R26b calibrata, attenzione unitàLog e significato stalli
+
+R25maskICACHE_MISS0 nonvalida perescluderecache:core-isaS3ICACHE_SIZE0,
+cacheSoCesterna. R26bmaskI_STALL_ALLtrace6calibrata positiva:
+firstwall11664/stall11651/normal11872,repeat271/190/414cicli.
+39275/media7,060344/max34,454oltre10. Topmax34Istall20116=83,82µs
+suIRQ→clock~98µs,include64µs intenzionali,nonextra83µs eNONcacheesclusiva.
+R27maskfetch0x66escludeexternalRunStall/mul/div/TIE,calibrazione prima60s.
+LogRecordstampèms(Diagnostics.c:99),nonµs;ilflusso riproponeanchevecchi
+report. Nuovolettore filtrasoloepocareport dopoMarkerfineMCU,noncampioniVM.
+R25evento1512a5,003741sconservato,causaFlash nonancora provata;vecchia
+ricercaLogconunitàerrate nonprovava assenzaeventi. R13restariferimento.
+
+
+## CODEX-174 — R27 fetch positivo; R28 placement Entry checkpoint
+
+R27maskfetch0x66positiva:39174/media7,056568/max34,434oltre10.
+Nelmaxfetch79,37µs fraIRQ−63,41 eclock+34:conservativo eccesso nominale
+~16µs oltre tuttafinestra prescadenza,noncachemissesclusivo.
+RaccordoEntry contexts:deadline_checkpoint ancoraFlash54B nelR13.
+R28 sposta SOLO corpo/literal/padding inIRAM viaLF,nessunC modificato,
+nessun algoritmo,IRQ o attesaaggiunta;flagOFFdefault,SDK/compileflagsidentici.
+ContareIRAMcompleta<=8192,~64Bnuovi;normal60s senza sonde suR13.
+Questo è A/B causale mirato alla fase13,non una dichiarazionecausaesclusiva.
+Meter e rari READY→clock restano possibili sorgenti residue. SoloCodexbanco.

@@ -1,0 +1,450 @@
+{
+  "scope": "Original VM clock, post-sample calibration: bracket plus1us quantization uncertainty. Selector span is original vTaskSwitchContext only; later elapsed time is inclusive. A stale/future/changed snapshot is not causal evidence. No startup or peak filtering.",
+  "header": {
+    "version": 9,
+    "frozen": 1,
+    "seen": 38056,
+    "missed": 0,
+    "invalid": 4518,
+    "early": 0,
+    "over10": 423,
+    "over40": 2,
+    "over80": 1,
+    "over100": 0,
+    "firstOffset": 68942973,
+    "minOffsetDelta": -621,
+    "maxOffsetDelta": 704,
+    "maxCalSpanCycles": 1474,
+    "maxSampleAgeUs": 634,
+    "offsetJumps": 27,
+    "lastCounter": 38056,
+    "calSpanOver2": 30,
+    "historyShort": 0,
+    "lastValidOffset": 68942897,
+    "maxKernelSpan": 1261,
+    "allTickWithin40": 1407,
+    "lateTickWithin40": 255,
+    "tickCopyChanged": 79,
+    "runtimeTask": 1070465748,
+    "timerTask": 1070372740
+  },
+  "complete_sample_coverage": true,
+  "peaks": [
+    {
+      "extra": 85,
+      "due": 98536676,
+      "value": 98536761,
+      "valueCycles": 2242929132,
+      "dueCycles": 2242908732,
+      "phaseAtDue": 604,
+      "calBefore": 2242966960,
+      "calAfter": 2242967145,
+      "calTime": 98536919,
+      "peerPcAtCollection": 625,
+      "count": 10,
+      "flags": 0,
+      "kernelBegin": 2242830920,
+      "kernelEnd": 2242831158,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 2242830920,
+      "switchBegin": 2199875903,
+      "switchEnd": 2199876881,
+      "previousTask": 1070372740,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 2199876881,
+      "calibration_span_us": 0.7708333333333334,
+      "kernel_span_us": 0.9916666666666667,
+      "kernel_begin_vs_due_us_estimate": -324.21666666666664,
+      "selector_span_us": 4.075,
+      "selector_begin_vs_due_us_estimate": -179303.45416666666,
+      "after_selector_to_vm_us_estimate": 179384.37916666668,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": false,
+      "previousTaskRole": "timer_service",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 604,
+          "relative_to_due_us_estimate": -1.6125
+        },
+        {
+          "phase": 605,
+          "relative_to_due_us_estimate": 11.845833333333333
+        },
+        {
+          "phase": 606,
+          "relative_to_due_us_estimate": 19.195833333333333
+        },
+        {
+          "phase": 607,
+          "relative_to_due_us_estimate": 23.3
+        },
+        {
+          "phase": 608,
+          "relative_to_due_us_estimate": 37.166666666666664
+        },
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": 45.454166666666666
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 56.7125
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 61.65416666666667
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 74.51666666666667
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 74.95416666666667
+        }
+      ]
+    },
+    {
+      "extra": 64,
+      "due": 83266839,
+      "value": 83266903,
+      "valueCycles": 2873130358,
+      "dueCycles": 2873114998,
+      "phaseAtDue": 10,
+      "calBefore": 2873172014,
+      "calAfter": 2873172223,
+      "calTime": 83267077,
+      "peerPcAtCollection": 624,
+      "count": 2,
+      "flags": 0,
+      "kernelBegin": 2872998192,
+      "kernelEnd": 2872998439,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 2872998192,
+      "switchBegin": 2842042801,
+      "switchEnd": 2842043804,
+      "previousTask": 1070372740,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 2842043804,
+      "calibration_span_us": 0.8708333333333333,
+      "kernel_span_us": 1.0291666666666666,
+      "kernel_begin_vs_due_us_estimate": -486.69166666666666,
+      "selector_span_us": 4.179166666666666,
+      "selector_begin_vs_due_us_estimate": -129467.4875,
+      "after_selector_to_vm_us_estimate": 129527.30833333333,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": false,
+      "previousTaskRole": "timer_service",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 10,
+          "relative_to_due_us_estimate": -75.9
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 56.354166666666664
+        }
+      ]
+    },
+    {
+      "extra": 37,
+      "due": 92538545,
+      "value": 92538582,
+      "valueCycles": 803366086,
+      "dueCycles": 803357206,
+      "phaseAtDue": 608,
+      "calBefore": 803411822,
+      "calAfter": 803412030,
+      "calTime": 92538773,
+      "peerPcAtCollection": 625,
+      "count": 6,
+      "flags": 0,
+      "kernelBegin": 803310845,
+      "kernelEnd": 803311083,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 803310845,
+      "switchBegin": 634351292,
+      "switchEnd": 634352089,
+      "previousTask": 1070465748,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 634352089,
+      "calibration_span_us": 0.8666666666666667,
+      "kernel_span_us": 0.9916666666666667,
+      "kernel_begin_vs_due_us_estimate": -193.17083333333332,
+      "selector_span_us": 3.3208333333333333,
+      "selector_begin_vs_due_us_estimate": -704191.3083333333,
+      "after_selector_to_vm_us_estimate": 704224.9875,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": true,
+      "previousTaskRole": "runtime",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 608,
+          "relative_to_due_us_estimate": -4.995833333333334
+        },
+        {
+          "phase": 609,
+          "relative_to_due_us_estimate": 1.4125
+        },
+        {
+          "phase": 504,
+          "relative_to_due_us_estimate": 20.958333333333332
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 22.8375
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 26.941666666666666
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 27.383333333333333
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 99399169,
+      "value": 99399202,
+      "valueCycles": 2449915054,
+      "dueCycles": 2449907134,
+      "phaseAtDue": 405,
+      "calBefore": 2449945670,
+      "calAfter": 2449945878,
+      "calTime": 99399330,
+      "peerPcAtCollection": 611,
+      "count": 4,
+      "flags": 192,
+      "kernelBegin": 2449710902,
+      "kernelEnd": 2449951116,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 2449710902,
+      "switchBegin": 2423075289,
+      "switchEnd": 2423076362,
+      "previousTask": 1070372740,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 2423076362,
+      "calibration_span_us": 0.8666666666666667,
+      "kernel_span_us": 1000.8916666666667,
+      "kernel_begin_vs_due_us_estimate": -817.6333333333333,
+      "selector_span_us": 4.470833333333333,
+      "selector_begin_vs_due_us_estimate": -111799.35416666667,
+      "after_selector_to_vm_us_estimate": 111827.88333333333,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": false,
+      "selector_snapshot_valid": true,
+      "same_task_selected": false,
+      "previousTaskRole": "timer_service",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 405,
+          "relative_to_due_us_estimate": -48.454166666666666
+        },
+        {
+          "phase": 406,
+          "relative_to_due_us_estimate": 12.9625
+        },
+        {
+          "phase": 407,
+          "relative_to_due_us_estimate": 21.495833333333334
+        },
+        {
+          "phase": 408,
+          "relative_to_due_us_estimate": 22.3375
+        }
+      ]
+    },
+    {
+      "extra": 31,
+      "due": 101965957,
+      "value": 101965988,
+      "valueCycles": 3065943655,
+      "dueCycles": 3065936215,
+      "phaseAtDue": 7,
+      "calBefore": 3065972123,
+      "calAfter": 3065972307,
+      "calTime": 101966107,
+      "peerPcAtCollection": 617,
+      "count": 2,
+      "flags": 0,
+      "kernelBegin": 3065790863,
+      "kernelEnd": 3065791101,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 3065790863,
+      "switchBegin": 3000275176,
+      "switchEnd": 3000276155,
+      "previousTask": 1070372740,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 3000276155,
+      "calibration_span_us": 0.7666666666666667,
+      "kernel_span_us": 0.9916666666666667,
+      "kernel_begin_vs_due_us_estimate": -605.6333333333333,
+      "selector_span_us": 4.079166666666667,
+      "selector_begin_vs_due_us_estimate": -273587.6625,
+      "after_selector_to_vm_us_estimate": 273614.5833333333,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": false,
+      "previousTaskRole": "timer_service",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -60.50833333333333
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 22.116666666666667
+        }
+      ]
+    },
+    {
+      "extra": 29,
+      "due": 79394772,
+      "value": 79394801,
+      "valueCycles": 1943825962,
+      "dueCycles": 1943819002,
+      "phaseAtDue": 7,
+      "calBefore": 1943854190,
+      "calAfter": 1943854375,
+      "calTime": 79394919,
+      "peerPcAtCollection": 617,
+      "count": 2,
+      "flags": 0,
+      "kernelBegin": 1943718180,
+      "kernelEnd": 1943718418,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 1943718180,
+      "switchBegin": 1876278636,
+      "switchEnd": 1876279567,
+      "previousTask": 1070465748,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 1876279567,
+      "calibration_span_us": 0.7708333333333334,
+      "kernel_span_us": 0.9916666666666667,
+      "kernel_begin_vs_due_us_estimate": -420.09166666666664,
+      "selector_span_us": 3.879166666666667,
+      "selector_begin_vs_due_us_estimate": -281418.19166666665,
+      "after_selector_to_vm_us_estimate": 281443.3125,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": true,
+      "previousTaskRole": "runtime",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -60.34166666666667
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 17.395833333333332
+        }
+      ]
+    },
+    {
+      "extra": 29,
+      "due": 83448063,
+      "value": 83448092,
+      "valueCycles": 2916615712,
+      "dueCycles": 2916608752,
+      "phaseAtDue": 7,
+      "calBefore": 2916642260,
+      "calAfter": 2916642445,
+      "calTime": 83448203,
+      "peerPcAtCollection": 597,
+      "count": 2,
+      "flags": 0,
+      "kernelBegin": 2916438165,
+      "kernelEnd": 2916438414,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 2916438165,
+      "switchBegin": 2842042801,
+      "switchEnd": 2842043804,
+      "previousTask": 1070372740,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 2842043804,
+      "calibration_span_us": 0.7708333333333334,
+      "kernel_span_us": 1.0375,
+      "kernel_begin_vs_due_us_estimate": -710.7791666666667,
+      "selector_span_us": 4.179166666666666,
+      "selector_begin_vs_due_us_estimate": -310691.4625,
+      "after_selector_to_vm_us_estimate": 310716.2833333333,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": false,
+      "previousTaskRole": "timer_service",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -67.52916666666667
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 20.7625
+        }
+      ]
+    },
+    {
+      "extra": 29,
+      "due": 127461644,
+      "value": 127461673,
+      "valueCycles": 594973390,
+      "dueCycles": 594966430,
+      "phaseAtDue": 7,
+      "calBefore": 595008805,
+      "calAfter": 595009015,
+      "calTime": 127461821,
+      "peerPcAtCollection": 604,
+      "count": 2,
+      "flags": 0,
+      "kernelBegin": 594896307,
+      "kernelEnd": 594896551,
+      "kernelYield": 0,
+      "kernelGenerationCycles": 594896307,
+      "switchBegin": 575696767,
+      "switchEnd": 575698442,
+      "previousTask": 1070465748,
+      "selectedTask": 1070465748,
+      "switchGenerationCycles": 575698442,
+      "calibration_span_us": 0.875,
+      "kernel_span_us": 1.0166666666666666,
+      "kernel_begin_vs_due_us_estimate": -292.1791666666667,
+      "selector_span_us": 6.979166666666667,
+      "selector_begin_vs_due_us_estimate": -80290.2625,
+      "after_selector_to_vm_us_estimate": 80312.28333333334,
+      "phase_clock_valid": true,
+      "kernel_snapshot_valid": true,
+      "selector_snapshot_valid": true,
+      "same_task_selected": true,
+      "previousTaskRole": "runtime",
+      "selectedTaskRole": "runtime",
+      "marks": [
+        {
+          "phase": 7,
+          "relative_to_due_us_estimate": -65.86666666666666
+        },
+        {
+          "phase": 13,
+          "relative_to_due_us_estimate": 16.520833333333332
+        }
+      ]
+    }
+  ]
+}

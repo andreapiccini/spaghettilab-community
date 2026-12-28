@@ -1,3 +1,5 @@
+> **Stato corrente:** R13 esatta ripristinata, SDK/guard boot771/crash0 e controllo fisico60s passati. R29b è una candidata normale in caricamento, non ancora adottata. [Sintesi e procedura corrente](TIMER_DIAGNOSIS_RESUME_2026-12-27.md), [stato macchina](TIMER_LATEST_STATE_2026-12-27.json). Owner157 esclusivo: non rieseguire vecchi comandi. I blocchi USB e gli stati precedenti sotto sono cronologia.
+
 > **BLOCCO USB — stato che prevale sulle cronologie:** owner156 terminato dopo comando100. Il ritorno OTA aR13 ha completato il trasferimento ma **non** Hello/confermaSDK; il firmware avviato è da identificare. Ultima immagine confermataR16,boot753; ultimoR13 verificato prima del tentativo:guard94/boot751. Nessun caricamentoR17. Sorgente operativoR13d7141f4; target medio e massimo<10µs ancora aperto. [Stato macchina](TIMER_LATEST_STATE_2026-12-27.json).
 
 ## Ripresa dopo la riconnessione USB

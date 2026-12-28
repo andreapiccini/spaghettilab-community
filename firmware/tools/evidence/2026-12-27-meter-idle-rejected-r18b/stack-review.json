@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "New helpers sequential, not nested; compiler private constprop clone named explicitly; direct call-chain frame change only, allocated task stacks unchanged",
+  "before": {
+    "program_manager_runtime_round": 224
+  },
+  "after": {
+    "refreshStatusInput": 192,
+    "applyStatusLifecycle$constprop$0": 64,
+    "program_manager_runtime_round": 96
+  },
+  "extra_direct_bytes": 64,
+  "budget": 64
+}

@@ -1,0 +1,10 @@
+# Layout only: identical state predicates, including the complete call chain.
+[mapping:sbb_meter_idle_cluster]
+archive: libmeter.a
+entries:
+    meter:meter_runtime_idle (noflash_text)
+    frequency:meter_quiescent (noflash_text)
+    capture:meter_capture_quiescent (noflash_text)
+    capture:meter_capture_runtime_idle (noflash_text)
+    recorder:meter_recorder_runtime_idle (noflash_text)
+    sample_transfer:meter_samples_runtime_idle (noflash_text)
