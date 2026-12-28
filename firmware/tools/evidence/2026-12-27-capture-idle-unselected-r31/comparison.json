@@ -1,0 +1,27 @@
+{
+  "selected": false,
+  "reason": "No demonstrated simultaneous improvement of timing mean, peak and CPU. Keep exact R13; strict peak below 10us remains open.",
+  "windows": [
+    {
+      "window": "mcu-score",
+      "timing": {
+        "samples": 41689,
+        "mean_extra_us": 7.001031447144331,
+        "max_extra_us": 27,
+        "sum_extra_us": 291866,
+        "early_count": 0,
+        "over_10us": 360,
+        "over_80us": 0,
+        "over_100us": 0,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000230,
+        "max_at_us_mod32": 108481396,
+        "max_at_from_start_us": 25774499
+      },
+      "cpu_aggregate_percent": 88.64814814814815,
+      "compute_loops_per_second": 42387.16537340923,
+      "cleanup_completed": true
+    }
+  ]
+}

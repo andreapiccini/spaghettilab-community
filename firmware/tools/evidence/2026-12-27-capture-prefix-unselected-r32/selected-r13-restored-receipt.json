@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
+  "image_bytes": 1443200,
+  "sdk_confirmation_observed": true,
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "source_full_receipt_sha256": "14e622ce5a0690cc45559efad5dfa3e1145a5e33ebe643a500f9bc9d11f458c0"
+}

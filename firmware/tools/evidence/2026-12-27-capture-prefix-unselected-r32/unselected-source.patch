@@ -1,0 +1,93 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..7b853c5 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -875,6 +875,17 @@ endif()
+ if(SBB_DIAG_RUNTIME_PROFILE)
+   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
+ endif()
++option(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD "Avoid capture command queue poll only for unclaimed idle job" OFF)
++if(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD AND NOT SBB_EXPERIMENT_RUNTIME_R2)
++  message(FATAL_ERROR "Capture idle comparison requires Runtime R2 reference")
++endif()
++
++option(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM "Place bounded capture empty-prefix in IRAM with canonical active body" OFF)
++if(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM AND
++   (NOT SBB_EXPERIMENT_CAPTURE_IDLE_GUARD OR NOT SBB_EXPERIMENT_RUNTIME_R2))
++  message(FATAL_ERROR "Capture prefix requires the Runtime R2 capture idle guard")
++endif()
++
+ option(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE "Bench-only no-program Runtime wait comparison" OFF)
+ if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
+   message(FATAL_ERROR "Runtime wait comparison requires CPU and Runtime observers")
+diff --git a/firmware/middleware/meter/CMakeLists.txt b/firmware/middleware/meter/CMakeLists.txt
+index 9ac8593..c66bb96 100644
+--- a/firmware/middleware/meter/CMakeLists.txt
++++ b/firmware/middleware/meter/CMakeLists.txt
+@@ -1,3 +1,10 @@
+ # Module meter (middleware). Backlog: FND-01, build macro from FND-04.
+ include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/sbb_module.cmake)
+-sbb_module(REQUIRES common generated row_manager analog pin pwm_capture internal_bus platform_services flow_channel row_adc)
++set(_sbb_capture_idle_defines)
++if(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD)
++  list(APPEND _sbb_capture_idle_defines SBB_EXPERIMENT_CAPTURE_IDLE_GUARD=1)
++endif()
++if(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM)
++  list(APPEND _sbb_capture_idle_defines SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM=1)
++endif()
++sbb_module(DEFINES ${_sbb_capture_idle_defines} REQUIRES common generated row_manager analog pin pwm_capture internal_bus platform_services flow_channel row_adc)
+diff --git a/firmware/middleware/meter/capture.c b/firmware/middleware/meter/capture.c
+index 29663fe..bb4302b 100644
+--- a/firmware/middleware/meter/capture.c
++++ b/firmware/middleware/meter/capture.c
+@@ -456,10 +456,36 @@ static void stop(ErrorCode error)
+     job.state = STOPPING;
+ }
+ 
++#if defined(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM) && SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM
++static void __attribute__((noinline)) runCaptureJob(void);
++
++/* The active state machine is unchanged; keep only its empty prefix in RAM. */
+ void meter_capture_round(void)
++{
++    if (job.state == IDLE && !job.reserved && !atomic_load(&claimed))
++    {
++        return;
++    }
++    runCaptureJob();
++}
++
++static void runCaptureJob(void)
++#else
++void meter_capture_round(void)
++#endif
+ {
+     if (job.state == IDLE)
+     {
++#if defined(SBB_EXPERIMENT_CAPTURE_IDLE_GUARD) && SBB_EXPERIMENT_CAPTURE_IDLE_GUARD &&             \
++    (!defined(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM) ||                                          \
++     !SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM)
++        /* Submit claims ownership before enqueue; an unclaimed idle queue is empty. */
++        if (!job.reserved && !atomic_load(&claimed))
++        {
++            return;
++        }
++#endif
++
+         Request command;
+         if (!commands || hal_queue_receive(commands, &command, 0) != ERR_OK)
+         {
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 727d93b..e51b4fb 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -96,6 +96,9 @@ endif()
+ if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+   list(APPEND _timing_ldfragments round_accounting.lf)
+ endif()
++if(SBB_EXPERIMENT_CAPTURE_IDLE_PREFIX_IRAM)
++  list(APPEND _timing_ldfragments capture_idle_prefix.lf)
++endif()
+ idf_component_register(SRCS ${_sampler_profile_src} ${_usb_echo_src} main_esp32s3.c pulse_symbols.c sampler_digital.c radio_ble.c ${_hal_srcs}
+                             ../radio_core/radio_core.c ../radio_core/radio_socket.c ../radio_core/radio_entropy.c ../radio_core/radio_ble_profile.c
+                             ${_bench_srcs}

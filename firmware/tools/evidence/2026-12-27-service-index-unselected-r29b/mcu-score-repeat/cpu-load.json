@@ -1,0 +1,332 @@
+{
+  "scope": "Existing CPU_LOAD topic1Hz, aggregate busy percentage averaged across both cores, samples3..59s after Start; not per-core or task cost",
+  "samples": [
+    {
+      "host_elapsed_s": 3.236658375011757,
+      "device_time_us": 262573547,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 4.264196542091668,
+      "device_time_us": 263621329,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 5.300864250049926,
+      "device_time_us": 264665286,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 6.376703125075437,
+      "device_time_us": 265733509,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 7.451917167054489,
+      "device_time_us": 266771754,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 8.480894917040132,
+      "device_time_us": 267804806,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 9.507502834079787,
+      "device_time_us": 268862212,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 10.590809750021435,
+      "device_time_us": 269941346,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 11.669139167061076,
+      "device_time_us": 271004131,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 12.745187834021635,
+      "device_time_us": 272071563,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 13.770900375093333,
+      "device_time_us": 273121376,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 14.807767334044911,
+      "device_time_us": 274171441,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 15.887472542002797,
+      "device_time_us": 275231681,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 16.968209958984517,
+      "device_time_us": 276292534,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 17.99499487504363,
+      "device_time_us": 277341438,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 19.07473795907572,
+      "device_time_us": 278401634,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 20.100881249993108,
+      "device_time_us": 279463403,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 21.180826500058174,
+      "device_time_us": 280501609,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 22.206411959021352,
+      "device_time_us": 281531521,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 23.228092250064947,
+      "device_time_us": 282591324,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 24.31286641699262,
+      "device_time_us": 283663837,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 25.34454779198859,
+      "device_time_us": 284701736,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 26.42612833401654,
+      "device_time_us": 285744148,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 27.438629375072196,
+      "device_time_us": 286782420,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 28.463138499995694,
+      "device_time_us": 287822850,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 29.49049941706471,
+      "device_time_us": 288851563,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 30.582778084091842,
+      "device_time_us": 289911491,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 31.660050167003646,
+      "device_time_us": 290981762,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 32.68406154203694,
+      "device_time_us": 292022632,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 33.71851825003978,
+      "device_time_us": 293043611,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 34.74421350006014,
+      "device_time_us": 294071764,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 35.7678632090101,
+      "device_time_us": 295121365,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 36.851634667022154,
+      "device_time_us": 296202820,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 37.87087066704407,
+      "device_time_us": 297231039,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 38.956389750004746,
+      "device_time_us": 298285606,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 39.9777435840806,
+      "device_time_us": 299321584,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 41.0673656250583,
+      "device_time_us": 300401350,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 42.10137716704048,
+      "device_time_us": 301451655,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 43.13049266708549,
+      "device_time_us": 302491058,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 44.211484375060536,
+      "device_time_us": 303521473,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 45.23332104203291,
+      "device_time_us": 304580968,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 46.25744575005956,
+      "device_time_us": 305621631,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 47.38015920901671,
+      "device_time_us": 306694485,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 48.40869533398654,
+      "device_time_us": 307752217,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 49.49255266704131,
+      "device_time_us": 308812154,
+      "aggregate_load_percent": 88.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 50.52270141709596,
+      "device_time_us": 309861210,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 51.55143566709012,
+      "device_time_us": 310891657,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 52.62754725001287,
+      "device_time_us": 311951276,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 53.651295459014364,
+      "device_time_us": 312981164,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 54.67351562506519,
+      "device_time_us": 314034230,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 55.749499000026844,
+      "device_time_us": 315092015,
+      "aggregate_load_percent": 90.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 56.773278500069864,
+      "device_time_us": 316132381,
+      "aggregate_load_percent": 92.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 57.89676687505562,
+      "device_time_us": 317212602,
+      "aggregate_load_percent": 92.0,
+      "quality": 0
+    },
+    {
+      "host_elapsed_s": 58.92116025008727,
+      "device_time_us": 318275512,
+      "aggregate_load_percent": 89.0,
+      "quality": 0
+    }
+  ],
+  "mean_percent": 88.9074074074074,
+  "min_percent": 88.0,
+  "max_percent": 92.0
+}

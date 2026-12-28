@@ -897,3 +897,162 @@ non desiderata:prima build conservata ma noncaricata. R29b imponealways_inline
 solo conflagON,stessalogicadirettaecontrolli;OFF resta static originale.
 RicontareIRAM/frame e verificareassenza chiamata findServiceFlash primaOTA.
 IlcontrolloR13fisico in corso deve finire prima delbuildR29b.
+
+R29b primoscreen41458/media6,589295/max47,360oltre10,CPU88,8679%,
+compute42257,23/s. R13controllo41580/media6,998605/max34,330oltre10,
+CPU88,6296%,compute42475,45/s. Media migliora~0,409µs,ma massimo
+nonmigliora eCPU/compute differisconoleggermente. NONpromossa. Ripetizione60s
+necessaria per qualificare beneficio medio e distinguere piccolevariazioni;
+conservareanche il47(occorsoneiprimi6,283ms),nessunfiltroavvio.
+R29bIRAM8087/8192,DRAMstatica0,IRAMtotaleimmagine0delta,
+frameService32B/retry48B identici,definenuovosoloInterpreter,SDKimmutato,
+nessuncallee findServiceFlash. FormatoC verificato senza modifichepostbuild.
+
+
+## R29b non selezionata; piano R30 separazione debug freddo
+
+Secondo60s41580/media6,583959/max41,307oltre10,CPU88,9074%,compute42378,37/s.
+Media migliore confermata,maCPU media delle2finestre~88,89% contro88,63%
+controllo e massimo47 complessivo contro34R13. Nonadottata nelriferimento;
+patchconservata pernonperdere risultato medio ma prioritàresta codeepicchi
+senza regressioniCPU. SorgentiR13 ripristinati,nessunhiddenflagR29.
+
+R30:ilcompilatore incorpora run_debug_fragment nelcorpoIRAM
+interpreter_run_fragment anche quando debuginattivo. Separare SOLO quelcorpo
+tramite dichiarazione statica noinline sottoflagDEBUG_FRAGMENT_COLD_SPLIT,
+privata almoduloInterpreter eOFFdefault. Ilcorpo canonicaleturn_loop.inc,
+le istruzioni,watchpoint,breakpoint,errori,ledgerD10,ordine econtesti non
+cambiano. Se debugattivo viene chiamatolostessocorpo inFlash,nonrimosso.
+Non toccare istanze fast/legacy né allocazioni stack,coda,APIo protocolli.
+
+Motivazione:recuperare IRAM usata dalramo inattivo,conservando ilpercorso
+fast,per avere margine sulcodicecaldo edeliminare attesefetch successive.
+È A/B layout,nonpresumere beneficio dal sololinguaggio o dimensione.
+Budget:staticDRAM0 attesa,IRAMselezionata<=8192B,codice/literal/pad,
+stack debugdiretto parent+child nonoltrevecchio+64B,stackallocati invariati.
+Rischioesplicito:debugattivo ora attraversa unconfinefunzione eFlash;
+richiede regressioni debug/step/watch e Stopprimaadozione,non chiamarlo
+cache-off-safe. SDK/clock/IRQ/frequenze/soglie/capacità invariati.
+
+Un60s normale senza sonde sullo stessofixture. Tenere solo risultato
+compatibile conmedia/CPU/lavoroutile epiùRAM o minori picchi,poi conferma
+eregessionipertinenti. Non pubblicare release/main/tag. Se negativo,
+ripristinosorgentiR13 e BINR13 primafermarsi;tra prove si può passaredirettamente
+alnuovocandidato basatoR13 dopocleanupverificato perevitareflashintermedio.
+L'ultimaselezionata restaR13,nonconfonderla con immagine sperimentaleattiva.
+Delega timing/architettura giàvalida,nessunanuovaapprovazionenecessaria.
+
+R30 iniziale noncaricata:IRAMtotale−768B,DRAMstatica0. Ilbuilder ereditato
+rifiutava riduzioni oltre512B (vecchio limite generico di audit,non sogliaSDK
+né requisito temporale). R30b usa l'intervallo specifico previsto−1024..0B,
+quindi nonammette alcuncostoIRAMpositivo e conserva limite8192B completo.
+Controllare comunque tuttiisimboli/driver/stack. Prototipo formattato prima
+nuovobuild;nessunBIN incompleto caricato e nessuna sogliaSafety modificata.
+
+
+R30b noncaricata:frame pubblico96B+debugchild112B contro112BinlineR13,
+extra96B eccedelimite previsto64B. Nonallargare quelbudget. RevisioneR30c:
+separare anche ilcorpo fastcanonico inunafunzione noinline esplicitamente
+collocataIRAM e contata perintero;wrapperpubblico conserva solo validazione
+ediscernimento debug. Nessun corpoVMriscritto. Misurare primaOTA frame
+wrapper+child perentrambi rami<=vecchio+64B,totaleIRAM<=8192B,codice
+fastassolutamenteinRAM. Rischioextra confinefunzione nelpercorsofast:60s
+puòrespingerloperCPU/media,nessunbeneficio presunto. Stacksallocati invariati.
+Questo èpiano primadelcodice R30c,non una modifica disoglie o capacità.
+
+
+## R30c non selezionata; piano R31 guardia coda Capture già vuota
+
+R30c41462/media7,085428/max28,401oltre10,CPU88,9815%,compute42242,19/s.
+Recupera768B,maCPU/media peggiorano leggermente:nonselezionata,patchconservata.
+R31 tornaR13,senza separazione debug olookupdiretto.
+
+Causa inutile accertata nelcodice:meter_capture_round chiama
+hal_queue_receive(commands,...,0) adognigiro quandojob.state==IDLE,anche
+conclaimed0. La tracciaR23/R27 misura ritardi nella faseMeter7 ecodefetch;
+non affermareche questa singolacoda spieghi ogni picco,ma ilpoll ècertamente
+inutile quando i seguenti invarianti valgono.
+
+Tuttii produttori passano submit:CASclaimed0→1 PRIMA dihal_queue_send;
+fallimento invio resetta claimed0 senzaelementoaccodato;finish resetta
+claimed0 solo dopo release/IDLE quando lacoda ègiàconsumata. La coda èprivata,
+unico sendline115,nessun altro produttore. meter_capture_runtime_idle già
+usa job.IDLE,!reserved,!claimed. R31 nelramoIDLE ritorna se!reserved e
+atomic_load(claimed)==0;altrimenti percorso originale INTEGRALE.
+
+Nessun nuovo stato/cache/lock/task,zeroRAM statica,nessun cambiamento a
+campionamento attivo,DMA,trigger,buffer512KiB,quote pre/post,frequenze,blocchi
+512B,cancellazioni/reply. Seilproduttore arriva dopo iltestclaimed0,
+ilwake originale dopoenqueue assicura il giroseguente:nessunarichiesta o
+trigger eliminato;ilcontratto èasincrono,non promette consumo nellostessogiro.
+claimed1 primaenqueue conserva ilpoll originale,eventualewake dopoSend.
+Risorsejob.reserved1 conservano percorsooriginale anche in statoanomaloinIDLE.
+
+Riferimenti riletti:MEAS-03 backlog_e7_misura_generatore,misura_2_cattura,
+flow/registrazione/cancellazione/header e test/capture_flow;invarianti
+Runtimeproprietario eMain/ISR/Core0submit restanoidentici. FlagOFFdefault
+CAPTURE_IDLE_GUARD,DEFINES privatoMeter,SDKimmutato. StaticDRAM0,IRAM
+selezionata<=8192,stackallocazioni invariati eframeCaptureda confrontare.
+Un60s stessofixture,prima misura;seutile seconda e regressioni capture
+trigger/busy/cancel/riconnessione/watch più acquisizione fisicaUSB primaadozione.
+Altrimenti ritornoR13,nessunsogliaallargata e nessunacapacitàridotta.
+Delega timing valida;nessunrilascio/main/tag oobiettivo aggiuntivo.
+
+
+## R31 screening e piano R32 prefisso Capture breve inIRAM
+
+R31:41689/media7,001031/max27,360oltre10,CPU88,6481%,compute42387,17/s,
+zeroearly/crash. Media/CPU vicine alcontrollo,nonancora beneficio netto
+qualificato. Nonpromossa daunsolominuto. Ilframe CaptureRound resta1120B
+anchequando ilnuovoguard torna senza lavoro;ilcontrollo èancorainFlash.
+
+R32 conserva quelguard e separa ilcorpoattivo canonico in helperprivato
+noinline runCaptureJob. Prefissopubblico meter_capture_round:seIDLE,!reserved,
+!claimed ritorna;altrimenti chiama ilmedesimocorpooriginale,senza ildoppio
+nuovoguard interno. Identici ricezionecomandi,convalide,trigger,DMA,conversione,
+reply,finish/cancel efrequenze. Nessunarichiesta o slot o bufferaggiunto.
+Stessaprova diownershipclaimed dellapianoR31;nessunanewcache/nodataordering.
+
+Collocare l'intero prefissopubblico (codice/literal/pad) inIRAM viaLF;
+corpoattivo rimaneFlash comesempre. Contare ilnuovosimbolo nelcap8192B.
+FlagCAPTURE_IDLE_PREFIX_IRAM OFFdefault richiedeCAPTURE_IDLE_GUARD/R2;
+define privatoMeter,SDKimmutato. StaticDRAM0attesa,frameprefisso atteso32B,
+catenaattiva wrapper+body<=1120+64B,stackallocazioni invariati.
+RAMimmaginetotale eheapda distinguere dalgrupposelezionato,nonchiamaregratis
+l'allineamento. È codice task,non dichiara sicurezza concache disabilitata.
+
+Un60s normale stessofixture,confrontoR13 eR31;prima solo beneficiofisico.
+Seutile ripetere epoi testcapture trigger/busy/cancel/riconnessione/watch e
+acquisizione reale alla frequenzaoriginale primaadozione. Sepeggiora,
+archiviare e tornareR13;nessunmain/tag. Questopiano èregistrato primadelcodice
+ed ècoperto dalla delega temporale;nonimplementa ilnuovo delayMicroseconds.
+
+
+## Esito R32: beneficio CPU ripetibile, picchi non risolti
+
+Due prove fisiche da 60 secondi, radio Wi-Fi/BLE READY e fixture invariata:
+
+| Prova | Attese | Extra medio | Massimo | Oltre 10 µs | CPU aggregata | Calcolo/giri s |
+|---|---:|---:|---:|---:|---:|---:|
+| R32 prima | 42.788 | 6,9894 µs | 26 µs | 361 | 88,1698% | 43.908,05 |
+| R32 seconda | 42.820 | 6,9848 µs | 39 µs | 313 | 88,1321% | 44.070,01 |
+| Controllo R13 dopo R28 | 41.580 | 6,9986 µs | 34 µs | 330 | 88,6296% | 42.475,45 |
+
+Nessun anticipo o riavvio, pulizia completata in entrambe le prove. Il risparmio
+CPU è ripetibile ma non dimostra l'eliminazione dei picchi: il secondo massimo
+supera quello del controllo. R32 non selezionata; R31 e R30c restano anch'esse
+non selezionate. Non attribuire il picco di 39 µs alla coda Capture: questa prova
+non registra il punto esatto dell'interruzione.
+
+R32: 8.087 B selezionati su 8.192, inclusi codice, letterali e riempimenti;
+nessuna differenza di DRAM statica o IRAM complessiva rispetto a R13 per questa
+immagine. Il corpo attivo mantiene frame di 1.120 B e il wrapper aggiunge 32 B
+alla catena attiva; stack allocati invariati. Evidenze conservate in
+`tools/evidence/2026-12-27-capture-prefix-unselected-r32/`.
+
+Ripristinare l'immagine R13 esatta e verificarne l'avvio prima di ogni nuova
+diagnosi. Il target resta media e massimo osservato strettamente sotto 10 µs;
+non è raggiunto. `FW-TIM-US-01` è solo un ticket futuro e non cambia questo
+contratto. Prossimo intervento: una sonda mirata al percorso tra ultimo
+checkpoint e READY, con indirizzo interrotto o durata del tratto realmente
+correlata alla scadenza; non dedurre la causa dal nome dell'ultimo servizio.

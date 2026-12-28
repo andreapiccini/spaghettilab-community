@@ -1,0 +1,48 @@
+{
+  "selected": false,
+  "reason": "No demonstrated simultaneous improvement of timing mean, peak and CPU. Keep exact R13; strict peak below 10us remains open.",
+  "windows": [
+    {
+      "window": "mcu-score",
+      "timing": {
+        "samples": 42788,
+        "mean_extra_us": 6.989412919510143,
+        "max_extra_us": 26,
+        "sum_extra_us": 299063,
+        "early_count": 0,
+        "over_10us": 361,
+        "over_80us": 0,
+        "over_100us": 0,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60001213,
+        "max_at_us_mod32": 151966017,
+        "max_at_from_start_us": 56040417
+      },
+      "cpu_aggregate_percent": 88.16981132075472,
+      "compute_loops_per_second": 43908.04991942649,
+      "cleanup_completed": true
+    },
+    {
+      "window": "mcu-score-repeat",
+      "timing": {
+        "samples": 42820,
+        "mean_extra_us": 6.984750116767866,
+        "max_extra_us": 39,
+        "sum_extra_us": 299087,
+        "early_count": 0,
+        "over_10us": 313,
+        "over_80us": 0,
+        "over_100us": 0,
+        "over_1000us": 0,
+        "already_due_before_wait": 0,
+        "mcu_window_us": 60000787,
+        "max_at_us_mod32": 202482391,
+        "max_at_from_start_us": 8747863
+      },
+      "cpu_aggregate_percent": 88.13207547169812,
+      "compute_loops_per_second": 44070.006059383966,
+      "cleanup_completed": true
+    }
+  ]
+}

@@ -24,33 +24,35 @@
     "R16 Runtime priority2",
     "R18b Meter idle IRAM cluster",
     "R24 lead96 prealert",
-    "R28 unchanged Entry checkpoint wrapper IRAM, negative vs fresh R13 control"
+    "R28 unchanged Entry checkpoint wrapper IRAM, negative vs fresh R13 control",
+    "R29b service canonical direct lookup: lower mean but higher peaks and slightly higher CPU",
+    "R30c debug/fast fragment split: 768B recovered but mean and CPU worse",
+    "R31 Capture idle queue guard: no net benefit established",
+    "R32 Capture idle prefix in RAM: CPU improves, max39us remains; not selected"
   ],
   "hardware": {
     "uid": "30962499065124",
     "usb_serial": "1C:29:04:C2:15:24",
     "active_firmware_confirmed": true,
-    "reason": "Exact normal R13 SDK-confirmed, guard boot771/crash0, fresh60s control passed; R29b next OTA queued",
+    "reason": "Exact selected R13 restored after R32; SDK confirmation and fresh 10s guard PASS, boot776/crash0, radioOFF/noVM/16rowsFREE",
     "last_confirmed_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
-    "last_confirmed_boot": 771,
+    "last_confirmed_boot": 776,
     "last_serial_owner": 157,
-    "last_command": 47,
+    "last_command": 58,
     "port_closed": false,
     "new_owner_started": true
   },
   "next_probe": {
-    "name": "R29b verified canonical service lookup, normal candidate without probes",
+    "name": "Not implemented: correlate actual interrupted interval before a targeted correction",
     "loaded": false,
-    "image_sha256": "0847929454d7ca83e61407aca44f878fa9a28a2f330a286cff1401f48069ef75",
-    "work_dir": "work/timer-service-index-r29b-2026-12-27",
-    "next": "After OTA SDK confirmation60s; inline lookup and private Interpreter-only define checked, same stack frames"
+    "next": "Use existing timing delegation; record plan, select actual PC or interval-correlation probe; preserve all services and IRAM8192B cap. Never infer cause solely from last service name."
   },
   "resume_order": [
-    "Inspect owner157 live state; never replay completed command files or old owner156",
-    "After current action completes, require positive calibration before physical60s R26b",
-    "Read frozen report, retain all timing samples including first5s anomaly",
-    "Correct only justified cause with a new plan; no new approvals required for timing delegation",
-    "Restore exact R13 normal and fresh guard before stopping; no release/main/tag"
+    "Inspect owner157 live state and last completed command58; never replay consumed files",
+    "Verify selected normal image is R13 and no programs or radios are active",
+    "Plan one targeted attribution probe; require calibrated and correlated evidence before a correction",
+    "Physical60s, same fixture; no startup filtering or host builds during measurement",
+    "Keep only verified benefit with functional regressions; restore exact R13 after a negative test"
   ],
   "no_new_approval_needed_for_authorized_timing_work": true,
   "no_auto_replay_of_old_commands": true,
@@ -61,5 +63,11 @@
     "R22": "Also one long READY-to-clock interval; multiple sources",
     "R23b": "IRQ mostly outer checkpoint13 or Meter7; precise interrupted PC not measured",
     "R25": "ICACHE_MISS-only counter not validated on S3 external cache; zeros cannot exclude cache; one1512us event at5.003741s retained"
+  },
+  "future_requirement": {
+    "ticket": "FW-TIM-US-01",
+    "file": "docs/backlog/DELAY_MICROSECONDS.md",
+    "implementation_started": false,
+    "target_max_error_ns_at_1us": 100
   }
 }

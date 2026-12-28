@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "reference_frame": 1120,
+  "idle_prefix_frame": 32,
+  "active_body_frame": 1120,
+  "active_direct_chain_delta": 32,
+  "allocated_stacks_unchanged": true,
+  "private_defines_meter_only": true,
+  "changed_compile_flag_files": [
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/recorder.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/sample_transfer.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/frequency.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/capture.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/capture_ring.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/continuous.c",
+    "/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/meter.c"
+  ]
+}

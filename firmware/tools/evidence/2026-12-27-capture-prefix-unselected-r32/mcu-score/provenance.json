@@ -1,0 +1,10 @@
+{
+  "scope": "Normal post-capture clock pairing, lead64 with unchanged true deadline, AUTO_SUSPEND and AUTO_CHECK_STATUS ON, observerOFF, same histogram fixture, two radiosREADY",
+  "image_sha256": "3a30372c422136069707506341f7efcb3059438d41fd5a7003371282f1ffc741",
+  "asset": {
+    "package_sha256": "fd32c0568ae6b23912b09994e8d413c932cb1620ecf65b985d2a8412d2e7be4d",
+    "source_sha256": "9dfe03e63f727f526a8acff491593822047bb1e65af14c6f8c98762605a6ae4f",
+    "bytes": 775,
+    "change": "New fixture only: compute counter in existing global30, latched in PT0local15 at MCU end, timestamp global31. Timing firstpostwait syscall, phase counters and rest of compute arithmetic unchanged. Requires fresh baseline; no old/new rawscore mixing."
+  }
+}

@@ -2717,3 +2717,54 @@ nessun algoritmo,IRQ o attesaaggiunta;flagOFFdefault,SDK/compileflagsidentici.
 ContareIRAMcompleta<=8192,~64Bnuovi;normal60s senza sonde suR13.
 Questo è A/B causale mirato alla fase13,non una dichiarazionecausaesclusiva.
 Meter e rari READY→clock restano possibili sorgenti residue. SoloCodexbanco.
+
+
+## CODEX-175 — R28/R29b scartate, R30c libera spazio senza tagliare debug
+
+R13controllofresco41580/media6,998605/max34/CPU88,6296/compute42475,45.
+TotaleR13treminuti124764/media6,996818/max34/1021oltre10,nessunfiltro.
+R28placementEntry peggiora(media7,0213/max43/CPU89,444/compute40907).
+R29b lookupverificato diretto sucanonica,seindexidcoincide:duefinestre
+media6,5893/6,5840,max47/41,CPU88,868/88,907,compute42257/42378.
+Nonselezionata:mediameglio maCPUlievementepiùaltae picchinonrisolti.
+R30b separavasolodebug maframe96+112 contro112 excedeva64extra:NONcaricata.
+R30c separa anchefastcanonico(noinline),mantenendolointeramenteIRAM econtato;
+wrapper32+fast96/debug112,delta16/32<=64. IRAM7287/8192,immagine−768B,
+DRAM0,allocazioni stackinvariate. Stessiturn_loop,watch/break/ledgerD10,
+SDKimmutato,macroprivataInterpreter. Incaricamento,60s prossimo:nonassumere
+beneficio. Scopo èspazioIRAM per ilcodicecaldo,nessunafunzionerimossa.
+
+
+## CODEX-176 — richiesta futura microsecondi e prosecuzione timer
+
+Andrea chiede di mettere in programma delayMicroseconds con errore massimo
+100 ns su1µs, fattibilità da valutare anche con architettura diversa;poi
+continuare l’ottimizzazione attuale. Ticket DELAY_MICROSECONDS.md creato,
+non implementato:misura completaAPI/ritorno,nessunanticipo,strumenti adeguati,
+limitiinterferenze e clock da concordare. Non aggiunge criteri alla checklist20.
+R31guardCapture primo60s41689/media7,001031/max27/360oltre10,CPU88,6481%,
+compute42387,17/s;nessunearly/crash. Nessuna promozione da questo solo minuto.
+Guardia usa claimed preesistente prima enqueue,nessuna richiesta persa;resta
+ramoattivooriginale. Prossimo mirato:ridurre Flash/frame1120B nel solo
+prefisso vuotoCapture,stesso corpo attivo e budgetIRAM8192B da ricontare.
+
+
+## CODEX-177 — R32 conclusa, nessuna nuova selezione
+
+R32 separa il solo prefisso vuoto Capture in RAM; macchina a stati attiva
+invariata. Due minuti fisici: 42.788/42.820 attese, media 6,9894/6,9848 µs,
+max 26/39 µs, oltre 10: 361/313, CPU aggregata 88,1698/88,1321%, calcolo
+43.908/44.070 giri/s. Nessun anticipo, crash o errore di pulizia.
+8.087/8.192 B IRAM selezionata, DRAM e IRAM immagine totali invariati;
+wrapper 32 B sopra corpo attivo 1.120 B, stack allocati invariati.
+
+Il beneficio CPU si ripete ma i picchi non sono risolti: non selezionata.
+R29b/R30c/R31 anch'esse non selezionate. Sorgente R13 ripristinato, ritorno
+alla sua immagine esatta in corso tramite unico owner157. Stato finale da
+leggere in TIMER_LATEST_STATE_2026-12-27.json, non presumere una conferma
+prima della ricevuta. Nessuna nuova risposta Claude oltre 086 osservata.
+
+Per la prossima proposta serve attribuire precisamente l'intervallo residuo
+(ultimo checkpoint → READY e READY → clock) senza contatori ICache invalidi
+é PC tardivi. Conservare limiti, servizi, cap IRAM e screening 60 s. Il ticket
+future delayMicroseconds resta separato; nessun tentativo a 100 ns iniziato.

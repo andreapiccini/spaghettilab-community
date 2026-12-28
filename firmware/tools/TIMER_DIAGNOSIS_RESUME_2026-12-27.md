@@ -66,7 +66,7 @@ R24 (preavviso 96 µs) mantiene la media a 6,986998 µs, ma lascia un massimo
 di 39 µs e riduce il calcolo a 41.019 iterazioni/s, circa il 3,4% in meno.
 È stata rimossa: il preavviso maggiore da solo non risolve il problema.
 
-## Prova corrente R28
+## R28 non adottata
 
 Spostare **soltanto il raccordo Entry invariato** in IRAM. Nessun cambiamento
 al corpo C, stack, ordine dei servizi, timeout, capacità, priorità o IRQ.
@@ -89,9 +89,10 @@ calcolo 40.907/s. Il controllo R13 successivo torna a 6,998605 µs, massimo
 1. Leggere [lo stato macchina](TIMER_LATEST_STATE_2026-12-27.json) e la ricevuta
    dell'ultimo comando dell'owner USB esclusivo. Non rieseguire comandi già
    consumati e non avviare un secondo proprietario della porta.
-2. Completare il minuto R29b (lookup canonico verificato dei servizi), confrontando media, massimo, frequenze dei picchi,
-   CPU e lavoro utile. Solo un beneficio concreto giustifica ripetizione e
-   regressioni pertinenti; una variante negativa torna al riferimento.
+2. R29b, R30c, R31 e R32 sono terminate e non selezionate. Prima della prossima
+   correzione, correlare il picco al tratto effettivamente interrotto: il nome
+   del servizio o un PC letto dopo il risveglio non ne dimostrano la causa.
+   Confrontare sempre media, massimo, frequenza dei picchi, CPU e lavoro utile.
 3. Se resta un picco, aggiornare cause accertate e piano prima della prossima
    modifica. Preservare tutti i servizi e le soglie. Il target rimane aperto.
 4. Prima di fermarsi, ripristinare il normale selezionato con conferma SDK e
@@ -105,3 +106,27 @@ fallimenti dei lettori e delle calibrazioni.
 Piani e cronologia in
 [PROPOSED_TIMER_RESIDUAL_ATOMIC_2026-12-27.md](../docs/architecture/PROPOSED_TIMER_RESIDUAL_ATOMIC_2026-12-27.md).
 Evidenze R17–R27 sotto `tools/evidence/2026-12-27-*`.
+
+## Ultime prove concluse: nessuna nuova variante adottata
+
+| Variante | Media extra | Massimo | CPU aggregata | Esito |
+|---|---:|---:|---:|---|
+| R29b lookup diretto, due minuti | 6,5866 µs combinati | 47 µs | 88,87–88,91% | Media migliore, picchi/CPU non migliorati |
+| R30c separazione debug/fast | 7,0854 µs | 28 µs | 88,98% | Recupera 768 B ma non migliora media/CPU |
+| R31 guardia coda Capture vuota | 7,0010 µs | 27 µs | 88,65% | Nessun beneficio netto dimostrato |
+| R32 prefisso Capture in RAM, prima | 6,9894 µs | 26 µs | 88,17% | CPU e calcolo migliori, picchi presenti |
+| R32 ripetizione | 6,9848 µs | 39 µs | 88,13% | Picchi non risolti, non adottata |
+
+R32: 85.608 attese complessive, 674 oltre 10 µs, nessun anticipo o riavvio.
+Il codice delle varianti è archiviato, non attivo nel sorgente selezionato.
+Il PASS del runner è integrità/limite storico 100 µs, non il target stretto 10 µs.
+Nessuna nuova qualifica completa delle funzioni è rivendicata da questi minuti.
+
+Nuovo requisito futuro: [FW-TIM-US-01](../docs/backlog/DELAY_MICROSECONDS.md),
+`delayMicroseconds()` con obiettivo massimo 100 ns di errore su 1 µs. È pianificato,
+non implementato, non altera le attese attuali e non interrompe questa diagnosi.
+
+Ripristino finale dopo R32: immagine R13 esatta, conferma SDK e guardia di 10 s
+PASS, boot 776/crash 0, archivio invariato, radio spente, nessun programma e
+16 righe libere/isolate. Owner157, comando58 completato. Nessun test automatico
+successivo è accodato; il proprietario USB resta in sola sorveglianza.

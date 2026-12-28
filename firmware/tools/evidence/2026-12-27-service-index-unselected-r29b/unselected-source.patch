@@ -1,0 +1,60 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..7bb935b 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -875,6 +875,11 @@ endif()
+ if(SBB_DIAG_RUNTIME_PROFILE)
+   add_compile_definitions(SBB_DIAG_RUNTIME_PROFILE=1)
+ endif()
++option(SBB_EXPERIMENT_SERVICE_DIRECT_INDEX "Verified direct service-table index before unchanged binary search" OFF)
++if(SBB_EXPERIMENT_SERVICE_DIRECT_INDEX AND NOT SBB_EXPERIMENT_RUNTIME_R2)
++  message(FATAL_ERROR "Service lookup comparison requires the Runtime R2 reference")
++endif()
++
+ option(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE "Bench-only no-program Runtime wait comparison" OFF)
+ if(SBB_DIAG_RUNTIME_IDLE_WAIT_COMPARE AND (NOT SBB_DIAG_CPU_PROFILE OR NOT SBB_DIAG_RUNTIME_PROFILE))
+   message(FATAL_ERROR "Runtime wait comparison requires CPU and Runtime observers")
+diff --git a/firmware/app/interpreter/CMakeLists.txt b/firmware/app/interpreter/CMakeLists.txt
+index dfab486..2d52a7d 100644
+--- a/firmware/app/interpreter/CMakeLists.txt
++++ b/firmware/app/interpreter/CMakeLists.txt
+@@ -4,7 +4,11 @@ set(_sbb_publish_worker_deps)
+ if(SBB_EXPERIMENT_VM_PUBLISH_WORKER)
+   list(APPEND _sbb_publish_worker_deps runtime_services)
+ endif()
+-sbb_module(REQUIRES ${_sbb_publish_worker_deps} common generated platform_services internal_bus diagnostics row_manager safety_supervisor io_access device_registry meter generator)
++set(_sbb_service_lookup_defines)
++if(SBB_EXPERIMENT_SERVICE_DIRECT_INDEX)
++  list(APPEND _sbb_service_lookup_defines SBB_EXPERIMENT_SERVICE_DIRECT_INDEX=1)
++endif()
++sbb_module(DEFINES ${_sbb_service_lookup_defines} REQUIRES ${_sbb_publish_worker_deps} common generated platform_services internal_bus diagnostics row_manager safety_supervisor io_access device_registry meter generator)
+ 
+ # SYS-03: deliberately blocking test service exists only in embedded demos.
+ if(SBB_DEMO_PACKAGE AND NOT CMAKE_BUILD_EARLY_EXPANSION)
+diff --git a/firmware/app/interpreter/services.c b/firmware/app/interpreter/services.c
+index 0300d72..b910777 100644
+--- a/firmware/app/interpreter/services.c
++++ b/firmware/app/interpreter/services.c
+@@ -35,8 +35,21 @@ static void demoBlock(void)
+     }
+ }
+ #endif
+-static const ServiceInfo *findService(uint16_t id)
++#if defined(SBB_EXPERIMENT_SERVICE_DIRECT_INDEX) && SBB_EXPERIMENT_SERVICE_DIRECT_INDEX
++#define SBB_SERVICE_LOOKUP_INLINE static inline __attribute__((always_inline))
++#else
++#define SBB_SERVICE_LOOKUP_INLINE static
++#endif
++SBB_SERVICE_LOOKUP_INLINE const ServiceInfo *findService(uint16_t id)
+ {
++#if defined(SBB_EXPERIMENT_SERVICE_DIRECT_INDEX) && SBB_EXPERIMENT_SERVICE_DIRECT_INDEX
++    /* Use the canonical entry only when its index and ID really coincide. */
++    if (id < service_count && service_table[id].id == id)
++    {
++        return &service_table[id];
++    }
++#endif
++
+     unsigned low = 0;
+     unsigned high = service_count;
+ 
